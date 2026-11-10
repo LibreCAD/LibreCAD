@@ -282,9 +282,6 @@ void LC_LineTypeList::merge(const LC_LineTypeList& source) {
     }
 }
 
-void LC_LineTypeList::merge(const LC_LineType&) {
-}
-
 void LC_LineTypeList::merge(const LC_LineTypeList& source, const std::vector<QString>& names) {
     for (const QString& name : names) {
         const LC_LineType* incoming = source.find(name);
@@ -293,4 +290,12 @@ void LC_LineTypeList::merge(const LC_LineTypeList& source, const std::vector<QSt
             take(incoming);
         }
     }
+}
+
+void LC_LineTypeList::merge(const LC_LineType& entry) {
+    // A record that only names a line type, or names nothing, brings nothing.
+    if (entry.key().isEmpty() || entry.pattern.empty()) {
+        return;
+    }
+    take(&entry);
 }
