@@ -27,6 +27,7 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <utility>
 
 #include "rs_mtext.h"
 
@@ -214,8 +215,10 @@ void RS_MText::update() {
   RS_Vector letterSpace{font->getLetterSpacing(), 0.0};
   RS_Vector space{font->getWordSpacing(), 0.0};
 
-  // Support right-to-left lext layout direction
-  if (data.drawingDirection == RS_MTextData::RightToLeft) {
+  const bool flowsFromLeft = data.drawingDirection != RS_MTextData::RightToLeft;
+  const RS_Vector runLetterSpace = letterSpace;
+  const RS_Vector runSpace = space;
+  if (!flowsFromLeft) {
     letterSpace.x = -letterSpace.x;
     space.x = -space.x;
   }
@@ -228,9 +231,87 @@ void RS_MText::update() {
   // The advance of the spaces in front of the first letter of the line: its
   // indentation. Only a line that is laid out from the left has one. In a
   // right-to-left line the first letter is at the right end.
-  const bool flowsFromLeft = data.drawingDirection != RS_MTextData::RightToLeft;
   double leadingAdvance = 0.0;
+
+  // Lay out left-to-right runs separately, then place them into the line
+  // advancing from the right. Defer neutrals until the next strong character
+  // or a matching closing bracket determines where they belong.
+  // The line takes ownership of the glyphs when the run is flushed.
+  RS_EntityContainer run(nullptr, false);
+  RS_Vector runPos{0.0, -9.0};
+  RS_Vector runBasePos = runPos;
+  QString runPending;
+  QString runBrackets;
+  const auto appendToRun = [&](QChar letter) {
+    if (letter == QLatin1Char(' ')) {
+      runPos += runSpace;
+      return;
+    }
+    if (QStringLiteral("([{<").contains(letter)) {
+      runBrackets += letter.mirroredChar();
+    } else if (!runBrackets.isEmpty() && letter == runBrackets.back()) {
+      runBrackets.chop(1);
+    }
+    runBasePos = runPos;
+    addLetter(run, letter, *font, runLetterSpace, runPos);
+  };
+  const auto flushRun = [&]() {
+    if (run.count() > 0) {
+      // Exclude the trailing letter gap when positioning the run's right edge.
+      const RS_Vector offset{letterPos.x - runPos.x + runLetterSpace.x, 0.0};
+      for (RS_Entity *e : run) {
+        e->move(offset);
+        oneLine->addEntity(e);
+      }
+      run.clear();
+      letterPos.x -= runPos.x;
+      runPos = RS_Vector{0.0, -9.0};
+      runBrackets.clear();
+    }
+    for (QChar letter : std::as_const(runPending)) {
+      if (letter == QLatin1Char(' ')) {
+        letterPos += space;
+      } else {
+        addLetter(*oneLine, letter.mirroredChar(), *font, letterSpace, letterPos);
+      }
+    }
+    runPending.clear();
+  };
+  const auto placeLetter = [&](QChar letter) {
+    if (!flowsFromLeft) {
+      const auto direction = letter.direction();
+      const auto category = letter.category();
+      const bool mark = category == QChar::Mark_NonSpacing ||
+                        category == QChar::Mark_Enclosing;
+      if (mark && run.count() > 0 && runPending.isEmpty()) {
+        RS_Vector markPos = runBasePos;
+        addLetter(run, letter, *font, runLetterSpace, markPos);
+        return;
+      }
+      const bool closesBracket = !runBrackets.isEmpty() &&
+                                 letter == runBrackets.back();
+      if (direction == QChar::DirL || direction == QChar::DirEN ||
+          direction == QChar::DirAN || closesBracket) {
+        for (QChar pending : std::as_const(runPending)) {
+          appendToRun(pending);
+        }
+        runPending.clear();
+        appendToRun(letter);
+        return;
+      }
+      if (run.count() > 0 && direction != QChar::DirR &&
+          direction != QChar::DirAL && direction != QChar::DirNSM) {
+        runPending += letter;
+        return;
+      }
+      flushRun();
+      letter = letter.mirroredChar();
+    }
+    addLetter(*oneLine, letter, *font, letterSpace, letterPos);
+  };
+
   auto closeLine = [&]() {
+    flushRun();
     updateAddLine(oneLine, lineCounter++, flowsFromLeft ? leadingAdvance : 0.0);
     oneLine = new RS_EntityContainer(this);
     letterPos = RS_Vector(0.0, -9.0);
@@ -246,16 +327,17 @@ void RS_MText::update() {
   // For every letter:
   for (decltype(data.text.length()) i = 0; i < data.text.length(); ++i) {
     // Handle \F not followed by {<codePage>}
-    if (data.text.mid(i).startsWith(R"(\F)") &&
+    const bool startsEscape = data.text.at(i) == QLatin1Char('\\');
+    if (startsEscape && data.text.mid(i).startsWith(R"(\F)") &&
         data.text.mid(i).indexOf(R"(^\\[Ff]\{[\d\w]*\})") != 0) {
-      addLetter(*oneLine, data.text.at(i), *font, letterSpace, letterPos);
+      placeLetter(data.text.at(i));
       continue;
-    } else if (data.text.mid(i).startsWith(R"(\\)")) {
+    } else if (startsEscape && data.text.mid(i).startsWith(R"(\\)")) {
       // Allow escape '\', needed to support "\S" and "\P" in string
       // "\S" is used for super/subscripts
       // "\P" is used to start a new line
       // "\\S" and "\\P" to get literal strings "\S" and "\P"
-      addLetter(*oneLine, data.text.at(i++), *font, letterSpace, letterPos);
+      placeLetter(data.text.at(i++));
       continue;
     }
 
@@ -269,6 +351,10 @@ void RS_MText::update() {
 
     case 0x20:
       // Space:
+      if (run.count() > 0) {  // right to left, after a left-to-right run
+        runPending += QLatin1Char(' ');
+        break;
+      }
       if (oneLine->count() == 0) {
         leadingAdvance += space.x;
       }
@@ -277,11 +363,12 @@ void RS_MText::update() {
 
     case 0x5C: {
       // code (e.g. \S, \P, ..)
+      flushRun();
       ++i;
       if (static_cast<int>(data.text.length()) <= i) {
         continue;
       }
-      std::uint32_t ch{data.text.toUcs4().at(i)};
+      const auto ch = data.text.at(i).unicode();
       switch (ch) {
       case 'P':
         closeLine();
@@ -294,6 +381,9 @@ void RS_MText::update() {
         //  \f{symbol} changes font to symbol
         //  \f{} sets font to standard
         ++i;
+        if (i >= data.text.length()) {
+          continue;
+        }
         if ('{' != data.text.at(i).unicode()) {
           --i;
           continue;
@@ -383,8 +473,7 @@ void RS_MText::update() {
     // if char is not handled
     // fall-through
     default: {
-      // One Letter:
-      addLetter(*oneLine, data.text.at(i), *font, letterSpace, letterPos);
+      placeLetter(data.text.at(i));
       break;
     } // outer default
     } // outer switch (data.text.at(i).unicode())
@@ -393,6 +482,7 @@ void RS_MText::update() {
   usedTextHeight -=
           data.height * data.lineSpacingFactor * 5.0 / 3.0 - data.height;
 
+  flushRun();
   updateAddLine(oneLine, lineCounter, flowsFromLeft ? leadingAdvance : 0.0);
 
   forcedCalculateBorders();

@@ -37,14 +37,11 @@
 
 #include "qg_dlgmtext.h"
 
-#include "lc_textbidi.h"
 #include "rs_system.h"
 #include "rs_settings.h"
 #include "rs_font.h"
 #include "rs_graphic.h"
 #include "rs_math.h"
-
-using lc::textbidi::mirrorByLine;
 
 /*
  *  Constructs a QG_DlgMText as a child of 'parent', with the
@@ -163,13 +160,8 @@ void QG_DlgMText::destroy() {
         //RS_SETTINGS->writeEntry("/TextWordSpacing", leWordSpacing->text());
         RS_SETTINGS->writeEntry("/TextLineSpacingFactor",
                                 leLineSpacingFactor->text());
-        // The textedit holds the visually-mirrored buffer in RTL mode;
-        // mirror back to logical order so the saved string is portable
-        // and matches what the entity stores.
         const bool ltr = rbLeftToRight->isChecked();
-        const QString visible = teText->toPlainText();
-        RS_SETTINGS->writeEntry("/TextString",
-                                ltr ? visible : mirrorByLine(visible));
+        RS_SETTINGS->writeEntry("/TextString", teText->toPlainText());
         //RS_SETTINGS->writeEntry("/TextShape", getShape());
         RS_SETTINGS->writeEntry("/TextAngle", leAngle->text());
         //RS_SETTINGS->writeEntry("/TextRadius", leRadius->text());
@@ -269,8 +261,7 @@ void QG_DlgMText::setText(RS_MText& t, bool isNew) {
 
         wPen->setPen(text,lay, "Pen");
 
-        // Only RightToLeft is right-to-left, as in RS_MText (flowsFromLeft): ByStyle / TopToBottom - every MTEXT
-        // from AutoCAD (group 72 = 5 or none) - showed "Right to left" and OK turned it RTL, mirrored on screen
+        // The renderer currently draws ByStyle and TopToBottom from the left.
         leftToRight = text->getDrawingDirection() != RS_MTextData::RightToLeft;
     }
 
@@ -292,22 +283,13 @@ void QG_DlgMText::setText(RS_MText& t, bool isNew) {
     //setShape(shape.toInt());
     leAngle->setText(angle);
     //leRadius->setText(radius);
-    if (isNew) {  // an existing MTEXT keeps its own direction (ByStyle stays 72 = 5) until a button is picked
-        text->setDrawingDirection(leftToRight ? RS_MTextData::LeftToRight : RS_MTextData::RightToLeft);
-    }
     {
         QSignalBlocker bL(rbLeftToRight);
         QSignalBlocker bR(rbRightToLeft);
         rbLeftToRight->setChecked(leftToRight);
         rbRightToLeft->setChecked(!leftToRight);
     }
-    // Apply direction before loading text so freshly created blocks inherit
-    // the correct direction from the document's default text option. In RTL
-    // mode the visible buffer is mirrored by code point so all runs
-    // (including Latin/digits) display reversed — matching the canvas
-    // renderer, which uses the same positional mirror.
-    applyDirectionVisuals();
-    teText->setPlainText(leftToRight ? str : mirrorByLine(str));
+    teText->setPlainText(str);
     applyDirectionVisuals();
     teText->setFocus();
     teText->selectAll();
@@ -331,21 +313,19 @@ void QG_DlgMText::updateText() {
             )
         );
 #else*/
-        {
-            const bool ltr = rbLeftToRight->isChecked();
-            const QString visible = teText->toPlainText();
-            text->setText(ltr ? visible : mirrorByLine(visible));
-        }
+        text->setText(teText->toPlainText());
 //#endif
         //text->setLetterSpacing(leLetterSpacing.toDouble());
         text->setLineSpacingFactor(leLineSpacingFactor->text().toDouble());
         text->setAlignment(getAlignment());
         text->setAngle(RS_Math::deg2rad(leAngle->text().toDouble()));
-        if (!rbLeftToRight->isChecked()) {
-            text->setDrawingDirection(RS_MTextData::RightToLeft);
-        } else if (text->getDrawingDirection() == RS_MTextData::RightToLeft) {
-            text->setDrawingDirection(RS_MTextData::LeftToRight);
-        }  // else LeftToRight / ByStyle / TopToBottom as it was (all drawn left to right)
+        const bool rightToLeft = rbRightToLeft->isChecked();
+        const bool wasRightToLeft =
+            text->getDrawingDirection() == RS_MTextData::RightToLeft;
+        if (isNew || rightToLeft != wasRightToLeft) {
+            text->setDrawingDirection(rightToLeft ? RS_MTextData::RightToLeft
+                                                 : RS_MTextData::LeftToRight);
+        }
     }
     if (text && !isNew) {
         text->setPen(wPen->getPen());
@@ -440,9 +420,7 @@ void QG_DlgMText::load(const QString& fn) {
     }
 
     QTextStream ts(&f);
-    const QString loaded = ts.readAll();
-    const bool ltr = rbLeftToRight->isChecked();
-    teText->setPlainText(ltr ? loaded : mirrorByLine(loaded));
+    teText->setPlainText(ts.readAll());
     applyDirectionVisuals();
 }
 
@@ -454,9 +432,7 @@ void QG_DlgMText::saveText() {
 }
 
 void QG_DlgMText::save(const QString& fn) {
-    const bool ltr = rbLeftToRight->isChecked();
-    const QString visible = teText->toPlainText();
-    const QString text = ltr ? visible : mirrorByLine(visible);
+    const QString text = teText->toPlainText();
     QFile f(fn);
     if (f.open(QIODevice::WriteOnly)) {
         QTextStream t(&f);
@@ -491,22 +467,6 @@ void QG_DlgMText::layoutDirectionChanged() {
     const bool leftToRight = rbLeftToRight->isChecked();
     rbRightToLeft->setChecked(!leftToRight);
 
-    // Flip the visible buffer so the same logical text now reads in the
-    // newly-selected direction. mirrorByLine is involutive, so toggling
-    // back and forth restores the original buffer. The entity's text
-    // field is unchanged here; updateText() rewrites it from the
-    // (mirrored-back) buffer when the user accepts the dialog.
-    {
-        QSignalBlocker textBlocker(teText);
-        const QString visible = teText->toPlainText();
-        teText->setPlainText(mirrorByLine(visible));
-    }
-
-    if (text != nullptr) {
-        text->setDrawingDirection(
-            leftToRight ? RS_MTextData::LeftToRight
-                        : RS_MTextData::RightToLeft);
-    }
     applyDirectionVisuals();
 }
 
