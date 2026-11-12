@@ -84,6 +84,53 @@ LC_LineTypesTab::~LC_LineTypesTab() {
 }
 
 void LC_LineTypesTab::setLineTypeList(const LC_LineTypeList* list, const RS2::Unit unit) {
-    (void) list;
-    (void) unit;
+    ui->twLineTypes->clear();
+    if (list == nullptr) {
+        return;
+    }
+
+    QTreeWidgetItem* drawingGroup = addGroupRow(ui->twLineTypes, tr("This drawing"));
+    QTreeWidgetItem* builtInGroup = addGroupRow(ui->twLineTypes, tr("Built-in"));
+
+    std::vector<const LC_LineType*> drawingEntries;
+    std::vector<const LC_LineType*> builtInEntries;
+    for (unsigned i = 0; i < list->count(); ++i) {
+        const LC_LineType* entry = list->at(i);
+        if (entry == nullptr) {
+            continue;
+        }
+        if (QG_LineTypeBox::isDrawingEntry(*entry)) {
+            drawingEntries.push_back(entry);
+            continue;
+        }
+        const RS2::LineType type = LC_LineTypeNames::nameToLineType(entry->name);
+        if (type != RS2::LineByLayer && type != RS2::LineByBlock) {
+            builtInEntries.push_back(entry);
+        }
+    }
+    // The combo lists the drawing's own line types in this order too.
+    std::sort(drawingEntries.begin(), drawingEntries.end(),
+              [](const LC_LineType* left, const LC_LineType* right) {
+                  return left->key() < right->key();
+              });
+
+    const QSize iconSize = ui->twLineTypes->iconSize();
+    const RS2::Unit sampleUnit = unit == RS2::None ? RS2::Millimeter : unit;
+    double sampleLength = RS_Units::convert(kSampleLengthMm, RS2::Millimeter, sampleUnit);
+    if (!std::isfinite(sampleLength) || !(sampleLength > 0.0)) {
+        sampleLength = kSampleLengthMm;
+    }
+    const double pixelsPerUnit = iconSize.width() / sampleLength;
+    const qreal devicePixelRatio = devicePixelRatioF();
+    const QPalette& currentPalette = palette();
+    for (const LC_LineType* entry : drawingEntries) {
+        addEntryRow(drawingGroup, *entry, pixelsPerUnit, iconSize, devicePixelRatio, currentPalette);
+    }
+    for (const LC_LineType* entry : builtInEntries) {
+        addEntryRow(builtInGroup, *entry, pixelsPerUnit, iconSize, devicePixelRatio, currentPalette);
+    }
+
+    ui->twLineTypes->expandAll();
+    ui->twLineTypes->resizeColumnToContents(0);
+    ui->twLineTypes->resizeColumnToContents(1);
 }

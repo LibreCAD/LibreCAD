@@ -85,6 +85,9 @@ QG_DlgOptionsDrawing::QG_DlgOptionsDrawing(QWidget* parent)
     connectPointsTab();
     connectUserVarsTab();
 
+    m_lineTypesTab = new LC_LineTypesTab(this);
+    tabWidget->insertTab(tabWidget->indexOf(tabDims) + 1, m_lineTypesTab, tr("&Line Types"));
+
     tabWidget->setCurrentIndex(0);
     init();
 }
@@ -1196,6 +1199,7 @@ void QG_DlgOptionsDrawing::setGraphic(RS_Graphic* g) {
     setupMetaTab();
     setupUserTab();
     setupVariablesTab();
+    m_lineTypesTab->setLineTypeList(&m_graphic->getLineTypeList(), m_graphic->getUnit());
 }
 
 void QG_DlgOptionsDrawing::setupVariablesTab() const {

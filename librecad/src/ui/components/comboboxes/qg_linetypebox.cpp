@@ -930,12 +930,18 @@ bool QG_LineTypeBox::isDrawingEntry(const LC_LineType& entry) {
 QIcon QG_LineTypeBox::patternIcon(const std::vector<double>& pattern, const double pixelsPerUnit,
                                   const QSize& logicalSize, const qreal devicePixelRatio,
                                   const QPalette& palette) {
-    (void) pattern;
-    (void) pixelsPerUnit;
-    (void) logicalSize;
-    (void) devicePixelRatio;
-    (void) palette;
-    return QIcon();
+    double sampleScale = pixelsPerUnit;
+    if (!std::isfinite(sampleScale) || !(sampleScale > 0.0)) {
+        // No usable scale: show one whole period across the width.
+        const std::vector<double> canonical = LC_LineTypeNames::canonicalDashes(pattern);
+        double period = 0.0;
+        for (const double value : canonical) {
+            period += value;
+        }
+        sampleScale = period > 0.0 ? logicalSize.width() / period : 1.0;
+    }
+    return modeIconFor(&pattern, logicalSize, logicalSize.width(), sampleScale, devicePixelRatio,
+                       palette, QFont());
 }
 
 QG_LineTypeBox::RowLook QG_LineTypeBox::rowLookOf(const LC_LineTypeList* list, const RS_Pen& pen,
