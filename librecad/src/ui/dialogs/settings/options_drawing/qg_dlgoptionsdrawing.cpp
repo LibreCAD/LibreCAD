@@ -44,6 +44,7 @@
 #include "lc_dlgnewcustomvariable.h"
 #include "lc_dlgnewdimstyle.h"
 #include "lc_inputtextdialog.h"
+#include "lc_linetypestab.h"
 #include "lc_tolerance.h"
 #include "qc_applicationwindow.h"
 #include "rs_debug.h"
