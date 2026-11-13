@@ -2874,6 +2874,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/entity/tests/lc_entity_dialog_linetype_tests.cpp
         librecad/src/ui/dialogs/tests/lc_layer_dialog_linetype_tests.cpp
         librecad/src/ui/dialogs/actions/quick_selection/tests/lc_quickselection_linetype_tests.cpp
+        librecad/src/ui/dock_widgets/pen_palette/tests/lc_penpalette_linetype_tests.cpp
         librecad/src/ui/dialogs/settings/dimstyles/dimstyle_manager/tests/lc_dlgdimstylemanager_linetype_tests.cpp
         librecad/src/ui/dialogs/tests/lc_dialog_tests.cpp
         librecad/src/ui/dialogs/tests/lc_language_selection_tests.cpp
@@ -3591,6 +3592,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/entity/tests/lc_entity_dialog_linetype_tests.cpp
         librecad/src/ui/dialogs/tests/lc_layer_dialog_linetype_tests.cpp
         librecad/src/ui/dialogs/actions/quick_selection/tests/lc_quickselection_linetype_tests.cpp
+        librecad/src/ui/dock_widgets/pen_palette/tests/lc_penpalette_linetype_tests.cpp
         librecad/src/ui/dialogs/settings/dimstyles/dimstyle_manager/tests/lc_dlgdimstylemanager_linetype_tests.cpp
         ${LIBRECAD_RES})
     set_target_properties(librecad_linetype_ui_tests PROPERTIES AUTORCC ON)
