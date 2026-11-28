@@ -99,7 +99,7 @@ then update the plan and push to the PR in batches that let CI finish.
 | Slice | State / dependency | Smallest next action and done evidence |
 | --- | --- | --- |
 | A. Merged random-order sanitizer | **Failed** at ellipse profile 12, cutter first (row 24); 20 of 104 cases were not reached. Three isolated samples of the row passed. | Preserve the report and logs below. Investigate with B, then run the full `[lc-offsetcurve][trim-action]` selector with seed 3193 after any justified fix; reconcile all 104 discovered identities, generator counts, binary hashes and sanitizer logs. A passing rerun does not erase either failure or enable leak claims. |
-| B. Intermittent worker failures | **In progress**: shorter shared-process attempts failed on high-origin and public-mouse retry previews before reaching the ellipse case. | Preserve the new failures, initial merged preview timeout and prior concave/convex Update failures. Repeat the exact two-case prefix of the latest failure with retry tracing and a Release control. If it passes, return to the verified eight-case selection with high-origin row 0 pinned, then the 13-case selection with ellipse row 24 pinned. These omit earlier cases and are diagnostic only. Compare a supported Qt/macOS configuration when available. If reproduced, add a focused regression, fix the responsible existing owner, and run that test, adjacent worker/Properties/Trim tests and affected matrix rows. Otherwise retain the unresolved risk and concrete reproduction attempts; do not infer a cause from a passing retry or raise production deadlines. |
+| B. Intermittent worker failures | **In progress**: the retry timeout was reproduced with the second worker still observed running at the overall deadline; high-origin and ellipse failures remain separately unresolved. | Preserve the reports and deterministic cancellation regression below. Assess whether the two sequential worker exchanges can be shortened without weakening limits, isolation, accounting or atomic publication; compare Release and sanitizer behavior on supported configurations. Return to the verified eight-case selection with high-origin row 0 pinned, then the 13-case selection with ellipse row 24 pinned. These omit earlier cases and are diagnostic only. For a demonstrated product defect, add a failing regression, fix the responsible existing owner, and rerun focused plus affected matrix rows. Do not infer the ultimate cause from a passing retry, treat sanitizer timing as Release performance, or raise production deadlines. |
 | C. Coverage reconciliation | **In progress**: representative rows and shared test coverage are reconciled below; A and nonlocal evidence remain. | Compare the documented admitted variants and applicable file/Trim rows against existing source-pinned receipts by identity and configuration. List exact uncovered tuples, their test selector and runner; execute only missing or invalidated rows, including a nonzero-assertion check. Preserve explicit refusal boundaries. If no rows are missing, record the reconciliation rather than inventing new product work. |
 | D. Candidate GUI | **External dependency:** observable desktop control or operator, fixed candidate artifact and disposable fixtures. | Run the walkthrough below, especially changing source across all nine families including parabola, source highlight, cancel/stale/self-selection and undo/redo. Retain paired screenshots and artifact/profile identities. Log each unavailable interaction as open, not a pass. |
 | E. Independent CAD and deployment | **External dependencies:** independent CAD/AutoCAD operator, release signing authority and macOS 14.4. | Run Steps 3-4 independently against identified artifacts. Record audit, visual geometry and save/reopen, then signature/notarization and real 14.4 worker-backed edit. ODA conversion, ad-hoc packaging and current-host execution do not substitute for those checks. |
@@ -254,6 +254,33 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 ## Recent Evidence
 
+- A repeated seed-3193 two-case ASan/UBSan diagnostic reproduced the retry
+  failure on attempt six after five passes, before any Release controls in
+  that batch. The sampler reported `Both=true`, **2,009 ms** elapsed and
+  `timed out while pending`: it observed the first worker become idle at
+  753 ms, the second running at 772 ms, and no later sampled state before
+  cancellation. The one-minute host load average at the start of that attempt
+  was 17.69. This locates the immediate overall-deadline path, but sampled
+  state does not establish why the second exchange was slow or explain the
+  distinct high-origin, ellipse or historical failures. The preserved
+  manifest and logs use `/private/tmp/offset-3193-retry-repeat-`. Three later
+  Release two-case controls passed **593 assertions each**, with sampled
+  Trim Two previews of 229-250 ms and starting load 7.21; their different
+  conditions are not a matched performance comparison. Their receipt is
+  `/private/tmp/offset-3193-retry-release-controls.json`.
+- Test-only commit `caeb3034e` adds a deterministic UNIX regression that
+  stops the second worker of a Trim Two preview, exercises the unchanged
+  production two-second deadline, verifies reaping, no drawing mutation or
+  late preview, then retries with a 30-second **test-only** preview bound.
+  It passed **23 assertions / 1 case** in macOS Release and ASan/UBSan, plus
+  three additional runs in each build. Leak detection was disabled. The
+  104-case seed-3193 Trim inventory and order remained identical to the
+  pre-retry-trace binary. This validates the cancellation/recovery contract,
+  not a performance fix or a general explanation of the intermittent runs.
+  Reports use `/private/tmp/offset-3193-second-stage-final-`; final ASan
+  test/worker SHA-256 values were
+  `e21f90ef014cb9adfc592fc720756a952f5b2758abbd60bd0ac04122d6ea79f3` and
+  `4192299a53d323e322273e2889b38fd4608c5d7e026ba1de645f8f28edd9897d`.
 - The order-preserved eight-case diagnostic stopped on its second case:
   **one passed, one failed, six not reached**, with 324 of 325 assertions
   passing. `T actual public mouse Trim admits only its own undo cycle and
