@@ -8854,7 +8854,17 @@ template<bool Both> void ownTrimUndoCycleRetry() {
     bool undoAvailable = false, redoAvailable = false; f.graphic.collectUndoState(undoAvailable, redoAvailable);
     CHECK_FALSE(undoAvailable); CHECK(redoAvailable);
     f.action->options = {}; // Retry the same retained limit, without init or selecting it again.
-    send(QEvent::MouseMove, {0, .3}); REQUIRE_FALSE(f.action->m_preview->isEmpty());
+    const bool traceEnabled = qEnvironmentVariableIsSet("LC_OFFSET_TRIM_DIAGNOSTICS");
+    PreviewStateSampler previewSampler(LC_ActionModifyTrimTestAccess::worker(*f.action), traceEnabled);
+    send(QEvent::MouseMove, {0, .3});
+    previewSampler.stop();
+    if (traceEnabled)
+        qInfo().noquote() << "Trim retry preview both=" << Both << "elapsed=" << previewSampler.elapsed()
+                          << "ms; trace:" << previewSampler.describe();
+    INFO("preview diagnostic: " << LC_ActionModifyTrimTestAccess::previewDiagnostic(*f.action).toStdString());
+    INFO("preview elapsed=" << previewSampler.elapsed() << "ms; state trace: "
+         << previewSampler.describe().toStdString());
+    REQUIRE_FALSE(f.action->m_preview->isEmpty());
     click({0, .3});
     REQUIRE(ordinary->isDeleted()); CHECK(native->isDeleted() == Both);
     std::vector<RS_Entity*> outputs;
