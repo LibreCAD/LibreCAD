@@ -113,6 +113,16 @@ packaging invalidate their dependent receipts; determine impact by diff and
 rerun those checks. Never attribute a result from an earlier source or platform
 to the final candidate without recording why it is equivalent.
 
+For slice B, distinguish `LC_OffsetTrimWorker`'s overall deadline (including
+detach, preparation and scheduling) from the nested `LC_OffsetWorkerClient`
+outcome and its process start/finish. The same `TimedOut` status can originate
+at several checks in `lc_offsetworkerclient.cpp`; an absent client outcome is
+not proof that a child was launched. First reproduce with existing diagnostics;
+if those cannot locate the phase, add bounded test-only timing/status probes
+and a regression for their attribution. Capture host load, Qt/macOS versions,
+sanitizer configuration and child crash evidence separately for each failure.
+Remove or confine probes to test builds, and compare against a Release control.
+
 ### Automated Runbook
 
 1. Pin a clean isolated checkout of the actual PR head; leave other worktrees and
@@ -186,10 +196,13 @@ to the final candidate without recording why it is equivalent.
 
 1. Open generated native DXF and DWG copies in the candidate app. Open offset
    Properties, confirm the existing source indication and **Select in drawing**,
-   then cycle the nine family filters and **All supported types**. The committed
-   highlight must persist and the edited offset must not appear as a candidate.
-   Accept one replacement per family (including an actual parabola) and record
-   highlight transfer, typed source, undo and redo. Check that a wrong-family
+   then cycle the nine family filters and **All supported types**. During one
+   active selection change the filter at least twice before choosing: the
+   candidates must refresh immediately without ending selection or altering the
+   committed source, cache or highlight. The edited offset must not appear as
+   a candidate. Accept one replacement per family (including an actual
+   parabola) and record that only successful worker publication transfers the
+   highlight and typed source, with undo and redo. Check that a wrong-family
    candidate is filtered, a hidden or locked source cannot be selected in the
    drawing, and cancellation or a stale candidate cannot replace the source.
 2. In the same session exercise Offset/create/repeat, compact options and
