@@ -2799,11 +2799,17 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
       {"ELLIPSE", "100\nAcDbEllipse\n10\n1\n20\n2\n11\n4\n21\n3\n40\n0.5\n41\n0.25\n42\n2.5\n"},
       {"LWPOLYLINE", "100\nAcDbPolyline\n90\n3\n70\n0\n10\n1\n20\n2\n10\n4\n20\n6\n10\n8\n20\n3\n"},
   };
+  for (const char *version : {"AC1021", "AC1024", "AC1027", "AC1032"})
   for (const auto &entry : entities) for (const RS_Color color : {RS_Color(10, 20, 30), RS_Color(18, 52, 86)}) {
-    CAPTURE(entry.first, color.red(), color.green(), color.blue());
+    CAPTURE(version, entry.first, color.red(), color.green(), color.blue());
+    const auto format = std::string(version) == "AC1021" ? RS2::FormatDXFRW :
+                        std::string(version) == "AC1024" ? RS2::FormatDXFRW2010 :
+                        std::string(version) == "AC1027" ? RS2::FormatDXFRW2013 : RS2::FormatDXFRW2018;
     int rgb = -1; const int index = LC_ColorNumbers::colorToNumber(color, &rgb);
     REQUIRE(rgb == ((color.red() << 16) | (color.green() << 8) | color.blue()));
     auto input = sparseMaterialPolylineSource();
+    const auto versionPos = input.find("AC1021"); REQUIRE(versionPos != std::string::npos);
+    input.replace(versionPos, 6, version);
     const std::string table = "0\nTABLE\n2\nLAYER\n70\n1\n0\nLAYER\n5\n30\n";
     const auto tablePos = input.find(table); REQUIRE(tablePos != std::string::npos);
     input.replace(tablePos, table.size(), "0\nTABLE\n2\nLAYER\n5\n2\n330\n0\n"
@@ -2816,8 +2822,8 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
     input.replace(begin, end - begin, record);
     writeText(source, input);
     RS_FilterDXFRW filter; RS_Graphic graphic;
-    REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
-    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), format));
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
     const auto verify = [&](const std::string &path) {
       CHECK(recordGroupValues(path, entry.first, "62") == std::vector<std::string>{std::to_string(index)});
       CHECK(recordGroupValues(path, entry.first, "420") == std::vector<std::string>{std::to_string(rgb)});
@@ -2826,8 +2832,8 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
     };
     verify(output);
     RS_Graphic reopened;
-    REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
-    REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+    REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), format));
+    REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), format));
     verify(resaved);
     if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_TRUECOLOR"))
       std::filesystem::copy_file(resaved, std::string(prefix) + entry.first + "-" + std::to_string(rgb) + ".dxf",
@@ -2842,12 +2848,12 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
     int editedRgb = -1; const int editedIndex = LC_ColorNumbers::colorToNumber(editedColor, &editedRgb);
     REQUIRE(editedRgb == ((21 << 16) | (33 << 8) | 44));
     editedPen.setColor(editedColor); entity->setPen(editedPen);
-    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
     CHECK(recordGroupValues(output, entry.first, "62") == std::vector<std::string>{std::to_string(editedIndex)});
     CHECK(recordGroupValues(output, entry.first, "420") == std::vector<std::string>{std::to_string(editedRgb)});
     RS_Graphic editedReopened;
-    REQUIRE(filter.fileImport(editedReopened, QString::fromStdString(output), RS2::FormatDXFRW));
-    REQUIRE(filter.fileExport(editedReopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+    REQUIRE(filter.fileImport(editedReopened, QString::fromStdString(output), format));
+    REQUIRE(filter.fileExport(editedReopened, QString::fromStdString(resaved), format));
     CHECK(recordGroupValues(resaved, entry.first, "62") == std::vector<std::string>{std::to_string(editedIndex)});
     CHECK(recordGroupValues(resaved, entry.first, "420") == std::vector<std::string>{std::to_string(editedRgb)});
     { const auto materials = recordGroupValues(resaved, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
@@ -2857,18 +2863,63 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
                                  std::filesystem::copy_options::overwrite_existing);
     entity->setPen(savedPen);
     auto invalid = input;
+    const auto fallback = std::to_string(color.red() == 10 ? 1 : 2);
+    REQUIRE(fallback != std::to_string(index));
     const auto pos = invalid.find("62\n" + std::to_string(index) + "\n420\n"); REQUIRE(pos != std::string::npos);
     invalid.replace(pos, std::string("62\n" + std::to_string(index) + "\n").size(),
-                    "62\n" + std::to_string(index == 1 ? 2 : 1) + "\n");
+                    "62\n" + fallback + "\n");
     writeText(source, invalid); writeText(output, sentinel);
-    RS_Graphic rejected;
-    if (filter.fileImport(rejected, QString::fromStdString(source), RS2::FormatDXFRW))
-      CHECK_FALSE(filter.fileExport(rejected, QString::fromStdString(output), RS2::FormatDXFRW));
-    { std::ifstream retained(output, std::ios::binary);
-      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
-    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    RS_Graphic conflicting;
+    REQUIRE(filter.fileImport(conflicting, QString::fromStdString(source), format));
+    REQUIRE(filter.fileExport(conflicting, QString::fromStdString(output), format));
+    CHECK(recordGroupValues(output, entry.first, "62") == std::vector<std::string>{fallback});
+    CHECK(recordGroupValues(output, entry.first, "420") == std::vector<std::string>{std::to_string(rgb)});
+    RS_Graphic conflictReopened;
+    REQUIRE(filter.fileImport(conflictReopened, QString::fromStdString(output), format));
+    REQUIRE(filter.fileExport(conflictReopened, QString::fromStdString(resaved), format));
+    CHECK(recordGroupValues(resaved, entry.first, "62") == std::vector<std::string>{fallback});
+    CHECK(recordGroupValues(resaved, entry.first, "420") == std::vector<std::string>{std::to_string(rgb)});
+    { const auto materials = recordGroupValues(resaved, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+      CHECK(recordGroupValues(resaved, entry.first, "347") == std::vector<std::string>{materials.front()}); }
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_TRUECOLOR_FALLBACK"))
+      std::filesystem::copy_file(resaved, std::string(prefix) + version + "-" + entry.first + "-" + std::to_string(rgb) + ".dxf",
+                                 std::filesystem::copy_options::overwrite_existing);
+    RS_Entity *conflictEntity = nullptr;
+    for (RS_Entity *candidate : conflicting)
+      if (candidate && candidate->sourceHandle() == 0xA5u) conflictEntity = candidate;
+    REQUIRE(conflictEntity);
+    auto conflictPen = conflictEntity->getPen(false);
+    const auto originalConflictPen = conflictPen;
+    conflictPen.setColor(editedColor); conflictEntity->setPen(conflictPen);
+    REQUIRE(filter.fileExport(conflicting, QString::fromStdString(output), format));
+    CHECK(recordGroupValues(output, entry.first, "62") == std::vector<std::string>{std::to_string(editedIndex)});
+    CHECK(recordGroupValues(output, entry.first, "420") == std::vector<std::string>{std::to_string(editedRgb)});
+    RS_Graphic editedConflictReopened;
+    REQUIRE(filter.fileImport(editedConflictReopened, QString::fromStdString(output), format));
+    REQUIRE(filter.fileExport(editedConflictReopened, QString::fromStdString(resaved), format));
+    CHECK(recordGroupValues(resaved, entry.first, "62") == std::vector<std::string>{std::to_string(editedIndex)});
+    CHECK(recordGroupValues(resaved, entry.first, "420") == std::vector<std::string>{std::to_string(editedRgb)});
+    { const auto materials = recordGroupValues(resaved, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+      CHECK(recordGroupValues(resaved, entry.first, "347") == std::vector<std::string>{materials.front()}); }
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_TRUECOLOR_FALLBACK_EDITED"))
+      std::filesystem::copy_file(resaved, std::string(prefix) + version + "-" + entry.first + ".dxf",
+                                 std::filesystem::copy_options::overwrite_existing);
+    conflictEntity->setPen(originalConflictPen);
+    REQUIRE(filter.fileExport(conflicting, QString::fromStdString(output), format));
+    CHECK(recordGroupValues(output, entry.first, "62") == std::vector<std::string>{fallback});
+    CHECK(recordGroupValues(output, entry.first, "420") == std::vector<std::string>{std::to_string(rgb)});
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
     if (entry.first == "POINT" && color.red() == 10) {
       const auto colorFields = "62\n" + std::to_string(index) + "\n420\n" + std::to_string(rgb) + "\n";
+      for (const char *sourceAci : {"7", "42", "256"}) {
+        auto alternate = input; const auto where = alternate.find(colorFields); REQUIRE(where != std::string::npos);
+        alternate.replace(where, colorFields.size(), std::string("62\n") + sourceAci + "\n420\n" + std::to_string(rgb) + "\n");
+        writeText(source, alternate); RS_Graphic alternateGraphic;
+        REQUIRE(filter.fileImport(alternateGraphic, QString::fromStdString(source), format));
+        REQUIRE(filter.fileExport(alternateGraphic, QString::fromStdString(output), format));
+        CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{sourceAci});
+        CHECK(recordGroupValues(output, "POINT", "420") == std::vector<std::string>{std::to_string(rgb)});
+      }
       for (const std::string &replacement : {std::string("420\n") + std::to_string(rgb) + "\n",
              colorFields + "420\n" + std::to_string(rgb) + "\n",
              std::string("62\n1\n420\n16711680\n"),
@@ -2877,37 +2928,39 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         auto bad = input; const auto where = bad.find(colorFields); REQUIRE(where != std::string::npos);
         bad.replace(where, colorFields.size(), replacement); writeText(source, bad); writeText(output, sentinel);
         RS_Graphic refused;
-        if (filter.fileImport(refused, QString::fromStdString(source), RS2::FormatDXFRW))
-          CHECK_FALSE(filter.fileExport(refused, QString::fromStdString(output), RS2::FormatDXFRW));
+        if (filter.fileImport(refused, QString::fromStdString(source), format))
+          CHECK_FALSE(filter.fileExport(refused, QString::fromStdString(output), format));
         { std::ifstream retained(output, std::ios::binary);
           CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
-        REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+        REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
       }
       struct ColorProbe : RS_FilterDXFRW {
-        bool alterTyped = false, alterPhysical = false;
+        bool alterTyped = false, alterPhysical = false, alterFallback = false;
         void addPoint(const DRW_Point &value) override {
           auto changed = value; if (alterTyped) changed.color24 ^= 1;
           RS_FilterDXFRW::addPoint(changed);
         }
         void addDxfEntitiesSource(const DRW_DxfEntitiesSource &value) override {
           auto changed = value;
-          if (alterPhysical) for (auto &record : changed.records)
-            if (record.name == "POINT") for (std::size_t i = 0; i < record.groups.size(); ++i)
-              if (record.groups[i].code() == 420) record.rawValues[i] = "12345";
+          if (alterPhysical || alterFallback) for (auto &record : changed.records)
+            if (record.name == "POINT") for (std::size_t i = 0; i < record.groups.size(); ++i) {
+              if (alterPhysical && record.groups[i].code() == 420) record.rawValues[i] = "12345";
+              if (alterFallback && record.groups[i].code() == 62) record.rawValues[i] = "999";
+            }
           RS_FilterDXFRW::addDxfEntitiesSource(changed);
         }
       } probe;
-      writeText(source, input);
-      for (int mode = 0; mode != 2; ++mode) {
-        probe.alterTyped = mode == 0; probe.alterPhysical = mode == 1;
-        RS_Graphic refused; REQUIRE(probe.fileImport(refused, QString::fromStdString(source), RS2::FormatDXFRW));
+      writeText(source, invalid);
+      for (int mode = 0; mode != 3; ++mode) {
+        probe.alterTyped = mode == 0; probe.alterPhysical = mode == 1; probe.alterFallback = mode == 2;
+        RS_Graphic refused; REQUIRE(probe.fileImport(refused, QString::fromStdString(source), format));
         writeText(output, sentinel);
-        CHECK_FALSE(probe.fileExport(refused, QString::fromStdString(output), RS2::FormatDXFRW));
+        CHECK_FALSE(probe.fileExport(refused, QString::fromStdString(output), format));
         { std::ifstream retained(output, std::ios::binary);
           CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
-        probe.alterTyped = probe.alterPhysical = false;
-        RS_Graphic retry; REQUIRE(probe.fileImport(retry, QString::fromStdString(source), RS2::FormatDXFRW));
-        REQUIRE(probe.fileExport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+        probe.alterTyped = probe.alterPhysical = probe.alterFallback = false;
+        RS_Graphic retry; REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
+        REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
       }
     }
   }

@@ -3516,6 +3516,7 @@ public:
     m_dxfMaterialHeaderSourceConflict = false;
     m_dxfMaterialHeaderSource.reset();
     m_dxfMaterialEntitySources.reset();
+    m_dxfMaterialTrueColorFallbacks.clear();
     m_dxfMaterialEntitySourcesConflict = false;
     m_dxfMaterialEntitySourcesComplete = false;
     m_dxfMaterialHeaderSourceVersion = DRW::UNKNOWNV;
@@ -4061,6 +4062,7 @@ public:
     m_dxfMaterialPhysicalRecords.clear();
     m_dxfMaterialPhysicalSimple.clear();
     m_dxfMaterialDeliveredSimple.clear();
+    m_dxfMaterialTrueColorFallbacks.clear();
   }
 
   void expectDxfMaterialPhysicalBlock() { ++m_dxfMaterialExpectedBlocks; }
@@ -4071,6 +4073,14 @@ public:
            !m_dxfMaterialEntitySourcesConflict && m_dxfMaterialPhysicalEntities == 1u &&
            !m_dxfMaterialPhysicalSimple.empty() &&
            m_dxfMaterialPhysicalSimple.size() == m_dxfMaterialPhysicalRecords.size();
+  }
+  using DxfMaterialTrueColorFallbacks = std::map<std::uint32_t, std::pair<int, int>>;
+  void setDxfMaterialTrueColorFallbacks(DxfMaterialTrueColorFallbacks values) {
+    m_dxfMaterialTrueColorFallbacks = std::move(values);
+  }
+  const std::pair<int, int> *dxfMaterialTrueColorFallback(std::uint32_t handle) const {
+    const auto found = m_dxfMaterialTrueColorFallbacks.find(handle);
+    return found == m_dxfMaterialTrueColorFallbacks.end() ? nullptr : &found->second;
   }
   void addDxfMaterialPhysicalScope(bool block) {
     if (block) ++m_dxfMaterialPhysicalBlocks;
@@ -13959,6 +13969,7 @@ private:
   bool m_dxfMaterialEntitySourcesComplete = false;
   bool m_dxfMaterialPhysicalRequested = false;
   bool m_dxfMaterialAutomaticReplayCandidate = false;
+  DxfMaterialTrueColorFallbacks m_dxfMaterialTrueColorFallbacks;
   std::size_t m_dxfMaterialPhysicalEntities = 0, m_dxfMaterialPhysicalBlocks = 0, m_dxfMaterialExpectedBlocks = 0;
   std::vector<std::pair<std::uint32_t, std::uint32_t>> m_dxfMaterialPhysicalReferences;
   using DxfMaterialSimpleDelivery = std::tuple<std::uint32_t, bool, DxfMaterialSimpleKind>;

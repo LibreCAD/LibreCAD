@@ -12945,7 +12945,8 @@ bool isDefaultMaterialPlotSource(const QByteArray &bytes, const DRW_DxfIdentityS
 // The ordinary-save route initially admits only a physically complete,
 // ASCII AC1021-AC1032 model-space POINT/LINE/CIRCLE/ARC/ELLIPSE/LWPOLYLINE
 // profile. Other source shapes may use the explicitly opted-in replay path.
-bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesSource &source) {
+bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesSource &source,
+    LC_DwgAdvancedMetadata::DxfMaterialTrueColorFallbacks &fallbacks) {
   if (source.status != DRW_DxfEntitiesSource::Status::Complete ||
       !supportsAutomaticMaterialVersion(source.version) || source.binary || source.records.empty() ||
       source.records.size() > 4096u)
@@ -13134,8 +13135,10 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
         !found->second->getLayer(false) ||
         found->second->getLayer(false)->getName().toUtf8().toStdString() != layer ||
         !hasSimpleMaterialAppearance(*found->second) ||
-        simpleMaterialColor(found->second->getPen(false).getColor(), &emittedRgb) != colorIndex ||
+        (simpleMaterialColor(found->second->getPen(false).getColor(), &emittedRgb) != colorIndex && trueColor < 0) ||
         emittedRgb != trueColor)
+      return false;
+    if (trueColor >= 0 && !fallbacks.emplace(handle, std::make_pair(colorIndex, trueColor)).second)
       return false;
     if (polyline) {
       const auto *value = static_cast<const RS_Polyline *>(found->second);
@@ -13856,8 +13859,11 @@ void RS_FilterDXFRW::addDxfEntitiesSource(const DRW_DxfEntitiesSource &source) {
   if (!wantsDxfSparseMaterialRawReplay() && !m_dxfAutomaticMaterialCapture) return;
   metadata.addDxfMaterialPhysicalScope(false);
   try {
-    if (!hasSimpleMaterialEntities(*m_graphic, source)) {
+    LC_DwgAdvancedMetadata::DxfMaterialTrueColorFallbacks fallbacks;
+    if (!hasSimpleMaterialEntities(*m_graphic, source, fallbacks)) {
       metadata.rejectDxfMaterialAutomaticReplay();
+    } else {
+      metadata.setDxfMaterialTrueColorFallbacks(std::move(fallbacks));
     }
   } catch (...) {
     // This optional qualification must not turn an otherwise readable file
@@ -39128,6 +39134,19 @@ void RS_FilterDXFRW::getEntityAttributes(DRW_Entity *ent,
   ent->layer = layerName.toUtf8().data();
   ent->color = color;
   ent->color24 = exact_rgb;
+#if defined(LIBRECAD_SYSTEM_LIBDXFRW) && defined(LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS)
+  // Preserve the source ACI fallback only for a validated same-version
+  // automatic MATERIAL graph and an unchanged effective true color.
+  if (m_dxfW && m_graphic && exact_rgb >= 0) {
+    const auto &metadata = m_graphic->dwgAdvancedMetadata();
+    const auto &materials = metadata.materials();
+    const auto *source = materials.empty() ? nullptr : materials.front().rawDxfSource.get();
+    const auto *fallback = metadata.dxfMaterialTrueColorFallback(entity->sourceHandle());
+    if (source && metadata.dxfMaterialAutomaticReplayEligible() &&
+        source->m_version == m_dxfW->getVersion() && fallback && fallback->second == exact_rgb)
+      ent->color = fallback->first;
+  }
+#endif
   if (pen.getColor().hasColorName()) {
     ent->colorName = pen.getColor().colorName().toUtf8().data();
   }
