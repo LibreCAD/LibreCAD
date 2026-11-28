@@ -99,7 +99,7 @@ then update the plan and push to the PR in batches that let CI finish.
 | Slice | State / dependency | Smallest next action and done evidence |
 | --- | --- | --- |
 | A. Merged random-order sanitizer | **Failed** at ellipse profile 12, cutter first (row 24); 20 of 104 cases were not reached. Three isolated samples of the row passed. | Preserve the report and logs below. Investigate with B, then run the full `[lc-offsetcurve][trim-action]` selector with seed 3193 after any justified fix; reconcile all 104 discovered identities, generator counts, binary hashes and sanitizer logs. A passing rerun does not erase either failure or enable leak claims. |
-| B. Intermittent worker failures | **Ready to investigate**: the latest randomized failure has a completed client outcome but a timed-out enclosing Trim operation. | Preserve the new ellipse failure, initial merged preview timeout and prior concave/convex Update failures. Isolate each failing case with exact source, worker, environment and timing; compare a supported Qt/macOS configuration when available. If reproduced, add a focused regression, fix the responsible existing owner, and run that test, adjacent worker/Properties/Trim tests and affected matrix rows. Otherwise retain the unresolved risk and concrete reproduction attempts; do not infer a cause from a passing retry or raise production deadlines. |
+| B. Intermittent worker failures | **In progress**: the latest randomized failure has a completed client outcome but a timed-out enclosing Trim operation; the test-only sampled trace below is available. | Preserve the new ellipse failure, initial merged preview timeout and prior concave/convex Update failures. Use bounded repeated row-24 runs with `LC_OFFSET_TRIM_DIAGNOSTICS=1`, recording host load and a Release control; then use a shared-process run if needed to reproduce the original ordering. Compare a supported Qt/macOS configuration when available. If reproduced, add a focused regression, fix the responsible existing owner, and run that test, adjacent worker/Properties/Trim tests and affected matrix rows. Otherwise retain the unresolved risk and concrete reproduction attempts; do not infer a cause from a passing retry or raise production deadlines. |
 | C. Coverage reconciliation | **In progress**: representative rows and shared test coverage are reconciled below; A and nonlocal evidence remain. | Compare the documented admitted variants and applicable file/Trim rows against existing source-pinned receipts by identity and configuration. List exact uncovered tuples, their test selector and runner; execute only missing or invalidated rows, including a nonzero-assertion check. Preserve explicit refusal boundaries. If no rows are missing, record the reconciliation rather than inventing new product work. |
 | D. Candidate GUI | **External dependency:** observable desktop control or operator, fixed candidate artifact and disposable fixtures. | Run the walkthrough below, especially changing source across all nine families including parabola, source highlight, cancel/stale/self-selection and undo/redo. Retain paired screenshots and artifact/profile identities. Log each unavailable interaction as open, not a pass. |
 | E. Independent CAD and deployment | **External dependencies:** independent CAD/AutoCAD operator, release signing authority and macOS 14.4. | Run Steps 3-4 independently against identified artifacts. Record audit, visual geometry and save/reopen, then signature/notarization and real 14.4 worker-backed edit. ODA conversion, ad-hoc packaging and current-host execution do not substitute for those checks. |
@@ -254,6 +254,27 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 ## Recent Evidence
 
+- Test-only commit `ebd3c418c` adds an opt-in, 32-transition preview trace to
+  the typed-ellipse Trim Two case when `LC_OFFSET_TRIM_DIAGNOSTICS` is set.
+  It samples every 10 ms on the event loop, records total observed preview
+  time and worker/client/QProcess states, and prints the trace for that row;
+  it does not change production code or deadlines. Sampling can miss short
+  transitions or affect timing and cannot by itself identify every timeout
+  stage. A trace-bound/deduplication regression passed **3 assertions / 1
+  case** in both macOS Release and ASan/UBSan. Row 24 passed **154 assertions**
+  with tracing in each build and with tracing disabled in ASan/UBSan; the
+  disabled run emitted no trace. The sampled successful previews took 251 ms
+  Release and 1,069 ms ASan/UBSan and showed two worker exchanges. The
+  adjacent preview/commit/fault selection passed **619 assertions / 17 cases**
+  in each build. ASan/UBSan used the options below with leak detection off;
+  no matching sanitizer diagnostic was found. These samples do not explain
+  the previous failure. Temporary logs use `/private/tmp/offset-3193-trace-final-`;
+  final ASan test/worker hashes were
+  `d8269cbe2bafc0ed2bfb03c1261366e22380640e728589d5159cae32388c15d5` and
+  `4192299a53d323e322273e2889b38fd4608c5d7e026ba1de645f8f28edd9897d`.
+  The pre-trace failing-run binary is retained separately as
+  `/private/tmp/offset-3193-merged-asan-pretrace-librecad_tests` with its
+  original hash; it needs the matching sibling worker when replayed.
 - On 2026-11-28 the merged-source ASan/UBSan randomized full Trim run,
   without a concurrent local Release worker matrix,
   (seed 3193) **failed** with 83 cases passed, one failed and 20 of the 104
