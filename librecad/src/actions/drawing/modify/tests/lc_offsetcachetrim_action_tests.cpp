@@ -8425,6 +8425,57 @@ TEST_CASE("Native Trim action reaps a stopped helper after its deadline and retr
           "[gui][lc-offsetcurve][trim-action][trim-worker-action-fault][timeout]") {
     trimActionWorkerFailure(false, true); trimActionWorkerFailure(true, true);
 }
+
+TEST_CASE("Trim Two preview cancels and recovers when the second worker times out",
+          "[gui][lc-offsetcurve][trim-worker-two-stage-timeout]") {
+    Drawing<true> f;
+    auto* native = addNative(f.graphic);
+    auto* ordinary = line(f.graphic);
+    f.action->click({2, 0});
+    REQUIRE(f.action->getStatus() == CacheTrim<true>::ChooseTrimEntity);
+    const auto epoch = f.graphic.undoStateEpoch();
+    const auto fingerprint = RS_Spline::geometryFingerprint(native->getData());
+    auto& worker = LC_ActionModifyTrimTestAccess::worker(*f.action);
+    unsigned started = 0;
+    pid_t secondChild = 0;
+    bool stopped = false;
+    LC_OffsetTrimWorkerTestAccess::onStarted(worker, [&](QProcess&) {
+        ++started;
+        LC_OffsetTrimWorkerTestAccess::onStarted(worker, [&](QProcess& process) {
+            ++started;
+            secondChild = static_cast<pid_t>(process.processId());
+            stopped = secondChild > 0 && ::kill(secondChild, SIGSTOP) == 0;
+        });
+    });
+    f.action->hoverAsync({0, .3});
+    f.action->waitForTrim();
+    REQUIRE(started == 2);
+    REQUIRE(stopped);
+    CHECK(f.action->m_preview->isEmpty());
+    CHECK_FALSE(native->isDeleted());
+    CHECK_FALSE(ordinary->isDeleted());
+    CHECK(f.graphic.undoStateEpoch() == epoch);
+    CHECK(RS_Spline::geometryFingerprint(native->getData()) == fingerprint);
+    CHECK(f.context.messages.isEmpty());
+    QElapsedTimer reap; reap.start();
+    while (worker.busy() && reap.elapsed() < 5000) {
+        QCoreApplication::processEvents(QEventLoop::AllEvents);
+        QThread::msleep(1);
+    }
+    REQUIRE_FALSE(worker.busy());
+    errno = 0;
+    CHECK(::kill(secondChild, 0) == -1);
+    CHECK(errno == ESRCH);
+    CHECK(f.action->m_preview->isEmpty());
+
+    LC_OffsetTrimWorkerTestAccess::previewDeadline(worker, LC_OffsetWorkerClient::Deadlines::commit);
+    LC_ActionModifyTrimTestAccess::previewDeadline(*f.action, LC_OffsetWorkerClient::Deadlines::commit);
+    f.action->hover({0, .3});
+    CHECK_FALSE(f.action->m_preview->isEmpty());
+    CHECK_FALSE(native->isDeleted());
+    CHECK_FALSE(ordinary->isDeleted());
+    CHECK(f.graphic.undoStateEpoch() == epoch);
+}
 #endif
 
 TEST_CASE("Native Trim action suppresses late delivery after action or document destruction",
