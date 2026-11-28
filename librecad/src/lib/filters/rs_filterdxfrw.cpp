@@ -7546,15 +7546,17 @@ struct InsertAttribSidecar {
 #if defined(LIBRECAD_SYSTEM_LIBDXFRW) && defined(LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR)
 namespace {
 void recordMaterialSimpleDelivery(RS_Graphic *graphic, dxfRW *reader, RS_EntityContainer *container,
-                                  const RS_Entity *entity, std::uint32_t source,
+                                  const RS_Entity *entity, const DRW_Entity &source,
                                   LC_DwgAdvancedMetadata::DxfMaterialSimpleKind kind) {
   if (!reader || !graphic || !graphic->dwgAdvancedMetadata().dxfMaterialPhysicalRequested()) return;
   auto &metadata = graphic->dwgAdvancedMetadata();
   const auto *block = dynamic_cast<const RS_Block *>(container);
-  if ((container != graphic && !block) || !entity || entity->sourceHandle() != source)
+  if ((container != graphic && !block) || !entity || entity->sourceHandle() != source.handle)
     metadata.markDxfMaterialEntitySourcesUnavailable();
-  else
-    metadata.addDxfMaterialSimpleDelivery(source, block != nullptr, kind, false);
+  else {
+    metadata.addDxfMaterialSimpleDelivery(source.handle, block != nullptr, kind, false);
+    metadata.addDxfMaterialTypedColor(source.handle, source.color, source.color24);
+  }
 }
 }
 #endif
@@ -7578,7 +7580,7 @@ void RS_FilterDXFRW::addPoint(const DRW_Point &data) {
   }
   m_currentContainer->addEntity(entity);
 #if defined(LIBRECAD_SYSTEM_LIBDXFRW) && defined(LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR)
-  recordMaterialSimpleDelivery(m_graphic, m_dxfR, m_currentContainer, entity, data.handle,
+  recordMaterialSimpleDelivery(m_graphic, m_dxfR, m_currentContainer, entity, data,
       LC_DwgAdvancedMetadata::DxfMaterialSimpleKind::Point);
 #endif
 }
@@ -7618,7 +7620,7 @@ void RS_FilterDXFRW::addLine(const DRW_Line &data) {
   if (m_currentContainer) {
     m_currentContainer->addEntity(entity);
 #if defined(LIBRECAD_SYSTEM_LIBDXFRW) && defined(LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR)
-    recordMaterialSimpleDelivery(m_graphic, m_dxfR, m_currentContainer, entity, data.handle,
+    recordMaterialSimpleDelivery(m_graphic, m_dxfR, m_currentContainer, entity, data,
         LC_DwgAdvancedMetadata::DxfMaterialSimpleKind::Line);
 #endif
   }
@@ -8943,7 +8945,7 @@ void RS_FilterDXFRW::addCircle(const DRW_Circle &source) {
   }
   m_currentContainer->addEntity(entity);
 #if defined(LIBRECAD_SYSTEM_LIBDXFRW) && defined(LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR)
-  recordMaterialSimpleDelivery(m_graphic, m_dxfR, m_currentContainer, entity, data.handle,
+  recordMaterialSimpleDelivery(m_graphic, m_dxfR, m_currentContainer, entity, data,
       LC_DwgAdvancedMetadata::DxfMaterialSimpleKind::Circle);
 #endif
 }
@@ -8973,7 +8975,7 @@ void RS_FilterDXFRW::addArc(const DRW_Arc &source) {
   }
   m_currentContainer->addEntity(entity);
 #if defined(LIBRECAD_SYSTEM_LIBDXFRW) && defined(LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR)
-  recordMaterialSimpleDelivery(m_graphic, m_dxfR, m_currentContainer, entity, data.handle,
+  recordMaterialSimpleDelivery(m_graphic, m_dxfR, m_currentContainer, entity, data,
       LC_DwgAdvancedMetadata::DxfMaterialSimpleKind::Arc);
 #endif
 }
@@ -9011,7 +9013,7 @@ void RS_FilterDXFRW::addEllipse(const DRW_Ellipse &data) {
   setEntityAttributes(entity, &data);
   m_currentContainer->addEntity(entity);
 #if defined(LIBRECAD_SYSTEM_LIBDXFRW) && defined(LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR)
-  recordMaterialSimpleDelivery(m_graphic, m_dxfR, m_currentContainer, entity, data.handle,
+  recordMaterialSimpleDelivery(m_graphic, m_dxfR, m_currentContainer, entity, data,
       LC_DwgAdvancedMetadata::DxfMaterialSimpleKind::Ellipse);
 #endif
 }
@@ -9436,7 +9438,7 @@ void RS_FilterDXFRW::addLWPolyline(const DRW_LWPolyline &source) {
   auto *delivered = polyline.get();
   m_currentContainer->addEntity(polyline.release());
 #if defined(LIBRECAD_SYSTEM_LIBDXFRW) && defined(LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR)
-  recordMaterialSimpleDelivery(m_graphic, m_dxfR, m_currentContainer, delivered, source.handle,
+  recordMaterialSimpleDelivery(m_graphic, m_dxfR, m_currentContainer, delivered, source,
       LC_DwgAdvancedMetadata::DxfMaterialSimpleKind::LWPolyline);
 #else
   (void)delivered;
@@ -13138,8 +13140,12 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
         (simpleMaterialColor(found->second->getPen(false).getColor(), &emittedRgb) != colorIndex && trueColor < 0) ||
         emittedRgb != trueColor)
       return false;
-    if (trueColor >= 0 && !fallbacks.emplace(handle, std::make_pair(colorIndex, trueColor)).second)
-      return false;
+    if (trueColor >= 0) {
+      const auto *typed = graphic.dwgAdvancedMetadata().dxfMaterialTrueColorFallback(handle);
+      if (!typed || typed->first != colorIndex || typed->second != trueColor ||
+          !fallbacks.emplace(handle, std::make_pair(colorIndex, trueColor)).second)
+        return false;
+    }
     if (polyline) {
       const auto *value = static_cast<const RS_Polyline *>(found->second);
       if (!hasSimpleMaterialPolyline(*value) || !matchesMaterialPolylineSource(*value, vertices, bulges, closed)) return false;

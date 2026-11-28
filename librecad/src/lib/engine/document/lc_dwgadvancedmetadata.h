@@ -4075,6 +4075,16 @@ public:
            m_dxfMaterialPhysicalSimple.size() == m_dxfMaterialPhysicalRecords.size();
   }
   using DxfMaterialTrueColorFallbacks = std::map<std::uint32_t, std::pair<int, int>>;
+  void addDxfMaterialTypedColor(std::uint32_t handle, int aci, int rgb) {
+    if (!m_dxfMaterialPhysicalRequested || rgb < 0) return;
+    if (!handle || handle == DRW::NoHandle || m_dxfMaterialTrueColorFallbacks.size() >= 4096u) {
+      markDxfMaterialEntitySourcesUnavailable(); return;
+    }
+    try {
+      if (!m_dxfMaterialTrueColorFallbacks.emplace(handle, std::make_pair(aci, rgb)).second)
+        markDxfMaterialEntitySourcesUnavailable();
+    } catch (...) { markDxfMaterialEntitySourcesUnavailable(); }
+  }
   void setDxfMaterialTrueColorFallbacks(DxfMaterialTrueColorFallbacks values) {
     m_dxfMaterialTrueColorFallbacks = std::move(values);
   }

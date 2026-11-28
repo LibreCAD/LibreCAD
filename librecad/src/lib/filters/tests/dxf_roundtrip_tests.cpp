@@ -2953,9 +2953,10 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
       }
       struct ColorProbe : RS_FilterDXFRW {
-        bool alterTyped = false, alterPhysical = false, alterFallback = false;
+        bool alterTyped = false, alterTypedAci = false, alterPhysical = false, alterFallback = false;
         void addPoint(const DRW_Point &value) override {
           auto changed = value; if (alterTyped) changed.color24 ^= 1;
+          if (alterTypedAci) changed.color = value.color == 1 ? 2 : 1;
           RS_FilterDXFRW::addPoint(changed);
         }
         void addDxfEntitiesSource(const DRW_DxfEntitiesSource &value) override {
@@ -2969,17 +2970,30 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         }
       } probe;
       writeText(source, invalid);
-      for (int mode = 0; mode != 3; ++mode) {
-        probe.alterTyped = mode == 0; probe.alterPhysical = mode == 1; probe.alterFallback = mode == 2;
+      for (int mode = 0; mode != 4; ++mode) {
+        probe.alterTyped = mode == 0; probe.alterPhysical = mode == 1;
+        probe.alterFallback = mode == 2; probe.alterTypedAci = mode == 3;
         RS_Graphic refused; REQUIRE(probe.fileImport(refused, QString::fromStdString(source), format));
         writeText(output, sentinel);
         CHECK_FALSE(probe.fileExport(refused, QString::fromStdString(output), format));
         { std::ifstream retained(output, std::ios::binary);
           CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
-        probe.alterTyped = probe.alterPhysical = probe.alterFallback = false;
+        probe.alterTyped = probe.alterTypedAci = probe.alterPhysical = probe.alterFallback = false;
         RS_Graphic retry; REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
         REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
       }
+      auto omittedTyped = input; const auto omittedPos = omittedTyped.find(colorFields);
+      REQUIRE(omittedPos != std::string::npos);
+      omittedTyped.replace(omittedPos, colorFields.size(), std::string("420\n") + std::to_string(rgb) + "\n");
+      writeText(source, omittedTyped); probe.alterTypedAci = true;
+      RS_Graphic omittedRefused; REQUIRE(probe.fileImport(omittedRefused, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(omittedRefused, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      probe.alterTypedAci = false;
+      RS_Graphic omittedRetry; REQUIRE(probe.fileImport(omittedRetry, QString::fromStdString(source), format));
+      REQUIRE(probe.fileExport(omittedRetry, QString::fromStdString(output), format));
     }
   }
   std::filesystem::remove(source); std::filesystem::remove(output); std::filesystem::remove(resaved);
