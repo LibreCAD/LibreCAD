@@ -27,17 +27,16 @@ Updated: 2026-11-28. Scope: **LibreCAD** and [PR #3193](https://github.com/Libre
 
 ## Baseline and Completeness
 
-Audited PR head `6a5e702ec643173a715b6f39a4d33169b1b5b90e` against its `master` base
-`954217a719f7fff1f54bdf4ee894a0e462e21934`, an ancestor of the head.
-Merge `de72cb7313b69acf65fed3c79c8451536e6ed756` subsequently integrates
-upstream `master` `7fb90e338687619dcde4de33b8d8f5aae96d0eea`; its focused
-merged-source checks are recorded below. Earlier exhaustive sanitizer and
-worker receipts remain pinned to their pre-merge source.
-Exact-head CI finished **19 passed, 7 skipped, 0 failed**, including the
-[Linux fast and both Windows DWG/DXF lanes](https://github.com/LibreCAD/LibreCAD/actions/runs/45802689061)
-and [macOS packaging](https://github.com/LibreCAD/LibreCAD/actions/runs/45802689210/job/139849781506).
-The PR is draft, review required. These results cover the jobs actually run,
-not every test or geometry variant on every platform.
+The detailed audit was pinned to PR head `6a5e702ec643173a715b6f39a4d33169b1b5b90e`.
+Merge `de72cb7313b69acf65fed3c79c8451536e6ed756` integrates upstream
+`master` `7fb90e338687619dcde4de33b8d8f5aae96d0eea`. The latest recorded
+candidate before this roadmap edit is `241cf31650acb598e5c29883ebf00dffbaa69a1c`;
+later documentation commits do not change the tested product source. Merged
+head `3685cc55ec7b4d2863310208239014f2273d3753` completed CI with **19
+successful checks, 7 skipped, 3 superseded duplicate cancellations and 0
+failures**. Exact-head CI must be checked after the last push; skipped and
+cancelled jobs are not passes. The PR remains draft and requires review.
+Receipts apply only to their stated source, cases and environment.
 
 | Area | Status and remaining work |
 | --- | --- |
@@ -77,8 +76,9 @@ not every test or geometry variant on every platform.
 
 ## Execution Order
 
-Start **1** now. Run **2** in parallel once desktop access is available; secure
-the dependencies for **3 and 4** in parallel. **5** follows the acceptance work.
+Work the ready local slice first; schedule independent external gates in
+parallel. A row is complete only on its stated evidence, not merely because its
+implementation exists. See the slice queue below for the next concrete action.
 
 | Step | Readiness | Acceptance |
 | --- | --- | --- |
@@ -87,6 +87,31 @@ the dependencies for **3 and 4** in parallel. **5** follows the acceptance work.
 | **3. Validate independent CAD** | **Partial**: bounded ODA and LibreDWG evidence exists; independent native DWG viewing and AutoCAD acceptance need an appropriate app/operator. | Compare the generated corpus, including degree 1/3 carriers and LINE controls. Verify geometry, layer/pen and metadata across the applicable round trips. Observe native DWG geometry in an independent CAD viewport and record AutoCAD open/audit, sampled geometry and save/reopen; check retained offset metadata and native adoption back in LibreCAD. Do not expect AutoCAD to edit LibreCAD's native offset definition. |
 | **4. Qualify deployed macOS** | **Blocked** on an authorized release owner, Developer ID/notarization and macOS 14.4 access. | CI uses an ad-hoc universal DMG on `macos-15-intel` with deployment target 14.4; that is not runtime on 14.4. Reuse `scripts/build-osx.sh` and `scripts/test-osx-{package,dmg-runtime}.sh`; retain artifact hash, architecture, signature/notarization/staple verification and actual OS. Check app/worker launch, a worker-backed edit and save/reopen on 14.4. Retain Linux/Windows relocation evidence separately. |
 | **5. Review and close out** | **Depends on 1-4 and maintainer review**. D0 grip-policy approval is not recorded. | Resolve the provisional distance grips (eligible axis vertices and arc midpoint; centre snap). Recheck the final diff against current master, rerun affected integration checks, wait for exact-head CI and update the PR with evidence and limits. Leave release, review and merge decisions under maintainer control. |
+
+### Implementation-Ready Slice Queue
+
+Execute each ready slice once, in order within a dependency chain. Preserve
+failed artifacts and do not restart a completed matrix just because a later
+documentation-only commit changed the head. Each slice ends with its result,
+source/build identity and next action recorded here; commit focused changes,
+then update the plan and push to the PR in batches that let CI finish.
+
+| Slice | State / dependency | Smallest next action and done evidence |
+| --- | --- | --- |
+| A. Merged random-order sanitizer | **Running**, independent of B-E. | Finish the existing `[lc-offsetcurve][trim-action]` run with seed 3193. Reconcile all 104 discovered identities, generator counts, binary hashes and sanitizer logs; record pass or the exact failure. A pass does not resolve historical failures or enable leak claims. |
+| B. Intermittent worker failures | **Ready to investigate** after A releases the shared machine. | Preserve the initial merged preview timeout and prior concave/convex Update failures. Isolate each failing case with exact source, worker, environment and timing; compare a supported Qt/macOS configuration when available. If reproduced, add a focused regression, fix the responsible existing owner, and run that test, adjacent worker/Properties/Trim tests and affected matrix rows. Otherwise retain the unresolved risk and concrete reproduction attempts; do not infer a cause from a passing retry or raise production deadlines. |
+| C. Coverage reconciliation | **Ready**, using A's result and the pinned family ledger. | Compare the current nine `SupportedKinds`, documented admitted variants and applicable file/Trim rows against existing source-pinned receipts by identity and configuration. List exact uncovered tuples, their test selector and runner; execute only missing or invalidated rows, including a nonzero-assertion check. Preserve explicit refusal boundaries. If no rows are missing, record the reconciliation rather than inventing new product work. |
+| D. Candidate GUI | **External dependency:** observable desktop control or operator, fixed candidate artifact and disposable fixtures. | Run the walkthrough below, especially changing source across all nine families including parabola, source highlight, cancel/stale/self-selection and undo/redo. Retain paired screenshots and artifact/profile identities. Log each unavailable interaction as open, not a pass. |
+| E. Independent CAD and deployment | **External dependencies:** independent CAD/AutoCAD operator, release signing authority and macOS 14.4. | Run Steps 3-4 independently against identified artifacts. Record audit, visual geometry and save/reopen, then signature/notarization and real 14.4 worker-backed edit. ODA conversion, ad-hoc packaging and current-host execution do not substitute for those checks. |
+| F. Final review | **Depends on A-E**, resolved offset P1/P2 findings, D0 maintainer decision and exact-head CI. | Recheck upstream/base and final diff; rerun only gates affected by intervening changes, update the PR with receipts and outstanding scope, and request maintainer review. Record skipped/cancelled jobs separately. Leave merge and release to maintainers. |
+
+**Readiness rules:** a missing external operator is a blocked acceptance gate,
+not a reason to rewrite product code. If a product defect is demonstrated,
+the smallest safe fix below is a new test-and-commit slice; return to the queue
+afterward. Changes to geometry, transaction, picker, codecs, worker protocol or
+packaging invalidate their dependent receipts; determine impact by diff and
+rerun those checks. Never attribute a result from an earlier source or platform
+to the final candidate without recording why it is equivalent.
 
 ### Automated Runbook
 
@@ -205,9 +230,8 @@ the dependencies for **3 and 4** in parallel. **5** follows the acceptance work.
   unchanged two-second production preview bound. These samples support a
   timing-sensitive hypothesis but do not establish the original cause or
   erase the failure. Reports use the temporary prefix
-  `/private/tmp/offset-3193-merged-asan-preview-isolated`. A full declaration
-  rerun without a concurrent local worker matrix is in progress; preserve its
-  result independently of the first failure; its result follows below.
+  `/private/tmp/offset-3193-merged-asan-preview-isolated`. The subsequent idle
+  full declaration rerun is recorded below, separately from the failure.
 - The idle merged-source declaration-order rerun passed **594,788 assertions /
   104 cases**, using the same binary hashes, unset `LC_OFFSET_TRIM_*` and
   hyperbola high-origin pins, 30-second test-only worker wait and eight-hour
@@ -247,8 +271,9 @@ the dependencies for **3 and 4** in parallel. **5** follows the acceptance work.
   staged/worker hashes. Test-only worker waits were 30 seconds for Properties,
   creation and Trim and 900 seconds for the client; production limits were
   unchanged. Temporary logs use the `/private/tmp/offset-3193-merge-*` prefix.
-  This does not rerun the full 104-case sanitizer lane or all 38 worker entries
-  on the merge, establish visible GUI behavior, or qualify signed deployment.
+  The full worker inventory and declaration-order sanitizer lane were run
+  subsequently as recorded above. These checks do not establish visible GUI
+  behavior or qualify signed deployment.
 - PR head `971c0699f28db22062f45523a594b4f8fa3376d9` completed CI with
   **19 successful checks, 7 skipped, 0 failed**, including
   [Linux fast and Windows x64/ARM64 DWG/DXF verification](https://github.com/LibreCAD/LibreCAD/actions/runs/45973985875)
