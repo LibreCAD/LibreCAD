@@ -12948,7 +12948,7 @@ bool isDefaultMaterialPlotSource(const QByteArray &bytes, const DRW_DxfIdentityS
 // ASCII AC1021-AC1032 model-space POINT/LINE/CIRCLE/ARC/ELLIPSE/LWPOLYLINE
 // profile. Other source shapes may use the explicitly opted-in replay path.
 bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesSource &source,
-    LC_DwgAdvancedMetadata::DxfMaterialTrueColorFallbacks &fallbacks) {
+    LC_DwgAdvancedMetadata::DxfMaterialTrueColorFallbacks &fallbacks, bool &colorConflict) {
   if (source.status != DRW_DxfEntitiesSource::Status::Complete ||
       !supportsAutomaticMaterialVersion(source.version) || source.binary || source.records.empty() ||
       source.records.size() > 4096u)
@@ -13022,7 +13022,10 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
         else bulges.back() = value;
         continue;
       }
-      if (!seen.insert(code).second) return false;
+      if (!seen.insert(code).second) {
+        if (code == 62 || code == 420) colorConflict = true;
+        return false;
+      }
       if (code == 5) {
         if (subclass != 0 || !parseDxfCarrierHandle(group, handle)) return false;
       } else if (code == 330) {
@@ -13080,13 +13083,15 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
       } else if (code == 62 || code == 370 || code == 420) {
         bool validRaw = false;
         const int value = QString::fromStdString(raw).toInt(&validRaw);
-        if (subclass != 1 || group.type() != DRW_Variant::INTEGER || !validRaw || value != group.content.i)
+        if (subclass != 1 || group.type() != DRW_Variant::INTEGER || !validRaw || value != group.content.i) {
+          if (code == 62 || code == 420) colorConflict = true;
           return false;
+        }
         if (code == 62) {
-          if (value != 256 && (value < 1 || value > 255)) return false;
+          if (value != 256 && (value < 1 || value > 255)) { colorConflict = true; return false; }
           colorIndex = value;
         } else if (code == 420) {
-          if (value < 0 || value > 0xFFFFFF) return false;
+          if (value < 0 || value > 0xFFFFFF) { colorConflict = true; return false; }
           trueColor = value;
         } else if (value != -1) return false;
       } else if (code == 10 || code == 20 || code == 30 || code == 11 || code == 21 || code == 31 ||
@@ -13130,6 +13135,12 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
         (arc && (!seen.count(50) || !seen.count(51) || angle1 < 0 || angle1 >= 360 ||
                  angle2 < 0 || angle2 >= 360 || angle1 == angle2)))
       return false;
+    const auto *typed = graphic.dwgAdvancedMetadata().dxfMaterialTrueColorFallback(handle);
+    if ((trueColor >= 0 && (!typed || typed->first != colorIndex || typed->second != trueColor)) ||
+        (trueColor < 0 && typed)) {
+      colorConflict = true;
+      return false;
+    }
     const auto found = delivered.find(handle);
     int emittedRgb = -1;
     if (found == delivered.end() ||
@@ -13140,11 +13151,9 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
         (simpleMaterialColor(found->second->getPen(false).getColor(), &emittedRgb) != colorIndex && trueColor < 0) ||
         emittedRgb != trueColor)
       return false;
-    if (trueColor >= 0) {
-      const auto *typed = graphic.dwgAdvancedMetadata().dxfMaterialTrueColorFallback(handle);
-      if (!typed || typed->first != colorIndex || typed->second != trueColor ||
-          !fallbacks.emplace(handle, std::make_pair(colorIndex, trueColor)).second)
-        return false;
+    if (trueColor >= 0 && !fallbacks.emplace(handle, std::make_pair(colorIndex, trueColor)).second) {
+      colorConflict = true;
+      return false;
     }
     if (polyline) {
       const auto *value = static_cast<const RS_Polyline *>(found->second);
@@ -13866,15 +13875,17 @@ void RS_FilterDXFRW::addDxfEntitiesSource(const DRW_DxfEntitiesSource &source) {
   metadata.addDxfMaterialPhysicalScope(false);
   try {
     LC_DwgAdvancedMetadata::DxfMaterialTrueColorFallbacks fallbacks;
-    if (!hasSimpleMaterialEntities(*m_graphic, source, fallbacks)) {
+    bool colorConflict = false;
+    if (!hasSimpleMaterialEntities(*m_graphic, source, fallbacks, colorConflict)) {
       metadata.rejectDxfMaterialAutomaticReplay();
+      if (colorConflict) metadata.markDxfMaterialEntitySourcesUnavailable();
     } else {
       metadata.setDxfMaterialTrueColorFallbacks(std::move(fallbacks));
     }
   } catch (...) {
-    // This optional qualification must not turn an otherwise readable file
-    // into an import failure when comparison or temporary allocation fails.
+    // Keep the import readable, but never admit replay after a failed check.
     metadata.rejectDxfMaterialAutomaticReplay();
+    metadata.markDxfMaterialEntitySourcesUnavailable();
   }
   if (source.status != DRW_DxfEntitiesSource::Status::Complete || source.version < DRW::AC1021 ||
       !capturePhysicalMaterialReferences(metadata, source.records, source.binary, false))
