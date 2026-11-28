@@ -99,7 +99,7 @@ then update the plan and push to the PR in batches that let CI finish.
 | Slice | State / dependency | Smallest next action and done evidence |
 | --- | --- | --- |
 | A. Merged random-order sanitizer | **Failed** at ellipse profile 12, cutter first (row 24); 20 of 104 cases were not reached. Three isolated samples of the row passed. | Preserve the report and logs below. Investigate with B, then run the full `[lc-offsetcurve][trim-action]` selector with seed 3193 after any justified fix; reconcile all 104 discovered identities, generator counts, binary hashes and sanitizer logs. A passing rerun does not erase either failure or enable leak claims. |
-| B. Intermittent worker failures | **In progress**: the latest randomized failure has a completed client outcome but a timed-out enclosing Trim operation; 10 traced isolated sanitizer samples and three Release controls passed. | Preserve the new ellipse failure, initial merged preview timeout and prior concave/convex Update failures. Run a bounded shared-process diagnostic selection containing the 12 immediately preceding seed-3193 cases and row 24; verify discovery preserves their order and record that the earlier 71 cases are omitted. Compare a supported Qt/macOS configuration when available. If reproduced, add a focused regression, fix the responsible existing owner, and run that test, adjacent worker/Properties/Trim tests and affected matrix rows. Otherwise retain the unresolved risk and concrete reproduction attempts; do not infer a cause from a passing retry or raise production deadlines. |
+| B. Intermittent worker failures | **In progress**: the ellipse failure has a completed client outcome but a timed-out enclosing Trim operation; the shorter shared-process run failed earlier on a high-origin preview. | Preserve both new failures, the initial merged preview timeout and prior concave/convex Update failures. First rerun the seven immediate seed-3193 predecessors plus pinned high-origin row 0 with diagnostics; verify their order. If it passes, run the 13-case selection with high-origin row 0 and ellipse row 24 pinned. Both omit earlier cases and are diagnostic only. Compare a supported Qt/macOS configuration when available. If reproduced, add a focused regression, fix the responsible existing owner, and run that test, adjacent worker/Properties/Trim tests and affected matrix rows. Otherwise retain the unresolved risk and concrete reproduction attempts; do not infer a cause from a passing retry or raise production deadlines. |
 | C. Coverage reconciliation | **In progress**: representative rows and shared test coverage are reconciled below; A and nonlocal evidence remain. | Compare the documented admitted variants and applicable file/Trim rows against existing source-pinned receipts by identity and configuration. List exact uncovered tuples, their test selector and runner; execute only missing or invalidated rows, including a nonzero-assertion check. Preserve explicit refusal boundaries. If no rows are missing, record the reconciliation rather than inventing new product work. |
 | D. Candidate GUI | **External dependency:** observable desktop control or operator, fixed candidate artifact and disposable fixtures. | Run the walkthrough below, especially changing source across all nine families including parabola, source highlight, cancel/stale/self-selection and undo/redo. Retain paired screenshots and artifact/profile identities. Log each unavailable interaction as open, not a pass. |
 | E. Independent CAD and deployment | **External dependencies:** independent CAD/AutoCAD operator, release signing authority and macOS 14.4. | Run Steps 3-4 independently against identified artifacts. Record audit, visual geometry and save/reopen, then signature/notarization and real 14.4 worker-backed edit. ODA conversion, ad-hoc packaging and current-host execution do not substitute for those checks. |
@@ -254,6 +254,33 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 ## Recent Evidence
 
+- The 13-case shared-process reproduction stopped earlier than the ellipse:
+  **7 cases passed, one failed**, with 8,021 of 8,022 assertions passing.
+  `T Trim Two trims worker-created high-origin typed source families` failed
+  its nonempty-preview assertion at frame `1e12`, source family 0, outward
+  side and cutter first. Update succeeded and a direct preparation reported
+  one root and one fragment; no Trim-worker failure warning appeared in the
+  captured output. This is not the original ellipse failure and does not
+  establish its cause. The full report, output and verified discovery order
+  are `/private/tmp/offset-3193-trace-shared13-{report.txt,output.log,inventory.json}`;
+  71 earlier cases were omitted, tracing was enabled, and the test-only
+  process bound was one hour. No production deadline changed.
+- Test-only commit `d7ae1d036` registers 88 high-origin typed rows in the
+  profile runner and adds the same opt-in sampled preview trace and existing
+  action diagnostic to that case. A row-identity regression and trace test
+  passed **180 assertions / 2 cases** in both Release and ASan/UBSan; profile
+  rows 0 and 87 passed **92 and 94 assertions** respectively in each build,
+  and direct inputs `-1`, `88` and `abc` were rejected. The focused Python
+  runner tests passed **6/6**. The ellipse row still passed 154 assertions
+  under ASan/UBSan with tracing, and adjacent preview/commit/fault tests
+  passed **619 assertions / 17 cases** in each build. The profile reports
+  are `/private/tmp/offset-3193-highorigin-final2-{release,asan}.json`;
+  final ASan test/worker hashes were
+  `4c73d2eeb3331ed64b633ddde53bbe84c45562a5f80639b9620b80b3b2c0e54f` and
+  `4192299a53d323e322273e2889b38fd4608c5d7e026ba1de645f8f28edd9897d`.
+  The isolated high-origin row 0 passed with a 964 ms sampled preview; this
+  does not erase the shared-process failure. The sampled trace is bounded,
+  can miss transitions and can perturb timing; leak detection was disabled.
 - After commit `ebd3c418c`, ten separate row-24 ASan/UBSan processes and
   three Release controls passed **154 assertions each**, with
   `LC_OFFSET_TRIM_DIAGNOSTICS=1` and the same test-only worker wait and
