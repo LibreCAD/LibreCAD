@@ -33627,8 +33627,8 @@ void RS_FilterDXFRW::setEntityAttributes(RS_Entity *entity,
   pen.setColor(Qt::black);
   pen.setLineType(RS2::SolidLine);
   // A layer name is an identifier, NOT MTEXT content: do NOT run it through
-  // toNativeString (which caret-decodes ^X, expands \P/%%c, strips font
-  // tags). Decoding here corrupts names that legitimately contain '^' and,
+  // toNativeString (which caret-decodes ^X and expands \P, \~ and %%c).
+  // Decoding here corrupts names that legitimately contain '^' and,
   // worse, desyncs the entity from its layer record — addLayer() below
   // stores the RAW name (lay.name = attrib->layer), so a decoded layName
   // would never match it. Use the verbatim UTF-8 name on both paths.
@@ -34299,49 +34299,19 @@ QString RS_FilterDXFRW::toDxfSingleLineString(const QString &str,
 
 /**
  * Converts a DXF encoded string into a native Unicode string.
+ *
+ * The groups "{...}" and the formatting commands of MTEXT stay in the text:
+ * RS_MText draws without them what it does not apply, a group ends the
+ * commands inside it, and the text goes back to the file as it came. Taking
+ * "{\fArial;", "{\H2x;" or "{\C1;" groups apart here lost their values on
+ * every save and let what followed them inside the group, such as a width
+ * factor, run on past the group.
  */
 QString RS_FilterDXFRW::toNativeString(const QString &data) {
-  QString res;
-  const int n = data.length();
-
-  // Ignore font tags:
-  int j = 0;
-  for (int i = 0; i < n; ++i) {
-    // Need at least "{\X" available — bounds-check before any at(i+N).
-    if (i + 2 >= n)
-      break;
-    if (data.at(i).unicode() != 0x7B)
-      continue; // is '{' ?
-    if (data.at(i + 1).unicode() != 0x5c)
-      continue; // and is "{\" ?
-    const ushort tagChar = data.at(i + 2).unicode();
-    if (tagChar != 0x66 && tagChar != 0x48 && tagChar != 0x43)
-      continue; // "\f" "\H" "\C"
-
-    // found tag, append parsed part
-    res.append(data.mid(j, i - j));
-    qsizetype pos = data.indexOf(QChar(0x7D), i + 3); // find '}'
-    if (pos < 0)
-      break; //'}' not found
-    QString tmp = data.mid(i + 1, pos - i - 1);
-    do {
-      qsizetype semi = tmp.indexOf(QChar(0x3B), 0); // find ';'
-      if (semi < 0)
-        break; // malformed: no ';' — bail to avoid infinite loop
-      tmp.remove(0, semi + 1);
-    } while (tmp.startsWith(QLatin1StringView("\\f")) ||
-             tmp.startsWith(QLatin1StringView("\\H")) ||
-             tmp.startsWith(QLatin1StringView("\\C")));
-    res.append(tmp);
-    i = pos;
-    j = pos + 1;
-  }
-  res.append(data.mid(j));
-
   // Run BEFORE the \P/\~ pass so ^J (LF), ^M (CR), ^I (TAB) decode first;
   // also subsumes the prior hard-coded "^I → 4 spaces" rule with the general
   // formula (^I → TAB).
-  res = decodeCaretCodes(res);
+  QString res = decodeCaretCodes(data);
 
   // Replace literal escape sequences. Each replace() mutates in place;
   // the prior `res = res.replace(...)` was an unnecessary self-assignment.

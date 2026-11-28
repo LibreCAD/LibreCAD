@@ -438,10 +438,17 @@ TEST_CASE("MTEXT formatting retains bidi context and stack ownership",
   }
   CHECK(children == 2);
 
+  // A font command cut off at the end is no command: it is drawn as text, as
+  // the same text with its backslash escaped and as RS_MText::toPlainLine()
+  // reads it.
   RS_MText truncated(nullptr, mtextData("12.5\\f"));
   line = dynamic_cast<RS_EntityContainer *>(truncated.entityAt(0));
   REQUIRE(line);
-  CHECK(glyphNames(*line) == "12.5");
+  RS_MText escaped(nullptr, mtextData("12.5\\\\f"));
+  auto *escapedLine = dynamic_cast<RS_EntityContainer *>(escaped.entityAt(0));
+  REQUIRE(escapedLine);
+  CHECK(glyphNames(*line).size() == 6);
+  CHECK(glyphNames(*line) == glyphNames(*escapedLine));
   CHECK(truncated.getText() == "12.5\\f");
 }
 

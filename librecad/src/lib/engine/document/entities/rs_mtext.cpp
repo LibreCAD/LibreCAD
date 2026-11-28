@@ -829,14 +829,7 @@ void RS_MText::update() {
     letterPos = RS_Vector(0.0, -9.0);
   };
     for (decltype(m_data.text.length()) i = 0; i < m_data.text.length(); ++i) {
-        auto remaining = m_data.text.mid(i);
-        // Handle \F not followed by {<codePage>}
-        if (remaining.startsWith(R"(\F)") && remaining.indexOf(R"(^\\[Ff]\{[\d\w]*\})") != 0) {
-            segments.push_back(
-          {LC_BidiSegment::Char, m_data.text.at(i), font, 0.0, {}, {}, widthFactor});
-            continue;
-        }
-        if (remaining.startsWith(R"(\\)")) {
+        if (QStringView(m_data.text).mid(i).startsWith(QLatin1StringView(R"(\\)"))) {
             // Allow escape '\', needed to support "\S" and "\P" in string
             // "\S" is used for super/subscripts
             // "\P" is used to start a new line
@@ -894,10 +887,48 @@ void RS_MText::update() {
       // non-BMP unit correctly falls to default (--i).
       char16_t ch{m_data.text.at(i).unicode()};
                 switch (ch) {
-                    case 'P':
+                    case 'P': // new paragraph
+                    case 'N': // new column: there are no columns, the text goes on below
+                    case 'X': // the part below a dimension line
                         closeLine();
                         handled = true;
                         break;
+
+                    case '~':
+                        // a space that does not break
+                        segments.push_back(
+          {LC_BidiSegment::Space, QChar(' '), nullptr, spaceWidth * widthFactor, {}, {}, widthFactor});
+                        handled = true;
+                        break;
+
+                    case 'L': // underline on and off
+                    case 'l':
+                    case 'O': // overline
+                    case 'o':
+                    case 'K': // strike through
+                    case 'k':
+                        // not drawn: the lines are not there yet
+                        handled = true;
+                        break;
+
+                    case 'H': // height
+                    case 'T': // tracking
+                    case 'Q': // oblique angle
+                    case 'C': // colour by index
+                    case 'c': // colour by value
+                    case 'A': { // alignment in the line
+                        // Not applied yet: the text is drawn as if the command
+                        // were not there, as toPlainLine() reads it.
+                        const qsizetype commandEnd = valueCommandEnd(m_data.text, i);
+                        if (commandEnd < 0) {
+                            // not a command: drawn like any other text
+                            --i;
+                            break;
+                        }
+                        i = commandEnd;
+                        handled = true;
+                        break;
+                    }
 
                     case 'p': {
                         // paragraph properties such as "\pi-12,l12,t12;": not drawn
@@ -949,29 +980,34 @@ void RS_MText::update() {
 
                     case 'f':
                     case 'F': {
-                        // font change
-                        //  \f{symbol} changes font to symbol
-                        //  \f{} sets font to standard
-                        ++i;
-                        if (i >= m_data.text.size() || '{' != m_data.text.at(i).unicode()) {
+                        if (ch == 'f' && i + 1 < m_data.text.size() && m_data.text.at(i + 1) == QChar('{')) {
+                            // font change
+                            //  \f{symbol} changes font to symbol
+                            //  \f{} sets font to standard
+                            // "\f{" without its "}" is left out, as in toPlainLine()
+                            const qsizetype closing =
+                                QStringView(m_data.text).mid(i + 2, g_maxInlineCommandLength).indexOf(QChar('}'));
+                            if (closing >= 0) {
+                                const QString fontName = m_data.text.mid(i + 2, closing);
+                                const auto requestedFont = RS_FONTLIST->requestFont(fontName);
+                                font = requestedFont != nullptr ? requestedFont : RS_FONTLIST->requestFont("standard");
+                            }
+                            i = closing < 0 ? i + 1 : i + 2 + closing;
+                            handled = true;
+                            break;
+                        }
+                        // A font of the file, such as "\fArial|b0|i0|c0|p34;" or
+                        // "\Fromans.shx;": not applied yet, the text keeps the
+                        // font of its style.
+                        const qsizetype commandEnd = fontCommandEnd(m_data.text, i + 1);
+                        if (commandEnd < 0) {
+                            // not a command: drawn like any other text
                             --i;
-                            continue;
+                            break;
                         }
-
-                        const qsizetype j{m_data.text.indexOf('}', i)};
-                        if (j > i) {
-                            QString fontName = m_data.text.mid(i + 1, j - i - 1);
-
-                            const auto requestedFont = RS_FONTLIST->requestFont(fontName);
-                            if (requestedFont != nullptr) {
-                                font = requestedFont;
-                            }
-                            else {
-                                font = RS_FONTLIST->requestFont("standard");
-                            }
-                            i = j;
-                        }
-                        continue;
+                        i = commandEnd;
+                        handled = true;
+                        break;
                     } // inner case 'f','F'
 
                     case 'S': {

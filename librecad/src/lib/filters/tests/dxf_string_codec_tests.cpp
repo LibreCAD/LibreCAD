@@ -26,12 +26,11 @@
 // writer gate to AC1015+ (PR 13h)"). When the optimised implementation is
 // intentionally changed, refresh these references and re-run the suite.
 //
-// The reference toNativeString has two known correctness bugs that the
-// optimised version fixes: unchecked data.at(i+N) past end-of-string, and
-// an unbounded inner do/while when the inner tmp.indexOf(';') returns -1.
-// Equality cases therefore exercise only well-formed inputs; malformed
-// inputs are checked only against the optimised version for deterministic,
-// bounded-time behaviour.
+// Both toNativeString versions once took the "{\f", "{\H" and "{\C" groups
+// of MTEXT apart; the reference did so with unchecked data.at(i+N) and an
+// unbounded loop. Both now keep every group and command in the text, as
+// RS_MText reads them. Malformed inputs are still checked against the
+// optimised version only.
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -98,37 +97,8 @@ QString toDxfStringReference(const QString& str) {
     return res;
 }
 
-// NOTE: The reference toNativeString reads data.at(i+1..3) without bounds
-// checking. Do NOT call it with inputs that contain '{' near end-of-string.
 QString toNativeStringReference(const QString& data) {
-    QString res;
-
-    // Ignore font tags:
-    int j = 0;
-    for (int i=0; i<data.length(); ++i) {
-        if (data.at(i).unicode() == 0x7B){ //is '{' ?
-            if (data.at(i+1).unicode() == 0x5c){ //and is "{\" ?
-                //check known codes
-                if ( (data.at(i+2).unicode() == 0x66) || //is "\f" ?
-                     (data.at(i+2).unicode() == 0x48) || //is "\H" ?
-                     (data.at(i+2).unicode() == 0x43)    //is "\C" ?
-                   ) {
-                    //found tag, append parsed part
-                    res.append(data.mid(j,i-j));
-                    qsizetype pos = data.indexOf(QChar(0x7D), i+3);//find '}'
-                    if (pos <0) break; //'}' not found
-                    QString tmp = data.mid(i+1, pos-i-1);
-                    do {
-                        tmp = tmp.remove(0,tmp.indexOf(QChar{0x3B}, 0)+1 );//remove to ';'
-                    } while(tmp.startsWith("\\f") || tmp.startsWith("\\H") || tmp.startsWith("\\C"));
-                    res.append(tmp);
-                    i = j = pos;
-                    ++j;
-                }
-            }
-        }
-    }
-    res.append(data.mid(j));
+    QString res = data;
 
     // AutoCAD caret convention: ^X → chr((X-64) mod 126); ^Space → '^'.
     // Mirrors the optimised toNativeString (refreshed for the i18n caret
@@ -317,13 +287,21 @@ TEST_CASE("toNativeString: escapes back-to-back", "[dxf_codec][to_native]") {
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
-TEST_CASE("toNativeString: well-formed font tags are stripped",
+TEST_CASE("toNativeString: MTEXT groups and their commands are kept",
           "[dxf_codec][to_native]") {
-    requireNativeEqual(QStringLiteral("{\\fArial|b0|i0|c0|p34;text}"));
-    requireNativeEqual(QStringLiteral("{\\H2.0x;tall text}"));
-    requireNativeEqual(QStringLiteral("{\\C7;coloured}"));
-    requireNativeEqual(QStringLiteral("prefix {\\fSans;mid} suffix"));
+    for (const QString& text : {QStringLiteral(R"({\fArial|b0|i0|c0|p34;text})"),
+                                QStringLiteral(R"({\H2.0x;tall text})"),
+                                QStringLiteral(R"({\C7;coloured})"),
+                                QStringLiteral(R"(prefix {\fSans;mid} suffix)"),
+                                QStringLiteral(R"({\C1;\W0.8;narrow} wide)"),
+                                QStringLiteral(R"({\H2x;{\Lunder}line}next)")}) {
+        CAPTURE(text.toStdString());
+        requireNativeEqual(text);
+        CHECK(RS_FilterDXFRW::toNativeString(text) == text);
+    }
     requireNativeEqual(QStringLiteral("{\\fArial;text with %%c diameter}"));
+    CHECK(RS_FilterDXFRW::toNativeString(QStringLiteral("{\\fArial;text with %%c diameter}")) ==
+          QStringLiteral("{\\fArial;text with ⌀ diameter}"));
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)

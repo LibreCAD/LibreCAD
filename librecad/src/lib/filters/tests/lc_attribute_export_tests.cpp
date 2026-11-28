@@ -1609,7 +1609,7 @@ TEST_CASE("an attribute with the marker LibreCAD wrote before still opens",
         load(bench, fixture, drawing);
         const RS_MText* text = only<RS_MText>(drawing, RS2::EntityMText);
         const double angle = 30.0 * M_PI / 180.0;
-        CHECK(text->getText().toStdString() == "ABC\nDEF");
+        CHECK(text->getText().toStdString() == "{\\fArial;ABC}\nDEF");
         CHECK(text->getDrawingDirection() == RS_MTextData::RightToLeft);
         CHECK(text->getAngle() == Catch::Approx(angle).margin(1e-9));
 
@@ -3411,7 +3411,7 @@ TEST_CASE("an untouched multi-line attribute keeps the value it came with next t
             CHECK(attributeValueIn(out, to) == value);
             const ShownAttribute shown = shownAttribute(out, to);
             CHECK(shown.m_multiLine);
-            CHECK(shown.m_text == "ABC\nDEF");
+            CHECK(shown.m_text == "{\\fArial;ABC}\nDEF");
         }
     }
 }
