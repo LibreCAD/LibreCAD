@@ -2984,6 +2984,15 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         probe.alterTyped = probe.alterTypedAci = probe.alterPhysical = probe.alterFallback = false;
         RS_Graphic retry; REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
         REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
+        if (probe.explicitReplay) {
+          CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{fallback});
+          CHECK(recordGroupValues(output, "POINT", "420") == std::vector<std::string>{std::to_string(rgb)});
+          const auto materials = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+          CHECK(recordGroupValues(output, "POINT", "347") == std::vector<std::string>{materials.front()});
+          if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_TRUECOLOR_EXPLICIT_POLICY"))
+            std::filesystem::copy_file(output, std::string(prefix) + version + "-" + std::to_string(mode) + ".dxf",
+                                       std::filesystem::copy_options::overwrite_existing);
+        }
         probe.explicitReplay = false;
       }
       auto omittedTyped = input; const auto omittedPos = omittedTyped.find(colorFields);
@@ -2999,6 +3008,15 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         probe.alterTypedAci = false;
         RS_Graphic omittedRetry; REQUIRE(probe.fileImport(omittedRetry, QString::fromStdString(source), format));
         REQUIRE(probe.fileExport(omittedRetry, QString::fromStdString(output), format));
+        if (explicitPolicy) {
+          CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{"256"});
+          CHECK(recordGroupValues(output, "POINT", "420") == std::vector<std::string>{std::to_string(rgb)});
+          const auto materials = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+          CHECK(recordGroupValues(output, "POINT", "347") == std::vector<std::string>{materials.front()});
+          if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_TRUECOLOR_EXPLICIT_OMITTED"))
+            std::filesystem::copy_file(output, std::string(prefix) + version + ".dxf",
+                                       std::filesystem::copy_options::overwrite_existing);
+        }
         probe.explicitReplay = false;
       }
     }
