@@ -2656,6 +2656,7 @@ if (LIBRECAD_BUILD_SYSTEM_CODEC_TESTS)
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_named_linetype_properties_tests.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_image_refresh_tests.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_propertysheetlifetime_tests.cpp
+        librecad/src/ui/main/tests/lc_layouttabbar_tests.cpp
         librecad/src/ui/components/pen/tests/qg_widgetpen_tests.cpp
         ${LIBRECAD_RES})
     set_target_properties(librecad_system_named_linetype_tests PROPERTIES
@@ -2672,7 +2673,7 @@ if (LIBRECAD_BUILD_SYSTEM_CODEC_TESTS)
         "Register system-codec GUI tests after their target is built" OFF)
     if (LIBRECAD_REGISTER_SYSTEM_GUI_TESTS)
         add_test(NAME librecad_system_named_linetype_tests
-            COMMAND librecad_system_named_linetype_tests "[named-linetype],[image]" --reporter compact)
+            COMMAND librecad_system_named_linetype_tests "[named-linetype],[image],[layout-tabs]" --reporter compact)
         set_tests_properties(librecad_system_named_linetype_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
@@ -2962,6 +2963,7 @@ if (BUILD_TESTS)
         librecad/src/ui/main/persistence/tests/lc_documentsstorage_tests.cpp
         librecad/src/ui/main/tests/lc_mdiwindow_close_tests.cpp
         librecad/src/ui/main/tests/lc_docklayout_tests.cpp
+        librecad/src/ui/main/tests/lc_layouttabbar_tests.cpp
         librecad/src/ui/components/pen/tests/qg_widgetpen_tests.cpp
         librecad/src/ui/components/comboboxes/tests/qg_linetypebox_tests.cpp
         librecad/src/ui/components/comboboxes/tests/lc_colorbox_tests.cpp
@@ -3668,7 +3670,8 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_dock_layout_tests
         librecad/src/ui/main/tests/lc_docklayout_tests.cpp)
-    target_sources(librecad_dock_layout_tests PRIVATE ${LIBRECAD_RES})
+    target_sources(librecad_dock_layout_tests PRIVATE
+        librecad/src/ui/main/tests/lc_layouttabbar_tests.cpp ${LIBRECAD_RES})
     set_target_properties(librecad_dock_layout_tests PROPERTIES AUTORCC ON)
     # The shortcut test loads the built Chinese catalogs, as in librecad_tests.
     target_compile_definitions(librecad_dock_layout_tests PRIVATE
