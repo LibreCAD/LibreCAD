@@ -178,6 +178,20 @@ the dependencies for **3 and 4** in parallel. **5** follows the acceptance work.
 
 ## Recent Evidence
 
+- On 2026-11-28, the first merged-source ASan/UBSan declaration-order
+  `[lc-offsetcurve][trim-action]` attempt stopped at the first case,
+  `T actions trim a native owner rather than its generated chord with one undo`:
+  the preview count was zero (9 assertions, 1 failed). The output reports
+  Trim worker `TimedOut` with no client outcome; the run overlapped the Release
+  worker matrix and the preview uses the two-second production bound. Load
+  contention is plausible but unconfirmed. Preserve the failure and isolate
+  the same case after the concurrent matrix finishes before changing tests or
+  classifying the cause. No production deadline was changed. Temporary report
+  and log: `/private/tmp/offset-3193-merged-asan-decl-report.txt` and
+  `/private/tmp/offset-3193-merged-asan-decl-output.log`. The merged sanitizer
+  binary and worker SHA-256 hashes were respectively
+  `13c5c1712ad8261f30247a0426a87c05b773efa2cb6879b798d404629a62525a` and
+  `4192299a53d323e322273e2889b38fd4608c5d7e026ba1de645f8f28edd9897d`.
 - Merge `de72cb7313b69acf65fed3c79c8451536e6ed756` brings in upstream master
   `7fb90e338687619dcde4de33b8d8f5aae96d0eea` after a conflict-free merge check.
   On macOS 27.2.1 arm64, Qt 6.12.0, the merged CMake Release build passed:
