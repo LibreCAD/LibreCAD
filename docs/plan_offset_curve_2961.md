@@ -254,6 +254,19 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 ## Recent Evidence
 
+- The first attempt to start the eight-case reproduction stopped at its
+  discovery guard: adding a profile tag had moved the high-origin case in
+  Catch's seeded order, so no test was run. Test-only commit `96574becb`
+  removes that added tag and registers the runner by exact case name instead.
+  The 104 discovered Trim case names and their seed-3193 order now exactly
+  match the pre-selector binary, with the high-origin case at index 78.
+  The runner unit suite passed **6/6**; profile endpoints 0 and 87 passed
+  **92 and 94 assertions** in both Release and ASan/UBSan, and `-1`, `88`
+  and `abc` were rejected. The ASan/UBSan trace and tuple-identity selection
+  passed **180 assertions / 2 cases**, with leak detection off. Temporary
+  endpoint receipts use `/private/tmp/offset-3193-order-{release,asan}-profiles`.
+  This restores the intended diagnostic order; it does not resolve either
+  preview failure.
 - The 13-case shared-process reproduction stopped earlier than the ellipse:
   **7 cases passed, one failed**, with 8,021 of 8,022 assertions passing.
   `T Trim Two trims worker-created high-origin typed source families` failed
