@@ -99,7 +99,7 @@ then update the plan and push to the PR in batches that let CI finish.
 | Slice | State / dependency | Smallest next action and done evidence |
 | --- | --- | --- |
 | A. Merged random-order sanitizer | **Failed** at ellipse profile 12, cutter first (row 24); 20 of 104 cases were not reached. Three isolated samples of the row passed. | Preserve the report and logs below. Investigate with B, then run the full `[lc-offsetcurve][trim-action]` selector with seed 3193 after any justified fix; reconcile all 104 discovered identities, generator counts, binary hashes and sanitizer logs. A passing rerun does not erase either failure or enable leak claims. |
-| B. Intermittent worker failures | **In progress**: the ellipse failure has a completed client outcome but a timed-out enclosing Trim operation; the shorter shared-process run failed earlier on a high-origin preview. | Preserve both new failures, the initial merged preview timeout and prior concave/convex Update failures. First rerun the seven immediate seed-3193 predecessors plus pinned high-origin row 0 with diagnostics; verify their order. If it passes, run the 13-case selection with high-origin row 0 and ellipse row 24 pinned. Both omit earlier cases and are diagnostic only. Compare a supported Qt/macOS configuration when available. If reproduced, add a focused regression, fix the responsible existing owner, and run that test, adjacent worker/Properties/Trim tests and affected matrix rows. Otherwise retain the unresolved risk and concrete reproduction attempts; do not infer a cause from a passing retry or raise production deadlines. |
+| B. Intermittent worker failures | **In progress**: shorter shared-process attempts failed on high-origin and public-mouse retry previews before reaching the ellipse case. | Preserve the new failures, initial merged preview timeout and prior concave/convex Update failures. Repeat the exact two-case prefix of the latest failure with retry tracing and a Release control. If it passes, return to the verified eight-case selection with high-origin row 0 pinned, then the 13-case selection with ellipse row 24 pinned. These omit earlier cases and are diagnostic only. Compare a supported Qt/macOS configuration when available. If reproduced, add a focused regression, fix the responsible existing owner, and run that test, adjacent worker/Properties/Trim tests and affected matrix rows. Otherwise retain the unresolved risk and concrete reproduction attempts; do not infer a cause from a passing retry or raise production deadlines. |
 | C. Coverage reconciliation | **In progress**: representative rows and shared test coverage are reconciled below; A and nonlocal evidence remain. | Compare the documented admitted variants and applicable file/Trim rows against existing source-pinned receipts by identity and configuration. List exact uncovered tuples, their test selector and runner; execute only missing or invalidated rows, including a nonzero-assertion check. Preserve explicit refusal boundaries. If no rows are missing, record the reconciliation rather than inventing new product work. |
 | D. Candidate GUI | **External dependency:** observable desktop control or operator, fixed candidate artifact and disposable fixtures. | Run the walkthrough below, especially changing source across all nine families including parabola, source highlight, cancel/stale/self-selection and undo/redo. Retain paired screenshots and artifact/profile identities. Log each unavailable interaction as open, not a pass. |
 | E. Independent CAD and deployment | **External dependencies:** independent CAD/AutoCAD operator, release signing authority and macOS 14.4. | Run Steps 3-4 independently against identified artifacts. Record audit, visual geometry and save/reopen, then signature/notarization and real 14.4 worker-backed edit. ODA conversion, ad-hoc packaging and current-host execution do not substitute for those checks. |
@@ -254,6 +254,31 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 ## Recent Evidence
 
+- The order-preserved eight-case diagnostic stopped on its second case:
+  **one passed, one failed, six not reached**, with 324 of 325 assertions
+  passing. `T actual public mouse Trim admits only its own undo cycle and
+  retries an empty refusal in both modes` had an empty retry preview for
+  `Both=true`; the log reports enclosing Trim `TimedOut` and last client
+  status `Completed`. This occurred before the high-origin and ellipse cases
+  and does not establish the same root cause. Report, output and verified
+  inventory are `/private/tmp/offset-3193-trace-shared8-{report.txt,output.log,inventory.json}`;
+  the prior 71 cases were omitted and diagnostics were enabled. The test
+  binary is retained at `/private/tmp/offset-3193-merged-asan-pre-retrytrace-librecad_tests`,
+  SHA-256 `a08428718a233335b73eb368a54910b4752388067fe68e464d84d2bf1a6f2eb7`.
+- Test-only commit `604624f23` extends the opt-in sampled trace to the retry
+  preview. The retry case passed **583 assertions / 1 case** in Release and
+  ASan/UBSan with diagnostics enabled and in ASan/UBSan with diagnostics
+  disabled; the disabled run emitted no retry trace. One seed-3193
+  shared-process sample of the two-case prefix passed **593 assertions / 2
+  cases**. The trace/row-identity regression passed **180 assertions / 2
+  cases** under ASan/UBSan. The sampled successful retry previews were 490 ms
+  for one-sided Trim and 938 ms for Trim Two under ASan/UBSan; sampling can
+  perturb timing or miss states. ASan leak detection was disabled. Logs use
+  `/private/tmp/offset-3193-retrytrace-`; final ASan test/worker hashes were
+  `afd37e2109f63780eaae874b82db6babeebbf2738ac3f6a37122d5286f1fb8ca` and
+  `4192299a53d323e322273e2889b38fd4608c5d7e026ba1de645f8f28edd9897d`.
+  These passing samples do not erase the eight-case failure or change the
+  production deadline.
 - The first attempt to start the eight-case reproduction stopped at its
   discovery guard: adding a profile tag had moved the high-origin case in
   Catch's seeded order, so no test was run. Test-only commit `96574becb`
