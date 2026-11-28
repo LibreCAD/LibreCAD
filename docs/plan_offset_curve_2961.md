@@ -82,7 +82,7 @@ the dependencies for **3 and 4** in parallel. **5** follows the acceptance work.
 
 | Step | Readiness | Acceptance |
 | --- | --- | --- |
-| **1. Complete the automated matrix** | **Ready locally** with the existing CMake/Qt6 toolchain and real sibling worker. Merged-source macOS Release integration is 20/20 and worker CTest is 38/38; the broad sanitizer pass predates the merge and its first merged-source attempt timed out. Missing nonlocal rows need their corresponding runner. | Match receipts by source, case/profile, platform and configuration. Reconcile the merge's shared angle/preview/Properties changes against the sanitizer lanes; rerun affected rows or explicitly justify unaffected receipts. Run missing portable family/variant rows, investigate intermittent Trim sanitizer launch failures and refresh integration evidence when affected code changes. |
+| **1. Complete the automated matrix** | **Ready locally** with the existing CMake/Qt6 toolchain and real sibling worker. Merged-source macOS Release integration is 20/20 and worker CTest is 38/38; the idle full declaration-order sanitizer rerun passed after an initial timeout, and seeded-random order is running. Missing nonlocal rows need their corresponding runner. | Match receipts by source, case/profile, platform and configuration. Reconcile the merge's shared angle/preview/Properties changes against the sanitizer lanes; rerun affected rows or explicitly justify unaffected receipts. Run missing portable family/variant rows, investigate intermittent Trim sanitizer launch failures and refresh integration evidence when affected code changes. |
 | **2. Run the packaged-app walkthrough** | **Blocked** on observable desktop control or a human operator. The fixed copy launched and sampled in the normal event loop, but desktop control could not attach. | Use the candidate artifact, disposable fixtures and an isolated or approved profile. Complete the walkthrough below; an older build, app launch or offscreen test does not close it. Do not re-sign a working artifact just to retry access. |
 | **3. Validate independent CAD** | **Partial**: bounded ODA and LibreDWG evidence exists; independent native DWG viewing and AutoCAD acceptance need an appropriate app/operator. | Compare the generated corpus, including degree 1/3 carriers and LINE controls. Verify geometry, layer/pen and metadata across the applicable round trips. Observe native DWG geometry in an independent CAD viewport and record AutoCAD open/audit, sampled geometry and save/reopen; check retained offset metadata and native adoption back in LibreCAD. Do not expect AutoCAD to edit LibreCAD's native offset definition. |
 | **4. Qualify deployed macOS** | **Blocked** on an authorized release owner, Developer ID/notarization and macOS 14.4 access. | CI uses an ad-hoc universal DMG on `macos-15-intel` with deployment target 14.4; that is not runtime on 14.4. Reuse `scripts/build-osx.sh` and `scripts/test-osx-{package,dmg-runtime}.sh`; retain artifact hash, architecture, signature/notarization/staple verification and actual OS. Check app/worker launch, a worker-backed edit and save/reopen on 14.4. Retain Linux/Windows relocation evidence separately. |
@@ -207,7 +207,24 @@ the dependencies for **3 and 4** in parallel. **5** follows the acceptance work.
   erase the failure. Reports use the temporary prefix
   `/private/tmp/offset-3193-merged-asan-preview-isolated`. A full declaration
   rerun without a concurrent local worker matrix is in progress; preserve its
-  result independently of the first failure.
+  result independently of the first failure; its result follows below.
+- The idle merged-source declaration-order rerun passed **594,788 assertions /
+  104 cases**, using the same binary hashes, unset `LC_OFFSET_TRIM_*` and
+  hyperbola high-origin pins, 30-second test-only worker wait and eight-hour
+  test-only process bound as the failed attempt. Both used
+  `ASAN_OPTIONS=detect_leaks=0:quarantine_size_mb=16:thread_local_quarantine_size_kb=256:malloc_context_size=5`
+  and `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`. All 104 discovered
+  identities appear in the duration report;
+  eight extra duration labels are nested sections. Periodic spline, tangent,
+  seam, hyperbola, high-degree spline, convex, concave and high-origin ellipse
+  produced 1,080, 1,188, 38, 240, 360, 95, 60 and 52 timing entries respectively.
+  The binaries' SHA-256 hashes were unchanged, and neither retained output
+  contains sanitizer diagnostics. Temporary report and output:
+  `/private/tmp/offset-3193-merged-asan-decl-idle-report.txt` and
+  `/private/tmp/offset-3193-merged-asan-decl-idle-output.log`. This does not
+  erase the original timeout or earlier intermittent worker failures, qualify
+  leak detection or other platforms, or substitute for random ordering. A
+  merged-source seeded-random full run is in progress.
 - The merged-source macOS CMake Release worker inventory passed **38/38**
   registered CTest entries in one 4,256.70-second run. The observed entry names
   exactly match discovery, and the detailed log contains 38 Catch success
