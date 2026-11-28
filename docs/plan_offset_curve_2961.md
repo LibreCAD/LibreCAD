@@ -100,7 +100,7 @@ then update the plan and push to the PR in batches that let CI finish.
 | --- | --- | --- |
 | A. Merged random-order sanitizer | **Running**, independent of B-E. | Finish the existing `[lc-offsetcurve][trim-action]` run with seed 3193. Reconcile all 104 discovered identities, generator counts, binary hashes and sanitizer logs; record pass or the exact failure. A pass does not resolve historical failures or enable leak claims. |
 | B. Intermittent worker failures | **Ready to investigate** after A releases the shared machine. | Preserve the initial merged preview timeout and prior concave/convex Update failures. Isolate each failing case with exact source, worker, environment and timing; compare a supported Qt/macOS configuration when available. If reproduced, add a focused regression, fix the responsible existing owner, and run that test, adjacent worker/Properties/Trim tests and affected matrix rows. Otherwise retain the unresolved risk and concrete reproduction attempts; do not infer a cause from a passing retry or raise production deadlines. |
-| C. Coverage reconciliation | **Ready**, using A's result and the pinned family ledger. | Compare the current nine `SupportedKinds`, documented admitted variants and applicable file/Trim rows against existing source-pinned receipts by identity and configuration. List exact uncovered tuples, their test selector and runner; execute only missing or invalidated rows, including a nonzero-assertion check. Preserve explicit refusal boundaries. If no rows are missing, record the reconciliation rather than inventing new product work. |
+| C. Coverage reconciliation | **In progress**: representative rows and shared test coverage are reconciled below; A and nonlocal evidence remain. | Compare the documented admitted variants and applicable file/Trim rows against existing source-pinned receipts by identity and configuration. List exact uncovered tuples, their test selector and runner; execute only missing or invalidated rows, including a nonzero-assertion check. Preserve explicit refusal boundaries. If no rows are missing, record the reconciliation rather than inventing new product work. |
 | D. Candidate GUI | **External dependency:** observable desktop control or operator, fixed candidate artifact and disposable fixtures. | Run the walkthrough below, especially changing source across all nine families including parabola, source highlight, cancel/stale/self-selection and undo/redo. Retain paired screenshots and artifact/profile identities. Log each unavailable interaction as open, not a pass. |
 | E. Independent CAD and deployment | **External dependencies:** independent CAD/AutoCAD operator, release signing authority and macOS 14.4. | Run Steps 3-4 independently against identified artifacts. Record audit, visual geometry and save/reopen, then signature/notarization and real 14.4 worker-backed edit. ODA conversion, ad-hoc packaging and current-host execution do not substitute for those checks. |
 | F. Final review | **Depends on A-E**, resolved offset P1/P2 findings, D0 maintainer decision and exact-head CI. | Recheck upstream/base and final diff; rerun only gates affected by intervening changes, update the PR with receipts and outstanding scope, and request maintainer review. Record skipped/cancelled jobs separately. Leave merge and release to maintainers. |
@@ -254,6 +254,19 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 ## Recent Evidence
 
+- On 2026-11-28, `/opt/homebrew/bin/dwgread` 0.14 (SHA-256
+  `536eef295f1dfdc2e63b4f1cd2961905f98c55bbd1fe017ef3574c0f1345f1ff`)
+  read six previously retained all-family DWGs from
+  `/private/tmp/offset-3193-current-family-fixtures`, R2000 through R2018.
+  Each yielded one SPLINE carrier for each typed-source prefix 0-8; the
+  reconstructed EED payload SHA-256 for each prefix matched across all six
+  versions, and fixture hashes did not change. The generated JSON receipt,
+  including each input and payload hash, is
+  `/private/tmp/offset-3193-libredwg-family-structural.json`. These retained
+  files do not have a verified generating source pin in this receipt. This
+  checks reader success, prefixes and byte identity, not full CBOR semantic
+  decode, geometry equivalence, visible CAD, current-head generation or
+  AutoCAD. Keep the independent semantic and visual gates open.
 - Merged PR head `3685cc55ec7b4d2863310208239014f2273d3753` completed CI with
   **19 successful checks, 7 skipped, 3 superseded duplicate cancellations and
   0 failures**. The successful checks include [Linux fast and Windows
