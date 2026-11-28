@@ -82,7 +82,7 @@ implementation exists. See the slice queue below for the next concrete action.
 
 | Step | Readiness | Acceptance |
 | --- | --- | --- |
-| **1. Complete the automated matrix** | **Ready locally** with the existing CMake/Qt6 toolchain and real sibling worker. Merged-source macOS Release integration is 20/20 and worker CTest is 38/38; the idle full declaration-order sanitizer rerun passed after an initial timeout, and seeded-random order is running. Missing nonlocal rows need their corresponding runner. | Match receipts by source, case/profile, platform and configuration. Reconcile the merge's shared angle/preview/Properties changes against the sanitizer lanes; rerun affected rows or explicitly justify unaffected receipts. Run missing portable family/variant rows, investigate intermittent Trim sanitizer launch failures and refresh integration evidence when affected code changes. |
+| **1. Complete the automated matrix** | **Investigation required**: merged-source macOS Release integration is 20/20 and worker CTest is 38/38; the idle declaration-order sanitizer rerun passed, but the seeded-random run failed on a timed-out ellipse preview. Missing nonlocal rows need their corresponding runner. | Match receipts by source, case/profile, platform and configuration. Investigate the new failure and earlier intermittent Trim failures before rerunning the affected shared-process lane. Run missing portable family/variant rows and refresh integration evidence when affected code changes. |
 | **2. Run the packaged-app walkthrough** | **Blocked** on observable desktop control or a human operator. The fixed copy launched and sampled in the normal event loop, but desktop control could not attach. | Use the candidate artifact, disposable fixtures and an isolated or approved profile. Complete the walkthrough below; an older build, app launch or offscreen test does not close it. Do not re-sign a working artifact just to retry access. |
 | **3. Validate independent CAD** | **Partial**: bounded ODA and LibreDWG evidence exists; independent native DWG viewing and AutoCAD acceptance need an appropriate app/operator. | Compare the generated corpus, including degree 1/3 carriers and LINE controls. Verify geometry, layer/pen and metadata across the applicable round trips. Observe native DWG geometry in an independent CAD viewport and record AutoCAD open/audit, sampled geometry and save/reopen; check retained offset metadata and native adoption back in LibreCAD. Do not expect AutoCAD to edit LibreCAD's native offset definition. |
 | **4. Qualify deployed macOS** | **Blocked** on an authorized release owner, Developer ID/notarization and macOS 14.4 access. | CI uses an ad-hoc universal DMG on `macos-15-intel` with deployment target 14.4; that is not runtime on 14.4. Reuse `scripts/build-osx.sh` and `scripts/test-osx-{package,dmg-runtime}.sh`; retain artifact hash, architecture, signature/notarization/staple verification and actual OS. Check app/worker launch, a worker-backed edit and save/reopen on 14.4. Retain Linux/Windows relocation evidence separately. |
@@ -98,8 +98,8 @@ then update the plan and push to the PR in batches that let CI finish.
 
 | Slice | State / dependency | Smallest next action and done evidence |
 | --- | --- | --- |
-| A. Merged random-order sanitizer | **Running**, independent of B-E. | Finish the existing `[lc-offsetcurve][trim-action]` run with seed 3193. Reconcile all 104 discovered identities, generator counts, binary hashes and sanitizer logs; record pass or the exact failure. A pass does not resolve historical failures or enable leak claims. |
-| B. Intermittent worker failures | **Ready to investigate** after A releases the shared machine. | Preserve the initial merged preview timeout and prior concave/convex Update failures. Isolate each failing case with exact source, worker, environment and timing; compare a supported Qt/macOS configuration when available. If reproduced, add a focused regression, fix the responsible existing owner, and run that test, adjacent worker/Properties/Trim tests and affected matrix rows. Otherwise retain the unresolved risk and concrete reproduction attempts; do not infer a cause from a passing retry or raise production deadlines. |
+| A. Merged random-order sanitizer | **Failed** at ellipse profile 12, cutter first (row 24); 20 of 104 cases were not reached. Three isolated samples of the row passed. | Preserve the report and logs below. Investigate with B, then run the full `[lc-offsetcurve][trim-action]` selector with seed 3193 after any justified fix; reconcile all 104 discovered identities, generator counts, binary hashes and sanitizer logs. A passing rerun does not erase either failure or enable leak claims. |
+| B. Intermittent worker failures | **Ready to investigate**: the latest randomized failure has a completed client outcome but a timed-out enclosing Trim operation. | Preserve the new ellipse failure, initial merged preview timeout and prior concave/convex Update failures. Isolate each failing case with exact source, worker, environment and timing; compare a supported Qt/macOS configuration when available. If reproduced, add a focused regression, fix the responsible existing owner, and run that test, adjacent worker/Properties/Trim tests and affected matrix rows. Otherwise retain the unresolved risk and concrete reproduction attempts; do not infer a cause from a passing retry or raise production deadlines. |
 | C. Coverage reconciliation | **In progress**: representative rows and shared test coverage are reconciled below; A and nonlocal evidence remain. | Compare the documented admitted variants and applicable file/Trim rows against existing source-pinned receipts by identity and configuration. List exact uncovered tuples, their test selector and runner; execute only missing or invalidated rows, including a nonzero-assertion check. Preserve explicit refusal boundaries. If no rows are missing, record the reconciliation rather than inventing new product work. |
 | D. Candidate GUI | **External dependency:** observable desktop control or operator, fixed candidate artifact and disposable fixtures. | Run the walkthrough below, especially changing source across all nine families including parabola, source highlight, cancel/stale/self-selection and undo/redo. Retain paired screenshots and artifact/profile identities. Log each unavailable interaction as open, not a pass. |
 | E. Independent CAD and deployment | **External dependencies:** independent CAD/AutoCAD operator, release signing authority and macOS 14.4. | Run Steps 3-4 independently against identified artifacts. Record audit, visual geometry and save/reopen, then signature/notarization and real 14.4 worker-backed edit. ODA conversion, ad-hoc packaging and current-host execution do not substitute for those checks. |
@@ -254,6 +254,30 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 ## Recent Evidence
 
+- On 2026-11-28 the merged-source ASan/UBSan randomized full Trim run,
+  without a concurrent local Release worker matrix,
+  (seed 3193) **failed** with 83 cases passed, one failed and 20 of the 104
+  discovered cases not reached; 583,465 of 583,466 assertions passed before
+  `--abort`. `T Trim Two action trims a worker-created typed ellipse offset
+  against a line in both pick orders` failed its nonempty-preview assertion
+  at profile 12, cutter first, row 24. Its log reports enclosing Trim status
+  `TimedOut` and last client status `Completed`. The last client outcome is
+  not proof of which deadline check or preparation stage caused the timeout.
+  Report and output are retained separately at
+  `/private/tmp/offset-3193-merged-asan-rand-idle-report.txt` and
+  `/private/tmp/offset-3193-merged-asan-rand-idle-output.log`. The test and
+  worker SHA-256 hashes remained
+  `13c5c1712ad8261f30247a0426a87c05b773efa2cb6879b798d404629a62525a` and
+  `4192299a53d323e322273e2889b38fd4608c5d7e026ba1de645f8f28edd9897d`.
+  Settings matched the declaration receipt below, including leak detection
+  off, the unchanged two-second production preview bound and the 30-second
+  test-only worker wait; the full process bound was eight hours. Three
+  isolated row-24 samples with those binaries/options passed 154 assertions
+  each in 15.505, 16.700 and 16.835 seconds per **whole test case**, not per
+  preview. Reports and logs use the temporary prefix
+  `/private/tmp/offset-3193-merged-asan-ellipse-row24`. No matching ASan/UBSan
+  diagnostic was found in the full failure or three isolated samples; the
+  passing samples do not establish root cause or erase the failure.
 - On 2026-11-28, `/opt/homebrew/bin/dwgread` 0.14 (SHA-256
   `536eef295f1dfdc2e63b4f1cd2961905f98c55bbd1fe017ef3574c0f1345f1ff`)
   read six previously retained all-family DWGs from
@@ -312,7 +336,7 @@ acceptance remain open, not implicitly passed by this reconciliation.
   `/private/tmp/offset-3193-merged-asan-decl-idle-output.log`. This does not
   erase the original timeout or earlier intermittent worker failures, qualify
   leak detection or other platforms, or substitute for random ordering. A
-  merged-source seeded-random full run is in progress.
+  merged-source seeded-random full run subsequently failed as recorded above.
 - The merged-source macOS CMake Release worker inventory passed **38/38**
   registered CTest entries in one 4,256.70-second run. The observed entry names
   exactly match discovery, and the detailed log contains 38 Catch success
