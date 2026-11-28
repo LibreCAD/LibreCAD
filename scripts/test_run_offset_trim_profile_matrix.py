@@ -14,10 +14,16 @@ import unittest
 from unittest import mock
 
 from run_offset_trim_case_matrix import run as run_isolated
-from run_offset_trim_profile_matrix import file_sha256
+from run_offset_trim_profile_matrix import FAMILIES, file_sha256
 
 
 class ProfileRunnerTests(unittest.TestCase):
+    def test_high_origin_typed_profile_inventory(self):
+        family = FAMILIES["high-origin-typed"]
+        self.assertEqual(family["environment"], "LC_OFFSET_TRIM_HIGH_ORIGIN_TYPED_ROW")
+        self.assertEqual(list(family["profiles"]), list(range(88)))
+        self.assertEqual(family["test_spec"], "[offset-trim-profile-high-origin-typed]")
+
     @unittest.skipIf(os.name == "nt", "POSIX process-group cleanup test")
     def test_timeout_reaps_when_process_group_already_exited(self):
         process = mock.Mock(pid=12345)

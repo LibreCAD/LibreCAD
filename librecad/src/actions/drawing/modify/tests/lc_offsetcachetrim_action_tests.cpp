@@ -377,6 +377,12 @@ public:
 };
 
 namespace {
+constexpr unsigned highOriginTypedRow(bool largestFrame, unsigned sourceFamily,
+                                      bool towardCentre, bool splineFirst) {
+    return ((unsigned(largestFrame) * 11 + sourceFamily) * 2 +
+            unsigned(towardCentre)) * 2 + unsigned(splineFirst);
+}
+
 class PreviewStateTrace {
 public:
     void record(qint64 elapsed, bool workerBusy, bool clientBusy, int processState) {
@@ -398,6 +404,40 @@ private:
     QString m_lastState;
     QStringList m_entries;
     bool m_truncated = false;
+};
+
+class PreviewStateSampler {
+public:
+    PreviewStateSampler(LC_OffsetTrimWorker& worker, bool enabled)
+        : m_worker(worker), m_enabled(enabled) {
+        if (!m_enabled) return;
+        m_clock.start();
+        sample();
+        m_timer.setInterval(10);
+        QObject::connect(&m_timer, &QTimer::timeout, &m_timer, [this] { sample(); });
+        m_timer.start();
+    }
+    void sample() {
+        if (!m_enabled) return;
+        m_trace.record(m_clock.elapsed(), m_worker.busy(),
+            LC_OffsetTrimWorkerTestAccess::clientBusy(m_worker),
+            LC_OffsetTrimWorkerTestAccess::processState(m_worker));
+    }
+    void stop() {
+        if (!m_enabled) return;
+        sample();
+        m_timer.stop();
+        m_elapsed = m_clock.elapsed();
+    }
+    qint64 elapsed() const { return m_elapsed; }
+    QString describe() const { return m_trace.describe(); }
+private:
+    LC_OffsetTrimWorker& m_worker;
+    bool m_enabled;
+    PreviewStateTrace m_trace;
+    QElapsedTimer m_clock;
+    QTimer m_timer;
+    qint64 m_elapsed = -1;
 };
 
 class Messages final : public LC_ActionContext {
@@ -588,6 +628,21 @@ TEST_CASE("Trim preview diagnostic trace is bounded and deduplicates states",
         trace.record(i + 3, true, bool(i % 2), int(QProcess::Running));
     CHECK(trace.describe().endsWith(QStringLiteral("; truncated")));
     CHECK(trace.describe().count(QStringLiteral("ms worker=")) == 32);
+}
+
+TEST_CASE("High-origin typed Trim profile rows cover every tuple once",
+          "[lc-offsetcurve][trim-diagnostic][high-origin-profile]") {
+    std::array<bool, 88> seen{};
+    for (const bool largestFrame : {false, true})
+    for (unsigned family = 0; family < 11; ++family)
+    for (const bool towardCentre : {false, true})
+    for (const bool splineFirst : {false, true}) {
+        const auto row = highOriginTypedRow(largestFrame, family, towardCentre, splineFirst);
+        REQUIRE(row < seen.size());
+        CHECK_FALSE(seen[row]);
+        seen[row] = true;
+    }
+    CHECK(std::all_of(seen.begin(), seen.end(), [](bool value) { return value; }));
 }
 
 TEST_CASE("T actions trim a native owner rather than its generated chord with one undo", "[lc-offsetcurve][trim-action]") {
@@ -5457,35 +5512,17 @@ TEST_CASE("T Trim Two action trims a worker-created typed ellipse offset against
         REQUIRE(f.action->getStatus() == CacheTrim<true>::ChooseTrimEntity);
         const auto previewUndoEpoch = f.graphic.undoStateEpoch();
         const bool traceEnabled = qEnvironmentVariableIsSet("LC_OFFSET_TRIM_DIAGNOSTICS");
-        PreviewStateTrace previewTrace;
-        QElapsedTimer previewClock;
-        QTimer previewSampler;
-        qint64 previewElapsed = -1;
-        const auto samplePreview = [&] {
-            const auto& worker = LC_ActionModifyTrimTestAccess::worker(*f.action);
-            previewTrace.record(previewClock.elapsed(), worker.busy(),
-                LC_OffsetTrimWorkerTestAccess::clientBusy(worker),
-                LC_OffsetTrimWorkerTestAccess::processState(worker));
-        };
-        if (traceEnabled) {
-            previewClock.start();
-            samplePreview();
-            previewSampler.setInterval(10);
-            QObject::connect(&previewSampler, &QTimer::timeout, &previewSampler, samplePreview);
-            previewSampler.start();
-        }
+        PreviewStateSampler previewSampler(LC_ActionModifyTrimTestAccess::worker(*f.action), traceEnabled);
         f.action->hover(ellipseFirst ? cutterPick : nativePick);
-        if (traceEnabled) samplePreview();
+        previewSampler.sample();
         f.action->waitForTrim();
+        previewSampler.stop();
         if (traceEnabled) {
-            samplePreview();
-            previewSampler.stop();
-            previewElapsed = previewClock.elapsed();
-            qInfo().noquote() << "Trim ellipse preview elapsed=" << previewElapsed
-                              << "ms; trace:" << previewTrace.describe();
+            qInfo().noquote() << "Trim ellipse preview row=" << row << "elapsed=" << previewSampler.elapsed()
+                              << "ms; trace:" << previewSampler.describe();
         }
-        INFO("preview elapsed=" << previewElapsed << "ms; state trace: "
-             << previewTrace.describe().toStdString());
+        INFO("preview elapsed=" << previewSampler.elapsed() << "ms; state trace: "
+             << previewSampler.describe().toStdString());
         if (profile == 37) CHECK(f.action->m_preview->isEmpty());
         else if (profile != 5) CHECK_FALSE(f.action->m_preview->isEmpty());
         CHECK_FALSE(native->isDeleted());
@@ -9037,14 +9074,20 @@ TEST_CASE("R03 Trim Two seals both natives after final peer mutation or late can
 }
 
 TEST_CASE("T Trim Two trims worker-created high-origin typed source families",
-          "[gui][lc-offsetcurve][trim-action][typed-source][spline][fit-points][polyline][high-origin][trim-two]") {
+          "[gui][lc-offsetcurve][trim-action][typed-source][spline][fit-points][polyline][high-origin][trim-two][offset-trim-profile-high-origin-typed]") {
+    const bool pinRow = qEnvironmentVariableIsSet("LC_OFFSET_TRIM_HIGH_ORIGIN_TYPED_ROW");
+    bool validRow = false;
+    const int requestedRow = qEnvironmentVariableIntValue("LC_OFFSET_TRIM_HIGH_ORIGIN_TYPED_ROW", &validRow);
+    REQUIRE_FALSE((pinRow && (!validRow || requestedRow < 0 || requestedRow >= 88)));
     REQUIRE(lc::test::ensureSettings());
     for (const double frame : {1e12, 1e13})
     for (const unsigned sourceFamily : {0u, 1u, 2u, 3u, 4u, 5u, 6u, 7u, 8u, 9u, 10u})
     for (const bool towardCentre : {false, true})
     for (const bool splineFirst : {false, true}) {
-        CAPTURE(frame, sourceFamily, towardCentre, splineFirst);
         const bool largestFrame = frame == 1e13;
+        const unsigned row = highOriginTypedRow(largestFrame, sourceFamily, towardCentre, splineFirst);
+        if (pinRow && row != static_cast<unsigned>(requestedRow)) continue;
+        CAPTURE(frame, sourceFamily, towardCentre, splineFirst, row);
         const RS_Vector center{frame, -2 * frame};
         const double scale = largestFrame ? 1e6 : 1e5;
         const double distance = scale * .025;
@@ -9192,8 +9235,18 @@ TEST_CASE("T Trim Two trims worker-created high-origin typed source families",
         f.action->click(splineFirst ? nativePick : cutterPick);
         REQUIRE(f.action->getStatus() == CacheTrim<true>::ChooseTrimEntity);
         const auto undoEpoch = f.graphic.undoStateEpoch();
+        const bool traceEnabled = qEnvironmentVariableIsSet("LC_OFFSET_TRIM_DIAGNOSTICS");
+        PreviewStateSampler previewSampler(LC_ActionModifyTrimTestAccess::worker(*f.action), traceEnabled);
         f.action->hover(splineFirst ? cutterPick : nativePick);
+        previewSampler.sample();
         f.action->waitForTrim();
+        previewSampler.stop();
+        if (traceEnabled)
+            qInfo().noquote() << "Trim high-origin preview row=" << row << "elapsed=" << previewSampler.elapsed()
+                              << "ms; trace:" << previewSampler.describe();
+        INFO("preview diagnostic: " << LC_ActionModifyTrimTestAccess::previewDiagnostic(*f.action).toStdString());
+        INFO("preview elapsed=" << previewSampler.elapsed() << "ms; state trace: "
+             << previewSampler.describe().toStdString());
         REQUIRE_FALSE(f.action->m_preview->isEmpty());
         CHECK_FALSE(native->isDeleted());
         CHECK_FALSE(cutter->isDeleted());

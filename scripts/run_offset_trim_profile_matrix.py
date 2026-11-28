@@ -18,6 +18,11 @@ from run_offset_trim_case_matrix import run as run_isolated
 
 
 FAMILIES = {
+    "high-origin-typed": {
+        "environment": "LC_OFFSET_TRIM_HIGH_ORIGIN_TYPED_ROW",
+        "profiles": range(88),
+        "test_spec": "[offset-trim-profile-high-origin-typed]",
+    },
     "high-degree-spline": {
         "environment": "LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_PROFILE",
         "profiles": range(45),
