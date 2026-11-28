@@ -178,6 +178,13 @@ the dependencies for **3 and 4** in parallel. **5** follows the acceptance work.
 
 ## Recent Evidence
 
+- Merged PR head `3685cc55ec7b4d2863310208239014f2273d3753` completed CI with
+  **19 successful checks, 7 skipped, 3 superseded duplicate cancellations and
+  0 failures**. The successful checks include [Linux fast and Windows
+  x64/ARM64 DWG/DXF verification](https://github.com/LibreCAD/LibreCAD/actions/runs/46147471899)
+  and [macOS packaging](https://github.com/LibreCAD/LibreCAD/actions/runs/46147471877/job/140987112284).
+  The duplicate cancellations are not passes. Any later pushed head requires
+  its own exact-head CI; packaging is not signed or visible deployment evidence.
 - On 2026-11-28, the first merged-source ASan/UBSan declaration-order
   `[lc-offsetcurve][trim-action]` attempt stopped at the first case,
   `T actions trim a native owner rather than its generated chord with one undo`:
