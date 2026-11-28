@@ -2909,8 +2909,27 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
     CHECK(recordGroupValues(output, entry.first, "62") == std::vector<std::string>{fallback});
     CHECK(recordGroupValues(output, entry.first, "420") == std::vector<std::string>{std::to_string(rgb)});
     REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+    const auto colorFields = "62\n" + std::to_string(index) + "\n420\n" + std::to_string(rgb) + "\n";
+    if (color.red() == 10) {
+      auto omitted = input; const auto where = omitted.find(colorFields); REQUIRE(where != std::string::npos);
+      omitted.replace(where, colorFields.size(), std::string("420\n") + std::to_string(rgb) + "\n");
+      writeText(source, omitted); RS_Graphic omittedGraphic;
+      REQUIRE(filter.fileImport(omittedGraphic, QString::fromStdString(source), format));
+      REQUIRE(filter.fileExport(omittedGraphic, QString::fromStdString(output), format));
+      CHECK(recordGroupValues(output, entry.first, "62") == std::vector<std::string>{"256"});
+      CHECK(recordGroupValues(output, entry.first, "420") == std::vector<std::string>{std::to_string(rgb)});
+      RS_Graphic omittedReopened;
+      REQUIRE(filter.fileImport(omittedReopened, QString::fromStdString(output), format));
+      REQUIRE(filter.fileExport(omittedReopened, QString::fromStdString(resaved), format));
+      CHECK(recordGroupValues(resaved, entry.first, "62") == std::vector<std::string>{"256"});
+      CHECK(recordGroupValues(resaved, entry.first, "420") == std::vector<std::string>{std::to_string(rgb)});
+      { const auto materials = recordGroupValues(resaved, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+        CHECK(recordGroupValues(resaved, entry.first, "347") == std::vector<std::string>{materials.front()}); }
+      if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_TRUECOLOR_OMITTED"))
+        std::filesystem::copy_file(resaved, std::string(prefix) + version + "-" + entry.first + ".dxf",
+                                   std::filesystem::copy_options::overwrite_existing);
+    }
     if (entry.first == "POINT" && color.red() == 10) {
-      const auto colorFields = "62\n" + std::to_string(index) + "\n420\n" + std::to_string(rgb) + "\n";
       for (const char *sourceAci : {"7", "42", "256"}) {
         auto alternate = input; const auto where = alternate.find(colorFields); REQUIRE(where != std::string::npos);
         alternate.replace(where, colorFields.size(), std::string("62\n") + sourceAci + "\n420\n" + std::to_string(rgb) + "\n");
@@ -2920,8 +2939,7 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{sourceAci});
         CHECK(recordGroupValues(output, "POINT", "420") == std::vector<std::string>{std::to_string(rgb)});
       }
-      for (const std::string &replacement : {std::string("420\n") + std::to_string(rgb) + "\n",
-             colorFields + "420\n" + std::to_string(rgb) + "\n",
+      for (const std::string &replacement : {colorFields + "420\n" + std::to_string(rgb) + "\n",
              std::string("62\n1\n420\n16711680\n"),
              std::string("62\n1\n420\n-1\n"), std::string("62\n1\n420\n16777216\n"),
              std::string("62\n1\n420\n123junk\n"), colorFields + "430\nNamedColor\n"}) {

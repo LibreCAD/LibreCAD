@@ -13114,7 +13114,7 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
         (seen.count(210) || seen.count(220) || seen.count(230));
     if (subclass != (arc ? 3 : 2) || !seen.count(5) || !seen.count(8) ||
         (hasExplicitExtrusion && (!seen.count(210) || !seen.count(220) || !seen.count(230))) ||
-        (trueColor >= 0 && !seen.count(62)) || (trueColor < 0 && colorIndex == 7) ||
+        (trueColor < 0 && colorIndex == 7) ||
         (polyline ? (!seen.count(90) || !seen.count(70) || awaitingY || (hasVertexWidth && seen.count(43)) ||
                      vertexCount < (closed ? 3 : 2) ||
                      static_cast<std::size_t>(vertexCount) != vertices.size()) :
