@@ -20,12 +20,14 @@
 #include "lc_action_modify_trim.h"
 #include "../../../../lib/offset_worker/lc_offsetworkerclient.h"
 #include <QCoreApplication>
+#include <QDebug>
 #include <QElapsedTimer>
 #include <QEventLoop>
 #include <QFileInfo>
 #include <QTemporaryDir>
 #include <QThread>
 #include <QProcess>
+#include <QTimer>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -353,6 +355,10 @@ public:
         const auto& process = worker.m_client.m_process;
         return process && process->state() == QProcess::Running && process->processId() > 0;
     }
+    static int processState(const LC_OffsetTrimWorker& worker) {
+        const auto& process = worker.m_client.m_process;
+        return process ? int(process->state()) : -1;
+    }
     static void previewDeadline(LC_OffsetTrimWorker& worker, qint64 value) { worker.m_previewLimit = value; }
     static void onStarted(LC_OffsetTrimWorker& worker, std::function<void(QProcess&)> hook) {
         worker.m_client.m_testStarted = std::move(hook);
@@ -371,6 +377,29 @@ public:
 };
 
 namespace {
+class PreviewStateTrace {
+public:
+    void record(qint64 elapsed, bool workerBusy, bool clientBusy, int processState) {
+        const QString state = QStringLiteral("worker=%1 client=%2 process=%3")
+                                  .arg(workerBusy).arg(clientBusy).arg(processState);
+        if (state == m_lastState) return;
+        m_lastState = state;
+        if (m_entries.size() < 32)
+            m_entries.append(QStringLiteral("%1ms %2").arg(elapsed).arg(state));
+        else
+            m_truncated = true;
+    }
+    QString describe() const {
+        QString result = m_entries.join(QStringLiteral("; "));
+        if (m_truncated) result += QStringLiteral("; truncated");
+        return result;
+    }
+private:
+    QString m_lastState;
+    QStringList m_entries;
+    bool m_truncated = false;
+};
+
 class Messages final : public LC_ActionContext {
 public:
     QStringList messages;
@@ -545,6 +574,20 @@ void plain(const RS_Entity& e, const LC_OffsetCurve& source) {
     REQUIRE(e.getDrwExtData()[1]->type() == DRW_Variant::STRING);
     CHECK(*e.getDrwExtData()[1]->content.s == "keep exactly");
 }
+}
+
+TEST_CASE("Trim preview diagnostic trace is bounded and deduplicates states",
+          "[lc-offsetcurve][trim-diagnostic]") {
+    PreviewStateTrace trace;
+    trace.record(0, false, false, -1);
+    trace.record(1, false, false, -1);
+    trace.record(2, true, true, int(QProcess::Starting));
+    CHECK(trace.describe() == QStringLiteral(
+        "0ms worker=0 client=0 process=-1; 2ms worker=1 client=1 process=1"));
+    for (int i = 0; i < 40; ++i)
+        trace.record(i + 3, true, bool(i % 2), int(QProcess::Running));
+    CHECK(trace.describe().endsWith(QStringLiteral("; truncated")));
+    CHECK(trace.describe().count(QStringLiteral("ms worker=")) == 32);
 }
 
 TEST_CASE("T actions trim a native owner rather than its generated chord with one undo", "[lc-offsetcurve][trim-action]") {
@@ -5413,8 +5456,36 @@ TEST_CASE("T Trim Two action trims a worker-created typed ellipse offset against
         f.action->click(ellipseFirst ? nativePick : cutterPick);
         REQUIRE(f.action->getStatus() == CacheTrim<true>::ChooseTrimEntity);
         const auto previewUndoEpoch = f.graphic.undoStateEpoch();
+        const bool traceEnabled = qEnvironmentVariableIsSet("LC_OFFSET_TRIM_DIAGNOSTICS");
+        PreviewStateTrace previewTrace;
+        QElapsedTimer previewClock;
+        QTimer previewSampler;
+        qint64 previewElapsed = -1;
+        const auto samplePreview = [&] {
+            const auto& worker = LC_ActionModifyTrimTestAccess::worker(*f.action);
+            previewTrace.record(previewClock.elapsed(), worker.busy(),
+                LC_OffsetTrimWorkerTestAccess::clientBusy(worker),
+                LC_OffsetTrimWorkerTestAccess::processState(worker));
+        };
+        if (traceEnabled) {
+            previewClock.start();
+            samplePreview();
+            previewSampler.setInterval(10);
+            QObject::connect(&previewSampler, &QTimer::timeout, &previewSampler, samplePreview);
+            previewSampler.start();
+        }
         f.action->hover(ellipseFirst ? cutterPick : nativePick);
+        if (traceEnabled) samplePreview();
         f.action->waitForTrim();
+        if (traceEnabled) {
+            samplePreview();
+            previewSampler.stop();
+            previewElapsed = previewClock.elapsed();
+            qInfo().noquote() << "Trim ellipse preview elapsed=" << previewElapsed
+                              << "ms; trace:" << previewTrace.describe();
+        }
+        INFO("preview elapsed=" << previewElapsed << "ms; state trace: "
+             << previewTrace.describe().toStdString());
         if (profile == 37) CHECK(f.action->m_preview->isEmpty());
         else if (profile != 5) CHECK_FALSE(f.action->m_preview->isEmpty());
         CHECK_FALSE(native->isDeleted());
