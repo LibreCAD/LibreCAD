@@ -9074,7 +9074,7 @@ TEST_CASE("R03 Trim Two seals both natives after final peer mutation or late can
 }
 
 TEST_CASE("T Trim Two trims worker-created high-origin typed source families",
-          "[gui][lc-offsetcurve][trim-action][typed-source][spline][fit-points][polyline][high-origin][trim-two][offset-trim-profile-high-origin-typed]") {
+          "[gui][lc-offsetcurve][trim-action][typed-source][spline][fit-points][polyline][high-origin][trim-two]") {
     const bool pinRow = qEnvironmentVariableIsSet("LC_OFFSET_TRIM_HIGH_ORIGIN_TYPED_ROW");
     bool validRow = false;
     const int requestedRow = qEnvironmentVariableIntValue("LC_OFFSET_TRIM_HIGH_ORIGIN_TYPED_ROW", &validRow);

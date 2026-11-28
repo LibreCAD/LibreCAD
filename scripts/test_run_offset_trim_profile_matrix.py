@@ -22,7 +22,8 @@ class ProfileRunnerTests(unittest.TestCase):
         family = FAMILIES["high-origin-typed"]
         self.assertEqual(family["environment"], "LC_OFFSET_TRIM_HIGH_ORIGIN_TYPED_ROW")
         self.assertEqual(list(family["profiles"]), list(range(88)))
-        self.assertEqual(family["test_spec"], "[offset-trim-profile-high-origin-typed]")
+        self.assertEqual(family["test_spec"],
+                         "T Trim Two trims worker-created high-origin typed source families")
 
     @unittest.skipIf(os.name == "nt", "POSIX process-group cleanup test")
     def test_timeout_reaps_when_process_group_already_exited(self):

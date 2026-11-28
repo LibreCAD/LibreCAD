@@ -21,7 +21,7 @@ FAMILIES = {
     "high-origin-typed": {
         "environment": "LC_OFFSET_TRIM_HIGH_ORIGIN_TYPED_ROW",
         "profiles": range(88),
-        "test_spec": "[offset-trim-profile-high-origin-typed]",
+        "test_spec": "T Trim Two trims worker-created high-origin typed source families",
     },
     "high-degree-spline": {
         "environment": "LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_PROFILE",
