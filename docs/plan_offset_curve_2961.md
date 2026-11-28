@@ -123,6 +123,44 @@ and a regression for their attribution. Capture host load, Qt/macOS versions,
 sanitizer configuration and child crash evidence separately for each failure.
 Remove or confine probes to test builds, and compare against a Release control.
 
+### Family Reconciliation
+
+The `Native source picker filters and replaces every supported source family`
+case derives its nine rows from `SupportedKinds`, validates replacement and
+highlight transfer, then reopens each representative in seven ASCII DXF and
+six DWG lanes. The merged-source offscreen Properties receipt includes this
+case; its CMake test target has `DWGSUPPORT` enabled. The separate
+`Worker client joins typed source generation for every modeled source family`
+case covers generation and cache admission, and `I trimmed every typed source
+family to plain fragments` exercises all nine kinds through five file lanes.
+These tests exercise different fixtures and are not a Cartesian proof over all
+variants, file versions, platforms or Trim modes. In particular, the picker's
+`checkLibreDwgSourceKinds` returns without a diagnostic if `dwgread` is absent:
+require a separately recorded external-reader execution, not just a green
+picker result, before counting that independent check.
+
+| Family | Representative picker fixture | Boundary still requiring explicit qualification or refusal |
+| --- | --- | --- |
+| Line | Finite horizontal segment | Sub-ULP and extreme-coordinate conditioning. |
+| Arc | Bounded counterclockwise circular arc | Sweep, side and near-collapse combinations outside the recorded grid. |
+| Circle | Closed positive-radius circle | Radius/translation and collapse boundaries outside tested ranges. |
+| Ellipse | Whole planar ellipse | Additional axis ratios, partial arcs and cusp neighborhoods. |
+| Spline | Open quadratic with unit weights | Other rational weights, knots, degrees, periodic seams and tangents. |
+| Spline-points | Open five-fit-point curve | Other repeated/stationary points, tangent constraints and self-crossings. |
+| Parabola | Three-control quadratic parabola | Other four-point reconstructions, tangents, transformations and domains. |
+| Bounded hyperbola | Finite interval on one branch | Other branches, eccentricities, interval directions and curvature limits. |
+| Polyline | Open two-segment line chain | Other bulges, concavities, topologies and output-cap boundaries. |
+
+The [pinned family ledger][history] contains the tested variant coordinates,
+oracles and explicit refusals; check it before adding any row. Differences from
+that source to merge `de72cb7313b69acf65fed3c79c8451536e6ed756` include shared
+angle/preview/Properties code and Trim tests, but not the offset source, kernel,
+worker-client or file-filter implementation directories. The merged worker
+and Properties reruns cover the affected integrated paths; use the exact diff
+and input/environment identity when deciding whether any earlier per-variant
+receipt remains applicable. Nonlocal variants, independent CAD and visible
+acceptance remain open, not implicitly passed by this reconciliation.
+
 ### Automated Runbook
 
 1. Pin a clean isolated checkout of the actual PR head; leave other worktrees and
