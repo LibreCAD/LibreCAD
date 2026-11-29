@@ -3602,6 +3602,47 @@ bool ac1024LayerMaterialSourceMatches(const LC_DwgAdvancedMetadata &metadata,
     defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
 DRW_Dictionary dictionaryFromMetadata(const LC_DwgAdvancedMetadata::DictionaryRecord &record);
 
+// Bind callback geometry and layer identity to the live model. Style, sidecars,
+// physical frame/geometry, and output disposition require separate proof.
+bool ac1024PlanarLineSourceMatches(RS_Graphic &graphic) {
+  const auto &metadata = graphic.dwgAdvancedMetadata();
+  const auto &source = metadata.dwgPlanarLineSource();
+  if (metadata.dwgPlanarLineSourceFailed() || !source) return false;
+  const auto typed = metadata.dwgMaterialTypedDeliveries().find(source->handle);
+  const auto *frame = uniqueDwgSourcePublication(metadata, source->handle);
+  if (typed == metadata.dwgMaterialTypedDeliveries().end() || typed->second.type != 19 ||
+      !frame || frame->m_version != DRW::AC1024 || frame->m_encodedType != 19 ||
+      frame->m_resolvedType != 19 || !frame->m_isEntity || frame->m_isCustomClass ||
+      typed->second.parent != frame->m_parentHandle ||
+      frame->m_carrier != DRW_DwgFramePublication::Carrier::Typed) return false;
+  const RS_Line *line = nullptr;
+  for (const auto *entity : graphic) {
+    if (!entity || entity->isDeleted()) continue;
+    if (line || entity->rtti() != RS2::EntityLine || entity->sourceHandle() != source->handle) return false;
+    line = dynamic_cast<const RS_Line *>(entity);
+    if (!line) return false;
+  }
+  for (unsigned i = 0; i < graphic.countBlocks(); ++i) {
+    const auto *block = graphic.blockAt(i);
+    if (block && !block->isDeleted()) return false;
+  }
+  const auto *layer = graphic.findLayer(QStringLiteral("0"));
+  if (!line || !layer || line->getLayer(false) != layer || source->layerRole != DRW::DwgHardPointer)
+    return false;
+  const auto *layerRecord = metadata.findLayerTableEntryByIdentity(layer->importedRecordId());
+  const auto *layerFrame = uniqueDwgSourcePublication(metadata, source->layerHandle);
+  if (!layerRecord || layerRecord->name != "0" || layerRecord->handle != source->layerHandle ||
+      !layerFrame || layerFrame->m_version != DRW::AC1024 ||
+      layerFrame->m_encodedType != DRW::DwgLayerObjectType ||
+      layerFrame->m_resolvedType != DRW::DwgLayerObjectType || layerFrame->m_isEntity ||
+      layerFrame->m_isCustomClass || layerFrame->m_parentHandle != layerRecord->parentHandle ||
+      (layerFrame->m_carrier != DRW_DwgFramePublication::Carrier::Typed &&
+       layerFrame->m_carrier != DRW_DwgFramePublication::Carrier::TypedAndRaw)) return false;
+  const auto start = line->getStartpoint(), end = line->getEndpoint();
+  return start.x == source->coordinates[0] && start.y == source->coordinates[1] && start.z == 0.0 &&
+      end.x == source->coordinates[2] && end.y == source->coordinates[3] && end.z == 0.0;
+}
+
 // This is only a callback/raw-source census for the first generated LINE
 // profile. Callback entry does not prove consumer retention, and the census
 // does not assign output dispositions or qualify unknown tails.
@@ -3839,7 +3880,8 @@ bool ac1024EmptyGroupSourceMatches(const LC_DwgAdvancedMetadata &metadata,
 // Target classes and output closure for unrelated root entries remain separate.
 bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
                                        std::uint32_t rootHandle,
-                                       std::uint32_t dictionaryHandle) {
+                                       std::uint32_t dictionaryHandle,
+                                       RS_Graphic &graphic) {
   if (metadata.sourceDwgVersion() != DRW::AC1024 || !rootHandle || !dictionaryHandle ||
       rootHandle == dictionaryHandle || metadata.materials().size() != 3u) return false;
   const auto &readEvidence = metadata.dwgReadEvidence();
@@ -3847,6 +3889,7 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
   if (!ac1024LtypeControlMatches(metadata)) return false;
   if (!metadata.buildDwgSourceGraph().complete()) return false;
   if (!ac1024LineMaterialDeliveryMatches(metadata)) return false;
+  if (!ac1024PlanarLineSourceMatches(graphic)) return false;
 #ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
   const auto &header = metadata.dwgHeaderMaterialSource();
   if (metadata.dwgHeaderMaterialSourceFailed() || !header ||
@@ -3982,6 +4025,7 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
 
 // Verify the retained carrier and dictionary before a layer names a material.
 bool hasDxfLayerMaterialCarrier(
+    RS_Graphic &graphic,
     const LC_DwgAdvancedMetadata &metadata,
     const std::set<std::uint32_t> &emittedObjects,
     std::uint32_t sourceRootHandle,
@@ -4004,7 +4048,7 @@ bool hasDxfLayerMaterialCarrier(
     if (metadata.sourceDwgVersion() != exportVersion) return false;
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
     if (exportVersion == DRW::AC1024) {
-      if (!ac1024DefaultMaterialSourcesMatch(metadata, sourceRootHandle, material->parentHandle)) {
+      if (!ac1024DefaultMaterialSourcesMatch(metadata, sourceRootHandle, material->parentHandle, graphic)) {
         RS_DEBUG->print(RS_Debug::D_WARNING,
                         "RS_FilterDXFRW: cannot bind the DWG default MATERIAL source graph");
         return false;
@@ -6351,6 +6395,9 @@ lcProjectDwgReadEvidenceForTest(const DwgReadObservations &observations,
   return captureDwgReadEvidence(reader, success, version, 0);
 }
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+Q_DECL_HIDDEN bool lcAc1024PlanarLineForTest(RS_Graphic &graphic) {
+  return ac1024PlanarLineSourceMatches(graphic);
+}
 Q_DECL_HIDDEN bool lcAc1024LineMaterialDeliveryForTest(const LC_DwgAdvancedMetadata &metadata) {
   return ac1024LineMaterialDeliveryMatches(metadata);
 }
@@ -8213,9 +8260,38 @@ void RS_FilterDXFRW::addPoint(const DRW_Point &data) {
 /**
  * Implementation of the method which handles line entities.
  */
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+// Older codecs expose only the 32-bit layer handle; they cannot supply the
+// role and wide-reference evidence needed by the bounded material profile.
+template<class Entity>
+auto captureDwgPlanarLineLayer(const Entity &entity, LC_DwgAdvancedMetadata::DwgPlanarLineSource &source, int)
+    -> decltype(entity.dwgLayerHandle(), entity.dwgLayerHandle64(), entity.dwgLayerHandleRole(), bool()) {
+  source.layerHandle = entity.dwgLayerHandle();
+  source.layerRole = entity.dwgLayerHandleRole();
+  // 5 is the DWG hard-pointer role; keep the fallback compilable with older codecs.
+  return source.layerHandle != 0 && source.layerHandle != DRW::NoHandle && source.layerRole == 5 &&
+      entity.dwgLayerHandle64() == source.layerHandle;
+}
+template<class Entity>
+bool captureDwgPlanarLineLayer(const Entity &, LC_DwgAdvancedMetadata::DwgPlanarLineSource &, long) { return false; }
+#endif
+
 void RS_FilterDXFRW::addLine(const DRW_Line &data) {
   // Fixed LINE type 19 was observed in the selected source frame trace.
   noteDwgMaterialTypedDelivery(data.handle, 19, data.parentHandle);
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+  if (m_graphic && m_dwgSourceCaptureActive) {
+    LC_DwgAdvancedMetadata::DwgPlanarLineSource source;
+    source.handle = data.handle;
+    source.coordinates = {{data.basePoint.x, data.basePoint.y, data.secPoint.x, data.secPoint.y}};
+    const bool valid = captureDwgPlanarLineLayer(data, source, 0) && data.eType == DRW::LINE && data.layer == "0" &&
+        std::all_of(source.coordinates.begin(), source.coordinates.end(), [](double value) { return std::isfinite(value); }) &&
+        data.basePoint.z == 0.0 && data.secPoint.z == 0.0 && data.thickness == 0.0 && data.xAxisAngle == 0.0 &&
+        data.extPoint.x == 0.0 && data.extPoint.y == 0.0 && data.extPoint.z == 1.0 &&
+        data.appData.empty() && data.extData.empty() && data.reactorHandles.empty() && data.xDictHandle == 0;
+    m_graphic->dwgAdvancedMetadata().noteDwgPlanarLineSource(source, valid);
+  }
+#endif
   RS_DEBUG->print("RS_FilterDXF::addLine");
 
   RS_Vector v1(data.basePoint.x, data.basePoint.y);
@@ -17715,7 +17791,7 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
         const auto found = materialCarrierCache.find(handle);
         if (found != materialCarrierCache.end()) return found->second;
         return materialCarrierCache.emplace(handle,
-            hasDxfLayerMaterialCarrier(metadata, m_dxfEmittedObjectHandles,
+            hasDxfLayerMaterialCarrier(g, metadata, m_dxfEmittedObjectHandles,
                                        sourceRootHandle, rootEntryName, exportVersion, handle)).first->second;
       };
 #if defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && \
@@ -18043,7 +18119,7 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
                   handle != audit->layers[i].sourceMaterialHandle) return false;
             }
             for (const auto handle : selectedMaterials)
-              if (!hasDxfLayerMaterialCarrier(current, m_dxfEmittedObjectHandles, sourceRootHandle, selectedRootNames,
+              if (!hasDxfLayerMaterialCarrier(g, current, m_dxfEmittedObjectHandles, sourceRootHandle, selectedRootNames,
                                               exportVersion, handle)) return false;
             return true;
           };

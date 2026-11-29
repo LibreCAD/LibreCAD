@@ -343,6 +343,14 @@ public:
     std::string blockName;
   };
 
+  // Bounded typed LINE callback geometry, not a physical DWG frame proof.
+  struct DwgPlanarLineSource {
+    std::uint32_t handle = DRW::NoHandle;
+    std::uint32_t layerHandle = DRW::NoHandle;
+    std::uint8_t layerRole = 0;
+    std::array<double, 4> coordinates{};
+  };
+
   enum class DwgSourceGraphStatus { Complete, Refused };
 
   // Writer-facing proof for a FIELDLIST that was read from DWG. This is
@@ -3535,6 +3543,8 @@ public:
     m_dwgMaterialFrameDeliveries.clear();
     m_dwgMaterialRawDeliveries.clear();
     m_dwgMaterialTypedDeliveries.clear();
+    m_dwgPlanarLineSource.reset();
+    m_dwgPlanarLineSourceFailed = false;
     m_dwgMaterialDeliveryFailed = false;
     m_dwgLtypeDeliveryHandles.clear();
     m_dwgLtypeDeliveryFailed = false;
@@ -3812,6 +3822,17 @@ public:
         m_dwgMaterialDeliveryFailed = true;
     } catch (...) { m_dwgMaterialDeliveryFailed = true; }
   }
+  void noteDwgPlanarLineSource(const DwgPlanarLineSource &source, bool valid) noexcept {
+    if (m_dwgPlanarLineSourceFailed) return;
+    if (!valid || m_dwgPlanarLineSource || !source.handle || source.handle == DRW::NoHandle) {
+      m_dwgPlanarLineSource.reset();
+      m_dwgPlanarLineSourceFailed = true;
+      return;
+    }
+    m_dwgPlanarLineSource = source;
+  }
+  const std::optional<DwgPlanarLineSource> &dwgPlanarLineSource() const noexcept { return m_dwgPlanarLineSource; }
+  bool dwgPlanarLineSourceFailed() const noexcept { return m_dwgPlanarLineSourceFailed; }
   bool dwgMaterialDeliveryFailed() const noexcept { return m_dwgMaterialDeliveryFailed; }
   const std::set<std::uint32_t> &dwgMaterialFrameDeliveries() const noexcept { return m_dwgMaterialFrameDeliveries; }
   const std::set<std::uint32_t> &dwgMaterialRawDeliveries() const noexcept { return m_dwgMaterialRawDeliveries; }
@@ -14169,6 +14190,8 @@ private:
   std::set<std::uint32_t> m_dwgMaterialFrameDeliveries;
   std::set<std::uint32_t> m_dwgMaterialRawDeliveries;
   std::map<std::uint32_t, DwgMaterialTypedDelivery> m_dwgMaterialTypedDeliveries;
+  std::optional<DwgPlanarLineSource> m_dwgPlanarLineSource;
+  bool m_dwgPlanarLineSourceFailed = false;
   bool m_dwgMaterialDeliveryFailed = false;
   std::set<std::uint32_t> m_dwgLtypeDeliveryHandles;
   bool m_dwgLtypeDeliveryFailed = false;

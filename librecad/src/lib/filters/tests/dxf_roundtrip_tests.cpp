@@ -99,6 +99,7 @@
 Q_DECL_HIDDEN LC_DwgAdvancedMetadata::DwgReadEvidence
 lcProjectDwgReadEvidenceForTest(const DwgReadObservations &, bool, DRW::Version, DRW::error);
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+Q_DECL_HIDDEN bool lcAc1024PlanarLineForTest(RS_Graphic &);
 Q_DECL_HIDDEN bool lcAc1024LineMaterialDeliveryForTest(const LC_DwgAdvancedMetadata &);
 Q_DECL_HIDDEN bool lcAc1024LtypeControlForTest(const LC_DwgAdvancedMetadata &);
 Q_DECL_HIDDEN bool lcAc1024EmptyGroupSourceForTest(
@@ -22021,6 +22022,92 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
 #if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
 #ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
     REQUIRE(lcAc1024LineMaterialDeliveryForTest(metadata));
+    REQUIRE(lcAc1024PlanarLineForTest(graphic));
+    struct MutatingLineFilter final : RS_FilterDXFRW {
+        int mutation = 0;
+        void addLine(const DRW_Line &inputLine) override {
+            auto line = inputLine;
+            switch (mutation) {
+            case 1: line.basePoint.z = 1; break;
+            case 2: line.thickness = 1; break;
+            case 3: line.extPoint.x = 1; break;
+            case 4: line.xDictHandle = 123; break;
+            case 5: line.reactorHandles.push_back(123); break;
+            case 6: line.basePoint.x = std::numeric_limits<double>::infinity(); break;
+            default: break;
+            }
+            RS_FilterDXFRW::addLine(line);
+        }
+    } mutatingLineFilter;
+    for (int mutation = 1; mutation <= 6; ++mutation) {
+        RS_Graphic damaged;
+        mutatingLineFilter.mutation = mutation;
+        REQUIRE(mutatingLineFilter.fileImport(damaged, QString::fromUtf8(input), RS2::FormatDWG2010));
+        CHECK(damaged.dwgAdvancedMetadata().dwgPlanarLineSourceFailed());
+        CHECK_FALSE(damaged.dwgAdvancedMetadata().dwgPlanarLineSource());
+    }
+    RS_Graphic corrected;
+    mutatingLineFilter.mutation = 0;
+    REQUIRE(mutatingLineFilter.fileImport(corrected, QString::fromUtf8(input), RS2::FormatDWG2010));
+    CHECK_FALSE(corrected.dwgAdvancedMetadata().dwgPlanarLineSourceFailed());
+    CHECK(lcAc1024PlanarLineForTest(corrected));
+    RS_Line* sourceLine = nullptr;
+    for (auto* entity : graphic) {
+        if (entity && !entity->isDeleted() && entity->rtti() == RS2::EntityLine) {
+            REQUIRE(sourceLine == nullptr);
+            sourceLine = static_cast<RS_Line*>(entity);
+        }
+    }
+    REQUIRE(sourceLine != nullptr);
+    const auto originalHandle = sourceLine->sourceHandle();
+    sourceLine->setSourceHandle(originalHandle + 1u);
+    CHECK_FALSE(lcAc1024PlanarLineForTest(graphic));
+    sourceLine->setSourceHandle(originalHandle);
+    CHECK(lcAc1024PlanarLineForTest(graphic));
+    RS_Layer otherLayer(QStringLiteral("OTHER"));
+    auto* originalLayer = sourceLine->getLayer();
+    sourceLine->setLayer(&otherLayer);
+    CHECK_FALSE(lcAc1024PlanarLineForTest(graphic));
+    sourceLine->setLayer(originalLayer);
+    CHECK(lcAc1024PlanarLineForTest(graphic));
+    RS_Layer foreignZero(QStringLiteral("0"));
+    sourceLine->setLayer(&foreignZero);
+    CHECK_FALSE(lcAc1024PlanarLineForTest(graphic));
+    sourceLine->setLayer(originalLayer);
+    CHECK(lcAc1024PlanarLineForTest(graphic));
+    auto &sourceSnapshot = const_cast<LC_DwgAdvancedMetadata::DwgPlanarLineSource &>(*metadata.dwgPlanarLineSource());
+    const auto originalLayerHandle = sourceSnapshot.layerHandle;
+    sourceSnapshot.layerHandle = originalLayerHandle + 1u;
+    CHECK_FALSE(lcAc1024PlanarLineForTest(graphic));
+    sourceSnapshot.layerHandle = originalLayerHandle;
+    const auto originalLayerRole = sourceSnapshot.layerRole;
+    sourceSnapshot.layerRole = 0;
+    CHECK_FALSE(lcAc1024PlanarLineForTest(graphic));
+    sourceSnapshot.layerRole = originalLayerRole;
+    CHECK(lcAc1024PlanarLineForTest(graphic));
+    // This predicate is geometry-only: pen edits need their own output gate.
+    const auto originalPen = sourceLine->getPen(false);
+    auto changedPen = originalPen;
+    changedPen.setWidth(RS2::WidthByBlock);
+    sourceLine->setPen(changedPen);
+    CHECK(lcAc1024PlanarLineForTest(graphic));
+    sourceLine->setPen(originalPen);
+    sourceLine->move(RS_Vector{1, 0});
+    CHECK_FALSE(lcAc1024PlanarLineForTest(graphic));
+    sourceLine->move(RS_Vector{-1, 0});
+    CHECK(lcAc1024PlanarLineForTest(graphic));
+    LC_DwgAdvancedMetadata sourceControls;
+    LC_DwgAdvancedMetadata::DwgPlanarLineSource localSource;
+    localSource.handle = originalHandle;
+    sourceControls.noteDwgPlanarLineSource(localSource, true);
+    CHECK(sourceControls.dwgPlanarLineSource());
+    sourceControls.noteDwgPlanarLineSource(localSource, true);
+    CHECK(sourceControls.dwgPlanarLineSourceFailed());
+    CHECK_FALSE(sourceControls.dwgPlanarLineSource());
+    sourceControls.clear();
+    CHECK_FALSE(sourceControls.dwgPlanarLineSourceFailed());
+    sourceControls.noteDwgPlanarLineSource(localSource, false);
+    CHECK(sourceControls.dwgPlanarLineSourceFailed());
     LC_DwgAdvancedMetadata duplicateBeforeLimit;
     duplicateBeforeLimit.noteDwgMaterialFrameDelivery(1u);
     CHECK_FALSE(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
