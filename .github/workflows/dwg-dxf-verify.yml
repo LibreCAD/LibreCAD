@@ -268,6 +268,8 @@ jobs:
         if: matrix.vcvars_arch == 'x64'
         run: |
           set QT_QPA_PLATFORM=offscreen
+          set PYTHONDONTWRITEBYTECODE=1
+          python -m unittest discover -s scripts -p test_run_offset_trim_profile_matrix.py -v || exit /b 1
           set LC_OFFSET_HYPERBOLA_HIGH_ORIGIN=1
           set LC_OFFSET_HYPERBOLA_VERY_HIGH_ORIGIN=
           python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe hyperbola --profile 19 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\hyperbola" --summary-json "%RUNNER_TEMP%\offset-source-profiles\hyperbola.json" || exit /b 1
