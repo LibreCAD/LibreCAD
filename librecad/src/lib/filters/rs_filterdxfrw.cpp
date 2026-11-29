@@ -12952,6 +12952,20 @@ bool isDefaultMaterialPlotSource(const QByteArray &bytes, const DRW_DxfIdentityS
 }
 #endif
 
+bool matchesMaterialAsciiGroup(const QByteArray &bytes, const DRW_DxfPhysicalRecordSpan &span,
+                               int expectedCode, const std::string &expectedValue) {
+  if (span.beginOffset >= span.endOffset || span.endOffset > static_cast<std::size_t>(bytes.size())) return false;
+  const auto chunk = bytes.mid(static_cast<int>(span.beginOffset), static_cast<int>(span.endOffset - span.beginOffset));
+  const auto first = chunk.indexOf('\n');
+  const auto second = first < 0 ? -1 : chunk.indexOf('\n', first + 1);
+  if (first < 0 || second != chunk.size() - 1) return false;
+  auto raw = chunk.mid(first + 1, second - first - 1);
+  if (raw.endsWith('\r')) raw.chop(1);
+  bool valid = false;
+  const int code = chunk.left(first).trimmed().toInt(&valid);
+  return valid && code == expectedCode && raw.toStdString() == expectedValue;
+}
+
 // A simple-profile early exit must not make explicit replay skip source checks.
 bool hasUnverifiedMaterialAttributes(const std::vector<DRW_DxfPhysicalEntitySource> &records,
                                      const LC_DwgAdvancedMetadata &metadata,
@@ -12978,17 +12992,10 @@ bool hasUnverifiedMaterialAttributes(const std::vector<DRW_DxfPhysicalEntitySour
             span.beginOffset >= span.endOffset || span.endOffset > static_cast<std::size_t>(bytes.size()))
           return true;
         seenWidth = true;
-        const auto chunk = bytes.mid(static_cast<int>(span.beginOffset), static_cast<int>(span.endOffset - span.beginOffset));
-        const auto first = chunk.indexOf('\n');
-        const auto second = first < 0 ? -1 : chunk.indexOf('\n', first + 1);
-        if (first < 0 || second != chunk.size() - 1) return true;
-        auto raw = chunk.mid(first + 1, second - first - 1);
-        if (raw.endsWith('\r')) raw.chop(1);
-        bool validCode = false, validWidth = false;
-        const int code = chunk.left(first).trimmed().toInt(&validCode);
-        const int width = raw.trimmed().toInt(&validWidth);
-        if (!validCode || code != 370 || !validWidth || width != -1 ||
-            raw.toStdString() != record.rawValues[i]) return true;
+        bool validWidth = false;
+        const int width = QString::fromStdString(record.rawValues[i]).trimmed().toInt(&validWidth);
+        if (!validWidth || width != -1 || !matchesMaterialAsciiGroup(bytes, span, 370, record.rawValues[i]))
+          return true;
       } else if (!depth && group.code() == 5) {
         std::uint32_t handle = 0;
         if (parseDxfCarrierHandle(group, handle) && metadata.dxfMaterialTrueColorFallback(handle)) return true;
@@ -13003,7 +13010,7 @@ bool hasUnverifiedMaterialAttributes(const std::vector<DRW_DxfPhysicalEntitySour
 // ASCII AC1021-AC1032 model-space POINT/LINE/CIRCLE/ARC/ELLIPSE/LWPOLYLINE
 // profile. Other source shapes may use the explicitly opted-in replay path.
 bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesSource &source,
-    LC_DwgAdvancedMetadata::DxfMaterialTrueColorFallbacks &fallbacks, bool &sourceConflict) {
+    const QByteArray &bytes, LC_DwgAdvancedMetadata::DxfMaterialTrueColorFallbacks &fallbacks, bool &sourceConflict) {
   if (source.status != DRW_DxfEntitiesSource::Status::Complete ||
       !supportsAutomaticMaterialVersion(source.version) || source.binary || source.records.empty() ||
       source.records.size() > 4096u)
@@ -13136,6 +13143,10 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
         if (subclass != 2 || group.type() != DRW_Variant::DOUBLE || !validRaw ||
             value != 0.0 || group.content.d != value) return false;
       } else if (code == 62 || code == 370 || code == 420) {
+        if (record.spans.size() != record.groups.size() ||
+            !matchesMaterialAsciiGroup(bytes, record.spans[index], code, raw)) {
+          sourceConflict = true; return false;
+        }
         bool validRaw = false;
         const int value = QString::fromStdString(raw).toInt(&validRaw);
         if (subclass != 1 || group.type() != DRW_Variant::INTEGER || !validRaw || value != group.content.i) {
@@ -13940,7 +13951,7 @@ void RS_FilterDXFRW::addDxfEntitiesSource(const DRW_DxfEntitiesSource &source) {
   try {
     LC_DwgAdvancedMetadata::DxfMaterialTrueColorFallbacks fallbacks;
     bool sourceConflict = false;
-    if (!hasSimpleMaterialEntities(*m_graphic, source, fallbacks, sourceConflict)) {
+    if (!hasSimpleMaterialEntities(*m_graphic, source, m_dxfAutomaticMaterialBytes, fallbacks, sourceConflict)) {
       metadata.rejectDxfMaterialAutomaticReplay();
       // The simple-profile checker can stop before reaching appearance fields.
       // Explicit replay must not bypass source/delivery comparisons.
