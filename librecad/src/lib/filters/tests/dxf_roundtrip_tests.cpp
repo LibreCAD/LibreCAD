@@ -60,6 +60,8 @@
 #include "lc_dwgadvancedmetadata.h"
 #include "lc_filtertestsupport.h"
 #include "lc_hatchassociation.h"
+#include "lc_graphicvariables.h"
+#include "lc_formatter.h"
 #include "lc_linetype.h"
 #include "lc_linetypenames.h"
 #include "lc_mleader.h"
@@ -19533,6 +19535,9 @@ TEST_CASE("DXF ANGDIR preserves its specified rotation direction", "[dxf][header
         REQUIRE(filter.fileImport(graphic, QString::fromStdString(src), RS2::FormatDXFRW));
         graphic.onLoadingCompleted();
         CHECK(graphic.areAnglesCounterClockWise() == (raw == 0));
+        LC_Formatter formatter(nullptr);
+        formatter.updateByGraphic(&graphic);
+        CHECK(formatter.adjustRelativeAngleSignByBasis(0.5) == Catch::Approx(raw == 0 ? 0.5 : -0.5));
         CHECK(graphic.getVariableInt("$ANGDIR", -1) == raw);
         REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
         std::ifstream in(out);
@@ -19551,5 +19556,26 @@ TEST_CASE("DXF ANGDIR preserves its specified rotation direction", "[dxf][header
         CHECK(found);
         std::filesystem::remove(src);
         std::filesystem::remove(out);
+    }
+}
+
+
+TEST_CASE("Graphic variable copy preserves angular base independently of grid", "[dxf][header][angbase][system-codec]") {
+    ensureSettings();
+    for (const bool isometric : {false, true}) {
+        RS_Graphic source;
+        source.addVariable("$ANGBASE", 0.75, 50);
+        source.addVariable("$SNAPSTYLE", isometric, 70);
+        LC_GraphicVariables values;
+        values.loadFromVars(&source);
+        CHECK(values.getAnglesBase() == Catch::Approx(0.75));
+        RS_Graphic target;
+        values.setAnglesCounterClockwise(isometric);
+        target.setAnglesCounterClockwise(!isometric);
+        values.saveToVars(&target);
+        CHECK(target.getVariableDouble("$ANGBASE", -1.0) == Catch::Approx(0.75));
+        CHECK(target.getVariableBool("$SNAPSTYLE", !isometric) == isometric);
+        CHECK(target.areAnglesCounterClockWise() == isometric);
+        CHECK(target.getVariableInt("$ANGDIR", -1) == (isometric ? 0 : 1));
     }
 }

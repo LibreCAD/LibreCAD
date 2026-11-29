@@ -46,8 +46,8 @@ void LC_GraphicVariables::loadFromVars(const RS_Graphic* g) {
 void LC_GraphicVariables::saveToVars(RS_Graphic* g) const {
     g->addVariable("$GRIDMODE", m_gridOn, 70);
     g->addVariable("$SNAPSTYLE", m_isometricGrid, 70);
-    g->addVariable("$ANGBASE", m_isometricGrid, 50);
-    g->addVariable("$ANGDIR", !m_anglesCounterClockWise, 70);
+    g->setAnglesBase(m_anglesBase);
+    g->setAnglesCounterClockwise(m_anglesCounterClockWise);
     g->addVariable("$DIMSTYLE", m_dimStyle, 2);
     g->addVariable("$SNAPISOPAIR", m_gridViewType, 70);
     g->addVariable("$PINSBASE", m_paperInsertionBase, 10);
