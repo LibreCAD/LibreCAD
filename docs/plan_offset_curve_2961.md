@@ -99,7 +99,7 @@ then update the plan and push to the PR in batches that let CI finish.
 | Slice | State / dependency | Smallest next action and done evidence |
 | --- | --- | --- |
 | A. Merged random-order sanitizer | **Failed** at ellipse profile 12, cutter first (row 24); 20 of 104 cases were not reached. Three isolated samples of the row passed. | Preserve the report and logs below. Investigate with B, then run the full `[lc-offsetcurve][trim-action]` selector with seed 3193 after any justified fix; reconcile all 104 discovered identities, generator counts, binary hashes and sanitizer logs. A passing rerun does not erase either failure or enable leak claims. |
-| B. Intermittent worker failures | **In progress**: the retry timeout was reproduced with the second worker still observed running at the overall deadline; high-origin and ellipse failures remain separately unresolved. | Preserve the reports and deterministic cancellation regression below. Assess whether the two sequential worker exchanges can be shortened without weakening limits, isolation, accounting or atomic publication; compare Release and sanitizer behavior on supported configurations. Return to the verified eight-case selection with high-origin row 0 pinned, then the 13-case selection with ellipse row 24 pinned. These omit earlier cases and are diagnostic only. For a demonstrated product defect, add a failing regression, fix the responsible existing owner, and rerun focused plus affected matrix rows. Do not infer the ultimate cause from a passing retry, treat sanitizer timing as Release performance, or raise production deadlines. |
+| B. Intermittent worker failures | **In progress**: the retry timeout was reproduced with the second worker still observed running at the overall deadline; later shortened runs passed, but high-origin and ellipse failures remain separately unresolved. | Preserve the reports and deterministic cancellation regression below. Assess whether the two sequential worker exchanges can be shortened without weakening limits, isolation, accounting or atomic publication; compare Release and sanitizer behavior on supported configurations. The eight- and 13-case diagnostic reruns below omitted 71 earlier cases and cannot close the full lane. For a demonstrated product defect, add a failing regression, fix the responsible existing owner, and rerun focused plus affected matrix rows. Do not infer the ultimate cause from a passing retry, treat sanitizer timing as Release performance, or raise production deadlines. |
 | C. Coverage reconciliation | **In progress**: representative rows and shared test coverage are reconciled below; A and nonlocal evidence remain. | Compare the documented admitted variants and applicable file/Trim rows against existing source-pinned receipts by identity and configuration. List exact uncovered tuples, their test selector and runner; execute only missing or invalidated rows, including a nonzero-assertion check. Preserve explicit refusal boundaries. If no rows are missing, record the reconciliation rather than inventing new product work. |
 | D. Candidate GUI | **External dependency:** observable desktop control or operator, fixed candidate artifact and disposable fixtures. | Run the walkthrough below, especially changing source across all nine families including parabola, source highlight, cancel/stale/self-selection and undo/redo. Retain paired screenshots and artifact/profile identities. Log each unavailable interaction as open, not a pass. |
 | E. Independent CAD and deployment | **External dependencies:** independent CAD/AutoCAD operator, release signing authority and macOS 14.4. | Run Steps 3-4 independently against identified artifacts. Record audit, visual geometry and save/reopen, then signature/notarization and real 14.4 worker-backed edit. ODA conversion, ad-hoc packaging and current-host execution do not substitute for those checks. |
@@ -254,6 +254,24 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 ## Recent Evidence
 
+- The order-preserved eight-case diagnostic subsequently passed **8,092
+  assertions / 8 cases**, with high-origin row 0 pinned; the 13-case
+  diagnostic passed **23,738 assertions / 13 cases**, with high-origin row 0
+  and ellipse row 24 pinned. Both used seed 3193, opt-in 10 ms sampled
+  diagnostics and the unchanged production preview deadline; each omitted
+  71 earlier cases. Discovery and observed case identities matched; the
+  13-case report contains all 240 hyperbola timing entries, with no matching
+  ASan/UBSan diagnostic. Its sampled retry Trim Two preview was 1,941 ms,
+  high-origin row 0 was 947 ms and ellipse row 24 was 1,101 ms. Sampling can
+  miss transitions or change timing; leak detection was disabled. Reports,
+  output and inventories use `/private/tmp/offset-3193-trace-shared8-v2-`
+  and `/private/tmp/offset-3193-trace-shared13-v2-`. These successes do not
+  erase the previous failures or replace the full 104-case randomized lane.
+- A desktop-control attempt against the merged qmake candidate at
+  `/private/tmp/offset-3193-qmake-85652b3/LibreCAD.app` timed out before
+  returning an observable app state. The desktop inventory contains several
+  LibreCAD instances with the same identifier, so the candidate window could
+  not be distinguished or controlled. No visible acceptance is claimed.
 - A repeated seed-3193 two-case ASan/UBSan diagnostic reproduced the retry
   failure on attempt six after five passes, before any Release controls in
   that batch. The sampler reported `Both=true`, **2,009 ms** elapsed and
