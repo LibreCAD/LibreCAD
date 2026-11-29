@@ -3030,6 +3030,21 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
       CHECK_FALSE(probe.fileExport(indexedConflict, QString::fromStdString(output), format));
       { std::ifstream retained(output, std::ios::binary);
         CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      // A non-simple indexed source can exit before the lineweight field.
+      auto indexedNonSimple = indexed;
+      const auto widthAt = indexedNonSimple.find("370\n25\n"); REQUIRE(widthAt != std::string::npos);
+      indexedNonSimple.insert(widthAt, "6\nCONTINUOUS\n");
+      writeText(source, indexedNonSimple);
+      for (const bool mismatch : {true, false}) {
+        probe.alterTypedWidth = mismatch;
+        RS_Graphic nonSimple;
+        REQUIRE(probe.fileImport(nonSimple, QString::fromStdString(source), format));
+        writeText(output, sentinel);
+        CHECK_FALSE(probe.fileExport(nonSimple, QString::fromStdString(output), format));
+        { std::ifstream retained(output, std::ios::binary);
+          CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      }
+      writeText(source, indexed);
       probe.alterTypedWidth = false; probe.alterPhysicalWidth = true;
       RS_Graphic indexedPhysicalConflict;
       REQUIRE(probe.fileImport(indexedPhysicalConflict, QString::fromStdString(source), format));
@@ -4141,7 +4156,17 @@ TEST_CASE("Opt-in sparse material binds block entity source ownership",
       std::ifstream retained(output, std::ios::binary);
       CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
     }
-    filter.alterBlockAci = false;
+    // Block-child widths are also outside the checked source profile.
+    auto weightedBlock = original;
+    const auto blockAt = weightedBlock.find("8\n0\n347\nA1\n"); REQUIRE(blockAt != std::string::npos);
+    weightedBlock.insert(blockAt + std::string("8\n0\n").size(), "370\n25\n");
+    writeText(source, weightedBlock); filter.alterBlockAci = false;
+    RS_Graphic weightedRefused;
+    REQUIRE(filter.fileImport(weightedRefused, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(weightedRefused, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
     writeText(source, original);
     RS_Graphic retry;
     REQUIRE(filter.fileImport(retry, QString::fromStdString(source), RS2::FormatDXFRW));
