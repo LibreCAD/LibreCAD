@@ -202,7 +202,11 @@ struct DxfDwgMaterialFinalCheck {
       return lc_dwg_material_plan::sourceObjectIdentity(
           *writer, source, writer->remapHandle(source), kind, writer->remapHandle(owner), 0);
     };
-    if (!object(plan->dictionary, "DICTIONARY", plan->root) ||
+    // Zero is the inventory API's owner wildcard; staged inspection above
+    // independently checks the root dictionary's explicit zero owner.
+    if (!lc_dwg_material_plan::sourceObjectIdentity(*writer, plan->root, 0xCu, "DICTIONARY", 0u, 0) ||
+        !lc_dwg_material_plan::sourceObjectIdentity(*writer, plan->group, 0xDu, "DICTIONARY", 0xCu, 0) ||
+        !object(plan->dictionary, "DICTIONARY", plan->root) ||
         !object(plan->plot, "ACDBDICTIONARYWDFLT", plan->root) ||
         !object(plan->placeholder, "ACDBPLACEHOLDER", plan->plot)) return false;
     for (const auto &material : plan->materials)
@@ -18848,7 +18852,11 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
         return rm != handleRemap.end() ? rm->second : h;
       };
       DRW_Dictionary dict = dictionaryFromMetadata(d);
-      dict.handle = remapOf(d.handle);
+      bool sourceBound = false;
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+      sourceBound = dwgMaterialPlan && d.handle == dwgMaterialPlan->dictionary;
+#endif
+      dict.handle = sourceBound ? d.handle : remapOf(d.handle);
       // Owner: re-point a child of the source root at C (handle 0 ->
       // writeObjectOwner emits "C"). If the explicit parent is itself an
       // emitted dict, keep it (remapped); otherwise fall back to C so the
@@ -18865,7 +18873,7 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
       for (auto &entry : dict.m_entries) {
         if (emittedObjectHandles.count(entry.m_handle) == 0)
           continue;
-        entry.m_handle = remapOf(entry.m_handle);
+        if (!sourceBound) entry.m_handle = remapOf(entry.m_handle);
         keptEntries.push_back(entry);
       }
       dict.m_entries = std::move(keptEntries);
@@ -18934,6 +18942,11 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
 
     if (!handleRemap.empty())
       m_dxfW->setHandleRemap(handleRemap);
+
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+    if (dwgMaterialPlan && !lc_dwg_material_plan::registerGeneratedDictionaries(
+            *m_dxfW, dwgMaterialPlan->root, dwgMaterialPlan->group, 0)) return false;
+#endif
 
 #ifdef LIBRECAD_SYSTEM_LIBDXFRW
     if (exportVersion >= DRW::AC1015) {

@@ -128,6 +128,11 @@ public:
 };
 
 namespace {
+template<typename Writer>
+auto generatedDictionaryRegistrationAvailable(Writer &writer, int)
+    -> decltype(writer.setGeneratedDictionarySourceHandles(1u, 2u), bool()) { return true; }
+template<typename Writer>
+bool generatedDictionaryRegistrationAvailable(Writer &, long) { return false; }
 
 void ensureSettings() {
   static int argc = 1;
@@ -22833,7 +22838,7 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     struct MaterialSnapshotWriter final : RS_FilterDXFRW {
         dxfRW& output;
         std::vector<DRW_Material> values;
-        bool emitted = false, lineEmitted = false, sourceIdentities = false;
+        bool emitted = false, lineEmitted = false, sourceIdentities = false, generatedBound = false;
         bool rejectedWrongIdentity = false;
         enum : std::uint32_t { sourceLine = 0xA80u };
         MaterialSnapshotWriter(dxfRW& writer, const std::vector<DRW_Material>& source)
@@ -22878,6 +22883,15 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
             rejectedWrongIdentity = rejectedWrongIdentity &&
                 !lc_dwg_material_plan::sourceObjectIdentity(output, 0xB00u,
                     output.remapHandle(0xB00u), "DICTIONARY", 0xDu, 0);
+            if (generatedBound) {
+                sourceIdentities = sourceIdentities &&
+                    lc_dwg_material_plan::sourceObjectIdentity(output, 0xCu, 0xCu, "DICTIONARY", 0u, 0) &&
+                    lc_dwg_material_plan::sourceObjectIdentity(output, 0xDu, 0xDu, "DICTIONARY", 0xCu, 0);
+                rejectedWrongIdentity = rejectedWrongIdentity &&
+                    !lc_dwg_material_plan::sourceObjectIdentity(output, 0xCu, 0xCu, "DICTIONARY", 0xDu, 0) &&
+                    !lc_dwg_material_plan::sourceObjectIdentity(output, 0xDu, 0xDu, "DICTIONARY", 0xEu, 0) &&
+                    !lc_dwg_material_plan::sourceObjectIdentity(output, 0xB10u, 0xB10u, "DICTIONARY", 0xCu, 0);
+            }
             for (const auto& material : values) {
                 const auto emittedHandle = output.remapHandle(material.handle);
                 const auto owner = output.remapHandle(material.parentHandle);
@@ -22899,6 +22913,8 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     CHECK_FALSE(lc_dwg_material_plan::sourceObjectIdentity(unavailable, 1u, 2u, "MATERIAL", 3u, 0));
     CHECK_FALSE(lc_dwg_material_plan::sourceEntityIdentity(unavailable, 1u, 2u, 3u, 0));
     CHECK_FALSE(lc_dwg_material_plan::enableSourceInventory(unavailable, 0));
+    CHECK_FALSE(lc_dwg_material_plan::registerGeneratedDictionaries(unavailable, 0xCu, 0xDu, 0));
+    CHECK_FALSE(generatedDictionaryRegistrationAvailable(unavailable, 0));
     const lc::test::OutputDirectory snapshotDirectory("lc_ac1024_material_snapshot_output");
     for (bool binary : {false, true}) {
         const auto path = snapshotDirectory.file(binary ? "binary.dxf" : "ascii.dxf");
@@ -22914,13 +22930,18 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
             material.reactorHandles = {dictionary.handle};
             dictionary.m_entries.push_back({material.m_name, material.handle});
         }
-        writer.setNamedDictObjects({dictionary});
-        writer.setRootDictEntries({{"ACAD_MATERIAL", writer.toHexStrHandle(dictionary.handle)}});
         const bool identitiesSupported = lc_dwg_material_plan::sourceIdentityQueriesAvailable(writer, 0);
         if (identitiesSupported) {
             REQUIRE(lc_dwg_material_plan::enableSourceInventory(writer, 0));
-            writer.setHandleRemap({{0xA00u, 0xA10u}});
+            writer.setHandleRemap({{0xA00u, 0xA10u}, {0xB00u, 0xB10u}});
+            if (generatedDictionaryRegistrationAvailable(writer, 0)) {
+                REQUIRE(lc_dwg_material_plan::registerGeneratedDictionaries(writer, 0xCu, 0xDu, 0));
+                adapter.generatedBound = true;
+            }
         }
+        writer.setNamedDictObjects({dictionary});
+        writer.setRootDictEntries({{"ACAD_MATERIAL", writer.toHexStrHandle(
+            identitiesSupported ? 0xB10u : dictionary.handle)}});
         bool alterExpected = true;
         unsigned inspections = 0;
         REQUIRE(writer.setDxfObjectsWriteInspector([&](const dxfRW::DxfObjectsWriteView& view) {
@@ -22937,13 +22958,24 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
         CHECK(lc::test::fileBytes(path) == sentinel);
         REQUIRE(inspections == 1u);
         alterExpected = false;
+        if (identitiesSupported) {
+            // Two source records cannot claim the same emitted handle.
+            writer.setHandleRemap({{0xA00u, 0xA10u}, {0xB00u, 0xA10u}});
+            writer.setRootDictEntries({{"ACAD_MATERIAL", writer.toHexStrHandle(0xA10u)}});
+            CHECK_FALSE(writer.write(&adapter, DRW::AC1024, binary));
+            CHECK(lc::test::fileBytes(path) == sentinel);
+            writer.setHandleRemap({{0xA00u, 0xA10u}, {0xB00u, 0xB10u}});
+            writer.setRootDictEntries({{"ACAD_MATERIAL", writer.toHexStrHandle(0xB10u)}});
+        }
+        const auto beforeRetry = inspections;
         REQUIRE(writer.write(&adapter, DRW::AC1024, binary));
-        CHECK(inspections == 2u);
+        CHECK(inspections == beforeRetry + 1u);
         CHECK(lc::test::fileBytes(path) != sentinel);
         if (identitiesSupported) {
             CHECK(adapter.sourceIdentities);
             CHECK(adapter.rejectedWrongIdentity);
             CHECK(writer.remapHandle(0xA00u) == 0xA10u);
+            CHECK(writer.remapHandle(0xB00u) == 0xB10u);
         }
         for (std::size_t i = 0; i < sourceMaterials.size(); ++i) {
             CHECK(sourceMaterials[i].handle == metadata.materials()[i].dwgMaterialSnapshot->handle);

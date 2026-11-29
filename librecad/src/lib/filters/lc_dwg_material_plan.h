@@ -76,6 +76,15 @@ auto enableSourceInventory(Writer &writer, int)
 template<typename Writer>
 bool enableSourceInventory(Writer &, long) { return false; }
 
+template<typename Writer>
+auto registerGeneratedDictionaries(Writer &writer, std::uint32_t root,
+                                   std::uint32_t group, int)
+    -> decltype(writer.setGeneratedDictionarySourceHandles(root, group), bool()) {
+  return writer.setGeneratedDictionarySourceHandles(root, group);
+}
+template<typename Writer>
+bool registerGeneratedDictionaries(Writer &, std::uint32_t, std::uint32_t, long) { return false; }
+
 #ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
 struct DxfDwgMaterialPlan {
   std::uint32_t root = 0, group = 0, dictionary = 0, plot = 0, placeholder = 0;
