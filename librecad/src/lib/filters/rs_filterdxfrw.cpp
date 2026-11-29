@@ -3632,26 +3632,29 @@ bool hasDxfLayerMaterialCarrier(
   // unique retained source frame still reparses to that exact model. This
   // guard does not itself authorize material output.
   if (material && material->dwgMaterialSnapshot) {
-    const LC_DwgAdvancedMetadata::RawObjectRecord *source = nullptr;
-    for (const auto &raw : metadata.rawObjects()) {
-      if (raw.handle != handle) continue;
-      if (source) return false;
-      source = &raw;
-    }
-    if (!source || source->replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
-        metadata.sourceDwgVersion() != exportVersion ||
-        !drwInspectDwgMaterialSourceState(rawObjectFromMetadata(*source),
-                                         *material->dwgMaterialSnapshot,
-                                         exportVersion))
-      return false;
+    if (metadata.sourceDwgVersion() != exportVersion) return false;
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
-    if (metadata.sourceDwgVersion() == DRW::AC1024 &&
-        !ac1024DefaultMaterialSourcesMatch(metadata, sourceRootHandle, material->parentHandle)) {
-      RS_DEBUG->print(RS_Debug::D_WARNING,
-                      "RS_FilterDXFRW: cannot bind the DWG default MATERIAL source graph");
-      return false;
-    }
+    if (exportVersion == DRW::AC1024) {
+      if (!ac1024DefaultMaterialSourcesMatch(metadata, sourceRootHandle, material->parentHandle)) {
+        RS_DEBUG->print(RS_Debug::D_WARNING,
+                        "RS_FilterDXFRW: cannot bind the DWG default MATERIAL source graph");
+        return false;
+      }
+    } else
 #endif
+    {
+      const LC_DwgAdvancedMetadata::RawObjectRecord *source = nullptr;
+      for (const auto &raw : metadata.rawObjects()) {
+        if (raw.handle != handle) continue;
+        if (source) return false;
+        source = &raw;
+      }
+      if (!source || source->replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
+          !drwInspectDwgMaterialSourceState(rawObjectFromMetadata(*source),
+                                           *material->dwgMaterialSnapshot,
+                                           exportVersion))
+        return false;
+    }
   }
 #endif
   if (material && material->requiresRawDxfReplay) {
