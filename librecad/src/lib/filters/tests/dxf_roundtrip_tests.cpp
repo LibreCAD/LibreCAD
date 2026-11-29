@@ -21025,4 +21025,38 @@ TEST_CASE("Private plane and corner sidecars survive edit and output",
     REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
     RS_Graphic reopened;
     REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    int circlesRead = 0, solidsRead = 0, facesRead = 0;
+    for (const auto* entity : reopened) {
+        if (!entity) continue;
+        if (entity->rtti() == RS2::EntityCircle) {
+            const auto* restored = static_cast<const RS_Circle*>(entity);
+            CHECK(restored->getCenter().x == Catch::Approx(6));
+            CHECK(restored->getCenter().y == Catch::Approx(1));
+            for (const auto& value : restored->getDrwExtData())
+                if (value && value->code() == 1011 && value->type() == DRW_Variant::COORD && value->content.v) {
+                    CHECK(value->content.v->z == Catch::Approx(-1));
+                    ++circlesRead;
+                }
+        } else if (entity->rtti() == RS2::EntitySolid) {
+            const auto* restored = static_cast<const RS_Solid*>(entity);
+            CHECK(restored->getData().corners[0].x == Catch::Approx(5));
+            CHECK(restored->getData().corners[0].y == Catch::Approx(-1));
+            for (const auto& value : restored->getDrwExtData())
+                if (value && value->code() >= 1010 && value->code() <= 1013 &&
+                    value->type() == DRW_Variant::COORD && value->content.v) {
+                    CHECK(value->content.v->z == Catch::Approx(3));
+                    ++solidsRead;
+                }
+        } else if (entity->rtti() == RS2::EntityPolyline) {
+            for (const auto& value : entity->getDrwExtData())
+                if (value && value->code() >= 1010 && value->code() <= 1013 &&
+                    value->type() == DRW_Variant::COORD && value->content.v) {
+                    CHECK(value->content.v->z == Catch::Approx(heights[value->code() - 1010]));
+                    ++facesRead;
+                }
+        }
+    }
+    CHECK(circlesRead == 1);
+    CHECK(solidsRead == 4);
+    CHECK(facesRead == 4);
 }
