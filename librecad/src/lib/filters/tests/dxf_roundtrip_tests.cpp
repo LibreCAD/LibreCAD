@@ -21353,6 +21353,60 @@ TEST_CASE("Generated TEXT and MTEXT transformed application XDATA reaches DXF",
 }
 
 #ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+TEST_CASE("AC1024 layer source capture is bounded and isolated",
+          "[system-codec][material-snapshot]") {
+    LC_DwgAdvancedMetadata metadata;
+    DRW_UnsupportedObject raw;
+    raw.m_version = DRW::AC1024;
+    raw.m_objectType = 51;
+    raw.m_handle = 0x10u;
+    raw.m_objectOffset = 42u;
+    raw.m_rawBytes = {0x12u, 0x34u};
+    raw.m_objectSize = 2u;
+    raw.m_bodyBitSize = 8u;
+    const auto space = DRW_DwgFrameOffsetSpace::DecodedBuffer;
+    metadata.addDwgAc1024LayerSource(raw, 42u, 7u, space);
+    REQUIRE(metadata.dwgLayerSources().size() == 1u);
+    const auto copy = metadata.dwgLayerSources().at(0x10u).raw;
+    REQUIRE(copy);
+    raw.m_rawBytes.front() = 0u;
+    CHECK(copy->m_rawBytes.front() == 0x12u);
+    CHECK(metadata.dwgLayerSources().at(0x10u).ordinal == 7u);
+    metadata.addDwgAc1024LayerSource(raw, 42u, 7u, space);
+    CHECK(metadata.dwgLayerSourceCaptureFailed());
+    CHECK(metadata.dwgLayerSources().empty());
+    metadata.clear();
+    CHECK_FALSE(metadata.dwgLayerSourceCaptureFailed());
+    for (unsigned i = 0; i < 3u; ++i) {
+        raw.m_handle = 0x10u + i;
+        metadata.addDwgAc1024LayerSource(raw, 42u, i, space);
+    }
+    REQUIRE(metadata.dwgLayerSources().size() == 3u);
+    raw.m_handle = 0x20u;
+    metadata.addDwgAc1024LayerSource(raw, 42u, 4u, space);
+    CHECK(metadata.dwgLayerSourceCaptureFailed());
+    CHECK(metadata.dwgLayerSources().empty());
+    metadata.clear();
+    raw.m_rawBytes.assign(1024u, 0u);
+    raw.m_objectSize = 1024u;
+    metadata.addDwgAc1024LayerSource(raw, 42u, 0u, space);
+    REQUIRE(metadata.dwgLayerSources().size() == 1u);
+    CHECK(metadata.dwgLayerSources().begin()->second.raw->m_rawBytes.size() == 1024u);
+    metadata.clear();
+    raw.m_rawBytes.assign(1025u, 0u);
+    raw.m_objectSize = 1025u;
+    metadata.addDwgAc1024LayerSource(raw, 42u, 0u, space);
+    CHECK(metadata.dwgLayerSourceCaptureFailed());
+    CHECK(metadata.dwgLayerSources().empty());
+    metadata.clear();
+    raw.m_rawBytes.assign(2u, 0u);
+    raw.m_objectSize = 2u;
+    metadata.addDwgAc1024LayerSource(raw, 42u, 0u,
+                                   static_cast<DRW_DwgFrameOffsetSpace>(255));
+    CHECK(metadata.dwgLayerSourceCaptureFailed());
+    CHECK(metadata.dwgLayerSources().empty());
+}
+
 TEST_CASE("DWG material snapshots retain bounded source state without enabling replay",
           "[system-codec][material-snapshot]") {
     LC_DwgAdvancedMetadata metadata;
@@ -21402,6 +21456,23 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
     RS_FilterDXFRW filter;
     REQUIRE(filter.fileImport(graphic, QString::fromUtf8(source), RS2::FormatDWG2010));
     const auto& metadata = graphic.dwgAdvancedMetadata();
+#ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_SOURCE
+    REQUIRE_FALSE(metadata.dwgLayerSourceCaptureFailed());
+    REQUIRE(metadata.dwgLayerSources().size() == 2u);
+    for (const auto& item : metadata.dwgLayerSources()) {
+        REQUIRE(item.second.raw);
+        CHECK(item.second.raw->m_handle == item.first);
+        CHECK(item.second.raw->m_version == DRW::AC1024);
+        CHECK(item.second.raw->m_objectType == 51);
+        CHECK(std::count_if(metadata.dwgFramePublications().begin(), metadata.dwgFramePublications().end(),
+            [&](const auto& publication) {
+                return publication.m_handle == item.first &&
+                       publication.m_sourceOffset == item.second.offset &&
+                       publication.m_sourceMapOrdinal == item.second.ordinal &&
+                       publication.m_sourceOffsetSpace == item.second.space;
+            }) == 1);
+    }
+#endif
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
     const auto findRaw = [&](std::uint32_t handle) {
         const LC_DwgAdvancedMetadata::RawObjectRecord* result = nullptr;

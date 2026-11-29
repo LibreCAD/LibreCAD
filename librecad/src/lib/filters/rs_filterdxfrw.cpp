@@ -14335,6 +14335,14 @@ void RS_FilterDXFRW::addDwgFramePublication(
   }
 }
 
+#ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_SOURCE
+void RS_FilterDXFRW::addDwgAc1024LayerSource(const DRW_DwgAc1024LayerSource &data) noexcept {
+  if (m_graphic != nullptr)
+    m_graphic->dwgAdvancedMetadata().addDwgAc1024LayerSource(
+        data.m_raw, data.m_sourceOffset, data.m_sourceMapOrdinal, data.m_sourceOffsetSpace);
+}
+#endif
+
 void RS_FilterDXFRW::addDwgDictionaryMembership(
     const DRW_DwgDictionaryMembership &data) {
   if (m_graphic != nullptr) {

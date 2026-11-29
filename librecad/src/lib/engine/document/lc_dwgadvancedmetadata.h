@@ -304,6 +304,14 @@ public:
     std::int32_t classUnknown2 = 0;
   };
 
+  // Immutable, bounded table-frame evidence; it does not authorize output.
+  struct DwgLayerSourceRecord {
+    std::shared_ptr<const DRW_UnsupportedObject> raw;
+    std::uint32_t offset = 0;
+    std::uint64_t ordinal = 0;
+    DRW_DwgFrameOffsetSpace space = DRW_DwgFrameOffsetSpace::Unknown;
+  };
+
   enum class DwgSourceGraphStatus { Complete, Refused };
 
   // Writer-facing proof for a FIELDLIST that was read from DWG. This is
@@ -3481,6 +3489,8 @@ public:
   void clear() {
     m_sourceDwgVersion = DRW::UNKNOWNV;
     m_rawObjects.clear();
+    m_dwgLayerSources.clear();
+    m_dwgLayerSourceCaptureFailed = false;
     m_plotRawSources.clear();
     m_plotTypedSources.clear();
     m_dwgFramePublications.clear();
@@ -3671,6 +3681,38 @@ public:
     }
     m_rawObjects.push_back(std::move(record));
   }
+
+  void addDwgAc1024LayerSource(const DRW_UnsupportedObject &raw,
+                               std::uint32_t offset, std::uint64_t ordinal,
+                               DRW_DwgFrameOffsetSpace space) noexcept {
+    if (m_dwgLayerSourceCaptureFailed) return;
+    try {
+      if (raw.m_version != DRW::AC1024 || raw.m_objectType != 51 || raw.m_isEntity ||
+          raw.m_isCustomClass || !raw.m_handle || raw.m_handle == DRW::NoHandle ||
+          raw.m_rawBytes.empty() || raw.m_rawBytes.size() > 1024u ||
+          !raw.m_bodyBitSize || raw.m_bodyBitSize >= raw.m_rawBytes.size() * 8u ||
+          raw.m_reactorHandles.size() > 128u || raw.m_recordName.size() > 128u ||
+          raw.m_className.size() > 128u || raw.m_classAppName.size() > 128u ||
+          raw.m_objectSize != raw.m_rawBytes.size() || raw.m_objectOffset != offset ||
+          (space != DRW_DwgFrameOffsetSpace::PhysicalFile &&
+           space != DRW_DwgFrameOffsetSpace::DecodedBuffer) || m_dwgLayerSources.size() >= 3u ||
+          m_dwgLayerSources.count(raw.m_handle)) {
+        m_dwgLayerSources.clear();
+        m_dwgLayerSourceCaptureFailed = true;
+        return;
+      }
+      m_dwgLayerSources.emplace(raw.m_handle,
+          DwgLayerSourceRecord{std::make_shared<const DRW_UnsupportedObject>(raw), offset, ordinal, space});
+    } catch (...) {
+      m_dwgLayerSources.clear();
+      m_dwgLayerSourceCaptureFailed = true;
+    }
+  }
+
+  const std::map<std::uint32_t, DwgLayerSourceRecord> &dwgLayerSources() const {
+    return m_dwgLayerSources;
+  }
+  bool dwgLayerSourceCaptureFailed() const { return m_dwgLayerSourceCaptureFailed; }
 
   const RawObjectRecord *plotRawSource(std::uint32_t handle) const {
     const auto found = m_plotRawSources.find(handle);
@@ -13966,6 +14008,8 @@ private:
 
   DRW::Version m_sourceDwgVersion = DRW::UNKNOWNV;
   std::vector<RawObjectRecord> m_rawObjects;
+  std::map<std::uint32_t, DwgLayerSourceRecord> m_dwgLayerSources;
+  bool m_dwgLayerSourceCaptureFailed = false;
   std::map<std::uint32_t, RawObjectRecord> m_plotRawSources;
   std::map<std::uint32_t, DRW_PlotSettings> m_plotTypedSources;
   std::vector<DRW_DwgFramePublication> m_dwgFramePublications;
