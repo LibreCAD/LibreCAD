@@ -3764,6 +3764,47 @@ bool ac1024LineMaterialDeliveryMatches(const LC_DwgAdvancedMetadata &metadata) {
       materialCount == 3u && plotCount == 1u;
 }
 
+// Correlate the codec's owned, pre-callback source views with the selected
+// callback/reachability profile. Original BLOCK_RECORD names are not taken
+// from the delivered BLOCK_RECORD callback, whose name the reader rewrites.
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+bool ac1024PlanarFramesMatch(const LC_DwgAdvancedMetadata &metadata) {
+  if (!metadata.dwgPlanarFramesComplete() || metadata.dwgPlanarFrames().size() != 3u ||
+      !metadata.dwgPlanarLineSource()) return false;
+  const auto &line = *metadata.dwgPlanarLineSource();
+  std::map<std::uint32_t, const LC_DwgAdvancedMetadata::DwgPlanarFrame *> sources;
+  for (const auto &source : metadata.dwgPlanarFrames()) {
+    if (!sources.emplace(source.handle, &source).second) return false;
+    const auto *publication = uniqueDwgSourcePublication(metadata, source.handle);
+    const int expectedType = source.kind == DRW_DwgAc1024PlanarSource::Kind::Line
+        ? 19 : DRW::DwgBlockRecordObjectType;
+    if (!publication || publication->m_version != DRW::AC1024 ||
+        publication->m_encodedType != expectedType || publication->m_resolvedType != expectedType ||
+        publication->m_sourceOffset != source.offset || publication->m_sourceMapOrdinal != source.ordinal ||
+        publication->m_sourceOffsetSpace != source.space || source.body.empty() || source.body.size() > 4096u ||
+        source.bodyBitSize > source.body.size() * 8u) return false;
+  }
+  const auto sourceLine = sources.find(line.handle);
+  if (sourceLine == sources.end() || sourceLine->second->kind != DRW_DwgAc1024PlanarSource::Kind::Line)
+    return false;
+  const auto &original = sourceLine->second->line;
+  if (!sourceLine->second->planarValid || original.handle != line.handle || original.layerHandle != line.layerHandle ||
+      original.layerRole != line.layerRole || original.coordinates != line.coordinates) return false;
+  unsigned matchedBlocks = 0;
+  for (const auto &reach : metadata.dwgBlockReachabilities()) {
+    const auto source = sources.find(reach.m_blockRecord.m_handle);
+    const auto delivery = metadata.dwgMaterialTypedDeliveries().find(reach.m_block.m_handle);
+    if (source == sources.end() ||
+        source->second->kind != DRW_DwgAc1024PlanarSource::Kind::BlockRecord ||
+        delivery == metadata.dwgMaterialTypedDeliveries().end() ||
+        source->second->blockName != delivery->second.blockName)
+      return false;
+    ++matchedBlocks;
+  }
+  return matchedBlocks == 2u;
+}
+#endif
+
 // Bind the delivered LTYPE table rows to the unique control's complete
 // ordered membership. This is source evidence, not output disposition.
 bool ac1024LtypeControlMatches(const LC_DwgAdvancedMetadata &metadata) {
@@ -3890,6 +3931,11 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
   if (!metadata.buildDwgSourceGraph().complete()) return false;
   if (!ac1024LineMaterialDeliveryMatches(metadata)) return false;
   if (!ac1024PlanarLineSourceMatches(graphic)) return false;
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+  if (!ac1024PlanarFramesMatch(metadata)) return false;
+#else
+  return false;
+#endif
 #ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
   const auto &header = metadata.dwgHeaderMaterialSource();
   if (metadata.dwgHeaderMaterialSourceFailed() || !header ||
@@ -6395,6 +6441,11 @@ lcProjectDwgReadEvidenceForTest(const DwgReadObservations &observations,
   return captureDwgReadEvidence(reader, success, version, 0);
 }
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+Q_DECL_HIDDEN bool lcAc1024PlanarFramesForTest(const LC_DwgAdvancedMetadata &metadata) {
+  return ac1024PlanarFramesMatch(metadata);
+}
+#endif
 Q_DECL_HIDDEN bool lcAc1024PlanarLineForTest(RS_Graphic &graphic) {
   return ac1024PlanarLineSourceMatches(graphic);
 }
@@ -6606,6 +6657,62 @@ void updateImportedInserts(RS_Graphic &graphic) {
  * will be created or the graphics from which the entities are
  * taken to be stored in a m_file.
  */
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+bool RS_FilterDXFRW::wantsDwgAc1024PlanarSource() const {
+  return m_graphic && m_dwgSourceCaptureActive;
+}
+bool RS_FilterDXFRW::selectDwgAc1024PlanarSource(DRW_DwgAc1024PlanarSource::Kind, std::uint32_t) const {
+  return wantsDwgAc1024PlanarSource();
+}
+void RS_FilterDXFRW::addDwgAc1024PlanarSource(const DRW_DwgAc1024PlanarSource &source) {
+  if (!wantsDwgAc1024PlanarSource()) return;
+  auto &meta = m_graphic->dwgAdvancedMetadata();
+  auto &frames = meta.m_dwgPlanarFrames;
+  const auto fail = [&] { frames.clear(); meta.m_dwgPlanarFramesFailed = true; };
+  if (meta.m_dwgPlanarFramesFailed || meta.m_dwgPlanarFramesEnded || frames.size() >= 3u ||
+      !source.handle || source.handle == DRW::NoHandle || !source.body || source.body->empty() ||
+      source.body->size() > 4096u || source.bodyBitSize > source.body->size() * 8u ||
+      (source.offsetSpace != DRW_DwgFrameOffsetSpace::PhysicalFile &&
+       source.offsetSpace != DRW_DwgFrameOffsetSpace::DecodedBuffer) ||
+      std::any_of(frames.begin(), frames.end(), [&](const auto &item) { return item.handle == source.handle; })) {
+    fail(); return;
+  }
+  using Kind = DRW_DwgAc1024PlanarSource::Kind;
+  if (source.kind == Kind::Line) {
+    if (!source.line || source.blockRecord || source.line->handle != source.handle ||
+        source.line->dwgLayerHandle64() != source.line->dwgLayerHandle()) { fail(); return; }
+  } else if (source.kind == Kind::BlockRecord) {
+    if (!source.blockRecord || source.line || source.blockRecord->handle != source.handle ||
+        source.blockRecord->name.size() > 256u) { fail(); return; }
+  } else { fail(); return; }
+  try {
+    LC_DwgAdvancedMetadata::DwgPlanarFrame frame{source.kind, source.handle, source.offset, source.ordinal,
+        source.offsetSpace, source.bodyBitSize, *source.body, {}, false, {}};
+    if (source.line) {
+      frame.line.handle = source.line->handle;
+      frame.line.layerHandle = source.line->dwgLayerHandle();
+      frame.line.layerRole = source.line->dwgLayerHandleRole();
+      frame.planarValid = source.line->eType == DRW::LINE && source.line->basePoint.z == 0.0 &&
+          source.line->secPoint.z == 0.0 && source.line->thickness == 0.0 && source.line->xAxisAngle == 0.0 &&
+          source.line->extPoint.x == 0.0 && source.line->extPoint.y == 0.0 && source.line->extPoint.z == 1.0;
+      frame.line.coordinates = {{source.line->basePoint.x, source.line->basePoint.y,
+                                 source.line->secPoint.x, source.line->secPoint.y}};
+    }
+    if (source.blockRecord) frame.blockName = source.blockRecord->name;
+    frames.push_back(std::move(frame));
+  } catch (...) { fail(); }
+}
+void RS_FilterDXFRW::endDwgAc1024PlanarSource(bool success) {
+  if (!wantsDwgAc1024PlanarSource()) return;
+  auto &meta = m_graphic->dwgAdvancedMetadata();
+  if (meta.m_dwgPlanarFramesEnded || !success) {
+    meta.m_dwgPlanarFrames.clear();
+    meta.m_dwgPlanarFramesFailed = true;
+  }
+  meta.m_dwgPlanarFramesEnded = true;
+}
+#endif
+
 bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
                                 [[maybe_unused]] RS2::FormatType type) {
   RS_DEBUG->print("RS_FilterDXFRW::fileImport");
@@ -6685,14 +6792,49 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
         bool &active;
         LC_DwgAdvancedMetadata &metadata;
         bool completed = false;
-        SourceCaptureGuard(bool &value, LC_DwgAdvancedMetadata &data)
-            : active(value), metadata(data) { active = true; }
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+        std::vector<LC_DwgAdvancedMetadata::DwgPlanarFrame> &frames;
+        bool &framesComplete;
+#endif
+        SourceCaptureGuard(bool &value, LC_DwgAdvancedMetadata &data
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+                           , std::vector<LC_DwgAdvancedMetadata::DwgPlanarFrame> &staged, bool &complete
+#endif
+                           ) : active(value), metadata(data)
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+                             , frames(staged), framesComplete(complete)
+#endif
+        { active = true; }
         ~SourceCaptureGuard() {
           active = false;
-          if (!completed) metadata.invalidateDwgHeaderMaterialSource();
+          if (!completed) {
+            metadata.invalidateDwgHeaderMaterialSource();
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+            frames.clear();
+            framesComplete = false;
+#endif
+          }
         }
-      } guard(m_dwgSourceCaptureActive, m_graphic->dwgAdvancedMetadata());
+      } guard(m_dwgSourceCaptureActive, m_graphic->dwgAdvancedMetadata()
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+              , m_graphic->dwgAdvancedMetadata().m_dwgPlanarFrames,
+              m_graphic->dwgAdvancedMetadata().m_dwgPlanarFramesComplete
+#endif
+              );
       success = dwgr.read(this, true);
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+      auto &planar = m_graphic->dwgAdvancedMetadata();
+      using PlanarKind = DRW_DwgAc1024PlanarSource::Kind;
+      const auto lineCount = std::count_if(planar.m_dwgPlanarFrames.begin(), planar.m_dwgPlanarFrames.end(),
+          [](const auto &item) { return item.kind == PlanarKind::Line; });
+      const auto blockCount = std::count_if(planar.m_dwgPlanarFrames.begin(), planar.m_dwgPlanarFrames.end(),
+          [](const auto &item) { return item.kind == PlanarKind::BlockRecord; });
+      planar.m_dwgPlanarFramesComplete = success && dwgr.getError() == DRW::BAD_NONE &&
+          dwgr.getVersion() == DRW::AC1024 && planar.m_dwgPlanarFramesEnded &&
+          !planar.m_dwgPlanarFramesFailed && planar.m_dwgPlanarFrames.size() == 3u &&
+          lineCount == 1 && blockCount == 2;
+      if (!planar.m_dwgPlanarFramesComplete) planar.m_dwgPlanarFrames.clear();
+#endif
       guard.completed = success;
     }
     if (std::getenv("LC_IMPORT_BENCH") != nullptr) {

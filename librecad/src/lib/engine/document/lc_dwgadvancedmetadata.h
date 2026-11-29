@@ -351,6 +351,24 @@ public:
     std::array<double, 4> coordinates{};
   };
 
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+  // Owned copies of borrowed codec views; these are source observations,
+  // not proof of exact wire spans or of supported output.
+  struct DwgPlanarFrame {
+    DRW_DwgAc1024PlanarSource::Kind kind;
+    std::uint32_t handle, offset;
+    std::uint64_t ordinal;
+    DRW_DwgFrameOffsetSpace space;
+    std::uint32_t bodyBitSize;
+    std::vector<std::uint8_t> body;
+    DwgPlanarLineSource line;
+    bool planarValid = false;
+    std::string blockName;
+  };
+  const std::vector<DwgPlanarFrame> &dwgPlanarFrames() const noexcept { return m_dwgPlanarFrames; }
+  bool dwgPlanarFramesComplete() const noexcept { return m_dwgPlanarFramesComplete; }
+#endif
+
   enum class DwgSourceGraphStatus { Complete, Refused };
 
   // Writer-facing proof for a FIELDLIST that was read from DWG. This is
@@ -3545,6 +3563,12 @@ public:
     m_dwgMaterialTypedDeliveries.clear();
     m_dwgPlanarLineSource.reset();
     m_dwgPlanarLineSourceFailed = false;
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+    m_dwgPlanarFrames.clear();
+    m_dwgPlanarFramesComplete = false;
+    m_dwgPlanarFramesEnded = false;
+    m_dwgPlanarFramesFailed = false;
+#endif
     m_dwgMaterialDeliveryFailed = false;
     m_dwgLtypeDeliveryHandles.clear();
     m_dwgLtypeDeliveryFailed = false;
@@ -14192,6 +14216,12 @@ private:
   std::map<std::uint32_t, DwgMaterialTypedDelivery> m_dwgMaterialTypedDeliveries;
   std::optional<DwgPlanarLineSource> m_dwgPlanarLineSource;
   bool m_dwgPlanarLineSourceFailed = false;
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+  std::vector<DwgPlanarFrame> m_dwgPlanarFrames;
+  bool m_dwgPlanarFramesComplete = false;
+  bool m_dwgPlanarFramesEnded = false;
+  bool m_dwgPlanarFramesFailed = false;
+#endif
   bool m_dwgMaterialDeliveryFailed = false;
   std::set<std::uint32_t> m_dwgLtypeDeliveryHandles;
   bool m_dwgLtypeDeliveryFailed = false;

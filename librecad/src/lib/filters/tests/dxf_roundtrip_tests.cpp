@@ -99,6 +99,9 @@
 Q_DECL_HIDDEN LC_DwgAdvancedMetadata::DwgReadEvidence
 lcProjectDwgReadEvidenceForTest(const DwgReadObservations &, bool, DRW::Version, DRW::error);
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+Q_DECL_HIDDEN bool lcAc1024PlanarFramesForTest(const LC_DwgAdvancedMetadata &);
+#endif
 Q_DECL_HIDDEN bool lcAc1024PlanarLineForTest(RS_Graphic &);
 Q_DECL_HIDDEN bool lcAc1024LineMaterialDeliveryForTest(const LC_DwgAdvancedMetadata &);
 Q_DECL_HIDDEN bool lcAc1024LtypeControlForTest(const LC_DwgAdvancedMetadata &);
@@ -22023,6 +22026,82 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
 #ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
     REQUIRE(lcAc1024LineMaterialDeliveryForTest(metadata));
     REQUIRE(lcAc1024PlanarLineForTest(graphic));
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+    REQUIRE(metadata.dwgPlanarFramesComplete());
+    REQUIRE(lcAc1024PlanarFramesForTest(metadata));
+    auto &frames = const_cast<std::vector<LC_DwgAdvancedMetadata::DwgPlanarFrame>&>(metadata.dwgPlanarFrames());
+    auto blockFrame = std::find_if(frames.begin(), frames.end(), [](const auto &item) {
+        return item.kind == DRW_DwgAc1024PlanarSource::Kind::BlockRecord;
+    });
+    REQUIRE(blockFrame != frames.end());
+    const auto savedName = blockFrame->blockName;
+    blockFrame->blockName = "*WRONG";
+    CHECK_FALSE(lcAc1024PlanarFramesForTest(metadata));
+    blockFrame->blockName = savedName;
+    REQUIRE(blockFrame->blockName.size() > 1u);
+    const unsigned char nameChar = static_cast<unsigned char>(blockFrame->blockName[1]);
+    REQUIRE(std::isalpha(nameChar));
+    blockFrame->blockName[1] = static_cast<char>(std::islower(nameChar) ? std::toupper(nameChar) : std::tolower(nameChar));
+    CHECK(blockFrame->blockName != savedName);
+    CHECK_FALSE(lcAc1024PlanarFramesForTest(metadata));
+    blockFrame->blockName = savedName;
+    ++blockFrame->offset;
+    CHECK_FALSE(lcAc1024PlanarFramesForTest(metadata));
+    --blockFrame->offset;
+    CHECK(lcAc1024PlanarFramesForTest(metadata));
+    struct MutatingPlanarFilter final : RS_FilterDXFRW {
+        int mutation = 0;
+        bool first = true;
+        bool wantsDwgAc1024PlanarSource() const override {
+            return mutation != 7 && RS_FilterDXFRW::wantsDwgAc1024PlanarSource();
+        }
+        void addDwgAc1024PlanarSource(const DRW_DwgAc1024PlanarSource &source) override {
+            if (mutation == 8) throw std::runtime_error("test source observer failure");
+            if (mutation == 3 && first) { first = false; return; }
+            if (mutation == 5 && first) {
+                first = false;
+                auto altered = source; altered.body = nullptr;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            if (mutation == 1 && source.blockRecord) {
+                auto block = *source.blockRecord;
+                block.name = "*WRONG";
+                auto altered = source; altered.blockRecord = &block;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            RS_FilterDXFRW::addDwgAc1024PlanarSource(source);
+            if (mutation == 2 && first) RS_FilterDXFRW::addDwgAc1024PlanarSource(source);
+            first = false;
+        }
+        void endDwgAc1024PlanarSource(bool success) override {
+            if (mutation == 10) throw std::runtime_error("test end observer failure");
+            if (mutation != 6) RS_FilterDXFRW::endDwgAc1024PlanarSource(mutation == 4 ? false : success);
+            if (mutation == 9) RS_FilterDXFRW::endDwgAc1024PlanarSource(success);
+        }
+    } planarFilter;
+    for (int mutation = 1; mutation <= 10; ++mutation) {
+        RS_Graphic damaged;
+        planarFilter.mutation = mutation; planarFilter.first = true;
+        REQUIRE(planarFilter.fileImport(damaged, QString::fromUtf8(input), RS2::FormatDWG2010));
+        if (mutation == 1) {
+            CHECK(damaged.dwgAdvancedMetadata().dwgPlanarFramesComplete());
+            CHECK_FALSE(lcAc1024PlanarFramesForTest(damaged.dwgAdvancedMetadata()));
+        } else {
+            CHECK_FALSE(damaged.dwgAdvancedMetadata().dwgPlanarFramesComplete());
+            CHECK(damaged.dwgAdvancedMetadata().dwgPlanarFrames().empty());
+        }
+    }
+    RS_Graphic planarRetry;
+    planarFilter.mutation = 0; planarFilter.first = true;
+    REQUIRE(planarFilter.fileImport(planarRetry, QString::fromUtf8(input), RS2::FormatDWG2010));
+    CHECK(lcAc1024PlanarFramesForTest(planarRetry.dwgAdvancedMetadata()));
+    CHECK_FALSE(planarFilter.fileImport(planarRetry, QStringLiteral("/missing/planar-evidence.dwg"), RS2::FormatDWG2010));
+    CHECK_FALSE(planarRetry.dwgAdvancedMetadata().dwgPlanarFramesComplete());
+    CHECK(planarRetry.dwgAdvancedMetadata().dwgPlanarFrames().empty());
+    RS_Graphic afterFailure;
+    REQUIRE(planarFilter.fileImport(afterFailure, QString::fromUtf8(input), RS2::FormatDWG2010));
+    CHECK(lcAc1024PlanarFramesForTest(afterFailure.dwgAdvancedMetadata()));
+#endif
     struct MutatingLineFilter final : RS_FilterDXFRW {
         int mutation = 0;
         void addLine(const DRW_Line &inputLine) override {

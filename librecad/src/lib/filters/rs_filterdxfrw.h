@@ -1972,6 +1972,9 @@ class RS_FilterDXFRW : public RS_FilterInterface,
 #ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_SOURCE
     , public DRW_DwgAc1024LayerSourceHandler
 #endif
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+    , public DRW_DwgAc1024PlanarSourceHandler
+#endif
 #ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
     , public DRW_DwgAc1024HeaderMaterialSourceHandler
 #endif
@@ -2088,6 +2091,13 @@ public:
   // Import:
   bool fileImport(RS_Graphic &g, const QString &file,
                   RS2::FormatType type) override;
+
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+  bool wantsDwgAc1024PlanarSource() const override;
+  bool selectDwgAc1024PlanarSource(DRW_DwgAc1024PlanarSource::Kind, std::uint32_t) const override;
+  void addDwgAc1024PlanarSource(const DRW_DwgAc1024PlanarSource &) override;
+  void endDwgAc1024PlanarSource(bool) override;
+#endif
 
   // Methods from DRW_CreationInterface:
   void addHeader(const DRW_Header *data) override;
