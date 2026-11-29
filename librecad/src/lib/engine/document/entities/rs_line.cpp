@@ -431,6 +431,7 @@ void RS_Line::revertDirection() {
 }
 
 void RS_Line::move(const RS_Vector& offset) {
+    translateDrwExtData(offset);
     m_data.startpoint.move(offset);
     m_data.endpoint.move(offset);
     moveBorders(offset);
@@ -438,6 +439,7 @@ void RS_Line::move(const RS_Vector& offset) {
 
 void RS_Line::rotate(const double angle) {
     const RS_Vector rvp(angle);
+    rotateDrwExtData(RS_Vector{0, 0}, rvp);
     m_data.startpoint.rotate(rvp);
     m_data.endpoint.rotate(rvp);
     calculateBorders();
@@ -445,12 +447,14 @@ void RS_Line::rotate(const double angle) {
 
 void RS_Line::rotate(const RS_Vector& center, const double angle) {
     const RS_Vector rvp(angle);
+    rotateDrwExtData(center, rvp);
     m_data.startpoint.rotate(center, rvp);
     m_data.endpoint.rotate(center, rvp);
     calculateBorders();
 }
 
 void RS_Line::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
+    rotateDrwExtData(center, angleVector);
     m_data.startpoint.rotate(center, angleVector);
     m_data.endpoint.rotate(center, angleVector);
     calculateBorders();
@@ -460,18 +464,21 @@ void RS_Line::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
   *
   */
 void RS_Line::scale(const RS_Vector& factor) {
+    scaleDrwExtData(RS_Vector{0, 0}, factor);
     m_data.startpoint.scale(factor);
     m_data.endpoint.scale(factor);
     calculateBorders();
 }
 
 void RS_Line::scale(const RS_Vector& center, const RS_Vector& factor) {
+    scaleDrwExtData(center, factor);
     m_data.startpoint.scale(center, factor);
     m_data.endpoint.scale(center, factor);
     calculateBorders();
 }
 
 void RS_Line::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+    mirrorDrwExtData(axisPoint1, axisPoint2);
     m_data.startpoint.mirror(axisPoint1, axisPoint2);
     m_data.endpoint.mirror(axisPoint1, axisPoint2);
     calculateBorders();

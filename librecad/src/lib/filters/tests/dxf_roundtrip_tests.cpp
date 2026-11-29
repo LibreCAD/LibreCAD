@@ -19767,3 +19767,63 @@ TEST_CASE("Uniformly scaling a polyline copy scales XDATA distances and factors"
     CHECK(copy->getDrwExtData()[2]->d_val() == Catch::Approx(12));
     CHECK(copy->getDrwExtData()[3]->d_val() == Catch::Approx(3));
 }
+
+TEST_CASE("LINE transforms update XDATA using the entity coordinate roles", "[xdata][line-transform][system-codec]") {
+    RS_Line source(RS_Vector{1, 2}, RS_Vector{3, 4});
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{4, 5, 6}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{7, 8, 9}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 2}),
+        std::make_shared<DRW_Variant>(1041, 12.0),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    auto* line = static_cast<RS_Line*>(copy.get());
+    auto check = [&](double px, double py, double dx, double dy, double ux, double uy) {
+        const auto& data = line->getDrwExtData();
+        CHECK(data[1]->content.v->x == Catch::Approx(px).margin(1.0e-12));
+        CHECK(data[1]->content.v->y == Catch::Approx(py).margin(1.0e-12));
+        CHECK(data[1]->content.v->z == Catch::Approx(6));
+        CHECK(data[2]->content.v->x == Catch::Approx(dx).margin(1.0e-12));
+        CHECK(data[2]->content.v->y == Catch::Approx(dy).margin(1.0e-12));
+        CHECK(data[2]->content.v->z == Catch::Approx(9));
+        CHECK(data[3]->content.v->x == Catch::Approx(ux).margin(1.0e-12));
+        CHECK(data[3]->content.v->y == Catch::Approx(uy).margin(1.0e-12));
+        CHECK(data[3]->content.v->z == Catch::Approx(2));
+    };
+    SECTION("move") {
+        line->move(RS_Vector{10, -2});
+        check(14, 3, 7, 8, 0, 1);
+        CHECK(line->getStartpoint().x == Catch::Approx(11));
+    }
+    SECTION("rotation about origin") {
+        line->rotate(M_PI / 2);
+        check(-5, 4, -8, 7, -1, 0);
+    }
+    SECTION("rotation about center by angle") {
+        line->rotate(RS_Vector{2, 3}, M_PI / 2);
+        check(0, 5, -8, 7, -1, 0);
+    }
+    SECTION("rotation about center by vector") {
+        line->rotate(RS_Vector{2, 3}, RS_Vector{0, 1});
+        check(0, 5, -8, 7, -1, 0);
+    }
+    SECTION("scale about origin") {
+        line->scale(RS_Vector{2, 3});
+        check(8, 15, 14, 24, 0, 1);
+        CHECK(line->getDrwExtData()[4] == source.getDrwExtData()[4]);
+    }
+    SECTION("scale about center") {
+        line->scale(RS_Vector{2, 3}, RS_Vector{2, 2});
+        check(6, 7, 14, 16, 0, 1);
+        CHECK(line->getDrwExtData()[4]->d_val() == Catch::Approx(24));
+    }
+    SECTION("mirror") {
+        line->mirror(RS_Vector{0, 2}, RS_Vector{1, 2});
+        check(4, -1, 7, -8, 0, -1);
+    }
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(4));
+    CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
+    CHECK(line->getDrwExtData()[5] == source.getDrwExtData()[5]);
+}
