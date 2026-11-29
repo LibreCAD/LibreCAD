@@ -341,6 +341,17 @@ missing runner as such; do not count an unexecuted profile as a pass.
 
 ## Recent Evidence
 
+- After `efa4d4ab3`, the rebuilt macOS ASan/UBSan `librecad_tests` discovered
+  the same 104 Trim case identities in the original seed-3193 order as the
+  pre-trace binary. Ten sequential, traced two-case retry samples each passed
+  **593 assertions / 2 cases**, with the production preview bound unchanged;
+  one-minute starting loads ranged from 11.85 to 13.80. No failure exercised
+  the new outcome counters, and no matching sanitizer error was found; leak
+  detection was disabled. These isolated samples do not reproduce the earlier
+  timeout or replace the full random lane. Logs and manifest are under
+  `/private/tmp/offset-3193-stage-retry-20261128`; test and worker SHA-256 are
+  `f97fdd5f134bd7ddd225f602d1f20c29b8f4d2aa840b2a57548cf57d2d455f35` and
+  `c8857b16a892dd0dcf135c1154349d520be4790366d794940dc9f935e6921fd3`.
 - CI commit `8876f5e81` builds the focused Trim test target separately on
   Linux and runs the two-stage diagnostic regression with `NoAssertions`
   enabled. `actionlint` passed and the same command passed **46 assertions**
