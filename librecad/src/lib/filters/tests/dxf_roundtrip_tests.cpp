@@ -22051,7 +22051,7 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
 #ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
     REQUIRE(lcAc1024LineMaterialDeliveryForTest(metadata));
     REQUIRE(lcAc1024PlanarLineForTest(graphic));
-#if defined(LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE) && defined(LIBDXFRW_HAS_DXF_STAGED_DEFAULT_MATERIAL_INSPECTOR) && \
+#if defined(LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE) && defined(LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE) && defined(LIBDXFRW_HAS_DXF_STAGED_DEFAULT_MATERIAL_INSPECTOR) && \
     defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_MATERIAL_INSPECTOR) && \
     defined(LIBDXFRW_HAS_DXF_STAGED_HEADER_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_ROOT_ENTRY_INSPECTOR) && \
     defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_DICTIONARY_INSPECTOR) && \
@@ -22843,7 +22843,7 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
         enum : std::uint32_t { sourceLine = 0xA80u };
         MaterialSnapshotWriter(dxfRW& writer, const std::vector<DRW_Material>& source)
             : output(writer), values(source) {}
-        void writeHeader(DRW_Header&) override {}
+        void writeHeader(DRW_Header& header) override { header.addStr("$CMATERIAL", "A00", 347); }
         void writeBlockRecords() override {}
         void writeBlocks() override {}
         void writeEntities() override {
@@ -22944,6 +22944,13 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
             identitiesSupported ? 0xB10u : dictionary.handle)}});
         bool alterExpected = true;
         unsigned inspections = 0;
+        unsigned headerInspections = 0;
+        REQUIRE(writer.setDxfHeaderWriteInspector([&](const dxfRW::DxfHeaderWriteView& view) {
+            ++headerInspections;
+            return writer.inspectDxfHeaderMaterialReference(view, true, 0xA00u) &&
+                !writer.inspectDxfHeaderMaterialReference(view, true, 0xA01u) &&
+                !writer.inspectDxfHeaderMaterialReference(view, false, 0u);
+        }));
         REQUIRE(writer.setDxfObjectsWriteInspector([&](const dxfRW::DxfObjectsWriteView& view) {
             ++inspections;
             auto expected = adapter.values;
@@ -22970,6 +22977,7 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
         const auto beforeRetry = inspections;
         REQUIRE(writer.write(&adapter, DRW::AC1024, binary));
         CHECK(inspections == beforeRetry + 1u);
+        CHECK(headerInspections >= 2u);
         CHECK(lc::test::fileBytes(path) != sentinel);
         if (identitiesSupported) {
             CHECK(adapter.sourceIdentities);
@@ -23065,6 +23073,33 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
         return std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel;
     };
     CHECK(preserved());
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+    if (expectStaged) {
+        REQUIRE(metadata.dwgHeaderMaterialSource());
+        const auto source = metadata.dwgHeaderMaterialSource()->target;
+        REQUIRE_FALSE(graphic.getVariableDict().contains(QStringLiteral("$CMATERIAL")));
+        graphic.addVariable("$CMATERIAL", QString::number(source, 16), 347);
+        StageFilter explicitFilter;
+        CHECK_FALSE(explicitFilter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+        CHECK(explicitFilter.finalizations == 1u);
+        CHECK(preserved());
+        graphic.removeVariable("$CMATERIAL");
+        const auto other = std::find_if(metadata.materials().begin(), metadata.materials().end(),
+            [source](const auto &item) { return item.handle != source; });
+        REQUIRE(other != metadata.materials().end());
+        graphic.addVariable("$CMATERIAL", QString::number(other->handle, 16), 347);
+        CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+        CHECK(preserved());
+        CHECK(filter.finalizations == 1u);
+        graphic.removeVariable("$CMATERIAL");
+        filter.afterObjects = [&] { graphic.addVariable("$CMATERIAL", QString::number(source, 16), 347); };
+        CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+        filter.afterObjects = {};
+        graphic.removeVariable("$CMATERIAL");
+        CHECK(preserved());
+        CHECK(filter.finalizations == 1u);
+    }
+#endif
     auto& records = const_cast<std::vector<LC_DwgAdvancedMetadata::RawObjectRecord>&>(metadata.rawObjects());
     const auto rawPlaceholder = std::find_if(records.begin(), records.end(),
         [&](const auto& item) { return item.handle == placeholder.handle; });

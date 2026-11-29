@@ -20,7 +20,7 @@
 #endif
 
 #if defined(LIBRECAD_SYSTEM_LIBDXFRW) && defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && \
-    defined(LIBDXFRW_HAS_DWG_AC1024_PLOTSTYLE_SOURCE_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DWG_AC1024_PLOTSTYLE_SOURCE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE) && \
     defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_DEFAULT_MATERIAL_INSPECTOR) && \
     defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_MATERIAL_INSPECTOR) && \
     defined(LIBDXFRW_HAS_DXF_STAGED_HEADER_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_ROOT_ENTRY_INSPECTOR) && \
@@ -87,7 +87,7 @@ bool registerGeneratedDictionaries(Writer &, std::uint32_t, std::uint32_t, long)
 
 #ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
 struct DxfDwgMaterialPlan {
-  std::uint32_t root = 0, group = 0, dictionary = 0, plot = 0, placeholder = 0;
+  std::uint32_t root = 0, group = 0, dictionary = 0, plot = 0, placeholder = 0, headerMaterial = 0;
   std::vector<std::shared_ptr<const DRW_Material>> materials;
 };
 

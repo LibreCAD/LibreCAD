@@ -18370,6 +18370,9 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
       std::uint32_t headerTarget = 0;
       std::string headerValue;
       if (!readHeader(headerPresent, headerTarget, headerValue)) return false;
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+      if (dwgMaterialPlan && headerPresent && headerTarget != dwgMaterialPlan->headerMaterial) return false;
+#endif
       if (headerTarget != 0) {
         if (!materialCarrierMatches(headerTarget)) return false;
         selectedMaterials.insert(headerTarget);
@@ -18664,6 +18667,8 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
             if (plannedDwgMaterial) {
               if (!dwgMaterialPlan || !ac1024DefaultMaterialSourcesMatch(
                       current, dwgMaterialPlan->root, dwgMaterialPlan->dictionary, g)) return false;
+              const auto &header = current.dwgHeaderMaterialSource();
+              if (!header || header->target != dwgMaterialPlan->headerMaterial) return false;
               for (const auto &snapshot : dwgMaterialPlan->materials) {
                 const auto found = std::find_if(current.materials().begin(), current.materials().end(),
                     [&](const auto &record) { return snapshot && record.handle == snapshot->handle; });
@@ -18680,6 +18685,13 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
           if (audit->inspectHeader)
               dxfHeaderInspector = [this, audit, stable](const auto &view) {
                 if (audit->headerSeen || !stable()) return false;
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+                if (audit->dwgPlan) {
+                  audit->headerSeen = m_dxfW->inspectDxfHeaderMaterialReference(
+                      view, true, audit->dwgPlan->headerMaterial);
+                  return audit->headerSeen;
+                }
+#endif
                 audit->headerSeen = m_dxfW->inspectDxfHeaderMaterialReference(
                     view, audit->headerPresent, audit->headerTarget);
                 return audit->headerSeen;
@@ -25065,6 +25077,16 @@ void RS_FilterDXFRW::rollbackDwgEntityWrite(const RS_Entity *entity) {
 #endif
 
 void RS_FilterDXFRW::writeHeader(DRW_Header &data) {
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+  if (m_dxfW) {
+    if (const auto *context = m_dxfFinalCheck.target<DxfDwgMaterialFinalCheck>()) {
+      if (!context->plan || !context->plan->headerMaterial) { m_writeFailed = true; return; }
+      const auto variables = m_graphic->getVariableDict();
+      if (!variables.contains(QStringLiteral("$CMATERIAL")))
+        data.addStr("$CMATERIAL", m_dxfW->toHexStrHandle(context->plan->headerMaterial), 347);
+    }
+  }
+#endif
 #ifdef LIBRECAD_HAS_CHECKED_DXF_HATCH_REPLAY
   if (m_dxfW && m_dxfAssociationHatch && m_dxfAssociationBoundary &&
       (!m_dxfW->preallocateEntityHandle(m_dxfAssociationHatch->sourceHandle()) ||

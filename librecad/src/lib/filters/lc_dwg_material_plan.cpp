@@ -16,6 +16,9 @@ std::shared_ptr<const DxfDwgMaterialPlan> prepareDwgMaterialCandidate(
       root != 0xCu || group != 0xDu || metadata.materials().size() != 3u) return {};
   auto plan = std::make_shared<DxfDwgMaterialPlan>();
   plan->root = root; plan->group = group;
+  const auto &header = metadata.dwgHeaderMaterialSource();
+  if (metadata.dwgHeaderMaterialSourceFailed() || !header || !header->target) return {};
+  plan->headerMaterial = header->target;
   for (const auto &entry : rootEntryName) {
     if (entry.second == "ACAD_MATERIAL") {
       if (plan->dictionary) return {};
