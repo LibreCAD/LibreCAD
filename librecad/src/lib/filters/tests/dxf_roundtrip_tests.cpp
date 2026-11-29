@@ -21430,6 +21430,19 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
         raw.m_rawBytes = record.rawBytes;
         return raw;
     };
+    const auto sourceDictionary = [](const LC_DwgAdvancedMetadata::DictionaryRecord& record) {
+        DRW_Dictionary typed;
+        typed.handle = record.handle;
+        typed.parentHandle = record.parentHandle;
+        typed.hardOwner = record.hardOwner;
+        typed.cloning = record.cloning;
+        typed.reactorHandles = record.reactorHandles;
+        typed.xDictHandle = record.xDictHandle;
+        typed.setDwgCommonObjectState(record.numReactors, record.xDictFlag, record.hasDsData);
+        for (const auto& entry : record.entries)
+            typed.m_entries.push_back({entry.name, entry.handle});
+        return typed;
+    };
 #endif
     for (const auto handle : {0xAu, 0xEu}) {
         const auto& dictionaries = metadata.dictionaries();
@@ -21437,26 +21450,29 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
             [handle](const auto& item) { return item.handle == handle; });
         REQUIRE(dictionary != dictionaries.end());
         CHECK(metadata.authorizeDwgDictionarySource(*dictionary).authorized());
-        if (handle == 0xAu)
+        if (handle == 0xAu) {
             CHECK(std::count_if(dictionary->entries.begin(), dictionary->entries.end(),
                 [](const auto& entry) { return entry.name == "ACAD_MATERIAL" && entry.handle == 0xEu; }) == 1);
-        else {
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+            const auto* raw = findRaw(handle);
+            REQUIRE(raw);
+            REQUIRE(dictionary->appData.empty());
+            REQUIRE(dictionary->extData.empty());
+            const auto frame = sourceObject(*raw);
+            const auto typed = sourceDictionary(*dictionary);
+            REQUIRE(drwInspectDwgMaterialRootSourceFrame(frame, typed, 0xEu, DRW::AC1024));
+            CHECK_FALSE(drwInspectDwgMaterialRootSourceFrame(frame, typed, 0xFu, DRW::AC1024));
+            CHECK(drwInspectDwgMaterialRootSourceFrame(frame, typed, 0xEu, DRW::AC1024));
+#endif
+        } else {
             CHECK(dictionary->parentHandle == 0xAu);
             CHECK(dictionary->entries.size() == 3u);
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
             const auto* raw = findRaw(handle);
             REQUIRE(raw);
-            DRW_Dictionary typed;
-            typed.handle = dictionary->handle;
-            typed.parentHandle = dictionary->parentHandle;
-            typed.hardOwner = dictionary->hardOwner;
-            typed.cloning = dictionary->cloning;
-            typed.reactorHandles = dictionary->reactorHandles;
-            typed.xDictHandle = dictionary->xDictHandle;
-            typed.setDwgCommonObjectState(dictionary->numReactors, dictionary->xDictFlag,
-                                          dictionary->hasDsData);
-            for (const auto& entry : dictionary->entries)
-                typed.m_entries.push_back({entry.name, entry.handle});
+            REQUIRE(dictionary->appData.empty());
+            REQUIRE(dictionary->extData.empty());
+            const auto typed = sourceDictionary(*dictionary);
             const auto frame = sourceObject(*raw);
             REQUIRE(drwInspectDwgMaterialDictionarySourceFrame(frame, typed, 0xAu, DRW::AC1024));
             auto changed = typed;
