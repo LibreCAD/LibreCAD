@@ -354,6 +354,9 @@ public:
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
   // Owned copies of borrowed codec views; these are source observations,
   // not proof of exact wire spans or of supported output.
+  enum class DwgPlanarBlockNameProfile : std::uint8_t {
+    Unmatched, TerminatedSixZeroTail, UnterminatedNoTail
+  };
   struct DwgPlanarFrame {
     DRW_DwgAc1024PlanarSource::Kind kind;
     std::uint32_t handle, offset;
@@ -364,7 +367,8 @@ public:
     DwgPlanarLineSource line;
     bool planarValid = false;
     bool lineExact = false;
-    std::array<std::uint8_t, 47> exactLineBody{};
+    DwgPlanarBlockNameProfile blockNameProfile = DwgPlanarBlockNameProfile::Unmatched;
+    std::array<std::uint8_t, 51> classifiedBody{};
     std::string blockName;
   };
   const std::vector<DwgPlanarFrame> &dwgPlanarFrames() const noexcept { return m_dwgPlanarFrames; }

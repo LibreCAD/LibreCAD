@@ -3791,7 +3791,9 @@ bool ac1024PlanarFramesMatch(const LC_DwgAdvancedMetadata &metadata) {
   if (!sourceLine->second->planarValid || original.handle != line.handle || original.layerHandle != line.layerHandle ||
       original.layerRole != line.layerRole || original.coordinates != line.coordinates) return false;
   unsigned matchedBlocks = 0;
+  std::set<std::uint32_t> matchedRecords;
   for (const auto &reach : metadata.dwgBlockReachabilities()) {
+    if (!matchedRecords.insert(reach.m_blockRecord.m_handle).second) return false;
     const auto source = sources.find(reach.m_blockRecord.m_handle);
     const auto delivery = metadata.dwgMaterialTypedDeliveries().find(reach.m_block.m_handle);
     if (source == sources.end() ||
@@ -3822,14 +3824,51 @@ bool ac1024PlanarLineExactMatches(const LC_DwgAdvancedMetadata &metadata) {
   }
   const auto *p = uniqueDwgSourcePublication(metadata, handle);
   return line && line->lineExact && line->bodyBitSize == 47u &&
-      line->body.size() == line->exactLineBody.size() &&
-      std::equal(line->body.begin(), line->body.end(), line->exactLineBody.begin()) &&
+      line->body.size() == 47u &&
+      std::equal(line->body.begin(), line->body.end(), line->classifiedBody.begin()) &&
       p && p->m_isEntity && !p->m_isCustomClass && p->m_recordName.empty() && p->m_className.empty() &&
       !p->m_classStreamOrdinal && p->m_controlHandles.empty() &&
       p->m_carrier == DRW_DwgFramePublication::Carrier::Typed && p->m_commonHandleDataValidated &&
       p->m_commonLinkEvidence == DRW_DwgCommonLinkEvidence::ValidatedAbsent &&
       p->m_parentHandle == DRW::NoHandle && p->m_numReactors == 0 && p->m_reactorHandles.empty() &&
       p->m_xDictFlag == 0u && p->m_xDictHandle == DRW::NoHandle;
+#else
+  (void)metadata;
+  return false;
+#endif
+}
+#endif
+
+// Name-stream classification is limited to the two observed source forms.
+// It neither interprets the remaining BLOCK_RECORD fields nor authorizes output.
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+bool ac1024BlockSourceNamesMatch(const LC_DwgAdvancedMetadata &metadata) {
+#ifdef LIBDXFRW_HAS_DWG_AC1024_BLOCK_SOURCE_NAME
+  if (!ac1024PlanarFramesMatch(metadata)) return false;
+  using Profile = LC_DwgAdvancedMetadata::DwgPlanarBlockNameProfile;
+  bool sawModel = false, sawPaper = false;
+  for (const auto &source : metadata.dwgPlanarFrames()) {
+    if (source.kind != DRW_DwgAc1024PlanarSource::Kind::BlockRecord) continue;
+    const bool model = source.blockName == "*Model_Space";
+    const bool paper = source.blockName == "*Paper_Space";
+    if (model) { if (sawModel) return false; sawModel = true; }
+    else if (paper) { if (sawPaper) return false; sawPaper = true; }
+    else return false;
+    std::size_t size = 0;
+    std::uint32_t bits = 0;
+    if (source.blockNameProfile == Profile::TerminatedSixZeroTail) {
+      size = model ? 51u : 48u; bits = model ? 88u : 72u;
+    } else if (source.blockNameProfile == Profile::UnterminatedNoTail) {
+      size = model ? 51u : 47u; bits = model ? 110u : 86u;
+    } else return false;
+    const auto *p = uniqueDwgSourcePublication(metadata, source.handle);
+    if (source.body.size() != size || source.bodyBitSize != bits ||
+        !std::equal(source.body.begin(), source.body.end(), source.classifiedBody.begin()) ||
+        !p || p->m_isEntity || p->m_isCustomClass || p->m_recordName != "block record" ||
+        !p->m_className.empty() || p->m_classStreamOrdinal || !p->m_controlHandles.empty() ||
+        p->m_carrier != DRW_DwgFramePublication::Carrier::Typed) return false;
+  }
+  return sawModel && sawPaper;
 #else
   (void)metadata;
   return false;
@@ -3966,6 +4005,7 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
   if (!ac1024PlanarFramesMatch(metadata)) return false;
   if (!ac1024PlanarLineExactMatches(metadata)) return false;
+  if (!ac1024BlockSourceNamesMatch(metadata)) return false;
 #else
   return false;
 #endif
@@ -6475,6 +6515,9 @@ lcProjectDwgReadEvidenceForTest(const DwgReadObservations &observations,
 }
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+Q_DECL_HIDDEN bool lcAc1024BlockSourceNamesForTest(const LC_DwgAdvancedMetadata &metadata) {
+  return ac1024BlockSourceNamesMatch(metadata);
+}
 Q_DECL_HIDDEN bool lcAc1024PlanarLineExactForTest(const LC_DwgAdvancedMetadata &metadata) {
   return ac1024PlanarLineExactMatches(metadata);
 }
@@ -6723,14 +6766,14 @@ void RS_FilterDXFRW::addDwgAc1024PlanarSource(const DRW_DwgAc1024PlanarSource &s
   } else { fail(); return; }
   try {
     LC_DwgAdvancedMetadata::DwgPlanarFrame frame{source.kind, source.handle, source.offset, source.ordinal,
-        source.offsetSpace, source.bodyBitSize, *source.body, {}, false, false, {}, {}};
+        source.offsetSpace, source.bodyBitSize, *source.body, {}, false, false, {}, {}, {}};
     if (source.line) {
 #if defined(LIBDXFRW_HAS_DWG_AC1024_PLANAR_LINE_EXACT) && \
     defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
       const auto *publication = uniqueDwgSourcePublication(meta, source.handle);
-      frame.lineExact = publication && source.body->size() == frame.exactLineBody.size() &&
+      frame.lineExact = publication && source.body->size() == 47u &&
           source.line->matchesAc1024PlanarDwgSourceExact(source, *publication);
-      if (frame.lineExact) std::copy(source.body->begin(), source.body->end(), frame.exactLineBody.begin());
+      if (frame.lineExact) std::copy(source.body->begin(), source.body->end(), frame.classifiedBody.begin());
 #endif
       frame.line.handle = source.line->handle;
       frame.line.layerHandle = source.line->dwgLayerHandle();
@@ -6741,7 +6784,22 @@ void RS_FilterDXFRW::addDwgAc1024PlanarSource(const DRW_DwgAc1024PlanarSource &s
       frame.line.coordinates = {{source.line->basePoint.x, source.line->basePoint.y,
                                  source.line->secPoint.x, source.line->secPoint.y}};
     }
-    if (source.blockRecord) frame.blockName = source.blockRecord->name;
+    if (source.blockRecord) {
+      frame.blockName = source.blockRecord->name;
+#if defined(LIBDXFRW_HAS_DWG_AC1024_BLOCK_SOURCE_NAME) && \
+    defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+      const auto *publication = uniqueDwgSourcePublication(meta, source.handle);
+      if (publication && source.body->size() <= frame.classifiedBody.size()) {
+        using CodecProfile = DRW_DwgAc1024BlockNameProfile;
+        using Profile = LC_DwgAdvancedMetadata::DwgPlanarBlockNameProfile;
+        const auto profile = source.blockRecord->inspectAc1024DwgSourceName(source, *publication);
+        if (profile == CodecProfile::TerminatedSixZeroTail) frame.blockNameProfile = Profile::TerminatedSixZeroTail;
+        else if (profile == CodecProfile::UnterminatedNoTail) frame.blockNameProfile = Profile::UnterminatedNoTail;
+        if (frame.blockNameProfile != Profile::Unmatched)
+          std::copy(source.body->begin(), source.body->end(), frame.classifiedBody.begin());
+      }
+#endif
+    }
     frames.push_back(std::move(frame));
   } catch (...) { fail(); }
 }
