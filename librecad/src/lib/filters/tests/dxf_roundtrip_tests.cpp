@@ -21483,6 +21483,16 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
     CHECK(sourceGraph.complete());
     CHECK_FALSE(sourceGraph.nodes.empty());
     CHECK_FALSE(sourceGraph.edges.empty());
+    const auto variables = graphic.getVariableDict();
+    for (const auto& expected : std::array<std::pair<const char*, int>, 10>{{
+             {"$CAMERADISPLAY", 290}, {"$SOLIDHIST", 280}, {"$SHOWHIST", 280},
+             {"$LOFTNORMALS", 280}, {"$LIGHTGLYPHDISPLAY", 280},
+             {"$TILEMODELIGHTSYNCH", 280}, {"$DWFFRAME", 280}, {"$DGNFRAME", 280},
+             {"$INTERFERECOLOR", 62}, {"$CSHADOW", 280}}}) {
+        const auto found = variables.constFind(QString::fromLatin1(expected.first));
+        REQUIRE(found != variables.cend());
+        CHECK(found->getCode() == expected.second);
+    }
 #ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
     REQUIRE(metadata.dwgHeaderMaterialSource());
     CHECK_FALSE(metadata.dwgHeaderMaterialSourceFailed());
