@@ -19827,3 +19827,42 @@ TEST_CASE("LINE transforms update XDATA using the entity coordinate roles", "[xd
     CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
     CHECK(line->getDrwExtData()[5] == source.getDrwExtData()[5]);
 }
+
+TEST_CASE("Stretching a LINE updates only XDATA positions in its window", "[xdata][line-stretch][system-codec]") {
+    RS_Line source(RS_Vector{1, 1}, RS_Vector{4, 4});
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 6}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 7}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{3, 3, 8}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{2, 2, 9}),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    auto* line = static_cast<RS_Line*>(copy.get());
+    RS_Vector corner;
+    SECTION("partial") { corner = RS_Vector{3, 3}; }
+    SECTION("fully contained") { corner = RS_Vector{5, 5}; }
+    line->stretch(corner, RS_Vector{0, 0}, RS_Vector{5, -1});
+    const auto& data = line->getDrwExtData();
+    CHECK(data[1]->content.v->x == Catch::Approx(7));
+    CHECK(data[1]->content.v->y == Catch::Approx(1));
+    CHECK(data[1]->content.v->z == Catch::Approx(6));
+    CHECK(data[2] == source.getDrwExtData()[2]);
+    CHECK(data[3]->content.v->x == Catch::Approx(8));
+    CHECK(data[3]->content.v->y == Catch::Approx(2));
+    CHECK(data[4] == source.getDrwExtData()[4]);
+    CHECK(data[5] == source.getDrwExtData()[5]);
+    CHECK(line->getStartpoint().x == Catch::Approx(6));
+    CHECK(line->getStartpoint().y == Catch::Approx(0));
+    CHECK(line->getEndpoint().x == Catch::Approx(corner.x == 3 ? 4 : 9));
+    CHECK(line->getEndpoint().y == Catch::Approx(corner.y == 3 ? 4 : 3));
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
+    line->stretch(RS_Vector{5, -1}, RS_Vector{corner.x + 5, corner.y - 1}, RS_Vector{-5, 1});
+    CHECK(line->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    CHECK(line->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+    CHECK(line->getDrwExtData()[3]->content.v->x == Catch::Approx(3));
+    CHECK(line->getDrwExtData()[3]->content.v->y == Catch::Approx(3));
+    CHECK(line->getEndpoint().x == Catch::Approx(4));
+}

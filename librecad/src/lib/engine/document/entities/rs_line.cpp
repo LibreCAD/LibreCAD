@@ -495,6 +495,7 @@ RS_Entity& RS_Line::shear(const double k) {
  * Stretches the given range of the entity by the given offset.
  */
 void RS_Line::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
+    stretchDrwExtData(firstCorner, secondCorner, offset);
     const RS_Vector vLow{std::min(firstCorner.x, secondCorner.x), std::min(firstCorner.y, secondCorner.y)};
     const RS_Vector vHigh{std::max(firstCorner.x, secondCorner.x), std::max(firstCorner.y, secondCorner.y)};
 
