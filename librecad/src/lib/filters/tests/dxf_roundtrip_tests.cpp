@@ -20449,3 +20449,164 @@ TEST_CASE("XDATA scale guard distinguishes supported and uncertain values",
         }
     }
 }
+
+TEST_CASE("SPLINE edits preserve XDATA transform roles", "[xdata][spline-xdata][system-codec]") {
+    RS_SplineData data(3, false);
+    data.controlPoints = {{0, 0}, {1, 0}, {2, 1}, {3, 1}};
+    data.knotslist = {0, 0, 0, 0, 1, 1, 1, 1};
+    data.weights.assign(4, 1.0);
+    RS_Spline source(nullptr, data);
+    source.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 0, 3}),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4}),
+                          std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 2, 5}),
+                          std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+                          std::make_shared<DRW_Variant>(1041, 4.0)});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    SECTION("move") {
+        copy->move(RS_Vector{5, -1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(-1));
+        CHECK(copy->getDrwExtData()[3] == source.getDrwExtData()[3]);
+    }
+    SECTION("rotate by angle") {
+        copy->rotate(RS_Vector{1, 0}, M_PI / 2);
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(1).margin(1e-12));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(1));
+        CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-2));
+    }
+    SECTION("rotate by vector") {
+        copy->rotate(RS_Vector{1, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(1).margin(1e-12));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+    }
+    SECTION("positive uniform scale") {
+        copy->scale(RS_Vector{1, 0}, RS_Vector{2, 2});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(3));
+        CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(4));
+        CHECK(copy->getDrwExtData()[5]->d_val() == Catch::Approx(8));
+        CHECK_FALSE(copy->drwExtDataNeedsReview());
+    }
+    SECTION("uncertain scale is guarded") {
+        copy->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+        CHECK(copy->drwExtDataNeedsReview());
+        CHECK(copy->getDrwExtData()[5]->d_val() == Catch::Approx(4));
+    }
+    SECTION("mirror") {
+        copy->mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-2));
+        CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-1));
+    }
+    SECTION("partial stretch preserves existing geometry and data") {
+        copy->stretch(RS_Vector{-1, -1}, RS_Vector{1, 2}, RS_Vector{5, 0});
+        CHECK(copy->getDrwExtData()[1] == source.getDrwExtData()[1]);
+        CHECK(static_cast<RS_Spline*>(copy.get())->getData().controlPoints.front().x == Catch::Approx(0));
+    }
+    SECTION("fully contained stretch leaves outside position alone") {
+        copy->stretch(RS_Vector{-1, -1}, RS_Vector{4, 2}, RS_Vector{5, 0});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        CHECK(copy->getDrwExtData()[3] == source.getDrwExtData()[3]);
+        CHECK(static_cast<RS_Spline*>(copy.get())->getData().controlPoints.front().x == Catch::Approx(5));
+    }
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+}
+
+TEST_CASE("SPLINE stretch keeps virtual move dispatch and restores XDATA on failure",
+          "[xdata][spline-xdata][system-codec]") {
+    class CustomSpline final : public RS_Spline {
+    public:
+        explicit CustomSpline(const RS_SplineData& data) : RS_Spline(nullptr, data) {}
+        void move(const RS_Vector& offset) override {
+            if (fail) { fail = false; throw std::runtime_error("test move failure"); }
+            ++calls;
+            RS_Spline::move(offset);
+        }
+        int calls = 0;
+        bool fail = false;
+    };
+    RS_SplineData data(3, false);
+    data.controlPoints = {{0, 0}, {1, 0}, {2, 1}, {3, 1}};
+    data.knotslist = {0, 0, 0, 0, 1, 1, 1, 1};
+    data.weights.assign(4, 1.0);
+    CustomSpline spline(data);
+    spline.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 0, 3}),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4})});
+    spline.fail = true;
+    CHECK_THROWS_AS(spline.stretch(RS_Vector{-1, -1}, RS_Vector{4, 2}, RS_Vector{5, 0}), std::runtime_error);
+    CHECK(spline.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    spline.stretch(RS_Vector{-1, -1}, RS_Vector{4, 2}, RS_Vector{5, 0});
+    CHECK(spline.calls == 1);
+    CHECK(spline.getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+    CHECK(spline.getDrwExtData()[2]->content.v->x == Catch::Approx(8));
+    spline.move(RS_Vector{1, 0});
+    CHECK(spline.getDrwExtData()[2]->content.v->x == Catch::Approx(9));
+}
+
+TEST_CASE("SPLINE move preserves XDATA through DXF filter readback",
+          "[xdata][spline-xdata][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto base = std::filesystem::path(directory.path().toStdString());
+    const auto input = base / "spline-source.dxf";
+    const auto output = base / "spline-moved.dxf";
+    RS_SplineData data(3, false);
+    data.controlPoints = {{0, 0}, {1, 0}, {2, 1}, {3, 1}};
+    data.knotslist = {0, 0, 0, 0, 1, 1, 1, 1};
+    data.weights.assign(4, 1.0);
+    RS_Graphic source;
+    source.initForNewDocument();
+    auto* spline = new RS_Spline(&source, data);
+    spline->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("SPLINE_APP")),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 0, 3}),
+                           std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 2, 5}),
+                           std::make_shared<DRW_Variant>(1041, 4.0)});
+    source.addEntity(spline);
+    REQUIRE(lc::test::exportDrawing(source, input, RS2::FormatDXFRW2018));
+    RS_Graphic imported;
+    REQUIRE(lc::test::importDrawing(imported, input, RS2::FormatDXFRW2018));
+    RS_Spline* selected = nullptr;
+    for (auto* entity : imported)
+        if (entity && entity->rtti() == RS2::EntitySpline) {
+            REQUIRE(selected == nullptr);
+            selected = static_cast<RS_Spline*>(entity);
+        }
+    REQUIRE(selected);
+    selected->move(RS_Vector{5, -1});
+    REQUIRE(lc::test::exportDrawing(imported, output, RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(input);
+    lc::test::keepForInspection(output);
+    const auto records = lc::test::dxfRecords(output, "SPLINE");
+    REQUIRE(records.size() == 1);
+    REQUIRE(records.front().own(1011).size() == 1);
+    CHECK(std::stod(records.front().own(1011).front()) == Catch::Approx(7));
+    CHECK(std::stod(records.front().own(1021).front()) == Catch::Approx(-1));
+    CHECK(std::stod(records.front().own(1031).front()) == Catch::Approx(3));
+    CHECK(std::stod(records.front().own(1012).front()) == Catch::Approx(1));
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    int found = 0;
+    for (auto* entity : reopened) if (entity && entity->rtti() == RS2::EntitySpline) {
+        const auto* result = static_cast<const RS_Spline*>(entity);
+        CHECK(result->getData().controlPoints.front().x == Catch::Approx(5));
+        CHECK(result->getData().controlPoints.front().y == Catch::Approx(-1));
+        for (const auto& item : result->getDrwExtData())
+            if (item && item->code() == 1011 && item->type() == DRW_Variant::COORD && item->content.v) {
+                CHECK(item->content.v->x == Catch::Approx(7));
+                ++found;
+            }
+    }
+    CHECK(found == 1);
+    auto cleanSnapshot = std::unique_ptr<RS_Entity>{selected->clone()};
+    selected->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+    REQUIRE(selected->drwExtDataNeedsReview());
+    const auto saved = lc::test::fileBytes(output);
+    RS_FilterDXFRW writer;
+    CHECK_FALSE(writer.fileExport(imported, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == saved);
+    selected->markDeleted();
+    imported.addEntity(cleanSnapshot.release());
+    REQUIRE(writer.fileExport(imported, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+}
