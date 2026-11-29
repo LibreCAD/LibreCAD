@@ -21260,6 +21260,48 @@ TEST_CASE("TEXT and MTEXT move preserve XDATA and OCS fields in DXF",
     CHECK(checked == 2);
 }
 
+TEST_CASE("Generated TEXT and MTEXT transformed application XDATA reaches DXF",
+          "[xdata][text-transform-output][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto output = std::filesystem::path(directory.path().toStdString()) / "text-transform.dxf";
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    RS_TextData td(RS_Vector{0, 0}, RS_Vector{0, 0}, 2, 1, RS_TextData::VABaseline,
+                   RS_TextData::HALeft, RS_TextData::None, QStringLiteral("Text"),
+                   QStringLiteral("standard"), 0, RS2::NoUpdate);
+    RS_MTextData md(RS_Vector{1, 1}, 2, 5, RS_MTextData::VATop, RS_MTextData::HALeft,
+                    RS_MTextData::LeftToRight, RS_MTextData::Exact, 1,
+                    QStringLiteral("MText"), QStringLiteral("standard"), 0, RS2::NoUpdate);
+    auto* text = new RS_Text(&graphic, td);
+    auto* mtext = new RS_MText(&graphic, md);
+    for (RS_Entity* entity : {static_cast<RS_Entity*>(text), static_cast<RS_Entity*>(mtext)}) {
+        entity->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                               std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4}),
+                               std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 2, 0}),
+                               std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+                               std::make_shared<DRW_Variant>(1041, 4.0)});
+        graphic.addEntity(entity);
+    }
+    double x = 0, y = 0;
+    SECTION("rotate") { text->rotate(RS_Vector{0, 0}, M_PI / 2); mtext->rotate(RS_Vector{0, 0}, M_PI / 2); x = -3; y = 2; }
+    SECTION("scale") { text->scale(RS_Vector{0, 0}, RS_Vector{2, 2}); mtext->scale(RS_Vector{0, 0}, RS_Vector{2, 2}); x = 4; y = 6; }
+    SECTION("mirror") { text->mirror(RS_Vector{0, 0}, RS_Vector{1, 0}); mtext->mirror(RS_Vector{0, 0}, RS_Vector{1, 0}); x = 2; y = -3; }
+    CHECK_FALSE(text->drwExtDataNeedsReview());
+    CHECK_FALSE(mtext->drwExtDataNeedsReview());
+    REQUIRE(lc::test::exportDrawing(graphic, output, RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(output);
+    for (const auto& kind : {"TEXT", "MTEXT"}) {
+        const auto records = lc::test::dxfRecords(output, kind);
+        REQUIRE(records.size() == 1);
+        REQUIRE(records.front().own(1011).size() == 1);
+        REQUIRE(records.front().own(1021).size() == 1);
+        CHECK(std::stod(records.front().own(1011).front()) == Catch::Approx(x));
+        CHECK(std::stod(records.front().own(1021).front()) == Catch::Approx(y));
+    }
+}
+
 TEST_CASE("Edited UNDERLAY projection refuses stale source output and permits retry",
           "[underlay][underlay-edit-guard][system-codec]") {
     lc::test::ensureSettings();
