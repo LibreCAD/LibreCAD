@@ -19866,3 +19866,60 @@ TEST_CASE("Stretching a LINE updates only XDATA positions in its window", "[xdat
     CHECK(line->getDrwExtData()[3]->content.v->y == Catch::Approx(3));
     CHECK(line->getEndpoint().x == Catch::Approx(4));
 }
+
+TEST_CASE("POINT transforms preserve XDATA coordinate roles", "[xdata][point-transform][system-codec]") {
+    RS_Point source(nullptr, RS_Vector{1, 1});
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{3, 4, 5}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 6}),
+        std::make_shared<DRW_Variant>(1041, 4.0),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    SECTION("move, rotate, scale and mirror") {
+        copy->move(RS_Vector{3, 0});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(11));
+        copy->rotate(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-2));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+        copy->scale(RS_Vector{1, 1}, RS_Vector{2, 2});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(9));
+        CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-8));
+        CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(6));
+        CHECK(copy->getDrwExtData()[5]->d_val() == Catch::Approx(8));
+        copy->mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(9));
+        CHECK(copy->getDrwExtData()[1]->content.v->z == Catch::Approx(3));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(1));
+    }
+    SECTION("rotation by angle") {
+        copy->rotate(RS_Vector{1, 1}, M_PI / 2);
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(0).margin(1.0e-12));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+        CHECK(copy->getDrwExtData()[4]->content.v->y == Catch::Approx(0).margin(1.0e-12));
+    }
+    SECTION("windowed stretch and inverse") {
+        copy->stretch(RS_Vector{3, 3}, RS_Vector{0, 0}, RS_Vector{5, 0});
+        CHECK(copy->getStartpoint().x == Catch::Approx(6));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        CHECK(copy->getDrwExtData()[3] == source.getDrwExtData()[3]);
+        copy->stretch(RS_Vector{5, 0}, RS_Vector{8, 3}, RS_Vector{-5, 0});
+        CHECK(copy->getStartpoint().x == Catch::Approx(1));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        copy->stretch(RS_Vector{10, 10}, RS_Vector{12, 12}, RS_Vector{5, 0});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    }
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
+    CHECK(copy->getDrwExtData()[6] == source.getDrwExtData()[6]);
+}
