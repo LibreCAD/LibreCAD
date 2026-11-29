@@ -21401,7 +21401,72 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
     RS_Graphic graphic;
     RS_FilterDXFRW filter;
     REQUIRE(filter.fileImport(graphic, QString::fromUtf8(source), RS2::FormatDWG2010));
-    const auto& materials = graphic.dwgAdvancedMetadata().materials();
+    const auto& metadata = graphic.dwgAdvancedMetadata();
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
+    const auto findRaw = [&](std::uint32_t handle) {
+        const LC_DwgAdvancedMetadata::RawObjectRecord* result = nullptr;
+        for (const auto& candidate : metadata.rawObjects()) {
+            if (candidate.handle != handle) continue;
+            if (result) return static_cast<const LC_DwgAdvancedMetadata::RawObjectRecord*>(nullptr);
+            result = &candidate;
+        }
+        return result;
+    };
+    const auto sourceObject = [](const LC_DwgAdvancedMetadata::RawObjectRecord& record) {
+        DRW_UnsupportedObject raw;
+        raw.m_version = record.version;
+        raw.m_objectType = record.objectType;
+        raw.m_handle = record.handle;
+        raw.m_parentHandle = record.parentHandle;
+        raw.m_reactorHandles = record.reactorHandles;
+        raw.m_numReactors = record.numReactors;
+        raw.m_xDictFlag = record.xDictFlag;
+        raw.m_hasDataStorage = record.hasDataStorage;
+        raw.m_bodyBitSize = record.bodyBitSize;
+        raw.m_isEntity = record.isEntity;
+        raw.m_isCustomClass = record.isCustomClass;
+        raw.m_recordName = record.recordName;
+        raw.m_className = record.className;
+        raw.m_rawBytes = record.rawBytes;
+        return raw;
+    };
+#endif
+    for (const auto handle : {0xAu, 0xEu}) {
+        const auto& dictionaries = metadata.dictionaries();
+        const auto dictionary = std::find_if(dictionaries.begin(), dictionaries.end(),
+            [handle](const auto& item) { return item.handle == handle; });
+        REQUIRE(dictionary != dictionaries.end());
+        CHECK(metadata.authorizeDwgDictionarySource(*dictionary).authorized());
+        if (handle == 0xAu)
+            CHECK(std::count_if(dictionary->entries.begin(), dictionary->entries.end(),
+                [](const auto& entry) { return entry.name == "ACAD_MATERIAL" && entry.handle == 0xEu; }) == 1);
+        else {
+            CHECK(dictionary->parentHandle == 0xAu);
+            CHECK(dictionary->entries.size() == 3u);
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
+            const auto* raw = findRaw(handle);
+            REQUIRE(raw);
+            DRW_Dictionary typed;
+            typed.handle = dictionary->handle;
+            typed.parentHandle = dictionary->parentHandle;
+            typed.hardOwner = dictionary->hardOwner;
+            typed.cloning = dictionary->cloning;
+            typed.reactorHandles = dictionary->reactorHandles;
+            typed.xDictHandle = dictionary->xDictHandle;
+            typed.setDwgCommonObjectState(dictionary->numReactors, dictionary->xDictFlag,
+                                          dictionary->hasDsData);
+            for (const auto& entry : dictionary->entries)
+                typed.m_entries.push_back({entry.name, entry.handle});
+            const auto frame = sourceObject(*raw);
+            REQUIRE(drwInspectDwgMaterialDictionarySourceFrame(frame, typed, 0xAu, DRW::AC1024));
+            auto changed = typed;
+            ++changed.m_entries.front().m_handle;
+            CHECK_FALSE(drwInspectDwgMaterialDictionarySourceFrame(frame, changed, 0xAu, DRW::AC1024));
+            CHECK(drwInspectDwgMaterialDictionarySourceFrame(frame, typed, 0xAu, DRW::AC1024));
+#endif
+        }
+    }
+    const auto& materials = metadata.materials();
     REQUIRE(materials.size() == 3);
     for (const auto& record : materials) {
         REQUIRE(record.dwgMaterialSnapshot);
@@ -21415,29 +21480,9 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
         CHECK(snapshot.m_hasDiffuseColorValue);
         CHECK(snapshot.m_diffuseColorValue == 0xC2FFFFFFu);
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
-        const auto& rawRecords = graphic.dwgAdvancedMetadata().rawObjects();
-        const LC_DwgAdvancedMetadata::RawObjectRecord *sourceRecord = nullptr;
-        for (const auto& raw : rawRecords) {
-            if (raw.handle != record.handle) continue;
-            REQUIRE(sourceRecord == nullptr);
-            sourceRecord = &raw;
-        }
+        const auto* sourceRecord = findRaw(record.handle);
         REQUIRE(sourceRecord);
-        DRW_UnsupportedObject raw;
-        raw.m_version = sourceRecord->version;
-        raw.m_objectType = sourceRecord->objectType;
-        raw.m_handle = sourceRecord->handle;
-        raw.m_parentHandle = sourceRecord->parentHandle;
-        raw.m_reactorHandles = sourceRecord->reactorHandles;
-        raw.m_numReactors = sourceRecord->numReactors;
-        raw.m_xDictFlag = sourceRecord->xDictFlag;
-        raw.m_hasDataStorage = sourceRecord->hasDataStorage;
-        raw.m_bodyBitSize = sourceRecord->bodyBitSize;
-        raw.m_isEntity = sourceRecord->isEntity;
-        raw.m_isCustomClass = sourceRecord->isCustomClass;
-        raw.m_recordName = sourceRecord->recordName;
-        raw.m_className = sourceRecord->className;
-        raw.m_rawBytes = sourceRecord->rawBytes;
+        const auto raw = sourceObject(*sourceRecord);
         CHECK(drwInspectDwgMaterialSourceState(raw, snapshot, DRW::AC1024));
         auto changed = snapshot;
         changed.m_diffuseColorValue ^= 1u;
