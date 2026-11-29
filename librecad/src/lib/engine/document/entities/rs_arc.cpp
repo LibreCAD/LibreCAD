@@ -486,9 +486,6 @@ void RS_Arc::moveStartpoint(const RS_Vector& pos) {
     // polyline arcs: move point not angle:
     //if (parent && parent->rtti()==RS2::EntityPolyline) {
     const double bulge = getBulge();
-    if (fabs(bulge - M_PI_2) < RS_TOLERANCE_ANGLE) {
-        return;
-    }
     LC_CreationArc::createFrom2PBulge(pos, getEndpoint(), bulge, m_data);
     calculateBorders();
     correctAngles(); // make sure angleLength is no more than 2*M_PI

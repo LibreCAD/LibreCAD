@@ -19700,6 +19700,24 @@ TEST_CASE("Stretching a polyline copy moves only XDATA positions in the window",
     CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(4));
 }
 
+TEST_CASE("Partial polyline stretch moves curved starts for valid bulges", "[polyline][stretch][system-codec]") {
+    for (const double bulge : {M_PI_2, M_PI_2 + 0.00000001, -M_PI_2, 1.0}) {
+        RS_Polyline polyline(nullptr);
+        polyline.addVertex(RS_Vector{0, 0}, bulge, false);
+        polyline.addVertex(RS_Vector{10, 0}, 0.0, false);
+        auto* arc = dynamic_cast<RS_Arc*>(polyline.firstEntity());
+        REQUIRE(arc != nullptr);
+        REQUIRE(arc->getBulge() == Catch::Approx(bulge));
+        polyline.stretch(RS_Vector{-1, -1}, RS_Vector{1, 1}, RS_Vector{2, 0});
+        CHECK(polyline.getStartpoint().x == Catch::Approx(2));
+        CHECK(arc->getStartpoint().x == Catch::Approx(2));
+        CHECK(arc->getStartpoint().y == Catch::Approx(0).margin(1e-10));
+        CHECK(arc->getEndpoint().x == Catch::Approx(10));
+        CHECK(arc->getEndpoint().y == Catch::Approx(0).margin(1e-10));
+        CHECK(arc->getBulge() == Catch::Approx(bulge));
+    }
+}
+
 TEST_CASE("Scaling a polyline copy transforms XDATA coordinates by role", "[copy][xdata][polyline][system-codec]") {
     RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
     source.addVertex(RS_Vector{0, 0}, 0.0, false);
