@@ -3526,6 +3526,10 @@ public:
     m_plotRawSources.clear();
     m_plotTypedSources.clear();
     m_dwgFramePublications.clear();
+    m_dwgLtypeDeliveryHandles.clear();
+    m_dwgLtypeDeliveryFailed = false;
+    m_dwgLtypeControlSeen = false;
+    m_dwgLtypeControlDeliveryFailed = false;
     m_dwgDictionaryMemberships.clear();
     m_dwgGroupMemberships.clear();
     m_dwgSortEntsMemberships.clear();
@@ -3776,6 +3780,30 @@ public:
     const auto found = m_plotTypedSources.find(handle);
     return found == m_plotTypedSources.end() ? nullptr : &found->second;
   }
+
+  void noteDwgLtypeControlDelivery(const DRW_DwgFramePublication &publication) noexcept {
+    if (publication.m_recordName != "LTYPE_CONTROL" &&
+        publication.m_encodedType != DRW::DwgLTypeControlObjectType &&
+        publication.m_resolvedType != DRW::DwgLTypeControlObjectType) return;
+    if (m_dwgLtypeControlSeen) m_dwgLtypeControlDeliveryFailed = true;
+    m_dwgLtypeControlSeen = true;
+  }
+  void noteDwgLtypeDelivery(const DRW_LType &record) noexcept {
+    if (m_dwgLtypeDeliveryFailed) return;
+    if (!record.handle || record.handle == DRW::NoHandle || record.name.empty() ||
+        m_dwgLtypeDeliveryHandles.size() >= 100000u) {
+      m_dwgLtypeDeliveryFailed = true;
+      return;
+    }
+    try {
+      if (!m_dwgLtypeDeliveryHandles.insert(record.handle).second)
+        m_dwgLtypeDeliveryFailed = true;
+    } catch (...) { m_dwgLtypeDeliveryFailed = true; }
+  }
+  bool dwgLtypeDeliveryFailed() const noexcept { return m_dwgLtypeDeliveryFailed; }
+  bool dwgLtypeControlDeliveryFailed() const noexcept { return m_dwgLtypeControlDeliveryFailed; }
+  bool dwgLtypeControlSeen() const noexcept { return m_dwgLtypeControlSeen; }
+  const std::set<std::uint32_t> &dwgLtypeDeliveryHandles() const noexcept { return m_dwgLtypeDeliveryHandles; }
 
   void addDwgFramePublication(const DRW_DwgFramePublication &publication) {
     const auto existing = std::find_if(
@@ -14089,6 +14117,10 @@ private:
   std::map<std::uint32_t, RawObjectRecord> m_plotRawSources;
   std::map<std::uint32_t, DRW_PlotSettings> m_plotTypedSources;
   std::vector<DRW_DwgFramePublication> m_dwgFramePublications;
+  std::set<std::uint32_t> m_dwgLtypeDeliveryHandles;
+  bool m_dwgLtypeDeliveryFailed = false;
+  bool m_dwgLtypeControlSeen = false;
+  bool m_dwgLtypeControlDeliveryFailed = false;
   std::vector<DRW_DwgDictionaryMembership> m_dwgDictionaryMemberships;
   std::vector<DRW_DwgDictionaryWithDefaultMembership>
       m_dwgDictionaryWithDefaultMemberships;

@@ -99,6 +99,7 @@
 Q_DECL_HIDDEN LC_DwgAdvancedMetadata::DwgReadEvidence
 lcProjectDwgReadEvidenceForTest(const DwgReadObservations &, bool, DRW::Version, DRW::error);
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+Q_DECL_HIDDEN bool lcAc1024LtypeControlForTest(const LC_DwgAdvancedMetadata &);
 Q_DECL_HIDDEN bool lcAc1024EmptyGroupSourceForTest(
     const LC_DwgAdvancedMetadata &, const LC_DwgAdvancedMetadata::DictionaryRecord &);
 #endif
@@ -21966,6 +21967,74 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     REQUIRE(filter.fileImport(graphic, QString::fromUtf8(input), RS2::FormatDWG2010));
     const auto& metadata = graphic.dwgAdvancedMetadata();
     REQUIRE(metadata.buildDwgSourceGraph().complete());
+    struct LtypeDeliveryCounter final : RS_FilterDXFRW {
+        std::map<std::uint32_t, std::size_t> rows;
+        std::size_t controls = 0;
+        void addLType(const DRW_LType& row) override {
+            ++rows[row.handle];
+            RS_FilterDXFRW::addLType(row);
+        }
+        void addDwgFramePublication(const DRW_DwgFramePublication& frame) override {
+            if (frame.m_recordName == "LTYPE_CONTROL" ||
+                frame.m_encodedType == DRW::DwgLTypeControlObjectType ||
+                frame.m_resolvedType == DRW::DwgLTypeControlObjectType) ++controls;
+            RS_FilterDXFRW::addDwgFramePublication(frame);
+        }
+    } ltypeCounter;
+    RS_Graphic ltypeGraphic;
+    REQUIRE(ltypeCounter.fileImport(ltypeGraphic, QString::fromUtf8(input), RS2::FormatDWG2010));
+    REQUIRE(ltypeCounter.controls == 1u);
+    REQUIRE(ltypeCounter.rows.size() == 3u);
+    for (const auto& row : ltypeCounter.rows) CHECK(row.second == 1u);
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+    REQUIRE(lcAc1024LtypeControlForTest(metadata));
+    auto& frameRows = const_cast<std::vector<DRW_DwgFramePublication>&>(metadata.dwgFramePublications());
+    const auto ltypeControl = std::find_if(frameRows.begin(), frameRows.end(), [](const auto& frame) {
+        return frame.m_recordName == "LTYPE_CONTROL";
+    });
+    REQUIRE(ltypeControl != frameRows.end());
+    const auto originalControl = *ltypeControl;
+    REQUIRE(originalControl.m_controlHandles.size() >= 3u);
+    ltypeControl->m_controlHandles.front() = 0;
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    *ltypeControl = originalControl;
+    ltypeControl->m_controlHandles[0] = ltypeControl->m_controlHandles.back();
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    *ltypeControl = originalControl;
+    ltypeControl->m_version = DRW::AC1027;
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    *ltypeControl = originalControl;
+    ltypeControl->m_sourceOffset++;
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    *ltypeControl = originalControl;
+    auto& ltypes = const_cast<std::map<std::uint32_t, DRW_LType>&>(metadata.lineTypes());
+    REQUIRE_FALSE(ltypes.empty());
+    auto& row = ltypes.begin()->second;
+    const auto originalRow = row;
+    const auto ltypeFrame = std::find_if(frameRows.begin(), frameRows.end(),
+                                         [&](const auto& frame) { return frame.m_handle == row.handle; });
+    REQUIRE(ltypeFrame != frameRows.end());
+    const auto originalLtypeFrame = *ltypeFrame;
+    ltypeFrame->m_encodedType = DRW::DwgLayerObjectType;
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    *ltypeFrame = originalLtypeFrame;
+    ltypeFrame->m_parentHandle ^= 1u;
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    *ltypeFrame = originalLtypeFrame;
+    row.parentHandle ^= 1u;
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    row = originalRow;
+    row.name = originalRow.name == "BYBLOCK" ? "BYLAYER" : "BYBLOCK";
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    row = originalRow;
+    auto duplicateRow = metadata;
+    duplicateRow.noteDwgLtypeDelivery(originalRow);
+    CHECK_FALSE(lcAc1024LtypeControlForTest(duplicateRow));
+    auto duplicateControl = metadata;
+    duplicateControl.noteDwgLtypeControlDelivery(originalControl);
+    CHECK_FALSE(lcAc1024LtypeControlForTest(duplicateControl));
+    CHECK(lcAc1024LtypeControlForTest(metadata));
+#endif
 #if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
     auto& mutableDictionaries = const_cast<std::vector<LC_DwgAdvancedMetadata::DictionaryRecord>&>(metadata.dictionaries());
     const auto root = std::find_if(mutableDictionaries.begin(), mutableDictionaries.end(),
@@ -22219,6 +22288,9 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     CHECK(retryImport.dwgAdvancedMetadata().dwgHeaderMaterialSource()->target == headerMaterial);
     CHECK(retryImport.dwgAdvancedMetadata().dwgReadEvidence().available);
     CHECK(retryImport.dwgAdvancedMetadata().dwgReadEvidence().readSucceeded);
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+    CHECK(lcAc1024LtypeControlForTest(retryImport.dwgAdvancedMetadata()));
+#endif
 #endif
 }
 #ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE

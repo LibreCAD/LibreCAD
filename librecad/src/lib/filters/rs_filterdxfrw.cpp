@@ -3602,6 +3602,64 @@ bool ac1024LayerMaterialSourceMatches(const LC_DwgAdvancedMetadata &metadata,
     defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
 DRW_Dictionary dictionaryFromMetadata(const LC_DwgAdvancedMetadata::DictionaryRecord &record);
 
+// Bind the delivered LTYPE table rows to the unique control's complete
+// ordered membership. This is source evidence, not output disposition.
+bool ac1024LtypeControlMatches(const LC_DwgAdvancedMetadata &metadata) {
+  if (metadata.sourceDwgVersion() != DRW::AC1024 || !metadata.dwgReadEvidence().eligibleFor(DRW::AC1024) ||
+      !metadata.dwgLtypeControlSeen() || metadata.dwgLtypeControlDeliveryFailed() ||
+      metadata.dwgLtypeDeliveryFailed()) return false;
+  const DRW_DwgFramePublication *control = nullptr;
+  for (const auto &frame : metadata.dwgFramePublications()) {
+    if (frame.m_recordName != "LTYPE_CONTROL" && frame.m_encodedType != DRW::DwgLTypeControlObjectType &&
+        frame.m_resolvedType != DRW::DwgLTypeControlObjectType) continue;
+    if (control) return false;
+    control = &frame;
+  }
+  if (!control || control->m_version != DRW::AC1024 || !control->m_handle ||
+      control->m_handle == DRW::NoHandle || control->m_encodedType != DRW::DwgLTypeControlObjectType ||
+      control->m_resolvedType != DRW::DwgLTypeControlObjectType || control->m_recordName != "LTYPE_CONTROL" ||
+      control->m_carrier != DRW_DwgFramePublication::Carrier::Control || control->m_isEntity ||
+      control->m_isCustomClass || control->m_classStreamOrdinal || !control->m_className.empty() ||
+      control->m_commonLinkEvidence != DRW_DwgCommonLinkEvidence::NotApplicable ||
+      control->m_xDictFlag > 1u || !control->m_hasSourceLocation ||
+      uniqueDwgSourcePublication(metadata, control->m_handle) != control ||
+      control->m_controlHandles.size() != 3u ||
+      metadata.lineTypes().size() != control->m_controlHandles.size() ||
+      metadata.dwgLtypeDeliveryHandles().size() != control->m_controlHandles.size()) return false;
+  std::set<std::uint32_t> remaining;
+  std::set<std::string> names;
+  for (const auto handle : control->m_controlHandles)
+    if (!handle || handle == DRW::NoHandle || !remaining.insert(handle).second) return false;
+  std::uint32_t byBlock = 0, byLayer = 0, continuous = 0;
+  for (const auto &item : metadata.lineTypes()) {
+    const auto &record = item.second;
+    if (item.first != record.handle || record.handle == 0 || record.handle == DRW::NoHandle ||
+        record.parentHandle != control->m_handle || record.name.empty() ||
+        !metadata.dwgLtypeDeliveryHandles().count(record.handle) || remaining.erase(record.handle) != 1u)
+      return false;
+    const auto *rowFrame = uniqueDwgSourcePublication(metadata, record.handle);
+    if (!rowFrame || rowFrame->m_version != DRW::AC1024 ||
+        rowFrame->m_encodedType != DRW::DwgLTypeObjectType ||
+        rowFrame->m_resolvedType != DRW::DwgLTypeObjectType || rowFrame->m_isEntity ||
+        rowFrame->m_isCustomClass || rowFrame->m_classStreamOrdinal || !rowFrame->m_className.empty() ||
+        rowFrame->m_carrier != DRW_DwgFramePublication::Carrier::Typed ||
+        rowFrame->m_parentHandle != control->m_handle) return false;
+    std::string key = record.name;
+    for (auto &character : key)
+      if (character >= 'a' && character <= 'z') character = static_cast<char>(character - 'a' + 'A');
+    if (!names.insert(key).second) return false;
+    if (key == "BYBLOCK") byBlock = record.handle;
+    else if (key == "BYLAYER") byLayer = record.handle;
+    else if (key == "CONTINUOUS") continuous = record.handle;
+  }
+  if (!remaining.empty() || !byBlock || !byLayer || !continuous) return false;
+  const auto &handles = control->m_controlHandles;
+  const auto countedEnd = handles.end() - 2;
+  return ((handles[handles.size() - 2] == byBlock && handles.back() == byLayer) ||
+          (handles[handles.size() - 2] == byLayer && handles.back() == byBlock)) &&
+      std::find(handles.begin(), countedEnd, continuous) != countedEnd;
+}
+
 // The writer regenerates ACAD_GROUP at D. Bind the empty typed dictionary
 // and its membership receipt; physical group-body and output proof remain
 // separate requirements before admitting the graph.
@@ -3665,6 +3723,7 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
       rootHandle == dictionaryHandle || metadata.materials().size() != 3u) return false;
   const auto &readEvidence = metadata.dwgReadEvidence();
   if (!readEvidence.eligibleFor(metadata.sourceDwgVersion())) return false;
+  if (!ac1024LtypeControlMatches(metadata)) return false;
   if (!metadata.buildDwgSourceGraph().complete()) return false;
 #ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
   const auto &header = metadata.dwgHeaderMaterialSource();
@@ -6170,6 +6229,9 @@ lcProjectDwgReadEvidenceForTest(const DwgReadObservations &observations,
   return captureDwgReadEvidence(reader, success, version, 0);
 }
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+Q_DECL_HIDDEN bool lcAc1024LtypeControlForTest(const LC_DwgAdvancedMetadata &metadata) {
+  return ac1024LtypeControlMatches(metadata);
+}
 Q_DECL_HIDDEN bool lcAc1024EmptyGroupSourceForTest(
     const LC_DwgAdvancedMetadata &metadata,
     const LC_DwgAdvancedMetadata::DictionaryRecord &root) {
@@ -6962,8 +7024,11 @@ void RS_FilterDXFRW::addLayer(const DRW_Layer &data) {
 }
 
 void RS_FilterDXFRW::addLType(const DRW_LType &data) {
-  if (m_graphic == nullptr || data.name.empty())
+  if (m_graphic == nullptr)
     return;
+  if (m_dwgSourceCaptureActive)
+    m_graphic->dwgAdvancedMetadata().noteDwgLtypeDelivery(data);
+  if (data.name.empty()) return;
   m_graphic->dwgAdvancedMetadata().addLineTypeName(data);
   auto *entry = new LC_LineType(QString::fromUtf8(data.name.c_str()));
   entry->description = QString::fromUtf8(data.desc.c_str());
@@ -14709,6 +14774,8 @@ void RS_FilterDXFRW::addUnsupportedObject(const DRW_UnsupportedObject &data) {
 void RS_FilterDXFRW::addDwgFramePublication(
     const DRW_DwgFramePublication &data) {
   if (m_graphic != nullptr) {
+    if (m_dwgSourceCaptureActive)
+      m_graphic->dwgAdvancedMetadata().noteDwgLtypeControlDelivery(data);
     m_graphic->dwgAdvancedMetadata().addDwgFramePublication(data);
   }
 }
