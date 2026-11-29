@@ -2954,7 +2954,7 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
       }
       struct ColorProbe : RS_FilterDXFRW {
         bool alterTyped = false, alterTypedAci = false, alterTypedWidth = false, alterPhysical = false, alterFallback = false, alterPhysicalWidth = false;
-        bool forceDefaultWidth = false, forgeDefaultWidth = false, forgeAci = false, forgeRgb = false;
+        bool forceDefaultWidth = false, forgeDefaultWidth = false, forgeAci = false, forgeRgb = false, forgeGeometry = false;
         bool explicitReplay = false;
         bool wantsDxfSparseMaterialRawReplay() const noexcept override { return explicitReplay; }
         void addPoint(const DRW_Point &value) override {
@@ -2962,11 +2962,12 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
           if (alterTypedAci || forgeAci) changed.color = value.color == 1 ? 2 : 1;
           if (alterTypedWidth) changed.lWeight = DRW_LW_Conv::width08;
           if (forceDefaultWidth) changed.lWeight = DRW_LW_Conv::widthByLayer;
+          if (forgeGeometry) changed.basePoint.x = 7.0;
           RS_FilterDXFRW::addPoint(changed);
         }
         void addDxfEntitiesSource(const DRW_DxfEntitiesSource &value) override {
           auto changed = value;
-          if (alterPhysical || alterFallback || alterPhysicalWidth || forgeDefaultWidth || forgeAci || forgeRgb) for (auto &record : changed.records)
+          if (alterPhysical || alterFallback || alterPhysicalWidth || forgeDefaultWidth || forgeAci || forgeRgb || forgeGeometry) for (auto &record : changed.records)
             if (record.name == "POINT") for (std::size_t i = 0; i < record.groups.size(); ++i) {
               if (alterPhysical && record.groups[i].code() == 420) record.rawValues[i] = "12345";
               if (alterFallback && record.groups[i].code() == 62) record.rawValues[i] = "999";
@@ -2980,6 +2981,9 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
               if (forgeRgb && record.groups[i].code() == 420) {
                 const auto changedRgb = record.groups[i].content.i ^ 1;
                 record.groups[i] = DRW_Variant(420, changedRgb); record.rawValues[i] = std::to_string(changedRgb);
+              }
+              if (forgeGeometry && record.groups[i].code() == 10) {
+                record.groups[i] = DRW_Variant(10, 7.0); record.rawValues[i] = "7";
               }
             }
           RS_FilterDXFRW::addDxfEntitiesSource(changed);
@@ -3088,6 +3092,21 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
           CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
       }
       probe.forgeRgb = probe.forgeAci = false;
+      // Matching typed/observed geometry must still agree with source bytes.
+      for (const bool explicitPolicy : {false, true}) {
+        writeText(source, invalid); probe.explicitReplay = explicitPolicy; probe.forgeGeometry = true;
+        RS_Graphic forgedGeometry;
+        REQUIRE(probe.fileImport(forgedGeometry, QString::fromStdString(source), format));
+        writeText(output, sentinel);
+        CHECK_FALSE(probe.fileExport(forgedGeometry, QString::fromStdString(output), format));
+        { std::ifstream retained(output, std::ios::binary);
+          CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+        probe.forgeGeometry = false;
+        RS_Graphic retry;
+        REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
+        REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
+        CHECK(recordGroupValues(output, "POINT", "10") == std::vector<std::string>{"1"});
+      }
       std::string crlf;
       for (const char c : invalid) { if (c == '\n') crlf += '\r'; crlf += c; }
       for (const bool explicitPolicy : {false, true}) {

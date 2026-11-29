@@ -13021,11 +13021,24 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
     if (!delivered.emplace(entity->sourceHandle(), entity).second) return false;
   }
   for (const auto &record : source.records) {
+    // Bind each observed simple-profile group before inspecting it.
+    // Otherwise coordinated changes to a typed entity and its observation can
+    // cause the replay decision to use geometry or identity absent from the
+    // actual source bytes.
+    if (record.groups.size() != record.rawValues.size() || record.groups.size() != record.spans.size()) {
+      sourceConflict = true;
+      return false;
+    }
+    for (std::size_t i = 0; i < record.groups.size(); ++i) {
+      if (!matchesMaterialAsciiGroup(bytes, record.spans[i], record.groups[i].code(), record.rawValues[i])) {
+        sourceConflict = true;
+        return false;
+      }
+    }
     const auto name = normalizeDwgTableName(record.name);
     const bool point = name == "POINT", line = name == "LINE", circle = name == "CIRCLE", arc = name == "ARC";
     const bool polyline = name == "LWPOLYLINE", ellipse = name == "ELLIPSE";
-    if ((!point && !line && !circle && !arc && !polyline && !ellipse) ||
-        record.groups.size() != record.rawValues.size()) return false;
+    if (!point && !line && !circle && !arc && !polyline && !ellipse) return false;
     std::set<int> seen;
     std::uint32_t handle = 0;
     std::string layer;
@@ -13143,10 +13156,6 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
         if (subclass != 2 || group.type() != DRW_Variant::DOUBLE || !validRaw ||
             value != 0.0 || group.content.d != value) return false;
       } else if (code == 62 || code == 370 || code == 420) {
-        if (record.spans.size() != record.groups.size() ||
-            !matchesMaterialAsciiGroup(bytes, record.spans[index], code, raw)) {
-          sourceConflict = true; return false;
-        }
         bool validRaw = false;
         const int value = QString::fromStdString(raw).toInt(&validRaw);
         if (subclass != 1 || group.type() != DRW_Variant::INTEGER || !validRaw || value != group.content.i) {
