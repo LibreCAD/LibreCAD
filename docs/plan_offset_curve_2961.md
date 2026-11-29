@@ -344,8 +344,10 @@ missing runner as such; do not count an unexecuted profile as a pass.
 - Test commit `7b9c19429` enables the existing descendant-timeout regression
   on Windows with a longer startup allowance and waits long enough to detect
   a surviving child's marker even if its startup was delayed. The runner unit
-  suite passed **6/6** on macOS; a Windows execution is still needed. This
-  covers the live-parent descendant case, not the Windows parent-exit race.
+  suite passed **6/6** on macOS; CI commit `f6744fa76` invokes that suite on
+  Windows x64, where its result is pending. This covers the live-parent
+  descendant case, not the Windows parent-exit race; POSIX-only cases still
+  skip on Windows. `actionlint` passed for the workflow change.
 - The `4984af7a4` focused target also built under macOS ASan/UBSan and passed
   hyperbola 19, high-degree spline 44 and periodic spline 1079 with **343,
   1,048 and 257 assertions**, respectively. No matching sanitizer error was
