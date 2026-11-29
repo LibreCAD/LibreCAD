@@ -162,6 +162,78 @@
 #endif
 
 namespace {
+// Older bundled codecs do not expose bounded read observations. Keep their
+// existing import behavior; the missing receipt cannot authorize a new route.
+template <typename Reader,
+          typename Observations = decltype(std::declval<const Reader &>().getReadObservations()),
+          typename Diagnostic = std::decay_t<decltype(std::declval<Observations>().integrity.rows[0])>,
+          typename Kind = std::decay_t<decltype(std::declval<Diagnostic>().kind)>,
+          typename Severity = std::decay_t<decltype(std::declval<Diagnostic>().severity)>,
+          typename FrameStatus = std::decay_t<decltype(std::declval<Observations>().frames.status)>>
+auto captureDwgReadEvidence(const Reader &reader, bool success, DRW::Version version, int)
+    -> decltype(Kind::HeaderSectionUnclaimedData, Kind::TemplateMissing,
+                Kind::TemplateDescriptionUnsupported, Severity::Error,
+                FrameStatus::FinalizedComplete,
+                std::declval<Observations>().entityParseFailures,
+                std::declval<Observations>().objectParseFailures,
+                std::declval<Observations>().dataStorageLinkFailures,
+                std::declval<Observations>().dataStorageOrphanRecords,
+                std::declval<Observations>().frames.unrecognizedDispositions,
+                std::declval<Observations>().integrity.extractionOmitted,
+                std::declval<Observations>().integrity.reportedUpstreamDropped,
+                std::declval<Observations>().integrity.aggregateSaturated,
+                std::declval<Observations>().integrity.retained,
+                std::declval<Observations>().integrity.sourceRecorded,
+                std::declval<Observations>().integrity.rows.size(),
+                std::declval<Observations>().skippedCustomClasses.sourceNames,
+                std::declval<Observations>().skippedCustomClasses.instances,
+                std::declval<Observations>().skippedCustomClasses.omittedNames,
+                std::declval<Observations>().skippedCustomClasses.omittedInstances,
+                std::declval<Observations>().skippedCustomClasses.truncatedRetainedNames,
+                std::declval<Observations>().skippedCustomClasses.omittedNameBytes,
+                std::declval<Observations>().skippedCustomClasses.aggregateSaturated,
+                std::declval<Observations>().skippedUnsupportedObjects.sourceNames,
+                std::declval<Observations>().skippedUnsupportedObjects.instances,
+                std::declval<Observations>().skippedUnsupportedObjects.omittedNames,
+                std::declval<Observations>().skippedUnsupportedObjects.omittedInstances,
+                std::declval<Observations>().skippedUnsupportedObjects.truncatedRetainedNames,
+                std::declval<Observations>().skippedUnsupportedObjects.omittedNameBytes,
+                std::declval<Observations>().skippedUnsupportedObjects.aggregateSaturated,
+                LC_DwgAdvancedMetadata::DwgReadEvidence{}) {
+  const auto observations = reader.getReadObservations();
+  LC_DwgAdvancedMetadata::DwgReadEvidence receipt;
+  receipt.available = true;
+  receipt.readSucceeded = success;
+  receipt.version = version;
+  const auto hasSkip = [](const auto &items) {
+    return items.sourceNames != 0 || items.instances != 0 || items.omittedNames != 0 ||
+        items.omittedInstances != 0 || items.truncatedRetainedNames != 0 ||
+        items.omittedNameBytes != 0 || items.aggregateSaturated;
+  };
+  receipt.completeFrames = observations.frames.status == FrameStatus::FinalizedComplete &&
+      observations.frames.unrecognizedDispositions == 0;
+  receipt.semanticGaps = observations.entityParseFailures != 0 || observations.objectParseFailures != 0 ||
+      observations.dataStorageLinkFailures != 0 || observations.dataStorageOrphanRecords != 0 ||
+      hasSkip(observations.skippedCustomClasses) || hasSkip(observations.skippedUnsupportedObjects);
+  const auto &integrity = observations.integrity;
+  receipt.incompleteDiagnostics = integrity.extractionOmitted != 0 ||
+      integrity.reportedUpstreamDropped != 0 || integrity.aggregateSaturated ||
+      integrity.retained > integrity.rows.size() || integrity.sourceRecorded != integrity.retained;
+  const auto count = std::min(integrity.retained, integrity.rows.size());
+  for (std::size_t i = 0; i < count; ++i) {
+    const auto &diagnostic = integrity.rows[i];
+    if (diagnostic.severity == Severity::Error || diagnostic.kind == Kind::HeaderSectionUnclaimedData ||
+        diagnostic.kind == Kind::TemplateMissing || diagnostic.kind == Kind::TemplateDescriptionUnsupported) {
+      receipt.blockingDiagnostic = true;
+      break;
+    }
+  }
+  return receipt;
+}
+template <typename Reader>
+LC_DwgAdvancedMetadata::DwgReadEvidence
+captureDwgReadEvidence(const Reader &, bool, DRW::Version, long) { return {}; }
+
 #ifdef LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS
 constexpr int kDxfHatchSourceByteLimit = 64 * 1024;
 constexpr std::size_t kDxfHatchIndependentLineLimit = 32u;
@@ -3535,6 +3607,8 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
                                        std::uint32_t dictionaryHandle) {
   if (metadata.sourceDwgVersion() != DRW::AC1024 || !rootHandle || !dictionaryHandle ||
       rootHandle == dictionaryHandle || metadata.materials().size() != 3u) return false;
+  const auto &readEvidence = metadata.dwgReadEvidence();
+  if (!readEvidence.eligibleFor(metadata.sourceDwgVersion())) return false;
   if (!metadata.buildDwgSourceGraph().complete()) return false;
 #ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
   const auto &header = metadata.dwgHeaderMaterialSource();
@@ -6024,6 +6098,20 @@ approximateDrwSpline(RS_EntityContainer *parent, const DRW_Spline *data) {
 }
 } // namespace
 
+#if defined(LIBRECAD_SYSTEM_LIBDXFRW) && defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)
+// Private test seam for the exact projection used by fileImport. It does not
+// expose or authorize any writer capability.
+Q_DECL_HIDDEN LC_DwgAdvancedMetadata::DwgReadEvidence
+lcProjectDwgReadEvidenceForTest(const DwgReadObservations &observations,
+                               bool success, DRW::Version version) {
+  struct Reader {
+    const DwgReadObservations &observations;
+    DwgReadObservations getReadObservations() const noexcept { return observations; }
+  } reader{observations};
+  return captureDwgReadEvidence(reader, success, version, 0);
+}
+#endif
+
 /**
  * Default constructor.
  *
@@ -6319,6 +6407,8 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
     // name the format the user supplied. dwgR::version is set by
     // openFile() even on the BAD_VERSION fork.
     m_dwgVersion = dwgr.getVersion();
+    m_graphic->dwgAdvancedMetadata().setDwgReadEvidence(
+        captureDwgReadEvidence(dwgr, success, m_dwgVersion, 0));
     // Persist the source version on the document so the export filter can
     // gate raw-replay (emit + CLASSES registration) on source==target.
     m_graphic->dwgAdvancedMetadata().setSourceDwgVersion(m_dwgVersion);

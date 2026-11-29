@@ -316,6 +316,26 @@ public:
     std::uint8_t size = 0;
   };
 
+  // A bounded, read-scoped refusal receipt. Even an eligible receipt is not
+  // proof of complete HEADER interpretation or of source/output graph closure.
+  struct DwgReadEvidence {
+    bool available = false;
+    bool readSucceeded = false;
+    DRW::Version version = DRW::UNKNOWNV;
+    bool completeFrames = false;
+    bool semanticGaps = false;
+    bool incompleteDiagnostics = false;
+    bool blockingDiagnostic = false;
+    bool eligible() const noexcept {
+      return available && readSucceeded && version != DRW::UNKNOWNV &&
+          completeFrames && !semanticGaps && !incompleteDiagnostics &&
+          !blockingDiagnostic;
+    }
+    bool eligibleFor(DRW::Version sourceVersion) const noexcept {
+      return eligible() && version == sourceVersion;
+    }
+  };
+
   enum class DwgSourceGraphStatus { Complete, Refused };
 
   // Writer-facing proof for a FIELDLIST that was read from DWG. This is
@@ -3490,8 +3510,12 @@ public:
     ReplayState replayState = ReplayState::ReplayAllowed;
   };
 
+  const DwgReadEvidence &dwgReadEvidence() const noexcept { return m_dwgReadEvidence; }
+
   void clear() {
     m_sourceDwgVersion = DRW::UNKNOWNV;
+    m_dwgReadEvidence = {};
+    m_dwgReadEvidenceSet = false;
     m_rawObjects.clear();
     m_dwgLayerSources.clear();
     m_dwgLayerSourceCaptureFailed = false;
@@ -14039,6 +14063,18 @@ private:
   bool m_dwgLayerSourceCaptureFailed = false;
   std::optional<DwgHeaderMaterialSourceRecord> m_dwgHeaderMaterialSource;
   bool m_dwgHeaderMaterialSourceFailed = false;
+  friend class RS_FilterDXFRW;
+  friend class LC_DwgReadEvidenceTestAccess;
+  void setDwgReadEvidence(const DwgReadEvidence &receipt) noexcept {
+    if (m_dwgReadEvidenceSet) {
+      m_dwgReadEvidence = {};
+      return;
+    }
+    m_dwgReadEvidence = receipt;
+    m_dwgReadEvidenceSet = true;
+  }
+  DwgReadEvidence m_dwgReadEvidence;
+  bool m_dwgReadEvidenceSet = false;
   std::map<std::uint32_t, RawObjectRecord> m_plotRawSources;
   std::map<std::uint32_t, DRW_PlotSettings> m_plotTypedSources;
   std::vector<DRW_DwgFramePublication> m_dwgFramePublications;

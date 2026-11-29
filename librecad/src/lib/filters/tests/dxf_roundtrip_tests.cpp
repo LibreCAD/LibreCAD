@@ -95,6 +95,19 @@
 #include "rs_settings.h"
 #include "rs_spline.h"
 
+#if defined(LIBRECAD_SYSTEM_CODEC_TESTS) && defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)
+Q_DECL_HIDDEN LC_DwgAdvancedMetadata::DwgReadEvidence
+lcProjectDwgReadEvidenceForTest(const DwgReadObservations &, bool, DRW::Version);
+#endif
+
+class LC_DwgReadEvidenceTestAccess {
+public:
+    static void set(LC_DwgAdvancedMetadata& metadata,
+                    const LC_DwgAdvancedMetadata::DwgReadEvidence& value) {
+        metadata.setDwgReadEvidence(value);
+    }
+};
+
 namespace {
 
 void ensureSettings() {
@@ -21538,6 +21551,99 @@ TEST_CASE("AC1024 layer source capture is bounded and isolated",
     CHECK(metadata.dwgLayerSources().empty());
 }
 
+TEST_CASE("DWG read evidence distinguishes missing and incomplete receipts",
+          "[system-codec][dwg-read-evidence]") {
+    LC_DwgAdvancedMetadata metadata;
+    CHECK_FALSE(metadata.dwgReadEvidence().available);
+    CHECK_FALSE(metadata.dwgReadEvidence().eligible());
+    LC_DwgAdvancedMetadata::DwgReadEvidence receipt;
+    receipt.available = true;
+    receipt.readSucceeded = true;
+    receipt.version = DRW::AC1024;
+    receipt.completeFrames = true;
+    LC_DwgReadEvidenceTestAccess::set(metadata, receipt);
+    REQUIRE(metadata.dwgReadEvidence().eligible());
+    receipt.semanticGaps = true;
+    LC_DwgReadEvidenceTestAccess::set(metadata, receipt);
+    CHECK_FALSE(metadata.dwgReadEvidence().eligible());
+    receipt.semanticGaps = false;
+    LC_DwgReadEvidenceTestAccess::set(metadata, receipt);
+    CHECK_FALSE(metadata.dwgReadEvidence().eligible());
+    metadata.clear();
+    CHECK_FALSE(metadata.dwgReadEvidence().available);
+    LC_DwgReadEvidenceTestAccess::set(metadata, receipt);
+    CHECK(metadata.dwgReadEvidence().eligible());
+}
+
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
+TEST_CASE("DWG observations project to fail-closed read evidence",
+          "[system-codec][dwg-read-evidence]") {
+    DwgReadObservations input;
+    input.frames.status = DRW_DwgFrameCoverageStatus::FinalizedComplete;
+    const auto project = [&] { return lcProjectDwgReadEvidenceForTest(input, true, DRW::AC1024); };
+    REQUIRE(project().eligible());
+    CHECK(project().eligibleFor(DRW::AC1024));
+    CHECK_FALSE(project().eligibleFor(DRW::AC1027));
+    CHECK_FALSE(lcProjectDwgReadEvidenceForTest(input, false, DRW::AC1024).eligible());
+    CHECK_FALSE(lcProjectDwgReadEvidenceForTest(input, true, DRW::UNKNOWNV).eligible());
+    input.integrity.retained = input.integrity.sourceRecorded = 1;
+    input.integrity.rows[0].severity = DwgIntegritySeverity::Warning;
+    input.integrity.rows[0].kind = DwgIntegrityCheckKind::HeaderSectionCrc;
+    CHECK(project().eligible());
+    for (const auto kind : {DwgIntegrityCheckKind::HeaderSectionUnclaimedData,
+                            DwgIntegrityCheckKind::TemplateMissing,
+                            DwgIntegrityCheckKind::TemplateDescriptionUnsupported}) {
+        input.integrity.rows[0].kind = kind;
+        CHECK_FALSE(project().eligible());
+        CHECK(project().blockingDiagnostic);
+    }
+    input.integrity.rows[0].kind = DwgIntegrityCheckKind::HeaderSectionCrc;
+    input.integrity.rows[0].severity = DwgIntegritySeverity::Error;
+    CHECK_FALSE(project().eligible());
+    input.integrity = {};
+    input.integrity.extractionOmitted = 1;
+    CHECK(project().incompleteDiagnostics);
+    input.integrity = {};
+    input.integrity.reportedUpstreamDropped = 1;
+    CHECK(project().incompleteDiagnostics);
+    input.integrity = {};
+    input.integrity.aggregateSaturated = true;
+    CHECK(project().incompleteDiagnostics);
+    input.integrity = {};
+    input.integrity.sourceRecorded = 1;
+    CHECK(project().incompleteDiagnostics);
+    input.integrity = {};
+    input.integrity.retained = input.integrity.rows.size() + 1;
+    CHECK(project().incompleteDiagnostics);
+    input.integrity = {};
+    input.frames.status = DRW_DwgFrameCoverageStatus::NotAvailable;
+    CHECK_FALSE(project().eligible());
+    input.frames.status = DRW_DwgFrameCoverageStatus::FinalizedComplete;
+    input.frames.unrecognizedDispositions = 1;
+    CHECK_FALSE(project().eligible());
+    input.frames.unrecognizedDispositions = 0;
+    input.entityParseFailures = 1;
+    CHECK(project().semanticGaps);
+    input.entityParseFailures = 0;
+    input.objectParseFailures = 1;
+    CHECK(project().semanticGaps);
+    input.objectParseFailures = 0;
+    input.skippedCustomClasses.omittedInstances = 1;
+    CHECK(project().semanticGaps);
+    input.skippedCustomClasses = {};
+    input.skippedUnsupportedObjects.aggregateSaturated = true;
+    CHECK(project().semanticGaps);
+    input.skippedUnsupportedObjects = {};
+    input.dataStorageLinkFailures = 1;
+    CHECK(project().semanticGaps);
+    input.dataStorageLinkFailures = 0;
+    input.dataStorageOrphanRecords = 1;
+    CHECK(project().semanticGaps);
+    input.dataStorageOrphanRecords = 0;
+    CHECK(project().eligible());
+}
+#endif
+
 TEST_CASE("DWG material snapshots retain bounded source state without enabling replay",
           "[system-codec][material-snapshot]") {
     LC_DwgAdvancedMetadata metadata;
@@ -21833,6 +21939,14 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     REQUIRE(filter.fileImport(graphic, QString::fromUtf8(input), RS2::FormatDWG2010));
     const auto& metadata = graphic.dwgAdvancedMetadata();
     REQUIRE(metadata.buildDwgSourceGraph().complete());
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)
+    REQUIRE(metadata.dwgReadEvidence().available);
+    CHECK(metadata.dwgReadEvidence().readSucceeded);
+    CHECK(metadata.dwgReadEvidence().version == DRW::AC1024);
+    CAPTURE(metadata.dwgReadEvidence().completeFrames, metadata.dwgReadEvidence().semanticGaps,
+            metadata.dwgReadEvidence().incompleteDiagnostics, metadata.dwgReadEvidence().blockingDiagnostic);
+    CHECK(metadata.dwgReadEvidence().eligible());
+#endif
 #ifdef LIBDXFRW_HAS_DXF_STAGED_DEFAULT_MATERIAL_INSPECTOR
     // Qualify the bridge from consumer-owned immutable source snapshots to
     // writable codec values. This isolated output does not authorize replay
@@ -22005,10 +22119,13 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     CHECK_FALSE(filter.fileImport(failedImport, directory.path() + "/missing.dwg", RS2::FormatDWG2010));
     CHECK_FALSE(failedImport.dwgAdvancedMetadata().dwgHeaderMaterialSource());
     CHECK(failedImport.dwgAdvancedMetadata().dwgHeaderMaterialSourceFailed());
+    CHECK_FALSE(failedImport.dwgAdvancedMetadata().dwgReadEvidence().eligible());
     RS_Graphic retryImport;
     REQUIRE(filter.fileImport(retryImport, QString::fromUtf8(input), RS2::FormatDWG2010));
     REQUIRE(retryImport.dwgAdvancedMetadata().dwgHeaderMaterialSource());
     CHECK(retryImport.dwgAdvancedMetadata().dwgHeaderMaterialSource()->target == headerMaterial);
+    CHECK(retryImport.dwgAdvancedMetadata().dwgReadEvidence().available);
+    CHECK(retryImport.dwgAdvancedMetadata().dwgReadEvidence().readSucceeded);
 #endif
 }
 #ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
