@@ -2956,8 +2956,11 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         bool alterTyped = false, alterTypedAci = false, alterTypedWidth = false, alterPhysical = false, alterFallback = false, alterPhysicalWidth = false;
         bool forceDefaultWidth = false, forgeDefaultWidth = false, forgeAci = false, forgeRgb = false, forgeGeometry = false, omitThickness = false;
         bool explicitReplay = false;
+        std::uint32_t omitPointHandle = 0;
+        int omitRecordIndex = -1;
         bool wantsDxfSparseMaterialRawReplay() const noexcept override { return explicitReplay; }
         void addPoint(const DRW_Point &value) override {
+          if (omitPointHandle && value.handle == omitPointHandle) return;
           auto changed = value; if (alterTyped || forgeRgb) changed.color24 ^= 1;
           if (alterTypedAci || forgeAci) changed.color = value.color == 1 ? 2 : 1;
           if (alterTypedWidth) changed.lWeight = DRW_LW_Conv::width08;
@@ -2968,6 +2971,10 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         }
         void addDxfEntitiesSource(const DRW_DxfEntitiesSource &value) override {
           auto changed = value;
+          if (omitRecordIndex >= 0 && static_cast<std::size_t>(omitRecordIndex) < changed.records.size()) {
+            changed.records.erase(changed.records.begin() + omitRecordIndex);
+            if (!changed.records.empty()) changed.beginMarker = changed.records.front().marker;
+          }
           if (alterPhysical || alterFallback || alterPhysicalWidth || forgeDefaultWidth || forgeAci || forgeRgb || forgeGeometry || omitThickness) for (auto &record : changed.records)
             if (record.name == "POINT") for (std::size_t i = 0; i < record.groups.size(); ++i) {
               if (omitThickness && record.groups[i].code() == 39) {
@@ -3128,6 +3135,32 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         RS_Graphic retry;
         REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
         REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
+      }
+      // A delivery/observer omission must match the separate identity
+      // inventory, including its first and last record.
+      auto threePoints = invalid;
+      const auto pointAt = threePoints.find("0\nPOINT\n5\nA5\n"); REQUIRE(pointAt != std::string::npos);
+      const auto pointEnd = threePoints.find("0\nENDSEC\n", pointAt); REQUIRE(pointEnd != std::string::npos);
+      auto extraPoint = threePoints.substr(pointAt, pointEnd - pointAt);
+      const auto extraHandle = extraPoint.find("5\nA5\n"); REQUIRE(extraHandle != std::string::npos);
+      extraPoint.replace(extraHandle, std::string("5\nA5\n").size(), "5\nA6\n");
+      auto middlePoint = extraPoint;
+      middlePoint.replace(extraHandle, std::string("5\nA6\n").size(), "5\nA7\n");
+      threePoints.insert(pointAt, extraPoint + middlePoint);
+      const std::uint32_t pointHandles[] = {0xA6u, 0xA7u, 0xA5u};
+      for (const bool explicitPolicy : {false, true}) for (int index = 0; index < 3; ++index) {
+        writeText(source, threePoints); probe.explicitReplay = explicitPolicy;
+        probe.omitPointHandle = pointHandles[index]; probe.omitRecordIndex = index;
+        RS_Graphic omitted;
+        REQUIRE(probe.fileImport(omitted, QString::fromStdString(source), format));
+        writeText(output, sentinel);
+        CHECK_FALSE(probe.fileExport(omitted, QString::fromStdString(output), format));
+        { std::ifstream retained(output, std::ios::binary);
+          CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+        probe.omitPointHandle = 0; probe.omitRecordIndex = -1;
+        RS_Graphic retry; REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
+        REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
+        CHECK(recordGroupValues(output, "POINT", "10").size() == 3u);
       }
       std::string crlf;
       for (const char c : invalid) { if (c == '\n') crlf += '\r'; crlf += c; }
