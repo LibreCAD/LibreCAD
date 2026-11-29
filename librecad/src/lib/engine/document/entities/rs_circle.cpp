@@ -459,9 +459,7 @@ void RS_Circle::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2)
 
 void RS_Circle::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
     if (getMin().isInWindow(firstCorner, secondCorner) && getMax().isInWindow(firstCorner, secondCorner)) {
-        stretchDrwExtData(firstCorner, secondCorner, offset);
-        m_data.center.move(offset);
-        moveBorders(offset);
+        moveForStretch(firstCorner, secondCorner, offset);
     }
 }
 

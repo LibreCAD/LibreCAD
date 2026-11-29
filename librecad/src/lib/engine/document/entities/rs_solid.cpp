@@ -393,6 +393,7 @@ double RS_Solid::doGetDistanceToPoint(const RS_Vector& coord, RS_Entity** entity
 }
 
 void RS_Solid::move(const RS_Vector& offset) {
+    translateDrwExtData(offset);
     for (int i = RS_SolidData::FirstCorner; i < RS_SolidData::MaxCorners; ++i) {
         if (m_data.corners[i].valid) {
             m_data.corners[i].move(offset);
@@ -403,6 +404,7 @@ void RS_Solid::move(const RS_Vector& offset) {
 
 void RS_Solid::rotate(const RS_Vector& center, const double angle) {
     const RS_Vector angleVector(angle);
+    rotateDrwExtData(center, angleVector);
     for (int i = RS_SolidData::FirstCorner; i < RS_SolidData::MaxCorners; ++i) {
         if (m_data.corners[i].valid) {
             m_data.corners[i].rotate(center, angleVector);
@@ -412,6 +414,7 @@ void RS_Solid::rotate(const RS_Vector& center, const double angle) {
 }
 
 void RS_Solid::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
+    rotateDrwExtData(center, angleVector);
     for (int i = RS_SolidData::FirstCorner; i < RS_SolidData::MaxCorners; ++i) {
         if (m_data.corners[i].valid) {
             m_data.corners[i].rotate(center, angleVector);
@@ -421,6 +424,7 @@ void RS_Solid::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
 }
 
 void RS_Solid::scale(const RS_Vector& center, const RS_Vector& factor) {
+    scaleDrwExtData(center, factor);
     for (int i = RS_SolidData::FirstCorner; i < RS_SolidData::MaxCorners; ++i) {
         if (m_data.corners[i].valid) {
             m_data.corners[i].scale(center, factor);
@@ -430,12 +434,19 @@ void RS_Solid::scale(const RS_Vector& center, const RS_Vector& factor) {
 }
 
 void RS_Solid::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+    mirrorDrwExtData(axisPoint1, axisPoint2);
     for (int i = RS_SolidData::FirstCorner; i < RS_SolidData::MaxCorners; ++i) {
         if (m_data.corners[i].valid) {
             m_data.corners[i].mirror(axisPoint1, axisPoint2);
         }
     }
     calculateBorders();
+}
+
+void RS_Solid::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
+    if (getMin().isInWindow(firstCorner, secondCorner) && getMax().isInWindow(firstCorner, secondCorner)) {
+        moveForStretch(firstCorner, secondCorner, offset);
+    }
 }
 
 void RS_Solid::draw(RS_Painter* painter) {

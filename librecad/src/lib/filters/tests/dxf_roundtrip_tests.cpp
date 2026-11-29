@@ -89,6 +89,7 @@
 #include "rs_linetypepattern.h"
 #include "rs_pen.h"
 #include "rs_point.h"
+#include "rs_solid.h"
 #include "rs_polyline.h"
 #include "rs_settings.h"
 #include "rs_spline.h"
@@ -20164,4 +20165,159 @@ TEST_CASE("ARC negative scaling retains virtual mirror dispatch", "[xdata][arc-d
     arc.scale(RS_Vector{0, 0}, RS_Vector{-1, -1});
     CHECK(arc.mirrorCalls == 5);
     CHECK(arc.getDrwExtData()[1] == beforeDoubleMirror);
+}
+
+TEST_CASE("SOLID transforms preserve XDATA coordinate roles", "[xdata][solid-transform][system-codec]") {
+    RS_Solid source(nullptr, RS_SolidData(RS_Vector{0, 0}, RS_Vector{1, 0}, RS_Vector{0, 1}, RS_Vector{1, 1}));
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{3, 4, 5}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 6}),
+        std::make_shared<DRW_Variant>(1041, 4.0),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    SECTION("move, rotate, nonuniform scale and mirror") {
+        copy->move(RS_Vector{3, 0});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        copy->rotate(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-2));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+        copy->scale(RS_Vector{1, 1}, RS_Vector{2, 3});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(13));
+        CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-8));
+        CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(9));
+        CHECK(copy->getDrwExtData()[5] == source.getDrwExtData()[5]);
+        copy->mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(13));
+        CHECK(copy->getDrwExtData()[1]->content.v->z == Catch::Approx(3));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(1));
+    }
+    SECTION("rotation by angle and uniform scalar") {
+        copy->rotate(RS_Vector{1, 1}, M_PI / 2);
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(0).margin(1.0e-12));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        copy->scale(RS_Vector{1, 1}, RS_Vector{2, 2});
+        CHECK(copy->getDrwExtData()[5]->d_val() == Catch::Approx(8));
+    }
+    SECTION("partial window preserves existing geometry behavior") {
+        auto data = copy->getDrwExtData();
+        data[1] = std::make_shared<DRW_Variant>(1011, DRW_Coord{0.25, 0.25, 3});
+        copy->setDrwExtData(std::move(data));
+        const auto before = copy->getDrwExtData()[1];
+        copy->stretch(RS_Vector{0, 0}, RS_Vector{0.5, 0.5}, RS_Vector{5, 0});
+        CHECK(copy->getMin().x == Catch::Approx(0));
+        CHECK(copy->getMax().x == Catch::Approx(1));
+        CHECK(copy->getDrwExtData()[1] == before);
+    }
+    SECTION("windowed stretch and inverse") {
+        copy->stretch(RS_Vector{3, 3}, RS_Vector{-1, -1}, RS_Vector{5, 0});
+        CHECK(copy->getMin().x == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        CHECK(copy->getDrwExtData()[3] == source.getDrwExtData()[3]);
+        copy->stretch(RS_Vector{4, -1}, RS_Vector{8, 3}, RS_Vector{-5, 0});
+        CHECK(copy->getMin().x == Catch::Approx(0));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+    }
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
+    CHECK(copy->getDrwExtData()[6] == source.getDrwExtData()[6]);
+}
+
+TEST_CASE("Fully contained stretch preserves virtual move dispatch", "[xdata][stretch-dispatch][system-codec]") {
+    class CustomPoint final : public RS_Point {
+    public:
+        CustomPoint() : RS_Point(nullptr, RS_Vector{1, 1}) {}
+        void move(const RS_Vector& offset) override {
+            if (failNext) { failNext = false; throw std::runtime_error("test move failure"); }
+            if (nested) {
+                RS_Entity* other = nested;
+                nested = nullptr;
+                other->stretch(RS_Vector{-1, -1}, RS_Vector{3, 3}, RS_Vector{5, 0});
+            }
+            ++calls; RS_Point::move(offset);
+        }
+        void setTestBounds(const RS_Vector& low, const RS_Vector& high) { m_minV = low; m_maxV = high; }
+        int calls = 0;
+        bool failNext = false;
+        RS_Entity* nested = nullptr;
+    };
+    class CustomCircle final : public RS_Circle {
+    public:
+        CustomCircle() : RS_Circle(nullptr, RS_CircleData(RS_Vector{1, 1}, 0.5)) {}
+        void move(const RS_Vector& offset) override { ++calls; RS_Circle::move(offset); }
+        int calls = 0;
+    };
+    class CustomSolid final : public RS_Solid {
+    public:
+        CustomSolid() : RS_Solid(nullptr, RS_SolidData(RS_Vector{0, 0}, RS_Vector{1, 0}, RS_Vector{0, 1})) {}
+        void move(const RS_Vector& offset) override { ++calls; RS_Solid::move(offset); }
+        int calls = 0;
+    };
+    class CustomArc final : public RS_Arc {
+    public:
+        CustomArc() : RS_Arc(nullptr, RS_ArcData(RS_Vector{1, 1}, 0.5, 0, M_PI / 2, false)) {}
+        void move(const RS_Vector& offset) override { ++calls; RS_Arc::move(offset); }
+        int calls = 0;
+    };
+    class CustomPolyline final : public RS_Polyline {
+    public:
+        CustomPolyline() : RS_Polyline(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false)) {
+            addVertex(RS_Vector{0, 0}, 0.0, false); addVertex(RS_Vector{1, 1}, 0.0, false);
+        }
+        void move(const RS_Vector& offset) override { ++calls; RS_Polyline::move(offset); }
+        int calls = 0;
+    };
+    const auto setData = [](RS_Entity& entity) {
+        entity.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 0}),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 0})});
+    };
+    const auto exercise = [&](RS_Entity& entity, int& calls) {
+        setData(entity);
+        const double before = entity.getMin().x;
+        const auto outside = entity.getDrwExtData()[2];
+        entity.stretch(RS_Vector{-1, -1}, RS_Vector{3, 3}, RS_Vector{5, 0});
+        CHECK(calls == 1);
+        CHECK(entity.getMin().x == Catch::Approx(before + 5));
+        CHECK(entity.getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(entity.getDrwExtData()[2] == outside);
+    };
+    SECTION("POINT") { CustomPoint entity; exercise(entity, entity.calls); }
+    SECTION("CIRCLE") { CustomCircle entity; exercise(entity, entity.calls); }
+    SECTION("SOLID") { CustomSolid entity; exercise(entity, entity.calls); }
+    SECTION("ARC") { CustomArc entity; exercise(entity, entity.calls); }
+    SECTION("POLYLINE") { CustomPolyline entity; exercise(entity, entity.calls); }
+    SECTION("POINT respects subclass bounds") {
+        CustomPoint entity; setData(entity);
+        entity.setTestBounds(RS_Vector{10, 10}, RS_Vector{11, 11});
+        entity.stretch(RS_Vector{-1, -1}, RS_Vector{3, 3}, RS_Vector{5, 0});
+        CHECK(entity.calls == 0);
+        CHECK(entity.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    }
+    SECTION("nested stretch restores the outer scope") {
+        CustomPoint first, second;
+        setData(first); setData(second); first.nested = &second;
+        first.stretch(RS_Vector{-1, -1}, RS_Vector{3, 3}, RS_Vector{5, 0});
+        CHECK(first.calls == 1);
+        CHECK(second.calls == 1);
+        CHECK(first.getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(second.getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(first.getDrwExtData()[2]->content.v->x == Catch::Approx(8));
+        CHECK(second.getDrwExtData()[2]->content.v->x == Catch::Approx(8));
+    }
+    SECTION("throwing move restores the scoped state") {
+        CustomPoint entity; setData(entity); entity.failNext = true;
+        CHECK_THROWS_AS(entity.stretch(RS_Vector{-1, -1}, RS_Vector{3, 3}, RS_Vector{5, 0}), std::runtime_error);
+        CHECK(entity.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        entity.move(RS_Vector{1, 0});
+        CHECK(entity.getDrwExtData()[2]->content.v->x == Catch::Approx(9));
+    }
 }

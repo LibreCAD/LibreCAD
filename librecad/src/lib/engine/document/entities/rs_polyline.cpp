@@ -726,19 +726,17 @@ void RS_Polyline::revertDirection() {
 void RS_Polyline::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
     const bool fullyContained = getMin().isInWindow(firstCorner, secondCorner) &&
                                 getMax().isInWindow(firstCorner, secondCorner);
-    stretchDrwExtData(firstCorner, secondCorner, offset);
-    if (m_data.startpoint.isInWindow(firstCorner, secondCorner)) {
-        m_data.startpoint.move(offset);
-    }
-    if (m_data.endpoint.isInWindow(firstCorner, secondCorner)) {
-        m_data.endpoint.move(offset);
-    }
-
     if (fullyContained) {
-        // Avoid virtual move(): it moves all XDATA and repeats the endpoint move.
-        RS_EntityContainer::move(offset);
+        moveForStretch(firstCorner, secondCorner, offset);
         update();
     } else {
+        stretchDrwExtData(firstCorner, secondCorner, offset);
+        if (m_data.startpoint.isInWindow(firstCorner, secondCorner)) {
+            m_data.startpoint.move(offset);
+        }
+        if (m_data.endpoint.isInWindow(firstCorner, secondCorner)) {
+            m_data.endpoint.move(offset);
+        }
         RS_EntityContainer::stretch(firstCorner, secondCorner, offset);
     }
     calculateBorders();

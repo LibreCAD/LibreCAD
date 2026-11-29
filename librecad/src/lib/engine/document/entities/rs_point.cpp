@@ -186,10 +186,8 @@ void RS_Point::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) 
 }
 
 void RS_Point::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
-    if (m_data.pos.isInWindow(firstCorner, secondCorner)) {
-        stretchDrwExtData(firstCorner, secondCorner, offset);
-        m_data.pos.move(offset);
-        calculateBorders();
+    if (getMin().isInWindow(firstCorner, secondCorner) && getMax().isInWindow(firstCorner, secondCorner)) {
+        moveForStretch(firstCorner, secondCorner, offset);
     }
 }
 

@@ -1091,6 +1091,18 @@ void RS_Entity::setDrwExtData(
 bool RS_Entity::hasDrwExtData() const { return !m_pImpl->drwExtData.empty(); }
 
 namespace {
+// A fully contained stretch still calls the virtual move, but only its
+// in-window XDATA positions should be translated.
+thread_local const RS_Entity* stretchMoveEntity = nullptr;
+
+class StretchMoveScope {
+public:
+  explicit StretchMoveScope(const RS_Entity* entity) : previous(stretchMoveEntity) { stretchMoveEntity = entity; }
+  ~StretchMoveScope() { stretchMoveEntity = previous; }
+private:
+  const RS_Entity* previous;
+};
+
 template <typename Transform>
 void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
                              Transform transform) {
@@ -1115,6 +1127,8 @@ void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
 } // namespace
 
 void RS_Entity::translateDrwExtData(const RS_Vector& offset) {
+  if (stretchMoveEntity == this)
+    return;
   if (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0)
     return;
   transformDrwCoordinates(m_pImpl->drwExtData, [&offset](int code, DRW_Coord& coord) {
@@ -1208,6 +1222,21 @@ void RS_Entity::stretchDrwExtData(const RS_Vector& firstCorner, const RS_Vector&
     coord.z += offset.z;
     return true;
   });
+}
+
+void RS_Entity::moveForStretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner,
+                               const RS_Vector& offset) {
+  auto previousData = m_pImpl->drwExtData;
+  try {
+    stretchDrwExtData(firstCorner, secondCorner, offset);
+    const StretchMoveScope scope(this);
+    move(offset);
+  } catch (...) {
+    // Restore the sidecar; geometry follows the move implementation's
+    // own exception guarantees.
+    m_pImpl->drwExtData.swap(previousData);
+    throw;
+  }
 }
 
 quint32 RS_Entity::materialHandle() const { return m_pImpl->m_materialHandle; }

@@ -847,11 +847,11 @@ void RS_Arc::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
 }
 
 void RS_Arc::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
-    stretchDrwExtData(firstCorner, secondCorner, offset);
     if (getMin().isInWindow(firstCorner, secondCorner) && getMax().isInWindow(firstCorner, secondCorner)) {
-        m_data.center.move(offset);
+        moveForStretch(firstCorner, secondCorner, offset);
     }
     else {
+        stretchDrwExtData(firstCorner, secondCorner, offset);
         if (getStartpoint().isInWindow(firstCorner, secondCorner)) {
             moveStartpoint(getStartpoint() + offset);
         }
