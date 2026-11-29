@@ -254,6 +254,19 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 ## Recent Evidence
 
+- ODA File Converter GUI, SDK 27.1.0 with Audit enabled, converted isolated
+  copies of the six fresh merged-source all-family DWGs to nonempty R2010
+  ASCII DXFs. The six input hashes matched the source-pinned fixture manifest,
+  all output headers were `AC1024`, and the output directory contained exactly
+  six DXFs and no error files. The existing `[oda][all-family]` comparator
+  passed **20,575 assertions / 1 case**, comparing the six input/output pairs
+  for each modeled source's encoded definition, owned tail, foreign tags,
+  spline geometry, line type and applicable true color. Its test parses both
+  sides with LibreCAD's codec; it is not an independent semantic oracle or an
+  AutoCAD/visual acceptance. Input/output, converter and comparator hashes are
+  in `/private/tmp/offset-3193-merged-oda-manifest.json`; the report is
+  `/private/tmp/offset-3193-merged-oda-compare-report.txt`. The converter's
+  prior input and output paths were restored after the GUI run.
 - A merged-source macOS Release run of `Native source picker filters and
   replaces every supported source family` passed **2,147 assertions / 1
   case**, explicitly setting `DWGREAD=/opt/homebrew/bin/dwgread` 0.14. With
