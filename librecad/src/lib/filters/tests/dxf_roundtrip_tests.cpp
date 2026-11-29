@@ -21601,8 +21601,35 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
     const std::string sentinel = "preserve existing destination";
     writeText(output.string(), sentinel);
     CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
-    std::ifstream prior(output, std::ios::binary);
-    CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel);
+    { std::ifstream prior(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)
+    auto& dictionaries = const_cast<std::vector<LC_DwgAdvancedMetadata::DictionaryRecord>&>(metadata.dictionaries());
+    const auto dictionary = std::find_if(dictionaries.begin(), dictionaries.end(),
+        [](const auto& item) { return item.handle == 0xEu; });
+    REQUIRE(dictionary != dictionaries.end());
+    REQUIRE_FALSE(dictionary->entries.empty());
+    const auto original = dictionary->entries.front().handle;
+    ++dictionary->entries.front().handle;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    { std::ifstream prior(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
+    dictionary->entries.front().handle = original;
+    auto& rawObjects = const_cast<std::vector<LC_DwgAdvancedMetadata::RawObjectRecord>&>(metadata.rawObjects());
+    const auto rawMaterial = std::find_if(rawObjects.begin(), rawObjects.end(),
+        [](const auto& item) { return item.handle == 0x21u; });
+    REQUIRE(rawMaterial != rawObjects.end());
+    const auto originalOffset = rawMaterial->objectOffset;
+    ++rawMaterial->objectOffset;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    { std::ifstream prior(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
+    rawMaterial->objectOffset = originalOffset;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    { std::ifstream prior(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
+#endif
 }
 #endif
 

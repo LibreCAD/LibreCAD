@@ -3473,24 +3473,45 @@ bool sparseDxfMaterialReferencesMatch(RS_Graphic &graphic) {
   return true;
 }
 
+#if defined(LIBDXFRW_HAS_DWG_AC1024_LAYER_MATERIAL_INSPECTOR) || \
+    (defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR))
+const DRW_DwgFramePublication *uniqueDwgSourcePublication(
+    const LC_DwgAdvancedMetadata &metadata, std::uint32_t handle) {
+  if (!metadata.dwgFramePublicationCoverageComplete()) return nullptr;
+  const DRW_DwgFramePublication *publication = nullptr;
+  for (const auto &candidate : metadata.dwgFramePublications()) {
+    if (candidate.m_handle != handle) continue;
+    if (publication) return nullptr;
+    publication = &candidate;
+  }
+  if (!publication || !publication->m_hasSourceLocation ||
+      (publication->m_sourceOffsetSpace != DRW_DwgFrameOffsetSpace::PhysicalFile &&
+       publication->m_sourceOffsetSpace != DRW_DwgFrameOffsetSpace::DecodedBuffer)) return nullptr;
+  unsigned count = 0;
+  for (const auto &coverage : metadata.dwgFrameCoverageReport().m_entries) {
+    if (coverage.m_handle != handle) continue;
+    if (++count != 1u || coverage.m_sourceOffset != publication->m_sourceOffset ||
+        coverage.m_sourceMapOrdinal != publication->m_sourceMapOrdinal ||
+        coverage.m_sourceOffsetSpace != publication->m_sourceOffsetSpace ||
+        coverage.m_disposition != DRW_DwgFrameDisposition::Published || coverage.m_publicationCount != 1u)
+      return nullptr;
+  }
+  return count == 1u ? publication : nullptr;
+}
+#endif
+
 #ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_MATERIAL_INSPECTOR
 // Bind one imported layer's source material edge to its unique published
 // frame. The material target and output graph are separate checks.
 bool ac1024LayerMaterialSourceMatches(const LC_DwgAdvancedMetadata &metadata,
                                       const DRW_Layer &layer,
                                       std::uint32_t material) {
-  if (metadata.sourceDwgVersion() != DRW::AC1024 ||
-      metadata.dwgLayerSourceCaptureFailed() || !metadata.dwgFramePublicationCoverageComplete())
+  if (metadata.sourceDwgVersion() != DRW::AC1024 || metadata.dwgLayerSourceCaptureFailed())
     return false;
   const auto source = metadata.dwgLayerSources().find(layer.handle);
   if (source == metadata.dwgLayerSources().end() || !source->second.raw) return false;
   const auto &receipt = source->second;
-  const DRW_DwgFramePublication *publication = nullptr;
-  for (const auto &candidate : metadata.dwgFramePublications()) {
-    if (candidate.m_handle != layer.handle) continue;
-    if (publication) return false;
-    publication = &candidate;
-  }
+  const auto *publication = uniqueDwgSourcePublication(metadata, layer.handle);
   if (!publication || publication->m_version != DRW::AC1024 ||
       publication->m_encodedType != 51 || publication->m_resolvedType != 51 ||
       publication->m_isEntity || publication->m_isCustomClass || !publication->m_hasSourceLocation ||
@@ -3499,16 +3520,94 @@ bool ac1024LayerMaterialSourceMatches(const LC_DwgAdvancedMetadata &metadata,
       publication->m_sourceOffsetSpace != receipt.space ||
       (publication->m_carrier != DRW_DwgFramePublication::Carrier::Typed &&
        publication->m_carrier != DRW_DwgFramePublication::Carrier::TypedAndRaw)) return false;
-  unsigned coverageCount = 0;
-  for (const auto &coverage : metadata.dwgFrameCoverageReport().m_entries) {
-    if (coverage.m_handle != layer.handle) continue;
-    if (++coverageCount != 1u || coverage.m_sourceOffset != receipt.offset ||
-        coverage.m_sourceMapOrdinal != receipt.ordinal || coverage.m_sourceOffsetSpace != receipt.space ||
-        coverage.m_disposition != DRW_DwgFrameDisposition::Published || coverage.m_publicationCount != 1u)
+  return drwInspectDwgAc1024LayerMaterialSource(*receipt.raw, layer, material);
+}
+#endif
+
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+DRW_Dictionary dictionaryFromMetadata(const LC_DwgAdvancedMetadata::DictionaryRecord &record);
+
+// Bind the selected default-material records to both source dictionaries.
+// Target classes and output closure for unrelated root entries remain separate.
+bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
+                                       std::uint32_t rootHandle,
+                                       std::uint32_t dictionaryHandle) {
+  if (metadata.sourceDwgVersion() != DRW::AC1024 || !rootHandle || !dictionaryHandle ||
+      rootHandle == dictionaryHandle || metadata.materials().size() != 3u) return false;
+  const LC_DwgAdvancedMetadata::DictionaryRecord *root = nullptr, *dictionary = nullptr;
+  for (const auto &item : metadata.dictionaries()) {
+    if (item.handle == rootHandle) { if (root) return false; root = &item; }
+    if (item.handle == dictionaryHandle) { if (dictionary) return false; dictionary = &item; }
+  }
+  if (!root || !dictionary || root->parentHandle || dictionary->parentHandle != rootHandle ||
+      root->replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
+      dictionary->replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
+      !root->typedPayloadComplete || !dictionary->typedPayloadComplete ||
+      !metadata.authorizeDwgDictionarySource(*root).authorized() ||
+      !metadata.authorizeDwgDictionarySource(*dictionary).authorized()) return false;
+  const auto rawFor = [&](std::uint32_t handle) {
+    const LC_DwgAdvancedMetadata::RawObjectRecord *result = nullptr;
+    for (const auto &item : metadata.rawObjects()) {
+      if (item.handle != handle) continue;
+      if (result || item.replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed)
+        return static_cast<const LC_DwgAdvancedMetadata::RawObjectRecord *>(nullptr);
+      result = &item;
+    }
+    return result;
+  };
+  const auto sourcePublished = [&](const LC_DwgAdvancedMetadata::RawObjectRecord &raw) {
+    const auto *publication = uniqueDwgSourcePublication(metadata, raw.handle);
+    return publication && publication->m_version == DRW::AC1024 &&
+        publication->m_encodedType == raw.objectType && publication->m_resolvedType == raw.objectType &&
+        publication->m_sourceOffset == raw.objectOffset && raw.objectSize == raw.rawBytes.size() &&
+        publication->m_isEntity == raw.isEntity && publication->m_isCustomClass == raw.isCustomClass &&
+        publication->m_recordName == raw.recordName && publication->m_className == raw.className &&
+        publication->m_parentHandle == raw.parentHandle && publication->m_numReactors == raw.numReactors &&
+        publication->m_reactorHandles == raw.reactorHandles && publication->m_xDictFlag == raw.xDictFlag &&
+        publication->m_xDictHandle == raw.xDictHandle &&
+        publication->m_carrier == DRW_DwgFramePublication::Carrier::TypedAndRaw;
+  };
+  const auto *rootRaw = rawFor(rootHandle);
+  const auto *dictionaryRaw = rawFor(dictionaryHandle);
+  if (!rootRaw || !dictionaryRaw || !sourcePublished(*rootRaw) || !sourcePublished(*dictionaryRaw) ||
+      !drwInspectDwgMaterialRootSourceFrame(rawObjectFromMetadata(*rootRaw),
+          dictionaryFromMetadata(*root), dictionaryHandle, DRW::AC1024) ||
+      !drwInspectDwgMaterialDictionarySourceFrame(rawObjectFromMetadata(*dictionaryRaw),
+          dictionaryFromMetadata(*dictionary), rootHandle, DRW::AC1024) ||
+      dictionary->entries.size() != 3u) return false;
+  std::set<std::string> names;
+  std::set<std::uint32_t> handles;
+  for (const auto &entry : dictionary->entries) {
+    if ((entry.name != "Global" && entry.name != "ByLayer" && entry.name != "ByBlock") ||
+        !names.insert(entry.name).second || !handles.insert(entry.handle).second) return false;
+    const LC_DwgAdvancedMetadata::MaterialRecord *material = nullptr;
+    for (const auto &candidate : metadata.materials()) {
+      if (candidate.handle != entry.handle) continue;
+      if (material) return false;
+      material = &candidate;
+    }
+    if (!material || !material->dwgMaterialSnapshot ||
+        material->replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
+        material->name != entry.name || material->parentHandle != dictionaryHandle ||
+        material->name != material->dwgMaterialSnapshot->m_name ||
+        material->description != material->dwgMaterialSnapshot->m_description ||
+        material->parentHandle != material->dwgMaterialSnapshot->parentHandle ||
+        material->reactorHandles != material->dwgMaterialSnapshot->reactorHandles ||
+        material->xDictHandle != material->dwgMaterialSnapshot->xDictHandle ||
+        material->numReactors != material->dwgMaterialSnapshot->reactorCount() ||
+        material->xDictFlag != material->dwgMaterialSnapshot->extensionDictionaryFlag() ||
+        material->hasDsData != material->dwgMaterialSnapshot->hasDataStorageBinaryData() ||
+        !material->appData.empty() || !material->extData.empty() || !material->rawDataValid ||
+        material->rawData != material->dwgMaterialSnapshot->dwgRawData() ||
+        material->rawDataBitSize != material->dwgMaterialSnapshot->dwgRawDataBitSize() ||
+        material->rawDataVersion != DRW::AC1024) return false;
+    const auto *raw = rawFor(material->handle);
+    if (!raw || !sourcePublished(*raw) || !drwInspectDwgMaterialSourceState(rawObjectFromMetadata(*raw),
+                                                   *material->dwgMaterialSnapshot, DRW::AC1024))
       return false;
   }
-  return coverageCount == 1u &&
-      drwInspectDwgAc1024LayerMaterialSource(*receipt.raw, layer, material);
+  return names.size() == 3u && handles.size() == 3u;
 }
 #endif
 
@@ -3539,11 +3638,20 @@ bool hasDxfLayerMaterialCarrier(
       if (source) return false;
       source = &raw;
     }
-    if (!source || metadata.sourceDwgVersion() != exportVersion ||
+    if (!source || source->replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
+        metadata.sourceDwgVersion() != exportVersion ||
         !drwInspectDwgMaterialSourceState(rawObjectFromMetadata(*source),
                                          *material->dwgMaterialSnapshot,
                                          exportVersion))
       return false;
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+    if (metadata.sourceDwgVersion() == DRW::AC1024 &&
+        !ac1024DefaultMaterialSourcesMatch(metadata, sourceRootHandle, material->parentHandle)) {
+      RS_DEBUG->print(RS_Debug::D_WARNING,
+                      "RS_FilterDXFRW: cannot bind the DWG default MATERIAL source graph");
+      return false;
+    }
+#endif
   }
 #endif
   if (material && material->requiresRawDxfReplay) {
