@@ -19718,6 +19718,96 @@ TEST_CASE("Partial polyline stretch moves curved starts for valid bulges", "[pol
     }
 }
 
+TEST_CASE("Curved partial stretch preserves polyline geometry and XDATA through DXF",
+          "[dxf][xdata][polyline][curved-stretch-roundtrip][system-codec]") {
+    lc::test::ensureSettings();
+    const lc::test::OutputDirectory directory("lc_curved_stretch_xdata_roundtrip");
+    const auto input = directory.file("source.dxf");
+    const auto output = directory.file("edited.dxf");
+    RS_Graphic source;
+    source.initForNewDocument();
+    auto* polyline = new RS_Polyline(&source);
+    polyline->addVertex(RS_Vector{0, 0}, M_PI_2, false);
+    polyline->addVertex(RS_Vector{10, 0}, 0.0, false);
+    polyline->setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("CURVE_APP")),
+        std::make_shared<DRW_Variant>(1010, DRW_Coord{0.25, 0.25, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{0.5, 0.5, 7}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 8}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{2, 3, 4}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0})});
+    source.addEntity(polyline);
+    REQUIRE(lc::test::exportDrawing(source, input, RS2::FormatDXFRW2018));
+
+    RS_Graphic graphic;
+    REQUIRE(lc::test::importDrawing(graphic, input, RS2::FormatDXFRW2018));
+    RS_Polyline* edited = nullptr;
+    for (auto* entity : graphic) {
+        if (entity && entity->rtti() == RS2::EntityPolyline) {
+            REQUIRE(edited == nullptr);
+            edited = static_cast<RS_Polyline*>(entity);
+        }
+    }
+    REQUIRE(edited != nullptr);
+    auto* arc = dynamic_cast<RS_Arc*>(edited->firstEntity());
+    REQUIRE(arc != nullptr);
+    REQUIRE(arc->getBulge() == Catch::Approx(M_PI_2));
+    edited->stretch(RS_Vector{-1, -1}, RS_Vector{1, 1}, RS_Vector{2, 0});
+    CHECK(arc->getStartpoint().x == Catch::Approx(2));
+    CHECK(arc->getEndpoint().x == Catch::Approx(10));
+    CHECK(arc->getBulge() == Catch::Approx(M_PI_2));
+    REQUIRE(lc::test::exportDrawing(graphic, output, RS2::FormatDXFRW2018));
+    const auto records = lc::test::dxfRecords(output, "LWPOLYLINE");
+    REQUIRE(records.size() == 1u);
+    const auto x = records.front().own(10);
+    const auto y = records.front().own(20);
+    const auto bulges = records.front().own(42);
+    REQUIRE(x.size() == 2u);
+    REQUIRE(y.size() == 2u);
+    REQUIRE_FALSE(bulges.empty());
+    CHECK(std::stod(x[0]) == Catch::Approx(2));
+    CHECK(std::stod(y[0]) == Catch::Approx(0).margin(1e-10));
+    CHECK(std::stod(x[1]) == Catch::Approx(10));
+    CHECK(std::stod(y[1]) == Catch::Approx(0).margin(1e-10));
+    CHECK(std::stod(bulges[0]) == Catch::Approx(M_PI_2));
+    const auto positions = records.front().own(1011);
+    const auto positionsY = records.front().own(1021);
+    REQUIRE(positions.size() == 2u);
+    REQUIRE(positionsY.size() == 2u);
+    CHECK(std::stod(positions[0]) == Catch::Approx(2.5));
+    CHECK(std::stod(positionsY[0]) == Catch::Approx(0.5));
+    CHECK(std::stod(positions[1]) == Catch::Approx(8));
+    CHECK(std::stod(positionsY[1]) == Catch::Approx(8));
+
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    const RS_Polyline* result = nullptr;
+    for (const auto* entity : reopened) {
+        if (entity && entity->rtti() == RS2::EntityPolyline) {
+            REQUIRE(result == nullptr);
+            result = static_cast<const RS_Polyline*>(entity);
+        }
+    }
+    REQUIRE(result != nullptr);
+    const auto& data = result->getDrwExtData();
+    REQUIRE(data.size() == 6u);
+    REQUIRE(data[0]->code() == 1001);
+    REQUIRE(data[0]->content.s != nullptr);
+    CHECK(*data[0]->content.s == "CURVE_APP");
+    const std::array<int, 5> codes{{1010, 1011, 1011, 1012, 1013}};
+    for (std::size_t i = 1; i < data.size(); ++i) REQUIRE(data[i]->content.v != nullptr);
+    const std::array<DRW_Coord, 5> expected{{{0.25, 0.25, 3}, {2.5, 0.5, 7},
+                                             {8, 8, 8}, {2, 3, 4}, {0, 1, 0}}};
+    for (std::size_t i = 0; i < expected.size(); ++i) {
+        CHECK(data[i + 1]->code() == codes[i]);
+        CHECK(data[i + 1]->content.v->x == Catch::Approx(expected[i].x));
+        CHECK(data[i + 1]->content.v->y == Catch::Approx(expected[i].y));
+        CHECK(data[i + 1]->content.v->z == Catch::Approx(expected[i].z));
+    }
+    lc::test::keepForInspection(input);
+    lc::test::keepForInspection(output);
+}
+
 TEST_CASE("Scaling a polyline copy transforms XDATA coordinates by role", "[copy][xdata][polyline][system-codec]") {
     RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
     source.addVertex(RS_Vector{0, 0}, 0.0, false);
