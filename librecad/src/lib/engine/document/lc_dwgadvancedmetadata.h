@@ -363,6 +363,8 @@ public:
     std::vector<std::uint8_t> body;
     DwgPlanarLineSource line;
     bool planarValid = false;
+    bool lineExact = false;
+    std::array<std::uint8_t, 47> exactLineBody{};
     std::string blockName;
   };
   const std::vector<DwgPlanarFrame> &dwgPlanarFrames() const noexcept { return m_dwgPlanarFrames; }

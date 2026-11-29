@@ -3805,6 +3805,38 @@ bool ac1024PlanarFramesMatch(const LC_DwgAdvancedMetadata &metadata) {
 }
 #endif
 
+// The exact proof was evaluated against the borrowed source line and the
+// unique publication during delivery. Bind it to the still-retained bytes and
+// all publication fields used by that verifier; this does not qualify other
+// fields, BLOCK_RECORD strings, or the output graph.
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+bool ac1024PlanarLineExactMatches(const LC_DwgAdvancedMetadata &metadata) {
+#if defined(LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE) && defined(LIBDXFRW_HAS_DWG_AC1024_PLANAR_LINE_EXACT)
+  if (!ac1024PlanarFramesMatch(metadata) || !metadata.dwgPlanarLineSource()) return false;
+  const auto handle = metadata.dwgPlanarLineSource()->handle;
+  const LC_DwgAdvancedMetadata::DwgPlanarFrame *line = nullptr;
+  for (const auto &source : metadata.dwgPlanarFrames()) {
+    if (source.handle != handle) continue;
+    if (line) return false;
+    line = &source;
+  }
+  const auto *p = uniqueDwgSourcePublication(metadata, handle);
+  return line && line->lineExact && line->bodyBitSize == 47u &&
+      line->body.size() == line->exactLineBody.size() &&
+      std::equal(line->body.begin(), line->body.end(), line->exactLineBody.begin()) &&
+      p && p->m_isEntity && !p->m_isCustomClass && p->m_recordName.empty() && p->m_className.empty() &&
+      !p->m_classStreamOrdinal && p->m_controlHandles.empty() &&
+      p->m_carrier == DRW_DwgFramePublication::Carrier::Typed && p->m_commonHandleDataValidated &&
+      p->m_commonLinkEvidence == DRW_DwgCommonLinkEvidence::ValidatedAbsent &&
+      p->m_parentHandle == DRW::NoHandle && p->m_numReactors == 0 && p->m_reactorHandles.empty() &&
+      p->m_xDictFlag == 0u && p->m_xDictHandle == DRW::NoHandle;
+#else
+  (void)metadata;
+  return false;
+#endif
+}
+#endif
+
 // Bind the delivered LTYPE table rows to the unique control's complete
 // ordered membership. This is source evidence, not output disposition.
 bool ac1024LtypeControlMatches(const LC_DwgAdvancedMetadata &metadata) {
@@ -3933,6 +3965,7 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
   if (!ac1024PlanarLineSourceMatches(graphic)) return false;
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
   if (!ac1024PlanarFramesMatch(metadata)) return false;
+  if (!ac1024PlanarLineExactMatches(metadata)) return false;
 #else
   return false;
 #endif
@@ -6442,6 +6475,9 @@ lcProjectDwgReadEvidenceForTest(const DwgReadObservations &observations,
 }
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+Q_DECL_HIDDEN bool lcAc1024PlanarLineExactForTest(const LC_DwgAdvancedMetadata &metadata) {
+  return ac1024PlanarLineExactMatches(metadata);
+}
 Q_DECL_HIDDEN bool lcAc1024PlanarFramesForTest(const LC_DwgAdvancedMetadata &metadata) {
   return ac1024PlanarFramesMatch(metadata);
 }
@@ -6687,8 +6723,15 @@ void RS_FilterDXFRW::addDwgAc1024PlanarSource(const DRW_DwgAc1024PlanarSource &s
   } else { fail(); return; }
   try {
     LC_DwgAdvancedMetadata::DwgPlanarFrame frame{source.kind, source.handle, source.offset, source.ordinal,
-        source.offsetSpace, source.bodyBitSize, *source.body, {}, false, {}};
+        source.offsetSpace, source.bodyBitSize, *source.body, {}, false, false, {}, {}};
     if (source.line) {
+#if defined(LIBDXFRW_HAS_DWG_AC1024_PLANAR_LINE_EXACT) && \
+    defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+      const auto *publication = uniqueDwgSourcePublication(meta, source.handle);
+      frame.lineExact = publication && source.body->size() == frame.exactLineBody.size() &&
+          source.line->matchesAc1024PlanarDwgSourceExact(source, *publication);
+      if (frame.lineExact) std::copy(source.body->begin(), source.body->end(), frame.exactLineBody.begin());
+#endif
       frame.line.handle = source.line->handle;
       frame.line.layerHandle = source.line->dwgLayerHandle();
       frame.line.layerRole = source.line->dwgLayerHandleRole();

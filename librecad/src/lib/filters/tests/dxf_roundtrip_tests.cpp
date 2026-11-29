@@ -100,6 +100,7 @@ Q_DECL_HIDDEN LC_DwgAdvancedMetadata::DwgReadEvidence
 lcProjectDwgReadEvidenceForTest(const DwgReadObservations &, bool, DRW::Version, DRW::error);
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+Q_DECL_HIDDEN bool lcAc1024PlanarLineExactForTest(const LC_DwgAdvancedMetadata &);
 Q_DECL_HIDDEN bool lcAc1024PlanarFramesForTest(const LC_DwgAdvancedMetadata &);
 #endif
 Q_DECL_HIDDEN bool lcAc1024PlanarLineForTest(RS_Graphic &);
@@ -22029,7 +22030,36 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
     REQUIRE(metadata.dwgPlanarFramesComplete());
     REQUIRE(lcAc1024PlanarFramesForTest(metadata));
+    const bool sourceExact = lcAc1024PlanarLineExactForTest(metadata);
+    if (const char *expected = std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_LINE_EXACT")) {
+        REQUIRE((std::string(expected) == "0" || std::string(expected) == "1"));
+        CHECK(sourceExact == (std::string(expected) == "1"));
+    }
     auto &frames = const_cast<std::vector<LC_DwgAdvancedMetadata::DwgPlanarFrame>&>(metadata.dwgPlanarFrames());
+    auto exactLineFrame = std::find_if(frames.begin(), frames.end(), [](const auto &item) {
+        return item.kind == DRW_DwgAc1024PlanarSource::Kind::Line;
+    });
+    REQUIRE(exactLineFrame != frames.end());
+    REQUIRE(!exactLineFrame->body.empty());
+    exactLineFrame->body.back() ^= 1u;
+    CHECK_FALSE(lcAc1024PlanarLineExactForTest(metadata));
+    exactLineFrame->body.back() ^= 1u;
+    CHECK(lcAc1024PlanarLineExactForTest(metadata) == sourceExact);
+    const auto savedBitSize = exactLineFrame->bodyBitSize;
+    --exactLineFrame->bodyBitSize;
+    CHECK_FALSE(lcAc1024PlanarLineExactForTest(metadata));
+    exactLineFrame->bodyBitSize = savedBitSize;
+    CHECK(lcAc1024PlanarLineExactForTest(metadata) == sourceExact);
+    auto &publications = const_cast<std::vector<DRW_DwgFramePublication>&>(metadata.dwgFramePublications());
+    auto linePublication = std::find_if(publications.begin(), publications.end(), [&](const auto &item) {
+        return item.m_handle == exactLineFrame->handle;
+    });
+    REQUIRE(linePublication != publications.end());
+    const auto savedXdictFlag = linePublication->m_xDictFlag;
+    linePublication->m_xDictFlag ^= 1u;
+    CHECK_FALSE(lcAc1024PlanarLineExactForTest(metadata));
+    linePublication->m_xDictFlag = savedXdictFlag;
+    CHECK(lcAc1024PlanarLineExactForTest(metadata) == sourceExact);
     auto blockFrame = std::find_if(frames.begin(), frames.end(), [](const auto &item) {
         return item.kind == DRW_DwgAc1024PlanarSource::Kind::BlockRecord;
     });
@@ -22052,11 +22082,30 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     struct MutatingPlanarFilter final : RS_FilterDXFRW {
         int mutation = 0;
         bool first = true;
+        RS_Graphic *current = nullptr;
         bool wantsDwgAc1024PlanarSource() const override {
             return mutation != 7 && RS_FilterDXFRW::wantsDwgAc1024PlanarSource();
         }
         void addDwgAc1024PlanarSource(const DRW_DwgAc1024PlanarSource &source) override {
             if (mutation == 8) throw std::runtime_error("test source observer failure");
+            if (source.line && mutation == 11) {
+                auto body = *source.body; body.back() ^= 1u;
+                auto altered = source; altered.body = &body;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            if (source.line && mutation == 12) {
+                auto line = *source.line; line.color = 3;
+                auto altered = source; altered.line = &line;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            if (source.line && mutation == 13) {
+                auto &items = const_cast<std::vector<DRW_DwgFramePublication>&>(current->dwgAdvancedMetadata().dwgFramePublications());
+                auto item = std::find_if(items.begin(), items.end(), [&](const auto &row) { return row.m_handle == source.handle; });
+                if (item == items.end()) throw std::runtime_error("missing source publication");
+                const auto saved = item->m_xDictFlag; item->m_xDictFlag ^= 1u;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(source);
+                item->m_xDictFlag = saved; return;
+            }
             if (mutation == 3 && first) { first = false; return; }
             if (mutation == 5 && first) {
                 first = false;
@@ -22079,13 +22128,14 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
             if (mutation == 9) RS_FilterDXFRW::endDwgAc1024PlanarSource(success);
         }
     } planarFilter;
-    for (int mutation = 1; mutation <= 10; ++mutation) {
+    for (int mutation = 1; mutation <= 13; ++mutation) {
         RS_Graphic damaged;
-        planarFilter.mutation = mutation; planarFilter.first = true;
+        planarFilter.mutation = mutation; planarFilter.first = true; planarFilter.current = &damaged;
         REQUIRE(planarFilter.fileImport(damaged, QString::fromUtf8(input), RS2::FormatDWG2010));
-        if (mutation == 1) {
+        if (mutation == 1 || mutation >= 11) {
             CHECK(damaged.dwgAdvancedMetadata().dwgPlanarFramesComplete());
-            CHECK_FALSE(lcAc1024PlanarFramesForTest(damaged.dwgAdvancedMetadata()));
+            CHECK_FALSE(lcAc1024PlanarLineExactForTest(damaged.dwgAdvancedMetadata()));
+            if (mutation == 1) CHECK_FALSE(lcAc1024PlanarFramesForTest(damaged.dwgAdvancedMetadata()));
         } else {
             CHECK_FALSE(damaged.dwgAdvancedMetadata().dwgPlanarFramesComplete());
             CHECK(damaged.dwgAdvancedMetadata().dwgPlanarFrames().empty());
@@ -22095,6 +22145,7 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     planarFilter.mutation = 0; planarFilter.first = true;
     REQUIRE(planarFilter.fileImport(planarRetry, QString::fromUtf8(input), RS2::FormatDWG2010));
     CHECK(lcAc1024PlanarFramesForTest(planarRetry.dwgAdvancedMetadata()));
+    CHECK(lcAc1024PlanarLineExactForTest(planarRetry.dwgAdvancedMetadata()) == sourceExact);
     CHECK_FALSE(planarFilter.fileImport(planarRetry, QStringLiteral("/missing/planar-evidence.dwg"), RS2::FormatDWG2010));
     CHECK_FALSE(planarRetry.dwgAdvancedMetadata().dwgPlanarFramesComplete());
     CHECK(planarRetry.dwgAdvancedMetadata().dwgPlanarFrames().empty());
