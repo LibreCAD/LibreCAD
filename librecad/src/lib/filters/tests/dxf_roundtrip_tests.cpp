@@ -19429,3 +19429,44 @@ TEST_CASE("DWG line types of the list reach the file with their dashes",
   std::filesystem::remove(dwg);
 }
 #endif // DWGSUPPORT
+
+TEST_CASE("Moving a polyline copy translates XDATA world positions independently", "[copy][xdata][polyline][system-codec]") {
+    RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
+    source.addVertex(RS_Vector{0, 0}, 0.0, false);
+    source.addVertex(RS_Vector{1, 1}, 0.0, false);
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{4, 5, 6}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{7, 8, 9}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    copy->move(RS_Vector{0, 0, 0});
+    CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+    copy->move(RS_Vector{10, -2, 3});
+    const auto& original = source.getDrwExtData();
+    const auto& moved = copy->getDrwExtData();
+    REQUIRE(moved.size() == original.size());
+    REQUIRE(moved[2]->content.v != nullptr);
+    CHECK(moved[2]->content.v->x == 14);
+    CHECK(moved[2]->content.v->y == 3);
+    CHECK(moved[2]->content.v->z == 9);
+    CHECK(original[2]->content.v->x == 4);
+    CHECK(original[2]->content.v->y == 5);
+    CHECK(original[2]->content.v->z == 6);
+    CHECK(sibling->getDrwExtData()[2] == original[2]);
+    CHECK(moved[2] != original[2]);
+    for (const auto index : {1u, 3u, 4u, 5u}) CHECK(moved[index] == original[index]);
+    copy->move(RS_Vector{-10, 2, -3});
+    CHECK(moved[2]->content.v->x == 4);
+    CHECK(moved[2]->content.v->y == 5);
+    CHECK(moved[2]->content.v->z == 6);
+    source.move(RS_Vector{1, 2, 3});
+    CHECK(source.getDrwExtData()[2]->content.v->x == 5);
+    CHECK(source.getDrwExtData()[2]->content.v->y == 7);
+    CHECK(source.getDrwExtData()[2]->content.v->z == 9);
+    CHECK(sibling->getDrwExtData()[2]->content.v->x == 4);
+    CHECK(copy->getDrwExtData()[2]->content.v->x == 4);
+}

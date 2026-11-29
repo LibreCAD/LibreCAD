@@ -30,6 +30,7 @@
 #include <QString>
 #include <iostream>
 #include <map>
+#include <memory>
 #include <utility>
 
 #include <QPolygon>
@@ -1087,6 +1088,25 @@ void RS_Entity::setDrwExtData(
 }
 
 bool RS_Entity::hasDrwExtData() const { return !m_pImpl->drwExtData.empty(); }
+
+void RS_Entity::translateDrwExtData(const RS_Vector& offset) {
+  if (m_pImpl->drwExtData.empty() || (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0))
+    return;
+  auto translated = m_pImpl->drwExtData;
+  bool changed = false;
+  for (auto& item : translated) {
+    if (!item || item->code() != 1011 || item->type() != DRW_Variant::COORD || !item->content.v)
+      continue;
+    auto copy = std::make_shared<DRW_Variant>(*item);
+    copy->content.v->x += offset.x;
+    copy->content.v->y += offset.y;
+    copy->content.v->z += offset.z;
+    item = std::move(copy);
+    changed = true;
+  }
+  if (changed)
+    m_pImpl->drwExtData.swap(translated);
+}
 
 quint32 RS_Entity::materialHandle() const { return m_pImpl->m_materialHandle; }
 void RS_Entity::setMaterialHandle(quint32 h) { m_pImpl->m_materialHandle = h; }

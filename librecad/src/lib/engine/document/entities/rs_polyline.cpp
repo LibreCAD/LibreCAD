@@ -631,6 +631,7 @@ bool RS_Polyline::offset(const RS_Vector& coord, double distance) {
 }
 
 void RS_Polyline::move(const RS_Vector& offset) {
+    translateDrwExtData(offset);
     RS_EntityContainer::move(offset);
     m_data.startpoint.move(offset);
     m_data.endpoint.move(offset);
