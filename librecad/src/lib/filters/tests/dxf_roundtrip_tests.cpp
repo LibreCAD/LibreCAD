@@ -21484,11 +21484,15 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
     CHECK_FALSE(sourceGraph.nodes.empty());
     CHECK_FALSE(sourceGraph.edges.empty());
     const auto variables = graphic.getVariableDict();
-    for (const auto& expected : std::array<std::pair<const char*, int>, 10>{{
+    for (const auto& expected : std::array<std::pair<const char*, int>, 23>{{
              {"$CAMERADISPLAY", 290}, {"$SOLIDHIST", 280}, {"$SHOWHIST", 280},
              {"$LOFTNORMALS", 280}, {"$LIGHTGLYPHDISPLAY", 280},
              {"$TILEMODELIGHTSYNCH", 280}, {"$DWFFRAME", 280}, {"$DGNFRAME", 280},
-             {"$INTERFERECOLOR", 62}, {"$CSHADOW", 280}}}) {
+             {"$INTERFERECOLOR", 62}, {"$CSHADOW", 280},
+             {"$CEPSNTYPE", 380}, {"$SORTENTS", 280}, {"$INDEXCTL", 280},
+             {"$HIDETEXT", 280}, {"$XCLIPFRAME", 280}, {"$DIMASSOC", 280},
+             {"$HALOGAP", 280}, {"$OBSCUREDLTYPE", 280}, {"$INTERSECTIONDISPLAY", 280},
+             {"$FINGERPRINTGUID", 2}, {"$VERSIONGUID", 2}, {"$DIMALTMZS", 1}, {"$DIMMZS", 1}}}) {
         const auto found = variables.constFind(QString::fromLatin1(expected.first));
         REQUIRE(found != variables.cend());
         CHECK(found->getCode() == expected.second);
