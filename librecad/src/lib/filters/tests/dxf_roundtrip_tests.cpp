@@ -21352,6 +21352,29 @@ TEST_CASE("Generated TEXT and MTEXT transformed application XDATA reaches DXF",
     }
 }
 
+TEST_CASE("Opaque DWG material summaries refuse DXF output and permit retry",
+          "[dxf][material-opaque][transaction]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto output = std::filesystem::path(directory.path().toStdString()) / "material.dxf";
+    const std::string sentinel = "preserve existing destination";
+    writeText(output.string(), sentinel);
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    DRW_Material material;
+    material.handle = 0xA00u;
+    material.m_name = "Global";
+    REQUIRE(material.setDwgRawData({0xA5u}, 8u, DRW::AC1024));
+    graphic.dwgAdvancedMetadata().addMaterial(material);
+    RS_FilterDXFRW filter;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    { std::ifstream prior(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
+    graphic.dwgAdvancedMetadata().clear();
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+}
+
 #ifdef LIBRECAD_SYSTEM_CODEC_TESTS
 TEST_CASE("AC1024 layer source capture is bounded and isolated",
           "[system-codec][material-snapshot]") {

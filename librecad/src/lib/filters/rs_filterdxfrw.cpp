@@ -33022,6 +33022,12 @@ void RS_FilterDXFRW::writeObjects() {
     for (const auto &record : metadata.materials()) {
       if (!emitTyped(record.handle, record.replayState))
         continue;
+      // This reconstruction has only summary fields. A retained DWG body
+      // must not be silently replaced by a name-only DXF MATERIAL.
+      if (record.rawDataValid) {
+        noteDxfWrite(false);
+        continue;
+      }
       DRW_Material material = materialFromMetadata(record);
       material.handle = m_dxfW->remapHandle(material.handle);
       material.parentHandle = resolveOwner(record.parentHandle);
