@@ -3535,6 +3535,7 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
                                        std::uint32_t dictionaryHandle) {
   if (metadata.sourceDwgVersion() != DRW::AC1024 || !rootHandle || !dictionaryHandle ||
       rootHandle == dictionaryHandle || metadata.materials().size() != 3u) return false;
+  if (!metadata.buildDwgSourceGraph().complete()) return false;
   const LC_DwgAdvancedMetadata::DictionaryRecord *root = nullptr, *dictionary = nullptr;
   for (const auto &item : metadata.dictionaries()) {
     if (item.handle == rootHandle) { if (root) return false; root = &item; }
@@ -17253,6 +17254,13 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
     try {
     if (exportVersion >= DRW::AC1021) {
       std::map<std::uint32_t, bool> materialCarrierCache;
+      const auto materialCarrierMatches = [&](std::uint32_t handle) {
+        const auto found = materialCarrierCache.find(handle);
+        if (found != materialCarrierCache.end()) return found->second;
+        return materialCarrierCache.emplace(handle,
+            hasDxfLayerMaterialCarrier(metadata, m_dxfEmittedObjectHandles,
+                                       sourceRootHandle, rootEntryName, exportVersion, handle)).first->second;
+      };
 #if defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && \
     defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_MATERIAL_INSPECTOR)
       std::vector<dxfRW::DxfLayerMaterialReference> stagedLayers;
@@ -17271,9 +17279,7 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
       if (admittedRawMaterials) {
         if (metadata.materials().size() > 4096u) return false;
         for (const auto &material : metadata.materials()) {
-          if (!hasDxfLayerMaterialCarrier(metadata, m_dxfEmittedObjectHandles,
-                                          sourceRootHandle, rootEntryName,
-                                          exportVersion, material.handle)) return false;
+          if (!materialCarrierMatches(material.handle)) return false;
           selectedMaterials.insert(material.handle);
         }
       }
@@ -17285,9 +17291,7 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
       std::vector<MaterialEntityReference> materialEntities;
       if (!collectMaterialEntities(materialEntities)) return false;
       for (const auto &reference : materialEntities) {
-        if (!hasDxfLayerMaterialCarrier(metadata, m_dxfEmittedObjectHandles,
-                                       sourceRootHandle, rootEntryName,
-                                       exportVersion, reference.target)) return false;
+        if (!materialCarrierMatches(reference.target)) return false;
         selectedMaterials.insert(reference.target);
       }
 #endif
@@ -17313,9 +17317,7 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
       std::string headerValue;
       if (!readHeader(headerPresent, headerTarget, headerValue)) return false;
       if (headerTarget != 0) {
-        if (!hasDxfLayerMaterialCarrier(metadata, m_dxfEmittedObjectHandles,
-                                        sourceRootHandle, rootEntryName,
-                                        exportVersion, headerTarget)) return false;
+        if (!materialCarrierMatches(headerTarget)) return false;
         selectedMaterials.insert(headerTarget);
       }
 #endif
@@ -17366,13 +17368,7 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
         if (present && handle != 0) selectedMaterials.insert(handle);
 #endif
         if (valid && present && handle != 0) {
-          auto cached = materialCarrierCache.find(handle);
-          if (cached == materialCarrierCache.end())
-            cached = materialCarrierCache.emplace(
-                handle, hasDxfLayerMaterialCarrier(metadata, m_dxfEmittedObjectHandles,
-                                                    sourceRootHandle, rootEntryName,
-                                                    exportVersion, handle)).first;
-          valid = cached->second;
+          valid = materialCarrierMatches(handle);
         }
         if (!valid) {
           RS_DEBUG->print(RS_Debug::D_WARNING,

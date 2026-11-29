@@ -21479,6 +21479,10 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
     RS_FilterDXFRW filter;
     REQUIRE(filter.fileImport(graphic, QString::fromUtf8(source), RS2::FormatDWG2010));
     const auto& metadata = graphic.dwgAdvancedMetadata();
+    const auto sourceGraph = metadata.buildDwgSourceGraph();
+    CHECK(sourceGraph.complete());
+    CHECK_FALSE(sourceGraph.nodes.empty());
+    CHECK_FALSE(sourceGraph.edges.empty());
 #ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_SOURCE
     REQUIRE_FALSE(metadata.dwgLayerSourceCaptureFailed());
     REQUIRE(metadata.dwgLayerSources().size() == 2u);
@@ -21649,6 +21653,18 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
     { std::ifstream prior(output, std::ios::binary);
       CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
     rawMaterial->objectOffset = originalOffset;
+    auto& publications = const_cast<std::vector<DRW_DwgFramePublication>&>(metadata.dwgFramePublications());
+    const auto unrelated = std::find_if(publications.begin(), publications.end(),
+        [](const auto& item) { return item.m_handle == 0xBu; });
+    REQUIRE(unrelated != publications.end());
+    const auto originalPublicationOffset = unrelated->m_sourceOffset;
+    ++unrelated->m_sourceOffset;
+    CHECK_FALSE(metadata.buildDwgSourceGraph().complete());
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    { std::ifstream prior(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
+    unrelated->m_sourceOffset = originalPublicationOffset;
+    CHECK(metadata.buildDwgSourceGraph().complete());
     CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
     { std::ifstream prior(output, std::ios::binary);
       CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
