@@ -19923,3 +19923,72 @@ TEST_CASE("POINT transforms preserve XDATA coordinate roles", "[xdata][point-tra
     CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
     CHECK(copy->getDrwExtData()[6] == source.getDrwExtData()[6]);
 }
+
+TEST_CASE("DXF LINE and POINT XDATA positions survive edit and fresh readback",
+          "[dxf][xdata][edit-roundtrip][system-codec]") {
+    lc::test::ensureSettings();
+    const lc::test::OutputDirectory directory("lc_xdata_edit_roundtrip");
+    const auto input = directory.file("source.dxf");
+    const auto output = directory.file("edited.dxf");
+    RS_Graphic source;
+    source.initForNewDocument();
+    auto* line = new RS_Line(&source, RS_Vector{0, 0}, RS_Vector{1, 1});
+    line->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("EDIT_APP")),
+                         std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4})});
+    source.addEntity(line);
+    auto* point = new RS_Point(&source, RS_Vector{4, 4});
+    point->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("EDIT_APP")),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{6, 7, 8})});
+    source.addEntity(point);
+    REQUIRE(lc::test::exportDrawing(source, input, RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(input);
+    const auto hasEditApp = [](const RS_Entity& entity) {
+        for (const auto& tag : entity.getDrwExtData())
+            if (tag && tag->code() == 1001 && tag->type() == DRW_Variant::STRING &&
+                tag->content.s && *tag->content.s == "EDIT_APP")
+                return true;
+        return false;
+    };
+    RS_Graphic graphic;
+    REQUIRE(lc::test::importDrawing(graphic, input, RS2::FormatDXFRW));
+    int moved = 0;
+    for (auto* entity : graphic) {
+        if (entity && (entity->rtti() == RS2::EntityLine || entity->rtti() == RS2::EntityPoint)) {
+            REQUIRE(hasEditApp(*entity));
+            entity->move(RS_Vector{10, 0});
+            ++moved;
+        }
+    }
+    REQUIRE(moved == 2);
+    REQUIRE(lc::test::exportDrawing(graphic, output, RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(output);
+    for (const auto& item : std::vector<std::pair<std::string, double>>{{"LINE", 12}, {"POINT", 16}}) {
+        const auto records = lc::test::dxfRecords(output, item.first);
+        REQUIRE(records.size() == 1);
+        const auto x = records.front().own(1011);
+        const auto y = records.front().own(1021);
+        const auto z = records.front().own(1031);
+        REQUIRE(x.size() == 1);
+        REQUIRE(y.size() == 1);
+        REQUIRE(z.size() == 1);
+        CHECK(std::stod(x[0]) == item.second);
+        CHECK(std::stod(y[0]) == (item.first == "LINE" ? 3 : 7));
+        CHECK(std::stod(z[0]) == (item.first == "LINE" ? 4 : 8));
+    }
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    int verified = 0;
+    for (auto* entity : reopened) {
+        if (!entity || (entity->rtti() != RS2::EntityLine && entity->rtti() != RS2::EntityPoint))
+            continue;
+        REQUIRE(hasEditApp(*entity));
+        for (const auto& tag : entity->getDrwExtData()) {
+            if (tag && tag->code() == 1011 && tag->type() == DRW_Variant::COORD) {
+                REQUIRE(tag->content.v != nullptr);
+                CHECK(tag->content.v->x == (entity->rtti() == RS2::EntityLine ? 12 : 16));
+                ++verified;
+            }
+        }
+    }
+    CHECK(verified == 2);
+}
