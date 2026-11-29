@@ -227,14 +227,13 @@ acceptance remain open, not implicitly passed by this reconciliation.
 Three concrete Windows x64 Release action/file rows without a matching
 source-pinned receipt in the current reconciliation are listed below. They are
 examples of missing evidence, not failures or an exhaustive uncovered list.
-The bounded Windows CI target list does not include these action/file tests;
-its green status does not establish these rows. First search retained Windows
-receipts by tuple and source. If still unmatched, build the DWG-enabled
-`librecad_offset_source_persistence_tests` target and sibling worker on a
-Windows x64 runner, verify selector discovery, run the
-indicated profiles with the existing profile runner, and retain source and
-binary identities, nonzero assertions, logs and file-lane results. Its Windows
-process-tree timeout cleanup is not yet qualified; report timeouts separately.
+Earlier bounded Windows CI did not include these action/file tests. CI commit
+`b337e1e95` adds the focused target and these profiles on Windows x64; its
+exact-head outcome and artifacts are pending and must be checked before closing
+any row. The runner retains manifests and logs, including nonzero-assertion
+checks and binary identities. Windows process-tree timeout cleanup is not yet
+qualified; report timeouts separately. An earlier green CI status is not
+evidence for the new lane, and these three rows do not exhaust the matrix.
 
 | Variant and applicable lane | Profile runner family / profile |
 | --- | --- |
@@ -342,6 +341,13 @@ missing runner as such; do not count an unexecuted profile as a pass.
 
 ## Recent Evidence
 
+- CI commit `b337e1e95` adds the focused target and the three named profile
+  runs to the Windows x64 DWG/DXF job, retaining per-profile logs and manifests
+  as an artifact. It uses 900,000 ms test-only worker waits and 1,200 s
+  per-profile process watchdogs; production preview limits are unchanged.
+  `actionlint` passed, as did the profile-runner unit tests **6/6** locally.
+  Windows build, execution and artifact collection remain pending exact-head
+  CI, and this lane does not qualify Windows timeout cleanup.
 - Test-target commit `4984af7a4` registers the existing source-action/file
   test translation unit as `librecad_offset_source_persistence_tests`, using
   the established micro-test helper, application resources and worker
