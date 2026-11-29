@@ -22215,7 +22215,15 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     const auto group = std::find_if(mutableDictionaries.begin(), mutableDictionaries.end(),
                                     [&](const auto& record) { return record.handle == groupEntry->handle; });
     REQUIRE(group != mutableDictionaries.end());
-    REQUIRE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    const char* groupProfile = std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_GROUP_EXACT");
+    if (!groupProfile || !*groupProfile) groupProfile = "0";
+    REQUIRE((std::string(groupProfile) == "0" || std::string(groupProfile) == "1"));
+    bool expectExactGroup = false;
+#ifdef LIBDXFRW_HAS_AC1024_EMPTY_DICTIONARY_EXACT_VERIFY
+    expectExactGroup = std::string(groupProfile) == "1";
+#endif
+    CHECK(lcAc1024EmptyGroupSourceForTest(metadata, *root) == expectExactGroup);
+    if (expectExactGroup) {
     const auto originalEntry = *groupEntry;
     groupEntry->dxfHandleCode = 350;
     CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
@@ -22269,6 +22277,7 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
     *groupRaw = originalRaw;
     CHECK(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    }
 #endif
 #if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)
     REQUIRE(metadata.dwgReadEvidence().available);

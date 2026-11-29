@@ -3810,7 +3810,7 @@ bool ac1024EmptyGroupSourceMatches(const LC_DwgAdvancedMetadata &metadata,
       group->xDictHandle != 0 || group->xDictFlag != 1 || group->hasDsData ||
       !group->dwgCommonLinkTailValidated ||
       !metadata.authorizeDwgDictionarySource(*group).authorized()) return false;
-#ifdef LIBDXFRW_HAS_AC1024_DICTIONARY_SOURCE_VERIFY
+#ifdef LIBDXFRW_HAS_AC1024_EMPTY_DICTIONARY_EXACT_VERIFY
   const LC_DwgAdvancedMetadata::RawObjectRecord *raw = nullptr;
   for (const auto &candidate : metadata.rawObjects()) {
     if (candidate.handle != groupHandle) continue;
@@ -3827,11 +3827,11 @@ bool ac1024EmptyGroupSourceMatches(const LC_DwgAdvancedMetadata &metadata,
   if (!raw || !publication || !membership) return false;
   DRW_Dictionary typed = dictionaryFromMetadata(*group);
   typed.setDwgCommonLinkTailValidated(group->dwgCommonLinkTailValidated);
-  // This verifier correlates the retained frame and receipts; it does not
-  // prove exact field-span consumption or qualify regenerated output.
-  return typed.matchesAc1024DwgFrame(rawObjectFromMetadata(*raw), *publication, *membership);
+  // The exact verifier covers the selected body/handle span. Whole-frame CRC,
+  // owner graph closure and regenerated output remain separate requirements.
+  return typed.matchesAc1024EmptyDwgFrameExact(rawObjectFromMetadata(*raw), *publication, *membership);
 #else
-  return false; // No physical correlation capability; keep the route refused.
+  return false; // No exact source capability; keep this route refused.
 #endif
 }
 
