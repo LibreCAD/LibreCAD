@@ -3623,13 +3623,37 @@ bool ac1024EmptyGroupSourceMatches(const LC_DwgAdvancedMetadata &metadata,
     if (group) return false;
     group = &candidate;
   }
-  return group && group->handle != root.handle && group->parentHandle == root.handle &&
-      group->replayState == LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed &&
-      group->typedPayloadComplete && group->entries.empty() && group->hardOwner == 0 &&
-      group->cloning == 1 && group->appData.empty() && group->extData.empty() &&
-      group->reactorHandles.empty() && group->numReactors == 0 && !group->xDictHandle &&
-      group->xDictFlag == 1 && !group->hasDsData &&
-      metadata.authorizeDwgDictionarySource(*group).authorized();
+  if (!group || group->handle == root.handle || group->parentHandle != root.handle ||
+      group->replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
+      !group->typedPayloadComplete || !group->entries.empty() || group->countCap ||
+      group->hardOwner != 0 || group->cloning != 1 || !group->appData.empty() ||
+      !group->extData.empty() || !group->reactorHandles.empty() || group->numReactors != 0 ||
+      group->xDictHandle != 0 || group->xDictFlag != 1 || group->hasDsData ||
+      !group->dwgCommonLinkTailValidated ||
+      !metadata.authorizeDwgDictionarySource(*group).authorized()) return false;
+#ifdef LIBDXFRW_HAS_AC1024_DICTIONARY_SOURCE_VERIFY
+  const LC_DwgAdvancedMetadata::RawObjectRecord *raw = nullptr;
+  for (const auto &candidate : metadata.rawObjects()) {
+    if (candidate.handle != groupHandle) continue;
+    if (raw || candidate.replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed) return false;
+    raw = &candidate;
+  }
+  const auto *publication = uniqueDwgSourcePublication(metadata, groupHandle);
+  const DRW_DwgDictionaryMembership *membership = nullptr;
+  for (const auto &candidate : metadata.dwgDictionaryMemberships()) {
+    if (candidate.m_dictionaryHandle != groupHandle) continue;
+    if (membership) return false;
+    membership = &candidate;
+  }
+  if (!raw || !publication || !membership) return false;
+  DRW_Dictionary typed = dictionaryFromMetadata(*group);
+  typed.setDwgCommonLinkTailValidated(group->dwgCommonLinkTailValidated);
+  // This verifier correlates the retained frame and receipts; it does not
+  // prove exact field-span consumption or qualify regenerated output.
+  return typed.matchesAc1024DwgFrame(rawObjectFromMetadata(*raw), *publication, *membership);
+#else
+  return false; // No physical correlation capability; keep the route refused.
+#endif
 }
 
 // Bind the selected default-material records to both source dictionaries.

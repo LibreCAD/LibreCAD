@@ -21581,6 +21581,24 @@ TEST_CASE("DWG read evidence distinguishes missing and incomplete receipts",
 }
 
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
+TEST_CASE("Dictionary common-link evidence follows typed capture and reset",
+          "[system-codec][dwg-read-evidence]") {
+    LC_DwgAdvancedMetadata metadata;
+    DRW_Dictionary dictionary;
+    dictionary.setDwgCommonLinkTailValidated(true);
+    metadata.addDictionary(dictionary);
+    REQUIRE(metadata.dictionaries().size() == 1u);
+    CHECK(metadata.dictionaries().front().dwgCommonLinkTailValidated);
+    dictionary.setDwgCommonLinkTailValidated(false);
+    CHECK(metadata.dictionaries().front().dwgCommonLinkTailValidated);
+    const auto copy = metadata;
+    REQUIRE(copy.dictionaries().size() == 1u);
+    CHECK(copy.dictionaries().front().dwgCommonLinkTailValidated);
+    metadata.clear();
+    CHECK(metadata.dictionaries().empty());
+    CHECK(copy.dictionaries().front().dwgCommonLinkTailValidated);
+}
+
 TEST_CASE("DWG observations project to fail-closed read evidence",
           "[system-codec][dwg-read-evidence]") {
     DwgReadObservations input;
@@ -21968,6 +21986,10 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
     *groupEntry = originalEntry;
     const auto originalGroup = *group;
+    REQUIRE(originalGroup.dwgCommonLinkTailValidated);
+    group->dwgCommonLinkTailValidated = false;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
     group->parentHandle ^= 1u;
     CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
     *group = originalGroup;
@@ -21983,12 +22005,31 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     group->entries.push_back({"unexpected", 0x123u});
     CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
     *group = originalGroup;
+    group->countCap = DRW_DictionaryCountCap{};
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
     group->typedPayloadComplete = false;
     CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
     *group = originalGroup;
     group->reactorHandles.push_back(root->handle);
     CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
     *group = originalGroup;
+    CHECK(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    auto& mutableRaw = const_cast<std::vector<LC_DwgAdvancedMetadata::RawObjectRecord>&>(metadata.rawObjects());
+    const auto groupRaw = std::find_if(mutableRaw.begin(), mutableRaw.end(),
+                                       [&](const auto& record) { return record.handle == group->handle; });
+    REQUIRE(groupRaw != mutableRaw.end());
+    REQUIRE_FALSE(groupRaw->rawBytes.empty());
+    const auto originalRaw = *groupRaw;
+    groupRaw->rawBytes.front() ^= 0x80u;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *groupRaw = originalRaw;
+    groupRaw->parentHandle ^= 1u;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *groupRaw = originalRaw;
+    groupRaw->xDictHandle = 0x123u;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *groupRaw = originalRaw;
     CHECK(lcAc1024EmptyGroupSourceForTest(metadata, *root));
 #endif
 #if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)

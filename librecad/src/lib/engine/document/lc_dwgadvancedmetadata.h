@@ -2792,6 +2792,7 @@ public:
     std::int32_t numReactors = 0;
     std::uint8_t xDictFlag = 0;
     bool hasDsData = false;
+    bool dwgCommonLinkTailValidated = false;
     bool typedPayloadComplete = true;
     ReplayState replayState = ReplayState::ReplayAllowed;
   };
@@ -6201,6 +6202,14 @@ public:
     return 0;
   }
 
+  template <typename Dictionary>
+  static auto dictionaryDwgCommonLinkTail(const Dictionary &dictionary, int)
+      -> decltype(dictionary.hasDwgCommonLinkTail(), bool()) {
+    return dictionary.hasDwgCommonLinkTail();
+  }
+  template <typename Dictionary>
+  static bool dictionaryDwgCommonLinkTail(const Dictionary &, long) { return false; }
+
   void addDictionary(const DRW_Dictionary &dictionary) {
     DictionaryRecord record;
     record.handle = dictionary.handle;
@@ -6216,6 +6225,7 @@ public:
     record.numReactors = dictionary.reactorCount();
     record.xDictFlag = dictionary.extensionDictionaryFlag();
     record.hasDsData = dictionary.hasDataStorageBinaryData();
+    record.dwgCommonLinkTailValidated = dictionaryDwgCommonLinkTail(dictionary, 0);
     record.typedPayloadComplete = dictionary.hasCompleteDwgEntries();
     record.entries.reserve(dictionary.m_entries.size());
     for (const DRW_Dictionary::Entry &entry : dictionary.m_entries) {
