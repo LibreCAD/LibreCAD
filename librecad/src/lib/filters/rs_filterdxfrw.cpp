@@ -188,8 +188,25 @@ bool inspectPlainLineIfSupported(Writer &, const View &, std::uint32_t,
 struct DxfDwgMaterialFinalCheck {
   std::shared_ptr<const DxfDwgMaterialPlan> plan;
   std::function<bool()> previous;
+  dxfRW *writer = nullptr;
+  std::uint32_t sourceLine = 0;
   bool operator()() const {
-    if (previous && !previous()) return false;
+    if ((previous && !previous()) || !plan || !writer || !sourceLine) return false;
+    const auto *context = writer->getWritingContext();
+    if (!context) return false;
+    const auto line = context->sourceHandleToMintedMap.find(sourceLine);
+    if (line == context->sourceHandleToMintedMap.end() ||
+        !lc_dwg_material_plan::sourceEntityIdentity(*writer, sourceLine, line->second,
+            DRW::DxfModelSpaceBlockRecordHandle, 0)) return false;
+    const auto object = [this](std::uint32_t source, const char *kind, std::uint32_t owner) {
+      return lc_dwg_material_plan::sourceObjectIdentity(
+          *writer, source, writer->remapHandle(source), kind, writer->remapHandle(owner), 0);
+    };
+    if (!object(plan->dictionary, "DICTIONARY", plan->root) ||
+        !object(plan->plot, "ACDBDICTIONARYWDFLT", plan->root) ||
+        !object(plan->placeholder, "ACDBPLACEHOLDER", plan->plot)) return false;
+    for (const auto &material : plan->materials)
+      if (!material || !object(material->handle, "MATERIAL", plan->dictionary)) return false;
     return false; // publication remains closed until all output evidence exists.
   }
 };
@@ -6670,7 +6687,7 @@ Q_DECL_HIDDEN bool lcDwgMaterialCandidateForTest(const LC_DwgAdvancedMetadata &m
       if (plan->materials[i] != metadata.materials()[i].dwgMaterialSnapshot) return false;
     unsigned previousCalls = 0;
     std::weak_ptr<const DxfDwgMaterialPlan> weak = plan;
-    std::function<bool()> final = DxfDwgMaterialFinalCheck{plan, [&] { ++previousCalls; return true; }};
+    std::function<bool()> final = DxfDwgMaterialFinalCheck{plan, [&] { ++previousCalls; return true; }, nullptr, 0};
     plan.reset();
     const auto *context = final.target<DxfDwgMaterialFinalCheck>();
     if (!context || !context->plan || final() || previousCalls != 1u || weak.expired()) return false;
@@ -19426,7 +19443,10 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
     // The plan can exercise staging, but cannot publish until the remaining
     // independent LINE output, LTYPE wire-role and native checks are closed.
     try {
-      m_dxfFinalCheck = DxfDwgMaterialFinalCheck{dwgMaterialPlan, m_dxfFinalCheck};
+      const auto &source = g.dwgAdvancedMetadata().dwgPlanarLineSource();
+      if (!source || !lc_dwg_material_plan::enableSourceInventory(*m_dxfW, 0)) return false;
+      m_dxfFinalCheck = DxfDwgMaterialFinalCheck{dwgMaterialPlan, m_dxfFinalCheck,
+                                                m_dxfW, source->handle};
     } catch (...) { return false; }
   }
 #endif
