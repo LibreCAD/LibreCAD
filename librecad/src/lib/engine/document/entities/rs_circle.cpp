@@ -377,6 +377,7 @@ RS_Vector RS_Circle::dualLineTangentPoint(const RS_Vector& line) const {
 }
 
 void RS_Circle::move(const RS_Vector& offset) {
+    translateDrwExtData(offset);
     m_data.center.move(offset);
     moveBorders(offset);
     //    calculateBorders();
@@ -421,16 +422,20 @@ bool RS_Circle::offset(const RS_Vector& coord, const double distance) {
 }
 
 void RS_Circle::rotate(const RS_Vector& center, const double angle) {
+    rotateDrwExtData(center, RS_Vector{angle});
     m_data.center.rotate(center, angle);
     calculateBorders();
 }
 
 void RS_Circle::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
+    rotateDrwExtData(center, angleVector);
     m_data.center.rotate(center, angleVector);
     calculateBorders();
 }
 
 void RS_Circle::scale(const RS_Vector& center, const RS_Vector& factor) {
+    if (factor.x > 0.0 && factor.x == factor.y)
+        scaleDrwExtData(center, factor);
     m_data.center.scale(center, factor);
     //radius always is positive
     m_data.radius *= std::abs(factor.x);
@@ -447,8 +452,17 @@ double RS_Circle::getDirection2() const {
 }
 
 void RS_Circle::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+    mirrorDrwExtData(axisPoint1, axisPoint2);
     m_data.center.mirror(axisPoint1, axisPoint2);
     calculateBorders();
+}
+
+void RS_Circle::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
+    if (getMin().isInWindow(firstCorner, secondCorner) && getMax().isInWindow(firstCorner, secondCorner)) {
+        stretchDrwExtData(firstCorner, secondCorner, offset);
+        m_data.center.move(offset);
+        moveBorders(offset);
+    }
 }
 
 RS_Entity& RS_Circle::shear(const double k) {
