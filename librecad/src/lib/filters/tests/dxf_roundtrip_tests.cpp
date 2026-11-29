@@ -2954,7 +2954,7 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
       }
       struct ColorProbe : RS_FilterDXFRW {
         bool alterTyped = false, alterTypedAci = false, alterTypedWidth = false, alterPhysical = false, alterFallback = false, alterPhysicalWidth = false;
-        bool forceDefaultWidth = false, forgeDefaultWidth = false, forgeAci = false, forgeRgb = false, forgeGeometry = false;
+        bool forceDefaultWidth = false, forgeDefaultWidth = false, forgeAci = false, forgeRgb = false, forgeGeometry = false, omitThickness = false;
         bool explicitReplay = false;
         bool wantsDxfSparseMaterialRawReplay() const noexcept override { return explicitReplay; }
         void addPoint(const DRW_Point &value) override {
@@ -2963,12 +2963,17 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
           if (alterTypedWidth) changed.lWeight = DRW_LW_Conv::width08;
           if (forceDefaultWidth) changed.lWeight = DRW_LW_Conv::widthByLayer;
           if (forgeGeometry) changed.basePoint.x = 7.0;
+          if (omitThickness) changed.thickness = 0.0;
           RS_FilterDXFRW::addPoint(changed);
         }
         void addDxfEntitiesSource(const DRW_DxfEntitiesSource &value) override {
           auto changed = value;
-          if (alterPhysical || alterFallback || alterPhysicalWidth || forgeDefaultWidth || forgeAci || forgeRgb || forgeGeometry) for (auto &record : changed.records)
+          if (alterPhysical || alterFallback || alterPhysicalWidth || forgeDefaultWidth || forgeAci || forgeRgb || forgeGeometry || omitThickness) for (auto &record : changed.records)
             if (record.name == "POINT") for (std::size_t i = 0; i < record.groups.size(); ++i) {
+              if (omitThickness && record.groups[i].code() == 39) {
+                record.groups.erase(record.groups.begin() + i); record.rawValues.erase(record.rawValues.begin() + i);
+                record.spans.erase(record.spans.begin() + i); break;
+              }
               if (alterPhysical && record.groups[i].code() == 420) record.rawValues[i] = "12345";
               if (alterFallback && record.groups[i].code() == 62) record.rawValues[i] = "999";
               if (alterPhysicalWidth && record.groups[i].code() == 370) record.rawValues[i] = "30";
@@ -3106,6 +3111,23 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
         REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
         CHECK(recordGroupValues(output, "POINT", "10") == std::vector<std::string>{"1"});
+      }
+      // An observer cannot hide a source thickness even if delivery omits it.
+      auto thick = invalid;
+      const auto geometryAt = thick.find("100\nAcDbPoint\n10\n1\n"); REQUIRE(geometryAt != std::string::npos);
+      thick.insert(geometryAt + std::string("100\nAcDbPoint\n").size(), "39\n5\n");
+      for (const bool explicitPolicy : {false, true}) {
+        writeText(source, thick); probe.explicitReplay = explicitPolicy; probe.omitThickness = true;
+        RS_Graphic omitted;
+        REQUIRE(probe.fileImport(omitted, QString::fromStdString(source), format));
+        writeText(output, sentinel);
+        CHECK_FALSE(probe.fileExport(omitted, QString::fromStdString(output), format));
+        { std::ifstream retained(output, std::ios::binary);
+          CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+        probe.omitThickness = false; writeText(source, invalid);
+        RS_Graphic retry;
+        REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
+        REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
       }
       std::string crlf;
       for (const char c : invalid) { if (c == '\n') crlf += '\r'; crlf += c; }

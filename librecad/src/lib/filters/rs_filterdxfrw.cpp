@@ -13021,19 +13021,31 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
     if (!delivered.emplace(entity->sourceHandle(), entity).second) return false;
   }
   for (const auto &record : source.records) {
-    // Bind each observed simple-profile group before inspecting it.
+    // Bind the marker and every group, including coverage of the full record,
+    // before inspecting it.
     // Otherwise coordinated changes to a typed entity and its observation can
     // cause the replay decision to use geometry or identity absent from the
     // actual source bytes.
-    if (record.groups.size() != record.rawValues.size() || record.groups.size() != record.spans.size()) {
+    if (record.groups.size() != record.rawValues.size() || record.groups.size() != record.spans.size() ||
+        !matchesMaterialAsciiGroup(bytes, record.marker, 0, record.name)) {
       sourceConflict = true;
       return false;
     }
+    auto previous = record.marker;
     for (std::size_t i = 0; i < record.groups.size(); ++i) {
-      if (!matchesMaterialAsciiGroup(bytes, record.spans[i], record.groups[i].code(), record.rawValues[i])) {
+      const auto &span = record.spans[i];
+      if (previous.ordinal == std::numeric_limits<std::size_t>::max() ||
+          span.ordinal != previous.ordinal + 1u || span.beginOffset != previous.endOffset ||
+          !matchesMaterialAsciiGroup(bytes, span, record.groups[i].code(), record.rawValues[i])) {
         sourceConflict = true;
         return false;
       }
+      previous = span;
+    }
+    if (previous.ordinal == std::numeric_limits<std::size_t>::max() ||
+        record.endOrdinal != previous.ordinal + 1u || record.endOffset != previous.endOffset) {
+      sourceConflict = true;
+      return false;
     }
     const auto name = normalizeDwgTableName(record.name);
     const bool point = name == "POINT", line = name == "LINE", circle = name == "CIRCLE", arc = name == "ARC";
