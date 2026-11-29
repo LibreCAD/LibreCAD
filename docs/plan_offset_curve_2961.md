@@ -224,6 +224,29 @@ and input/environment identity when deciding whether any earlier per-variant
 receipt remains applicable. Nonlocal variants, independent CAD and visible
 acceptance remain open, not implicitly passed by this reconciliation.
 
+Three concrete Windows x64 Release action/file rows without a matching
+source-pinned receipt in the current reconciliation are listed below. They are
+examples of missing evidence, not failures or an exhaustive uncovered list.
+The bounded Windows CI target list does not include `librecad_tests`; its green
+status does not establish these rows. First search retained Windows receipts by
+tuple and source. If still unmatched, build the DWG-enabled `librecad_tests`
+and sibling worker on a Windows x64 runner, verify selector discovery, run the
+indicated profiles with the existing profile runner, and retain source and
+binary identities, nonzero assertions, logs and file-lane results. Its Windows
+process-tree timeout cleanup is not yet qualified; report timeouts separately.
+
+| Variant and applicable lane | Profile runner family / profile |
+| --- | --- |
+| Left-branch, reverse-parameter hyperbola at `(1e12,-2e12)`, source update and Trim Two, R2018 DWG reopen | `hyperbola` / `19`, with `LC_OFFSET_HYPERBOLA_HIGH_ORIGIN=1` and very-high-origin unset; both recorded ratios and signed distances are exercised. |
+| Rational degree-6 spline, interior multiplicity 5, source update and Trim Two, R2018 DWG reopen | `high-degree-spline` / `44`; the profile also exercises its recorded transforms, signed distances and interior knots. |
+| Wrapped periodic degree-6 spline, weight profile 2, knot profile 3, reflected/rotated frame, distance `+0.02`, Trim and R2018 DWG reopen | `periodic-spline` / `1079`. |
+
+For example, after setting the applicable environment and selecting a new log
+directory, run `python scripts/run_offset_trim_profile_matrix.py <binary>
+<family> --profile <id> --log-dir <logs> --summary-json <manifest>`. Do not
+reuse the hyperbola environment for the other rows. Record a refusal or a
+missing runner as such; do not count an unexecuted profile as a pass.
+
 ### Automated Runbook
 
 1. Pin a clean isolated checkout of the actual PR head; leave other worktrees and
