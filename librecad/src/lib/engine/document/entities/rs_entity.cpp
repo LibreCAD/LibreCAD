@@ -38,6 +38,7 @@
 #include <QString>
 
 #include "drw_base.h"
+#include "lc_drw_sidecar.h"
 #include "lc_hyperbola.h"
 #include "lc_quadratic.h"
 #include "rs_arc.h"
@@ -1107,18 +1108,60 @@ private:
   const RS_Entity* previous;
 };
 
+struct SidecarContext {
+  lc::drwsidecar::Roles roles = lc::drwsidecar::Roles::XData;
+  std::size_t depth = 0;
+
+  bool observe(const std::shared_ptr<DRW_Variant>& item) {
+    if (!item) return false;
+    if (item->code() == 1002 && item->type() == DRW_Variant::STRING && item->content.s) {
+      if (std::strcmp(item->c_str(), "{") == 0)
+        ++depth;
+      else if (std::strcmp(item->c_str(), "}") == 0 && depth != 0)
+        --depth;
+    } else if (item->code() == 1001 && depth == 0) {
+      roles = item->type() == DRW_Variant::STRING && item->content.s
+                  ? lc::drwsidecar::roles(item->c_str())
+                  : lc::drwsidecar::Roles::XData;
+      return true;
+    }
+    return false;
+  }
+};
+
 template <typename Transform>
 void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
+                             bool& needsReview, bool planeTranslationSafe,
                              Transform transform) {
   if (data.empty())
     return;
   auto updated = data;
   bool changed = false;
+  SidecarContext context;
   for (auto& item : updated) {
-    if (!item || item->type() != DRW_Variant::COORD || !item->content.v)
+    if (!item) continue;
+    if (context.observe(item)) {
+      if (context.roles == lc::drwsidecar::Roles::Unqualified ||
+          (context.roles == lc::drwsidecar::Roles::Plane && !planeTranslationSafe))
+        needsReview = true;
+      continue;
+    }
+    if (context.roles == lc::drwsidecar::Roles::Plane ||
+        context.roles == lc::drwsidecar::Roles::Unqualified)
+      continue;
+    int code = item->code();
+    if (context.roles == lc::drwsidecar::Roles::Corners) {
+      if (code < 1010 || code > 1013) continue;
+      if (item->type() != DRW_Variant::COORD || !item->content.v) {
+        needsReview = true;
+        continue;
+      }
+      code = 1011; // each source corner is a world-space position
+    }
+    if (item->type() != DRW_Variant::COORD || !item->content.v)
       continue;
     DRW_Coord coord = *item->content.v;
-    if (!transform(item->code(), coord))
+    if (!transform(code, coord))
       continue;
     auto copy = std::make_shared<DRW_Variant>(*item);
     *copy->content.v = coord;
@@ -1135,7 +1178,9 @@ void RS_Entity::translateDrwExtData(const RS_Vector& offset) {
     return;
   if (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0)
     return;
-  transformDrwCoordinates(m_pImpl->drwExtData, [&offset](int code, DRW_Coord& coord) {
+  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview,
+                          offset.z == 0.0 && std::isfinite(offset.x) && std::isfinite(offset.y),
+                          [&offset](int code, DRW_Coord& coord) {
     if (code != 1011)
       return false;
     coord.x += offset.x;
@@ -1148,7 +1193,8 @@ void RS_Entity::translateDrwExtData(const RS_Vector& offset) {
 void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angleVector) {
   if (angleVector.x == 1.0 && angleVector.y == 0.0)
     return;
-  transformDrwCoordinates(m_pImpl->drwExtData, [&](int code, DRW_Coord& coord) {
+  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false,
+                          [&](int code, DRW_Coord& coord) {
     if (code < 1011 || code > 1013)
       return false;
     RS_Vector v{coord.x, coord.y, coord.z};
@@ -1179,8 +1225,11 @@ void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor
   if (factor.x == 1.0 && factor.y == 1.0)
     return;
   const bool uniform = factor.x > 0.0 && factor.x == factor.y && std::isfinite(factor.x);
+  SidecarContext context;
   for (const auto& item : m_pImpl->drwExtData) {
     if (!item) continue;
+    context.observe(item);
+    if (context.roles != lc::drwsidecar::Roles::XData) continue;
     const int code = item->code();
     if ((code == 1011 || code == 1012) &&
         (item->type() != DRW_Variant::COORD || !item->content.v ||
@@ -1198,7 +1247,8 @@ void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor
         m_pImpl->drwExtDataNeedsReview = true;
     }
   }
-  transformDrwCoordinates(m_pImpl->drwExtData, [&](int code, DRW_Coord& coord) {
+  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false,
+                          [&](int code, DRW_Coord& coord) {
     if (code != 1011 && code != 1012)
       return false;
     const double ox = code == 1011 ? center.x : 0.0;
@@ -1216,8 +1266,11 @@ void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor
   if (uniform) {
     auto updated = m_pImpl->drwExtData;
     bool changed = false;
+    SidecarContext scalarContext;
     for (auto& item : updated) {
-      if (!item || item->type() != DRW_Variant::DOUBLE ||
+      if (!item) continue;
+      scalarContext.observe(item);
+      if (scalarContext.roles != lc::drwsidecar::Roles::XData || item->type() != DRW_Variant::DOUBLE ||
           (item->code() != 1041 && item->code() != 1042) ||
           !std::isfinite(item->d_val()) || item->d_val() < 0.0 ||
           !std::isfinite(item->d_val() * factor.x))
@@ -1238,7 +1291,8 @@ void RS_Entity::mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& a
   const double lengthSquared = dx * dx + dy * dy;
   if (lengthSquared < RS_TOLERANCE2)
     return;
-  transformDrwCoordinates(m_pImpl->drwExtData, [&](int code, DRW_Coord& coord) {
+  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false,
+                          [&](int code, DRW_Coord& coord) {
     if (code < 1011 || code > 1013)
       return false;
     const double ox = code == 1011 ? axisPoint1.x : 0.0;
@@ -1255,7 +1309,9 @@ void RS_Entity::stretchDrwExtData(const RS_Vector& firstCorner, const RS_Vector&
                                   const RS_Vector& offset) {
   if (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0)
     return;
-  transformDrwCoordinates(m_pImpl->drwExtData, [&](int code, DRW_Coord& coord) {
+  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview,
+                          offset.z == 0.0 && std::isfinite(offset.x) && std::isfinite(offset.y),
+                          [&](int code, DRW_Coord& coord) {
     if (code != 1011 || !RS_Vector{coord.x, coord.y, coord.z}.isInWindow(firstCorner, secondCorner))
       return false;
     coord.x += offset.x;
@@ -1268,6 +1324,7 @@ void RS_Entity::stretchDrwExtData(const RS_Vector& firstCorner, const RS_Vector&
 void RS_Entity::moveForStretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner,
                                const RS_Vector& offset) {
   auto previousData = m_pImpl->drwExtData;
+  const bool previousNeedsReview = m_pImpl->drwExtDataNeedsReview;
   try {
     stretchDrwExtData(firstCorner, secondCorner, offset);
     const StretchMoveScope scope(this);
@@ -1276,6 +1333,7 @@ void RS_Entity::moveForStretch(const RS_Vector& firstCorner, const RS_Vector& se
     // Restore the sidecar; geometry follows the move implementation's
     // own exception guarantees.
     m_pImpl->drwExtData.swap(previousData);
+    m_pImpl->drwExtDataNeedsReview = previousNeedsReview;
     throw;
   }
 }

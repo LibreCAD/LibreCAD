@@ -934,6 +934,7 @@ set (SHARED_SOURCES
      librecad/src/lib/engine/document/entities/rs_ellipse.cpp
      librecad/src/lib/engine/document/entities/rs_ellipse.h
      librecad/src/lib/engine/document/entities/rs_entity.cpp
+     librecad/src/lib/engine/document/entities/lc_drw_sidecar.h
      librecad/src/lib/engine/document/entities/rs_entity.h
      librecad/src/lib/engine/document/entities/lc_hatchdensity.cpp
      librecad/src/lib/engine/document/entities/lc_hatchdensity.h

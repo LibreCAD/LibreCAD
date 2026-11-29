@@ -563,6 +563,7 @@ HEADERS += \
     lib/engine/document/entities/lc_dimarc.h \
     lib/engine/document/rs_document.h \
     lib/engine/document/entities/rs_ellipse.h \
+    lib/engine/document/entities/lc_drw_sidecar.h \
     lib/engine/document/entities/rs_entity.h \
     lib/engine/document/container/rs_entitycontainer.h \
     lib/engine/rs_flags.h \

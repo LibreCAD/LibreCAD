@@ -20794,3 +20794,235 @@ TEST_CASE("ELLIPSE move preserves XDATA through DXF filter readback",
     imported.addEntity(cleanSnapshot.release());
     REQUIRE(writer.fileExport(imported, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
 }
+
+TEST_CASE("Private geometry sidecars keep their own field roles during edits",
+          "[xdata][private-sidecar-transform][system-codec]") {
+    SECTION("circle extrusion is not a world position") {
+        RS_Circle circle(nullptr, RS_CircleData(RS_Vector{1, 2}, 1));
+        circle.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{3, 4, 5}),
+                              std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_CIRCLE_OCS")),
+                              std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 7}),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 1}),
+                              std::make_shared<DRW_Variant>(1040, 2.0),
+                              std::make_shared<DRW_Variant>(1001, std::string("APP_AFTER")),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{9, 2, 3})});
+        circle.move(RS_Vector{5, -1});
+        CHECK(circle.getDrwExtData()[1]->content.v->x == Catch::Approx(8));
+        CHECK(circle.getDrwExtData()[4]->content.v->x == Catch::Approx(0));
+        CHECK(circle.getDrwExtData()[4]->content.v->y == Catch::Approx(0));
+        CHECK(circle.getDrwExtData()[7]->content.v->x == Catch::Approx(14));
+        CHECK_FALSE(circle.drwExtDataNeedsReview());
+        circle.rotate(RS_Vector{0, 0}, M_PI / 2);
+        CHECK(circle.drwExtDataNeedsReview());
+        CHECK(circle.getDrwExtData()[4]->content.v->x == Catch::Approx(0));
+    }
+    SECTION("a vertical move of a stored plane is refused") {
+        RS_Circle circle(nullptr, RS_CircleData(RS_Vector{1, 2}, 1));
+        circle.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_CIRCLE_OCS")),
+                              std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 7}),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 1}),
+                              std::make_shared<DRW_Variant>(1040, 2.0)});
+        circle.move(RS_Vector{0, 0, 1});
+        CHECK(circle.drwExtDataNeedsReview());
+        CHECK(circle.getDrwExtData()[1]->content.v->z == Catch::Approx(7));
+    }
+    SECTION("throwing stretch restores the plane guard state") {
+        class ThrowingPoint final : public RS_Point {
+        public:
+            ThrowingPoint() : RS_Point(nullptr, RS_Vector{1, 1}) {}
+            void move(const RS_Vector& offset) override {
+                if (fail) { fail = false; throw std::runtime_error("test move failure"); }
+                RS_Point::move(offset);
+            }
+            bool fail = true;
+        } point;
+        point.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_POINT_EXTRUSION")),
+                             std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 1, 3}),
+                             std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 1}),
+                             std::make_shared<DRW_Variant>(1040, 2.0),
+                             std::make_shared<DRW_Variant>(1041, 0.5)});
+        CHECK_THROWS_AS(point.stretch(RS_Vector{0, 0}, RS_Vector{2, 2}, RS_Vector{0, 0, 1}), std::runtime_error);
+        CHECK_FALSE(point.drwExtDataNeedsReview());
+        CHECK(point.getDrwExtData()[1]->content.v->z == Catch::Approx(3));
+        point.stretch(RS_Vector{0, 0}, RS_Vector{2, 2}, RS_Vector{0, 0, 1});
+        CHECK(point.drwExtDataNeedsReview());
+    }
+    SECTION("point axis angle is not an XDATA distance") {
+        RS_Point point(nullptr, RS_Vector{1, 2});
+        point.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_POINT_EXTRUSION")),
+                             std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 3}),
+                             std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 1}),
+                             std::make_shared<DRW_Variant>(1040, 2.0),
+                             std::make_shared<DRW_Variant>(1041, 0.5)});
+        point.scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK(point.drwExtDataNeedsReview());
+        CHECK(point.getDrwExtData()[4]->d_val() == Catch::Approx(0.5));
+    }
+    SECTION("a nested application-name string is not a sidecar marker") {
+        RS_Line line(RS_Vector{0, 0}, RS_Vector{1, 1});
+        line.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                            std::make_shared<DRW_Variant>(1002, std::string("{")),
+                            std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_SOLID")),
+                            std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 3}),
+                            std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4}),
+                            std::make_shared<DRW_Variant>(1012, DRW_Coord{3, 4, 5}),
+                            std::make_shared<DRW_Variant>(1002, std::string("}"))});
+        line.move(RS_Vector{5, 0});
+        CHECK(line.getDrwExtData()[3]->content.v->x == Catch::Approx(1));
+        CHECK(line.getDrwExtData()[4]->content.v->x == Catch::Approx(7));
+        CHECK(line.getDrwExtData()[5]->content.v->x == Catch::Approx(3));
+        CHECK_FALSE(line.drwExtDataNeedsReview());
+    }
+    SECTION("unqualified ray projection is guarded after edit") {
+        RS_Line line(RS_Vector{0, 0}, RS_Vector{1, 1});
+        line.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_RAY")),
+                            std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 0}),
+                            std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 1, 0})});
+        line.move(RS_Vector{5, 0});
+        CHECK(line.drwExtDataNeedsReview());
+        CHECK(line.getDrwExtData()[2]->content.v->x == Catch::Approx(1));
+    }
+    SECTION("3DFACE partial stretch uses positions for all four corners") {
+        RS_Polyline face(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{0, 1}, true));
+        face.addVertex(RS_Vector{0, 0}, 0.0, false);
+        face.addVertex(RS_Vector{1, 0}, 0.0, false);
+        face.addVertex(RS_Vector{1, 1}, 0.0, false);
+        face.addVertex(RS_Vector{0, 1}, 0.0, false);
+        face.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_3DFACE")),
+                            std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 3}),
+                            std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3}),
+                            std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 1, 3}),
+                            std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 3}),
+                            std::make_shared<DRW_Variant>(1070, 0)});
+        face.stretch(RS_Vector{-0.5, -0.5}, RS_Vector{0.5, 0.5}, RS_Vector{2, 0});
+        CHECK(face.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        CHECK(face.getDrwExtData()[2]->content.v->x == Catch::Approx(1));
+        CHECK(face.getDrwExtData()[3]->content.v->x == Catch::Approx(1));
+        CHECK(face.getDrwExtData()[4]->content.v->x == Catch::Approx(0));
+        CHECK_FALSE(face.drwExtDataNeedsReview());
+    }
+    SECTION("solid source corners are all world positions") {
+        RS_Solid solid(nullptr, RS_SolidData(RS_Vector{0, 0}, RS_Vector{1, 0}, RS_Vector{0, 1}, RS_Vector{1, 1}));
+        solid.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_SOLID")),
+                             std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 3}),
+                             std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 4}),
+                             std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 1, 5}),
+                             std::make_shared<DRW_Variant>(1013, DRW_Coord{1, 1, 6}),
+                             std::make_shared<DRW_Variant>(1040, 2.0)});
+        solid.move(RS_Vector{5, -1});
+        for (unsigned i = 1; i <= 4; ++i) {
+            CHECK(solid.getDrwExtData()[i]->content.v->x == Catch::Approx(i == 2 || i == 4 ? 6 : 5));
+            CHECK(solid.getDrwExtData()[i]->content.v->y == Catch::Approx(i >= 3 ? 0 : -1));
+        }
+        CHECK_FALSE(solid.drwExtDataNeedsReview());
+        const auto rotated = std::unique_ptr<RS_Entity>{solid.clone()};
+        rotated->rotate(RS_Vector{0, 0}, M_PI / 2);
+        const auto scaled = std::unique_ptr<RS_Entity>{solid.clone()};
+        scaled->scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        const auto mirrored = std::unique_ptr<RS_Entity>{solid.clone()};
+        mirrored->mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+        for (unsigned i = 1; i <= 4; ++i) {
+            const auto* original = solid.getDrwExtData()[i]->content.v;
+            const auto* r = rotated->getDrwExtData()[i]->content.v;
+            const auto* s = scaled->getDrwExtData()[i]->content.v;
+            const auto* m = mirrored->getDrwExtData()[i]->content.v;
+            CHECK(r->x == Catch::Approx(-original->y).margin(1e-12));
+            CHECK(r->y == Catch::Approx(original->x));
+            CHECK(s->x == Catch::Approx(2 * original->x));
+            CHECK(s->y == Catch::Approx(2 * original->y));
+            CHECK(m->x == Catch::Approx(-original->x));
+            CHECK(m->y == Catch::Approx(original->y));
+            CHECK(r->z == Catch::Approx(original->z));
+            CHECK(s->z == Catch::Approx(original->z));
+            CHECK(m->z == Catch::Approx(original->z));
+        }
+    }
+}
+
+TEST_CASE("Private plane and corner sidecars survive edit and output",
+          "[xdata][private-sidecar-transform][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto base = std::filesystem::path(directory.path().toStdString());
+    const auto input = base / "sidecar-before.dxf";
+    const auto output = base / "sidecar-after.dxf";
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto* circle = new RS_Circle(&graphic, RS_CircleData(RS_Vector{1, 2}, 1));
+    circle->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_CIRCLE_OCS")),
+                           std::make_shared<DRW_Variant>(1010, DRW_Coord{-1, 2, 7}),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, -1}),
+                           std::make_shared<DRW_Variant>(1040, 2.0)});
+    graphic.addEntity(circle);
+    auto* solid = new RS_Solid(&graphic, RS_SolidData(RS_Vector{0, 0}, RS_Vector{1, 0}, RS_Vector{0, 1}, RS_Vector{1, 1}));
+    solid->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_SOLID")),
+                          std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 3}),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3}),
+                          std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 1, 3}),
+                          std::make_shared<DRW_Variant>(1013, DRW_Coord{1, 1, 3}),
+                          std::make_shared<DRW_Variant>(1040, 2.0)});
+    graphic.addEntity(solid);
+    auto* face = new RS_Polyline(&graphic, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{0, 1}, true));
+    face->addVertex(RS_Vector{0, 0}, 0.0, false);
+    face->addVertex(RS_Vector{1, 0}, 0.0, false);
+    face->addVertex(RS_Vector{1, 1}, 0.0, false);
+    face->addVertex(RS_Vector{0, 1}, 0.0, false);
+    face->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_3DFACE")),
+                         std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 3}),
+                         std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 4}),
+                         std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 1, 5}),
+                         std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 4}),
+                         std::make_shared<DRW_Variant>(1070, 5)});
+    graphic.addEntity(face);
+    RS_FilterDXFRW writer;
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(input.string()), RS2::FormatDXFRW2018));
+    circle->move(RS_Vector{5, -1});
+    solid->move(RS_Vector{5, -1});
+    face->move(RS_Vector{5, -1});
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(input);
+    lc::test::keepForInspection(output);
+    const auto circles = lc::test::dxfRecords(output, "CIRCLE");
+    REQUIRE(circles.size() == 1);
+    for (int code : {10, 20, 30, 230}) REQUIRE(circles.front().own(code).size() == 1);
+    CHECK(std::stod(circles.front().own(10).front()) == Catch::Approx(-6));
+    CHECK(std::stod(circles.front().own(20).front()) == Catch::Approx(1));
+    CHECK(std::stod(circles.front().own(30).front()) == Catch::Approx(7));
+    CHECK(std::stod(circles.front().own(230).front()) == Catch::Approx(-1));
+    const auto solids = lc::test::dxfRecords(output, "SOLID");
+    REQUIRE(solids.size() == 1);
+    for (int i = 0; i != 4; ++i) {
+        REQUIRE(solids.front().own(10 + i).size() == 1);
+        REQUIRE(solids.front().own(20 + i).size() == 1);
+        REQUIRE(solids.front().own(30 + i).size() == 1);
+        CHECK(std::stod(solids.front().own(10 + i).front()) == Catch::Approx(i == 1 || i == 3 ? 6 : 5));
+        CHECK(std::stod(solids.front().own(20 + i).front()) == Catch::Approx(i >= 2 ? 0 : -1));
+        CHECK(std::stod(solids.front().own(30 + i).front()) == Catch::Approx(3));
+    }
+    const auto faces = lc::test::dxfRecords(output, "3DFACE");
+    REQUIRE(faces.size() == 1);
+    const int heights[] = {3, 4, 5, 4};
+    for (int i = 0; i != 4; ++i) {
+        REQUIRE(faces.front().own(10 + i).size() == 1);
+        REQUIRE(faces.front().own(20 + i).size() == 1);
+        REQUIRE(faces.front().own(30 + i).size() == 1);
+        CHECK(std::stod(faces.front().own(10 + i).front()) == Catch::Approx(i == 1 || i == 2 ? 6 : 5));
+        CHECK(std::stod(faces.front().own(20 + i).front()) == Catch::Approx(i >= 2 ? 0 : -1));
+        CHECK(std::stod(faces.front().own(30 + i).front()) == Catch::Approx(heights[i]));
+    }
+    REQUIRE(faces.front().own(70).size() == 1);
+    CHECK(std::stoi(faces.front().own(70).front()) == 5);
+    auto clean = std::unique_ptr<RS_Entity>{circle->clone()};
+    circle->rotate(RS_Vector{0, 0}, M_PI / 2);
+    REQUIRE(circle->drwExtDataNeedsReview());
+    const auto saved = lc::test::fileBytes(output);
+    CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == saved);
+    circle->markDeleted();
+    graphic.addEntity(clean.release());
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+}

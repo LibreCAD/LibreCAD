@@ -114,6 +114,7 @@
 #include "rs_dimradial.h"
 #include "rs_ellipse.h"
 #include "rs_filterdxfrw.h"
+#include "lc_drw_sidecar.h"
 #include "rs_graphicview.h"
 #include "rs_hatch.h"
 #include "rs_image.h"
@@ -7088,26 +7089,26 @@ namespace {
 // F2 type-fidelity sidecar markers. POINT and LINE coordinates are WCS, but
 // LibreCAD's 2D entities cannot retain their Z values, thickness, or arbitrary
 // extrusion direction. Keep those fields separately for native re-emission.
-constexpr const char *kPointExtrusionMarker = "LibreCAD_POINT_EXTRUSION";
-constexpr const char *kLineExtrusionMarker = "LibreCAD_LINE_EXTRUSION";
+constexpr const char *kPointExtrusionMarker = lc::drwsidecar::point;
+constexpr const char *kLineExtrusionMarker = lc::drwsidecar::line;
 // CIRCLE centers are OCS data. Preserve plane metadata so editable planar
 // circles can be transformed back to their source OCS on export.
-constexpr const char *kCircleOcsMarker = "LibreCAD_CIRCLE_OCS";
+constexpr const char *kCircleOcsMarker = lc::drwsidecar::circle;
 // ARC center and angles are OCS data. Keep its plane metadata separately so
 // the editable 2D arc can be transformed back to the source OCS on export.
-constexpr const char *kArcOcsMarker = "LibreCAD_ARC_OCS";
+constexpr const char *kArcOcsMarker = lc::drwsidecar::arc;
 // 3DLINE is distinct from LINE even when its normal and thickness are default.
-constexpr const char *k3DLineMarker = "LibreCAD_3DLINE";
+constexpr const char *k3DLineMarker = lc::drwsidecar::line3d;
 // HATCH boundary coordinates remain raw OCS in libdxfrw. Preserve the
 // accompanying elevation/normal so the writer does not relabel them as WCS.
 constexpr const char *kHatchExtrusionMarker = "LibreCAD_HATCH_EXTRUSION";
 constexpr const char *kTextOcsMarker = "LibreCAD_TEXT_OCS";
 constexpr const char *kMTextOcsMarker = "LibreCAD_MTEXT_OCS";
-constexpr const char *kRayMarker = "LibreCAD_RAY";
-constexpr const char *kXlineMarker = "LibreCAD_XLINE";
-constexpr const char *kTraceMarker = "LibreCAD_TRACE";
-constexpr const char *kSolidMarker = "LibreCAD_SOLID";
-constexpr const char *k3dFaceMarker = "LibreCAD_3DFACE";
+constexpr const char *kRayMarker = lc::drwsidecar::ray;
+constexpr const char *kXlineMarker = lc::drwsidecar::xline;
+constexpr const char *kTraceMarker = lc::drwsidecar::trace;
+constexpr const char *kSolidMarker = lc::drwsidecar::solid;
+constexpr const char *k3dFaceMarker = lc::drwsidecar::face3d;
 // RS_Insert expands its block into derived children and therefore cannot own
 // imported ATTRIB entities directly. The rendered sibling text names its
 // INSERT by lineage (RS_Entity::ownerLineage()) and is tagged with what a
@@ -15172,14 +15173,14 @@ static bool canExportPolylineEllipses(const RS_EntityContainer &container) {
 // Check directly emitted entities and the generated dimension/hatch block
 // contents. Insert instances are emitted as references; their definitions are
 // checked separately in the graphic's block list.
-static bool xdataScaleEditsAreSafe(const RS_EntityContainer &container, bool hatchBlocks,
+static bool entitySidecarEditsAreSafe(const RS_EntityContainer &container, bool hatchBlocks,
                                    bool nested = false) {
   for (const RS_Entity *entity : lc::LC_ContainerTraverser{container, RS2::ResolveNone}.entities()) {
     if (!entity || entity->isDeleted()) continue;
     if (entity->drwExtDataNeedsReview()) return false;
     if (!nested && (RS2::isDimensionalEntity(entity->rtti()) ||
                     (hatchBlocks && entity->rtti() == RS2::EntityHatch)) &&
-        !xdataScaleEditsAreSafe(*static_cast<const RS_EntityContainer *>(entity), hatchBlocks, true))
+        !entitySidecarEditsAreSafe(*static_cast<const RS_EntityContainer *>(entity), hatchBlocks, true))
       return false;
   }
   return true;
@@ -15438,19 +15439,19 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
   m_exportAttribScaleDataLeftOut = 0;
   m_errorCode = DRW::BAD_NONE;
   // Do this before opening the destination. A retained value after an
-  // unqualified scale cannot safely be presented as a lossless save.
+  // unqualified edit cannot safely be presented as a lossless save.
   try {
     const bool hatchBlocks = type == RS2::FormatDXFRW12;
-    bool safe = xdataScaleEditsAreSafe(g, hatchBlocks);
+    bool safe = entitySidecarEditsAreSafe(g, hatchBlocks);
     for (unsigned i = 0; safe && i < g.countBlocks(); ++i) {
       const auto *block = g.blockAt(i);
-      if (block && !block->isDeleted()) safe = xdataScaleEditsAreSafe(*block, hatchBlocks);
+      if (block && !block->isDeleted()) safe = entitySidecarEditsAreSafe(*block, hatchBlocks);
     }
     if (!safe) {
       m_errorCode = DRW::BAD_UNKNOWN;
       m_writeFailed = true;
       RS_DIALOGFACTORY->commandMessage(QObject::tr(
-          "Cannot save: an entity's extended data could not be safely scaled. Undo the scale or restore the drawing and retry."));
+          "Cannot save: an entity's retained data could not be safely transformed. Undo the edit or restore the drawing and retry."));
       return false;
     }
   } catch (...) {
