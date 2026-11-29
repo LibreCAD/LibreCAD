@@ -21674,6 +21674,36 @@ EOF
             lc::test::keepForInspection(oldOutput);
         }
     }
+#ifdef LIBDXFRW_HAS_DXF_STAGED_UNDERLAY_REACTOR_INSPECTOR
+    auto reactorDefinition = typedDefinition;
+    reactorDefinition.reactorHandles = {0x2F, 0x31};
+    reactorDefinition.setDwgCommonObjectState(2, 1, false);
+    const auto makeReactorDrawing = [&](const DRW_UnderlayDefinition& definition) {
+        auto drawing = std::make_unique<RS_Graphic>();
+        drawing->initForNewDocument();
+        drawing->addEntity(clean->clone());
+        drawing->dwgAdvancedMetadata().setSourceDwgVersion(DRW::AC1024);
+        drawing->dwgAdvancedMetadata().addUnderlayDefinition(definition);
+        drawing->dwgAdvancedMetadata().addDictionary(root);
+        drawing->dwgAdvancedMetadata().addDictionary(named);
+        return drawing;
+    };
+    auto reactorDrawing = makeReactorDrawing(reactorDefinition);
+    const auto reactorOutput = base / "typed-underlay-reactors-2010.dxf";
+    REQUIRE(writer.fileExport(*reactorDrawing, QString::fromStdString(reactorOutput.string()), RS2::FormatDXFRW2010));
+    const auto reactorBytes = lc::test::fileBytes(reactorOutput);
+    CHECK(lc::test::dxfRecords(reactorOutput, "PDFUNDERLAY").size() == 1);
+    CHECK(lc::test::dxfRecords(reactorOutput, "PDFDEFINITION").size() == 1);
+    lc::test::keepForInspection(reactorOutput);
+    for (const auto& bad : std::vector<std::vector<std::uint32_t>>{{0x2F, 0x32}, {0x30, 0x31}, {0x2F, 0x2F}, {0x2F}}) {
+        auto invalidDefinition = reactorDefinition;
+        invalidDefinition.reactorHandles = bad;
+        auto invalid = makeReactorDrawing(invalidDefinition);
+        CHECK_FALSE(writer.fileExport(*invalid, QString::fromStdString(reactorOutput.string()), RS2::FormatDXFRW2010));
+        CHECK(lc::test::fileBytes(reactorOutput) == reactorBytes);
+    }
+    REQUIRE(writer.fileExport(*reactorDrawing, QString::fromStdString(reactorOutput.string()), RS2::FormatDXFRW2010));
+#endif
     const auto rejectsBrokenGraph = [&](const DRW_Dictionary& rootValue, const DRW_Dictionary& namedValue,
                                         const DRW_UnderlayDefinition& definitionValue) {
         RS_Graphic invalid;

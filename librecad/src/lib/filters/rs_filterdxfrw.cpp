@@ -15272,8 +15272,20 @@ static bool makeDxfTypedUnderlayGraph(const LC_DwgAdvancedMetadata &metadata,
         d.handle == root->handle || d.parentHandle == root->handle || d.kind < 0 || d.kind > 2 ||
         (d.kind == DRW_UnderlayDefinition::DWF ? version < DRW::AC1021 : version < DRW::AC1024) ||
         d.replayState != State::ReplayAllowed || !d.appData.empty() || !d.extData.empty() ||
-        !d.reactorHandles.empty() || d.numReactors != 0 || d.xDictHandle || d.hasDsData || !literal(d.path, true) ||
+        d.xDictHandle || d.hasDsData || !literal(d.path, true) ||
         !literal(d.sheetName, false) || !definitions.emplace(d.handle, &d).second) return false;
+    if (!d.reactorHandles.empty() || d.numReactors != 0) {
+#ifdef LIBDXFRW_HAS_DXF_STAGED_UNDERLAY_REACTOR_INSPECTOR
+      const auto carrier = carriers.find(d.handle);
+      if (version != DRW::AC1024 || d.kind != DRW_UnderlayDefinition::PDF || d.numReactors != 2 ||
+          d.reactorHandles.size() != 2u || d.reactorHandles[0] != d.parentHandle ||
+          carrier == carriers.end() || carrier->second.sources.size() != 1u ||
+          d.reactorHandles[1] != carrier->second.sources.front().handle ||
+          d.reactorHandles[1] == d.handle || d.reactorHandles[1] == d.parentHandle) return false;
+#else
+      return false;
+#endif
+    }
     byDictionary[d.parentHandle].insert(d.handle);
     graph.definitions.push_back(underlayDefinitionFromMetadata(d));
   }
@@ -18078,6 +18090,25 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
             m_dxfW->remapHandle(static_cast<std::uint32_t>(definition.parentHandle)),
             static_cast<int>(definition.kind), &definition});
       if (!m_dxfW->inspectDxfUnderlayOutputDefinitions(view, definitions)) return false;
+#ifdef LIBDXFRW_HAS_DXF_STAGED_UNDERLAY_REACTOR_INSPECTOR
+      const auto *context = m_dxfW->getWritingContext();
+      if (!context) return false;
+      std::vector<dxfRW::DxfUnderlayDefinitionOutputReactors> reactors;
+      for (const auto &definition : typedUnderlayGraph->definitions) {
+        dxfRW::DxfUnderlayDefinitionOutputReactors expected;
+        expected.definition = m_dxfW->remapHandle(definition.handle);
+        if (!definition.reactorHandles.empty()) {
+          const auto source = definition.reactorHandles[1];
+          const auto entity = context->sourceHandleToMintedMap.find(source);
+          if (entity == context->sourceHandleToMintedMap.end() ||
+              !context->writtenSourceEntityHandles.count(source) ||
+              context->ambiguousSourceHandles.count(source)) return false;
+          expected.reactors = {m_dxfW->remapHandle(definition.reactorHandles[0]), entity->second};
+        }
+        reactors.push_back(std::move(expected));
+      }
+      if (!m_dxfW->inspectDxfUnderlayOutputDefinitionReactors(view, reactors)) return false;
+#endif
       for (const auto &dictionary : typedUnderlayGraph->dictionaries) {
         std::vector<dxfRW::DxfDictionaryOutputExpectation> entries;
         for (const auto &entry : dictionary.value.m_entries) {
