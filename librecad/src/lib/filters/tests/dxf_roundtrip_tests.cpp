@@ -2953,12 +2953,13 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
       }
       struct ColorProbe : RS_FilterDXFRW {
-        bool alterTyped = false, alterTypedAci = false, alterPhysical = false, alterFallback = false;
+        bool alterTyped = false, alterTypedAci = false, alterTypedWidth = false, alterPhysical = false, alterFallback = false;
         bool explicitReplay = false;
         bool wantsDxfSparseMaterialRawReplay() const noexcept override { return explicitReplay; }
         void addPoint(const DRW_Point &value) override {
           auto changed = value; if (alterTyped) changed.color24 ^= 1;
           if (alterTypedAci) changed.color = value.color == 1 ? 2 : 1;
+          if (alterTypedWidth) changed.lWeight = DRW_LW_Conv::width08;
           RS_FilterDXFRW::addPoint(changed);
         }
         void addDxfEntitiesSource(const DRW_DxfEntitiesSource &value) override {
@@ -2995,9 +2996,8 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         }
         probe.explicitReplay = false;
       }
-      // A valid non-default lineweight makes the source ineligible for the
-      // automatic simple profile. Explicit replay must still reject a typed
-      // color mismatch rather than skipping checks after the earlier field.
+      // A non-default lineweight previously bypassed color checks. Preserve
+      // the admitted width only after both physical and typed values agree.
       auto weighted = invalid;
       const auto layerPos = weighted.find("8\nRAWTEST\n62\n");
       REQUIRE(layerPos != std::string::npos);
@@ -3010,18 +3010,47 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
       CHECK_FALSE(probe.fileExport(weightedRefused, QString::fromStdString(output), format));
       { std::ifstream retained(output, std::ios::binary);
         CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
-      probe.alterTypedAci = false;
-      RS_Graphic weightedRetry;
-      REQUIRE(probe.fileImport(weightedRetry, QString::fromStdString(source), format));
-      CHECK_FALSE(probe.fileExport(weightedRetry, QString::fromStdString(output), format));
+      probe.alterTypedAci = false; probe.alterTypedWidth = true;
+      RS_Graphic widthConflict;
+      REQUIRE(probe.fileImport(widthConflict, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(widthConflict, QString::fromStdString(output), format));
       { std::ifstream retained(output, std::ios::binary);
         CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
-      writeText(source, invalid);
-      RS_Graphic simpleRetry;
-      REQUIRE(probe.fileImport(simpleRetry, QString::fromStdString(source), format));
-      REQUIRE(probe.fileExport(simpleRetry, QString::fromStdString(output), format));
-      CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{fallback});
-      CHECK(recordGroupValues(output, "POINT", "420") == std::vector<std::string>{std::to_string(rgb)});
+      probe.alterTypedWidth = false;
+      for (const bool explicitPolicy : {true, false}) {
+        probe.explicitReplay = explicitPolicy;
+        RS_Graphic weightedRetry;
+        REQUIRE(probe.fileImport(weightedRetry, QString::fromStdString(source), format));
+        REQUIRE(probe.fileExport(weightedRetry, QString::fromStdString(output), format));
+        CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{fallback});
+        CHECK(recordGroupValues(output, "POINT", "420") == std::vector<std::string>{std::to_string(rgb)});
+        CHECK(recordGroupValues(output, "POINT", "370") == std::vector<std::string>{"25"});
+        const auto materials = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+        CHECK(recordGroupValues(output, "POINT", "347") == std::vector<std::string>{materials.front()});
+        RS_Graphic reopenedWeighted;
+        REQUIRE(probe.fileImport(reopenedWeighted, QString::fromStdString(output), format));
+        REQUIRE(probe.fileExport(reopenedWeighted, QString::fromStdString(resaved), format));
+        CHECK(recordGroupValues(resaved, "POINT", "370") == std::vector<std::string>{"25"});
+        if (!explicitPolicy) {
+          RS_Entity *point = nullptr;
+          for (RS_Entity *candidate : weightedRetry)
+            if (candidate && candidate->sourceHandle() == 0xA5u) point = candidate;
+          REQUIRE(point);
+          const auto originalPen = point->getPen(false);
+          auto editedPen = originalPen; editedPen.setWidth(RS2::Width08); point->setPen(editedPen);
+          writeText(output, sentinel);
+          CHECK_FALSE(probe.fileExport(weightedRetry, QString::fromStdString(output), format));
+          { std::ifstream retained(output, std::ios::binary);
+            CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+          point->setPen(originalPen);
+          REQUIRE(probe.fileExport(weightedRetry, QString::fromStdString(output), format));
+          CHECK(recordGroupValues(output, "POINT", "370") == std::vector<std::string>{"25"});
+        }
+        if (const char *prefix = std::getenv("LIBRECAD_KEEP_MATERIAL_WEIGHTED"))
+          std::filesystem::copy_file(resaved, std::string(prefix) + version + (explicitPolicy ? "-explicit.dxf" : "-automatic.dxf"),
+                                     std::filesystem::copy_options::overwrite_existing);
+      }
       probe.explicitReplay = false;
       auto omittedTyped = input; const auto omittedPos = omittedTyped.find(colorFields);
       REQUIRE(omittedPos != std::string::npos);

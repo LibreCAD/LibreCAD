@@ -1023,7 +1023,9 @@ bool sameRetainedPlotSettings(const DRW_PlotSettings &a, const DRW_PlotSettings 
   return entity.getLayer(false) && entity.getFlag(RS2::FlagVisible) && entity.shadowMode() == 0 &&
          entity.getDrwExtData().empty() && pen.getLineType() == RS2::LineByLayer &&
          simpleMaterialColor(pen.getColor()) != -1 &&
-         pen.getWidth() == RS2::WidthByLayer && pen.isFullyOpaque();
+         (pen.getWidth() == RS2::WidthByLayer ||
+          (entity.rtti() == RS2::EntityPoint && pen.getWidth() == RS2::Width07)) &&
+         pen.isFullyOpaque();
 }
 
 [[maybe_unused]] bool hasSimpleMaterialEllipse(const RS_Ellipse &ellipse) {
@@ -12989,7 +12991,7 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
     bool awaitingY = false;
     bool hasVertexWidth = false;
     unsigned vertexFields = 0;
-    int subclass = 0, normalSubclass = 0, colorIndex = 256, trueColor = -1;
+    int subclass = 0, normalSubclass = 0, colorIndex = 256, trueColor = -1, lineWeight = -1;
     for (std::size_t index = 0; index < record.groups.size(); ++index) {
       const auto &group = record.groups[index];
       const auto &raw = record.rawValues[index];
@@ -13106,7 +13108,10 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
         } else if (code == 420) {
           if (value < 0 || value > 0xFFFFFF) { colorConflict = true; return false; }
           trueColor = value;
-        } else if (value != -1) return false;
+        } else {
+          if (value != -1 && !(point && value == 25)) return false;
+          lineWeight = value;
+        }
       } else if (code == 10 || code == 20 || code == 30 || code == 11 || code == 21 || code == 31 ||
                  code == 40 || code == 41 || code == 42 || code == 50 || code == 51) {
         bool validRaw = false;
@@ -13161,6 +13166,7 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
         !found->second->getLayer(false) ||
         found->second->getLayer(false)->getName().toUtf8().toStdString() != layer ||
         !hasSimpleMaterialAppearance(*found->second) ||
+        static_cast<int>(found->second->getPen(false).getWidth()) != lineWeight ||
         (simpleMaterialColor(found->second->getPen(false).getColor(), &emittedRgb) != colorIndex && trueColor < 0) ||
         emittedRgb != trueColor)
       return false;
