@@ -35394,10 +35394,11 @@ void RS_FilterDXFRW::prepareShapesForExport() {
   m_shapeFileResolvedPaths.clear();
   if (m_graphic != nullptr) {
     const auto &metadata = m_graphic->dwgAdvancedMetadata();
-    std::map<QString, std::optional<LC_ShxShapeNames::Names>> shapeFiles;
+    std::map<QString, std::optional<LC_ShxShapeNames::ClassifiedNames>> shapeFiles;
     const auto namesFor = [&](const DRW_Textstyle &style,
-                              const std::string &sourceDirectory)
-        -> const LC_ShxShapeNames::Names * {
+                              const std::string &sourceDirectory,
+                              QString *resolvedPath)
+        -> const LC_ShxShapeNames::ClassifiedNames * {
       QString font = QString::fromStdString(style.font);
       font.replace(QLatin1Char('\\'), QLatin1Char('/'));
       if (font.isEmpty())
@@ -35427,12 +35428,24 @@ void RS_FilterDXFRW::prepareShapesForExport() {
           continue;
         auto [it, inserted] = shapeFiles.emplace(path, std::nullopt);
         if (inserted)
-          it->second = LC_ShxShapeNames::read(path);
-        if (it->second)
-          m_shapeFileResolvedPaths[style.handle] = QFileInfo(path).canonicalFilePath();
+          it->second = LC_ShxShapeNames::readClassified(path);
+        if (it->second && resolvedPath)
+          *resolvedPath = QFileInfo(path).canonicalFilePath();
         return it->second ? &*it->second : nullptr;
       }
       return nullptr;
+    };
+    const auto bindResource = [&](std::uint32_t handle, const QString &path) {
+      if (path.isEmpty()) {
+        ++m_shapeLeftOut["SHAPE with an unresolved shape-file resource"];
+        m_writeFailed = true;
+        return false;
+      }
+      const auto inserted = m_shapeFileResolvedPaths.emplace(handle, path);
+      if (inserted.second || inserted.first->second == path) return true;
+      ++m_shapeLeftOut["SHAPE with conflicting shape-file resources"];
+      m_writeFailed = true;
+      return false;
     };
     for (const auto &rec : metadata.shapes()) {
       if (rec.replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed) {
@@ -35522,15 +35535,26 @@ void RS_FilterDXFRW::prepareShapesForExport() {
       // A DXF has no numeric index or STYLE reference. Resolve its glyph
       // against the available shape-file directories, rejecting ambiguity.
       // This also locates its SHX for DXF Save As into another directory.
+      bool unresolvedResource = false;
       if (rec.shapeFileHandle == 0 && !rec.styleName.empty()) {
         bool ambiguous = false;
         for (const auto &[handle, candidate] : metadata.textStyles()) {
           if ((candidate.flags & 1) == 0)
             continue;
-          const auto *names = namesFor(candidate, rec.sourceDirectory);
-          if (names == nullptr)
+          QString candidatePath;
+          const auto *names = namesFor(candidate, rec.sourceDirectory, &candidatePath);
+          if (names == nullptr) {
+            unresolvedResource = true;
             continue;
-          for (const auto &[index, name] : *names) {
+          }
+          // STYLE relocation is independent of whether this SHAPE name is
+          // unique. Preserve the established path for fully classified
+          // files, but do not rewrite an opaque file merely from a lookup.
+          if (m_dxfW && !names->hasUnclassifiableNames &&
+              !bindResource(candidate.handle, candidatePath))
+            continue;
+          unresolvedResource = unresolvedResource || names->hasUnclassifiableNames;
+          for (const auto &[index, name] : names->names) {
             if (index == 0 || name.empty() ||
                 normalizeDwgTableName(name) != normalizeDwgTableName(rec.styleName))
               continue;
@@ -35540,27 +35564,36 @@ void RS_FilterDXFRW::prepareShapesForExport() {
             shape.m_shapeIndex = index;
           }
         }
-        if (ambiguous)
+        if (ambiguous || unresolvedResource)
           style = nullptr;
       }
+      QString resolvedPath;
       const auto *names = style != nullptr
-                              ? namesFor(*style, rec.sourceDirectory) : nullptr;
+                              ? namesFor(*style, rec.sourceDirectory, &resolvedPath) : nullptr;
       if (m_dxfW != nullptr) {
         if (rec.shapeFileHandle == 0) {
           shape.m_styleName = rec.styleName; // Already a DXF glyph name.
         } else if (names != nullptr) {
-          if (const auto it = names->find(rec.shapeIndex); it != names->end())
+          if (const auto it = names->names.find(rec.shapeIndex); it != names->names.end())
             shape.m_styleName = it->second;
         }
         if (shape.m_styleName.empty())
           ++m_shapeLeftOut["SHAPE without a name"];
-        else
+        else {
+          if (style && names && !bindResource(style->handle, resolvedPath))
+            continue;
           m_shapesToExport.push_back({std::move(shape), ownerBlockName});
+        }
         continue;
       }
 #ifdef DWGSUPPORT
       if (m_dwgW == nullptr)
         continue;
+      if (unresolvedResource) {
+        ++m_shapeLeftOut["SHAPE with an unresolved shape-file resource"];
+        m_writeFailed = true;
+        continue;
+      }
       if (style == nullptr || shape.m_shapeIndex == 0) {
         ++m_shapeLeftOut["SHAPE without a resolved shape-file STYLE or index"];
         continue;
@@ -35573,6 +35606,8 @@ void RS_FilterDXFRW::prepareShapesForExport() {
         ++m_shapeLeftOut["SHAPE without a block owner handle"];
         continue;
       }
+      if (names && !bindResource(style->handle, resolvedPath))
+        continue;
       shape.m_shapeFileHandle = style->handle;
       m_shapesToExport.push_back({std::move(shape), ownerBlockName});
 #endif
