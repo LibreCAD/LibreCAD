@@ -18,6 +18,7 @@ constexpr const char* xline = "LibreCAD_XLINE";
 constexpr const char* trace = "LibreCAD_TRACE";
 constexpr const char* solid = "LibreCAD_SOLID";
 constexpr const char* face3d = "LibreCAD_3DFACE";
+constexpr const char* underlay = "LibreCAD_UNDERLAY";
 constexpr const char* textOcs = "LibreCAD_TEXT_OCS";
 constexpr const char* mtextOcs = "LibreCAD_MTEXT_OCS";
 constexpr const char* attrib = "LibreCAD_INSERT_ATTRIB";
@@ -41,7 +42,8 @@ inline Roles roles(const char* marker) {
     if (!std::strcmp(marker, attrib) || !std::strcmp(marker, attribMtext) ||
         !std::strcmp(marker, attribMtextCommon) || !std::strcmp(marker, attribMtextXdata))
         return Roles::Snapshot;
-    if (!std::strcmp(marker, ray) || !std::strcmp(marker, xline)) return Roles::Unqualified;
+    if (!std::strcmp(marker, ray) || !std::strcmp(marker, xline) ||
+        !std::strcmp(marker, underlay)) return Roles::Unqualified;
     return Roles::XData;
 }
 } // namespace lc::drwsidecar

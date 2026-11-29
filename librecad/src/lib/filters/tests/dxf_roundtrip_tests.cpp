@@ -21215,3 +21215,236 @@ TEST_CASE("TEXT and MTEXT move preserve XDATA and OCS fields in DXF",
     }
     CHECK(checked == 2);
 }
+
+TEST_CASE("Edited UNDERLAY projection refuses stale source output and permits retry",
+          "[underlay][underlay-edit-guard][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto base = std::filesystem::path(directory.path().toStdString());
+    const auto input = base / "underlay-source.dxf";
+    const auto output = base / "underlay.dxf";
+    // Constructed from scratch: a rooted PDF definition and one reference.
+    writeText(input.string(), R"DXF(0
+SECTION
+2
+HEADER
+9
+$ACADVER
+1
+AC1032
+9
+$HANDSEED
+5
+FF
+0
+ENDSEC
+0
+SECTION
+2
+TABLES
+0
+ENDSEC
+0
+SECTION
+2
+BLOCKS
+0
+ENDSEC
+0
+SECTION
+2
+ENTITIES
+0
+PDFUNDERLAY
+5
+31
+100
+AcDbEntity
+8
+0
+100
+AcDbUnderlayReference
+340
+30
+10
+10.0
+20
+20.0
+30
+3.0
+41
+1.0
+42
+1.0
+43
+1.0
+50
+0.0
+280
+2
+281
+77
+282
+13
+0
+ENDSEC
+0
+SECTION
+2
+OBJECTS
+0
+DICTIONARY
+5
+A
+330
+0
+100
+AcDbDictionary
+280
+0
+281
+1
+3
+ACAD_PDFDEFINITIONS
+350
+2F
+0
+DICTIONARY
+5
+2F
+330
+A
+100
+AcDbDictionary
+280
+0
+281
+1
+3
+Underlay00001
+350
+30
+0
+PDFDEFINITION
+5
+30
+330
+2F
+100
+AcDbUnderlayDefinition
+1
+locally-created-reference.pdf
+2
+1
+0
+ENDSEC
+0
+EOF
+)DXF");
+    RS_Graphic graphic;
+    REQUIRE(lc::test::importDrawing(graphic, input, RS2::FormatDXFRW2018));
+    RS_Polyline* polyline = nullptr;
+    for (auto* entity : graphic) if (entity && entity->rtti() == RS2::EntityPolyline) {
+        REQUIRE(polyline == nullptr);
+        polyline = static_cast<RS_Polyline*>(entity);
+    }
+    REQUIRE(polyline);
+    const std::unique_ptr<RS_Entity> clean{polyline->clone()};
+    RS_FilterDXFRW writer;
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    const auto originalOutput = lc::test::fileBytes(output);
+    // A typed DWG definition has no physical DXF carrier and is not yet
+    // serialized by this path. Do not replace the target with a dangling 340.
+    RS_Graphic typedOnly;
+    typedOnly.addEntity(clean->clone());
+    DRW_UnderlayDefinition typedDefinition;
+    typedDefinition.handle = 0x30;
+    typedDefinition.filename = "locally-created-reference.pdf";
+    typedOnly.dwgAdvancedMetadata().addUnderlayDefinition(typedDefinition);
+    CHECK_FALSE(writer.fileExport(typedOnly, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == originalOutput);
+    DRW_RawDxfObject carrier;
+    carrier.handle = 0x30;
+    carrier.name = "DGNDEFINITION";
+    carrier.m_version = DRW::AC1032;
+    typedOnly.dwgAdvancedMetadata().addRawDxfObject(carrier);
+    CHECK_FALSE(writer.fileExport(typedOnly, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == originalOutput);
+    RS_Graphic duplicates;
+    duplicates.addEntity(clean->clone());
+    carrier.name = "PDFDEFINITION";
+    duplicates.dwgAdvancedMetadata().addRawDxfObject(carrier);
+    duplicates.dwgAdvancedMetadata().addRawDxfObject(carrier);
+    CHECK_FALSE(writer.fileExport(duplicates, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == originalOutput);
+    // The physical record cannot be replayed into a different DXF version.
+    CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2013));
+    CHECK(lc::test::fileBytes(output) == originalOutput);
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    bool unchanged = false;
+    SECTION("zero move") { polyline->move(RS_Vector{0, 0}); unchanged = true; }
+    SECTION("disjoint stretch") { polyline->stretch(RS_Vector{50, 50}, RS_Vector{60, 60}, RS_Vector{5, 0}); unchanged = true; }
+    SECTION("move") { polyline->move(RS_Vector{5, -1}); }
+    SECTION("rotate") { polyline->rotate(RS_Vector{0, 0}, M_PI / 2); }
+    SECTION("scale") { polyline->scale(RS_Vector{0, 0}, RS_Vector{2, 2}); }
+    SECTION("mirror") { polyline->mirror(RS_Vector{0, 0}, RS_Vector{0, 1}); }
+    SECTION("full stretch") { polyline->stretch(RS_Vector{-100, -100}, RS_Vector{100, 100}, RS_Vector{5, 0}); }
+    SECTION("partial stretch") { polyline->stretch(RS_Vector{8, 18}, RS_Vector{10, 20}, RS_Vector{5, 0}); }
+    SECTION("custom segment can change despite a disjoint window") {
+        class CustomLine final : public RS_Line {
+        public:
+            explicit CustomLine(RS_EntityContainer* parent) : RS_Line(parent, RS_Vector{9, 19}, RS_Vector{11, 19}) {}
+            void stretch(const RS_Vector&, const RS_Vector&, const RS_Vector& offset) override { move(offset); }
+        };
+        auto* custom = new CustomLine(polyline);
+        polyline->RS_EntityContainer::addEntity(custom);
+        polyline->calculateBorders();
+        polyline->stretch(RS_Vector{50, 50}, RS_Vector{60, 60}, RS_Vector{5, 0});
+        CHECK(custom->getStartpoint().x == Catch::Approx(14));
+    }
+    if (unchanged) {
+        CHECK_FALSE(polyline->drwExtDataNeedsReview());
+        REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+        return;
+    }
+    REQUIRE(polyline->drwExtDataNeedsReview());
+    CHECK(polyline->getDrwExtData()[4]->content.v->x == Catch::Approx(10));
+    CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == originalOutput);
+    polyline->markDeleted();
+    graphic.addEntity(clean->clone());
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    const auto records = lc::test::dxfRecords(output, "PDFUNDERLAY");
+    REQUIRE(records.size() == 1);
+    REQUIRE(records.front().own(10).size() == 1);
+    CHECK(std::stod(records.front().own(10).front()) == Catch::Approx(10));
+    REQUIRE(records.front().own(340).size() == 1);
+    const auto definitions = lc::test::dxfRecords(output, "PDFDEFINITION");
+    REQUIRE(definitions.size() == 1);
+    REQUIRE(definitions.front().own(5).size() == 1);
+    CHECK(records.front().own(340).front() == definitions.front().own(5).front());
+    REQUIRE(definitions.front().own(330).size() == 1);
+    lc::test::keepForInspection(input);
+    lc::test::keepForInspection(output);
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    int positions = 0;
+    for (const auto* entity : reopened) {
+        if (!entity || entity->rtti() != RS2::EntityPolyline) continue;
+        bool underlay = false;
+        for (const auto& tag : entity->getDrwExtData()) {
+            if (!tag) continue;
+            if (tag->code() == 1001 && tag->type() == DRW_Variant::STRING && tag->content.s)
+                underlay = *tag->content.s == "LibreCAD_UNDERLAY";
+            else if (underlay && tag->code() == 1010 && tag->type() == DRW_Variant::COORD && tag->content.v) {
+                CHECK(tag->content.v->x == Catch::Approx(10));
+                CHECK(tag->content.v->y == Catch::Approx(20));
+                CHECK(tag->content.v->z == Catch::Approx(3));
+                ++positions;
+                break;
+            }
+        }
+    }
+    CHECK(positions == 1);
+}

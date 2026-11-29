@@ -28,10 +28,12 @@
 #include "rs_entity.h"
 
 #include <QString>
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <map>
 #include <memory>
+#include <typeinfo>
 #include <utility>
 
 #include <QPolygon>
@@ -1132,7 +1134,7 @@ struct SidecarContext {
 template <typename Transform>
 void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
                              bool& needsReview, bool planeTranslationSafe,
-                             Transform transform) {
+                             bool geometryMayChange, Transform transform) {
   if (data.empty())
     return;
   auto updated = data;
@@ -1141,8 +1143,9 @@ void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
   for (auto& item : updated) {
     if (!item) continue;
     if (context.observe(item)) {
-      if (context.roles == lc::drwsidecar::Roles::Unqualified ||
-          (context.roles == lc::drwsidecar::Roles::Plane && !planeTranslationSafe))
+      if (geometryMayChange &&
+          (context.roles == lc::drwsidecar::Roles::Unqualified ||
+           (context.roles == lc::drwsidecar::Roles::Plane && !planeTranslationSafe)))
         needsReview = true;
       continue;
     }
@@ -1181,7 +1184,7 @@ void RS_Entity::translateDrwExtData(const RS_Vector& offset) {
     return;
   transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview,
                           offset.z == 0.0 && std::isfinite(offset.x) && std::isfinite(offset.y),
-                          [&offset](int code, DRW_Coord& coord) {
+                          true, [&offset](int code, DRW_Coord& coord) {
     if (code != 1011)
       return false;
     coord.x += offset.x;
@@ -1194,7 +1197,7 @@ void RS_Entity::translateDrwExtData(const RS_Vector& offset) {
 void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angleVector) {
   if (angleVector.x == 1.0 && angleVector.y == 0.0)
     return;
-  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false,
+  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false, true,
                           [&](int code, DRW_Coord& coord) {
     if (code < 1011 || code > 1013)
       return false;
@@ -1248,7 +1251,7 @@ void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor
         m_pImpl->drwExtDataNeedsReview = true;
     }
   }
-  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false,
+  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false, true,
                           [&](int code, DRW_Coord& coord) {
     if (code != 1011 && code != 1012)
       return false;
@@ -1292,7 +1295,7 @@ void RS_Entity::mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& a
   const double lengthSquared = dx * dx + dy * dy;
   if (lengthSquared < RS_TOLERANCE2)
     return;
-  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false,
+  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false, true,
                           [&](int code, DRW_Coord& coord) {
     if (code < 1011 || code > 1013)
       return false;
@@ -1310,9 +1313,39 @@ void RS_Entity::stretchDrwExtData(const RS_Vector& firstCorner, const RS_Vector&
                                   const RS_Vector& offset) {
   if (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0)
     return;
+  const auto minimum = getMin();
+  const auto maximum = getMax();
+  const double left = std::min(firstCorner.x, secondCorner.x);
+  const double right = std::max(firstCorner.x, secondCorner.x);
+  const double bottom = std::min(firstCorner.y, secondCorner.y);
+  const double top = std::max(firstCorner.y, secondCorner.y);
+  const bool boundsUsable = minimum.valid && maximum.valid && firstCorner.valid && secondCorner.valid &&
+      std::isfinite(minimum.x) && std::isfinite(minimum.y) &&
+      std::isfinite(maximum.x) && std::isfinite(maximum.y) &&
+      std::isfinite(firstCorner.x) && std::isfinite(firstCorner.y) &&
+      std::isfinite(secondCorner.x) && std::isfinite(secondCorner.y) &&
+      minimum.x <= maximum.x && minimum.y <= maximum.y;
+  const bool disjoint = boundsUsable &&
+      (maximum.x < left || minimum.x > right || maximum.y < bottom || minimum.y > top);
+  // A disjoint window proves a no-op only for the ordinary line-only
+  // polyline implementation. A subclass or custom segment can override
+  // stretch and change geometry even when the window misses its bounds.
+  const auto* polyline = dynamic_cast<const RS_Polyline*>(this);
+  bool definitelyUnchanged = false;
+  if (disjoint && polyline && typeid(*this) == typeid(RS_Polyline)) {
+    const auto start = polyline->getStartpoint();
+    const auto end = polyline->getEndpoint();
+    definitelyUnchanged = start.valid && end.valid &&
+        std::isfinite(start.x) && std::isfinite(start.y) &&
+        std::isfinite(end.x) && std::isfinite(end.y) &&
+        !start.isInWindow(firstCorner, secondCorner) && !end.isInWindow(firstCorner, secondCorner) &&
+        std::all_of(polyline->cbegin(), polyline->cend(), [](const RS_Entity* child) {
+          return !child || typeid(*child) == typeid(RS_Line);
+        });
+  }
   transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview,
                           offset.z == 0.0 && std::isfinite(offset.x) && std::isfinite(offset.y),
-                          [&](int code, DRW_Coord& coord) {
+                          !definitelyUnchanged, [&](int code, DRW_Coord& coord) {
     if (code != 1011 || !RS_Vector{coord.x, coord.y, coord.z}.isInWindow(firstCorner, secondCorner))
       return false;
     coord.x += offset.x;

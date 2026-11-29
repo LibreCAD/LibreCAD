@@ -655,7 +655,7 @@ bool parseDwgUnderlaySidecar(const RS_Entity *entity,
           return false;
         continue;
       }
-      inGroup = marker == "LibreCAD_UNDERLAY";
+      inGroup = marker == lc::drwsidecar::underlay;
       sawApplication = sawApplication || inGroup;
       continue;
     }
@@ -808,7 +808,7 @@ bool hasDwgUnderlaySidecar(const RS_Entity *entity) {
   for (const auto &variant : entity->getDrwExtData()) {
     std::string marker;
     if (readXDataMarker(variant.get(), marker) == XDataReadResult::Valid &&
-        marker == "LibreCAD_UNDERLAY")
+        marker == lc::drwsidecar::underlay)
       return true;
   }
   return false;
@@ -9692,7 +9692,7 @@ void RS_FilterDXFRW::addUnderlay(const DRW_Underlay *data) {
                                                             : "PDF";
   std::vector<std::shared_ptr<DRW_Variant>> ext;
   ext.push_back(
-      std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_UNDERLAY")));
+      std::make_shared<DRW_Variant>(1001, std::string(lc::drwsidecar::underlay)));
   ext.push_back(std::make_shared<DRW_Variant>(1000, underlayId.toStdString()));
   ext.push_back(std::make_shared<DRW_Variant>(1000, std::string(kindStr)));
   ext.push_back(std::make_shared<DRW_Variant>(
@@ -15186,6 +15186,30 @@ static bool entitySidecarEditsAreSafe(const RS_EntityContainer &container, bool 
   return true;
 }
 
+// DXF currently replays physical underlay definitions; typed-only definitions
+// are not emitted. Refuse a reference when its same-version carrier is absent
+// or ambiguous, rather than writing a dangling definition handle.
+static bool underlayDefinitionsHaveDxfCarriers(const RS_EntityContainer &container,
+    const LC_DwgAdvancedMetadata &metadata, DRW::Version version) {
+  for (const RS_Entity *entity : lc::LC_ContainerTraverser{container, RS2::ResolveNone}.entities()) {
+    if (!entity || entity->isDeleted() || !hasDwgUnderlaySidecar(entity)) continue;
+    DwgUnderlaySidecar sidecar;
+    if (!parseDwgUnderlaySidecar(entity, sidecar) || sidecar.value.definitionHandle == 0)
+      return false;
+    const char *kind = sidecar.value.kind == DRW_Underlay::DGN ? "DGNDEFINITION" :
+                       sidecar.value.kind == DRW_Underlay::DWF ? "DWFDEFINITION" : "PDFDEFINITION";
+    std::size_t matches = 0;
+    for (const auto &raw : metadata.rawDxfObjects()) {
+      if (raw.handle != sidecar.value.definitionHandle) continue;
+      if ((raw.m_version != DRW::UNKNOWNV && raw.m_version != version) ||
+          normalizeDwgTableName(raw.name) != kind) return false;
+      ++matches;
+    }
+    if (matches != 1) return false;
+  }
+  return true;
+}
+
 // A hatch with no source identity cannot identify its reverse reactors. Do
 // not guess at a missing target or publish a dangling edge. Other reference
 // kinds remain outside this narrow recovery profile.
@@ -16186,6 +16210,25 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
     m_exactColor = true;
   }
   m_dxfExportVersion = exportVersion;
+  try {
+    bool safe = underlayDefinitionsHaveDxfCarriers(g, g.dwgAdvancedMetadata(), exportVersion);
+    for (unsigned i = 0; safe && i < g.countBlocks(); ++i) {
+      const auto *block = g.blockAt(i);
+      if (block && !block->isDeleted())
+        safe = underlayDefinitionsHaveDxfCarriers(*block, g.dwgAdvancedMetadata(), exportVersion);
+    }
+    if (!safe) {
+      m_errorCode = DRW::BAD_UNKNOWN;
+      m_writeFailed = true;
+      RS_DIALOGFACTORY->commandMessage(QObject::tr(
+          "Cannot save: an underlay definition is missing or cannot be retained in this DXF version."));
+      return false;
+    }
+  } catch (...) {
+    m_errorCode = DRW::BAD_UNKNOWN;
+    m_writeFailed = true;
+    return false;
+  }
   if (admittedRawMaterials) {
 #ifdef LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER
     const auto *physical = g.dwgAdvancedMetadata().dxfMaterialHeaderPhysicalSource();
