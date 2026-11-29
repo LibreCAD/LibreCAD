@@ -163,6 +163,10 @@ public:
     struct Outcome {
         Status status = Status::WorkerFailed;
         std::optional<LC_OffsetWorkerClient::Status> clientStatus;
+        // Outcomes count delivered callbacks, not necessarily reaped process states.
+        unsigned requestsSubmitted = 0;
+        unsigned outcomesReceived = 0;
+        qint64 elapsedMilliseconds = 0;
         QByteArray diagnostics;
         std::unique_ptr<Prepared> prepared;
     };

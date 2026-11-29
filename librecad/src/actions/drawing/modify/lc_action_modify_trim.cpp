@@ -552,12 +552,17 @@ void LC_ActionModifyTrim::beginNativeTrimWork(RS_Entity* target, RS_Entity* limi
                 if (result.status != LC_OffsetTrimWorker::Status::Completed || !result.prepared) {
                     if (work->preview && qEnvironmentVariableIsSet("LC_OFFSET_TRIM_DIAGNOSTICS"))
                         alive->m_actionData->previewDiagnosticForTest =
-                            QStringLiteral("worker failed status=%1 client=%2: %3")
+                            QStringLiteral("worker failed status=%1 client=%2 requests=%3/%4 elapsed=%5ms: %6")
                                 .arg(int(result.status))
                                 .arg(result.clientStatus ? int(*result.clientStatus) : -1)
+                                .arg(result.outcomesReceived).arg(result.requestsSubmitted)
+                                .arg(result.elapsedMilliseconds)
                                 .arg(QString::fromUtf8(result.diagnostics.left(512)));
                     qWarning() << "Trim worker failed; status=" << int(result.status)
                                << "clientStatus=" << (result.clientStatus ? int(*result.clientStatus) : -1)
+                               << "outcomesReceived=" << result.outcomesReceived
+                               << "requestsSubmitted=" << result.requestsSubmitted
+                               << "elapsedMs=" << result.elapsedMilliseconds
                                << "preview=" << work->preview
                                << "diagnostics=" << result.diagnostics.left(512);
                     if (work->preview) { alive->cancelNativePreview(work); return; }

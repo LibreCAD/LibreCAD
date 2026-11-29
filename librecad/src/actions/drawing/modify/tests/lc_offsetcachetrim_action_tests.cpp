@@ -360,6 +360,9 @@ public:
         return process ? int(process->state()) : -1;
     }
     static void previewDeadline(LC_OffsetTrimWorker& worker, qint64 value) { worker.m_previewLimit = value; }
+    static void clientPreviewDeadline(LC_OffsetTrimWorker& worker, qint64 value) {
+        worker.m_client.m_previewLimit = value;
+    }
     static void onStarted(LC_OffsetTrimWorker& worker, std::function<void(QProcess&)> hook) {
         worker.m_client.m_testStarted = std::move(hook);
     }
@@ -8476,6 +8479,83 @@ TEST_CASE("Trim Two preview cancels and recovers when the second worker times ou
     CHECK_FALSE(ordinary->isDeleted());
     CHECK(f.graphic.undoStateEpoch() == epoch);
 }
+
+TEST_CASE("Trim worker reports request progress on second-stage timeouts",
+          "[lc-offsetcurve][trim-worker-two-stage-diagnostics]") {
+    const bool clientTimeout = GENERATE(false, true);
+    CAPTURE(clientTimeout);
+    Drawing<true> f;
+    auto* native = addNative(f.graphic);
+    auto* cutter = line(f.graphic);
+    const auto copy = [](RS_Entity* source) {
+        std::unique_ptr<RS_Entity> value(source->clone());
+        value->setParent(nullptr);
+        return value;
+    };
+    LC_OffsetTrimWorker worker;
+    LC_OffsetTrimWorkerTestAccess::previewDeadline(worker, clientTimeout ? 10000 : 5000);
+    LC_OffsetTrimWorkerTestAccess::clientPreviewDeadline(worker, clientTimeout ? 3000 : 10000);
+    unsigned started = 0;
+    pid_t secondChild = 0;
+    bool stopped = false;
+    LC_OffsetTrimWorkerTestAccess::onStarted(worker, [&](QProcess&) {
+        ++started;
+        LC_OffsetTrimWorkerTestAccess::onStarted(worker, [&](QProcess& process) {
+            ++started;
+            secondChild = static_cast<pid_t>(process.processId());
+            stopped = secondChild > 0 && ::kill(secondChild, SIGSTOP) == 0;
+        });
+    });
+    LC_StoredCacheTrimOptions options;
+    std::optional<LC_OffsetTrimWorker::Outcome> outcome;
+    REQUIRE(worker.start(copy(native), {2, 0}, copy(cutter), {0, .3}, true,
+        options.kernel, 17, qint64(f.graphic.undoStateEpoch()), LC_OffsetWorkerClient::Mode::Preview,
+        [&](LC_OffsetTrimWorker::Outcome value) { outcome.emplace(std::move(value)); }));
+    QElapsedTimer elapsed; elapsed.start();
+    while (!outcome && elapsed.elapsed() < 15000) {
+        QCoreApplication::processEvents(QEventLoop::AllEvents);
+        QThread::msleep(1);
+    }
+    REQUIRE(outcome.has_value());
+    INFO("status=" << int(outcome->status)
+         << " client=" << (outcome->clientStatus ? int(*outcome->clientStatus) : -1)
+         << " submitted=" << outcome->requestsSubmitted
+         << " outcomes=" << outcome->outcomesReceived
+         << " elapsed=" << outcome->elapsedMilliseconds
+         << " diagnostics=" << outcome->diagnostics.toStdString());
+    REQUIRE(started == 2);
+    REQUIRE(stopped);
+    CHECK(outcome->status == LC_OffsetTrimWorker::Status::TimedOut);
+    CHECK(outcome->requestsSubmitted == 2);
+    CHECK(outcome->outcomesReceived == (clientTimeout ? 2u : 1u));
+    REQUIRE(outcome->clientStatus);
+    CHECK(*outcome->clientStatus == (clientTimeout ? LC_OffsetWorkerClient::Status::TimedOut
+                                                   : LC_OffsetWorkerClient::Status::Completed));
+    CHECK(outcome->elapsedMilliseconds >= (clientTimeout ? 3000 : 5000));
+    CHECK_FALSE(outcome->prepared);
+    while (worker.busy() && elapsed.elapsed() < 20000) {
+        QCoreApplication::processEvents(QEventLoop::AllEvents);
+        QThread::msleep(1);
+    }
+    REQUIRE_FALSE(worker.busy());
+    errno = 0;
+    CHECK(::kill(secondChild, 0) == -1);
+    CHECK(errno == ESRCH);
+    outcome.reset();
+    REQUIRE(worker.start(copy(native), {2, 0}, copy(cutter), {0, .3}, true,
+        options.kernel, 18, qint64(f.graphic.undoStateEpoch()), LC_OffsetWorkerClient::Mode::Commit,
+        [&](LC_OffsetTrimWorker::Outcome value) { outcome.emplace(std::move(value)); }));
+    elapsed.restart();
+    while (!outcome && elapsed.elapsed() < 35000) {
+        QCoreApplication::processEvents(QEventLoop::AllEvents);
+        QThread::msleep(1);
+    }
+    REQUIRE(outcome.has_value());
+    CHECK(outcome->status == LC_OffsetTrimWorker::Status::Completed);
+    CHECK(outcome->requestsSubmitted == 2);
+    CHECK(outcome->outcomesReceived == 2);
+    CHECK(outcome->prepared);
+}
 #endif
 
 TEST_CASE("Native Trim action suppresses late delivery after action or document destruction",
@@ -8516,6 +8596,8 @@ TEST_CASE("Async trim worker consumes sealed detached limit snapshots",
     while (!outcome && elapsed.elapsed() < 35000) { QCoreApplication::processEvents(QEventLoop::AllEvents); QThread::msleep(1); }
     REQUIRE(outcome.has_value());
     REQUIRE(outcome->status == LC_OffsetTrimWorker::Status::Completed); REQUIRE(outcome->prepared);
+    CHECK(outcome->requestsSubmitted == 1);
+    CHECK(outcome->outcomesReceived == 1);
     REQUIRE(inputs->matchesDetached(f.graphic, limit.get()));
     auto receipt = outcome->prepared->completions(f.graphic.undoStateEpoch()); REQUIRE(receipt);
     WorkerTrimBatch actual, expected;

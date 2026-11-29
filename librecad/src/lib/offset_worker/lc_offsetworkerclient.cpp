@@ -48,6 +48,7 @@ struct LC_OffsetTrimWorker::Work {
     QElapsedTimer elapsed;
     std::optional<LC_OffsetWorkerClient::Status> clientStatus;
     QByteArray diagnostics;
+    unsigned requestsSubmitted = 0, outcomesReceived = 0;
     qint64 generation, revision, epoch, limit;
 };
 
@@ -128,6 +129,7 @@ void LC_OffsetTrimWorker::advance(const std::shared_ptr<Work>& work) {
         QPointer<LC_OffsetTrimWorker> alive(this);
         if (!m_client.submit(*request, work->mode, [alive, work](LC_OffsetWorkerClient::Outcome result) {
             if (!alive || alive->m_work != work) return;
+            ++work->outcomesReceived;
             work->clientStatus = result.status; work->diagnostics = std::move(result.diagnostics);
             if (work->elapsed.elapsed() >= work->limit) { alive->finish(work, Status::TimedOut); return; }
             try {
@@ -141,6 +143,7 @@ void LC_OffsetTrimWorker::advance(const std::shared_ptr<Work>& work) {
                 else QTimer::singleShot(0, alive.data(), [alive, work] { if (alive) alive->advance(work); });
             } catch (...) { if (alive) alive->finish(work, Status::AllocationFailed); }
         })) finish(work, Status::WorkerFailed);
+        else ++work->requestsSubmitted;
     } catch (...) { finish(work, Status::AllocationFailed); }
 }
 
@@ -149,6 +152,9 @@ void LC_OffsetTrimWorker::finish(const std::shared_ptr<Work>& work, Status statu
     m_deadline.stop(); m_work.reset();
     auto callback = std::move(work->callback);
     Outcome result; result.status = status; result.clientStatus = work->clientStatus;
+    result.requestsSubmitted = work->requestsSubmitted;
+    result.outcomesReceived = work->outcomesReceived;
+    result.elapsedMilliseconds = work->elapsed.elapsed();
     result.diagnostics = std::move(work->diagnostics);
     if (status == Status::Completed) result.prepared = std::move(work->prepared);
     try { callback(std::move(result)); } catch (...) {}
