@@ -21983,6 +21983,10 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
 #if defined(LIBDXFRW_HAS_DWG_AC1024_PLOTSTYLE_SOURCE_INSPECTOR) && defined(LIBRECAD_SYSTEM_CODEC_TESTS)
 TEST_CASE("Bind generated DWG material plot-style companion source",
           "[.dwg-planar-material-source][system-codec]") {
+#ifndef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+    if (std::getenv("LIBRECAD_DWG_EXPECT_PHYSICAL"))
+        FAIL("The selected codec does not expose physical DWG source evidence");
+#endif
     const char* input = std::getenv("LIBRECAD_DWG_PLANAR_SOURCE");
     if (!input || !*input) SKIP("Set LIBRECAD_DWG_PLANAR_SOURCE to a locally generated AC1024 drawing");
     lc::test::ensureSettings();
