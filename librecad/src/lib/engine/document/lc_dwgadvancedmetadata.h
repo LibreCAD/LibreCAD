@@ -337,6 +337,16 @@ public:
     }
   };
 
+  // Identity-only physical observation. This is neither slot semantics nor
+  // authority to publish an output graph.
+  struct DwgPhysicalSourceReceipt {
+    std::uint16_t schema = 0, kind = 0, version = 0;
+    std::uint32_t handle = 0, offset = 0;
+    std::uint64_t ordinal = 0;
+    std::uint8_t offsetSpace = 0;
+    std::uint32_t relatedHandle = 0, relatedOffset = 0;
+  };
+
   struct DwgMaterialTypedDelivery {
     int type = 0;
     std::uint32_t parent = DRW::NoHandle;
@@ -3561,10 +3571,56 @@ public:
 
   const DwgReadEvidence &dwgReadEvidence() const noexcept { return m_dwgReadEvidence; }
 
+  const DRW_DwgFramePublication *uniqueDwgSourcePublication(std::uint32_t handle) const noexcept {
+    if (!m_dwgFramePublicationCoverageComplete) return nullptr;
+    const DRW_DwgFramePublication *publication = nullptr;
+    for (const auto &candidate : m_dwgFramePublications) {
+      if (candidate.m_handle != handle) continue;
+      if (publication) return nullptr;
+      publication = &candidate;
+    }
+    if (!publication || !publication->m_hasSourceLocation ||
+        (publication->m_sourceOffsetSpace != DRW_DwgFrameOffsetSpace::PhysicalFile &&
+         publication->m_sourceOffsetSpace != DRW_DwgFrameOffsetSpace::DecodedBuffer)) return nullptr;
+    unsigned count = 0;
+    for (const auto &coverage : m_dwgFrameCoverageReport.m_entries) {
+      if (coverage.m_handle != handle) continue;
+      if (++count != 1u || coverage.m_sourceOffset != publication->m_sourceOffset ||
+          coverage.m_sourceMapOrdinal != publication->m_sourceMapOrdinal ||
+          coverage.m_sourceOffsetSpace != publication->m_sourceOffsetSpace ||
+          coverage.m_disposition != DRW_DwgFrameDisposition::Published || coverage.m_publicationCount != 1u)
+        return nullptr;
+    }
+    return count == 1u ? publication : nullptr;
+  }
+
+  const DwgPhysicalSourceReceipt *dwgPhysicalSourceReceipt() const noexcept {
+    if (m_dwgPhysicalSourceRejected || !m_dwgPhysicalSourceReceipt || m_sourceDwgVersion != DRW::AC1024 ||
+        !m_dwgReadEvidence.eligibleFor(m_sourceDwgVersion)) return nullptr;
+    const auto &receipt = *m_dwgPhysicalSourceReceipt;
+    const auto matches = [&](std::uint32_t handle, std::uint32_t offset, int type,
+                             bool control) {
+      const auto *found = uniqueDwgSourcePublication(handle);
+      return found && found->m_version == DRW::AC1024 && found->m_sourceOffset == offset &&
+          static_cast<std::uint8_t>(found->m_sourceOffsetSpace) == receipt.offsetSpace &&
+          found->m_encodedType == type && found->m_resolvedType == type &&
+          !found->m_isEntity && !found->m_isCustomClass &&
+          (control ? found->m_sourceMapOrdinal == receipt.ordinal &&
+                     found->m_carrier == DRW_DwgFramePublication::Carrier::Control
+                   : found->m_carrier == DRW_DwgFramePublication::Carrier::Typed ||
+                     found->m_carrier == DRW_DwgFramePublication::Carrier::TypedAndRaw);
+    };
+    return matches(receipt.handle, receipt.offset, DRW::DwgLTypeControlObjectType, true) &&
+        matches(receipt.relatedHandle, receipt.relatedOffset, DRW::DwgLTypeObjectType, false)
+        ? &receipt : nullptr;
+  }
+
   void clear() {
     m_sourceDwgVersion = DRW::UNKNOWNV;
     m_dwgReadEvidence = {};
     m_dwgReadEvidenceSet = false;
+    m_dwgPhysicalSourceReceipt.reset();
+    m_dwgPhysicalSourceRejected = false;
     m_rawObjects.clear();
     m_dwgLayerSources.clear();
     m_dwgLayerSourceCaptureFailed = false;
@@ -14212,6 +14268,24 @@ private:
   }
   DwgReadEvidence m_dwgReadEvidence;
   bool m_dwgReadEvidenceSet = false;
+  void noteDwgPhysicalSourceReceipt(const DwgPhysicalSourceReceipt &receipt) noexcept {
+    if (m_dwgPhysicalSourceRejected || m_dwgPhysicalSourceReceipt || receipt.schema != 1u ||
+        receipt.kind != 1u || receipt.version != static_cast<std::uint16_t>(DRW::AC1024) ||
+        !receipt.handle || !receipt.relatedHandle || receipt.handle == receipt.relatedHandle ||
+        receipt.offsetSpace != static_cast<std::uint8_t>(DRW_DwgFrameOffsetSpace::DecodedBuffer) ||
+        receipt.relatedOffset <= receipt.offset) {
+      m_dwgPhysicalSourceReceipt.reset();
+      m_dwgPhysicalSourceRejected = true;
+      return;
+    }
+    m_dwgPhysicalSourceReceipt = receipt;
+  }
+  void invalidateDwgPhysicalSourceReceipt() noexcept {
+    m_dwgPhysicalSourceReceipt.reset();
+    m_dwgPhysicalSourceRejected = true;
+  }
+  std::optional<DwgPhysicalSourceReceipt> m_dwgPhysicalSourceReceipt;
+  bool m_dwgPhysicalSourceRejected = false;
   std::map<std::uint32_t, RawObjectRecord> m_plotRawSources;
   std::map<std::uint32_t, DRW_PlotSettings> m_plotTypedSources;
   std::vector<DRW_DwgFramePublication> m_dwgFramePublications;

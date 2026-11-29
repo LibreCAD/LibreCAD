@@ -126,6 +126,10 @@ public:
                     const LC_DwgAdvancedMetadata::DwgReadEvidence& value) {
         metadata.setDwgReadEvidence(value);
     }
+    static void note(LC_DwgAdvancedMetadata& metadata,
+                     const LC_DwgAdvancedMetadata::DwgPhysicalSourceReceipt& value) {
+        metadata.noteDwgPhysicalSourceReceipt(value);
+    }
 };
 
 namespace {
@@ -21986,6 +21990,15 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     struct StageFilter final : RS_FilterDXFRW {
         std::size_t finalizations = 0;
         std::function<void()> afterObjects;
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+        int evidenceMutation = 0;
+        void addDwgPhysicalSourceEvidence(const DRW_DwgPhysicalSourceEvidence &source) override {
+            auto value = source;
+            if (evidenceMutation == 1) value.reserved[0] = 1u;
+            RS_FilterDXFRW::addDwgPhysicalSourceEvidence(value);
+            if (evidenceMutation == 2) RS_FilterDXFRW::addDwgPhysicalSourceEvidence(value);
+        }
+#endif
         void writeObjects() override {
             RS_FilterDXFRW::writeObjects();
             if (afterObjects) afterObjects();
@@ -21995,8 +22008,23 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
             return RS_FilterDXFRW::finalizeDxfWrite();
         }
     } filter;
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+    DRW_Interface *iface = &filter;
+    const auto *facet = dynamic_cast<const DRW_DwgPhysicalSourceEvidenceHandler *>(iface);
+    REQUIRE(facet != nullptr);
+    CHECK_FALSE(facet->selectDwgPhysicalSourceEvidence(1u, 1u)); // outside an active import
+#endif
     REQUIRE(filter.fileImport(graphic, QString::fromUtf8(input), RS2::FormatDWG2010));
     const auto& metadata = graphic.dwgAdvancedMetadata();
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+    if (std::getenv("LIBRECAD_DWG_EXPECT_PHYSICAL")) {
+        const auto *receipt = metadata.dwgPhysicalSourceReceipt();
+        REQUIRE(receipt != nullptr);
+        CHECK(receipt->schema == 1u);
+        CHECK(receipt->kind == 1u);
+        CHECK(receipt->handle != receipt->relatedHandle);
+    }
+#endif
     REQUIRE(metadata.buildDwgSourceGraph().complete());
     struct LtypeDeliveryCounter final : RS_FilterDXFRW {
         std::map<std::uint32_t, std::size_t> rows;
@@ -23136,17 +23164,40 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
         CHECK(filter.finalizations == 4u);
     }
 #ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+    if (std::getenv("LIBRECAD_DWG_EXPECT_PHYSICAL")) {
+        for (int mutation : {1, 2}) {
+            filter.evidenceMutation = mutation;
+            RS_Graphic rejected;
+            REQUIRE(filter.fileImport(rejected, QString::fromUtf8(input), RS2::FormatDWG2010));
+            CHECK(rejected.dwgAdvancedMetadata().dwgPhysicalSourceReceipt() == nullptr);
+        }
+        filter.evidenceMutation = 0;
+    }
+#endif
     RS_Graphic failedImport;
     CHECK_FALSE(filter.fileImport(failedImport, directory.path() + "/missing.dwg", RS2::FormatDWG2010));
     CHECK_FALSE(failedImport.dwgAdvancedMetadata().dwgHeaderMaterialSource());
     CHECK(failedImport.dwgAdvancedMetadata().dwgHeaderMaterialSourceFailed());
     CHECK_FALSE(failedImport.dwgAdvancedMetadata().dwgReadEvidence().eligible());
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+    CHECK(failedImport.dwgAdvancedMetadata().dwgPhysicalSourceReceipt() == nullptr);
+    if (const char *swappedPath = std::getenv("LIBRECAD_DWG_PHYSICAL_SWAPPED_SOURCE")) {
+        RS_Graphic swapped;
+        REQUIRE(filter.fileImport(swapped, QString::fromUtf8(swappedPath), RS2::FormatDWG2010));
+        CHECK(swapped.dwgAdvancedMetadata().dwgPhysicalSourceReceipt() == nullptr);
+    }
+#endif
     RS_Graphic retryImport;
     REQUIRE(filter.fileImport(retryImport, QString::fromUtf8(input), RS2::FormatDWG2010));
     REQUIRE(retryImport.dwgAdvancedMetadata().dwgHeaderMaterialSource());
     CHECK(retryImport.dwgAdvancedMetadata().dwgHeaderMaterialSource()->target == headerMaterial);
     CHECK(retryImport.dwgAdvancedMetadata().dwgReadEvidence().available);
     CHECK(retryImport.dwgAdvancedMetadata().dwgReadEvidence().readSucceeded);
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+    if (std::getenv("LIBRECAD_DWG_EXPECT_PHYSICAL"))
+        CHECK(retryImport.dwgAdvancedMetadata().dwgPhysicalSourceReceipt() != nullptr);
+#endif
 #if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
     CHECK(lcAc1024LtypeControlForTest(retryImport.dwgAdvancedMetadata()));
 #ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
@@ -23754,4 +23805,77 @@ TEST_CASE("MLINE resolves later styles without changing entity ownership or orde
   RS_Graphic retry;
   CHECK(filter.fileImport(retry, path, RS2::FormatDXFRW));
   CHECK(retry.count() == 7u);
+}
+
+TEST_CASE("Physical DWG evidence is correlated with unique completed frame coverage", "[dwg][physical-evidence]") {
+  LC_DwgAdvancedMetadata source;
+  source.setSourceDwgVersion(DRW::AC1024);
+  LC_DwgAdvancedMetadata::DwgReadEvidence read;
+  read.available = read.readSucceeded = read.noReadError = read.completeFrames = true;
+  read.version = DRW::AC1024;
+  LC_DwgReadEvidenceTestAccess::set(source, read);
+  LC_DwgAdvancedMetadata::DwgPhysicalSourceReceipt receipt{
+      1u, 1u, static_cast<std::uint16_t>(DRW::AC1024), 5u, 100u, 4u,
+      static_cast<std::uint8_t>(DRW_DwgFrameOffsetSpace::DecodedBuffer), 15u, 119u};
+  LC_DwgReadEvidenceTestAccess::note(source, receipt);
+  CHECK(source.dwgPhysicalSourceReceipt() == nullptr);
+  DRW_DwgFramePublication control;
+  control.m_version = DRW::AC1024; control.m_handle = 5u; control.m_sourceOffset = 100u;
+  control.m_sourceMapOrdinal = 4u; control.m_sourceOffsetSpace = DRW_DwgFrameOffsetSpace::DecodedBuffer;
+  control.m_hasSourceLocation = true; control.m_encodedType = control.m_resolvedType = DRW::DwgLTypeControlObjectType;
+  control.m_carrier = DRW_DwgFramePublication::Carrier::Control;
+  auto related = control;
+  related.m_handle = 15u; related.m_sourceOffset = 119u; related.m_sourceMapOrdinal = 7u;
+  related.m_encodedType = related.m_resolvedType = DRW::DwgLTypeObjectType;
+  related.m_carrier = DRW_DwgFramePublication::Carrier::Typed;
+  source.addDwgFramePublication(control);
+  source.addDwgFramePublication(related);
+  DRW_DwgFrameCoverageReport coverage;
+  coverage.m_status = DRW_DwgFrameCoverageStatus::FinalizedComplete;
+  coverage.m_complete = true;
+  for (const auto &frame : {control, related}) {
+    DRW_DwgFrameCoverageEntry entry;
+    entry.m_handle = frame.m_handle; entry.m_sourceOffset = frame.m_sourceOffset;
+    entry.m_sourceMapOrdinal = frame.m_sourceMapOrdinal; entry.m_sourceOffsetSpace = frame.m_sourceOffsetSpace;
+    entry.m_disposition = DRW_DwgFrameDisposition::Published; entry.m_publicationCount = 1u;
+    coverage.m_entries.push_back(entry);
+  }
+  source.addDwgFrameCoverageReport(coverage);
+  REQUIRE(source.dwgPhysicalSourceReceipt() != nullptr);
+  auto changed = source;
+  changed.setSourceDwgVersion(DRW::AC1027);
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed.setSourceDwgVersion(DRW::AC1024);
+  CHECK(changed.dwgPhysicalSourceReceipt() != nullptr);
+  changed = source;
+  LC_DwgReadEvidenceTestAccess::note(changed, receipt);
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed = source;
+  auto badCoverage = coverage;
+  ++badCoverage.m_entries[1].m_sourceOffset;
+  changed.addDwgFrameCoverageReport(badCoverage);
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed = source;
+  badCoverage = coverage;
+  badCoverage.m_entries.push_back(badCoverage.m_entries.front());
+  changed.addDwgFrameCoverageReport(badCoverage);
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed = source;
+  auto &publications = const_cast<std::vector<DRW_DwgFramePublication>&>(changed.dwgFramePublications());
+  publications[0].m_sourceMapOrdinal++;
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed = source;
+  auto &badType = const_cast<std::vector<DRW_DwgFramePublication>&>(changed.dwgFramePublications());
+  badType[1].m_resolvedType = DRW::DwgLTypeControlObjectType;
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed = source;
+  auto &badCarrier = const_cast<std::vector<DRW_DwgFramePublication>&>(changed.dwgFramePublications());
+  badCarrier[1].m_carrier = DRW_DwgFramePublication::Carrier::Control;
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed = source;
+  auto &duplicate = const_cast<std::vector<DRW_DwgFramePublication>&>(changed.dwgFramePublications());
+  duplicate.push_back(duplicate.front());
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed.clear();
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
 }

@@ -3605,26 +3605,7 @@ bool sparseDxfMaterialReferencesMatch(RS_Graphic &graphic) {
     (defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR))
 const DRW_DwgFramePublication *uniqueDwgSourcePublication(
     const LC_DwgAdvancedMetadata &metadata, std::uint32_t handle) {
-  if (!metadata.dwgFramePublicationCoverageComplete()) return nullptr;
-  const DRW_DwgFramePublication *publication = nullptr;
-  for (const auto &candidate : metadata.dwgFramePublications()) {
-    if (candidate.m_handle != handle) continue;
-    if (publication) return nullptr;
-    publication = &candidate;
-  }
-  if (!publication || !publication->m_hasSourceLocation ||
-      (publication->m_sourceOffsetSpace != DRW_DwgFrameOffsetSpace::PhysicalFile &&
-       publication->m_sourceOffsetSpace != DRW_DwgFrameOffsetSpace::DecodedBuffer)) return nullptr;
-  unsigned count = 0;
-  for (const auto &coverage : metadata.dwgFrameCoverageReport().m_entries) {
-    if (coverage.m_handle != handle) continue;
-    if (++count != 1u || coverage.m_sourceOffset != publication->m_sourceOffset ||
-        coverage.m_sourceMapOrdinal != publication->m_sourceMapOrdinal ||
-        coverage.m_sourceOffsetSpace != publication->m_sourceOffsetSpace ||
-        coverage.m_disposition != DRW_DwgFrameDisposition::Published || coverage.m_publicationCount != 1u)
-      return nullptr;
-  }
-  return count == 1u ? publication : nullptr;
+  return metadata.uniqueDwgSourcePublication(handle);
 }
 #endif
 
@@ -7181,6 +7162,7 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
           active = false;
           if (!completed) {
             metadata.invalidateDwgHeaderMaterialSource();
+            metadata.invalidateDwgPhysicalSourceReceipt();
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
             frames.clear();
             framesComplete = false;
@@ -15596,6 +15578,23 @@ void RS_FilterDXFRW::addDwgAc1024HeaderMaterialSource(const dwgHandle &data) noe
   if (m_graphic && m_dwgSourceCaptureActive)
     m_graphic->dwgAdvancedMetadata().addDwgAc1024HeaderMaterialSource(
         data.code, data.rawCode, data.size, data.ref, data.ref64);
+}
+#endif
+
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+bool RS_FilterDXFRW::selectDwgPhysicalSourceEvidence(std::uint16_t schema, std::uint16_t kind) const {
+  return m_graphic && m_dwgSourceCaptureActive && schema == DRW_DWG_PHYSICAL_SOURCE_SCHEMA_1 &&
+      kind == DRW_DWG_PHYSICAL_SOURCE_AC1024_LTYPE_CONTROL;
+}
+void RS_FilterDXFRW::addDwgPhysicalSourceEvidence(const DRW_DwgPhysicalSourceEvidence &data) {
+  if (!m_graphic || !m_dwgSourceCaptureActive) return;
+  auto &metadata = m_graphic->dwgAdvancedMetadata();
+  if (std::any_of(std::begin(data.reserved), std::end(data.reserved), [](auto value) { return value != 0u; })) {
+    metadata.invalidateDwgPhysicalSourceReceipt();
+    return;
+  }
+  metadata.noteDwgPhysicalSourceReceipt({data.schema, data.kind, data.version, data.handle,
+      data.offset, data.ordinal, data.offsetSpace, data.relatedHandle, data.relatedOffset});
 }
 #endif
 

@@ -1969,6 +1969,9 @@ class RsFilterDxfRwExposureTestAccess;
 // DRW_Interface pointer to discover an explicitly opted-in derived filter.
 class RS_FilterDXFRW : public RS_FilterInterface,
                        public DRW_Interface
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+    , public DRW_DwgPhysicalSourceEvidenceHandler
+#endif
 #ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_SOURCE
     , public DRW_DwgAc1024LayerSourceHandler
 #endif
@@ -2224,6 +2227,10 @@ public:
   void addCellStyleMap(const DRW_CellStyleMap &data) override;
   void addUnsupportedObject(const DRW_UnsupportedObject &data) override;
   void addDwgFramePublication(const DRW_DwgFramePublication &data) override;
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+  bool selectDwgPhysicalSourceEvidence(std::uint16_t schema, std::uint16_t kind) const override;
+  void addDwgPhysicalSourceEvidence(const DRW_DwgPhysicalSourceEvidence &data) override;
+#endif
 #ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_SOURCE
   void addDwgAc1024LayerSource(const DRW_DwgAc1024LayerSource &data) noexcept override;
 #endif
