@@ -3643,6 +3643,30 @@ bool ac1024PlanarLineSourceMatches(RS_Graphic &graphic) {
       end.x == source->coordinates[2] && end.y == source->coordinates[3] && end.z == 0.0;
 }
 
+// This is a live-state check against the default appearance constrained by
+// the separate exact LINE source verifier. It does not validate layer style,
+// source/output graph closure or any staged DXF/DWG output.
+bool ac1024PlanarLineAppearanceMatches(const RS_Graphic &graphic) {
+  const auto &source = graphic.dwgAdvancedMetadata().dwgPlanarLineSource();
+  if (!source) return false;
+  const RS_Entity *line = nullptr;
+  for (const auto *entity : graphic) {
+    if (!entity || entity->isDeleted()) continue;
+    if (line || entity->rtti() != RS2::EntityLine || entity->sourceHandle() != source->handle) return false;
+    line = entity;
+  }
+  if (!line || !hasSimpleMaterialAppearance(*line)) return false;
+  const auto pen = line->getPen(false);
+  return pen.isValid() && pen.isColorByLayer() && !pen.isColorByBlock() &&
+      pen.isWidthByLayer() && pen.isLineTypeByLayer() && pen.getLineTypeFoldId() == 0 &&
+      pen.getAlpha() == 1.0f && pen.dashOffset() == 0.0 && pen.getScreenWidth() == 0.0 &&
+      !line->drwExtDataNeedsReview() &&
+      line->materialHandle() == 0 && line->plotStyleHandle() == 0 && line->shadowMode() == 0 &&
+      line->shadowHandle() == 0 && line->fullVisualStyleHandle() == 0 &&
+      line->faceVisualStyleHandle() == 0 && line->edgeVisualStyleHandle() == 0 &&
+      line->reactorHandles().empty() && line->xDictHandle() == 0;
+}
+
 // This is only a callback/raw-source census for the first generated LINE
 // profile. Callback entry does not prove consumer retention, and the census
 // does not assign output dispositions or qualify unknown tails.
@@ -4005,6 +4029,7 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
   if (!ac1024PlanarFramesMatch(metadata)) return false;
   if (!ac1024PlanarLineExactMatches(metadata)) return false;
+  if (!ac1024PlanarLineAppearanceMatches(graphic)) return false;
   if (!ac1024BlockSourceNamesMatch(metadata)) return false;
 #else
   return false;
@@ -6525,6 +6550,9 @@ Q_DECL_HIDDEN bool lcAc1024PlanarFramesForTest(const LC_DwgAdvancedMetadata &met
   return ac1024PlanarFramesMatch(metadata);
 }
 #endif
+Q_DECL_HIDDEN bool lcAc1024PlanarLineAppearanceForTest(const RS_Graphic &graphic) {
+  return ac1024PlanarLineAppearanceMatches(graphic);
+}
 Q_DECL_HIDDEN bool lcAc1024PlanarLineForTest(RS_Graphic &graphic) {
   return ac1024PlanarLineSourceMatches(graphic);
 }
