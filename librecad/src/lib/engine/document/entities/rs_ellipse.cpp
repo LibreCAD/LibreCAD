@@ -1020,12 +1020,14 @@ RS_Vector RS_Ellipse::dualLineTangentPoint(const RS_Vector& line) const {
 }
 
 void RS_Ellipse::move(const RS_Vector& offset) {
+    translateDrwExtData(offset);
     m_data.move(offset);
     moveBorders(offset);
 }
 
 void RS_Ellipse::rotate(const RS_Vector& center, double angle) {
     RS_Vector angleVector(angle);
+    rotateDrwExtData(center, angleVector);
     m_data.center.rotate(center, angleVector);
     m_data.majorP.rotate(angleVector);
     calculateBorders();
@@ -1044,18 +1046,21 @@ std::vector<RS_Entity*> RS_Ellipse::createOffset(const RS_Vector& coord, const d
 }
 
 void RS_Ellipse::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
+    rotateDrwExtData(center, angleVector);
     m_data.rotate(center, angleVector);
     //calculateEndpoints();
     calculateBorders();
 }
 
 void RS_Ellipse::rotate(const double angle) {
+    rotateDrwExtData(RS_Vector{0, 0}, RS_Vector{angle});
     //rotate around origin
     m_data.rotate(angle);
     calculateBorders();
 }
 
 void RS_Ellipse::rotate(const RS_Vector& angleVector) {
+    rotateDrwExtData(RS_Vector{0, 0}, angleVector);
     //rotate around origin
     m_data.center.rotate(angleVector);
     m_data.majorP.rotate(angleVector);
@@ -1238,6 +1243,13 @@ const RS_EllipseData& RS_Ellipse::getData() const {
  * find the maximum and minimum of x^2 + y^2,
  */
 void RS_Ellipse::scale(const RS_Vector& center, const RS_Vector& factor) {
+    const double majorLength = getMajorP().magnitude();
+    if (!std::isfinite(majorLength) || majorLength < RS_TOLERANCE ||
+        !std::isfinite(factor.x) || !std::isfinite(factor.y) ||
+        factor.x == 0.0 || factor.y == 0.0)
+        markDrwScaleUncertain(factor);
+    else
+        scaleDrwExtData(center, factor);
     RS_Vector vpStart;
     RS_Vector vpEnd;
     if (isEllipticArc()) {
@@ -1291,6 +1303,14 @@ void RS_Ellipse::scale(const RS_Vector& center, const RS_Vector& factor) {
     calculateBorders();
 }
 
+void RS_Ellipse::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner,
+                         const RS_Vector& offset) {
+    if (getMin().isInWindow(firstCorner, secondCorner) &&
+        getMax().isInWindow(firstCorner, secondCorner)) {
+        moveForStretch(firstCorner, secondCorner, offset);
+    }
+}
+
 /**
  * @author{Dongxu Li}
  */
@@ -1326,6 +1346,7 @@ bool RS_Ellipse::isEllipticArc() const {
  *@author: Dongxu Li
  */
 void RS_Ellipse::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+    mirrorDrwExtData(axisPoint1, axisPoint2);
     RS_Vector center = getCenter();
     RS_Vector majorp = center + getMajorP();
     RS_Vector startpoint, endpoint;

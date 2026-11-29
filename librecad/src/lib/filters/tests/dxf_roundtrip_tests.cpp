@@ -20610,3 +20610,187 @@ TEST_CASE("SPLINE move preserves XDATA through DXF filter readback",
     imported.addEntity(cleanSnapshot.release());
     REQUIRE(writer.fileExport(imported, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
 }
+
+TEST_CASE("ELLIPSE edits preserve XDATA transform roles", "[xdata][ellipse-xdata][system-codec]") {
+    RS_EllipseData data;
+    data.center = RS_Vector{0, 0};
+    data.majorP = RS_Vector{2, 0};
+    data.ratio = 0.5;
+    RS_Ellipse source(nullptr, data);
+    source.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3}),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4}),
+                          std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 2, 5}),
+                          std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+                          std::make_shared<DRW_Variant>(1041, 4.0)});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    auto* ellipse = static_cast<RS_Ellipse*>(copy.get());
+    SECTION("move") {
+        ellipse->move(RS_Vector{5, -1});
+        CHECK(ellipse->getDrwExtData()[1]->content.v->x == Catch::Approx(6));
+        CHECK(ellipse->getDrwExtData()[1]->content.v->y == Catch::Approx(-1));
+        CHECK(ellipse->getDrwExtData()[3] == source.getDrwExtData()[3]);
+    }
+    SECTION("rotate about center by angle") {
+        ellipse->rotate(RS_Vector{1, 0}, M_PI / 2);
+        CHECK(ellipse->getDrwExtData()[1]->content.v->x == Catch::Approx(1).margin(1e-12));
+        CHECK(ellipse->getDrwExtData()[3]->content.v->x == Catch::Approx(-2));
+    }
+    SECTION("rotate about center by vector") {
+        ellipse->rotate(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(ellipse->getDrwExtData()[1]->content.v->y == Catch::Approx(1));
+        CHECK(ellipse->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+    }
+    SECTION("rotate about origin by angle") {
+        ellipse->rotate(M_PI / 2);
+        CHECK(ellipse->getDrwExtData()[1]->content.v->y == Catch::Approx(1));
+        CHECK(ellipse->getDrwExtData()[3]->content.v->x == Catch::Approx(-2));
+    }
+    SECTION("rotate about origin by vector") {
+        ellipse->rotate(RS_Vector{0, 1});
+        CHECK(ellipse->getDrwExtData()[1]->content.v->y == Catch::Approx(1));
+        CHECK(ellipse->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+    }
+    SECTION("positive uniform scale") {
+        ellipse->scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK(ellipse->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        CHECK(ellipse->getDrwExtData()[3]->content.v->y == Catch::Approx(4));
+        CHECK(ellipse->getDrwExtData()[5]->d_val() == Catch::Approx(8));
+        CHECK_FALSE(ellipse->drwExtDataNeedsReview());
+    }
+    SECTION("uncertain scalar scale is guarded") {
+        ellipse->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+        CHECK(ellipse->drwExtDataNeedsReview());
+        CHECK(ellipse->getDrwExtData()[5]->d_val() == Catch::Approx(4));
+    }
+    SECTION("mirror") {
+        ellipse->mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(ellipse->getDrwExtData()[1]->content.v->x == Catch::Approx(-1));
+        CHECK(ellipse->getDrwExtData()[3]->content.v->x == Catch::Approx(-1));
+    }
+    SECTION("full stretch only translates positions in window") {
+        ellipse->stretch(RS_Vector{-3, -2}, RS_Vector{3, 2}, RS_Vector{5, 0});
+        CHECK(ellipse->getDrwExtData()[1]->content.v->x == Catch::Approx(6));
+        CHECK(ellipse->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        CHECK(ellipse->getCenter().x == Catch::Approx(5));
+    }
+    SECTION("partial stretch retains existing behavior") {
+        ellipse->stretch(RS_Vector{-1, -1}, RS_Vector{1, 1}, RS_Vector{5, 0});
+        CHECK(ellipse->getDrwExtData()[1] == source.getDrwExtData()[1]);
+        CHECK(ellipse->getCenter().x == Catch::Approx(0));
+    }
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(1));
+}
+
+TEST_CASE("ELLIPSE stretch preserves virtual move and degenerate scales are guarded",
+          "[xdata][ellipse-xdata][system-codec]") {
+    class CustomEllipse final : public RS_Ellipse {
+    public:
+        explicit CustomEllipse(const RS_EllipseData& data) : RS_Ellipse(nullptr, data) {}
+        void move(const RS_Vector& offset) override {
+            if (fail) { fail = false; throw std::runtime_error("test move failure"); }
+            ++calls;
+            RS_Ellipse::move(offset);
+        }
+        int calls = 0;
+        bool fail = false;
+    };
+    RS_EllipseData data;
+    data.center = RS_Vector{0, 0};
+    data.majorP = RS_Vector{2, 0};
+    data.ratio = 0.5;
+    CustomEllipse ellipse(data);
+    ellipse.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3}),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4})});
+    ellipse.fail = true;
+    CHECK_THROWS_AS(ellipse.stretch(RS_Vector{-3, -2}, RS_Vector{3, 2}, RS_Vector{5, 0}), std::runtime_error);
+    CHECK(ellipse.getDrwExtData()[1]->content.v->x == Catch::Approx(1));
+    ellipse.stretch(RS_Vector{-3, -2}, RS_Vector{3, 2}, RS_Vector{5, 0});
+    CHECK(ellipse.calls == 1);
+    CHECK(ellipse.getDrwExtData()[1]->content.v->x == Catch::Approx(6));
+    CHECK(ellipse.getDrwExtData()[2]->content.v->x == Catch::Approx(8));
+    ellipse.move(RS_Vector{1, 0});
+    CHECK(ellipse.getDrwExtData()[2]->content.v->x == Catch::Approx(9));
+    data.majorP = RS_Vector{0, 0};
+    RS_Ellipse degenerate(nullptr, data);
+    degenerate.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3})});
+    degenerate.scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+    CHECK(degenerate.drwExtDataNeedsReview());
+    CHECK(degenerate.getDrwExtData()[1]->content.v->x == Catch::Approx(1));
+    data.majorP = RS_Vector{2, 0};
+    RS_Ellipse singular(nullptr, data);
+    singular.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                            std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3})});
+    singular.scale(RS_Vector{0, 0}, RS_Vector{0, 0});
+    CHECK(singular.drwExtDataNeedsReview());
+    CHECK(singular.getDrwExtData()[1]->content.v->x == Catch::Approx(1));
+}
+
+TEST_CASE("ELLIPSE move preserves XDATA through DXF filter readback",
+          "[xdata][ellipse-xdata][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto base = std::filesystem::path(directory.path().toStdString());
+    const auto input = base / "ellipse-source.dxf";
+    const auto output = base / "ellipse-moved.dxf";
+    RS_EllipseData data;
+    data.center = RS_Vector{0, 0};
+    data.majorP = RS_Vector{2, 0};
+    data.ratio = 0.5;
+    RS_Graphic source;
+    source.initForNewDocument();
+    auto* ellipse = new RS_Ellipse(&source, data);
+    ellipse->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("ELLIPSE_APP")),
+                            std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3}),
+                            std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 2, 5}),
+                            std::make_shared<DRW_Variant>(1041, 4.0)});
+    source.addEntity(ellipse);
+    REQUIRE(lc::test::exportDrawing(source, input, RS2::FormatDXFRW2018));
+    RS_Graphic imported;
+    REQUIRE(lc::test::importDrawing(imported, input, RS2::FormatDXFRW2018));
+    RS_Ellipse* selected = nullptr;
+    for (auto* entity : imported)
+        if (entity && entity->rtti() == RS2::EntityEllipse) {
+            REQUIRE(selected == nullptr);
+            selected = static_cast<RS_Ellipse*>(entity);
+        }
+    REQUIRE(selected);
+    selected->move(RS_Vector{5, -1});
+    REQUIRE(lc::test::exportDrawing(imported, output, RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(input);
+    lc::test::keepForInspection(output);
+    const auto records = lc::test::dxfRecords(output, "ELLIPSE");
+    REQUIRE(records.size() == 1);
+    REQUIRE(records.front().own(1011).size() == 1);
+    CHECK(std::stod(records.front().own(1011).front()) == Catch::Approx(6));
+    CHECK(std::stod(records.front().own(1021).front()) == Catch::Approx(-1));
+    CHECK(std::stod(records.front().own(1031).front()) == Catch::Approx(3));
+    CHECK(std::stod(records.front().own(1012).front()) == Catch::Approx(1));
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    int found = 0;
+    for (auto* entity : reopened) if (entity && entity->rtti() == RS2::EntityEllipse) {
+        const auto* result = static_cast<const RS_Ellipse*>(entity);
+        CHECK(result->getCenter().x == Catch::Approx(5));
+        CHECK(result->getCenter().y == Catch::Approx(-1));
+        for (const auto& item : result->getDrwExtData())
+            if (item && item->code() == 1011 && item->type() == DRW_Variant::COORD && item->content.v) {
+                CHECK(item->content.v->x == Catch::Approx(6));
+                ++found;
+            }
+    }
+    CHECK(found == 1);
+    auto cleanSnapshot = std::unique_ptr<RS_Entity>{selected->clone()};
+    selected->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+    REQUIRE(selected->drwExtDataNeedsReview());
+    const auto saved = lc::test::fileBytes(output);
+    RS_FilterDXFRW writer;
+    CHECK_FALSE(writer.fileExport(imported, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == saved);
+    selected->markDeleted();
+    imported.addEntity(cleanSnapshot.release());
+    REQUIRE(writer.fileExport(imported, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+}
