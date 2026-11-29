@@ -46,6 +46,7 @@
 #include <memory>
 #include <sstream>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <tuple>
 #include <utility>
@@ -20051,4 +20052,116 @@ TEST_CASE("CIRCLE transforms preserve XDATA coordinate roles", "[xdata][circle-t
     CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
     CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
     CHECK(copy->getDrwExtData()[6] == source.getDrwExtData()[6]);
+}
+
+TEST_CASE("ARC transforms preserve XDATA coordinate roles", "[xdata][arc-transform][system-codec]") {
+    RS_Arc source(nullptr, RS_ArcData(RS_Vector{1, 1}, 0.5, 0, M_PI / 2, false));
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{3, 4, 5}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 6}),
+        std::make_shared<DRW_Variant>(1041, 4.0),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    SECTION("move, rotate, scale and mirror") {
+        copy->move(RS_Vector{3, 0});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        copy->rotate(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-2));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+        copy->scale(RS_Vector{1, 1}, RS_Vector{2, 2});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(9));
+        CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-8));
+        CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(6));
+        CHECK(copy->getDrwExtData()[5]->d_val() == Catch::Approx(8));
+        copy->mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(9));
+        CHECK(copy->getDrwExtData()[1]->content.v->z == Catch::Approx(3));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(1));
+    }
+    SECTION("rotation by angle") {
+        copy->rotate(RS_Vector{1, 1}, M_PI / 2);
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(0).margin(1.0e-12));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+    }
+    SECTION("negative nonuniform scale retains sidecar") {
+        copy->scale(RS_Vector{0, 0}, RS_Vector{-1, 2});
+        CHECK(copy->getCenter().x == Catch::Approx(-1));
+        CHECK(copy->getCenter().y == Catch::Approx(2));
+        CHECK(copy->getRadius() == Catch::Approx(0.5));
+        CHECK(copy->getStartpoint().x == Catch::Approx(-1.5));
+        CHECK(copy->getStartpoint().y == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[1] == source.getDrwExtData()[1]);
+        CHECK(copy->getDrwExtData()[5] == source.getDrwExtData()[5]);
+    }
+    SECTION("partial stretch") {
+        auto data = copy->getDrwExtData();
+        data[1] = std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 1, 3});
+        copy->setDrwExtData(std::move(data));
+        copy->stretch(RS_Vector{0, 0}, RS_Vector{1.25, 2}, RS_Vector{0, 0.25});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(1));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(1.25));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        CHECK(copy->getEndpoint().x == Catch::Approx(1));
+        CHECK(copy->getEndpoint().y == Catch::Approx(1.75));
+    }
+    SECTION("windowed stretch and inverse") {
+        copy->stretch(RS_Vector{3, 3}, RS_Vector{0, 0}, RS_Vector{5, 0});
+        CHECK(copy->getCenter().x == Catch::Approx(6));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        CHECK(copy->getDrwExtData()[3] == source.getDrwExtData()[3]);
+        copy->stretch(RS_Vector{5, 0}, RS_Vector{8, 3}, RS_Vector{-5, 0});
+        CHECK(copy->getCenter().x == Catch::Approx(1));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+    }
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
+    CHECK(copy->getDrwExtData()[6] == source.getDrwExtData()[6]);
+}
+
+TEST_CASE("ARC negative scaling retains virtual mirror dispatch", "[xdata][arc-dispatch][system-codec]") {
+    class CustomArc final : public RS_Arc {
+    public:
+        CustomArc() : RS_Arc(nullptr, RS_ArcData(RS_Vector{1, 1}, 0.5, 0, M_PI / 2, false)) {}
+        void mirror(const RS_Vector& first, const RS_Vector& second) override {
+            if (failNextMirror) {
+                failNextMirror = false;
+                throw std::runtime_error("test mirror failure");
+            }
+            ++mirrorCalls;
+            RS_Arc::mirror(first, second);
+        }
+        int mirrorCalls = 0;
+        bool failNextMirror = false;
+    };
+    CustomArc arc;
+    arc.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                       std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 3})});
+    const auto original = arc.getDrwExtData()[1];
+    arc.scale(RS_Vector{0, 0}, RS_Vector{-1, 2});
+    CHECK(arc.mirrorCalls == 1);
+    CHECK(arc.getDrwExtData()[1] == original);
+    CHECK(arc.getCenter().x == Catch::Approx(-1));
+    CHECK(arc.getCenter().y == Catch::Approx(2));
+    arc.mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+    CHECK(arc.mirrorCalls == 2);
+    CHECK(arc.getDrwExtData()[1]->content.v->x == Catch::Approx(-2));
+    CHECK(original->content.v->x == Catch::Approx(2));
+    arc.failNextMirror = true;
+    CHECK_THROWS_AS(arc.scale(RS_Vector{0, 0}, RS_Vector{-1, 2}), std::runtime_error);
+    arc.mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+    CHECK(arc.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    const auto beforeDoubleMirror = arc.getDrwExtData()[1];
+    arc.scale(RS_Vector{0, 0}, RS_Vector{-1, -1});
+    CHECK(arc.mirrorCalls == 5);
+    CHECK(arc.getDrwExtData()[1] == beforeDoubleMirror);
 }

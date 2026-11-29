@@ -45,6 +45,20 @@
 #include "emu_c99.h"
 #endif
 
+namespace {
+// Negative scaling invokes the virtual mirror operation internally. Preserve
+// that dispatch without treating those intermediate mirrors as user edits.
+thread_local const RS_Arc* scaleMirrorArc = nullptr;
+
+class ScaleMirrorScope {
+public:
+    explicit ScaleMirrorScope(const RS_Arc* arc) : previous(scaleMirrorArc) { scaleMirrorArc = arc; }
+    ~ScaleMirrorScope() { scaleMirrorArc = previous; }
+private:
+    const RS_Arc* previous;
+};
+}
+
 RS_ArcData::RS_ArcData(const RS_Vector& center, const double radius, const double angle1, const double angle2, const bool reversed) :
     center(center), radius(radius), angle1(angle1), angle2(angle2), reversed(reversed) {
 }
@@ -715,11 +729,13 @@ void RS_Arc::reverse() {
 }
 
 void RS_Arc::move(const RS_Vector& offset) {
+    translateDrwExtData(offset);
     m_data.center.move(offset);
     calculateBorders();
 }
 
 void RS_Arc::rotate(const RS_Vector& center, const double angle) {
+    rotateDrwExtData(center, RS_Vector{angle});
     RS_DEBUG->print("RS_Arc::rotate");
     m_data.center.rotate(center, angle);
     m_data.angle1 = RS_Math::correctAngle(m_data.angle1 + angle);
@@ -729,6 +745,7 @@ void RS_Arc::rotate(const RS_Vector& center, const double angle) {
 }
 
 void RS_Arc::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
+    rotateDrwExtData(center, angleVector);
     RS_DEBUG->print("RS_Arc::rotate");
     m_data.center.rotate(center, angleVector);
     const double angle(angleVector.angle());
@@ -739,14 +756,19 @@ void RS_Arc::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
 }
 
 void RS_Arc::scale(const RS_Vector& center, const RS_Vector& factor) {
-    // negative scaling: mirroring
-    if (factor.x < 0.0) {
-        mirror(m_data.center, m_data.center + RS_Vector(0.0, 1.0));
-        //factor.x*=-1;
-    }
-    if (factor.y < 0.0) {
-        mirror(m_data.center, m_data.center + RS_Vector(1.0, 0.0));
-        //factor.y*=-1;
+    if (factor.x > 0.0 && factor.x == factor.y)
+        scaleDrwExtData(center, factor);
+    {
+        const ScaleMirrorScope scaleMirror(this);
+        // negative scaling: mirroring
+        if (factor.x < 0.0) {
+            mirror(m_data.center, m_data.center + RS_Vector(0.0, 1.0));
+            //factor.x*=-1;
+        }
+        if (factor.y < 0.0) {
+            mirror(m_data.center, m_data.center + RS_Vector(1.0, 0.0));
+            //factor.y*=-1;
+        }
     }
 
     m_data.center = m_data.center.scale(center, factor);
@@ -773,6 +795,8 @@ RS_Entity& RS_Arc::shear(const double k) {
 }
 
 void RS_Arc::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+    if (scaleMirrorArc != this)
+        mirrorDrwExtData(axisPoint1, axisPoint2);
     m_data.center.mirror(axisPoint1, axisPoint2);
     setReversed(!isReversed());
     const double a = (axisPoint2 - axisPoint1).angle() * 2;
@@ -823,8 +847,9 @@ void RS_Arc::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
 }
 
 void RS_Arc::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
+    stretchDrwExtData(firstCorner, secondCorner, offset);
     if (getMin().isInWindow(firstCorner, secondCorner) && getMax().isInWindow(firstCorner, secondCorner)) {
-        move(offset);
+        m_data.center.move(offset);
     }
     else {
         if (getStartpoint().isInWindow(firstCorner, secondCorner)) {
