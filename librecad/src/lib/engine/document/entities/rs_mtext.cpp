@@ -32,6 +32,8 @@
 #include <iostream>
 #include <limits>
 
+#include <QLocale>
+
 #include "rs_debug.h"
 #include "rs_font.h"
 #include "rs_fontlist.h"
@@ -54,19 +56,6 @@ constexpr double g_rightToLeftTabSpaces = 4.0;
 constexpr qsizetype g_maxParagraphCommandLength = 256;
 // A font command or a stack that is longer than this is taken for text.
 constexpr qsizetype g_maxInlineCommandLength = 256;
-
-// Format a positive width factor as a plain decimal that round-trips through
-// QString::toDouble(). MTEXT value commands do not accept exponent notation.
-QString formatWidthFactor(const double factor) {
-    QString text = QString::number(factor, 'f', std::numeric_limits<double>::max_digits10 + 324);
-    while (text.endsWith(QChar('0'))) {
-        text.chop(1);
-    }
-    if (text.endsWith(QChar('.'))) {
-        text.chop(1);
-    }
-    return text;
-}
 
 /**
  * Skips a decimal number such as "-3", "1.5" or ".5" at @p pos.
@@ -616,6 +605,46 @@ int RS_MText::getNumberOfLines() const {
     });
 }
 
+QString RS_MText::widthFactorCommand(const double factor) {
+    if (factor == 1.0) {
+        return {};
+    }
+
+    // "\W" reads no exponent. Start with Qt's shortest round-tripping form,
+    // then expand scientific notation to a plain decimal.
+    QString value = QString::number(factor, 'g', QLocale::FloatingPointShortest);
+    qsizetype exponentAt = value.indexOf(QLatin1Char('e'));
+    if (exponentAt < 0) {
+        exponentAt = value.indexOf(QLatin1Char('E'));
+    }
+    if (exponentAt >= 0) {
+        const int exponent = value.mid(exponentAt + 1).toInt();
+        QString significand = value.left(exponentAt);
+        const bool negative = significand.startsWith(QLatin1Char('-'));
+        if (negative) {
+            significand.remove(0, 1);
+        }
+        const qsizetype pointAt = significand.indexOf(QLatin1Char('.'));
+        const qsizetype decimalAt = pointAt < 0 ? significand.size() : pointAt;
+        significand.remove(QLatin1Char('.'));
+        const qsizetype expandedAt = decimalAt + exponent;
+        if (expandedAt <= 0) {
+            value = QStringLiteral("0.") + QString(-expandedAt, QLatin1Char('0')) + significand;
+        }
+        else if (expandedAt >= significand.size()) {
+            value = significand + QString(expandedAt - significand.size(), QLatin1Char('0'));
+        }
+        else {
+            significand.insert(expandedAt, QLatin1Char('.'));
+            value = significand;
+        }
+        if (negative) {
+            value.prepend(QLatin1Char('-'));
+        }
+    }
+    return QStringLiteral("\\W%1;").arg(value);
+}
+
 /**
  * The content of an MText on one line, without its codes.
  *
@@ -704,6 +733,7 @@ QString RS_MText::toPlainLine(const QString& text) {
 
             case 'P': // new paragraph
             case 'N': // new column
+            case 'X': // wrap at the dimension line
                 lineBreak = true;
                 commandEnd = i + 1;
                 break;
@@ -719,7 +749,6 @@ QString RS_MText::toPlainLine(const QString& text) {
             case 'o':
             case 'K': // strike through
             case 'k':
-            case 'X': // wrap at the dimension line
                 commandEnd = i + 1;
                 break;
 
@@ -819,8 +848,8 @@ void RS_MText::update() {
 
     // horizontal scale of the glyphs and their advances, set by "\W<factor>;"
     double widthFactor{1.0};
-    // the width factor in front of each group "{...}" that is open
-    std::vector<double> groupWidthFactors;
+    // the width factor and the font in front of each group "{...}" that is open
+    std::vector<std::pair<double, RS_Font*>> groups;
 
   auto closeLine = [&]() {
     const double leadingAdvance = flushBidiLine(*oneLine, segments, letterSpace, letterPos);
@@ -843,13 +872,14 @@ void RS_MText::update() {
         // group and are not glyphs; escaped "\{" and "\}" are handled below
         // as literal braces.
         if (m_data.text.at(i) == QChar('{')) {
-            groupWidthFactors.push_back(widthFactor);
+            groups.emplace_back(widthFactor, font);
             continue;
         }
-        else if (m_data.text.at(i) == QChar('}')) {
-            if (!groupWidthFactors.empty()) {
-                widthFactor = groupWidthFactors.back();
-                groupWidthFactors.pop_back();
+        if (m_data.text.at(i) == QChar('}')) {
+            if (!groups.empty()) {
+                widthFactor = groups.back().first;
+                font = groups.back().second;
+                groups.pop_back();
             }
             continue;
         }
@@ -863,13 +893,13 @@ void RS_MText::update() {
             case 0x20:
                 // Space:
                 segments.push_back(
-          {LC_BidiSegment::Space, QChar(' '), nullptr, spaceWidth * widthFactor, {}, {}, widthFactor});
+          {LC_BidiSegment::Space, QChar(' '), nullptr, spaceWidth * widthFactor, {}, {}});
                 break;
 
             case 0x09:
                 // Tab: advances to the next tab stop, see flushBidiLine()
                 segments.push_back(
-          {LC_BidiSegment::Tab, QChar('\t'), nullptr, g_rightToLeftTabSpaces * spaceWidth, {}, {}});
+          {LC_BidiSegment::Tab, QChar('\t'), nullptr, g_rightToLeftTabSpaces * spaceWidth * widthFactor, {}, {}});
                 break;
 
             case 0x5C: {
@@ -894,42 +924,6 @@ void RS_MText::update() {
                         handled = true;
                         break;
 
-                    case '~':
-                        // a space that does not break
-                        segments.push_back(
-          {LC_BidiSegment::Space, QChar(' '), nullptr, spaceWidth * widthFactor, {}, {}, widthFactor});
-                        handled = true;
-                        break;
-
-                    case 'L': // underline on and off
-                    case 'l':
-                    case 'O': // overline
-                    case 'o':
-                    case 'K': // strike through
-                    case 'k':
-                        // not drawn: the lines are not there yet
-                        handled = true;
-                        break;
-
-                    case 'H': // height
-                    case 'T': // tracking
-                    case 'Q': // oblique angle
-                    case 'C': // colour by index
-                    case 'c': // colour by value
-                    case 'A': { // alignment in the line
-                        // Not applied yet: the text is drawn as if the command
-                        // were not there, as toPlainLine() reads it.
-                        const qsizetype commandEnd = valueCommandEnd(m_data.text, i);
-                        if (commandEnd < 0) {
-                            // not a command: drawn like any other text
-                            --i;
-                            break;
-                        }
-                        i = commandEnd;
-                        handled = true;
-                        break;
-                    }
-
                     case 'p': {
                         // paragraph properties such as "\pi-12,l12,t12;": not drawn
                         const qsizetype commandEnd = paragraphCommandEnd(m_data.text, i);
@@ -944,30 +938,51 @@ void RS_MText::update() {
                         break;
                     } // inner case 'p'
 
-                    case 'W': {
-                        // width factor "\W0.8;", or relative to the current one "\W0.8x;"
+                    case 'L': // underline, overline, strike through on and off:
+                    case 'l': // not drawn yet
+                    case 'O':
+                    case 'o':
+                    case 'K':
+                    case 'k':
+                        handled = true;
+                        break;
+
+                    case '~': // a space that does not break
+                        segments.push_back(
+          {LC_BidiSegment::Space, QChar(' '), nullptr, spaceWidth * widthFactor, {}, {}});
+                        handled = true;
+                        break;
+
+                    case 'W': // width factor "\W0.8;", or relative to the current one "\W0.8x;"
+                    case 'H': // height, tracking, oblique angle, colour, alignment in the
+                    case 'T': // line: not applied yet, and not drawn, as toPlainLine() reads them
+                    case 'Q':
+                    case 'C':
+                    case 'c':
+                    case 'A': {
                         const qsizetype commandEnd = valueCommandEnd(m_data.text, i);
                         if (commandEnd < 0) {
                             // not a command: drawn like any other text
                             --i;
                             break;
                         }
-                        QString value = m_data.text.mid(i + 1, commandEnd - i - 1);
-                        const bool relative = value.endsWith(QChar('x'));
-                        if (relative) {
-                            value.chop(1);
-                        }
-                        bool ok = false;
-                        const double factor = value.toDouble(&ok) * (relative ? widthFactor : 1.0);
-                        // A command that sets no width, such as "\W0;", is not
-                        // drawn either, as in toPlainLine().
-                        if (ok && std::isfinite(factor) && factor > RS_TOLERANCE) {
-                            widthFactor = factor;
+                        if (ch == 'W') {
+                            QString value = m_data.text.mid(i + 1, commandEnd - i - 1);
+                            const bool relative = value.endsWith(QChar('x'));
+                            if (relative) {
+                                value.chop(1);
+                            }
+                            bool ok = false;
+                            const double factor = value.toDouble(&ok) * (relative ? widthFactor : 1.0);
+                            // a command that sets no width, such as "\W0;", is not drawn either
+                            if (ok && std::isfinite(factor) && factor > RS_TOLERANCE) {
+                                widthFactor = factor;
+                            }
                         }
                         i = commandEnd;
                         handled = true;
                         break;
-                    } // inner case 'W'
+                    }
 
                     case '{':
                     case '}':
@@ -980,34 +995,39 @@ void RS_MText::update() {
 
                     case 'f':
                     case 'F': {
-                        if (ch == 'f' && i + 1 < m_data.text.size() && m_data.text.at(i + 1) == QChar('{')) {
-                            // font change
-                            //  \f{symbol} changes font to symbol
-                            //  \f{} sets font to standard
-                            // "\f{" without its "}" is left out, as in toPlainLine()
-                            const qsizetype closing =
-                                QStringView(m_data.text).mid(i + 2, g_maxInlineCommandLength).indexOf(QChar('}'));
-                            if (closing >= 0) {
-                                const QString fontName = m_data.text.mid(i + 2, closing);
-                                const auto requestedFont = RS_FONTLIST->requestFont(fontName);
-                                font = requestedFont != nullptr ? requestedFont : RS_FONTLIST->requestFont("standard");
+                        // font change
+                        //  \f{symbol} changes font to symbol
+                        //  \f{} sets font to standard
+                        ++i;
+                        if (ch == 'F' || i >= m_data.text.size() || '{' != m_data.text.at(i).unicode()) {
+                            // a font of the file, such as "\fArial|b0|i0|c0|p34;" or
+                            // "\Fromans.shx;": not applied yet, and not drawn
+                            const qsizetype commandEnd = fontCommandEnd(m_data.text, i);
+                            if (commandEnd < 0) {
+                                // not a command: drawn like any other text, from its backslash
+                                i -= 2;
+                                break;
                             }
-                            i = closing < 0 ? i + 1 : i + 2 + closing;
-                            handled = true;
-                            break;
+                            i = commandEnd;
+                            continue;
                         }
-                        // A font of the file, such as "\fArial|b0|i0|c0|p34;" or
-                        // "\Fromans.shx;": not applied yet, the text keeps the
-                        // font of its style.
-                        const qsizetype commandEnd = fontCommandEnd(m_data.text, i + 1);
-                        if (commandEnd < 0) {
-                            // not a command: drawn like any other text
-                            --i;
-                            break;
+
+                        const qsizetype closing =
+                            QStringView(m_data.text).mid(i + 1, g_maxInlineCommandLength).indexOf(QChar('}'));
+                        if (closing >= 0) {
+                            const qsizetype j = i + 1 + closing;
+                            QString fontName = m_data.text.mid(i + 1, j - i - 1);
+
+                            const auto requestedFont = RS_FONTLIST->requestFont(fontName);
+                            if (requestedFont != nullptr) {
+                                font = requestedFont;
+                            }
+                            else {
+                                font = RS_FONTLIST->requestFont("standard");
+                            }
+                            i = j;
                         }
-                        i = commandEnd;
-                        handled = true;
-                        break;
+                        continue;
                     } // inner case 'f','F'
 
                     case 'S': {
@@ -1239,11 +1259,8 @@ double RS_MText::flushBidiLine(LC_TextLine &oneLine,
       case LC_BidiSegment::Stack: {
         // The parts are measured from where they start, so that blanks in front
         // of a numerator widen the stack rather than push it into what follows.
-        // the parts of a stack are texts of their own: hand the width factor
-        // on, exactly and without an exponent, which "\W" does not read
-        const QString widthPrefix = seg.widthFactor == 1.0
-            ? QString{}
-            : QStringLiteral("\\W%1;").arg(formatWidthFactor(seg.widthFactor));
+        // The parts are texts of their own: they get the width factor too.
+        const QString widthPrefix = widthFactorCommand(seg.widthFactor);
         double upperWidth = 0.0;
         if (!seg.upperText.isEmpty()) {
           RS_MText *upper = createUpperLower(

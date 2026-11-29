@@ -12990,7 +12990,7 @@ void RS_FilterDXFRW::buildInsertAttribPlan() {
       return true;
     return text->rtti() == RS2::EntityText
                ? static_cast<const RS_Text *>(text)->getText().isEmpty()
-               : static_cast<const RS_MText *>(text)->getText().isEmpty();
+               : RS_MText::toPlainLine(static_cast<const RS_MText *>(text)->getText()).isEmpty();
   };
   const auto scan = [this, &showsNothing](RS_EntityContainer *container) {
     if (container == nullptr)
@@ -32205,8 +32205,10 @@ void RS_FilterDXFRW::writeMText(const RS_MText *t) {
       dist = dist * -1;
     }
     for (int i = 0; i < txtList.size(); ++i) {
-      if (!txtList.at(i).isEmpty()) {
-        text->text = toDxfString(txtList.at(i), m_dwgW == nullptr).toUtf8().data();
+      // a TEXT holds no MTEXT codes
+      const QString line = RS_MText::toPlainLine(txtList.at(i));
+      if (!line.isEmpty()) {
+        text->text = toDxfString(line, m_dwgW == nullptr).toUtf8().data();
         RS_Vector inc = RS_Vector::polar(dist * i, t->getAngle() + M_PI_2);
         if (setSec) {
           text->secPoint.x += inc.x;
@@ -34301,11 +34303,7 @@ QString RS_FilterDXFRW::toDxfSingleLineString(const QString &str,
  * Converts a DXF encoded string into a native Unicode string.
  *
  * The groups "{...}" and the formatting commands of MTEXT stay in the text:
- * RS_MText draws without them what it does not apply, a group ends the
- * commands inside it, and the text goes back to the file as it came. Taking
- * "{\fArial;", "{\H2x;" or "{\C1;" groups apart here lost their values on
- * every save and let what followed them inside the group, such as a width
- * factor, run on past the group.
+ * RS_MText ends the commands of a group with it, and the next save keeps them.
  */
 QString RS_FilterDXFRW::toNativeString(const QString &data) {
   // Run BEFORE the \P/\~ pass so ^J (LF), ^M (CR), ^I (TAB) decode first;

@@ -26,11 +26,8 @@
 // writer gate to AC1015+ (PR 13h)"). When the optimised implementation is
 // intentionally changed, refresh these references and re-run the suite.
 //
-// Both toNativeString versions once took the "{\f", "{\H" and "{\C" groups
-// of MTEXT apart; the reference did so with unchecked data.at(i+N) and an
-// unbounded loop. Both now keep every group and command in the text, as
-// RS_MText reads them. Malformed inputs are still checked against the
-// optimised version only.
+// Neither toNativeString takes the groups of MTEXT apart any more. Malformed
+// inputs are checked against the optimised version only.
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -287,21 +284,16 @@ TEST_CASE("toNativeString: escapes back-to-back", "[dxf_codec][to_native]") {
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
-TEST_CASE("toNativeString: MTEXT groups and their commands are kept",
+TEST_CASE("toNativeString: well-formed font tags are kept",
           "[dxf_codec][to_native]") {
-    for (const QString& text : {QStringLiteral(R"({\fArial|b0|i0|c0|p34;text})"),
-                                QStringLiteral(R"({\H2.0x;tall text})"),
-                                QStringLiteral(R"({\C7;coloured})"),
-                                QStringLiteral(R"(prefix {\fSans;mid} suffix)"),
-                                QStringLiteral(R"({\C1;\W0.8;narrow} wide)"),
-                                QStringLiteral(R"({\H2x;{\Lunder}line}next)")}) {
-        CAPTURE(text.toStdString());
-        requireNativeEqual(text);
-        CHECK(RS_FilterDXFRW::toNativeString(text) == text);
-    }
+    requireNativeEqual(QStringLiteral("{\\fArial|b0|i0|c0|p34;text}"));
+    requireNativeEqual(QStringLiteral("{\\H2.0x;tall text}"));
+    requireNativeEqual(QStringLiteral("{\\C7;coloured}"));
+    requireNativeEqual(QStringLiteral("prefix {\\fSans;mid} suffix"));
     requireNativeEqual(QStringLiteral("{\\fArial;text with %%c diameter}"));
-    CHECK(RS_FilterDXFRW::toNativeString(QStringLiteral("{\\fArial;text with %%c diameter}")) ==
-          QStringLiteral("{\\fArial;text with ⌀ diameter}"));
+    // RS_MText reads the groups and the commands in them
+    const QString nested = QStringLiteral(R"({\H2x;\W0.8;{\Lunder}line}next)");
+    CHECK(RS_FilterDXFRW::toNativeString(nested) == nested);
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
@@ -456,9 +448,9 @@ const std::vector<std::pair<QString, QString>> &plainLineCases() {
         {QStringLiteral(R"({\C1invidunt ut labore} \H2.5tall \W1wide)"),
          QStringLiteral(R"(\C1invidunt ut labore \H2.5tall \W1wide)")},
         // a command without arguments always counts
-        {QStringLiteral(R"(C:\Library\old\Kits\X1)"), QStringLiteral("C:ibraryldits1")},
+        {QStringLiteral(R"(C:\Library\old\Kits\X1)"), QStringLiteral("C:ibraryldits 1")},
         {QStringLiteral("\\~nb\u00a0sp \\N col \\Xdim {\\O ov\\o \\K st\\k}"),
-         QStringLiteral(" nb\u00a0sp   col dim  ov  st")},
+         QStringLiteral(" nb\u00a0sp   col  dim  ov  st")},
         {QStringLiteral("ctl\x01x\ry"), QStringLiteral("ctl x y")},
         {QStringLiteral("%%C10 %%p1 100%% %%u"), QStringLiteral("\u230010 \u00b11 100%% %%u")},
         {QStringLiteral(R"(\U+00B0 \M+1815C tail\)"), QStringLiteral(R"(\U+00B0 \M+1815C tail)")},

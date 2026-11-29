@@ -2623,6 +2623,19 @@ TEST_CASE("an attribute text without its block reference is written as text",
         }
     }
 
+    // codes alone show nothing, like an empty text
+    SECTION("a multi-line attribute text of codes only") {
+        AttributeDxf fixture;
+        fixture.m_handles = true;
+        fixture.m_text = R"({\fArial;})";
+        EditableDrawing drawing;
+        load(bench, fixture, drawing, "codes_only");
+        drawing.erase(only<RS_Insert>(drawing, RS2::EntityInsert));
+        const auto file = save(bench, drawing, "codes_only_erased", target("dxf2018"));
+        checkWrittenDxf(file);
+        CHECK(lc::test::dxfRecords(file, "MTEXT").empty());
+    }
+
     // A text has neither an elevation nor a thickness, and it lies in the
     // plane of the drawing. Its attribute had all of that, and the record of
     // the text has a place for each: 30 and 31 for the two points, 39, and
