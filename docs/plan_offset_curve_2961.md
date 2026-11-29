@@ -341,6 +341,10 @@ missing runner as such; do not count an unexecuted profile as a pass.
 
 ## Recent Evidence
 
+- CI commit `8876f5e81` builds the focused Trim test target separately on
+  Linux and runs the two-stage diagnostic regression with `NoAssertions`
+  enabled. `actionlint` passed and the same command passed **46 assertions**
+  locally on macOS; the Linux result remains pending exact-head CI.
 - Diagnostic commit `efa4d4ab3` records the number of Trim worker requests
   submitted, client outcomes delivered and worker elapsed time in a failure
   outcome and action warning. The counts distinguish a last successful client
