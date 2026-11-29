@@ -1163,6 +1163,21 @@ void RS_Entity::mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& a
   });
 }
 
+
+void RS_Entity::stretchDrwExtData(const RS_Vector& firstCorner, const RS_Vector& secondCorner,
+                                  const RS_Vector& offset) {
+  if (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0)
+    return;
+  transformDrwCoordinates(m_pImpl->drwExtData, [&](int code, DRW_Coord& coord) {
+    if (code != 1011 || !RS_Vector{coord.x, coord.y, coord.z}.isInWindow(firstCorner, secondCorner))
+      return false;
+    coord.x += offset.x;
+    coord.y += offset.y;
+    coord.z += offset.z;
+    return true;
+  });
+}
+
 quint32 RS_Entity::materialHandle() const { return m_pImpl->m_materialHandle; }
 void RS_Entity::setMaterialHandle(quint32 h) { m_pImpl->m_materialHandle = h; }
 quint32 RS_Entity::plotStyleHandle() const {

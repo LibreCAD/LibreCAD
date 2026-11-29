@@ -19620,3 +19620,64 @@ TEST_CASE("Mirroring a polyline copy reflects XDATA by coordinate role", "[copy]
     CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(5));
     CHECK(copy->getDrwExtData()[2]->content.v->y == Catch::Approx(5));
 }
+
+TEST_CASE("Stretching a polyline copy moves only XDATA positions in the window", "[copy][xdata][polyline][system-codec]") {
+    RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{4, 4}, false));
+    source.addVertex(RS_Vector{0, 0}, 0.0, false);
+    source.addVertex(RS_Vector{4, 4}, 0.0, false);
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 5}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{4, 4, 6}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{10, 10, 3}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{2, 2, 7}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+        std::make_shared<DRW_Variant>(1010, DRW_Coord{2, 2, 8}),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    copy->stretch(RS_Vector{4, 4}, RS_Vector{0, 0}, RS_Vector{0, 0, 0});
+    CHECK(copy->getDrwExtData()[1] == source.getDrwExtData()[1]);
+    copy->stretch(RS_Vector{4, 4}, RS_Vector{0, 0}, RS_Vector{3, -1, 2});
+    const auto& original = source.getDrwExtData();
+    const auto& stretched = copy->getDrwExtData();
+    REQUIRE(stretched.size() == original.size());
+    for (const auto index : {1u, 2u}) {
+        REQUIRE(stretched[index]->content.v != nullptr);
+        CHECK(stretched[index] != original[index]);
+        CHECK(sibling->getDrwExtData()[index] == original[index]);
+    }
+    CHECK(stretched[1]->content.v->x == Catch::Approx(5));
+    CHECK(stretched[1]->content.v->y == Catch::Approx(1));
+    CHECK(stretched[1]->content.v->z == Catch::Approx(7));
+    CHECK(stretched[2]->content.v->x == Catch::Approx(7));
+    CHECK(stretched[2]->content.v->y == Catch::Approx(3));
+    CHECK(stretched[2]->content.v->z == Catch::Approx(8));
+    for (const auto index : {3u, 4u, 5u, 6u, 7u}) CHECK(stretched[index] == original[index]);
+    CHECK(original[1]->content.v->x == Catch::Approx(2));
+    auto* movedPolyline = dynamic_cast<RS_Polyline*>(copy.get());
+    REQUIRE(movedPolyline != nullptr);
+    CHECK(movedPolyline->getStartpoint().x == Catch::Approx(source.getStartpoint().x + 3));
+    CHECK(movedPolyline->getStartpoint().y == Catch::Approx(source.getStartpoint().y - 1));
+    CHECK(movedPolyline->getEndpoint().x == Catch::Approx(source.getEndpoint().x + 3));
+    CHECK(movedPolyline->getEndpoint().y == Catch::Approx(source.getEndpoint().y - 1));
+    const auto* movedSegment = dynamic_cast<const RS_Line*>(movedPolyline->firstEntity());
+    const auto* originalSegment = dynamic_cast<const RS_Line*>(source.firstEntity());
+    REQUIRE(movedSegment != nullptr);
+    REQUIRE(originalSegment != nullptr);
+    CHECK(movedSegment->getStartpoint() == originalSegment->getStartpoint() + RS_Vector{3, -1, 2});
+    CHECK(movedSegment->getEndpoint() == originalSegment->getEndpoint() + RS_Vector{3, -1, 2});
+    CHECK(((movedSegment->getStartpoint() == movedPolyline->getStartpoint() &&
+            movedSegment->getEndpoint() == movedPolyline->getEndpoint()) ||
+           (movedSegment->getStartpoint() == movedPolyline->getEndpoint() &&
+            movedSegment->getEndpoint() == movedPolyline->getStartpoint())));
+    const std::unique_ptr<RS_Entity> partial{source.clone()};
+    partial->stretch(RS_Vector{0, 0}, RS_Vector{3, 3}, RS_Vector{3, -1, 2});
+    CHECK(partial->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+    CHECK(partial->getDrwExtData()[2] == original[2]);
+    CHECK(partial->getDrwExtData()[3] == original[3]);
+    copy->stretch(RS_Vector{0, 0}, RS_Vector{8, 4}, RS_Vector{-3, 1, -2});
+    CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+    CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(4));
+}
