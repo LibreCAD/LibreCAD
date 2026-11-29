@@ -21833,6 +21833,86 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     REQUIRE(filter.fileImport(graphic, QString::fromUtf8(input), RS2::FormatDWG2010));
     const auto& metadata = graphic.dwgAdvancedMetadata();
     REQUIRE(metadata.buildDwgSourceGraph().complete());
+#ifdef LIBDXFRW_HAS_DXF_STAGED_DEFAULT_MATERIAL_INSPECTOR
+    // Qualify the bridge from consumer-owned immutable source snapshots to
+    // writable codec values. This isolated output does not authorize replay
+    // of the drawing's root dictionary, HEADER or other object graphs.
+    REQUIRE(metadata.materials().size() == 3u);
+    std::vector<DRW_Material> sourceMaterials;
+    for (const auto& record : metadata.materials()) {
+        REQUIRE(record.dwgMaterialSnapshot);
+        REQUIRE(record.dwgMaterialSnapshot->hasCompleteDwgSemanticFields());
+        REQUIRE(record.dwgMaterialSnapshot->dwgRawDataVersion() == DRW::AC1024);
+        sourceMaterials.push_back(*record.dwgMaterialSnapshot);
+    }
+    struct MaterialSnapshotWriter final : RS_FilterDXFRW {
+        dxfRW& output;
+        std::vector<DRW_Material> values;
+        bool emitted = false;
+        MaterialSnapshotWriter(dxfRW& writer, const std::vector<DRW_Material>& source)
+            : output(writer), values(source) {}
+        void writeHeader(DRW_Header&) override {}
+        void writeBlockRecords() override {}
+        void writeBlocks() override {}
+        void writeEntities() override {}
+        void writeLTypes() override {}
+        void writeLayers() override {}
+        void writeTextstyles() override {}
+        void writeVports() override {}
+        void writeDimstyles() override {}
+        void writeAppId() override {}
+        void writeViews() override {}
+        void writeUCSs() override {}
+        void writeObjects() override {
+            emitted = true;
+            for (auto& material : values)
+                if (!output.writeMaterial(&material)) emitted = false;
+        }
+        bool finalizeDxfWrite() override { return emitted; }
+    };
+    const lc::test::OutputDirectory snapshotDirectory("lc_ac1024_material_snapshot_output");
+    for (bool binary : {false, true}) {
+        const auto path = snapshotDirectory.file(binary ? "binary.dxf" : "ascii.dxf");
+        dxfRW writer(path.string().c_str());
+        MaterialSnapshotWriter adapter(writer, sourceMaterials);
+        DRW_Dictionary dictionary;
+        dictionary.handle = 0xB00u;
+        dictionary.parentHandle = 0xCu;
+        for (std::size_t i = 0; i < adapter.values.size(); ++i) {
+            auto& material = adapter.values[i];
+            material.handle = static_cast<std::uint32_t>(0xA00u + i);
+            material.parentHandle = dictionary.handle;
+            material.reactorHandles = {dictionary.handle};
+            dictionary.m_entries.push_back({material.m_name, material.handle});
+        }
+        writer.setNamedDictObjects({dictionary});
+        writer.setRootDictEntries({{"ACAD_MATERIAL", writer.toHexStrHandle(dictionary.handle)}});
+        bool alterExpected = true;
+        unsigned inspections = 0;
+        REQUIRE(writer.setDxfObjectsWriteInspector([&](const dxfRW::DxfObjectsWriteView& view) {
+            ++inspections;
+            auto expected = adapter.values;
+            if (alterExpected) expected.front().m_diffuseColorValue ^= 1u;
+            std::vector<const DRW_Material*> pointers;
+            for (const auto& material : expected) pointers.push_back(&material);
+            return writer.inspectDxfDefaultMaterialRecords(view, pointers);
+        }));
+        const std::string sentinel = "unchanged destination";
+        writeText(path.string(), sentinel);
+        CHECK_FALSE(writer.write(&adapter, DRW::AC1024, binary));
+        CHECK(lc::test::fileBytes(path) == sentinel);
+        REQUIRE(inspections == 1u);
+        alterExpected = false;
+        REQUIRE(writer.write(&adapter, DRW::AC1024, binary));
+        CHECK(inspections == 2u);
+        CHECK(lc::test::fileBytes(path) != sentinel);
+        for (std::size_t i = 0; i < sourceMaterials.size(); ++i) {
+            CHECK(sourceMaterials[i].handle == metadata.materials()[i].dwgMaterialSnapshot->handle);
+            CHECK(sourceMaterials[i].dwgRawData() == metadata.materials()[i].dwgMaterialSnapshot->dwgRawData());
+        }
+        lc::test::keepForInspection(path);
+    }
+#endif
 #ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
     REQUIRE(metadata.dwgHeaderMaterialSource());
     REQUIRE_FALSE(metadata.dwgHeaderMaterialSourceFailed());
