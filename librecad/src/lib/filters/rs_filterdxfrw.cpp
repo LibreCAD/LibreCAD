@@ -7558,7 +7558,12 @@ void recordMaterialSimpleDelivery(RS_Graphic *graphic, dxfRW *reader, RS_EntityC
     metadata.markDxfMaterialEntitySourcesUnavailable();
   else {
     metadata.addDxfMaterialSimpleDelivery(source.handle, block != nullptr, kind, false);
-    metadata.addDxfMaterialTypedColor(source.handle, source.color, source.color24);
+    // Block source records are published before child delivery. Non-default
+    // block widths are not admitted, even when group 370 was omitted.
+    if (block && source.lWeight != DRW_LW_Conv::widthByLayer)
+      metadata.markDxfMaterialEntitySourcesUnavailable();
+    metadata.addDxfMaterialTypedColor(source.handle, source.color, source.color24,
+                                      DRW_LW_Conv::lineWidth2dxfInt(source.lWeight));
   }
 }
 }
@@ -12949,15 +12954,49 @@ bool isDefaultMaterialPlotSource(const QByteArray &bytes, const DRW_DxfIdentityS
 
 // A simple-profile early exit must not make explicit replay skip source checks.
 bool hasUnverifiedMaterialAttributes(const std::vector<DRW_DxfPhysicalEntitySource> &records,
-                                    const LC_DwgAdvancedMetadata &metadata) {
-  return std::any_of(records.begin(), records.end(), [&](const DRW_DxfPhysicalEntitySource &record) {
-    return std::any_of(record.groups.begin(), record.groups.end(), [&](const DRW_Variant &group) {
-      if (group.code() == 370 || group.code() == 420) return true;
-      std::uint32_t handle = 0;
-      return group.code() == 5 && parseDxfCarrierHandle(group, handle) &&
-             metadata.dxfMaterialTrueColorFallback(handle);
-    });
-  });
+                                     const LC_DwgAdvancedMetadata &metadata,
+                                     const QByteArray &bytes, bool binary) {
+  for (const auto &record : records) {
+    if (record.groups.size() != record.rawValues.size() || record.groups.size() != record.spans.size())
+      return true;
+    bool common = false, seenWidth = false;
+    unsigned depth = 0;
+    for (std::size_t i = 0; i < record.groups.size(); ++i) {
+      const auto &group = record.groups[i];
+      if (group.code() == 102) {
+        if (group.type() != DRW_Variant::STRING || !group.content.s) return true;
+        const auto &value = *group.content.s;
+        if (!value.empty() && value.front() == '{') { if (++depth > 64u) return true; }
+        else if (value == "}" && depth) --depth;
+        else return true;
+      } else if (!depth && group.code() == 100)
+        common = group.type() == DRW_Variant::STRING && group.content.s && *group.content.s == "AcDbEntity";
+      else if (group.code() == 420) return true;
+      else if (group.code() == 370) {
+        const auto &span = record.spans[i];
+        if (binary || depth || !common || seenWidth || group.type() != DRW_Variant::INTEGER || group.content.i != -1 ||
+            span.beginOffset >= span.endOffset || span.endOffset > static_cast<std::size_t>(bytes.size()))
+          return true;
+        seenWidth = true;
+        const auto chunk = bytes.mid(static_cast<int>(span.beginOffset), static_cast<int>(span.endOffset - span.beginOffset));
+        const auto first = chunk.indexOf('\n');
+        const auto second = first < 0 ? -1 : chunk.indexOf('\n', first + 1);
+        if (first < 0 || second != chunk.size() - 1) return true;
+        auto raw = chunk.mid(first + 1, second - first - 1);
+        if (raw.endsWith('\r')) raw.chop(1);
+        bool validCode = false, validWidth = false;
+        const int code = chunk.left(first).trimmed().toInt(&validCode);
+        const int width = raw.trimmed().toInt(&validWidth);
+        if (!validCode || code != 370 || !validWidth || width != -1 ||
+            raw.toStdString() != record.rawValues[i]) return true;
+      } else if (!depth && group.code() == 5) {
+        std::uint32_t handle = 0;
+        if (parseDxfCarrierHandle(group, handle) && metadata.dxfMaterialTrueColorFallback(handle)) return true;
+      }
+    }
+    if (depth) return true;
+  }
+  return false;
 }
 
 // The ordinary-save route initially admits only a physically complete,
@@ -13157,7 +13196,7 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
       return false;
     const auto *typed = graphic.dwgAdvancedMetadata().dxfMaterialTrueColorFallback(handle);
     if ((trueColor >= 0 && (!typed || typed->first != colorIndex || typed->second != trueColor)) ||
-        (trueColor < 0 && typed)) {
+        (trueColor < 0 && typed && typed->second != LC_DwgAdvancedMetadata::DxfMaterialIndexedWidthMarker)) {
       sourceConflict = true;
       return false;
     }
@@ -13905,7 +13944,7 @@ void RS_FilterDXFRW::addDxfEntitiesSource(const DRW_DxfEntitiesSource &source) {
       metadata.rejectDxfMaterialAutomaticReplay();
       // The simple-profile checker can stop before reaching appearance fields.
       // Explicit replay must not bypass source/delivery comparisons.
-      if (sourceConflict || hasUnverifiedMaterialAttributes(source.records, metadata))
+      if (sourceConflict || hasUnverifiedMaterialAttributes(source.records, metadata, m_dxfAutomaticMaterialBytes, source.binary))
         metadata.markDxfMaterialEntitySourcesUnavailable();
     } else {
       metadata.setDxfMaterialTrueColorFallbacks(std::move(fallbacks));
@@ -13924,7 +13963,7 @@ void RS_FilterDXFRW::addDxfBlockChildrenSource(const DRW_DxfBlockChildrenSource 
   auto &metadata = m_graphic->dwgAdvancedMetadata();
   metadata.addDxfMaterialPhysicalScope(true);
   // Block children have no matching simple-profile appearance validation yet.
-  if (hasUnverifiedMaterialAttributes(source.records, metadata))
+  if (hasUnverifiedMaterialAttributes(source.records, metadata, m_dxfAutomaticMaterialBytes, source.binary))
     metadata.markDxfMaterialEntitySourcesUnavailable();
 #ifdef LIBDXFRW_HAS_DXF_BLOCK_RECORD_SOURCE_SELECTOR
   const auto space = m_automaticMaterialSpaces.find(source.blockRecord);

@@ -2954,21 +2954,26 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
       }
       struct ColorProbe : RS_FilterDXFRW {
         bool alterTyped = false, alterTypedAci = false, alterTypedWidth = false, alterPhysical = false, alterFallback = false, alterPhysicalWidth = false;
+        bool forceDefaultWidth = false, forgeDefaultWidth = false;
         bool explicitReplay = false;
         bool wantsDxfSparseMaterialRawReplay() const noexcept override { return explicitReplay; }
         void addPoint(const DRW_Point &value) override {
           auto changed = value; if (alterTyped) changed.color24 ^= 1;
           if (alterTypedAci) changed.color = value.color == 1 ? 2 : 1;
           if (alterTypedWidth) changed.lWeight = DRW_LW_Conv::width08;
+          if (forceDefaultWidth) changed.lWeight = DRW_LW_Conv::widthByLayer;
           RS_FilterDXFRW::addPoint(changed);
         }
         void addDxfEntitiesSource(const DRW_DxfEntitiesSource &value) override {
           auto changed = value;
-          if (alterPhysical || alterFallback || alterPhysicalWidth) for (auto &record : changed.records)
+          if (alterPhysical || alterFallback || alterPhysicalWidth || forgeDefaultWidth) for (auto &record : changed.records)
             if (record.name == "POINT") for (std::size_t i = 0; i < record.groups.size(); ++i) {
               if (alterPhysical && record.groups[i].code() == 420) record.rawValues[i] = "12345";
               if (alterFallback && record.groups[i].code() == 62) record.rawValues[i] = "999";
               if (alterPhysicalWidth && record.groups[i].code() == 370) record.rawValues[i] = "30";
+              if (forgeDefaultWidth && record.groups[i].code() == 370) {
+                record.groups[i] = DRW_Variant(370, std::int32_t{-1}); record.rawValues[i] = "-1";
+              }
             }
           RS_FilterDXFRW::addDxfEntitiesSource(changed);
         }
@@ -3044,8 +3049,45 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         { std::ifstream retained(output, std::ios::binary);
           CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
       }
+      // Even coordinated typed/observer changes cannot replace the original
+      // non-default physical field with a forged BYLAYER observation.
+      writeText(source, indexedNonSimple); probe.alterTypedWidth = false;
+      probe.forceDefaultWidth = probe.forgeDefaultWidth = true;
+      RS_Graphic forgedDefault;
+      REQUIRE(probe.fileImport(forgedDefault, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(forgedDefault, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      probe.forceDefaultWidth = probe.forgeDefaultWidth = false;
+      auto omittedWidth = indexedNonSimple;
+      const auto weightAt = omittedWidth.find("370\n25\n"); REQUIRE(weightAt != std::string::npos);
+      omittedWidth.erase(weightAt, std::string("370\n25\n").size());
+      writeText(source, omittedWidth); probe.alterTypedWidth = true;
+      RS_Graphic omittedWidthConflict;
+      REQUIRE(probe.fileImport(omittedWidthConflict, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(omittedWidthConflict, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      probe.alterTypedWidth = false;
+      RS_Graphic omittedWidthRetry;
+      REQUIRE(probe.fileImport(omittedWidthRetry, QString::fromStdString(source), format));
+      REQUIRE(probe.fileExport(omittedWidthRetry, QString::fromStdString(output), format));
+      CHECK(recordGroupValues(output, "POINT", "370") == std::vector<std::string>{"-1"});
+      CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{"1"});
+      CHECK(recordGroupValues(output, "POINT", "420").empty());
+      { const auto materials = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+        CHECK(recordGroupValues(output, "POINT", "347") == std::vector<std::string>{materials.front()}); }
+      if (const char *prefix = std::getenv("LIBRECAD_KEEP_OMITTED_WIDTH_RETRY"))
+        std::filesystem::copy_file(output, std::string(prefix) + version + ".dxf",
+                                   std::filesystem::copy_options::overwrite_existing);
+      RS_Graphic omittedWidthReopened;
+      REQUIRE(probe.fileImport(omittedWidthReopened, QString::fromStdString(output), format));
+      REQUIRE(probe.fileExport(omittedWidthReopened, QString::fromStdString(resaved), format));
+      CHECK(recordGroupValues(resaved, "POINT", "370") == std::vector<std::string>{"-1"});
       writeText(source, indexed);
-      probe.alterTypedWidth = false; probe.alterPhysicalWidth = true;
+      probe.alterPhysicalWidth = true;
       RS_Graphic indexedPhysicalConflict;
       REQUIRE(probe.fileImport(indexedPhysicalConflict, QString::fromStdString(source), format));
       writeText(output, sentinel);
@@ -4092,6 +4134,7 @@ TEST_CASE("Opt-in sparse material binds block entity source ownership",
   ensureSettings();
   const auto source = tmpFile("system_sparse_material_block_source.dxf");
   const auto output = tmpFile("system_sparse_material_block_output.dxf");
+  const auto resaved = tmpFile("system_sparse_material_block_resaved.dxf");
   const std::string sentinel = "preserve block material destination\n";
   writeText(source,
       "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n"
@@ -4108,11 +4151,12 @@ TEST_CASE("Opt-in sparse material binds block entity source ownership",
       "3\nPlainMat\n350\nA1\n0\nMATERIAL\n5\nA1\n330\nA0\n100\nAcDbMaterial\n1\nPlainMat\n94\n63\n"
       "0\nENDSEC\n0\nEOF\n");
   struct OptInFilter : RS_FilterDXFRW {
-    bool suppressUnmaterializedLine = false, alterBlockAci = false;
+    bool suppressUnmaterializedLine = false, alterBlockAci = false, alterBlockWidth = false;
     void addLine(const DRW_Line &line) override {
       if (!suppressUnmaterializedLine || line.handle != 0xA5u) {
         auto delivered = line;
         if (alterBlockAci && line.handle == 0xA2u) delivered.color = 2;
+        if (alterBlockWidth && line.handle == 0xA2u) delivered.lWeight = DRW_LW_Conv::width07;
         RS_FilterDXFRW::addLine(delivered);
       }
     }
@@ -4167,10 +4211,26 @@ TEST_CASE("Opt-in sparse material binds block entity source ownership",
     CHECK_FALSE(filter.fileExport(weightedRefused, QString::fromStdString(output), RS2::FormatDXFRW));
     { std::ifstream retained(output, std::ios::binary);
       CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
-    writeText(source, original);
+    writeText(source, original); filter.alterBlockWidth = true;
+    RS_Graphic omittedBlockConflict;
+    REQUIRE(filter.fileImport(omittedBlockConflict, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(omittedBlockConflict, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    filter.alterBlockWidth = false;
     RS_Graphic retry;
     REQUIRE(filter.fileImport(retry, QString::fromStdString(source), RS2::FormatDXFRW));
     REQUIRE(filter.fileExport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+    CHECK(recordGroupValues(output, "LINE", "370") == std::vector<std::string>{"-1"});
+    const auto materials = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+    CHECK(recordGroupValues(output, "LINE", "347") == std::vector<std::string>{materials.front()});
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_OMITTED_BLOCK_WIDTH_RETRY"))
+      std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+    RS_Graphic reopened;
+    REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+    CHECK(recordGroupValues(resaved, "LINE", "370") == std::vector<std::string>{"-1"});
   }
 #ifdef LIBDXFRW_HAS_DXF_PHYSICAL_IDENTITY_SOURCE_HANDLER
   for (const std::string name : {"BLOCK", "LINE", "ENDBLK"}) {
@@ -4248,7 +4308,7 @@ TEST_CASE("Opt-in sparse material binds block entity source ownership",
     REQUIRE(filter.fileImport(corrected, QString::fromStdString(source), RS2::FormatDXFRW));
     REQUIRE(filter.fileExport(corrected, QString::fromStdString(output), RS2::FormatDXFRW));
   }
-  std::filesystem::remove(source); std::filesystem::remove(output);
+  std::filesystem::remove(source); std::filesystem::remove(output); std::filesystem::remove(resaved);
 }
 #endif
 

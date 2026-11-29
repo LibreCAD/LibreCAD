@@ -4075,13 +4075,17 @@ public:
            m_dxfMaterialPhysicalSimple.size() == m_dxfMaterialPhysicalRecords.size();
   }
   using DxfMaterialTrueColorFallbacks = std::map<std::uint32_t, std::pair<int, int>>;
-  void addDxfMaterialTypedColor(std::uint32_t handle, int aci, int rgb) {
-    if (!m_dxfMaterialPhysicalRequested || rgb < 0) return;
+  // An indexed entity with a non-BYLAYER delivered width also needs a
+  // temporary observation until its physical appearance has been checked.
+  static constexpr int DxfMaterialIndexedWidthMarker = -2;
+  void addDxfMaterialTypedColor(std::uint32_t handle, int aci, int rgb, int width) {
+    if (!m_dxfMaterialPhysicalRequested || (rgb < 0 && width == -1)) return;
     if (!handle || handle == DRW::NoHandle || m_dxfMaterialTrueColorFallbacks.size() >= 4096u) {
       markDxfMaterialEntitySourcesUnavailable(); return;
     }
     try {
-      if (!m_dxfMaterialTrueColorFallbacks.emplace(handle, std::make_pair(aci, rgb)).second)
+      if (!m_dxfMaterialTrueColorFallbacks.emplace(
+              handle, std::make_pair(aci, rgb < 0 ? DxfMaterialIndexedWidthMarker : rgb)).second)
         markDxfMaterialEntitySourcesUnavailable();
     } catch (...) { markDxfMaterialEntitySourcesUnavailable(); }
   }
