@@ -98,6 +98,10 @@
 #if defined(LIBRECAD_SYSTEM_CODEC_TESTS) && defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)
 Q_DECL_HIDDEN LC_DwgAdvancedMetadata::DwgReadEvidence
 lcProjectDwgReadEvidenceForTest(const DwgReadObservations &, bool, DRW::Version);
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+Q_DECL_HIDDEN bool lcAc1024EmptyGroupSourceForTest(
+    const LC_DwgAdvancedMetadata &, const LC_DwgAdvancedMetadata::DictionaryRecord &);
+#endif
 #endif
 
 class LC_DwgReadEvidenceTestAccess {
@@ -21939,6 +21943,49 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     REQUIRE(filter.fileImport(graphic, QString::fromUtf8(input), RS2::FormatDWG2010));
     const auto& metadata = graphic.dwgAdvancedMetadata();
     REQUIRE(metadata.buildDwgSourceGraph().complete());
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+    auto& mutableDictionaries = const_cast<std::vector<LC_DwgAdvancedMetadata::DictionaryRecord>&>(metadata.dictionaries());
+    const auto root = std::find_if(mutableDictionaries.begin(), mutableDictionaries.end(),
+                                   [](const auto& record) { return record.parentHandle == 0; });
+    REQUIRE(root != mutableDictionaries.end());
+    const auto groupEntry = std::find_if(root->entries.begin(), root->entries.end(),
+                                         [](const auto& entry) { return entry.name == "ACAD_GROUP"; });
+    REQUIRE(groupEntry != root->entries.end());
+    const auto group = std::find_if(mutableDictionaries.begin(), mutableDictionaries.end(),
+                                    [&](const auto& record) { return record.handle == groupEntry->handle; });
+    REQUIRE(group != mutableDictionaries.end());
+    REQUIRE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    const auto originalEntry = *groupEntry;
+    groupEntry->dxfHandleCode = 350;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *groupEntry = originalEntry;
+    groupEntry->handle = 0;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *groupEntry = originalEntry;
+    const auto originalGroup = *group;
+    group->parentHandle ^= 1u;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->cloning = 2;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->xDictHandle = 0x123u;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->xDictFlag = 0;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->entries.push_back({"unexpected", 0x123u});
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->typedPayloadComplete = false;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->reactorHandles.push_back(root->handle);
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    CHECK(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+#endif
 #if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)
     REQUIRE(metadata.dwgReadEvidence().available);
     CHECK(metadata.dwgReadEvidence().readSucceeded);

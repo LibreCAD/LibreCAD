@@ -3600,6 +3600,36 @@ bool ac1024LayerMaterialSourceMatches(const LC_DwgAdvancedMetadata &metadata,
     defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
 DRW_Dictionary dictionaryFromMetadata(const LC_DwgAdvancedMetadata::DictionaryRecord &record);
 
+// The writer regenerates ACAD_GROUP at D. Bind the empty typed dictionary
+// and its membership receipt; physical group-body and output proof remain
+// separate requirements before admitting the graph.
+bool ac1024EmptyGroupSourceMatches(const LC_DwgAdvancedMetadata &metadata,
+                                   const LC_DwgAdvancedMetadata::DictionaryRecord &root) {
+  std::uint32_t groupHandle = 0;
+  for (const auto &entry : root.entries) {
+    if (entry.name != "ACAD_GROUP") continue;
+    // A zero DXF code marks a DWG-origin edge. Its actual role is checked
+    // separately by the bounded physical root-frame inspector.
+    if (groupHandle || !entry.handle || entry.handle == DRW::NoHandle || entry.dxfHandleCode != 0)
+      return false;
+    groupHandle = entry.handle;
+  }
+  if (!groupHandle || !metadata.groups().empty()) return false;
+  const LC_DwgAdvancedMetadata::DictionaryRecord *group = nullptr;
+  for (const auto &candidate : metadata.dictionaries()) {
+    if (candidate.handle != groupHandle) continue;
+    if (group) return false;
+    group = &candidate;
+  }
+  return group && group->handle != root.handle && group->parentHandle == root.handle &&
+      group->replayState == LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed &&
+      group->typedPayloadComplete && group->entries.empty() && group->hardOwner == 0 &&
+      group->cloning == 1 && group->appData.empty() && group->extData.empty() &&
+      group->reactorHandles.empty() && group->numReactors == 0 && !group->xDictHandle &&
+      group->xDictFlag == 1 && !group->hasDsData &&
+      metadata.authorizeDwgDictionarySource(*group).authorized();
+}
+
 // Bind the selected default-material records to both source dictionaries.
 // Target classes and output closure for unrelated root entries remain separate.
 bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
@@ -3626,7 +3656,8 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
       dictionary->replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
       !root->typedPayloadComplete || !dictionary->typedPayloadComplete ||
       !metadata.authorizeDwgDictionarySource(*root).authorized() ||
-      !metadata.authorizeDwgDictionarySource(*dictionary).authorized()) return false;
+      !metadata.authorizeDwgDictionarySource(*dictionary).authorized() ||
+      !ac1024EmptyGroupSourceMatches(metadata, *root)) return false;
   const auto rawFor = [&](std::uint32_t handle) {
     const LC_DwgAdvancedMetadata::RawObjectRecord *result = nullptr;
     for (const auto &item : metadata.rawObjects()) {
@@ -6110,6 +6141,13 @@ lcProjectDwgReadEvidenceForTest(const DwgReadObservations &observations,
   } reader{observations};
   return captureDwgReadEvidence(reader, success, version, 0);
 }
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+Q_DECL_HIDDEN bool lcAc1024EmptyGroupSourceForTest(
+    const LC_DwgAdvancedMetadata &metadata,
+    const LC_DwgAdvancedMetadata::DictionaryRecord &root) {
+  return ac1024EmptyGroupSourceMatches(metadata, root);
+}
+#endif
 #endif
 
 /**
