@@ -8444,6 +8444,21 @@ TEST_CASE("DXF filter registers CLASS records for reconstructed underlays",
   }
   CHECK(classCount == 1);
 
+  if (format == RS2::FormatDXFRW2018) {
+    auto* underlayBlock = new RS_Block(&graphic,
+        RS_BlockData(QStringLiteral("UNDERLAY_CLASS_BLOCK"), RS_Vector{0, 0}, false));
+    auto* blockUnderlay = graphic.getEntityList().front()->clone();
+    blockUnderlay->setSourceHandle(0x104);
+    underlayBlock->addEntity(blockUnderlay);
+    REQUIRE(graphic.addBlock(underlayBlock));
+    graphic.addEntity(new RS_Insert(&graphic,
+        RS_InsertData(QStringLiteral("UNDERLAY_CLASS_BLOCK"), RS_Vector{0, 0},
+                      RS_Vector{1, 1}, 0.0, 1, 1, RS_Vector{0, 0})));
+    const auto blockOutput = directory.file("block-output.dxf");
+    REQUIRE(lc::test::exportDrawing(graphic, blockOutput, format));
+    CHECK(countRecords(blockOutput.string(), recordName) == 3);
+    underlayBlock->markDeleted();
+  }
   for (RS_Entity* entity : graphic)
     entity->setFlag(RS2::FlagDeleted);
   const auto emptyOutput = directory.file("deleted.dxf");
@@ -21475,6 +21490,21 @@ EOF
     RS_FilterDXFRW writer;
     REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
     const auto originalOutput = lc::test::fileBytes(output);
+    RS_Graphic rawBlockDrawing;
+    REQUIRE(lc::test::importDrawing(rawBlockDrawing, input, RS2::FormatDXFRW2018));
+    auto* rawBlock = new RS_Block(&rawBlockDrawing,
+        RS_BlockData(QStringLiteral("RAW_UNDERLAY_BLOCK"), RS_Vector{0, 0}, false));
+    auto* rawBlockUnderlay = clean->clone();
+    rawBlockUnderlay->setSourceHandle(0x32);
+    rawBlock->addEntity(rawBlockUnderlay);
+    REQUIRE(rawBlockDrawing.addBlock(rawBlock));
+    rawBlockDrawing.addEntity(new RS_Insert(&rawBlockDrawing,
+        RS_InsertData(QStringLiteral("RAW_UNDERLAY_BLOCK"), RS_Vector{0, 0},
+                      RS_Vector{1, 1}, 0.0, 1, 1, RS_Vector{0, 0})));
+    const auto rawBlockOutput = base / "raw-underlay-mixed-space.dxf";
+    REQUIRE(writer.fileExport(rawBlockDrawing, QString::fromStdString(rawBlockOutput.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::dxfRecords(rawBlockOutput, "PDFUNDERLAY").size() == 2);
+    lc::test::keepForInspection(rawBlockOutput);
     // A typed definition without its complete dictionary graph must not
     // replace the target with a dangling 340.
     RS_Graphic typedOnly;
@@ -21546,6 +21576,40 @@ EOF
     CHECK(lc::test::dxfRecords(multipleOutput, "PDFUNDERLAY").size() == 2);
     CHECK(lc::test::dxfRecords(multipleOutput, "PDFDEFINITION").size() == 2);
     lc::test::keepForInspection(multipleOutput);
+    RS_Graphic typedMixedSpace;
+    typedMixedSpace.initForNewDocument();
+    typedMixedSpace.addEntity(clean->clone());
+    auto* underlayBlock = new RS_Block(&typedMixedSpace,
+        RS_BlockData(QStringLiteral("TYPED_UNDERLAY_BLOCK"), RS_Vector{0, 0}, false));
+    auto* blockUnderlay = clean->clone();
+    blockUnderlay->setSourceHandle(0x32);
+    underlayBlock->addEntity(blockUnderlay);
+    REQUIRE(typedMixedSpace.addBlock(underlayBlock));
+    typedMixedSpace.addEntity(new RS_Insert(&typedMixedSpace,
+        RS_InsertData(QStringLiteral("TYPED_UNDERLAY_BLOCK"), RS_Vector{0, 0},
+                      RS_Vector{1, 1}, 0.0, 1, 1, RS_Vector{0, 0})));
+    typedMixedSpace.dwgAdvancedMetadata().addUnderlayDefinition(typedDefinition);
+    typedMixedSpace.dwgAdvancedMetadata().addDictionary(root);
+    typedMixedSpace.dwgAdvancedMetadata().addDictionary(named);
+    const auto mixedOutput = base / "typed-underlay-mixed-space.dxf";
+    REQUIRE(writer.fileExport(typedMixedSpace, QString::fromStdString(mixedOutput.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::dxfRecords(mixedOutput, "PDFUNDERLAY").size() == 2);
+    CHECK(lc::test::dxfRecords(mixedOutput, "PDFDEFINITION").size() == 1);
+    lc::test::keepForInspection(mixedOutput);
+    const auto mixedBytes = lc::test::fileBytes(mixedOutput);
+    const auto originalBlockTags = blockUnderlay->getDrwExtData();
+    auto invalidBlockTags = originalBlockTags;
+    unsigned changedHandles = 0;
+    for (auto& tag : invalidBlockTags) if (tag && tag->code() == 1071) {
+        tag = std::make_shared<DRW_Variant>(1071, std::int32_t{0x41});
+        ++changedHandles;
+    }
+    REQUIRE(changedHandles == 1);
+    blockUnderlay->setDrwExtData(std::move(invalidBlockTags));
+    CHECK_FALSE(writer.fileExport(typedMixedSpace, QString::fromStdString(mixedOutput.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(mixedOutput) == mixedBytes);
+    blockUnderlay->setDrwExtData(originalBlockTags);
+    REQUIRE(writer.fileExport(typedMixedSpace, QString::fromStdString(mixedOutput.string()), RS2::FormatDXFRW2018));
     for (const std::string kind : {"DGN", "DWF"}) {
         RS_Graphic other;
         other.initForNewDocument();

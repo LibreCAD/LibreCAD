@@ -18769,7 +18769,7 @@ void RS_FilterDXFRW::writeBlocks() {
 
   // next write "normal" blocks
   for (unsigned i = 0; i < m_graphic->countBlocks(); i++) {
-    const RS_Block *blk = m_graphic->blockAt(i);
+    RS_Block *blk = m_graphic->blockAt(i);
     if (!blk->isDeleted()) {
       RS_DEBUG->print("writing block: %s",
                       (const char *)blk->getName().toLocal8Bit());
@@ -18780,9 +18780,12 @@ void RS_FilterDXFRW::writeBlocks() {
       block.basePoint.y = blk->getBasePoint().y;
       block.basePoint.z = blk->getBasePoint().z;
       noteDxfWrite(m_dxfW->writeBlock(&block));
+      std::set<RS_Entity *> consumedUnderlays;
+      if (m_dxfW && m_dxfW->getVersion() >= DRW::AC1021)
+        reconstructUnderlays(blk, consumedUnderlays);
       for (RS_Entity *e :
            lc::LC_ContainerTraverser{*blk, RS2::ResolveNone}.entities()) {
-        if (!(e->getFlag(RS2::FlagDeleted))) {
+        if (!(e->getFlag(RS2::FlagDeleted)) && !consumedUnderlays.count(e)) {
           writeEntity(e);
         }
       }
