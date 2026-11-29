@@ -227,10 +227,11 @@ acceptance remain open, not implicitly passed by this reconciliation.
 Three concrete Windows x64 Release action/file rows without a matching
 source-pinned receipt in the current reconciliation are listed below. They are
 examples of missing evidence, not failures or an exhaustive uncovered list.
-The bounded Windows CI target list does not include `librecad_tests`; its green
-status does not establish these rows. First search retained Windows receipts by
-tuple and source. If still unmatched, build the DWG-enabled `librecad_tests`
-and sibling worker on a Windows x64 runner, verify selector discovery, run the
+The bounded Windows CI target list does not include these action/file tests;
+its green status does not establish these rows. First search retained Windows
+receipts by tuple and source. If still unmatched, build the DWG-enabled
+`librecad_offset_source_persistence_tests` target and sibling worker on a
+Windows x64 runner, verify selector discovery, run the
 indicated profiles with the existing profile runner, and retain source and
 binary identities, nonzero assertions, logs and file-lane results. Its Windows
 process-tree timeout cleanup is not yet qualified; report timeouts separately.
@@ -341,6 +342,26 @@ missing runner as such; do not count an unexecuted profile as a pass.
 
 ## Recent Evidence
 
+- Test-target commit `4984af7a4` registers the existing source-action/file
+  test translation unit as `librecad_offset_source_persistence_tests`, using
+  the established micro-test helper, application resources and worker
+  dependency. On macOS arm64 CMake Release, all three Windows-handoff
+  selectors were discovered; hyperbola profile 19 (high-origin), high-degree
+  spline profile 44 and periodic spline profile 1079 passed **343, 1,048 and
+  257 assertions**, respectively. Each matched the assertion count of the
+  same profile run in `librecad_tests`; the two executables are not assumed
+  equivalent for unrelated tests. Micro-target and worker SHA-256 values were
+  `4db6c5b90d7052e932b57a843225e8a3a302a805875c833aa17ffeeb19b00abb` and
+  `c7611e6664c36b58c8caf2d4544a14de33c16472c6826b6f98b211e60408daee`.
+  Manifests use `/private/tmp/offset-3193-{micro,original}-profile-` prefixes.
+  Windows build and execution remain open.
+- A fresh traced full random sanitizer run was stopped deliberately to avoid
+  overlapping the focused-target build. It reached 233 duration entries in
+  the first generated parabola case before termination, and is **incomplete**;
+  it neither passes nor fails the full lane. Partial report and output use
+  `/private/tmp/offset-3193-merged-asan-rand-traced-20261128-`. The prior full
+  random failure remains open, and its unchanged binary and discovered order
+  were verified before this attempt.
 - Three interleaved pairs of the seed-3193 retry diagnostic ran in Release and
   ASan/UBSan, each with the same two case names and their prior order, the
   existing bounded trace and the unchanged production preview deadline. All
