@@ -21352,6 +21352,72 @@ TEST_CASE("Generated TEXT and MTEXT transformed application XDATA reaches DXF",
     }
 }
 
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+TEST_CASE("DWG material snapshots retain bounded source state without enabling replay",
+          "[system-codec][material-snapshot]") {
+    LC_DwgAdvancedMetadata metadata;
+    DRW_Material source;
+    source.m_name = "Global";
+    source.handle = 0x21;
+    source.m_diffuseColorValue = 0xC30000FFu;
+    source.m_hasDiffuseColorValue = true;
+    REQUIRE(source.setDwgRawData({0xA5, 0x3C}, 16, DRW::AC1024));
+    metadata.addMaterial(source);
+    REQUIRE(metadata.materials().size() == 1);
+    const auto snapshot = metadata.materials().front().dwgMaterialSnapshot;
+    REQUIRE(snapshot);
+    CHECK(snapshot->m_diffuseColorValue == 0xC30000FFu);
+    CHECK(snapshot->m_hasDiffuseColorValue);
+    CHECK(snapshot->dwgRawData() == std::vector<std::uint8_t>{0xA5, 0x3C});
+    CHECK_FALSE(snapshot->hasCompleteDwgSemanticFields());
+    source.m_diffuseColorValue = 0;
+    source.m_name = "Changed";
+    CHECK(snapshot->m_name == "Global");
+    CHECK(snapshot->m_diffuseColorValue == 0xC30000FFu);
+    metadata.addMaterial(source);
+    CHECK_FALSE(metadata.materials().back().dwgMaterialSnapshot);
+    DRW_Material oversized;
+    oversized.m_name = "ByLayer";
+    REQUIRE(oversized.setDwgRawData(std::vector<std::uint8_t>(4097, 0), 4097u * 8u, DRW::AC1024));
+    metadata.addMaterial(oversized);
+    CHECK_FALSE(metadata.materials().back().dwgMaterialSnapshot);
+    source.m_name = "ByBlock";
+    metadata.addMaterial(source);
+    CHECK_FALSE(metadata.materials().back().dwgMaterialSnapshot);
+    LC_DwgAdvancedMetadata atLimit;
+    DRW_Material largest;
+    largest.m_name = "ByLayer";
+    REQUIRE(largest.setDwgRawData(std::vector<std::uint8_t>(4096, 0), 4096u * 8u, DRW::AC1024));
+    atLimit.addMaterial(largest);
+    REQUIRE(atLimit.materials().front().dwgMaterialSnapshot);
+    CHECK(atLimit.materials().front().dwgMaterialSnapshot->dwgRawData().size() == 4096u);
+}
+
+TEST_CASE("Capture selected ODA DWG default material snapshots",
+          "[.material-source-snapshot][system-codec]") {
+    const char* source = std::getenv("LIBRECAD_DWG_MATERIAL_SNAPSHOT_SOURCE");
+    if (!source || !*source) SKIP("Set LIBRECAD_DWG_MATERIAL_SNAPSHOT_SOURCE to the locally generated AC1024 control");
+    lc::test::ensureSettings();
+    RS_Graphic graphic;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromUtf8(source), RS2::FormatDWG2010));
+    const auto& materials = graphic.dwgAdvancedMetadata().materials();
+    REQUIRE(materials.size() == 3);
+    for (const auto& record : materials) {
+        REQUIRE(record.dwgMaterialSnapshot);
+        const auto& snapshot = *record.dwgMaterialSnapshot;
+        CHECK(snapshot.hasCompleteDwgSemanticFields());
+        CHECK(snapshot.hasDwgRawData());
+        CHECK(snapshot.dwgRawDataBitSize() == 550u);
+        CHECK(snapshot.handle == record.handle);
+        CHECK(snapshot.parentHandle == 0xEu);
+        CHECK(snapshot.reactorHandles == std::vector<std::uint32_t>{0xEu});
+        CHECK(snapshot.m_hasDiffuseColorValue);
+        CHECK(snapshot.m_diffuseColorValue == 0xC2FFFFFFu);
+    }
+}
+#endif
+
 TEST_CASE("Edited UNDERLAY projection refuses stale source output and permits retry",
           "[underlay][underlay-edit-guard][system-codec]") {
     lc::test::ensureSettings();

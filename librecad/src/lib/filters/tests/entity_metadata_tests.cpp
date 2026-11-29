@@ -1837,6 +1837,7 @@ TEST_CASE("DWG advanced metadata preserves MATERIAL body state",
   CHECK(record.rawData == std::vector<std::uint8_t>{0xA5u, 0x3Cu});
   CHECK(record.rawDataBitSize == 16u);
   CHECK(record.rawDataVersion == DRW::AC1027);
+  CHECK_FALSE(record.dwgMaterialSnapshot);
 }
 
 TEST_CASE("DWG advanced metadata preserves SECTION body state",

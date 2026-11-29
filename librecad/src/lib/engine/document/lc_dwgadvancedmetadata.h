@@ -1606,6 +1606,9 @@ public:
     std::uint32_t rawDataBitSize = 0;
     DRW::Version rawDataVersion = DRW::UNKNOWNV;
     bool rawDataValid = false;
+    // Bounded, immutable source state for the first three default materials.
+    // Semantic completeness and source/output checks remain separate gates.
+    std::shared_ptr<const DRW_Material> dwgMaterialSnapshot;
     // A partial DXF MATERIAL must never be reconstructed as a complete typed
     // record when its raw carrier is unavailable or targets another version.
     bool requiresRawDxfReplay = false;
@@ -4834,6 +4837,27 @@ public:
     return false; // Bundled codecs without the optional raw-only marker.
   }
 
+  template <typename Material>
+  static auto captureDefaultDwgMaterial(const Material &material, int)
+      -> decltype(material.hasCompleteDwgSemanticFields(), std::shared_ptr<const DRW_Material>{}) {
+    const bool defaultName = material.m_name == "Global" || material.m_name == "ByLayer" ||
+                             material.m_name == "ByBlock";
+    if (!defaultName || !material.hasDwgRawData() ||
+        material.dwgRawData().size() > 4096u || !material.m_description.empty() ||
+        material.name.size() > 256u || !material.appData.empty() || !material.extData.empty() ||
+        material.reactorHandles.size() > 16u || !material.pendingAppIdResolutions.empty() ||
+        !material.pendingLayerRefResolutions.empty() || !material.m_diffuseMapFileName.empty() ||
+        !material.m_specularMapFileName.empty() || !material.m_reflectionMapFileName.empty() ||
+        !material.m_opacityMapFileName.empty() || !material.m_bumpMapFileName.empty() ||
+        !material.m_refractionMapFileName.empty() || !material.m_normalMapFileName.empty()) return {};
+    return std::make_shared<const DRW_Material>(material);
+  }
+
+  template <typename Material>
+  static std::shared_ptr<const DRW_Material> captureDefaultDwgMaterial(const Material &, long) {
+    return {}; // Bundled codecs without complete DWG material fields.
+  }
+
   void addMaterial(const DRW_Material &material) {
     MaterialRecord record;
     record.requiresRawDxfReplay = materialRequiresRawDxfReplay(material, 0);
@@ -4852,6 +4876,8 @@ public:
     record.rawDataBitSize = material.dwgRawDataBitSize();
     record.rawDataVersion = material.dwgRawDataVersion();
     record.rawDataValid = material.hasDwgRawData();
+    if (m_materials.size() < 3u)
+      record.dwgMaterialSnapshot = captureDefaultDwgMaterial(material, 0);
     m_materials.push_back(std::move(record));
   }
 
