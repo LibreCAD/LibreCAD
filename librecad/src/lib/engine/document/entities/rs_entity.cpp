@@ -1144,6 +1144,25 @@ void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angle
   });
 }
 
+
+void RS_Entity::mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+  const double dx = axisPoint2.x - axisPoint1.x;
+  const double dy = axisPoint2.y - axisPoint1.y;
+  const double lengthSquared = dx * dx + dy * dy;
+  if (lengthSquared < RS_TOLERANCE2)
+    return;
+  transformDrwCoordinates(m_pImpl->drwExtData, [&](int code, DRW_Coord& coord) {
+    if (code < 1011 || code > 1013)
+      return false;
+    const double ox = code == 1011 ? axisPoint1.x : 0.0;
+    const double oy = code == 1011 ? axisPoint1.y : 0.0;
+    const double projection = ((coord.x - ox) * dx + (coord.y - oy) * dy) / lengthSquared;
+    coord.x = 2.0 * (ox + projection * dx) - coord.x;
+    coord.y = 2.0 * (oy + projection * dy) - coord.y;
+    return true;
+  });
+}
+
 quint32 RS_Entity::materialHandle() const { return m_pImpl->m_materialHandle; }
 void RS_Entity::setMaterialHandle(quint32 h) { m_pImpl->m_materialHandle = h; }
 quint32 RS_Entity::plotStyleHandle() const {

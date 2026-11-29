@@ -19579,3 +19579,44 @@ TEST_CASE("Graphic variable copy preserves angular base independently of grid", 
         CHECK(target.getVariableInt("$ANGDIR", -1) == (isometric ? 0 : 1));
     }
 }
+
+TEST_CASE("Mirroring a polyline copy reflects XDATA by coordinate role", "[copy][xdata][polyline][system-codec]") {
+    RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
+    source.addVertex(RS_Vector{0, 0}, 0.0, false);
+    source.addVertex(RS_Vector{1, 1}, 0.0, false);
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{5, 5, 6}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{7, 8, 9}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{1, 0, 2}),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    copy->mirror(RS_Vector{2, 3}, RS_Vector{2, 3});
+    CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+    copy->mirror(RS_Vector{2, 3}, RS_Vector{3, 4});
+    const auto& original = source.getDrwExtData();
+    const auto& reflected = copy->getDrwExtData();
+    REQUIRE(reflected.size() == original.size());
+    for (const auto index : {2u, 3u, 4u}) {
+        REQUIRE(reflected[index]->content.v != nullptr);
+        CHECK(reflected[index] != original[index]);
+        CHECK(sibling->getDrwExtData()[index] == original[index]);
+    }
+    CHECK(reflected[2]->content.v->x == Catch::Approx(4));
+    CHECK(reflected[2]->content.v->y == Catch::Approx(6));
+    CHECK(reflected[2]->content.v->z == Catch::Approx(6));
+    CHECK(reflected[3]->content.v->x == Catch::Approx(8));
+    CHECK(reflected[3]->content.v->y == Catch::Approx(7));
+    CHECK(reflected[3]->content.v->z == Catch::Approx(9));
+    CHECK(reflected[4]->content.v->x == Catch::Approx(0));
+    CHECK(reflected[4]->content.v->y == Catch::Approx(1));
+    CHECK(reflected[4]->content.v->z == Catch::Approx(2));
+    CHECK(reflected[1] == original[1]);
+    CHECK(reflected[5] == original[5]);
+    CHECK(original[2]->content.v->x == Catch::Approx(5));
+    copy->mirror(RS_Vector{2, 3}, RS_Vector{3, 4});
+    CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(5));
+    CHECK(copy->getDrwExtData()[2]->content.v->y == Catch::Approx(5));
+}

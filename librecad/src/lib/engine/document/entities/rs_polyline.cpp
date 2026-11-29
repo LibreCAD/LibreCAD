@@ -685,6 +685,7 @@ bool RS_Polyline::containsArc() const {
 }
 
 void RS_Polyline::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+    mirrorDrwExtData(axisPoint1, axisPoint2);
     if (axisPoint1.distanceTo(axisPoint2) > RS_TOLERANCE)
         m_nextBulge = -m_nextBulge;
     RS_EntityContainer::mirror(axisPoint1, axisPoint2);
