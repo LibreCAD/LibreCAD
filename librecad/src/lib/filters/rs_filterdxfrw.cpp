@@ -147,6 +147,12 @@
     defined(LIBDXFRW_HAS_DXF_STAGED_HEADER_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR)
 #define LIBRECAD_HAS_CHECKED_DXF_HATCH_REPLAY 1
 #endif
+#if defined(LIBRECAD_SYSTEM_LIBDXFRW) && defined(LIBDXFRW_HAS_DXF_STAGED_UNDERLAY_LINK_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_ROOT_ENTRY_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_DICTIONARY_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_MATERIAL_INSPECTOR)
+#define LIBRECAD_HAS_CHECKED_DXF_UNDERLAY_REPLAY 1
+#endif
 
 // Catch distribution builds against a libdxfrw before 0.6.4, where DRW_Hatch
 // stored DXF group 52 raw instead of radians. Without this guard every legacy
@@ -15190,12 +15196,14 @@ static bool entitySidecarEditsAreSafe(const RS_EntityContainer &container, bool 
 // are not emitted. Refuse a reference when its same-version carrier is absent
 // or ambiguous, rather than writing a dangling definition handle.
 struct UnderlayDxfCarrier {
+  struct Source { std::uint32_t handle; bool block; };
   std::string kind;
   std::size_t matches = 0;
+  std::vector<Source> sources;
 };
 
 static bool collectUnderlayDxfCarriers(const RS_EntityContainer &container,
-    std::map<std::uint32_t, UnderlayDxfCarrier> &carriers) {
+    std::map<std::uint32_t, UnderlayDxfCarrier> &carriers, bool block = false) {
   for (const RS_Entity *entity : lc::LC_ContainerTraverser{container, RS2::ResolveNone}.entities()) {
     if (!entity || entity->isDeleted() || !hasDwgUnderlaySidecar(entity)) continue;
     DwgUnderlaySidecar sidecar;
@@ -15206,9 +15214,117 @@ static bool collectUnderlayDxfCarriers(const RS_EntityContainer &container,
     auto &carrier = carriers[sidecar.value.definitionHandle];
     if (!carrier.kind.empty() && carrier.kind != kind) return false;
     carrier.kind = kind;
+    carrier.sources.push_back({entity->sourceHandle(), block});
   }
   return true;
 }
+
+#ifdef LIBRECAD_HAS_CHECKED_DXF_UNDERLAY_REPLAY
+struct DxfTypedUnderlayGraph {
+  struct Reference { std::uint32_t source, definition; int kind; bool block; };
+  struct Dictionary { std::string rootName; DRW_Dictionary value; };
+  std::vector<DRW_UnderlayDefinition> definitions;
+  std::vector<Dictionary> dictionaries;
+  std::vector<Reference> references;
+  bool blocksSeen = false, entitiesSeen = false, objectsSeen = false;
+};
+
+// This profile requires complete typed dictionary membership. The raw route
+// stays separate until its full emitted graph can be inspected as well.
+static bool makeDxfTypedUnderlayGraph(const LC_DwgAdvancedMetadata &metadata,
+    const std::map<std::uint32_t, UnderlayDxfCarrier> &carriers,
+    DRW::Version version, DxfTypedUnderlayGraph &graph) {
+  using State = LC_DwgAdvancedMetadata::ReplayState;
+  const auto literal = [](const std::string &s, bool nonempty) {
+    return (!nonempty || !s.empty()) && s.size() <= 4096u &&
+        std::all_of(s.begin(), s.end(), [](unsigned char c) {
+          return c >= 32u && c < 127u && c != '\\' && c != '^';
+        });
+  };
+  const std::set<std::uint32_t> fixed{0x1,0x2,0x3,0x5,0x6,0x7,0x8,0x9,0xA,0xC,0xD,
+      0x10,0x12,0x14,0x15,0x16,0x1C,0x1D,0x1E,0x1F,0x20,0x21};
+  const auto validHandle = [&](std::uint32_t h) { return h && h != DRW::NoHandle && !fixed.count(h); };
+  if (carriers.empty() || metadata.underlayDefinitions().empty() ||
+      metadata.underlayDefinitions().size() > 4096u) return false;
+  for (const auto &raw : metadata.rawDxfEntities()) {
+    const auto name = normalizeDwgTableName(raw.name);
+    if (name == "PDFUNDERLAY" || name == "DGNUNDERLAY" || name == "DWFUNDERLAY") return false;
+  }
+  for (const auto &raw : metadata.rawDxfObjects()) {
+    const auto name = normalizeDwgTableName(raw.name);
+    if (name == "PDFDEFINITION" || name == "DGNDEFINITION" || name == "DWFDEFINITION") return false;
+  }
+  const LC_DwgAdvancedMetadata::DictionaryRecord *root = nullptr;
+  for (const auto &d : metadata.dictionaries()) if (!d.parentHandle) {
+    if (root) return false;
+    root = &d;
+  }
+  if (!root || !root->handle || root->handle == DRW::NoHandle || root->hardOwner != 0 || root->cloning != 1 ||
+      root->replayState != State::ReplayAllowed || !root->typedPayloadComplete ||
+      !root->appData.empty() || !root->extData.empty() || !root->reactorHandles.empty() ||
+      root->numReactors != 0 || root->xDictHandle || root->hasDsData)
+    return false;
+  std::map<std::uint32_t, const LC_DwgAdvancedMetadata::UnderlayDefinitionRecord*> definitions;
+  std::map<std::uint32_t, std::set<std::uint32_t>> byDictionary;
+  for (const auto &d : metadata.underlayDefinitions()) {
+    if (!validHandle(d.handle) || !validHandle(d.parentHandle) || d.handle == d.parentHandle ||
+        d.handle == root->handle || d.parentHandle == root->handle || d.kind < 0 || d.kind > 2 ||
+        (d.kind == DRW_UnderlayDefinition::DWF ? version < DRW::AC1021 : version < DRW::AC1024) ||
+        d.replayState != State::ReplayAllowed || !d.appData.empty() || !d.extData.empty() ||
+        !d.reactorHandles.empty() || d.numReactors != 0 || d.xDictHandle || d.hasDsData || !literal(d.path, true) ||
+        !literal(d.sheetName, false) || !definitions.emplace(d.handle, &d).second) return false;
+    byDictionary[d.parentHandle].insert(d.handle);
+    graph.definitions.push_back(underlayDefinitionFromMetadata(d));
+  }
+  for (const auto &raw : metadata.rawDxfObjects())
+    if (definitions.count(raw.handle) || byDictionary.count(raw.handle)) return false;
+  std::map<std::uint32_t, const LC_DwgAdvancedMetadata::DictionaryRecord*> dictionaries;
+  for (const auto &dict : metadata.dictionaries())
+    if (byDictionary.count(dict.handle) && !dictionaries.emplace(dict.handle, &dict).second) return false;
+  std::set<std::uint32_t> sourceHandles;
+  for (const auto &carrier : carriers) {
+    const auto def = definitions.find(carrier.first);
+    if (def == definitions.end()) return false;
+    const int kind = def->second->kind;
+    if (carrier.second.kind != (kind == 1 ? "DGNDEFINITION" : kind == 2 ? "DWFDEFINITION" : "PDFDEFINITION")) return false;
+    for (const auto &source : carrier.second.sources) {
+      if (!source.handle || source.handle == DRW::NoHandle || !sourceHandles.insert(source.handle).second ||
+          graph.references.size() >= 4096u) return false;
+      graph.references.push_back({source.handle, carrier.first, kind, source.block});
+    }
+  }
+  for (const auto &group : byDictionary) {
+    if (definitions.count(group.first)) return false;
+    const auto found = dictionaries.find(group.first);
+    if (found == dictionaries.end()) return false;
+    const auto *dict = found->second;
+    if (dict->parentHandle != root->handle || dict->replayState != State::ReplayAllowed ||
+        !dict->typedPayloadComplete || dict->hardOwner < 0 || dict->hardOwner > 1 || dict->cloning < 0 ||
+        !dict->appData.empty() || !dict->extData.empty() || !dict->reactorHandles.empty() || dict->numReactors != 0 || dict->xDictHandle ||
+        dict->hasDsData || dict->entries.size() != group.second.size()) return false;
+    const auto first = definitions.find(*group.second.begin());
+    const int kind = first->second->kind;
+    const std::string rootName = kind == 1 ? "ACAD_DGNDEFINITIONS" : kind == 2 ? "ACAD_DWFDEFINITIONS" : "ACAD_PDFDEFINITIONS";
+    unsigned rootMatches = 0;
+    for (const auto &entry : root->entries) if (normalizeDwgTableName(entry.name) == rootName) {
+      if (entry.handle != dict->handle || (entry.dxfHandleCode && entry.dxfHandleCode != 350)) return false;
+      ++rootMatches;
+    }
+    if (rootMatches != 1u) return false;
+    std::set<std::string> names;
+    std::set<std::uint32_t> targets;
+    for (const auto &entry : dict->entries) {
+      const auto d = definitions.find(entry.handle);
+      if (!literal(entry.name, true) || !names.insert(normalizeDwgTableName(entry.name)).second ||
+          !targets.insert(entry.handle).second || d == definitions.end() || d->second->kind != kind ||
+          !group.second.count(entry.handle) || (entry.dxfHandleCode && entry.dxfHandleCode != 350 && entry.dxfHandleCode != 360))
+        return false;
+    }
+    graph.dictionaries.push_back({rootName, dictionaryFromMetadata(*dict)});
+  }
+  return true;
+}
+#endif
 
 // A hatch with no source identity cannot identify its reverse reactors. Do
 // not guess at a missing target or publish a dangling edge. Other reference
@@ -16210,13 +16326,20 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
     m_exactColor = true;
   }
   m_dxfExportVersion = exportVersion;
-  try {
+#ifdef LIBRECAD_HAS_CHECKED_DXF_UNDERLAY_REPLAY
+  m_dxfTypedUnderlayDefinitions.clear();
+  const auto clearTypedUnderlays = qScopeGuard([this] { m_dxfTypedUnderlayDefinitions.clear(); });
+  std::shared_ptr<DxfTypedUnderlayGraph> typedUnderlayGraph;
+#endif
+  if (exportVersion != DRW::AC1009) try {
     std::map<std::uint32_t, UnderlayDxfCarrier> carriers;
     bool safe = collectUnderlayDxfCarriers(g, carriers);
     for (unsigned i = 0; safe && i < g.countBlocks(); ++i) {
       const auto *block = g.blockAt(i);
-      if (block && !block->isDeleted())
-        safe = collectUnderlayDxfCarriers(*block, carriers);
+      if (block && !block->isDeleted()) {
+        const auto name = normalizeDwgTableName(block->getName().toStdString());
+        safe = collectUnderlayDxfCarriers(*block, carriers, name != "*MODEL_SPACE" && name != "*PAPER_SPACE");
+      }
     }
     if (safe && !carriers.empty()) {
       for (const auto &raw : g.dwgAdvancedMetadata().rawDxfObjects()) {
@@ -16229,9 +16352,20 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
           break;
         }
       }
-      if (safe)
-        for (const auto &carrier : carriers)
-          if (carrier.second.matches != 1) { safe = false; break; }
+      if (safe) {
+        const bool allRaw = std::all_of(carriers.begin(), carriers.end(), [](const auto &item) { return item.second.matches == 1; });
+        const bool allTyped = std::all_of(carriers.begin(), carriers.end(), [](const auto &item) { return item.second.matches == 0; });
+        if (!allRaw) {
+#ifdef LIBRECAD_HAS_CHECKED_DXF_UNDERLAY_REPLAY
+          typedUnderlayGraph = std::make_shared<DxfTypedUnderlayGraph>();
+          safe = allTyped && makeDxfTypedUnderlayGraph(g.dwgAdvancedMetadata(), carriers, exportVersion, *typedUnderlayGraph);
+          if (safe) m_dxfTypedUnderlayDefinitions = typedUnderlayGraph->definitions;
+#else
+          (void)allTyped;
+          safe = false;
+#endif
+        }
+      }
     }
     if (!safe) {
       m_errorCode = DRW::BAD_UNKNOWN;
@@ -16289,6 +16423,9 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
    */
   ExportWriterScope<dxfRW> activeWriter(
       m_dxfW, std::make_unique<dxfRW>(QFile::encodeName(file).constData()));
+#ifdef LIBRECAD_HAS_CHECKED_DXF_UNDERLAY_REPLAY
+  if (typedUnderlayGraph) m_dxfW->setDxfWriteRecordInventoryEnabled(true);
+#endif
 #ifdef LIBRECAD_SYSTEM_LIBDXFRW
   {
     // The codec emits these mandatory rows before the writeLTypes callback.
@@ -16615,6 +16752,10 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
       reserveFixedTyped(record.handle, record.replayState, "MLINESTYLE");
     for (const auto &record : metadata.layouts())
       reserveFixedTyped(record.handle, record.replayState, "LAYOUT");
+#ifdef LIBRECAD_HAS_CHECKED_DXF_UNDERLAY_REPLAY
+    for (const auto &definition : m_dxfTypedUnderlayDefinitions)
+      reserveFixedTyped(definition.handle, LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed, "UNDERLAYDEFINITION");
+#endif
     for (const auto &record : metadata.geoPositionMarkers())
       reserveFixedTyped(record.handle, record.replayState, "GEOPOSITIONMARKER", false, DRW::AC1027);
     for (const auto &record : metadata.sectionObjects())
@@ -16896,6 +17037,10 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
       noteDataOnly(r.handle, r.parentHandle, r.replayState);
     for (const auto &r : metadata.layouts())
       noteDataOnly(r.handle, r.parentHandle, r.replayState);
+#ifdef LIBRECAD_HAS_CHECKED_DXF_UNDERLAY_REPLAY
+    for (const auto &definition : m_dxfTypedUnderlayDefinitions)
+      noteDataOnly(definition.handle, definition.parentHandle, LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed);
+#endif
     for (const auto &r : metadata.wipeoutVariables())
       noteDataOnly(r.handle, r.parentHandle, r.replayState);
     for (const auto &r : metadata.pointCloudDefinitions())
@@ -17895,6 +18040,62 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
     }
   } catch (...) {
     return false;
+  }
+#endif
+
+#ifdef LIBRECAD_HAS_CHECKED_DXF_UNDERLAY_REPLAY
+  if (typedUnderlayGraph) {
+    const auto previousEntities = std::exchange(dxfEntityInspector, {});
+    dxfEntityInspector = [this, typedUnderlayGraph, previousEntities](const auto &view, std::string_view section) {
+      if ((previousEntities && !previousEntities(view, section)) || !m_dxfW || m_writeFailed ||
+          (section != "BLOCKS" && section != "ENTITIES")) return false;
+      const bool blocks = section == "BLOCKS";
+      if ((blocks && typedUnderlayGraph->blocksSeen) ||
+          (!blocks && (!typedUnderlayGraph->blocksSeen || typedUnderlayGraph->entitiesSeen))) return false;
+      const auto *context = m_dxfW->getWritingContext();
+      if (!context) return false;
+      std::vector<dxfRW::DxfUnderlayOutputLink> expected;
+      for (const auto &reference : typedUnderlayGraph->references) {
+        if (reference.block != blocks) continue;
+        const auto output = context->sourceHandleToMintedMap.find(reference.source);
+        if (output == context->sourceHandleToMintedMap.end() ||
+            !context->writtenSourceEntityHandles.count(reference.source) ||
+            context->ambiguousSourceHandles.count(reference.source)) return false;
+        expected.push_back({output->second, m_dxfW->remapHandle(reference.definition), reference.kind, nullptr});
+      }
+      if (!m_dxfW->inspectDxfUnderlayOutputReferences(view, expected)) return false;
+      if (blocks) typedUnderlayGraph->blocksSeen = true; else typedUnderlayGraph->entitiesSeen = true;
+      return true;
+    };
+    const auto previousObjects = std::exchange(dxfObjectsInspector, {});
+    dxfObjectsInspector = [this, typedUnderlayGraph, previousObjects](const auto &view) {
+      if ((previousObjects && !previousObjects(view)) || !m_dxfW || m_writeFailed ||
+          !typedUnderlayGraph->entitiesSeen || typedUnderlayGraph->objectsSeen) return false;
+      std::vector<dxfRW::DxfUnderlayOutputLink> definitions;
+      for (const auto &definition : typedUnderlayGraph->definitions)
+        definitions.push_back({m_dxfW->remapHandle(definition.handle),
+            m_dxfW->remapHandle(static_cast<std::uint32_t>(definition.parentHandle)),
+            static_cast<int>(definition.kind), &definition});
+      if (!m_dxfW->inspectDxfUnderlayOutputDefinitions(view, definitions)) return false;
+      for (const auto &dictionary : typedUnderlayGraph->dictionaries) {
+        std::vector<dxfRW::DxfDictionaryOutputExpectation> entries;
+        for (const auto &entry : dictionary.value.m_entries) {
+          const int code = static_cast<int>(entry.m_dxfHandleCode);
+          entries.push_back({entry.m_name, m_dxfW->remapHandle(entry.m_handle),
+                             code ? code : (dictionary.value.hardOwner ? 360 : 350)});
+        }
+        if (!m_dxfW->inspectDxfRootDictionaryEntry(view, dictionary.rootName, dictionary.value.handle, 350) ||
+            !m_dxfW->inspectDxfDictionaryOutput(view, m_dxfW->remapHandle(dictionary.value.handle),
+                0xCu, dictionary.value.hardOwner, dictionary.value.cloning, entries)) return false;
+      }
+      typedUnderlayGraph->objectsSeen = true;
+      return true;
+    };
+    const auto previousFinal = m_dxfFinalCheck;
+    m_dxfFinalCheck = [typedUnderlayGraph, previousFinal] {
+      return typedUnderlayGraph->blocksSeen && typedUnderlayGraph->entitiesSeen &&
+             typedUnderlayGraph->objectsSeen && (!previousFinal || previousFinal());
+    };
   }
 #endif
 
@@ -32384,6 +32585,13 @@ void RS_FilterDXFRW::writeObjects() {
       DRW_RawDxfObject object = rawObject;
       noteDxfWrite(m_dxfW->writeRawDxfObject(&object));
     }
+
+#ifdef LIBRECAD_HAS_CHECKED_DXF_UNDERLAY_REPLAY
+    for (const auto &source : m_dxfTypedUnderlayDefinitions) {
+      DRW_UnderlayDefinition definition = source;
+      noteDxfWrite(m_dxfW->writeUnderlayDefinition(&definition));
+    }
+#endif
 
     // F4: typed DXF emit for the routed data-only OBJECTS the DWG reader stores
     // ONLY in typed metadata (NOT the raw net) — SUN/SCALE/DICTIONARYVAR/

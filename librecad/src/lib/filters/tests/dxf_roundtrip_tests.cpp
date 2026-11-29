@@ -21140,6 +21140,41 @@ TEST_CASE("TEXT and MTEXT moves distinguish application XDATA from private field
         CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
         CHECK_FALSE(copy->drwExtDataNeedsReview());
     }
+    SECTION("planar MTEXT sidecar retains its plane while rotating") {
+        if (multi) {
+            copy->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                                 std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4}),
+                                 std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_MTEXT_OCS")),
+                                 std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 7}),
+                                 std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 0}),
+                                 std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 0, 1})});
+            const auto normal = copy->getDrwExtData()[5];
+            copy->rotate(RS_Vector{0, 0}, M_PI / 2);
+            CHECK_FALSE(copy->drwExtDataNeedsReview());
+            CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-3));
+            CHECK(copy->getDrwExtData()[5] == normal);
+        }
+    }
+    SECTION("tilted MTEXT sidecar refuses an unqualified rotation") {
+        if (multi) {
+            copy->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_MTEXT_OCS")),
+                                 std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 7}),
+                                 std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 1}),
+                                 std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 0, 0})});
+            copy->rotate(RS_Vector{0, 0}, M_PI / 2);
+            CHECK(copy->drwExtDataNeedsReview());
+        }
+    }
+    SECTION("planar MTEXT sidecar refuses nonuniform scaling") {
+        if (multi) {
+            copy->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_MTEXT_OCS")),
+                                 std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 7}),
+                                 std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 0}),
+                                 std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 0, 1})});
+            copy->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+            CHECK(copy->drwExtDataNeedsReview());
+        }
+    }
     SECTION("rotate by vector") {
         copy->rotate(RS_Vector{0, 0}, RS_Vector{0, 1});
         CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-3));
@@ -21440,8 +21475,8 @@ EOF
     RS_FilterDXFRW writer;
     REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
     const auto originalOutput = lc::test::fileBytes(output);
-    // A typed DWG definition has no physical DXF carrier and is not yet
-    // serialized by this path. Do not replace the target with a dangling 340.
+    // A typed definition without its complete dictionary graph must not
+    // replace the target with a dangling 340.
     RS_Graphic typedOnly;
     typedOnly.addEntity(clean->clone());
     DRW_UnderlayDefinition typedDefinition;
@@ -21450,6 +21485,132 @@ EOF
     typedOnly.dwgAdvancedMetadata().addUnderlayDefinition(typedDefinition);
     CHECK_FALSE(writer.fileExport(typedOnly, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
     CHECK(lc::test::fileBytes(output) == originalOutput);
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+    // The same typed definition becomes admissible when its complete named
+    // dictionary graph is present, as for a selected DWG-origin profile.
+    RS_Graphic typedRooted;
+    typedRooted.initForNewDocument();
+    typedRooted.addEntity(clean->clone());
+    typedDefinition.parentHandle = 0x2F;
+    typedDefinition.sheetName = "1";
+    typedRooted.dwgAdvancedMetadata().addUnderlayDefinition(typedDefinition);
+    DRW_Dictionary root;
+    root.handle = 0xA;
+    root.cloning = 1;
+    root.m_entries.push_back({"ACAD_PDFDEFINITIONS", 0x2F});
+    typedRooted.dwgAdvancedMetadata().addDictionary(root);
+    DRW_Dictionary named;
+    named.handle = 0x2F;
+    named.parentHandle = 0xA;
+    named.cloning = 1;
+    named.m_entries.push_back({"Underlay00001", 0x30});
+    typedRooted.dwgAdvancedMetadata().addDictionary(named);
+    const auto typedOutput = base / "typed-underlay.dxf";
+    REQUIRE(writer.fileExport(typedRooted, QString::fromStdString(typedOutput.string()), RS2::FormatDXFRW2018));
+    const auto typedRefs = lc::test::dxfRecords(typedOutput, "PDFUNDERLAY");
+    const auto typedDefs = lc::test::dxfRecords(typedOutput, "PDFDEFINITION");
+    REQUIRE(typedRefs.size() == 1);
+    REQUIRE(typedDefs.size() == 1);
+    REQUIRE(typedRefs.front().own(340).size() == 1);
+    REQUIRE(typedDefs.front().own(5).size() == 1);
+    CHECK(typedRefs.front().own(340).front() == typedDefs.front().own(5).front());
+    lc::test::keepForInspection(typedOutput);
+    RS_Graphic typedReopened;
+    REQUIRE(lc::test::importDrawing(typedReopened, typedOutput, RS2::FormatDXFRW2018));
+    CHECK(typedReopened.dwgAdvancedMetadata().underlayDefinitions().size() == 1);
+    RS_Graphic typedMultiple;
+    typedMultiple.initForNewDocument();
+    typedMultiple.addEntity(clean->clone());
+    auto* secondEntity = clean->clone();
+    secondEntity->setSourceHandle(0x32);
+    auto secondTags = secondEntity->getDrwExtData();
+    int replaced = 0;
+    for (auto& tag : secondTags) if (tag && tag->code() == 1071) {
+        tag = std::make_shared<DRW_Variant>(1071, std::int32_t{0x40});
+        ++replaced;
+    }
+    REQUIRE(replaced == 1);
+    secondEntity->setDrwExtData(std::move(secondTags));
+    typedMultiple.addEntity(secondEntity);
+    auto secondDefinition = typedDefinition;
+    secondDefinition.handle = 0x40;
+    secondDefinition.filename = "second-local-reference.pdf";
+    typedMultiple.dwgAdvancedMetadata().addUnderlayDefinition(typedDefinition);
+    typedMultiple.dwgAdvancedMetadata().addUnderlayDefinition(secondDefinition);
+    typedMultiple.dwgAdvancedMetadata().addDictionary(root);
+    auto multipleNamed = named;
+    multipleNamed.m_entries.push_back({"Underlay00002", 0x40});
+    typedMultiple.dwgAdvancedMetadata().addDictionary(multipleNamed);
+    const auto multipleOutput = base / "typed-underlay-multiple.dxf";
+    REQUIRE(writer.fileExport(typedMultiple, QString::fromStdString(multipleOutput.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::dxfRecords(multipleOutput, "PDFUNDERLAY").size() == 2);
+    CHECK(lc::test::dxfRecords(multipleOutput, "PDFDEFINITION").size() == 2);
+    lc::test::keepForInspection(multipleOutput);
+    for (const std::string kind : {"DGN", "DWF"}) {
+        RS_Graphic other;
+        other.initForNewDocument();
+        auto* entity = clean->clone();
+        entity->setSourceHandle(0x61);
+        auto tags = entity->getDrwExtData();
+        int kinds = 0, handles = 0;
+        for (auto& tag : tags) {
+            if (!tag) continue;
+            if (tag->code() == 1000 && tag->type() == DRW_Variant::STRING && tag->content.s && *tag->content.s == "PDF") {
+                tag = std::make_shared<DRW_Variant>(1000, kind);
+                ++kinds;
+            } else if (tag->code() == 1071) {
+                tag = std::make_shared<DRW_Variant>(1071, std::int32_t{0x60});
+                ++handles;
+            }
+        }
+        REQUIRE(kinds == 1);
+        REQUIRE(handles == 1);
+        entity->setDrwExtData(std::move(tags));
+        other.addEntity(entity);
+        auto otherDefinition = typedDefinition;
+        otherDefinition.handle = 0x60;
+        otherDefinition.parentHandle = 0x62;
+        otherDefinition.kind = kind == "DGN" ? DRW_UnderlayDefinition::DGN : DRW_UnderlayDefinition::DWF;
+        other.dwgAdvancedMetadata().addUnderlayDefinition(otherDefinition);
+        auto otherRoot = root;
+        otherRoot.m_entries.front().m_name = "ACAD_" + kind + "DEFINITIONS";
+        otherRoot.m_entries.front().m_handle = 0x62;
+        other.dwgAdvancedMetadata().addDictionary(otherRoot);
+        auto otherNamed = named;
+        otherNamed.handle = 0x62;
+        otherNamed.m_entries.front().m_handle = 0x60;
+        other.dwgAdvancedMetadata().addDictionary(otherNamed);
+        const auto otherOutput = base / ("typed-underlay-" + kind + ".dxf");
+        REQUIRE(writer.fileExport(other, QString::fromStdString(otherOutput.string()), RS2::FormatDXFRW2018));
+        CHECK(lc::test::dxfRecords(otherOutput, kind + "UNDERLAY").size() == 1);
+        CHECK(lc::test::dxfRecords(otherOutput, kind + "DEFINITION").size() == 1);
+        lc::test::keepForInspection(otherOutput);
+    }
+    const auto rejectsBrokenGraph = [&](const DRW_Dictionary& rootValue, const DRW_Dictionary& namedValue,
+                                        const DRW_UnderlayDefinition& definitionValue) {
+        RS_Graphic invalid;
+        invalid.initForNewDocument();
+        invalid.addEntity(clean->clone());
+        invalid.dwgAdvancedMetadata().addUnderlayDefinition(definitionValue);
+        invalid.dwgAdvancedMetadata().addDictionary(rootValue);
+        invalid.dwgAdvancedMetadata().addDictionary(namedValue);
+        CHECK_FALSE(writer.fileExport(invalid, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+        CHECK(lc::test::fileBytes(output) == originalOutput);
+    };
+    auto wrongRoot = root;
+    wrongRoot.m_entries.front().m_name = "WRONG_ROOT";
+    rejectsBrokenGraph(wrongRoot, named, typedDefinition);
+    auto wrongOwner = named;
+    wrongOwner.parentHandle = 0xB0;
+    rejectsBrokenGraph(root, wrongOwner, typedDefinition);
+    auto wrongEntry = named;
+    wrongEntry.m_entries.front().m_handle = 0xB1;
+    rejectsBrokenGraph(root, wrongEntry, typedDefinition);
+    auto wrongType = typedDefinition;
+    wrongType.kind = DRW_UnderlayDefinition::DGN;
+    rejectsBrokenGraph(root, named, wrongType);
+    REQUIRE(writer.fileExport(typedRooted, QString::fromStdString(typedOutput.string()), RS2::FormatDXFRW2018));
+#endif
     DRW_RawDxfObject carrier;
     carrier.handle = 0x30;
     carrier.name = "DGNDEFINITION";

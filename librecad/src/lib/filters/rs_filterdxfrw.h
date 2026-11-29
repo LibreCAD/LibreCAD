@@ -3231,6 +3231,8 @@ private:
    *  colliding with the fixed root/group handles C/D). Computed in fileExport
    *  before write(), consumed by the rawDxfObjects re-emit in writeObjects. */
   std::set<std::uint32_t> m_dxfSuppressedObjectHandles;
+  // Snapshot of the admitted typed UNDERLAY definitions for this DXF save.
+  std::vector<DRW_UnderlayDefinition> m_dxfTypedUnderlayDefinitions;
   // Objects entity references may name that the DXF being written lacks:
   // GROUPs not written, or whose handle is structural.
   std::set<std::uint32_t> m_dxfDroppedReferenceHandles;

@@ -1134,7 +1134,7 @@ struct SidecarContext {
 template <typename Transform>
 void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
                              bool& needsReview, bool planeTranslationSafe,
-                             bool geometryMayChange, Transform transform) {
+                             bool geometryMayChange, Transform transform, bool planeSafe = false) {
   if (data.empty())
     return;
   auto updated = data;
@@ -1145,8 +1145,8 @@ void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
     if (context.observe(item)) {
       if (geometryMayChange &&
           (context.roles == lc::drwsidecar::Roles::Unqualified ||
-           ((context.roles == lc::drwsidecar::Roles::Plane ||
-             context.roles == lc::drwsidecar::Roles::Snapshot) && !planeTranslationSafe)))
+           (context.roles == lc::drwsidecar::Roles::Plane && !planeTranslationSafe && !planeSafe) ||
+           (context.roles == lc::drwsidecar::Roles::Snapshot && !planeTranslationSafe)))
         needsReview = true;
       continue;
     }
@@ -1196,6 +1196,10 @@ void RS_Entity::translateDrwExtData(const RS_Vector& offset) {
 }
 
 void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angleVector) {
+  rotateDrwExtData(center, angleVector, false);
+}
+
+void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angleVector, bool planeSafe) {
   if (angleVector.x == 1.0 && angleVector.y == 0.0)
     return;
   transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false, true,
@@ -1211,7 +1215,7 @@ void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angle
     coord.y = v.y;
     coord.z = v.z;
     return true;
-  });
+  }, planeSafe);
 }
 
 void RS_Entity::markDrwScaleUncertain(const RS_Vector& factor) {
@@ -1227,6 +1231,10 @@ void RS_Entity::markDrwScaleUncertain(const RS_Vector& factor) {
 }
 
 void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor) {
+  scaleDrwExtData(center, factor, false);
+}
+
+void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor, bool planeSafe) {
   if (factor.x == 1.0 && factor.y == 1.0)
     return;
   const bool uniform = factor.x > 0.0 && factor.x == factor.y && std::isfinite(factor.x);
@@ -1267,7 +1275,7 @@ void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor
     coord.x = x;
     coord.y = y;
     return true;
-  });
+  }, planeSafe);
   if (uniform) {
     auto updated = m_pImpl->drwExtData;
     bool changed = false;
@@ -1291,6 +1299,10 @@ void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor
 }
 
 void RS_Entity::mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+  mirrorDrwExtData(axisPoint1, axisPoint2, false);
+}
+
+void RS_Entity::mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2, bool planeSafe) {
   const double dx = axisPoint2.x - axisPoint1.x;
   const double dy = axisPoint2.y - axisPoint1.y;
   const double lengthSquared = dx * dx + dy * dy;
@@ -1306,7 +1318,7 @@ void RS_Entity::mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& a
     coord.x = 2.0 * (ox + projection * dx) - coord.x;
     coord.y = 2.0 * (oy + projection * dy) - coord.y;
     return true;
-  });
+  }, planeSafe);
 }
 
 

@@ -1857,6 +1857,19 @@ TEST_CASE("a standalone MTEXT keeps a rotation made in the drawing",
             // gives no direction to compare.
             const bool alongZ = !row.m_sameAxis.empty() && row.m_sameAxis[0] == 0.0 && row.m_sameAxis[1] == 0.0;
 
+            // Rotating a tilted MTEXT plane needs a qualified normal/axis
+            // transform. Preserve the target until that profile is supported.
+            if (std::string(row.m_name) == "up_a_wall_rotated") {
+                const auto blocked = bench.m_out.file(std::string(row.m_name) + "_guarded" + to.m_suffix);
+                const std::string sentinel = "preserve destination";
+                { std::ofstream file(blocked, std::ios::binary); file << sentinel; }
+                RS_FilterDXFRW filter;
+                CHECK_FALSE(filter.fileExport(drawing.m_graphic, lc::test::toQString(blocked), to.m_format));
+                std::ifstream file(blocked, std::ios::binary);
+                CHECK(std::string(std::istreambuf_iterator<char>(file), {}) == sentinel);
+                continue;
+            }
+
             const auto out = save(bench, drawing, row.m_name, to);
             if (to.m_dxf) {
                 checkWrittenDxf(out);
