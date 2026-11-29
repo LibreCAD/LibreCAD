@@ -1145,7 +1145,8 @@ void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
     if (context.observe(item)) {
       if (geometryMayChange &&
           (context.roles == lc::drwsidecar::Roles::Unqualified ||
-           (context.roles == lc::drwsidecar::Roles::Plane && !planeTranslationSafe)))
+           ((context.roles == lc::drwsidecar::Roles::Plane ||
+             context.roles == lc::drwsidecar::Roles::Snapshot) && !planeTranslationSafe)))
         needsReview = true;
       continue;
     }

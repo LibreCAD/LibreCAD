@@ -21116,6 +21116,50 @@ TEST_CASE("TEXT and MTEXT moves distinguish application XDATA from private field
         CHECK(copy->getDrwExtData()[10] == source->getDrwExtData()[10]);
         CHECK_FALSE(copy->drwExtDataNeedsReview());
     }
+    SECTION("rotate by angle") {
+        copy->rotate(RS_Vector{0, 0}, M_PI / 2);
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-3));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(-2));
+        CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-1));
+        CHECK(copy->drwExtDataNeedsReview());
+    }
+    SECTION("attribute snapshot alone refuses an unqualified rotation") {
+        copy->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_INSERT_ATTRIB_MTEXT")),
+                             std::make_shared<DRW_Variant>(1011, DRW_Coord{44, 55, 66})});
+        const auto retained = copy->getDrwExtData()[1];
+        copy->rotate(RS_Vector{0, 0}, M_PI / 2);
+        CHECK(copy->drwExtDataNeedsReview());
+        CHECK(copy->getDrwExtData()[1] == retained);
+    }
+    SECTION("ordinary application rotation remains writable") {
+        copy->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                             std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4})});
+        copy->rotate(RS_Vector{0, 0}, M_PI / 2);
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-3));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK_FALSE(copy->drwExtDataNeedsReview());
+    }
+    SECTION("rotate by vector") {
+        copy->rotate(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-3));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK(copy->drwExtDataNeedsReview());
+    }
+    SECTION("uniform scale") {
+        copy->scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(4));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(6));
+        CHECK(copy->getDrwExtData()[4]->d_val() == Catch::Approx(8));
+        CHECK(copy->drwExtDataNeedsReview());
+    }
+    SECTION("mirror") {
+        copy->mirror(RS_Vector{0, 0}, RS_Vector{1, 0});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(-3));
+        CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(-1));
+        CHECK(copy->drwExtDataNeedsReview());
+    }
     CHECK(source->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
 }
 

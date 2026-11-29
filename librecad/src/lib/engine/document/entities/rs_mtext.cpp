@@ -1456,6 +1456,7 @@ void RS_MText::move(const RS_Vector& offset) {
 }
 
 void RS_MText::rotate(const RS_Vector& center, const double angle) {
+    rotateDrwExtData(center, RS_Vector{angle});
     RS_EntityContainer::rotate(center, angle);
     m_data.insertionPoint.rotate(center, angle);
 
@@ -1479,6 +1480,7 @@ void RS_MText::rotate(const RS_Vector& center, const double angle) {
 
 // fixme - sand - check whether this function is actually used
 void RS_MText::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
+    rotateDrwExtData(center, angleVector);
     RS_EntityContainer::rotate(center, angleVector);
     m_data.insertionPoint.rotate(center, angleVector);
     m_data.angle = RS_Math::correctAngle(m_data.angle + angleVector.angle());
@@ -1497,6 +1499,7 @@ void RS_MText::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
 }
 
 void RS_MText::scale(const RS_Vector& center, const RS_Vector& factor) {
+    scaleDrwExtData(center, factor);
     m_data.insertionPoint.scale(center, factor);
     m_data.width *= factor.x;
     m_data.height *= factor.x;
@@ -1504,6 +1507,7 @@ void RS_MText::scale(const RS_Vector& center, const RS_Vector& factor) {
 }
 
 void RS_MText::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+    mirrorDrwExtData(axisPoint1, axisPoint2);
     m_data.insertionPoint.mirror(axisPoint1, axisPoint2);
     // double ang = axisPoint1.angleTo(axisPoint2);
     const bool readable = RS_Math::isAngleReadable(m_data.angle);
