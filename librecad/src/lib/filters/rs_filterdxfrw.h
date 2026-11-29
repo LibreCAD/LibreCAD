@@ -2113,6 +2113,10 @@ public:
   void addTextStyle(const DRW_Textstyle &data) override;
   void addAppId(const DRW_AppId &data) override;
   void addBlock(const DRW_Block &data) override;
+#ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
+  void addBlockRecord(const DRW_Block_Record &data) override;
+  void addBlockEnd(const DRW_Block &data) override;
+#endif
   void setBlock(int handle) override;
   void endBlock() override;
   void addPoint(const DRW_Point &data) override;
@@ -3227,6 +3231,8 @@ private:
   QString printDwgVersion(int v);
 #endif
 
+  void noteDwgMaterialTypedDelivery(std::uint32_t handle, int type, std::uint32_t parent,
+                                    const std::string &blockName = {}) noexcept;
   /** Pointer to the m_graphic we currently operate on. */
   RS_Graphic *m_graphic = nullptr;
   bool m_dwgSourceCaptureActive = false;

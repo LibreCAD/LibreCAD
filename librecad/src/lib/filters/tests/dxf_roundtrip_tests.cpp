@@ -21972,11 +21972,26 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
         std::map<std::uint32_t, std::size_t> rows;
         std::map<std::uint32_t, std::size_t> frames;
         std::map<std::uint32_t, std::size_t> raws;
+        std::vector<std::tuple<std::string, std::uint32_t, std::uint32_t>> typed;
         std::size_t controls = 0;
         void addLType(const DRW_LType& row) override {
+            typed.emplace_back("ltype", row.handle, row.parentHandle);
             ++rows[row.handle];
             RS_FilterDXFRW::addLType(row);
         }
+        void addLayer(const DRW_Layer& row) override { typed.emplace_back("layer", row.handle, row.parentHandle); RS_FilterDXFRW::addLayer(row); }
+        void addTextStyle(const DRW_Textstyle& row) override { typed.emplace_back("style", row.handle, row.parentHandle); RS_FilterDXFRW::addTextStyle(row); }
+        void addAppId(const DRW_AppId& row) override { typed.emplace_back("appid", row.handle, row.parentHandle); RS_FilterDXFRW::addAppId(row); }
+        void addDimStyle(const DRW_Dimstyle& row) override { typed.emplace_back("dimstyle", row.handle, row.parentHandle); RS_FilterDXFRW::addDimStyle(row); }
+        void addVport(const DRW_Vport& row) override { typed.emplace_back("vport", row.handle, row.parentHandle); RS_FilterDXFRW::addVport(row); }
+        void addLine(const DRW_Line& row) override { typed.emplace_back("line", row.handle, row.parentHandle); RS_FilterDXFRW::addLine(row); }
+#ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
+        void addBlockRecord(const DRW_Block_Record& row) override { typed.emplace_back("blockrecord", row.handle, row.parentHandle); RS_FilterDXFRW::addBlockRecord(row); }
+#endif
+        void addBlock(const DRW_Block& row) override { typed.emplace_back("block", row.handle, row.parentHandle); RS_FilterDXFRW::addBlock(row); }
+#ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
+        void addBlockEnd(const DRW_Block& row) override { typed.emplace_back("endblock", row.handle, row.parentHandle); RS_FilterDXFRW::addBlockEnd(row); }
+#endif
         void addDwgFramePublication(const DRW_DwgFramePublication& frame) override {
             ++frames[frame.m_handle];
             if (frame.m_recordName == "LTYPE_CONTROL" ||
@@ -21992,6 +22007,11 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     RS_Graphic ltypeGraphic;
     REQUIRE(ltypeCounter.fileImport(ltypeGraphic, QString::fromUtf8(input), RS2::FormatDWG2010));
     REQUIRE(ltypeCounter.controls == 1u);
+#ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
+    REQUIRE(ltypeCounter.typed.size() == 15u);
+    std::set<std::uint32_t> typedHandles;
+    for (const auto& row : ltypeCounter.typed) CHECK(typedHandles.insert(std::get<1>(row)).second);
+#endif
     REQUIRE(ltypeCounter.frames.size() == 32u);
     REQUIRE(ltypeCounter.raws.size() == 8u);
     for (const auto& row : ltypeCounter.frames) CHECK(row.second == 1u);
@@ -21999,6 +22019,7 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     REQUIRE(ltypeCounter.rows.size() == 3u);
     for (const auto& row : ltypeCounter.rows) CHECK(row.second == 1u);
 #if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+#ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
     REQUIRE(lcAc1024LineMaterialDeliveryForTest(metadata));
     LC_DwgAdvancedMetadata duplicateBeforeLimit;
     duplicateBeforeLimit.noteDwgMaterialFrameDelivery(1u);
@@ -22009,6 +22030,14 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     duplicateBeforeLimit.noteDwgMaterialRawDelivery(2u);
     CHECK_FALSE(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
     duplicateBeforeLimit.noteDwgMaterialRawDelivery(2u);
+    CHECK(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    duplicateBeforeLimit.clear();
+    duplicateBeforeLimit.noteDwgMaterialTypedDelivery(3u, 19, 0u, {});
+    CHECK_FALSE(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    duplicateBeforeLimit.noteDwgMaterialTypedDelivery(3u, 19, 0u, {});
+    CHECK(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    duplicateBeforeLimit.clear();
+    duplicateBeforeLimit.noteDwgMaterialTypedDelivery(3u, 19, 0u, std::string(65, 'X'));
     CHECK(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
     auto duplicateFrame = metadata;
     duplicateFrame.noteDwgMaterialFrameDelivery(*duplicateFrame.dwgMaterialFrameDeliveries().begin());
@@ -22035,6 +22064,51 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     auto excessRaw = metadata;
     excessRaw.noteDwgMaterialRawDelivery(0xABCDEu);
     CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(excessRaw));
+    auto duplicateTyped = metadata;
+    const auto delivered = *duplicateTyped.dwgMaterialTypedDeliveries().begin();
+    duplicateTyped.noteDwgMaterialTypedDelivery(delivered.first, delivered.second.type,
+                                                delivered.second.parent, delivered.second.blockName);
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(duplicateTyped));
+    auto excessTyped = metadata;
+    excessTyped.noteDwgMaterialTypedDelivery(0xABCDEu, 19, 0u, {});
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(excessTyped));
+    auto missingTyped = metadata;
+    auto& typedDelivery = const_cast<std::map<std::uint32_t, LC_DwgAdvancedMetadata::DwgMaterialTypedDelivery>&>(
+        missingTyped.dwgMaterialTypedDeliveries());
+    typedDelivery.erase(typedDelivery.begin());
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(missingTyped));
+    auto alteredTyped = metadata;
+    auto& alteredTypedRows = const_cast<std::map<std::uint32_t, LC_DwgAdvancedMetadata::DwgMaterialTypedDelivery>&>(
+        alteredTyped.dwgMaterialTypedDeliveries());
+    auto typedRow = alteredTypedRows.begin();
+    const auto originalTyped = typedRow->second;
+    typedRow->second.type ^= 1;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredTyped));
+    typedRow->second = originalTyped;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(alteredTyped));
+    const auto typedBlock = std::find_if(alteredTypedRows.begin(), alteredTypedRows.end(), [](const auto& item) {
+        return item.second.type == DRW::DwgBlockEntityType;
+    });
+    REQUIRE(typedBlock != alteredTypedRows.end());
+    const auto originalBlock = typedBlock->second;
+    typedBlock->second.blockName = "*OTHER";
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredTyped));
+    typedBlock->second = originalBlock;
+    typedBlock->second.parent ^= 1u;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredTyped));
+    typedBlock->second = originalBlock;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(alteredTyped));
+    auto alteredReach = metadata;
+    auto& reachability = const_cast<std::vector<DRW_DwgBlockReachability>&>(alteredReach.dwgBlockReachabilities());
+    REQUIRE(reachability.size() == 2u);
+    std::swap(reachability[0], reachability[1]);
+    CHECK(lcAc1024LineMaterialDeliveryForTest(alteredReach));
+    ++reachability[0].m_block.m_sourceOffset;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredReach));
+    --reachability[0].m_block.m_sourceOffset;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(alteredReach));
+    reachability[0].m_block.m_handle = reachability[1].m_block.m_handle;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredReach));
     auto altered = metadata;
     auto& alteredRaw = const_cast<std::vector<LC_DwgAdvancedMetadata::RawObjectRecord>&>(altered.rawObjects());
     REQUIRE_FALSE(alteredRaw.empty());
@@ -22079,6 +22153,9 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     duplicateFrame.clear();
     CHECK_FALSE(duplicateFrame.dwgMaterialDeliveryFailed());
     CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(duplicateFrame));
+#else
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(metadata));
+#endif
     REQUIRE(lcAc1024LtypeControlForTest(metadata));
     auto& frameRows = const_cast<std::vector<DRW_DwgFramePublication>&>(metadata.dwgFramePublications());
     const auto ltypeControl = std::find_if(frameRows.begin(), frameRows.end(), [](const auto& frame) {
@@ -22285,9 +22362,13 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     REQUIRE(metadata.dwgHeaderMaterialSource());
     REQUIRE_FALSE(metadata.dwgHeaderMaterialSourceFailed());
     const auto headerMaterial = metadata.dwgHeaderMaterialSource()->target;
+    const char* expectedCurrentMaterial = std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_CMATERIAL");
+    if (!expectedCurrentMaterial || !*expectedCurrentMaterial) expectedCurrentMaterial = "ByLayer";
+    REQUIRE((std::string(expectedCurrentMaterial) == "ByLayer" ||
+             std::string(expectedCurrentMaterial) == "Global"));
     CHECK(std::count_if(metadata.materials().begin(), metadata.materials().end(),
-        [headerMaterial](const auto& material) {
-            return material.handle == headerMaterial && material.name == "ByLayer";
+        [headerMaterial, expectedCurrentMaterial](const auto& material) {
+            return material.handle == headerMaterial && material.name == expectedCurrentMaterial;
         }) == 1);
     dwgHandle forged;
     forged.code = forged.rawCode = DRW::DwgHardPointer;
@@ -22382,7 +22463,11 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     CHECK(retryImport.dwgAdvancedMetadata().dwgReadEvidence().readSucceeded);
 #if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
     CHECK(lcAc1024LtypeControlForTest(retryImport.dwgAdvancedMetadata()));
+#ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
     CHECK(lcAc1024LineMaterialDeliveryForTest(retryImport.dwgAdvancedMetadata()));
+#else
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(retryImport.dwgAdvancedMetadata()));
+#endif
 #endif
 #endif
 }

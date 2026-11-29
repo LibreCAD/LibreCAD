@@ -3603,11 +3603,12 @@ bool ac1024LayerMaterialSourceMatches(const LC_DwgAdvancedMetadata &metadata,
 DRW_Dictionary dictionaryFromMetadata(const LC_DwgAdvancedMetadata::DictionaryRecord &record);
 
 // This is only a callback/raw-source census for the first generated LINE
-// profile. It does not assign output dispositions or qualify unknown tails.
+// profile. Callback entry does not prove consumer retention, and the census
+// does not assign output dispositions or qualify unknown tails.
 bool ac1024LineMaterialDeliveryMatches(const LC_DwgAdvancedMetadata &metadata) {
   if (metadata.dwgMaterialDeliveryFailed() || metadata.dwgMaterialFrameDeliveries().size() != 32u ||
       metadata.dwgMaterialRawDeliveries().size() != 8u || metadata.dwgFramePublications().size() != 32u ||
-      metadata.rawObjects().size() != 8u) return false;
+      metadata.rawObjects().size() != 8u || metadata.dwgMaterialTypedDeliveries().size() != 15u) return false;
   std::map<int, unsigned> controls, typed, fixedObjects;
   unsigned materialCount = 0, plotCount = 0;
   std::map<std::uint32_t, const LC_DwgAdvancedMetadata::RawObjectRecord *> rawByHandle;
@@ -3632,6 +3633,16 @@ bool ac1024LineMaterialDeliveryMatches(const LC_DwgAdvancedMetadata &metadata) {
       if (publication.m_isEntity != (publication.m_resolvedType == DRW::DwgBlockEntityType ||
                                      publication.m_resolvedType == DRW::DwgEndBlockEntityType ||
                                      publication.m_resolvedType == 19)) return false;
+      {
+        const auto delivery = metadata.dwgMaterialTypedDeliveries().find(publication.m_handle);
+        if (delivery == metadata.dwgMaterialTypedDeliveries().end() ||
+            delivery->second.type != publication.m_resolvedType ||
+            (publication.m_resolvedType != DRW::DwgBlockEntityType &&
+             delivery->second.parent != publication.m_parentHandle) ||
+            (publication.m_resolvedType != DRW::DwgBlockEntityType &&
+             publication.m_resolvedType != DRW::DwgBlockRecordObjectType &&
+             !delivery->second.blockName.empty())) return false;
+      }
       ++typed[publication.m_resolvedType];
       break;
     case DRW_DwgFramePublication::Carrier::TypedAndRaw: {
@@ -3660,6 +3671,43 @@ bool ac1024LineMaterialDeliveryMatches(const LC_DwgAdvancedMetadata &metadata) {
     default: return false;
     }
   }
+  // Bind the callback's model/paper block identities to the parser's source
+  // reachability receipt. Do not infer an on-disk owner from BLOCK's callback
+  // parent: that value is assigned from the enclosing BLOCK_RECORD.
+  if (metadata.dwgBlockReachabilities().size() != 2u) return false;
+  std::set<std::uint32_t> blockMembers;
+  bool sawModel = false, sawPaper = false;
+  const auto deliveredFrame = [&](const DRW_DwgSourceFrame &source, int type)
+      -> const LC_DwgAdvancedMetadata::DwgMaterialTypedDelivery * {
+    const auto delivery = metadata.dwgMaterialTypedDeliveries().find(source.m_handle);
+    const auto *publication = uniqueDwgSourcePublication(metadata, source.m_handle);
+    if (!source.m_hasSourceLocation || delivery == metadata.dwgMaterialTypedDeliveries().end() ||
+        delivery->second.type != type || !publication || publication->m_sourceOffset != source.m_sourceOffset ||
+        publication->m_sourceMapOrdinal != source.m_sourceMapOrdinal ||
+        publication->m_sourceOffsetSpace != source.m_sourceOffsetSpace ||
+        !blockMembers.insert(source.m_handle).second) return nullptr;
+    return &delivery->second;
+  };
+  for (const auto &reach : metadata.dwgBlockReachabilities()) {
+    if (!reach.m_complete || reach.m_version != DRW::AC1024) return false;
+    const auto *record = deliveredFrame(reach.m_blockRecord, DRW::DwgBlockRecordObjectType);
+    const auto *block = deliveredFrame(reach.m_block, DRW::DwgBlockEntityType);
+    const auto *end = deliveredFrame(reach.m_endBlock, DRW::DwgEndBlockEntityType);
+    if (!record || !block || !end || block->parent != reach.m_blockRecord.m_handle) return false;
+    // The decoder assigns the BLOCK name to the delivered BLOCK_RECORD.
+    // Equality here binds callback roles only; it is not independent evidence
+    // that the two original source names or their physical spans agree.
+    const auto name = normalizeDwgTableName(record->blockName);
+    if (name != normalizeDwgTableName(block->blockName)) return false;
+    if (name == "*MODEL_SPACE") {
+      if (sawModel || reach.m_entities.size() != 1u || !deliveredFrame(reach.m_entities.front(), 19)) return false;
+      sawModel = true;
+    } else if (name == "*PAPER_SPACE") {
+      if (sawPaper || !reach.m_entities.empty()) return false;
+      sawPaper = true;
+    } else return false;
+  }
+  if (!sawModel || !sawPaper || blockMembers.size() != 7u) return false;
   // Fixed LINE (19) and ACDBPLACEHOLDER (80) types are from this source's
   // published decoder trace; custom object ordinals above are not assumed.
   return controls == std::map<int, unsigned>{{DRW::DwgBlockControlObjectType, 1},
@@ -7023,7 +7071,15 @@ RS_FilterDXFRW::importLayerForEntity(const QString &layName,
   return layer;
 }
 
+void RS_FilterDXFRW::noteDwgMaterialTypedDelivery(std::uint32_t handle, int type,
+                                                   std::uint32_t parent,
+                                                   const std::string &blockName) noexcept {
+  if (m_graphic && m_dwgSourceCaptureActive)
+    m_graphic->dwgAdvancedMetadata().noteDwgMaterialTypedDelivery(handle, type, parent, blockName);
+}
+
 void RS_FilterDXFRW::addLayer(const DRW_Layer &data) {
+  noteDwgMaterialTypedDelivery(data.handle, DRW::DwgLayerObjectType, data.parentHandle);
   RS_DEBUG->print("RS_FilterDXF::addLayer");
   RS_DEBUG->print("  adding layer: %s", data.name.c_str());
 
@@ -7101,6 +7157,7 @@ void RS_FilterDXFRW::addLayer(const DRW_Layer &data) {
 }
 
 void RS_FilterDXFRW::addLType(const DRW_LType &data) {
+  noteDwgMaterialTypedDelivery(data.handle, DRW::DwgLTypeObjectType, data.parentHandle);
   if (m_graphic == nullptr)
     return;
   if (m_dwgSourceCaptureActive)
@@ -7115,11 +7172,13 @@ void RS_FilterDXFRW::addLType(const DRW_LType &data) {
 }
 
 void RS_FilterDXFRW::addTextStyle(const DRW_Textstyle &data) {
+  noteDwgMaterialTypedDelivery(data.handle, DRW::DwgStyleObjectType, data.parentHandle);
   if (m_graphic != nullptr)
     m_graphic->dwgAdvancedMetadata().addTextStyleName(data);
 }
 
 void RS_FilterDXFRW::addAppId(const DRW_AppId &data) {
+  noteDwgMaterialTypedDelivery(data.handle, DRW::DwgAppIdObjectType, data.parentHandle);
   if (m_graphic != nullptr)
     m_graphic->dwgAdvancedMetadata().addAppIdTableEntry(data);
 }
@@ -7128,6 +7187,7 @@ void RS_FilterDXFRW::addAppId(const DRW_AppId &data) {
  * Implementation of the method which handles dimension styles.
  */
 void RS_FilterDXFRW::addDimStyle(const DRW_Dimstyle &data) {
+  noteDwgMaterialTypedDelivery(data.handle, DRW::DwgDimStyleObjectType, data.parentHandle);
   RS_DEBUG->print("RS_FilterDXFRW::addLayer");
   m_graphic->dwgAdvancedMetadata().addDimStyleTableEntry(data);
   QString dimStyleName = m_graphic->getVariableString("$DIMSTYLE", "standard");
@@ -7163,6 +7223,7 @@ void RS_FilterDXFRW::addDimStyle(const DRW_Dimstyle &data) {
  * Implementation of the method which handles vports.
  */
 void RS_FilterDXFRW::addVport(const DRW_Vport &data) {
+  noteDwgMaterialTypedDelivery(data.handle, DRW::DwgVPortObjectType, data.parentHandle);
   if (m_graphic != nullptr)
     m_graphic->dwgAdvancedMetadata().addVport(data);
   QString name = QString::fromStdString(data.name);
@@ -7311,6 +7372,7 @@ void RS_FilterDXFRW::addVisualStyle(const DRW_VisualStyle &data) {
  * @todo Adding blocks to blocks (stack for m_currentContainer)
  */
 void RS_FilterDXFRW::addBlock(const DRW_Block &data) {
+  noteDwgMaterialTypedDelivery(data.handle, DRW::DwgBlockEntityType, data.parentHandle, data.name);
 #ifdef LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS
   if (wantsDxfBlockChildrenSource())
     m_graphic->dwgAdvancedMetadata().expectDxfMaterialPhysicalBlock();
@@ -7615,6 +7677,16 @@ void RS_FilterDXFRW::setBlock(const int handle) {
 /**
  * Implementation of the method which closes blocks.
  */
+#ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
+void RS_FilterDXFRW::addBlockRecord(const DRW_Block_Record &data) {
+  noteDwgMaterialTypedDelivery(data.handle, DRW::DwgBlockRecordObjectType, data.parentHandle, data.name);
+}
+
+void RS_FilterDXFRW::addBlockEnd(const DRW_Block &data) {
+  noteDwgMaterialTypedDelivery(data.handle, DRW::DwgEndBlockEntityType, data.parentHandle);
+}
+#endif
+
 void RS_FilterDXFRW::endBlock() {
   if (m_currentContainer != nullptr &&
       m_currentContainer->rtti() == RS2::EntityBlock) {
@@ -8142,6 +8214,8 @@ void RS_FilterDXFRW::addPoint(const DRW_Point &data) {
  * Implementation of the method which handles line entities.
  */
 void RS_FilterDXFRW::addLine(const DRW_Line &data) {
+  // Fixed LINE type 19 was observed in the selected source frame trace.
+  noteDwgMaterialTypedDelivery(data.handle, 19, data.parentHandle);
   RS_DEBUG->print("RS_FilterDXF::addLine");
 
   RS_Vector v1(data.basePoint.x, data.basePoint.y);

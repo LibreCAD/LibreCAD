@@ -337,6 +337,12 @@ public:
     }
   };
 
+  struct DwgMaterialTypedDelivery {
+    int type = 0;
+    std::uint32_t parent = DRW::NoHandle;
+    std::string blockName;
+  };
+
   enum class DwgSourceGraphStatus { Complete, Refused };
 
   // Writer-facing proof for a FIELDLIST that was read from DWG. This is
@@ -3528,6 +3534,7 @@ public:
     m_dwgFramePublications.clear();
     m_dwgMaterialFrameDeliveries.clear();
     m_dwgMaterialRawDeliveries.clear();
+    m_dwgMaterialTypedDeliveries.clear();
     m_dwgMaterialDeliveryFailed = false;
     m_dwgLtypeDeliveryHandles.clear();
     m_dwgLtypeDeliveryFailed = false;
@@ -3792,9 +3799,25 @@ public:
   void noteDwgMaterialRawDelivery(std::uint32_t handle) noexcept {
     noteDwgMaterialDelivery(m_dwgMaterialRawDeliveries, handle, 8u);
   }
+  void noteDwgMaterialTypedDelivery(std::uint32_t handle, int type, std::uint32_t parent,
+                                    const std::string &blockName) noexcept {
+    if (m_dwgMaterialDeliveryFailed) return;
+    if (!handle || handle == DRW::NoHandle || blockName.size() > 64u ||
+        m_dwgMaterialTypedDeliveries.size() >= 15u) {
+      m_dwgMaterialDeliveryFailed = true;
+      return;
+    }
+    try {
+      if (!m_dwgMaterialTypedDeliveries.emplace(handle, DwgMaterialTypedDelivery{type, parent, blockName}).second)
+        m_dwgMaterialDeliveryFailed = true;
+    } catch (...) { m_dwgMaterialDeliveryFailed = true; }
+  }
   bool dwgMaterialDeliveryFailed() const noexcept { return m_dwgMaterialDeliveryFailed; }
   const std::set<std::uint32_t> &dwgMaterialFrameDeliveries() const noexcept { return m_dwgMaterialFrameDeliveries; }
   const std::set<std::uint32_t> &dwgMaterialRawDeliveries() const noexcept { return m_dwgMaterialRawDeliveries; }
+  const std::map<std::uint32_t, DwgMaterialTypedDelivery> &dwgMaterialTypedDeliveries() const noexcept {
+    return m_dwgMaterialTypedDeliveries;
+  }
 
   void noteDwgLtypeControlDelivery(const DRW_DwgFramePublication &publication) noexcept {
     if (publication.m_recordName != "LTYPE_CONTROL" &&
@@ -14145,6 +14168,7 @@ private:
   }
   std::set<std::uint32_t> m_dwgMaterialFrameDeliveries;
   std::set<std::uint32_t> m_dwgMaterialRawDeliveries;
+  std::map<std::uint32_t, DwgMaterialTypedDelivery> m_dwgMaterialTypedDeliveries;
   bool m_dwgMaterialDeliveryFailed = false;
   std::set<std::uint32_t> m_dwgLtypeDeliveryHandles;
   bool m_dwgLtypeDeliveryFailed = false;
