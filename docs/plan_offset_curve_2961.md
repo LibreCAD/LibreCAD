@@ -84,7 +84,7 @@ implementation exists. See the slice queue below for the next concrete action.
 | --- | --- | --- |
 | **1. Complete the automated matrix** | **Investigation required**: merged-source macOS Release integration is 20/20 and worker CTest is 38/38; the idle declaration-order sanitizer rerun passed, but the seeded-random run failed on a timed-out ellipse preview. Missing nonlocal rows need their corresponding runner. | Match receipts by source, case/profile, platform and configuration. Investigate the new failure and earlier intermittent Trim failures before rerunning the affected shared-process lane. Run missing portable family/variant rows and refresh integration evidence when affected code changes. |
 | **2. Run the packaged-app walkthrough** | **Blocked** on observable desktop control or a human operator. The fixed copy launched and sampled in the normal event loop, but desktop control could not attach. | Use the candidate artifact, disposable fixtures and an isolated or approved profile. Complete the walkthrough below; an older build, app launch or offscreen test does not close it. Do not re-sign a working artifact just to retry access. |
-| **3. Validate independent CAD** | **Partial**: bounded ODA and LibreDWG evidence exists; independent native DWG viewing and AutoCAD acceptance need an appropriate app/operator. | Compare the generated corpus, including degree 1/3 carriers and LINE controls. Verify geometry, layer/pen and metadata across the applicable round trips. Observe native DWG geometry in an independent CAD viewport and record AutoCAD open/audit, sampled geometry and save/reopen; check retained offset metadata and native adoption back in LibreCAD. Do not expect AutoCAD to edit LibreCAD's native offset definition. |
+| **3. Validate independent CAD** | **Partial**: bounded ODA and LibreDWG evidence and one FreeCAD DWG viewport observation exist; the matching DXF attempt ended in reader crashes, and AutoCAD acceptance remains open. | Compare the generated corpus, including degree 1/3 carriers and LINE controls. Verify geometry, layer/pen and metadata across the applicable round trips. Retain repeatable independent viewport evidence and record AutoCAD open/audit, sampled geometry and save/reopen; check retained offset metadata and native adoption back in LibreCAD. Do not expect AutoCAD to edit LibreCAD's native offset definition. |
 | **4. Qualify deployed macOS** | **Blocked** on an authorized release owner, Developer ID/notarization and macOS 14.4 access. | CI uses an ad-hoc universal DMG on `macos-15-intel` with deployment target 14.4; that is not runtime on 14.4. Reuse `scripts/build-osx.sh` and `scripts/test-osx-{package,dmg-runtime}.sh`; retain artifact hash, architecture, signature/notarization/staple verification and actual OS. Check app/worker launch, a worker-backed edit and save/reopen on 14.4. Retain Linux/Windows relocation evidence separately. |
 | **5. Review and close out** | **Depends on 1-4 and maintainer review**. D0 grip-policy approval is not recorded. | Resolve the provisional distance grips (eligible axis vertices and arc midpoint; centre snap). Recheck the final diff against current master, rerun affected integration checks, wait for exact-head CI and update the PR with evidence and limits. Leave release, review and merge decisions under maintainer control. |
 
@@ -254,6 +254,33 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 ## Recent Evidence
 
+- A merged-source macOS Release run of `Native source picker filters and
+  replaces every supported source family` passed **2,147 assertions / 1
+  case**, explicitly setting `DWGREAD=/opt/homebrew/bin/dwgread` 0.14. With
+  `DWGSUPPORT` enabled, the test reopened the nine representative typed
+  sources in seven ASCII DXF and six DWG lanes and invoked the independent
+  reader for each DWG, including its CBOR source decode checks. It retained
+  14 named inputs under `/private/tmp/offset-3193-merged-external-fixtures`;
+  `/private/tmp/offset-3193-merged-external-manifest.json` records their hashes,
+  build source `cf9c09092884ae16877f38e857979ef2e06b86fe`, test/worker and
+  reader hashes. All 14 input hashes were unchanged after the visual attempt.
+  The source pin includes the merged product source and test-only changes; the
+  result is not a visual or AutoCAD acceptance claim.
+- FreeCAD 1.1.4 opened the retained R2018 DWG and showed a nonblank viewport
+  containing multiple overlapping curves. No per-entity comparison or
+  retained screenshot was obtained. Attempts to open the matching R2018 DXF
+  in the same session and then on its own ended with FreeCAD exiting. Two
+  local crash reports have `SIGSEGV` in Qt's macOS accessibility-object
+  cleanup; the second stack also includes FreeCAD's recovery dialog. This
+  evidence does not establish whether DXF parsing, application recovery or
+  accessibility interaction caused either exit. The local report SHA-256
+  values are `f12cac7764ae7fbc6f16e8910f57467e29b8c9cc89cb2686a99802df658e0973`
+  and `8228d473b1eac0f2a749407711ca72791b6fb030cc7d35ce50efccd54660408d`;
+  raw reports are not published. R2018 DWG and DXF input hashes are
+  `e4b836781a68557058043b8baf1b9d85e05220e3a57b3cb1e7083c389f67949f`
+  and `dc8908f98abe325b415ede46efbf76989473a36623cbd7253f04e1ff8ac1c12d`.
+  Independent geometric comparison, DXF visual acceptance and AutoCAD
+  audit/save/reopen remain open; no drawing was manually saved.
 - The order-preserved eight-case diagnostic subsequently passed **8,092
   assertions / 8 cases**, with high-origin row 0 pinned; the 13-case
   diagnostic passed **23,738 assertions / 13 cases**, with high-origin row 0
