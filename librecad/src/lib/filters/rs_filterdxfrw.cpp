@@ -3489,6 +3489,24 @@ bool hasDxfLayerMaterialCarrier(
       return false;
     material = &candidate;
   }
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
+  // A captured DWG model is only eligible for later graph checks if the
+  // unique retained source frame still reparses to that exact model. This
+  // guard does not itself authorize material output.
+  if (material && material->dwgMaterialSnapshot) {
+    const LC_DwgAdvancedMetadata::RawObjectRecord *source = nullptr;
+    for (const auto &raw : metadata.rawObjects()) {
+      if (raw.handle != handle) continue;
+      if (source) return false;
+      source = &raw;
+    }
+    if (!source || metadata.sourceDwgVersion() != exportVersion ||
+        !drwInspectDwgMaterialSourceState(rawObjectFromMetadata(*source),
+                                         *material->dwgMaterialSnapshot,
+                                         exportVersion))
+      return false;
+  }
+#endif
   if (material && material->requiresRawDxfReplay) {
     if (!material->rawDxfSource || material->rawDxfSource->m_version != exportVersion ||
         !sparseDxfMaterialSourceMatches(metadata, *material) ||

@@ -21414,6 +21414,36 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
         CHECK(snapshot.reactorHandles == std::vector<std::uint32_t>{0xEu});
         CHECK(snapshot.m_hasDiffuseColorValue);
         CHECK(snapshot.m_diffuseColorValue == 0xC2FFFFFFu);
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
+        const auto& rawRecords = graphic.dwgAdvancedMetadata().rawObjects();
+        const LC_DwgAdvancedMetadata::RawObjectRecord *sourceRecord = nullptr;
+        for (const auto& raw : rawRecords) {
+            if (raw.handle != record.handle) continue;
+            REQUIRE(sourceRecord == nullptr);
+            sourceRecord = &raw;
+        }
+        REQUIRE(sourceRecord);
+        DRW_UnsupportedObject raw;
+        raw.m_version = sourceRecord->version;
+        raw.m_objectType = sourceRecord->objectType;
+        raw.m_handle = sourceRecord->handle;
+        raw.m_parentHandle = sourceRecord->parentHandle;
+        raw.m_reactorHandles = sourceRecord->reactorHandles;
+        raw.m_numReactors = sourceRecord->numReactors;
+        raw.m_xDictFlag = sourceRecord->xDictFlag;
+        raw.m_hasDataStorage = sourceRecord->hasDataStorage;
+        raw.m_bodyBitSize = sourceRecord->bodyBitSize;
+        raw.m_isEntity = sourceRecord->isEntity;
+        raw.m_isCustomClass = sourceRecord->isCustomClass;
+        raw.m_recordName = sourceRecord->recordName;
+        raw.m_className = sourceRecord->className;
+        raw.m_rawBytes = sourceRecord->rawBytes;
+        CHECK(drwInspectDwgMaterialSourceState(raw, snapshot, DRW::AC1024));
+        auto changed = snapshot;
+        changed.m_diffuseColorValue ^= 1u;
+        CHECK_FALSE(drwInspectDwgMaterialSourceState(raw, changed, DRW::AC1024));
+        CHECK(drwInspectDwgMaterialSourceState(raw, snapshot, DRW::AC1024));
+#endif
     }
 }
 #endif
