@@ -305,7 +305,7 @@ void RS_Graphic::onLoadingCompleted() {
     LC_DimStyleToVariablesMapper dimStyleToVariablesMapper;
     dimStyleToVariablesMapper.fromDictionary(fallBackDimStyleFromVars, getVariableDictObjectRef(), getUnit());
 
-    m_anglesCounterClockWize = getVariableBool("$ANGDIR", false);
+    m_anglesCounterClockWize = !getVariableBool("$ANGDIR", false);
 
     if (m_dimstyleList.isEmpty()) {
         // add content of vars to dimstyle list, to ensure that we have at least one style there
@@ -690,7 +690,7 @@ bool RS_Graphic::areAnglesCounterClockWise() const {
 }
 
 void RS_Graphic::setAnglesCounterClockwise(const bool on) {
-    addVariable("$ANGDIR", on, 70);
+    addVariable("$ANGDIR", !on, 70);
     m_anglesCounterClockWize = on;
 }
 

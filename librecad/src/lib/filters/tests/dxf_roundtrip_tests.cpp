@@ -19509,3 +19509,47 @@ TEST_CASE("Rotating a polyline copy transforms XDATA by coordinate role", "[copy
     CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(4));
     CHECK(copy->getDrwExtData()[2]->content.v->y == Catch::Approx(5));
 }
+
+TEST_CASE("DXF ANGDIR preserves its specified rotation direction", "[dxf][header][angdir][system-codec]") {
+    ensureSettings();
+    RS_Graphic fresh;
+    fresh.setAnglesCounterClockwise(true);
+    CHECK(fresh.areAnglesCounterClockWise());
+    CHECK(fresh.getVariableInt("$ANGDIR", -1) == 0);
+    fresh.setAnglesCounterClockwise(false);
+    CHECK_FALSE(fresh.areAnglesCounterClockWise());
+    CHECK(fresh.getVariableInt("$ANGDIR", -1) == 1);
+
+    for (const int raw : {0, 1}) {
+        INFO("input ANGDIR=" << raw);
+        const std::string src = tmpFile("angdir_source.dxf");
+        const std::string out = tmpFile("angdir_output.dxf");
+        writeText(src, "0\nSECTION\n2\nHEADER\n9\n$ANGDIR\n70\n" + std::to_string(raw) +
+                       "\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n"
+                       "0\nLINE\n8\n0\n10\n0\n20\n0\n11\n1\n21\n1\n"
+                       "0\nENDSEC\n0\nEOF\n");
+        RS_Graphic graphic;
+        RS_FilterDXFRW filter;
+        REQUIRE(filter.fileImport(graphic, QString::fromStdString(src), RS2::FormatDXFRW));
+        graphic.onLoadingCompleted();
+        CHECK(graphic.areAnglesCounterClockWise() == (raw == 0));
+        CHECK(graphic.getVariableInt("$ANGDIR", -1) == raw);
+        REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+        std::ifstream in(out);
+        std::string code, value, nextCode, nextValue;
+        bool found = false;
+        while (std::getline(in, code) && std::getline(in, value)) {
+            if (trimDxfToken(code) == "9" && trimDxfToken(value) == "$ANGDIR") {
+                REQUIRE(std::getline(in, nextCode));
+                REQUIRE(std::getline(in, nextValue));
+                CHECK(trimDxfToken(nextCode) == "70");
+                CHECK(trimDxfToken(nextValue) == std::to_string(raw));
+                found = true;
+                break;
+            }
+        }
+        CHECK(found);
+        std::filesystem::remove(src);
+        std::filesystem::remove(out);
+    }
+}
