@@ -357,6 +357,13 @@ public:
   enum class DwgPlanarBlockNameProfile : std::uint8_t {
     Unmatched, TerminatedSixZeroTail, UnterminatedNoTail
   };
+  struct DwgPlanarBlockLinks {
+    std::uint32_t parent = 0, block = 0, entity = 0, endBlock = 0, layout = 0;
+    bool operator==(const DwgPlanarBlockLinks &other) const noexcept {
+      return parent == other.parent && block == other.block && entity == other.entity &&
+          endBlock == other.endBlock && layout == other.layout;
+    }
+  };
   struct DwgPlanarFrame {
     DRW_DwgAc1024PlanarSource::Kind kind;
     std::uint32_t handle, offset;
@@ -370,6 +377,8 @@ public:
     DwgPlanarBlockNameProfile blockNameProfile = DwgPlanarBlockNameProfile::Unmatched;
     std::array<std::uint8_t, 51> classifiedBody{};
     std::string blockName;
+    DwgPlanarBlockLinks block, verifiedBlock;
+    bool blockObserved = false, blockReachable = false;
   };
   const std::vector<DwgPlanarFrame> &dwgPlanarFrames() const noexcept { return m_dwgPlanarFrames; }
   bool dwgPlanarFramesComplete() const noexcept { return m_dwgPlanarFramesComplete; }

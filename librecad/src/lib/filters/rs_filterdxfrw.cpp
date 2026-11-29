@@ -3900,6 +3900,62 @@ bool ac1024BlockSourceNamesMatch(const LC_DwgAdvancedMetadata &metadata) {
 }
 #endif
 
+// Correlate the borrowed modeled BLOCK_RECORD with its retained publication.
+// A separate relation check is needed to bind the physical BLOCK/ENDBLK slots
+// to reachability. The terminated form has six unclassified tail bits.
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+bool ac1024ObservedBlockRecordsMatch(const LC_DwgAdvancedMetadata &metadata, bool requireQualifiedTail) {
+#ifdef LIBDXFRW_HAS_DWG_AC1024_BLOCK_OBSERVED_RECORD
+  if (!ac1024BlockSourceNamesMatch(metadata)) return false;
+  using Profile = LC_DwgAdvancedMetadata::DwgPlanarBlockNameProfile;
+  unsigned matched = 0;
+  for (const auto &reach : metadata.dwgBlockReachabilities()) {
+    const auto frame = std::find_if(metadata.dwgPlanarFrames().begin(), metadata.dwgPlanarFrames().end(),
+        [&](const auto &item) { return item.handle == reach.m_blockRecord.m_handle; });
+    if (frame == metadata.dwgPlanarFrames().end() || !frame->blockObserved ||
+        !(frame->block == frame->verifiedBlock) ||
+        (requireQualifiedTail && frame->blockNameProfile != Profile::UnterminatedNoTail)) return false;
+    const auto *p = uniqueDwgSourcePublication(metadata, frame->handle);
+    const bool terminated = frame->blockNameProfile == Profile::TerminatedSixZeroTail;
+    const bool model = frame->blockName == "*Model_Space";
+    if (!p || !p->m_commonHandleDataValidated || p->m_commonLinkEvidence != DRW_DwgCommonLinkEvidence::Validated ||
+        !frame->block.parent || p->m_parentHandle != frame->block.parent || p->m_numReactors != 0 ||
+        !p->m_reactorHandles.empty() || p->m_xDictFlag != (terminated ? 0u : 1u) || p->m_xDictHandle != 0 ||
+        reach.m_entities.size() != (model ? 1u : 0u) ||
+        (terminated ? frame->block.layout != 0u : frame->block.layout == 0u)) return false;
+    ++matched;
+  }
+  return matched == 2u;
+#else
+  (void)metadata; (void)requireQualifiedTail;
+  return false;
+#endif
+}
+#endif
+
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+bool ac1024BlockReachabilityMatches(const LC_DwgAdvancedMetadata &metadata) {
+#ifdef LIBDXFRW_HAS_DWG_BLOCK_REACHABILITY_MATCH
+  if (!ac1024ObservedBlockRecordsMatch(metadata, false)) return false;
+  unsigned matched = 0;
+  for (const auto &reach : metadata.dwgBlockReachabilities()) {
+    const auto frame = std::find_if(metadata.dwgPlanarFrames().begin(), metadata.dwgPlanarFrames().end(),
+        [&](const auto &item) { return item.handle == reach.m_blockRecord.m_handle; });
+    if (frame == metadata.dwgPlanarFrames().end() || !frame->blockReachable ||
+        !reach.m_complete || reach.m_version != DRW::AC1024 ||
+        !(frame->block == frame->verifiedBlock) || reach.m_entities.size() > 1u ||
+        frame->block.block != reach.m_block.m_handle || frame->block.endBlock != reach.m_endBlock.m_handle ||
+        frame->block.entity != (reach.m_entities.empty() ? 0u : reach.m_entities.front().m_handle)) return false;
+    ++matched;
+  }
+  return matched == 2u;
+#else
+  (void)metadata;
+  return false;
+#endif
+}
+#endif
+
 // Bind the delivered LTYPE table rows to the unique control's complete
 // ordered membership. This is source evidence, not output disposition.
 bool ac1024LtypeControlMatches(const LC_DwgAdvancedMetadata &metadata) {
@@ -4031,6 +4087,8 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
   if (!ac1024PlanarLineExactMatches(metadata)) return false;
   if (!ac1024PlanarLineAppearanceMatches(graphic)) return false;
   if (!ac1024BlockSourceNamesMatch(metadata)) return false;
+  if (!ac1024ObservedBlockRecordsMatch(metadata, true)) return false;
+  if (!ac1024BlockReachabilityMatches(metadata)) return false;
 #else
   return false;
 #endif
@@ -6540,6 +6598,12 @@ lcProjectDwgReadEvidenceForTest(const DwgReadObservations &observations,
 }
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+Q_DECL_HIDDEN bool lcAc1024BlockReachabilityForTest(const LC_DwgAdvancedMetadata &metadata) {
+  return ac1024BlockReachabilityMatches(metadata);
+}
+Q_DECL_HIDDEN bool lcAc1024ObservedBlockRecordsForTest(const LC_DwgAdvancedMetadata &metadata, bool requireQualifiedTail) {
+  return ac1024ObservedBlockRecordsMatch(metadata, requireQualifiedTail);
+}
 Q_DECL_HIDDEN bool lcAc1024BlockSourceNamesForTest(const LC_DwgAdvancedMetadata &metadata) {
   return ac1024BlockSourceNamesMatch(metadata);
 }
@@ -6793,8 +6857,14 @@ void RS_FilterDXFRW::addDwgAc1024PlanarSource(const DRW_DwgAc1024PlanarSource &s
         source.blockRecord->name.size() > 256u) { fail(); return; }
   } else { fail(); return; }
   try {
-    LC_DwgAdvancedMetadata::DwgPlanarFrame frame{source.kind, source.handle, source.offset, source.ordinal,
-        source.offsetSpace, source.bodyBitSize, *source.body, {}, false, false, {}, {}, {}};
+    LC_DwgAdvancedMetadata::DwgPlanarFrame frame{};
+    frame.kind = source.kind;
+    frame.handle = source.handle;
+    frame.offset = source.offset;
+    frame.ordinal = source.ordinal;
+    frame.space = source.offsetSpace;
+    frame.bodyBitSize = source.bodyBitSize;
+    frame.body = *source.body;
     if (source.line) {
 #if defined(LIBDXFRW_HAS_DWG_AC1024_PLANAR_LINE_EXACT) && \
     defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
@@ -6814,6 +6884,7 @@ void RS_FilterDXFRW::addDwgAc1024PlanarSource(const DRW_DwgAc1024PlanarSource &s
     }
     if (source.blockRecord) {
       frame.blockName = source.blockRecord->name;
+      frame.block = {source.blockRecord->parentHandle, 0, 0, 0, source.blockRecord->layoutHandle};
 #if defined(LIBDXFRW_HAS_DWG_AC1024_BLOCK_SOURCE_NAME) && \
     defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
       const auto *publication = uniqueDwgSourcePublication(meta, source.handle);
@@ -6823,8 +6894,29 @@ void RS_FilterDXFRW::addDwgAc1024PlanarSource(const DRW_DwgAc1024PlanarSource &s
         const auto profile = source.blockRecord->inspectAc1024DwgSourceName(source, *publication);
         if (profile == CodecProfile::TerminatedSixZeroTail) frame.blockNameProfile = Profile::TerminatedSixZeroTail;
         else if (profile == CodecProfile::UnterminatedNoTail) frame.blockNameProfile = Profile::UnterminatedNoTail;
-        if (frame.blockNameProfile != Profile::Unmatched)
+        if (frame.blockNameProfile != Profile::Unmatched) {
           std::copy(source.body->begin(), source.body->end(), frame.classifiedBody.begin());
+#ifdef LIBDXFRW_HAS_DWG_AC1024_BLOCK_OBSERVED_RECORD
+          frame.blockObserved = source.blockRecord->matchesAc1024DwgObservedRecord(source, *publication);
+#ifdef LIBDXFRW_HAS_DWG_BLOCK_REACHABILITY_MATCH
+          const DRW_DwgBlockReachability *reach = nullptr;
+          for (const auto &candidate : meta.dwgBlockReachabilities()) {
+            if (candidate.m_blockRecord.m_handle != source.handle) continue;
+            if (reach) { reach = nullptr; break; }
+            reach = &candidate;
+          }
+          if (frame.blockObserved && reach && reach->m_complete && reach->m_version == DRW::AC1024 &&
+              reach->m_entities.size() <= 1u &&
+              source.blockRecord->matchesDwgBlockReachability(*reach)) {
+            frame.block.block = reach->m_block.m_handle;
+            frame.block.entity = reach->m_entities.empty() ? 0u : reach->m_entities.front().m_handle;
+            frame.block.endBlock = reach->m_endBlock.m_handle;
+            frame.blockReachable = true;
+          }
+#endif
+          if (frame.blockObserved) frame.verifiedBlock = frame.block;
+#endif
+        }
       }
 #endif
     }

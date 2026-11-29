@@ -100,6 +100,8 @@ Q_DECL_HIDDEN LC_DwgAdvancedMetadata::DwgReadEvidence
 lcProjectDwgReadEvidenceForTest(const DwgReadObservations &, bool, DRW::Version, DRW::error);
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+Q_DECL_HIDDEN bool lcAc1024BlockReachabilityForTest(const LC_DwgAdvancedMetadata &);
+Q_DECL_HIDDEN bool lcAc1024ObservedBlockRecordsForTest(const LC_DwgAdvancedMetadata &, bool);
 Q_DECL_HIDDEN bool lcAc1024BlockSourceNamesForTest(const LC_DwgAdvancedMetadata &);
 Q_DECL_HIDDEN bool lcAc1024PlanarLineExactForTest(const LC_DwgAdvancedMetadata &);
 Q_DECL_HIDDEN bool lcAc1024PlanarFramesForTest(const LC_DwgAdvancedMetadata &);
@@ -22067,6 +22069,17 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     });
     REQUIRE(blockFrame != frames.end());
     const bool blockNamesMatch = lcAc1024BlockSourceNamesForTest(metadata);
+    const bool observedBlocks = lcAc1024ObservedBlockRecordsForTest(metadata, false);
+    const bool matchedBlockReachability = lcAc1024BlockReachabilityForTest(metadata);
+    if (const char *expected = std::getenv("LIBRECAD_DWG_BLOCK_REACHABILITY")) {
+        REQUIRE((std::string(expected) == "0" || std::string(expected) == "1"));
+        CHECK(matchedBlockReachability == (std::string(expected) == "1"));
+    }
+    if (const char *expected = std::getenv("LIBRECAD_DWG_BLOCK_RECORD_OBSERVED")) {
+        REQUIRE((std::string(expected) == "0" || std::string(expected) == "1"));
+        CHECK(observedBlocks == (std::string(expected) == "1"));
+    }
+    CHECK_FALSE(lcAc1024ObservedBlockRecordsForTest(metadata, true));
     if (const char *expected = std::getenv("LIBRECAD_DWG_BLOCK_NAME_PROFILE")) {
         REQUIRE((std::string(expected) == "terminated" || std::string(expected) == "unterminated" ||
                  std::string(expected) == "unmatched"));
@@ -22085,6 +22098,33 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     CHECK_FALSE(lcAc1024BlockSourceNamesForTest(metadata));
     blockFrame->body.back() ^= 1u;
     CHECK(lcAc1024BlockSourceNamesForTest(metadata) == blockNamesMatch);
+    auto &mutableReaches = const_cast<std::vector<DRW_DwgBlockReachability>&>(metadata.dwgBlockReachabilities());
+    const auto blockReach = std::find_if(mutableReaches.begin(), mutableReaches.end(), [&](const auto &reach) {
+        return reach.m_blockRecord.m_handle == blockFrame->handle;
+    });
+    REQUIRE(blockReach != mutableReaches.end());
+    const auto savedComplete = blockReach->m_complete;
+    blockReach->m_complete = false;
+    CHECK_FALSE(lcAc1024BlockReachabilityForTest(metadata));
+    blockReach->m_complete = savedComplete;
+    const auto savedReachVersion = blockReach->m_version;
+    blockReach->m_version = DRW::AC1021;
+    CHECK_FALSE(lcAc1024BlockReachabilityForTest(metadata));
+    blockReach->m_version = savedReachVersion;
+    CHECK(lcAc1024BlockReachabilityForTest(metadata) == matchedBlockReachability);
+    const auto blockLinks = blockFrame->block;
+    ++blockFrame->block.block;
+    CHECK_FALSE(lcAc1024BlockReachabilityForTest(metadata));
+    blockFrame->block = blockLinks;
+    CHECK(lcAc1024BlockReachabilityForTest(metadata) == matchedBlockReachability);
+    ++blockFrame->block.parent;
+    CHECK_FALSE(lcAc1024ObservedBlockRecordsForTest(metadata, false));
+    blockFrame->block = blockLinks;
+    CHECK(lcAc1024ObservedBlockRecordsForTest(metadata, false) == observedBlocks);
+    ++blockFrame->block.layout;
+    CHECK_FALSE(lcAc1024ObservedBlockRecordsForTest(metadata, false));
+    blockFrame->block = blockLinks;
+    CHECK(lcAc1024ObservedBlockRecordsForTest(metadata, false) == observedBlocks);
     const auto blockBits = blockFrame->bodyBitSize;
     --blockFrame->bodyBitSize;
     CHECK_FALSE(lcAc1024BlockSourceNamesForTest(metadata));
@@ -22105,6 +22145,11 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
         return item.m_handle == blockFrame->handle;
     });
     REQUIRE(blockPublication != publications.end());
+    const auto savedReactors = blockPublication->m_numReactors;
+    ++blockPublication->m_numReactors;
+    CHECK_FALSE(lcAc1024ObservedBlockRecordsForTest(metadata, false));
+    blockPublication->m_numReactors = savedReactors;
+    CHECK(lcAc1024ObservedBlockRecordsForTest(metadata, false) == observedBlocks);
     const auto recordName = blockPublication->m_recordName;
     blockPublication->m_recordName = "wrong";
     CHECK_FALSE(lcAc1024BlockSourceNamesForTest(metadata));
@@ -22154,6 +22199,32 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
         }
         void addDwgAc1024PlanarSource(const DRW_DwgAc1024PlanarSource &source) override {
             if (mutation == 8) throw std::runtime_error("test source observer failure");
+            if (source.blockRecord && mutation == 20) {
+                auto &items = const_cast<std::vector<DRW_DwgBlockReachability>&>(current->dwgAdvancedMetadata().dwgBlockReachabilities());
+                auto item = std::find_if(items.begin(), items.end(), [&](const auto &row) { return row.m_blockRecord.m_handle == source.handle; });
+                if (item == items.end()) throw std::runtime_error("missing block reachability");
+                const auto saved = item->m_block.m_handle; ++item->m_block.m_handle;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(source);
+                item->m_block.m_handle = saved; return;
+            }
+            if (source.blockRecord && mutation == 17) {
+                auto block = *source.blockRecord; block.flags ^= 1;
+                auto altered = source; altered.blockRecord = &block;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            if (source.blockRecord && mutation == 18) {
+                auto body = *source.body; body.back() ^= 1u;
+                auto altered = source; altered.body = &body;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            if (source.blockRecord && mutation == 19) {
+                auto &items = const_cast<std::vector<DRW_DwgFramePublication>&>(current->dwgAdvancedMetadata().dwgFramePublications());
+                auto item = std::find_if(items.begin(), items.end(), [&](const auto &row) { return row.m_handle == source.handle; });
+                if (item == items.end()) throw std::runtime_error("missing block publication");
+                const auto saved = item->m_numReactors; ++item->m_numReactors;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(source);
+                item->m_numReactors = saved; return;
+            }
             if (source.blockRecord && mutation == 14) {
                 auto body = *source.body; body[10] ^= 1u;
                 auto altered = source; altered.body = &body;
@@ -22212,14 +22283,16 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
             if (mutation == 9) RS_FilterDXFRW::endDwgAc1024PlanarSource(success);
         }
     } planarFilter;
-    for (int mutation = 1; mutation <= 16; ++mutation) {
+    for (int mutation = 1; mutation <= 20; ++mutation) {
         RS_Graphic damaged;
         planarFilter.mutation = mutation; planarFilter.first = true; planarFilter.current = &damaged;
         REQUIRE(planarFilter.fileImport(damaged, QString::fromUtf8(input), RS2::FormatDWG2010));
         if (mutation == 1 || mutation >= 11) {
             CHECK(damaged.dwgAdvancedMetadata().dwgPlanarFramesComplete());
             if (mutation <= 13) CHECK_FALSE(lcAc1024PlanarLineExactForTest(damaged.dwgAdvancedMetadata()));
-            if (mutation == 1 || mutation >= 14) CHECK_FALSE(lcAc1024BlockSourceNamesForTest(damaged.dwgAdvancedMetadata()));
+            if (mutation == 1 || (mutation >= 14 && mutation <= 16)) CHECK_FALSE(lcAc1024BlockSourceNamesForTest(damaged.dwgAdvancedMetadata()));
+            if (mutation >= 17 && mutation <= 19) CHECK_FALSE(lcAc1024ObservedBlockRecordsForTest(damaged.dwgAdvancedMetadata(), false));
+            if (mutation == 20) CHECK_FALSE(lcAc1024BlockReachabilityForTest(damaged.dwgAdvancedMetadata()));
             if (mutation == 1) CHECK_FALSE(lcAc1024PlanarFramesForTest(damaged.dwgAdvancedMetadata()));
         } else {
             CHECK_FALSE(damaged.dwgAdvancedMetadata().dwgPlanarFramesComplete());
@@ -22232,6 +22305,8 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     CHECK(lcAc1024PlanarFramesForTest(planarRetry.dwgAdvancedMetadata()));
     CHECK(lcAc1024PlanarLineExactForTest(planarRetry.dwgAdvancedMetadata()) == sourceExact);
     CHECK(lcAc1024BlockSourceNamesForTest(planarRetry.dwgAdvancedMetadata()) == blockNamesMatch);
+    CHECK(lcAc1024ObservedBlockRecordsForTest(planarRetry.dwgAdvancedMetadata(), false) == observedBlocks);
+    CHECK(lcAc1024BlockReachabilityForTest(planarRetry.dwgAdvancedMetadata()) == matchedBlockReachability);
     CHECK_FALSE(planarFilter.fileImport(planarRetry, QStringLiteral("/missing/planar-evidence.dwg"), RS2::FormatDWG2010));
     CHECK_FALSE(planarRetry.dwgAdvancedMetadata().dwgPlanarFramesComplete());
     CHECK(planarRetry.dwgAdvancedMetadata().dwgPlanarFrames().empty());
@@ -23345,5 +23420,12 @@ TEST_CASE("Capture ODA resaved AC1024 block name profiles", "[.dwg-block-name-od
     }
     CHECK(count == 2u);
     CHECK(lcAc1024BlockSourceNamesForTest(metadata));
+    CHECK(lcAc1024ObservedBlockRecordsForTest(metadata, false));
+    CHECK(lcAc1024ObservedBlockRecordsForTest(metadata, true));
+#ifdef LIBDXFRW_HAS_DWG_BLOCK_REACHABILITY_MATCH
+    CHECK(lcAc1024BlockReachabilityForTest(metadata));
+#else
+    CHECK_FALSE(lcAc1024BlockReachabilityForTest(metadata));
+#endif
 }
 #endif
