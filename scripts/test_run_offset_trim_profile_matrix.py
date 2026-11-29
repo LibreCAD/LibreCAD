@@ -93,24 +93,25 @@ class ProfileRunnerTests(unittest.TestCase):
             self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
             self.assertFalse(json.loads(manifest.read_text())["binary_unchanged"])
 
-    @unittest.skipIf(os.name == "nt", "POSIX process-group cleanup test")
     def test_timeout_kills_descendant(self):
         with tempfile.TemporaryDirectory() as directory:
             ready = Path(directory) / "ready"
             marker = Path(directory) / "survived"
+            timeout = 4.0 if os.name == "nt" else 1.0
+            child_delay = timeout + 1.0
             child = (
                 "import pathlib,sys,time; pathlib.Path(sys.argv[1]).touch(); "
-                "time.sleep(2); pathlib.Path(sys.argv[2]).touch()"
+                "time.sleep(float(sys.argv[3])); pathlib.Path(sys.argv[2]).touch()"
             )
             parent = (
                 "import subprocess,sys,time; "
-                "subprocess.Popen([sys.executable, '-c', sys.argv[1], sys.argv[2], sys.argv[3]]); "
-                "time.sleep(10)"
+                "subprocess.Popen([sys.executable, '-c', sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]]); "
+                "time.sleep(float(sys.argv[4]) + 5)"
             )
             with self.assertRaises(subprocess.TimeoutExpired):
-                run_isolated([sys.executable, "-c", parent, child, str(ready), str(marker)],
-                             os.environ.copy(), 1.0)
-            time.sleep(1.2)
+                run_isolated([sys.executable, "-c", parent, child, str(ready), str(marker),
+                              str(child_delay)], os.environ.copy(), timeout)
+            time.sleep(child_delay + 0.25)
             self.assertTrue(ready.exists(), "descendant did not start before timeout")
             self.assertFalse(marker.exists(), "timed-out descendant survived")
 
