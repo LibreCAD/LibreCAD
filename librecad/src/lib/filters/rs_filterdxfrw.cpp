@@ -17220,7 +17220,11 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
         bool valid = source->getDxfMaterialHandle(handle, present);
 #ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_MATERIAL_INSPECTOR
         if (metadata.sourceDwgVersion() == DRW::AC1024 && present && handle &&
-            !ac1024LayerMaterialSourceMatches(metadata, *source, handle)) return false;
+            !ac1024LayerMaterialSourceMatches(metadata, *source, handle)) {
+          RS_DEBUG->print(RS_Debug::D_WARNING,
+                          "RS_FilterDXFRW: cannot bind the DWG LAYER material source");
+          return false;
+        }
 #endif
 #if defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && \
     defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_MATERIAL_INSPECTOR)

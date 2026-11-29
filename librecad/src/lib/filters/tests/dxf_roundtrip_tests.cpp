@@ -21480,6 +21480,11 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
         REQUIRE(sourceLayer != metadata.dwgLayerSources().end());
         REQUIRE(sourceLayer->second.raw);
         CHECK(layer->materialHandle.ref == 0x21u);
+        std::uint32_t dxfHandle = 0;
+        bool dxfHandlePresent = false;
+        REQUIRE(layer->getDxfMaterialHandle(dxfHandle, dxfHandlePresent));
+        REQUIRE(dxfHandlePresent);
+        CHECK(dxfHandle == 0x21u);
         CHECK(drwInspectDwgAc1024LayerMaterialSource(*sourceLayer->second.raw, *layer, 0x21u));
         CHECK_FALSE(drwInspectDwgAc1024LayerMaterialSource(*sourceLayer->second.raw, *layer, 0x22u));
         CHECK(drwInspectDwgAc1024LayerMaterialSource(*sourceLayer->second.raw, *layer, 0x21u));
@@ -21590,6 +21595,14 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
         CHECK(drwInspectDwgMaterialSourceState(raw, snapshot, DRW::AC1024));
 #endif
     }
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto output = std::filesystem::path(directory.path().toStdString()) / "material-output.dxf";
+    const std::string sentinel = "preserve existing destination";
+    writeText(output.string(), sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    std::ifstream prior(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel);
 }
 #endif
 
