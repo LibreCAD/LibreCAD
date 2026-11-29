@@ -628,6 +628,7 @@ HEADERS += \
     lib/filters/lc_hyperbolaspline.h \
     lib/filters/lc_parabolaspline.h \
     lib/filters/rs_filtercxf.h \
+    lib/filters/lc_dwg_material_plan.h \
     lib/filters/rs_filterdxfrw.h \
     lib/filters/lc_shxshapenames.h \
     lib/filters/rs_filterdxf1.h \
@@ -1306,6 +1307,7 @@ SOURCES += \
     lib/fileio/rs_fileio.cpp \
     lib/fileio/lc_filenameselectionservice.cpp \
     lib/filters/rs_filtercxf.cpp \
+    lib/filters/lc_dwg_material_plan.cpp \
     lib/filters/rs_filterdxfrw.cpp \
     lib/filters/rs_filterdxf1.cpp \
     lib/filters/rs_filterjww.cpp \

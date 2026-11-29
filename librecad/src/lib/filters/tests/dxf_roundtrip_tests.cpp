@@ -100,6 +100,9 @@ Q_DECL_HIDDEN LC_DwgAdvancedMetadata::DwgReadEvidence
 lcProjectDwgReadEvidenceForTest(const DwgReadObservations &, bool, DRW::Version, DRW::error);
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+Q_DECL_HIDDEN bool lcDwgMaterialSourceGateForTest(RS_Graphic &, std::uint32_t, std::uint32_t);
+Q_DECL_HIDDEN bool lcDwgMaterialCandidateForTest(const LC_DwgAdvancedMetadata &, DRW::Version,
+    std::uint32_t, std::uint32_t, const std::map<std::uint32_t, std::string> &);
 Q_DECL_HIDDEN bool lcAc1024BlockReachabilityForTest(const LC_DwgAdvancedMetadata &);
 Q_DECL_HIDDEN bool lcAc1024ObservedBlockRecordsForTest(const LC_DwgAdvancedMetadata &, bool);
 Q_DECL_HIDDEN bool lcAc1024BlockSourceNamesForTest(const LC_DwgAdvancedMetadata &);
@@ -21973,7 +21976,18 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     if (!input || !*input) SKIP("Set LIBRECAD_DWG_PLANAR_SOURCE to a locally generated AC1024 drawing");
     lc::test::ensureSettings();
     RS_Graphic graphic;
-    RS_FilterDXFRW filter;
+    struct StageFilter final : RS_FilterDXFRW {
+        std::size_t finalizations = 0;
+        std::function<void()> afterObjects;
+        void writeObjects() override {
+            RS_FilterDXFRW::writeObjects();
+            if (afterObjects) afterObjects();
+        }
+        bool finalizeDxfWrite() override {
+            ++finalizations;
+            return RS_FilterDXFRW::finalizeDxfWrite();
+        }
+    } filter;
     REQUIRE(filter.fileImport(graphic, QString::fromUtf8(input), RS2::FormatDWG2010));
     const auto& metadata = graphic.dwgAdvancedMetadata();
     REQUIRE(metadata.buildDwgSourceGraph().complete());
@@ -22031,6 +22045,66 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
 #ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
     REQUIRE(lcAc1024LineMaterialDeliveryForTest(metadata));
     REQUIRE(lcAc1024PlanarLineForTest(graphic));
+#if defined(LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE) && defined(LIBDXFRW_HAS_DXF_STAGED_DEFAULT_MATERIAL_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_MATERIAL_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_HEADER_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_ROOT_ENTRY_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_DICTIONARY_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_DEFAULT_PLOT_PLACEHOLDER_HANDLE) && defined(LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR)
+    const LC_DwgAdvancedMetadata::DictionaryRecord *candidateRoot = nullptr;
+    for (const auto &dictionary : metadata.dictionaries())
+        if (dictionary.parentHandle == 0) { REQUIRE(candidateRoot == nullptr); candidateRoot = &dictionary; }
+    REQUIRE(candidateRoot != nullptr);
+    std::uint32_t candidateGroup = 0;
+    std::map<std::uint32_t, std::string> candidateNames;
+    for (const auto &entry : candidateRoot->entries) {
+        if (entry.name == "ACAD_GROUP") candidateGroup = entry.handle;
+        else candidateNames.emplace(entry.handle, entry.name);
+    }
+    REQUIRE(lcDwgMaterialCandidateForTest(metadata, DRW::AC1024, candidateRoot->handle, candidateGroup, candidateNames));
+    CHECK_FALSE(lcDwgMaterialCandidateForTest(metadata, DRW::AC1027, candidateRoot->handle, candidateGroup, candidateNames));
+    CHECK_FALSE(lcDwgMaterialCandidateForTest(metadata, DRW::AC1024, candidateRoot->handle + 1u, candidateGroup, candidateNames));
+    auto brokenCandidate = metadata;
+    auto &candidateMaterials = const_cast<std::vector<LC_DwgAdvancedMetadata::MaterialRecord>&>(brokenCandidate.materials());
+    REQUIRE(candidateMaterials.size() == 3u);
+    const auto savedSnapshot = candidateMaterials.front().dwgMaterialSnapshot;
+    candidateMaterials.front().dwgMaterialSnapshot.reset();
+    CHECK_FALSE(lcDwgMaterialCandidateForTest(brokenCandidate, DRW::AC1024, candidateRoot->handle, candidateGroup, candidateNames));
+    candidateMaterials.front().dwgMaterialSnapshot = savedSnapshot;
+    const auto savedHandle = candidateMaterials.front().handle;
+    candidateMaterials.front().handle = candidateMaterials.back().handle;
+    CHECK_FALSE(lcDwgMaterialCandidateForTest(brokenCandidate, DRW::AC1024, candidateRoot->handle, candidateGroup, candidateNames));
+    candidateMaterials.front().handle = savedHandle;
+    CHECK(lcDwgMaterialCandidateForTest(brokenCandidate, DRW::AC1024, candidateRoot->handle, candidateGroup, candidateNames));
+    if (const char *expected = std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_MATERIAL_GATE")) {
+        REQUIRE((std::string(expected) == "0" || std::string(expected) == "1"));
+        const auto materialDict = std::find_if(candidateNames.begin(), candidateNames.end(),
+            [](const auto &entry) { return entry.second == "ACAD_MATERIAL"; });
+        REQUIRE(materialDict != candidateNames.end());
+        CHECK(lcDwgMaterialSourceGateForTest(graphic, candidateRoot->handle, materialDict->first) ==
+              (std::string(expected) == "1"));
+        if (std::string(expected) == "1") {
+            struct WriterCounter final : RS_FilterDXFRW {
+                unsigned calls = 0;
+                void writeObjects() override { ++calls; RS_FilterDXFRW::writeObjects(); }
+            } writer;
+            QTemporaryDir directory;
+            REQUIRE(directory.isValid());
+            const auto output = std::filesystem::path(directory.path().toStdString()) / "plan.dxf";
+            const std::string sentinel = "preserve destination";
+            writeText(output.string(), sentinel);
+            CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+            const unsigned expectedCalls = std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_STAGED") ? 1u : 0u;
+            CHECK(writer.calls == expectedCalls);
+            CHECK(lc::test::fileBytes(output) == sentinel);
+            RS_Graphic unrelated;
+            unrelated.initForNewDocument();
+            REQUIRE(writer.fileExport(unrelated, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+            CHECK(writer.calls == expectedCalls + 1u);
+            CHECK(lc::test::fileBytes(output) != sentinel);
+        }
+    }
+#endif
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
     REQUIRE(metadata.dwgPlanarFramesComplete());
     REQUIRE(lcAc1024PlanarFramesForTest(metadata));
@@ -22087,6 +22161,12 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
         CHECK_FALSE(exactObservedBlocks);
     }
     if (const char *expected = std::getenv("LIBRECAD_DWG_BLOCK_NAME_PROFILE")) {
+        std::string frameDiagnostics;
+        for (const auto &source : frames)
+            if (source.kind == DRW_DwgAc1024PlanarSource::Kind::BlockRecord)
+                frameDiagnostics += source.blockName + " profile=" + std::to_string(static_cast<int>(source.blockNameProfile)) +
+                    " bytes=" + std::to_string(source.body.size()) + " bits=" + std::to_string(source.bodyBitSize) + "; ";
+        INFO(frameDiagnostics);
         REQUIRE((std::string(expected) == "terminated" || std::string(expected) == "unterminated" ||
                  std::string(expected) == "unmatched"));
         CHECK(blockNamesMatch == (std::string(expected) != "unmatched"));
@@ -22891,6 +22971,8 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     const std::string sentinel = "preserve existing destination";
     writeText(output.string(), sentinel);
     CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    const bool expectStaged = std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_STAGED") != nullptr;
+    if (expectStaged) CHECK(filter.finalizations == 1u);
     const auto preserved = [&]() {
         std::ifstream prior(output, std::ios::binary);
         return std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel;
@@ -22905,9 +22987,31 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     rawPlaceholder->rawBytes.back() ^= 1u;
     CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
     CHECK(preserved());
+    if (expectStaged) CHECK(filter.finalizations == 1u);
     rawPlaceholder->rawBytes.back() = original;
     CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
     CHECK(preserved());
+    if (expectStaged) {
+        CHECK(filter.finalizations == 2u);
+        auto &plots = const_cast<std::vector<LC_DwgAdvancedMetadata::DictionaryWithDefaultRecord>&>(
+            metadata.dictionariesWithDefault());
+        auto &livePlot = *std::find_if(plots.begin(), plots.end(),
+            [&](const auto &record) { return record.handle == plot.handle; });
+        const auto savedReactors = livePlot.reactorHandles;
+        filter.afterObjects = [&] { livePlot.reactorHandles.clear(); };
+        CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+        filter.afterObjects = {};
+        livePlot.reactorHandles = savedReactors;
+        CHECK(preserved());
+        CHECK(filter.finalizations == 2u);
+        CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+        CHECK(preserved());
+        CHECK(filter.finalizations == 3u);
+        RS_Graphic unrelated;
+        unrelated.addEntity(new RS_Line(&unrelated, RS_LineData(RS_Vector(0, 0), RS_Vector(1, 1))));
+        CHECK(filter.fileExport(unrelated, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+        CHECK(filter.finalizations == 4u);
+    }
 #ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
     RS_Graphic failedImport;
     CHECK_FALSE(filter.fileImport(failedImport, directory.path() + "/missing.dwg", RS2::FormatDWG2010));

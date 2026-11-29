@@ -1156,6 +1156,8 @@ set (SHARED_SOURCES
      librecad/src/lib/filters/rs_filtercxf.cpp
      librecad/src/lib/filters/rs_filterdxf1.cpp
      librecad/src/lib/filters/rs_filterdxf1.h
+     librecad/src/lib/filters/lc_dwg_material_plan.cpp
+     librecad/src/lib/filters/lc_dwg_material_plan.h
      librecad/src/lib/filters/rs_filterdxfrw.cpp
      librecad/src/lib/filters/rs_filterdxfrw.h
      librecad/src/lib/filters/rs_filterinterface.h
@@ -2309,7 +2311,8 @@ if (LIBRECAD_USE_SYSTEM_LIBDXFRW)
     list(REMOVE_ITEM SHARED_INCLUDES
          libraries/libdxfrw/src libraries/libdxfrw/src/intern)
     list(REMOVE_ITEM SHARED_SOURCES ${LIBDXFRW_ALL_FILES})
-    set_property(SOURCE librecad/src/lib/filters/rs_filterdxfrw.cpp APPEND
+    set_property(SOURCE librecad/src/lib/filters/rs_filterdxfrw.cpp
+                        librecad/src/lib/filters/lc_dwg_material_plan.cpp APPEND
                  PROPERTY COMPILE_DEFINITIONS LIBRECAD_SYSTEM_LIBDXFRW=1)
 endif()
 
@@ -2344,6 +2347,7 @@ set_property (TARGET librecad_lib PROPERTY AUTOUIC_OPTIONS --connections string)
 # check. Keep this object-only target opt-in so the normal implementation loop
 # validates RS_FilterDXFRW without rebuilding unrelated GUI translation units.
 add_library(librecad_filter_compile_check OBJECT EXCLUDE_FROM_ALL
+    librecad/src/lib/filters/lc_dwg_material_plan.cpp
     librecad/src/lib/filters/rs_filterdxfrw.cpp
 )
 set_target_properties(librecad_filter_compile_check PROPERTIES

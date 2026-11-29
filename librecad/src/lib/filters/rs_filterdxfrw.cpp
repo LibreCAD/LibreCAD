@@ -84,6 +84,7 @@
 #include "lc_dimordinate.h"
 #include "lc_dimstyle.h"
 #include "lc_dwgadvancedmetadata.h"
+#include "lc_dwg_material_plan.h"
 #include "lc_extentitydata.h"
 #include "lc_hatchassociation.h"
 #include "lc_hyperbola.h"
@@ -161,7 +162,39 @@
 #error "libdxfrw stores DXF hatch angles raw; LibreCAD needs DRW_HATCH_ANGLE_RADIANS 1 (libdxfrw 0.6.4)"
 #endif
 
+
+
 namespace {
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+using lc_dwg_material_plan::DxfDwgMaterialPlan;
+using lc_dwg_material_plan::inspectDwgDefaultMaterialOutput;
+using lc_dwg_material_plan::prepareDwgMaterialCandidate;
+
+template<typename Writer, typename View>
+auto inspectPlainLineIfSupported(Writer &writer, const View &view,
+                                 std::uint32_t entity, std::uint32_t owner,
+                                 const DRW_Line &expected, int)
+    -> decltype(writer.inspectDxfPlainLineOutput(view, entity, owner, expected), bool()) {
+  return writer.inspectDxfPlainLineOutput(view, entity, owner, expected);
+}
+template<typename Writer, typename View>
+bool inspectPlainLineIfSupported(Writer &, const View &, std::uint32_t,
+                                 std::uint32_t, const DRW_Line &, long) {
+  return false;
+}
+
+// Installed last, after other finalizer composition. The writer callback may
+// recover the operation's immutable plan from this exact private functor.
+struct DxfDwgMaterialFinalCheck {
+  std::shared_ptr<const DxfDwgMaterialPlan> plan;
+  std::function<bool()> previous;
+  bool operator()() const {
+    if (previous && !previous()) return false;
+    return false; // publication remains closed until all output evidence exists.
+  }
+};
+
+#endif
 // Older bundled codecs do not expose bounded read observations. Keep their
 // existing import behavior; the missing receipt cannot authorize a new route.
 template <typename Reader,
@@ -4231,6 +4264,8 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
 }
 #endif
 
+
+
 // Verify the retained carrier and dictionary before a layer names a material.
 bool hasDxfLayerMaterialCarrier(
     RS_Graphic &graphic,
@@ -4238,7 +4273,7 @@ bool hasDxfLayerMaterialCarrier(
     const std::set<std::uint32_t> &emittedObjects,
     std::uint32_t sourceRootHandle,
     const std::map<std::uint32_t, std::string> &rootEntryName,
-    DRW::Version exportVersion, std::uint32_t handle) {
+    DRW::Version exportVersion, std::uint32_t handle, bool plannedDwg = false) {
   const LC_DwgAdvancedMetadata::MaterialRecord *material = nullptr;
   for (const auto &candidate : metadata.materials()) {
     if (candidate.handle != handle)
@@ -4252,7 +4287,7 @@ bool hasDxfLayerMaterialCarrier(
   // A captured DWG model is only eligible for later graph checks if the
   // unique retained source frame still reparses to that exact model. This
   // guard does not itself authorize material output.
-  if (material && material->dwgMaterialSnapshot) {
+  if (material && material->dwgMaterialSnapshot && !plannedDwg) {
     if (metadata.sourceDwgVersion() != exportVersion) return false;
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
     if (exportVersion == DRW::AC1024) {
@@ -4277,6 +4312,22 @@ bool hasDxfLayerMaterialCarrier(
         return false;
     }
   }
+#endif
+#if defined(LIBDXFRW_HAS_DXF_STAGED_DEFAULT_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+  if (plannedDwg) {
+    if (!material || !material->dwgMaterialSnapshot || sourceRootHandle != 0xCu ||
+        exportVersion != DRW::AC1024 || metadata.sourceDwgVersion() != DRW::AC1024 ||
+        emittedObjects.count(handle) != 1u || emittedObjects.count(material->parentHandle) != 1u)
+      return false;
+    const auto rootName = rootEntryName.find(material->parentHandle);
+    if (rootName == rootEntryName.end() || rootName->second != "ACAD_MATERIAL") return false;
+    for (const auto &candidate : metadata.materials())
+      if (candidate.parentHandle != material->parentHandle || emittedObjects.count(candidate.handle) != 1u)
+        return false;
+    return true; // staged root/dictionary/material checks remain mandatory.
+  }
+#else
+  if (plannedDwg) return false;
 #endif
   if (material && material->requiresRawDxfReplay) {
     if (!material->rawDxfSource || material->rawDxfSource->m_version != exportVersion ||
@@ -6604,6 +6655,33 @@ lcProjectDwgReadEvidenceForTest(const DwgReadObservations &observations,
 }
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+Q_DECL_HIDDEN bool lcDwgMaterialSourceGateForTest(RS_Graphic &graphic,
+    std::uint32_t root, std::uint32_t dictionary) {
+  return ac1024DefaultMaterialSourcesMatch(graphic.dwgAdvancedMetadata(), root, dictionary, graphic);
+}
+Q_DECL_HIDDEN bool lcDwgMaterialCandidateForTest(const LC_DwgAdvancedMetadata &metadata,
+    DRW::Version version, std::uint32_t root, std::uint32_t group,
+    const std::map<std::uint32_t, std::string> &names) {
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+  try {
+    auto plan = prepareDwgMaterialCandidate(metadata, version, root, group, names);
+    if (!plan || plan->materials.size() != metadata.materials().size()) return false;
+    for (std::size_t i = 0; i < plan->materials.size(); ++i)
+      if (plan->materials[i] != metadata.materials()[i].dwgMaterialSnapshot) return false;
+    unsigned previousCalls = 0;
+    std::weak_ptr<const DxfDwgMaterialPlan> weak = plan;
+    std::function<bool()> final = DxfDwgMaterialFinalCheck{plan, [&] { ++previousCalls; return true; }};
+    plan.reset();
+    const auto *context = final.target<DxfDwgMaterialFinalCheck>();
+    if (!context || !context->plan || final() || previousCalls != 1u || weak.expired()) return false;
+    final = {};
+    return weak.expired();
+  } catch (...) { return false; }
+#else
+  (void)metadata; (void)version; (void)root; (void)group; (void)names;
+  return false;
+#endif
+}
 Q_DECL_HIDDEN bool lcAc1024BlockReachabilityForTest(const LC_DwgAdvancedMetadata &metadata) {
   return ac1024BlockReachabilityMatches(metadata);
 }
@@ -16643,6 +16721,9 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
   m_writeLeftOut.clear();
   m_dxfFinalCheck = {};
   const auto clearDxfFinalCheck = qScopeGuard([this] { m_dxfFinalCheck = {}; });
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+  std::shared_ptr<const DxfDwgMaterialPlan> dwgMaterialPlan;
+#endif
   m_dxfAssociationHatch = nullptr;
   m_dxfAssociationBoundary = nullptr;
   const auto clearHatchAssociation = qScopeGuard([this] {
@@ -17551,6 +17632,30 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
   // co-emit).
   {
     const auto &metadata = g.dwgAdvancedMetadata();
+    std::uint32_t sourceRootHandle = 0;
+    std::uint32_t acadGroupHandle = 0;
+    std::map<std::uint32_t, std::string> rootEntryName; // child handle -> name
+    for (const auto &d : metadata.dictionaries()) {
+      if (d.parentHandle != 0)
+        continue;
+      sourceRootHandle = d.handle;
+      for (const auto &e : d.entries) {
+        if (e.name == "ACAD_GROUP")
+          acadGroupHandle = e.handle;
+        else
+          rootEntryName.emplace(e.handle, e.name);
+      }
+    }
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+    // Candidate preparation only reuses bounded snapshots; admission still
+    // requires the independent source checks and staged output validation.
+    try {
+      auto candidate = prepareDwgMaterialCandidate(metadata, exportVersion, sourceRootHandle,
+                                                   acadGroupHandle, rootEntryName);
+      if (candidate && ac1024DefaultMaterialSourcesMatch(metadata, candidate->root, candidate->dictionary, g))
+        dwgMaterialPlan = std::move(candidate);
+    } catch (...) { return false; }
+#endif
     std::vector<DRW_Class> classes;
     std::map<std::string, std::size_t> classIdx;
     std::map<std::string, DRW_Class> sourceClasses;
@@ -17793,6 +17898,14 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
                    backgroundRecordName(record.kind));
     for (const auto &record : metadata.materials())
       reserveTyped(record.handle, record.replayState, "MATERIAL");
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+    if (dwgMaterialPlan) {
+      reserveTyped(dwgMaterialPlan->plot, LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed,
+                   "ACDBDICTIONARYWDFLT");
+      reserveTyped(dwgMaterialPlan->placeholder, LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed,
+                   "ACDBPLACEHOLDER");
+    }
+#endif
     for (const auto &record : metadata.renderSettings())
       reserveTyped(record.handle, record.replayState,
                    renderSettingsRecordName(record.kind));
@@ -17891,20 +18004,6 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
     // the raw net (processDictionary skips parentHandle==0).
     m_dxfSuppressedObjectHandles.clear();
     m_dxfEmittedNamedDictHandles.clear();
-    std::uint32_t sourceRootHandle = 0;
-    std::uint32_t acadGroupHandle = 0;
-    std::map<std::uint32_t, std::string> rootEntryName; // child handle -> name
-    for (const auto &d : metadata.dictionaries()) {
-      if (d.parentHandle != 0)
-        continue;
-      sourceRootHandle = d.handle;
-      for (const auto &e : d.entries) {
-        if (e.name == "ACAD_GROUP")
-          acadGroupHandle = e.handle;
-        else
-          rootEntryName.emplace(e.handle, e.name);
-      }
-    }
     if (acadGroupHandle != 0)
       m_dxfSuppressedObjectHandles.insert(acadGroupHandle);
 #ifdef LIBRECAD_SYSTEM_LIBDXFRW
@@ -18072,6 +18171,15 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
         rootEntries.emplace_back(it->second, handleStr);
     }
 
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+    if (dwgMaterialPlan) {
+      const auto mapped = handleRemap.find(dwgMaterialPlan->plot);
+      const auto target = mapped == handleRemap.end() ? dwgMaterialPlan->plot : mapped->second;
+      try { rootEntries.emplace_back("ACAD_PLOTSTYLENAME", m_dxfW->toHexStrHandle(target)); }
+      catch (...) { return false; }
+    }
+#endif
+
     // (3b) F4-followup: DWG->DXF parent dictionaries for the data-only
     // OBJECTS. On the DWG path the only INVALID_OWNER_HANDLE fixes ezdxf
     // applies are typed OBJECTS (SUN / SCALE / DICTIONARYVAR /
@@ -18101,6 +18209,17 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
       if (parent != 0)
         neededParents.insert(parent);
     };
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+    if (dwgMaterialPlan) {
+      try {
+        for (const auto &material : dwgMaterialPlan->materials)
+          noteDataOnly(material->handle, material->parentHandle, LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed);
+        emittedObjectHandles.insert(dwgMaterialPlan->dictionary);
+        emittedObjectHandles.insert(dwgMaterialPlan->plot);
+        emittedObjectHandles.insert(dwgMaterialPlan->placeholder);
+      } catch (...) { return false; }
+    }
+#endif
     for (const auto &r : metadata.suns())
       noteDataOnly(r.handle, r.parentHandle, r.replayState);
     for (const auto &r : metadata.scales())
@@ -18156,12 +18275,16 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
     try {
     if (exportVersion >= DRW::AC1021) {
       std::map<std::uint32_t, bool> materialCarrierCache;
+      bool plannedDwgMaterial = false;
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+      plannedDwgMaterial = static_cast<bool>(dwgMaterialPlan);
+#endif
       const auto materialCarrierMatches = [&](std::uint32_t handle) {
         const auto found = materialCarrierCache.find(handle);
         if (found != materialCarrierCache.end()) return found->second;
         return materialCarrierCache.emplace(handle,
             hasDxfLayerMaterialCarrier(g, metadata, m_dxfEmittedObjectHandles,
-                                       sourceRootHandle, rootEntryName, exportVersion, handle)).first->second;
+                                       sourceRootHandle, rootEntryName, exportVersion, handle, plannedDwgMaterial)).first->second;
       };
 #if defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && \
     defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_MATERIAL_INSPECTOR)
@@ -18176,6 +18299,14 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
       std::vector<ImplicitLayerReference> implicitLayers;
 #endif
       std::set<std::uint32_t> selectedMaterials;
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+      if (dwgMaterialPlan) {
+        for (const auto &material : dwgMaterialPlan->materials) {
+          if (!material || !materialCarrierMatches(material->handle)) return false;
+          selectedMaterials.insert(material->handle);
+        }
+      }
+#endif
       bool boundedAudit = true;
 #if defined(LIBDXFRW_HAS_DXF_STAGED_HEADER_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_ROOT_ENTRY_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_DICTIONARY_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_DEFAULT_PLOT_PLACEHOLDER_HANDLE) && defined(LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER) && defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR)
       if (admittedRawMaterials) {
@@ -18294,7 +18425,7 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
           for (const auto &entry : dictionary->entries) selectedObjects.insert(entry.handle);
         }
 #if defined(LIBDXFRW_HAS_DXF_STAGED_HEADER_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_ROOT_ENTRY_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_DICTIONARY_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_DEFAULT_PLOT_PLACEHOLDER_HANDLE) && defined(LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER) && defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR)
-        const bool sourceHasCompanions = admittedRawMaterials &&
+        const bool sourceHasCompanions = (admittedRawMaterials || plannedDwgMaterial) &&
             std::any_of(metadata.dictionaries().begin(), metadata.dictionaries().end(),
               [&](const auto &dictionary) { return dictionary.handle == sourceRootHandle && dictionary.entries.size() == 3u; });
         std::uint32_t sourcePlot = 0u, sourcePlaceholder = 0u;
@@ -18311,6 +18442,9 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
         }
 #endif
         struct StagedMaterialAudit {
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+          std::shared_ptr<const DxfDwgMaterialPlan> dwgPlan;
+#endif
           std::vector<DRW_RawDxfObject> objects;
           std::vector<dxfRW::DxfLayerMaterialReference> layers;
           std::vector<RS_Layer::ImportedRecordId> identities;
@@ -18338,8 +18472,23 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
 #endif
         };
         auto audit = std::make_shared<StagedMaterialAudit>();
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+        audit->dwgPlan = dwgMaterialPlan;
+#endif
         if (selectedObjects.size() > 4096u) boundedAudit = false;
         for (const auto handle : selectedObjects) {
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+          if (dwgMaterialPlan) {
+            const auto material = std::find_if(dwgMaterialPlan->materials.begin(), dwgMaterialPlan->materials.end(),
+                [&](const auto &source) { return source && source->handle == handle; });
+            if (material != dwgMaterialPlan->materials.end()) {
+              audit->descriptions.emplace(handle, (*material)->m_description);
+              continue;
+            }
+            if (handle == dwgMaterialPlan->dictionary || handle == dwgMaterialPlan->plot ||
+                handle == dwgMaterialPlan->placeholder) continue;
+          }
+#endif
           const auto raw = std::find_if(metadata.rawDxfObjects().begin(), metadata.rawDxfObjects().end(),
               [&](const auto &item) { return item.handle == handle; });
           if (raw == metadata.rawDxfObjects().end() || !canRetainSmallDxfSource(*raw) ||
@@ -18406,7 +18555,10 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
 #endif
           const auto layerCount = layers->count();
           const auto stable = [this, audit, &g, selectedMaterials, sourceRootHandle,
-                               selectedRootNames, exportVersion, layerCount
+                               selectedRootNames, exportVersion, layerCount, plannedDwgMaterial
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+                               , dwgMaterialPlan
+#endif
 #if defined(LIBDXFRW_HAS_DXF_STAGED_HEADER_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_ROOT_ENTRY_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_DICTIONARY_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_DEFAULT_PLOT_PLACEHOLDER_HANDLE) && defined(LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER) && defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR)
                                , admittedRawMaterials, rawMaterialGraphMatches
 #endif
@@ -18487,9 +18639,20 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
                   !source->getDxfMaterialHandle(handle, present) || present != audit->layers[i].present ||
                   handle != audit->layers[i].sourceMaterialHandle) return false;
             }
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+            if (plannedDwgMaterial) {
+              if (!dwgMaterialPlan || !ac1024DefaultMaterialSourcesMatch(
+                      current, dwgMaterialPlan->root, dwgMaterialPlan->dictionary, g)) return false;
+              for (const auto &snapshot : dwgMaterialPlan->materials) {
+                const auto found = std::find_if(current.materials().begin(), current.materials().end(),
+                    [&](const auto &record) { return snapshot && record.handle == snapshot->handle; });
+                if (found == current.materials().end() || found->dwgMaterialSnapshot != snapshot) return false;
+              }
+            }
+#endif
             for (const auto handle : selectedMaterials)
               if (!hasDxfLayerMaterialCarrier(g, current, m_dxfEmittedObjectHandles, sourceRootHandle, selectedRootNames,
-                                              exportVersion, handle)) return false;
+                                              exportVersion, handle, plannedDwgMaterial)) return false;
             return true;
           };
 #ifdef LIBDXFRW_HAS_DXF_STAGED_HEADER_MATERIAL_INSPECTOR
@@ -18534,12 +18697,46 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
               expected.push_back({mapped->second, m_dxfW->remapHandle(reference.target)});
             }
             if (!m_dxfW->inspectDxfEntityMaterialReferences(view, expected)) return false;
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+            if (!blocks && audit->dwgPlan) {
+              if (!m_graphic) return false;
+              const auto &source = m_graphic->dwgAdvancedMetadata().dwgPlanarLineSource();
+              if (!source) return false;
+              const RS_Line *line = nullptr;
+              for (const auto *entity : *m_graphic) {
+                if (!entity || entity->isDeleted()) continue;
+                if (line || entity->rtti() != RS2::EntityLine || entity->sourceHandle() != source->handle)
+                  return false;
+                line = dynamic_cast<const RS_Line *>(entity);
+                if (!line) return false;
+              }
+              const auto mapped = context->sourceHandleToMintedMap.find(source->handle);
+              if (!line || mapped == context->sourceHandleToMintedMap.end() ||
+                  !context->writtenSourceEntityHandles.count(source->handle)) return false;
+              DRW_Line expectedLine;
+              getEntityAttributes(&expectedLine, line);
+              expectedLine.basePoint.x = line->getStartpoint().x;
+              expectedLine.basePoint.y = line->getStartpoint().y;
+              expectedLine.secPoint.x = line->getEndpoint().x;
+              expectedLine.secPoint.y = line->getEndpoint().y;
+              if (!inspectPlainLineIfSupported(*m_dxfW, view, mapped->second,
+                      DRW::DxfModelSpaceBlockRecordHandle, expectedLine, 0)) return false;
+            }
+#endif
             if (blocks) audit->blocksSeen = true; else audit->entitiesSeen = true;
             return true;
           };
 #endif
           dxfObjectsInspector = [this, audit, stable](const auto &view) {
                 if (!audit->tablesSeen || audit->objectsSeen || !stable()) return false;
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+                if (audit->dwgPlan) {
+                  if (!m_graphic) return false;
+                  audit->objectsSeen = inspectDwgDefaultMaterialOutput(
+                      *m_dxfW, view, m_graphic->dwgAdvancedMetadata(), *audit->dwgPlan);
+                  return audit->objectsSeen;
+                }
+#endif
                 std::vector<const DRW_RawDxfObject *> expected;
                 expected.reserve(audit->objects.size() + 2u);
                 for (const auto &source : audit->objects) expected.push_back(&source);
@@ -19224,6 +19421,15 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
   if (dxfObjectsInspector && !m_dxfW->setDxfObjectsWriteInspector(dxfObjectsInspector)) return false;
 #endif
 
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+  if (dwgMaterialPlan) {
+    // The plan can exercise staging, but cannot publish until the remaining
+    // independent LINE output, LTYPE wire-role and native checks are closed.
+    try {
+      m_dxfFinalCheck = DxfDwgMaterialFinalCheck{dwgMaterialPlan, m_dxfFinalCheck};
+    } catch (...) { return false; }
+  }
+#endif
   //    bool success = m_dxfW->write(this, exportVersion, false); //ascii
   const bool success =
       m_dxfW->write(this, exportVersion, binary) && !m_writeFailed; // binary
@@ -33917,12 +34123,54 @@ void RS_FilterDXFRW::writeObjects() {
       noteDxfWrite(m_dxfW->writeBackground(&background,
                                            backgroundRecordName(record.kind)));
     }
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+    if (const auto *context = m_dxfFinalCheck.target<DxfDwgMaterialFinalCheck>()) {
+      if (!context->plan) { noteDxfWrite(false); return; }
+      const auto &plan = *context->plan;
+      const auto plot = std::find_if(metadata.dictionariesWithDefault().begin(),
+          metadata.dictionariesWithDefault().end(),
+          [&](const auto &record) { return record.handle == plan.plot; });
+      const auto placeholder = std::find_if(metadata.placeholders().begin(),
+          metadata.placeholders().end(),
+          [&](const auto &record) { return record.handle == plan.placeholder; });
+      if (plot == metadata.dictionariesWithDefault().end() ||
+          placeholder == metadata.placeholders().end() || plot->entries.size() != 1u ||
+          plot->entries.front().name != "Normal" ||
+          plot->entries.front().handle != plan.placeholder) {
+        noteDxfWrite(false); return;
+      }
+      DRW_DictionaryWithDefault dictionary = dictionaryWithDefaultFromMetadata(*plot);
+      dictionary.m_entries.front().m_dxfHandleCode = DRW_Dictionary::Entry::DxfHandleCode::SoftOwner;
+      DRW_AcDbPlaceholder child = placeholderFromMetadata(*placeholder);
+      if (!m_dxfW->writeDictionaryWithDefault(&dictionary) ||
+          !m_dxfW->writeAcDbPlaceholder(&child)) { noteDxfWrite(false); return; }
+    }
+#endif
     for (const auto &record : metadata.materials()) {
       if (!emitTyped(record.handle, record.replayState))
         continue;
       // This reconstruction has only summary fields. A retained DWG body
       // must not be silently replaced by a name-only DXF MATERIAL.
       if (record.rawDataValid) {
+#ifdef LIBRECAD_HAS_DWG_DEFAULT_MATERIAL_PLAN
+        const auto *context = m_dxfFinalCheck.target<DxfDwgMaterialFinalCheck>();
+        const DRW_Material *source = nullptr;
+        if (context && context->plan) {
+          for (const auto &candidate : context->plan->materials) {
+            if (!candidate || candidate->handle != record.handle) continue;
+            if (source) { source = nullptr; break; }
+            source = candidate.get();
+          }
+        }
+        if (source && record.dwgMaterialSnapshot.get() == source &&
+            source->parentHandle == context->plan->dictionary) {
+          // Preserve source identities: writeMaterial maps self, owner and
+          // reactors exactly once. This copy cannot mutate the source plan.
+          DRW_Material writable = *source;
+          noteDxfWrite(m_dxfW->writeMaterial(&writable));
+          continue;
+        }
+#endif
         noteDxfWrite(false);
         continue;
       }
