@@ -15246,6 +15246,7 @@ static bool makeDxfTypedUnderlayGraph(const LC_DwgAdvancedMetadata &metadata,
   const auto validHandle = [&](std::uint32_t h) { return h && h != DRW::NoHandle && !fixed.count(h); };
   if (carriers.empty() || metadata.underlayDefinitions().empty() ||
       metadata.underlayDefinitions().size() > 4096u) return false;
+  if (metadata.sourceDwgVersion() != DRW::UNKNOWNV && metadata.sourceDwgVersion() != version) return false;
   for (const auto &raw : metadata.rawDxfEntities()) {
     const auto name = normalizeDwgTableName(raw.name);
     if (name == "PDFUNDERLAY" || name == "DGNUNDERLAY" || name == "DWFUNDERLAY") return false;

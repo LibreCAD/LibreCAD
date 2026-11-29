@@ -21535,6 +21535,7 @@ EOF
     named.cloning = 1;
     named.m_entries.push_back({"Underlay00001", 0x30});
     typedRooted.dwgAdvancedMetadata().addDictionary(named);
+    typedRooted.dwgAdvancedMetadata().setSourceDwgVersion(DRW::AC1032);
     const auto typedOutput = base / "typed-underlay.dxf";
     REQUIRE(writer.fileExport(typedRooted, QString::fromStdString(typedOutput.string()), RS2::FormatDXFRW2018));
     const auto typedRefs = lc::test::dxfRecords(typedOutput, "PDFUNDERLAY");
@@ -21545,6 +21546,20 @@ EOF
     REQUIRE(typedDefs.front().own(5).size() == 1);
     CHECK(typedRefs.front().own(340).front() == typedDefs.front().own(5).front());
     lc::test::keepForInspection(typedOutput);
+    const auto typedBytes = lc::test::fileBytes(typedOutput);
+    CHECK_FALSE(writer.fileExport(typedRooted, QString::fromStdString(typedOutput.string()), RS2::FormatDXFRW2010));
+    CHECK(lc::test::fileBytes(typedOutput) == typedBytes);
+    for (const auto& profile : std::vector<std::pair<DRW::Version, RS2::FormatType>>{
+             {DRW::AC1024, RS2::FormatDXFRW2010}, {DRW::AC1027, RS2::FormatDXFRW2013}}) {
+        typedRooted.dwgAdvancedMetadata().setSourceDwgVersion(profile.first);
+        const auto versionOutput = base / (profile.first == DRW::AC1024 ? "typed-underlay-2010.dxf" : "typed-underlay-2013.dxf");
+        REQUIRE(writer.fileExport(typedRooted, QString::fromStdString(versionOutput.string()), profile.second));
+        CHECK(lc::test::dxfRecords(versionOutput, "PDFUNDERLAY").size() == 1);
+        CHECK(lc::test::dxfRecords(versionOutput, "PDFDEFINITION").size() == 1);
+        lc::test::keepForInspection(versionOutput);
+    }
+    typedRooted.dwgAdvancedMetadata().setSourceDwgVersion(DRW::AC1032);
+    REQUIRE(writer.fileExport(typedRooted, QString::fromStdString(typedOutput.string()), RS2::FormatDXFRW2018));
     RS_Graphic typedReopened;
     REQUIRE(lc::test::importDrawing(typedReopened, typedOutput, RS2::FormatDXFRW2018));
     CHECK(typedReopened.dwgAdvancedMetadata().underlayDefinitions().size() == 1);
@@ -21644,11 +21659,20 @@ EOF
         otherNamed.handle = 0x62;
         otherNamed.m_entries.front().m_handle = 0x60;
         other.dwgAdvancedMetadata().addDictionary(otherNamed);
+        other.dwgAdvancedMetadata().setSourceDwgVersion(DRW::AC1032);
         const auto otherOutput = base / ("typed-underlay-" + kind + ".dxf");
         REQUIRE(writer.fileExport(other, QString::fromStdString(otherOutput.string()), RS2::FormatDXFRW2018));
         CHECK(lc::test::dxfRecords(otherOutput, kind + "UNDERLAY").size() == 1);
         CHECK(lc::test::dxfRecords(otherOutput, kind + "DEFINITION").size() == 1);
         lc::test::keepForInspection(otherOutput);
+        if (kind == "DWF") {
+            other.dwgAdvancedMetadata().setSourceDwgVersion(DRW::AC1021);
+            const auto oldOutput = base / "typed-underlay-DWF-2007.dxf";
+            REQUIRE(writer.fileExport(other, QString::fromStdString(oldOutput.string()), RS2::FormatDXFRW));
+            CHECK(lc::test::dxfRecords(oldOutput, "DWFUNDERLAY").size() == 1);
+            CHECK(lc::test::dxfRecords(oldOutput, "DWFDEFINITION").size() == 1);
+            lc::test::keepForInspection(oldOutput);
+        }
     }
     const auto rejectsBrokenGraph = [&](const DRW_Dictionary& rootValue, const DRW_Dictionary& namedValue,
                                         const DRW_UnderlayDefinition& definitionValue) {
