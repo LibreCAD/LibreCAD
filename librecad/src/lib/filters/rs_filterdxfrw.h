@@ -3254,6 +3254,8 @@ private:
    *  the OBJECTS section is decoded; consumed by addMLine to compute
    *  per-element offsets when decomposing the MLINE into N polylines. */
   std::map<QString, DRW_MLineStyle> m_mlineStyleCache;
+  struct PendingMLines;
+  PendingMLines *m_pendingMLines = nullptr; // borrowed only during fileImport
 
   /** DXF export: raw-net OBJECT handles to NOT re-emit because the codec
    *  regenerates them (the source ACAD_GROUP dictionary, and any object

@@ -7039,6 +7039,14 @@ void RS_FilterDXFRW::endDwgAc1024PlanarSource(bool success) {
 }
 #endif
 
+struct RS_FilterDXFRW::PendingMLines {
+  struct Item { DRW_MLine line; RS_EntityContainer *owner; unsigned position; };
+  std::vector<Item> entries;
+  std::size_t retainedBytes = 0;
+  std::size_t outputVertices = 0;
+  bool overflow = false;
+};
+
 bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
                                 [[maybe_unused]] RS2::FormatType type) {
   RS_DEBUG->print("RS_FilterDXFRW::fileImport");
@@ -7047,6 +7055,12 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
 
   m_graphic = &g;
   m_currentContainer = m_graphic;
+  PendingMLines pendingMLines;
+  m_pendingMLines = &pendingMLines;
+  struct PendingGuard {
+    PendingMLines **slot;
+    ~PendingGuard() { *slot = nullptr; }
+  } pendingGuard{&m_pendingMLines};
   m_dxfHasVersionHeader = false;
   m_dummyContainer = new RS_EntityContainer(nullptr, true);
   // RAII: free the scratch container on every return path (success and the
@@ -7099,6 +7113,38 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
   m_xrefBlockNames.clear();
   m_pendingDimStyleArrowRefs.clear();
 
+  const auto flushPendingMLines = [&] {
+    // MLINESTYLE normally arrives in OBJECTS, after BLOCKS and ENTITIES. Keep
+    // the original owner and order while resolving only previously unknown styles.
+    m_pendingMLines = nullptr;
+    try {
+      std::set<RS_EntityContainer *> owners{m_graphic};
+      for (unsigned i = 0; i < m_graphic->countBlocks(); ++i)
+        owners.insert(m_graphic->blockAt(i));
+      std::map<RS_EntityContainer *, unsigned> inserted;
+      for (const auto &item : pendingMLines.entries) {
+        if (!owners.count(item.owner)) continue;
+        m_currentContainer = item.owner;
+        const auto before = item.owner->count();
+        addMLine(&item.line);
+        QList<RS_Entity *> added;
+        for (unsigned i = before; i < item.owner->count(); ++i)
+          added.push_back(item.owner->entityAt(static_cast<int>(i)));
+        const auto position = item.position + inserted[item.owner];
+        if (position < before)
+          item.owner->moveEntity(static_cast<int>(position), added);
+        inserted[item.owner] += static_cast<unsigned>(added.size());
+      }
+    } catch (...) { pendingMLines.overflow = true; }
+    m_currentContainer = m_graphic;
+
+    pendingMLines.entries.clear();
+    if (pendingMLines.overflow) {
+      try { RS_DIALOGFACTORY->commandMessage(QObject::tr("MLINE import exceeded its temporary resource limit.")); }
+      catch (...) { /* preserve the import failure under allocation pressure */ }
+    }
+  };
+
 #ifdef DWGSUPPORT
   if (type == RS2::FormatDWG || type == RS2::FormatDWG2004 ||
       type == RS2::FormatDWG2007 || type == RS2::FormatDWG2010 ||
@@ -7148,6 +7194,8 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
 #endif
               );
       success = dwgr.read(this, true);
+      flushPendingMLines();
+      if (pendingMLines.overflow) success = false;
 #ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
       auto &planar = m_graphic->dwgAdvancedMetadata();
       using PlanarKind = DRW_DwgAc1024PlanarSource::Kind;
@@ -7282,7 +7330,7 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
       printDwgError(lastError);
       RS_DEBUG->print(RS_Debug::D_WARNING, "Cannot open DWG file '%s'.",
                       (const char *)QFile::encodeName(file));
-      m_errorCode = dwgr.getError();
+      m_errorCode = pendingMLines.overflow ? DRW::BAD_UNKNOWN : dwgr.getError();
       updateImportedInserts(*m_graphic);
       return false;
     }
@@ -7371,6 +7419,8 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
     } else {
       success = m_dxfR->read(this, applyReaderExtrusion);
     }
+    flushPendingMLines();
+    if (pendingMLines.overflow) success = false;
     RS_DEBUG->print("RS_FilterDXFRW::fileImport: reading file: OK");
     if (success) {
 #ifdef LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS
@@ -7430,7 +7480,7 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
     if (false == success) {
       RS_DEBUG->print(RS_Debug::D_WARNING, "Cannot open DXF file '%s'.",
                       (const char *)QFile::encodeName(file));
-      m_errorCode = m_dxfR->getError();
+      m_errorCode = pendingMLines.overflow ? DRW::BAD_UNKNOWN : m_dxfR->getError();
       delete m_dxfR;
       m_dxfR = nullptr;
       updateImportedInserts(*m_graphic);
@@ -8209,6 +8259,11 @@ void RS_FilterDXFRW::endBlock() {
     // remove unnamed blocks *D only if version != R12
     if (m_version != 1009 && m_graphic != nullptr) {
       if (bk->getName().startsWith("*D")) {
+        if (m_pendingMLines) {
+          auto &entries = m_pendingMLines->entries;
+          entries.erase(std::remove_if(entries.begin(), entries.end(),
+              [bk](const auto &item) { return item.owner == bk; }), entries.end());
+        }
         m_graphic->removeBlock(bk);
       }
     }
@@ -10623,7 +10678,7 @@ void RS_FilterDXFRW::addLWPolyline(const DRW_LWPolyline &source) {
 void RS_FilterDXFRW::addMLineStyle(const DRW_MLineStyle &data) {
   RS_DEBUG->print("RS_FilterDXFRW::addMLineStyle: %s (%zu elements)",
                   data.name.c_str(), data.elements.size());
-  QString key = QString::fromUtf8(data.name.c_str());
+  QString key = QString::fromUtf8(normalizeDwgTableName(data.name).c_str());
   if (!key.isEmpty()) {
     m_mlineStyleCache[key] = data;
   }
@@ -10658,10 +10713,57 @@ void RS_FilterDXFRW::addMLine(const DRW_MLine *data) {
     return;
 
   const int N = data->numLines;
-  QString styleName = QString::fromUtf8(data->styleName.c_str());
-  auto styleIt = m_mlineStyleCache.find(styleName);
+  auto styleIt = m_mlineStyleCache.find(QString::fromUtf8(normalizeDwgTableName(data->styleName).c_str()));
   const DRW_MLineStyle *style =
       (styleIt != m_mlineStyleCache.end()) ? &styleIt->second : nullptr;
+  if (!style && m_pendingMLines) {
+    try {
+      // Account retained projection payload and bound the number of vertices
+      // that its decomposition can create. Container capacity adds overhead.
+      constexpr std::size_t maxBytes = 16u * 1024u * 1024u;
+      constexpr std::size_t maxOutputVertices = 1000000u;
+      std::size_t bytes = sizeof(PendingMLines::Item);
+      const auto charge = [&](std::size_t count, std::size_t size) {
+        if (count > (maxBytes - bytes) / size) return false;
+        bytes += count * size;
+        return true;
+      };
+      if (m_pendingMLines->entries.size() >= 4096u ||
+          data->vertlist.size() > (maxOutputVertices - m_pendingMLines->outputVertices) / N ||
+          !charge(data->vertlist.size(), sizeof(DRW_MLineVertex)) ||
+          !charge(data->reactorHandles.size(), sizeof(std::uint32_t)) ||
+          !charge(data->layer.size(), 1u) || !charge(data->lineType.size(), 1u) ||
+          !charge(data->colorName.size(), 1u) || !charge(data->styleName.size(), 1u) ||
+          bytes > maxBytes - m_pendingMLines->retainedBytes) {
+        m_pendingMLines->overflow = true;
+        return;
+      }
+      // Segment/fill parameters and unrelated sidecars do not participate in
+      // the existing 2D projection. Do not retain their nested payloads.
+      DRW_MLine line;
+      line.handle = data->handle; line.parentHandle = data->parentHandle;
+      line.layer = data->layer; line.lineType = data->lineType;
+      line.color = data->color; line.color24 = data->color24; line.colorName = data->colorName;
+      line.lWeight = data->lWeight; line.transparency = data->transparency;
+      line.material = data->material; line.plotStyle = data->plotStyle; line.shadow = data->shadow;
+      line.shadowHandle = data->shadowHandle; line.fullVisualStyleHandle = data->fullVisualStyleHandle;
+      line.faceVisualStyleHandle = data->faceVisualStyleHandle; line.edgeVisualStyleHandle = data->edgeVisualStyleHandle;
+      line.reactorHandles = data->reactorHandles; line.xDictHandle = data->xDictHandle; line.visible = data->visible;
+      line.scale = data->scale; line.justification = data->justification; line.openClosed = data->openClosed;
+      line.numLines = data->numLines; line.numVerts = data->numVerts;
+      line.styleName = data->styleName; line.styleHandle = data->styleHandle;
+      line.vertlist.reserve(data->vertlist.size());
+      for (const auto &vertex : data->vertlist) {
+        DRW_MLineVertex copy;
+        copy.position = vertex.position; copy.miterDir = vertex.miterDir;
+        line.vertlist.push_back(std::move(copy));
+      }
+      m_pendingMLines->entries.push_back({std::move(line), m_currentContainer, m_currentContainer->count()});
+      m_pendingMLines->retainedBytes += bytes;
+      m_pendingMLines->outputVertices += data->vertlist.size() * N;
+    } catch (...) { m_pendingMLines->overflow = true; }
+    return;
+  }
 
   // Compute effective per-element offsets after justification + scale.
   // Justification: 0=top, 1=zero/middle, 2=bottom. The reference offset
@@ -10671,9 +10773,11 @@ void RS_FilterDXFRW::addMLine(const DRW_MLine *data) {
   if (style && static_cast<int>(style->elements.size()) == N) {
     double ref = 0.0;
     if (data->justification == 0) { // top
+      ref = style->elements.front().offset;
       for (auto &e : style->elements)
         ref = std::max(ref, e.offset);
     } else if (data->justification == 2) { // bottom
+      ref = style->elements.front().offset;
       for (auto &e : style->elements)
         ref = std::min(ref, e.offset);
     }

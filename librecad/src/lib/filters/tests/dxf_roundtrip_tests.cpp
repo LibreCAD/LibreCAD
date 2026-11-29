@@ -93,6 +93,7 @@
 #include "rs_point.h"
 #include "rs_solid.h"
 #include "rs_polyline.h"
+
 #include "rs_settings.h"
 #include "rs_spline.h"
 
@@ -23666,3 +23667,91 @@ TEST_CASE("Capture ODA resaved AC1024 block name profiles", "[.dwg-block-name-od
 #endif
 }
 #endif
+
+TEST_CASE("MLINE resolves later styles without changing entity ownership or order", "[mline][dxf][import]") {
+  lc::test::ensureSettings();
+  const auto mline = [](const char *handle, const char *style, int justification) {
+    const std::string vertex = "11\n0\n21\n0\n31\n0\n12\n1\n22\n0\n32\n0\n13\n0\n23\n1\n33\n0\n74\n0\n75\n0\n74\n0\n75\n0\n";
+    const std::string vertex2 = "11\n10\n21\n0\n31\n0\n12\n1\n22\n0\n32\n0\n13\n0\n23\n1\n33\n0\n74\n0\n75\n0\n74\n0\n75\n0\n";
+    return std::string("0\nMLINE\n5\n") + handle + "\n100\nAcDbEntity\n8\n0\n100\nAcDbMline\n2\n" + style +
+        "\n40\n1\n70\n" + std::to_string(justification) + "\n71\n0\n72\n2\n73\n2\n10\n0\n20\n0\n30\n0\n210\n0\n220\n0\n230\n1\n" + vertex + vertex2;
+  };
+  const auto style = [](const char *name, const char *a, const char *b) {
+    return std::string("0\nMLINESTYLE\n100\nAcDbMlineStyle\n2\n") + name +
+        "\n70\n0\n3\n\n62\n256\n51\n90\n52\n90\n71\n2\n49\n" + a +
+        "\n62\n256\n6\nBYLAYER\n49\n" + b + "\n62\n256\n6\nBYLAYER\n";
+  };
+  const auto objectSection = [](const std::string &records) {
+    return "0\nSECTION\n2\nOBJECTS\n" + records + "0\nENDSEC\n";
+  };
+  const auto negStyle = style("NEG", "-2", "-1");
+  const auto posStyle = style("POS", "1", "2");
+  const auto objects = objectSection(negStyle + posStyle);
+  const std::string header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n";
+  const std::string tables = "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nBLOCK_RECORD\n70\n1\n"
+      "0\nBLOCK_RECORD\n5\n20\n100\nAcDbSymbolTableRecord\n100\nAcDbBlockTableRecord\n2\nTESTBLOCK\n0\nENDTAB\n0\nENDSEC\n";
+  const std::string blocks = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\n21\n330\n20\n100\nAcDbEntity\n8\n0\n100\nAcDbBlockBegin\n2\nTESTBLOCK\n70\n0\n10\n0\n20\n0\n30\n0\n3\nTESTBLOCK\n1\n\n" +
+      mline("22", "neg", 0) + "0\nENDBLK\n5\n23\n330\n20\n100\nAcDbEntity\n8\n0\n100\nAcDbBlockEnd\n0\nENDSEC\n";
+  const std::string line = "0\nLINE\n5\n42\n100\nAcDbEntity\n8\n0\n100\nAcDbLine\n10\n0\n20\n3\n11\n10\n21\n3\n";
+  const std::string entities = "0\nSECTION\n2\nENTITIES\n" + mline("40", "NEG", 0) + line +
+      mline("41", "POS", 2) + mline("43", "MISSING", 1) + "0\nENDSEC\n";
+  const std::string single = "0\nMLINE\n5\n44\n330\n1F\n100\nAcDbEntity\n8\n0\n347\n65\n100\nAcDbMline\n"
+      "2\nUNKNOWN\n40\n1\n70\n1\n71\n0\n72\n1\n73\n1\n10\n0\n20\n0\n30\n0\n210\n0\n220\n0\n230\n1\n"
+      "11\n0\n21\n0\n31\n0\n12\n1\n22\n0\n32\n0\n13\n0\n23\n1\n33\n0\n74\n0\n75\n0\n";
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString path = dir.filePath("mline.dxf");
+  RS_FilterDXFRW filter;
+  for (int order : {0, 1, 2}) {
+    std::string withSingle = entities;
+    withSingle.insert(withSingle.rfind("0\nENDSEC\n"), single);
+    const std::string early = order == 1 ? objects : order == 2 ? objectSection(negStyle) : "";
+    const std::string late = order == 0 ? objects : order == 2 ? objectSection(posStyle) : "";
+    writeText(path.toStdString(), header + tables + early + blocks + withSingle + late + "0\nEOF\n");
+    RS_Graphic graphic;
+    REQUIRE(filter.fileImport(graphic, path, RS2::FormatDXFRW));
+    REQUIRE(graphic.count() == 8u);
+    const auto check = [](RS_Entity *entity, double y) {
+      REQUIRE(entity != nullptr);
+      REQUIRE(entity->rtti() == RS2::EntityPolyline);
+      auto *polyline = static_cast<RS_Polyline *>(entity);
+      CHECK(polyline->getStartpoint().y == Catch::Approx(y));
+      const auto &extra = polyline->getDrwExtData();
+      REQUIRE(extra.size() >= 10u);
+      CHECK(extra[8]->content.d == Catch::Approx(y));
+    };
+    check(graphic.entityAt(0), -1.0);
+    check(graphic.entityAt(1), 0.0);
+    CHECK(graphic.entityAt(2)->rtti() == RS2::EntityLine);
+    check(graphic.entityAt(3), 0.0);
+    check(graphic.entityAt(4), 1.0);
+    check(graphic.entityAt(5), -0.5);
+    check(graphic.entityAt(6), 0.5);
+    check(graphic.entityAt(7), 0.0);
+    CHECK(graphic.entityAt(7)->materialHandle() == 0x65u);
+    std::uint32_t sourceOwner = 0;
+    CHECK(graphic.dwgAdvancedMetadata().dxfEntitySourceOwner(0x44u, sourceOwner));
+    CHECK(sourceOwner == 0x1Fu);
+    auto *block = graphic.findBlock(QStringLiteral("TESTBLOCK"));
+    REQUIRE(block != nullptr);
+    REQUIRE(block->count() == 2u);
+    check(block->entityAt(0), -1.0);
+    check(block->entityAt(1), 0.0);
+  }
+  // A failed late read still exposes entities already delivered by the codec.
+  writeText(path.toStdString(), header + tables + entities + "0\nSECTION\n2\nOBJECTS\n0\nMLINESTYLE\n70\nnot-an-integer\n");
+  RS_Graphic partial;
+  CHECK_FALSE(filter.fileImport(partial, path, RS2::FormatDXFRW));
+  CHECK(partial.count() == 7u);
+  // Exceed the deferred-record limit without retaining a large fixture.
+  std::string excessive = header + "0\nSECTION\n2\nENTITIES\n";
+  for (unsigned i = 0; i < 4097u; ++i) excessive += single;
+  excessive += "0\nENDSEC\n0\nEOF\n";
+  writeText(path.toStdString(), excessive);
+  RS_Graphic capped;
+  CHECK_FALSE(filter.fileImport(capped, path, RS2::FormatDXFRW));
+  writeText(path.toStdString(), header + entities + objects + "0\nEOF\n");
+  RS_Graphic retry;
+  CHECK(filter.fileImport(retry, path, RS2::FormatDXFRW));
+  CHECK(retry.count() == 7u);
+}
