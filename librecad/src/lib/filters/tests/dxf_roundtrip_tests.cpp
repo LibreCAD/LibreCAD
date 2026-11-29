@@ -22079,7 +22079,13 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
         REQUIRE((std::string(expected) == "0" || std::string(expected) == "1"));
         CHECK(observedBlocks == (std::string(expected) == "1"));
     }
-    CHECK_FALSE(lcAc1024ObservedBlockRecordsForTest(metadata, true));
+    const bool exactObservedBlocks = lcAc1024ObservedBlockRecordsForTest(metadata, true);
+    if (const char *expected = std::getenv("LIBRECAD_DWG_BLOCK_RECORD_EXACT")) {
+        REQUIRE((std::string(expected) == "0" || std::string(expected) == "1"));
+        CHECK(exactObservedBlocks == (std::string(expected) == "1"));
+    } else {
+        CHECK_FALSE(exactObservedBlocks);
+    }
     if (const char *expected = std::getenv("LIBRECAD_DWG_BLOCK_NAME_PROFILE")) {
         REQUIRE((std::string(expected) == "terminated" || std::string(expected) == "unterminated" ||
                  std::string(expected) == "unmatched"));
@@ -22149,6 +22155,11 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     ++blockPublication->m_numReactors;
     CHECK_FALSE(lcAc1024ObservedBlockRecordsForTest(metadata, false));
     blockPublication->m_numReactors = savedReactors;
+    CHECK(lcAc1024ObservedBlockRecordsForTest(metadata, false) == observedBlocks);
+    const auto savedBlockXdict = blockPublication->m_xDictFlag;
+    blockPublication->m_xDictFlag ^= 1u;
+    CHECK_FALSE(lcAc1024ObservedBlockRecordsForTest(metadata, false));
+    blockPublication->m_xDictFlag = savedBlockXdict;
     CHECK(lcAc1024ObservedBlockRecordsForTest(metadata, false) == observedBlocks);
     const auto recordName = blockPublication->m_recordName;
     blockPublication->m_recordName = "wrong";

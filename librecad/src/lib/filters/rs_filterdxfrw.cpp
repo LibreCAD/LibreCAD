@@ -3883,7 +3883,12 @@ bool ac1024BlockSourceNamesMatch(const LC_DwgAdvancedMetadata &metadata) {
     if (source.blockNameProfile == Profile::TerminatedSixZeroTail) {
       size = model ? 51u : 48u; bits = model ? 88u : 72u;
     } else if (source.blockNameProfile == Profile::UnterminatedNoTail) {
-      size = model ? 51u : 47u; bits = model ? 110u : 86u;
+      // The ODA-resaved record omits the XDICT slot and has a LAYOUT;
+      // the generated control has an explicit null XDICT and null LAYOUT.
+      const bool generated = source.body.size() == (model ? 49u : 46u) &&
+          source.bodyBitSize == (model ? 94u : 78u);
+      size = generated ? (model ? 49u : 46u) : (model ? 51u : 47u);
+      bits = generated ? (model ? 94u : 78u) : (model ? 110u : 86u);
     } else return false;
     const auto *p = uniqueDwgSourcePublication(metadata, source.handle);
     if (source.body.size() != size || source.bodyBitSize != bits ||
@@ -3918,11 +3923,12 @@ bool ac1024ObservedBlockRecordsMatch(const LC_DwgAdvancedMetadata &metadata, boo
     const auto *p = uniqueDwgSourcePublication(metadata, frame->handle);
     const bool terminated = frame->blockNameProfile == Profile::TerminatedSixZeroTail;
     const bool model = frame->blockName == "*Model_Space";
+    const bool explicitXdict = terminated || (model ? frame->body.size() == 49u : frame->body.size() == 46u);
     if (!p || !p->m_commonHandleDataValidated || p->m_commonLinkEvidence != DRW_DwgCommonLinkEvidence::Validated ||
         !frame->block.parent || p->m_parentHandle != frame->block.parent || p->m_numReactors != 0 ||
-        !p->m_reactorHandles.empty() || p->m_xDictFlag != (terminated ? 0u : 1u) || p->m_xDictHandle != 0 ||
+        !p->m_reactorHandles.empty() || p->m_xDictFlag != (explicitXdict ? 0u : 1u) || p->m_xDictHandle != 0 ||
         reach.m_entities.size() != (model ? 1u : 0u) ||
-        (terminated ? frame->block.layout != 0u : frame->block.layout == 0u)) return false;
+        (explicitXdict ? frame->block.layout != 0u : frame->block.layout == 0u)) return false;
     ++matched;
   }
   return matched == 2u;
