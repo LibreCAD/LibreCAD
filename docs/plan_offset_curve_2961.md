@@ -341,6 +341,32 @@ missing runner as such; do not count an unexecuted profile as a pass.
 
 ## Recent Evidence
 
+- Diagnostic commit `efa4d4ab3` records the number of Trim worker requests
+  submitted, client outcomes delivered and worker elapsed time in a failure
+  outcome and action warning. The counts distinguish a last successful client
+  result from a second submitted request without a delivered outcome; they do
+  **not** prove a child was running, identify every action-guard cancellation,
+  or change deadlines, cancellation, protocol or geometry. A UNIX regression
+  forces enclosing-worker and nested-client timeouts on the second request and
+  checks both counts, the last status, reaping and a successful two-request
+  retry: **46 assertions / 1 case** in macOS Release and ASan/UBSan, plus three
+  additional ASan/UBSan passes. The test uses longer **test-only** bounds.
+  Adjacent preview/commit/fault/async checks passed **814 assertions / 23
+  cases** in each configuration on the equivalent product code; the rebuilt
+  Release worker fault and client shard 0 CTests passed **2/2**. The qmake6
+  app/worker build passed, and a CMake test client with the qmake worker passed
+  the 46-assertion regression. Leak detection was disabled. An earlier ASan
+  diagnostic run exited before the second child started; it lacked outcome
+  context, and later passes do not explain it. The initial five-second test
+  bound also exposed the inner two-second client deadline; its expectation was
+  corrected and both timeout origins are now separately tested. The earlier
+  full randomized failure and action-guard attribution remain open.
+  Reports use `/private/tmp/offset-3193-stage-`; final Release/ASan test and
+  ASan/qmake worker SHA-256 values are
+  `7ae6229ded41d637d15279b91e4c0373bf299ce6990e6c2bad37ade026e59699`,
+  `a50877e26b3f4b1b86e90265e05847ef484618e991a01cee9dbda952ca95dc4f`,
+  `c8857b16a892dd0dcf135c1154349d520be4790366d794940dc9f935e6921fd3`,
+  `25badbcfd5bcc4bdbfbc748a086a092d0c8ea74b01e5fca43a6326ad1386dc1e`.
 - Test commit `7b9c19429` enables the existing descendant-timeout regression
   on Windows with a longer startup allowance and waits long enough to detect
   a surviving child's marker even if its startup was delayed. The runner unit
