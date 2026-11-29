@@ -341,6 +341,18 @@ missing runner as such; do not count an unexecuted profile as a pass.
 
 ## Recent Evidence
 
+- Test commit `7b9c19429` enables the existing descendant-timeout regression
+  on Windows with a longer startup allowance and waits long enough to detect
+  a surviving child's marker even if its startup was delayed. The runner unit
+  suite passed **6/6** on macOS; a Windows execution is still needed. This
+  covers the live-parent descendant case, not the Windows parent-exit race.
+- The `4984af7a4` focused target also built under macOS ASan/UBSan and passed
+  hyperbola 19, high-degree spline 44 and periodic spline 1079 with **343,
+  1,048 and 257 assertions**, respectively. No matching sanitizer error was
+  observed; leak detection was disabled. The test/worker hashes were
+  `aac82e52ab5d9c3cda409fe4d9cc4b9dc75b82581ef35980bf9550f8743231df`
+  and `4192299a53d323e322273e2889b38fd4608c5d7e026ba1de645f8f28edd9897d`.
+  Logs and manifests use `/private/tmp/offset-3193-asan-micro-`.
 - CI commit `b337e1e95` adds the focused target and the three named profile
   runs to the Windows x64 DWG/DXF job, retaining per-profile logs and manifests
   as an artifact. It uses 900,000 ms test-only worker waits and 1,200 s
