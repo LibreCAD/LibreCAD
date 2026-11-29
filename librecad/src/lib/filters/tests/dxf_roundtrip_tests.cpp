@@ -21483,6 +21483,11 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
     CHECK(sourceGraph.complete());
     CHECK_FALSE(sourceGraph.nodes.empty());
     CHECK_FALSE(sourceGraph.edges.empty());
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+    REQUIRE(metadata.dwgHeaderMaterialSource());
+    CHECK_FALSE(metadata.dwgHeaderMaterialSourceFailed());
+    CHECK(metadata.dwgHeaderMaterialSource()->target == 0x20u);
+#endif
 #ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_SOURCE
     REQUIRE_FALSE(metadata.dwgLayerSourceCaptureFailed());
     REQUIRE(metadata.dwgLayerSources().size() == 2u);
@@ -21706,6 +21711,33 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     REQUIRE(filter.fileImport(graphic, QString::fromUtf8(input), RS2::FormatDWG2010));
     const auto& metadata = graphic.dwgAdvancedMetadata();
     REQUIRE(metadata.buildDwgSourceGraph().complete());
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+    REQUIRE(metadata.dwgHeaderMaterialSource());
+    REQUIRE_FALSE(metadata.dwgHeaderMaterialSourceFailed());
+    const auto headerMaterial = metadata.dwgHeaderMaterialSource()->target;
+    CHECK(std::count_if(metadata.materials().begin(), metadata.materials().end(),
+        [headerMaterial](const auto& material) {
+            return material.handle == headerMaterial && material.name == "ByLayer";
+        }) == 1);
+    dwgHandle forged;
+    forged.code = forged.rawCode = DRW::DwgHardPointer;
+    forged.size = 1u; forged.ref = forged.ref64 = 1u;
+    filter.addDwgAc1024HeaderMaterialSource(forged);
+    CHECK(metadata.dwgHeaderMaterialSource()->target == headerMaterial);
+    CHECK_FALSE(metadata.dwgHeaderMaterialSourceFailed());
+    LC_DwgAdvancedMetadata controls;
+    controls.addDwgAc1024HeaderMaterialSource(5u, 5u, 2u, headerMaterial, headerMaterial);
+    REQUIRE(controls.dwgHeaderMaterialSource());
+    controls.addDwgAc1024HeaderMaterialSource(5u, 5u, 2u, headerMaterial, headerMaterial);
+    CHECK(controls.dwgHeaderMaterialSourceFailed());
+    CHECK_FALSE(controls.dwgHeaderMaterialSource());
+    controls.clear();
+    controls.addDwgAc1024HeaderMaterialSource(4u, 4u, 2u, headerMaterial, headerMaterial);
+    CHECK(controls.dwgHeaderMaterialSourceFailed());
+    controls.clear();
+    controls.addDwgAc1024HeaderMaterialSource(5u, 5u, 2u, headerMaterial, headerMaterial);
+    CHECK(controls.dwgHeaderMaterialSource());
+#endif
     REQUIRE(metadata.dictionariesWithDefault().size() == 1u);
     const auto& plot = metadata.dictionariesWithDefault().front();
     REQUIRE(metadata.authorizeDwgDictionaryWithDefaultSource(plot).authorized());
@@ -21766,7 +21798,34 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     rawPlaceholder->rawBytes.back() = original;
     CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
     CHECK(preserved());
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+    RS_Graphic failedImport;
+    CHECK_FALSE(filter.fileImport(failedImport, directory.path() + "/missing.dwg", RS2::FormatDWG2010));
+    CHECK_FALSE(failedImport.dwgAdvancedMetadata().dwgHeaderMaterialSource());
+    CHECK(failedImport.dwgAdvancedMetadata().dwgHeaderMaterialSourceFailed());
+    RS_Graphic retryImport;
+    REQUIRE(filter.fileImport(retryImport, QString::fromUtf8(input), RS2::FormatDWG2010));
+    REQUIRE(retryImport.dwgAdvancedMetadata().dwgHeaderMaterialSource());
+    CHECK(retryImport.dwgAdvancedMetadata().dwgHeaderMaterialSource()->target == headerMaterial);
+#endif
 }
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+TEST_CASE("Capture nondefault DWG current material",
+          "[.dwg-global-material-source][system-codec]") {
+    const char* input = std::getenv("LIBRECAD_DWG_GLOBAL_SOURCE");
+    if (!input || !*input) SKIP("Set LIBRECAD_DWG_GLOBAL_SOURCE to a locally generated AC1024 drawing");
+    lc::test::ensureSettings();
+    RS_Graphic graphic;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromUtf8(input), RS2::FormatDWG2010));
+    const auto& metadata = graphic.dwgAdvancedMetadata();
+    REQUIRE(metadata.dwgHeaderMaterialSource());
+    REQUIRE_FALSE(metadata.dwgHeaderMaterialSourceFailed());
+    const auto target = metadata.dwgHeaderMaterialSource()->target;
+    CHECK(std::count_if(metadata.materials().begin(), metadata.materials().end(),
+        [target](const auto& material) { return material.handle == target && material.name == "Global"; }) == 1);
+}
+#endif
 #endif
 
 TEST_CASE("Edited UNDERLAY projection refuses stale source output and permits retry",

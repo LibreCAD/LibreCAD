@@ -3536,6 +3536,12 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
   if (metadata.sourceDwgVersion() != DRW::AC1024 || !rootHandle || !dictionaryHandle ||
       rootHandle == dictionaryHandle || metadata.materials().size() != 3u) return false;
   if (!metadata.buildDwgSourceGraph().complete()) return false;
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+  const auto &header = metadata.dwgHeaderMaterialSource();
+  if (metadata.dwgHeaderMaterialSourceFailed() || !header ||
+      std::count_if(metadata.materials().begin(), metadata.materials().end(),
+          [&](const auto &material) { return material.handle == header->target; }) != 1) return false;
+#endif
   const LC_DwgAdvancedMetadata::DictionaryRecord *root = nullptr, *dictionary = nullptr;
   for (const auto &item : metadata.dictionaries()) {
     if (item.handle == rootHandle) { if (root) return false; root = &item; }
@@ -6285,7 +6291,22 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
     if (RS_DEBUG->getLevel() == RS_Debug::D_DEBUGGING)
       dwgr.setDebug(DRW::DebugLevel::Debug);
     const auto dwgReadStart = std::chrono::steady_clock::now();
-    bool success = dwgr.read(this, true);
+    bool success = false;
+    {
+      struct SourceCaptureGuard {
+        bool &active;
+        LC_DwgAdvancedMetadata &metadata;
+        bool completed = false;
+        SourceCaptureGuard(bool &value, LC_DwgAdvancedMetadata &data)
+            : active(value), metadata(data) { active = true; }
+        ~SourceCaptureGuard() {
+          active = false;
+          if (!completed) metadata.invalidateDwgHeaderMaterialSource();
+        }
+      } guard(m_dwgSourceCaptureActive, m_graphic->dwgAdvancedMetadata());
+      success = dwgr.read(this, true);
+      guard.completed = success;
+    }
     if (std::getenv("LC_IMPORT_BENCH") != nullptr) {
       const auto dwgReadMs =
           std::chrono::duration_cast<std::chrono::milliseconds>(
@@ -14541,6 +14562,14 @@ void RS_FilterDXFRW::addDwgAc1024LayerSource(const DRW_DwgAc1024LayerSource &dat
   if (m_graphic != nullptr)
     m_graphic->dwgAdvancedMetadata().addDwgAc1024LayerSource(
         data.m_raw, data.m_sourceOffset, data.m_sourceMapOrdinal, data.m_sourceOffsetSpace);
+}
+#endif
+
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+void RS_FilterDXFRW::addDwgAc1024HeaderMaterialSource(const dwgHandle &data) noexcept {
+  if (m_graphic && m_dwgSourceCaptureActive)
+    m_graphic->dwgAdvancedMetadata().addDwgAc1024HeaderMaterialSource(
+        data.code, data.rawCode, data.size, data.ref, data.ref64);
 }
 #endif
 

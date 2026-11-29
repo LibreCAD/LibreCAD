@@ -311,6 +311,10 @@ public:
     std::uint64_t ordinal = 0;
     DRW_DwgFrameOffsetSpace space = DRW_DwgFrameOffsetSpace::Unknown;
   };
+  struct DwgHeaderMaterialSourceRecord {
+    std::uint32_t target = 0;
+    std::uint8_t size = 0;
+  };
 
   enum class DwgSourceGraphStatus { Complete, Refused };
 
@@ -3491,6 +3495,8 @@ public:
     m_rawObjects.clear();
     m_dwgLayerSources.clear();
     m_dwgLayerSourceCaptureFailed = false;
+    m_dwgHeaderMaterialSource.reset();
+    m_dwgHeaderMaterialSourceFailed = false;
     m_plotRawSources.clear();
     m_plotTypedSources.clear();
     m_dwgFramePublications.clear();
@@ -3713,6 +3719,27 @@ public:
     return m_dwgLayerSources;
   }
   bool dwgLayerSourceCaptureFailed() const { return m_dwgLayerSourceCaptureFailed; }
+
+  void addDwgAc1024HeaderMaterialSource(std::uint8_t role, std::uint8_t rawRole,
+      std::uint8_t size, std::uint32_t target, std::uint64_t wideTarget) noexcept {
+    if (m_dwgHeaderMaterialSourceFailed) return;
+    if (m_dwgHeaderMaterialSource || role != 5u || rawRole != 5u || size == 0u || size > 4u ||
+        target == 0u || target == DRW::NoHandle || wideTarget != target ||
+        (size < 4u && size > 0u && target >= (std::uint32_t{1} << (size * 8u)))) {
+      m_dwgHeaderMaterialSource.reset();
+      m_dwgHeaderMaterialSourceFailed = true;
+      return;
+    }
+    m_dwgHeaderMaterialSource = DwgHeaderMaterialSourceRecord{target, size};
+  }
+  const std::optional<DwgHeaderMaterialSourceRecord> &dwgHeaderMaterialSource() const {
+    return m_dwgHeaderMaterialSource;
+  }
+  bool dwgHeaderMaterialSourceFailed() const { return m_dwgHeaderMaterialSourceFailed; }
+  void invalidateDwgHeaderMaterialSource() noexcept {
+    m_dwgHeaderMaterialSource.reset();
+    m_dwgHeaderMaterialSourceFailed = true;
+  }
 
   const RawObjectRecord *plotRawSource(std::uint32_t handle) const {
     const auto found = m_plotRawSources.find(handle);
@@ -14010,6 +14037,8 @@ private:
   std::vector<RawObjectRecord> m_rawObjects;
   std::map<std::uint32_t, DwgLayerSourceRecord> m_dwgLayerSources;
   bool m_dwgLayerSourceCaptureFailed = false;
+  std::optional<DwgHeaderMaterialSourceRecord> m_dwgHeaderMaterialSource;
+  bool m_dwgHeaderMaterialSourceFailed = false;
   std::map<std::uint32_t, RawObjectRecord> m_plotRawSources;
   std::map<std::uint32_t, DRW_PlotSettings> m_plotTypedSources;
   std::vector<DRW_DwgFramePublication> m_dwgFramePublications;

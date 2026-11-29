@@ -1972,6 +1972,9 @@ class RS_FilterDXFRW : public RS_FilterInterface,
 #ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_SOURCE
     , public DRW_DwgAc1024LayerSourceHandler
 #endif
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+    , public DRW_DwgAc1024HeaderMaterialSourceHandler
+#endif
 #ifdef LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR
     , public DRW_DxfSparseMaterialRawPolicy
 #endif
@@ -2209,6 +2212,9 @@ public:
   void addDwgFramePublication(const DRW_DwgFramePublication &data) override;
 #ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_SOURCE
   void addDwgAc1024LayerSource(const DRW_DwgAc1024LayerSource &data) noexcept override;
+#endif
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+  void addDwgAc1024HeaderMaterialSource(const dwgHandle &data) noexcept override;
 #endif
   void
   addDwgDictionaryMembership(const DRW_DwgDictionaryMembership &data) override;
@@ -3223,6 +3229,7 @@ private:
 
   /** Pointer to the m_graphic we currently operate on. */
   RS_Graphic *m_graphic = nullptr;
+  bool m_dwgSourceCaptureActive = false;
   /** File name. Used to find out the full path of images. */
   QString m_file;
   /** Pointer to current entity container (either block or graphic) */
