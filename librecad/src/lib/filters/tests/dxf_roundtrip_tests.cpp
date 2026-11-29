@@ -19470,3 +19470,42 @@ TEST_CASE("Moving a polyline copy translates XDATA world positions independently
     CHECK(sibling->getDrwExtData()[2]->content.v->x == 4);
     CHECK(copy->getDrwExtData()[2]->content.v->x == 4);
 }
+
+TEST_CASE("Rotating a polyline copy transforms XDATA by coordinate role", "[copy][xdata][polyline][system-codec]") {
+    RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
+    source.addVertex(RS_Vector{0, 0}, 0.0, false);
+    source.addVertex(RS_Vector{1, 1}, 0.0, false);
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{4, 5, 6}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{7, 8, 9}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    copy->rotate(RS_Vector{2, 3, 0}, RS_Vector{0, 1});
+    const auto& original = source.getDrwExtData();
+    const auto& rotated = copy->getDrwExtData();
+    REQUIRE(rotated.size() == original.size());
+    for (const auto index : {2u, 3u, 4u}) {
+        REQUIRE(rotated[index]->content.v != nullptr);
+        CHECK(rotated[index] != original[index]);
+        CHECK(sibling->getDrwExtData()[index] == original[index]);
+    }
+    CHECK(rotated[2]->content.v->x == Catch::Approx(0));
+    CHECK(rotated[2]->content.v->y == Catch::Approx(5));
+    CHECK(rotated[2]->content.v->z == Catch::Approx(6));
+    CHECK(rotated[3]->content.v->x == Catch::Approx(-8));
+    CHECK(rotated[3]->content.v->y == Catch::Approx(7));
+    CHECK(rotated[3]->content.v->z == Catch::Approx(9));
+    CHECK(rotated[4]->content.v->x == Catch::Approx(-1));
+    CHECK(rotated[4]->content.v->y == Catch::Approx(0));
+    CHECK(rotated[4]->content.v->z == Catch::Approx(0));
+    CHECK(rotated[1] == original[1]);
+    CHECK(rotated[5] == original[5]);
+    CHECK(original[2]->content.v->x == Catch::Approx(4));
+    copy->rotate(RS_Vector{2, 3, 0}, RS_Vector{0, -1});
+    CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(4));
+    CHECK(copy->getDrwExtData()[2]->content.v->y == Catch::Approx(5));
+}

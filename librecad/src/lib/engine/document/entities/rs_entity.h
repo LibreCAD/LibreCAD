@@ -642,6 +642,7 @@ m0 x + m1 y + m2 =0
 protected:
     // Translate XDATA world positions without modifying shared clone data.
     void translateDrwExtData(const RS_Vector& offset);
+    void rotateDrwExtData(const RS_Vector& center, const RS_Vector& angleVector);
 
     //! Entity's parent entity or nullptr is this entity has no parent.
     mutable RS_EntityContainer* m_parent = nullptr;

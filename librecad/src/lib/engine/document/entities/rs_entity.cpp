@@ -1089,23 +1089,59 @@ void RS_Entity::setDrwExtData(
 
 bool RS_Entity::hasDrwExtData() const { return !m_pImpl->drwExtData.empty(); }
 
-void RS_Entity::translateDrwExtData(const RS_Vector& offset) {
-  if (m_pImpl->drwExtData.empty() || (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0))
+namespace {
+template <typename Transform>
+void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
+                             Transform transform) {
+  if (data.empty())
     return;
-  auto translated = m_pImpl->drwExtData;
+  auto updated = data;
   bool changed = false;
-  for (auto& item : translated) {
-    if (!item || item->code() != 1011 || item->type() != DRW_Variant::COORD || !item->content.v)
+  for (auto& item : updated) {
+    if (!item || item->type() != DRW_Variant::COORD || !item->content.v)
+      continue;
+    DRW_Coord coord = *item->content.v;
+    if (!transform(item->code(), coord))
       continue;
     auto copy = std::make_shared<DRW_Variant>(*item);
-    copy->content.v->x += offset.x;
-    copy->content.v->y += offset.y;
-    copy->content.v->z += offset.z;
+    *copy->content.v = coord;
     item = std::move(copy);
     changed = true;
   }
   if (changed)
-    m_pImpl->drwExtData.swap(translated);
+    data.swap(updated);
+}
+} // namespace
+
+void RS_Entity::translateDrwExtData(const RS_Vector& offset) {
+  if (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0)
+    return;
+  transformDrwCoordinates(m_pImpl->drwExtData, [&offset](int code, DRW_Coord& coord) {
+    if (code != 1011)
+      return false;
+    coord.x += offset.x;
+    coord.y += offset.y;
+    coord.z += offset.z;
+    return true;
+  });
+}
+
+void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angleVector) {
+  if (angleVector.x == 1.0 && angleVector.y == 0.0)
+    return;
+  transformDrwCoordinates(m_pImpl->drwExtData, [&](int code, DRW_Coord& coord) {
+    if (code < 1011 || code > 1013)
+      return false;
+    RS_Vector v{coord.x, coord.y, coord.z};
+    if (code == 1011)
+      v.rotate(center, angleVector);
+    else
+      v.rotate(angleVector);
+    coord.x = v.x;
+    coord.y = v.y;
+    coord.z = v.z;
+    return true;
+  });
 }
 
 quint32 RS_Entity::materialHandle() const { return m_pImpl->m_materialHandle; }

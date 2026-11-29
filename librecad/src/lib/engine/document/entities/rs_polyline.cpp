@@ -643,6 +643,7 @@ void RS_Polyline::rotate(const RS_Vector& center, const double angle) {
 }
 
 void RS_Polyline::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
+    rotateDrwExtData(center, angleVector);
     RS_EntityContainer::rotate(center, angleVector);
     m_data.startpoint.rotate(center, angleVector);
     m_data.endpoint.rotate(center, angleVector);
