@@ -3526,6 +3526,9 @@ public:
     m_plotRawSources.clear();
     m_plotTypedSources.clear();
     m_dwgFramePublications.clear();
+    m_dwgMaterialFrameDeliveries.clear();
+    m_dwgMaterialRawDeliveries.clear();
+    m_dwgMaterialDeliveryFailed = false;
     m_dwgLtypeDeliveryHandles.clear();
     m_dwgLtypeDeliveryFailed = false;
     m_dwgLtypeControlSeen = false;
@@ -3780,6 +3783,18 @@ public:
     const auto found = m_plotTypedSources.find(handle);
     return found == m_plotTypedSources.end() ? nullptr : &found->second;
   }
+
+  // Bounded callback census for the first 32-frame MATERIAL source profile.
+  // Exceeding it changes only candidate eligibility, never normal import.
+  void noteDwgMaterialFrameDelivery(std::uint32_t handle) noexcept {
+    noteDwgMaterialDelivery(m_dwgMaterialFrameDeliveries, handle, 32u);
+  }
+  void noteDwgMaterialRawDelivery(std::uint32_t handle) noexcept {
+    noteDwgMaterialDelivery(m_dwgMaterialRawDeliveries, handle, 8u);
+  }
+  bool dwgMaterialDeliveryFailed() const noexcept { return m_dwgMaterialDeliveryFailed; }
+  const std::set<std::uint32_t> &dwgMaterialFrameDeliveries() const noexcept { return m_dwgMaterialFrameDeliveries; }
+  const std::set<std::uint32_t> &dwgMaterialRawDeliveries() const noexcept { return m_dwgMaterialRawDeliveries; }
 
   void noteDwgLtypeControlDelivery(const DRW_DwgFramePublication &publication) noexcept {
     if (publication.m_recordName != "LTYPE_CONTROL" &&
@@ -14117,6 +14132,20 @@ private:
   std::map<std::uint32_t, RawObjectRecord> m_plotRawSources;
   std::map<std::uint32_t, DRW_PlotSettings> m_plotTypedSources;
   std::vector<DRW_DwgFramePublication> m_dwgFramePublications;
+  void noteDwgMaterialDelivery(std::set<std::uint32_t> &handles, std::uint32_t handle,
+                               std::size_t limit) noexcept {
+    if (m_dwgMaterialDeliveryFailed) return;
+    if (!handle || handle == DRW::NoHandle || handles.size() >= limit) {
+      m_dwgMaterialDeliveryFailed = true;
+      return;
+    }
+    try {
+      if (!handles.insert(handle).second) m_dwgMaterialDeliveryFailed = true;
+    } catch (...) { m_dwgMaterialDeliveryFailed = true; }
+  }
+  std::set<std::uint32_t> m_dwgMaterialFrameDeliveries;
+  std::set<std::uint32_t> m_dwgMaterialRawDeliveries;
+  bool m_dwgMaterialDeliveryFailed = false;
   std::set<std::uint32_t> m_dwgLtypeDeliveryHandles;
   bool m_dwgLtypeDeliveryFailed = false;
   bool m_dwgLtypeControlSeen = false;

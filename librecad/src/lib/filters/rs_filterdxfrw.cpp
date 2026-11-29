@@ -3602,6 +3602,79 @@ bool ac1024LayerMaterialSourceMatches(const LC_DwgAdvancedMetadata &metadata,
     defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
 DRW_Dictionary dictionaryFromMetadata(const LC_DwgAdvancedMetadata::DictionaryRecord &record);
 
+// This is only a callback/raw-source census for the first generated LINE
+// profile. It does not assign output dispositions or qualify unknown tails.
+bool ac1024LineMaterialDeliveryMatches(const LC_DwgAdvancedMetadata &metadata) {
+  if (metadata.dwgMaterialDeliveryFailed() || metadata.dwgMaterialFrameDeliveries().size() != 32u ||
+      metadata.dwgMaterialRawDeliveries().size() != 8u || metadata.dwgFramePublications().size() != 32u ||
+      metadata.rawObjects().size() != 8u) return false;
+  std::map<int, unsigned> controls, typed, fixedObjects;
+  unsigned materialCount = 0, plotCount = 0;
+  std::map<std::uint32_t, const LC_DwgAdvancedMetadata::RawObjectRecord *> rawByHandle;
+  for (const auto &raw : metadata.rawObjects()) {
+    if (!metadata.dwgMaterialRawDeliveries().count(raw.handle) ||
+        raw.replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
+        !rawByHandle.emplace(raw.handle, &raw).second) return false;
+  }
+  for (const auto &publication : metadata.dwgFramePublications()) {
+    if (publication.m_version != DRW::AC1024 ||
+        !metadata.dwgMaterialFrameDeliveries().count(publication.m_handle) ||
+        uniqueDwgSourcePublication(metadata, publication.m_handle) != &publication ||
+        publication.m_encodedType != publication.m_resolvedType) return false;
+    const auto raw = rawByHandle.find(publication.m_handle);
+    switch (publication.m_carrier) {
+    case DRW_DwgFramePublication::Carrier::Control:
+      if (raw != rawByHandle.end() || publication.m_isEntity || publication.m_isCustomClass) return false;
+      ++controls[publication.m_resolvedType];
+      break;
+    case DRW_DwgFramePublication::Carrier::Typed:
+      if (raw != rawByHandle.end() || publication.m_isCustomClass) return false;
+      if (publication.m_isEntity != (publication.m_resolvedType == DRW::DwgBlockEntityType ||
+                                     publication.m_resolvedType == DRW::DwgEndBlockEntityType ||
+                                     publication.m_resolvedType == 19)) return false;
+      ++typed[publication.m_resolvedType];
+      break;
+    case DRW_DwgFramePublication::Carrier::TypedAndRaw: {
+      if (raw == rawByHandle.end() || publication.m_isEntity) return false;
+      const auto &record = *raw->second;
+      if (record.version != publication.m_version || record.objectType != publication.m_encodedType ||
+          record.objectOffset != publication.m_sourceOffset || record.objectSize != record.rawBytes.size() ||
+          record.isEntity != publication.m_isEntity || record.isCustomClass != publication.m_isCustomClass ||
+          record.recordName != publication.m_recordName || record.className != publication.m_className ||
+          record.parentHandle != publication.m_parentHandle || record.numReactors != publication.m_numReactors ||
+          record.reactorHandles != publication.m_reactorHandles || record.xDictFlag != publication.m_xDictFlag ||
+          record.xDictHandle != publication.m_xDictHandle ||
+          record.commonHandleDataValidated != publication.m_commonHandleDataValidated ||
+          record.commonLinkEvidence != publication.m_commonLinkEvidence)
+        return false;
+      if (publication.m_isCustomClass) {
+        if (publication.m_recordName == "MATERIAL" && publication.m_className == "AcDbMaterial") ++materialCount;
+        else if (publication.m_recordName == "ACDBDICTIONARYWDFLT" &&
+                 publication.m_className == "AcDbDictionaryWithDefault") ++plotCount;
+        else return false;
+      } else {
+        ++fixedObjects[publication.m_resolvedType];
+      }
+      break;
+    }
+    default: return false;
+    }
+  }
+  // Fixed LINE (19) and ACDBPLACEHOLDER (80) types are from this source's
+  // published decoder trace; custom object ordinals above are not assumed.
+  return controls == std::map<int, unsigned>{{DRW::DwgBlockControlObjectType, 1},
+      {DRW::DwgLayerControlObjectType, 1}, {DRW::DwgStyleControlObjectType, 1},
+      {DRW::DwgLTypeControlObjectType, 1}, {DRW::DwgViewControlObjectType, 1},
+      {DRW::DwgUcsControlObjectType, 1}, {DRW::DwgVPortControlObjectType, 1},
+      {DRW::DwgAppIdControlObjectType, 1}, {DRW::DwgDimStyleControlObjectType, 1}} &&
+      typed == std::map<int, unsigned>{{DRW::DwgBlockEntityType, 2}, {DRW::DwgEndBlockEntityType, 2},
+          {19, 1}, {DRW::DwgBlockRecordObjectType, 2}, {DRW::DwgLayerObjectType, 1},
+          {DRW::DwgStyleObjectType, 1}, {DRW::DwgLTypeObjectType, 3}, {DRW::DwgVPortObjectType, 1},
+          {DRW::DwgAppIdObjectType, 1}, {DRW::DwgDimStyleObjectType, 1}} &&
+      fixedObjects == std::map<int, unsigned>{{DRW_Dictionary::kDwgFixedType, 3}, {80, 1}} &&
+      materialCount == 3u && plotCount == 1u;
+}
+
 // Bind the delivered LTYPE table rows to the unique control's complete
 // ordered membership. This is source evidence, not output disposition.
 bool ac1024LtypeControlMatches(const LC_DwgAdvancedMetadata &metadata) {
@@ -3725,6 +3798,7 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
   if (!readEvidence.eligibleFor(metadata.sourceDwgVersion())) return false;
   if (!ac1024LtypeControlMatches(metadata)) return false;
   if (!metadata.buildDwgSourceGraph().complete()) return false;
+  if (!ac1024LineMaterialDeliveryMatches(metadata)) return false;
 #ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
   const auto &header = metadata.dwgHeaderMaterialSource();
   if (metadata.dwgHeaderMaterialSourceFailed() || !header ||
@@ -6229,6 +6303,9 @@ lcProjectDwgReadEvidenceForTest(const DwgReadObservations &observations,
   return captureDwgReadEvidence(reader, success, version, 0);
 }
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+Q_DECL_HIDDEN bool lcAc1024LineMaterialDeliveryForTest(const LC_DwgAdvancedMetadata &metadata) {
+  return ac1024LineMaterialDeliveryMatches(metadata);
+}
 Q_DECL_HIDDEN bool lcAc1024LtypeControlForTest(const LC_DwgAdvancedMetadata &metadata) {
   return ac1024LtypeControlMatches(metadata);
 }
@@ -14753,6 +14830,8 @@ void RS_FilterDXFRW::addDxfClass(const DRW_Class &data) {
 
 void RS_FilterDXFRW::addUnsupportedObject(const DRW_UnsupportedObject &data) {
   if (m_graphic != nullptr) {
+    if (m_dwgSourceCaptureActive)
+      m_graphic->dwgAdvancedMetadata().noteDwgMaterialRawDelivery(data.m_handle);
     m_graphic->dwgAdvancedMetadata().addUnsupportedObject(data);
     // Cross-read P1: Navisworks (and related) stay metadata-only until typed
     // DRW models land; classify by CLASSES record name so they are not silent.
@@ -14774,8 +14853,10 @@ void RS_FilterDXFRW::addUnsupportedObject(const DRW_UnsupportedObject &data) {
 void RS_FilterDXFRW::addDwgFramePublication(
     const DRW_DwgFramePublication &data) {
   if (m_graphic != nullptr) {
-    if (m_dwgSourceCaptureActive)
+    if (m_dwgSourceCaptureActive) {
+      m_graphic->dwgAdvancedMetadata().noteDwgMaterialFrameDelivery(data.m_handle);
       m_graphic->dwgAdvancedMetadata().noteDwgLtypeControlDelivery(data);
+    }
     m_graphic->dwgAdvancedMetadata().addDwgFramePublication(data);
   }
 }

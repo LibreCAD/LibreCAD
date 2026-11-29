@@ -99,6 +99,7 @@
 Q_DECL_HIDDEN LC_DwgAdvancedMetadata::DwgReadEvidence
 lcProjectDwgReadEvidenceForTest(const DwgReadObservations &, bool, DRW::Version, DRW::error);
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+Q_DECL_HIDDEN bool lcAc1024LineMaterialDeliveryForTest(const LC_DwgAdvancedMetadata &);
 Q_DECL_HIDDEN bool lcAc1024LtypeControlForTest(const LC_DwgAdvancedMetadata &);
 Q_DECL_HIDDEN bool lcAc1024EmptyGroupSourceForTest(
     const LC_DwgAdvancedMetadata &, const LC_DwgAdvancedMetadata::DictionaryRecord &);
@@ -21969,24 +21970,115 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     REQUIRE(metadata.buildDwgSourceGraph().complete());
     struct LtypeDeliveryCounter final : RS_FilterDXFRW {
         std::map<std::uint32_t, std::size_t> rows;
+        std::map<std::uint32_t, std::size_t> frames;
+        std::map<std::uint32_t, std::size_t> raws;
         std::size_t controls = 0;
         void addLType(const DRW_LType& row) override {
             ++rows[row.handle];
             RS_FilterDXFRW::addLType(row);
         }
         void addDwgFramePublication(const DRW_DwgFramePublication& frame) override {
+            ++frames[frame.m_handle];
             if (frame.m_recordName == "LTYPE_CONTROL" ||
                 frame.m_encodedType == DRW::DwgLTypeControlObjectType ||
                 frame.m_resolvedType == DRW::DwgLTypeControlObjectType) ++controls;
             RS_FilterDXFRW::addDwgFramePublication(frame);
         }
+        void addUnsupportedObject(const DRW_UnsupportedObject& object) override {
+            ++raws[object.m_handle];
+            RS_FilterDXFRW::addUnsupportedObject(object);
+        }
     } ltypeCounter;
     RS_Graphic ltypeGraphic;
     REQUIRE(ltypeCounter.fileImport(ltypeGraphic, QString::fromUtf8(input), RS2::FormatDWG2010));
     REQUIRE(ltypeCounter.controls == 1u);
+    REQUIRE(ltypeCounter.frames.size() == 32u);
+    REQUIRE(ltypeCounter.raws.size() == 8u);
+    for (const auto& row : ltypeCounter.frames) CHECK(row.second == 1u);
+    for (const auto& row : ltypeCounter.raws) CHECK(row.second == 1u);
     REQUIRE(ltypeCounter.rows.size() == 3u);
     for (const auto& row : ltypeCounter.rows) CHECK(row.second == 1u);
 #if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+    REQUIRE(lcAc1024LineMaterialDeliveryForTest(metadata));
+    LC_DwgAdvancedMetadata duplicateBeforeLimit;
+    duplicateBeforeLimit.noteDwgMaterialFrameDelivery(1u);
+    CHECK_FALSE(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    duplicateBeforeLimit.noteDwgMaterialFrameDelivery(1u);
+    CHECK(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    duplicateBeforeLimit.clear();
+    duplicateBeforeLimit.noteDwgMaterialRawDelivery(2u);
+    CHECK_FALSE(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    duplicateBeforeLimit.noteDwgMaterialRawDelivery(2u);
+    CHECK(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    auto duplicateFrame = metadata;
+    duplicateFrame.noteDwgMaterialFrameDelivery(*duplicateFrame.dwgMaterialFrameDeliveries().begin());
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(duplicateFrame));
+    auto duplicateRaw = metadata;
+    duplicateRaw.noteDwgMaterialRawDelivery(*duplicateRaw.dwgMaterialRawDeliveries().begin());
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(duplicateRaw));
+    auto missingFrame = metadata;
+    auto& deliveredFrames = const_cast<std::set<std::uint32_t>&>(missingFrame.dwgMaterialFrameDeliveries());
+    deliveredFrames.erase(deliveredFrames.begin());
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(missingFrame));
+    auto missingRaw = metadata;
+    auto& deliveredRaw = const_cast<std::set<std::uint32_t>&>(missingRaw.dwgMaterialRawDeliveries());
+    deliveredRaw.erase(deliveredRaw.begin());
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(missingRaw));
+    auto unexpectedRaw = metadata;
+    auto& unexpectedDeliveries = const_cast<std::set<std::uint32_t>&>(unexpectedRaw.dwgMaterialRawDeliveries());
+    unexpectedDeliveries.erase(unexpectedDeliveries.begin());
+    unexpectedDeliveries.insert(0xABCDEu);
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(unexpectedRaw));
+    auto excessFrame = metadata;
+    excessFrame.noteDwgMaterialFrameDelivery(0xABCDEu);
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(excessFrame));
+    auto excessRaw = metadata;
+    excessRaw.noteDwgMaterialRawDelivery(0xABCDEu);
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(excessRaw));
+    auto altered = metadata;
+    auto& alteredRaw = const_cast<std::vector<LC_DwgAdvancedMetadata::RawObjectRecord>&>(altered.rawObjects());
+    REQUIRE_FALSE(alteredRaw.empty());
+    const auto savedRaw = alteredRaw.front();
+    alteredRaw.front().parentHandle ^= 1u;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(altered));
+    alteredRaw.front() = savedRaw;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(altered));
+    ++alteredRaw.front().objectOffset;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(altered));
+    alteredRaw.front() = savedRaw;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(altered));
+    alteredRaw.front().commonHandleDataValidated = !alteredRaw.front().commonHandleDataValidated;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(altered));
+    alteredRaw.front() = savedRaw;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(altered));
+    alteredRaw.pop_back();
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(altered));
+    alteredRaw.push_back(savedRaw);
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(altered));
+    CHECK(lcAc1024LineMaterialDeliveryForTest(metadata));
+    auto alteredKinds = metadata;
+    auto& kindFrames = const_cast<std::vector<DRW_DwgFramePublication>&>(alteredKinds.dwgFramePublications());
+    const auto lineFrame = std::find_if(kindFrames.begin(), kindFrames.end(),
+                                        [](const auto& frame) { return frame.m_resolvedType == 19; });
+    REQUIRE(lineFrame != kindFrames.end());
+    lineFrame->m_isEntity = false;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredKinds));
+    lineFrame->m_isEntity = true;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(alteredKinds));
+    const auto materialFrame = std::find_if(kindFrames.begin(), kindFrames.end(),
+                                            [](const auto& frame) { return frame.m_recordName == "MATERIAL"; });
+    REQUIRE(materialFrame != kindFrames.end());
+    auto& kindRaw = const_cast<std::vector<LC_DwgAdvancedMetadata::RawObjectRecord>&>(alteredKinds.rawObjects());
+    const auto materialRaw = std::find_if(kindRaw.begin(), kindRaw.end(),
+                                          [&](const auto& raw) { return raw.handle == materialFrame->m_handle; });
+    REQUIRE(materialRaw != kindRaw.end());
+    materialFrame->m_isEntity = materialRaw->isEntity = true;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredKinds));
+    materialFrame->m_isEntity = materialRaw->isEntity = false;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(alteredKinds));
+    duplicateFrame.clear();
+    CHECK_FALSE(duplicateFrame.dwgMaterialDeliveryFailed());
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(duplicateFrame));
     REQUIRE(lcAc1024LtypeControlForTest(metadata));
     auto& frameRows = const_cast<std::vector<DRW_DwgFramePublication>&>(metadata.dwgFramePublications());
     const auto ltypeControl = std::find_if(frameRows.begin(), frameRows.end(), [](const auto& frame) {
@@ -22290,6 +22382,7 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     CHECK(retryImport.dwgAdvancedMetadata().dwgReadEvidence().readSucceeded);
 #if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
     CHECK(lcAc1024LtypeControlForTest(retryImport.dwgAdvancedMetadata()));
+    CHECK(lcAc1024LineMaterialDeliveryForTest(retryImport.dwgAdvancedMetadata()));
 #endif
 #endif
 }
