@@ -3577,6 +3577,56 @@ bool ac1024DefaultMaterialSourcesMatch(const LC_DwgAdvancedMetadata &metadata,
       !drwInspectDwgMaterialDictionarySourceFrame(rawObjectFromMetadata(*dictionaryRaw),
           dictionaryFromMetadata(*dictionary), rootHandle, DRW::AC1024) ||
       dictionary->entries.size() != 3u) return false;
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLOTSTYLE_SOURCE_INSPECTOR
+  // Bind the selected companion before considering material output. Its
+  // physical frames alone do not authorize staging the output graph.
+  std::uint32_t plotHandle = 0;
+  for (const auto &entry : root->entries) {
+    if (entry.name != "ACAD_PLOTSTYLENAME") continue;
+    if (plotHandle || !entry.handle) return false;
+    plotHandle = entry.handle;
+  }
+  const LC_DwgAdvancedMetadata::DictionaryWithDefaultRecord *plot = nullptr;
+  for (const auto &candidate : metadata.dictionariesWithDefault()) {
+    if (candidate.handle != plotHandle) continue;
+    if (plot) return false;
+    plot = &candidate;
+  }
+  if (!plot || plot->parentHandle != rootHandle || !plot->typedPayloadComplete ||
+      plot->replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
+      !metadata.authorizeDwgDictionaryWithDefaultSource(*plot).authorized() ||
+      plot->cloning != 1 || plot->hardOwner != 0 || plot->entries.size() != 1u ||
+      plot->entries.front().name != "Normal" || !plot->defaultEntryHandle ||
+      plot->entries.front().handle != plot->defaultEntryHandle ||
+      !plot->appData.empty() || !plot->extData.empty()) return false;
+  const LC_DwgAdvancedMetadata::PlaceholderRecord *placeholder = nullptr;
+  for (const auto &candidate : metadata.placeholders()) {
+    if (candidate.handle != plot->defaultEntryHandle) continue;
+    if (placeholder) return false;
+    placeholder = &candidate;
+  }
+  if (!placeholder || placeholder->parentHandle != plotHandle ||
+      placeholder->replayState != LC_DwgAdvancedMetadata::ReplayState::ReplayAllowed ||
+      !placeholder->appData.empty() || !placeholder->extData.empty()) return false;
+  const auto *plotRaw = rawFor(plotHandle);
+  const auto *placeholderRaw = rawFor(placeholder->handle);
+  if (!plotRaw || !placeholderRaw || !sourcePublished(*plotRaw) || !sourcePublished(*placeholderRaw) ||
+      plotRaw->recordName != "ACDBDICTIONARYWDFLT" || plotRaw->className != "AcDbDictionaryWithDefault" ||
+      !plotRaw->isCustomClass || placeholderRaw->objectType != 80 || placeholderRaw->isCustomClass ||
+      plotRaw->parentHandle != plot->parentHandle || plotRaw->reactorHandles != plot->reactorHandles ||
+      plotRaw->numReactors != plot->numReactors || plotRaw->xDictFlag != plot->xDictFlag ||
+      plotRaw->xDictHandle != plot->xDictHandle || plotRaw->hasDataStorage != plot->hasDsData ||
+      placeholderRaw->parentHandle != placeholder->parentHandle ||
+      placeholderRaw->reactorHandles != placeholder->reactorHandles ||
+      placeholderRaw->numReactors != placeholder->numReactors ||
+      placeholderRaw->xDictFlag != placeholder->xDictFlag ||
+      placeholderRaw->xDictHandle != placeholder->xDictHandle ||
+      placeholderRaw->hasDataStorage != placeholder->hasDsData ||
+      !drwInspectDwgAc1024PlotStyleSourceFrame(rawObjectFromMetadata(*plotRaw), true,
+                                               rootHandle, placeholder->handle) ||
+      !drwInspectDwgAc1024PlotStyleSourceFrame(rawObjectFromMetadata(*placeholderRaw), false,
+                                               plotHandle, placeholder->handle)) return false;
+#endif
   std::set<std::string> names;
   std::set<std::uint32_t> handles;
   for (const auto &entry : dictionary->entries) {

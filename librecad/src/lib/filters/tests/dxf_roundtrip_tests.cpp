@@ -21534,11 +21534,15 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
         raw.m_objectType = record.objectType;
         raw.m_handle = record.handle;
         raw.m_parentHandle = record.parentHandle;
+        raw.setCommonLinkEvidence(record.commonLinkEvidence);
         raw.m_reactorHandles = record.reactorHandles;
         raw.m_numReactors = record.numReactors;
         raw.m_xDictFlag = record.xDictFlag;
+        raw.m_xDictHandle = record.xDictHandle;
         raw.m_hasDataStorage = record.hasDataStorage;
         raw.m_bodyBitSize = record.bodyBitSize;
+        raw.m_objectOffset = record.objectOffset;
+        raw.m_objectSize = record.objectSize;
         raw.m_isEntity = record.isEntity;
         raw.m_isCustomClass = record.isCustomClass;
         raw.m_recordName = record.recordName;
@@ -21598,6 +21602,25 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
 #endif
         }
     }
+#if defined(LIBDXFRW_HAS_DWG_AC1024_PLOTSTYLE_SOURCE_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)
+    REQUIRE(metadata.dictionariesWithDefault().size() == 1u);
+    const auto& plot = metadata.dictionariesWithDefault().front();
+    REQUIRE(metadata.authorizeDwgDictionaryWithDefaultSource(plot).authorized());
+    REQUIRE(plot.entries.size() == 1u);
+    REQUIRE(plot.entries.front().name == "Normal");
+    REQUIRE(plot.entries.front().handle == plot.defaultEntryHandle);
+    const auto* plotRaw = findRaw(plot.handle);
+    const auto* placeholderRaw = findRaw(plot.defaultEntryHandle);
+    REQUIRE(plotRaw);
+    REQUIRE(placeholderRaw);
+    const auto plotFrame = sourceObject(*plotRaw);
+    const auto placeholderFrame = sourceObject(*placeholderRaw);
+    CHECK(drwInspectDwgAc1024PlotStyleSourceFrame(plotFrame, true, plot.parentHandle, plot.defaultEntryHandle));
+    CHECK(drwInspectDwgAc1024PlotStyleSourceFrame(placeholderFrame, false, plot.handle, plot.defaultEntryHandle));
+    CHECK_FALSE(drwInspectDwgAc1024PlotStyleSourceFrame(plotFrame, true, plot.parentHandle, plot.defaultEntryHandle + 1u));
+    CHECK(drwInspectDwgAc1024PlotStyleSourceFrame(plotFrame, true, plot.parentHandle, plot.defaultEntryHandle));
+#endif
     const auto& materials = metadata.materials();
     REQUIRE(materials.size() == 3);
     for (const auto& record : materials) {
@@ -21669,6 +21692,80 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
     { std::ifstream prior(output, std::ios::binary);
       CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
 #endif
+}
+#endif
+
+#if defined(LIBDXFRW_HAS_DWG_AC1024_PLOTSTYLE_SOURCE_INSPECTOR) && defined(LIBRECAD_SYSTEM_CODEC_TESTS)
+TEST_CASE("Bind generated DWG material plot-style companion source",
+          "[.dwg-planar-material-source][system-codec]") {
+    const char* input = std::getenv("LIBRECAD_DWG_PLANAR_SOURCE");
+    if (!input || !*input) SKIP("Set LIBRECAD_DWG_PLANAR_SOURCE to a locally generated AC1024 drawing");
+    lc::test::ensureSettings();
+    RS_Graphic graphic;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromUtf8(input), RS2::FormatDWG2010));
+    const auto& metadata = graphic.dwgAdvancedMetadata();
+    REQUIRE(metadata.buildDwgSourceGraph().complete());
+    REQUIRE(metadata.dictionariesWithDefault().size() == 1u);
+    const auto& plot = metadata.dictionariesWithDefault().front();
+    REQUIRE(metadata.authorizeDwgDictionaryWithDefaultSource(plot).authorized());
+    REQUIRE(plot.entries.size() == 1u);
+    REQUIRE(plot.entries.front().name == "Normal");
+    REQUIRE(plot.entries.front().handle == plot.defaultEntryHandle);
+    REQUIRE(plot.reactorHandles == std::vector<std::uint32_t>{plot.parentHandle});
+    REQUIRE(metadata.placeholders().size() == 1u);
+    const auto& placeholder = metadata.placeholders().front();
+    REQUIRE(placeholder.handle == plot.defaultEntryHandle);
+    REQUIRE(placeholder.reactorHandles == std::vector<std::uint32_t>{plot.handle});
+    const auto frame = [&](std::uint32_t handle) {
+        const auto& records = metadata.rawObjects();
+        const auto raw = std::find_if(records.begin(), records.end(),
+            [handle](const auto& item) { return item.handle == handle; });
+        REQUIRE(raw != records.end());
+        DRW_UnsupportedObject result;
+        result.m_version = raw->version; result.m_objectType = raw->objectType;
+        result.m_handle = raw->handle; result.m_parentHandle = raw->parentHandle;
+        result.setCommonLinkEvidence(raw->commonLinkEvidence);
+        result.m_reactorHandles = raw->reactorHandles; result.m_numReactors = raw->numReactors;
+        result.m_xDictFlag = raw->xDictFlag; result.m_xDictHandle = raw->xDictHandle;
+        result.m_hasDataStorage = raw->hasDataStorage; result.m_bodyBitSize = raw->bodyBitSize;
+        result.m_objectOffset = raw->objectOffset; result.m_objectSize = raw->objectSize;
+        result.m_isEntity = raw->isEntity; result.m_isCustomClass = raw->isCustomClass;
+        result.m_rawBytes = raw->rawBytes;
+        return result;
+    };
+    const auto plotFrame = frame(plot.handle);
+    const auto placeholderFrame = frame(placeholder.handle);
+    REQUIRE(drwInspectDwgAc1024PlotStyleSourceFrame(plotFrame, true, plot.parentHandle, placeholder.handle));
+    REQUIRE(drwInspectDwgAc1024PlotStyleSourceFrame(placeholderFrame, false, plot.handle, placeholder.handle));
+    auto changed = placeholderFrame;
+    REQUIRE_FALSE(changed.m_rawBytes.empty());
+    changed.m_rawBytes.back() ^= 1u;
+    CHECK_FALSE(drwInspectDwgAc1024PlotStyleSourceFrame(changed, false, plot.handle, placeholder.handle));
+    CHECK(drwInspectDwgAc1024PlotStyleSourceFrame(placeholderFrame, false, plot.handle, placeholder.handle));
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto output = std::filesystem::path(directory.path().toStdString()) / "output.dxf";
+    const std::string sentinel = "preserve existing destination";
+    writeText(output.string(), sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    const auto preserved = [&]() {
+        std::ifstream prior(output, std::ios::binary);
+        return std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel;
+    };
+    CHECK(preserved());
+    auto& records = const_cast<std::vector<LC_DwgAdvancedMetadata::RawObjectRecord>&>(metadata.rawObjects());
+    const auto rawPlaceholder = std::find_if(records.begin(), records.end(),
+        [&](const auto& item) { return item.handle == placeholder.handle; });
+    REQUIRE(rawPlaceholder != records.end());
+    REQUIRE_FALSE(rawPlaceholder->rawBytes.empty());
+    const auto original = rawPlaceholder->rawBytes.back();
+    rawPlaceholder->rawBytes.back() ^= 1u;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    CHECK(preserved());
+    rawPlaceholder->rawBytes.back() = original;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    CHECK(preserved());
 }
 #endif
 
