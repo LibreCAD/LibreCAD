@@ -174,6 +174,7 @@ auto captureDwgReadEvidence(const Reader &reader, bool success, DRW::Version ver
     -> decltype(Kind::HeaderSectionUnclaimedData, Kind::TemplateMissing,
                 Kind::TemplateDescriptionUnsupported, Severity::Error,
                 FrameStatus::FinalizedComplete,
+                static_cast<DRW::error>(std::declval<const Reader &>().getError()),
                 std::declval<Observations>().entityParseFailures,
                 std::declval<Observations>().objectParseFailures,
                 std::declval<Observations>().dataStorageLinkFailures,
@@ -204,6 +205,7 @@ auto captureDwgReadEvidence(const Reader &reader, bool success, DRW::Version ver
   LC_DwgAdvancedMetadata::DwgReadEvidence receipt;
   receipt.available = true;
   receipt.readSucceeded = success;
+  receipt.noReadError = reader.getError() == DRW::BAD_NONE;
   receipt.version = version;
   const auto hasSkip = [](const auto &items) {
     return items.sourceNames != 0 || items.instances != 0 || items.omittedNames != 0 ||
@@ -6134,11 +6136,13 @@ approximateDrwSpline(RS_EntityContainer *parent, const DRW_Spline *data) {
 // expose or authorize any writer capability.
 Q_DECL_HIDDEN LC_DwgAdvancedMetadata::DwgReadEvidence
 lcProjectDwgReadEvidenceForTest(const DwgReadObservations &observations,
-                               bool success, DRW::Version version) {
+                               bool success, DRW::Version version, DRW::error error) {
   struct Reader {
     const DwgReadObservations &observations;
+    DRW::error error;
     DwgReadObservations getReadObservations() const noexcept { return observations; }
-  } reader{observations};
+    DRW::error getError() const noexcept { return error; }
+  } reader{observations, error};
   return captureDwgReadEvidence(reader, success, version, 0);
 }
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR

@@ -97,7 +97,7 @@
 
 #if defined(LIBRECAD_SYSTEM_CODEC_TESTS) && defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)
 Q_DECL_HIDDEN LC_DwgAdvancedMetadata::DwgReadEvidence
-lcProjectDwgReadEvidenceForTest(const DwgReadObservations &, bool, DRW::Version);
+lcProjectDwgReadEvidenceForTest(const DwgReadObservations &, bool, DRW::Version, DRW::error);
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
 Q_DECL_HIDDEN bool lcAc1024EmptyGroupSourceForTest(
     const LC_DwgAdvancedMetadata &, const LC_DwgAdvancedMetadata::DictionaryRecord &);
@@ -21563,6 +21563,7 @@ TEST_CASE("DWG read evidence distinguishes missing and incomplete receipts",
     LC_DwgAdvancedMetadata::DwgReadEvidence receipt;
     receipt.available = true;
     receipt.readSucceeded = true;
+    receipt.noReadError = true;
     receipt.version = DRW::AC1024;
     receipt.completeFrames = true;
     LC_DwgReadEvidenceTestAccess::set(metadata, receipt);
@@ -21584,12 +21585,16 @@ TEST_CASE("DWG observations project to fail-closed read evidence",
           "[system-codec][dwg-read-evidence]") {
     DwgReadObservations input;
     input.frames.status = DRW_DwgFrameCoverageStatus::FinalizedComplete;
-    const auto project = [&] { return lcProjectDwgReadEvidenceForTest(input, true, DRW::AC1024); };
+    const auto project = [&] { return lcProjectDwgReadEvidenceForTest(input, true, DRW::AC1024, DRW::BAD_NONE); };
     REQUIRE(project().eligible());
     CHECK(project().eligibleFor(DRW::AC1024));
     CHECK_FALSE(project().eligibleFor(DRW::AC1027));
-    CHECK_FALSE(lcProjectDwgReadEvidenceForTest(input, false, DRW::AC1024).eligible());
-    CHECK_FALSE(lcProjectDwgReadEvidenceForTest(input, true, DRW::UNKNOWNV).eligible());
+    CHECK_FALSE(lcProjectDwgReadEvidenceForTest(input, false, DRW::AC1024, DRW::BAD_NONE).eligible());
+    CHECK_FALSE(lcProjectDwgReadEvidenceForTest(input, true, DRW::UNKNOWNV, DRW::BAD_NONE).eligible());
+    const auto badError = lcProjectDwgReadEvidenceForTest(input, true, DRW::AC1024, DRW::BAD_READ_HEADER);
+    CHECK(badError.readSucceeded);
+    CHECK_FALSE(badError.noReadError);
+    CHECK_FALSE(badError.eligible());
     input.integrity.retained = input.integrity.sourceRecorded = 1;
     input.integrity.rows[0].severity = DwgIntegritySeverity::Warning;
     input.integrity.rows[0].kind = DwgIntegrityCheckKind::HeaderSectionCrc;

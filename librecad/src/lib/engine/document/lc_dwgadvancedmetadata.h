@@ -321,13 +321,14 @@ public:
   struct DwgReadEvidence {
     bool available = false;
     bool readSucceeded = false;
+    bool noReadError = false;
     DRW::Version version = DRW::UNKNOWNV;
     bool completeFrames = false;
     bool semanticGaps = false;
     bool incompleteDiagnostics = false;
     bool blockingDiagnostic = false;
     bool eligible() const noexcept {
-      return available && readSucceeded && version != DRW::UNKNOWNV &&
+      return available && readSucceeded && noReadError && version != DRW::UNKNOWNV &&
           completeFrames && !semanticGaps && !incompleteDiagnostics &&
           !blockingDiagnostic;
     }
