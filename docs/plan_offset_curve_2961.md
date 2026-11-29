@@ -318,6 +318,23 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 ## Recent Evidence
 
+- Three interleaved pairs of the seed-3193 retry diagnostic ran in Release and
+  ASan/UBSan, each with the same two case names and their prior order, the
+  existing bounded trace and the unchanged production preview deadline. All
+  six runs passed **593 assertions / 2 cases**. Sampled Trim Two preview times
+  were 229-234 ms in Release and 923-949 ms under ASan/UBSan; the one-minute
+  load averages at process start ranged from 8.23 to 10.44. The paired runs
+  were sequential, not simultaneous or a controlled load experiment, and the
+  sampler can perturb timing or miss transitions. No matching sanitizer error
+  appeared; leak detection was disabled. These results do not reproduce or
+  explain the prior higher-load timeout, other failures or the 104-case random
+  lane. Logs and manifest are under
+  `/private/tmp/offset-3193-retry-paired-20261128`; ASan test/worker hashes
+  were `e21f90ef014cb9adfc592fc720756a952f5b2758abbd60bd0ac04122d6ea79f3`
+  and `4192299a53d323e322273e2889b38fd4608c5d7e026ba1de645f8f28edd9897d`,
+  Release test/worker hashes were
+  `ff5422da8d84e04546d25f46ffb0a2a9d4e2e578402de73f561d41b3972f5f1b` and
+  `c7611e6664c36b58c8caf2d4544a14de33c16472c6826b6f98b211e60408daee`.
 - ODA File Converter 27.1 with Audit enabled also converted the six fresh
   all-family ASCII DXFs to their corresponding R2000/04/07/10/13/18 DWGs.
   Input hashes matched the source-pinned fixtures; the six nonempty outputs
