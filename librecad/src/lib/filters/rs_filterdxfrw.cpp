@@ -15189,8 +15189,13 @@ static bool entitySidecarEditsAreSafe(const RS_EntityContainer &container, bool 
 // DXF currently replays physical underlay definitions; typed-only definitions
 // are not emitted. Refuse a reference when its same-version carrier is absent
 // or ambiguous, rather than writing a dangling definition handle.
-static bool underlayDefinitionsHaveDxfCarriers(const RS_EntityContainer &container,
-    const LC_DwgAdvancedMetadata &metadata, DRW::Version version) {
+struct UnderlayDxfCarrier {
+  std::string kind;
+  std::size_t matches = 0;
+};
+
+static bool collectUnderlayDxfCarriers(const RS_EntityContainer &container,
+    std::map<std::uint32_t, UnderlayDxfCarrier> &carriers) {
   for (const RS_Entity *entity : lc::LC_ContainerTraverser{container, RS2::ResolveNone}.entities()) {
     if (!entity || entity->isDeleted() || !hasDwgUnderlaySidecar(entity)) continue;
     DwgUnderlaySidecar sidecar;
@@ -15198,14 +15203,9 @@ static bool underlayDefinitionsHaveDxfCarriers(const RS_EntityContainer &contain
       return false;
     const char *kind = sidecar.value.kind == DRW_Underlay::DGN ? "DGNDEFINITION" :
                        sidecar.value.kind == DRW_Underlay::DWF ? "DWFDEFINITION" : "PDFDEFINITION";
-    std::size_t matches = 0;
-    for (const auto &raw : metadata.rawDxfObjects()) {
-      if (raw.handle != sidecar.value.definitionHandle) continue;
-      if ((raw.m_version != DRW::UNKNOWNV && raw.m_version != version) ||
-          normalizeDwgTableName(raw.name) != kind) return false;
-      ++matches;
-    }
-    if (matches != 1) return false;
+    auto &carrier = carriers[sidecar.value.definitionHandle];
+    if (!carrier.kind.empty() && carrier.kind != kind) return false;
+    carrier.kind = kind;
   }
   return true;
 }
@@ -16211,11 +16211,27 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
   }
   m_dxfExportVersion = exportVersion;
   try {
-    bool safe = underlayDefinitionsHaveDxfCarriers(g, g.dwgAdvancedMetadata(), exportVersion);
+    std::map<std::uint32_t, UnderlayDxfCarrier> carriers;
+    bool safe = collectUnderlayDxfCarriers(g, carriers);
     for (unsigned i = 0; safe && i < g.countBlocks(); ++i) {
       const auto *block = g.blockAt(i);
       if (block && !block->isDeleted())
-        safe = underlayDefinitionsHaveDxfCarriers(*block, g.dwgAdvancedMetadata(), exportVersion);
+        safe = collectUnderlayDxfCarriers(*block, carriers);
+    }
+    if (safe && !carriers.empty()) {
+      for (const auto &raw : g.dwgAdvancedMetadata().rawDxfObjects()) {
+        auto carrier = carriers.find(raw.handle);
+        if (carrier == carriers.end()) continue;
+        if ((raw.m_version != DRW::UNKNOWNV && raw.m_version != exportVersion) ||
+            normalizeDwgTableName(raw.name) != carrier->second.kind ||
+            ++carrier->second.matches != 1) {
+          safe = false;
+          break;
+        }
+      }
+      if (safe)
+        for (const auto &carrier : carriers)
+          if (carrier.second.matches != 1) { safe = false; break; }
     }
     if (!safe) {
       m_errorCode = DRW::BAD_UNKNOWN;
