@@ -3473,6 +3473,45 @@ bool sparseDxfMaterialReferencesMatch(RS_Graphic &graphic) {
   return true;
 }
 
+#ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_MATERIAL_INSPECTOR
+// Bind one imported layer's source material edge to its unique published
+// frame. The material target and output graph are separate checks.
+bool ac1024LayerMaterialSourceMatches(const LC_DwgAdvancedMetadata &metadata,
+                                      const DRW_Layer &layer,
+                                      std::uint32_t material) {
+  if (metadata.sourceDwgVersion() != DRW::AC1024 ||
+      metadata.dwgLayerSourceCaptureFailed() || !metadata.dwgFramePublicationCoverageComplete())
+    return false;
+  const auto source = metadata.dwgLayerSources().find(layer.handle);
+  if (source == metadata.dwgLayerSources().end() || !source->second.raw) return false;
+  const auto &receipt = source->second;
+  const DRW_DwgFramePublication *publication = nullptr;
+  for (const auto &candidate : metadata.dwgFramePublications()) {
+    if (candidate.m_handle != layer.handle) continue;
+    if (publication) return false;
+    publication = &candidate;
+  }
+  if (!publication || publication->m_version != DRW::AC1024 ||
+      publication->m_encodedType != 51 || publication->m_resolvedType != 51 ||
+      publication->m_isEntity || publication->m_isCustomClass || !publication->m_hasSourceLocation ||
+      publication->m_parentHandle != layer.parentHandle ||
+      publication->m_sourceOffset != receipt.offset || publication->m_sourceMapOrdinal != receipt.ordinal ||
+      publication->m_sourceOffsetSpace != receipt.space ||
+      (publication->m_carrier != DRW_DwgFramePublication::Carrier::Typed &&
+       publication->m_carrier != DRW_DwgFramePublication::Carrier::TypedAndRaw)) return false;
+  unsigned coverageCount = 0;
+  for (const auto &coverage : metadata.dwgFrameCoverageReport().m_entries) {
+    if (coverage.m_handle != layer.handle) continue;
+    if (++coverageCount != 1u || coverage.m_sourceOffset != receipt.offset ||
+        coverage.m_sourceMapOrdinal != receipt.ordinal || coverage.m_sourceOffsetSpace != receipt.space ||
+        coverage.m_disposition != DRW_DwgFrameDisposition::Published || coverage.m_publicationCount != 1u)
+      return false;
+  }
+  return coverageCount == 1u &&
+      drwInspectDwgAc1024LayerMaterialSource(*receipt.raw, layer, material);
+}
+#endif
+
 // Verify the retained carrier and dictionary before a layer names a material.
 bool hasDxfLayerMaterialCarrier(
     const LC_DwgAdvancedMetadata &metadata,
@@ -17179,6 +17218,10 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
         std::uint32_t handle = 0;
         bool present = false;
         bool valid = source->getDxfMaterialHandle(handle, present);
+#ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_MATERIAL_INSPECTOR
+        if (metadata.sourceDwgVersion() == DRW::AC1024 && present && handle &&
+            !ac1024LayerMaterialSourceMatches(metadata, *source, handle)) return false;
+#endif
 #if defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && \
     defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_MATERIAL_INSPECTOR)
         // Match the shared staged inspectors' documented bound. Exceeding it

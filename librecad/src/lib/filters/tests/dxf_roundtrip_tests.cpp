@@ -21472,6 +21472,19 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
                        publication.m_sourceOffsetSpace == item.second.space;
             }) == 1);
     }
+#ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_MATERIAL_INSPECTOR
+    for (const auto* name : {"0", "Defpoints"}) {
+        const auto* layer = metadata.findLayerTableEntryByName(name);
+        REQUIRE(layer);
+        const auto sourceLayer = metadata.dwgLayerSources().find(layer->handle);
+        REQUIRE(sourceLayer != metadata.dwgLayerSources().end());
+        REQUIRE(sourceLayer->second.raw);
+        CHECK(layer->materialHandle.ref == 0x21u);
+        CHECK(drwInspectDwgAc1024LayerMaterialSource(*sourceLayer->second.raw, *layer, 0x21u));
+        CHECK_FALSE(drwInspectDwgAc1024LayerMaterialSource(*sourceLayer->second.raw, *layer, 0x22u));
+        CHECK(drwInspectDwgAc1024LayerMaterialSource(*sourceLayer->second.raw, *layer, 0x21u));
+    }
+#endif
 #endif
 #ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
     const auto findRaw = [&](std::uint32_t handle) {
