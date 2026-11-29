@@ -254,6 +254,21 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 ## Recent Evidence
 
+- A separate test-only copy of the merged qmake app was created at
+  `/private/tmp/LibreCAD-PR3193-visible.app`, using the previously approved
+  unique identifier `org.librecad.pr3193selfsource` and an ad-hoc signature.
+  `codesign --verify --deep --strict` passed. The copied app and worker
+  SHA-256 values are
+  `b4692ba0a2900166b8896f72c71838d16b0c5b9579ffd4b21733a2b131534d68` and
+  `0daaca6869ad4a2a5d1416abf13581330e59465d0548e36b3de5735413778f6f`;
+  the source qmake app and worker hashes before copy/signing were
+  `3180d39d6889ed2534b3778c04c89a081b9eb563ec288dbe9e45babbf3f10dd8`
+  and `23c353efee44c51006df886a8b8dff81a3f5d06eed1a58078307d6fbb2acfb97`.
+  The desktop-control request for the copy ended with an expired continuation
+  and no observable app state. It may have launched; no window was identified
+  or interacted with. Reuse this exact copy when control is available, and do
+  not close an ambiguous existing LibreCAD instance. This is neither visible
+  acceptance nor Developer ID/notarized deployment evidence.
 - ODA File Converter GUI, SDK 27.1.0 with Audit enabled, converted isolated
   copies of the six fresh merged-source all-family DWGs to nonempty R2010
   ASCII DXFs. The six input hashes matched the source-pinned fixture manifest,
