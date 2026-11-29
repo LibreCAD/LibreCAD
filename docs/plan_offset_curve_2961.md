@@ -30,8 +30,11 @@ Updated: 2026-11-28. Scope: **LibreCAD** and [PR #3193](https://github.com/Libre
 The detailed audit was pinned to PR head `6a5e702ec643173a715b6f39a4d33169b1b5b90e`.
 Merge `de72cb7313b69acf65fed3c79c8451536e6ed756` integrates upstream
 `master` `7fb90e338687619dcde4de33b8d8f5aae96d0eea`. The latest recorded
-candidate before this roadmap edit is `241cf31650acb598e5c29883ebf00dffbaa69a1c`;
-later documentation commits do not change the tested product source. Merged
+candidate before this roadmap edit is `2cdeb91eb025197f7f9b16e423f5da0ef3f0b629`;
+the latest product-affecting change predates the test-only timeout regression
+`caeb3034e`. Documentation and test-only changes do not by themselves
+invalidate product receipts, but use the exact build and test identities below.
+Merged
 head `3685cc55ec7b4d2863310208239014f2273d3753` completed CI with **19
 successful checks, 7 skipped, 3 superseded duplicate cancellations and 0
 failures**. Exact-head CI must be checked after the last push; skipped and
@@ -44,7 +47,7 @@ Receipts apply only to their stated source, cases and environment.
 | W0-W2, G, U: isolated worker, staged import, preview/create/repeat, grips and Properties | Implemented in both build paths. Relocated-helper CI is not signed deployment or visible GUI evidence. X-H1-H7 is the separate developer runner, not the shipped worker. |
 | U4/O: source replacement, highlight, Update from Source and Restore Original | Implemented. Full offscreen Properties suite: 54,599 assertions / 112 cases in source-equivalent CMake Release and ASan/UBSan, leak detection off. Visible packaged-app acceptance is pending. |
 | F/T: DXF/DWG, clipboard, Trim and Trim Two | Implemented. Scoped file, independent-reader and Trim receipts exist. The broad Release Trim inventory passed at its source pin; exhaustive sanitizer runs for individual profile families do not close the full sanitizer/order lane. |
-| R: integrated acceptance and delivery | **Open.** No known missing product module; close the gates below or fix the specific defect they expose. Do not restart implemented phases. |
+| R: integrated acceptance and delivery | **Open.** Implemented modules are not a claim that every input or acceptance gate is complete. Close the gates below or fix the specific defect they expose. Do not restart implemented phases. |
 
 ### Invariants
 
@@ -104,6 +107,66 @@ then update the plan and push to the PR in batches that let CI finish.
 | D. Candidate GUI | **External dependency:** observable desktop control or operator, fixed candidate artifact and disposable fixtures. | Run the walkthrough below, especially changing source across all nine families including parabola, source highlight, cancel/stale/self-selection and undo/redo. Retain paired screenshots and artifact/profile identities. Log each unavailable interaction as open, not a pass. |
 | E. Independent CAD and deployment | **External dependencies:** independent CAD/AutoCAD operator, release signing authority and macOS 14.4. | Run Steps 3-4 independently against identified artifacts. Record audit, visual geometry and save/reopen, then signature/notarization and real 14.4 worker-backed edit. ODA conversion, ad-hoc packaging and current-host execution do not substitute for those checks. |
 | F. Final review | **Depends on A-E**, resolved offset P1/P2 findings, D0 maintainer decision and exact-head CI. | Recheck upstream/base and final diff; rerun only gates affected by intervening changes, update the PR with receipts and outstanding scope, and request maintainer review. Record skipped/cancelled jobs separately. Leave merge and release to maintainers. |
+
+### Next Handoff: Smallest Executable Work
+
+Use these steps as a decision tree, not a mandate to add speculative code.
+Keep the current source pin and the original failing reports available throughout.
+
+1. **Establish a comparable baseline (ready locally).** Record the current
+   product/test/worker hashes, Qt and OS versions, sanitizer options, available
+   memory and load. Use the original `3193` seed and the 104-case identity
+   inventory; first verify the test binary and sibling worker correspond to the
+   recorded source and that discovery yields the same ordered identities.
+   The merged failure was row 24 of the ellipse profile, with the cutter picked
+   first. Do not substitute the earlier source-equivalent passing random run.
+2. **Triage one failure at a time (ready locally).** Reproduce the retry,
+   high-origin and ellipse cases with the existing bounded diagnostics and
+   unchanged two-second product deadline. Compare Release and sanitizer runs
+   under recorded, reasonably comparable load; capture each child start/finish,
+   status, enclosing deadline and assertion. If existing samples cannot locate
+   an observed failure, add the smallest test-only probe and its own test. A
+   measured sanitizer deadline miss is not, on its own, proof of a Release bug.
+3. **Fix only demonstrated behavior (conditional).** For a reproducible product
+   defect, add a regression at its existing owner, implement the narrowest fix,
+   and run its focused test and affected worker, action and ownership tests in
+   Release and sanitizer configurations. Preserve work accounting, process
+   isolation, cancellation, stale-result rejection and atomic publication.
+   Any protocol batching requires its own protocol, bounds, failure and
+   cross-version tests; do not assume it is a safe timing-only change.
+4. **Close the shared-process lane (after triage/fix).** Run the full
+   `[lc-offsetcurve][trim-action]` inventory in declaration and random order
+   with seed 3193, without pinning profile rows. Record discovered and completed
+   identities, nonzero assertions, binary hashes, options and complete logs.
+   Reconcile failures and not-reached rows individually. A later pass records
+   a new observation, not an explanation for a previous intermittent failure.
+5. **Finish coverage reconciliation (independent of 1-4).** For each admitted
+   variant in the pinned ledger, make a concise list keyed by family, variant,
+   operation, format, platform and configuration. Link the matching source-pin
+   receipt or name the exact existing selector, profile and runner needed;
+   explicitly mark unsupported variants and refusals. Run only missing or
+   invalidated tuples, checking discovery and nonzero assertions. The current
+   representative family table is not this complete tuple inventory.
+6. **Prepare external handoffs now; execute when available.** Give the GUI/CAD
+   operator the candidate hash, disposable input hashes, walkthrough and expected
+   observations; ask the release owner for an identified signed/notarized build
+   and real 14.4 machine. Record each action, artifact and outcome separately.
+   An unavailable operator or device blocks that gate, not the local work.
+7. **Deliver each slice.** Review the focused diff, run its named checks and
+   `git diff --check`, commit it, update this roadmap with the actual receipt,
+   and push to PR #3193. Batch documentation-only receipts where practical;
+   after the final push, check exact-head CI, update the PR and leave incomplete
+   gates and the D0 decision explicit. Do not call a plan or PR complete solely
+   because its implementation queue is empty.
+
+**Receipt impact:** geometry or source model changes require affected variant,
+worker and file rows; transaction/preview changes require action, cancellation,
+undo and visible walkthrough rows; codec changes require affected version and
+independent-reader rows; worker protocol or packaging changes require both
+builds, relocation and deployed-worker checks. A test-only change requires its
+own checks and any changed test inventory, but does not automatically expire
+unchanged product evidence. Documentation-only changes require roadmap checks
+and exact-head CI; none of these rules replaces review of the actual diff.
 
 **Readiness rules:** a missing external operator is a blocked acceptance gate,
 not a reason to rewrite product code. If a product defect is demonstrated,
@@ -211,11 +274,12 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 1. The periodic-spline profile manifest is reconciled below. Its isolated
    profiles do not replace the shared-process run.
-2. The six timed-out generators now have complete isolated profile and
-   unpinned single-case receipts below. The eight affected cases and the broader
-   104-case lane passed in both declaration and seeded random order on the
-   recorded source-equivalent macOS sanitizer build. Do not generalize these
-   receipts to other configurations or erase the intermittent failures.
+2. The six timed-out generators have isolated profile and unpinned single-case
+   receipts below. The eight affected cases and the 104-case lane previously
+   passed in both orders on the recorded source-equivalent macOS sanitizer
+   build. The later merged-source seed-3193 full run failed and left 20 cases
+   unrun; its declaration-order run passed. The earlier success does not close
+   the later failure, explain intermittent results or qualify other platforms.
 3. Where an existing selector cannot isolate every tuple, add a test-only
    profile selector to that case and register it in the existing profile
    runner. Preserve the unpinned test, use stable complete tuple identities,
@@ -254,6 +318,19 @@ acceptance remain open, not implicitly passed by this reconciliation.
 
 ## Recent Evidence
 
+- ODA File Converter 27.1 with Audit enabled also converted the six fresh
+  all-family ASCII DXFs to their corresponding R2000/04/07/10/13/18 DWGs.
+  Input hashes matched the source-pinned fixtures; the six nonempty outputs
+  had headers `AC1015`, `AC1018`, `AC1021`, `AC1024`, `AC1027` and `AC1032`,
+  respectively. The existing `[oda][all-family]` comparator passed **20,575
+  assertions / 1 case** on these reverse pairs. It reads both files using
+  LibreCAD codecs and compares the typed definitions and carrier fields; it
+  does not establish an independent geometric oracle, visual acceptance or
+  AutoCAD compatibility. The output directory and report are
+  `/private/tmp/offset-3193-merged-oda-reverse/output` and
+  `/private/tmp/offset-3193-merged-oda-reverse-compare-report.txt`.
+  ODA's prior paths and output format, and the temporarily enabled macOS
+  keyboard-navigation preference, were restored after conversion.
 - A separate test-only copy of the merged qmake app was created at
   `/private/tmp/LibreCAD-PR3193-visible.app`, using the previously approved
   unique identifier `org.librecad.pr3193selfsource` and an ad-hoc signature.
