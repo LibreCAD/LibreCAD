@@ -53,6 +53,7 @@
 #include <vector>
 
 #include <QCoreApplication>
+#include <QTemporaryDir>
 
 #include "drw_base.h"
 #include "lc_colornumbers.h"
@@ -20319,5 +20320,132 @@ TEST_CASE("Fully contained stretch preserves virtual move dispatch", "[xdata][st
         CHECK(entity.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
         entity.move(RS_Vector{1, 0});
         CHECK(entity.getDrwExtData()[2]->content.v->x == Catch::Approx(9));
+    }
+}
+
+TEST_CASE("Unqualified XDATA scaling refuses save and permits undo retry",
+          "[xdata][xdata-scale-guard][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto output = std::filesystem::path(directory.path().toStdString()) / "output.dxf";
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    const bool inBlock = GENERATE(false, true);
+    RS_EntityContainer* container = &graphic;
+    if (inBlock) {
+        auto* block = new RS_Block(&graphic, RS_BlockData("SCALE_GUARD", RS_Vector{0, 0}, false));
+        graphic.addBlock(block);
+        container = block;
+    }
+    auto* line = new RS_Line(container, RS_Vector{0, 0}, RS_Vector{1, 1});
+    line->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("SCALE_APP")),
+                         std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4}),
+                         std::make_shared<DRW_Variant>(1041, 12.0)});
+    container->addEntity(line);
+    auto unchanged = std::unique_ptr<RS_Entity>{line->clone()};
+    line->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+    REQUIRE(line->drwExtDataNeedsReview());
+    CHECK_FALSE(unchanged->drwExtDataNeedsReview());
+    auto dirty = std::unique_ptr<RS_Entity>{line->clone()};
+    CHECK(dirty->drwExtDataNeedsReview());
+    // Replacing metadata during unrelated editing must not clear the warning.
+    line->setDrwExtData(line->getDrwExtData());
+    CHECK(line->drwExtDataNeedsReview());
+    writeText(output.string(), "existing destination");
+    RS_FilterDXFRW writer;
+    CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(writer.lastErrorCode() == DRW::BAD_UNKNOWN);
+    CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW12));
+#ifdef DWGSUPPORT
+    CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDWG2013));
+#endif
+    std::ifstream retained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == "existing destination");
+    retained.close();
+    // Model an undo that deactivates the edited entity and restores its
+    // unmodified snapshot in the same owner.
+    line->markDeleted();
+    auto* restored = unchanged.release();
+    container->addEntity(restored);
+    REQUIRE_FALSE(restored->drwExtDataNeedsReview());
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(writer.lastErrorCode() == DRW::BAD_NONE);
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    const auto records = lc::test::dxfRecords(output, "LINE");
+    REQUIRE(records.size() == 1);
+    CHECK(records.front().own(1041).size() == 1);
+    CHECK(std::stod(records.front().own(1041).front()) == Catch::Approx(12));
+}
+
+TEST_CASE("XDATA scale guard distinguishes supported and uncertain values",
+          "[xdata][xdata-scale-guard][system-codec]") {
+    RS_Line line(RS_Vector{1, 1}, RS_Vector{2, 2});
+    const auto data = [](double value) {
+        return std::vector<std::shared_ptr<DRW_Variant>>{
+            std::make_shared<DRW_Variant>(1001, std::string("APP")),
+            std::make_shared<DRW_Variant>(1041, value)};
+    };
+    SECTION("positive uniform values stay writable") {
+        line.setDrwExtData(data(12));
+        line.scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK_FALSE(line.drwExtDataNeedsReview());
+        CHECK(line.getDrwExtData()[1]->d_val() == Catch::Approx(24));
+    }
+    SECTION("negative scalars are conservatively retained") {
+        line.setDrwExtData(data(-12));
+        line.scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK(line.drwExtDataNeedsReview());
+        CHECK(line.getDrwExtData()[1]->d_val() == Catch::Approx(-12));
+    }
+    SECTION("overflow is retained and guarded") {
+        const double value = std::numeric_limits<double>::max();
+        line.setDrwExtData(data(value));
+        line.scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK(line.drwExtDataNeedsReview());
+        CHECK(line.getDrwExtData()[1]->d_val() == value);
+        line.setDrwExtData({});
+        CHECK_FALSE(line.drwExtDataNeedsReview());
+    }
+    SECTION("coordinate overflow is retained and guarded") {
+        const double value = std::numeric_limits<double>::max();
+        line.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                            std::make_shared<DRW_Variant>(1011, DRW_Coord{value, 1, 0})});
+        line.scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK(line.drwExtDataNeedsReview());
+        CHECK(line.getDrwExtData()[1]->content.v->x == value);
+    }
+    SECTION("negative scale with direction is guarded") {
+        line.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                            std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0})});
+        line.scale(RS_Vector{0, 0}, RS_Vector{-1, 1});
+        CHECK(line.drwExtDataNeedsReview());
+    }
+    SECTION("circle unsupported scale with position is guarded") {
+        RS_Circle circle(nullptr, RS_CircleData(RS_Vector{1, 1}, 1));
+        circle.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4})});
+        circle.scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+        CHECK(circle.drwExtDataNeedsReview());
+    }
+    SECTION("arc unsupported scale with position is guarded") {
+        RS_Arc arc(nullptr, RS_ArcData(RS_Vector{1, 1}, 1, 0, M_PI / 2, false));
+        arc.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4})});
+        arc.scale(RS_Vector{0, 0}, RS_Vector{-1, 1});
+        CHECK(arc.drwExtDataNeedsReview());
+    }
+    SECTION("point, solid and polyline use the shared guard") {
+        RS_Point point(nullptr, RS_Vector{1, 1});
+        RS_Solid solid(nullptr, RS_SolidData(RS_Vector{0, 0}, RS_Vector{1, 0}, RS_Vector{0, 1}));
+        RS_Polyline polyline(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
+        polyline.addVertex(RS_Vector{0, 0}, 0.0, false);
+        polyline.addVertex(RS_Vector{1, 1}, 0.0, false);
+        for (RS_Entity* entity : std::vector<RS_Entity*>{&point, &solid, &polyline}) {
+            entity->setDrwExtData(data(12));
+            entity->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+            CHECK(entity->drwExtDataNeedsReview());
+        }
     }
 }

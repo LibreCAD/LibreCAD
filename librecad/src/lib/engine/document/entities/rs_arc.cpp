@@ -758,6 +758,8 @@ void RS_Arc::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
 void RS_Arc::scale(const RS_Vector& center, const RS_Vector& factor) {
     if (factor.x > 0.0 && factor.x == factor.y)
         scaleDrwExtData(center, factor);
+    else
+        markDrwScaleUncertain(factor);
     {
         const ScaleMirrorScope scaleMirror(this);
         // negative scaling: mirroring

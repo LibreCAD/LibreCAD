@@ -436,6 +436,8 @@ void RS_Circle::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
 void RS_Circle::scale(const RS_Vector& center, const RS_Vector& factor) {
     if (factor.x > 0.0 && factor.x == factor.y)
         scaleDrwExtData(center, factor);
+    else
+        markDrwScaleUncertain(factor);
     m_data.center.scale(center, factor);
     //radius always is positive
     m_data.radius *= std::abs(factor.x);

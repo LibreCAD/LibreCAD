@@ -514,6 +514,8 @@ public:
     const std::vector<std::shared_ptr<DRW_Variant>> &getDrwExtData() const;
     void setDrwExtData(std::vector<std::shared_ptr<DRW_Variant>> extData);
     bool hasDrwExtData() const;
+    // An edit left some retained XDATA without a qualified transformation.
+    bool drwExtDataNeedsReview() const;
 
     // Passive metadata sidecars — DXF/DWG fields that round-trip through
     // LibreCAD without affecting equality, rendering, or any in-app
@@ -644,6 +646,7 @@ protected:
     void translateDrwExtData(const RS_Vector& offset);
     void rotateDrwExtData(const RS_Vector& center, const RS_Vector& angleVector);
     void scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor);
+    void markDrwScaleUncertain(const RS_Vector& factor);
     void mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2);
     void stretchDrwExtData(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset);
     void moveForStretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset);

@@ -70,6 +70,7 @@ struct RS_Entity::Impl {
     /// entity holds them (the DWG reader edits them before the entity
     /// exists), so replace the whole list with setDrwExtData() instead.
     std::vector<std::shared_ptr<DRW_Variant>> drwExtData;
+    bool drwExtDataNeedsReview = false;
 
     // Passive metadata sidecars (DBCOLOR-style). All defaults map to
     // libdxfrw "ByLayer / no override" sentinels — round-trip skips
@@ -1086,9 +1087,12 @@ RS_Entity::getDrwExtData() const {
 void RS_Entity::setDrwExtData(
     std::vector<std::shared_ptr<DRW_Variant>> extData) {
   m_pImpl->drwExtData = std::move(extData);
+  if (m_pImpl->drwExtData.empty())
+    m_pImpl->drwExtDataNeedsReview = false;
 }
 
 bool RS_Entity::hasDrwExtData() const { return !m_pImpl->drwExtData.empty(); }
+bool RS_Entity::drwExtDataNeedsReview() const { return m_pImpl->drwExtDataNeedsReview; }
 
 namespace {
 // A fully contained stretch still calls the virtual move, but only its
@@ -1159,26 +1163,64 @@ void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angle
   });
 }
 
+void RS_Entity::markDrwScaleUncertain(const RS_Vector& factor) {
+  if (factor.x == 1.0 && factor.y == 1.0)
+    return;
+  for (const auto& item : m_pImpl->drwExtData) {
+    if (item && ((item->code() >= 1011 && item->code() <= 1013) ||
+                 item->code() == 1041 || item->code() == 1042)) {
+      m_pImpl->drwExtDataNeedsReview = true;
+      return;
+    }
+  }
+}
+
 void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor) {
   if (factor.x == 1.0 && factor.y == 1.0)
     return;
+  const bool uniform = factor.x > 0.0 && factor.x == factor.y && std::isfinite(factor.x);
+  for (const auto& item : m_pImpl->drwExtData) {
+    if (!item) continue;
+    const int code = item->code();
+    if ((code == 1011 || code == 1012) &&
+        (item->type() != DRW_Variant::COORD || !item->content.v ||
+         !std::isfinite(factor.x) || !std::isfinite(factor.y)))
+      m_pImpl->drwExtDataNeedsReview = true;
+    // Negative factors can include a reflection, whose direction semantics
+    // have not yet been established for this scaling operation.
+    if (code == 1013 && (factor.x < 0.0 || factor.y < 0.0 ||
+                         !std::isfinite(factor.x) || !std::isfinite(factor.y)))
+      m_pImpl->drwExtDataNeedsReview = true;
+    if (code == 1041 || code == 1042) {
+      if (!uniform || item->type() != DRW_Variant::DOUBLE ||
+          !std::isfinite(item->d_val()) || item->d_val() < 0.0 ||
+          !std::isfinite(item->d_val() * factor.x))
+        m_pImpl->drwExtDataNeedsReview = true;
+    }
+  }
   transformDrwCoordinates(m_pImpl->drwExtData, [&](int code, DRW_Coord& coord) {
     if (code != 1011 && code != 1012)
       return false;
     const double ox = code == 1011 ? center.x : 0.0;
     const double oy = code == 1011 ? center.y : 0.0;
-    coord.x = ox + (coord.x - ox) * factor.x;
-    coord.y = oy + (coord.y - oy) * factor.y;
+    const double x = ox + (coord.x - ox) * factor.x;
+    const double y = oy + (coord.y - oy) * factor.y;
+    if (!std::isfinite(x) || !std::isfinite(y)) {
+      m_pImpl->drwExtDataNeedsReview = true;
+      return false;
+    }
+    coord.x = x;
+    coord.y = y;
     return true;
   });
-  // Only handle nonnegative scalars under a positive, uniform XY factor.
-  if (factor.x > 0.0 && factor.x == factor.y && std::isfinite(factor.x)) {
+  if (uniform) {
     auto updated = m_pImpl->drwExtData;
     bool changed = false;
     for (auto& item : updated) {
       if (!item || item->type() != DRW_Variant::DOUBLE ||
           (item->code() != 1041 && item->code() != 1042) ||
-          !std::isfinite(item->d_val()) || item->d_val() < 0.0)
+          !std::isfinite(item->d_val()) || item->d_val() < 0.0 ||
+          !std::isfinite(item->d_val() * factor.x))
         continue;
       auto copy = std::make_shared<DRW_Variant>(*item);
       copy->content.d *= factor.x;
@@ -1189,7 +1231,6 @@ void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor
       m_pImpl->drwExtData.swap(updated);
   }
 }
-
 
 void RS_Entity::mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
   const double dx = axisPoint2.x - axisPoint1.x;

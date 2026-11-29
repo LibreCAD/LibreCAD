@@ -15169,6 +15169,22 @@ static bool canExportPolylineEllipses(const RS_EntityContainer &container) {
   return true;
 }
 
+// Check directly emitted entities and the generated dimension/hatch block
+// contents. Insert instances are emitted as references; their definitions are
+// checked separately in the graphic's block list.
+static bool xdataScaleEditsAreSafe(const RS_EntityContainer &container, bool hatchBlocks,
+                                   bool nested = false) {
+  for (const RS_Entity *entity : lc::LC_ContainerTraverser{container, RS2::ResolveNone}.entities()) {
+    if (!entity || entity->isDeleted()) continue;
+    if (entity->drwExtDataNeedsReview()) return false;
+    if (!nested && (RS2::isDimensionalEntity(entity->rtti()) ||
+                    (hatchBlocks && entity->rtti() == RS2::EntityHatch)) &&
+        !xdataScaleEditsAreSafe(*static_cast<const RS_EntityContainer *>(entity), hatchBlocks, true))
+      return false;
+  }
+  return true;
+}
+
 // A hatch with no source identity cannot identify its reverse reactors. Do
 // not guess at a missing target or publish a dangling edge. Other reference
 // kinds remain outside this narrow recovery profile.
@@ -15420,6 +15436,29 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
   m_shapeLeftOut.clear();
   m_shapeExportDirectory = QFileInfo(file).absoluteDir().canonicalPath();
   m_exportAttribScaleDataLeftOut = 0;
+  m_errorCode = DRW::BAD_NONE;
+  // Do this before opening the destination. A retained value after an
+  // unqualified scale cannot safely be presented as a lossless save.
+  try {
+    const bool hatchBlocks = type == RS2::FormatDXFRW12;
+    bool safe = xdataScaleEditsAreSafe(g, hatchBlocks);
+    for (unsigned i = 0; safe && i < g.countBlocks(); ++i) {
+      const auto *block = g.blockAt(i);
+      if (block && !block->isDeleted()) safe = xdataScaleEditsAreSafe(*block, hatchBlocks);
+    }
+    if (!safe) {
+      m_errorCode = DRW::BAD_UNKNOWN;
+      m_writeFailed = true;
+      RS_DIALOGFACTORY->commandMessage(QObject::tr(
+          "Cannot save: an entity's extended data could not be safely scaled. Undo the scale or restore the drawing and retry."));
+      return false;
+    }
+  } catch (...) {
+    m_errorCode = DRW::BAD_UNKNOWN;
+    m_writeFailed = true;
+    return false;
+  }
+
   try {
     if (!unidentifiedHatchReactorsAreSafe(g)) {
       reportUnidentifiedHatchReactor();
