@@ -15192,9 +15192,8 @@ static bool entitySidecarEditsAreSafe(const RS_EntityContainer &container, bool 
   return true;
 }
 
-// DXF currently replays physical underlay definitions; typed-only definitions
-// are not emitted. Refuse a reference when its same-version carrier is absent
-// or ambiguous, rather than writing a dangling definition handle.
+// Gather definition kinds and source identities before selecting a checked
+// typed graph or same-version raw carriers.
 struct UnderlayDxfCarrier {
   struct Source { std::uint32_t handle; bool block; };
   std::string kind;
