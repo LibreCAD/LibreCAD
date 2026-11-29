@@ -19681,3 +19681,89 @@ TEST_CASE("Stretching a polyline copy moves only XDATA positions in the window",
     CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
     CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(4));
 }
+
+TEST_CASE("Scaling a polyline copy transforms XDATA coordinates by role", "[copy][xdata][polyline][system-codec]") {
+    RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
+    source.addVertex(RS_Vector{0, 0}, 0.0, false);
+    source.addVertex(RS_Vector{1, 1}, 0.0, false);
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{4, 5, 6}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{7, 8, 9}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 2}),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed")),
+        std::make_shared<DRW_Variant>(1041, 12.0),
+        std::make_shared<DRW_Variant>(1042, 3.0)});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    copy->scale(RS_Vector{2, 3}, RS_Vector{1, 1});
+    CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+    copy->scale(RS_Vector{2, 3}, RS_Vector{2, 3});
+    const auto& original = source.getDrwExtData();
+    const auto& scaled = copy->getDrwExtData();
+    REQUIRE(scaled.size() == original.size());
+    for (const auto index : {2u, 3u}) {
+        REQUIRE(scaled[index]->content.v != nullptr);
+        CHECK(scaled[index] != original[index]);
+        CHECK(sibling->getDrwExtData()[index] == original[index]);
+    }
+    CHECK(scaled[2]->content.v->x == Catch::Approx(6));
+    CHECK(scaled[2]->content.v->y == Catch::Approx(9));
+    CHECK(scaled[2]->content.v->z == Catch::Approx(6));
+    CHECK(scaled[3]->content.v->x == Catch::Approx(14));
+    CHECK(scaled[3]->content.v->y == Catch::Approx(24));
+    CHECK(scaled[3]->content.v->z == Catch::Approx(9));
+    for (const auto index : {1u, 4u, 5u, 6u, 7u}) CHECK(scaled[index] == original[index]);
+    CHECK(original[2]->content.v->x == Catch::Approx(4));
+    copy->scale(RS_Vector{2, 3}, RS_Vector{0.5, 1.0 / 3.0});
+    CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(4));
+    CHECK(copy->getDrwExtData()[2]->content.v->y == Catch::Approx(5));
+    CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(7));
+    CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(8));
+    copy->scale(RS_Vector{2, 3}, RS_Vector{-1, 2});
+    CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(0));
+    CHECK(copy->getDrwExtData()[2]->content.v->y == Catch::Approx(7));
+    CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-7));
+    CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(16));
+    CHECK(copy->getDrwExtData()[4] == original[4]);
+}
+
+TEST_CASE("Uniformly scaling a polyline copy scales XDATA distances and factors", "[xdata-scale-scalar][system-codec]") {
+    RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
+    source.addVertex(RS_Vector{0, 0}, 0.0, false);
+    source.addVertex(RS_Vector{1, 1}, 0.0, false);
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1040, 4.0),
+        std::make_shared<DRW_Variant>(1041, 12.0),
+        std::make_shared<DRW_Variant>(1042, 3.0),
+        std::make_shared<DRW_Variant>(1041, std::string("malformed")),
+        std::make_shared<DRW_Variant>(1041, -12.0),
+        std::make_shared<DRW_Variant>(1042, -3.0)});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    copy->scale(RS_Vector{2, 3}, RS_Vector{1, 1});
+    CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+    copy->scale(RS_Vector{2, 3}, RS_Vector{2, 2});
+    const auto& original = source.getDrwExtData();
+    const auto& scaled = copy->getDrwExtData();
+    REQUIRE(scaled.size() == original.size());
+    for (const auto index : {2u, 3u}) {
+        CHECK(scaled[index] != original[index]);
+        CHECK(sibling->getDrwExtData()[index] == original[index]);
+    }
+    CHECK(scaled[2]->d_val() == Catch::Approx(24));
+    CHECK(scaled[3]->d_val() == Catch::Approx(6));
+    CHECK(scaled[1] == original[1]);
+    CHECK(scaled[4] == original[4]);
+    CHECK(scaled[5] == original[5]);
+    CHECK(scaled[6] == original[6]);
+    CHECK(original[2]->d_val() == Catch::Approx(12));
+    copy->scale(RS_Vector{2, 3}, RS_Vector{0.5, 0.5});
+    CHECK(copy->getDrwExtData()[2]->d_val() == Catch::Approx(12));
+    CHECK(copy->getDrwExtData()[3]->d_val() == Catch::Approx(3));
+    copy->scale(RS_Vector{2, 3}, RS_Vector{2, 3});
+    CHECK(copy->getDrwExtData()[2]->d_val() == Catch::Approx(12));
+    CHECK(copy->getDrwExtData()[3]->d_val() == Catch::Approx(3));
+}

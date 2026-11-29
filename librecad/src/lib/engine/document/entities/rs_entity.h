@@ -643,6 +643,7 @@ protected:
     // Translate XDATA world positions without modifying shared clone data.
     void translateDrwExtData(const RS_Vector& offset);
     void rotateDrwExtData(const RS_Vector& center, const RS_Vector& angleVector);
+    void scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor);
     void mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2);
     void stretchDrwExtData(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset);
 

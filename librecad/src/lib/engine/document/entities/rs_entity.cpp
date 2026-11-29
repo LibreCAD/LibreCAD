@@ -28,6 +28,7 @@
 #include "rs_entity.h"
 
 #include <QString>
+#include <cmath>
 #include <iostream>
 #include <map>
 #include <memory>
@@ -1142,6 +1143,37 @@ void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angle
     coord.z = v.z;
     return true;
   });
+}
+
+void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor) {
+  if (factor.x == 1.0 && factor.y == 1.0)
+    return;
+  transformDrwCoordinates(m_pImpl->drwExtData, [&](int code, DRW_Coord& coord) {
+    if (code != 1011 && code != 1012)
+      return false;
+    const double ox = code == 1011 ? center.x : 0.0;
+    const double oy = code == 1011 ? center.y : 0.0;
+    coord.x = ox + (coord.x - ox) * factor.x;
+    coord.y = oy + (coord.y - oy) * factor.y;
+    return true;
+  });
+  // Only handle nonnegative scalars under a positive, uniform XY factor.
+  if (factor.x > 0.0 && factor.x == factor.y && std::isfinite(factor.x)) {
+    auto updated = m_pImpl->drwExtData;
+    bool changed = false;
+    for (auto& item : updated) {
+      if (!item || item->type() != DRW_Variant::DOUBLE ||
+          (item->code() != 1041 && item->code() != 1042) ||
+          !std::isfinite(item->d_val()) || item->d_val() < 0.0)
+        continue;
+      auto copy = std::make_shared<DRW_Variant>(*item);
+      copy->content.d *= factor.x;
+      item = std::move(copy);
+      changed = true;
+    }
+    if (changed)
+      m_pImpl->drwExtData.swap(updated);
+  }
 }
 
 
