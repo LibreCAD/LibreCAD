@@ -1020,11 +1020,12 @@ bool sameRetainedPlotSettings(const DRW_PlotSettings &a, const DRW_PlotSettings 
 
 [[maybe_unused]] bool hasSimpleMaterialAppearance(const RS_Entity &entity) {
   const auto pen = entity.getPen(false);
+  const int width = RS2::lineWidth2dxfInt(pen.getWidth());
   return entity.getLayer(false) && entity.getFlag(RS2::FlagVisible) && entity.shadowMode() == 0 &&
          entity.getDrwExtData().empty() && pen.getLineType() == RS2::LineByLayer &&
          simpleMaterialColor(pen.getColor()) != -1 &&
          (pen.getWidth() == RS2::WidthByLayer ||
-          (entity.rtti() == RS2::EntityPoint && pen.getWidth() == RS2::Width07)) &&
+          (width >= 0 && RS2::dxfInt2lineWidth(width) == pen.getWidth())) &&
          pen.isFullyOpaque();
 }
 
@@ -12963,7 +12964,7 @@ bool hasUnverifiedMaterialTrueColor(const std::vector<DRW_DxfPhysicalEntitySourc
 // ASCII AC1021-AC1032 model-space POINT/LINE/CIRCLE/ARC/ELLIPSE/LWPOLYLINE
 // profile. Other source shapes may use the explicitly opted-in replay path.
 bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesSource &source,
-    LC_DwgAdvancedMetadata::DxfMaterialTrueColorFallbacks &fallbacks, bool &colorConflict) {
+    LC_DwgAdvancedMetadata::DxfMaterialTrueColorFallbacks &fallbacks, bool &sourceConflict) {
   if (source.status != DRW_DxfEntitiesSource::Status::Complete ||
       !supportsAutomaticMaterialVersion(source.version) || source.binary || source.records.empty() ||
       source.records.size() > 4096u)
@@ -13038,7 +13039,7 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
         continue;
       }
       if (!seen.insert(code).second) {
-        if (code == 62 || code == 420) colorConflict = true;
+        if (code == 62 || code == 370 || code == 420) sourceConflict = true;
         return false;
       }
       if (code == 5) {
@@ -13099,17 +13100,18 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
         bool validRaw = false;
         const int value = QString::fromStdString(raw).toInt(&validRaw);
         if (subclass != 1 || group.type() != DRW_Variant::INTEGER || !validRaw || value != group.content.i) {
-          if (code == 62 || code == 420) colorConflict = true;
+          if (code == 62 || code == 370 || code == 420) sourceConflict = true;
           return false;
         }
         if (code == 62) {
-          if (value != 256 && (value < 1 || value > 255)) { colorConflict = true; return false; }
+          if (value != 256 && (value < 1 || value > 255)) { sourceConflict = true; return false; }
           colorIndex = value;
         } else if (code == 420) {
-          if (value < 0 || value > 0xFFFFFF) { colorConflict = true; return false; }
+          if (value < 0 || value > 0xFFFFFF) { sourceConflict = true; return false; }
           trueColor = value;
         } else {
-          if (value != -1 && !(point && value == 25)) return false;
+          if (value != -1 && (value < 0 || RS2::lineWidth2dxfInt(RS2::dxfInt2lineWidth(value)) != value))
+            return false;
           lineWeight = value;
         }
       } else if (code == 10 || code == 20 || code == 30 || code == 11 || code == 21 || code == 31 ||
@@ -13156,22 +13158,26 @@ bool hasSimpleMaterialEntities(const RS_Graphic &graphic, const DRW_DxfEntitiesS
     const auto *typed = graphic.dwgAdvancedMetadata().dxfMaterialTrueColorFallback(handle);
     if ((trueColor >= 0 && (!typed || typed->first != colorIndex || typed->second != trueColor)) ||
         (trueColor < 0 && typed)) {
-      colorConflict = true;
+      sourceConflict = true;
       return false;
     }
     const auto found = delivered.find(handle);
+    if (found != delivered.end() &&
+        RS2::lineWidth2dxfInt(found->second->getPen(false).getWidth()) != lineWeight) {
+      sourceConflict = true;
+      return false;
+    }
     int emittedRgb = -1;
     if (found == delivered.end() ||
         found->second->rtti() != (point ? RS2::EntityPoint : line ? RS2::EntityLine : circle ? RS2::EntityCircle : polyline ? RS2::EntityPolyline : ellipse ? RS2::EntityEllipse : RS2::EntityArc) ||
         !found->second->getLayer(false) ||
         found->second->getLayer(false)->getName().toUtf8().toStdString() != layer ||
         !hasSimpleMaterialAppearance(*found->second) ||
-        static_cast<int>(found->second->getPen(false).getWidth()) != lineWeight ||
         (simpleMaterialColor(found->second->getPen(false).getColor(), &emittedRgb) != colorIndex && trueColor < 0) ||
         emittedRgb != trueColor)
       return false;
     if (trueColor >= 0 && !fallbacks.emplace(handle, std::make_pair(colorIndex, trueColor)).second) {
-      colorConflict = true;
+      sourceConflict = true;
       return false;
     }
     if (polyline) {
@@ -13894,12 +13900,12 @@ void RS_FilterDXFRW::addDxfEntitiesSource(const DRW_DxfEntitiesSource &source) {
   metadata.addDxfMaterialPhysicalScope(false);
   try {
     LC_DwgAdvancedMetadata::DxfMaterialTrueColorFallbacks fallbacks;
-    bool colorConflict = false;
-    if (!hasSimpleMaterialEntities(*m_graphic, source, fallbacks, colorConflict)) {
+    bool sourceConflict = false;
+    if (!hasSimpleMaterialEntities(*m_graphic, source, fallbacks, sourceConflict)) {
       metadata.rejectDxfMaterialAutomaticReplay();
       // The simple-profile checker can stop before reaching color fields.
-      // Explicit replay must not bypass their physical/typed comparison.
-      if (colorConflict || hasUnverifiedMaterialTrueColor(source.records, metadata))
+      // Explicit replay must not bypass source/delivery comparisons.
+      if (sourceConflict || hasUnverifiedMaterialTrueColor(source.records, metadata))
         metadata.markDxfMaterialEntitySourcesUnavailable();
     } else {
       metadata.setDxfMaterialTrueColorFallbacks(std::move(fallbacks));

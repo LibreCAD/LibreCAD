@@ -2953,7 +2953,7 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
       }
       struct ColorProbe : RS_FilterDXFRW {
-        bool alterTyped = false, alterTypedAci = false, alterTypedWidth = false, alterPhysical = false, alterFallback = false;
+        bool alterTyped = false, alterTypedAci = false, alterTypedWidth = false, alterPhysical = false, alterFallback = false, alterPhysicalWidth = false;
         bool explicitReplay = false;
         bool wantsDxfSparseMaterialRawReplay() const noexcept override { return explicitReplay; }
         void addPoint(const DRW_Point &value) override {
@@ -2964,10 +2964,11 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         }
         void addDxfEntitiesSource(const DRW_DxfEntitiesSource &value) override {
           auto changed = value;
-          if (alterPhysical || alterFallback) for (auto &record : changed.records)
+          if (alterPhysical || alterFallback || alterPhysicalWidth) for (auto &record : changed.records)
             if (record.name == "POINT") for (std::size_t i = 0; i < record.groups.size(); ++i) {
               if (alterPhysical && record.groups[i].code() == 420) record.rawValues[i] = "12345";
               if (alterFallback && record.groups[i].code() == 62) record.rawValues[i] = "999";
+              if (alterPhysicalWidth && record.groups[i].code() == 370) record.rawValues[i] = "30";
             }
           RS_FilterDXFRW::addDxfEntitiesSource(changed);
         }
@@ -3017,7 +3018,31 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
       CHECK_FALSE(probe.fileExport(widthConflict, QString::fromStdString(output), format));
       { std::ifstream retained(output, std::ios::binary);
         CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
-      probe.alterTypedWidth = false;
+      // The same source/delivery width conflict must refuse even without 420.
+      auto indexed = weighted;
+      const auto rgbAt = indexed.find("420\n" + std::to_string(rgb) + "\n");
+      REQUIRE(rgbAt != std::string::npos);
+      indexed.erase(rgbAt, std::string("420\n" + std::to_string(rgb) + "\n").size());
+      writeText(source, indexed);
+      RS_Graphic indexedConflict;
+      REQUIRE(probe.fileImport(indexedConflict, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(indexedConflict, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      probe.alterTypedWidth = false; probe.alterPhysicalWidth = true;
+      RS_Graphic indexedPhysicalConflict;
+      REQUIRE(probe.fileImport(indexedPhysicalConflict, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(indexedPhysicalConflict, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      probe.alterPhysicalWidth = false;
+      RS_Graphic indexedRetry;
+      REQUIRE(probe.fileImport(indexedRetry, QString::fromStdString(source), format));
+      REQUIRE(probe.fileExport(indexedRetry, QString::fromStdString(output), format));
+      CHECK(recordGroupValues(output, "POINT", "370") == std::vector<std::string>{"25"});
+      writeText(source, weighted);
       for (const bool explicitPolicy : {true, false}) {
         probe.explicitReplay = explicitPolicy;
         RS_Graphic weightedRetry;
@@ -3038,7 +3063,7 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
             if (candidate && candidate->sourceHandle() == 0xA5u) point = candidate;
           REQUIRE(point);
           const auto originalPen = point->getPen(false);
-          auto editedPen = originalPen; editedPen.setWidth(RS2::Width08); point->setPen(editedPen);
+          auto editedPen = originalPen; editedPen.setWidth(RS2::WidthByBlock); point->setPen(editedPen);
           writeText(output, sentinel);
           CHECK_FALSE(probe.fileExport(weightedRetry, QString::fromStdString(output), format));
           { std::ifstream retained(output, std::ios::binary);
@@ -3079,6 +3104,70 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
     }
   }
   std::filesystem::remove(source); std::filesystem::remove(output); std::filesystem::remove(resaved);
+}
+
+TEST_CASE("Sparse material preserves canonical entity lineweights",
+          "[system-codec][dxf][material][transaction][lineweight]") {
+  ensureSettings();
+  const auto source = tmpFile("system_sparse_weight_source.dxf");
+  const auto output = tmpFile("system_sparse_weight_output.dxf");
+  const std::string sentinel = "preserve material lineweight destination\n";
+  const std::vector<std::pair<std::string, std::string>> entities = {
+      {"POINT", "100\nAcDbPoint\n10\n1\n20\n2\n"},
+      {"LINE", "100\nAcDbLine\n10\n1\n20\n2\n11\n4\n21\n6\n"},
+      {"CIRCLE", "100\nAcDbCircle\n10\n1\n20\n2\n40\n3\n"},
+      {"ARC", "100\nAcDbCircle\n10\n1\n20\n2\n40\n3\n100\nAcDbArc\n50\n30\n51\n120\n"},
+      {"ELLIPSE", "100\nAcDbEllipse\n10\n1\n20\n2\n11\n4\n21\n3\n40\n0.5\n41\n0.25\n42\n2.5\n"},
+      {"LWPOLYLINE", "100\nAcDbPolyline\n90\n3\n70\n0\n10\n1\n20\n2\n10\n4\n20\n6\n10\n8\n20\n3\n"},
+  };
+  const std::vector<int> canonical = {0,5,9,13,15,18,20,25,30,35,40,50,53,60,70,80,90,100,106,120,140,158,200,211};
+  struct Filter : RS_FilterDXFRW {
+    bool explicitReplay = false;
+    bool wantsDxfSparseMaterialRawReplay() const noexcept override { return explicitReplay; }
+  } filter;
+  const auto run = [&](const char *version, const auto &entry, int width, bool explicitReplay) {
+    CAPTURE(version, entry.first, width, explicitReplay);
+    const auto format = std::string(version) == "AC1021" ? RS2::FormatDXFRW :
+                        std::string(version) == "AC1024" ? RS2::FormatDXFRW2010 :
+                        std::string(version) == "AC1027" ? RS2::FormatDXFRW2013 : RS2::FormatDXFRW2018;
+    auto input = sparseMaterialPolylineSource();
+    const auto ver = input.find("AC1021"); REQUIRE(ver != std::string::npos); input.replace(ver, 6, version);
+    const std::string table = "0\nTABLE\n2\nLAYER\n70\n1\n0\nLAYER\n5\n30\n";
+    const auto tablePos = input.find(table); REQUIRE(tablePos != std::string::npos);
+    input.replace(tablePos, table.size(), "0\nTABLE\n2\nLAYER\n5\n2\n330\n0\n100\nAcDbSymbolTable\n70\n1\n0\nLAYER\n5\n30\n330\n2\n");
+    const auto begin = input.find("0\nLWPOLYLINE\n5\nA5\n"), end = input.find("0\nENDSEC\n", begin);
+    REQUIRE(begin != std::string::npos); REQUIRE(end != std::string::npos);
+    const auto record = "0\n" + entry.first + "\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n370\n" +
+        std::to_string(width) + "\n62\n1\n420\n660510\n347\nA1\n" + entry.second;
+    input.replace(begin, end - begin, record); writeText(source, input);
+    filter.explicitReplay = explicitReplay; RS_Graphic graphic;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), format));
+    if (width == 26 || width == -2) {
+      writeText(output, sentinel);
+      CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), format));
+      std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+      return;
+    }
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+    CHECK(recordGroupValues(output, entry.first, "370") == std::vector<std::string>{std::to_string(width)});
+    CHECK(recordGroupValues(output, entry.first, "62") == std::vector<std::string>{"1"});
+    CHECK(recordGroupValues(output, entry.first, "420") == std::vector<std::string>{"660510"});
+    const auto materials = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+    CHECK(recordGroupValues(output, entry.first, "347") == std::vector<std::string>{materials.front()});
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_MATERIAL_WIDTH_MATRIX"))
+      std::filesystem::copy_file(output, std::string(prefix) + version + "-" + entry.first + "-" + std::to_string(width) + (explicitReplay ? "-explicit.dxf" : "-auto.dxf"),
+                                 std::filesystem::copy_options::overwrite_existing);
+  };
+  for (const int width : canonical) run("AC1024", entities.front(), width, false);
+  for (const char *version : {"AC1021", "AC1024", "AC1027", "AC1032"})
+    for (const auto &entry : entities) for (const int width : {0,25,211})
+      run(version, entry, width, width == 25);
+  for (const int invalid : {26, -2}) for (const bool explicitReplay : {false, true}) {
+    run("AC1024", entities.front(), invalid, explicitReplay);
+    run("AC1024", entities.front(), 25, explicitReplay);
+  }
+  std::filesystem::remove(source); std::filesystem::remove(output);
 }
 
 static std::string sparseMaterialEllipseSource(bool full) {
