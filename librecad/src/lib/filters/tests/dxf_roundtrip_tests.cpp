@@ -2995,6 +2995,34 @@ TEST_CASE("Ordinary sparse material preserves exact true colors",
         }
         probe.explicitReplay = false;
       }
+      // A valid non-default lineweight makes the source ineligible for the
+      // automatic simple profile. Explicit replay must still reject a typed
+      // color mismatch rather than skipping checks after the earlier field.
+      auto weighted = invalid;
+      const auto layerPos = weighted.find("8\nRAWTEST\n62\n");
+      REQUIRE(layerPos != std::string::npos);
+      weighted.insert(layerPos + std::string("8\nRAWTEST\n").size(), "370\n25\n");
+      writeText(source, weighted);
+      probe.explicitReplay = true; probe.alterTypedAci = true;
+      RS_Graphic weightedRefused;
+      REQUIRE(probe.fileImport(weightedRefused, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(weightedRefused, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      probe.alterTypedAci = false;
+      RS_Graphic weightedRetry;
+      REQUIRE(probe.fileImport(weightedRetry, QString::fromStdString(source), format));
+      CHECK_FALSE(probe.fileExport(weightedRetry, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      writeText(source, invalid);
+      RS_Graphic simpleRetry;
+      REQUIRE(probe.fileImport(simpleRetry, QString::fromStdString(source), format));
+      REQUIRE(probe.fileExport(simpleRetry, QString::fromStdString(output), format));
+      CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{fallback});
+      CHECK(recordGroupValues(output, "POINT", "420") == std::vector<std::string>{std::to_string(rgb)});
+      probe.explicitReplay = false;
       auto omittedTyped = input; const auto omittedPos = omittedTyped.find(colorFields);
       REQUIRE(omittedPos != std::string::npos);
       omittedTyped.replace(omittedPos, colorFields.size(), std::string("420\n") + std::to_string(rgb) + "\n");
@@ -3947,10 +3975,13 @@ TEST_CASE("Opt-in sparse material binds block entity source ownership",
       "3\nPlainMat\n350\nA1\n0\nMATERIAL\n5\nA1\n330\nA0\n100\nAcDbMaterial\n1\nPlainMat\n94\n63\n"
       "0\nENDSEC\n0\nEOF\n");
   struct OptInFilter : RS_FilterDXFRW {
-    bool suppressUnmaterializedLine = false;
+    bool suppressUnmaterializedLine = false, alterBlockAci = false;
     void addLine(const DRW_Line &line) override {
-      if (!suppressUnmaterializedLine || line.handle != 0xA5u)
-        RS_FilterDXFRW::addLine(line);
+      if (!suppressUnmaterializedLine || line.handle != 0xA5u) {
+        auto delivered = line;
+        if (alterBlockAci && line.handle == 0xA2u) delivered.color = 2;
+        RS_FilterDXFRW::addLine(delivered);
+      }
     }
 #ifdef LIBDXFRW_HAS_DXF_PHYSICAL_IDENTITY_SOURCE_HANDLER
     std::function<void(DRW_DxfIdentitySource &)> mutateIdentity;
@@ -3973,6 +4004,31 @@ TEST_CASE("Opt-in sparse material binds block entity source ownership",
   CHECK(captured->front().lineage == line->lineage());
   CHECK(captured->front().block); CHECK(captured->front().blockName == "TESTBLOCK");
   REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  // Explicit block replay has no independent typed/physical true-color proof.
+  // Refuse both inconsistent and currently unqualified matching input.
+  {
+    std::ifstream stream(source, std::ios::binary);
+    const std::string original(std::istreambuf_iterator<char>(stream), {});
+    stream.close();
+    auto colored = original;
+    const auto at = colored.find("8\n0\n347\nA1\n"); REQUIRE(at != std::string::npos);
+    colored.insert(at + std::string("8\n0\n").size(), "62\n1\n420\n660510\n");
+    writeText(source, colored);
+    for (const bool mismatch : {true, false}) {
+      filter.alterBlockAci = mismatch;
+      RS_Graphic refused;
+      REQUIRE(filter.fileImport(refused, QString::fromStdString(source), RS2::FormatDXFRW));
+      writeText(output, sentinel);
+      CHECK_FALSE(filter.fileExport(refused, QString::fromStdString(output), RS2::FormatDXFRW));
+      std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+    }
+    filter.alterBlockAci = false;
+    writeText(source, original);
+    RS_Graphic retry;
+    REQUIRE(filter.fileImport(retry, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
 #ifdef LIBDXFRW_HAS_DXF_PHYSICAL_IDENTITY_SOURCE_HANDLER
   for (const std::string name : {"BLOCK", "LINE", "ENDBLK"}) {
     OptInFilter alteredFilter;

@@ -12944,6 +12944,19 @@ bool isDefaultMaterialPlotSource(const QByteArray &bytes, const DRW_DxfIdentityS
 }
 #endif
 
+// A simple-profile early exit must not make explicit replay skip color checks.
+bool hasUnverifiedMaterialTrueColor(const std::vector<DRW_DxfPhysicalEntitySource> &records,
+                                    const LC_DwgAdvancedMetadata &metadata) {
+  return std::any_of(records.begin(), records.end(), [&](const DRW_DxfPhysicalEntitySource &record) {
+    return std::any_of(record.groups.begin(), record.groups.end(), [&](const DRW_Variant &group) {
+      if (group.code() == 420) return true;
+      std::uint32_t handle = 0;
+      return group.code() == 5 && parseDxfCarrierHandle(group, handle) &&
+             metadata.dxfMaterialTrueColorFallback(handle);
+    });
+  });
+}
+
 // The ordinary-save route initially admits only a physically complete,
 // ASCII AC1021-AC1032 model-space POINT/LINE/CIRCLE/ARC/ELLIPSE/LWPOLYLINE
 // profile. Other source shapes may use the explicitly opted-in replay path.
@@ -13878,7 +13891,10 @@ void RS_FilterDXFRW::addDxfEntitiesSource(const DRW_DxfEntitiesSource &source) {
     bool colorConflict = false;
     if (!hasSimpleMaterialEntities(*m_graphic, source, fallbacks, colorConflict)) {
       metadata.rejectDxfMaterialAutomaticReplay();
-      if (colorConflict) metadata.markDxfMaterialEntitySourcesUnavailable();
+      // The simple-profile checker can stop before reaching color fields.
+      // Explicit replay must not bypass their physical/typed comparison.
+      if (colorConflict || hasUnverifiedMaterialTrueColor(source.records, metadata))
+        metadata.markDxfMaterialEntitySourcesUnavailable();
     } else {
       metadata.setDxfMaterialTrueColorFallbacks(std::move(fallbacks));
     }
@@ -13895,6 +13911,9 @@ void RS_FilterDXFRW::addDxfBlockChildrenSource(const DRW_DxfBlockChildrenSource 
   if (!m_graphic) return;
   auto &metadata = m_graphic->dwgAdvancedMetadata();
   metadata.addDxfMaterialPhysicalScope(true);
+  // Block children have no matching simple-profile color validation yet.
+  if (hasUnverifiedMaterialTrueColor(source.records, metadata))
+    metadata.markDxfMaterialEntitySourcesUnavailable();
 #ifdef LIBDXFRW_HAS_DXF_BLOCK_RECORD_SOURCE_SELECTOR
   const auto space = m_automaticMaterialSpaces.find(source.blockRecord);
   if (space == m_automaticMaterialSpaces.end() || !space->second.ended || space->second.children ||
