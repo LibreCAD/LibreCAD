@@ -1442,6 +1442,7 @@ void RS_MText::moveSelectedRef([[maybe_unused]] const RS_Vector& ref, const RS_V
 }
 
 void RS_MText::move(const RS_Vector& offset) {
+    translateDrwExtData(offset);
     RS_EntityContainer::move(offset);
     m_data.insertionPoint.move(offset);
     //    update();
@@ -1543,7 +1544,7 @@ bool RS_MText::hasEndpointsWithinWindow(const RS_Vector& /*v1*/, const RS_Vector
  */
 void RS_MText::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
     if (getMin().isInWindow(firstCorner, secondCorner) && getMax().isInWindow(firstCorner, secondCorner)) {
-        move(offset);
+        moveForStretch(firstCorner, secondCorner, offset);
     }
 }
 

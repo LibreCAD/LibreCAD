@@ -18,8 +18,14 @@ constexpr const char* xline = "LibreCAD_XLINE";
 constexpr const char* trace = "LibreCAD_TRACE";
 constexpr const char* solid = "LibreCAD_SOLID";
 constexpr const char* face3d = "LibreCAD_3DFACE";
+constexpr const char* textOcs = "LibreCAD_TEXT_OCS";
+constexpr const char* mtextOcs = "LibreCAD_MTEXT_OCS";
+constexpr const char* attrib = "LibreCAD_INSERT_ATTRIB";
+constexpr const char* attribMtext = "LibreCAD_INSERT_ATTRIB_MTEXT";
+constexpr const char* attribMtextCommon = "LibreCAD_INSERT_ATTRIB_MTEXT_COMMON";
+constexpr const char* attribMtextXdata = "LibreCAD_INSERT_ATTRIB_MTEXT_XDATA";
 
-enum class Roles { XData, Plane, Corners, Unqualified };
+enum class Roles { XData, Plane, Corners, Snapshot, Unqualified };
 
 // These marker groups encode typed source fields, not application XDATA.
 // Plane groups are rebuilt from the edited 2D geometry plus stored plane data;
@@ -28,9 +34,13 @@ inline Roles roles(const char* marker) {
     if (!marker) return Roles::XData;
     if (!std::strcmp(marker, point) || !std::strcmp(marker, line) ||
         !std::strcmp(marker, circle) || !std::strcmp(marker, arc) ||
-        !std::strcmp(marker, line3d)) return Roles::Plane;
+        !std::strcmp(marker, line3d) || !std::strcmp(marker, textOcs) ||
+        !std::strcmp(marker, mtextOcs)) return Roles::Plane;
     if (!std::strcmp(marker, trace) || !std::strcmp(marker, solid) ||
         !std::strcmp(marker, face3d)) return Roles::Corners;
+    if (!std::strcmp(marker, attrib) || !std::strcmp(marker, attribMtext) ||
+        !std::strcmp(marker, attribMtextCommon) || !std::strcmp(marker, attribMtextXdata))
+        return Roles::Snapshot;
     if (!std::strcmp(marker, ray) || !std::strcmp(marker, xline)) return Roles::Unqualified;
     return Roles::XData;
 }

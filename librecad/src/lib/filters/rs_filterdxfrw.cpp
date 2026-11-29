@@ -7102,8 +7102,8 @@ constexpr const char *k3DLineMarker = lc::drwsidecar::line3d;
 // HATCH boundary coordinates remain raw OCS in libdxfrw. Preserve the
 // accompanying elevation/normal so the writer does not relabel them as WCS.
 constexpr const char *kHatchExtrusionMarker = "LibreCAD_HATCH_EXTRUSION";
-constexpr const char *kTextOcsMarker = "LibreCAD_TEXT_OCS";
-constexpr const char *kMTextOcsMarker = "LibreCAD_MTEXT_OCS";
+constexpr const char *kTextOcsMarker = lc::drwsidecar::textOcs;
+constexpr const char *kMTextOcsMarker = lc::drwsidecar::mtextOcs;
 constexpr const char *kRayMarker = lc::drwsidecar::ray;
 constexpr const char *kXlineMarker = lc::drwsidecar::xline;
 constexpr const char *kTraceMarker = lc::drwsidecar::trace;
@@ -7113,12 +7113,12 @@ constexpr const char *k3dFaceMarker = lc::drwsidecar::face3d;
 // imported ATTRIB entities directly. The rendered sibling text names its
 // INSERT by lineage (RS_Entity::ownerLineage()) and is tagged with what a
 // text does not model, so the writer can rebuild the native child sequence.
-constexpr const char *kInsertAttribMarker = "LibreCAD_INSERT_ATTRIB";
-constexpr const char *kInsertAttribMTextMarker = "LibreCAD_INSERT_ATTRIB_MTEXT";
+constexpr const char *kInsertAttribMarker = lc::drwsidecar::attrib;
+constexpr const char *kInsertAttribMTextMarker = lc::drwsidecar::attribMtext;
 constexpr const char *kInsertAttribMTextXDataMarker =
-    "LibreCAD_INSERT_ATTRIB_MTEXT_XDATA";
+    lc::drwsidecar::attribMtextXdata;
 constexpr const char *kInsertAttribMTextCommonMarker =
-    "LibreCAD_INSERT_ATTRIB_MTEXT_COMMON";
+    lc::drwsidecar::attribMtextCommon;
 constexpr int kInsertAttribMTextSchema = 3;
 constexpr int kInsertAttribMTextXDataSchema = 1;
 constexpr int kInsertAttribMTextCommonSchema = 2;

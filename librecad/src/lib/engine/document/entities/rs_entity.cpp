@@ -1147,6 +1147,7 @@ void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
       continue;
     }
     if (context.roles == lc::drwsidecar::Roles::Plane ||
+        context.roles == lc::drwsidecar::Roles::Snapshot ||
         context.roles == lc::drwsidecar::Roles::Unqualified)
       continue;
     int code = item->code();

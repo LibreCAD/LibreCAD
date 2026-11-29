@@ -21060,3 +21060,158 @@ TEST_CASE("Private plane and corner sidecars survive edit and output",
     CHECK(solidsRead == 4);
     CHECK(facesRead == 4);
 }
+
+TEST_CASE("TEXT and MTEXT moves distinguish application XDATA from private fields",
+          "[xdata][text-xdata][system-codec]") {
+    lc::test::ensureSettings();
+    const bool multi = GENERATE(false, true);
+    class BoundedText final : public RS_Text {
+    public:
+        explicit BoundedText(const RS_TextData& data) : RS_Text(nullptr, data) { m_minV = RS_Vector{0, 0}; m_maxV = RS_Vector{1, 1}; }
+    };
+    class BoundedMText final : public RS_MText {
+    public:
+        explicit BoundedMText(const RS_MTextData& data) : RS_MText(nullptr, data) { m_minV = RS_Vector{0, 0}; m_maxV = RS_Vector{1, 1}; }
+    };
+    std::unique_ptr<RS_Entity> source;
+    if (multi) {
+        RS_MTextData data(RS_Vector{0, 0}, 2, 5, RS_MTextData::VATop, RS_MTextData::HALeft,
+                          RS_MTextData::LeftToRight, RS_MTextData::Exact, 1,
+                          QStringLiteral("Text"), QStringLiteral("standard"), 0, RS2::NoUpdate);
+        source = std::make_unique<BoundedMText>(data);
+    } else {
+        RS_TextData data(RS_Vector{0, 0}, RS_Vector{0, 0}, 2, 1, RS_TextData::VABaseline,
+                         RS_TextData::HALeft, RS_TextData::None, QStringLiteral("Text"),
+                         QStringLiteral("standard"), 0, RS2::NoUpdate);
+        source = std::make_unique<BoundedText>(data);
+    }
+    source->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4}),
+                           std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 2, 0}),
+                           std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+                           std::make_shared<DRW_Variant>(1041, 4.0),
+                           std::make_shared<DRW_Variant>(1001, std::string(multi ? "LibreCAD_MTEXT_OCS" : "LibreCAD_TEXT_OCS")),
+                           std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 7}),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 0}),
+                           std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 0, 1}),
+                           std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_INSERT_ATTRIB_MTEXT")),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{44, 55, 66}),
+                           std::make_shared<DRW_Variant>(1001, std::string("APP_AFTER")),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{9, 9, 0})});
+    const std::unique_ptr<RS_Entity> copy{source->clone()};
+    SECTION("move") {
+        copy->move(RS_Vector{5, -1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[7] == source->getDrwExtData()[7]);
+        CHECK(copy->getDrwExtData()[10] == source->getDrwExtData()[10]);
+        CHECK_FALSE(copy->drwExtDataNeedsReview());
+    }
+    SECTION("fully contained stretch moves only in-window positions") {
+        copy->stretch(RS_Vector{-1, -1}, RS_Vector{4, 4}, RS_Vector{5, -1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[12] == source->getDrwExtData()[12]);
+        CHECK(copy->getDrwExtData()[7] == source->getDrwExtData()[7]);
+        CHECK(copy->getDrwExtData()[10] == source->getDrwExtData()[10]);
+        CHECK_FALSE(copy->drwExtDataNeedsReview());
+    }
+    CHECK(source->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+}
+
+TEST_CASE("TEXT and MTEXT move preserve XDATA and OCS fields in DXF",
+          "[xdata][text-xdata][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto base = std::filesystem::path(directory.path().toStdString());
+    const auto input = base / "text-before.dxf";
+    const auto output = base / "text-after.dxf";
+    RS_Graphic source;
+    source.initForNewDocument();
+    RS_TextData textData(RS_Vector{0, 0}, RS_Vector{0, 0}, 2, 1, RS_TextData::VABaseline,
+                         RS_TextData::HALeft, RS_TextData::None, QStringLiteral("Text"),
+                         QStringLiteral("standard"), 0, RS2::NoUpdate);
+    auto* text = new RS_Text(&source, textData);
+    text->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("TEXT_APP")),
+                         std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4}),
+                         std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_TEXT_OCS")),
+                         std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 7}),
+                         std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 8}),
+                         std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 0, 1}),
+                         std::make_shared<DRW_Variant>(1040, 2.0)});
+    source.addEntity(text);
+    RS_MTextData mtextData(RS_Vector{1, 1}, 2, 5, RS_MTextData::VATop, RS_MTextData::HALeft,
+                           RS_MTextData::LeftToRight, RS_MTextData::Exact, 1,
+                           QStringLiteral("MText"), QStringLiteral("standard"), 0, RS2::NoUpdate);
+    auto* mtext = new RS_MText(&source, mtextData);
+    mtext->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("MTEXT_APP")),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{4, 5, 6}),
+                          std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_MTEXT_OCS")),
+                          std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 1, 9}),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 0}),
+                          std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 0, 1})});
+    source.addEntity(mtext);
+    REQUIRE(lc::test::exportDrawing(source, input, RS2::FormatDXFRW2018));
+    RS_Graphic imported;
+    REQUIRE(lc::test::importDrawing(imported, input, RS2::FormatDXFRW2018));
+    int moved = 0;
+    for (auto* entity : imported)
+        if (entity && (entity->rtti() == RS2::EntityText || entity->rtti() == RS2::EntityMText)) {
+            entity->move(RS_Vector{5, -1});
+            CHECK_FALSE(entity->drwExtDataNeedsReview());
+            ++moved;
+        }
+    REQUIRE(moved == 2);
+    REQUIRE(lc::test::exportDrawing(imported, output, RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(input);
+    lc::test::keepForInspection(output);
+    for (const auto& item : std::vector<std::pair<std::string, double>>{{"TEXT", 7}, {"MTEXT", 9}}) {
+        const auto records = lc::test::dxfRecords(output, item.first);
+        REQUIRE(records.size() == 1);
+        for (int code : {1011, 1021, 1031, 30}) REQUIRE(records.front().own(code).size() == 1);
+        CHECK(std::stod(records.front().own(1011).front()) == Catch::Approx(item.second));
+        CHECK(std::stod(records.front().own(1021).front()) == Catch::Approx(item.first == "TEXT" ? 2 : 4));
+        CHECK(std::stod(records.front().own(1031).front()) == Catch::Approx(item.first == "TEXT" ? 4 : 6));
+        CHECK(std::stod(records.front().own(30).front()) == Catch::Approx(item.first == "TEXT" ? 7 : 9));
+        if (item.first == "MTEXT") {
+            REQUIRE(records.front().own(11).size() == 1);
+            REQUIRE(records.front().own(21).size() == 1);
+            CHECK(std::stod(records.front().own(11).front()) == Catch::Approx(1));
+            CHECK(std::stod(records.front().own(21).front()) == Catch::Approx(0));
+        }
+    }
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    int checked = 0;
+    for (const auto* entity : reopened) {
+        if (!entity || (entity->rtti() != RS2::EntityText && entity->rtti() != RS2::EntityMText)) continue;
+        const bool multi = entity->rtti() == RS2::EntityMText;
+        const RS_Vector insertion = multi ? static_cast<const RS_MText*>(entity)->getInsertionPoint()
+                                          : static_cast<const RS_Text*>(entity)->getInsertionPoint();
+        CHECK(insertion.x == Catch::Approx(multi ? 6 : 5));
+        CHECK(insertion.y == Catch::Approx(multi ? 0 : -1));
+        bool app = false, ocs = false, positionFound = false, axisFound = !multi;
+        for (const auto& tag : entity->getDrwExtData()) {
+            if (!tag) continue;
+            if (tag->code() == 1001 && tag->type() == DRW_Variant::STRING && tag->content.s) {
+                app = *tag->content.s == (multi ? "MTEXT_APP" : "TEXT_APP");
+                ocs = *tag->content.s == (multi ? "LibreCAD_MTEXT_OCS" : "LibreCAD_TEXT_OCS");
+            } else if (tag->code() == 1011 && tag->type() == DRW_Variant::COORD && tag->content.v) {
+                if (app) {
+                    CHECK(tag->content.v->x == Catch::Approx(multi ? 9 : 7));
+                    CHECK(tag->content.v->y == Catch::Approx(multi ? 4 : 2));
+                    positionFound = true;
+                } else if (ocs && multi) {
+                    CHECK(tag->content.v->x == Catch::Approx(1));
+                    CHECK(tag->content.v->y == Catch::Approx(0));
+                    axisFound = true;
+                }
+            }
+        }
+        CHECK(positionFound);
+        CHECK(axisFound);
+        ++checked;
+    }
+    CHECK(checked == 2);
+}
