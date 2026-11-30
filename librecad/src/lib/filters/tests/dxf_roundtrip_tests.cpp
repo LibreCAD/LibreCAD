@@ -8938,15 +8938,18 @@ TEST_CASE("R12 model SOLID and TRACE survive alongside dimension blocks",
   REQUIRE(dir.isValid());
   const QString source = dir.path() + "/source.dxf", saved = dir.path() + "/saved.dxf";
   const auto shape = [](const char *kind, int x) {
-    return std::string("0\n") + kind + "\n8\n0\n10\n" + std::to_string(x) +
+    const std::string common = std::string("0\n") + kind + "\n8\n0\n10\n" + std::to_string(x) +
         "\n20\n0\n11\n" + std::to_string(x + 2) + "\n21\n0\n12\n" +
         std::to_string(x) + "\n22\n2\n13\n" + std::to_string(x + 2) + "\n23\n2\n";
+    return common + (std::string(kind) == "TRACE" ? "39\n0.5\n1001\nTESTAPP\n1000\npayload\n" : "");
   };
   const auto block = [](const char *name, const std::string &contents, int flags) {
     return std::string("0\nBLOCK\n8\n0\n2\n") + name + "\n70\n" + std::to_string(flags) +
         "\n10\n0\n20\n0\n30\n0\n3\n" + name + "\n1\n\n" + contents + "0\nENDBLK\n8\n0\n";
   };
   const std::string header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n0\nENDSEC\n";
+  const std::string tables = "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nAPPID\n70\n1\n"
+      "0\nAPPID\n2\nTESTAPP\n70\n0\n0\nENDTAB\n0\nENDSEC\n";
   const std::string blocks = "0\nSECTION\n2\nBLOCKS\n" +
       block("MARK", shape("SOLID", 0) + shape("TRACE", 3), 0) +
       block("*D1", shape("SOLID", 0), 1) + "0\nENDSEC\n";
@@ -8956,7 +8959,7 @@ TEST_CASE("R12 model SOLID and TRACE survive alongside dimension blocks",
   const std::string entities = "0\nSECTION\n2\nENTITIES\n" + shape("SOLID", 1) +
       shape("TRACE", 10) + "0\nINSERT\n8\n0\n2\nMARK\n10\n20\n20\n20\n" + dim +
       "0\nENDSEC\n0\nEOF\n";
-  writeText(source.toStdString(), header + blocks + entities);
+  writeText(source.toStdString(), header + tables + blocks + entities);
   RS_FilterDXFRW filter;
   RS_Graphic graphic;
   REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
@@ -8983,12 +8986,45 @@ TEST_CASE("R12 model SOLID and TRACE survive alongside dimension blocks",
   CHECK(std::count_if(dimBlock->begin(), dimBlock->end(), [](const RS_Entity *entity) {
     return entity && entity->rtti() == RS2::EntitySolid;
   }) == 1);
+  auto *mark = graphic.getBlockList()->find("MARK");
+  REQUIRE(mark != nullptr);
+  RS_Entity *trace = nullptr;
+  for (RS_Entity *entity : *mark)
+    if (entity && entity->rtti() == RS2::EntitySolid &&
+        static_cast<RS_Solid *>(entity)->getData().corners[0].x > 2)
+      trace = entity;
+  REQUIRE(trace != nullptr);
+  const auto originalSidecar = trace->getDrwExtData();
+  auto malformedSidecar = originalSidecar;
+  malformedSidecar.push_back(std::make_shared<DRW_Variant>(1070, std::int32_t{123}));
+  trace->setDrwExtData(std::move(malformedSidecar));
+  const std::string sentinel = "preserve malformed TRACE destination";
+  writeText(saved.toStdString(), sentinel);
+  CHECK_FALSE(filter.fileExport(graphic, saved, RS2::FormatDXFRW12));
+  CHECK(lc::test::fileBytes(saved.toStdString()) == sentinel);
+  trace->setDrwExtData(originalSidecar);
+  trace->move(RS_Vector(2, 1));
   REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW12));
   CHECK(countRecords(saved.toStdString(), "SOLID") >= 2);
   const auto traces = lc::test::dxfRecords(saved.toStdString(), "TRACE");
-  REQUIRE(traces.size() == 1);
-  REQUIRE(traces.front().own(10).size() == 1);
-  CHECK(std::stod(traces.front().own(10).front()) == 10.0);
+  REQUIRE(traces.size() == 2);
+  CHECK(std::stod(traces[0].own(10).at(0)) == 5.0);
+  CHECK(std::stod(traces[0].own(20).at(0)) == 1.0);
+  CHECK(std::stod(traces[1].own(10).at(0)) == 10.0);
+  CHECK(std::stod(traces[0].own(39).at(0)) == 0.5);
+  CHECK(traces[0].own(1001) == std::vector<std::string>{"TESTAPP"});
+  CHECK(traces[0].own(1000) == std::vector<std::string>{"payload"});
+  std::vector<std::string> blockKinds;
+  bool inMark = false;
+  for (const auto &record : lc::test::dxfRecords(saved.toStdString())) {
+    if (record.type() == "BLOCK")
+      inMark = record.own(2) == std::vector<std::string>{"MARK"};
+    else if (record.type() == "ENDBLK")
+      inMark = false;
+    else if (inMark && (record.type() == "SOLID" || record.type() == "TRACE"))
+      blockKinds.push_back(record.type());
+  }
+  CHECK(blockKinds == std::vector<std::string>{"SOLID", "TRACE"});
   RS_Graphic reopened;
   REQUIRE(filter.fileImport(reopened, saved, RS2::FormatDXFRW));
   // The existing R12 writer represents dimensions as INSERTs of *D blocks.

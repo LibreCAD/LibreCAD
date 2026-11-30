@@ -3392,6 +3392,8 @@ private:
    *  the marker fall through to their lossy default write. */
   void reconstructTypedConversions(RS_EntityContainer *container,
                                    std::set<RS_Entity *> &consumed);
+  void reconstructTypedConversion(RS_Entity *entity,
+                                  std::set<RS_Entity *> &consumed);
 
   /** Reconstruct sidecars that each produce one native entity frame.
    *  Unlike mesh/polyface and MLINE reconstruction, these routes do not

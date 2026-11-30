@@ -8640,13 +8640,13 @@ findDwgTypedConversionFixedDescriptor(const RS_Entity *entity) {
   return std::nullopt;
 }
 
-bool hasDwgTypedConversionSidecar(const RS_Entity *entity) {
+bool hasDwgTypedConversionSidecar(const RS_Entity *entity, const char *onlyMarker = nullptr) {
   if (entity == nullptr || !entity->hasDrwExtData())
     return false;
   for (const auto &value : entity->getDrwExtData()) {
     std::string marker;
     if (readXDataMarker(value.get(), marker) == XDataReadResult::Valid &&
-        typedConversionSidecarKind(marker)) {
+        typedConversionSidecarKind(marker) && (!onlyMarker || marker == onlyMarker)) {
       return true;
     }
   }
@@ -20345,7 +20345,16 @@ void RS_FilterDXFRW::writeBlocks() {
       for (RS_Entity *e :
            lc::LC_ContainerTraverser{*blk, RS2::ResolveNone}.entities()) {
         if (!(e->getFlag(RS2::FlagDeleted)) && !consumedUnderlays.count(e)) {
-          writeEntity(e);
+          if (m_dxfW->getVersion() == DRW::AC1009 &&
+              hasDwgTypedConversionSidecar(e, kTraceMarker)) {
+            reconstructTypedConversion(e, consumedUnderlays);
+            if (m_writeFailed || !consumedUnderlays.count(e)) {
+              m_writeFailed = true;
+              return;
+            }
+          } else {
+            writeEntity(e);
+          }
         }
       }
       writeDxfShapes(blk->getName().toUtf8().toStdString());
@@ -37812,18 +37821,20 @@ void RS_FilterDXFRW::reconstructTypedConversions(
     RS_EntityContainer *container, std::set<RS_Entity *> &consumed) {
   if (!container)
     return;
-
   for (RS_Entity *e :
-       lc::LC_ContainerTraverser{*container, RS2::ResolveNone}.entities()) {
-    if (e->getFlag(RS2::FlagDeleted))
-      continue;
-    if (consumed.find(e) != consumed.end())
-      continue;
+       lc::LC_ContainerTraverser{*container, RS2::ResolveNone}.entities())
+    reconstructTypedConversion(e, consumed);
+}
+
+void RS_FilterDXFRW::reconstructTypedConversion(
+    RS_Entity *e, std::set<RS_Entity *> &consumed) {
+    if (e == nullptr || e->getFlag(RS2::FlagDeleted) || consumed.count(e) != 0)
+      return;
     auto meta = extractTypedConversionSidecar(e);
     if (!meta) {
       if (hasDwgTypedConversionSidecar(e))
         m_writeFailed = true;
-      continue;
+      return;
     }
 
     // Build the native DRW entity with full geometry. Attributes (layer,
@@ -37964,7 +37975,7 @@ void RS_FilterDXFRW::reconstructTypedConversions(
       circle.extPoint = meta->coords[1];
       if (circle.extPoint.x != 0.0 || circle.extPoint.y != 0.0 ||
           (circle.extPoint.z != 1.0 && circle.extPoint.z != -1.0)) {
-        continue;
+        return;
       }
       circle.thickness = meta->thickness;
       if (circle.extPoint.z < 0.0) {
@@ -37988,7 +37999,7 @@ void RS_FilterDXFRW::reconstructTypedConversions(
       arc.extPoint = meta->coords[1];
       if (arc.extPoint.x != 0.0 || arc.extPoint.y != 0.0 ||
           (arc.extPoint.z != 1.0 && arc.extPoint.z != -1.0)) {
-        continue;
+        return;
       }
       arc.thickness = meta->thickness;
       const double startAngle =
@@ -38079,7 +38090,6 @@ void RS_FilterDXFRW::reconstructTypedConversions(
       if (emitted)
         consumed.insert(e);
     }
-  }
 }
 
 bool RS_FilterDXFRW::reconstructSingleFrameSidecars(
