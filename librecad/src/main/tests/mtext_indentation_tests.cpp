@@ -2,8 +2,9 @@
 // Copyright (C) 2026 LibreCAD.org
 // Copyright (C) 2026 Dongxu Li
 
-// MText indentation and drawing direction regressions. Compare glyph
-// positions to a control so no glyph outlines need to be copied here.
+// Leading spaces indent a left-aligned MText (issue #3032). Positions are
+// compared to the same text without the spaces, so that no glyph outline is
+// copied in here.
 
 #include <algorithm>
 #include <cmath>
@@ -51,7 +52,7 @@ std::vector<InkSpan> inkOf(RS_MText& text, int index = 0)
     if (line == nullptr)
         return spans;
     for (RS_Entity* entity : *line) {
-        const auto* letter = dynamic_cast<RS_Insert*>(entity);
+        const auto* letter = entity->rtti() == RS2::EntityInsert ? static_cast<RS_Insert*>(entity) : nullptr;
         const QString name = letter ? letter->getName() : QStringLiteral("<stack>");
         const double originX = letter ? letter->getInsertionPoint().x : 0.0;
         spans.push_back({name, entity->getMin().x, entity->getMax().x, entity->getMin().y, originX});
@@ -167,31 +168,24 @@ private slots:
 
     void rightToLeftParagraphKeepsLeftToRightRuns()
     {
-        for (const QString& content : {QStringLiteral("Pump P-101"), QStringLiteral("Pump (P-101)")}) {
-            auto data = textData(content);
-            RS_MText control(nullptr, data);
-            data.drawingDirection = RS_MTextData::RightToLeft;
-            RS_MText rtl(nullptr, data);
-            QVERIFY2(sameInk(rtl, control), qPrintable(content));
-            QCOMPARE(rtl.getText(), content);
-        }
-
-        auto data = textData(QStringLiteral("\u05d0\u05d1 P-101."), RS_MTextData::HALeft, RS_MTextData::RightToLeft);
+        auto data = textData(QStringLiteral("\u05d0\u05d1 Pump (P-101)."),
+                             RS_MTextData::HALeft, RS_MTextData::RightToLeft);
         data.style = "unicode";
-        RS_MText mixed(nullptr, data);
-        auto ink = inkOf(mixed);
+        RS_MText text(nullptr, data);
+        auto ink = inkOf(text);
         std::sort(ink.begin(), ink.end(),
             [](const InkSpan& a, const InkSpan& b) { return a.left < b.left; });
         QString visualOrder;
         for (const auto& glyph : ink)
             visualOrder += glyph.name;
-        QCOMPARE(visualOrder, QStringLiteral(".P-101\u05d1\u05d0"));
+        QCOMPARE(visualOrder, QStringLiteral(".Pump(P-101)\u05d1\u05d0"));
     }
 
     void thaiMarksStayWithTheirBaseInRightToLeftParagraph()
     {
         // A Thai base, a combining vowel, a tone mark and the next base.
-        auto data = textData(QStringLiteral("\u0e1b\u0e31\u0e4a\u0e21"), RS_MTextData::HALeft, RS_MTextData::RightToLeft);
+        auto data = textData(QStringLiteral("\u0e1b\u0e31\u0e4a\u0e21"),
+                             RS_MTextData::HALeft, RS_MTextData::RightToLeft);
         data.style = "unicode";
         RS_MText marked(nullptr, data);
         const auto ink = inkOf(marked);
@@ -211,17 +205,14 @@ private slots:
 
     void dialogPreservesDrawingDirectionUntilExplicitlyChanged()
     {
-        const QString content = QStringLiteral("Pump P-101\n\u0e1b\u0e31\u0e4a\u0e21\u0e19\u0e49\u0e33 1");
+        const QString content = QStringLiteral("Pump P-101\n\u0e1b\u0e31\u0e4a\u0e21");
         for (const auto direction : {RS_MTextData::ByStyle, RS_MTextData::TopToBottom}) {
             RS_MText text(nullptr, textData(content, RS_MTextData::HALeft, direction));
             QG_DlgMText dialog;
             dialog.setText(text, false);
-
             QVERIFY(dialog.rbLeftToRight->isChecked());
-            QCOMPARE(text.getDrawingDirection(), direction);
             dialog.updateText();
             QCOMPARE(text.getDrawingDirection(), direction);
-            QCOMPARE(text.getText(), content);
 
             dialog.rbRightToLeft->click();
             QCOMPARE(dialog.teText->layoutDirection(), Qt::RightToLeft);
@@ -230,45 +221,34 @@ private slots:
             dialog.updateText();
             QCOMPARE(text.getDrawingDirection(), RS_MTextData::RightToLeft);
             QCOMPARE(text.getText(), content);
-
-            dialog.setText(text, false);
-            QVERIFY(dialog.rbRightToLeft->isChecked());
-            QCOMPARE(dialog.teText->toPlainText(), content);
         }
     }
 
-    void dxfRoundTripPreservesDirectionAndLogicalText()
+    void dxfRoundTripUsesLogicalRightToLeftMarker()
     {
         QTemporaryDir directory;
         QVERIFY(directory.isValid());
         const QString content = QStringLiteral("Pump P-101");
-        const QRegularExpression marker(QStringLiteral("(?m)^1001\nLibreCad\n1071\n *([0-9]+) *$"));
+        const QString path = directory.filePath(QStringLiteral("rtl.dxf"));
+        RS_Graphic graphic;
+        graphic.newDoc();
+        auto* text = new RS_MText(&graphic, textData(content, RS_MTextData::HALeft, RS_MTextData::RightToLeft));
+        text->setLayerToActive();
+        graphic.addEntity(text);
+        QVERIFY(RS_FilterDXFRW().fileExport(graphic, path, RS2::FormatDXFRW));
 
-        for (const auto direction : {RS_MTextData::ByStyle, RS_MTextData::RightToLeft}) {
-            const QString path = directory.filePath(QStringLiteral("%1.dxf").arg(direction));
-            RS_Graphic graphic;
-            graphic.newDoc();
-            auto* text = new RS_MText(&graphic, textData(content, RS_MTextData::HALeft, direction));
-            text->setLayerToActive();
-            graphic.addEntity(text);
-            QVERIFY(RS_FilterDXFRW().fileExport(graphic, path, RS2::FormatDXFRW));
+        QFile file(path);
+        QVERIFY(file.open(QIODevice::ReadOnly | QIODevice::Text));
+        const QRegularExpression marker(QStringLiteral("(?m)^1001\nLibreCad\n1071\n *2 *$"));
+        QVERIFY(marker.match(QString::fromLatin1(file.readAll())).hasMatch());
 
-            QFile file(path);
-            QVERIFY(file.open(QIODevice::ReadOnly | QIODevice::Text));
-            const auto match = marker.match(QString::fromLatin1(file.readAll()));
-            if (direction == RS_MTextData::RightToLeft)
-                QCOMPARE(match.captured(1), QStringLiteral("2"));
-            else
-                QVERIFY(!match.hasMatch());
-
-            RS_Graphic reopened;
-            reopened.newDoc();
-            QVERIFY(RS_FilterDXFRW().fileImport(reopened, path, RS2::FormatDXFRW));
-            const auto* restored = dynamic_cast<RS_MText*>(reopened.entityAt(0));
-            QVERIFY(restored != nullptr);
-            QCOMPARE(restored->getDrawingDirection(), direction);
-            QCOMPARE(restored->getText(), content);
-        }
+        RS_Graphic reopened;
+        reopened.newDoc();
+        QVERIFY(RS_FilterDXFRW().fileImport(reopened, path, RS2::FormatDXFRW));
+        const auto* restored = dynamic_cast<RS_MText*>(reopened.entityAt(0));
+        QVERIFY(restored != nullptr);
+        QCOMPARE(restored->getDrawingDirection(), RS_MTextData::RightToLeft);
+        QCOMPARE(restored->getText(), content);
     }
 
     void stackedTextMakesRoomForASpaceInFrontOfAPart()

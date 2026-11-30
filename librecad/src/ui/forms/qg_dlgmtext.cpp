@@ -119,10 +119,7 @@ void QG_DlgMText::init() {
     teText->QFrame::setFrameStyle(QFrame::Box|QFrame::Plain);
     teText->installEventFilter(this);
 
-    // Wire up the LTR/RTL radio buttons. Connecting only rbLeftToRight is
-    // sufficient — the radio buttons are mutually exclusive, so toggling
-    // either fires the off-edge of rbLeftToRight (or its on-edge), and our
-    // slot reads the current state via isChecked().
+    // The buttons are auto-exclusive, so one connection suffices.
     connect(rbLeftToRight, &QRadioButton::toggled,
             this, &QG_DlgMText::layoutDirectionChanged);
 }
@@ -286,8 +283,7 @@ void QG_DlgMText::setText(RS_MText& t, bool isNew) {
     {
         QSignalBlocker bL(rbLeftToRight);
         QSignalBlocker bR(rbRightToLeft);
-        rbLeftToRight->setChecked(leftToRight);
-        rbRightToLeft->setChecked(!leftToRight);
+        (leftToRight ? rbLeftToRight : rbRightToLeft)->setChecked(true);
     }
     teText->setPlainText(str);
     applyDirectionVisuals();
@@ -319,12 +315,11 @@ void QG_DlgMText::updateText() {
         text->setLineSpacingFactor(leLineSpacingFactor->text().toDouble());
         text->setAlignment(getAlignment());
         text->setAngle(RS_Math::deg2rad(leAngle->text().toDouble()));
-        const bool rightToLeft = rbRightToLeft->isChecked();
-        const bool wasRightToLeft =
-            text->getDrawingDirection() == RS_MTextData::RightToLeft;
-        if (isNew || rightToLeft != wasRightToLeft) {
-            text->setDrawingDirection(rightToLeft ? RS_MTextData::RightToLeft
-                                                 : RS_MTextData::LeftToRight);
+        const bool leftToRight = rbLeftToRight->isChecked();
+        const bool wasLeftToRight = text->getDrawingDirection() != RS_MTextData::RightToLeft;
+        if (isNew || leftToRight != wasLeftToRight) {
+            text->setDrawingDirection(leftToRight ? RS_MTextData::LeftToRight
+                                                 : RS_MTextData::RightToLeft);
         }
     }
     if (text && !isNew) {
@@ -432,11 +427,10 @@ void QG_DlgMText::saveText() {
 }
 
 void QG_DlgMText::save(const QString& fn) {
-    const QString text = teText->toPlainText();
     QFile f(fn);
     if (f.open(QIODevice::WriteOnly)) {
         QTextStream t(&f);
-        t << text;
+        t << teText->toPlainText();
         f.close();
     }
 }
@@ -464,9 +458,6 @@ void QG_DlgMText::insertChar() {
 }
 
 void QG_DlgMText::layoutDirectionChanged() {
-    const bool leftToRight = rbLeftToRight->isChecked();
-    rbRightToLeft->setChecked(!leftToRight);
-
     applyDirectionVisuals();
 }
 
@@ -483,8 +474,7 @@ void QG_DlgMText::applyDirectionVisuals() {
     option.setTextDirection(direction);
     doc->setDefaultTextOption(option);
 
-    // Stamp per-block layout direction so already-typed blocks reflow now —
-    // setDefaultTextOption alone only governs future content.
+    // Override explicit paragraph directions from pasted rich text.
     QSignalBlocker textBlocker(teText);
     QTextCursor cursor(doc);
     cursor.beginEditBlock();

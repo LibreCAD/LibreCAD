@@ -2698,8 +2698,7 @@ void RS_FilterDXFRW::writeMText(RS_MText* t) {
         if (t->getDrawingDirection() == RS_MTextData::RightToLeft) {
             text->extData.push_back(std::make_shared<DRW_Variant>(
                 1001, std::string("LibreCad")));
-            // Match master's marker for logical RTL text. Older stable releases
-            // also recognize it because they accept any nonzero RTL marker.
+            // Use the logical RTL marker understood by master.
             text->extData.push_back(
                 std::make_shared<DRW_Variant>(1071, dint32{2}));
         }
