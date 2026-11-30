@@ -8031,6 +8031,14 @@ void RS_FilterDXFRW::addBlock(const DRW_Block &data) {
       if (isXref) {
         m_xrefBlockNames.insert(name);
         if (!data.xrefPath.empty()) {
+          // A listener can remove this block and throw from embedXref. The
+          // codec balances endBlock during exception cleanup, so never leave
+          // that callback pointing at an already-freed container.
+          const auto resetRemovedBlock = qScopeGuard([this, block, blockId] {
+            if (m_currentContainer == block &&
+                !isLiveImportBlock(m_graphic, block, blockId))
+              m_currentContainer = m_dummyContainer ? m_dummyContainer : m_graphic;
+          });
           embedXref(block, blockId, QString::fromUtf8(data.xrefPath.c_str()), name);
           if (!isLiveImportBlock(m_graphic, block, blockId)) {
             m_currentContainer = m_dummyContainer;
