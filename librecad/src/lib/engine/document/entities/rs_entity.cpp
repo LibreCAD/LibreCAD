@@ -1169,6 +1169,10 @@ void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
     DRW_Coord coord = *item->content.v;
     if (!transform(code, coord))
       continue;
+    if (!std::isfinite(coord.x) || !std::isfinite(coord.y) || !std::isfinite(coord.z)) {
+      updatedNeedsReview = true;
+      continue;
+    }
     auto copy = std::make_shared<DRW_Variant>(*item);
     *copy->content.v = coord;
     item = std::move(copy);

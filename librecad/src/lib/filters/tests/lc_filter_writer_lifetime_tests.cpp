@@ -6,6 +6,7 @@
 ****************************************************************************/
 #include "rs_filterdxfrw.h"
 #include "rs_graphic.h"
+#include "rs_line.h"
 #include "rs_text.h"
 #include "rs_settings.h"
 #include "rs_debug.h"
@@ -15,6 +16,8 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QTemporaryDir>
+#include <cmath>
+#include <limits>
 #include <stdexcept>
 
 namespace {
@@ -248,4 +251,112 @@ TEST_CASE("Callback exceptions release the writer and allow same-instance cross-
         REQUIRE(output.dimStyleTargetVersion() == DRW::UNKNOWNV);
         verifySaved(path, retryFormat);
     }
+}
+
+namespace {
+class XDataTransformLine : public RS_Line {
+public:
+    XDataTransformLine(RS_EntityContainer* parent = nullptr)
+        : RS_Line(parent, RS_Vector{0, 0}, RS_Vector{1, 1}) {}
+    using RS_Entity::translateDrwExtData;
+    using RS_Entity::rotateDrwExtData;
+    using RS_Entity::scaleDrwExtData;
+    using RS_Entity::stretchDrwExtData;
+    using RS_Entity::mirrorDrwExtData;
+};
+}
+
+TEST_CASE("XDATA transforms retain unrepresentable results for review",
+          "[xdata][nonfinite-transform]") {
+    const auto operation = GENERATE(0, 1, 2, 3, 4, 5);
+    CAPTURE(operation);
+    XDataTransformLine line;
+    const DRW_Coord original = operation == 1
+        ? DRW_Coord{1.5e308, 1.5e308, 0}
+        : operation == 5 ? DRW_Coord{1, 2, 1e308}
+                                          : DRW_Coord{1e308, 0, 0};
+    auto item = std::make_shared<DRW_Variant>(1011, original);
+    auto unselected = std::make_shared<DRW_Variant>(1010, DRW_Coord{7, 8, 9});
+    auto finite = std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 0});
+    line.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("TESTAPP")), item, unselected, finite});
+    switch (operation) {
+    case 0: line.translateDrwExtData(RS_Vector{1e308, 0}); break;
+    case 1: line.rotateDrwExtData(RS_Vector{0, 0}, RS_Vector{std::sqrt(0.5), std::sqrt(0.5)}); break;
+    case 2: line.scaleDrwExtData(RS_Vector{0, 0}, RS_Vector{2, 2}); break;
+    case 3: line.stretchDrwExtData(RS_Vector{9e307, -1}, RS_Vector{1.1e308, 1}, RS_Vector{1e308, 0}); break;
+    case 4: line.mirrorDrwExtData(RS_Vector{0, 0}, RS_Vector{1e308, 1}); break;
+    case 5: line.translateDrwExtData(RS_Vector{0, 0, 1e308}); break;
+    }
+    REQUIRE(line.drwExtDataNeedsReview());
+    REQUIRE(line.getDrwExtData()[1] == item);
+    CHECK(item->content.v->x == original.x);
+    CHECK(item->content.v->y == original.y);
+    CHECK(item->content.v->z == original.z);
+    CHECK(line.getDrwExtData()[2] == unselected);
+    const auto& finiteResult = line.getDrwExtData()[3];
+    REQUIRE(finiteResult->content.v);
+    CHECK(std::isfinite(finiteResult->content.v->x));
+    CHECK(std::isfinite(finiteResult->content.v->y));
+    CHECK(std::isfinite(finiteResult->content.v->z));
+    CHECK((finiteResult == finite) == (operation == 3));
+}
+
+TEST_CASE("XDATA nonfinite input is reviewed only when selected",
+          "[xdata][nonfinite-transform]") {
+    XDataTransformLine line;
+    auto invalid = std::make_shared<DRW_Variant>(1011,
+        DRW_Coord{1, 2, std::numeric_limits<double>::infinity()});
+    line.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("TESTAPP")), invalid});
+    line.stretchDrwExtData(RS_Vector{10, 10}, RS_Vector{20, 20}, RS_Vector{1, 0});
+    CHECK_FALSE(line.drwExtDataNeedsReview());
+    CHECK(line.getDrwExtData()[1] == invalid);
+    line.translateDrwExtData(RS_Vector{1, 0});
+    CHECK(line.drwExtDataNeedsReview());
+    CHECK(line.getDrwExtData()[1] == invalid);
+    CHECK(invalid->content.v->x == 1);
+    CHECK(std::isinf(invalid->content.v->z));
+}
+
+TEST_CASE("XDATA overflow refuses export and clean snapshot retries",
+          "[xdata][nonfinite-transform][retry]") {
+    settings();
+    QTemporaryDir directory; REQUIRE(directory.isValid());
+    const auto path = directory.filePath(QStringLiteral("out.dxf"));
+    RS_Graphic graphic; graphic.initForNewDocument();
+    auto* line = new XDataTransformLine(&graphic);
+    line->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("TESTAPP")),
+                         std::make_shared<DRW_Variant>(1011, DRW_Coord{1e308, 0, 0})});
+    graphic.addEntity(line);
+    std::unique_ptr<RS_Entity> clean(line->clone());
+    line->translateDrwExtData(RS_Vector{1e308, 0});
+    REQUIRE(line->drwExtDataNeedsReview());
+    CHECK_FALSE(clean->drwExtDataNeedsReview());
+    CHECK(clean->getDrwExtData()[1]->content.v->x == 1e308);
+    QFile output(path); REQUIRE(output.open(QIODevice::WriteOnly));
+    REQUIRE(output.write("existing destination") == 20); output.close();
+    RS_FilterDXFRW writer;
+    std::vector<RS2::FormatType> formats{RS2::FormatDXFRW12, RS2::FormatDXFRW2018};
+#ifdef DWGSUPPORT
+    formats.push_back(RS2::FormatDWG2013);
+#endif
+    for (const auto format : formats) {
+        CHECK_FALSE(writer.fileExport(graphic, path, format));
+        REQUIRE(output.open(QIODevice::ReadOnly));
+        CHECK(output.readAll() == "existing destination"); output.close();
+    }
+    line->markDeleted();
+    graphic.addEntity(clean.release());
+    REQUIRE(writer.fileExport(graphic, path, RS2::FormatDXFRW2018));
+    RS_Graphic reopened; RS_FilterDXFRW reader;
+    REQUIRE(reader.fileImport(reopened, path, RS2::FormatDXFRW2018));
+    bool found = false;
+    for (auto* entity : reopened) {
+        if (!entity || entity->rtti() != RS2::EntityLine) continue;
+        for (const auto& item : entity->getDrwExtData()) {
+            if (!item || item->code() != 1011 || !item->content.v) continue;
+            found = true;
+            CHECK(item->content.v->x == 1e308);
+        }
+    }
+    CHECK(found);
 }
