@@ -21998,7 +21998,7 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
         void addDwgFramePublication(const DRW_DwgFramePublication &source) override {
             auto value = source;
             if (mutateEmptyControl && value.m_resolvedType == DRW::DwgViewControlObjectType)
-                value.m_controlHandles.push_back(0xABCDEu);
+                value.m_controlHandles.push_back(0x10u); // Existing generated LTYPE frame.
             RS_FilterDXFRW::addDwgFramePublication(value);
         }
 #ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
@@ -23225,11 +23225,15 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     }
 #endif
 #if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR) && defined(LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK)
+    writeText(output.string(), sentinel);
     filter.mutateEmptyControl = true;
     RS_Graphic badControlImport;
     REQUIRE(filter.fileImport(badControlImport, QString::fromUtf8(input), RS2::FormatDWG2010));
+    CHECK(badControlImport.dwgAdvancedMetadata().buildDwgSourceGraph().complete());
     CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(badControlImport.dwgAdvancedMetadata()));
+    const auto finalizationsBeforeBadControl = filter.finalizations;
     CHECK_FALSE(filter.fileExport(badControlImport, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    CHECK(filter.finalizations == finalizationsBeforeBadControl);
     CHECK(preserved());
     filter.mutateEmptyControl = false;
 #endif
@@ -23248,6 +23252,7 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
 #ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
     CHECK(lcAc1024LineMaterialDeliveryForTest(retryImport.dwgAdvancedMetadata()));
     CHECK_FALSE(filter.fileExport(retryImport, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    if (expectStaged) CHECK(filter.finalizations == finalizationsBeforeBadControl + 1u);
     CHECK(preserved());
 #else
     CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(retryImport.dwgAdvancedMetadata()));
