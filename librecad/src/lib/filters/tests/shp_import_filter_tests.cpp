@@ -335,7 +335,8 @@ TEST_CASE("RS_FilterSHP: DBF text is read in the code page the DBF declares",
     // quote, the ligature, the dash and the euro sign.  It has none for the
     // byte 0x81, which stays U+0081.  Of the Shift-JIS label, U+4E88 ends in
     // the byte 0x5C, a backslash, the half-width katakana are one byte each,
-    // and \U+7BA1 is a code in DXF but text in a shapefile.
+    // and \U+7BA1 is a code in DXF but text in a shapefile: the MText holds
+    // its backslash escaped.
     const Fixture western{
         nullptr, QStringLiteral("Rue de l\u2019\u00C9glise"),
         QStringLiteral("N\u0153ud"),
@@ -345,7 +346,7 @@ TEST_CASE("RS_FilterSHP: DBF text is read in the code page the DBF declares",
         {"cp1252_ldid.shp", western.layer, western.lineType, western.label},
         {"cp932_cpg.shp", QStringLiteral("\u9053\u8DEF"),
          QStringLiteral("\u7834\u7DDA"),
-         QStringLiteral("\u4E88\u5B9A\uFF76\uFF9E\uFF7D\u7BA1\\U+7BA1")},
+         QStringLiteral("\u4E88\u5B9A\uFF76\uFF9E\uFF7D\u7BA1\\\\U+7BA1")},
         {"cp1250_ldid.shp", QStringLiteral("\u0160achta"),
          QStringLiteral("p\u0159eru\u0161ovan\u00E1"),
          QStringLiteral("\u017Dlu\u0165ou\u010Dk\u00FD k\u016F\u0148")},

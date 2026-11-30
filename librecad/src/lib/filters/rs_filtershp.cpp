@@ -457,12 +457,17 @@ void emitLabel(RS_Graphic& g, RS_Layer* layer,
                double x, double y, double z,
                const QString& text, double height) {
     if (text.isEmpty()) return;
+    // the value is plain text: backslashes and braces would be MTEXT codes
+    const QString content = QString(text)
+                                .replace(QLatin1Char('\\'), QStringLiteral("\\\\"))
+                                .replace(QLatin1Char('{'), QStringLiteral("\\{"))
+                                .replace(QLatin1Char('}'), QStringLiteral("\\}"));
     RS_MTextData d(RS_Vector(x + height * 0.5, y + height * 0.5, z),
                    height, /*width=*/0.0,
                    RS_MTextData::VABottom, RS_MTextData::HALeft,
                    RS_MTextData::LeftToRight, RS_MTextData::AtLeast,
                    /*lineSpacingFactor=*/1.0,
-                   text, /*style=*/"standard", /*angle=*/0.0,
+                   content, /*style=*/"standard", /*angle=*/0.0,
                    RS2::NoUpdate);
     auto* m = new RS_MText(&g, d);
     m->setLayer(layer);

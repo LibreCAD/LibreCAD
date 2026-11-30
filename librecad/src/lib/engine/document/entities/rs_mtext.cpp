@@ -30,6 +30,9 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <limits>
+
+#include <QLocale>
 
 #include "rs_debug.h"
 #include "rs_font.h"
@@ -602,6 +605,46 @@ int RS_MText::getNumberOfLines() const {
     });
 }
 
+QString RS_MText::widthFactorCommand(const double factor) {
+    if (factor == 1.0) {
+        return {};
+    }
+
+    // "\W" reads no exponent. Start with Qt's shortest round-tripping form,
+    // then expand scientific notation to a plain decimal.
+    QString value = QString::number(factor, 'g', QLocale::FloatingPointShortest);
+    qsizetype exponentAt = value.indexOf(QLatin1Char('e'));
+    if (exponentAt < 0) {
+        exponentAt = value.indexOf(QLatin1Char('E'));
+    }
+    if (exponentAt >= 0) {
+        const int exponent = value.mid(exponentAt + 1).toInt();
+        QString significand = value.left(exponentAt);
+        const bool negative = significand.startsWith(QLatin1Char('-'));
+        if (negative) {
+            significand.remove(0, 1);
+        }
+        const qsizetype pointAt = significand.indexOf(QLatin1Char('.'));
+        const qsizetype decimalAt = pointAt < 0 ? significand.size() : pointAt;
+        significand.remove(QLatin1Char('.'));
+        const qsizetype expandedAt = decimalAt + exponent;
+        if (expandedAt <= 0) {
+            value = QStringLiteral("0.") + QString(-expandedAt, QLatin1Char('0')) + significand;
+        }
+        else if (expandedAt >= significand.size()) {
+            value = significand + QString(expandedAt - significand.size(), QLatin1Char('0'));
+        }
+        else {
+            significand.insert(expandedAt, QLatin1Char('.'));
+            value = significand;
+        }
+        if (negative) {
+            value.prepend(QLatin1Char('-'));
+        }
+    }
+    return QStringLiteral("\\W%1;").arg(value);
+}
+
 /**
  * The content of an MText on one line, without its codes.
  *
@@ -690,6 +733,7 @@ QString RS_MText::toPlainLine(const QString& text) {
 
             case 'P': // new paragraph
             case 'N': // new column
+            case 'X': // wrap at the dimension line
                 lineBreak = true;
                 commandEnd = i + 1;
                 break;
@@ -705,7 +749,6 @@ QString RS_MText::toPlainLine(const QString& text) {
             case 'o':
             case 'K': // strike through
             case 'k':
-            case 'X': // wrap at the dimension line
                 commandEnd = i + 1;
                 break;
 
@@ -803,6 +846,11 @@ void RS_MText::update() {
   // flushBidiLine(); see the comment on LC_BidiSegment in the header.
   std::vector<LC_BidiSegment> segments;
 
+    // horizontal scale of the glyphs and their advances, set by "\W<factor>;"
+    double widthFactor{1.0};
+    // the width factor and the font in front of each group "{...}" that is open
+    std::vector<std::pair<double, RS_Font*>> groups;
+
   auto closeLine = [&]() {
     const double leadingAdvance = flushBidiLine(*oneLine, segments, letterSpace, letterPos);
     updateAddLine(oneLine, lineCounter++, leadingAdvance);
@@ -810,20 +858,29 @@ void RS_MText::update() {
     letterPos = RS_Vector(0.0, -9.0);
   };
     for (decltype(m_data.text.length()) i = 0; i < m_data.text.length(); ++i) {
-        auto remaining = m_data.text.mid(i);
-        // Handle \F not followed by {<codePage>}
-        if (remaining.startsWith(R"(\F)") && remaining.indexOf(R"(^\\[Ff]\{[\d\w]*\})") != 0) {
-            segments.push_back(
-          {LC_BidiSegment::Char, m_data.text.at(i), font, 0.0, {}, {}});
-            continue;
-        }
-        if (remaining.startsWith(R"(\\)")) {
+        if (QStringView(m_data.text).mid(i).startsWith(QLatin1StringView(R"(\\)"))) {
             // Allow escape '\', needed to support "\S" and "\P" in string
             // "\S" is used for super/subscripts
             // "\P" is used to start a new line
             // "\\S" and "\\P" to get literal strings "\S" and "\P"
             segments.push_back(
-          {LC_BidiSegment::Char, m_data.text.at(i++), font, 0.0, {}, {}});
+          {LC_BidiSegment::Char, m_data.text.at(i++), font, 0.0, {}, {}, widthFactor});
+            continue;
+        }
+
+        // MText groups scope formatting commands. Raw braces delimit the
+        // group and are not glyphs; escaped "\{" and "\}" are handled below
+        // as literal braces.
+        if (m_data.text.at(i) == QChar('{')) {
+            groups.emplace_back(widthFactor, font);
+            continue;
+        }
+        if (m_data.text.at(i) == QChar('}')) {
+            if (!groups.empty()) {
+                widthFactor = groups.back().first;
+                font = groups.back().second;
+                groups.pop_back();
+            }
             continue;
         }
 
@@ -836,13 +893,13 @@ void RS_MText::update() {
             case 0x20:
                 // Space:
                 segments.push_back(
-          {LC_BidiSegment::Space, QChar(' '), nullptr, spaceWidth, {}, {}});
+          {LC_BidiSegment::Space, QChar(' '), nullptr, spaceWidth * widthFactor, {}, {}});
                 break;
 
             case 0x09:
                 // Tab: advances to the next tab stop, see flushBidiLine()
                 segments.push_back(
-          {LC_BidiSegment::Tab, QChar('\t'), nullptr, g_rightToLeftTabSpaces * spaceWidth, {}, {}});
+          {LC_BidiSegment::Tab, QChar('\t'), nullptr, g_rightToLeftTabSpaces * spaceWidth * widthFactor, {}, {}});
                 break;
 
             case 0x5C: {
@@ -860,7 +917,9 @@ void RS_MText::update() {
       // non-BMP unit correctly falls to default (--i).
       char16_t ch{m_data.text.at(i).unicode()};
                 switch (ch) {
-                    case 'P':
+                    case 'P': // new paragraph
+                    case 'N': // new column: there are no columns, the text goes on below
+                    case 'X': // the part below a dimension line
                         closeLine();
                         handled = true;
                         break;
@@ -879,19 +938,84 @@ void RS_MText::update() {
                         break;
                     } // inner case 'p'
 
+                    case 'L': // underline, overline, strike through on and off:
+                    case 'l': // not drawn yet
+                    case 'O':
+                    case 'o':
+                    case 'K':
+                    case 'k':
+                        handled = true;
+                        break;
+
+                    case '~': // a space that does not break
+                        segments.push_back(
+          {LC_BidiSegment::Space, QChar(' '), nullptr, spaceWidth * widthFactor, {}, {}});
+                        handled = true;
+                        break;
+
+                    case 'W': // width factor "\W0.8;", or relative to the current one "\W0.8x;"
+                    case 'H': // height, tracking, oblique angle, colour, alignment in the
+                    case 'T': // line: not applied yet, and not drawn, as toPlainLine() reads them
+                    case 'Q':
+                    case 'C':
+                    case 'c':
+                    case 'A': {
+                        const qsizetype commandEnd = valueCommandEnd(m_data.text, i);
+                        if (commandEnd < 0) {
+                            // not a command: drawn like any other text
+                            --i;
+                            break;
+                        }
+                        if (ch == 'W') {
+                            QString value = m_data.text.mid(i + 1, commandEnd - i - 1);
+                            const bool relative = value.endsWith(QChar('x'));
+                            if (relative) {
+                                value.chop(1);
+                            }
+                            bool ok = false;
+                            const double factor = value.toDouble(&ok) * (relative ? widthFactor : 1.0);
+                            // a command that sets no width, such as "\W0;", is not drawn either
+                            if (ok && std::isfinite(factor) && factor > RS_TOLERANCE) {
+                                widthFactor = factor;
+                            }
+                        }
+                        i = commandEnd;
+                        handled = true;
+                        break;
+                    }
+
+                    case '{':
+                    case '}':
+                        // "\{" and "\}": a brace of the text, which opens or
+                        // closes no group
+                        segments.push_back(
+          {LC_BidiSegment::Char, m_data.text.at(i), font, 0.0, {}, {}, widthFactor});
+                        handled = true;
+                        break;
+
                     case 'f':
                     case 'F': {
                         // font change
                         //  \f{symbol} changes font to symbol
                         //  \f{} sets font to standard
                         ++i;
-                        if (i >= m_data.text.size() || '{' != m_data.text.at(i).unicode()) {
-                            --i;
+                        if (ch == 'F' || i >= m_data.text.size() || '{' != m_data.text.at(i).unicode()) {
+                            // a font of the file, such as "\fArial|b0|i0|c0|p34;" or
+                            // "\Fromans.shx;": not applied yet, and not drawn
+                            const qsizetype commandEnd = fontCommandEnd(m_data.text, i);
+                            if (commandEnd < 0) {
+                                // not a command: drawn like any other text, from its backslash
+                                i -= 2;
+                                break;
+                            }
+                            i = commandEnd;
                             continue;
                         }
 
-                        const qsizetype j{m_data.text.indexOf('}', i)};
-                        if (j > i) {
+                        const qsizetype closing =
+                            QStringView(m_data.text).mid(i + 1, g_maxInlineCommandLength).indexOf(QChar('}'));
+                        if (closing >= 0) {
+                            const qsizetype j = i + 1 + closing;
                             QString fontName = m_data.text.mid(i + 1, j - i - 1);
 
                             const auto requestedFont = RS_FONTLIST->requestFont(fontName);
@@ -934,6 +1058,7 @@ void RS_MText::update() {
         stack.kind = LC_BidiSegment::Stack;
         stack.upperText = std::move(upperText);
         stack.lowerText = std::move(lowerText);
+        stack.widthFactor = widthFactor;
         segments.push_back(std::move(stack));
         handled = true;
 
@@ -955,7 +1080,7 @@ void RS_MText::update() {
             default: {
                 // One Letter:
                 segments.push_back(
-          {LC_BidiSegment::Char, m_data.text.at(i), font, 0.0, {}, {}});
+          {LC_BidiSegment::Char, m_data.text.at(i), font, 0.0, {}, {}, widthFactor});
                 break;
             } // outer default
         } // outer switch (m_data.text.at(i).unicode())
@@ -1091,9 +1216,9 @@ double RS_MText::flushBidiLine(LC_TextLine &oneLine,
           if (category == QChar::Mark_NonSpacing ||
               category == QChar::Mark_Enclosing) {
             auto markPosition = clusterOrigin;
-            addLetter(oneLine, glyph, *segFont, letterSpace, markPosition);
+            addLetter(oneLine, glyph, *segFont, letterSpace, markPosition, seg.widthFactor);
           } else {
-            addLetter(oneLine, glyph, *segFont, letterSpace, letterPosition);
+            addLetter(oneLine, glyph, *segFont, letterSpace, letterPosition, seg.widthFactor);
           }
         }
         break;
@@ -1134,10 +1259,12 @@ double RS_MText::flushBidiLine(LC_TextLine &oneLine,
       case LC_BidiSegment::Stack: {
         // The parts are measured from where they start, so that blanks in front
         // of a numerator widen the stack rather than push it into what follows.
+        // The parts are texts of their own: they get the width factor too.
+        const QString widthPrefix = widthFactorCommand(seg.widthFactor);
         double upperWidth = 0.0;
         if (!seg.upperText.isEmpty()) {
           RS_MText *upper = createUpperLower(
-              seg.upperText, m_data, letterPosition + RS_Vector{0., 9.});
+              widthPrefix + seg.upperText, m_data, letterPosition + RS_Vector{0., 9.});
           oneLine.addEntity(upper);
           upper->reparent(&oneLine);
           upperWidth = upper->getUsedTextWidth();
@@ -1145,13 +1272,13 @@ double RS_MText::flushBidiLine(LC_TextLine &oneLine,
         double lowerWidth = 0.0;
         if (!seg.lowerText.isEmpty()) {
           RS_MText *lower = createUpperLower(
-              seg.lowerText, m_data, letterPosition + RS_Vector{0., 4.});
+              widthPrefix + seg.lowerText, m_data, letterPosition + RS_Vector{0., 4.});
           oneLine.addEntity(lower);
           lower->reparent(&oneLine);
           lowerWidth = lower->getUsedTextWidth();
         }
         letterPosition.x += std::max(upperWidth, lowerWidth);
-        letterPosition += letterSpace;
+        letterPosition.x += letterSpace.x * seg.widthFactor;
         break;
       }
       }
@@ -1287,14 +1414,16 @@ void RS_MText::rotateLinesRefs() const {
  * @param letterSpace the letter width to use
  * @param letterPosition the current letter position; will be updated
  * after addition
+ * @param widthFactor horizontal scale of the letter and its advance
  *
  */
-void RS_MText::addLetter(LC_TextLine& oneLine, QString letterText, RS_Font& font, const RS_Vector& letterSpace, RS_Vector& letterPosition) {
+void RS_MText::addLetter(LC_TextLine& oneLine, QString letterText, RS_Font& font, const RS_Vector& letterSpace, RS_Vector& letterPosition,
+                         const double widthFactor) {
     RS_Font* glyphFont = RS_FONTLIST->fontForLetter(font, letterText);
 
     LC_LOG << "RS_MText::update: insert a letter at pos:(" << letterPosition.x << ", " << letterPosition.y << ")";
 
-    const RS_InsertData d(letterText, letterPosition, RS_Vector(1.0, 1.0), 0.0, 1, 1,
+    const RS_InsertData d(letterText, letterPosition, RS_Vector(widthFactor, 1.0), 0.0, 1, 1,
                     RS_Vector(0.0, 0.0), glyphFont->getLetterList(), RS2::NoUpdate);
 
     const auto letterEntity{new RS_Insert(this, d)};
@@ -1304,7 +1433,8 @@ void RS_MText::addLetter(LC_TextLine& oneLine, QString letterText, RS_Font& font
     letterEntity->forcedCalculateBorders();
 
     // Add spacing, if the font is actually wider than word spacing
-    double actualWidth = letterEntity->getMax().x - letterEntity->getMin().x;
+    // measured at normal width, so the rounding below does not depend on the factor
+    double actualWidth = (letterEntity->getMax().x - letterEntity->getMin().x) / widthFactor;
     if (actualWidth >= font.getWordSpacing() + RS_TOLERANCE) {
       const double letterSpacing = std::max(1., letterSpace.x);
       const double wordSpacing = font.getWordSpacing();
@@ -1312,12 +1442,12 @@ void RS_MText::addLetter(LC_TextLine& oneLine, QString letterText, RS_Font& font
     }
     LC_LOG << __LINE__ << ": actualWidth: " << actualWidth;
 
-    letterPosition.x += actualWidth;
+    letterPosition.x += actualWidth * widthFactor;
 
     oneLine.addEntity(letterEntity);
 
     // next letter position:
-    letterPosition += letterSpace;
+    letterPosition.x += letterSpace.x * widthFactor;
 }
 
 RS_MText* RS_MText::createUpperLower(QString text, const RS_MTextData& data, const RS_Vector& position) {

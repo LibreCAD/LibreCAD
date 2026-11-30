@@ -1823,6 +1823,31 @@ TEST_CASE("DXF filter preserves MTEXT OCS frame and x-axis vector",
   std::filesystem::remove(out2);
 }
 
+// The fonts, heights and colours of an MTEXT were lost on every save: the
+// import took their "{\f", "{\H" and "{\C" groups apart. A TEXT of R12 gets
+// the text without them.
+TEST_CASE("DXF filter keeps the groups and format commands of MTEXT",
+          "[dxf][roundtrip][filter][mtext]") {
+  ensureSettings();
+  const std::string content =
+      R"({\fArial|b1|i0|c0|p34;Title} {\H2x;\C1;big} {\C1;\W0.8;narrow}wide \T1.2;\LA\l)";
+  const std::string src = tmpFile("mtext_codes_src.dxf");
+  const std::string out = tmpFile("mtext_codes_out.dxf");
+  const std::string out12 = tmpFile("mtext_codes_out12.dxf");
+  writeText(src, "0\nSECTION\n2\nENTITIES\n0\nMTEXT\n8\n0\n10\n1.0\n20\n2.0\n30\n0.0\n"
+                 "40\n2.0\n41\n10.0\n71\n1\n72\n1\n1\n" + content + "\n0\nENDSEC\n0\nEOF\n");
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(src), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  REQUIRE(RS_FilterDXFRW().fileExport(graphic, QString::fromStdString(out12), RS2::FormatDXFRW12));
+  CHECK(recordGroupValues(out, "MTEXT", "1") == std::vector<std::string>{content});
+  CHECK(recordGroupValues(out12, "TEXT", "1") == std::vector<std::string>{"Title big narrowwide A"});
+  std::filesystem::remove(src);
+  std::filesystem::remove(out);
+  std::filesystem::remove(out12);
+}
+
 TEST_CASE("DXF imports expand INSERTs after complete and partial reads",
           "[dxf][filter][partial][insert]") {
   ensureSettings();

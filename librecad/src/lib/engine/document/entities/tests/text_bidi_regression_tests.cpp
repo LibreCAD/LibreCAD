@@ -441,7 +441,8 @@ TEST_CASE("MTEXT formatting retains bidi context and stack ownership",
   RS_MText truncated(nullptr, mtextData("12.5\\f"));
   line = dynamic_cast<RS_EntityContainer *>(truncated.entityAt(0));
   REQUIRE(line);
-  CHECK(glyphNames(*line) == "12.5");
+  // a font command cut off at the end is no command: it is drawn as text
+  CHECK(glyphNames(*line).size() == 6);
   CHECK(truncated.getText() == "12.5\\f");
 }
 

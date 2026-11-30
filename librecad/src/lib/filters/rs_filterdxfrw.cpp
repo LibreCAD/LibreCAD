@@ -12990,7 +12990,7 @@ void RS_FilterDXFRW::buildInsertAttribPlan() {
       return true;
     return text->rtti() == RS2::EntityText
                ? static_cast<const RS_Text *>(text)->getText().isEmpty()
-               : static_cast<const RS_MText *>(text)->getText().isEmpty();
+               : RS_MText::toPlainLine(static_cast<const RS_MText *>(text)->getText()).isEmpty();
   };
   const auto scan = [this, &showsNothing](RS_EntityContainer *container) {
     if (container == nullptr)
@@ -32205,8 +32205,10 @@ void RS_FilterDXFRW::writeMText(const RS_MText *t) {
       dist = dist * -1;
     }
     for (int i = 0; i < txtList.size(); ++i) {
-      if (!txtList.at(i).isEmpty()) {
-        text->text = toDxfString(txtList.at(i), m_dwgW == nullptr).toUtf8().data();
+      // a TEXT holds no MTEXT codes
+      const QString line = RS_MText::toPlainLine(txtList.at(i));
+      if (!line.isEmpty()) {
+        text->text = toDxfString(line, m_dwgW == nullptr).toUtf8().data();
         RS_Vector inc = RS_Vector::polar(dist * i, t->getAngle() + M_PI_2);
         if (setSec) {
           text->secPoint.x += inc.x;
@@ -33627,8 +33629,8 @@ void RS_FilterDXFRW::setEntityAttributes(RS_Entity *entity,
   pen.setColor(Qt::black);
   pen.setLineType(RS2::SolidLine);
   // A layer name is an identifier, NOT MTEXT content: do NOT run it through
-  // toNativeString (which caret-decodes ^X, expands \P/%%c, strips font
-  // tags). Decoding here corrupts names that legitimately contain '^' and,
+  // toNativeString (which caret-decodes ^X and expands \P, \~ and %%c).
+  // Decoding here corrupts names that legitimately contain '^' and,
   // worse, desyncs the entity from its layer record — addLayer() below
   // stores the RAW name (lay.name = attrib->layer), so a decoded layName
   // would never match it. Use the verbatim UTF-8 name on both paths.
@@ -34299,49 +34301,15 @@ QString RS_FilterDXFRW::toDxfSingleLineString(const QString &str,
 
 /**
  * Converts a DXF encoded string into a native Unicode string.
+ *
+ * The groups "{...}" and the formatting commands of MTEXT stay in the text:
+ * RS_MText ends the commands of a group with it, and the next save keeps them.
  */
 QString RS_FilterDXFRW::toNativeString(const QString &data) {
-  QString res;
-  const int n = data.length();
-
-  // Ignore font tags:
-  int j = 0;
-  for (int i = 0; i < n; ++i) {
-    // Need at least "{\X" available — bounds-check before any at(i+N).
-    if (i + 2 >= n)
-      break;
-    if (data.at(i).unicode() != 0x7B)
-      continue; // is '{' ?
-    if (data.at(i + 1).unicode() != 0x5c)
-      continue; // and is "{\" ?
-    const ushort tagChar = data.at(i + 2).unicode();
-    if (tagChar != 0x66 && tagChar != 0x48 && tagChar != 0x43)
-      continue; // "\f" "\H" "\C"
-
-    // found tag, append parsed part
-    res.append(data.mid(j, i - j));
-    qsizetype pos = data.indexOf(QChar(0x7D), i + 3); // find '}'
-    if (pos < 0)
-      break; //'}' not found
-    QString tmp = data.mid(i + 1, pos - i - 1);
-    do {
-      qsizetype semi = tmp.indexOf(QChar(0x3B), 0); // find ';'
-      if (semi < 0)
-        break; // malformed: no ';' — bail to avoid infinite loop
-      tmp.remove(0, semi + 1);
-    } while (tmp.startsWith(QLatin1StringView("\\f")) ||
-             tmp.startsWith(QLatin1StringView("\\H")) ||
-             tmp.startsWith(QLatin1StringView("\\C")));
-    res.append(tmp);
-    i = pos;
-    j = pos + 1;
-  }
-  res.append(data.mid(j));
-
   // Run BEFORE the \P/\~ pass so ^J (LF), ^M (CR), ^I (TAB) decode first;
   // also subsumes the prior hard-coded "^I → 4 spaces" rule with the general
   // formula (^I → TAB).
-  res = decodeCaretCodes(res);
+  QString res = decodeCaretCodes(data);
 
   // Replace literal escape sequences. Each replace() mutates in place;
   // the prior `res = res.replace(...)` was an unnecessary self-assignment.
