@@ -8129,6 +8129,53 @@ TEST_CASE("DXF filter preserves IMAGE WCS frame Z coordinates",
   std::filesystem::remove(dwgOut);
 }
 
+TEST_CASE("DXF TEXT generation follows imported and edited properties",
+          "[dxf][roundtrip][filter][text][generation]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/text.dxf";
+  const QString saved = dir.path() + "/saved.dxf";
+  std::string input = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n";
+  for (int i = 0; i < 3; ++i) {
+    input += "0\nTEXT\n5\n" + std::to_string(30 + i) +
+        "\n100\nAcDbEntity\n8\n0\n100\nAcDbText\n10\n" + std::to_string(i * 10) +
+        "\n20\n0\n30\n0\n40\n1\n1\nTEXT" + std::to_string(i) +
+        "\n71\n" + std::to_string(i == 0 ? 0 : i == 1 ? 2 : 4) + "\n";
+  }
+  writeText(source.toStdString(), input + "0\nENDSEC\n0\nEOF\n");
+  RS_FilterDXFRW filter;
+  RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+  std::vector<RS_Text *> texts;
+  for (RS_Entity *entity : graphic)
+    if (entity && entity->rtti() == RS2::EntityText)
+      texts.push_back(static_cast<RS_Text *>(entity));
+  REQUIRE(texts.size() == 3);
+  CHECK(texts[0]->getTextGeneration() == RS_TextData::None);
+  CHECK(texts[1]->getTextGeneration() == RS_TextData::Backward);
+  CHECK(texts[2]->getTextGeneration() == RS_TextData::UpsideDown);
+  REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
+  CHECK(recordGroupValues(saved.toStdString(), "TEXT", "71") ==
+        std::vector<std::string>{"0", "2", "4"});
+
+  texts[0]->setTextGeneration(RS_TextData::Backward);
+  texts[1]->setTextGeneration(RS_TextData::UpsideDown);
+  texts[2]->setTextGeneration(RS_TextData::None);
+  REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
+  CHECK(recordGroupValues(saved.toStdString(), "TEXT", "71") ==
+        std::vector<std::string>{"2", "4", "0"});
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, saved, RS2::FormatDXFRW));
+  std::vector<RS_TextData::TextGeneration> generations;
+  for (RS_Entity *entity : reopened)
+    if (entity && entity->rtti() == RS2::EntityText)
+      generations.push_back(static_cast<RS_Text *>(entity)->getTextGeneration());
+  CHECK(generations == std::vector<RS_TextData::TextGeneration>{
+      RS_TextData::Backward, RS_TextData::UpsideDown, RS_TextData::None});
+}
+
 TEST_CASE("DXF filter preserves raw TEXT OCS fields",
           "[dxf][roundtrip][filter][extrusion][system-codec-extrusion]") {
   ensureSettings();

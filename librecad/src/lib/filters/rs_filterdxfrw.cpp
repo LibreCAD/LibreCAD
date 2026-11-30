@@ -39603,6 +39603,7 @@ void RS_FilterDXFRW::writeText(RS_Text *t) {
   text.alignH = (DRW_Text::HAlign)t->getHAlign();
   text.alignV = (DRW_Text::VAlign)t->getVAlign();
   text.widthscale = t->getWidthRel();
+  text.textgen = textGenerationFlags(t->getTextGeneration(), 0);
 
   if (text.alignV != DRW_Text::VBaseLine || text.alignH != DRW_Text::HLeft) {
     //    if (text.alignV != DRW_Text::VBaseLine || text.alignH ==
