@@ -20,11 +20,13 @@
  ******************************************************************************/
 
 #include <catch2/catch_approx.hpp>
+#include <catch2/generators/catch_generators.hpp>
 #include <catch2/catch_test_macros.hpp>
 
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <limits>
 #include <vector>
 
 #include "lc_splinepoints.h"
@@ -583,4 +585,127 @@ TEST_CASE("LC_SplinePoints: open control-net spline ends at its first and last c
         CHECK_FALSE(empty.getStartpoint().valid);
         CHECK_FALSE(empty.getEndpoint().valid);
     }
+}
+
+TEST_CASE("Fit spline identity transforms preserve stored geometry and constraints",
+          "[spline][LC_SplinePoints][identity-transform-audit]") {
+    class CountingSpline final : public LC_SplinePoints {
+    public:
+        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
+        void update() override { ++updates; LC_SplinePoints::update(); }
+        int updates = 0;
+    };
+    const auto bits = [](double a, double b) { return std::memcmp(&a, &b, sizeof(double)) == 0; };
+    const auto samePoint = [&](const RS_Vector& a, const RS_Vector& b) {
+        CHECK(bits(a.x,b.x)); CHECK(bits(a.y,b.y)); CHECK(bits(a.z,b.z)); CHECK(a.valid == b.valid);
+    };
+    const auto check = [&](const LC_SplinePointsData& a, const LC_SplinePointsData& b) {
+        REQUIRE(a.splinePoints.size() == b.splinePoints.size());
+        REQUIRE(a.controlPoints.size() == b.controlPoints.size());
+        for (size_t i=0;i<a.splinePoints.size();++i) samePoint(a.splinePoints[i],b.splinePoints[i]);
+        for (size_t i=0;i<a.controlPoints.size();++i) samePoint(a.controlPoints[i],b.controlPoints[i]);
+        CHECK(a.fitTangentsConstrained == b.fitTangentsConstrained);
+        CHECK(bits(a.fitTolerance,b.fitTolerance)); samePoint(a.fitStartTangent,b.fitStartTangent); samePoint(a.fitEndTangent,b.fitEndTangent);
+    };
+    {
+        const int mode=GENERATE(0,1,2);
+        INFO("mode=" << mode);
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0.,0.},{1.,2.},{3.,1.5},{4.,0.}};
+        CountingSpline spline(data);
+        spline.getData().controlPoints[1].x += 1e-12;
+        LC_CurveJet start,end;
+        REQUIRE(spline.tryEvaluateJet(0., LC_CurveEvaluationSide::Right,start));
+        REQUIRE(spline.tryEvaluateJet(static_cast<double>(spline.getSegmentCount()),LC_CurveEvaluationSide::Left,end));
+        spline.getData().fitTangentsConstrained=true;
+        spline.getData().fitStartTangent=start.first;
+        spline.getData().fitEndTangent=end.first;
+        spline.getData().fitTolerance=1e-7;
+        REQUIRE(spline.fitTangentsMatchCurve());
+        if (mode==1) spline.getData().useControlPoints=true;
+        if (mode==2) spline.getData().cut=true;
+        const auto before=spline.getData();
+        SECTION("zero translation") { spline.move({-0.,0.,-0.}); }
+        SECTION("zero angle with aliased pivot") { spline.rotate(spline.getData().splinePoints[1],-0.); }
+        SECTION("identity vector rotation with aliased pivot") { spline.rotate(spline.getData().controlPoints[1],RS_Vector{1.,0.}); }
+        SECTION("unit scale with aliased pivot") { spline.scale(spline.getData().splinePoints[1],RS_Vector{1.,1.}); }
+        SECTION("zero shear") { spline.shear(-0.); }
+        CHECK(spline.updates==0);
+        check(spline.getData(),before);
+    }
+}
+
+TEST_CASE("Identity-transform guard preserves real and invalid transform behavior",
+          "[spline][LC_SplinePoints][identity-transform-audit]") {
+    class CountingSpline final : public LC_SplinePoints {
+    public:
+        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr,std::move(d)) {}
+        void update() override { ++updates; LC_SplinePoints::update(); }
+        int updates=0;
+    };
+    LC_SplinePointsData data{false,false};
+    data.splinePoints={{0.,0.},{1.,2.},{3.,1.5},{4.,0.}};
+    CountingSpline spline(data);
+    SECTION("Nonzero translation") { spline.move({1.,0.}); }
+    SECTION("Nonzero scalar rotation") { spline.rotate({0.,0.},0.1); }
+    SECTION("Nonidentity vector rotation") { spline.rotate({0.,0.},RS_Vector{0.,1.}); }
+    SECTION("Nonunit planar scale") { spline.scale({0.,0.},RS_Vector{2.,1.}); }
+    SECTION("Nonzero shear") { spline.shear(0.1); }
+    SECTION("Invalid zero displacement retains prior update behavior") { spline.move(RS_Vector(false)); }
+    SECTION("Invalid pivot retains prior update behavior") { spline.rotate(RS_Vector(false),0.); }
+    SECTION("Invalid stored point retains prior update behavior") {
+        spline.getData().controlPoints[1].valid=false;
+        spline.move({0.,0.});
+    }
+    SECTION("Nonfinite stored point retains prior update behavior") {
+        spline.getData().controlPoints[1].x=std::numeric_limits<double>::infinity();
+        spline.move({0.,0.});
+    }
+    SECTION("Unit XY scale with a real tangent Z change") {
+        spline.getData().fitStartTangent.z=3.;
+        spline.scale({0.,0.},RS_Vector{1.,1.,2.});
+        CHECK(spline.getData().fitStartTangent.z==6.);
+    }
+    CHECK(spline.updates==1);
+}
+
+TEST_CASE("Unit XYZ scale preserves nonplanar tangent metadata",
+          "[spline][LC_SplinePoints][identity-transform-audit]") {
+    class CountingSpline final : public LC_SplinePoints {
+    public:
+        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr,std::move(d)) {}
+        void update() override { ++updates; LC_SplinePoints::update(); }
+        int updates=0;
+    };
+    LC_SplinePointsData data{false,false};
+    data.splinePoints={{0.,0.},{1.,2.},{3.,1.5},{4.,0.}};
+    CountingSpline spline(data);
+    spline.getData().fitStartTangent.z=3.;
+    spline.getData().fitEndTangent.z=-2.;
+    spline.scale({0.,0.},RS_Vector{1.,1.,1.});
+    CHECK(spline.updates==0);
+    CHECK(spline.getData().fitStartTangent.z==3.);
+    CHECK(spline.getData().fitEndTangent.z==-2.);
+}
+
+TEST_CASE("Identity transforms refresh spline bounds without refitting",
+          "[spline][LC_SplinePoints][identity-transform-audit]") {
+    LC_SplinePointsData data{false,false};
+    data.useControlPoints=true;
+    data.controlPoints={{0.,0.},{1.,2.},{4.,0.}};
+    LC_SplinePoints spline(nullptr,data);
+    const double oldLength=spline.getLength();
+    REQUIRE(spline.getMax().x < 20.);
+    spline.getData().controlPoints.back()={20.,0.};
+    SECTION("zero translation") { spline.move({0.,0.}); }
+    SECTION("zero scalar rotation") { spline.rotate({0.,0.},0.); }
+    SECTION("identity vector rotation") { spline.rotate({0.,0.},RS_Vector{1.,0.}); }
+    SECTION("unit scale") { spline.scale({0.,0.},RS_Vector{1.,1.}); }
+    SECTION("zero shear") { spline.shear(0.); }
+    SECTION("zero reference move") { spline.moveRef({0.,0.},{0.,0.}); }
+    SECTION("unmatched reference move") { spline.moveRef({100.,100.},{1.,0.}); }
+    SECTION("rounded-away reference move") { spline.moveRef({20.,0.},{1e-300,0.}); }
+    CHECK(spline.getData().controlPoints.back().x==20.);
+    CHECK(spline.getMax().x==20.);
+    CHECK(spline.getLength()>oldLength);
 }

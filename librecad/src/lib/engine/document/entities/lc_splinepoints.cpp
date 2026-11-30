@@ -40,6 +40,20 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "rs_painter.h"
 
 namespace {
+    bool finiteValidPoint(const RS_Vector& point) {
+        return point.valid && std::isfinite(point.x) && std::isfinite(point.y) && std::isfinite(point.z);
+    }
+
+    bool finiteValidGeometry(const LC_SplinePointsData& data) {
+        return std::all_of(data.splinePoints.begin(), data.splinePoints.end(), finiteValidPoint) &&
+               std::all_of(data.controlPoints.begin(), data.controlPoints.end(), finiteValidPoint) &&
+               finiteValidPoint(data.fitStartTangent) && finiteValidPoint(data.fitEndTangent);
+    }
+
+    bool sameDoubleBits(double a, double b) {
+        return std::memcmp(&a, &b, sizeof(double)) == 0;
+    }
+
     void transformTangentByMirror(RS_Vector& tangent, const RS_Vector& axisStart,
                                   const RS_Vector& axisEnd) {
         RS_Vector origin{0.0, 0.0, 0.0};
@@ -1358,6 +1372,11 @@ RS_Vector LC_SplinePoints::doGetNearestDist([[maybe_unused]] double distance, [[
 void LC_SplinePoints::move(const RS_Vector& offset) {
     // The caller may pass a point belonging to this spline.
     const RS_Vector displacement = offset;
+    if (finiteValidPoint(displacement) && displacement.x == 0.0 && displacement.y == 0.0 &&
+        displacement.z == 0.0 && finiteValidGeometry(m_data)) {
+        calculateBorders();
+        return;
+    }
     for (auto& v : m_data.splinePoints) {
         v.move(displacement);
     }
@@ -1374,6 +1393,11 @@ void LC_SplinePoints::rotate(const RS_Vector& center, const double angle) {
 void LC_SplinePoints::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
     const RS_Vector pivot = center;
     const RS_Vector rotation = angleVector;
+    if (finiteValidPoint(pivot) && finiteValidPoint(rotation) && rotation.x == 1.0 &&
+        rotation.y == 0.0 && finiteValidGeometry(m_data)) {
+        calculateBorders();
+        return;
+    }
     for (auto& v : m_data.splinePoints) {
         v.rotate(pivot, rotation);
     }
@@ -1388,6 +1412,13 @@ void LC_SplinePoints::rotate(const RS_Vector& center, const RS_Vector& angleVect
 void LC_SplinePoints::scale(const RS_Vector& center, const RS_Vector& factor) {
     const RS_Vector pivot = center;
     const RS_Vector scaling = factor;
+    if (finiteValidPoint(pivot) && finiteValidPoint(scaling) && scaling.x == 1.0 && scaling.y == 1.0 &&
+        finiteValidGeometry(m_data) &&
+        sameDoubleBits(m_data.fitStartTangent.z, m_data.fitStartTangent.z * scaling.z) &&
+        sameDoubleBits(m_data.fitEndTangent.z, m_data.fitEndTangent.z * scaling.z)) {
+        calculateBorders();
+        return;
+    }
     const bool hadConsistentFitTangents = fitTangentsMatchCurve();
     for (auto& v : m_data.splinePoints) {
         v.scale(pivot, scaling);
@@ -1416,6 +1447,10 @@ void LC_SplinePoints::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisP
 }
 
 RS_Entity& LC_SplinePoints::shear(const double k) {
+    if (k == 0.0 && finiteValidGeometry(m_data)) {
+        calculateBorders();
+        return *this;
+    }
     const bool hadConsistentFitTangents = fitTangentsMatchCurve();
     for (auto& v : m_data.splinePoints) {
         v.shear(k);
@@ -1433,9 +1468,16 @@ RS_Entity& LC_SplinePoints::shear(const double k) {
 void LC_SplinePoints::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
     const RS_Vector reference = ref;
     const RS_Vector displacement = offset;
+    const auto refreshNoop = [&] {
+        if (finiteValidPoint(reference) && finiteValidPoint(displacement) && finiteValidGeometry(m_data))
+            calculateBorders();
+    };
     // Do not refit the net or discard fit tangents when no stored point would
     // change. In particular, adding signed zero can change zero's bit pattern.
-    if (displacement.x == 0.0 && displacement.y == 0.0 && displacement.z == 0.0) return;
+    if (displacement.x == 0.0 && displacement.y == 0.0 && displacement.z == 0.0) {
+        refreshNoop();
+        return;
+    }
     const auto changes = [&](const RS_Vector& point) {
         if (!(reference.distanceTo(point) < 1.0e-4)) return false;
         RS_Vector next = point;
@@ -1445,7 +1487,10 @@ void LC_SplinePoints::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
                point.valid != next.valid;
     };
     if (std::none_of(m_data.splinePoints.begin(), m_data.splinePoints.end(), changes) &&
-        std::none_of(m_data.controlPoints.begin(), m_data.controlPoints.end(), changes)) return;
+        std::none_of(m_data.controlPoints.begin(), m_data.controlPoints.end(), changes)) {
+        refreshNoop();
+        return;
+    }
     for (auto& v : m_data.splinePoints) {
         // fixme - magic value - replace by constant
         if (reference.distanceTo(v) < 1.0e-4) {
