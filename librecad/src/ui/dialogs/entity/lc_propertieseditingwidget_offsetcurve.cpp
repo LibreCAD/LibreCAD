@@ -477,6 +477,16 @@ void LC_PropertiesEditingWidgetOffsetCurve::refresh(QLineEdit* completed, bool f
     }
 }
 
+QString LC_PropertiesEditingWidgetOffsetCurve::sourceChoicePlaceholder(
+    bool showEmbedded, int matchCount, bool unsupported, bool hasCandidates) {
+    if (showEmbedded) {
+        if (matchCount > 1) return tr("Embedded source (ambiguous)");
+        if (unsupported) return tr("Embedded source (unsupported)");
+        return tr("Embedded source (not found)");
+    }
+    return hasCandidates ? tr("Choose a source") : tr("No supported source entities");
+}
+
 void LC_PropertiesEditingWidgetOffsetCurve::refreshSourceChoices(
     bool preserveWatch, const RS_Entity* knownMatch, bool highlightAlreadyResolved) const {
     cancelSourceChoiceScan();
@@ -571,11 +581,10 @@ void LC_PropertiesEditingWidgetOffsetCurve::refreshSourceChoices(
     else if (matchingSources != 1) matchedIndex = -1;
     const bool hasMatchingSource = matchedIndex >= 0;
     if (!hasMatchingSource) {
-        const QString placeholder = embedded && selectedKind == wantedKind
-            ? matchingSources > 1 ? tr("Embedded source (ambiguous)")
-              : embeddedSourceUnsupported ? tr("Embedded source (unsupported)")
-                                          : tr("Embedded source (not found)")
-            : ui->cbSource->count() == 0 ? tr("No supported source entities") : tr("Choose a source");
+        const bool showEmbedded = embedded && (selectedKind == wantedKind ||
+            wantedKind == LC_OffsetSourceGeometry::Kind::Invalid);
+        const QString placeholder = sourceChoicePlaceholder(
+            showEmbedded, matchingSources, embeddedSourceUnsupported, ui->cbSource->count() > 0);
         ui->cbSource->insertItem(0, placeholder);
         matchedIndex = 0;
     }
@@ -820,13 +829,10 @@ void LC_PropertiesEditingWidgetOffsetCurve::processSourceChoiceScanSlice() const
     if (desiredId != 0)
         matchedIndex = ui->cbSource->findData(QVariant::fromValue<qulonglong>(desiredId));
     if (matchedIndex < 0) {
-        const QString placeholder = embeddedKind == wantedKind ||
-                wantedKind == LC_OffsetSourceGeometry::Kind::Invalid
-            ? matchCount > 1 ? tr("Embedded source (ambiguous)")
-              : embeddedUnsupported ? tr("Embedded source (unsupported)")
-                                     : tr("Embedded source (not found)")
-            : ui->cbSource->count() == 0 ? tr("No supported source entities")
-                                         : tr("Choose a source");
+        const bool showEmbedded = embeddedKind == wantedKind ||
+            wantedKind == LC_OffsetSourceGeometry::Kind::Invalid;
+        const QString placeholder = sourceChoicePlaceholder(
+            showEmbedded, matchCount, embeddedUnsupported, ui->cbSource->count() > 0);
         ui->cbSource->insertItem(0, placeholder);
         matchedIndex = 0;
     }

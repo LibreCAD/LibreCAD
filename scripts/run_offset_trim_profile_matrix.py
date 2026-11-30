@@ -207,16 +207,19 @@ def main() -> int:
     passed_profiles = [r["profile"] for r in results if r["passed"]]
     failed_profiles = [r["profile"] for r in results if not r["passed"]]
     binary_unchanged = file_sha256(binary) == binary_sha256
+    mode_names = {
+        "hyperbola": ("LC_OFFSET_HYPERBOLA_HIGH_ORIGIN",
+                      "LC_OFFSET_HYPERBOLA_VERY_HIGH_ORIGIN",
+                      "LC_OFFSET_HYPERBOLA_TRIM_TWO"),
+        "high-degree-spline": ("LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO",),
+    }
     manifest = {
         "binary": str(binary),
         "binary_sha256": binary_sha256,
         "binary_unchanged": binary_unchanged,
         "family": args.family,
-        "mode_environment": {
-            name: os.environ.get(name)
-            for name in ("LC_OFFSET_HYPERBOLA_HIGH_ORIGIN",
-                         "LC_OFFSET_HYPERBOLA_VERY_HIGH_ORIGIN")
-        } if args.family == "hyperbola" else {},
+        "mode_environment": {name: os.environ.get(name)
+                             for name in mode_names.get(args.family, ())},
         "worker_timeout_ms": args.worker_timeout_ms,
         "profile_timeout_seconds": args.timeout_seconds,
         "requested_profiles": profiles,

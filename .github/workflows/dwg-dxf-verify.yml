@@ -139,6 +139,7 @@ jobs:
               librecad_colorbox_ui_tests \
             -j"$(nproc)"
           cmake --build format-tests --target librecad_offset_trim_tests --parallel 2
+          cmake --build format-tests --target librecad_offset_source_persistence_tests --parallel 2
 
       - name: Run bounded DWG/DXF test lanes
         run: |
@@ -148,6 +149,31 @@ jobs:
           QT_QPA_PLATFORM=offscreen LIBRECAD_TEST_OFFSET_WORKER_TIMEOUT_MS=30000 format-tests/librecad_offset_trim_tests "[trim-worker-two-stage-diagnostics]" --warn NoAssertions
           format-tests/librecad_offset_cache_trim_failure_tests
           format-tests/librecad_offset_cache_check_failure_tests
+
+      - name: Run offset source persistence profiles
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/offset-source-profiles"
+          mkdir -p "$output"
+          sha256sum format-tests/LibreCADOffsetWorker > "$output/worker.sha256"
+          unset LC_OFFSET_HYPERBOLA_HIGH_ORIGIN LC_OFFSET_HYPERBOLA_VERY_HIGH_ORIGIN
+          unset LC_OFFSET_HYPERBOLA_TRIM_TWO LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO
+          LC_OFFSET_HYPERBOLA_HIGH_ORIGIN=1 LC_OFFSET_HYPERBOLA_TRIM_TWO=1 \
+            python3 scripts/run_offset_trim_profile_matrix.py format-tests/librecad_offset_source_persistence_tests hyperbola --profile 19 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "$output/hyperbola-trim-two" --summary-json "$output/hyperbola-trim-two.json"
+          LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=1 \
+            python3 scripts/run_offset_trim_profile_matrix.py format-tests/librecad_offset_source_persistence_tests high-degree-spline --profile 44 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "$output/high-degree-trim-two" --summary-json "$output/high-degree-trim-two.json"
+          python3 scripts/run_offset_trim_profile_matrix.py format-tests/librecad_offset_source_persistence_tests periodic-spline --profile 1079 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "$output/periodic" --summary-json "$output/periodic.json"
+
+      - name: Retain offset source persistence results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offset-source-persistence-linux
+          path: ${{ runner.temp }}/offset-source-profiles
+          if-no-files-found: warn
 
       - name: Install and exercise relocated offset worker
         env:
@@ -246,9 +272,7 @@ jobs:
           ninja --version || exit /b 1
           cmake.exe -S . -B generated-tests -G Ninja -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT="%CD%\boost" -DCMAKE_CXX_FLAGS="/EHsc" -DBUILD_TESTS=ON -DLIBRECAD_ENABLE_OPENTYPE=OFF -DLIBRECAD_REGISTER_INTEGRATION_TESTS=ON -DLIBRECAD_REGISTER_OFFSET_WORKER_TESTS=ON -DLIBRECAD_REGISTER_FULL_TESTS=OFF -DLIBRECAD_REGISTER_FORMAT_TESTS=OFF -DLIBRECAD_REGISTER_CROSS_READ_SMOKE=OFF || exit /b 1
           cmake --build generated-tests --parallel --target librecad_dwg_fast_tests librecad_dxf_fast_tests librecad_console_command_utils_tests librecad_offset_hostilefile_tests librecad_offset_adapter_tests librecad_offset_external_plugin_tests librecad_lc_consolesvgexporttests librecad_painter_tests libdxfrw_dxf_embedded_scope_tests libdxfrw_verified_write_tests librecad_text_native_tests librecad_dimension_clipboard_tests librecad_hatch_tests librecad_linetype_ui_tests librecad_colorbox_ui_tests librecad_offset_worker librecad_offset_worker_wire_tests librecad_offset_worker_request_tests librecad_offset_worker_result_tests librecad_offset_worker_kernel_tests librecad_offset_worker_process_tests librecad_offset_worker_client_tests librecad_offset_worker_fault_tests librecad_offset_worker_geometry_timeout_tests librecad_offset_creation_action_tests librecad_offset_cache_trim_failure_tests librecad_offset_cache_check_failure_tests || exit /b 1
-          if "${{ matrix.vcvars_arch }}"=="x64" (
-            cmake --build generated-tests --parallel 4 --target librecad_offset_source_persistence_tests || exit /b 1
-          )
+          cmake --build generated-tests --parallel 4 --target librecad_offset_source_persistence_tests || exit /b 1
         shell: cmd
 
       - name: Run bounded DWG/DXF test lanes
@@ -272,11 +296,21 @@ jobs:
           set QT_QPA_PLATFORM=offscreen
           set PYTHONDONTWRITEBYTECODE=1
           python -m unittest discover -s scripts -p test_run_offset_trim_profile_matrix.py -v || exit /b 1
+          if not exist "%RUNNER_TEMP%\offset-source-profiles" mkdir "%RUNNER_TEMP%\offset-source-profiles"
+          powershell -NoProfile -Command "(Get-FileHash -Algorithm SHA256 'generated-tests\LibreCADOffsetWorker.exe').Hash" > "%RUNNER_TEMP%\offset-source-profiles\worker.sha256" || exit /b 1
           set LC_OFFSET_HYPERBOLA_HIGH_ORIGIN=1
           set LC_OFFSET_HYPERBOLA_VERY_HIGH_ORIGIN=
+          set LC_OFFSET_HYPERBOLA_TRIM_TWO=
           python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe hyperbola --profile 19 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\hyperbola" --summary-json "%RUNNER_TEMP%\offset-source-profiles\hyperbola.json" || exit /b 1
+          set LC_OFFSET_HYPERBOLA_TRIM_TWO=1
+          python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe hyperbola --profile 19 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\hyperbola-trim-two" --summary-json "%RUNNER_TEMP%\offset-source-profiles\hyperbola-trim-two.json" || exit /b 1
+          set LC_OFFSET_HYPERBOLA_TRIM_TWO=
           set LC_OFFSET_HYPERBOLA_HIGH_ORIGIN=
+          set LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=
           python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe high-degree-spline --profile 44 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\high-degree" --summary-json "%RUNNER_TEMP%\offset-source-profiles\high-degree.json" || exit /b 1
+          set LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=1
+          python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe high-degree-spline --profile 44 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\high-degree-trim-two" --summary-json "%RUNNER_TEMP%\offset-source-profiles\high-degree-trim-two.json" || exit /b 1
+          set LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=
           python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe periodic-spline --profile 1079 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\periodic" --summary-json "%RUNNER_TEMP%\offset-source-profiles\periodic.json" || exit /b 1
         shell: cmd
 
@@ -285,6 +319,34 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: offset-source-persistence-windows-x64
+          path: ${{ runner.temp }}/offset-source-profiles
+          if-no-files-found: warn
+
+      - name: Run offset source persistence profiles on ARM64
+        if: matrix.vcvars_arch == 'arm64'
+        run: |
+          set QT_QPA_PLATFORM=offscreen
+          set PYTHONDONTWRITEBYTECODE=1
+          if not exist "%RUNNER_TEMP%\offset-source-profiles" mkdir "%RUNNER_TEMP%\offset-source-profiles"
+          powershell -NoProfile -Command "(Get-FileHash -Algorithm SHA256 'generated-tests\LibreCADOffsetWorker.exe').Hash" > "%RUNNER_TEMP%\offset-source-profiles\worker.sha256" || exit /b 1
+          set LC_OFFSET_HYPERBOLA_HIGH_ORIGIN=1
+          set LC_OFFSET_HYPERBOLA_VERY_HIGH_ORIGIN=
+          set LC_OFFSET_HYPERBOLA_TRIM_TWO=1
+          set LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=
+          python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe hyperbola --profile 19 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\hyperbola-trim-two" --summary-json "%RUNNER_TEMP%\offset-source-profiles\hyperbola-trim-two.json" || exit /b 1
+          set LC_OFFSET_HYPERBOLA_HIGH_ORIGIN=
+          set LC_OFFSET_HYPERBOLA_TRIM_TWO=
+          set LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=1
+          python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe high-degree-spline --profile 44 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\high-degree-trim-two" --summary-json "%RUNNER_TEMP%\offset-source-profiles\high-degree-trim-two.json" || exit /b 1
+          set LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=
+          python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe periodic-spline --profile 1079 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\periodic" --summary-json "%RUNNER_TEMP%\offset-source-profiles\periodic.json" || exit /b 1
+        shell: cmd
+
+      - name: Retain offset source persistence results on ARM64
+        if: always() && matrix.vcvars_arch == 'arm64'
+        uses: actions/upload-artifact@v4
+        with:
+          name: offset-source-persistence-windows-arm64
           path: ${{ runner.temp }}/offset-source-profiles
           if-no-files-found: warn
 

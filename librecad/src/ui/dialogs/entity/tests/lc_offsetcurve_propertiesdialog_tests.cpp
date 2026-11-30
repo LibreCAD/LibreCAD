@@ -1162,6 +1162,50 @@ TEST_CASE("Source picker scan baseline with large same-kind payloads",
     CHECK(overlay->getEntityList().size() == 1);
 }
 
+TEST_CASE("Source chooser reports the embedded source state in all-types scans",
+          "[gui][dialog][offsetcurve][source][incremental]") {
+    for (const bool ambiguous : {false, true}) {
+        CAPTURE(ambiguous);
+        Fixture f;
+        f.graphic.addEntity(new RS_Line(nullptr, RS_LineData{{0, 40}, {1, 40}}));
+        if (ambiguous) {
+            f.graphic.addEntity(new RS_Ellipse(nullptr, f.curve->definition().basis));
+            f.graphic.addEntity(new RS_Ellipse(nullptr, f.curve->definition().basis));
+        }
+        std::unique_ptr<LC_OffsetCurve> clone(static_cast<LC_OffsetCurve*>(f.curve->clone()));
+        const Snapshot before(*clone);
+        NativeWidget widget;
+        widget.setGraphicViewport(f.view.getViewPort());
+        widget.setEntity(clone.get());
+        auto* typeBox = widget.findChild<QComboBox*>("cbSourceType");
+        auto* sourceBox = widget.findChild<QComboBox*>("cbSource");
+        auto* select = widget.findChild<QToolButton*>("tbSelectSource");
+        REQUIRE(typeBox);
+        REQUIRE(sourceBox);
+        REQUIRE(select);
+        const int allTypes = typeBox->findData(
+            static_cast<int>(LC_OffsetSourceGeometry::Kind::Invalid));
+        REQUIRE(allTypes >= 0);
+        typeBox->setCurrentIndex(allTypes);
+        const QString expected = ambiguous ? QStringLiteral("Embedded source (ambiguous)")
+                                           : QStringLiteral("Embedded source (not found)");
+        CHECK(sourceBox->currentText() == expected);
+        CHECK_FALSE(sourceBox->currentData().isValid());
+        CHECK_FALSE(select->isEnabled());
+
+        for (int i = 0; i < 260; ++i)
+            f.graphic.addEntity(new RS_Point(nullptr, RS_Vector{double(i), 1000}));
+        typeBox->setCurrentIndex(typeBox->findData(
+            static_cast<int>(LC_OffsetSourceGeometry::Kind::Line)));
+        typeBox->setCurrentIndex(allTypes);
+        REQUIRE(pollEventsUntil([&] { return sourceBox->isEnabled(); }));
+        CHECK(sourceBox->currentText() == expected);
+        CHECK_FALSE(sourceBox->currentData().isValid());
+        CHECK_FALSE(select->isEnabled());
+        before.geometry(*clone);
+    }
+}
+
 TEST_CASE("Large source chooser scans incrementally and discards superseded family results",
           "[gui][dialog][offsetcurve][source][incremental][large-list]") {
     Fixture f;
@@ -2478,8 +2522,14 @@ TEST_CASE("Source selection starts disabled for hidden or locked sources",
     auto* source = new RS_Ellipse(nullptr, f.curve->definition().basis);
     source->setLayer(f.graphic.getActiveLayer());
     f.graphic.addEntity(source);
-    SECTION("hidden") { source->setVisible(false); }
-    SECTION("locked") { f.graphic.getActiveLayer()->lock(true); }
+    SECTION("hidden") {
+        source->setVisible(false);
+        REQUIRE_FALSE(source->isVisible());
+    }
+    SECTION("locked") {
+        f.graphic.getActiveLayer()->lock(true);
+        REQUIRE(source->isLocked());
+    }
     std::unique_ptr<LC_OffsetCurve> clone(static_cast<LC_OffsetCurve*>(f.curve->clone()));
     NativeWidget widget;
     widget.setGraphicViewport(f.view.getViewPort());
@@ -2499,8 +2549,13 @@ TEST_CASE("Source watch resolves matches that become available later",
     RS_Ellipse* first = nullptr;
     RS_Ellipse* second = nullptr;
     bool initiallyAmbiguous = false;
-    SECTION("initially missing") {}
-    SECTION("initially ambiguous") { initiallyAmbiguous = true; }
+    SECTION("initially missing") {
+        REQUIRE(f.graphic.getEntityList().isEmpty());
+    }
+    SECTION("initially ambiguous") {
+        initiallyAmbiguous = true;
+        REQUIRE(f.curve->hasEditableDefinition());
+    }
     if (initiallyAmbiguous) {
         first = new RS_Ellipse(nullptr, f.curve->definition().basis);
         second = new RS_Ellipse(nullptr, f.curve->definition().basis);
@@ -3094,20 +3149,24 @@ TEST_CASE("Native source replacement refuses a changed or deleted worker input",
     SECTION("generalized line moves") {
         candidate = new RS_Line(nullptr, RS_LineData{{0, 4}, {5, 4}});
         kind = LC_OffsetSourceGeometry::Kind::Line;
+        REQUIRE(candidate->rtti() == RS2::EntityLine);
     }
     SECTION("ellipse is deleted") {
         candidate = new RS_Ellipse(nullptr, RS_EllipseData{{8, 2}, {2, 0}, .8, 0, 0, false});
         kind = LC_OffsetSourceGeometry::Kind::Ellipse;
         deleted = true;
+        REQUIRE(candidate->rtti() == RS2::EntityEllipse);
     }
     SECTION("generalized line is deleted") {
         candidate = new RS_Line(nullptr, RS_LineData{{0, 4}, {5, 4}});
         kind = LC_OffsetSourceGeometry::Kind::Line;
         deleted = true;
+        REQUIRE(candidate->rtti() == RS2::EntityLine);
     }
     SECTION("ellipse moves") {
         candidate = new RS_Ellipse(nullptr, RS_EllipseData{{8, 2}, {2, 0}, .8, 0, 0, false});
         kind = LC_OffsetSourceGeometry::Kind::Ellipse;
+        REQUIRE(candidate->rtti() == RS2::EntityEllipse);
     }
     REQUIRE(candidate);
     f.graphic.addEntity(candidate);

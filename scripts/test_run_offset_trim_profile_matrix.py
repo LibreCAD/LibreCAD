@@ -56,6 +56,7 @@ class ProfileRunnerTests(unittest.TestCase):
             manifest = root / "manifest.json"
             env = os.environ.copy()
             env["LC_OFFSET_HYPERBOLA_HIGH_ORIGIN"] = "1"
+            env["LC_OFFSET_HYPERBOLA_TRIM_TWO"] = "1"
             env.pop("LC_OFFSET_HYPERBOLA_VERY_HIGH_ORIGIN", None)
             completed = subprocess.run(
                 [sys.executable, str(Path(__file__).with_name("run_offset_trim_profile_matrix.py")),
@@ -70,6 +71,7 @@ class ProfileRunnerTests(unittest.TestCase):
             self.assertEqual(result["mode_environment"], {
                 "LC_OFFSET_HYPERBOLA_HIGH_ORIGIN": "1",
                 "LC_OFFSET_HYPERBOLA_VERY_HIGH_ORIGIN": None,
+                "LC_OFFSET_HYPERBOLA_TRIM_TWO": "1",
             })
             self.assertEqual(result["worker_timeout_ms"], 30000)
             self.assertEqual(result["passed_profiles"], [0])
@@ -92,6 +94,32 @@ class ProfileRunnerTests(unittest.TestCase):
             )
             self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
             self.assertFalse(json.loads(manifest.read_text())["binary_unchanged"])
+
+    @unittest.skipIf(os.name == "nt", "POSIX executable fixture")
+    def test_high_degree_manifest_records_trim_mode(self):
+        mode_name = "LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            binary = root / "fake-tests"
+            binary.write_text("#!/bin/sh\necho 'All tests passed (1 assertion in 1 test case)'\n")
+            binary.chmod(0o755)
+            for mode in (None, "1"):
+                with self.subTest(mode=mode):
+                    env = os.environ.copy()
+                    env.pop(mode_name, None)
+                    if mode is not None:
+                        env[mode_name] = mode
+                    manifest = root / "manifest.json"
+                    completed = subprocess.run(
+                        [sys.executable, str(Path(__file__).with_name("run_offset_trim_profile_matrix.py")),
+                         str(binary), "high-degree-spline", "--profile", "44",
+                         "--summary-json", str(manifest)],
+                        env=env, capture_output=True, text=True, check=False,
+                    )
+                    self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+                    result = json.loads(manifest.read_text())
+                    self.assertEqual(result["mode_environment"], {mode_name: mode})
+                    self.assertEqual(result["passed_profiles"], [44])
 
     def test_timeout_kills_descendant(self):
         with tempfile.TemporaryDirectory() as directory:

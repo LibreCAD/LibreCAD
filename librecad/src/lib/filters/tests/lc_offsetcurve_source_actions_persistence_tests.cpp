@@ -1616,6 +1616,7 @@ TEST_CASE("bounded hyperbola source trims through document actions and file lane
     const bool leftBranch = GENERATE(false, true);
     const bool reversedParameters = GENERATE(false, true);
     const bool veryHighOrigin = qEnvironmentVariableIsSet("LC_OFFSET_HYPERBOLA_VERY_HIGH_ORIGIN");
+    const bool trimTwo = veryHighOrigin || qEnvironmentVariableIsSet("LC_OFFSET_HYPERBOLA_TRIM_TWO");
     const bool highOrigin = veryHighOrigin ||
         qEnvironmentVariableIsSet("LC_OFFSET_HYPERBOLA_HIGH_ORIGIN");
     const double ratio = veryHighOrigin ? GENERATE(0.25, 0.5, 0.75) : GENERATE(0.25, 0.75);
@@ -1732,7 +1733,7 @@ TEST_CASE("bounded hyperbola source trims through document actions and file lane
 
     graphic.getSelection()->clear();
     graphic.select(QList<RS_Entity*>{replacement}, true);
-    TrimActionProbe trimAction(&context, veryHighOrigin);
+    TrimActionProbe trimAction(&context, trimTwo);
     trimAction.init(0);
     mouse(trimAction, view, cutterCenter, true);
     mouse(trimAction, view, targetPick, true);
@@ -1744,7 +1745,7 @@ TEST_CASE("bounded hyperbola source trims through document actions and file lane
     }
     CHECK_FALSE(trimAction.pending());
     CHECK(replacement->isDeleted());
-    CHECK(cutter->isDeleted() == veryHighOrigin);
+    CHECK(cutter->isDeleted() == trimTwo);
 
     const auto collectFragments = [](const RS_Graphic& drawing) {
         std::vector<std::uint64_t> fingerprints;
@@ -1763,7 +1764,7 @@ TEST_CASE("bounded hyperbola source trims through document actions and file lane
     CHECK(RS_Spline::geometryFingerprint(replacement->getData()) == cacheBeforeTrim);
     REQUIRE(graphic.redo());
     CHECK(replacement->isDeleted());
-    CHECK(cutter->isDeleted() == veryHighOrigin);
+    CHECK(cutter->isDeleted() == trimTwo);
     CHECK(collectFragments(graphic) == expectedFragments);
 
     const auto output = std::filesystem::path(directory.filePath(
@@ -1969,6 +1970,8 @@ TEST_CASE("rational high-degree splines trim through document actions and file l
     const int requestedProfile = pinProfile
         ? qEnvironmentVariableIntValue("LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_PROFILE", &profileValid)
         : 0;
+    const bool trimTwo = qEnvironmentVariableIsSet("LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO");
+    REQUIRE((!trimTwo || (pinProfile && profileValid && requestedProfile == 44)));
     if (pinProfile && profileValid && requestedProfile >= 0 && requestedProfile < 45 &&
         profileIndex != requestedProfile) return;
     REQUIRE(profileValid);
@@ -2074,12 +2077,34 @@ TEST_CASE("rational high-degree splines trim through document actions and file l
         expectedFragments.push_back(RS_Spline::geometryFingerprint(fragment.data));
     std::sort(expectedFragments.begin(), expectedFragments.end());
 
+    const RS_Vector cutterPick = mapPoint({-4.0, 0.15});
+    RS_Vector expectedLineStart;
+    RS_Vector expectedLineEnd;
+    if (trimTwo) {
+        RS_SplineData lineCache;
+        lineCache.degree = 1;
+        lineCache.controlPoints = {cutter->getStartpoint(), cutter->getEndpoint()};
+        lineCache.knotslist = {0, 0, 1, 1};
+        lineCache.weights = {1, 1};
+        const auto reverse = LC_OffsetCacheTrim::prepare(lineCache, *replacement, {cutterPick});
+        CAPTURE(static_cast<int>(reverse.refusal), reverse.rootCount, reverse.fragments.size());
+        REQUIRE(reverse.refusal == LC_OffsetCacheTrim::Refusal::None);
+        REQUIRE(reverse.rootCount == 2);
+        REQUIRE(reverse.fragments.size() == 1);
+        const auto& points = reverse.fragments.front().data.controlPoints;
+        REQUIRE(points.size() >= 2);
+        expectedLineStart = points.front();
+        expectedLineEnd = points.back();
+        CHECK(expectedLineEnd.distanceTo(cutter->getEndpoint()) < 1e-9);
+    }
+
     graphic.getSelection()->clear();
     graphic.select(QList<RS_Entity*>{replacement}, true);
     view.getViewPort()->zoomIn(10.0, targetPick);
-    TrimActionProbe trimAction(&context);
+    TrimActionProbe trimAction(&context, trimTwo);
     trimAction.init(0);
-    mouse(trimAction, view, mapPoint({-4.0, 0.15}), true);
+    mouse(trimAction, view, cutterPick, true);
+    REQUIRE(trimAction.limit() == cutter);
     mouse(trimAction, view, targetPick, true);
     QElapsedTimer trimWait;
     trimWait.start();
@@ -2091,7 +2116,8 @@ TEST_CASE("rational high-degree splines trim through document actions and file l
         UNSCOPED_INFO(message.toStdString());
     CHECK_FALSE(trimAction.pending());
     CHECK(replacement->isDeleted());
-    CHECK_FALSE(cutter->isDeleted());
+    CHECK(cutter->isDeleted() == trimTwo);
+    CHECK_FALSE(source->isDeleted());
 
     const auto sourceFingerprint = RS_Spline::geometryFingerprint(splineData);
     const auto collectFragments = [sourceFingerprint](const RS_Graphic& drawing) {
@@ -2106,13 +2132,44 @@ TEST_CASE("rational high-degree splines trim through document actions and file l
         std::sort(fingerprints.begin(), fingerprints.end());
         return fingerprints;
     };
+    const auto checkLineFragment = [&](const RS_Graphic& drawing) {
+        if (!trimTwo) return;
+        std::vector<const RS_Line*> lines;
+        for (const auto* entity : drawing) {
+            if (entity->isDeleted()) continue;
+            CHECK(entity->rtti() != RS2::EntityOffsetCurve);
+            if (const auto* line = dynamic_cast<const RS_Line*>(entity)) lines.push_back(line);
+        }
+        REQUIRE(lines.size() == 1);
+        const auto close = [](const RS_Vector& a, const RS_Vector& b) {
+            return a.distanceTo(b) <= 2e-10 * std::max({1.0, a.magnitude(), b.magnitude()});
+        };
+        const auto start = lines.front()->getStartpoint();
+        const auto end = lines.front()->getEndpoint();
+        CHECK(((close(start, expectedLineStart) && close(end, expectedLineEnd)) ||
+               (close(start, expectedLineEnd) && close(end, expectedLineStart))));
+    };
     CHECK(collectFragments(graphic) == expectedFragments);
+    checkLineFragment(graphic);
     REQUIRE(graphic.undo());
     CHECK_FALSE(replacement->isDeleted());
+    CHECK_FALSE(cutter->isDeleted());
+    CHECK_FALSE(source->isDeleted());
+    CHECK(collectFragments(graphic).empty());
+    if (trimTwo) {
+        std::size_t liveLines = 0;
+        for (const auto* entity : graphic) {
+            if (!entity->isDeleted() && entity->rtti() == RS2::EntityLine) ++liveLines;
+        }
+        CHECK(liveLines == 1);
+    }
     CHECK(RS_Spline::geometryFingerprint(replacement->getData()) == cacheBeforeTrim);
     REQUIRE(graphic.redo());
     CHECK(replacement->isDeleted());
+    CHECK(cutter->isDeleted() == trimTwo);
+    CHECK_FALSE(source->isDeleted());
     CHECK(collectFragments(graphic) == expectedFragments);
+    checkLineFragment(graphic);
 
     const auto output = std::filesystem::path(directory.filePath(
         QStringLiteral("degree-%1-spline-trim-%2-%3.drawing")
@@ -2122,6 +2179,7 @@ TEST_CASE("rational high-degree splines trim through document actions and file l
     RS_Graphic reopened;
     REQUIRE(lc::test::importDrawing(reopened, output, format));
     CHECK(collectFragments(reopened) == expectedFragments);
+    checkLineFragment(reopened);
     const auto secondOutput = std::filesystem::path(directory.filePath(
         QStringLiteral("degree-%1-spline-trim-%2-%3-second.drawing")
             .arg(static_cast<qulonglong>(degree)).arg(transformed)
@@ -2130,6 +2188,7 @@ TEST_CASE("rational high-degree splines trim through document actions and file l
     RS_Graphic reopenedAgain;
     REQUIRE(lc::test::importDrawing(reopenedAgain, secondOutput, format));
     CHECK(collectFragments(reopenedAgain) == expectedFragments);
+    checkLineFragment(reopenedAgain);
     if (dwg) {
         QString libreDwgReader = qEnvironmentVariable("DWGREAD");
         if (libreDwgReader.isEmpty()) libreDwgReader = QStandardPaths::findExecutable("dwgread");
@@ -2138,6 +2197,8 @@ TEST_CASE("rational high-degree splines trim through document actions and file l
                 if (entity->rtti() != RS2::EntitySpline) continue;
                 const auto* spline = dynamic_cast<const RS_Spline*>(entity);
                 REQUIRE(spline);
+                if (trimTwo && RS_Spline::geometryFingerprint(spline->getData()) == sourceFingerprint)
+                    continue;
                 checkLibreDwgSpline(libreDwgReader, output, spline->getData());
                 break;
             }

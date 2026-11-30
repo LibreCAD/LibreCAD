@@ -76,6 +76,8 @@ private:
     void refresh(QLineEdit* completed = nullptr, bool force = false,
                  bool refreshSources = true) const;
     void inputRefused(QLineEdit* editor, const QString& reason) const;
+    static QString sourceChoicePlaceholder(bool showEmbedded, int matchCount,
+                                           bool unsupported, bool hasCandidates);
     void refreshSourceChoices(bool preserveWatch = false,
                               const RS_Entity* knownMatch = nullptr,
                               bool highlightAlreadyResolved = false) const;
