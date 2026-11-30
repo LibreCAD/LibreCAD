@@ -25023,3 +25023,127 @@ TEST_CASE("INSERT stretch retains state on failed derived expansion", "[insert][
   CHECK(insert->count() == 3); CHECK(xdataY() == 8);
   graphic.getSelection()->removeListener(&listener);
 }
+
+TEST_CASE("CIRCLE stretch selects center and world XDATA independently",
+          "[dxf][roundtrip][filter][circle][stretch]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/circle.dxf", saved = dir.path() + "/saved.dxf";
+  writeText(source.toStdString(),
+    "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n0\nENDSEC\n"
+    "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nAPPID\n70\n1\n0\nAPPID\n2\nTESTAPP\n70\n0\n0\nENDTAB\n0\nENDSEC\n"
+    "0\nSECTION\n2\nENTITIES\n"
+    "0\nCIRCLE\n8\n0\n10\n0\n20\n0\n30\n0\n40\n10\n1001\nTESTAPP\n1011\n0\n1021\n0\n1031\n0\n"
+    "0\nCIRCLE\n8\n0\n10\n20\n20\n0\n30\n0\n40\n10\n1001\nTESTAPP\n1011\n10\n1021\n0\n1031\n0\n"
+    "0\nCIRCLE\n8\n0\n10\n5\n20\n30\n30\n5\n40\n10\n39\n2\n210\n0\n220\n0\n230\n-1\n1001\nTESTAPP\n1011\n-5\n1021\n30\n1031\n0\n"
+    "0\nCIRCLE\n8\n0\n10\n0\n20\n60\n30\n0\n40\n10\n210\n1\n220\n0\n230\n0\n"
+    "0\nENDSEC\n0\nEOF\n");
+  RS_Graphic graphic; RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+  RS_Circle *inside = nullptr, *outside = nullptr, *axial = nullptr;
+  int importedCircles = 0;
+  for (auto* entity : graphic) {
+    if (!entity || entity->rtti() != RS2::EntityCircle) continue;
+    ++importedCircles;
+    auto* circle = static_cast<RS_Circle*>(entity);
+    if (circle->getCenter().x == 20) outside = circle;
+    else if (circle->getCenter().y == 30) axial = circle;
+    else if (circle->getCenter().y == 0) inside = circle;
+  }
+  CHECK(importedCircles == 3); // The nonaxial source remains unsupported.
+  REQUIRE(inside); REQUIRE(outside); REQUIRE(axial);
+  const auto worldY = [](const RS_Circle& circle) {
+    for (const auto& value : circle.getDrwExtData())
+      if (value && value->code() == 1011 && value->type() == DRW_Variant::COORD && value->content.v)
+        return value->content.v->y;
+    return std::numeric_limits<double>::quiet_NaN();
+  };
+  const auto hasPlane = [](const RS_Circle& circle) {
+    for (const auto& value : circle.getDrwExtData())
+      if (value && value->code() == 1001 && value->type() == DRW_Variant::STRING
+          && std::string(value->c_str()) == "LibreCAD_CIRCLE_OCS") return true;
+    return false;
+  };
+  REQUIRE(hasPlane(*axial));
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  const double infinity = std::numeric_limits<double>::infinity();
+  for (const RS_Vector offset : {RS_Vector(0,0), RS_Vector(nan,2), RS_Vector(infinity,2), RS_Vector(0,2,1)}) {
+    inside->stretch(RS_Vector(-1,-1), RS_Vector(11,1), offset);
+    CHECK(inside->getCenter().y == 0); CHECK(worldY(*inside) == 0);
+    CHECK_FALSE(inside->drwExtDataNeedsReview());
+  }
+  inside->stretch(RS_Vector(11,1), RS_Vector(-1,-1), RS_Vector(0,2));
+  outside->stretch(RS_Vector(9,-1), RS_Vector(11,1), RS_Vector(0,2));
+  axial->stretch(RS_Vector(-6,29), RS_Vector(6,31), RS_Vector(2,2));
+  CHECK(inside->getCenter().y == 2); CHECK(worldY(*inside) == 2);
+  CHECK(outside->getCenter().y == 0); CHECK(worldY(*outside) == 2);
+  CHECK(axial->getCenter().x == -3); CHECK(axial->getCenter().y == 32); CHECK(worldY(*axial) == 32);
+  CHECK_FALSE(axial->drwExtDataNeedsReview());
+  CHECK(inside->getRadius() == 10); CHECK(outside->getRadius() == 10);
+  outside->stretch(RS_Vector(100,100), RS_Vector(110,110), RS_Vector(0,2));
+  CHECK(outside->getCenter().y == 0); CHECK(worldY(*outside) == 2);
+  const double large = std::numeric_limits<double>::max() * 0.9;
+  RS_Circle overflow(nullptr, RS_CircleData(RS_Vector(large,0), 1));
+  overflow.stretch(RS_Vector(0,-1), RS_Vector(std::numeric_limits<double>::max(),1), RS_Vector(large,0));
+  CHECK(overflow.getCenter().x == large);
+  RS_Circle bounds(nullptr, RS_CircleData(RS_Vector(5e307,0), 4e307));
+  const auto originalMaximum = bounds.getMax();
+  bounds.stretch(RS_Vector(4e307,-1), RS_Vector(6e307,1), RS_Vector(1e308,0));
+  CHECK(bounds.getCenter().x == 5e307); CHECK(bounds.getMax().x == originalMaximum.x);
+  bounds.stretch(RS_Vector(4e307,-1), RS_Vector(6e307,1), RS_Vector(1e307,0));
+  CHECK(bounds.getCenter().x == 6e307); CHECK(std::isfinite(bounds.getMax().x));
+  REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
+  const auto records = lc::test::dxfRecords(std::filesystem::path(saved.toStdString()), "CIRCLE");
+  bool foundAxialWire = false;
+  for (const auto& record : records) {
+    const auto normals = record.own(230);
+    if (normals.empty() || std::stod(normals.front()) != -1) continue;
+    for (int code : {10,20,30,39}) REQUIRE(record.own(code).size() == 1);
+    CHECK(std::stod(record.own(10).front()) == Catch::Approx(3));
+    CHECK(std::stod(record.own(20).front()) == Catch::Approx(32));
+    CHECK(std::stod(record.own(30).front()) == Catch::Approx(5));
+    CHECK(std::stod(record.own(39).front()) == Catch::Approx(2));
+    foundAxialWire = true;
+  }
+  CHECK(foundAxialWire);
+  RS_Graphic reopened; RS_FilterDXFRW reader;
+  REQUIRE(reader.fileImport(reopened, saved, RS2::FormatDXFRW));
+  int checked = 0;
+  for (auto* entity : reopened) {
+    if (!entity || entity->rtti() != RS2::EntityCircle) continue;
+    const auto* circle = static_cast<const RS_Circle*>(entity);
+    if (circle->getCenter().x == 20) { CHECK(circle->getCenter().y == 0); CHECK(worldY(*circle) == 2); ++checked; }
+    else if (circle->getCenter().y == 2) { CHECK(worldY(*circle) == 2); ++checked; }
+    else if (circle->getCenter().y == 32) { CHECK(circle->getCenter().x == -3); CHECK(hasPlane(*circle)); CHECK(worldY(*circle) == 32); ++checked; }
+  }
+  CHECK(checked == 3);
+
+  // Exercise the application's clone/undo path, including an XDATA-only edit.
+  lc::test::EditableDrawing drawing;
+  RS_FilterDXFRW actionFilter;
+  REQUIRE(actionFilter.fileImport(drawing.m_graphic, source, RS2::FormatDXFRW));
+  const auto expectAction = [&](double insideY, double xdataY) {
+    const auto circles = drawing.live<RS_Circle>(RS2::EntityCircle);
+    const RS_Circle *first = nullptr, *second = nullptr;
+    for (const auto* circle : circles) {
+      if (circle->getCenter().x == 20) second = circle;
+      else if (circle->getCenter().y != 30) first = circle;
+    }
+    REQUIRE(first); REQUIRE(second);
+    CHECK(first->getCenter().y == insideY); CHECK(worldY(*first) == insideY);
+    CHECK(second->getCenter().y == 0); CHECK(worldY(*second) == xdataY);
+  };
+  expectAction(0,0);
+  const auto circles = drawing.live<RS_Circle>(RS2::EntityCircle);
+  QList<RS_Entity*> selected;
+  for (const auto* circle : circles)
+    if (circle->getCenter().y == 0) selected.append(const_cast<RS_Circle*>(circle));
+  REQUIRE(selected.size() == 2);
+  drawing.modify([&](LC_DocumentModificationBatch& batch) {
+    REQUIRE(RS_Modification::stretch(RS_Vector(-1,-1), RS_Vector(11,1), RS_Vector(0,2), selected, true, batch));
+  });
+  expectAction(2,2);
+  REQUIRE(drawing.m_graphic.undo()); expectAction(0,0);
+  REQUIRE(drawing.m_graphic.redo()); expectAction(2,2);
+}

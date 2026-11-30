@@ -460,9 +460,27 @@ void RS_Circle::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2)
 }
 
 void RS_Circle::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
-    if (getMin().isInWindow(firstCorner, secondCorner) && getMax().isInWindow(firstCorner, secondCorner)) {
+    const RS_Vector center = getCenter();
+    if (!offset.valid || offset.z != 0.0 || !std::isfinite(offset.x) || !std::isfinite(offset.y)
+        || !firstCorner.valid || !secondCorner.valid
+        || !std::isfinite(firstCorner.x) || !std::isfinite(firstCorner.y)
+        || !std::isfinite(secondCorner.x) || !std::isfinite(secondCorner.y)
+        || !center.valid || !std::isfinite(center.x) || !std::isfinite(center.y)
+        || !std::isfinite(center.z))
+        return;
+    if (offset.x == 0.0 && offset.y == 0.0)
+        return;
+
+    if (center.isInWindow(firstCorner, secondCorner)) {
+        const RS_Vector minimum = getMin(), maximum = getMax();
+        if (!minimum.valid || !maximum.valid
+            || !std::isfinite(center.x + offset.x) || !std::isfinite(center.y + offset.y)
+            || !std::isfinite(minimum.x + offset.x) || !std::isfinite(minimum.y + offset.y)
+            || !std::isfinite(maximum.x + offset.x) || !std::isfinite(maximum.y + offset.y))
+            return;
         moveForStretch(firstCorner, secondCorner, offset);
-    }
+    } else
+        stretchDrwExtData(firstCorner, secondCorner, offset);
 }
 
 RS_Entity& RS_Circle::shear(const double k) {
