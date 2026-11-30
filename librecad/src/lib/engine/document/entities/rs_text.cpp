@@ -38,6 +38,20 @@
 #include "rs_painter.h"
 #include "rs_pen.h"
 
+namespace {
+bool usesTwoPointAlignment(const RS_TextData &data) {
+    return data.halign == RS_TextData::HAFit || data.halign == RS_TextData::HAAligned;
+}
+
+RS_Vector textReflectionScale(RS_TextData::TextGeneration generation) {
+    const bool x = generation == RS_TextData::Backward ||
+                   generation == RS_TextData::BackwardUpsideDown;
+    const bool y = generation == RS_TextData::UpsideDown ||
+                   generation == RS_TextData::BackwardUpsideDown;
+    return {x ? -1.0 : 1.0, y ? -1.0 : 1.0};
+}
+}
+
 
 RS_TextData::RS_TextData(const RS_Vector& insertionPoint, const RS_Vector& secondPoint, const double height, const double widthRel,
                          const VAlign valign, const HAlign halign, const TextGeneration textGeneration, const QString& text,
@@ -66,6 +80,14 @@ RS_Text::RS_Text(RS_EntityContainer* parent, const RS_TextData& d)
 
 RS_Entity* RS_Text::clone() const {
     return new RS_Text(*this);
+}
+
+void RS_Text::setTextGeneration(RS_TextData::TextGeneration generation) {
+    if (m_data.textGeneration != generation) {
+        m_data.textGeneration = generation;
+        if (m_data.updateMode == RS2::Update)
+            update();
+    }
 }
 
 /**
@@ -453,6 +475,12 @@ void RS_Text::update() {
         m_data.secondPoint.scale(RS_Vector(0.0, 0.0), RS_Vector(m_data.height * m_data.widthRel / 9.0, m_data.height / 9.0));
     }
 
+    const RS_Vector reflection = textReflectionScale(m_data.textGeneration);
+    if (reflection.x < 0 || reflection.y < 0) {
+        const double pivotX = usesTwoPointAlignment(m_data)
+            ? m_data.insertionPoint.distanceTo(m_data.secondPoint) / 2.0 : 0.0;
+        RS_EntityContainer::scale(RS_Vector(pivotX, 0), reflection);
+    }
     forcedCalculateBorders();
 
     // Update actual text size (before rotating, after scaling!):
@@ -482,8 +510,21 @@ void RS_Text::update() {
 
 void RS_Text::updateBaselinePoints() {
     const RS_Vector shiftVector = RS_Vector::polar(m_usedTextHeight / 2, m_data.angle + M_PI_2);
-    m_baselineStartPoint = m_data.secondPoint + shiftVector;
+    const bool fit = usesTwoPointAlignment(m_data);
+    m_baselineStartPoint = (fit ? m_data.insertionPoint : m_data.secondPoint) + shiftVector;
     m_baselineEndPoint = m_baselineStartPoint + RS_Vector::polar(m_usedTextWidth, m_data.angle);
+    const RS_Vector reflection = textReflectionScale(m_data.textGeneration);
+    if (reflection.x < 0 || reflection.y < 0) {
+        const RS_Vector pivot = fit ? (m_data.insertionPoint + m_data.secondPoint) * 0.5
+                                    : m_data.insertionPoint;
+        for (auto *point : {&m_baselineStartPoint, &m_baselineEndPoint}) {
+            point->move(-pivot);
+            point->rotate(-m_data.angle);
+            point->scale(RS_Vector(0, 0), reflection);
+            point->rotate(m_data.angle);
+            point->move(pivot);
+        }
+    }
 }
 
 RS_Vector RS_Text::doGetNearestEndpoint(const RS_Vector& coord, double* dist, RS_Entity** entity) const {

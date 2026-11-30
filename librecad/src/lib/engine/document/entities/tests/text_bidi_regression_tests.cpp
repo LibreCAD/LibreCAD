@@ -25,8 +25,11 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_floating_point.hpp>
 #include <algorithm>
+#include <array>
 #include <cmath>
+#include <functional>
 #include <limits>
+#include <memory>
 #include <vector>
 
 #include <QApplication>
@@ -34,6 +37,7 @@
 #include <QClipboard>
 #include <QDropEvent>
 #include <QInputMethodEvent>
+#include <QImage>
 #include <QMouseEvent>
 #include <QDialogButtonBox>
 #include <QPlainTextEdit>
@@ -47,6 +51,7 @@
 #include "lc_action_draw_mtext.h"
 #include "lc_actiontestsupport.h"
 #include "lc_graphicviewport.h"
+#include "lc_graphicviewportrenderer.h"
 #include "lc_m_text_options_widget.h"
 #include "lc_mtextpropertieseditingwidget.h"
 #include "lc_multilinetexteditdialog.h"
@@ -63,6 +68,7 @@
 #include "rs_graphic.h"
 #include "rs_insert.h"
 #include "rs_line.h"
+#include "rs_painter.h"
 #include "rs_mtext.h"
 #include "rs_settings.h"
 #include "rs_system.h"
@@ -2297,5 +2303,189 @@ TEST_CASE("MText dialogs keep blanks and tabs and line breaks",
     auto *edit = dialog.findChild<QTextEdit *>("teText");
     REQUIRE(edit);
     CHECK(edit->toPlainText() == content);
+  }
+}
+
+TEST_CASE("Single-line generation reflects glyphs and draft geometry around their anchors",
+          "[text][generation][reflection]") {
+  SourceFonts fonts;
+  REQUIRE(RS_FONTLIST->requestFont("iso3098"));
+  for (const auto alignment : {RS_TextData::HALeft, RS_TextData::HACenter,
+                               RS_TextData::HARight, RS_TextData::HAFit,
+                               RS_TextData::HAAligned}) {
+    for (const auto vertical : {RS_TextData::VABaseline, RS_TextData::VABottom,
+                                RS_TextData::VAMiddle, RS_TextData::VATop}) {
+      for (const double angle : {0.0, 0.4}) {
+        RS_TextData data;
+        data.style = "iso3098"; data.text = "F7"; data.height = 9;
+        data.widthRel = 1; data.insertionPoint = {10, 20}; data.angle = angle;
+        data.secondPoint = {10 + 20 * std::cos(angle), 20 + 20 * std::sin(angle)};
+        data.halign = alignment; data.valign = vertical; data.updateMode = RS2::Update;
+        RS_Text normal(nullptr, data);
+        auto *normalGlyph = dynamic_cast<RS_Insert *>(normal.entityAt(1));
+        std::unique_ptr<RS_Entity> normalProxy(normal.cloneProxy());
+        auto *normalLine = dynamic_cast<RS_Line *>(normalProxy.get());
+        REQUIRE(normalGlyph != nullptr); REQUIRE(normalLine != nullptr);
+        const bool fit = alignment == RS_TextData::HAFit || alignment == RS_TextData::HAAligned;
+        const RS_Vector pivot = fit ? (data.insertionPoint + data.secondPoint) * 0.5 : data.insertionPoint;
+        for (const auto generation : {RS_TextData::Backward, RS_TextData::UpsideDown,
+                                      RS_TextData::BackwardUpsideDown}) {
+          CAPTURE(alignment, vertical, angle, generation);
+          const bool flipX = generation == RS_TextData::Backward || generation == RS_TextData::BackwardUpsideDown;
+          const bool flipY = generation == RS_TextData::UpsideDown || generation == RS_TextData::BackwardUpsideDown;
+          const auto reflected = [&](RS_Vector point) {
+            point.move(-pivot); point.rotate(-angle);
+            point.scale(RS_Vector(0, 0), RS_Vector(flipX ? -1 : 1, flipY ? -1 : 1));
+            point.rotate(angle); point.move(pivot); return point;
+          };
+          data.textGeneration = generation;
+          RS_Text mirrored(nullptr, data);
+          auto *glyph = dynamic_cast<RS_Insert *>(mirrored.entityAt(1));
+          std::unique_ptr<RS_Entity> proxy(mirrored.cloneProxy());
+          auto *line = dynamic_cast<RS_Line *>(proxy.get());
+          REQUIRE(glyph != nullptr); REQUIRE(line != nullptr);
+          CHECK(glyph->getInsertionPoint().distanceTo(reflected(normalGlyph->getInsertionPoint())) < 1e-6);
+          CHECK(line->getStartpoint().distanceTo(reflected(normalLine->getStartpoint())) < 1e-6);
+          CHECK(line->getEndpoint().distanceTo(reflected(normalLine->getEndpoint())) < 1e-6);
+          CHECK(mirrored.getUsedTextWidth() > 0);
+          CHECK(mirrored.getInsertionPoint().distanceTo(normal.getInsertionPoint()) < 1e-6);
+          CHECK(mirrored.getSecondPoint().distanceTo(normal.getSecondPoint()) < 1e-6);
+        }
+      }
+    }
+  }
+}
+
+TEST_CASE("Single-line generation setter rebuilds cloned geometry and remains selectable",
+          "[text][generation][reflection]") {
+  SourceFonts fonts;
+  REQUIRE(RS_FONTLIST->requestFont("iso3098"));
+  RS_Graphic graphic; graphic.initForNewDocument();
+  RS_TextData data; data.style = "iso3098"; data.text = "F7";
+  data.insertionPoint = {10, 20}; data.height = 9; data.widthRel = 1;
+  data.updateMode = RS2::Update;
+  auto *normal = new RS_Text(&graphic, data); graphic.addEntity(normal);
+  const RS_Vector normalMin = normal->getMin();
+  std::unique_ptr<RS_Entity> snapshot(normal->clone());
+  normal->setTextGeneration(RS_TextData::BackwardUpsideDown);
+  CHECK(normal->getMin().x < data.insertionPoint.x);
+  CHECK(normal->getMin().y < data.insertionPoint.y);
+  CHECK(snapshot->getMin().distanceTo(normalMin) < 1e-6);
+  const RS_Vector updatedMin = normal->getMin();
+  normal->update();
+  CHECK(normal->getMin().distanceTo(updatedMin) < 1e-6);
+  const RS_Vector axisA(3, -4), axisB(3, 20);
+  normal->mirror(axisA, axisB); normal->mirror(axisA, axisB);
+  CHECK(normal->getMin().distanceTo(updatedMin) < 1e-6);
+  CHECK(normal->getTextGeneration() == RS_TextData::BackwardUpsideDown);
+  std::function<RS_Vector(RS_Entity *)> firstLine = [&](RS_Entity *entity) -> RS_Vector {
+    if (auto *line = dynamic_cast<RS_Line *>(entity)) return line->getStartpoint();
+    if (auto *container = dynamic_cast<RS_EntityContainer *>(entity))
+      for (auto *child : *container) {
+        const RS_Vector point = firstLine(child);
+        if (point.valid) return point;
+      }
+    return RS_Vector(false);
+  };
+  const RS_Vector witness = firstLine(normal);
+  REQUIRE(witness.valid);
+  double distance = 1e100;
+  CHECK(graphic.getNearestEntity(witness, &distance, RS2::ResolveNone) == normal);
+  CHECK(std::abs(distance) < 1e-6);
+  CHECK(witness.x >= normal->getMin().x - 1e-6);
+  CHECK(witness.x <= normal->getMax().x + 1e-6);
+  CHECK(witness.y >= normal->getMin().y - 1e-6);
+  CHECK(witness.y <= normal->getMax().y + 1e-6);
+
+  RS_TextData deferredData = data;
+  deferredData.updateMode = RS2::NoUpdate;
+  RS_Text deferred(nullptr, deferredData);
+  deferred.setTextGeneration(RS_TextData::Backward);
+  CHECK(deferred.count() == 0);
+  deferred.update();
+  CHECK(deferred.count() > 0);
+  CHECK(deferred.getMin().x < data.insertionPoint.x);
+
+  // FIT/ALIGNED draft lines span the two anchors before reflection.
+  for (const auto alignment : {RS_TextData::HAFit, RS_TextData::HAAligned}) {
+    RS_TextData fit = data; fit.halign = alignment; fit.secondPoint = {30, 20};
+    RS_Text fitted(nullptr, fit);
+    std::unique_ptr<RS_Entity> proxy(fitted.cloneProxy());
+    auto *line = dynamic_cast<RS_Line *>(proxy.get()); REQUIRE(line != nullptr);
+    CHECK(std::abs(line->getStartpoint().x - 10) < 1e-6);
+    CHECK(std::abs(line->getEndpoint().x - 30) < 1e-6);
+    fitted.setTextGeneration(RS_TextData::Backward);
+    proxy.reset(fitted.cloneProxy()); line = dynamic_cast<RS_Line *>(proxy.get());
+    REQUIRE(line != nullptr);
+    CHECK(std::abs(line->getStartpoint().x - 30) < 1e-6);
+    CHECK(std::abs(line->getEndpoint().x - 10) < 1e-6);
+  }
+}
+
+TEST_CASE("Single-line generation reflects both full and draft rendering",
+          "[text][generation][reflection][render]") {
+  SourceFonts fonts;
+  REQUIRE(RS_FONTLIST->requestFont("iso3098"));
+  class Renderer final : public LC_GraphicViewportRenderer {
+  public:
+    Renderer(LC_GraphicViewport *view, QPaintDevice *image, bool draft)
+        : LC_GraphicViewportRenderer(view, image), m_draft(draft) {}
+    void renderEntity(RS_Painter *painter, RS_Entity *entity) override { entity->draw(painter); }
+    bool isTextLineNotRenderable(double) const override { return m_draft; }
+    void doRender() override {}
+  private:
+    bool m_draft;
+  };
+  RS_Graphic graphic; graphic.initForNewDocument();
+  LC_GraphicViewport view; view.setDocument(&graphic); view.setSize(400, 400);
+  view.justSetOffsetAndFactor(100, 100, 5);
+  for (const auto alignment : {RS_TextData::HALeft, RS_TextData::HACenter,
+                               RS_TextData::HARight, RS_TextData::HAFit,
+                               RS_TextData::HAAligned}) for (const double angle : {0.0, 0.4}) {
+    for (const bool draft : {false, true}) {
+      std::array<QImage, 4> images;
+      for (int generation = 0; generation < 4; ++generation) {
+        RS_TextData data; data.style = "iso3098"; data.text = "F7"; data.height = 9;
+        data.widthRel = 1; data.insertionPoint = {10, 20}; data.angle = angle;
+        data.secondPoint = {10 + 20 * std::cos(angle), 20 + 20 * std::sin(angle)};
+        data.halign = alignment; data.updateMode = RS2::Update;
+        data.textGeneration = static_cast<RS_TextData::TextGeneration>(generation);
+        RS_Text text(&graphic, data);
+        images[generation] = QImage(400, 400, QImage::Format_ARGB32);
+        images[generation].fill(Qt::white);
+        Renderer renderer(&view, &images[generation], draft);
+        RS_Painter painter(&images[generation]); painter.setViewPort(&view);
+        painter.setRenderer(&renderer); painter.setPen(Qt::black); text.draw(&painter);
+      }
+      const bool fit = alignment == RS_TextData::HAFit || alignment == RS_TextData::HAAligned;
+      const RS_Vector pivot = fit ? RS_Vector(10 + 10 * std::cos(angle), 20 + 10 * std::sin(angle))
+                                  : RS_Vector(10, 20);
+      for (int generation = 1; generation < 4; ++generation) {
+        CAPTURE(alignment, angle, draft, generation);
+        int total = 0, matched = 0;
+        for (int y = 0; y < 400; ++y) for (int x = 0; x < 400; ++x) {
+          if (images[0].pixelColor(x, y) == QColor(Qt::white)) continue;
+          ++total;
+          RS_Vector point = view.toWorldFromUi(x, y);
+          point.move(-pivot); point.rotate(-angle);
+          point.scale(RS_Vector(0, 0), RS_Vector(generation == 1 || generation == 3 ? -1 : 1,
+                                                  generation >= 2 ? -1 : 1));
+          point.rotate(angle); point.move(pivot);
+          double ux = 0, uy = 0; view.toUI(point, ux, uy);
+          const int cx = static_cast<int>(std::lround(ux));
+          const int cy = static_cast<int>(std::lround(uy));
+          bool found = false;
+          for (int dy = -2; dy <= 2 && !found; ++dy) for (int dx = -2; dx <= 2; ++dx) {
+            if (cx + dx >= 0 && cx + dx < 400 && cy + dy >= 0 && cy + dy < 400 &&
+                images[generation].pixelColor(cx + dx, cy + dy) != QColor(Qt::white)) {
+              found = true; break;
+            }
+          }
+          if (found) ++matched;
+        }
+        REQUIRE(total > 0);
+        CHECK(matched >= total * 9 / 10); // allowance for platform rasterization
+      }
+    }
   }
 }
