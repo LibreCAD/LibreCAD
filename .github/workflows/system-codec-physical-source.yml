@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dxli/libdxfrw
-          ref: b41580b922b3517a50baf5798e401e61448fb964
+          ref: e061035597c3a03a788246647075b74829869aff
           path: standalone-libdxfrw
           persist-credentials: false
       - name: Install build dependencies
@@ -66,7 +66,7 @@ jobs:
             -DBUILD_TESTS=OFF -DLIBRECAD_ENABLE_OPENTYPE=OFF \
             -DLIBRECAD_USE_SYSTEM_LIBDXFRW=ON -DLIBRECAD_BUILD_SYSTEM_CODEC_TESTS=ON
           cmake --build consumer-build --target librecad_system_codec_tests --parallel 2
-      - name: Generate and test source, mutation, and retry
+      - name: Generate and test source, mutation, staged refusal, and retry
         run: |
           python3 -B scripts/check-dwg-physical-source.py \
             --generator codec-build/tests/libdxfrw_dwg_ac1024_layer_binding_tests \

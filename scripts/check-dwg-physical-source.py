@@ -43,21 +43,25 @@ def main():
                                     (args.generator, args.mutator, args.consumer))
     with tempfile.TemporaryDirectory(prefix="librecad-physical-source-") as temporary:
         root = Path(temporary).resolve()
-        log = root / "generator.log"
-        run([str(generator), "--keep", str(root)], log)
-        if log.stat().st_size > 4 * 1024 * 1024:
-            raise RuntimeError("generator log exceeded the bounded control size")
-        reports = [line.removeprefix("AC1024_OUTPUT ") for line in
-                   log.read_text(encoding="utf-8").splitlines()
-                   if line.startswith("AC1024_OUTPUT ")]
-        if len(reports) != 1:
-            raise RuntimeError("generator did not identify exactly one output directory")
-        directory = Path(reports[0]).resolve(strict=True)
-        if not directory.is_relative_to(root) or directory == root:
-            raise RuntimeError("generator output is outside the temporary directory")
-        original = (directory / "selected-block-record.dwg").resolve(strict=True)
-        if original.parent != directory or not original.is_file() or original.stat().st_size > 8 * 1024 * 1024:
-            raise RuntimeError("generated source is outside the bounded control profile")
+        def generate(label, *options):
+            log = root / f"{label}-generator.log"
+            run([str(generator), "--keep", str(root), *options], log)
+            if log.stat().st_size > 4 * 1024 * 1024:
+                raise RuntimeError("generator log exceeded the bounded control size")
+            reports = [line.removeprefix("AC1024_OUTPUT ") for line in
+                       log.read_text(encoding="utf-8").splitlines()
+                       if line.startswith("AC1024_OUTPUT ")]
+            if len(reports) != 1:
+                raise RuntimeError("generator did not identify exactly one output directory")
+            directory = Path(reports[0]).resolve(strict=True)
+            if not directory.is_relative_to(root) or directory == root:
+                raise RuntimeError("generator output is outside the temporary directory")
+            source = (directory / "selected-block-record.dwg").resolve(strict=True)
+            if source.parent != directory or not source.is_file() or source.stat().st_size > 8 * 1024 * 1024:
+                raise RuntimeError("generated source is outside the bounded control profile")
+            return source
+
+        original = generate("implicit")
         source_hash = hashlib.sha256(original.read_bytes()).hexdigest()
         swapped = root / "swapped.dwg"
         run([sys.executable, "-B", str(mutator), "--source", str(original),
@@ -83,7 +87,16 @@ def main():
         })
         run([str(consumer), "[.dwg-planar-material-source]", "--reporter", "compact"],
             root / "consumer.log", env)
-        print(f"Generated AC1024 physical-source and swapped retry controls passed; source SHA-256 {source_hash}")
+        explicit = generate("explicit", "3", "explicit-bylayer")
+        env.update({"LIBRECAD_DWG_PLANAR_SOURCE": str(explicit),
+                    "LIBRECAD_DWG_PLANAR_EXPECT_MATERIAL_GATE": "1",
+                    "LIBRECAD_DWG_PLANAR_EXPECT_STAGED": "1"})
+        env.pop("LIBRECAD_DWG_PHYSICAL_SWAPPED_SOURCE", None)
+        run([str(consumer), "[.dwg-planar-material-source]", "--reporter", "compact"],
+            root / "explicit-consumer.log", env)
+        explicit_hash = hashlib.sha256(explicit.read_bytes()).hexdigest()
+        print(f"Generated AC1024 physical-source, swapped retry and staged control passed; "
+              f"implicit SHA-256 {source_hash}; explicit SHA-256 {explicit_hash}")
 
 
 if __name__ == "__main__":
