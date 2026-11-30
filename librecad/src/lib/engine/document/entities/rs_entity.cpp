@@ -74,6 +74,10 @@ struct RS_Entity::Impl {
     /// exists), so replace the whole list with setDrwExtData() instead.
     std::vector<std::shared_ptr<DRW_Variant>> drwExtData;
     bool drwExtDataNeedsReview = false;
+    // ELLIPSE WCS elevation is owned state, never application XDATA.
+    bool hasEllipsePlane = false;
+    bool ellipsePlaneNeedsReview = false;
+    double ellipsePlaneZ = 0.0;
 
     // Passive metadata sidecars (DBCOLOR-style). All defaults map to
     // libdxfrw "ByLayer / no override" sentinels — round-trip skips
@@ -1095,7 +1099,24 @@ void RS_Entity::setDrwExtData(
 }
 
 bool RS_Entity::hasDrwExtData() const { return !m_pImpl->drwExtData.empty(); }
-bool RS_Entity::drwExtDataNeedsReview() const { return m_pImpl->drwExtDataNeedsReview; }
+bool RS_Entity::drwExtDataNeedsReview() const {
+  return m_pImpl->drwExtDataNeedsReview || m_pImpl->ellipsePlaneNeedsReview;
+}
+
+void lc::drwsidecar::Access::retainEllipsePlane(RS_Entity& entity, double z,
+                                                 bool supported) {
+  entity.m_pImpl->hasEllipsePlane = true;
+  entity.m_pImpl->ellipsePlaneZ = z;
+  entity.m_pImpl->ellipsePlaneNeedsReview = !supported || !std::isfinite(z);
+}
+
+lc::drwsidecar::EllipsePlane lc::drwsidecar::Access::ellipsePlane(
+    const RS_Entity& entity, double& z) {
+  if (!entity.m_pImpl->hasEllipsePlane) return EllipsePlane::Absent;
+  z = entity.m_pImpl->ellipsePlaneZ;
+  return entity.m_pImpl->ellipsePlaneNeedsReview ? EllipsePlane::Unsafe
+                                                  : EllipsePlane::Safe;
+}
 
 namespace {
 // A fully contained stretch still calls the virtual move, but only its
@@ -1190,6 +1211,9 @@ void RS_Entity::translateDrwExtData(const RS_Vector& offset) {
     return;
   if (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0)
     return;
+  if (m_pImpl->hasEllipsePlane &&
+      (offset.z != 0.0 || !std::isfinite(offset.x) || !std::isfinite(offset.y)))
+    m_pImpl->ellipsePlaneNeedsReview = true;
   transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview,
                           offset.z == 0.0 && std::isfinite(offset.x) && std::isfinite(offset.y),
                           true, [&offset](int code, DRW_Coord& coord) {
@@ -1209,6 +1233,7 @@ void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angle
 void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angleVector, bool planeSafe) {
   if (angleVector.x == 1.0 && angleVector.y == 0.0)
     return;
+  if (m_pImpl->hasEllipsePlane) m_pImpl->ellipsePlaneNeedsReview = true;
   transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false, true,
                           [&](int code, DRW_Coord& coord) {
     if (code < 1011 || code > 1013)
@@ -1228,6 +1253,7 @@ void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angle
 void RS_Entity::markDrwScaleUncertain(const RS_Vector& factor) {
   if (factor.x == 1.0 && factor.y == 1.0)
     return;
+  if (m_pImpl->hasEllipsePlane) m_pImpl->ellipsePlaneNeedsReview = true;
   for (const auto& item : m_pImpl->drwExtData) {
     if (item && ((item->code() >= 1011 && item->code() <= 1013) ||
                  item->code() == 1041 || item->code() == 1042)) {
@@ -1244,6 +1270,7 @@ void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor
 void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor, bool planeSafe) {
   if (factor.x == 1.0 && factor.y == 1.0)
     return;
+  if (m_pImpl->hasEllipsePlane) m_pImpl->ellipsePlaneNeedsReview = true;
   const bool uniform = factor.x > 0.0 && factor.x == factor.y && std::isfinite(factor.x);
   SidecarContext context;
   for (const auto& item : m_pImpl->drwExtData) {
@@ -1315,6 +1342,7 @@ void RS_Entity::mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& a
   const double lengthSquared = dx * dx + dy * dy;
   if (lengthSquared < RS_TOLERANCE2)
     return;
+  if (m_pImpl->hasEllipsePlane) m_pImpl->ellipsePlaneNeedsReview = true;
   transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false, true,
                           [&](int code, DRW_Coord& coord) {
     if (code < 1011 || code > 1013)
@@ -1338,6 +1366,10 @@ void RS_Entity::stretchDrwExtData(const RS_Vector& firstCorner, const RS_Vector&
                                   const RS_Vector& offset) {
   if (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0)
     return;
+  // RS_Ellipse uses this path only for a fully selected translation.
+  if (m_pImpl->hasEllipsePlane &&
+      (offset.z != 0.0 || !std::isfinite(offset.x) || !std::isfinite(offset.y)))
+    m_pImpl->ellipsePlaneNeedsReview = true;
   const auto minimum = getMin();
   const auto maximum = getMax();
   const double left = std::min(firstCorner.x, secondCorner.x);
@@ -1384,6 +1416,7 @@ void RS_Entity::moveForStretch(const RS_Vector& firstCorner, const RS_Vector& se
                                const RS_Vector& offset) {
   auto previousData = m_pImpl->drwExtData;
   const bool previousNeedsReview = m_pImpl->drwExtDataNeedsReview;
+  const bool previousPlaneNeedsReview = m_pImpl->ellipsePlaneNeedsReview;
   try {
     stretchDrwExtData(firstCorner, secondCorner, offset);
     const StretchMoveScope scope(this);
@@ -1393,6 +1426,7 @@ void RS_Entity::moveForStretch(const RS_Vector& firstCorner, const RS_Vector& se
     // own exception guarantees.
     m_pImpl->drwExtData.swap(previousData);
     m_pImpl->drwExtDataNeedsReview = previousNeedsReview;
+    m_pImpl->ellipsePlaneNeedsReview = previousPlaneNeedsReview;
     throw;
   }
 }

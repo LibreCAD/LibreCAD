@@ -10293,6 +10293,17 @@ void RS_FilterDXFRW::addEllipse(const DRW_Ellipse &data) {
   const auto entity = new RS_Ellipse{
       m_currentContainer, {v1, v2, data.ratio, ang1, ang2, false}};
   setEntityAttributes(entity, &data);
+  const auto finiteCoord = [](const DRW_Coord &point) {
+    return std::isfinite(point.x) && std::isfinite(point.y) && std::isfinite(point.z);
+  };
+  if (!finiteCoord(data.basePoint) || !finiteCoord(data.secPoint) ||
+      data.basePoint.z != 0.0 || data.secPoint.z != 0.0 ||
+      data.extPoint.x != 0.0 || data.extPoint.y != 0.0 || data.extPoint.z != 1.0) {
+    const bool supported = finiteCoord(data.basePoint) && finiteCoord(data.secPoint) &&
+        data.secPoint.z == 0.0 && data.extPoint.x == 0.0 &&
+        data.extPoint.y == 0.0 && data.extPoint.z == 1.0;
+    lc::drwsidecar::Access::retainEllipsePlane(*entity, data.basePoint.z, supported);
+  }
   m_currentContainer->addEntity(entity);
 #if defined(LIBRECAD_SYSTEM_LIBDXFRW) && defined(LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR)
   recordMaterialSimpleDelivery(m_graphic, m_dxfR, m_currentContainer, entity, data,
@@ -16528,6 +16539,19 @@ static bool entitySidecarEditsAreSafe(const RS_EntityContainer &container, bool 
   for (const RS_Entity *entity : lc::LC_ContainerTraverser{container, RS2::ResolveNone}.entities()) {
     if (!entity || entity->isDeleted()) continue;
     if (entity->drwExtDataNeedsReview()) return false;
+    if (entity->rtti() == RS2::EntityEllipse) {
+      const auto *ellipse = static_cast<const RS_Ellipse *>(entity);
+      const auto &center = ellipse->getCenter();
+      const auto &major = ellipse->getMajorP();
+      if (!std::isfinite(center.x) || !std::isfinite(center.y) ||
+          !std::isfinite(center.z) || center.z != 0.0 ||
+          !std::isfinite(major.x) || !std::isfinite(major.y) ||
+          !std::isfinite(major.z) || major.z != 0.0) return false;
+      double z = 0.0;
+      const auto plane = lc::drwsidecar::Access::ellipsePlane(*entity, z);
+      if (plane == lc::drwsidecar::EllipsePlane::Unsafe ||
+          (hatchBlocks && plane != lc::drwsidecar::EllipsePlane::Absent)) return false;
+    }
     if (!nested && (RS2::isDimensionalEntity(entity->rtti()) ||
                     (hatchBlocks && entity->rtti() == RS2::EntityHatch)) &&
         !entitySidecarEditsAreSafe(*static_cast<const RS_EntityContainer *>(entity), hatchBlocks, true))
@@ -38939,6 +38963,13 @@ void RS_FilterDXFRW::writeEllipse(const RS_Ellipse *s) {
   // converted in polyline by library
   DRW_Ellipse el;
   getEntityAttributes(&el, s);
+  double z = 0.0;
+  const auto plane = lc::drwsidecar::Access::ellipsePlane(*s, z);
+  if (plane == lc::drwsidecar::EllipsePlane::Unsafe) {
+    m_writeFailed = true;
+    return;
+  }
+  if (plane == lc::drwsidecar::EllipsePlane::Safe) el.basePoint.z = z;
   el.basePoint.x = s->getCenter().x;
   el.basePoint.y = s->getCenter().y;
   el.secPoint.x = s->getMajorP().x;
@@ -38950,6 +38981,11 @@ void RS_FilterDXFRW::writeEllipse(const RS_Ellipse *s) {
   } else {
     el.staparam = s->getAngle1();
     el.endparam = s->getAngle2();
+  }
+  // LibreCAD stores a full turn as exact zero endpoints; DWG needs 2*pi.
+  if (s->getAngle1() == 0.0 && s->getAngle2() == 0.0) {
+    el.staparam = 0.0;
+    el.endparam = 2.0 * M_PI;
   }
   if (m_dwgW) {
     if (!m_dwgW->writeEllipse(&el))

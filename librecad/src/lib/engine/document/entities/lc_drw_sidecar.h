@@ -7,6 +7,8 @@
 
 #include <cstring>
 
+class RS_Entity;
+
 namespace lc::drwsidecar {
 constexpr const char* point = "LibreCAD_POINT_EXTRUSION";
 constexpr const char* line = "LibreCAD_LINE_EXTRUSION";
@@ -25,6 +27,15 @@ constexpr const char* attrib = "LibreCAD_INSERT_ATTRIB";
 constexpr const char* attribMtext = "LibreCAD_INSERT_ATTRIB_MTEXT";
 constexpr const char* attribMtextCommon = "LibreCAD_INSERT_ATTRIB_MTEXT_COMMON";
 constexpr const char* attribMtextXdata = "LibreCAD_INSERT_ATTRIB_MTEXT_XDATA";
+
+// Internal access to entity-owned format state. It is separate from the
+// public, application-defined XDATA stream and is copied by entity cloning.
+enum class EllipsePlane { Absent, Safe, Unsafe };
+class Access {
+public:
+    static void retainEllipsePlane(RS_Entity& entity, double z, bool supported);
+    static EllipsePlane ellipsePlane(const RS_Entity& entity, double& z);
+};
 
 enum class Roles { XData, Plane, Corners, Snapshot, Unqualified };
 

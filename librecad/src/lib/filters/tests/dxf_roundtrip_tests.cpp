@@ -25147,3 +25147,178 @@ TEST_CASE("CIRCLE stretch selects center and world XDATA independently",
   REQUIRE(drawing.m_graphic.undo()); expectAction(0,0);
   REQUIRE(drawing.m_graphic.redo()); expectAction(2,2);
 }
+
+TEST_CASE("ELLIPSE elevation is owned independently of application XDATA", "[ellipse-elevation]") {
+  lc::test::ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/ellipse.dxf";
+  const QString output = dir.path() + "/saved.dxf";
+  {
+    std::ofstream out(source.toStdString());
+    out << "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+           "0\nSECTION\n2\nENTITIES\n0\nELLIPSE\n8\n0\n"
+           "10\n2\n20\n3\n30\n7\n11\n4\n21\n0\n31\n0\n40\n0.5\n"
+           "41\n0\n42\n6.283185307179586\n210\n0\n220\n0\n230\n1\n"
+           "1001\nLibreCAD_ELLIPSE_WCS\n1010\n2\n1020\n3\n1030\n77\n"
+           "1011\n4\n1021\n0\n1031\n0\n1012\n0\n1022\n0\n1032\n1\n"
+           "0\nENDSEC\n0\nEOF\n";
+  }
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+  RS_Ellipse* ellipse = nullptr;
+  for (auto* entity : graphic)
+    if (entity && entity->rtti() == RS2::EntityEllipse)
+      ellipse = static_cast<RS_Ellipse*>(entity);
+  REQUIRE(ellipse);
+  ellipse->move(RS_Vector(10, 20));
+  auto* clone = static_cast<RS_Ellipse*>(ellipse->clone());
+  REQUIRE(clone);
+  clone->move(RS_Vector(10, 0));
+  clone->stretch(RS_Vector(17, 20), RS_Vector(27, 26), RS_Vector(0, 2));
+  CHECK_FALSE(clone->drwExtDataNeedsReview());
+  clone->setDrwExtData({});
+  graphic.addEntity(clone);
+  auto* assigned = new RS_Ellipse(&graphic, {RS_Vector(0, 0), RS_Vector(4, 0), 0.5, 0, 0, false});
+  *assigned = *ellipse;
+  assigned->move(RS_Vector(48, -20));
+  assigned->setDrwExtData({});
+  graphic.addEntity(assigned);
+  auto* block = new RS_Block(&graphic, RS_BlockData("B1", RS_Vector(0, 0), false));
+  auto* blockEllipse = static_cast<RS_Ellipse*>(clone->clone());
+  REQUIRE(blockEllipse);
+  blockEllipse->move(RS_Vector(28, -22));
+  block->addEntity(blockEllipse);
+  REQUIRE(graphic.addBlock(block));
+
+  // A valid-looking application group must not forge private geometry.
+  auto* plain = new RS_Ellipse(&graphic, {RS_Vector(40, 3), RS_Vector(4, 0), 0.5, 0, 0, false});
+  plain->setDrwExtData(ellipse->getDrwExtData());
+  graphic.addEntity(plain);
+  for (const auto& value : ellipse->getDrwExtData()) {
+    if (value && value->code() == 1010 && value->content.v)
+      value->content.v->z = 99; // Application-owned mutable payload.
+  }
+
+  { std::ofstream sentinel(output.toStdString()); sentinel << "UNCHANGED"; }
+  auto* rotated = static_cast<RS_Ellipse*>(clone->clone());
+  REQUIRE(rotated);
+  rotated->rotate(RS_Vector(0, 0), 0.2);
+  rotated->setDrwExtData({}); // Clearing application data cannot clear plane review.
+  CHECK(rotated->drwExtDataNeedsReview());
+  graphic.addEntity(rotated);
+  CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+  { std::ifstream sentinel(output.toStdString()); std::string contents;
+    std::getline(sentinel, contents); CHECK(contents == "UNCHANGED"); }
+  REQUIRE(graphic.removeEntity(rotated));
+  CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW12));
+  { std::ifstream sentinel(output.toStdString()); std::string contents;
+    std::getline(sentinel, contents); CHECK(contents == "UNCHANGED"); }
+  REQUIRE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+  const auto checkRows = [](const QString& file) {
+    const auto rows = lc::test::dxfRecords(std::filesystem::path(file.toStdString()), "ELLIPSE");
+    REQUIRE(rows.size() == 5);
+    std::set<int> centers;
+    for (const auto& row : rows) {
+      REQUIRE(row.own(10).size() == 1);
+      REQUIRE(row.own(20).size() == 1);
+      REQUIRE(row.own(30).size() == 1);
+      const int x = static_cast<int>(std::stod(row.own(10).front()));
+      centers.insert(x);
+      CHECK(std::stod(row.own(20).front()) == Catch::Approx(x == 22 ? 25 : x == 12 ? 23 : 3));
+      CHECK(std::stod(row.own(30).front()) == Catch::Approx(x == 40 ? 0 : 7));
+      if (x == 12 || x == 40) {
+        REQUIRE(row.own(1001).size() == 1);
+        CHECK(row.own(1001).front() == "LibreCAD_ELLIPSE_WCS");
+        REQUIRE(row.own(1030).size() == 1);
+        CHECK(std::stod(row.own(1030).front()) == Catch::Approx(99));
+        REQUIRE(row.own(1011).size() == 1);
+        REQUIRE(row.own(1021).size() == 1);
+        CHECK(std::stod(row.own(1011).front()) == Catch::Approx(14));
+        CHECK(std::stod(row.own(1021).front()) == Catch::Approx(20));
+      } else CHECK(row.own(1001).empty());
+    }
+    CHECK(centers == std::set<int>{12, 22, 40, 50, 60});
+  };
+  checkRows(output);
+#ifdef DWGSUPPORT
+  const QString dwg = dir.path() + "/ellipse.dwg";
+  REQUIRE(filter.fileExport(graphic, dwg, RS2::FormatDWG2004));
+  RS_Graphic readback;
+  RS_FilterDXFRW reader;
+  REQUIRE(reader.fileImport(readback, dwg, RS2::FormatDWG));
+  const QString fromDwg = dir.path() + "/from-dwg.dxf";
+  REQUIRE(reader.fileExport(readback, fromDwg, RS2::FormatDXFRW2010));
+  checkRows(fromDwg);
+#endif
+}
+
+TEST_CASE("ELLIPSE unsupported axial normal preserves destination", "[ellipse-elevation]") {
+  lc::test::ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/negative.dxf";
+  const QString output = dir.path() + "/saved.dxf";
+  {
+    std::ofstream out(source.toStdString());
+    out << "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+           "0\nSECTION\n2\nENTITIES\n0\nELLIPSE\n8\n0\n"
+           "10\n2\n20\n3\n30\n0\n11\n4\n21\n0\n31\n0\n40\n0.5\n"
+           "41\n0\n42\n6.283185307179586\n210\n0\n220\n0\n230\n-1\n"
+           "0\nENDSEC\n0\nEOF\n";
+  }
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+  { std::ofstream sentinel(output.toStdString()); sentinel << "UNCHANGED"; }
+  CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+  std::ifstream sentinel(output.toStdString());
+  std::string contents;
+  std::getline(sentinel, contents);
+  CHECK(contents == "UNCHANGED");
+}
+
+TEST_CASE("ELLIPSE elevation survives edit undo and redo", "[ellipse-elevation]") {
+  lc::test::ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/source.dxf", saved = dir.path() + "/saved.dxf";
+  {
+    std::ofstream out(source.toStdString());
+    out << "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+           "0\nSECTION\n2\nENTITIES\n0\nELLIPSE\n8\n0\n"
+           "10\n2\n20\n3\n30\n7\n11\n4\n21\n0\n31\n0\n40\n0.5\n"
+           "41\n0\n42\n6.283185307179586\n0\nENDSEC\n0\nEOF\n";
+  }
+  lc::test::EditableDrawing drawing;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(drawing.m_graphic, source, RS2::FormatDXFRW));
+  auto live = drawing.live<RS_Ellipse>(RS2::EntityEllipse);
+  REQUIRE(live.size() == 1);
+  drawing.edit(live.front(), [](RS_Ellipse &ellipse) { ellipse.move(RS_Vector(10, 20)); });
+  const auto expect = [&](double x) {
+    REQUIRE(filter.fileExport(drawing.m_graphic, saved, RS2::FormatDXFRW2010));
+    const auto rows = lc::test::dxfRecords(std::filesystem::path(saved.toStdString()), "ELLIPSE");
+    REQUIRE(rows.size() == 1);
+    REQUIRE(rows[0].own(10).size() == 1);
+    REQUIRE(rows[0].own(30).size() == 1);
+    CHECK(std::stod(rows[0].own(10).front()) == Catch::Approx(x));
+    CHECK(std::stod(rows[0].own(30).front()) == Catch::Approx(7));
+  };
+  expect(12);
+  REQUIRE(drawing.m_graphic.undo());
+  expect(2);
+  REQUIRE(drawing.m_graphic.redo());
+  expect(12);
+  live = drawing.live<RS_Ellipse>(RS2::EntityEllipse);
+  REQUIRE(live.size() == 1);
+  drawing.edit(live.front(), [](RS_Ellipse &ellipse) {
+    ellipse.stretch(RS_Vector(7, 20), RS_Vector(17, 26), RS_Vector(2, 0));
+  });
+  expect(14);
+  REQUIRE(drawing.m_graphic.undo());
+  expect(12);
+  REQUIRE(drawing.m_graphic.redo());
+  expect(14);
+}

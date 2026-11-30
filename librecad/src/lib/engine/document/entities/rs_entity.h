@@ -48,6 +48,7 @@ class RS_Graphic;
 class RS_EntityContainer;
 class LC_Quadratic;
 class DRW_Variant; // fixme - it seems that this is not good depenency as it ties generic entity to format.
+namespace lc::drwsidecar { class Access; }
 /**
  * Base class for an entity (line, arc, circle, ...)
  *
@@ -772,5 +773,6 @@ private:
     std::unique_ptr<Impl> m_pImpl;
 
     friend class RS_Document;
+    friend class lc::drwsidecar::Access;
 };
 #endif
