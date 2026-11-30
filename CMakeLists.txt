@@ -1158,6 +1158,7 @@ set (SHARED_SOURCES
      librecad/src/lib/filters/rs_filterdxf1.h
      librecad/src/lib/filters/lc_dwg_material_plan.cpp
      librecad/src/lib/filters/lc_dwg_material_plan.h
+     librecad/src/lib/filters/lc_dxftextloss.h
      librecad/src/lib/filters/rs_filterdxfrw.cpp
      librecad/src/lib/filters/rs_filterdxfrw.h
      librecad/src/lib/filters/rs_filterinterface.h

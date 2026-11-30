@@ -54,6 +54,7 @@
 
 #include <QCoreApplication>
 #include <QTemporaryDir>
+#include <QStringList>
 
 #include "drw_base.h"
 #include "lc_colornumbers.h"
@@ -61,6 +62,7 @@
 #include "lc_dimarc.h"
 #include "lc_dwgadvancedmetadata.h"
 #include "lc_dwg_material_plan.h"
+#include "lc_dxftextloss.h"
 #include "lc_filtertestsupport.h"
 #include "lc_hatchassociation.h"
 #include "lc_graphicvariables.h"
@@ -72,6 +74,8 @@
 #include "rs_arc.h"
 #include "rs_dimaligned.h"
 #include "rs_circle.h"
+#include "rs_dialogfactory.h"
+#include "rs_dialogfactoryinterface.h"
 #include "rs_ellipse.h"
 #include "rs_dimension.h"
 #include "rs_insert.h"
@@ -817,6 +821,75 @@ TEST_CASE("ISO8859-4 keeps the legacy Baltic compatibility mapping",
   CHECK(singleLineTextAt(reread, 9.0) == "A\xC4\x84" "BC");
   std::filesystem::remove(source);
   std::filesystem::remove(output);
+}
+
+TEST_CASE("DXF import reports observed text loss without changing decoding",
+          "[dxf][codepage][text-loss]") {
+  ensureSettings();
+  using lc::dxftextloss::Observation;
+  struct OldReader {};
+  struct IntermediateReader {
+    enum class Issue { InvalidUtf8 };
+    struct Snapshot {
+      std::uint64_t issueCount(Issue) const noexcept { return 1u; }
+    };
+    Snapshot getTextReadObservations() const { return {}; }
+  };
+  CHECK(lc::dxftextloss::observe(OldReader{}, 0) == Observation::Unavailable);
+  CHECK(lc::dxftextloss::observe(IntermediateReader{}, 0) == Observation::Unavailable);
+  class Messages final : public RS_DialogFactoryInterface {
+  public:
+    Messages() : previous(RS_DialogFactory::instance()->getFactoryObject()) {
+      RS_DialogFactory::instance()->setFactoryObject(this);
+    }
+    ~Messages() override { RS_DialogFactory::instance()->setFactoryObject(previous); }
+    void commandMessage(const QString &message) override { values.push_back(message); }
+    QStringList values;
+  private:
+    RS_DialogFactoryInterface *previous;
+  } messages;
+  const auto source = tmpFile("observed_dxf_text_loss.dxf");
+  const auto drawing = [](const std::string &text) {
+    return "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n"
+           "9\n$DWGCODEPAGE\n3\nISO8859-4\n0\nENDSEC\n"
+           "0\nSECTION\n2\nENTITIES\n0\nTEXT\n5\n41\n8\n0\n"
+           "10\n1\n20\n9\n40\n2.5\n1\n" + text + "\n0\nENDSEC\n0\nEOF\n";
+  };
+  RS_FilterDXFRW filter;
+  writeText(source, drawing(std::string("A") + "\xC0" + "B" + "\xA1" + "C"));
+  RS_Graphic lossy;
+  REQUIRE(filter.fileImport(lossy, QString::fromStdString(source), RS2::FormatDXFRW));
+  CHECK(singleLineTextAt(lossy, 9.0) == "A\xC4\x84" "BC");
+  dxfRW capabilityProbe("unused.dxf");
+  if (lc::dxftextloss::observe(capabilityProbe, 0) != Observation::Unavailable) {
+    REQUIRE(messages.values.size() == 1);
+    CHECK(messages.values.front().contains("Some text could not be decoded completely"));
+  } else {
+    // The bundled/old codec cannot observe this loss; silence is not proof
+    // that its decoded result is complete.
+    CHECK(messages.values.empty());
+  }
+  messages.values.clear();
+  // This non-ASCII compatibility alias raises a codec observation, but no
+  // dropped/replaced/malformed text observation: it must not raise this warning.
+  writeText(source, drawing(std::string("A") + "\xC0" + "B"));
+  RS_Graphic aliasOnly;
+  REQUIRE(filter.fileImport(aliasOnly, QString::fromStdString(source), RS2::FormatDXFRW));
+  CHECK(singleLineTextAt(aliasOnly, 9.0) == "A\xC4\x84" "B");
+  CHECK(messages.values.empty());
+  auto incomplete = drawing(std::string("A") + "\xA1");
+  const auto tail = incomplete.rfind("0\nENDSEC\n0\nEOF\n");
+  REQUIRE(tail != std::string::npos);
+  incomplete.erase(tail);
+  writeText(source, incomplete);
+  RS_Graphic failed;
+  CHECK_FALSE(filter.fileImport(failed, QString::fromStdString(source), RS2::FormatDXFRW));
+  CHECK(messages.values.empty());
+  writeText(source, drawing("ASCII"));
+  RS_Graphic clean;
+  REQUIRE(filter.fileImport(clean, QString::fromStdString(source), RS2::FormatDXFRW));
+  CHECK(messages.values.empty());
+  std::filesystem::remove(source);
 }
 
 #ifdef LIBRECAD_SYSTEM_CODEC_TESTS

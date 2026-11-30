@@ -629,6 +629,7 @@ HEADERS += \
     lib/filters/lc_parabolaspline.h \
     lib/filters/rs_filtercxf.h \
     lib/filters/lc_dwg_material_plan.h \
+    lib/filters/lc_dxftextloss.h \
     lib/filters/rs_filterdxfrw.h \
     lib/filters/lc_shxshapenames.h \
     lib/filters/rs_filterdxf1.h \

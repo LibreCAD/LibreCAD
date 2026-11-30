@@ -97,6 +97,7 @@
 #include "lc_splinehelper.h"
 #include "lc_splinepoints.h"
 #include "lc_shxshapenames.h"
+#include "lc_dxftextloss.h"
 #include "lc_tolerance.h"
 #include "lc_wipeout.h"
 #include "rs_arc.h"
@@ -7412,6 +7413,13 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
     if (pendingMLines.overflow) success = false;
     RS_DEBUG->print("RS_FilterDXFRW::fileImport: reading file: OK");
     if (success) {
+      // A snapshot reports observed decode problems, not a certificate that
+      // all other text or compatibility code-page mappings are lossless.
+      if (lc::dxftextloss::observe(*m_dxfR, 0) == lc::dxftextloss::Observation::LossObserved)
+        RS_DIALOGFACTORY->commandMessage(
+            QObject::tr("DXF load (%1): Some text could not be decoded completely. "
+                        "Check the drawing before saving over the original.")
+                .arg(QFileInfo(file).fileName()));
 #ifdef LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS
       if (m_dxfHatchSourceHandle && m_dxfHatchSourceBoundary && m_dxfHatchSourceOwner) {
         QFile observed(file);
