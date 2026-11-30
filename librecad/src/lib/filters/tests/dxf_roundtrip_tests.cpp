@@ -9045,6 +9045,82 @@ TEST_CASE("LEADER stretch moves selected vertices and XDATA positions",
   CHECK(world[0].y == 3); CHECK(world[1].y == 3); CHECK(world[2].y == 20);
 }
 
+TEST_CASE("Anonymous block state is scoped to each filter export",
+          "[dxf][roundtrip][filter][leader][export-reuse]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/leader.dxf", output = dir.path() + "/out.dxf";
+  const QString nested = dir.path() + "/nested.dxf";
+  writeText(source.toStdString(),
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nLEADER\n5\n30\n100\nAcDbEntity\n8\n0\n"
+      "100\nAcDbLeader\n3\nSTANDARD\n71\n0\n72\n0\n73\n3\n74\n0\n75\n0\n76\n2\n"
+      "10\n1\n20\n1\n30\n0\n10\n5\n20\n1\n30\n0\n0\nENDSEC\n0\nEOF\n");
+  const std::string sentinel = "preserve destination";
+  struct Filter : RS_FilterDXFRW {
+    RS_Graphic *nestedGraphic = nullptr;
+    QString nestedPath;
+    bool tryReentrant = false, nestedResult = true, rejectFinal = false;
+    void writeBlockRecords() override {
+      RS_FilterDXFRW::writeBlockRecords();
+      if (tryReentrant) {
+        tryReentrant = false;
+        nestedResult = fileExport(*nestedGraphic, nestedPath, RS2::FormatDXFRW2010);
+      }
+    }
+    bool finalizeDxfWrite() override {
+      if (rejectFinal) { rejectFinal = false; return false; }
+      return RS_FilterDXFRW::finalizeDxfWrite();
+    }
+  } filter;
+  const auto assertReopened = [&](const QString &path) {
+    RS_FilterDXFRW verifier;
+    RS_Graphic drawing;
+    REQUIRE(verifier.fileImport(drawing, path, RS2::FormatDXFRW));
+    int leaders = 0;
+    for (const RS_Entity *entity : drawing)
+      if (entity && entity->rtti() == RS2::EntityDimLeader) ++leaders;
+    CHECK(leaders == 1);
+  };
+  {
+    RS_Graphic first;
+    REQUIRE(filter.fileImport(first, source, RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(first, output, RS2::FormatDXFRW2010));
+    REQUIRE(filter.fileExport(first, output, RS2::FormatDXFRW2010));
+    assertReopened(output);
+  } // The previous anonymous-block map must not retain a pointer to first.
+
+  RS_Graphic second;
+  REQUIRE(filter.fileImport(second, source, RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(second, output, RS2::FormatDXFRW2010));
+  assertReopened(output);
+
+  // A rejected nested export must not clear the outer export's map.
+  filter.nestedGraphic = &second;
+  filter.nestedPath = nested;
+  filter.tryReentrant = true;
+  writeText(nested.toStdString(), sentinel);
+  REQUIRE(filter.fileExport(second, output, RS2::FormatDXFRW2010));
+  CHECK_FALSE(filter.nestedResult);
+  CHECK(lc::test::fileBytes(nested.toStdString()) == sentinel);
+  const auto blocks = lc::test::dxfRecords(output.toStdString(), "BLOCK");
+  CHECK(std::any_of(blocks.begin(), blocks.end(), [](const auto &record) {
+    return record.own(2) == std::vector<std::string>{"*D1"};
+  }));
+  assertReopened(output);
+
+  // A late failed write clears the borrowed map and preserves the destination.
+  writeText(output.toStdString(), sentinel);
+  filter.rejectFinal = true;
+  CHECK_FALSE(filter.fileExport(second, output, RS2::FormatDXFRW2010));
+  CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+  RS_Graphic corrected;
+  REQUIRE(filter.fileImport(corrected, source, RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(corrected, output, RS2::FormatDXFRW2010));
+  assertReopened(output);
+}
+
 TEST_CASE("R12 model SOLID and TRACE survive alongside dimension blocks",
           "[dxf][roundtrip][filter][r12][solid]") {
   ensureSettings();

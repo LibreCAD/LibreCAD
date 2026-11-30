@@ -16889,6 +16889,10 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
     LC_ERR << "Cannot start a reentrant export on an active DXF/DWG filter";
     return false;
   }
+  // Entries borrow entity pointers and belong only to this export. In
+  // particular, leaders and R12 hatches do not consume their map entries.
+  m_noNameBlock.clear();
+  const auto clearUnnamedBlocks = qScopeGuard([this] { m_noNameBlock.clear(); });
 
   // An embedded XREF whose OLE shelf was not transferred would otherwise be
   // saved with that content missing. Check live blocks before either writer.
