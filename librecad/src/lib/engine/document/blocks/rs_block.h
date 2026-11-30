@@ -52,6 +52,7 @@ struct RS_BlockData {
     RS_Vector basePoint;
     int insUnits {0};                  //!< BLOCK_RECORD insertion units
     std::vector<std::uint8_t> previewData; //!< BLOCK_RECORD preview image bytes
+    bool unretainedXrefOle{false}; //!< Embedded XREF has OLE not represented in the block.
     bool frozen{false}; //!< Frozen flag
     // fixme - sand - rework?
     mutable bool visibleInBlockList{true}; //!< Visible in block list
@@ -101,6 +102,9 @@ public:
     RS_Vector getBasePoint() const {
         return m_data.basePoint;
     }
+
+    bool hasUnretainedXrefOle() const noexcept { return m_data.unretainedXrefOle; }
+    void markUnretainedXrefOle() noexcept { m_data.unretainedXrefOle = true; }
 
     int getInsertionUnits() const {return m_data.insUnits;}
     void setInsertionUnits(int units) {m_data.insUnits = units;}

@@ -8098,7 +8098,26 @@ bool RS_FilterDXFRW::embedXref(RS_Block *block, const QString &xrefPath,
 
   m_xrefStack.erase(resolved);
 
+  // OLE frames live on the external graphic's metadata shelf and cannot be
+  // cloned as block entities. Keep that loss attached to the embedded block.
+  const auto &externalMetadata = ext.dwgAdvancedMetadata();
+  const bool hasOle = !externalMetadata.ole2Frames().empty() || !externalMetadata.oleFrames().empty();
+  const auto unsafeOle = [](const auto &record) { return record.unsafeDxfPlacement; };
+  const bool hasUnplacedBlockOle = (hasOle && externalMetadata.oleAmbiguousBlockScope()) ||
+      std::any_of(externalMetadata.ole2Frames().begin(), externalMetadata.ole2Frames().end(), unsafeOle) ||
+      std::any_of(externalMetadata.oleFrames().begin(), externalMetadata.oleFrames().end(), unsafeOle);
+  bool hasNestedOleLoss = false;
+  for (unsigned i = 0; i < ext.countBlocks(); ++i) {
+    const auto *sourceBlock = ext.blockAt(i);
+    if (sourceBlock && !sourceBlock->isDeleted() && sourceBlock->hasUnretainedXrefOle())
+      hasNestedOleLoss = true;
+  }
+
   if (!ok) {
+    // The failed import may already have delivered OLE evidence. Do not
+    // infer anything about records which the failed read never reached.
+    if (hasOle || hasNestedOleLoss)
+      block->markUnretainedXrefOle();
     RS_DIALOGFACTORY->commandMessage(
         QObject::tr("XREF load failed for block \"%1\": %2")
             .arg(blockName, resolved));
@@ -8199,6 +8218,10 @@ bool RS_FilterDXFRW::embedXref(RS_Block *block, const QString &xrefPath,
 
       auto nsBlock = std::make_unique<RS_Block>(
           m_graphic, RS_BlockData(nsName, extBk->getBasePoint(), false));
+      // The shelf does not identify which named block owns an unplaced OLE;
+      // retain a conservative marker on every copied block in that case.
+      if (hasUnplacedBlockOle || extBk->hasUnretainedXrefOle())
+        nsBlock->markUnretainedXrefOle();
       for (auto *e : *extBk) {
         if (auto *cloned = cloneAndRedirect(e, nsBlock.get())) {
           nsBlock->addEntity(cloned);
@@ -8226,6 +8249,9 @@ bool RS_FilterDXFRW::embedXref(RS_Block *block, const QString &xrefPath,
       ++moved;
     }
   }
+
+  if (hasOle || hasNestedOleLoss)
+    block->markUnretainedXrefOle();
 
   RS_DEBUG->print("  XREF embedded: %d entities + %d block defs into "
                   "block \"%s\"",
@@ -16857,6 +16883,19 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
   ) {
     LC_ERR << "Cannot start a reentrant export on an active DXF/DWG filter";
     return false;
+  }
+
+  // An embedded XREF whose OLE shelf was not transferred would otherwise be
+  // saved with that content missing. Check live blocks before either writer.
+  for (unsigned i = 0; i < g.countBlocks(); ++i) {
+    const auto *block = g.blockAt(i);
+    if (block && !block->isDeleted() && block->hasUnretainedXrefOle()) {
+      m_errorCode = DRW::BAD_UNKNOWN;
+      m_writeFailed = true;
+      RS_DIALOGFACTORY->commandMessage(QObject::tr(
+          "Cannot save: an embedded XREF contains OLE content that could not be retained."));
+      return false;
+    }
   }
 
   // Legacy polyline output can carry only axis-aligned elliptic sidecars.

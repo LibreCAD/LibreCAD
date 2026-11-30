@@ -9899,6 +9899,86 @@ TEST_CASE("DXF save refuses observed block and paper OLE locations", "[dxf][roun
   REQUIRE(filter.fileExport(finalRetry, output, RS2::FormatDXFRW2010));
 }
 
+TEST_CASE("Embedded XREF OLE loss refuses save until affected blocks are removed", "[dxf][roundtrip][filter][ole][xref]") {
+  ensureSettings(); QTemporaryDir directory; REQUIRE(directory.isValid());
+  const QString leaf = directory.path() + "/leaf.dxf";
+  const QString middle = directory.path() + "/middle.dxf";
+  const QString host = directory.path() + "/host.dxf";
+  const QString output = directory.path() + "/output.dxf";
+  const std::string header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n";
+  const std::string line = "0\nLINE\n5\n301\n8\n0\n10\n0\n20\n0\n11\n1\n21\n1\n";
+  const std::string ole = "0\nOLE2FRAME\n5\n300\n100\nAcDbEntity\n8\n0\n100\nAcDbOle2Frame\n"
+      "70\n2\n3\nClient\n10\n1\n20\n6\n30\n0\n11\n5\n21\n2\n31\n0\n"
+      "71\n2\n72\n0\n73\n3\n90\n3\n310\n00FF10\n1\nOLE\n";
+  const auto external = [&](int kind) {
+    std::string text = header;
+    if (kind == 4 || kind == 5) {
+      const std::string broken = "0\nLINE\n5\n301\n8\n0\n10\nnot-a-number\n20\n0\n11\n1\n21\n1\n";
+      return text + "0\nSECTION\n2\nENTITIES\n" + (kind == 4 ? ole + broken : broken + ole) +
+          "0\nENDSEC\n0\nEOF\n";
+    }
+    if (kind == 2) text += "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\n41\n8\n0\n2\nINNER\n70\n0\n10\n0\n20\n0\n30\n0\n" +
+        ole + "0\nENDBLK\n5\n42\n8\n0\n0\nENDSEC\n";
+    text += "0\nSECTION\n2\nENTITIES\n" + line;
+    if (kind == 1) text += ole;
+    return text + "0\nENDSEC\n0\nEOF\n";
+  };
+  const auto xref = [&](const QString &target, const std::string &name) {
+    return header + "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\n20\n8\n0\n2\n" + name +
+        "\n70\n4\n10\n0\n20\n0\n30\n0\n3\n" + name + "\n1\n" + target.toStdString() +
+        "\n0\nENDBLK\n5\n21\n8\n0\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nENDSEC\n0\nEOF\n";
+  };
+  const std::string sentinel = "preserve XREF destination";
+  for (int kind : {0, 1, 2, 3, 4, 5}) {
+    INFO("XREF case=" << kind); // none, model, block, nested, partial-observed, partial-unread
+    writeText(leaf.toStdString(), external(kind == 3 ? 1 : kind));
+    if (kind == 4 || kind == 5) {
+      RS_Graphic partial; RS_FilterDXFRW partialReader;
+      CHECK_FALSE(partialReader.fileImport(partial, leaf, RS2::FormatDXFRW));
+      CHECK(partial.dwgAdvancedMetadata().ole2Frames().size() == (kind == 4 ? 1u : 0u));
+    }
+    if (kind == 3) writeText(middle.toStdString(), xref(leaf, "CHILD"));
+    writeText(host.toStdString(), xref(kind == 3 ? middle : leaf, "PART"));
+    RS_Graphic graphic; RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, host, RS2::FormatDXFRW));
+    auto *block = graphic.getBlockList()->find("PART"); REQUIRE(block != nullptr);
+    const bool observedOle = kind != 0 && kind != 5;
+    CHECK(block->hasUnretainedXrefOle() == observedOle);
+    if (!observedOle) {
+      REQUIRE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+      if (kind == 0) CHECK(countRecords(output.toStdString(), "LINE") == 1);
+      continue;
+    }
+    writeText(output.toStdString(), sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+    CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+#ifdef DWGSUPPORT
+    CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDWG2010));
+    CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+#endif
+    // Renaming and cloning preserve the reason for refusal. Removing the
+    // affected blocks is an explicit correction and allows a same-filter retry.
+    block->setName("PART_RENAMED");
+    auto *copy = dynamic_cast<RS_Block *>(block->clone()); REQUIRE(copy != nullptr);
+    copy->setName("PART_COPY"); REQUIRE(graphic.addBlock(copy));
+    CHECK(copy->hasUnretainedXrefOle());
+    graphic.removeBlock(block);
+    writeText(output.toStdString(), sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+    CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+    graphic.removeBlock(copy);
+    const QString copiedName = kind == 2 ? QStringLiteral("PART|INNER") : QStringLiteral("PART|CHILD");
+    if (kind == 2 || kind == 3) {
+      auto *nested = graphic.getBlockList()->find(copiedName); REQUIRE(nested != nullptr);
+      CHECK(nested->hasUnretainedXrefOle());
+      CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+      CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+      graphic.removeBlock(nested);
+    }
+    REQUIRE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+  }
+}
+
 TEST_CASE("DXF filter propagates typed writer rejection",
           "[dxf][roundtrip][filter][write-errors]") {
   ensureSettings();
