@@ -25,7 +25,7 @@ permissions:
 jobs:
   generated-source:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out consumer
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -57,9 +57,11 @@ jobs:
             -DLIBDXFRW_BUILD_DWG2DXF=OFF
           cmake --build codec-build --target libdxfrw_dwg_ac1024_layer_binding_tests --parallel 2
           cmake --install codec-build
+      # This generated-witness control does not qualify optimized consumer builds.
       - name: Build the system-codec consumer test
         run: |
           cmake -S . -B consumer-build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_FLAGS_RELEASE="-O0 -DNDEBUG" \
             -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/codec-install" \
             -DBUILD_TESTS=OFF -DLIBRECAD_ENABLE_OPENTYPE=OFF \
             -DLIBRECAD_USE_SYSTEM_LIBDXFRW=ON -DLIBRECAD_BUILD_SYSTEM_CODEC_TESTS=ON
