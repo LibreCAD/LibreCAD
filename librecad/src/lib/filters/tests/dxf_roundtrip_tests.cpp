@@ -95,6 +95,7 @@
 #include "rs_layer.h"
 #include "rs_leader.h"
 #include "rs_line.h"
+#include "rs_modification.h"
 #include "rs_linetypepattern.h"
 #include "rs_pen.h"
 #include "rs_point.h"
@@ -8929,6 +8930,119 @@ TEST_CASE("DXF filter preserves fixture-derived raw control groups and remaps 48
   std::filesystem::remove(src);
   std::filesystem::remove(out);
   std::filesystem::remove(out2);
+}
+
+TEST_CASE("LEADER stretch moves selected vertices and XDATA positions",
+          "[dxf][roundtrip][filter][leader][stretch]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/leader.dxf", saved = dir.path() + "/saved.dxf";
+  writeText(source.toStdString(),
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+      "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nAPPID\n5\n9\n70\n1\n"
+      "0\nAPPID\n5\n40\n100\nAcDbSymbolTableRecord\n100\nAcDbRegAppTableRecord\n"
+      "2\nTESTAPP\n70\n0\n0\nENDTAB\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nLEADER\n5\n30\n100\nAcDbEntity\n8\n0\n"
+      "100\nAcDbLeader\n3\nSTANDARD\n71\n0\n72\n0\n73\n3\n74\n0\n75\n0\n76\n3\n"
+      "10\n1\n20\n1\n30\n0\n10\n5\n20\n1\n30\n0\n10\n10\n20\n1\n30\n0\n"
+      "1001\nTESTAPP\n1011\n5\n1021\n1\n1031\n0\n"
+      "1011\n8\n1021\n1\n1031\n0\n1011\n20\n1021\n20\n1031\n0\n"
+      "1010\n5\n1020\n1\n1030\n0\n1012\n5\n1022\n1\n1032\n0\n"
+      "1013\n1\n1023\n0\n1033\n0\n1041\n3\n0\nENDSEC\n0\nEOF\n");
+  lc::test::EditableDrawing drawing;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(drawing.m_graphic, source, RS2::FormatDXFRW));
+  const auto positions = [](const RS_Leader &leader, int code) {
+    std::vector<RS_Vector> values;
+    for (const auto &value : leader.getDrwExtData())
+      if (value && value->code() == code && value->type() == DRW_Variant::COORD && value->content.v)
+        values.emplace_back(value->content.v->x, value->content.v->y, value->content.v->z);
+    return values;
+  };
+  const auto expect = [&](const RS_Leader &leader, double midY, double firstY, double secondY) {
+    const auto vertices = leader.getData().vertexes;
+    REQUIRE(vertices.size() == 3);
+    CHECK(vertices[0].x == 1); CHECK(vertices[0].y == 1);
+    CHECK(vertices[1].x == 5); CHECK(vertices[1].y == midY);
+    CHECK(vertices[2].x == 10); CHECK(vertices[2].y == 1);
+    const auto world = positions(leader, 1011);
+    REQUIRE(world.size() == 3);
+    CHECK(world[0].y == firstY); CHECK(world[1].y == secondY);
+    CHECK(world[2].x == 20); CHECK(world[2].y == 20);
+    for (int code : {1010, 1012, 1013}) {
+      const auto fixed = positions(leader, code);
+      REQUIRE(fixed.size() == 1);
+      CHECK(fixed.front().y == (code == 1013 ? 0 : 1));
+    }
+    int distances = 0;
+    for (const auto &value : leader.getDrwExtData())
+      if (value && value->code() == 1041 && value->type() == DRW_Variant::DOUBLE) {
+        CHECK(value->content.d == 3);
+        ++distances;
+      }
+    CHECK(distances == 1);
+  };
+  auto live = drawing.live<RS_Leader>(RS2::EntityDimLeader);
+  REQUIRE(live.size() == 1);
+  expect(*live.front(), 1, 1, 1);
+  drawing.modify([&](LC_DocumentModificationBatch &ctx) {
+    const QList<RS_Entity *> selected{const_cast<RS_Leader *>(live.front())};
+    REQUIRE(RS_Modification::stretch(RS_Vector(6, 2), RS_Vector(4, 0), RS_Vector(0, 2), selected, true, ctx));
+  });
+  live = drawing.live<RS_Leader>(RS2::EntityDimLeader);
+  REQUIRE(live.size() == 1);
+  expect(*live.front(), 3, 3, 1);
+  REQUIRE(filter.fileExport(drawing.m_graphic, saved, RS2::FormatDXFRW2010));
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, saved, RS2::FormatDXFRW));
+  const RS_Leader *reopenedLeader = nullptr;
+  for (const RS_Entity *entity : reopened)
+    if (entity && entity->rtti() == RS2::EntityDimLeader) reopenedLeader = static_cast<const RS_Leader *>(entity);
+  REQUIRE(reopenedLeader != nullptr);
+  expect(*reopenedLeader, 3, 3, 1);
+  REQUIRE(drawing.m_graphic.undo());
+  live = drawing.live<RS_Leader>(RS2::EntityDimLeader); REQUIRE(live.size() == 1);
+  expect(*live.front(), 1, 1, 1);
+  REQUIRE(drawing.m_graphic.redo());
+  live = drawing.live<RS_Leader>(RS2::EntityDimLeader); REQUIRE(live.size() == 1);
+  expect(*live.front(), 3, 3, 1);
+
+  // A selected leader can cross a window without containing a vertex in it;
+  // a world-space XDATA point in that window still stretches independently.
+  RS_Graphic pointOnly;
+  RS_FilterDXFRW pointOnlyFilter;
+  REQUIRE(pointOnlyFilter.fileImport(pointOnly, source, RS2::FormatDXFRW));
+  RS_Leader *other = nullptr;
+  for (RS_Entity *entity : pointOnly)
+    if (entity && entity->rtti() == RS2::EntityDimLeader) other = static_cast<RS_Leader *>(entity);
+  REQUIRE(other != nullptr);
+  other->stretch(RS_Vector(7, 0), RS_Vector(9, 2), RS_Vector(0, 2));
+  expect(*other, 1, 1, 3);
+  REQUIRE(pointOnlyFilter.fileExport(pointOnly, saved, RS2::FormatDXFRW2010));
+  RS_Graphic pointOnlyReopened;
+  REQUIRE(filter.fileImport(pointOnlyReopened, saved, RS2::FormatDXFRW));
+  const RS_Leader *pointOnlyLeader = nullptr;
+  for (const RS_Entity *entity : pointOnlyReopened)
+    if (entity && entity->rtti() == RS2::EntityDimLeader) pointOnlyLeader = static_cast<const RS_Leader *>(entity);
+  REQUIRE(pointOnlyLeader != nullptr);
+  expect(*pointOnlyLeader, 1, 1, 3);
+  other->stretch(RS_Vector(7, 0), RS_Vector(9, 4), RS_Vector(0, 0));
+  expect(*other, 1, 1, 3);
+
+  RS_Graphic allVertices;
+  REQUIRE(filter.fileImport(allVertices, source, RS2::FormatDXFRW));
+  RS_Leader *whole = nullptr;
+  for (RS_Entity *entity : allVertices)
+    if (entity && entity->rtti() == RS2::EntityDimLeader) whole = static_cast<RS_Leader *>(entity);
+  REQUIRE(whole != nullptr);
+  whole->stretch(RS_Vector(0, 0), RS_Vector(11, 2), RS_Vector(0, 2));
+  const auto moved = whole->getData().vertexes;
+  REQUIRE(moved.size() == 3);
+  CHECK(moved[0].y == 3); CHECK(moved[1].y == 3); CHECK(moved[2].y == 3);
+  const auto world = positions(*whole, 1011);
+  REQUIRE(world.size() == 3);
+  CHECK(world[0].y == 3); CHECK(world[1].y == 3); CHECK(world[2].y == 20);
 }
 
 TEST_CASE("R12 model SOLID and TRACE survive alongside dimension blocks",
