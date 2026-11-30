@@ -156,105 +156,6 @@ bool isLibreCadApp(const std::shared_ptr<DRW_Variant> &tag) {
          tag->content.s && *tag->content.s == "LibreCad";
 }
 
-// A mixed SPLINE's fit points are editable intent only when LibreCAD wrote
-// this owned record and they still regenerate the authoritative control net.
-constexpr const char *kSplinePointsMarker = "LC_SPLINE_POINTS";
-enum class SplinePointsMarkerStatus { Absent, Valid, Unsafe };
-struct SplinePointsMarkerScan {
-  SplinePointsMarkerStatus status = SplinePointsMarkerStatus::Absent;
-  std::size_t begin = 0;
-  std::size_t markerAppBegin = 0;
-  std::size_t markerAppEnd = 0;
-  std::size_t appEnd = 0;
-  bool hasApp = false;
-  bool createdApp = false;
-};
-
-SplinePointsMarkerScan scanSplinePointsMarker(
-    const std::vector<std::shared_ptr<DRW_Variant>> &tags) {
-  SplinePointsMarkerScan result;
-  std::size_t matches = 0;
-  for (std::size_t start = 0; start < tags.size();) {
-    const auto &app = tags[start];
-    if (!app || app->code() != 1001) { ++start; continue; }
-    std::size_t end = start + 1;
-    while (end < tags.size() && (!tags[end] || tags[end]->code() != 1001)) ++end;
-    const bool isApp = app->type() == DRW_Variant::STRING && app->content.s &&
-        QString::fromUtf8(app->content.s->data(), static_cast<qsizetype>(app->content.s->size())).compare(
-            QLatin1String("LibreCad"), Qt::CaseInsensitive) == 0;
-    if (!isApp) { start = end; continue; }
-    if (!result.hasApp) { result.hasApp = true; result.appEnd = end; }
-    unsigned depth = 0;
-    for (std::size_t i = start + 1; i < end; ++i) {
-      const auto &tag = tags[i];
-      if (!tag) { result.status = SplinePointsMarkerStatus::Unsafe; return result; }
-      if (depth == 0 && tag->code() == 1000 && tag->type() == DRW_Variant::STRING &&
-          tag->content.s && *tag->content.s == kSplinePointsMarker) {
-        if (++matches != 1 || i + 4 >= end ||
-            !tags[i + 1] || tags[i + 1]->code() != 1002 ||
-            tags[i + 1]->type() != DRW_Variant::STRING || !tags[i + 1]->content.s ||
-            *tags[i + 1]->content.s != "{" ||
-            !tags[i + 2] || tags[i + 2]->code() != 1070 ||
-            tags[i + 2]->type() != DRW_Variant::INTEGER || tags[i + 2]->content.i != 1 ||
-            !tags[i + 3] || tags[i + 3]->code() != 1070 ||
-            tags[i + 3]->type() != DRW_Variant::INTEGER ||
-            (tags[i + 3]->content.i != 0 && tags[i + 3]->content.i != 1)) {
-          result.status = SplinePointsMarkerStatus::Unsafe; return result;
-        }
-        if (!tags[i + 4] || tags[i + 4]->code() != 1002 ||
-            tags[i + 4]->type() != DRW_Variant::STRING || !tags[i + 4]->content.s ||
-            *tags[i + 4]->content.s != "}") {
-          result.status = SplinePointsMarkerStatus::Unsafe; return result;
-        }
-        result.begin = i;
-        result.markerAppBegin = start;
-        result.markerAppEnd = end;
-        result.createdApp = tags[i + 3]->content.i == 0;
-      }
-      if (tag->code() == 1002) {
-        if (tag->type() != DRW_Variant::STRING || !tag->content.s) {
-          result.status = SplinePointsMarkerStatus::Unsafe; return result;
-        }
-        if (*tag->content.s == "{") ++depth;
-        else if (*tag->content.s == "}" && depth > 0) --depth;
-        else { result.status = SplinePointsMarkerStatus::Unsafe; return result; }
-      }
-    }
-    if (depth != 0) { result.status = SplinePointsMarkerStatus::Unsafe; return result; }
-    start = end;
-  }
-  if (matches == 1) result.status = SplinePointsMarkerStatus::Valid;
-  return result;
-}
-
-// Conservative upper bound on the entity's encoded XDATA. Refuse an owned
-// addition if existing foreign data leaves no room under the 16 KiB limit.
-bool splinePointsXDataHasRoom(const std::vector<std::shared_ptr<DRW_Variant>> &tags) {
-  constexpr std::size_t maxBytes = 16384;
-  std::size_t bytes = 0;
-  for (const auto &tag : tags) {
-    if (!tag) return false;
-    std::size_t payload = 0;
-    switch (tag->type()) {
-    case DRW_Variant::STRING:
-      if (!tag->content.s || tag->content.s->size() > maxBytes / 2) return false;
-      payload = 2 * tag->content.s->size() + 4; break;
-    case DRW_Variant::BINARY:
-      if (!tag->content.b || tag->content.b->size() > maxBytes - 4) return false;
-      payload = tag->content.b->size() + 8 +
-          4 * ((tag->content.b->size() + 126) / 127); break;
-    case DRW_Variant::COORD: payload = 28; break;
-    case DRW_Variant::DOUBLE: payload = 12; break;
-    case DRW_Variant::INTEGER: payload = 8; break;
-    case DRW_Variant::INTEGER64: payload = 12; break;
-    default: return false;
-    }
-    if (payload > maxBytes - bytes) return false;
-    bytes += payload;
-  }
-  return bytes <= maxBytes - 128;
-}
-
 std::int32_t mtextRtlLayout(const DRW_Entity &entity) {
   std::int32_t layout = 0;
   bool inLibreCad = false;
@@ -9362,6 +9263,11 @@ void RS_FilterDXFRW::addSpline(const DRW_Spline *data) {
     }
   }
 
+  // Special case: rational quadratic conic (hyperbola or parabola)
+  if (handleQuadraticConicSpline(data, remaining)) {
+    return; // Conic handled successfully
+  }
+
   // Spline points case. Weighted degree-2 splines are exact rational conics
   // or NURBS segments; keep them on the RS_Spline path so weights survive.
   const auto nonzeroTangent = [](const DRW_Coord &tangent) {
@@ -9404,91 +9310,22 @@ void RS_FilterDXFRW::addSpline(const DRW_Spline *data) {
   }
   const bool validSplinePointsLayout = validPeriodicControlNet &&
       (!splineClosed || splinePeriodic || data->controllist.empty());
-  const auto marker = remaining ? scanSplinePointsMarker(*remaining)
-                                : SplinePointsMarkerScan{};
-  // A mixed quadratic record carries a complete, externally authoritative
-  // control net as well as fit points. Only reconstruct our fit-point entity
-  // when those fits regenerate that net and its canonical knots. Otherwise
-  // keep the explicit net as an RS_Spline, including its fit metadata.
-  const bool mixedSplinePoints = !data->controllist.empty() && !data->fitlist.empty();
-  const bool matchingMixedSplinePoints = [&] {
-    if (marker.status != SplinePointsMarkerStatus::Valid || !mixedSplinePoints ||
-        data->degree != 2 || splineClosed || splinePeriodic ||
-        hasRationalSplineWeights(data) || data->fitlist.size() < 3 ||
-        data->nfit != static_cast<std::int32_t>(data->fitlist.size()) ||
-        data->ncontrol != static_cast<std::int32_t>(data->controllist.size()) ||
-        data->nknots != static_cast<std::int32_t>(data->knotslist.size()) ||
-        data->fitlist.size() != data->controllist.size() ||
-        data->knotslist.size() != data->controllist.size() + 3)
-      return false;
-
-    const std::size_t controlCount = data->controllist.size();
-    for (std::size_t i = 0; i < data->knotslist.size(); ++i) {
-      const double expected = i < 3 ? 0.0 : i < controlCount
-          ? static_cast<double>(i - 2) / static_cast<double>(controlCount - 2)
-          : 1.0;
-      if (!std::isfinite(data->knotslist[i]) || data->knotslist[i] != expected)
-        return false;
-    }
-
-    LC_SplinePointsData fitData(false, false);
-    fitData.splinePoints.reserve(data->fitlist.size());
-    for (const auto &point : data->fitlist) {
-      if (!point || !std::isfinite(point->x) || !std::isfinite(point->y) ||
-          !std::isfinite(point->z) || point->z != 0.0)
-        return false;
-      fitData.splinePoints.emplace_back(point->x, point->y);
-    }
-    const LC_SplinePoints regenerated(nullptr, std::move(fitData));
-    const auto &controls = regenerated.getControlPoints();
-    if (controls.size() != controlCount)
-      return false;
-    for (std::size_t i = 0; i < controlCount; ++i) {
-      const auto &point = data->controllist[i];
-      if (!point || !std::isfinite(point->x) || !std::isfinite(point->y) ||
-          !std::isfinite(point->z) || point->z != 0.0 || !controls[i].valid ||
-          !std::isfinite(controls[i].x) || !std::isfinite(controls[i].y))
-        return false;
-      if (point->x != controls[i].x || point->y != controls[i].y)
-        return false;
-    }
-    return true;
-  }();
-  // Mixed fit/control records retain both their net and fit metadata, even
-  // when a three-control net could also be classified as a conic.
-  if (!mixedSplinePoints && handleQuadraticConicSpline(data, remaining))
-    return;
   if (data->degree == 2 && !hasRationalSplineWeights(data) &&
-      validSplinePointsLayout && (!mixedSplinePoints || matchingMixedSplinePoints) &&
-      (!hasFitTangents || data->controllist.empty() || matchingMixedSplinePoints)) {
+      validSplinePointsLayout &&
+      (!hasFitTangents || data->controllist.empty())) {
     const bool controlOnly = data->nfit == 0;
     LC_SplinePointsData d(splineClosed, false);
     d.useControlPoints = controlOnly;
-    if (matchingMixedSplinePoints) {
-      for (const auto &point : data->fitlist)
-        d.splinePoints.emplace_back(point->x, point->y);
-    }
     const auto splinePoints = new LC_SplinePoints(m_currentContainer, d);
-    xd::XData cleanXData;
-    if (matchingMixedSplinePoints) {
-      cleanXData = *remaining;
-      const bool removeEmptyCreatedApp = marker.createdApp &&
-          marker.begin == marker.markerAppBegin + 1 &&
-          marker.begin + 5 == marker.markerAppEnd;
-      cleanXData.erase(cleanXData.begin() + marker.begin - (removeEmptyCreatedApp ? 1 : 0),
-                       cleanXData.begin() + marker.begin + 5);
-    }
-    applyImportedSplineAttributes(splinePoints, data,
-                                  matchingMixedSplinePoints ? &cleanXData : remaining);
+    applyImportedSplineAttributes(splinePoints, data, remaining);
 
-    for (size_t i = 0; !matchingMixedSplinePoints && i < splineControlCount; ++i) {
+    for (size_t i = 0; i < splineControlCount; ++i) {
       const auto& vert = data->controllist[i];
       if (vert) {
         splinePoints->addControlPoint({vert->x, vert->y});
       }
     }
     for (const auto &vert : data->fitlist) {
-      if (matchingMixedSplinePoints) break;
       if (vert) {
         splinePoints->addPoint({vert->x, vert->y});
       }
@@ -33198,46 +33035,23 @@ void RS_FilterDXFRW::writeSplinePoints(LC_SplinePoints *s) {
     sp.tgEnd = DRW_Coord{data.fitEndTangent.x, data.fitEndTangent.y,
                          data.fitEndTangent.z};
   }
-  // DXF can carry both the exact quadratic control net and the fit points.
-  // Independent readers otherwise interpret a fit-only DXF as a cubic.
-  // DWG has mutually exclusive fit/control scenarios; keep its existing
-  // handling until fit intent can be carried alongside a control net.
-  const bool hasFitIntent = !data.useControlPoints && !data.cut &&
-                            fitPoints.size() >= 2 && !s->isClosed();
-  const bool writeFitScenario = m_dwgW && hasFitIntent && !data.fitTangentsConstrained;
-  const bool writeDxfFit = !m_dwgW && hasFitIntent;
-  if (writeDxfFit) {
-    LC_SplinePointsData fitData(false, false);
-    fitData.splinePoints = fitPoints;
-    const LC_SplinePoints regenerated(nullptr, std::move(fitData));
-    const auto &expected = regenerated.getControlPoints();
-    if (expected.size() != cp.size() ||
-        !std::equal(expected.begin(), expected.end(), cp.begin(),
-                    [](const RS_Vector &a, const RS_Vector &b) {
-                      return a.valid && b.valid && std::isfinite(a.x) &&
-                          std::isfinite(a.y) && std::isfinite(b.x) &&
-                          std::isfinite(b.y) && a.x == b.x && a.y == b.y;
-                    })) {
-      RS_DEBUG->print(RS_Debug::D_WARNING,
-          "RS_FilterDXFRW::writeSplinePoints: fit points no longer match "
-          "the displayed control net; refusing DXF export");
-      m_writeFailed = true;
-      return;
-    }
-  }
+  // DXF preserves constrained fit data in scenario 2; DWG uses the exact
+  // control net because its constrained fit scenario diverges in ODA.
+  const bool writeFitScenario = !data.useControlPoints && !data.cut &&
+                                fitPoints.size() >= 2 &&
+                                (!data.fitTangentsConstrained || !m_dwgW) &&
+                                !s->isClosed();
   sp.degree = 2;
-  sp.nfit = (writeFitScenario || writeDxfFit)
-      ? static_cast<std::int32_t>(fitPoints.size()) : 0;
-  if (sp.nfit > 0) {
-    sp.tolfit = std::isfinite(data.fitTolerance) && data.fitTolerance > 0.0
-                    ? data.fitTolerance : 0.0000001;
-  }
+  sp.nfit = writeFitScenario ? static_cast<std::int32_t>(fitPoints.size()) : 0;
 
   if (writeFitScenario) {
     sp.m_scenario = 2;
     sp.m_knotParam = 0;
     sp.ncontrol = 0;
     sp.nknots = 0;
+    sp.tolfit = std::isfinite(data.fitTolerance) && data.fitTolerance > 0.0
+                    ? data.fitTolerance
+                    : 0.0000001;
     const RS_Vector startTangent = data.fitTangentsConstrained
         ? data.fitStartTangent : fitPoints[1] - fitPoints[0];
     const RS_Vector endTangent = data.fitTangentsConstrained
@@ -33247,6 +33061,11 @@ void RS_FilterDXFRW::writeSplinePoints(LC_SplinePoints *s) {
   } else {
     sp.ncontrol = nCtrls + (s->isClosed() ? 2 : 0);
     sp.nknots = sp.ncontrol + 3;
+    if (data.fitTangentsConstrained && !m_dwgW) {
+      sp.nfit = static_cast<std::int32_t>(fitPoints.size());
+      for (const RS_Vector &point : fitPoints)
+        sp.fitlist.push_back(std::make_shared<DRW_Coord>(point.x, point.y));
+    }
   }
 
   // write spline knots:
@@ -33281,37 +33100,15 @@ void RS_FilterDXFRW::writeSplinePoints(LC_SplinePoints *s) {
     }
   }
 
-  // Only the DXF mixed representation combines fit and control data.
-  if (writeFitScenario || writeDxfFit) {
+  // Fit-point fields and tangents are one scenario; do not pair stale or
+  // unsupported fit metadata with a control-net fallback.
+  if (writeFitScenario) {
     for (auto const &v : fitPoints) {
       sp.fitlist.push_back(std::make_shared<DRW_Coord>(v.x, v.y));
     }
   }
 
   getEntityAttributes(&sp, s);
-  if (writeDxfFit) {
-    const auto marker = scanSplinePointsMarker(sp.extData);
-    if (marker.status != SplinePointsMarkerStatus::Absent ||
-        !splinePointsXDataHasRoom(sp.extData)) {
-      RS_DEBUG->print(RS_Debug::D_WARNING,
-          "RS_FilterDXFRW::writeSplinePoints: unsafe or oversized XDATA; "
-          "refusing DXF export");
-      m_writeFailed = true;
-      return;
-    }
-    if (!marker.hasApp) {
-      sp.extData.push_back(std::make_shared<DRW_Variant>(1001, std::string("LibreCad")));
-    }
-    const auto where = sp.extData.begin() +
-        (marker.hasApp ? marker.appEnd : sp.extData.size());
-    const std::vector<std::shared_ptr<DRW_Variant>> owned{
-        std::make_shared<DRW_Variant>(1000, std::string(kSplinePointsMarker)),
-        std::make_shared<DRW_Variant>(1002, std::string("{")),
-        std::make_shared<DRW_Variant>(1070, std::int32_t{1}),
-        std::make_shared<DRW_Variant>(1070, std::int32_t{marker.hasApp ? 1 : 0}),
-        std::make_shared<DRW_Variant>(1002, std::string("}"))};
-    sp.extData.insert(where, owned.begin(), owned.end());
-  }
   if (m_dwgW) {
     if (!writeFitScenario) {
       sp.fitlist.clear();

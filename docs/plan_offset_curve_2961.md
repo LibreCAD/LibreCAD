@@ -26,8 +26,8 @@ USA.
 Updated 2026-11-30. [Issue #2961][issue] · [PR #3193][pr]
 
 The candidate extends PR head `46137d924d20ce7fba9248c007e6b1ceb4fe6943`
-with upstream `b7bd6b692804bb657b050c6a5652a231d3b566b6`, the full-ellipse
-DWG correction and the quadratic fit-point DXF correction. The remaining work includes spline interoperability,
+with upstream `b7bd6b692804bb657b050c6a5652a231d3b566b6` and the full-ellipse
+DWG correction. The remaining work includes spline interoperability,
 acceptance and disposition of unresolved observations. Use the [design and variant ledger][history]
 for admitted geometry and refusal boundaries, and the [R01–R15 validation index][validation]
 for ownership and existing checks.
@@ -44,13 +44,6 @@ for ownership and existing checks.
 | Maintainer acceptance | Ask for the D0 grip decision in parallel. Reconcile upstream, exact-head checks and the acceptance evidence before requesting final review. | The D0 decision, disposition of any blocking findings and final review are recorded. |
 
 ## Candidate changes
-
-DXF quadratic fit-point splines now carry their exact control nets and a
-versioned fit-intent marker. Import restores the fit representation only when
-the marker and regenerated net match exactly. Mixed foreign records retain
-their authoritative spline net and metadata, including mixed conic records.
-Unsafe or oversized XDATA refuses publication. The direct DWG fit-only path
-remains open as described below.
 
 DWG full ellipses now encode the complete `0..2π` interval. Partial arcs,
 extrusion and caller geometry remain unchanged. The Linux workflow exercises
@@ -77,7 +70,7 @@ At `46137d924`, the DWG/DXF workflow passed on Linux, Windows x64 and
 Windows ARM64, including the focused profile and helper relocation jobs.
 The profile artifacts contain the expected modes, nonzero assertions and
 unchanged test binaries. Text foundations, Pixi and CodeQL also passed.
-The continuous-build Windows ARM64 job passed. Its macOS packaging job was cancelled after the newer head superseded it. The upstream
+The continuous-build Windows ARM64 job passed. Its macOS packaging job was still running at the last check. The upstream
 merge and ellipse correction require new exact-head CI.
 See the [candidate DWG/DXF workflow][candidate-ci] and
 [continuous build][candidate-build].
@@ -212,33 +205,9 @@ desktop interaction is observable. Use the final candidate for acceptance.
 The retained all-family files were produced from `cf9c09092884ae16877f38e857979ef2e06b86fe`, before the dictionary fix. The R2000–R2018 DXF/DWG pairs and fresh Release LINE controls were rendered with ezdxf 1.4.5 after LibreDWG 0.14 conversion. Fixed-coordinate side-by-side views, overlays, commands, input/output SHA-256 values, entity counts and diagnostics are in `/private/tmp/offset-3193-visual-comparison/manifest.json` and `attribution.json`. The six LINE pairs rendered identically. Across all six all-family versions, the remaining entities rendered identically after excluding handles `6B` and `6D` in the original DXF and the LibreDWG-converted DWG. This is a visual comparison, not a substitute for the independent geometry checks or AutoCAD acceptance.
 
 - **Full ellipse `6B`:** The original DXF stores parameters `0` and `2π`; LibreDWG reports the corresponding DWG ellipse as `0` and `0`, and its converted DXF renders no ellipse in ezdxf. ODA 27.1 with Audit removed the ellipse from all six DWG-to-DXF conversions. For R2018, the original DWG SHA-256 is `e4b836781a68557058043b8baf1b9d85e05220e3a57b3cb1e7083c389f67949f` and the ODA DXF is `6f700ca22e7b156612a116709425d05fa1839fd62a798d1574548433e7e736ae`. The DWG encoder now normalizes equal endpoints. The regression passed 408 assertions across all six DWG versions, covering full, shifted-full, tilted full and partial intervals and caller immutability. LibreDWG independently read all 24 ellipses (`/private/tmp/offset-3193-ellipse-fixtures/independent-readback.json`). A freshly generated all-family corpus has matching full-ellipse parameters and matching renders for all entities except `6D`; see `/private/tmp/offset-3193-visual-integration/manifest.json` and `isolate.json`. ODA Audit and final-candidate verification remain open.
-- **Fit-point spline `6D`:** The source fixture is a quadratic `LC_SplinePoints` curve through five fit points. The application DXF stores degree 2 with fit points only; the application DWG stores the corresponding degree-2 control net. ezdxf constructs fit-only splines as cubic, and ODA's independent DXF-to-DWG conversion changes the retained fit-only entity to degree 3. The ODA and LibreDWG interpretations of the application DWG agree, but their locus differs from ezdxf's source-DXF interpretation by about `0.2` drawing units in the sampled comparison. The input DXF SHA-256 is `dc8908f98abe325b415ede46efbf76989473a36623cbd7253f04e1ff8ac1c12d`; the ODA-converted DWG is `266702f8d510cb26af96b9a3ad85477095eba3f1c60a56d2e0b81367fbbc1e72`. See `spline_analysis.json` in the visual evidence directory for 10,001-point nearest-sample estimates, hashes and limits. The candidate DXF now includes the exact quadratic control net, fit points and an owned marker; the full fast DXF suite passed 484,049 assertions across 911 cases with seven fixture-dependent skips, and the focused spline/conic selection passed 11,073 assertions across 35 cases. A macOS-authored mixed DXF fixture is registered in the Linux and Windows fast lanes. Fresh independent rendering still shows the DWG fit-only interpretation differs in all six versions; see `/private/tmp/offset-3193-visual-spline-candidate/manifest.json`. Preserve the intended quadratic locus and fit editing in DWG, then verify fresh versioned files, independent readers, source editability, attributes and reopen.
+- **Fit-point spline `6D`:** The source fixture is a quadratic `LC_SplinePoints` curve through five fit points. The application DXF stores degree 2 with fit points only; the application DWG stores the corresponding degree-2 control net. ezdxf constructs fit-only splines as cubic, and ODA's independent DXF-to-DWG conversion changes the retained fit-only entity to degree 3. The ODA and LibreDWG interpretations of the application DWG agree, but their locus differs from ezdxf's source-DXF interpretation by about `0.2` drawing units in the sampled comparison. The input DXF SHA-256 is `dc8908f98abe325b415ede46efbf76989473a36623cbd7253f04e1ff8ac1c12d`; the ODA-converted DWG is `266702f8d510cb26af96b9a3ad85477095eba3f1c60a56d2e0b81367fbbc1e72`. See `spline_analysis.json` in the visual evidence directory for 10,001-point nearest-sample estimates, hashes and limits. Preserve the intended quadratic locus in both formats and verify independently with freshly written versioned files, source editability, attributes and reopen.
 
 The pre-fix all-family R2010–R2018 conversions also report a root-dictionary string overflow, consistent with the subsequently corrected dictionary framing. R2007 reports an unnamed zero-page section; the independently ODA-authored R2007 LINE control produces the same warning. These diagnostics are retained in `trace-{2007,2010,2013,2018}.log` and `oda-2007-trace.log` in the visual evidence directory. Fresh all-family files after the dictionary and ellipse fixes no longer show the R2010–R2018 dictionary overflows. R2007 retains the same zero-page warning. Regenerate affected files after the spline fix and retain any remaining diagnostics separately.
-
-
-### Remaining DWG fit-point work
-
-DWG spline records store either a control net or fit points. A bounded XDATA-only
-sidecar cannot cover the supported fit-point range without rejecting existing
-large drawings, so do not ship that restriction as a complete solution.
-Investigate an entity extension dictionary with a uniquely named XRECORD for
-the original fit intent while keeping the explicit quadratic net authoritative.
-On write, allocate and admit handles after entity owner-chain reservation,
-merge any existing dictionary and queue owned objects with `writeObjects()`.
-On read, resolve the complete graph after OBJECTS import and before document
-publication. Promote to fit editing only when a unique, bounded known record
-reconstructs the exact current net and knots. Preserve stale, unknown, duplicate
-or foreign records and the original spline otherwise. XRECORD coordinates do
-not automatically follow external transforms, so validate transformed files
-and do not treat unverified metadata as current geometry.
-
-First qualify a codec fixture containing an entity-owned dictionary, a
-4,096-point XRECORD and a foreign entry in all six DWG versions. Check handles,
-owner links, every point and independent-reader output. Then cover document
-reopen, edits, undo/redo, foreign dictionaries, clone and block ownership,
-stale external transformations, malformed data, sizes and atomic write refusal.
-AutoCAD Save As and large-data acceptance remain external gates.
 
 ## Final review
 
