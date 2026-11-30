@@ -7792,10 +7792,8 @@ void RS_FilterDXFRW::addVport(const DRW_Vport &data) {
       m_graphic->dwgAdvancedMetadata().findVportTableEntryByName("*ACTIVE") == nullptr;
   if (m_graphic != nullptr)
     m_graphic->dwgAdvancedMetadata().addVport(data);
-  QString name = QString::fromStdString(data.name);
-  if (name.toLower() == "*active") {
-    if (firstActive)
-      m_graphic->setUserGridSpacing(RS_Vector(data.gridSpacing.x, data.gridSpacing.y));
+  if (firstActive) {
+    m_graphic->setUserGridSpacing(RS_Vector(data.gridSpacing.x, data.gridSpacing.y));
     data.grid == 1 ? m_graphic->setGridOn(true) : m_graphic->setGridOn(false);
     m_graphic->setIsometricGrid(data.snapStyle);
     m_graphic->setIsoView(static_cast<RS2::IsoGridViewType>(data.snapIsopair));

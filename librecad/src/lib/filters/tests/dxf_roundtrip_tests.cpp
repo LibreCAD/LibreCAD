@@ -14604,11 +14604,13 @@ TEST_CASE("The first active viewport supplies editable grid spacing",
   const QString saved = dir.path() + "/saved.dxf";
   const std::string header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n"
       "9\n$GRIDUNIT\n10\n8\n20\n9\n0\nENDSEC\n";
-  const auto vport = [](const char *handle, const char *x, const char *y) {
+  const auto vport = [](const char *handle, const char *x, const char *y,
+                        int grid = 1, int style = 0, int isopair = 0) {
     return std::string("0\nVPORT\n5\n") + handle + "\n330\n8\n100\nAcDbSymbolTableRecord\n"
         "100\nAcDbViewportTableRecord\n2\n*ACTIVE\n70\n0\n"
         "10\n0\n20\n0\n11\n1\n21\n1\n12\n0\n22\n0\n15\n" + x + "\n25\n" + y +
-        "\n40\n10\n41\n1\n74\n1\n76\n1\n";
+        "\n40\n10\n41\n1\n74\n1\n76\n" + std::to_string(grid) +
+        "\n77\n" + std::to_string(style) + "\n78\n" + std::to_string(isopair) + "\n";
   };
   const std::string end = "0\nSECTION\n2\nENTITIES\n0\nENDSEC\n0\nEOF\n";
   const auto withViewports = [&](const std::string &entries) {
@@ -14618,15 +14620,24 @@ TEST_CASE("The first active viewport supplies editable grid spacing",
 
   RS_FilterDXFRW filter;
   RS_Graphic graphic;
-  writeText(source.toStdString(), withViewports(vport("16", "2", "3") + vport("17", "4", "5")));
+  writeText(source.toStdString(), withViewports(vport("16", "2", "3", 1, 1, 2) +
+                                                vport("17", "4", "5", 0, 0, 0)));
   REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
   CHECK(graphic.getUserGridSpacing().x == 2);
   CHECK(graphic.getUserGridSpacing().y == 3);
+  CHECK(graphic.isGridOn());
+  CHECK(graphic.isIsometricGrid());
+  CHECK(graphic.getIsoView() == RS2::IsoRight);
+  CHECK(graphic.dwgAdvancedMetadata().findVportByHandle(0x16) != nullptr);
+  CHECK(graphic.dwgAdvancedMetadata().findVportByHandle(0x17) != nullptr);
   REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
   RS_Graphic originalReopened;
   REQUIRE(filter.fileImport(originalReopened, saved, RS2::FormatDXFRW));
   CHECK(originalReopened.getUserGridSpacing().x == 2);
   CHECK(originalReopened.getUserGridSpacing().y == 3);
+  CHECK(originalReopened.isGridOn());
+  CHECK(originalReopened.isIsometricGrid());
+  CHECK(originalReopened.getIsoView() == RS2::IsoRight);
   graphic.setUserGridSpacing(RS_Vector(6, 7));
   REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
   RS_Graphic reopened;
