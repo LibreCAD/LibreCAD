@@ -35993,6 +35993,7 @@ void RS_FilterDXFRW::writeEntities() {
       ole.m_mode = rec.mode;
       ole.m_lockAspect = rec.lockAspect;
       ole.m_oleVersion = rec.oleVersion;
+      ole.m_oleClient = rec.oleClient;
       ole.m_pt1 = rec.pt1;
       ole.m_pt2 = rec.pt2;
       ole.m_payloadBytes = rec.payloadBytes;

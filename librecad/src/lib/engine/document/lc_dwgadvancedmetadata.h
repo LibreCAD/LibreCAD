@@ -1121,6 +1121,7 @@ public:
     bool previewFrameInvalidated = false;
     ReplayState replayState = ReplayState::ReplayAllowed;
     std::uint16_t oleVersion = 2;           // DXF 70
+    std::string oleClient = "OLE";          // DXF 3
     DRW_Coord pt1;                          // DXF 10/20/30 upper-left
     DRW_Coord pt2;                          // DXF 11/21/31 lower-right
     std::vector<std::uint8_t> payloadBytes; // opaque OLE payload (DXF 310)
@@ -6271,10 +6272,11 @@ public:
     record.lockAspect = ole2Frame.m_lockAspect;
     record.rawByteCount = ole2Frame.m_rawBytes.size();
     record.oleVersion = ole2Frame.m_oleVersion;
+    record.oleClient = ole2Frame.m_oleClient;
     record.pt1 = ole2Frame.m_pt1;
     record.pt2 = ole2Frame.m_pt2;
     record.payloadBytes = ole2Frame.m_payloadBytes;
-    m_ole2Frames.push_back(record);
+    m_ole2Frames.push_back(std::move(record));
   }
 
   void addOleFrame(const DRW_OleFrame &oleFrame) {

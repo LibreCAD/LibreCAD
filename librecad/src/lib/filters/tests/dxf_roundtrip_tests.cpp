@@ -9651,6 +9651,62 @@ TEST_CASE("DXF export re-emits DWG-read OLE2FRAME entities", "[dxf][roundtrip][f
   std::filesystem::remove(out);
 }
 
+TEST_CASE("OLE2 client text survives DXF import and save", "[dxf][roundtrip][filter][ole]") {
+  ensureSettings();
+  QTemporaryDir directory;
+  REQUIRE(directory.isValid());
+  const QString source = directory.path() + "/source.dxf";
+  const QString output = directory.path() + "/output.dxf";
+  const std::vector<std::uint8_t> payload{0x00u, 0xffu, 0x10u};
+  for (bool binary : {false, true}) {
+    for (const std::string client : {std::string("Paintbrush Picture"), std::string(), std::string("OLE")}) {
+      std::ostringstream bytes(std::ios::out | std::ios::binary);
+      const auto littleEndian = [&](std::uint64_t value, unsigned size) {
+        for (unsigned i = 0; i < size; ++i) bytes.put(static_cast<char>((value >> (8u * i)) & 0xffu));
+      };
+      const auto code = [&](int group) { if (binary) littleEndian(group, 2); else bytes << group << '\n'; };
+      const auto text = [&](int group, const std::string &value) {
+        code(group); bytes << value; bytes.put(binary ? '\0' : '\n');
+      };
+      const auto integer = [&](int group, unsigned value, unsigned size) {
+        code(group); if (binary) littleEndian(value, size); else bytes << value << '\n';
+      };
+      const auto real = [&](int group, double value) {
+        code(group);
+        if (binary) { std::uint64_t bits = 0; std::memcpy(&bits, &value, sizeof(bits)); littleEndian(bits, 8); }
+        else bytes << value << '\n';
+      };
+      if (binary) { const char magic[] = "AutoCAD Binary DXF\r\n\x1a"; bytes.write(magic, sizeof(magic)); }
+      text(0, "SECTION"); text(2, "HEADER"); text(9, "$ACADVER"); text(1, "AC1024");
+      text(0, "ENDSEC"); text(0, "SECTION"); text(2, "ENTITIES");
+      text(0, "OLE2FRAME"); text(5, "300"); text(100, "AcDbEntity"); text(8, "0");
+      text(100, "AcDbOle2Frame"); integer(70, 2, 2); text(3, client);
+      real(10, 1); real(20, 6); real(30, 0); real(11, 5); real(21, 2); real(31, 0);
+      integer(71, 2, 2); integer(72, 0, 2); integer(73, 3, 2); integer(90, 3, 4);
+      code(310);
+      if (binary) { bytes.put(static_cast<char>(payload.size())); for (auto byte : payload) bytes.put(static_cast<char>(byte)); }
+      else bytes << "00FF10\n";
+      text(1, "OLE"); text(0, "ENDSEC"); text(0, "EOF");
+      writeText(source.toStdString(), bytes.str());
+      RS_Graphic graphic;
+      RS_FilterDXFRW filter;
+      INFO("binary input: " << binary << ", client: " << client);
+      REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+      REQUIRE(graphic.dwgAdvancedMetadata().ole2Frames().size() == 1u);
+      CHECK(graphic.dwgAdvancedMetadata().ole2Frames().front().oleClient == client);
+      REQUIRE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+      RS_Graphic reopened;
+      REQUIRE(filter.fileImport(reopened, output, RS2::FormatDXFRW));
+      REQUIRE(reopened.dwgAdvancedMetadata().ole2Frames().size() == 1u);
+      const auto &frame = reopened.dwgAdvancedMetadata().ole2Frames().front();
+      CHECK(frame.oleClient == client);
+      CHECK(frame.payloadBytes == payload);
+      CHECK(frame.pt1.x == 1.0);
+      CHECK(frame.pt2.y == 2.0);
+    }
+  }
+}
+
 TEST_CASE("DXF filter propagates typed writer rejection",
           "[dxf][roundtrip][filter][write-errors]") {
   ensureSettings();
