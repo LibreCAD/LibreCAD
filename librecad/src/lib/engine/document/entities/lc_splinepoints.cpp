@@ -25,6 +25,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <limits>
 
 #include <QPainterPath>
@@ -1432,22 +1433,32 @@ RS_Entity& LC_SplinePoints::shear(const double k) {
 void LC_SplinePoints::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
     const RS_Vector reference = ref;
     const RS_Vector displacement = offset;
-    bool moved = false;
+    // Do not refit the net or discard fit tangents when no stored point would
+    // change. In particular, adding signed zero can change zero's bit pattern.
+    if (displacement.x == 0.0 && displacement.y == 0.0 && displacement.z == 0.0) return;
+    const auto changes = [&](const RS_Vector& point) {
+        if (!(reference.distanceTo(point) < 1.0e-4)) return false;
+        RS_Vector next = point;
+        next.move(displacement);
+        const auto same = [](double a, double b) { return std::memcmp(&a, &b, sizeof(double)) == 0; };
+        return !same(point.x, next.x) || !same(point.y, next.y) || !same(point.z, next.z) ||
+               point.valid != next.valid;
+    };
+    if (std::none_of(m_data.splinePoints.begin(), m_data.splinePoints.end(), changes) &&
+        std::none_of(m_data.controlPoints.begin(), m_data.controlPoints.end(), changes)) return;
     for (auto& v : m_data.splinePoints) {
         // fixme - magic value - replace by constant
         if (reference.distanceTo(v) < 1.0e-4) {
             v.move(displacement);
-            moved = true;
         }
     }
     for (auto& v : m_data.controlPoints) {
         // fixme - magic value - replace by constant
         if (reference.distanceTo(v) < 1.0e-4) {
             v.move(displacement);
-            moved = true;
         }
     }
-    if (moved) m_data.clearFitTangents();
+    m_data.clearFitTangents();
     update();
 }
 

@@ -24,6 +24,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <vector>
 
 #include "lc_splinepoints.h"
@@ -386,6 +387,107 @@ TEST_CASE("Aliased nonuniform scale preserves consistent fit-tangent semantics",
         check(actual.getData().controlPoints[i], expected.getData().controlPoints[i]);
     check(actual.getData().fitStartTangent, expected.getData().fitStartTangent);
     check(actual.getData().fitEndTangent, expected.getData().fitEndTangent);
+}
+
+TEST_CASE("LC_SplinePoints no-op reference moves preserve fit state and geometry",
+          "[spline][LC_SplinePoints][fit-tangents][noop-reference]") {
+    class CountingSpline final : public LC_SplinePoints {
+    public:
+        explicit CountingSpline(LC_SplinePointsData data) : LC_SplinePoints(nullptr, std::move(data)) {}
+        void update() override { ++updates; LC_SplinePoints::update(); }
+        int updates = 0;
+    };
+    const auto sameDouble = [](double a, double b) { return std::memcmp(&a, &b, sizeof(double)) == 0; };
+    const auto checkPoint = [&](const RS_Vector& a, const RS_Vector& b) {
+        CHECK(sameDouble(a.x, b.x)); CHECK(sameDouble(a.y, b.y)); CHECK(sameDouble(a.z, b.z));
+        CHECK(a.valid == b.valid);
+    };
+    const auto checkState = [&](const LC_SplinePointsData& a, const LC_SplinePointsData& b) {
+        CHECK(a.closed == b.closed); CHECK(a.cut == b.cut); CHECK(a.useControlPoints == b.useControlPoints);
+        CHECK(a.fitTangentsConstrained == b.fitTangentsConstrained);
+        CHECK(sameDouble(a.fitTolerance, b.fitTolerance));
+        checkPoint(a.fitStartTangent, b.fitStartTangent); checkPoint(a.fitEndTangent, b.fitEndTangent);
+        REQUIRE(a.splinePoints.size() == b.splinePoints.size());
+        REQUIRE(a.controlPoints.size() == b.controlPoints.size());
+        for (size_t i = 0; i < a.splinePoints.size(); ++i) checkPoint(a.splinePoints[i], b.splinePoints[i]);
+        for (size_t i = 0; i < a.controlPoints.size(); ++i) checkPoint(a.controlPoints[i], b.controlPoints[i]);
+    };
+
+    SECTION("Genuine constrained fit retains net and tangent data") {
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0., 0.}, {1., 2.}, {3., 1.5}, {4., 0.}};
+        CountingSpline spline(data);
+        // Retain a slightly perturbed control net that a refit would overwrite.
+        spline.getData().controlPoints[1].x += 1e-12;
+        LC_CurveJet start, end;
+        REQUIRE(spline.tryEvaluateJet(0., LC_CurveEvaluationSide::Right, start));
+        REQUIRE(spline.tryEvaluateJet(static_cast<double>(spline.getSegmentCount()),
+                                      LC_CurveEvaluationSide::Left, end));
+        spline.getData().fitTangentsConstrained = true;
+        spline.getData().fitTolerance = 1e-7;
+        spline.getData().fitStartTangent = start.first;
+        spline.getData().fitEndTangent = end.first;
+        REQUIRE(spline.fitTangentsMatchCurve());
+        const auto before = spline.getData();
+        SECTION("signed-zero displacement aliases the source") {
+            spline.moveRef(spline.getData().splinePoints.front(), spline.getData().splinePoints.front());
+            spline.moveRef(spline.getData().splinePoints[1], {-0., 0., -0.});
+        }
+        SECTION("unmatched and invalid inputs") {
+            spline.moveRef({100., 100.}, {1., 2.});
+            spline.moveRef(RS_Vector(false), {1., 2.});
+            spline.moveRef(spline.getData().splinePoints[1], RS_Vector(false));
+        }
+        CHECK(spline.updates == 0);
+        checkState(spline.getData(), before);
+        CHECK(spline.fitTangentsMatchCurve());
+    }
+    SECTION("Control-net and cut modes preserve signed-zero controls") {
+        for (bool cut : {false, true}) {
+            INFO("cut=" << cut);
+            LC_SplinePointsData data{false, cut};
+            data.useControlPoints = true;
+            data.controlPoints = {{-0., -0.}, {2., 3.}, {4., 0.}};
+            data.fitTangentsConstrained = true;
+            data.fitStartTangent = {1., 2.}; data.fitEndTangent = {2., 1.};
+            CountingSpline spline(data);
+            const auto before = spline.getData();
+            spline.moveRef(spline.getData().controlPoints.front(), {0., -0., 0.});
+            CHECK(spline.updates == 0);
+            checkState(spline.getData(), before);
+        }
+    }
+    SECTION("Real edit still updates once and invalidates fit tangents") {
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0., 0.}, {1., 2.}, {3., 1.5}, {4., 0.}};
+        CountingSpline spline(data);
+        spline.getData().fitTangentsConstrained = true;
+        spline.getData().fitStartTangent = {1., 2.};
+        const RS_Vector old = spline.getData().splinePoints[1];
+        spline.moveRef(spline.getData().splinePoints[1], {1., 0.});
+        CHECK(spline.updates == 1);
+        CHECK(spline.getData().splinePoints[1].x == old.x + 1.);
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    }
+    SECTION("Nonzero sub-ULP motion does not refit") {
+        LC_SplinePointsData data{false, false};
+        const double origin = 1e16;
+        data.splinePoints = {{origin, origin}, {origin+1e6, origin+2e6},
+                             {origin+3e6, origin+1.5e6}, {origin+4e6, origin}};
+        CountingSpline spline(data);
+        LC_CurveJet start, end;
+        REQUIRE(spline.tryEvaluateJet(0., LC_CurveEvaluationSide::Right, start));
+        REQUIRE(spline.tryEvaluateJet(static_cast<double>(spline.getSegmentCount()),
+                                      LC_CurveEvaluationSide::Left, end));
+        spline.getData().fitTangentsConstrained = true;
+        spline.getData().fitStartTangent = start.first;
+        spline.getData().fitEndTangent = end.first;
+        REQUIRE(spline.fitTangentsMatchCurve());
+        const auto before = spline.getData();
+        spline.moveRef(spline.getData().splinePoints.front(), {0.25, 0.25});
+        CHECK(spline.updates == 0);
+        checkState(spline.getData(), before);
+    }
 }
 
 TEST_CASE("LC_SplinePoints admits only tangent metadata matching its represented fit curve",
