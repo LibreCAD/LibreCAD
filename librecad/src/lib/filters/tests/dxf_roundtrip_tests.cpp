@@ -22006,6 +22006,20 @@ TEST_CASE("Capture selected ODA DWG default material snapshots",
 }
 #endif
 
+#if defined(LIBRECAD_SYSTEM_CODEC_TESTS) && \
+    (!defined(LIBDXFRW_HAS_DWG_AC1024_PLOTSTYLE_SOURCE_INSPECTOR) || \
+     !defined(LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE) || \
+     !defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) || \
+     !defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR) || \
+     !defined(LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK))
+TEST_CASE("Selected staged DWG witness requires codec capabilities",
+          "[.dwg-planar-material-source][system-codec]") {
+    if (!std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_STAGED"))
+        SKIP("A staged witness was not requested");
+    FAIL("The selected codec lacks a required staged DWG witness capability");
+}
+#endif
+
 #if defined(LIBDXFRW_HAS_DWG_AC1024_PLOTSTYLE_SOURCE_INSPECTOR) && defined(LIBRECAD_SYSTEM_CODEC_TESTS)
 TEST_CASE("Bind generated DWG material plot-style companion source",
           "[.dwg-planar-material-source][system-codec]") {
