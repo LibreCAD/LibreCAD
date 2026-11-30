@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dxli/libdxfrw
-          ref: 11edd9548f0705834ab01f3c188210f277ab1502
+          ref: b41580b922b3517a50baf5798e401e61448fb964
           path: standalone-libdxfrw
           persist-credentials: false
       - name: Install build dependencies
@@ -51,6 +51,7 @@ jobs:
         run: |
           cmake -S standalone-libdxfrw -B codec-build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+            -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF \
             -DCMAKE_INSTALL_PREFIX="$GITHUB_WORKSPACE/codec-install" \
             -DLIBDXFRW_BUILD_TESTS=ON -DLIBDXFRW_BUILD_DOC=OFF \
             -DLIBDXFRW_BUILD_DWG2DXF=OFF
