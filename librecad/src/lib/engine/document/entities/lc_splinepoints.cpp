@@ -1355,11 +1355,13 @@ RS_Vector LC_SplinePoints::doGetNearestDist([[maybe_unused]] double distance, [[
 }
 
 void LC_SplinePoints::move(const RS_Vector& offset) {
+    // The caller may pass a point belonging to this spline.
+    const RS_Vector displacement = offset;
     for (auto& v : m_data.splinePoints) {
-        v.move(offset);
+        v.move(displacement);
     }
     for (auto& v : m_data.controlPoints) {
-        v.move(offset);
+        v.move(displacement);
     }
     update();
 }
@@ -1369,40 +1371,46 @@ void LC_SplinePoints::rotate(const RS_Vector& center, const double angle) {
 }
 
 void LC_SplinePoints::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
+    const RS_Vector pivot = center;
+    const RS_Vector rotation = angleVector;
     for (auto& v : m_data.splinePoints) {
-        v.rotate(center, angleVector);
+        v.rotate(pivot, rotation);
     }
     for (auto& v : m_data.controlPoints) {
-        v.rotate(center, angleVector);
+        v.rotate(pivot, rotation);
     }
-    m_data.fitStartTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, angleVector);
-    m_data.fitEndTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, angleVector);
+    m_data.fitStartTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, rotation);
+    m_data.fitEndTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, rotation);
     update();
 }
 
 void LC_SplinePoints::scale(const RS_Vector& center, const RS_Vector& factor) {
+    const RS_Vector pivot = center;
+    const RS_Vector scaling = factor;
     const bool hadConsistentFitTangents = fitTangentsMatchCurve();
     for (auto& v : m_data.splinePoints) {
-        v.scale(center, factor);
+        v.scale(pivot, scaling);
     }
     for (auto& v : m_data.controlPoints) {
-        v.scale(center, factor);
+        v.scale(pivot, scaling);
     }
-    transformTangentByScale(m_data.fitStartTangent, factor);
-    transformTangentByScale(m_data.fitEndTangent, factor);
+    transformTangentByScale(m_data.fitStartTangent, scaling);
+    transformTangentByScale(m_data.fitEndTangent, scaling);
     update();
     if (hadConsistentFitTangents) refreshFitTangentDirections(*this);
 }
 
 void LC_SplinePoints::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+    const RS_Vector first = axisPoint1;
+    const RS_Vector second = axisPoint2;
     for (auto& v : m_data.splinePoints) {
-        v.mirror(axisPoint1, axisPoint2);
+        v.mirror(first, second);
     }
     for (auto& v : m_data.controlPoints) {
-        v.mirror(axisPoint1, axisPoint2);
+        v.mirror(first, second);
     }
-    transformTangentByMirror(m_data.fitStartTangent, axisPoint1, axisPoint2);
-    transformTangentByMirror(m_data.fitEndTangent, axisPoint1, axisPoint2);
+    transformTangentByMirror(m_data.fitStartTangent, first, second);
+    transformTangentByMirror(m_data.fitEndTangent, first, second);
     update();
 }
 
@@ -1422,18 +1430,20 @@ RS_Entity& LC_SplinePoints::shear(const double k) {
 }
 
 void LC_SplinePoints::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
+    const RS_Vector reference = ref;
+    const RS_Vector displacement = offset;
     bool moved = false;
     for (auto& v : m_data.splinePoints) {
         // fixme - magic value - replace by constant
-        if (ref.distanceTo(v) < 1.0e-4) {
-            v.move(offset);
+        if (reference.distanceTo(v) < 1.0e-4) {
+            v.move(displacement);
             moved = true;
         }
     }
     for (auto& v : m_data.controlPoints) {
         // fixme - magic value - replace by constant
-        if (ref.distanceTo(v) < 1.0e-4) {
-            v.move(offset);
+        if (reference.distanceTo(v) < 1.0e-4) {
+            v.move(displacement);
             moved = true;
         }
     }

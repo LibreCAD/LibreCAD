@@ -22,6 +22,7 @@
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
+#include <algorithm>
 #include <cmath>
 #include <vector>
 
@@ -282,6 +283,109 @@ TEST_CASE("LC_SplinePoints transforms fit tangent vectors as directions",
     CHECK_FALSE(spline.getData().fitTangentsConstrained);
     CHECK(spline.getData().fitStartTangent.magnitude() == 0.0);
     CHECK(spline.getData().fitEndTangent.magnitude() == 0.0);
+}
+
+TEST_CASE("LC_SplinePoints transforms snapshot aliased arguments",
+          "[spline][LC_SplinePoints][alias-transform]") {
+    for (bool controlMode : {false, true}) {
+        for (int operation = 0; operation < 14; ++operation) {
+            INFO("controlMode=" << controlMode << " operation=" << operation);
+            LC_SplinePointsData data{false, false};
+            data.useControlPoints = controlMode;
+            if (controlMode) {
+                data.controlPoints = {{0., 1.}, {2., 1.}, {2., 1.}, {5., 2.}};
+            } else {
+                data.splinePoints = {{0., 1.}, {2., 1.}, {2., 1.}, {5., 2.}, {7., 0.}};
+            }
+            data.fitTangentsConstrained = true;
+            data.fitStartTangent = {0., 1.};
+            data.fitEndTangent = {1., 0.};
+            LC_SplinePoints actual(nullptr, data);
+            LC_SplinePoints expected(actual);
+            auto& points = controlMode ? actual.getData().controlPoints : actual.getData().splinePoints;
+            REQUIRE(points.size() >= 4);
+            const RS_Vector first = points[0], second = points[1];
+            const RS_Vector tangent = actual.getData().fitStartTangent;
+            switch (operation) {
+            case 0: actual.move(points[0]); expected.move(first); break;
+            case 1: actual.rotate(points[1], 0.4); expected.rotate(second, 0.4); break;
+            case 2: actual.rotate(points[1], points[0]); expected.rotate(second, first); break;
+            case 3: actual.rotate({0., 0.}, actual.getData().fitStartTangent);
+                    expected.rotate({0., 0.}, tangent); break;
+            case 4: actual.scale(points[1], points[0]); expected.scale(second, first); break;
+            case 5: actual.mirror(points[0], points[1]); expected.mirror(first, second); break;
+            case 6: actual.moveRef(points[1], points[0]); expected.moveRef(second, first); break;
+            case 7: actual.moveRef(points[1], {0., 0.}); expected.moveRef(second, {0., 0.}); break;
+            case 8: actual.move(actual.getData().fitStartTangent); expected.move(tangent); break;
+            case 9: actual.scale({0., 0.}, actual.getData().fitStartTangent);
+                    expected.scale({0., 0.}, tangent); break;
+            case 10: actual.mirror(actual.getData().fitStartTangent, points[1]);
+                     expected.mirror(tangent, second); break;
+            case 11: actual.moveRef(points[1], actual.getData().fitStartTangent);
+                     expected.moveRef(second, tangent); break;
+            case 12: actual.rotate(actual.getData().fitStartTangent, 0.4);
+                     expected.rotate(tangent, 0.4); break;
+            case 13: actual.mirror(points[1], actual.getData().fitEndTangent);
+                     expected.mirror(second, {1., 0.}); break;
+            }
+            const auto equal = [](const std::vector<RS_Vector>& a, const std::vector<RS_Vector>& b) {
+                CHECK(a.size() == b.size());
+                for (size_t i = 0; i < std::min(a.size(), b.size()); ++i) {
+                    CHECK(a[i].x == b[i].x);
+                    CHECK(a[i].y == b[i].y);
+                    CHECK(a[i].z == b[i].z);
+                    CHECK(a[i].valid == b[i].valid);
+                }
+            };
+            equal(actual.getData().splinePoints, expected.getData().splinePoints);
+            equal(actual.getData().controlPoints, expected.getData().controlPoints);
+            CHECK(actual.getData().fitTangentsConstrained == expected.getData().fitTangentsConstrained);
+            CHECK(actual.getData().fitStartTangent.x == expected.getData().fitStartTangent.x);
+            CHECK(actual.getData().fitStartTangent.y == expected.getData().fitStartTangent.y);
+            CHECK(actual.getData().fitStartTangent.z == expected.getData().fitStartTangent.z);
+            CHECK(actual.getData().fitStartTangent.valid == expected.getData().fitStartTangent.valid);
+            CHECK(actual.getData().fitEndTangent.x == expected.getData().fitEndTangent.x);
+            CHECK(actual.getData().fitEndTangent.y == expected.getData().fitEndTangent.y);
+            CHECK(actual.getData().fitEndTangent.z == expected.getData().fitEndTangent.z);
+            CHECK(actual.getData().fitEndTangent.valid == expected.getData().fitEndTangent.valid);
+        }
+    }
+}
+
+TEST_CASE("Aliased nonuniform scale preserves consistent fit-tangent semantics",
+          "[spline][LC_SplinePoints][alias-transform][fit-tangents]") {
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{0., 0.}, {1., 2.}, {3., 1.5}, {4., 0.}};
+    LC_SplinePoints actual(nullptr, data);
+    LC_CurveJet start, end;
+    REQUIRE(actual.tryEvaluateJet(0., LC_CurveEvaluationSide::Right, start));
+    REQUIRE(actual.tryEvaluateJet(static_cast<double>(actual.getSegmentCount()),
+                                 LC_CurveEvaluationSide::Left, end));
+    actual.getData().fitTangentsConstrained = true;
+    actual.getData().fitTolerance = 1e-10;
+    actual.getData().fitStartTangent = start.first;
+    actual.getData().fitEndTangent = end.first;
+    REQUIRE(actual.fitTangentsMatchCurve());
+    LC_SplinePoints expected(actual);
+    const RS_Vector scaling = actual.getData().splinePoints[1];
+    actual.scale({0., 0.}, actual.getData().splinePoints[1]);
+    expected.scale({0., 0.}, scaling);
+    REQUIRE(actual.fitTangentsMatchCurve());
+    REQUIRE(expected.fitTangentsMatchCurve());
+    const auto check = [](const RS_Vector& a, const RS_Vector& b) {
+        CHECK(a.x == b.x);
+        CHECK(a.y == b.y);
+        CHECK(a.z == b.z);
+        CHECK(a.valid == b.valid);
+    };
+    REQUIRE(actual.getData().splinePoints.size() == expected.getData().splinePoints.size());
+    for (size_t i = 0; i < actual.getData().splinePoints.size(); ++i)
+        check(actual.getData().splinePoints[i], expected.getData().splinePoints[i]);
+    REQUIRE(actual.getData().controlPoints.size() == expected.getData().controlPoints.size());
+    for (size_t i = 0; i < actual.getData().controlPoints.size(); ++i)
+        check(actual.getData().controlPoints[i], expected.getData().controlPoints[i]);
+    check(actual.getData().fitStartTangent, expected.getData().fitStartTangent);
+    check(actual.getData().fitEndTangent, expected.getData().fitEndTangent);
 }
 
 TEST_CASE("LC_SplinePoints admits only tangent metadata matching its represented fit curve",
