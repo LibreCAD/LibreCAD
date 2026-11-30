@@ -94,6 +94,12 @@ struct RS_SplineData {
     fitEndTangent = {0.0, 0.0, 0.0};
   }
 
+  /** A direct control-net edit makes the previous fit definition stale. */
+  void clearFitDefinition() {
+    fitPoints.clear();
+    clearFitTangents();
+  }
+
   /** Degree (1-3) */
   size_t degree = 3;
 

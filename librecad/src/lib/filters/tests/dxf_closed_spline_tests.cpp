@@ -2306,6 +2306,37 @@ TEST_CASE("Edited cubic fit-point SPLINE exports its current control net",
         1.0e-12);
 }
 
+TEST_CASE("Sub-tolerance cubic control edit survives DXF save and reopen",
+          "[dxf][filter][spline][fit-points][roundtrip]") {
+  ensureSettings();
+  SplineRecord source;
+  source.m_flags = 8;
+  source.m_degree = 3;
+  source.m_fitPoints = {{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}};
+  RS_Graphic graphic;
+  importDxf(graphic, source, "small_edited_cubic_fit_point_source");
+  RS_Spline *spline = onlySpline(graphic);
+  REQUIRE(spline->getData().fitPoints.size() == 4);
+  const RS_Vector edited = spline->getData().controlPoints[1] + RS_Vector{1e-10, 0.};
+  spline->setControlPoint(1, edited);
+  REQUIRE(spline->getData().fitPoints.empty());
+
+  const std::string path = tempPath("small_edited_cubic_fit_point_export.dxf");
+  std::remove(path.c_str());
+  RS_FilterDXFRW writer;
+  REQUIRE(writer.fileExport(graphic, QString::fromStdString(path), RS2::FormatDXFRW));
+  RS_Graphic reopened;
+  std::vector<SplineRecord> written;
+  importFile(reopened, path, RS2::FormatDXFRW, &written);
+  std::filesystem::remove(path);
+  REQUIRE(written.size() == 1);
+  CHECK(written.front().m_fitPoints.empty());
+  REQUIRE(written.front().m_controlPoints.size() == spline->getUnwrappedControlPoints().size());
+  RS_Spline *reopenedSpline = onlySpline(reopened);
+  CHECK(reopenedSpline->getData().controlPoints[1].x == edited.x);
+  CHECK(reopenedSpline->getData().controlPoints[1].y == edited.y);
+}
+
 TEST_CASE("Tangent-constrained cubic fit SPLINE preserves its verified DWG fit representation",
           "[dxf][dwg][filter][spline][fit-points][roundtrip]") {
   ensureSettings();

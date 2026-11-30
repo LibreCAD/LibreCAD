@@ -117,6 +117,81 @@ TEST_CASE("RS_Spline transforms rebuild the lines it is drawn with", "[RS_Spline
     requireRebuilt(*spline);
 }
 
+TEST_CASE("Unchanged controls and transforms preserve spline fit definitions", "[RS_Spline][fit-points]")
+{
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}});
+    REQUIRE(spline.validate());
+    REQUIRE(spline.getData().fitPoints.size() == 4);
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = {1., 0.};
+    spline.getData().fitEndTangent = {0., 1.};
+    spline.setControlPoint(1, spline.getData().controlPoints[1]);
+    spline.moveRef(spline.getData().controlPoints[1], {0., 0.});
+    spline.move({0.1, 0.2});
+    spline.rotate({0., 0.}, 0.1);
+    spline.scale({0., 0.}, {2., 3.});
+    CHECK(spline.getData().fitPoints.size() == 4);
+    CHECK(spline.getData().fitTangentsConstrained);
+}
+
+TEST_CASE("Control-net edits invalidate stale spline fit definitions", "[RS_Spline][fit-points]")
+{
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}});
+    REQUIRE(spline.validate());
+    REQUIRE(spline.getData().fitPoints.size() == 4);
+    // A constrained fit definition must be invalidated along with fit points.
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = {1., 0.};
+    spline.getData().fitEndTangent = {0., 1.};
+
+    std::unique_ptr<RS_Spline> undo{static_cast<RS_Spline*>(spline.clone())};
+    SECTION("Small control-point edit") {
+        spline.setControlPoint(1, spline.getData().controlPoints[1] + RS_Vector{1e-10, 0.});
+    }
+    SECTION("One ULP control edit") {
+        RS_Vector value = spline.getData().controlPoints[1];
+        value.x = std::nextafter(value.x, std::numeric_limits<double>::infinity());
+        spline.setControlPoint(1, value);
+    }
+    SECTION("Signed-zero control edit") {
+        RS_Vector value = spline.getData().controlPoints.front();
+        REQUIRE(value.x == 0.);
+        value.x = std::signbit(value.x) ? 0. : -0.;
+        spline.setControlPoint(0, value);
+    }
+    SECTION("Grip edit") {
+        spline.moveRef(spline.getData().controlPoints[1], {1e-10, 0.});
+    }
+    SECTION("Move ref with aliased arguments") {
+        const RS_Vector expected = spline.getData().controlPoints[1] + spline.getData().fitPoints[1];
+        spline.moveRef(spline.getData().controlPoints[1], spline.getData().fitPoints[1]);
+        CHECK(spline.getData().controlPoints[1].x == expected.x);
+        CHECK(spline.getData().controlPoints[1].y == expected.y);
+    }
+    SECTION("Aliased reference remains fixed when several controls match") {
+        spline.getData().controlPoints[1] = spline.getData().controlPoints[0] + RS_Vector{1e-5, 0.};
+        const RS_Vector expected0 = spline.getData().controlPoints[0] + RS_Vector{1., 2.};
+        const RS_Vector expected1 = spline.getData().controlPoints[1] + RS_Vector{1., 2.};
+        spline.moveRef(spline.getData().controlPoints[0], {1., 2.});
+        CHECK(spline.getData().controlPoints[0].x == expected0.x);
+        CHECK(spline.getData().controlPoints[0].y == expected0.y);
+        CHECK(spline.getData().controlPoints[1].x == expected1.x);
+        CHECK(spline.getData().controlPoints[1].y == expected1.y);
+    }
+    SECTION("Control argument aliases a fit point") {
+        const RS_Vector expected = spline.getData().fitPoints[1];
+        spline.setControlPoint(1, spline.getData().fitPoints[1]);
+        CHECK(spline.getData().controlPoints[1].x == expected.x);
+        CHECK(spline.getData().controlPoints[1].y == expected.y);
+    }
+    CHECK(spline.getData().fitPoints.empty());
+    CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    CHECK(undo->getData().fitPoints.size() == 4);
+    CHECK(undo->getData().fitTangentsConstrained);
+}
+
 TEST_CASE("RS_Spline transforms fit tangent vectors without translating them", "[RS_Spline]")
 {
     RS_SplineData data{1, false};

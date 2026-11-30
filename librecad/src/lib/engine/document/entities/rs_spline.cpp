@@ -47,6 +47,13 @@
 namespace {
 constexpr double g_knotTolerance = 5e-6;
 
+bool samePointBits(const RS_Vector &a, const RS_Vector &b) noexcept {
+  const auto same = [](double x, double y) {
+    return std::memcmp(&x, &y, sizeof(double)) == 0;
+  };
+  return a.valid == b.valid && same(a.x, b.x) && same(a.y, b.y) && same(a.z, b.z);
+}
+
 void transformTangentByMirror(RS_Vector &tangent, const RS_Vector &axisStart,
                               const RS_Vector &axisEnd) {
   RS_Vector origin{0.0, 0.0, 0.0};
@@ -1085,18 +1092,25 @@ void RS_Spline::mirror(const RS_Vector &a1, const RS_Vector &a2) {
 void RS_Spline::moveRef(const RS_Vector &ref, const RS_Vector &offset) {
   // The reference points are the control points. Moving the ends of the drawn lines instead, as the
   // container does, left the control points in place and lasted only until the lines were rebuilt.
+  // Callers may pass points belonging to this spline; do not invalidate or
+  // change the arguments while iterating over the control array.
+  const RS_Vector reference = ref;
+  const RS_Vector delta = offset;
   bool moved = false;
+  bool changed = false;
   for (size_t i = 0; i < getUnwrappedSize(); ++i) {
       RS_Vector &point = m_data.controlPoints[i];
-      if (std::abs(point.x - ref.x) < 1.0e-4 && std::abs(point.y - ref.y) < 1.0e-4) {
-          point.move(offset);
+      if (std::abs(point.x - reference.x) < 1.0e-4 && std::abs(point.y - reference.y) < 1.0e-4) {
+          const RS_Vector before = point;
+          point.move(delta);
           moved = true;
+          changed = changed || !samePointBits(point, before);
       }
   }
   if (!moved) {
       return;
   }
-  m_data.clearFitTangents();
+  if (changed) m_data.clearFitDefinition();
   if (isClosed()) {
       updateControlAndWeightWrapping();
   }
@@ -1211,8 +1225,11 @@ void RS_Spline::setWeights(const std::vector<double> &w) {
 }
 void RS_Spline::setControlPoint(const size_t i, const RS_Vector &v) {
   if (i < m_data.controlPoints.size()) {
-    m_data.clearFitTangents();
-    m_data.controlPoints[i] = v;
+    // v can refer to a fit point, which invalidation will erase.
+    const RS_Vector value = v;
+    if (!samePointBits(m_data.controlPoints[i], value))
+      m_data.clearFitDefinition();
+    m_data.controlPoints[i] = value;
     if (isClosed()) {
         updateControlAndWeightWrapping();
     }
