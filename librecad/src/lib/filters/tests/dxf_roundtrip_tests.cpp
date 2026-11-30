@@ -8931,6 +8931,70 @@ TEST_CASE("DXF filter preserves fixture-derived raw control groups and remaps 48
   std::filesystem::remove(out2);
 }
 
+TEST_CASE("R12 model SOLID and TRACE survive alongside dimension blocks",
+          "[dxf][roundtrip][filter][r12][solid]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/source.dxf", saved = dir.path() + "/saved.dxf";
+  const auto shape = [](const char *kind, int x) {
+    return std::string("0\n") + kind + "\n8\n0\n10\n" + std::to_string(x) +
+        "\n20\n0\n11\n" + std::to_string(x + 2) + "\n21\n0\n12\n" +
+        std::to_string(x) + "\n22\n2\n13\n" + std::to_string(x + 2) + "\n23\n2\n";
+  };
+  const auto block = [](const char *name, const std::string &contents, int flags) {
+    return std::string("0\nBLOCK\n8\n0\n2\n") + name + "\n70\n" + std::to_string(flags) +
+        "\n10\n0\n20\n0\n30\n0\n3\n" + name + "\n1\n\n" + contents + "0\nENDBLK\n8\n0\n";
+  };
+  const std::string header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n0\nENDSEC\n";
+  const std::string blocks = "0\nSECTION\n2\nBLOCKS\n" +
+      block("MARK", shape("SOLID", 0) + shape("TRACE", 3), 0) +
+      block("*D1", shape("SOLID", 0), 1) + "0\nENDSEC\n";
+  const std::string dim = "0\nDIMENSION\n8\n0\n2\n*D1\n3\nSTANDARD\n70\n32\n"
+      "10\n0\n20\n10\n30\n0\n11\n4\n21\n10\n31\n0\n"
+      "13\n0\n23\n0\n33\n0\n14\n8\n24\n0\n34\n0\n50\n0\n";
+  const std::string entities = "0\nSECTION\n2\nENTITIES\n" + shape("SOLID", 1) +
+      shape("TRACE", 10) + "0\nINSERT\n8\n0\n2\nMARK\n10\n20\n20\n20\n" + dim +
+      "0\nENDSEC\n0\nEOF\n";
+  writeText(source.toStdString(), header + blocks + entities);
+  RS_FilterDXFRW filter;
+  RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+  const auto checkDrawing = [](RS_Graphic &drawing, int expectedDimensions, int expectedInserts) {
+    int modelSolids = 0, dimensions = 0, inserts = 0;
+    for (const RS_Entity *entity : drawing) {
+      if (entity && entity->rtti() == RS2::EntitySolid) ++modelSolids;
+      if (entity && entity->rtti() == RS2::EntityDimLinear) ++dimensions;
+      if (entity && entity->rtti() == RS2::EntityInsert) ++inserts;
+    }
+    CHECK(modelSolids == 2);
+    CHECK(dimensions == expectedDimensions);
+    CHECK(inserts == expectedInserts);
+    const RS_Block *mark = drawing.getBlockList()->find("MARK");
+    REQUIRE(mark != nullptr);
+    int blockSolids = 0;
+    for (const RS_Entity *entity : *mark)
+      if (entity && entity->rtti() == RS2::EntitySolid) ++blockSolids;
+    CHECK(blockSolids == 2);
+  };
+  checkDrawing(graphic, 1, 1);
+  const auto *dimBlock = graphic.getBlockList()->find("*D1");
+  REQUIRE(dimBlock != nullptr);
+  CHECK(std::count_if(dimBlock->begin(), dimBlock->end(), [](const RS_Entity *entity) {
+    return entity && entity->rtti() == RS2::EntitySolid;
+  }) == 1);
+  REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW12));
+  CHECK(countRecords(saved.toStdString(), "SOLID") >= 2);
+  const auto traces = lc::test::dxfRecords(saved.toStdString(), "TRACE");
+  REQUIRE(traces.size() == 1);
+  REQUIRE(traces.front().own(10).size() == 1);
+  CHECK(std::stod(traces.front().own(10).front()) == 10.0);
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, saved, RS2::FormatDXFRW));
+  // The existing R12 writer represents dimensions as INSERTs of *D blocks.
+  checkDrawing(reopened, 0, 2);
+}
+
 TEST_CASE("DXF filter normalizes TRACE and SOLID extrusion once",
           "[dxf][roundtrip][filter][extrusion]") {
   ensureSettings();

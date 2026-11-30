@@ -10309,8 +10309,9 @@ void RS_FilterDXFRW::addTrace(const DRW_Trace &source) {
   // Pre-R13 (AC1009) typed LINEAR/ALIGNED dimensions rebuild arrows in
   // RS_DimLinear/RS_DimAligned. ENTITIES-section SOLID/TRACE records are
   // duplicate *D-block graphics (ACEB10 and peers); importing them inflates
-  // the model-space bbox with misplaced arrow triangles.
-  if (m_version == 1009 && m_currentContainer == m_graphic) {
+  // the model-space bbox with misplaced arrow triangles. R12 DXF model-space
+  // SOLID and TRACE records are independent entities and must be retained.
+  if (m_dxfR == nullptr && m_version == 1009 && m_currentContainer == m_graphic) {
     return;
   }
   if (!hasNormalizedAxialExtrusion(data)) {
