@@ -117,6 +117,62 @@ TEST_CASE("RS_Spline transforms rebuild the lines it is drawn with", "[RS_Spline
     requireRebuilt(*spline);
 }
 
+TEST_CASE("Spline transforms snapshot arguments that alias their own geometry",
+          "[RS_Spline][alias-transform]")
+{
+    RS_Spline actual(nullptr, RS_SplineData(3, false));
+    actual.setFitPoints({{0., 0.}, {0., 1.}, {5., 3.}, {8., 0.}});
+    REQUIRE(actual.validate());
+    actual.getData().fitTangentsConstrained = true;
+    actual.getData().fitStartTangent = {0., 1.};
+    actual.getData().fitEndTangent = {1., 0.};
+    std::unique_ptr<RS_Spline> expected{static_cast<RS_Spline*>(actual.clone())};
+    const RS_Vector control = actual.getData().controlPoints[1];
+    const RS_Vector fit = actual.getData().fitPoints[1];
+
+    SECTION("Translation offset aliases a control") {
+        actual.move(actual.getData().controlPoints[1]);
+        expected->move(control);
+    }
+    SECTION("Rotation vector aliases a fit point") {
+        actual.rotate(actual.getData().controlPoints[1], actual.getData().fitPoints[1]);
+        expected->rotate(control, fit);
+    }
+    SECTION("Rotation vector aliases a tangent") {
+        const RS_Vector tangent = actual.getData().fitStartTangent;
+        actual.rotate({0., 0.}, actual.getData().fitStartTangent);
+        expected->rotate({0., 0.}, tangent);
+    }
+    SECTION("Scalar rotation center aliases a control") {
+        actual.rotate(actual.getData().controlPoints[1], .4);
+        expected->rotate(control, .4);
+    }
+    SECTION("Scale factor aliases a control") {
+        actual.scale(actual.getData().fitPoints[1], actual.getData().controlPoints[1]);
+        expected->scale(fit, control);
+    }
+    SECTION("Mirror axis aliases points") {
+        actual.mirror(actual.getData().controlPoints[1], actual.getData().fitPoints[1]);
+        expected->mirror(control, fit);
+    }
+    const auto check = [](const std::vector<RS_Vector>& a, const std::vector<RS_Vector>& b) {
+        REQUIRE(a.size() == b.size());
+        for (std::size_t i = 0; i < a.size(); ++i) {
+            CHECK(a[i].x == b[i].x);
+            CHECK(a[i].y == b[i].y);
+            CHECK(a[i].z == b[i].z);
+            CHECK(a[i].valid == b[i].valid);
+        }
+    };
+    check(actual.getData().controlPoints, expected->getData().controlPoints);
+    check(actual.getData().fitPoints, expected->getData().fitPoints);
+    CHECK(actual.getData().fitTangentsConstrained == expected->getData().fitTangentsConstrained);
+    CHECK(actual.getData().fitStartTangent.x == expected->getData().fitStartTangent.x);
+    CHECK(actual.getData().fitStartTangent.y == expected->getData().fitStartTangent.y);
+    CHECK(actual.getData().fitEndTangent.x == expected->getData().fitEndTangent.x);
+    CHECK(actual.getData().fitEndTangent.y == expected->getData().fitEndTangent.y);
+}
+
 TEST_CASE("Unchanged controls and transforms preserve spline fit definitions", "[RS_Spline][fit-points]")
 {
     RS_Spline spline(nullptr, RS_SplineData(3, false));
@@ -190,6 +246,113 @@ TEST_CASE("Control-net edits invalidate stale spline fit definitions", "[RS_Spli
     CHECK_FALSE(spline.getData().fitTangentsConstrained);
     CHECK(undo->getData().fitPoints.size() == 4);
     CHECK(undo->getData().fitTangentsConstrained);
+}
+
+TEST_CASE("Weight and knot edits invalidate only changed fit definitions", "[RS_Spline][fit-points]")
+{
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}});
+    REQUIRE(spline.validate());
+    REQUIRE(spline.getData().fitPoints.size() == 5);
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = {1., 0.};
+    spline.getData().fitEndTangent = {0., 1.};
+    const auto oldWeights = spline.getData().weights;
+    const auto oldKnots = spline.getData().knotslist;
+    spline.setWeight(1, oldWeights[1]);
+    spline.setWeights(spline.getData().weights); // aliased no-op
+    spline.setKnotVector(spline.getData().knotslist); // aliased no-op
+    REQUIRE(spline.getData().fitPoints.size() == 5);
+    REQUIRE(spline.getData().fitTangentsConstrained);
+
+    SECTION("one-ULP weight setter") {
+        spline.setWeight(1, std::nextafter(oldWeights[1], INFINITY));
+        CHECK(spline.getData().weights[1] != oldWeights[1]);
+        CHECK(spline.getData().fitPoints.empty());
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    }
+    SECTION("one-ULP weight vector") {
+        auto weights = oldWeights;
+        weights[1] = std::nextafter(weights[1], INFINITY);
+        spline.setWeights(weights);
+        CHECK(spline.getData().weights == weights);
+        CHECK(spline.getData().fitPoints.empty());
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    }
+    SECTION("one-ULP interior knot vector") {
+        auto knots = oldKnots;
+        knots[4] = std::nextafter(knots[4], INFINITY);
+        spline.setKnotVector(knots);
+        CHECK(spline.getData().knotslist == knots);
+        CHECK(spline.getData().fitPoints.empty());
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+    }
+    SECTION("rejected knot vector keeps both original data and fit intent") {
+        auto knots = oldKnots;
+        knots[4] = std::numeric_limits<double>::quiet_NaN();
+        spline.setKnotVector(knots);
+        CHECK(spline.getData().knotslist == oldKnots);
+        CHECK(spline.getData().fitPoints.size() == 5);
+        CHECK(spline.getData().fitTangentsConstrained);
+        knots = oldKnots;
+        knots.resize(3); // sorted but invalid layout
+        spline.setKnotVector(knots);
+        CHECK(spline.getData().knotslist == oldKnots);
+        CHECK(spline.getData().fitPoints.size() == 5);
+        CHECK(spline.getData().fitTangentsConstrained);
+    }
+}
+
+TEST_CASE("Wrapped spline no-op setters preserve its original knot and weight tails",
+          "[RS_Spline][fit-points][nonuniform]") {
+    RS_SplineData data(3, true);
+    data.controlPoints = {{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.},
+                          {0., 0.}, {2., 4.}, {5., 3.}};
+    data.controlPoints[5].x = std::nextafter(0.0, 1.0);
+    data.weights.assign(8, 1.0);
+    data.weights[5] = std::nextafter(1.0, INFINITY);
+    data.knotslist = {0., 1., 2., 3., 4., 5., 7., 9., 11., 13., 15., 17.};
+    data.fitPoints = {{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}};
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = {1., 0.};
+    data.fitEndTangent = {0., 1.};
+    RS_Spline spline(nullptr, data);
+    REQUIRE(spline.validate());
+    REQUIRE(spline.getData().knotslist == data.knotslist);
+    REQUIRE(spline.getData().weights == data.weights);
+    REQUIRE(spline.getData().controlPoints[5].x == data.controlPoints[5].x);
+    const RS_Vector before = spline.getPointAt(8.5);
+    REQUIRE(before.valid);
+
+    SECTION("full knot vector aliases existing nonuniform wrapped data") {
+        spline.setKnotVector(spline.getData().knotslist);
+    }
+    SECTION("single weight matches bitwise") {
+        spline.setWeight(0, spline.getData().weights[0]);
+    }
+    SECTION("full weight vector aliases existing wrapped data") {
+        spline.setWeights(spline.getData().weights);
+    }
+    SECTION("control point matches bitwise") {
+        spline.setControlPoint(0, spline.getData().controlPoints[0]);
+    }
+    SECTION("zero grip move") {
+        spline.moveRef(spline.getData().controlPoints[0], {0., 0.});
+    }
+    SECTION("invalid knot vector is rejected") {
+        auto invalid = data.knotslist;
+        invalid.resize(3);
+        spline.setKnotVector(invalid);
+    }
+    CHECK(spline.validate());
+    CHECK(spline.getData().knotslist == data.knotslist);
+    CHECK(spline.getData().weights == data.weights);
+    CHECK(spline.getData().controlPoints[5].x == data.controlPoints[5].x);
+    CHECK(spline.getData().fitPoints.size() == data.fitPoints.size());
+    CHECK(spline.getData().fitTangentsConstrained);
+    const RS_Vector after = spline.getPointAt(8.5);
+    CHECK(after.x == before.x);
+    CHECK(after.y == before.y);
 }
 
 TEST_CASE("RS_Spline transforms fit tangent vectors without translating them", "[RS_Spline]")

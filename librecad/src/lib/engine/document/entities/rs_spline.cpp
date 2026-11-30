@@ -47,11 +47,17 @@
 namespace {
 constexpr double g_knotTolerance = 5e-6;
 
+bool sameDoubleBits(double a, double b) noexcept {
+  return std::memcmp(&a, &b, sizeof(double)) == 0;
+}
+
+bool sameNumberBits(const std::vector<double> &a, const std::vector<double> &b) noexcept {
+  return a.size() == b.size() &&
+      std::equal(a.begin(), a.end(), b.begin(), sameDoubleBits);
+}
+
 bool samePointBits(const RS_Vector &a, const RS_Vector &b) noexcept {
-  const auto same = [](double x, double y) {
-    return std::memcmp(&x, &y, sizeof(double)) == 0;
-  };
-  return a.valid == b.valid && same(a.x, b.x) && same(a.y, b.y) && same(a.z, b.z);
+  return a.valid == b.valid && sameDoubleBits(a.x, b.x) && sameDoubleBits(a.y, b.y) && sameDoubleBits(a.z, b.z);
 }
 
 void transformTangentByMirror(RS_Vector &tangent, const RS_Vector &axisStart,
@@ -1017,23 +1023,26 @@ RS_Vector RS_Spline::doGetNearestDist(const double distance, const RS_Vector &co
 /** Transformations
  * Each transforms the control and fit points, then update() rebuilds the lines the spline is drawn,
  * hit-tested and bounded by; transforming the points alone left those lines where they were.
+ * Copy vector arguments because they may alias points that change in the loops below.
  */
 void RS_Spline::move(const RS_Vector &offset) {
+  const RS_Vector displacement = offset;
   for (auto &cp : m_data.controlPoints) {
-      cp += offset;
+      cp += displacement;
   }
   for (auto &fp : m_data.fitPoints) {
-      fp += offset;
+      fp += displacement;
   }
   update();
 }
 
 void RS_Spline::rotate(const RS_Vector &center, const double angle) {
+  const RS_Vector pivot = center;
   for (auto &cp : m_data.controlPoints) {
-      cp.rotate(center, angle);
+      cp.rotate(pivot, angle);
   }
   for (auto &fp : m_data.fitPoints) {
-      fp.rotate(center, angle);
+      fp.rotate(pivot, angle);
   }
   m_data.fitStartTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, angle);
   m_data.fitEndTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, angle);
@@ -1041,26 +1050,28 @@ void RS_Spline::rotate(const RS_Vector &center, const double angle) {
 }
 
 void RS_Spline::rotate(const RS_Vector &center, const RS_Vector &angleVector) {
+  const RS_Vector pivot = center, rotation = angleVector;
   for (auto &cp : m_data.controlPoints) {
-      cp.rotate(center, angleVector);
+      cp.rotate(pivot, rotation);
   }
   for (auto &fp : m_data.fitPoints) {
-      fp.rotate(center, angleVector);
+      fp.rotate(pivot, rotation);
   }
-  m_data.fitStartTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, angleVector);
-  m_data.fitEndTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, angleVector);
+  m_data.fitStartTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, rotation);
+  m_data.fitEndTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, rotation);
   update();
 }
 
 void RS_Spline::scale(const RS_Vector &center, const RS_Vector &factor) {
+  const RS_Vector pivot = center, scaling = factor;
   for (auto &cp : m_data.controlPoints) {
-      cp.scale(center, factor);
+      cp.scale(pivot, scaling);
   }
   for (auto &fp : m_data.fitPoints) {
-      fp.scale(center, factor);
+      fp.scale(pivot, scaling);
   }
-  transformTangentByScale(m_data.fitStartTangent, factor);
-  transformTangentByScale(m_data.fitEndTangent, factor);
+  transformTangentByScale(m_data.fitStartTangent, scaling);
+  transformTangentByScale(m_data.fitEndTangent, scaling);
   update();
 }
 
@@ -1078,14 +1089,15 @@ RS_Entity &RS_Spline::shear(const double k) {
 }
 
 void RS_Spline::mirror(const RS_Vector &a1, const RS_Vector &a2) {
+  const RS_Vector first = a1, second = a2;
   for (auto &cp : m_data.controlPoints) {
-      cp.mirror(a1, a2);
+      cp.mirror(first, second);
   }
   for (auto &fp : m_data.fitPoints) {
-      fp.mirror(a1, a2);
+      fp.mirror(first, second);
   }
-  transformTangentByMirror(m_data.fitStartTangent, a1, a2);
-  transformTangentByMirror(m_data.fitEndTangent, a1, a2);
+  transformTangentByMirror(m_data.fitStartTangent, first, second);
+  transformTangentByMirror(m_data.fitEndTangent, first, second);
   update();
 }
 
@@ -1110,7 +1122,11 @@ void RS_Spline::moveRef(const RS_Vector &ref, const RS_Vector &offset) {
   if (!moved) {
       return;
   }
-  if (changed) m_data.clearFitDefinition();
+  if (!changed) {
+      update();
+      return;
+  }
+  m_data.clearFitDefinition();
   if (isClosed()) {
       updateControlAndWeightWrapping();
   }
@@ -1204,7 +1220,11 @@ void RS_Spline::removeLastControlPoint() {
 /** Set weights/control/knots */
 void RS_Spline::setWeight(const size_t i, const double w) {
   if (i < m_data.weights.size()) {
-    m_data.clearFitTangents();
+    if (sameDoubleBits(m_data.weights[i], w)) {
+      update();
+      return;
+    }
+    m_data.clearFitDefinition();
     m_data.weights[i] = w;
     if (isClosed()) {
         updateControlAndWeightWrapping();
@@ -1216,8 +1236,15 @@ void RS_Spline::setWeight(const size_t i, const double w) {
   }
 }
 void RS_Spline::setWeights(const std::vector<double> &w) {
-  m_data.clearFitTangents();
-  m_data.weights = w;
+  if (sameNumberBits(m_data.weights, w)) {
+    update();
+    return;
+  }
+  // Stage the new values before touching either the net or its fit intent.
+  // The caller may pass m_data.weights itself.
+  auto replacement = w;
+  m_data.weights.swap(replacement);
+  m_data.clearFitDefinition();
   if (isClosed()) {
       updateControlAndWeightWrapping();
   }
@@ -1227,8 +1254,11 @@ void RS_Spline::setControlPoint(const size_t i, const RS_Vector &v) {
   if (i < m_data.controlPoints.size()) {
     // v can refer to a fit point, which invalidation will erase.
     const RS_Vector value = v;
-    if (!samePointBits(m_data.controlPoints[i], value))
-      m_data.clearFitDefinition();
+    if (samePointBits(m_data.controlPoints[i], value)) {
+      update();
+      return;
+    }
+    m_data.clearFitDefinition();
     m_data.controlPoints[i] = value;
     if (isClosed()) {
         updateControlAndWeightWrapping();
@@ -1286,17 +1316,27 @@ void RS_Spline::setKnotVector(const std::vector<double> &k) {
       RS_DEBUG->print(RS_Debug::D_WARNING, "invalid knot vector");
       return;
   }
-
-  const auto originalKnots = m_data.knotslist;
-  m_data.knotslist = k;
-  if (isClosed()) {
-      updateKnotWrapping();
+  if (sameNumberBits(m_data.knotslist, k)) {
+    update();
+    return;
   }
-  if (!validate()) {
+
+  auto originalKnots = k;
+  m_data.knotslist.swap(originalKnots);
+  bool valid = false;
+  try {
+    if (isClosed()) updateKnotWrapping();
+    valid = validate();
+  } catch (...) {
+    m_data.knotslist.swap(originalKnots);
+    throw;
+  }
+  if (!valid) {
       RS_DEBUG->print(RS_Debug::D_WARNING, "invalid knot vector");
-      m_data.knotslist = originalKnots;
+      m_data.knotslist.swap(originalKnots);
       return;
   }
+  if (!sameNumberBits(m_data.knotslist, originalKnots)) m_data.clearFitDefinition();
   update();
 }
 

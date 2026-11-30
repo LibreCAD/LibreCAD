@@ -32948,8 +32948,10 @@ void RS_FilterDXFRW::writeSpline(RS_Spline *s) {
     }
     sp.weightlist =
         s->isClosed() ? sourceData.weights : s->getUnwrappedWeights();
+    // A near-unit weight still defines a rational curve. Mark it as such so
+    // readers retain the serialized weight rather than replacing it with 1.
     if (std::any_of(sp.weightlist.begin(), sp.weightlist.end(),
-                    differsFromUnitWeight)) {
+                    [](double weight) { return weight != 1.0; })) {
       sp.flags |= 0x04;
     }
 

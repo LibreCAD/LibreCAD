@@ -2337,6 +2337,75 @@ TEST_CASE("Sub-tolerance cubic control edit survives DXF save and reopen",
   CHECK(reopenedSpline->getData().controlPoints[1].y == edited.y);
 }
 
+TEST_CASE("One-ULP cubic weight and knot edits survive DXF and DWG save and reopen",
+          "[dxf][dwg][filter][spline][fit-points][roundtrip]") {
+  ensureSettings();
+  SplineRecord source;
+  source.m_flags = 8;
+  source.m_degree = 3;
+  source.m_fitPoints = {{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}};
+  RS_Graphic graphic;
+  importDxf(graphic, source, "tiny_weight_knot_fit_source");
+  RS_Spline *spline = onlySpline(graphic);
+  REQUIRE(spline->getData().fitPoints.size() == 5);
+  bool weightEdit = false;
+  bool noEdit = false;
+  SECTION("unit-weight and knot no-ops") {
+    noEdit = true;
+    spline->setWeight(1, spline->getData().weights[1]);
+    spline->setWeights(spline->getData().weights);
+    spline->setKnotVector(spline->getData().knotslist);
+  }
+  SECTION("single weight") {
+    weightEdit = true;
+    spline->setWeight(1, std::nextafter(spline->getData().weights[1], INFINITY));
+  }
+  SECTION("weight vector") {
+    weightEdit = true;
+    auto weights = spline->getData().weights;
+    weights[1] = std::nextafter(weights[1], INFINITY);
+    spline->setWeights(weights);
+  }
+  SECTION("interior knot vector") {
+    auto knots = spline->getData().knotslist;
+    knots[4] = std::nextafter(knots[4], INFINITY);
+    spline->setKnotVector(knots);
+  }
+  const double expectedWeight = spline->getData().weights[1];
+  const double expectedKnot = spline->getData().knotslist[4];
+  CHECK(spline->getData().fitPoints.empty() != noEdit);
+  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
+      {RS2::FormatDXFRW, "dxf"},
+#ifdef DWGSUPPORT
+      {RS2::FormatDWG, "dwg-r2000"}, {RS2::FormatDWG2004, "dwg-r2004"},
+      {RS2::FormatDWG2007, "dwg-r2007"}, {RS2::FormatDWG2010, "dwg-r2010"},
+      {RS2::FormatDWG2013, "dwg-r2013"}, {RS2::FormatDWG2018, "dwg-r2018"},
+#endif
+  };
+  for (const auto &[format, suffix] : formats) {
+    INFO(suffix);
+    const std::string path = tempPath("tiny_weight_knot_fit_" + suffix);
+    std::remove(path.c_str());
+    RS_FilterDXFRW writer;
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(path), format));
+    RS_Graphic reopened;
+    std::vector<SplineRecord> written;
+    const auto readFormat = format == RS2::FormatDXFRW ? RS2::FormatDXFRW : RS2::FormatDWG;
+    importFile(reopened, path, readFormat, &written);
+    std::filesystem::remove(path);
+    REQUIRE(written.size() == 1);
+    CHECK(written.front().m_fitPoints.empty() != noEdit);
+    CHECK(written.front().m_controlPoints.empty() == noEdit);
+    if (weightEdit) CHECK((written.front().m_flags & 4) != 0);
+    else CHECK((written.front().m_flags & 4) == 0);
+    RS_Spline *result = onlySpline(reopened);
+    REQUIRE(result->getData().weights.size() > 1);
+    REQUIRE(result->getData().knotslist.size() > 4);
+    CHECK(result->getData().weights[1] == expectedWeight);
+    CHECK(result->getData().knotslist[4] == expectedKnot);
+  }
+}
+
 TEST_CASE("Tangent-constrained cubic fit SPLINE preserves its verified DWG fit representation",
           "[dxf][dwg][filter][spline][fit-points][roundtrip]") {
   ensureSettings();
