@@ -2698,8 +2698,10 @@ void RS_FilterDXFRW::writeMText(RS_MText* t) {
         if (t->getDrawingDirection() == RS_MTextData::RightToLeft) {
             text->extData.push_back(std::make_shared<DRW_Variant>(
                 1001, std::string("LibreCad")));
+            // Match master's marker for logical RTL text. Older stable releases
+            // also recognize it because they accept any nonzero RTL marker.
             text->extData.push_back(
-                std::make_shared<DRW_Variant>(1071, dint32{1}));
+                std::make_shared<DRW_Variant>(1071, dint32{2}));
         }
 		if (t->getLineSpacingStyle() == RS_MTextData::AtLeast)
             text->alignV = (DRW_Text::VAlign)1;
