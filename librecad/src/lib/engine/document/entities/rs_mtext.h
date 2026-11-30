@@ -274,6 +274,8 @@ public:
      * in update(); otherwise its backslash is text.
      */
     static QString toPlainLine(const QString& text);
+    /** @return "\W<factor>;", which update() reads back as @p factor; nothing for 1 */
+    static QString widthFactorCommand(double factor);
 
     void setStyle(const QString& s) {
         m_data.style = s.isNull() ? QString{} : QString(s.constData(), s.size());
@@ -375,10 +377,12 @@ protected:
       double width = 0.0;      ///< for Space: advance width; for Tab: advance in a right-to-left line
       QString upperText;       ///< for Stack: upper text (super-/numerator)
       QString lowerText;       ///< for Stack: lower text (sub-/denominator)
+      double widthFactor = 1.0; ///< horizontal scale set by "\W<factor>;"
     };
 
     double updateAddLine(LC_TextLine* textLine, int lineCounter, double leadingAdvance);
-    void addLetter(LC_TextLine& oneLine, QString letter, RS_Font& font, const RS_Vector& letterSpace, RS_Vector& letterPosition);
+    void addLetter(LC_TextLine& oneLine, QString letter, RS_Font& font, const RS_Vector& letterSpace, RS_Vector& letterPosition,
+                   double widthFactor);
     double flushBidiLine(LC_TextLine &oneLine,
                          std::vector<LC_BidiSegment> &segments,
                          const RS_Vector &letterSpace, RS_Vector &letterPosition);

@@ -26,12 +26,8 @@
 // writer gate to AC1015+ (PR 13h)"). When the optimised implementation is
 // intentionally changed, refresh these references and re-run the suite.
 //
-// The reference toNativeString has two known correctness bugs that the
-// optimised version fixes: unchecked data.at(i+N) past end-of-string, and
-// an unbounded inner do/while when the inner tmp.indexOf(';') returns -1.
-// Equality cases therefore exercise only well-formed inputs; malformed
-// inputs are checked only against the optimised version for deterministic,
-// bounded-time behaviour.
+// Neither toNativeString takes the groups of MTEXT apart any more. Malformed
+// inputs are checked against the optimised version only.
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -98,37 +94,8 @@ QString toDxfStringReference(const QString& str) {
     return res;
 }
 
-// NOTE: The reference toNativeString reads data.at(i+1..3) without bounds
-// checking. Do NOT call it with inputs that contain '{' near end-of-string.
 QString toNativeStringReference(const QString& data) {
-    QString res;
-
-    // Ignore font tags:
-    int j = 0;
-    for (int i=0; i<data.length(); ++i) {
-        if (data.at(i).unicode() == 0x7B){ //is '{' ?
-            if (data.at(i+1).unicode() == 0x5c){ //and is "{\" ?
-                //check known codes
-                if ( (data.at(i+2).unicode() == 0x66) || //is "\f" ?
-                     (data.at(i+2).unicode() == 0x48) || //is "\H" ?
-                     (data.at(i+2).unicode() == 0x43)    //is "\C" ?
-                   ) {
-                    //found tag, append parsed part
-                    res.append(data.mid(j,i-j));
-                    qsizetype pos = data.indexOf(QChar(0x7D), i+3);//find '}'
-                    if (pos <0) break; //'}' not found
-                    QString tmp = data.mid(i+1, pos-i-1);
-                    do {
-                        tmp = tmp.remove(0,tmp.indexOf(QChar{0x3B}, 0)+1 );//remove to ';'
-                    } while(tmp.startsWith("\\f") || tmp.startsWith("\\H") || tmp.startsWith("\\C"));
-                    res.append(tmp);
-                    i = j = pos;
-                    ++j;
-                }
-            }
-        }
-    }
-    res.append(data.mid(j));
+    QString res = data;
 
     // AutoCAD caret convention: ^X → chr((X-64) mod 126); ^Space → '^'.
     // Mirrors the optimised toNativeString (refreshed for the i18n caret
@@ -317,13 +284,16 @@ TEST_CASE("toNativeString: escapes back-to-back", "[dxf_codec][to_native]") {
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
-TEST_CASE("toNativeString: well-formed font tags are stripped",
+TEST_CASE("toNativeString: well-formed font tags are kept",
           "[dxf_codec][to_native]") {
     requireNativeEqual(QStringLiteral("{\\fArial|b0|i0|c0|p34;text}"));
     requireNativeEqual(QStringLiteral("{\\H2.0x;tall text}"));
     requireNativeEqual(QStringLiteral("{\\C7;coloured}"));
     requireNativeEqual(QStringLiteral("prefix {\\fSans;mid} suffix"));
     requireNativeEqual(QStringLiteral("{\\fArial;text with %%c diameter}"));
+    // RS_MText reads the groups and the commands in them
+    const QString nested = QStringLiteral(R"({\H2x;\W0.8;{\Lunder}line}next)");
+    CHECK(RS_FilterDXFRW::toNativeString(nested) == nested);
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
@@ -478,9 +448,9 @@ const std::vector<std::pair<QString, QString>> &plainLineCases() {
         {QStringLiteral(R"({\C1invidunt ut labore} \H2.5tall \W1wide)"),
          QStringLiteral(R"(\C1invidunt ut labore \H2.5tall \W1wide)")},
         // a command without arguments always counts
-        {QStringLiteral(R"(C:\Library\old\Kits\X1)"), QStringLiteral("C:ibraryldits1")},
+        {QStringLiteral(R"(C:\Library\old\Kits\X1)"), QStringLiteral("C:ibraryldits 1")},
         {QStringLiteral("\\~nb\u00a0sp \\N col \\Xdim {\\O ov\\o \\K st\\k}"),
-         QStringLiteral(" nb\u00a0sp   col dim  ov  st")},
+         QStringLiteral(" nb\u00a0sp   col  dim  ov  st")},
         {QStringLiteral("ctl\x01x\ry"), QStringLiteral("ctl x y")},
         {QStringLiteral("%%C10 %%p1 100%% %%u"), QStringLiteral("\u230010 \u00b11 100%% %%u")},
         {QStringLiteral(R"(\U+00B0 \M+1815C tail\)"), QStringLiteral(R"(\U+00B0 \M+1815C tail)")},
