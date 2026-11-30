@@ -129,6 +129,23 @@ TEST_CASE("LC_LineType::checkName refuses a control character inside a name",
           LC_LineType::NameCheck::ControlCharacter);
 }
 
+TEST_CASE("LC_LineType::fitsR12Name accepts the names an R12 symbol table can hold",
+          "[linetype][linfile][name]") {
+    CHECK(LC_LineType::fitsR12Name(QStringLiteral("VENDOR_TAB")));
+    CHECK(LC_LineType::fitsR12Name(QStringLiteral("dash$-_9")));
+    CHECK(LC_LineType::fitsR12Name(QString(31, QChar(u'A'))));
+}
+
+TEST_CASE("LC_LineType::fitsR12Name refuses the names it cannot hold",
+          "[linetype][linfile][name]") {
+    CHECK_FALSE(LC_LineType::fitsR12Name(QString()));
+    CHECK_FALSE(LC_LineType::fitsR12Name(QString(32, QChar(u'A'))));
+    CHECK_FALSE(LC_LineType::fitsR12Name(QStringLiteral("Dash dot")));
+    CHECK_FALSE(LC_LineType::fitsR12Name(QStringLiteral("VENDOR.TAB")));
+    CHECK_FALSE(LC_LineType::fitsR12Name(QString::fromUtf16(u"VENDOR_\u00D1")));
+    CHECK_FALSE(LC_LineType::fitsR12Name(QStringLiteral(" VENDOR_TAB")));
+}
+
 TEST_CASE("LC_LinFile::read reads the records of a line type file",
           "[linetype][linfile][read]") {
     const QByteArray file = textFile({

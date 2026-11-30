@@ -401,9 +401,11 @@ void LC_DimStyle::DimensionLine::setLineType(const QString& dimltype) {
 }
 
 void LC_DimStyle::DimensionLine::setLineType(const RS2::LineType lineType) {
+    const QString name = LC_LineTypeNames::lineTypeToName(lineType);
+    checkModified(name, DIMLTYPE, $DIMLTYPE);
     checkModified(lineType, DIMLTYPE_LineType, $DIMLTYPE);
     DIMLTYPE_LineType = lineType;
-    DIMLTYPE = LC_LineTypeNames::lineTypeToName(lineType);
+    DIMLTYPE = name;
 }
 
 void LC_DimStyle::ExtensionLine::fillByDefaults() {
@@ -515,18 +517,19 @@ void LC_DimStyle::ExtensionLine::setLineTypeSecond(const QString& dimltex2) {
 }
 
 void LC_DimStyle::ExtensionLine::setLineTypeFirst(const RS2::LineType lineType) {
+    const QString name = LC_LineTypeNames::lineTypeToName(lineType);
+    checkModified(name, DIMLTEX1, $DIMLTEX1);
     checkModified(lineType, DIMLTEX1_linetype, $DIMLTEX1);
     DIMLTEX1_linetype = lineType;
-    DIMLTEX1 = LC_LineTypeNames::lineTypeToName(lineType);
+    DIMLTEX1 = name;
 }
 
 void LC_DimStyle::ExtensionLine::setLineTypeSecond(const RS2::LineType lineType) {
+    const QString name = LC_LineTypeNames::lineTypeToName(lineType);
+    checkModified(name, DIMLTEX2, $DIMLTEX2);
     checkModified(lineType, DIMLTEX2_linetype, $DIMLTEX2);
-    // if (DIMLTEX2_linetype != lineType) {
-    //     setFlag($DIMLTEX2);
-    // }
     DIMLTEX2_linetype = lineType;
-    DIMLTEX2 = LC_LineTypeNames::lineTypeToName(lineType);
+    DIMLTEX2 = name;
 }
 
 void LC_DimStyle::ExtensionLine::setSuppressFirstLine(const ExtensionLineAndArrowSuppressionPolicy dimse1) {

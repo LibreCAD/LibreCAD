@@ -635,6 +635,46 @@ void QG_LayerWidget::addMenuItem(QMenu* contextMenu, const RS2::ActionType actio
     }
 }
 
+/**
+ * Adds Edit Layer for that layer, which need not be the active one that the toolbar button edits.
+ * The entry is the shared action when there is no such layer.
+ */
+void QG_LayerWidget::addEditMenuItem(QMenu* contextMenu, RS_Layer* layer) const {
+    const QAction* shared = m_actionGroupManager->getActionByType(RS2::ActionLayersEdit);
+    if (layer == nullptr || shared == nullptr) {
+        addMenuItem(contextMenu, RS2::ActionLayersEdit);
+        return;
+    }
+    QAction* edit = contextMenu->addAction(shared->icon(), shared->text());
+    edit->setIconVisibleInMenu(shared->isIconVisibleInMenu());
+    edit->setEnabled(shared->isEnabled());
+    connect(edit, &QAction::triggered, this, [this, layer] {
+        m_actionHandler->setCurrentAction(RS2::ActionLayersEdit, layer);
+    });
+}
+
+/**
+ * @return the layer of the row that was right-clicked, or of the current row when the menu was asked
+ *         for by the keyboard; nullptr outside the rows, and for a row that the filter hides.
+ */
+RS_Layer* QG_LayerWidget::layerOfContextMenu(const QContextMenuEvent* e) const {
+    QModelIndex index;
+    if (e->reason() == QContextMenuEvent::Keyboard) {
+        index = m_layerView->currentIndex();
+    }
+    else {
+        // above the rows, over the buttons, indexAt() would find a row that is scrolled out of sight
+        const QPoint pos = m_layerView->viewport()->mapFromGlobal(e->globalPos());
+        if (m_layerView->viewport()->rect().contains(pos)) {
+            index = m_layerView->indexAt(pos);
+        }
+    }
+    if (!index.isValid() || m_layerView->isRowHidden(index.row())) {
+        return nullptr;
+    }
+    return m_layerModel->getLayer(index.row());
+}
+
 QLayout* QG_LayerWidget::getTopLevelLayout() const {
     return layout();
 }
@@ -673,7 +713,7 @@ void QG_LayerWidget::contextMenuEvent(QContextMenuEvent *e) {
     menu->addSeparator();
     // Single layer actions:
     addMenuItem(menu, RS2::ActionLayersAdd);
-    addMenuItem(menu, RS2::ActionLayersEdit);
+    addEditMenuItem(menu, layerOfContextMenu(e));
     menu->addSeparator();
     addMenuItem(menu, RS2::ActionLayersExportSelected);
     addMenuItem(menu, RS2::ActionLayersExportVisible);

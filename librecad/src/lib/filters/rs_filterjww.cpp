@@ -116,10 +116,14 @@ QString fromJwwString(const std::string& text) {
 /**
  * Decodes Jw_cad text for an MText. The text is plain, but an MText reads a
  * backslash as the start of a code (\P, \S, \f, and \A0; to \A2; at the
- * start), so each one is doubled to stay a backslash.
+ * start), so each one is doubled to stay a backslash, and a brace as a group,
+ * so each one is escaped to stay a brace.
  */
 QString fromJwwText(const std::string& text) {
-    return fromJwwString(text).replace(QLatin1Char('\\'), QStringLiteral("\\\\"));
+    return fromJwwString(text)
+        .replace(QLatin1Char('\\'), QStringLiteral("\\\\"))
+        .replace(QLatin1Char('{'), QStringLiteral("\\{"))
+        .replace(QLatin1Char('}'), QStringLiteral("\\}"));
 }
 } // namespace
 

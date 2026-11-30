@@ -30,6 +30,7 @@
 #include "ui_qg_widgetpen.h"
 
 class RS_Entity;
+class RS_Graphic;
 class RS_Layer;
 
 class QG_WidgetPen : public QWidget, public Ui::QG_WidgetPen{
@@ -41,6 +42,12 @@ public:
     bool isColorUnchanged() const;
     bool isLineTypeUnchanged() const;
     bool isWidthUnchanged() const;
+    /// Offers the line types of a drawing in the line type combo; null means the
+    /// built-in rows only. Before the first setPen() the widget only remembers
+    /// the drawing, which must stay alive until that call; afterwards the call
+    /// refills the combo for the new drawing, keeps the selection and emits
+    /// nothing.
+    void setLineTypesOf(const RS_Graphic* graphic);
 public slots:
     void setPen(const RS_Pen& pen, bool showByLayer, bool showUnchanged, const QString & title );
     void setPen(const RS_Pen& pen, const RS_Layer* layer, const QString &title);
@@ -56,7 +63,7 @@ protected slots:
     void onLineTypeChanged(RS2::LineType);
 protected:
     bool m_initialized = false;
-    RS_Pen m_sourcePen;
+    const RS_Graphic* m_pendingGraphic = nullptr;
     void notifyPenChanged();
     void focusInEvent(QFocusEvent *event) override;
     void focusOutEvent(QFocusEvent *event) override;

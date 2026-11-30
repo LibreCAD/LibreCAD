@@ -569,6 +569,8 @@ void LC_PenPaletteWidget::doApplyPenAttributesToSelection(RS2::LineType lineType
                                         data.changeWidth = width != RS2::WidthUnchanged;
                                         data.changeLayer = false;
                                         RS_Modification::changeAttributes(selectedEntities, data, ctx);
+                                        // The clones already carry the edited pen and keep their own layer.
+                                        ctx.dontSetActiveLayerAndPen();
                                         return true;
                                     }, [](const LC_DocumentModificationBatch& ctx, RS_Document* d)-> void {
                                         d->select(ctx.entitiesToAdd);
@@ -808,7 +810,7 @@ void LC_PenPaletteWidget::updatePenToolbarByActiveLayer() const {
             const RS_Layer* layer = m_layerList->getActive();
             if (layer != nullptr) {
                 const RS_Pen layerPen = layer->getPen();
-                penToolBar->setLayerLineType(layerPen.getLineType(), true);
+                penToolBar->setLayerLineType(layerPen, true);
                 penToolBar->setLayerWidth(layerPen.getWidth(), true);
                 penToolBar->setLayerColor(layerPen.getColor(), true);
             }
@@ -840,7 +842,7 @@ void LC_PenPaletteWidget::applyEditorPenToPenToolBar() const {
                     // todo... mmm - what is semantic of "by block" in pen toolbar?
                     if (lineType == RS2::LineType::LineByLayer) {
                         // we set pen from currently active layer
-                        penToolBar->setLayerLineType(layerPen.getLineType(), true);
+                        penToolBar->setLayerLineType(layerPen, true);
                     }
                     else {
                         // set linetype from editor
@@ -986,7 +988,7 @@ void LC_PenPaletteWidget::applySelectedPenItemToPenToolBar() {
                         // not unchanged
                         if (lineType == RS2::LineType::LineByLayer) {
                             // apply attributes from layer if it is by layer
-                            penToolBar->setLayerLineType(layerPen.getLineType(), true);
+                            penToolBar->setLayerLineType(layerPen, true);
                         }
                         else {
                             // apply attribute from pen

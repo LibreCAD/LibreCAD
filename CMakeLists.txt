@@ -2008,6 +2008,7 @@ set (SHARED_SOURCES
      librecad/src/ui/dock_widgets/property_sheet/properties/lc_property_view_registrator.cpp
      librecad/src/ui/dock_widgets/property_sheet/properties/lc_property_view_registrator.h
      librecad/src/ui/dock_widgets/property_sheet/properties/linetype/lc_property_linetype.h
+     librecad/src/ui/dock_widgets/property_sheet/properties/linetype/lc_property_linetype_value.h
      librecad/src/ui/dock_widgets/property_sheet/properties/linetype/lc_property_linetype_combobox.cpp
      librecad/src/ui/dock_widgets/property_sheet/properties/linetype/lc_property_linetype_combobox.h
      librecad/src/ui/dock_widgets/property_sheet/properties/linetype/lc_property_linetype_combobox_view.cpp
@@ -2817,6 +2818,7 @@ if (BUILD_TESTS)
         librecad/src/lib/engine/document/entities/tests/rs_text_bidi_tests.cpp
         librecad/src/lib/engine/document/entities/tests/text_bidi_regression_tests.cpp
         librecad/src/lib/engine/document/entities/tests/rs_text_alignment_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_mtext_format_codes_tests.cpp
         librecad/src/lib/engine/document/container/tests/lc_container_ownership_tests.cpp
         librecad/src/lib/engine/document/container/tests/lc_copy_semantics_tests.cpp
         librecad/src/lib/engine/document/container/tests/lc_loopclassifier_tests.cpp
@@ -3001,6 +3003,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dock_widgets/command_line/tests/qg_commandwidget_tests.cpp
         librecad/src/ui/dock_widgets/layer_widget/tests/lc_layerblockwidgets_tests.cpp
         librecad/src/ui/dock_widgets/layer_widget/tests/lc_activelayerdocks_tests.cpp
+        librecad/src/ui/dock_widgets/pen_palette/tests/lc_penpalette_apply_tests.cpp
         librecad/src/ui/dock_widgets/ucs_list/tests/lc_ucsviewsselectiondocks_tests.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_propertysheetlifetime_tests.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_offsetcurve_properties_tests.cpp
@@ -3010,6 +3013,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_layerstateproperties_tests.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_propertysheet_polyline_closed_tests.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_property_copy_tests.cpp
+        librecad/src/ui/dock_widgets/property_sheet/tests/lc_property_linetype_tests.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_propertysheetarctests.cpp
         librecad/src/ui/dock_widgets/property_sheet/tests/lc_propertysheetinserttests.cpp
         librecad/src/actions/dock_widgets/block/tests/lc_actionblockssave_tests.cpp
@@ -3023,6 +3027,11 @@ if (BUILD_TESTS)
         librecad/src/ui/components/pen/tests/qg_widgetpen_tests.cpp
         librecad/src/ui/components/comboboxes/tests/qg_linetypebox_tests.cpp
         librecad/src/ui/components/comboboxes/tests/lc_colorbox_tests.cpp
+        librecad/src/ui/components/toolbars/tests/qg_pentoolbar_tests.cpp
+        librecad/src/ui/dialogs/entity/tests/lc_entity_dialog_linetype_tests.cpp
+        librecad/src/ui/dialogs/tests/lc_layer_dialog_linetype_tests.cpp
+        librecad/src/ui/dialogs/actions/quick_selection/tests/lc_quickselection_linetype_tests.cpp
+        librecad/src/ui/dialogs/settings/dimstyles/dimstyle_manager/tests/lc_dlgdimstylemanager_linetype_tests.cpp
         librecad/src/ui/dialogs/tests/lc_dialog_tests.cpp
         librecad/src/ui/dialogs/entity/tests/lc_offsetcurve_propertiesdialog_tests.cpp
         librecad/src/ui/dialogs/tests/lc_language_selection_tests.cpp
@@ -4079,10 +4088,25 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_linetype_ui_tests
         librecad/src/ui/components/comboboxes/tests/qg_linetypebox_tests.cpp)
-    target_sources(librecad_linetype_ui_tests PRIVATE ${LIBRECAD_RES})
+    target_sources(librecad_linetype_ui_tests PRIVATE
+        librecad/src/ui/dock_widgets/property_sheet/tests/lc_property_linetype_tests.cpp
+        librecad/src/ui/components/pen/tests/qg_widgetpen_tests.cpp
+        librecad/src/ui/components/toolbars/tests/qg_pentoolbar_tests.cpp
+        librecad/src/ui/dialogs/entity/tests/lc_entity_dialog_linetype_tests.cpp
+        librecad/src/ui/dialogs/tests/lc_layer_dialog_linetype_tests.cpp
+        librecad/src/ui/dialogs/actions/quick_selection/tests/lc_quickselection_linetype_tests.cpp
+        librecad/src/ui/dialogs/settings/dimstyles/dimstyle_manager/tests/lc_dlgdimstylemanager_linetype_tests.cpp
+        ${LIBRECAD_RES})
     set_target_properties(librecad_linetype_ui_tests PROPERTIES AUTORCC ON)
     # Later rungs test widgets whose headers include their uic output.
     target_include_directories(librecad_linetype_ui_tests PRIVATE
+        "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")
+    add_librecad_filter_micro_test(
+        librecad_layer_ui_tests
+        librecad/src/ui/dock_widgets/layer_widget/tests/lc_activelayerdocks_tests.cpp)
+    target_sources(librecad_layer_ui_tests PRIVATE ${LIBRECAD_RES})
+    set_target_properties(librecad_layer_ui_tests PROPERTIES AUTORCC ON)
+    target_include_directories(librecad_layer_ui_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")
     add_librecad_filter_micro_test(
         librecad_colorbox_ui_tests
@@ -4441,6 +4465,10 @@ if (BUILD_TESTS)
         add_test(NAME librecad_linetype_ui_tests
             COMMAND $<TARGET_FILE:librecad_linetype_ui_tests> --reporter compact)
         set_tests_properties(librecad_linetype_ui_tests PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+        add_test(NAME librecad_layer_ui_tests
+            COMMAND $<TARGET_FILE:librecad_layer_ui_tests> --reporter compact)
+        set_tests_properties(librecad_layer_ui_tests PROPERTIES
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
         add_test(NAME librecad_colorbox_ui_tests
             COMMAND $<TARGET_FILE:librecad_colorbox_ui_tests> --reporter compact)

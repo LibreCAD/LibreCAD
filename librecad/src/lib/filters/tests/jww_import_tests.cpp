@@ -823,13 +823,14 @@ TEST_CASE("A JWW text keeps DXF codes as written", "[jww][import]") {
     RS_Graphic graphic;
     // Jw_cad text has no codes: braces, \P, %%nnn, %%c, \U+, \f and \~ are
     // just characters. An MText would read a backslash as the start of a
-    // code, so the text holds each one doubled. The trail byte 5C of U+8868
-    // (95 5C) is not a backslash: it is not doubled and does not start \U+0041.
+    // code and a brace as a group, so the text holds each backslash doubled
+    // and each brace escaped. The trail byte 5C of U+8868 (95 5C) is not a
+    // backslash: it is not doubled and does not start \U+0041.
     const RS_MText* text = importText(
         graphic, QStringLiteral("jww_import_codes.jww"),
         "{A} C:\\Pa 50%%100 %%c \\U+00B0 \\fArial; \\~s \x95\x5C" "U+0041");
     CHECK(text->getText() ==
-          QString::fromUtf8(u8"{A} C:\\\\Pa 50%%100 %%c \\\\U+00B0 \\\\fArial; \\\\~s \u8868U+0041"));
+          QString::fromUtf8(u8"\\{A\\} C:\\\\Pa 50%%100 %%c \\\\U+00B0 \\\\fArial; \\\\~s \u8868U+0041"));
 }
 
 TEST_CASE("A long JWW text keeps every 5C trail byte", "[jww][import]") {
