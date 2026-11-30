@@ -52,6 +52,7 @@
 #include <utility>
 #include <vector>
 
+#include <QApplication>
 #include <QCoreApplication>
 #include <QTemporaryDir>
 #include <QStringList>
@@ -85,6 +86,8 @@
 #include "rs_filterdxfrw.h"
 #include "rs_filterjww.h"
 #include "rs_graphic.h"
+#include "rs_graphicview.h"
+#include "lc_graphicviewport.h"
 #include "rs_hatch.h"
 #include "rs_image.h"
 #include "rs_entity.h"
@@ -14712,6 +14715,82 @@ TEST_CASE("The first active viewport supplies editable grid spacing",
   REQUIRE(filter.fileImport(headerOnly, source, RS2::FormatDXFRW));
   CHECK(headerOnly.getUserGridSpacing().x == 8);
   CHECK(headerOnly.getUserGridSpacing().y == 9);
+}
+
+TEST_CASE("Active viewport import preserves a view on invalid geometry",
+          "[dxf][roundtrip][filter][vport][view-geometry]") {
+  if (QCoreApplication::instance() &&
+      !qobject_cast<QApplication *>(QCoreApplication::instance()))
+    SKIP("An existing QCoreApplication cannot host a QWidget");
+  static int argc = 1;
+  static char arg0[] = "librecad_tests";
+  static char *argv[] = {arg0, nullptr};
+  static QApplication *app = qobject_cast<QApplication *>(QCoreApplication::instance())
+      ? qobject_cast<QApplication *>(QCoreApplication::instance())
+      : new QApplication(argc, argv);
+  (void)app;
+  ensureSettings();
+  class View final : public RS_GraphicView {
+  public:
+    int getWidth() const override { return 640; }
+    int getHeight() const override { return 480; }
+    void redraw(RS2::RedrawMethod, bool) override {}
+    void adjustOffsetControls() override {}
+    void adjustZoomControls() override {}
+    void setMouseCursor(RS2::CursorType) override {}
+    void updateGridStatusWidget(QString) override {}
+  } view;
+  QTemporaryDir dir; REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/view.dxf";
+  const auto drawing = [](const std::string &height, const std::string &ratio,
+                          const std::string &center, const std::string &second = {}) {
+    return std::string("0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n") +
+        "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nVPORT\n70\n1\n0\nVPORT\n5\n16\n"
+        "2\n*ACTIVE\n10\n0\n20\n0\n11\n1\n21\n1\n12\n" + center +
+        "\n22\n3\n15\n2\n25\n3\n40\n" + height + "\n41\n" + ratio +
+        "\n76\n1\n77\n1\n78\n2\n" + second + "0\nENDTAB\n0\nENDSEC\n"
+        "0\nSECTION\n2\nENTITIES\n0\nENDSEC\n0\nEOF\n";
+  };
+  RS_FilterDXFRW filter;
+  for (const auto &test : std::vector<std::tuple<std::string, std::string, std::string>>{
+           {"0", "1", "2"}, {"10", "0", "2"}, {"-10", "1", "2"},
+           {"10", "1", "1e308"}, {"1e-300", "1", "2"}}) {
+    INFO("height=" << std::get<0>(test) << " ratio=" << std::get<1>(test)
+         << " center=" << std::get<2>(test));
+    RS_Graphic graphic; graphic.setGraphicView(&view);
+    view.getViewPort()->justSetOffsetAndFactor(13, 17, 2);
+    writeText(source.toStdString(), drawing(std::get<0>(test), std::get<1>(test), std::get<2>(test)));
+    REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+    CHECK(graphic.dwgAdvancedMetadata().findVportByHandle(0x16) != nullptr);
+    CHECK(graphic.getUserGridSpacing().x == 2);
+    CHECK(graphic.isGridOn());
+    CHECK(view.getViewPort()->getOffsetX() == 13);
+    CHECK(view.getViewPort()->getOffsetY() == 17);
+    CHECK(view.getViewPort()->getFactor().x == 2);
+  }
+  RS_Graphic corrected; corrected.setGraphicView(&view);
+  writeText(source.toStdString(), drawing("10", "1", "2"));
+  REQUIRE(filter.fileImport(corrected, source, RS2::FormatDXFRW));
+  CHECK(view.getViewPort()->getFactor().x == 48);
+  CHECK(view.getViewPort()->getOffsetX() == 448);
+  CHECK(view.getViewPort()->getOffsetY() == 192);
+  const std::string second = "0\nVPORT\n5\n17\n2\n*ACTIVE\n12\n50\n22\n50\n"
+                             "15\n4\n25\n5\n40\n2\n41\n1\n";
+  RS_Graphic multiple; multiple.setGraphicView(&view);
+  writeText(source.toStdString(), drawing("10", "1", "2", second));
+  REQUIRE(filter.fileImport(multiple, source, RS2::FormatDXFRW));
+  CHECK(multiple.dwgAdvancedMetadata().findVportByHandle(0x17) != nullptr);
+  CHECK(view.getViewPort()->getFactor().x == 48);
+  CHECK(view.getViewPort()->getOffsetX() == 448);
+  CHECK(view.getViewPort()->getOffsetY() == 192);
+  RS_Graphic invalidFirst; invalidFirst.setGraphicView(&view);
+  view.getViewPort()->justSetOffsetAndFactor(13, 17, 2);
+  writeText(source.toStdString(), drawing("0", "1", "2", second));
+  REQUIRE(filter.fileImport(invalidFirst, source, RS2::FormatDXFRW));
+  CHECK(invalidFirst.dwgAdvancedMetadata().findVportByHandle(0x17) != nullptr);
+  CHECK(view.getViewPort()->getFactor().x == 2);
+  CHECK(view.getViewPort()->getOffsetX() == 13);
+  CHECK(view.getViewPort()->getOffsetY() == 17);
 }
 
 TEST_CASE("DXF view-table application groups survive filter round trip",

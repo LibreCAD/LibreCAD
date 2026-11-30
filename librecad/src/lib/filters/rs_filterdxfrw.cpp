@@ -7799,18 +7799,26 @@ void RS_FilterDXFRW::addVport(const DRW_Vport &data) {
     m_graphic->setIsoView(static_cast<RS2::IsoGridViewType>(data.snapIsopair));
     const RS_GraphicView *gv =
         m_graphic->getGraphicView(); // fixme - sand - review this dependency
-    if (gv != nullptr) {
+    if (gv != nullptr && gv->getWidth() > 0 && gv->getHeight() > 0 &&
+        std::isfinite(data.height) && data.height > 0 &&
+        std::isfinite(data.ratio) && data.ratio > 0 &&
+        std::isfinite(data.center.x) && std::isfinite(data.center.y)) {
       const double width = data.height * data.ratio;
       // todo - sand - ucs - investigate support/usage of different x and y
       // factors.
-      double factorX = gv->getWidth() / width;
-      const double factorY = gv->getHeight() / data.height;
-      if (factorX > factorY) {
-        factorX = factorY;
+      if (std::isfinite(width) && width > 0) {
+        const double factor = std::min(gv->getWidth() / width,
+                                       gv->getHeight() / data.height);
+        const double ox = gv->getWidth() - data.center.x * 2 * factor;
+        const double oy = gv->getHeight() - data.center.y * 2 * factor;
+        constexpr double minOffset = std::numeric_limits<int>::min();
+        constexpr double maxOffset = std::numeric_limits<int>::max();
+        if (std::isfinite(factor) && factor > 0 && std::isfinite(ox) &&
+            std::isfinite(oy) && ox >= minOffset && ox <= maxOffset &&
+            oy >= minOffset && oy <= maxOffset)
+          gv->getViewPort()->justSetOffsetAndFactor(static_cast<int>(ox),
+                                                    static_cast<int>(oy), factor);
       }
-      const int ox = gv->getWidth() - data.center.x * 2 * factorX;
-      const int oy = gv->getHeight() - data.center.y * 2 * factorX;
-      gv->getViewPort()->justSetOffsetAndFactor(ox, oy, factorX);
     }
   }
 }
