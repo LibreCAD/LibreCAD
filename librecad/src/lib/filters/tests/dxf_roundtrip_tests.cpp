@@ -9780,6 +9780,125 @@ TEST_CASE("OLE2 client text survives DXF import and save", "[dxf][roundtrip][fil
   }
 }
 
+TEST_CASE("DXF save refuses observed block and paper OLE locations", "[dxf][roundtrip][filter][ole]") {
+  ensureSettings();
+  QTemporaryDir directory;
+  REQUIRE(directory.isValid());
+  const QString source = directory.path() + "/source.dxf";
+  const QString output = directory.path() + "/output.dxf";
+  const std::string sentinel = "preserve OLE destination";
+  const auto record = [](bool ole2, bool paper) {
+    std::string text = "0\n" + std::string(ole2 ? "OLE2FRAME" : "OLEFRAME") +
+        "\n5\n300\n100\nAcDbEntity\n8\n0\n";
+    if (paper) text += "67\n1\n";
+    text += ole2 ? "100\nAcDbOle2Frame\n70\n2\n3\nClient\n10\n1\n20\n6\n30\n0\n11\n5\n21\n2\n31\n0\n71\n2\n72\n0\n73\n3\n"
+                 : "100\nAcDbOleFrame\n70\n2\n";
+    return text + "90\n3\n310\n00FF10\n1\nOLE\n";
+  };
+  const auto drawing = [&](bool ole2, bool block, bool paper) {
+    std::string text = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1024\n0\nENDSEC\n";
+    if (block) text += "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\n101\n2\nBLOCK_A\n70\n0\n10\n0\n20\n0\n30\n0\n" +
+        record(ole2, false) + "0\nENDBLK\n5\n102\n8\n0\n0\nENDSEC\n";
+    text += "0\nSECTION\n2\nENTITIES\n";
+    if (!block) text += record(ole2, paper);
+    return text + "0\nLINE\n5\n301\n8\n0\n10\n0\n20\n0\n11\n1\n21\n1\n0\nENDSEC\n0\nEOF\n";
+  };
+  const auto asBinary = [](const std::string &ascii) {
+    std::istringstream input(ascii);
+    std::ostringstream output(std::ios::out | std::ios::binary);
+    const char magic[] = "AutoCAD Binary DXF\r\n\x1a"; output.write(magic, sizeof(magic));
+    const auto le = [&](std::uint64_t value, unsigned size) {
+      for (unsigned i = 0; i < size; ++i) output.put(static_cast<char>((value >> (8u * i)) & 0xffu));
+    };
+    std::string codeText, value;
+    while (std::getline(input, codeText) && std::getline(input, value)) {
+      const int code = std::stoi(codeText); le(code, 2);
+      if (code <= 9 || code == 100) { output << value; output.put('\0'); }
+      else if (code >= 10 && code <= 39) {
+        const double number = std::stod(value); std::uint64_t bits = 0;
+        std::memcpy(&bits, &number, sizeof(bits)); le(bits, 8);
+      } else if (code >= 60 && code <= 79) le(std::stoul(value), 2);
+      else if (code == 90) le(std::stoul(value), 4);
+      else if (code == 310) { output.put(3); output.put('\0'); output.put(char(0xff)); output.put(char(0x10)); }
+    }
+    return output.str();
+  };
+  const auto preserved = [&] { return lc::test::fileBytes(output.toStdString()) == sentinel; };
+  for (bool binary : {false, true}) for (bool ole2 : {false, true}) {
+    for (bool block : {false, true}) {
+      INFO("binary=" << binary << " OLE2=" << ole2 << " block=" << block);
+      const auto input = drawing(ole2, block, !block);
+      writeText(source.toStdString(), binary ? asBinary(input) : input);
+      RS_FilterDXFRW filter; RS_Graphic graphic;
+      REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+      REQUIRE((ole2 ? graphic.dwgAdvancedMetadata().ole2Frames().size()
+                    : graphic.dwgAdvancedMetadata().oleFrames().size()) == 1u);
+      writeText(output.toStdString(), sentinel);
+      CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+      CHECK(preserved());
+      RS_FilterDXFRW fresh;
+      CHECK_FALSE(fresh.fileExport(graphic, output, RS2::FormatDXFRW2010));
+      CHECK(preserved());
+      const auto corrected = drawing(ole2, false, false);
+      writeText(source.toStdString(), binary ? asBinary(corrected) : corrected);
+      RS_Graphic retry;
+      REQUIRE(filter.fileImport(retry, source, RS2::FormatDXFRW));
+      REQUIRE(filter.fileExport(retry, output, RS2::FormatDXFRW2010));
+      RS_Graphic reopened;
+      REQUIRE(fresh.fileImport(reopened, output, RS2::FormatDXFRW));
+      REQUIRE((ole2 ? reopened.dwgAdvancedMetadata().ole2Frames().size()
+                    : reopened.dwgAdvancedMetadata().oleFrames().size()) == 1u);
+      CHECK(countRecords(output.toStdString(), ole2 ? "OLE2FRAME" : "OLEFRAME") == 1);
+    }
+  }
+  // Unknown setBlock targets keep their legacy drawing fallback but cannot
+  // authorize metadata-shelf placement.
+  const auto model = drawing(true, false, false);
+  writeText(source.toStdString(), model);
+  RS_Graphic unknown; RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(unknown, source, RS2::FormatDXFRW));
+  filter.setBlock(0xabc);
+  DRW_Ole2Frame extra; extra.handle = 0x302; extra.m_payloadBytes = {0x10};
+  filter.addOle2Frame(extra);
+  writeText(output.toStdString(), sentinel);
+  CHECK_FALSE(filter.fileExport(unknown, output, RS2::FormatDXFRW2010));
+  CHECK(preserved());
+  // Zero is not source-owner evidence even if the legacy block map contains it.
+  RS_Graphic zeroOwner; REQUIRE(filter.fileImport(zeroOwner, source, RS2::FormatDXFRW));
+  DRW_Block zeroBlock; zeroBlock.name = "*Model_Space"; zeroBlock.parentHandle = 0;
+  filter.addBlock(zeroBlock); filter.endBlock(); filter.setBlock(0); filter.addOle2Frame(extra);
+  writeText(output.toStdString(), sentinel);
+  CHECK_FALSE(filter.fileExport(zeroOwner, output, RS2::FormatDXFRW2010));
+  CHECK(preserved());
+
+  // Unknown nonzero OLE mode is not evidence of model-space placement.
+  auto unknownMode = model;
+  const auto mode = unknownMode.find("72\n0\n");
+  REQUIRE(mode != std::string::npos);
+  unknownMode.replace(mode, 5, "72\n2\n");
+  writeText(source.toStdString(), unknownMode);
+  RS_Graphic modeGraphic;
+  REQUIRE(filter.fileImport(modeGraphic, source, RS2::FormatDXFRW));
+  writeText(output.toStdString(), sentinel);
+  CHECK_FALSE(filter.fileExport(modeGraphic, output, RS2::FormatDXFRW2010));
+  CHECK(preserved());
+
+  // A duplicate source block owner observed after an OLE callback also
+  // invalidates that graphic's location evidence, including a later setBlock.
+  writeText(source.toStdString(), model);
+  RS_Graphic duplicate; REQUIRE(filter.fileImport(duplicate, source, RS2::FormatDXFRW));
+  DRW_Block modelBlock; modelBlock.name = "*Model_Space"; modelBlock.parentHandle = 0x428u;
+  filter.addBlock(modelBlock); filter.endBlock();
+  filter.addBlock(modelBlock); filter.endBlock();
+  filter.setBlock(0x428);
+  filter.addOle2Frame(extra);
+  writeText(output.toStdString(), sentinel);
+  CHECK_FALSE(filter.fileExport(duplicate, output, RS2::FormatDXFRW2010));
+  CHECK(preserved());
+  RS_Graphic finalRetry; REQUIRE(filter.fileImport(finalRetry, source, RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(finalRetry, output, RS2::FormatDXFRW2010));
+}
+
 TEST_CASE("DXF filter propagates typed writer rejection",
           "[dxf][roundtrip][filter][write-errors]") {
   ensureSettings();

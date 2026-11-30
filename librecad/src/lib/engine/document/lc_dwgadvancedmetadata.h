@@ -1103,6 +1103,7 @@ public:
   };
 
   struct Ole2FrameRecord {
+    bool unsafeDxfPlacement = false; // Observed block/paper or unresolved callback scope.
     std::uint32_t handle = 0;
     std::uint32_t parentHandle = 0;
     std::uint16_t flags = 0;
@@ -1128,6 +1129,7 @@ public:
   };
 
   struct OleFrameRecord {
+    bool unsafeDxfPlacement = false; // Observed block/paper or unresolved callback scope.
     std::uint32_t handle = 0;
     std::uint32_t parentHandle = 0;
     std::uint16_t flags = 0;
@@ -3756,6 +3758,7 @@ public:
     m_shapes.clear();
     m_ole2Frames.clear();
     m_oleFrames.clear();
+    m_oleAmbiguousBlockScope = false;
     m_imageDefinitionReactors.clear();
     m_spatialFilters.clear();
     m_geoData.clear();
@@ -6255,8 +6258,9 @@ public:
     m_shapes.push_back(record);
   }
 
-  void addOle2Frame(const DRW_Ole2Frame &ole2Frame) {
+  void addOle2Frame(const DRW_Ole2Frame &ole2Frame, bool unsafeDxfPlacement = false) {
     Ole2FrameRecord record;
+    record.unsafeDxfPlacement = unsafeDxfPlacement;
     record.handle = ole2Frame.handle;
     record.parentHandle = ole2Frame.parentHandle;
     record.flags = ole2Frame.m_flags;
@@ -6279,8 +6283,9 @@ public:
     m_ole2Frames.push_back(std::move(record));
   }
 
-  void addOleFrame(const DRW_OleFrame &oleFrame) {
+  void addOleFrame(const DRW_OleFrame &oleFrame, bool unsafeDxfPlacement = false) {
     OleFrameRecord record;
+    record.unsafeDxfPlacement = unsafeDxfPlacement;
     record.handle = oleFrame.handle;
     record.parentHandle = oleFrame.parentHandle;
     record.flags = oleFrame.m_flags;
@@ -8174,6 +8179,9 @@ public:
     return m_rasterVariables;
   }
   const std::vector<ShapeRecord> &shapes() const { return m_shapes; }
+  void noteOleAmbiguousBlockScope() noexcept { m_oleAmbiguousBlockScope = true; }
+  bool oleAmbiguousBlockScope() const noexcept { return m_oleAmbiguousBlockScope; }
+
   const std::vector<Ole2FrameRecord> &ole2Frames() const {
     return m_ole2Frames;
   }
@@ -14443,6 +14451,7 @@ private:
   std::vector<PointCloudColorMapRecord> m_pointCloudColorMaps;
   std::vector<RasterVariablesRecord> m_rasterVariables;
   std::vector<ShapeRecord> m_shapes;
+  bool m_oleAmbiguousBlockScope = false;
   std::vector<Ole2FrameRecord> m_ole2Frames;
   std::vector<OleFrameRecord> m_oleFrames;
   std::vector<ImageDefinitionReactorRecord> m_imageDefinitionReactors;

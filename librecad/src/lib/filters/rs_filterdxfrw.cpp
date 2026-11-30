@@ -7044,6 +7044,7 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
 
   m_graphic = &g;
   m_currentContainer = m_graphic;
+  m_oleUnsafeInputScope = false;
   PendingMLines pendingMLines;
   m_pendingMLines = &pendingMLines;
   struct PendingGuard {
@@ -7944,6 +7945,16 @@ void RS_FilterDXFRW::addBlock(const DRW_Block &data) {
   /*TODO correct handle of model-space*/
 
   const QString name = QString::fromUtf8(data.name.c_str());
+  // Only an observed model-space block is a top-level OLE context. Other
+  // block contexts, including paper and collision sinks, remain unqualified.
+  m_oleUnsafeInputScope = name.compare(QStringLiteral("*Model_Space"), Qt::CaseInsensitive) != 0;
+  // A repeated source block owner makes even a prior model-looking OLE
+  // ambiguous. Check before the existing hash can overwrite its entry.
+  if (data.parentHandle != 0 && data.parentHandle != DRW::NoHandle &&
+      m_blockHash.contains(static_cast<int>(data.parentHandle))) {
+    m_graphic->dwgAdvancedMetadata().noteOleAmbiguousBlockScope();
+    m_oleUnsafeInputScope = true;
+  }
   const QString mid = name.mid(1, 11);
   // Prevent special blocks (paper_space, model_space) from being added:
   if (mid.toLower() != "paper_space" && mid.toLower() != "model_space") {
@@ -8223,6 +8234,9 @@ bool RS_FilterDXFRW::embedXref(RS_Block *block, const QString &xrefPath,
 }
 
 void RS_FilterDXFRW::setBlock(const int handle) {
+  // Unknown handles use the graphic as a legacy drawing fallback, but that
+  // fallback is not evidence that retained OLE belongs in model space.
+  m_oleUnsafeInputScope = handle == 0 || !m_blockHash.contains(handle) || m_blockHash.value(handle) != m_graphic;
   if (m_blockHash.contains(handle)) {
     m_currentContainer = m_blockHash.value(handle);
   } else {
@@ -8250,6 +8264,7 @@ void RS_FilterDXFRW::addBlockEnd(const DRW_Block &data) {
 #endif
 
 void RS_FilterDXFRW::endBlock() {
+  m_oleUnsafeInputScope = false;
   if (m_currentContainer != nullptr &&
       m_currentContainer->rtti() == RS2::EntityBlock) {
     auto bk = static_cast<RS_Block *>(m_currentContainer);
@@ -10874,7 +10889,8 @@ void RS_FilterDXFRW::addShape(const DRW_Shape &data) {
 
 void RS_FilterDXFRW::addOle2Frame(const DRW_Ole2Frame &data) {
   if (m_graphic != nullptr)
-    m_graphic->dwgAdvancedMetadata().addOle2Frame(data);
+    m_graphic->dwgAdvancedMetadata().addOle2Frame(
+        data, m_oleUnsafeInputScope || data.space == DRW::PaperSpace || data.m_mode != 0);
   RS_DEBUG->print("RS_FilterDXFRW::addOle2Frame: bytes %d declared %d",
                   static_cast<int>(data.m_payloadByteCount),
                   static_cast<int>(data.m_declaredPayloadLength));
@@ -10882,7 +10898,8 @@ void RS_FilterDXFRW::addOle2Frame(const DRW_Ole2Frame &data) {
 
 void RS_FilterDXFRW::addOleFrame(const DRW_OleFrame &data) {
   if (m_graphic != nullptr)
-    m_graphic->dwgAdvancedMetadata().addOleFrame(data);
+    m_graphic->dwgAdvancedMetadata().addOleFrame(
+        data, m_oleUnsafeInputScope || data.space == DRW::PaperSpace || data.m_mode != 0);
   RS_DEBUG->print("RS_FilterDXFRW::addOleFrame: bytes %d declared %d",
                   static_cast<int>(data.m_payloadByteCount),
                   static_cast<int>(data.m_declaredPayloadLength));
@@ -17602,6 +17619,22 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
     return true;
   }
 #endif
+
+  // OLE records live outside the graphic's entity containers. Refuse the
+  // observed block/paper or unresolved cases rather than silently relocate.
+  // This guard is not proof of unretained source owners or layout group 410.
+  const auto &oleMetadata = g.dwgAdvancedMetadata();
+  const auto unsafeOle = [](const auto &record) { return record.unsafeDxfPlacement; };
+  if ((oleMetadata.oleAmbiguousBlockScope() &&
+       (!oleMetadata.ole2Frames().empty() || !oleMetadata.oleFrames().empty())) ||
+      std::any_of(oleMetadata.ole2Frames().begin(), oleMetadata.ole2Frames().end(), unsafeOle) ||
+      std::any_of(oleMetadata.oleFrames().begin(), oleMetadata.oleFrames().end(), unsafeOle)) {
+    m_errorCode = DRW::BAD_UNKNOWN;
+    m_writeFailed = true;
+    RS_DIALOGFACTORY->commandMessage(QObject::tr(
+        "Cannot save: an OLE frame has an unsupported or unverified drawing location."));
+    return false;
+  }
 
   // set version for DXF filter:
   m_exactColor = false;

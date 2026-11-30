@@ -3257,6 +3257,9 @@ private:
   QString m_file;
   /** Pointer to current entity container (either block or graphic) */
   RS_EntityContainer *m_currentContainer = nullptr;
+  // Tracks only observed unsafe OLE callback scopes; it is not a complete
+  // source-owner or layout proof.
+  bool m_oleUnsafeInputScope = false;
   /** MLINESTYLE cache: name → style data. Populated by addMLineStyle as
    *  the OBJECTS section is decoded; consumed by addMLine to compute
    *  per-element offsets when decomposing the MLINE into N polylines. */
