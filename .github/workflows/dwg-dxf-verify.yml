@@ -147,6 +147,7 @@ jobs:
           QT_QPA_PLATFORM=offscreen format-tests/librecad_offset_adapter_tests "[sync-api]"
           QT_QPA_PLATFORM=offscreen format-tests/librecad_offset_creation_action_tests "[lc-offsetcurve][creation-worker]"
           QT_QPA_PLATFORM=offscreen LIBRECAD_TEST_OFFSET_WORKER_TIMEOUT_MS=30000 format-tests/librecad_offset_trim_tests "[trim-worker-two-stage-diagnostics]" --warn NoAssertions
+          QT_QPA_PLATFORM=offscreen format-tests/librecad_offset_hostilefile_tests "mixed-bulge RegionBoundary worker branches round-trip as ordinary splines" --warn NoAssertions
           format-tests/librecad_offset_cache_trim_failure_tests
           format-tests/librecad_offset_cache_check_failure_tests
 
@@ -283,6 +284,8 @@ jobs:
           generated-tests\librecad_offset_adapter_tests.exe "[sync-api]"
           if errorlevel 1 exit /b 1
           generated-tests\librecad_offset_creation_action_tests.exe "[lc-offsetcurve][creation-worker]"
+          if errorlevel 1 exit /b 1
+          generated-tests\librecad_offset_hostilefile_tests.exe "mixed-bulge RegionBoundary worker branches round-trip as ordinary splines" --warn NoAssertions
           if errorlevel 1 exit /b 1
           generated-tests\librecad_offset_cache_trim_failure_tests.exe
           if errorlevel 1 exit /b 1

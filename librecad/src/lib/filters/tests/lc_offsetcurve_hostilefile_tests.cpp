@@ -3704,22 +3704,38 @@ TEST_CASE("mixed-bulge RegionBoundary worker branches round-trip as ordinary spl
         bool translated;
         double signedDistance;
         std::size_t branchCount;
+        bool highOrigin;
     };
-    const std::array<Case, 4> cases{{
-        {0.5, false, -0.5, 1},
-        {0.5, true, 0.5, 2},
-        {-0.5, false, 0.5, 2},
-        {-0.5, false, -0.5, 1}}};
+    const std::array<Case, 6> cases{{
+        {0.5, false, -0.5, 1, false},
+        {0.5, true, 0.5, 2, false},
+        {-0.5, false, 0.5, 2, false},
+        {-0.5, false, -0.5, 1, false},
+        {0.0, false, 1000.0, 2, true},
+        {0.0, false, -1000.0, 1, true}}};
 
     LC_OffsetWorkerClient worker;
     qint64 requestId = 1;
     for (const Case& test : cases) {
-        CAPTURE(test.bulge, test.translated, test.signedDistance);
+        CAPTURE(test.bulge, test.translated, test.signedDistance, test.highOrigin);
         RS_Polyline polyline;
-        polyline.addVertex({20, 10});
-        polyline.addVertex({20, -10}, test.bulge);
-        polyline.addVertex({-20, 10});
-        polyline.addVertex({-20, -10});
+        if (test.highOrigin) {
+            const double cosine = std::cos(0.63);
+            const double sine = std::sin(0.63);
+            const std::array<RS_Vector, 4> vertices{{
+                {-20, -10}, {-20, 10}, {20, -10}, {20, 10}}};
+            for (const auto& point : vertices) {
+                const double x = point.x * 1000.0;
+                const double y = point.y * 1000.0;
+                polyline.addVertex({1e9 + cosine * x - sine * y,
+                                    -2e9 + sine * x + cosine * y});
+            }
+        } else {
+            polyline.addVertex({20, 10});
+            polyline.addVertex({20, -10}, test.bulge);
+            polyline.addVertex({-20, 10});
+            polyline.addVertex({-20, -10});
+        }
         polyline.setClosed(true);
         polyline.endPolyline();
         if (test.translated) {
@@ -3782,8 +3798,10 @@ TEST_CASE("mixed-bulge RegionBoundary worker branches round-trip as ordinary spl
 #endif
             CAPTURE(fileFormat.suffix);
             const auto firstSave = directory.file(
-                std::string(test.translated ? "translated-" : "identity-") +
-                (test.bulge > 0.0 ? "positive-" : "negative-") +
+                std::string(test.highOrigin ? "high-origin-" :
+                            test.translated ? "translated-" : "identity-") +
+                (test.highOrigin ? (test.signedDistance > 0 ? "grow-" : "shrink-") :
+                 test.bulge > 0.0 ? "positive-" : "negative-") +
                 fileFormat.suffix);
             REQUIRE(lc::test::exportDrawing(drawing, firstSave, format(fileFormat.lane)));
 
@@ -3791,6 +3809,8 @@ TEST_CASE("mixed-bulge RegionBoundary worker branches round-trip as ordinary spl
             REQUIRE(lc::test::importDrawing(reopened, firstSave, format(fileFormat.lane)));
             std::vector<std::uint64_t> reopenedGeometry;
             for (const RS_Entity* imported : reopened) {
+                CHECK(imported->rtti() == RS2::EntitySpline);
+                CHECK(dynamic_cast<const LC_OffsetCurve*>(imported) == nullptr);
                 const auto* spline = dynamic_cast<const RS_Spline*>(imported);
                 REQUIRE(spline);
                 REQUIRE(spline->validate());
@@ -3800,8 +3820,10 @@ TEST_CASE("mixed-bulge RegionBoundary worker branches round-trip as ordinary spl
             CHECK(reopenedGeometry == expectedGeometry);
 
             const auto secondSave = directory.file(
-                std::string(test.translated ? "translated-second-" : "identity-second-") +
-                (test.bulge > 0.0 ? "positive-" : "negative-") +
+                std::string(test.highOrigin ? "high-origin-second-" :
+                            test.translated ? "translated-second-" : "identity-second-") +
+                (test.highOrigin ? (test.signedDistance > 0 ? "grow-" : "shrink-") :
+                 test.bulge > 0.0 ? "positive-" : "negative-") +
                 fileFormat.suffix);
             REQUIRE(lc::test::exportDrawing(reopened, secondSave,
                                              format(fileFormat.lane)));
@@ -3810,6 +3832,8 @@ TEST_CASE("mixed-bulge RegionBoundary worker branches round-trip as ordinary spl
                                              format(fileFormat.lane)));
             std::vector<std::uint64_t> secondGeometry;
             for (const RS_Entity* imported : secondReopen) {
+                CHECK(imported->rtti() == RS2::EntitySpline);
+                CHECK(dynamic_cast<const LC_OffsetCurve*>(imported) == nullptr);
                 const auto* spline = dynamic_cast<const RS_Spline*>(imported);
                 REQUIRE(spline);
                 REQUIRE(spline->validate());

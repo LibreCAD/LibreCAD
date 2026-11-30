@@ -1176,54 +1176,90 @@ TEST_CASE("Worker client materializes self-crossing polyline regions as ordinary
     RS_Line attributes{&owner, RS_LineData{{0, 0}, {1, 0}}};
     attributes.setLayer(&layer);
 
-    const RS_Vector origin{100000, -250000};
-    const LC_OffsetSourceGeometry source{LC_OffsetPolylineData{
-        origin + RS_Vector{20, 10}, origin + RS_Vector{20, 10}, true,
-        {RS_LineData{origin + RS_Vector{20, 10}, origin + RS_Vector{20, -10}},
-         RS_LineData{origin + RS_Vector{20, -10}, origin + RS_Vector{-20, 10}},
-         RS_LineData{origin + RS_Vector{-20, 10}, origin + RS_Vector{-20, -10}},
-         RS_LineData{origin + RS_Vector{-20, -10}, origin + RS_Vector{20, 10}}}}};
-    CHECK_FALSE(source.isWellFormed());
-    REQUIRE(source.isWellFormedForGeneration());
-
-    for (const auto [requestId, signedDistance, expectedOutputs] :
-         {std::tuple<qint64, double, std::size_t>{301, 0.5, 2}, {302, -0.5, 1}}) {
-        const LC_OffsetSourceDefinition definition{source, signedDistance, 1e-4, false};
-        const Req::Request request{token(requestId), Req::GenerateSource{definition, {}}};
-        Receipts receipts;
-        REQUIRE(owned.get().submit(request, Client::Mode::Commit, receipts.into(0)));
-        rt.until([&] { return receipts.calls[0] != 0; });
-
-        const auto& completion = completed(receipts.at(0), requestId, 7);
-        REQUIRE(std::holds_alternative<Reply::Native>(completion.reply().result));
-        const auto& result = std::get<Reply::Native>(completion.reply().result);
-        REQUIRE(result.engineStatus == LC_CurveOffsetStatus::Ok);
-        REQUIRE(result.ordinaryStatus == Reply::OrdinaryStatus::Complete);
-        REQUIRE(result.ordinary.size() == expectedOutputs);
-        CHECK_FALSE(result.curve);
-        CHECK_FALSE(completion.nativeSource(attributes));
-
-        auto ordinary = completion.ordinary(attributes);
-        REQUIRE(ordinary);
-        REQUIRE(ordinary->size() == expectedOutputs);
-        for (const auto& entity : *ordinary) {
-            REQUIRE(entity);
-            CHECK(entity->rtti() == RS2::EntitySpline);
-            CHECK(entity->getParent() == &owner);
-            CHECK(entity->getLayer(false) == &layer);
-            const auto* spline = dynamic_cast<const RS_Spline*>(entity.get());
-            REQUIRE(spline);
-            CHECK(spline->validate());
-            for (const RS_Vector& point : spline->getData().controlPoints) {
-                CHECK(std::isfinite(point.x));
-                CHECK(std::isfinite(point.y));
-                CHECK(point.x > origin.x - 100.0);
-                CHECK(point.x < origin.x + 100.0);
-                CHECK(point.y > origin.y - 100.0);
-                CHECK(point.y < origin.y + 100.0);
-            }
+    struct Profile {
+        RS_Vector origin;
+        double scale;
+        double angle;
+        bool reversed;
+        double distance;
+    };
+    const std::array<Profile, 2> profiles{{
+        {{100000, -250000}, 1.0, 0.0, false, 0.5},
+        // Match the rotated, reversed high-origin fixture in the direct region test.
+        {{1e9, -2e9}, 1000.0, 0.63, true, 1000.0},
+    }};
+    qint64 nextRequestId = 301;
+    for (const auto& profile : profiles) {
+        CAPTURE(profile.origin.x, profile.origin.y, profile.scale, profile.angle, profile.reversed);
+        std::array<RS_Vector, 4> vertices{{{20, 10}, {20, -10}, {-20, 10}, {-20, -10}}};
+        if (profile.reversed) std::reverse(vertices.begin(), vertices.end());
+        const double cosine = std::cos(profile.angle);
+        const double sine = std::sin(profile.angle);
+        RS_Polyline polyline;
+        for (const auto& point : vertices) {
+            const double x = point.x * profile.scale;
+            const double y = point.y * profile.scale;
+            polyline.addVertex({profile.origin.x + cosine * x - sine * y,
+                                 profile.origin.y + sine * x + cosine * y});
         }
-        CHECK(owner.count() == 0);
+        polyline.setClosed(true);
+        polyline.endPolyline();
+
+        CHECK_FALSE(LC_OffsetSourceGeometry::capture(polyline));
+        const auto source = LC_OffsetSourceGeometry::captureForGeneration(polyline);
+        REQUIRE(source);
+        CHECK_FALSE(source->isWellFormed());
+        REQUIRE(source->isWellFormedForGeneration());
+
+        for (const auto [signedDistance, expectedOutputs] :
+             {std::pair<double, std::size_t>{profile.distance, 2}, {-profile.distance, 1}}) {
+            CAPTURE(signedDistance);
+            const qint64 requestId = nextRequestId++;
+            const LC_OffsetSourceDefinition definition{*source, signedDistance, 1e-4, false};
+            const Req::Request request{token(requestId), Req::GenerateSource{definition, {}}};
+            Receipts receipts;
+            REQUIRE(owned.get().submit(request, Client::Mode::Commit, receipts.into(0)));
+            rt.until([&] { return receipts.calls[0] != 0; });
+
+            const auto& completion = completed(receipts.at(0), requestId, 7);
+            REQUIRE(std::holds_alternative<Reply::Native>(completion.reply().result));
+            const auto& result = std::get<Reply::Native>(completion.reply().result);
+            REQUIRE(result.engineStatus == LC_CurveOffsetStatus::Ok);
+            REQUIRE(result.ordinaryStatus == Reply::OrdinaryStatus::Complete);
+            REQUIRE(result.ordinary.size() == expectedOutputs);
+            CHECK(result.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
+            CHECK_FALSE(result.curve);
+            CHECK_FALSE(completion.nativeSource(attributes));
+
+            auto ordinary = completion.ordinary(attributes);
+            REQUIRE(ordinary);
+            REQUIRE(ordinary->size() == expectedOutputs);
+            for (const auto& entity : *ordinary) {
+                REQUIRE(entity);
+                CHECK(entity->rtti() == RS2::EntitySpline);
+                CHECK(entity->getParent() == &owner);
+                CHECK(entity->getLayer(false) == &layer);
+                const auto* spline = dynamic_cast<const RS_Spline*>(entity.get());
+                REQUIRE(spline);
+                CHECK(spline->validate());
+                double firstParameter = 0.0, lastParameter = 0.0;
+                LC_CurveJet first, last;
+                REQUIRE(spline->getParameterDomain(firstParameter, lastParameter));
+                REQUIRE(spline->tryEvaluateJet(firstParameter, LC_CurveEvaluationSide::Right, first));
+                REQUIRE(spline->tryEvaluateJet(lastParameter, LC_CurveEvaluationSide::Left, last));
+                CHECK(first.point.distanceTo(last.point) <= 1e-5 * profile.scale);
+                const double extent = 100.0 * profile.scale;
+                for (const auto& point : spline->getData().controlPoints) {
+                    CHECK(std::isfinite(point.x));
+                    CHECK(std::isfinite(point.y));
+                    CHECK(point.x > profile.origin.x - extent);
+                    CHECK(point.x < profile.origin.x + extent);
+                    CHECK(point.y > profile.origin.y - extent);
+                    CHECK(point.y < profile.origin.y + extent);
+                }
+            }
+            CHECK(owner.count() == 0);
+        }
     }
 }
 

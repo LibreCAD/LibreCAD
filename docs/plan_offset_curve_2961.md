@@ -25,8 +25,8 @@ USA.
 
 Updated 2026-11-29. [Issue #2961][issue] · [PR #3193][pr]
 
-PR #3193 is open as a draft at `8e2b745712060af0a891372d4ac1385c729106a6`
-against `master` at `7fb90e338687619dcde4de33b8d8f5aae96d0eea`. The local
+The audited baseline is `8e2b745712060af0a891372d4ac1385c729106a6`
+against `master` at `7fb90e338687619dcde4de33b8d8f5aae96d0eea`. The
 candidate extends that head with Properties picker parity, hyperbola and
 degree-6 spline Trim Two profile coverage, runner manifests and Windows CI.
 The remaining work is candidate qualification and acceptance. Use the [design and variant ledger][history]
@@ -279,6 +279,29 @@ desktop interaction is observable. Use the final candidate for acceptance.
   the ad-hoc universal DMG and mounted-app `--help` checks with target 14.4.
   [CI and profiles][ci-format] · [Profile manifests][ci-windows-artifact] ·
   [macOS packaging][ci-macos]
+- **High-origin ordinary generation.** The worker-client RegionBoundary
+  case covers the section 1669 bow-tie at `(1e9,-2e9)`, scale 1000 and
+  rotation 0.63, reversed, with both signed distances. It checks ordinary
+  closed SPLINE output and refusal of native admission. The focused Release
+  case passed twice and the adjacent selector passed **45,750 / 5**. See
+  `/private/tmp/offset-3193-bowtie-witness.ll__mn2p/`. The wire request uses
+  NonZero fill. The same frame and signs passed the ordinary SPLINE
+  round-trip through R14/R2000/R2018 DXF and R2000/R2018 DWG twice, with
+  **648 / 1** in Release. See
+  `/private/tmp/offset-3193-high-origin-file-witness/final.log`. These tests
+  used source-equivalent existing Release libraries and helper.
+- **Independent geometry.** ezdxf 1.4.5 and LibreDWG 0.14 compared all six
+  retained all-family DXF/DWG version pairs from source `cf9c09092884`.
+  Their 18 model-space entities per pair agree in applicable attributes and
+  geometry. Twelve explicit SPLINEs per pair match control data and 129
+  sampled points each, with maximum sampled distance `6.59e-15`. One
+  fit-point source SPLINE was compared at its endpoints. Script, exact
+  invocation, hashes and repeated results are in
+  `/private/tmp/offset-3193-independent-cad.ERCncj/`. The same directory
+  retains a repeated independent check of 24 ODA DWG and six ACadSharp binary
+  DXF degree-1, degree-3 and LINE controls, with geometry, pen, layer and
+  metadata comparisons. These controls were independently authored. Fresh
+  LibreCAD-written controls, viewport and AutoCAD acceptance remain open.
 - **External readers.** LibreDWG 0.14 was explicitly invoked for all six DWG
   versions in the merged-source picker run (**2,147 / 1**). See
   `/private/tmp/offset-3193-merged-external-manifest.json`. ODA 27.1 with
