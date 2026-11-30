@@ -9910,6 +9910,8 @@ TEST_CASE("Embedded XREF OLE loss refuses save until affected blocks are removed
   const std::string ole = "0\nOLE2FRAME\n5\n300\n100\nAcDbEntity\n8\n0\n100\nAcDbOle2Frame\n"
       "70\n2\n3\nClient\n10\n1\n20\n6\n30\n0\n11\n5\n21\n2\n31\n0\n"
       "71\n2\n72\n0\n73\n3\n90\n3\n310\n00FF10\n1\nOLE\n";
+  const std::string legacyOle = "0\nOLEFRAME\n5\n300\n100\nAcDbEntity\n8\n0\n"
+      "100\nAcDbOleFrame\n70\n2\n90\n3\n310\n00FF10\n1\nOLE\n";
   const auto external = [&](int kind) {
     std::string text = header;
     if (kind == 4 || kind == 5) {
@@ -9921,6 +9923,7 @@ TEST_CASE("Embedded XREF OLE loss refuses save until affected blocks are removed
         ole + "0\nENDBLK\n5\n42\n8\n0\n0\nENDSEC\n";
     text += "0\nSECTION\n2\nENTITIES\n" + line;
     if (kind == 1) text += ole;
+    if (kind == 6) text += legacyOle;
     return text + "0\nENDSEC\n0\nEOF\n";
   };
   const auto xref = [&](const QString &target, const std::string &name) {
@@ -9929,9 +9932,15 @@ TEST_CASE("Embedded XREF OLE loss refuses save until affected blocks are removed
         "\n0\nENDBLK\n5\n21\n8\n0\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nENDSEC\n0\nEOF\n";
   };
   const std::string sentinel = "preserve XREF destination";
-  for (int kind : {0, 1, 2, 3, 4, 5}) {
-    INFO("XREF case=" << kind); // none, model, block, nested, partial-observed, partial-unread
+  for (int kind : {0, 1, 2, 3, 4, 5, 6}) {
+    INFO("XREF case=" << kind); // none, model, block, nested, partial-observed, partial-unread, legacy
     writeText(leaf.toStdString(), external(kind == 3 ? 1 : kind));
+    if (kind == 6) {
+      RS_Graphic legacy; RS_FilterDXFRW legacyReader;
+      REQUIRE(legacyReader.fileImport(legacy, leaf, RS2::FormatDXFRW));
+      REQUIRE(legacy.dwgAdvancedMetadata().oleFrames().size() == 1u);
+      CHECK(legacy.dwgAdvancedMetadata().ole2Frames().empty());
+    }
     if (kind == 4 || kind == 5) {
       RS_Graphic partial; RS_FilterDXFRW partialReader;
       CHECK_FALSE(partialReader.fileImport(partial, leaf, RS2::FormatDXFRW));
