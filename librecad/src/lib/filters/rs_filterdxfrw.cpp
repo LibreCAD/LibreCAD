@@ -7787,10 +7787,15 @@ void RS_FilterDXFRW::addDimStyle(const DRW_Dimstyle &data) {
  */
 void RS_FilterDXFRW::addVport(const DRW_Vport &data) {
   noteDwgMaterialTypedDelivery(data.handle, DRW::DwgVPortObjectType, data.parentHandle);
+  const bool firstActive = m_graphic != nullptr &&
+      QString::fromStdString(data.name).compare(QStringLiteral("*ACTIVE"), Qt::CaseInsensitive) == 0 &&
+      m_graphic->dwgAdvancedMetadata().findVportTableEntryByName("*ACTIVE") == nullptr;
   if (m_graphic != nullptr)
     m_graphic->dwgAdvancedMetadata().addVport(data);
   QString name = QString::fromStdString(data.name);
   if (name.toLower() == "*active") {
+    if (firstActive)
+      m_graphic->setUserGridSpacing(RS_Vector(data.gridSpacing.x, data.gridSpacing.y));
     data.grid == 1 ? m_graphic->setGridOn(true) : m_graphic->setGridOn(false);
     m_graphic->setIsometricGrid(data.snapStyle);
     m_graphic->setIsoView(static_cast<RS2::IsoGridViewType>(data.snapIsopair));
@@ -27617,11 +27622,9 @@ void RS_FilterDXFRW::writeVports() {
   }
   if (fabs(spacing.x) < 1.0e-6) {
     vp.gridBehavior = 7; // auto
-    vp.gridSpacing.x = 10;
   }
   if (fabs(spacing.y) < 1.0e-6) {
     vp.gridBehavior = 7; // auto
-    vp.gridSpacing.y = 10;
   }
   RS_GraphicView *gv = m_graphic->getGraphicView();
   if (gv) {

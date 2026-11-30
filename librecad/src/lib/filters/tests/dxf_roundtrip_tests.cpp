@@ -14595,6 +14595,67 @@ TEST_CASE("DXF layer marker classification does not duplicate malformed data",
   std::filesystem::remove(out);
 }
 
+TEST_CASE("The first active viewport supplies editable grid spacing",
+          "[dxf][roundtrip][filter][vport][grid]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/viewport.dxf";
+  const QString saved = dir.path() + "/saved.dxf";
+  const std::string header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n"
+      "9\n$GRIDUNIT\n10\n8\n20\n9\n0\nENDSEC\n";
+  const auto vport = [](const char *handle, const char *x, const char *y) {
+    return std::string("0\nVPORT\n5\n") + handle + "\n330\n8\n100\nAcDbSymbolTableRecord\n"
+        "100\nAcDbViewportTableRecord\n2\n*ACTIVE\n70\n0\n"
+        "10\n0\n20\n0\n11\n1\n21\n1\n12\n0\n22\n0\n15\n" + x + "\n25\n" + y +
+        "\n40\n10\n41\n1\n74\n1\n76\n1\n";
+  };
+  const std::string end = "0\nSECTION\n2\nENTITIES\n0\nENDSEC\n0\nEOF\n";
+  const auto withViewports = [&](const std::string &entries) {
+    return header + "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nVPORT\n5\n8\n70\n2\n" +
+        entries + "0\nENDTAB\n0\nENDSEC\n" + end;
+  };
+
+  RS_FilterDXFRW filter;
+  RS_Graphic graphic;
+  writeText(source.toStdString(), withViewports(vport("16", "2", "3") + vport("17", "4", "5")));
+  REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+  CHECK(graphic.getUserGridSpacing().x == 2);
+  CHECK(graphic.getUserGridSpacing().y == 3);
+  REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
+  RS_Graphic originalReopened;
+  REQUIRE(filter.fileImport(originalReopened, saved, RS2::FormatDXFRW));
+  CHECK(originalReopened.getUserGridSpacing().x == 2);
+  CHECK(originalReopened.getUserGridSpacing().y == 3);
+  graphic.setUserGridSpacing(RS_Vector(6, 7));
+  REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, saved, RS2::FormatDXFRW));
+  CHECK(reopened.getUserGridSpacing().x == 6);
+  CHECK(reopened.getUserGridSpacing().y == 7);
+
+  // An active viewport overrides HEADER even when the spacing is zero; a
+  // later HEADER-only import through the same filter keeps its own value.
+  for (const auto &point : {RS_Vector(0, 0), RS_Vector(0, 3), RS_Vector(2, 0)}) {
+    RS_Graphic automatic;
+    writeText(source.toStdString(), withViewports(vport("16", "0", "0")));
+    REQUIRE(filter.fileImport(automatic, source, RS2::FormatDXFRW));
+    CHECK(automatic.getUserGridSpacing().x == 0);
+    CHECK(automatic.getUserGridSpacing().y == 0);
+    automatic.setUserGridSpacing(point);
+    REQUIRE(filter.fileExport(automatic, saved, RS2::FormatDXFRW2010));
+    RS_Graphic automaticReopened;
+    REQUIRE(filter.fileImport(automaticReopened, saved, RS2::FormatDXFRW));
+    CHECK(automaticReopened.getUserGridSpacing().x == point.x);
+    CHECK(automaticReopened.getUserGridSpacing().y == point.y);
+  }
+  RS_Graphic headerOnly;
+  writeText(source.toStdString(), header + end);
+  REQUIRE(filter.fileImport(headerOnly, source, RS2::FormatDXFRW));
+  CHECK(headerOnly.getUserGridSpacing().x == 8);
+  CHECK(headerOnly.getUserGridSpacing().y == 9);
+}
+
 TEST_CASE("DXF view-table application groups survive filter round trip",
           "[dxf][roundtrip][filter][view-tables][application-groups]") {
   ensureSettings();
