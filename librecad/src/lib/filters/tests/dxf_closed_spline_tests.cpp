@@ -36,6 +36,7 @@
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
+#include <limits>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -43,6 +44,7 @@
 #include <QCoreApplication>
 
 #include "drw_entities.h"
+#include "lc_hyperbolaspline.h"
 #include "lc_splinepoints.h"
 #include "rs_filterdxfrw.h"
 #include "rs_graphic.h"
@@ -160,11 +162,14 @@ struct SplineRecord {
   int m_degree = 3;
   std::vector<RS_Vector> m_controlPoints;
   std::vector<double> m_knots;
+  std::vector<double> m_weights;
   std::vector<RS_Vector> m_fitPoints;
   int m_scenario = 0;
   double m_tolFit = 0.0;
   RS_Vector m_tangentStart;
   RS_Vector m_tangentEnd;
+  std::string m_rawXData;
+  std::vector<std::shared_ptr<DRW_Variant>> m_extData;
 };
 
 /** A DXF holding one SPLINE; no HEADER, so no $ACADVER. */
@@ -181,6 +186,8 @@ std::string splineDxf(const SplineRecord &spline) {
       << spline.m_fitPoints.size() << "\n42\n1e-10\n43\n1e-10\n44\n1e-10\n";
   for (const double k : spline.m_knots)
     out << "40\n" << k << "\n";
+  for (const double w : spline.m_weights)
+    out << "41\n" << w << "\n";
   for (const RS_Vector &p : spline.m_controlPoints)
     out << "10\n" << p.x << "\n20\n" << p.y << "\n30\n0\n";
   for (const RS_Vector &p : spline.m_fitPoints)
@@ -195,6 +202,7 @@ std::string splineDxf(const SplineRecord &spline) {
         << spline.m_tangentEnd.x << "\n23\n"
         << spline.m_tangentEnd.y << "\n33\n"
         << spline.m_tangentEnd.z << "\n";
+  out << spline.m_rawXData;
   out << "0\nENDSEC\n0\nEOF\n";
   return out.str();
 }
@@ -212,11 +220,13 @@ public:
     record.m_tolFit = data->tolfit;
     record.m_tangentStart = {data->tgStart.x, data->tgStart.y, data->tgStart.z};
     record.m_tangentEnd = {data->tgEnd.x, data->tgEnd.y, data->tgEnd.z};
+    record.m_extData = data->extData;
     for (const auto &p : data->controllist)
       record.m_controlPoints.emplace_back(p->x, p->y);
     for (const auto &p : data->fitlist)
       record.m_fitPoints.emplace_back(p->x, p->y);
     record.m_knots = data->knotslist;
+    record.m_weights = data->weightlist;
     m_records.push_back(record);
     RS_FilterDXFRW::addSpline(data);
   }
@@ -970,6 +980,18 @@ TEST_CASE("Fit-point SPLINE intent survives DXF and DWG file round trips",
   REQUIRE_FALSE(sourcePoints->getData().useControlPoints);
   checkSameVectors(sourcePoints->getData().splinePoints, source.m_fitPoints);
   CHECK(std::abs(sourcePoints->getData().fitTolerance - 1.0e-10) < 1.0e-20);
+  const auto sourceControls = sourcePoints->getControlPoints();
+  const std::vector<std::shared_ptr<DRW_Variant>> foreignXData{
+      std::make_shared<DRW_Variant>(1001, std::string("LibreCad")),
+      std::make_shared<DRW_Variant>(1000, std::string("FOREIGN")),
+      std::make_shared<DRW_Variant>(1002, std::string("{")),
+      std::make_shared<DRW_Variant>(1000, std::string("LC_SPLINE_POINTS")),
+      std::make_shared<DRW_Variant>(1002, std::string("}")),
+      std::make_shared<DRW_Variant>(1001, std::string("OTHER_APP")),
+      std::make_shared<DRW_Variant>(1000, std::string("untouched")),
+      std::make_shared<DRW_Variant>(1001, std::string("LibreCad")),
+      std::make_shared<DRW_Variant>(1000, std::string("second group"))};
+  sourcePoints->setDrwExtData(foreignXData);
 
   const std::vector<std::pair<RS2::FormatType, std::string>> formats{
       {RS2::FormatDXFRW, "dxf"},
@@ -991,6 +1013,9 @@ TEST_CASE("Fit-point SPLINE intent survives DXF and DWG file round trips",
       REQUIRE(writer.fileExport(first, QString::fromStdString(path), format));
     }
 
+    preserveSplineDwgFixture(path, format == RS2::FormatDXFRW
+        ? "unconstrained-fit-mixed.dxf" : "unconstrained-fit-" + suffix + ".dwg");
+
     RS_Graphic reopened;
     std::vector<SplineRecord> written;
     const RS2::FormatType readFormat =
@@ -999,7 +1024,22 @@ TEST_CASE("Fit-point SPLINE intent survives DXF and DWG file round trips",
     std::filesystem::remove(path);
 
     REQUIRE(written.size() == 1);
-    CHECK(written.front().m_controlPoints.empty());
+    if (format == RS2::FormatDXFRW) {
+      checkSameVectors(written.front().m_controlPoints, sourceControls);
+      REQUIRE(written.front().m_knots.size() == sourceControls.size() + 3);
+      CHECK(written.front().m_tangentStart.magnitude() == 0.0);
+      CHECK(written.front().m_tangentEnd.magnitude() == 0.0);
+      const auto exportedCurve = exactCurve(written.front(), 200);
+      for (int i = 0; i <= 200; ++i) {
+        LC_CurveJet jet;
+        const double t = static_cast<double>(sourcePoints->getSegmentCount()) * i / 200.0;
+        REQUIRE(sourcePoints->tryEvaluateJet(t, i == 200 ? LC_CurveEvaluationSide::Left
+                                                         : LC_CurveEvaluationSide::Right, jet));
+        CHECK(jet.point.distanceTo(exportedCurve[static_cast<std::size_t>(i)]) < 1.0e-10);
+      }
+    } else {
+      CHECK(written.front().m_controlPoints.empty());
+    }
     checkSameVectors(written.front().m_fitPoints, source.m_fitPoints);
     CHECK(std::abs(written.front().m_tolFit - 1.0e-10) < 1.0e-20);
     if (format != RS2::FormatDXFRW)
@@ -1007,9 +1047,37 @@ TEST_CASE("Fit-point SPLINE intent survives DXF and DWG file round trips",
 
     LC_SplinePoints *reopenedPoints = onlySplinePoints(reopened);
     CHECK_FALSE(reopenedPoints->getData().useControlPoints);
+    if (format == RS2::FormatDXFRW)
+      CHECK_FALSE(reopenedPoints->getData().fitTangentsConstrained);
     CHECK(std::abs(reopenedPoints->getData().fitTolerance - 1.0e-10) < 1.0e-20);
     checkSameVectors(reopenedPoints->getData().splinePoints,
                      sourcePoints->getData().splinePoints);
+    const auto &roundtripXData = reopenedPoints->getDrwExtData();
+    REQUIRE(roundtripXData.size() == foreignXData.size());
+    for (std::size_t i = 0; i < foreignXData.size(); ++i) {
+      REQUIRE(roundtripXData[i]);
+      CHECK(roundtripXData[i]->code() == foreignXData[i]->code());
+      REQUIRE(roundtripXData[i]->type() == DRW_Variant::STRING);
+      REQUIRE(roundtripXData[i]->content.s);
+      CHECK(*roundtripXData[i]->content.s == *foreignXData[i]->content.s);
+    }
+    if (format == RS2::FormatDXFRW) {
+      const auto secondPath = tempPath("mixed_fit_second.dxf");
+      RS_FilterDXFRW writer;
+      REQUIRE(writer.fileExport(reopened, QString::fromStdString(secondPath), format));
+      RS_Graphic twiceReopened;
+      importFile(twiceReopened, secondPath, format);
+      std::filesystem::remove(secondPath.c_str());
+      const auto &twiceXData = onlySplinePoints(twiceReopened)->getDrwExtData();
+      REQUIRE(twiceXData.size() == foreignXData.size());
+      for (std::size_t i = 0; i < foreignXData.size(); ++i) {
+        REQUIRE(twiceXData[i]);
+        CHECK(twiceXData[i]->code() == foreignXData[i]->code());
+        REQUIRE(twiceXData[i]->type() == DRW_Variant::STRING);
+        REQUIRE(twiceXData[i]->content.s);
+        CHECK(*twiceXData[i]->content.s == *foreignXData[i]->content.s);
+      }
+    }
   }
 }
 
@@ -1075,7 +1143,12 @@ TEST_CASE("Tangent-constrained quadratic fit SPLINE preserves DXF fit data and D
 
     REQUIRE(written.size() == 1);
     if (format == RS2::FormatDXFRW) {
-      CHECK(written.front().m_controlPoints.empty());
+      checkSameVectors(written.front().m_controlPoints, sourceControls);
+      REQUIRE(written.front().m_knots.size() == sourceControls.size() + 3);
+      const auto exportedCurve = exactCurve(written.front(), 200);
+      REQUIRE(exportedCurve.size() == sourceCurve.size());
+      for (size_t i = 0; i < sourceCurve.size(); ++i)
+        CHECK(exportedCurve[i].distanceTo(sourceCurve[i]) < 1.0e-10);
       checkSameVectors(written.front().m_fitPoints, source.m_fitPoints);
       CHECK(written.front().m_tangentStart.x == source.m_tangentStart.x);
       CHECK(written.front().m_tangentEnd.y == source.m_tangentEnd.y);
@@ -2041,6 +2114,288 @@ TEST_CASE("ODA-converted cut fit-point DWGs preserve both piece geometries",
 }
 
 #endif
+
+TEST_CASE("Mixed quadratic SPLINE preserves a foreign control net when fit points differ",
+          "[dxf][filter][spline][fit-points][control-net]") {
+  ensureSettings();
+  SplineRecord source;
+  source.m_flags = 8;
+  source.m_degree = 2;
+  source.m_controlPoints = {{0., 0.}, {2., 8.}, {8., 8.}, {10., 0.}};
+  source.m_knots = {0., 0., 0., 0.5, 1., 1., 1.};
+  source.m_fitPoints = {{0., 0.}, {3., 4.}, {7., 4.}, {10., 0.}};
+  RS_Graphic graphic;
+  importDxf(graphic, source, "foreign_mixed_quadratic");
+  RS_Spline *spline = onlySpline(graphic);
+  checkSameVectors(spline->getData().controlPoints, source.m_controlPoints);
+  checkSameVectors(spline->getData().fitPoints, source.m_fitPoints);
+  CHECK(spline->getData().knotslist == source.m_knots);
+  CHECK_FALSE(spline->getData().fitTangentsConstrained);
+  const auto expected = exactCurve(source, 100);
+  const auto actual = splineCurve(*spline, 100);
+  REQUIRE(expected.size() == actual.size());
+  for (std::size_t i = 0; i < expected.size(); ++i)
+    CHECK(expected[i].distanceTo(actual[i]) < 1.0e-10);
+}
+
+TEST_CASE("Mixed quadratic SPLINE only recovers fit intent for the matching net and knots",
+          "[dxf][filter][spline][fit-points][control-net]") {
+  ensureSettings();
+  LC_SplinePointsData fitData(false, false);
+  fitData.splinePoints = {{1.0e12, 0.}, {1.0e12 + 2., 3.},
+                          {1.0e12 + 5., 4.}, {1.0e12 + 8., 0.}};
+  LC_SplinePoints generated(nullptr, fitData);
+  SplineRecord source;
+  source.m_flags = 8;
+  source.m_degree = 2;
+  source.m_controlPoints = generated.getControlPoints();
+  source.m_fitPoints = fitData.splinePoints;
+  source.m_knots = {0., 0., 0., 0.5, 1., 1., 1.};
+  source.m_rawXData = "1001\nLibreCad\n1000\nLC_SPLINE_POINTS\n1002\n{\n1070\n1\n1070\n1\n1002\n}\n";
+
+  SECTION("a change on the small axis is not hidden by a large X origin") {
+    source.m_controlPoints[1].y += 1.0e-4;
+  }
+  SECTION("a one-ULP change on the large axis is authoritative") {
+    source.m_controlPoints[1].x = std::nextafter(
+        source.m_controlPoints[1].x, std::numeric_limits<double>::infinity());
+  }
+  SECTION("the same controls with different knots remain authoritative") {
+    source.m_knots[3] = std::nextafter(0.5, 1.0);
+  }
+  SECTION("untagged matching foreign data is not reclassified") {
+    source.m_rawXData.clear();
+  }
+  SECTION("duplicate owned records are not adopted") {
+    source.m_rawXData += "1000\nLC_SPLINE_POINTS\n1002\n{\n1070\n1\n1070\n1\n1002\n}\n";
+  }
+  SECTION("an unknown owned version is not adopted") {
+    source.m_rawXData = "1001\nLibreCad\n1000\nLC_SPLINE_POINTS\n1002\n{\n1070\n2\n1070\n1\n1002\n}\n";
+  }
+  SECTION("an incomplete owned record is not adopted") {
+    source.m_rawXData = "1001\nLibreCad\n1000\nLC_SPLINE_POINTS\n1002\n{\n1070\n1\n";
+  }
+  SECTION("a nested foreign marker is not adopted") {
+    source.m_rawXData = "1001\nLibreCad\n1000\nFOREIGN\n1002\n{\n1000\nLC_SPLINE_POINTS\n1002\n}\n";
+  }
+
+  RS_Graphic graphic;
+  importDxf(graphic, source, "foreign_mixed_quadratic_precision");
+  RS_Spline *spline = onlySpline(graphic);
+  checkSameVectors(spline->getData().controlPoints, source.m_controlPoints);
+  CHECK(spline->getData().knotslist == source.m_knots);
+}
+
+TEST_CASE("A foreign mixed three-control quadratic retains its fit metadata",
+          "[dxf][filter][spline][fit-points][control-net]") {
+  ensureSettings();
+  LC_SplinePointsData fitData(false, false);
+  fitData.splinePoints = {{0., 0.}, {1., 2.}, {3., 0.}};
+  LC_SplinePoints generated(nullptr, fitData);
+  SplineRecord source;
+  source.m_flags = 8;
+  source.m_degree = 2;
+  source.m_controlPoints = generated.getControlPoints();
+  source.m_fitPoints = fitData.splinePoints;
+  source.m_knots = {0., 0., 0., 1., 1., 1.};
+  SECTION("untagged foreign data") {}
+  SECTION("a stale owned marker") {
+    source.m_rawXData = "1001\nLibreCad\n1000\nLC_SPLINE_POINTS\n1002\n{\n1070\n1\n1070\n1\n1002\n}\n";
+    source.m_controlPoints[1].y += 0.125;
+  }
+  RS_Graphic graphic;
+  importDxf(graphic, source, "foreign_mixed_three_controls");
+  RS_Spline *spline = onlySpline(graphic);
+  checkSameVectors(spline->getData().controlPoints, source.m_controlPoints);
+  checkSameVectors(spline->getData().fitPoints, source.m_fitPoints);
+  CHECK(spline->getData().knotslist == source.m_knots);
+}
+
+TEST_CASE("Mixed rational conic fit metadata is preserved without changing ordinary conics",
+          "[dxf][filter][spline][fit-points][conic]") {
+  ensureSettings();
+  DRW_Spline encoded;
+  const LC_HyperbolaData hyperbola{{0., 0.}, {3., 0.}, 0.5, -0.4, 0.4};
+  REQUIRE(LC_HyperbolaSpline::hyperbolaToSpline(hyperbola, encoded));
+  SplineRecord source;
+  source.m_flags = encoded.flags;
+  source.m_degree = encoded.degree;
+  source.m_knots = encoded.knotslist;
+  source.m_weights = encoded.weightlist;
+  for (const auto &point : encoded.controllist)
+    source.m_controlPoints.emplace_back(point->x, point->y);
+
+  SECTION("ordinary conic still adopts as a hyperbola") {
+    RS_Graphic graphic;
+    importDxf(graphic, source, "ordinary_rational_conic");
+    REQUIRE(graphic.count() == 1);
+    CHECK(graphic.firstEntity()->rtti() == RS2::EntityHyperbola);
+  }
+  SECTION("a foreign fit list retains the spline net and metadata") {
+    source.m_fitPoints = {source.m_controlPoints.front(), {3., 0.},
+                          source.m_controlPoints.back()};
+    RS_Graphic graphic;
+    importDxf(graphic, source, "mixed_rational_conic");
+    RS_Spline *spline = onlySpline(graphic);
+    checkSameVectors(spline->getData().controlPoints, source.m_controlPoints);
+    checkSameVectors(spline->getData().fitPoints, source.m_fitPoints);
+    CHECK(spline->getData().weights == source.m_weights);
+    CHECK(spline->getData().knotslist == source.m_knots);
+  }
+}
+
+TEST_CASE("Mixed DXF fit points preserve near-coincident points on reopen",
+          "[dxf][filter][spline][fit-points][roundtrip]") {
+  ensureSettings();
+  LC_SplinePointsData fitData(false, false);
+  fitData.splinePoints = {{0., 0.}, {1., 1.}, {1. + 1.0e-11, 1. + 1.0e-11}, {3., 0.}};
+  REQUIRE(fitData.splinePoints[1].distanceTo(fitData.splinePoints[2]) < RS_TOLERANCE);
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  auto *source = new LC_SplinePoints(&graphic, fitData);
+  REQUIRE(source->getControlPoints().size() == fitData.splinePoints.size());
+  graphic.addEntity(source);
+  const std::string path = tempPath("near_coincident_fit.dxf");
+  {
+    RS_FilterDXFRW writer;
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(path), RS2::FormatDXFRW));
+  }
+  RS_Graphic reopened;
+  importFile(reopened, path, RS2::FormatDXFRW);
+  std::filesystem::remove(path);
+  LC_SplinePoints *result = onlySplinePoints(reopened);
+  checkSameVectors(result->getData().splinePoints, fitData.splinePoints);
+  checkSameVectors(result->getControlPoints(), source->getControlPoints());
+  CHECK(result->getDrwExtData().empty());
+}
+
+TEST_CASE("A macOS-authored mixed quadratic DXF keeps its fit editing intent",
+          "[dxf][filter][spline][fit-points][cross-platform]") {
+  ensureSettings();
+  const std::filesystem::path path =
+      std::filesystem::path(LIBRECAD_TEST_DIR) / "mixed-quadratic-fit-macos.dxf";
+  RS_Graphic graphic;
+  std::vector<SplineRecord> records;
+  importFile(graphic, path.string(), RS2::FormatDXFRW, &records);
+  REQUIRE(records.size() == 1);
+  REQUIRE(records.front().m_controlPoints.size() == 4);
+  REQUIRE(records.front().m_fitPoints.size() == 4);
+  LC_SplinePoints *spline = onlySplinePoints(graphic);
+  CHECK_FALSE(spline->getData().useControlPoints);
+  CHECK_FALSE(spline->getData().fitTangentsConstrained);
+  checkSameVectors(spline->getData().splinePoints,
+                   {{0., 0.}, {2., 3.}, {5., 4.}, {8., 0.}});
+  checkSameVectors(spline->getControlPoints(), records.front().m_controlPoints);
+}
+
+TEST_CASE("DXF fit spline export refuses stale or colliding data without replacing the destination",
+          "[dxf][filter][spline][fit-points][write-refusal]") {
+  ensureSettings();
+  LC_SplinePointsData fitData(false, false);
+  fitData.splinePoints = {{0., 0.}, {2., 3.}, {5., 4.}, {8., 0.}};
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  auto *source = new LC_SplinePoints(&graphic, fitData);
+  graphic.addEntity(source);
+  SECTION("control points edited without updating fits") {
+    source->getData().controlPoints[1].y += 1.;
+  }
+  SECTION("fit points edited without updating controls") {
+    source->getData().splinePoints[1].y += 1.;
+  }
+  SECTION("a reserved marker collision") {
+    source->setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("LibreCad")),
+        std::make_shared<DRW_Variant>(1000, std::string("LC_SPLINE_POINTS")),
+        std::make_shared<DRW_Variant>(1002, std::string("{")),
+        std::make_shared<DRW_Variant>(1070, std::int32_t{2}),
+        std::make_shared<DRW_Variant>(1002, std::string("}"))});
+  }
+  SECTION("an unbalanced foreign LibreCad group") {
+    source->setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("LibreCad")),
+        std::make_shared<DRW_Variant>(1000, std::string("FOREIGN")),
+        std::make_shared<DRW_Variant>(1002, std::string("{"))});
+  }
+  SECTION("foreign XDATA leaves insufficient room") {
+    std::vector<std::shared_ptr<DRW_Variant>> foreign{
+        std::make_shared<DRW_Variant>(1001, std::string("OTHER_APP"))};
+    for (int i = 0; i < 40; ++i)
+      foreign.push_back(std::make_shared<DRW_Variant>(1000, std::string(240, 'a')));
+    source->setDrwExtData(foreign);
+  }
+  const std::string path = tempPath("unsafe_fit_spline.dxf");
+  { std::ofstream out(path); out << "existing drawing"; }
+  RS_FilterDXFRW writer;
+  CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(path), RS2::FormatDXFRW));
+  std::ifstream in(path);
+  const std::string contents((std::istreambuf_iterator<char>(in)), {});
+  CHECK(contents == "existing drawing");
+  std::filesystem::remove(path);
+}
+
+TEST_CASE("DXF fit marker accounts for foreign XDATA and split binary chunks",
+          "[dxf][filter][spline][fit-points][xdata]") {
+  ensureSettings();
+  LC_SplinePointsData fitData(false, false);
+  fitData.splinePoints = {{0., 0.}, {2., 3.}, {5., 4.}, {8., 0.}};
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  auto *source = new LC_SplinePoints(&graphic, fitData);
+  graphic.addEntity(source);
+  std::vector<std::shared_ptr<DRW_Variant>> foreign{
+      std::make_shared<DRW_Variant>(1001, std::string("OTHER_APP"))};
+  bool accepted = false;
+  std::size_t binaryBytes = 0;
+  SECTION("binary chunks within the conservative bound") {
+    accepted = true;
+    binaryBytes = 15500;
+    foreign.push_back(std::make_shared<DRW_Variant>(1004, std::vector<std::uint8_t>(binaryBytes, 0x5a)));
+  }
+  SECTION("binary chunks exceeding the conservative bound") {
+    binaryBytes = 15800;
+    foreign.push_back(std::make_shared<DRW_Variant>(1004, std::vector<std::uint8_t>(binaryBytes, 0x5a)));
+  }
+  SECTION("strings within the conservative bound") {
+    accepted = true;
+    for (int i = 0; i < 30; ++i)
+      foreign.push_back(std::make_shared<DRW_Variant>(1000, std::string(250, 'a')));
+  }
+  SECTION("strings exceeding the conservative bound") {
+    for (int i = 0; i < 33; ++i)
+      foreign.push_back(std::make_shared<DRW_Variant>(1000, std::string(250, 'a')));
+  }
+  source->setDrwExtData(foreign);
+  const std::string path = tempPath("fit_xdata_limit.dxf");
+  { std::ofstream out(path); out << "existing drawing"; }
+  RS_FilterDXFRW writer;
+  CHECK(writer.fileExport(graphic, QString::fromStdString(path), RS2::FormatDXFRW) == accepted);
+  if (accepted) {
+    std::ifstream in(path);
+    std::string code, value;
+    std::size_t chunks = 0, bytes = 0;
+    while (std::getline(in, code) && std::getline(in, value)) {
+      if (code == "1004") {
+        ++chunks;
+        REQUIRE(value.size() % 2 == 0);
+        CHECK(value.size() <= 254);
+        bytes += value.size() / 2;
+      }
+    }
+    if (binaryBytes) {
+      CHECK(chunks > 1);
+      CHECK(bytes == binaryBytes);
+    }
+    RS_Graphic reopened;
+    importFile(reopened, path, RS2::FormatDXFRW);
+    CHECK(onlySplinePoints(reopened)->getData().splinePoints.size() == 4);
+  } else {
+    std::ifstream in(path);
+    const std::string contents((std::istreambuf_iterator<char>(in)), {});
+    CHECK(contents == "existing drawing");
+  }
+  std::filesystem::remove(path);
+}
 
 TEST_CASE("Tangent-constrained quadratic SPLINE keeps its explicit control net",
           "[dxf][filter][spline][fit-points][control-net]") {
