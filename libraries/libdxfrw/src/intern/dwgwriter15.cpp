@@ -2361,7 +2361,10 @@ bool dwgWriter15::emitDictionaryObject(
     if (!dictionary.encodeDwg(m_version, &body, sb, hb))
         return false;
 
-    finishObject();
+    // Split-stream DICTIONARY names follow the packed numeric fields.
+    const auto stringStreamStart = dictionary.m_entries.empty()
+        ? StringStreamStart::ByteAligned : StringStreamStart::Packed;
+    finishObject(stringStreamStart);
     return !objectWriteFailed();
 }
 
@@ -5610,7 +5613,7 @@ std::uint16_t dwgWriter15::fileCodePageId() const {
     return dwgCodePageId(nullptr);
 }
 
-void dwgWriter15::finishObject() {
+void dwgWriter15::finishObject(StringStreamStart) {
     // Reject a duplicate before writing another frame.  The HANDLES pass also
     // validates uniqueness, but admitting the frame here would leave the
     // object stream and ownership bookkeeping inconsistent after failure.

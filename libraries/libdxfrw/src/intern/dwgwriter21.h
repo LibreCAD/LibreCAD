@@ -39,7 +39,8 @@ public:
     bool finalize() override;
 
 protected:
-    void finishObject() override;
+    void finishObject(
+        StringStreamStart stringStreamStart = StringStreamStart::ByteAligned) override;
 
     const char* fileHeaderVersion() const override { return "AC1021"; }
 };

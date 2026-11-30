@@ -46,6 +46,10 @@ for ownership and existing checks.
 
 ## Candidate changes
 
+The R2007–R2018 DWG writer now places dictionary names directly after the
+packed numeric fields. Empty dictionaries and VXCONTROL retain their existing
+framing. The Linux workflow runs the dictionary bit-boundary regression.
+
 The Properties source chooser shares its missing and ambiguous placeholder
 rules across immediate and sliced scans. Its regression exercises both
 paths, the placeholder identity, selection enablement and unchanged geometry.
@@ -279,6 +283,15 @@ desktop interaction is observable. Use the final candidate for acceptance.
   the ad-hoc universal DMG and mounted-app `--help` checks with target 14.4.
   [CI and profiles][ci-format] · [Profile manifests][ci-windows-artifact] ·
   [macOS packaging][ci-macos]
+- **DWG dictionary framing.** The candidate format matrix initially failed
+  20 LibreDWG checks because R2007–R2018 root dictionaries lost the
+  `ACAD_GROUP` name. With the writer correction, LibreDWG 0.14 passed the
+  complete matrix (**61,013 / 22**), including 27 R2007 sections. The writer
+  dictionary/VX group passed **943 / 17**, and filter round trips passed
+  **1,405 / 23**. The new native bit-boundary regression failed in each of
+  the four affected versions with the prior writer and passed **174 / 1**
+  with the fix. Raw reports, hashes and baseline are retained in
+  `/private/tmp/offset-3193-dictionary-final.7cqsO7/`.
 - **High-origin ordinary generation.** The worker-client RegionBoundary
   case covers the section 1669 bow-tie at `(1e9,-2e9)`, scale 1000 and
   rotation 0.63, reversed, with both signed distances. It checks ordinary

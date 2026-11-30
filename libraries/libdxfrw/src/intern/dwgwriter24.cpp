@@ -46,15 +46,16 @@ bool dwgWriter24::appendR2007StringStream(dwgBufferW& data,
         return data.isGood();
     }
 
-    // The R2007+ string footer is preceded by seven zero alignment bits.
-    // Callers byte-align the data and string streams before appending it.
+    // Pad before the footer so its final presence bit ends on a byte boundary.
+    // The payload adds whole bytes and either footer uses whole bytes plus one bit.
+    const unsigned padding = 7u - data.bitPos();
     const std::uint64_t stringBitSize =
-        static_cast<std::uint64_t>(stringBytes) * 8u + 7u;
+        static_cast<std::uint64_t>(stringBytes) * 8u + padding;
     if (stringBitSize > 0x7FFFFFFFULL)
         return false;
 
     data.putBytes(strings.data().data(), stringBytes);
-    for (unsigned bit = 0; bit < 7; ++bit)
+    for (unsigned bit = 0; bit < padding; ++bit)
         data.putBit(0);
     if (stringBitSize <= 0x7FFFU) {
         data.putRawShort16(static_cast<std::uint16_t>(stringBitSize));
@@ -321,7 +322,7 @@ bool dwgWriter24::encodeEntity(DRW_Entity *ent) {
 // objSize (used by reader to locate handle section) = dataSectionBytes * 8.
 // handleBits (= bs) = handleSectionBytes * 8.
 
-void dwgWriter24::finishObject() {
+void dwgWriter24::finishObject(StringStreamStart stringStreamStart) {
     // Keep the R2010+ three-stream writer consistent with the legacy frame
     // assembler: reject duplicate handles before appending a second frame.
     if (std::any_of(m_objectMap.cbegin(), m_objectMap.cend(),
@@ -338,9 +339,8 @@ void dwgWriter24::finishObject() {
         m_writeError = true;
         return;
     }
-    // The R2007+ string stream starts at a byte boundary, followed by seven
-    // alignment bits and its size/presence footer.
-    m_objectBody.alignToByte();
+    if (stringStreamStart == StringStreamStart::ByteAligned)
+        m_objectBody.alignToByte();
     const std::uint64_t mergedStringBaseBit = m_objectBody.bitCount();
     if (!appendR2007StringStream(m_objectBody, m_objectStrings, true)) {
         m_writeError = true;

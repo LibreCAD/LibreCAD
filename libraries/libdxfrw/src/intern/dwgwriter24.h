@@ -52,7 +52,8 @@ protected:
                                         const dwgBufferW& strings,
                                         bool writeAbsentFooter);
 
-    void finishObject() override;
+    void finishObject(
+        StringStreamStart stringStreamStart = StringStreamStart::ByteAligned) override;
 
     bool objectWriteFailed() const override {
         return m_writeError || dwgWriter15::objectWriteFailed();

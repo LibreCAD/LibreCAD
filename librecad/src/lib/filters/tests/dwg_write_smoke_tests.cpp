@@ -9089,6 +9089,7 @@ public:
   DRW_Dictionary m_child;
   std::vector<DRW::DwgNamedObjectDictionaryEntry> m_receipt;
   std::vector<DRW_Dictionary> m_dictionaries;
+  std::optional<DRW_UnsupportedObject> m_rawRootDictionary;
   bool m_registered{false};
   bool m_childWritten{false};
   bool m_duplicateRegistration{false};
@@ -9128,6 +9129,13 @@ public:
 
   void addDictionary(const DRW_Dictionary &dictionary) override {
     m_dictionaries.push_back(dictionary);
+  }
+
+  void addUnsupportedObject(const DRW_UnsupportedObject &object) override {
+    if (object.m_handle == DRW::DwgNamedObjectsDictionaryHandle &&
+        object.m_objectType == dwgObjType::DICTIONARY) {
+      m_rawRootDictionary = object;
+    }
   }
 };
 
@@ -20852,7 +20860,9 @@ TEST_CASE("dwgRW rejects DICTIONARY EED with an undeclared APPID",
 
 TEST_CASE("dwgRW emits a reachable Named Objects Dictionary child",
           "[dwg-write][dictionary][nod]") {
-  for (const DRW::Version version : {DRW::AC1015, DRW::AC1027}) {
+  for (const DRW::Version version : {DRW::AC1015, DRW::AC1018, DRW::AC1021,
+                                     DRW::AC1024, DRW::AC1027, DRW::AC1032}) {
+    CAPTURE(version);
     const std::string path = tempPath("named_objects_dictionary_" +
                                       std::to_string(version) + ".dwg");
     std::remove(path.c_str());
@@ -20898,6 +20908,31 @@ TEST_CASE("dwgRW emits a reachable Named Objects Dictionary child",
     CHECK(root->m_entries[0].m_handle == DRW::DwgAcadGroupDictionaryHandle);
     CHECK(root->m_entries[1].m_name == "ACAD_TABLESTYLE");
     CHECK(root->m_entries[1].m_handle == child->handle);
+    if (version >= DRW::AC1021) {
+      REQUIRE(readIface.m_rawRootDictionary);
+      auto &raw = *readIface.m_rawRootDictionary;
+      dwgBuffer body(raw.m_rawBytes.data(), raw.m_rawBytes.size());
+      REQUIRE(body.getObjType(version) == dwgObjType::DICTIONARY);
+      const auto objectDataEnd = version == DRW::AC1021
+          ? body.getRawLong32() : 8u * body.size() - raw.m_bodyBitSize;
+      REQUIRE(body.getHandle().ref == DRW::DwgNamedObjectsDictionaryHandle);
+      REQUIRE(body.getBitShort() == 0);  // End of EED.
+      REQUIRE(body.getBitLong() == 0);   // Reactor count.
+      body.getBoolBit();                // Extension dictionary flag.
+      if (version > DRW::AC1024)
+        body.getBoolBit();              // Data storage flag.
+      REQUIRE(body.getBitLong() == 2);   // Entry count.
+      REQUIRE(body.getBitShort() == 1);  // Cloning policy.
+      REQUIRE(body.getRawChar8() == 0);   // Hard owner.
+      REQUIRE(body.isGood());
+      std::uint64_t stringStartBit = 0;
+      std::uint64_t stringEndBit = 0;
+      REQUIRE(body.getR2007StringStreamBounds(objectDataEnd, stringStartBit,
+                                            stringEndBit));
+      // Independent readers may continue directly from the numeric fields.
+      CHECK(stringStartBit == 8u * body.getPosition() + body.getBitPos());
+      CHECK(stringEndBit > stringStartBit);
+    }
     std::remove(path.c_str());
   }
 }

@@ -124,7 +124,7 @@ jobs:
       - name: Build bounded DWG/DXF test lanes
         run: |
           cmake --build format-tests \
-            --target librecad_dwg_fast_tests librecad_dxf_fast_tests librecad_console_command_utils_tests \
+            --target librecad_dwg_fast_tests librecad_dwg_write_fast_tests librecad_dxf_fast_tests librecad_console_command_utils_tests \
               librecad_offset_hostilefile_tests librecad_offset_adapter_tests \
               librecad_offset_external_plugin_tests \
               librecad_lc_consolesvgexporttests librecad_painter_tests \
@@ -144,6 +144,7 @@ jobs:
       - name: Run bounded DWG/DXF test lanes
         run: |
           ctest --test-dir format-tests --output-on-failure
+          format-tests/librecad_dwg_write_fast_tests "[dwg-write][dictionary][nod]" --warn NoAssertions
           QT_QPA_PLATFORM=offscreen format-tests/librecad_offset_adapter_tests "[sync-api]"
           QT_QPA_PLATFORM=offscreen format-tests/librecad_offset_creation_action_tests "[lc-offsetcurve][creation-worker]"
           QT_QPA_PLATFORM=offscreen LIBRECAD_TEST_OFFSET_WORKER_TIMEOUT_MS=30000 format-tests/librecad_offset_trim_tests "[trim-worker-two-stage-diagnostics]" --warn NoAssertions
