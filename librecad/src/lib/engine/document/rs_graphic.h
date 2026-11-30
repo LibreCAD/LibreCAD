@@ -93,6 +93,10 @@ public:
     void initForNewDocument() override;
     LC_DwgAdvancedMetadata& dwgAdvancedMetadata() {return m_dwgAdvancedMetadata;}
     const LC_DwgAdvancedMetadata& dwgAdvancedMetadata() const {return m_dwgAdvancedMetadata;}
+    bool hasUnretainedEllipse() const noexcept { return m_unretainedEllipse; }
+    void markUnretainedEllipse() noexcept { m_unretainedEllipse = true; }
+    bool hasUnretainedXrefOle() const noexcept { return m_unretainedXrefOle; }
+    void markUnretainedXrefOle() noexcept { m_unretainedXrefOle = true; }
 
     // ---- Paper-space layouts (PR 9 — DWG OBJECTS surface) -----------
     /**
@@ -377,6 +381,7 @@ public:
 protected:
     void fireGraphicModified(bool modified) const;
 private:
+    friend class RS_FilterDXFRW;
     /** Rebuild INSERT visibility and refresh cached drawing state after layer changes. */
     void refreshLayerVisibility();
     /** Says on the command line what locking layers did to the current layer. */
@@ -399,6 +404,9 @@ private:
     LC_TextStyleList m_textStyleList;
 
     LC_DwgAdvancedMetadata m_dwgAdvancedMetadata;
+    bool m_unretainedEllipse = false;
+    bool m_unretainedXrefOle = false;
+    bool m_importInProgress = false;
 
     /** Active paper-space layout handle.  0 == "no explicit selection"
      *  (legacy behavior — UI defaults to modelspace / first layout). */

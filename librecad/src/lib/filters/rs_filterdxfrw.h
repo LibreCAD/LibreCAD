@@ -3266,6 +3266,7 @@ private:
   std::map<QString, DRW_MLineStyle> m_mlineStyleCache;
   struct PendingMLines;
   PendingMLines *m_pendingMLines = nullptr; // borrowed only during fileImport
+  bool m_importActive = false;
 
   /** DXF export: raw-net OBJECT handles to NOT re-emit because the codec
    *  regenerates them (the source ACAD_GROUP dictionary, and any object
@@ -3349,7 +3350,7 @@ private:
    *  `<blockName>|<layerName>`. Recursion guarded by m_xrefStack.
    *  Returns true on success (block populated), false on failure
    *  (block left as it was). */
-  bool embedXref(RS_Block *block, const QString &xrefPath,
+  bool embedXref(RS_Block *block, unsigned long long blockId, const QString &xrefPath,
                  const QString &blockName);
 
   /** DWG file format version recognized at openFile() time. Set even

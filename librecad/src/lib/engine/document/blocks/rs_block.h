@@ -53,6 +53,7 @@ struct RS_BlockData {
     int insUnits {0};                  //!< BLOCK_RECORD insertion units
     std::vector<std::uint8_t> previewData; //!< BLOCK_RECORD preview image bytes
     bool unretainedXrefOle{false}; //!< Embedded XREF has OLE not represented in the block.
+    bool unretainedEllipse{false}; //!< An observed non-axial ellipse was not retained.
     bool frozen{false}; //!< Frozen flag
     // fixme - sand - rework?
     mutable bool visibleInBlockList{true}; //!< Visible in block list
@@ -105,6 +106,8 @@ public:
 
     bool hasUnretainedXrefOle() const noexcept { return m_data.unretainedXrefOle; }
     void markUnretainedXrefOle() noexcept { m_data.unretainedXrefOle = true; }
+    bool hasUnretainedEllipse() const noexcept { return m_data.unretainedEllipse; }
+    void markUnretainedEllipse() noexcept { m_data.unretainedEllipse = true; }
 
     int getInsertionUnits() const {return m_data.insUnits;}
     void setInsertionUnits(int units) {m_data.insUnits = units;}

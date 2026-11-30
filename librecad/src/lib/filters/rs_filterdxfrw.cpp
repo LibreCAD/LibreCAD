@@ -7038,6 +7038,17 @@ struct RS_FilterDXFRW::PendingMLines {
 
 bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
                                 [[maybe_unused]] RS2::FormatType type) {
+  if (g.m_importInProgress || m_importActive || m_dxfW != nullptr
+#ifdef DWGSUPPORT
+      || m_dwgW != nullptr
+#endif
+  ) return false;
+  const auto clearImportInProgress = qScopeGuard([this, &g] {
+    m_importActive = false;
+    g.m_importInProgress = false;
+  });
+  m_importActive = true;
+  g.m_importInProgress = true;
   RS_DEBUG->print("RS_FilterDXFRW::fileImport");
   RS_DEBUG->print("DXFRW Filter: importing file '%s'...",
                   (const char *)QFile::encodeName(file));
@@ -7367,6 +7378,10 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic &g, const QString &file,
     }
 #endif
     m_dxfR = new dxfRW(QFile::encodeName(file));
+    const auto clearDxfReader = qScopeGuard([this] {
+      delete m_dxfR;
+      m_dxfR = nullptr;
+    });
 #if defined(LIBRECAD_SYSTEM_LIBDXFRW) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR)
 #ifdef LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS
     m_graphic->dwgAdvancedMetadata().beginDxfMaterialEntitySources(
@@ -7945,6 +7960,25 @@ void RS_FilterDXFRW::addVisualStyle(const DRW_VisualStyle &data) {
  *
  * @todo Adding blocks to blocks (stack for m_currentContainer)
  */
+namespace {
+bool isLiveImportBlock(RS_Graphic *graphic, const RS_Block *block,
+                       unsigned long long blockId, unsigned *hint = nullptr) {
+  if (!graphic || !block) return false;
+  if (hint && *hint < graphic->countBlocks()) {
+    const auto *candidate = graphic->blockAt(*hint);
+    if (candidate == block) return candidate->getId() == blockId && !candidate->isDeleted();
+  }
+  for (unsigned i = 0; i < graphic->countBlocks(); ++i) {
+    const auto *candidate = graphic->blockAt(i);
+    if (candidate == block) {
+      if (hint) *hint = i;
+      return candidate->getId() == blockId && !candidate->isDeleted();
+    }
+  }
+  return false;
+}
+}
+
 void RS_FilterDXFRW::addBlock(const DRW_Block &data) {
   noteDwgMaterialTypedDelivery(data.handle, DRW::DwgBlockEntityType, data.parentHandle, data.name);
 #ifdef LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS
@@ -7973,12 +8007,19 @@ void RS_FilterDXFRW::addBlock(const DRW_Block &data) {
     RS_BlockData blockData(name, bp, false);
     blockData.previewData = data.previewData;
     auto block = new RS_Block(m_graphic, blockData);
+    const auto blockId = block->getId();
     block->setInsertionUnits(data.insUnits);
     if (data.parentHandle != DRW::NoHandle)
       block->setSourceHandle(static_cast<quint32>(data.parentHandle));
     // block->setFlags(flags);
 
     if (m_graphic->addBlock(block)) {
+      // Block-list listeners may synchronously remove the just-added block.
+      if (!isLiveImportBlock(m_graphic, block, blockId)) {
+        m_currentContainer = m_dummyContainer;
+        m_blockHash.insert(data.parentHandle, m_dummyContainer);
+        return;
+      }
       m_currentContainer = block;
       m_blockHash.insert(data.parentHandle, m_currentContainer);
 
@@ -7990,7 +8031,11 @@ void RS_FilterDXFRW::addBlock(const DRW_Block &data) {
       if (isXref) {
         m_xrefBlockNames.insert(name);
         if (!data.xrefPath.empty()) {
-          embedXref(block, QString::fromUtf8(data.xrefPath.c_str()), name);
+          embedXref(block, blockId, QString::fromUtf8(data.xrefPath.c_str()), name);
+          if (!isLiveImportBlock(m_graphic, block, blockId)) {
+            m_currentContainer = m_dummyContainer;
+            m_blockHash.insert(data.parentHandle, m_dummyContainer);
+          }
         }
       }
     } else {
@@ -8072,7 +8117,7 @@ QString RS_FilterDXFRW::resolveXrefPath(const QString &xrefPath) const {
   return {};
 }
 
-bool RS_FilterDXFRW::embedXref(RS_Block *block, const QString &xrefPath,
+bool RS_FilterDXFRW::embedXref(RS_Block *block, unsigned long long blockId, const QString &xrefPath,
                                const QString &blockName) {
   if (!block)
     return false;
@@ -8098,37 +8143,78 @@ bool RS_FilterDXFRW::embedXref(RS_Block *block, const QString &xrefPath,
     return false;
   }
   m_xrefStack.insert(resolved);
+  const auto clearXrefStack = qScopeGuard([this, &resolved] { m_xrefStack.erase(resolved); });
 
   RS_Graphic ext;
   RS_FilterDXFRW xrefFilter;
   xrefFilter.m_xrefStack = m_xrefStack; // propagate cycle guard
+  bool childReadFinished = false;
+  const auto retainPartialChildLoss = qScopeGuard([&] {
+    if (childReadFinished || !m_graphic) return;
+    const auto &metadata = ext.dwgAdvancedMetadata();
+    bool ellipseLoss = ext.hasUnretainedEllipse();
+    bool oleLoss = ext.hasUnretainedXrefOle() ||
+        !metadata.ole2Frames().empty() || !metadata.oleFrames().empty();
+    for (unsigned i = 0; i < ext.countBlocks(); ++i) {
+      const auto *child = ext.blockAt(i);
+      if (!child || child->isDeleted()) continue;
+      ellipseLoss = ellipseLoss || child->hasUnretainedEllipse();
+      oleLoss = oleLoss || child->hasUnretainedXrefOle();
+    }
+    if (!ellipseLoss && !oleLoss) return;
+    if (isLiveImportBlock(m_graphic, block, blockId)) {
+      if (ellipseLoss) block->markUnretainedEllipse();
+      if (oleLoss) block->markUnretainedXrefOle();
+    } else {
+      if (ellipseLoss) m_graphic->markUnretainedEllipse();
+      if (oleLoss) m_graphic->markUnretainedXrefOle();
+    }
+  });
   const bool isDwg =
       resolved.endsWith(QStringLiteral(".dwg"), Qt::CaseInsensitive);
   const RS2::FormatType fmt = isDwg ? RS2::FormatDWG : RS2::FormatDXFRW;
   const bool ok = xrefFilter.fileImport(ext, resolved, fmt);
-
-  m_xrefStack.erase(resolved);
+  childReadFinished = true;
 
   // OLE frames live on the external graphic's metadata shelf and cannot be
   // cloned as block entities. Keep that loss attached to the embedded block.
   const auto &externalMetadata = ext.dwgAdvancedMetadata();
-  const bool hasOle = !externalMetadata.ole2Frames().empty() || !externalMetadata.oleFrames().empty();
+  const bool hasOle = ext.hasUnretainedXrefOle() ||
+      !externalMetadata.ole2Frames().empty() || !externalMetadata.oleFrames().empty();
   const auto unsafeOle = [](const auto &record) { return record.unsafeDxfPlacement; };
   const bool hasUnplacedBlockOle = (hasOle && externalMetadata.oleAmbiguousBlockScope()) ||
       std::any_of(externalMetadata.ole2Frames().begin(), externalMetadata.ole2Frames().end(), unsafeOle) ||
       std::any_of(externalMetadata.oleFrames().begin(), externalMetadata.oleFrames().end(), unsafeOle);
   bool hasNestedOleLoss = false;
+  bool hasEllipseLoss = ext.hasUnretainedEllipse();
   for (unsigned i = 0; i < ext.countBlocks(); ++i) {
     const auto *sourceBlock = ext.blockAt(i);
     if (sourceBlock && !sourceBlock->isDeleted() && sourceBlock->hasUnretainedXrefOle())
       hasNestedOleLoss = true;
+    if (sourceBlock && !sourceBlock->isDeleted() && sourceBlock->hasUnretainedEllipse())
+      hasEllipseLoss = true;
   }
+
+  // The child read may already have observed loss. If a later listener
+  // removes the containing block, preserve that evidence even when it throws.
+  const auto retainLostParent = qScopeGuard([&] {
+    if (!hasEllipseLoss && !hasOle && !hasNestedOleLoss) return;
+    if (!m_graphic || isLiveImportBlock(m_graphic, block, blockId)) return;
+    if (hasEllipseLoss) m_graphic->markUnretainedEllipse();
+    if (hasOle || hasNestedOleLoss) m_graphic->markUnretainedXrefOle();
+  });
+
+  unsigned liveIndex = std::numeric_limits<unsigned>::max();
+  const auto stillLive = [&] {
+    return isLiveImportBlock(m_graphic, block, blockId, &liveIndex);
+  };
+  if (!stillLive()) return false;
+  if (hasOle || hasNestedOleLoss) block->markUnretainedXrefOle();
+  if (hasEllipseLoss) block->markUnretainedEllipse();
 
   if (!ok) {
     // The failed import may already have delivered OLE evidence. Do not
     // infer anything about records which the failed read never reached.
-    if (hasOle || hasNestedOleLoss)
-      block->markUnretainedXrefOle();
     RS_DIALOGFACTORY->commandMessage(
         QObject::tr("XREF load failed for block \"%1\": %2")
             .arg(blockName, resolved));
@@ -8224,29 +8310,55 @@ bool RS_FilterDXFRW::embedXref(RS_Block *block, const QString &xrefPath,
         continue;
       }
       const QString nsName = blockName + "|" + origName;
-      if (hostBlocks->find(nsName))
-        continue; // already present
+      if (auto *existing = hostBlocks->find(nsName)) {
+        // A collision cannot prove that the existing definition is free of
+        // the unplaced source loss. Retain the conservative reason there too.
+        if (ext.hasUnretainedEllipse() || extBk->hasUnretainedEllipse())
+          existing->markUnretainedEllipse();
+        if (ext.hasUnretainedXrefOle() || hasUnplacedBlockOle || extBk->hasUnretainedXrefOle())
+          existing->markUnretainedXrefOle();
+        continue;
+      }
 
       auto nsBlock = std::make_unique<RS_Block>(
           m_graphic, RS_BlockData(nsName, extBk->getBasePoint(), false));
       // The shelf does not identify which named block owns an unplaced OLE;
       // retain a conservative marker on every copied block in that case.
-      if (hasUnplacedBlockOle || extBk->hasUnretainedXrefOle())
+      if (ext.hasUnretainedXrefOle() || hasUnplacedBlockOle || extBk->hasUnretainedXrefOle())
         nsBlock->markUnretainedXrefOle();
+      if (ext.hasUnretainedEllipse() || extBk->hasUnretainedEllipse())
+        nsBlock->markUnretainedEllipse();
       for (auto *e : *extBk) {
         if (auto *cloned = cloneAndRedirect(e, nsBlock.get())) {
           nsBlock->addEntity(cloned);
         }
       }
+      auto *const added = nsBlock.get();
+      const auto addedId = added->getId();
+      const bool addedEllipseLoss = added->hasUnretainedEllipse();
+      const bool addedOleLoss = added->hasUnretainedXrefOle();
+      const auto retainLostChild = qScopeGuard([&] {
+        if (!addedEllipseLoss && !addedOleLoss) return;
+        if (!m_graphic || isLiveImportBlock(m_graphic, added, addedId)) return;
+        if (addedEllipseLoss) m_graphic->markUnretainedEllipse();
+        if (addedOleLoss) m_graphic->markUnretainedXrefOle();
+      });
       // RS_BlockList::add takes ownership on success and deletes on failure,
       // so either way the raw pointer is consumed once released here.
-      if (!hostBlocks->add(nsBlock.release())) {
-        // Name collision against an existing host block — already deleted.
+      const bool addedOk = hostBlocks->add(nsBlock.release());
+      if (!addedOk || !isLiveImportBlock(m_graphic, added, addedId)) {
+        // A collision or reentrant listener may have consumed the marked
+        // definition. Its ownership is then unproven, so retain the loss on
+        // the document, even if the enclosing XREF is later removed.
+        if (addedEllipseLoss) m_graphic->markUnretainedEllipse();
+        if (addedOleLoss) m_graphic->markUnretainedXrefOle();
       } else {
         ++blockDefsCopied;
       }
     }
   }
+
+  if (!stillLive()) return false;
 
   // Move modelspace entities (top-level) into the local block, with
   // their layer pointers + INSERT block-name references redirected.
@@ -8255,15 +8367,15 @@ bool RS_FilterDXFRW::embedXref(RS_Block *block, const QString &xrefPath,
   for (auto *e : ext)
     snapshot.push_back(e);
   for (RS_Entity *e : snapshot) {
+    if (!stillLive()) return false;
     if (auto *cloned = cloneAndRedirect(e, block)) {
+      if (!stillLive()) { delete cloned; return false; }
       block->addEntity(cloned);
       ++moved;
     }
   }
 
-  if (hasOle || hasNestedOleLoss)
-    block->markUnretainedXrefOle();
-
+  if (!stillLive()) return false;
   RS_DEBUG->print("  XREF embedded: %d entities + %d block defs into "
                   "block \"%s\"",
                   moved, blockDefsCopied, qPrintable(blockName));
@@ -10269,8 +10381,12 @@ void RS_FilterDXFRW::addArc(const DRW_Arc &source) {
  */
 void RS_FilterDXFRW::addEllipse(const DRW_Ellipse &data) {
   RS_DEBUG->print("RS_FilterDXFRW::addEllipse");
-  if (!canCreatePlanarEntity(data, "addEllipse"))
+  if (!canCreatePlanarEntity(data, "addEllipse")) {
+    // Typed ownership alone cannot prove that this is the only physical
+    // source owner, so the loss is attached to the whole document.
+    if (m_graphic) m_graphic->markUnretainedEllipse();
     return;
+  }
 
   const RS_Vector v1(data.basePoint.x, data.basePoint.y);
   const RS_Vector v2(data.secPoint.x, data.secPoint.y);
@@ -16892,6 +17008,7 @@ std::shared_ptr<CheckedHatchReplay> planCheckedHatchReplay(RS_Graphic &graphic) 
 
 bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
                                 const RS2::FormatType type) {
+  if (g.m_importInProgress || m_importActive) return false;
   // Also protect callers using the filter directly rather than RS_FileIO.
   if (g.isDxfRecoverySourceFile(file)) {
     m_errorCode = DRW::BAD_OPEN;
@@ -16918,10 +17035,32 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic &g, const QString &file,
   m_noNameBlock.clear();
   const auto clearUnnamedBlocks = qScopeGuard([this] { m_noNameBlock.clear(); });
 
+  if (g.hasUnretainedXrefOle()) {
+    m_errorCode = DRW::BAD_UNKNOWN;
+    m_writeFailed = true;
+    RS_DIALOGFACTORY->commandMessage(QObject::tr(
+        "Cannot save: an embedded XREF contains OLE content that could not be retained."));
+    return false;
+  }
+  if (g.hasUnretainedEllipse()) {
+    m_errorCode = DRW::BAD_UNKNOWN;
+    m_writeFailed = true;
+    RS_DIALOGFACTORY->commandMessage(QObject::tr(
+        "Cannot save: a non-axial ellipse could not be retained during import."));
+    return false;
+  }
+
   // An embedded XREF whose OLE shelf was not transferred would otherwise be
   // saved with that content missing. Check live blocks before either writer.
   for (unsigned i = 0; i < g.countBlocks(); ++i) {
     const auto *block = g.blockAt(i);
+    if (block && !block->isDeleted() && block->hasUnretainedEllipse()) {
+      m_errorCode = DRW::BAD_UNKNOWN;
+      m_writeFailed = true;
+      RS_DIALOGFACTORY->commandMessage(QObject::tr(
+          "Cannot save: a block contains a non-axial ellipse that could not be retained."));
+      return false;
+    }
     if (block && !block->isDeleted() && block->hasUnretainedXrefOle()) {
       m_errorCode = DRW::BAD_UNKNOWN;
       m_writeFailed = true;

@@ -513,6 +513,11 @@ std::vector<QString> RS_Graphic::referencedLineTypeNames() const {
  * A default layer (0) is created.
  */
 void RS_Graphic::initForNewDocument() {
+    // A synchronous import callback must not discard already observed loss
+    // or invalidate containers while the reader is still delivering entities.
+    if (m_importInProgress) return;
+    m_unretainedEllipse = false;
+    m_unretainedXrefOle = false;
     RS_DEBUG->print("RS_Graphic::newDoc: before clear, autosaveFilename='%s'", m_autosaveFilename.toLatin1().data());
     m_dwgAdvancedMetadata.clear();
     m_dxfRecoverySourceFile.clear();

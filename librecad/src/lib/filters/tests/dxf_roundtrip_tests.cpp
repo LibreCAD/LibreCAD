@@ -94,6 +94,7 @@
 #include "rs_image.h"
 #include "rs_entity.h"
 #include "rs_block.h"
+#include "rs_blocklistlistener.h"
 #include "rs_layer.h"
 #include "rs_leader.h"
 #include "rs_line.h"
@@ -10388,6 +10389,376 @@ TEST_CASE("Embedded XREF OLE loss refuses save until affected blocks are removed
     }
     REQUIRE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
   }
+}
+
+TEST_CASE("Skipped non-axial ellipses prevent silent save", "[dxf][ellipse][observed-loss]") {
+  ensureSettings(); QTemporaryDir directory; REQUIRE(directory.isValid());
+  const QString source = directory.path() + "/source.dxf";
+  const QString leaf = directory.path() + "/leaf.dxf";
+  const QString middle = directory.path() + "/middle.dxf";
+  const QString output = directory.path() + "/output.dxf";
+  const std::string header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n";
+  const std::string ellipse = "0\nELLIPSE\n5\n301\n8\n0\n10\n1\n20\n2\n30\n0\n"
+      "11\n3\n21\n0\n31\n0\n40\n0.5\n41\n0\n42\n6\n210\n0\n220\n1\n230\n0\n";
+  const std::string ownedEllipse = "0\nELLIPSE\n5\n301\n330\n40\n8\n0\n10\n1\n20\n2\n30\n0\n"
+      "11\n3\n21\n0\n31\n0\n40\n0.5\n41\n0\n42\n6\n210\n0\n220\n1\n230\n0\n";
+  const std::string line = "0\nLINE\n5\n302\n8\n0\n10\n0\n20\n0\n11\n1\n21\n1\n";
+  const std::string broken = "0\nLINE\n5\n303\n8\n0\n10\nnot-a-number\n20\n0\n11\n1\n21\n1\n";
+  const auto drawing = [&](const std::string &entities) {
+    return header + "0\nSECTION\n2\nENTITIES\n" + entities + "0\nENDSEC\n0\nEOF\n";
+  };
+  const auto withBlock = [&](const std::string &name, const std::string &contents) {
+    return header + "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\n20\n330\n40\n8\n0\n2\n" + name +
+        "\n70\n0\n10\n0\n20\n0\n30\n0\n" + contents +
+        "0\nENDBLK\n5\n21\n330\n40\n8\n0\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n" + line +
+        "0\nENDSEC\n0\nEOF\n";
+  };
+  const auto xref = [&](const QString &target, const std::string &name) {
+    return header + "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\n20\n8\n0\n2\n" + name +
+        "\n70\n4\n10\n0\n20\n0\n30\n0\n3\n" + name + "\n1\n" + target.toStdString() +
+        "\n0\nENDBLK\n5\n21\n8\n0\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nENDSEC\n0\nEOF\n";
+  };
+  const std::string sentinel = "preserve skipped ellipse destination";
+  const auto refuses = [&](RS_FilterDXFRW &filter, RS_Graphic &graphic) {
+    writeText(output.toStdString(), sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+    CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+#ifdef DWGSUPPORT
+    CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDWG2010));
+    CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+#endif
+  };
+  RS_FilterDXFRW filter;
+  writeText(source.toStdString(), drawing(ellipse));
+  RS_Graphic top; REQUIRE(filter.fileImport(top, source, RS2::FormatDXFRW));
+  CHECK(top.hasUnretainedEllipse()); refuses(filter, top);
+  writeText(source.toStdString(), drawing(line));
+  REQUIRE(filter.fileImport(top, source, RS2::FormatDXFRW));
+  CHECK(top.hasUnretainedEllipse()); refuses(filter, top);
+  RS_Graphic clean; REQUIRE(filter.fileImport(clean, source, RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(clean, output, RS2::FormatDXFRW2010));
+  RS_Graphic unknownOwner; REQUIRE(filter.fileImport(unknownOwner, source, RS2::FormatDXFRW));
+  filter.setBlock(0x1234);
+  DRW_Ellipse unknownEllipse; unknownEllipse.extPoint.y = 1.0; unknownEllipse.extPoint.z = 0.0;
+  filter.addEllipse(unknownEllipse);
+  CHECK(unknownOwner.hasUnretainedEllipse()); refuses(filter, unknownOwner);
+  top.initForNewDocument(); CHECK_FALSE(top.hasUnretainedEllipse());
+  REQUIRE(filter.fileExport(top, output, RS2::FormatDXFRW2010));
+
+  writeText(source.toStdString(), withBlock("PART", ownedEllipse));
+  RS_Graphic blocked; REQUIRE(filter.fileImport(blocked, source, RS2::FormatDXFRW));
+  auto *part = blocked.getBlockList()->find("PART"); REQUIRE(part);
+  CHECK(blocked.hasUnretainedEllipse());
+  part->setName("RENAMED"); auto *copy = dynamic_cast<RS_Block *>(part->clone()); REQUIRE(copy);
+  copy->setName("COPY"); REQUIRE(blocked.addBlock(copy));
+  blocked.removeBlock(part); refuses(filter, blocked);
+  blocked.removeBlock(copy); refuses(filter, blocked);
+
+  for (const auto &unbound : {ellipse, std::string(ownedEllipse).replace(ownedEllipse.find("330\n40"), 6, "330\n41")}) {
+    writeText(source.toStdString(), withBlock("PART", unbound));
+    RS_Graphic ambiguous; REQUIRE(filter.fileImport(ambiguous, source, RS2::FormatDXFRW));
+    CHECK(ambiguous.hasUnretainedEllipse()); refuses(filter, ambiguous);
+    auto *unboundBlock = ambiguous.getBlockList()->find("PART"); REQUIRE(unboundBlock);
+    ambiguous.removeBlock(unboundBlock); refuses(filter, ambiguous);
+  }
+  struct RemoveAddedBlock : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool removed = false;
+    std::uintptr_t oldAddress = 0;
+    std::uintptr_t replacementAddress = 0;
+    unsigned long long oldId = 0;
+    unsigned long long replacementId = 0;
+    explicit RemoveAddedBlock(RS_Graphic &g) : graphic(g) {}
+    void blockAdded(RS_Block *) override {
+      auto *block = graphic.getBlockList()->find("PART");
+      if (block) {
+        removed = true; oldAddress = reinterpret_cast<std::uintptr_t>(block); oldId = block->getId();
+        graphic.removeBlock(block);
+        auto *replacement = new RS_Block(&graphic, RS_BlockData("REPLACEMENT", RS_Vector(0, 0), false));
+        replacementAddress = reinterpret_cast<std::uintptr_t>(replacement); replacementId = replacement->getId();
+        graphic.addBlock(replacement);
+      }
+    }
+  };
+  writeText(source.toStdString(), withBlock("PART", ownedEllipse));
+  RS_Graphic observed; RemoveAddedBlock listener(observed);
+  observed.getBlockList()->addListener(&listener);
+  REQUIRE(filter.fileImport(observed, source, RS2::FormatDXFRW));
+  observed.getBlockList()->removeListener(&listener);
+  CHECK(listener.removed); CHECK(listener.oldId != listener.replacementId);
+  INFO("allocator reused the block address: " << (listener.oldAddress == listener.replacementAddress));
+  CHECK(observed.hasUnretainedEllipse()); refuses(filter, observed);
+  struct ReentrantImport : RS_BlockListListener {
+    RS_FilterDXFRW &filter;
+    RS_Graphic &nested;
+    QString source;
+    QString output;
+    bool called = false;
+    bool imported = true;
+    bool exported = true;
+    ReentrantImport(RS_FilterDXFRW &f, RS_Graphic &g, const QString &s, const QString &o)
+        : filter(f), nested(g), source(s), output(o) {}
+    void blockAdded(RS_Block *) override {
+      if (called) return;
+      called = true;
+      imported = filter.fileImport(nested, source, RS2::FormatDXFRW);
+      exported = filter.fileExport(nested, output, RS2::FormatDXFRW2010);
+    }
+  };
+  RS_Graphic outer, nested; ReentrantImport reentrant(filter, nested, source, output);
+  outer.getBlockList()->addListener(&reentrant);
+  writeText(output.toStdString(), sentinel);
+  REQUIRE(filter.fileImport(outer, source, RS2::FormatDXFRW));
+  outer.getBlockList()->removeListener(&reentrant);
+  CHECK(reentrant.called); CHECK_FALSE(reentrant.imported); CHECK_FALSE(reentrant.exported);
+  CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+  REQUIRE(outer.count() == 1u); REQUIRE(outer.firstEntity());
+  CHECK(outer.firstEntity()->rtti() == RS2::EntityLine); CHECK(nested.count() == 0u);
+  CHECK(outer.hasUnretainedEllipse()); refuses(filter, outer);
+  struct ResetDuringImport : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool called = false;
+    explicit ResetDuringImport(RS_Graphic &g) : graphic(g) {}
+    void blockAdded(RS_Block *) override {
+      if (!called && graphic.getBlockList()->find("SECOND")) {
+        called = true; graphic.initForNewDocument();
+      }
+    }
+  };
+  auto resetSource = withBlock("PART", ownedEllipse);
+  const auto endBlocks = resetSource.find("0\nENDSEC\n0\nSECTION\n2\nENTITIES\n");
+  REQUIRE(endBlocks != std::string::npos);
+  resetSource.insert(endBlocks, "0\nBLOCK\n5\n60\n8\n0\n2\nSECOND\n70\n0\n10\n0\n20\n0\n30\n0\n"
+      "0\nENDBLK\n5\n61\n8\n0\n");
+  writeText(source.toStdString(), resetSource);
+  RS_Graphic reset; ResetDuringImport resetListener(reset);
+  reset.getBlockList()->addListener(&resetListener);
+  REQUIRE(filter.fileImport(reset, source, RS2::FormatDXFRW));
+  reset.getBlockList()->removeListener(&resetListener);
+  CHECK(resetListener.called); CHECK(reset.hasUnretainedEllipse());
+  CHECK(reset.getBlockList()->find("PART") != nullptr);
+  REQUIRE(reset.count() == 1u); refuses(filter, reset);
+  reset.initForNewDocument(); CHECK_FALSE(reset.hasUnretainedEllipse());
+  REQUIRE(filter.fileExport(reset, output, RS2::FormatDXFRW2010));
+  writeText(source.toStdString(), drawing(line));
+  REQUIRE(filter.fileImport(nested, source, RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(nested, output, RS2::FormatDXFRW2010));
+  struct OtherFilterReentry : RS_BlockListListener {
+    RS_FilterDXFRW &other;
+    RS_Graphic &outer;
+    QString source;
+    QString output;
+    bool called = false;
+    bool imported = true;
+    bool exported = true;
+    OtherFilterReentry(RS_FilterDXFRW &f, RS_Graphic &g, const QString &s, const QString &o)
+        : other(f), outer(g), source(s), output(o) {}
+    void blockAdded(RS_Block *) override {
+      if (called) return;
+      called = true;
+      imported = other.fileImport(outer, source, RS2::FormatDXFRW);
+      exported = other.fileExport(outer, output, RS2::FormatDXFRW2010);
+    }
+  };
+  writeText(source.toStdString(), withBlock("PART", line));
+  writeText(output.toStdString(), sentinel);
+  RS_Graphic shared; RS_FilterDXFRW other;
+  OtherFilterReentry otherListener(other, shared, source, output);
+  shared.getBlockList()->addListener(&otherListener);
+  REQUIRE(filter.fileImport(shared, source, RS2::FormatDXFRW));
+  shared.getBlockList()->removeListener(&otherListener);
+  CHECK(otherListener.called); CHECK_FALSE(otherListener.imported); CHECK_FALSE(otherListener.exported);
+  CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+  REQUIRE(shared.count() == 1u); REQUIRE(shared.firstEntity());
+  CHECK(shared.firstEntity()->rtti() == RS2::EntityLine);
+  REQUIRE(other.fileExport(shared, output, RS2::FormatDXFRW2010));
+  struct ThrowOnBlock : RS_BlockListListener {
+    void blockAdded(RS_Block *) override { throw std::runtime_error("block listener failure"); }
+  };
+  writeText(source.toStdString(), withBlock("PART", ownedEllipse));
+  RS_Graphic exceptional; ThrowOnBlock throwingListener;
+  exceptional.getBlockList()->addListener(&throwingListener);
+  bool exceptionalSuccess = false;
+  try { exceptionalSuccess = filter.fileImport(exceptional, source, RS2::FormatDXFRW); }
+  catch (const std::runtime_error &) {}
+  exceptional.getBlockList()->removeListener(&throwingListener);
+  CHECK_FALSE(exceptionalSuccess);
+  writeText(source.toStdString(), drawing(line));
+  RS_Graphic afterException;
+  REQUIRE(filter.fileImport(afterException, source, RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(afterException, output, RS2::FormatDXFRW2010));
+  const std::string ole = "0\nOLE2FRAME\n5\n300\n100\nAcDbEntity\n8\n0\n100\nAcDbOle2Frame\n"
+      "70\n2\n3\nClient\n10\n1\n20\n6\n30\n0\n11\n5\n21\n2\n31\n0\n"
+      "71\n2\n72\n0\n73\n3\n90\n3\n310\n00FF10\n1\nOLE\n";
+  struct RemoveXrefBlock : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool removed = false;
+    explicit RemoveXrefBlock(RS_Graphic &g) : graphic(g) {}
+    void blockAdded(RS_Block *) override {
+      if (graphic.getBlockList()->find("PART|INNER")) {
+        if (auto *block = graphic.getBlockList()->find("PART")) {
+          removed = true; graphic.removeBlock(block);
+        }
+      }
+    }
+  };
+  auto externalWithLoss = withBlock("INNER", line);
+  const auto endEntities = externalWithLoss.rfind("0\nENDSEC\n0\nEOF\n"); REQUIRE(endEntities != std::string::npos);
+  externalWithLoss.insert(endEntities, ellipse + ole);
+  writeText(leaf.toStdString(), externalWithLoss);
+  writeText(source.toStdString(), xref(leaf, "PART"));
+  RS_Graphic interrupted; RemoveXrefBlock xrefListener(interrupted);
+  interrupted.getBlockList()->addListener(&xrefListener);
+  REQUIRE(filter.fileImport(interrupted, source, RS2::FormatDXFRW));
+  interrupted.getBlockList()->removeListener(&xrefListener);
+  CHECK(xrefListener.removed); CHECK(interrupted.hasUnretainedEllipse());
+  CHECK(interrupted.hasUnretainedXrefOle()); refuses(filter, interrupted);
+
+  for (const auto &name : {std::string("*Paper_Space"), std::string("*D1")}) {
+    INFO(name); writeText(source.toStdString(), withBlock(name, ellipse));
+    RS_Graphic unknown; REQUIRE(filter.fileImport(unknown, source, RS2::FormatDXFRW));
+    CHECK(unknown.hasUnretainedEllipse()); refuses(filter, unknown);
+  }
+  for (int kind = 0; kind != 4; ++kind) {
+    INFO("XREF case=" << kind); // nested, block, partial observed, partial unread
+    writeText(leaf.toStdString(), kind == 1 ? withBlock("INNER", ownedEllipse) :
+        drawing(kind == 2 ? ellipse + broken : kind == 3 ? broken + ellipse : ellipse));
+    if (kind == 0) writeText(middle.toStdString(), xref(leaf, "CHILD"));
+    writeText(source.toStdString(), xref(kind == 0 ? middle : leaf, "PART"));
+    RS_Graphic host; REQUIRE(filter.fileImport(host, source, RS2::FormatDXFRW));
+    auto *hostBlock = host.getBlockList()->find("PART"); REQUIRE(hostBlock);
+    CHECK(hostBlock->hasUnretainedEllipse() == (kind != 3));
+    if (kind != 3) {
+      refuses(filter, host);
+      hostBlock->setName("RENAMED");
+      auto *hostCopy = dynamic_cast<RS_Block *>(hostBlock->clone()); REQUIRE(hostCopy);
+      hostCopy->setName("COPY"); REQUIRE(host.addBlock(hostCopy));
+      host.removeBlock(hostBlock); refuses(filter, host);
+      host.removeBlock(hostCopy);
+      if (kind == 0 || kind == 1) {
+        auto *nested = host.getBlockList()->find(kind == 0 ? "PART|CHILD" : "PART|INNER"); REQUIRE(nested);
+        CHECK(nested->hasUnretainedEllipse());
+        refuses(filter, host); host.removeBlock(nested);
+      }
+      REQUIRE(filter.fileExport(host, output, RS2::FormatDXFRW2010));
+    } else REQUIRE(filter.fileExport(host, output, RS2::FormatDXFRW2010));
+  }
+  struct ReplaceCopiedBlock : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool replaced = false;
+    explicit ReplaceCopiedBlock(RS_Graphic &g) : graphic(g) {}
+    void blockAdded(RS_Block *) override {
+      if (replaced) return;
+      if (auto *block = graphic.getBlockList()->find("PART|INNER")) {
+        replaced = true; graphic.removeBlock(block);
+        graphic.addBlock(new RS_Block(&graphic, RS_BlockData("PART|INNER", RS_Vector(0, 0), false)));
+      }
+    }
+  };
+  writeText(leaf.toStdString(), withBlock("INNER", ownedEllipse));
+  writeText(source.toStdString(), xref(leaf, "PART"));
+  RS_Graphic replacement; ReplaceCopiedBlock replaceListener(replacement);
+  replacement.getBlockList()->addListener(&replaceListener);
+  REQUIRE(filter.fileImport(replacement, source, RS2::FormatDXFRW));
+  replacement.getBlockList()->removeListener(&replaceListener);
+  CHECK(replaceListener.replaced); CHECK(replacement.hasUnretainedEllipse());
+  auto *replacedXref = replacement.getBlockList()->find("PART"); REQUIRE(replacedXref);
+  replacement.removeBlock(replacedXref); refuses(filter, replacement);
+
+  struct ThrowAfterReplacingCopy : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool called = false;
+    explicit ThrowAfterReplacingCopy(RS_Graphic &g) : graphic(g) {}
+    void blockAdded(RS_Block *) override {
+      if (called) return;
+      if (auto *block = graphic.getBlockList()->find("PART|INNER")) {
+        called = true; graphic.removeBlock(block);
+        graphic.addBlock(new RS_Block(&graphic, RS_BlockData("PART|INNER", RS_Vector(0, 0), false)));
+        throw std::runtime_error("replaced copied block");
+      }
+    }
+  };
+  RS_Graphic replacedThrow; ThrowAfterReplacingCopy throwReplacement(replacedThrow);
+  replacedThrow.getBlockList()->addListener(&throwReplacement);
+  bool replacementSuccess = false;
+  try { replacementSuccess = filter.fileImport(replacedThrow, source, RS2::FormatDXFRW); }
+  catch (const std::runtime_error &) {}
+  replacedThrow.getBlockList()->removeListener(&throwReplacement);
+  CHECK(throwReplacement.called); CHECK_FALSE(replacementSuccess);
+  CHECK(replacedThrow.hasUnretainedEllipse());
+  auto *survivingXref = replacedThrow.getBlockList()->find("PART"); REQUIRE(survivingXref);
+  replacedThrow.removeBlock(survivingXref); refuses(filter, replacedThrow);
+
+  struct ThrowDuringXrefCopy : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool removeParent;
+    bool called = false;
+    ThrowDuringXrefCopy(RS_Graphic &g, bool remove) : graphic(g), removeParent(remove) {}
+    void blockAdded(RS_Block *) override {
+      if (called || !graphic.getBlockList()->find("PART|INNER")) return;
+      called = true;
+      if (removeParent) {
+        if (auto *block = graphic.getBlockList()->find("PART")) graphic.removeBlock(block);
+      }
+      throw std::runtime_error("XREF block listener failure");
+    }
+  };
+  for (bool removeParent : {false, true}) {
+    RS_Graphic interruptedCopy; ThrowDuringXrefCopy throwing(interruptedCopy, removeParent);
+    interruptedCopy.getBlockList()->addListener(&throwing);
+    bool success = false;
+    try { success = filter.fileImport(interruptedCopy, source, RS2::FormatDXFRW); }
+    catch (const std::runtime_error &) {}
+    interruptedCopy.getBlockList()->removeListener(&throwing);
+    CHECK(throwing.called); CHECK_FALSE(success);
+    if (removeParent) CHECK(interruptedCopy.hasUnretainedEllipse());
+    else {
+      auto *retained = interruptedCopy.getBlockList()->find("PART"); REQUIRE(retained);
+      CHECK(retained->hasUnretainedEllipse());
+    }
+    refuses(filter, interruptedCopy);
+    RS_Graphic cleanRetry;
+    const QString cleanSource = directory.path() + "/clean.dxf";
+    writeText(cleanSource.toStdString(), drawing(line));
+    REQUIRE(filter.fileImport(cleanRetry, cleanSource, RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(cleanRetry, output, RS2::FormatDXFRW2010));
+  }
+
+  struct ReorderDuringXref : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool reordered = false;
+    explicit ReorderDuringXref(RS_Graphic &g) : graphic(g) {}
+    void blockAdded(RS_Block *) override {
+      auto *blocks = graphic.getBlockList();
+      if (!reordered && blocks->find("PART|INNER") && blocks->count() >= 2) {
+        reordered = true;
+        std::iter_swap(blocks->begin(), blocks->begin() + 1);
+      }
+    }
+  };
+  RS_Graphic reordered; ReorderDuringXref reorderListener(reordered);
+  reordered.getBlockList()->addListener(&reorderListener);
+  REQUIRE(filter.fileImport(reordered, source, RS2::FormatDXFRW));
+  reordered.getBlockList()->removeListener(&reorderListener);
+  CHECK(reorderListener.reordered); CHECK_FALSE(reordered.hasUnretainedEllipse());
+  auto *reorderedParent = reordered.getBlockList()->find("PART"); REQUIRE(reorderedParent);
+  auto *reorderedChild = reordered.getBlockList()->find("PART|INNER"); REQUIRE(reorderedChild);
+  CHECK(reorderedParent->hasUnretainedEllipse()); CHECK(reorderedChild->hasUnretainedEllipse());
+  reordered.removeBlock(reorderedParent); refuses(filter, reordered);
+  reordered.removeBlock(reorderedChild); REQUIRE(filter.fileExport(reordered, output, RS2::FormatDXFRW2010));
+
+  writeText(leaf.toStdString(), withBlock("INNER", ownedEllipse));
+  auto collision = xref(leaf, "PART");
+  const auto blockStart = collision.find("0\nBLOCK\n5\n20\n"); REQUIRE(blockStart != std::string::npos);
+  collision.insert(blockStart, "0\nBLOCK\n5\n50\n8\n0\n2\nPART|INNER\n70\n0\n10\n0\n20\n0\n30\n0\n"
+      "0\nENDBLK\n5\n51\n8\n0\n");
+  writeText(source.toStdString(), collision);
+  RS_Graphic collided; REQUIRE(filter.fileImport(collided, source, RS2::FormatDXFRW));
+  auto *xrefBlock = collided.getBlockList()->find("PART"); REQUIRE(xrefBlock);
+  auto *collisionBlock = collided.getBlockList()->find("PART|INNER"); REQUIRE(collisionBlock);
+  CHECK(xrefBlock->hasUnretainedEllipse()); CHECK(collisionBlock->hasUnretainedEllipse());
+  collided.removeBlock(xrefBlock); refuses(filter, collided);
+  collided.removeBlock(collisionBlock); REQUIRE(filter.fileExport(collided, output, RS2::FormatDXFRW2010));
 }
 
 TEST_CASE("DXF filter propagates typed writer rejection",
@@ -24784,6 +25155,35 @@ TEST_CASE("MLINE resolves later styles without changing entity ownership or orde
   RS_Graphic retry;
   CHECK(filter.fileImport(retry, path, RS2::FormatDXFRW));
   CHECK(retry.count() == 7u);
+
+  struct ReplayReentry : RS_FilterDXFRW {
+    RS_Graphic nested;
+    QString source;
+    QString output;
+    int calls = 0;
+    bool imported = true;
+    bool exported = true;
+    void addMLine(const DRW_MLine *data) override {
+      if (++calls == 2) {
+        imported = fileImport(nested, source, RS2::FormatDXFRW);
+        exported = fileExport(nested, output, RS2::FormatDXFRW2010);
+      }
+      RS_FilterDXFRW::addMLine(data);
+    }
+  } replay;
+  replay.source = path; replay.output = dir.filePath("replay-output.dxf");
+  const std::string sentinel = "preserve replay destination";
+  writeText(replay.output.toStdString(), sentinel);
+  writeText(path.toStdString(), header + "0\nSECTION\n2\nENTITIES\n" + mline("44", "UNKNOWN", 1) + "0\nENDSEC\n0\nEOF\n");
+  RS_Graphic replayed;
+  REQUIRE(replay.fileImport(replayed, path, RS2::FormatDXFRW));
+  CHECK(replay.calls == 2); CHECK_FALSE(replay.imported); CHECK_FALSE(replay.exported);
+  CHECK(replay.nested.count() == 0u); CHECK(replayed.count() == 2u);
+  CHECK(lc::test::fileBytes(replay.output.toStdString()) == sentinel);
+  writeText(path.toStdString(), header + "0\nSECTION\n2\nENTITIES\n" + line + "0\nENDSEC\n0\nEOF\n");
+  RS_Graphic afterReplay;
+  REQUIRE(replay.fileImport(afterReplay, path, RS2::FormatDXFRW));
+  REQUIRE(replay.fileExport(afterReplay, replay.output, RS2::FormatDXFRW2010));
 }
 
 TEST_CASE("Physical DWG evidence is correlated with unique completed frame coverage", "[dwg][physical-evidence]") {
