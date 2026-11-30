@@ -793,6 +793,32 @@ std::string singleLineTextAt(RS_Graphic &graphic, double y) {
 
 } // namespace
 
+TEST_CASE("ISO8859-4 keeps the legacy Baltic compatibility mapping",
+          "[dxf][codepage][iso8859-4]") {
+  ensureSettings();
+  const auto source = tmpFile("iso8859_4_compatible_source.dxf");
+  const auto output = tmpFile("iso8859_4_compatible_output.dxf");
+  // The historical ISO8859-4 alias uses CP1257: C0 is U+0104 and A1 is
+  // undefined. This control preserves that behavior, not exact ISO decoding.
+  const std::string value = std::string("A") + "\xC0" + "B" + "\xA1" + "C";
+  const std::string content =
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n"
+      "9\n$DWGCODEPAGE\n3\nISO8859-4\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nTEXT\n5\n41\n8\n0\n"
+      "10\n1\n20\n9\n40\n2.5\n1\n" + value + "\n0\nENDSEC\n0\nEOF\n";
+  writeText(source, content);
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  CHECK(singleLineTextAt(graphic, 9.0) == "A\xC4\x84" "BC");
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  RS_Graphic reread;
+  REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(singleLineTextAt(reread, 9.0) == "A\xC4\x84" "BC");
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+
 #ifdef LIBRECAD_SYSTEM_CODEC_TESTS
 TEST_CASE("System codec respects declared UTF-8 in legacy DXF",
           "[system-codec][dxf][codepage]") {
