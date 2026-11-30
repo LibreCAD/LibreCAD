@@ -8141,11 +8141,11 @@ TEST_CASE("DXF TEXT generation follows imported and edited properties",
   const QString saved = dir.path() + "/saved.dxf";
   std::string input = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
       "0\nSECTION\n2\nENTITIES\n";
-  for (int i = 0; i < 3; ++i) {
+  for (int i = 0; i < 4; ++i) {
     input += "0\nTEXT\n5\n" + std::to_string(30 + i) +
         "\n100\nAcDbEntity\n8\n0\n100\nAcDbText\n10\n" + std::to_string(i * 10) +
         "\n20\n0\n30\n0\n40\n1\n1\nTEXT" + std::to_string(i) +
-        "\n71\n" + std::to_string(i == 0 ? 0 : i == 1 ? 2 : 4) + "\n";
+        "\n71\n" + std::to_string(i == 0 ? 0 : i == 1 ? 2 : i == 2 ? 4 : 6) + "\n";
   }
   writeText(source.toStdString(), input + "0\nENDSEC\n0\nEOF\n");
   RS_FilterDXFRW filter;
@@ -8155,20 +8155,25 @@ TEST_CASE("DXF TEXT generation follows imported and edited properties",
   for (RS_Entity *entity : graphic)
     if (entity && entity->rtti() == RS2::EntityText)
       texts.push_back(static_cast<RS_Text *>(entity));
-  REQUIRE(texts.size() == 3);
+  REQUIRE(texts.size() == 4);
   CHECK(texts[0]->getTextGeneration() == RS_TextData::None);
   CHECK(texts[1]->getTextGeneration() == RS_TextData::Backward);
   CHECK(texts[2]->getTextGeneration() == RS_TextData::UpsideDown);
+  CHECK(texts[3]->getTextGeneration() == RS_TextData::BackwardUpsideDown);
+  std::unique_ptr<RS_Entity> copy(texts[3]->clone());
+  REQUIRE(copy->rtti() == RS2::EntityText);
+  CHECK(static_cast<RS_Text *>(copy.get())->getTextGeneration() == RS_TextData::BackwardUpsideDown);
   REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
   CHECK(recordGroupValues(saved.toStdString(), "TEXT", "71") ==
-        std::vector<std::string>{"0", "2", "4"});
+        std::vector<std::string>{"0", "2", "4", "6"});
 
   texts[0]->setTextGeneration(RS_TextData::Backward);
   texts[1]->setTextGeneration(RS_TextData::UpsideDown);
-  texts[2]->setTextGeneration(RS_TextData::None);
+  texts[2]->setTextGeneration(RS_TextData::BackwardUpsideDown);
+  texts[3]->setTextGeneration(RS_TextData::None);
   REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
   CHECK(recordGroupValues(saved.toStdString(), "TEXT", "71") ==
-        std::vector<std::string>{"2", "4", "0"});
+        std::vector<std::string>{"2", "4", "6", "0"});
   RS_Graphic reopened;
   REQUIRE(filter.fileImport(reopened, saved, RS2::FormatDXFRW));
   std::vector<RS_TextData::TextGeneration> generations;
@@ -8176,7 +8181,37 @@ TEST_CASE("DXF TEXT generation follows imported and edited properties",
     if (entity && entity->rtti() == RS2::EntityText)
       generations.push_back(static_cast<RS_Text *>(entity)->getTextGeneration());
   CHECK(generations == std::vector<RS_TextData::TextGeneration>{
-      RS_TextData::Backward, RS_TextData::UpsideDown, RS_TextData::None});
+      RS_TextData::Backward, RS_TextData::UpsideDown,
+      RS_TextData::BackwardUpsideDown, RS_TextData::None});
+}
+
+TEST_CASE("Combined TEXT generation survives edit undo and redo",
+          "[dxf][roundtrip][filter][text][generation][undo]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/source.dxf", saved = dir.path() + "/saved.dxf";
+  writeText(source.toStdString(),
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nTEXT\n5\n30\n100\nAcDbEntity\n8\n0\n"
+      "100\nAcDbText\n10\n0\n20\n0\n40\n1\n1\nBoth\n71\n6\n"
+      "0\nENDSEC\n0\nEOF\n");
+  lc::test::EditableDrawing drawing;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(drawing.m_graphic, source, RS2::FormatDXFRW));
+  auto live = drawing.live<RS_Text>(RS2::EntityText);
+  REQUIRE(live.size() == 1);
+  CHECK(live.front()->getTextGeneration() == RS_TextData::BackwardUpsideDown);
+  drawing.edit(live.front(), [](RS_Text &text) { text.setTextGeneration(RS_TextData::None); });
+  const auto expect = [&](const char *value) {
+    REQUIRE(filter.fileExport(drawing.m_graphic, saved, RS2::FormatDXFRW2010));
+    CHECK(recordGroupValues(saved.toStdString(), "TEXT", "71") == std::vector<std::string>{value});
+  };
+  expect("0");
+  REQUIRE(drawing.m_graphic.undo());
+  expect("6");
+  REQUIRE(drawing.m_graphic.redo());
+  expect("0");
 }
 
 TEST_CASE("DXF filter preserves raw TEXT OCS fields",

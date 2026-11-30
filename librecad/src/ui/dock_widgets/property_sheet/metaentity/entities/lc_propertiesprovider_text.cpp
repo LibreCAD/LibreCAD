@@ -74,7 +74,8 @@ void LC_PropertiesProviderText::doCreateEntitySpecificProperties(LC_PropertyCont
         {
             {RS_TextData::TextGeneration::None, tr("None")},
             {RS_TextData::TextGeneration::Backward, tr("Backward")},
-            {RS_TextData::TextGeneration::UpsideDown, tr("Upside-down")}
+            {RS_TextData::TextGeneration::UpsideDown, tr("Upside-down")},
+            {RS_TextData::TextGeneration::BackwardUpsideDown, tr("Backward and upside-down")}
         }
     };
 

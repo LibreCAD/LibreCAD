@@ -62,7 +62,8 @@ struct RS_TextData {
     enum TextGeneration {
         None, /**< Normal text */
         Backward, /**< Mirrored in X */
-        UpsideDown /**< Mirrored in Y */
+        UpsideDown, /**< Mirrored in Y */
+        BackwardUpsideDown /**< Mirrored in both axes */
     };
 
     /**

@@ -1117,6 +1117,8 @@ QString LC_QuickInfoEntityData::getTextGenerationStr(const RS_TextData::TextGene
             return tr("Mirrored in X");
         case RS_TextData::TextGeneration::UpsideDown:
             return tr("Mirrored in Y");
+        case RS_TextData::TextGeneration::BackwardUpsideDown:
+            return tr("Mirrored in X and Y");
         default:
             return "";
     }

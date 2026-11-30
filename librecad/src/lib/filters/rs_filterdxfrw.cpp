@@ -10043,15 +10043,22 @@ void setMultilineAttribPlacement(DRW_Attrib &attrib, const DRW_MText &mtext,
   attrib.basePoint.y += offset.y;
 }
 
-// Group 71 of a single-line text: 2 backward, 4 upside down. RS_Text holds
-// one of them at most and is read as neither from a record that has both;
-// such a record keeps both while the text is still neither.
-int textGenerationFlags(RS_TextData::TextGeneration generation, int stored) {
-  if (generation == RS_TextData::Backward)
-    return 2;
-  if (generation == RS_TextData::UpsideDown)
-    return 4;
-  return (stored & 6) == 6 ? 6 : 0;
+// DXF group 71 flags for single-line TEXT and ATTRIB.
+RS_TextData::TextGeneration textGenerationFromFlags(int flags) {
+  switch (flags) {
+  case 2: return RS_TextData::Backward;
+  case 4: return RS_TextData::UpsideDown;
+  case 6: return RS_TextData::BackwardUpsideDown;
+  default: return RS_TextData::None;
+  }
+}
+int textGenerationFlags(RS_TextData::TextGeneration generation) {
+  switch (generation) {
+  case RS_TextData::Backward: return 2;
+  case RS_TextData::UpsideDown: return 4;
+  case RS_TextData::BackwardUpsideDown: return 6;
+  default: return 0;
+  }
 }
 
 // The MTEXT embedded in an attribute names no linetype record of its own in
@@ -11575,13 +11582,7 @@ void RS_FilterDXFRW::addInsert(const DRW_Insert &data) {
 
     RS_TextData::VAlign valign = (RS_TextData::VAlign)att->alignV;
     RS_TextData::HAlign halign = (RS_TextData::HAlign)att->alignH;
-    RS_TextData::TextGeneration dir;
-    if (att->textgen == 2)
-      dir = RS_TextData::Backward;
-    else if (att->textgen == 4)
-      dir = RS_TextData::UpsideDown;
-    else
-      dir = RS_TextData::None;
+    const auto dir = textGenerationFromFlags(att->textgen);
 
     QString sty = QString::fromUtf8(att->style.c_str());
     prepareTextStyleName(sty);
@@ -11900,16 +11901,8 @@ void RS_FilterDXFRW::addText(const DRW_Text &data) {
 
   const auto valign = static_cast<RS_TextData::VAlign>(data.alignV);
   const auto halign = static_cast<RS_TextData::HAlign>(data.alignH);
-  RS_TextData::TextGeneration dir;
+  const auto dir = textGenerationFromFlags(data.textgen);
   QString sty = QString::fromUtf8(data.style.c_str());
-
-  if (data.textgen == 2) {
-    dir = RS_TextData::Backward;
-  } else if (data.textgen == 4) {
-    dir = RS_TextData::UpsideDown;
-  } else {
-    dir = RS_TextData::None;
-  }
 
   const QString text =
       toNativeSingleLineString(QString::fromUtf8(data.text.c_str()),
@@ -39385,8 +39378,7 @@ void RS_FilterDXFRW::writeInsert(const RS_Insert *i) {
                 .toStdString();
         attrib.style = source->getStyle().toUtf8().toStdString();
         attrib.angle = source->getAngle() * 180.0 / M_PI;
-        attrib.textgen =
-            textGenerationFlags(source->getTextGeneration(), sidecar.textgen);
+        attrib.textgen = textGenerationFlags(source->getTextGeneration());
       }
       // Of one line or of several: in a DWG the ATTRIB names its text style
       // by the handle of the style's record.
@@ -39611,7 +39603,7 @@ void RS_FilterDXFRW::writeText(RS_Text *t) {
   text.alignH = (DRW_Text::HAlign)t->getHAlign();
   text.alignV = (DRW_Text::VAlign)t->getVAlign();
   text.widthscale = t->getWidthRel();
-  text.textgen = textGenerationFlags(t->getTextGeneration(), 0);
+  text.textgen = textGenerationFlags(t->getTextGeneration());
 
   if (text.alignV != DRW_Text::VBaseLine || text.alignH != DRW_Text::HLeft) {
     //    if (text.alignV != DRW_Text::VBaseLine || text.alignH ==
