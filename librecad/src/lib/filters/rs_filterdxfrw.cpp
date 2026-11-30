@@ -3726,6 +3726,13 @@ bool ac1024LineMaterialDeliveryMatches(const LC_DwgAdvancedMetadata &metadata) {
     switch (publication.m_carrier) {
     case DRW_DwgFramePublication::Carrier::Control:
       if (raw != rawByHandle.end() || publication.m_isEntity || publication.m_isCustomClass) return false;
+      // The selected callback profile delivers no VIEW or UCS members.
+      // Published lists contain non-null decoded handles; emptiness does not
+      // establish the physical count, handle roles, or output disposition.
+      if (publication.m_resolvedType == DRW::DwgViewControlObjectType &&
+          (publication.m_recordName != "VIEW_CONTROL" || !publication.m_controlHandles.empty())) return false;
+      if (publication.m_resolvedType == DRW::DwgUcsControlObjectType &&
+          (publication.m_recordName != "UCS_CONTROL" || !publication.m_controlHandles.empty())) return false;
       ++controls[publication.m_resolvedType];
       break;
     case DRW_DwgFramePublication::Carrier::Typed:

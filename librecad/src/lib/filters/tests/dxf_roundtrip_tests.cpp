@@ -21994,6 +21994,13 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     struct StageFilter final : RS_FilterDXFRW {
         std::size_t finalizations = 0;
         std::function<void()> afterObjects;
+        bool mutateEmptyControl = false;
+        void addDwgFramePublication(const DRW_DwgFramePublication &source) override {
+            auto value = source;
+            if (mutateEmptyControl && value.m_resolvedType == DRW::DwgViewControlObjectType)
+                value.m_controlHandles.push_back(0xABCDEu);
+            RS_FilterDXFRW::addDwgFramePublication(value);
+        }
 #ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
         int evidenceMutation = 0;
         void addDwgPhysicalSourceEvidence(const DRW_DwgPhysicalSourceEvidence &source) override {
@@ -22699,6 +22706,31 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     alteredRaw.push_back(savedRaw);
     CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(altered));
     CHECK(lcAc1024LineMaterialDeliveryForTest(metadata));
+    auto alteredControls = metadata;
+    auto& controlFrames = const_cast<std::vector<DRW_DwgFramePublication>&>(alteredControls.dwgFramePublications());
+    for (const auto type : {DRW::DwgViewControlObjectType, DRW::DwgUcsControlObjectType}) {
+        const auto control = std::find_if(controlFrames.begin(), controlFrames.end(),
+            [type](const auto& frame) { return frame.m_resolvedType == type; });
+        REQUIRE(control != controlFrames.end());
+        const auto original = *control;
+        REQUIRE(original.m_controlHandles.empty());
+        control->m_controlHandles.push_back(0xABCDEu);
+        CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredControls));
+        *control = original;
+        control->m_recordName = "OTHER_CONTROL";
+        CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredControls));
+        *control = original;
+        CHECK(lcAc1024LineMaterialDeliveryForTest(alteredControls));
+        auto duplicateControl = alteredControls;
+        auto& duplicates = const_cast<std::vector<DRW_DwgFramePublication>&>(duplicateControl.dwgFramePublications());
+        duplicates.push_back(original);
+        CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(duplicateControl));
+        auto missingControl = alteredControls;
+        auto& missing = const_cast<std::vector<DRW_DwgFramePublication>&>(missingControl.dwgFramePublications());
+        missing.erase(std::find_if(missing.begin(), missing.end(),
+            [type](const auto& frame) { return frame.m_resolvedType == type; }));
+        CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(missingControl));
+    }
     auto alteredKinds = metadata;
     auto& kindFrames = const_cast<std::vector<DRW_DwgFramePublication>&>(alteredKinds.dwgFramePublications());
     const auto lineFrame = std::find_if(kindFrames.begin(), kindFrames.end(),
@@ -23192,6 +23224,15 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
         CHECK(swapped.dwgAdvancedMetadata().dwgPhysicalSourceReceipt() == nullptr);
     }
 #endif
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR) && defined(LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK)
+    filter.mutateEmptyControl = true;
+    RS_Graphic badControlImport;
+    REQUIRE(filter.fileImport(badControlImport, QString::fromUtf8(input), RS2::FormatDWG2010));
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(badControlImport.dwgAdvancedMetadata()));
+    CHECK_FALSE(filter.fileExport(badControlImport, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    CHECK(preserved());
+    filter.mutateEmptyControl = false;
+#endif
     RS_Graphic retryImport;
     REQUIRE(filter.fileImport(retryImport, QString::fromUtf8(input), RS2::FormatDWG2010));
     REQUIRE(retryImport.dwgAdvancedMetadata().dwgHeaderMaterialSource());
@@ -23206,6 +23247,8 @@ TEST_CASE("Bind generated DWG material plot-style companion source",
     CHECK(lcAc1024LtypeControlForTest(retryImport.dwgAdvancedMetadata()));
 #ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
     CHECK(lcAc1024LineMaterialDeliveryForTest(retryImport.dwgAdvancedMetadata()));
+    CHECK_FALSE(filter.fileExport(retryImport, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    CHECK(preserved());
 #else
     CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(retryImport.dwgAdvancedMetadata()));
 #endif
