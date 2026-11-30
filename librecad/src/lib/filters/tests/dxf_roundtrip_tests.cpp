@@ -24831,3 +24831,124 @@ TEST_CASE("Physical DWG evidence is correlated with unique completed frame cover
   changed.clear();
   CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
 }
+
+TEST_CASE("INSERT stretch selects insertion and XDATA positions independently",
+          "[dxf][roundtrip][filter][insert][stretch]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  QString path = dir.path() + "/in.dxf";
+  std::ofstream out(path.toStdString());
+  out << "0\nSECTION\n2\nHEADER\n9\n$"
+         "ACADVER\n1\nAC1009\n0\nENDSEC\n0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nAP"
+         "PID\n70\n1\n0\nAPPID\n2\nTESTAPP\n70\n0\n0\nENDTAB\n0\nENDSEC\n0\nSEC"
+         "TION\n2\nBLOCKS\n"
+         "0\nBLOCK\n8\n0\n2\nORIGIN\n70\n0\n10\n0\n20\n0\n30\n0\n3\nORIGIN\n1\n"
+         "\n0\nLINE\n8\n0\n10\n0\n20\n0\n11\n20\n21\n0\n0\nENDBLK\n8\n0\n"
+         "0\nBLOCK\n8\n0\n2\nOFFSET\n70\n0\n10\n0\n20\n0\n30\n0\n3\nOFFSET\n1\n"
+         "\n0\nLINE\n8\n0\n10\n10\n20\n0\n11\n20\n21\n0\n0\nENDBLK\n8\n0\n0\nEN"
+         "DSEC\n"
+         "0\nSECTION\n2\nENTITIES\n0\nINSERT\n8\n0\n2\nORIGIN\n10\n0\n20\n0\n10"
+         "01\nTESTAPP\n1011\n0\n1021\n0\n1031\n0\n0\nINSERT\n8\n0\n2\nOFFSET\n1"
+         "0\n0\n20\n0\n1001\nTESTAPP\n1011\n15\n1021\n0\n1031\n0\n0\nENDSEC\n0"
+         "\nEOF\n";
+  out.close();
+  RS_Graphic g;
+  RS_FilterDXFRW f;
+  REQUIRE(f.fileImport(g, path, RS2::FormatDXFRW));
+  RS_Insert *a = nullptr, *b = nullptr;
+  for (auto *e : g)
+    if (e && e->rtti() == RS2::EntityInsert) {
+      auto *i = static_cast<RS_Insert *>(e);
+      if (i->getName() == "ORIGIN")
+        a = i;
+      if (i->getName() == "OFFSET")
+        b = i;
+    }
+  REQUIRE(a);
+  REQUIRE(b);
+  a->stretch(RS_Vector(-1, -1), RS_Vector(1, 1), RS_Vector(0, 2));
+  b->stretch(RS_Vector(9, -1), RS_Vector(21, 1), RS_Vector(0, 2));
+  CHECK(a->getInsertionPoint().y == 2);
+  CHECK(b->getInsertionPoint().y == 0);
+  for (auto *e : {a, b}) {
+    int found = 0;
+    for (const auto &v : e->getDrwExtData())
+      if (v && v->code() == 1011 && v->content.v) {
+        CHECK(v->content.v->y == 2);
+        ++found;
+      }
+    CHECK(found == 1);
+  }
+  // Expanded children are rebuilt; the independent source block is unchanged.
+  REQUIRE(a->getBlockForInsert());
+  const RS_Entity *child = a->getBlockForInsert()->firstEntity();
+  REQUIRE(child);
+  REQUIRE(child->rtti() == RS2::EntityLine);
+  CHECK(static_cast<const RS_Line *>(child)->getStartpoint().y == 0);
+  const RS_Entity *expanded = a->firstEntity();
+  REQUIRE(expanded);
+  REQUIRE(expanded->rtti() == RS2::EntityLine);
+  CHECK(static_cast<const RS_Line *>(expanded)->getStartpoint().y == 2);
+  const auto before = b->getInsertionPoint();
+  for (double z : {1.0, std::numeric_limits<double>::infinity(),
+                   std::numeric_limits<double>::quiet_NaN()}) {
+    b->stretch(RS_Vector(9, -1), RS_Vector(21, 3), RS_Vector(0, 2, z));
+    CHECK_FALSE(b->lastSourceEditSucceeded());
+    CHECK(b->getInsertionPoint().y == before.y);
+    for (const auto &value : b->getDrwExtData())
+      if (value && value->code() == 1011 && value->content.v)
+        CHECK(value->content.v->y == 2);
+  }
+  b->stretch(RS_Vector(9, -1), RS_Vector(21, 3), RS_Vector(0, 0));
+  CHECK(b->lastSourceEditSucceeded());
+  CHECK(b->getInsertionPoint().y == before.y);
+  b->stretch(RS_Vector(100, 100), RS_Vector(110, 110), RS_Vector(0, 2));
+  CHECK(b->lastSourceEditSucceeded());
+  CHECK(b->getInsertionPoint().y == before.y);
+  for (const auto &value : b->getDrwExtData())
+    if (value && value->code() == 1011 && value->content.v)
+      CHECK(value->content.v->y == 2);
+  RS_InsertData invalid = a->getData();
+  invalid.angle = std::numeric_limits<double>::quiet_NaN();
+  RS_Insert retry(&g, invalid);
+  retry.setDrwExtData(b->getDrwExtData());
+  retry.stretch(RS_Vector(-1, -1), RS_Vector(1, 3), RS_Vector(0, 2));
+  CHECK_FALSE(retry.lastSourceEditSucceeded());
+  CHECK(retry.getInsertionPoint().y == invalid.insertionPoint.y);
+  for (const auto &v : retry.getDrwExtData())
+    if (v && v->code() == 1011 && v->content.v)
+      CHECK(v->content.v->y == 2);
+  retry.setAngle(0);
+  retry.stretch(RS_Vector(-1, -1), RS_Vector(1, 3), RS_Vector(0, 2));
+  CHECK(retry.lastSourceEditSucceeded());
+  CHECK(retry.getInsertionPoint().y == invalid.insertionPoint.y + 2);
+  // Axial negative extrusion stores the insertion X coordinate in OCS.
+  RS_InsertData negative = a->getData();
+  negative.insertionPoint = RS_Vector(5, 0);
+  negative.extrusion = RS_Vector(0, 0, -1);
+  RS_Insert mirrored(&g, negative);
+  mirrored.stretch(RS_Vector(-6, -1), RS_Vector(-4, 1), RS_Vector(2, 0));
+  CHECK(mirrored.lastSourceEditSucceeded());
+  CHECK(mirrored.getInsertionPoint().x == 3);
+  const QString saved = dir.path() + "/saved.dxf";
+  REQUIRE(f.fileExport(g, saved, RS2::FormatDXFRW2010));
+  RS_Graphic reopened;
+  RS_FilterDXFRW reader;
+  REQUIRE(reader.fileImport(reopened, saved, RS2::FormatDXFRW));
+  int checked = 0;
+  for (auto *entity : reopened) {
+    if (!entity || entity->rtti() != RS2::EntityInsert)
+      continue;
+    const auto *insert = static_cast<const RS_Insert *>(entity);
+    if (insert->getName() != "ORIGIN" && insert->getName() != "OFFSET")
+      continue;
+    CHECK(insert->getInsertionPoint().y ==
+          (insert->getName() == "ORIGIN" ? 2 : 0));
+    for (const auto &value : insert->getDrwExtData())
+      if (value && value->code() == 1011 && value->content.v)
+        CHECK(value->content.v->y == 2);
+    ++checked;
+  }
+  CHECK(checked == 2);
+}

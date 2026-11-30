@@ -255,6 +255,8 @@ public:
     }
 
     void move(const RS_Vector& offset) override;
+    void stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner,
+                 const RS_Vector& offset) override;
     void rotate(const RS_Vector& center, double angle) override;
     void rotate(const RS_Vector& center, const RS_Vector& angleVector) override;
     void scale(const RS_Vector& center, const RS_Vector& factor) override;
@@ -263,6 +265,8 @@ public:
     friend std::ostream& operator <<(std::ostream& os, const RS_Insert& i);
 
 protected:
+    bool prepareSourceEdit(const LC_InsertTransform& edit, const char* operation,
+                           RS_InsertData& transformed);
     void applySourceEdit(const LC_InsertTransform& edit, const char* operation);
     void setLastSourceEditStatus(LC_InsertSourceEditStatus status) noexcept {
         m_lastSourceEditStatus = status;

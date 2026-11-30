@@ -1139,6 +1139,7 @@ void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
     return;
   auto updated = data;
   bool changed = false;
+  bool updatedNeedsReview = needsReview;
   SidecarContext context;
   for (auto& item : updated) {
     if (!item) continue;
@@ -1147,7 +1148,7 @@ void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
           (context.roles == lc::drwsidecar::Roles::Unqualified ||
            (context.roles == lc::drwsidecar::Roles::Plane && !planeTranslationSafe && !planeSafe) ||
            (context.roles == lc::drwsidecar::Roles::Snapshot && !planeTranslationSafe)))
-        needsReview = true;
+        updatedNeedsReview = true;
       continue;
     }
     if (context.roles == lc::drwsidecar::Roles::Plane ||
@@ -1158,7 +1159,7 @@ void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
     if (context.roles == lc::drwsidecar::Roles::Corners) {
       if (code < 1010 || code > 1013) continue;
       if (item->type() != DRW_Variant::COORD || !item->content.v) {
-        needsReview = true;
+        updatedNeedsReview = true;
         continue;
       }
       code = 1011; // each source corner is a world-space position
@@ -1175,6 +1176,8 @@ void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
   }
   if (changed)
     data.swap(updated);
+  // Some existing transforms also mark review from their callback.
+  needsReview = needsReview || updatedNeedsReview;
 }
 } // namespace
 

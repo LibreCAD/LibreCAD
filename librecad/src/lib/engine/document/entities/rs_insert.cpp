@@ -715,6 +715,36 @@ void RS_Insert::move(const RS_Vector& offset) {
     }
 }
 
+void RS_Insert::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner,
+                        const RS_Vector& offset) {
+    LC_InsertTransform edit;
+    if (offset.z != 0.0 || !LC_InsertTransform::translation(offset, edit)) {
+        setLastSourceEditStatus(LC_InsertSourceEditStatus::InvalidEdit);
+        return;
+    }
+    RS_InsertData transformed;
+    if (!prepareSourceEdit(edit, "stretch", transformed))
+        return;
+    if (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0) {
+        setLastSourceEditStatus(LC_InsertSourceEditStatus::Ok);
+        return;
+    }
+
+    // XDATA world positions are selected independently of the INSERT point.
+    stretchDrwExtData(firstCorner, secondCorner, offset);
+    RS_Vector insertionPoint = m_data.insertionPoint;
+    if (m_data.extrusion.z < 0.0)
+        insertionPoint.x = -insertionPoint.x;
+    if (insertionPoint.isInWindow(firstCorner, secondCorner)) {
+        // A translation changes only these scalar fields; committing them
+        // cannot allocate after the staged XDATA update.
+        m_data.insertionPoint = transformed.insertionPoint;
+        m_data.angle = transformed.angle;
+        update();
+    }
+    setLastSourceEditStatus(LC_InsertSourceEditStatus::Ok);
+}
+
 void RS_Insert::rotate(const RS_Vector& center, double angle) {
     LC_InsertTransform edit;
     if (LC_InsertTransform::rotation(center, angle, edit))
@@ -758,15 +788,22 @@ void RS_Insert::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2)
     }
 }
 
-void RS_Insert::applySourceEdit(const LC_InsertTransform& edit, const char* operation) {
-    RS_InsertData transformed;
+bool RS_Insert::prepareSourceEdit(const LC_InsertTransform& edit, const char* operation,
+                                  RS_InsertData& transformed) {
     const auto status = lcApplyInsertSourceEdit(m_data, edit, transformed);
     if (status != LC_InsertSourceEditStatus::Ok) {
         setLastSourceEditStatus(status);
         RS_DEBUG->print(RS_Debug::D_ERROR, "RS_Insert::%s: source transform rejected: %s",
                         operation, lcInsertSourceEditStatusName(status));
-        return;
+        return false;
     }
+    return true;
+}
+
+void RS_Insert::applySourceEdit(const LC_InsertTransform& edit, const char* operation) {
+    RS_InsertData transformed;
+    if (!prepareSourceEdit(edit, operation, transformed))
+        return;
     m_data = std::move(transformed);
     setLastSourceEditStatus(LC_InsertSourceEditStatus::Ok);
     update();
