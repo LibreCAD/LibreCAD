@@ -26,6 +26,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <cmath>
+#include <cstring>
 #include <limits>
 #include <memory>
 #include <vector>
@@ -42,6 +43,27 @@ using Catch::Approx;
 namespace {
     bool compareVector(const RS_Vector& va, const RS_Vector& vb, double tol = 1e-4) {
         return va.distanceTo(vb) <= tol;
+    }
+    bool sameDoubleBits(const double& a, const double& b) {
+        return std::memcmp(&a, &b, sizeof(double)) == 0;
+    }
+    bool samePointBits(const RS_Vector& a, const RS_Vector& b) {
+        return a.valid == b.valid && sameDoubleBits(a.x, b.x) &&
+               sameDoubleBits(a.y, b.y) && sameDoubleBits(a.z, b.z);
+    }
+    bool samePointsBits(const std::vector<RS_Vector>& a, const std::vector<RS_Vector>& b) {
+        if (a.size() != b.size()) return false;
+        for (size_t i = 0; i < a.size(); ++i) {
+            if (!samePointBits(a[i], b[i])) return false;
+        }
+        return true;
+    }
+    bool sameDoublesBits(const std::vector<double>& a, const std::vector<double>& b) {
+        if (a.size() != b.size()) return false;
+        for (size_t i = 0; i < a.size(); ++i) {
+            if (!sameDoubleBits(a[i], b[i])) return false;
+        }
+        return true;
     }
 }
 
@@ -303,6 +325,96 @@ TEST_CASE("Weight and knot edits invalidate only changed fit definitions", "[RS_
     }
 }
 
+TEST_CASE("Single knot no-op preserves a clamped fit spline", "[RS_Spline][fit-points]") {
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}});
+    REQUIRE(spline.validate());
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = {1., 0.};
+    spline.getData().fitEndTangent = {0., 1.};
+    const auto knots = spline.getData().knotslist;
+    const auto original = spline.getData();
+    const auto before = spline.getPointAt(knots[4]);
+    REQUIRE(before.valid);
+    REQUIRE(spline.count() > 0);
+    spline.clear();
+    REQUIRE(spline.count() == 0);
+
+    SECTION("first clamped knot") { spline.setKnot(0, knots[0]); }
+    SECTION("interior knot") { spline.setKnot(4, knots[4]); }
+    SECTION("last clamped knot") { spline.setKnot(knots.size() - 1, knots.back()); }
+
+    CHECK(spline.validate());
+    CHECK(sameDoublesBits(spline.getData().knotslist, original.knotslist));
+    CHECK(sameDoublesBits(spline.getData().weights, original.weights));
+    CHECK(samePointsBits(spline.getData().controlPoints, original.controlPoints));
+    CHECK(samePointsBits(spline.getData().fitPoints, original.fitPoints));
+    CHECK(spline.getData().fitTangentsConstrained == original.fitTangentsConstrained);
+    CHECK(samePointBits(spline.getData().fitStartTangent, original.fitStartTangent));
+    CHECK(samePointBits(spline.getData().fitEndTangent, original.fitEndTangent));
+    const auto after = spline.getPointAt(knots[4]);
+    CHECK(after.valid);
+    CHECK(after.x == before.x);
+    CHECK(after.y == before.y);
+    CHECK(spline.count() > 0); // no-op still rebuilds the display
+}
+
+TEST_CASE("Out-of-range single knot setter leaves spline and display untouched", "[RS_Spline]") {
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}});
+    REQUIRE(spline.validate());
+    spline.getData().fitTangentsConstrained = true;
+    const auto knots = spline.getData().knotslist;
+    spline.clear();
+    spline.setKnot(knots.size(), 1.);
+    CHECK(spline.getData().knotslist == knots);
+    CHECK(spline.getData().fitTangentsConstrained);
+    CHECK(spline.count() == 0);
+}
+
+TEST_CASE("Single knot no-op preserves exact floating-point representations", "[RS_Spline][fit-points][knot-bits]") {
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}});
+    REQUIRE(spline.validate());
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = {1., 0.};
+    spline.getData().fitEndTangent = {0., 1.};
+
+    size_t index = 0;
+    SECTION("negative zero") {
+        spline.getData().knotslist[index] = -0.0;
+        REQUIRE(std::signbit(spline.getData().knotslist[index]));
+    }
+    SECTION("quiet NaN") {
+        index = 4;
+        spline.getData().knotslist[index] = std::numeric_limits<double>::quiet_NaN();
+    }
+    SECTION("positive infinity") {
+        index = 4;
+        spline.getData().knotslist[index] = std::numeric_limits<double>::infinity();
+    }
+    const auto original = spline.getData();
+    spline.setKnot(index, spline.getData().knotslist[index]);
+    CHECK(sameDoublesBits(spline.getData().knotslist, original.knotslist));
+    CHECK(sameDoublesBits(spline.getData().weights, original.weights));
+    CHECK(samePointsBits(spline.getData().controlPoints, original.controlPoints));
+    CHECK(samePointsBits(spline.getData().fitPoints, original.fitPoints));
+    CHECK(spline.getData().fitTangentsConstrained == original.fitTangentsConstrained);
+    CHECK(samePointBits(spline.getData().fitStartTangent, original.fitStartTangent));
+    CHECK(samePointBits(spline.getData().fitEndTangent, original.fitEndTangent));
+}
+
+TEST_CASE("Different signed zero is not a bit-identical knot no-op", "[RS_Spline][knot-bits]") {
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}});
+    REQUIRE(spline.validate());
+    spline.getData().knotslist[0] = -0.0;
+    spline.getData().fitTangentsConstrained = true;
+    spline.setKnot(0, 0.0);
+    CHECK_FALSE(std::signbit(spline.getData().knotslist[0]));
+    CHECK_FALSE(spline.getData().fitTangentsConstrained);
+}
+
 TEST_CASE("Wrapped spline no-op setters preserve its original knot and weight tails",
           "[RS_Spline][fit-points][nonuniform]") {
     RS_SplineData data(3, true);
@@ -321,9 +433,20 @@ TEST_CASE("Wrapped spline no-op setters preserve its original knot and weight ta
     REQUIRE(spline.getData().knotslist == data.knotslist);
     REQUIRE(spline.getData().weights == data.weights);
     REQUIRE(spline.getData().controlPoints[5].x == data.controlPoints[5].x);
+    const auto original = spline.getData();
     const RS_Vector before = spline.getPointAt(8.5);
     REQUIRE(before.valid);
 
+    SECTION("single first knot matches bitwise") {
+        spline.setKnot(0, spline.getData().knotslist[0]);
+    }
+    SECTION("single interior knot matches bitwise") {
+        spline.setKnot(4, spline.getData().knotslist[4]);
+    }
+    SECTION("single wrapped-tail knot matches bitwise") {
+        const auto last = spline.getData().knotslist.size() - 1;
+        spline.setKnot(last, spline.getData().knotslist[last]);
+    }
     SECTION("full knot vector aliases existing nonuniform wrapped data") {
         spline.setKnotVector(spline.getData().knotslist);
     }
@@ -345,11 +468,13 @@ TEST_CASE("Wrapped spline no-op setters preserve its original knot and weight ta
         spline.setKnotVector(invalid);
     }
     CHECK(spline.validate());
-    CHECK(spline.getData().knotslist == data.knotslist);
-    CHECK(spline.getData().weights == data.weights);
-    CHECK(spline.getData().controlPoints[5].x == data.controlPoints[5].x);
-    CHECK(spline.getData().fitPoints.size() == data.fitPoints.size());
-    CHECK(spline.getData().fitTangentsConstrained);
+    CHECK(sameDoublesBits(spline.getData().knotslist, original.knotslist));
+    CHECK(sameDoublesBits(spline.getData().weights, original.weights));
+    CHECK(samePointsBits(spline.getData().controlPoints, original.controlPoints));
+    CHECK(samePointsBits(spline.getData().fitPoints, original.fitPoints));
+    CHECK(spline.getData().fitTangentsConstrained == original.fitTangentsConstrained);
+    CHECK(samePointBits(spline.getData().fitStartTangent, original.fitStartTangent));
+    CHECK(samePointBits(spline.getData().fitEndTangent, original.fitEndTangent));
     const RS_Vector after = spline.getPointAt(8.5);
     CHECK(after.x == before.x);
     CHECK(after.y == before.y);

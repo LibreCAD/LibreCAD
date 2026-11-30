@@ -1268,6 +1268,10 @@ void RS_Spline::setControlPoint(const size_t i, const RS_Vector &v) {
 }
 void RS_Spline::setKnot(const size_t i, const double k) {
   if (i < m_data.knotslist.size()) {
+    if (sameDoubleBits(m_data.knotslist[i], k)) {
+      update();
+      return;
+    }
     m_data.clearFitTangents();
     m_data.knotslist[i] = k;
     LC_SplineHelper::ensureMonotonic(m_data.knotslist);
