@@ -54,6 +54,54 @@ namespace {
         return std::memcmp(&a, &b, sizeof(double)) == 0;
     }
 
+    bool samePointBits(const RS_Vector& a, const RS_Vector& b) {
+        return a.valid == b.valid && sameDoubleBits(a.x, b.x) &&
+               sameDoubleBits(a.y, b.y) && sameDoubleBits(a.z, b.z);
+    }
+
+    // Consecutive deduplication and the closed repeated-endpoint removal in
+    // fitControlPoints cannot remove a distinct position. Keep incomplete
+    // fits on the existing update path, including alternating closed fits.
+    bool hasEnoughFitPoints(const LC_SplinePointsData& data) {
+        const auto sameXYZ = [](const RS_Vector& a, const RS_Vector& b) {
+            return a.x == b.x && a.y == b.y && a.z == b.z;
+        };
+        const RS_Vector* first = nullptr;
+        const RS_Vector* secondDistinct = nullptr;
+        for (const auto& point : data.splinePoints) {
+            if (!first) first = &point;
+            else if (!sameXYZ(*first, point)) {
+                if (!data.closed) return true;
+                if (!secondDistinct) secondDistinct = &point;
+                else if (!sameXYZ(*secondDistinct, point)) return true;
+            }
+        }
+        return false;
+    }
+
+    // A nonzero transform can round away at every stored point. Do not refit
+    // in that case. Keep the existing empty-net fallback and invalid paths.
+    template <typename PointTransform, typename TangentTransform>
+    bool transformRoundsAway(const LC_SplinePointsData& data,
+                             PointTransform pointTransform,
+                             TangentTransform tangentTransform) {
+        if (data.controlPoints.empty() || !finiteValidGeometry(data)) return false;
+        if (!data.cut && !data.useControlPoints && !hasEnoughFitPoints(data)) return false;
+        const auto pointUnchanged = [&](const RS_Vector& point) {
+            RS_Vector transformed = point;
+            pointTransform(transformed);
+            return samePointBits(point, transformed);
+        };
+        if (!std::all_of(data.splinePoints.begin(), data.splinePoints.end(), pointUnchanged) ||
+            !std::all_of(data.controlPoints.begin(), data.controlPoints.end(), pointUnchanged)) return false;
+        const auto tangentUnchanged = [&](const RS_Vector& tangent) {
+            RS_Vector transformed = tangent;
+            tangentTransform(transformed);
+            return samePointBits(tangent, transformed);
+        };
+        return tangentUnchanged(data.fitStartTangent) && tangentUnchanged(data.fitEndTangent);
+    }
+
     void transformTangentByMirror(RS_Vector& tangent, const RS_Vector& axisStart,
                                   const RS_Vector& axisEnd) {
         RS_Vector origin{0.0, 0.0, 0.0};
@@ -695,6 +743,11 @@ RS_Vector LC_SplinePoints::getStartpoint() const {
         return RS_Vector(false);
     }
 
+    // In control mode the displayed curve uses the control net even if an
+    // inactive fit-point list is also present.
+    if (m_data.useControlPoints && !m_data.controlPoints.empty()) {
+        return m_data.controlPoints.front();
+    }
     const std::vector<RS_Vector>& pts = getPoints();
     if (!pts.empty()) {
         return pts.front();
@@ -711,6 +764,9 @@ RS_Vector LC_SplinePoints::getEndpoint() const {
         return RS_Vector(false);
     }
 
+    if (m_data.useControlPoints && !m_data.controlPoints.empty()) {
+        return m_data.controlPoints.back();
+    }
     const std::vector<RS_Vector>& pts = getPoints();
     if (!pts.empty()) {
         return pts.back();
@@ -1377,6 +1433,11 @@ void LC_SplinePoints::move(const RS_Vector& offset) {
         calculateBorders();
         return;
     }
+    if (finiteValidPoint(displacement) && transformRoundsAway(m_data,
+        [&](RS_Vector& point) { point.move(displacement); }, [](RS_Vector&) {})) {
+        calculateBorders();
+        return;
+    }
     for (auto& v : m_data.splinePoints) {
         v.move(displacement);
     }
@@ -1398,6 +1459,12 @@ void LC_SplinePoints::rotate(const RS_Vector& center, const RS_Vector& angleVect
         calculateBorders();
         return;
     }
+    if (finiteValidPoint(pivot) && finiteValidPoint(rotation) && transformRoundsAway(m_data,
+        [&](RS_Vector& point) { point.rotate(pivot, rotation); },
+        [&](RS_Vector& tangent) { tangent.rotate(RS_Vector{0.0, 0.0, 0.0}, rotation); })) {
+        calculateBorders();
+        return;
+    }
     for (auto& v : m_data.splinePoints) {
         v.rotate(pivot, rotation);
     }
@@ -1416,6 +1483,12 @@ void LC_SplinePoints::scale(const RS_Vector& center, const RS_Vector& factor) {
         finiteValidGeometry(m_data) &&
         sameDoubleBits(m_data.fitStartTangent.z, m_data.fitStartTangent.z * scaling.z) &&
         sameDoubleBits(m_data.fitEndTangent.z, m_data.fitEndTangent.z * scaling.z)) {
+        calculateBorders();
+        return;
+    }
+    if (finiteValidPoint(pivot) && finiteValidPoint(scaling) && transformRoundsAway(m_data,
+        [&](RS_Vector& point) { point.scale(pivot, scaling); },
+        [&](RS_Vector& tangent) { transformTangentByScale(tangent, scaling); })) {
         calculateBorders();
         return;
     }
@@ -1448,6 +1521,11 @@ void LC_SplinePoints::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisP
 
 RS_Entity& LC_SplinePoints::shear(const double k) {
     if (k == 0.0 && finiteValidGeometry(m_data)) {
+        calculateBorders();
+        return *this;
+    }
+    if (std::isfinite(k) && transformRoundsAway(m_data,
+        [&](RS_Vector& point) { point.shear(k); }, [&](RS_Vector& tangent) { tangent.shear(k); })) {
         calculateBorders();
         return *this;
     }

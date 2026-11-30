@@ -30,6 +30,7 @@
 #include <vector>
 
 #include "lc_splinepoints.h"
+#include "lc_parabola.h"
 #include "rs_vector.h"
 
 using Catch::Approx;
@@ -587,6 +588,124 @@ TEST_CASE("LC_SplinePoints: open control-net spline ends at its first and last c
     }
 }
 
+TEST_CASE("Open spline endpoints follow the active control net",
+          "[spline][LC_SplinePoints][active-endpoints]") {
+    LC_SplinePointsData data(false, false);
+    data.useControlPoints = true;
+    data.controlPoints = {{10., 20.}, {12., 24.}, {15., 19.}};
+    data.splinePoints = {{1., 2.}, {3., 4.}, {5., 6.}};
+    LC_SplinePoints spline(nullptr, data);
+    const auto checkEndpoints = [&] {
+        const LC_CurveJet start = jetAt(spline, 0., LC_CurveEvaluationSide::Right);
+        const LC_CurveJet end = jetAt(spline, double(spline.getSegmentCount()),
+                                      LC_CurveEvaluationSide::Left);
+        CHECK(near(spline.getStartpoint(), start.point));
+        CHECK(near(spline.getEndpoint(), end.point));
+    };
+    checkEndpoints();
+    double distance = -1.;
+    RS_Entity* nearestEntity = nullptr;
+    CHECK(near(spline.getNearestEndpoint(RS_Vector{1., 2.}, &nearestEntity, &distance),
+               RS_Vector{10., 20.}));
+    CHECK(nearestEntity == &spline);
+    CHECK(distance == Approx(RS_Vector{1., 2.}.distanceTo(RS_Vector{10., 20.})));
+    CHECK(near(spline.getNearestEndpoint(RS_Vector{15., 19.}), RS_Vector{15., 19.}));
+    spline.move({1., -2.});
+    checkEndpoints();
+    CHECK(near(spline.getStartpoint(), RS_Vector{11., 18.}));
+    CHECK(near(spline.getEndpoint(), RS_Vector{16., 17.}));
+    spline.setClosed(true);
+    CHECK_FALSE(spline.getStartpoint().valid);
+    CHECK_FALSE(spline.getEndpoint().valid);
+}
+
+TEST_CASE("Control-mode endpoint fallbacks retain existing spline semantics",
+          "[spline][LC_SplinePoints][active-endpoints]") {
+    const std::vector<RS_Vector> controls{{10., 20.}, {12., 24.}, {15., 19.}, {20., 16.}};
+    for (size_t count = 1; count <= controls.size(); ++count) {
+        for (bool cut : {false, true}) {
+            INFO("controls=" << count << " cut=" << cut);
+            LC_SplinePointsData data(false, cut);
+            data.useControlPoints = true;
+            data.controlPoints.assign(controls.begin(), controls.begin() + count);
+            data.splinePoints = {{1., 2.}, {3., 4.}, {5., 6.}};
+            LC_SplinePoints spline(nullptr, data);
+            CHECK(near(spline.getStartpoint(), controls.front()));
+            CHECK(near(spline.getEndpoint(), controls[count - 1]));
+            const auto start = jetAt(spline, 0., LC_CurveEvaluationSide::Right);
+            const auto end = jetAt(spline, double(spline.getSegmentCount()), LC_CurveEvaluationSide::Left);
+            CHECK(near(spline.getStartpoint(), start.point));
+            CHECK(near(spline.getEndpoint(), end.point));
+        }
+    }
+    SECTION("empty control net retains fit fallback") {
+        LC_SplinePointsData data(false, false);
+        data.useControlPoints = true;
+        data.splinePoints = {{1., 2.}, {3., 4.}};
+        const LC_SplinePoints spline(nullptr, data);
+        CHECK(near(spline.getStartpoint(), data.splinePoints.front()));
+        CHECK(near(spline.getEndpoint(), data.splinePoints.back()));
+    }
+    SECTION("fit-mode endpoints and transform remain unchanged") {
+        LC_SplinePointsData data(false, false);
+        data.splinePoints = {{1., 2.}, {3., 4.}, {5., 6.}};
+        LC_SplinePoints spline(nullptr, data);
+        CHECK(near(spline.getStartpoint(), data.splinePoints.front()));
+        CHECK(near(spline.getEndpoint(), data.splinePoints.back()));
+        spline.move({1., -2.});
+        CHECK(near(spline.getStartpoint(), RS_Vector{2., 0.}));
+        CHECK(near(spline.getEndpoint(), RS_Vector{6., 4.}));
+    }
+    SECTION("cut fit-mode uses retained controls") {
+        LC_SplinePointsData data(false, true);
+        data.useControlPoints = false;
+        data.splinePoints = {{1., 2.}, {3., 4.}};
+        LC_SplinePoints spline(nullptr, data);
+        spline.getData().controlPoints = controls;
+        spline.update();
+        CHECK(near(spline.getStartpoint(), controls.front()));
+        CHECK(near(spline.getEndpoint(), controls.back()));
+    }
+    SECTION("parabola endpoints remain unchanged") {
+        const LC_ParabolaData data({RS_Vector{0., 0.}, RS_Vector{1., 2.}, RS_Vector{2., 0.}});
+        REQUIRE(data.isValid());
+        LC_Parabola parabola(nullptr, data);
+        CHECK(near(parabola.getStartpoint(), data.m_controlPoints.front()));
+        CHECK(near(parabola.getEndpoint(), data.m_controlPoints.back()));
+        parabola.move({3., 4.});
+        CHECK(near(parabola.getStartpoint(), RS_Vector{3., 4.}));
+        CHECK(near(parabola.getEndpoint(), RS_Vector{5., 4.}));
+        parabola.scale({0., 0.}, {2., 3.});
+        CHECK(near(parabola.getStartpoint(), RS_Vector{6., 12.}));
+        CHECK(near(parabola.getEndpoint(), RS_Vector{10., 12.}));
+    }
+}
+
+TEST_CASE("Control-mode endpoints follow the current net after update and transform",
+          "[spline][LC_SplinePoints][active-endpoints]") {
+    const std::vector<RS_Vector> controls{{10., 20.}, {12., 24.}, {15., 19.}, {20., 16.}};
+    for (const size_t count : {size_t{1}, size_t{2}, size_t{4}}) {
+        INFO("controls=" << count);
+        LC_SplinePointsData data(false, false);
+        data.useControlPoints = true;
+        data.controlPoints.assign(controls.begin(), controls.begin() + count);
+        data.splinePoints = {{0., 0.}, {1., 2.}, {3., 1.}, {4., 0.}};
+        LC_SplinePoints spline(nullptr, data);
+        const auto checkEndpoints = [&] {
+            REQUIRE(spline.getSegmentCount() > 0);
+            const auto start = jetAt(spline, 0., LC_CurveEvaluationSide::Right);
+            const auto end = jetAt(spline, double(spline.getSegmentCount()), LC_CurveEvaluationSide::Left);
+            CHECK(near(spline.getStartpoint(), start.point));
+            CHECK(near(spline.getEndpoint(), end.point));
+        };
+        checkEndpoints();
+        spline.update();
+        checkEndpoints();
+        spline.move({0.25, -0.5});
+        checkEndpoints();
+    }
+}
+
 TEST_CASE("Fit spline identity transforms preserve stored geometry and constraints",
           "[spline][LC_SplinePoints][identity-transform-audit]") {
     class CountingSpline final : public LC_SplinePoints {
@@ -708,4 +827,251 @@ TEST_CASE("Identity transforms refresh spline bounds without refitting",
     CHECK(spline.getData().controlPoints.back().x==20.);
     CHECK(spline.getMax().x==20.);
     CHECK(spline.getLength()>oldLength);
+}
+
+TEST_CASE("Rounded-away fit-spline transforms preserve the stored net",
+          "[spline][LC_SplinePoints][rounded-transform-audit]") {
+    class CountingSpline final : public LC_SplinePoints {
+    public:
+        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
+        void update() override { ++updates; LC_SplinePoints::update(); }
+        int updates = 0;
+    };
+    const auto sameBits = [](double a, double b) { return std::memcmp(&a, &b, sizeof(double)) == 0; };
+    const auto checkPoints = [&](const std::vector<RS_Vector>& a, const std::vector<RS_Vector>& b) {
+        REQUIRE(a.size() == b.size());
+        for (size_t i = 0; i < a.size(); ++i) {
+            CHECK(sameBits(a[i].x, b[i].x)); CHECK(sameBits(a[i].y, b[i].y));
+            CHECK(sameBits(a[i].z, b[i].z)); CHECK(a[i].valid == b[i].valid);
+        }
+    };
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{1.,1.},{2.,3.},{4.,2.},{5.,1.}};
+    CountingSpline spline(data);
+    REQUIRE(spline.getData().controlPoints.size() >= 3);
+    spline.getData().controlPoints[1].x += 1e-12;
+    const auto before = spline.getData();
+    SECTION("Nonzero translation rounds away") { spline.move({1e-300, 1e-300, 0.}); }
+    SECTION("Nonzero rotation rounds away") { spline.rotate({0.,0.,0.}, RS_Vector{1.,1e-300,0.}); }
+    SECTION("Nonzero shear rounds away") { spline.shear(1e-300); }
+    CHECK(spline.updates == 0);
+    checkPoints(spline.getData().splinePoints, before.splinePoints);
+    checkPoints(spline.getData().controlPoints, before.controlPoints);
+    CHECK(spline.getData().fitTangentsConstrained == before.fitTangentsConstrained);
+}
+
+TEST_CASE("Nonidentity scale fixing a fit-spline line does not refit it",
+          "[spline][LC_SplinePoints][rounded-transform-audit]") {
+    class CountingSpline final : public LC_SplinePoints {
+    public:
+        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
+        void update() override { ++updates; LC_SplinePoints::update(); }
+        int updates = 0;
+    };
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{1.,1.},{1.,2.},{1.,3.},{1.,4.}};
+    CountingSpline spline(data);
+    REQUIRE(spline.getData().controlPoints.size() >= 3);
+    for (auto& point : spline.getData().controlPoints) point.x = 1.;
+    spline.getData().controlPoints[1].y += 1e-12;
+    LC_CurveJet start, end;
+    REQUIRE(spline.tryEvaluateJet(0., LC_CurveEvaluationSide::Right, start));
+    REQUIRE(spline.tryEvaluateJet(static_cast<double>(spline.getSegmentCount()), LC_CurveEvaluationSide::Left, end));
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = start.first;
+    spline.getData().fitEndTangent = end.first;
+    REQUIRE(spline.fitTangentsMatchCurve());
+    const auto before = spline.getData();
+    spline.scale({1.,0.,0.}, {2.,1.,1.});
+    CHECK(spline.updates == 0);
+    CHECK(spline.getData().fitTangentsConstrained);
+    CHECK(std::memcmp(&spline.getData().fitStartTangent.x, &before.fitStartTangent.x, sizeof(double)) == 0);
+    CHECK(std::memcmp(&spline.getData().fitStartTangent.y, &before.fitStartTangent.y, sizeof(double)) == 0);
+    CHECK(std::memcmp(&spline.getData().fitEndTangent.x, &before.fitEndTangent.x, sizeof(double)) == 0);
+    CHECK(std::memcmp(&spline.getData().fitEndTangent.y, &before.fitEndTangent.y, sizeof(double)) == 0);
+    REQUIRE(spline.getData().controlPoints.size() == before.controlPoints.size());
+    for (size_t i = 0; i < before.controlPoints.size(); ++i) {
+        CHECK(std::memcmp(&spline.getData().controlPoints[i].x, &before.controlPoints[i].x, sizeof(double)) == 0);
+        CHECK(std::memcmp(&spline.getData().controlPoints[i].y, &before.controlPoints[i].y, sizeof(double)) == 0);
+    }
+}
+
+TEST_CASE("Rounded-transform guard retains real tangent edits and empty-net fallback",
+          "[spline][LC_SplinePoints][rounded-transform-audit]") {
+    class CountingSpline final : public LC_SplinePoints {
+    public:
+        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
+        void update() override { ++updates; LC_SplinePoints::update(); }
+        int updates = 0;
+    };
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{1.,1.},{2.,3.},{4.,2.},{5.,1.}};
+    SECTION("A changed tangent is not treated as a no-op") {
+        CountingSpline spline(data);
+        spline.getData().fitStartTangent = {0.,1.,0.};
+        spline.rotate({0.,0.,0.}, RS_Vector{1.,1e-300,0.});
+        CHECK(spline.updates == 1);
+        CHECK(spline.getData().fitStartTangent.x == -1e-300);
+    }
+    SECTION("Empty control mode still takes the fit fallback") {
+        data.useControlPoints = true;
+        CountingSpline spline(data);
+        REQUIRE(spline.getData().controlPoints.empty());
+        spline.move({1e-300, 1e-300, 0.});
+        CHECK(spline.updates == 1);
+        CHECK_FALSE(spline.getData().controlPoints.empty());
+    }
+}
+
+TEST_CASE("Rounded-away shear retains matching fit tangent metadata",
+          "[spline][LC_SplinePoints][rounded-transform-audit]") {
+    class CountingSpline final : public LC_SplinePoints {
+    public:
+        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
+        void update() override { ++updates; LC_SplinePoints::update(); }
+        int updates = 0;
+    };
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{1.,1.},{2.,3.},{4.,2.},{5.,1.}};
+    CountingSpline spline(data);
+    REQUIRE(spline.getData().controlPoints.size() >= 3);
+    spline.getData().controlPoints[1].x += 1e-12;
+    LC_CurveJet start, end;
+    REQUIRE(spline.tryEvaluateJet(0., LC_CurveEvaluationSide::Right, start));
+    REQUIRE(spline.tryEvaluateJet(static_cast<double>(spline.getSegmentCount()), LC_CurveEvaluationSide::Left, end));
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = start.first;
+    spline.getData().fitEndTangent = end.first;
+    REQUIRE(spline.fitTangentsMatchCurve());
+    const auto before = spline.getData();
+    spline.shear(1e-300);
+    CHECK(spline.updates == 0);
+    CHECK(spline.getData().fitTangentsConstrained);
+    CHECK(std::memcmp(&spline.getData().fitStartTangent.x, &before.fitStartTangent.x, sizeof(double)) == 0);
+    CHECK(std::memcmp(&spline.getData().fitStartTangent.y, &before.fitStartTangent.y, sizeof(double)) == 0);
+    CHECK(std::memcmp(&spline.getData().fitEndTangent.x, &before.fitEndTangent.x, sizeof(double)) == 0);
+    CHECK(std::memcmp(&spline.getData().fitEndTangent.y, &before.fitEndTangent.y, sizeof(double)) == 0);
+}
+
+TEST_CASE("Rounded-transform guard handles control-only and incomplete modes",
+          "[spline][LC_SplinePoints][rounded-transform-audit]") {
+    class CountingSpline final : public LC_SplinePoints {
+    public:
+        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
+        void update() override { ++updates; LC_SplinePoints::update(); }
+        int updates = 0;
+    };
+    const std::vector<RS_Vector> controls{{1.,1.},{2.,3.},{4.,2.},{5.,1.}};
+    for (const bool closed : {false, true}) {
+        for (const bool cut : {false, true}) {
+            for (size_t count = 1; count <= controls.size(); ++count) {
+                INFO("closed=" << closed << " cut=" << cut << " count=" << count);
+                LC_SplinePointsData data{closed, cut};
+                data.useControlPoints = true;
+                data.controlPoints.assign(controls.begin(), controls.begin() + count);
+                CountingSpline spline(data);
+                spline.move({1e-300, 1e-300, 0.});
+                CHECK(spline.updates == 0);
+                REQUIRE(spline.getData().controlPoints.size() == count);
+                for (size_t i = 0; i < count; ++i) {
+                    CHECK(spline.getData().controlPoints[i].x == controls[i].x);
+                    CHECK(spline.getData().controlPoints[i].y == controls[i].y);
+                }
+            }
+        }
+    }
+    SECTION("Incomplete fit mode retains the old update path") {
+        LC_SplinePointsData data{false, false};
+        data.useControlPoints = true;
+        data.controlPoints = controls;
+        CountingSpline spline(data);
+        spline.getData().useControlPoints = false;
+        spline.move({1e-300, 1e-300, 0.});
+        CHECK(spline.updates == 1);
+    }
+    SECTION("Invalid geometry retains the old update path") {
+        LC_SplinePointsData data{false, false};
+        data.useControlPoints = true;
+        data.controlPoints = controls;
+        CountingSpline spline(data);
+        spline.getData().controlPoints[1].valid = false;
+        spline.move({1e-300, 1e-300, 0.});
+        CHECK(spline.updates == 1);
+    }
+    SECTION("A changed signed-zero point is not a no-op") {
+        LC_SplinePointsData data{false, false};
+        data.useControlPoints = true;
+        data.controlPoints = {{-0., 1.}, {2., 3.}, {4., 2.}};
+        CountingSpline spline(data);
+        spline.move({1e-300, 0., 0.});
+        CHECK(spline.updates == 1);
+        CHECK(spline.getData().controlPoints.front().x == 1e-300);
+    }
+}
+
+TEST_CASE("Rounded-transform guard keeps incomplete duplicate fits on the update path",
+          "[spline][LC_SplinePoints][rounded-transform-audit][duplicate-fits]") {
+    class CountingSpline final : public LC_SplinePoints {
+    public:
+        explicit CountingSpline(LC_SplinePointsData d) : LC_SplinePoints(nullptr, std::move(d)) {}
+        void update() override { ++updates; LC_SplinePoints::update(); }
+        int updates = 0;
+    };
+    struct Example { const char* name; bool closed; std::vector<RS_Vector> fits; };
+    const RS_Vector a{1., 1., 0.}, az{1., 1., -0.}, b{2., 3., 0.}, c{4., 2., 0.};
+    const std::vector<Example> incomplete{
+        {"open consecutive duplicates", false, {a, az, a, az}},
+        {"closed two points", true, {a, b}},
+        {"closed duplicate runs", true, {a, az, b, b}},
+        {"closed repeated endpoint", true, {a, b, az}},
+        {"closed duplicate runs and endpoint", true, {a, az, b, b, a, az}},
+        {"closed alternating two positions", true, {a, b, az, b}}
+    };
+    const std::vector<RS_Vector> controls{{1.,1.,0.}, {2.,3.,0.}, {4.,2.,0.}, {5.,1.,0.}};
+    const auto sameBits = [](double x, double y) { return std::memcmp(&x, &y, sizeof(double)) == 0; };
+    for (const auto& example : incomplete) {
+        INFO(example.name);
+        LC_SplinePointsData data{example.closed, false};
+        data.useControlPoints = true;
+        data.controlPoints = controls;
+        data.splinePoints = example.fits;
+        CountingSpline actual(data);
+        LC_SplinePoints expected(nullptr, data);
+        actual.getData().useControlPoints = false;
+        expected.getData().useControlPoints = false;
+        expected.update();
+        actual.move({1e-300, 1e-300, -0.});
+        CHECK(actual.updates == 1);
+        const auto& aControls = actual.getData().controlPoints;
+        const auto& eControls = expected.getData().controlPoints;
+        CHECK(aControls.size() == eControls.size());
+        for (size_t i = 0; i < std::min(aControls.size(), eControls.size()); ++i) {
+            CHECK(sameBits(aControls[i].x, eControls[i].x));
+            CHECK(sameBits(aControls[i].y, eControls[i].y));
+            CHECK(sameBits(aControls[i].z, eControls[i].z));
+            CHECK(aControls[i].valid == eControls[i].valid);
+        }
+    }
+    const std::vector<Example> complete{
+        {"open two positions with duplicates", false, {a, az, b, b}},
+        {"closed three positions and repeated endpoint", true, {a, az, b, b, c, c, az}}
+    };
+    for (const auto& example : complete) {
+        INFO(example.name);
+        LC_SplinePointsData data{example.closed, false};
+        data.useControlPoints = true;
+        data.controlPoints = controls;
+        data.splinePoints = example.fits;
+        CountingSpline actual(data);
+        actual.getData().useControlPoints = false;
+        const auto before = actual.getData().controlPoints;
+        actual.move({1e-300, 1e-300, -0.});
+        CHECK(actual.updates == 0);
+        REQUIRE(actual.getData().controlPoints.size() == before.size());
+        for (size_t i = 0; i < before.size(); ++i) {
+            CHECK(sameBits(actual.getData().controlPoints[i].x, before[i].x));
+            CHECK(sameBits(actual.getData().controlPoints[i].y, before[i].y));
+            CHECK(sameBits(actual.getData().controlPoints[i].z, before[i].z));
+        }
+    }
 }
