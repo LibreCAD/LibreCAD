@@ -23,13 +23,12 @@ USA.
 -->
 # Editable Offset Curves Closeout Plan (#2961)
 
-Updated 2026-11-29. [Issue #2961][issue] · [PR #3193][pr]
+Updated 2026-11-30. [Issue #2961][issue] · [PR #3193][pr]
 
-The audited baseline is `8e2b745712060af0a891372d4ac1385c729106a6`
-against `master` at `7fb90e338687619dcde4de33b8d8f5aae96d0eea`. The
-candidate extends that head with Properties picker parity, hyperbola and
-degree-6 spline Trim Two profile coverage, runner manifests and Windows CI.
-The remaining work is candidate qualification and acceptance. Use the [design and variant ledger][history]
+The candidate extends PR head `46137d924d20ce7fba9248c007e6b1ceb4fe6943`
+with upstream `b7bd6b692804bb657b050c6a5652a231d3b566b6` and the full-ellipse
+DWG correction. The remaining work includes spline interoperability,
+acceptance and disposition of unresolved observations. Use the [design and variant ledger][history]
 for admitted geometry and refusal boundaries, and the [R01–R15 validation index][validation]
 for ownership and existing checks.
 
@@ -37,14 +36,18 @@ for ownership and existing checks.
 
 | Gate | Next action | Close when |
 | --- | --- | --- |
-| Candidate qualification | Qualify the picker and Trim Two changes on the candidate and the applicable runners. | The candidate and each required variant row have matching run evidence or a recorded applicability decision. |
+| Spline interoperability | Preserve the quadratic fit-point source locus and its editable intent across DXF and DWG, with safe treatment of foreign or stale metadata. | Fresh versioned files preserve geometry and editability through independent readers and LibreCAD reopen. |
 | Intermittent Trim results | Give the maintainer the original misses and the completed bounded comparisons. Replay the relevant case on recurrence or after a change to its path. | Each unresolved observation has a documented disposition. Any confirmed defect has a regression and affected-suite evidence. |
 | Packaged-app walkthrough | Obtain an observable desktop or an operator and stage a package from the acceptance candidate. | The operator records the interactions, screenshots and reopened drawing outcomes below. |
-| Independent CAD | Stage the retained corpus for an independent geometry comparison and an AutoCAD operator. | Geometry and attributes are compared, and AutoCAD open, audit, save/reopen and LibreCAD readback have recorded outcomes. |
+| Independent CAD | Arrange an AutoCAD operator and a viewport comparison using the retained corpus. | Viewport results and AutoCAD open, audit, save/reopen and LibreCAD readback are recorded. |
 | macOS release qualification | Arrange a signed and notarized package with the release owner and access to macOS 14.4. | The downloaded, installed package passes signature/staple checks and completes a real worker-backed edit and save/reopen on 14.4. |
 | Maintainer acceptance | Ask for the D0 grip decision in parallel. Reconcile upstream, exact-head checks and the acceptance evidence before requesting final review. | The D0 decision, disposition of any blocking findings and final review are recorded. |
 
 ## Candidate changes
+
+DWG full ellipses now encode the complete `0..2π` interval. Partial arcs,
+extrusion and caller geometry remain unchanged. The Linux workflow exercises
+the versioned regression.
 
 The R2007–R2018 DWG writer now places dictionary names directly after the
 packed numeric fields. Empty dictionaries and VXCONTROL retain their existing
@@ -59,32 +62,18 @@ Trim Two modes. Profile 44 checks both operands, retained SPLINE and LINE
 fragments, undo/redo and two R2018 DWG reopens. The profile runner records
 the active modes and the Windows x64 workflow runs each mode alongside its
 one-sided control. Local receipts are in [historical evidence](#54-historical-candidate-evidence).
-Review the resulting candidate and the Windows profile artifact after CI.
+The focused Linux, Windows x64 and Windows ARM64 artifacts have been inspected at the candidate head.
 
 ## Candidate CI and remaining variant rows
 
-Inspect the Windows x64 `offset-source-persistence-windows-x64` artifact
-from the candidate. The existing CI step uses a 900,000 ms requested worker
-wait and a 1,200 s process watchdog. For each invocation require the expected
-requested and passed profile, empty failed profiles, exactly one case with
-nonzero assertions, and `binary_unchanged=true`. Check the mode fields and
-matching test hashes across paired invocations on the same runner. Record
-the actual sibling helper hash separately. To claim independent DWG readback,
-set `DWGREAD` explicitly, record its version and verify that its assertions
-ran on the intended entity. The degree-6 Trim Two reader check selects a
-trimmed fragment, while its one-sided control can select the original source.
-Assertion counts vary with reader availability.
-
-| R2018 DWG input | Windows x64 artifact entries | Linux and Windows ARM64 follow-up |
-| --- | --- | --- |
-| `hyperbola/19` | `hyperbola.json` and `hyperbola-trim-two.json` cover the same high-origin `(1e12,-2e12)` left branch and reversed parameters. Each checks Update from Source, undo/redo and one DWG reopen. Trim Two also checks cutter deletion and restoration. | Run the required mode from the existing profile target with the same origin and branch settings. |
-| `high-degree-spline/44` | `high-degree.json` is the one-sided control and `high-degree-trim-two.json` verifies both operands through two reopens. | Use the new mode for the required Trim Two witness. Use the existing one-sided run as the local control when debugging. |
-| `periodic-spline/1079` | `periodic.json` covers one-sided Trim on wrapped degree 6, weight profile 2, knot profile 3, the reflected/rotated frame and distance `+0.02`, through two reopens. | Run the same one-sided row for the required platform witness. |
-
-The candidate workflow schedules the three focused witnesses on Linux and
-Windows ARM64, with separate manifests, logs and helper hashes. Inspect both
-artifacts after the jobs finish. The existing Linux deterministic Trim and
-Linux/Windows helper relocation jobs cover their own paths.
+At `46137d924`, the DWG/DXF workflow passed on Linux, Windows x64 and
+Windows ARM64, including the focused profile and helper relocation jobs.
+The profile artifacts contain the expected modes, nonzero assertions and
+unchanged test binaries. Text foundations, Pixi and CodeQL also passed.
+The continuous-build Windows ARM64 job passed. Its macOS packaging job was still running at the last check. The upstream
+merge and ellipse correction require new exact-head CI.
+See the [candidate DWG/DXF workflow][candidate-ci] and
+[continuous build][candidate-build].
 
 Work outward from these three profiles using the [recorded profile requirements][required-profiles]
 and the [variant ledger][history]. Match evidence by family, exact geometry
@@ -189,22 +178,12 @@ desktop interaction is observable. Use the final candidate for acceptance.
 
 ## Independent CAD and deployed macOS
 
-1. Start with the hash-identified all-family corpus and the degree-1 SPLINE,
-   degree-3 SPLINE and LINE controls described in the [fixture README][fixtures].
-   Use disposable copies. Regenerate with the existing picker/matrix cases
-   only if the corpus is unavailable or a candidate change affects its bytes
-   or expected behavior. For picker export, run
-   `Native source picker filters and replaces every supported source family`
-   with `LIBRECAD_DWG_FIXTURE_DIR` pointing to a fresh retained directory.
-   For application-written DWG controls, use
-   `[lc-offsetcurve][g-matrix][write][dwg],[lc-offsetcurve][g-matrix][line-control][dwg]`
-   in `librecad_offset_matrix_tests` with the same export variable and
-   `DWGREAD` set explicitly. Start reader checks with the LINE control,
-   then the degree-1 and degree-3 SPLINEs, then the all-family file.
-   Compare sampled points, extents, degree and entity counts where available,
-   and layers and pens in an independent reader. Retain a usable viewport
-   comparison for both DXF and DWG including the LINE controls, with reader
-   version, input hashes and screenshots.
+1. Use disposable copies of the hash-identified all-family corpus and the
+   degree-1 SPLINE, degree-3 SPLINE and LINE controls described in the
+   [fixture README][fixtures]. The independent reader comparisons are recorded
+   below. Retain a viewport comparison for both DXF and DWG including the LINE
+   controls, with reader version, input hashes and screenshots. Regenerate
+   affected files only if a candidate change invalidates their evidence.
 2. In AutoCAD, record the version, open and AUDIT outcomes, then sample
    geometry and attributes, Save As and reopen. Capture saved hashes and the
    resulting metadata and native adoption when read back into LibreCAD.
@@ -220,6 +199,15 @@ desktop interaction is observable. Use the final candidate for acceptance.
    DMG, launch the app, run a worker-backed source edit and save/reopen a
    native drawing. Retain the OS build and architecture and the observed
    helper launch path and hash from the installed package.
+
+## Independent viewport findings
+
+The retained all-family files were produced from `cf9c09092884ae16877f38e857979ef2e06b86fe`, before the dictionary fix. The R2000–R2018 DXF/DWG pairs and fresh Release LINE controls were rendered with ezdxf 1.4.5 after LibreDWG 0.14 conversion. Fixed-coordinate side-by-side views, overlays, commands, input/output SHA-256 values, entity counts and diagnostics are in `/private/tmp/offset-3193-visual-comparison/manifest.json` and `attribution.json`. The six LINE pairs rendered identically. Across all six all-family versions, the remaining entities rendered identically after excluding handles `6B` and `6D` in the original DXF and the LibreDWG-converted DWG. This is a visual comparison, not a substitute for the independent geometry checks or AutoCAD acceptance.
+
+- **Full ellipse `6B`:** The original DXF stores parameters `0` and `2π`; LibreDWG reports the corresponding DWG ellipse as `0` and `0`, and its converted DXF renders no ellipse in ezdxf. ODA 27.1 with Audit removed the ellipse from all six DWG-to-DXF conversions. For R2018, the original DWG SHA-256 is `e4b836781a68557058043b8baf1b9d85e05220e3a57b3cb1e7083c389f67949f` and the ODA DXF is `6f700ca22e7b156612a116709425d05fa1839fd62a798d1574548433e7e736ae`. The DWG encoder now normalizes equal endpoints. The regression passed 408 assertions across all six DWG versions, covering full, shifted-full, tilted full and partial intervals and caller immutability. LibreDWG independently read all 24 ellipses (`/private/tmp/offset-3193-ellipse-fixtures/independent-readback.json`). A freshly generated all-family corpus has matching full-ellipse parameters and matching renders for all entities except `6D`; see `/private/tmp/offset-3193-visual-integration/manifest.json` and `isolate.json`. ODA Audit and final-candidate verification remain open.
+- **Fit-point spline `6D`:** The source fixture is a quadratic `LC_SplinePoints` curve through five fit points. The application DXF stores degree 2 with fit points only; the application DWG stores the corresponding degree-2 control net. ezdxf constructs fit-only splines as cubic, and ODA's independent DXF-to-DWG conversion changes the retained fit-only entity to degree 3. The ODA and LibreDWG interpretations of the application DWG agree, but their locus differs from ezdxf's source-DXF interpretation by about `0.2` drawing units in the sampled comparison. The input DXF SHA-256 is `dc8908f98abe325b415ede46efbf76989473a36623cbd7253f04e1ff8ac1c12d`; the ODA-converted DWG is `266702f8d510cb26af96b9a3ad85477095eba3f1c60a56d2e0b81367fbbc1e72`. See `spline_analysis.json` in the visual evidence directory for 10,001-point nearest-sample estimates, hashes and limits. Preserve the intended quadratic locus in both formats and verify independently with freshly written versioned files, source editability, attributes and reopen.
+
+The pre-fix all-family R2010–R2018 conversions also report a root-dictionary string overflow, consistent with the subsequently corrected dictionary framing. R2007 reports an unnamed zero-page section; the independently ODA-authored R2007 LINE control produces the same warning. These diagnostics are retained in `trace-{2007,2010,2013,2018}.log` and `oda-2007-trace.log` in the visual evidence directory. Fresh all-family files after the dictionary and ellipse fixes no longer show the R2010–R2018 dictionary overflows. R2007 retains the same zero-page warning. Regenerate affected files after the spline fix and retain any remaining diagnostics separately.
 
 ## Final review
 
@@ -313,8 +301,11 @@ desktop interaction is observable. Use the final candidate for acceptance.
   `/private/tmp/offset-3193-independent-cad.ERCncj/`. The same directory
   retains a repeated independent check of 24 ODA DWG and six ACadSharp binary
   DXF degree-1, degree-3 and LINE controls, with geometry, pen, layer and
-  metadata comparisons. These controls were independently authored. Fresh
-  LibreCAD-written controls, viewport and AutoCAD acceptance remain open.
+  metadata comparisons. Independent readers also checked 74 freshly
+  LibreCAD-written control files per Release and ASan build, with identical
+  bytes across builds and 7,869 samples. The receipt is
+  `/private/tmp/offset-3193-writer-independent-cad.H4zPvt/results.json`.
+  Viewport and AutoCAD acceptance remain open.
 - **External readers.** LibreDWG 0.14 was explicitly invoked for all six DWG
   versions in the merged-source picker run (**2,147 / 1**). See
   `/private/tmp/offset-3193-merged-external-manifest.json`. ODA 27.1 with
@@ -337,6 +328,8 @@ desktop interaction is observable. Use the final candidate for acceptance.
 [required-profiles]: https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L238-L242
 [validation]: offset_curve_2961_validation.md
 [interactive]: offset_curve_interactive_smoke.md
+[candidate-ci]: https://github.com/LibreCAD/LibreCAD/actions/runs/46364393328
+[candidate-build]: https://github.com/LibreCAD/LibreCAD/actions/runs/46364393405
 [ci-format]: https://github.com/LibreCAD/LibreCAD/actions/runs/46220859227
 [ci-windows-artifact]: https://github.com/LibreCAD/LibreCAD/actions/runs/46220859227/artifacts/15298510166
 [ci-macos]: https://github.com/LibreCAD/LibreCAD/actions/runs/46220859138/job/141215057793

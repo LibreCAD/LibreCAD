@@ -4487,6 +4487,16 @@ if (BUILD_TESTS)
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
         )
+        # The Linux bounded-format workflow builds this writer target.  The
+        # Windows integration lane does not, so keep its CTest set unchanged.
+        if (NOT WIN32)
+            add_test(NAME librecad_dwg_ellipse_interop
+                COMMAND $<TARGET_FILE:librecad_dwg_write_fast_tests>
+                    "[dwg-write][ellipse][interop]" --warn NoAssertions --reporter compact)
+            set_tests_properties(librecad_dwg_ellipse_interop PROPERTIES
+                WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+                ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+        endif()
         add_test(NAME librecad_dxf_fast_tests
             COMMAND $<TARGET_FILE:librecad_dxf_fast_tests>
                 ${LIBRECAD_FAST_TEST_EXCLUDES}

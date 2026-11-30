@@ -5736,8 +5736,11 @@ bool DRW_Ellipse::encodeDwg(DRW::Version version, dwgBufferW *buf, std::uint32_t
     buf->put3BitDouble(secPoint);        // major axis vector
     buf->put3BitDouble(extPoint);        // extrusion
     buf->putBitDouble(ratio);            // minor/major ratio
-    buf->putBitDouble(staparam);         // start parameter
-    buf->putBitDouble(endparam);         // end parameter
+    // Equal parameters represent a full ellipse in LibreCAD. DWG readers
+    // expect the complete 0..2pi interval, as the DXF writer already emits.
+    const bool fullEllipse = staparam == endparam;
+    buf->putBitDouble(fullEllipse ? 0.0 : staparam);       // start parameter
+    buf->putBitDouble(fullEllipse ? M_PIx2 : endparam);    // end parameter
 
     return encodeDwgEntHandle(version, buf, handleBuf);
 }

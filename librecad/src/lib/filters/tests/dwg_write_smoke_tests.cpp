@@ -10453,6 +10453,95 @@ TEST_CASE("dwgRW writes POINT/LINE/CIRCLE/ARC and reader recovers them",
   std::remove(path.c_str());
 }
 
+TEST_CASE("DWG full ellipses use a complete parameter interval",
+          "[dwg-write][ellipse][interop]") {
+  const auto version = GENERATE(DRW::AC1015, DRW::AC1018, DRW::AC1021,
+                                DRW::AC1024, DRW::AC1027, DRW::AC1032);
+  CAPTURE(version);
+  const std::string path = tempPath("ellipse_parameter_interval.dwg");
+
+  class EllipseIface final : public EmptyIface {
+  public:
+    dwgRW *writer = nullptr;
+    std::array<DRW_Ellipse, 4> source;
+    std::vector<DRW_Ellipse> read;
+
+    EllipseIface() {
+      for (std::size_t i = 0; i < source.size(); ++i) {
+        source[i].basePoint = DRW_Coord{10.0 * i, 0.0, 0.0};
+        source[i].secPoint = DRW_Coord{5.0, 0.0, 0.0};
+        source[i].extPoint = DRW_Coord{0.0, 0.0, 1.0};
+        source[i].ratio = 0.5;
+      }
+      source[0].staparam = source[0].endparam = 0.0;
+      source[1].staparam = source[1].endparam = 1.25;
+      source[2].staparam = source[2].endparam = 0.0;
+      source[2].extPoint = DRW_Coord{0.0, 0.6, 0.8};
+      source[3].staparam = 0.25;
+      source[3].endparam = 1.75;
+    }
+
+    void writeEntities() override {
+      REQUIRE(writer != nullptr);
+      for (auto &ellipse : source)
+        REQUIRE(writer->writeEllipse(&ellipse));
+    }
+    void addEllipse(const DRW_Ellipse &ellipse) override {
+      read.push_back(ellipse);
+    }
+  };
+
+  EllipseIface written;
+  const auto original = written.source;
+  {
+    dwgRW writer(path.c_str());
+    written.writer = &writer;
+    REQUIRE(writer.write(&written, version, /*bin=*/false));
+  }
+  // The writer must not alter the caller's geometry.
+  for (std::size_t i = 0; i < written.source.size(); ++i) {
+    const auto &actual = written.source[i];
+    const auto &before = original[i];
+    CHECK(actual.basePoint.x == before.basePoint.x);
+    CHECK(actual.basePoint.y == before.basePoint.y);
+    CHECK(actual.basePoint.z == before.basePoint.z);
+    CHECK(actual.secPoint.x == before.secPoint.x);
+    CHECK(actual.secPoint.y == before.secPoint.y);
+    CHECK(actual.secPoint.z == before.secPoint.z);
+    CHECK(actual.extPoint.x == before.extPoint.x);
+    CHECK(actual.extPoint.y == before.extPoint.y);
+    CHECK(actual.extPoint.z == before.extPoint.z);
+    CHECK(actual.ratio == before.ratio);
+    CHECK(actual.staparam == before.staparam);
+    CHECK(actual.endparam == before.endparam);
+  }
+
+  EllipseIface reopened;
+  {
+    dwgRW reader(path.c_str());
+    REQUIRE(reader.read(&reopened, /*ext=*/false));
+    REQUIRE(reader.getError() == DRW::BAD_NONE);
+  }
+  REQUIRE(reopened.read.size() == 4);
+  std::sort(reopened.read.begin(), reopened.read.end(),
+            [](const auto &a, const auto &b) {
+              return a.basePoint.x < b.basePoint.x;
+            });
+  for (std::size_t i = 0; i < 3; ++i) {
+    CHECK(reopened.read[i].staparam == 0.0);
+    CHECK(reopened.read[i].endparam == Catch::Approx(2.0 * M_PI));
+  }
+  CHECK(reopened.read[2].extPoint.x == 0.0);
+  CHECK(reopened.read[2].extPoint.y == Catch::Approx(0.6));
+  CHECK(reopened.read[2].extPoint.z == Catch::Approx(0.8));
+  CHECK(reopened.read[3].staparam == Catch::Approx(0.25));
+  CHECK(reopened.read[3].endparam == Catch::Approx(1.75));
+  maybePreserveDwgFixture(path, "ellipse-parameter-interval-" +
+                                   std::to_string(static_cast<int>(version)) +
+                                   ".dwg");
+  std::remove(path.c_str());
+}
+
 TEST_CASE("RS_FilterDXFRW handles reflected planar curves stably in DWG",
           "[dwg-write][extrusion][filter]") {
   ensureQtSettings();
