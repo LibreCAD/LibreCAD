@@ -265,6 +265,8 @@ public:
     friend std::ostream& operator <<(std::ostream& os, const RS_Insert& i);
 
 protected:
+    RS_Insert(const RS_Insert& source, bool copyChildren);
+    bool updateInternal(const RS_InsertExpansionBudget& budget, bool keepFailed);
     bool prepareSourceEdit(const LC_InsertTransform& edit, const char* operation,
                            RS_InsertData& transformed);
     void applySourceEdit(const LC_InsertTransform& edit, const char* operation);

@@ -352,6 +352,11 @@ RS_Insert::RS_Insert(RS_EntityContainer* parent,
     }
 }
 
+RS_Insert::RS_Insert(const RS_Insert& source, bool copyChildren)
+    : RS_EntityContainer(source, copyChildren), m_data(source.m_data),
+      m_lastSourceEditStatus(source.m_lastSourceEditStatus), m_block(source.m_block),
+      m_blockList(source.m_blockList), m_blockListGeneration(source.m_blockListGeneration) {}
+
 RS_Entity* RS_Insert::clone() const{
 	return new RS_Insert(*this);
 }
@@ -373,23 +378,25 @@ void RS_Insert::update() {
 }
 
 void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
+    updateInternal(budget, false);
+}
+
+bool RS_Insert::updateInternal(const RS_InsertExpansionBudget& budget, bool keepFailed) {
     RS_DEBUG->print("RS_Insert::update");
     RS_DEBUG->print("RS_Insert::update: name: %s", m_data.name.toLatin1().data());
     if (!m_updateEnabled) {
-        return;
+        return true;
     }
     RS_Block* blk = getBlockForInsert();
     if (blk == nullptr) {
         RS_DEBUG->print("RS_Insert::update: Block is nullptr");
-        clear();
-        calculateBorders();
-        return;
+        if (!keepFailed) { clear(); calculateBorders(); }
+        return false;
     }
     if (isDeleted()) {
         RS_DEBUG->print("RS_Insert::update: Insert is in undo list");
-        clear();
-        calculateBorders();
-        return;
+        if (!keepFailed) { clear(); calculateBorders(); }
+        return false;
     }
     const bool fontLetterInsert = blk->rtti() == RS2::EntityFontChar
                                   || m_data.blockSource != nullptr;
@@ -630,20 +637,24 @@ void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
 
     // Commit only a fully expanded tree.  Failed cycles, unsupported non-planar
     // OCS, and nonrepresentable shear leave this INSERT empty, never partial.
-    clear();
     if (!success) {
+        if (!keepFailed) clear();
         RS_DEBUG->print(RS_Debug::D_ERROR,
                         "RS_Insert::update: expansion rejected without partial children");
-        calculateBorders();
-        return;
+        if (!keepFailed) calculateBorders();
+        return false;
     }
+    clear();
     const bool oldAutoUpdateBorders = getAutoUpdateBorders();
     setAutoUpdateBorders(false);
-    for (auto& entity : expanded)
-        appendEntity(entity.release());
+    for (auto& entity : expanded) {
+        appendEntity(entity.get());
+        entity.release();
+    }
     setAutoUpdateBorders(oldAutoUpdateBorders);
     calculateBorders();
     RS_DEBUG->print("RS_Insert::update: OK");
+    return true;
 }
 
 /**
@@ -730,18 +741,43 @@ void RS_Insert::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCor
         return;
     }
 
-    // XDATA world positions are selected independently of the INSERT point.
-    stretchDrwExtData(firstCorner, secondCorner, offset);
     RS_Vector insertionPoint = m_data.insertionPoint;
     if (m_data.extrusion.z < 0.0)
         insertionPoint.x = -insertionPoint.x;
-    if (insertionPoint.isInWindow(firstCorner, secondCorner)) {
-        // A translation changes only these scalar fields; committing them
-        // cannot allocate after the staged XDATA update.
+    const bool moveInsertion = insertionPoint.isInWindow(firstCorner, secondCorner);
+    if (moveInsertion && m_updateEnabled && !isOwner()) {
+        setLastSourceEditStatus(LC_InsertSourceEditStatus::Unrepresentable);
+        return;
+    }
+    RS_Insert staged(*this, false);
+    staged.setOwner(true);
+    staged.setFlag(getFlags() & RS2::FlagsTransient);
+    staged.stretchDrwExtData(firstCorner, secondCorner, offset);
+    if (moveInsertion) {
+        staged.m_data.insertionPoint = transformed.insertionPoint;
+        staged.m_data.angle = transformed.angle;
+        if (m_updateEnabled) {
+            if (!staged.updateInternal(RS_InsertExpansionBudget{}, true)) {
+                setLastSourceEditStatus(LC_InsertSourceEditStatus::Unrepresentable);
+                return;
+            }
+            const RS_Vector stagedMinimum = staged.getMin();
+            const RS_Vector stagedMaximum = staged.getMax();
+            auto children = staged.takeEntities();
+            auto notification = replaceOwnedEntities(std::move(children));
+            m_minV = stagedMinimum;
+            m_maxV = stagedMaximum;
+            m_data.insertionPoint = transformed.insertionPoint;
+            m_data.angle = transformed.angle;
+            swapDrwExtData(staged);
+            setLastSourceEditStatus(LC_InsertSourceEditStatus::Ok);
+            notification.notify();
+            return;
+        }
         m_data.insertionPoint = transformed.insertionPoint;
         m_data.angle = transformed.angle;
-        update();
     }
+    swapDrwExtData(staged);
     setLastSourceEditStatus(LC_InsertSourceEditStatus::Ok);
 }
 

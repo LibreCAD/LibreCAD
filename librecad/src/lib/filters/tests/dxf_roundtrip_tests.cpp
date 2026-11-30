@@ -80,6 +80,8 @@
 #include "rs_ellipse.h"
 #include "rs_dimension.h"
 #include "rs_insert.h"
+#include "lc_selectedset.h"
+#include "lc_selectedsetlistener.h"
 #include "rs_text.h"
 #include "rs_fileio.h"
 #include "rs_filterdxf1.h"
@@ -24951,4 +24953,73 @@ TEST_CASE("INSERT stretch selects insertion and XDATA positions independently",
     ++checked;
   }
   CHECK(checked == 2);
+}
+
+TEST_CASE("INSERT stretch retains state on failed derived expansion", "[insert][stretch][atomic-expansion]") {
+  ensureSettings();
+  RS_Graphic graphic;
+  auto* block = new RS_Block(&graphic, RS_BlockData("BASE", RS_Vector(0, 0), false));
+  block->appendEntity(new RS_Line(block, RS_Vector(0, 0), RS_Vector(20, 0)));
+  REQUIRE(graphic.addBlock(block));
+  RS_InsertData data("BASE", RS_Vector(0, 0), RS_Vector(1, 1), 0, 1, 1, RS_Vector(0, 0));
+  auto* insert = new RS_Insert(&graphic, data);
+  graphic.addEntity(insert);
+  insert->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                         std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 0})});
+  REQUIRE(insert->count() == 1);
+  insert->setFlag(RS2::FlagSelected);
+  const auto xdataY = [&]() { return insert->getDrwExtData().back()->content.v->y; };
+
+  // Nonowning containers cannot use the transactional ownership replacement.
+  insert->setOwner(false);
+  insert->stretch(RS_Vector(-1, -1), RS_Vector(1, 1), RS_Vector(0, 2));
+  CHECK_FALSE(insert->lastSourceEditSucceeded());
+  CHECK(insert->count() == 1); CHECK(insert->getInsertionPoint().y == 0); CHECK(xdataY() == 0);
+  insert->setOwner(true);
+
+  // Make the source block recursive after a valid initial expansion.
+  RS_InsertData nested = data; nested.updateMode = RS2::NoUpdate;
+  auto* recursive = new RS_Insert(block, nested); block->appendEntity(recursive);
+  insert->stretch(RS_Vector(-1, -1), RS_Vector(1, 1), RS_Vector(0, 2));
+  CHECK_FALSE(insert->lastSourceEditSucceeded());
+  CHECK(insert->count() == 1); CHECK(insert->getInsertionPoint().y == 0); CHECK(xdataY() == 0);
+  block->removeEntity(recursive);
+  insert->stretch(RS_Vector(-1, -1), RS_Vector(1, 1), RS_Vector(0, 2));
+  REQUIRE(insert->lastSourceEditSucceeded());
+  REQUIRE(insert->count() == 1); CHECK(insert->getInsertionPoint().y == 2); CHECK(xdataY() == 2);
+  CHECK(insert->firstEntity()->getFlag(RS2::FlagSelected));
+
+  auto* other = new RS_Block(&graphic, RS_BlockData("OTHER", RS_Vector(0, 0), false));
+  other->appendEntity(new RS_Line(other, RS_Vector(10, 0), RS_Vector(20, 0)));
+  REQUIRE(graphic.addBlock(other));
+  nested.name = "OTHER"; block->appendEntity(new RS_Insert(block, nested));
+  auto* hidden = new RS_Line(block, RS_Vector(1000, 0), RS_Vector(1010, 0));
+  hidden->setVisible(false); block->appendEntity(hidden);
+  auto* empty = new RS_Block(&graphic, RS_BlockData("EMPTY", RS_Vector(0, 0), false));
+  REQUIRE(graphic.addBlock(empty)); nested.name = "EMPTY";
+  block->appendEntity(new RS_Insert(block, nested));
+  insert->stretch(RS_Vector(-1, 1), RS_Vector(1, 3), RS_Vector(0, 2));
+  REQUIRE(insert->lastSourceEditSucceeded()); REQUIRE(insert->count() == 3);
+  CHECK(insert->getInsertionPoint().y == 4); CHECK(insert->getMax().x == 20);
+  const RS_Vector min = insert->getMin(), max = insert->getMax();
+  insert->calculateBorders();
+  CHECK(insert->getMin().x == min.x); CHECK(insert->getMin().y == min.y);
+  CHECK(insert->getMax().x == max.x); CHECK(insert->getMax().y == max.y);
+
+  // The selection listener observes a complete state and may make a new edit.
+  struct Listener : LC_SelectedSetListener {
+    explicit Listener(RS_Insert* value) : target(value) {}
+    RS_Insert* target; int calls = 0; double observed = 0;
+    void selectionChanged() override {
+      ++calls; observed = target->getInsertionPoint().y;
+      target->stretch(RS_Vector(-1, 5), RS_Vector(1, 7), RS_Vector(0, 2));
+    }
+  } listener(insert);
+  graphic.getSelection()->add(insert->firstEntity());
+  graphic.getSelection()->addListener(&listener);
+  insert->stretch(RS_Vector(-1, 3), RS_Vector(1, 5), RS_Vector(0, 2));
+  CHECK(listener.calls == 1); CHECK(listener.observed == 6);
+  CHECK(insert->lastSourceEditSucceeded()); CHECK(insert->getInsertionPoint().y == 8);
+  CHECK(insert->count() == 3); CHECK(xdataY() == 8);
+  graphic.getSelection()->removeListener(&listener);
 }

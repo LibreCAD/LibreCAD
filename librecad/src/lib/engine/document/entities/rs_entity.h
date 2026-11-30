@@ -652,6 +652,7 @@ protected:
     void mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2);
     void mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2, bool planeSafe);
     void stretchDrwExtData(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset);
+    void swapDrwExtData(RS_Entity& other) noexcept;
     void moveForStretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset);
 
     //! Entity's parent entity or nullptr is this entity has no parent.

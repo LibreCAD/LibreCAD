@@ -1329,6 +1329,11 @@ void RS_Entity::mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& a
 }
 
 
+void RS_Entity::swapDrwExtData(RS_Entity& other) noexcept {
+  m_pImpl->drwExtData.swap(other.m_pImpl->drwExtData);
+  std::swap(m_pImpl->drwExtDataNeedsReview, other.m_pImpl->drwExtDataNeedsReview);
+}
+
 void RS_Entity::stretchDrwExtData(const RS_Vector& firstCorner, const RS_Vector& secondCorner,
                                   const RS_Vector& offset) {
   if (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0)
