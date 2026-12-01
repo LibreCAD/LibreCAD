@@ -89,6 +89,7 @@ void LC_LineTypeList::seedBuiltins() {
 void LC_LineTypeList::clear() {
     qDeleteAll(m_entries);
     m_entries.clear();
+    m_removedKeys.clear();
     seedBuiltins();
     setModified(true);
 }
@@ -103,10 +104,75 @@ LC_LineType* LC_LineTypeList::find(const QString& name) const {
     return nullptr;
 }
 
+// The canonical spelling of a built-in row is LibreCAD's own, and a file does
+// not replace it. An alias such as ACAD_ISO02W100 is a line type a drawing
+// may hold of its own, so a file may bring it.
+bool LC_LineTypeList::isBuiltInName(const QString& name) {
+    const QString key = LC_LineTypeNames::foldName(name);
+    if (key == QStringLiteral("BYLAYER") || key == QStringLiteral("BYBLOCK")) {
+        return true;
+    }
+    if (!LC_LineTypeNames::isKnownName(name)) {
+        return false;
+    }
+    const RS2::LineType type = LC_LineTypeNames::nameToLineType(name);
+    return key ==
+           LC_LineTypeNames::foldName(LC_LineTypeNames::lineTypeToName(type));
+}
+
+bool LC_LineTypeList::remove(const QString& name) {
+    const QString trimmed = name.trimmed();
+    if (isBuiltInName(trimmed)) {
+        return false;
+    }
+    LC_LineType* entry = find(trimmed);
+    if (entry == nullptr) {
+        return false;
+    }
+    m_removedKeys.insert(entry->key());
+    m_entries.removeOne(entry);
+    delete entry;
+    setModified(true);
+    return true;
+}
+
+bool LC_LineTypeList::rename(const QString& oldName, const QString& newName) {
+    const QString oldTrimmed = oldName.trimmed();
+    if (isBuiltInName(oldTrimmed)) {
+        return false;
+    }
+    LC_LineType* entry = find(oldTrimmed);
+    if (entry == nullptr) {
+        return false;
+    }
+    const QString trimmed = newName.trimmed();
+    if (isBuiltInName(trimmed) ||
+        LC_LineType::checkName(trimmed) != LC_LineType::NameCheck::Ok) {
+        return false;
+    }
+    // The entry itself holds a spelling-only key; any other holder is a twin.
+    if (find(trimmed) != nullptr) {
+        return false;
+    }
+    m_removedKeys.insert(entry->key());
+    entry->name = trimmed;
+    // No archived record carries the new name.
+    entry->hasImportedRecord = false;
+    setModified(true);
+    return true;
+}
+
+bool LC_LineTypeList::isRemoved(const QString& name) const {
+    const QString key = LC_LineTypeNames::foldName(name.trimmed());
+    return m_removedKeys.contains(key) && find(key) == nullptr;
+}
+
 LC_LineType* LC_LineTypeList::add(LC_LineType* entry) {
     if (entry == nullptr || m_entries.contains(entry)) {
         return entry;
     }
+    // the name is the drawing's again, so no record of it stays removed
+    m_removedKeys.remove(entry->key());
     LC_LineType* existing = find(entry->name);
     if (existing == nullptr) {
         m_entries.append(entry);

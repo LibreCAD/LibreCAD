@@ -24,6 +24,7 @@
 #define LC_LINETYPELIST_H
 
 #include <QList>
+#include <QSet>
 
 #include "lc_linetype.h"
 
@@ -53,6 +54,15 @@ public:
     LC_LineType* find(const QString& name) const;
     /// takes ownership; returns the entry that holds the key afterwards
     LC_LineType* add(LC_LineType* entry);
+    /// whether a file may not replace this name: a built-in's own spelling
+    static bool isBuiltInName(const QString& name);
+    /// deletes the entry; refuses a missing name and a built-in
+    bool remove(const QString& name);
+    /// renames the entry; refuses a missing or built-in name, an invalid or
+    /// held new name, and a change of spelling only
+    bool rename(const QString& oldName, const QString& newName);
+    /// whether the program removed this name and holds none of it now
+    bool isRemoved(const QString& name) const;
     /// copies the entries of another list whose key this one lacks, but no
     /// built-in; an entry here without dashes takes those of its twin there
     void merge(const LC_LineTypeList& source);
@@ -79,6 +89,8 @@ private:
     void take(const LC_LineType* incoming);
 
     QList<LC_LineType*> m_entries;
+    /// keys the program removed; add() forgets one that comes back
+    QSet<QString> m_removedKeys;
     bool m_modified = false;
 };
 
