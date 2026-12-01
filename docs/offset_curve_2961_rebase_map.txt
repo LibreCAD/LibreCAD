@@ -6,6 +6,9 @@ Created after `git rebase --rebase-merges gh/master`.
 - Prior pushed head: `00a316a7b40cc11627798c28fbb931d72c5a12fd`
 - Rebase base: `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`
 - Rebased head at capture: `52825ab202632bfbd18d8b7feb5060a4c60e9c33`
+- Published PR head after the mapping commit: `474a6124dd80ff5ce75a6849ef56abe902743598`
+- GitHub PR base at publication: `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`
+- GitHub reports the published draft PR open and mergeable.
 - `git merge-base gh/master HEAD` returned the rebase base; the worktree was clean.
 - `git diff --check gh/master...HEAD` passed.
 - The feature diff has 489 changed paths both before and after rebase.
