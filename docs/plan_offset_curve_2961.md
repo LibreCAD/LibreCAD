@@ -36,7 +36,7 @@ the product as implemented. The numbered gates track the remaining work.
 | Draft PR #3193, before rebase | `00a316a7b` (parent `e9f34e45b`) | Head confirmed through GitHub immediately before rebase; base was `b7bd6b692804bb657b050c6a5652a231d3b566b6`. |
 | Rebased code candidate, local | `52825ab20` (parent `acbc4167f`) | Rebased with `--rebase-merges` onto the freshly fetched master `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`. Local verification is complete; force-with-lease publication is pending. |
 | Draft PR #3193, rebased code published | `474a6124d` (parent `52825ab20`) | First published code head after the rebase; the following plan-only commits update its ledger. |
-| Current plan/PR head | `3f701e5fe` (parent `474a6124d`) | Latest published head recorded in this checkout; code candidate remains the rebased implementation. Exact-head CI and final-candidate validation are pending. |
+| Latest recorded plan/PR head | `b4a87807c` (parent `3f701e5fe`) | Plan-only update expanded the implementation packets; the code candidate remains the rebased implementation. This is the latest head captured by the preceding progress entry; this ledger update's own SHA is added in the next plan edit. Exact-head CI and final-candidate validation remain pending. |
 | Pre-rebase backup ref | `00a316a7b40cc11627798c28fbb931d72c5a12fd` | Preserved locally as `codex/offset-2961-pre-rebase-00a316a7` for SHA mapping and rollback. |
 | Desktop worktree | `5741be24282fcb47ea920fad24f45653fa75dea1` | Ancestor of the PR head. Its local remote-tracking branch is at the intermediate `8e2b74571`; do not use it as the implementation checkout. |
 | GitHub master | `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` | Freshly fetched from GitHub on 2026-12-01 for this rebase. |
@@ -46,8 +46,8 @@ GitHub reported the draft as conflicted against the old base. Rebase onto the
 freshly fetched master is complete and published. F1.a, F1.b and F1.c are
 recorded below; exact-head validation and review remain open. The standalone
 source copy under `/private/tmp/offset-3193-current` has mixed revisions; its
-sibling source files are unsuitable as a build baseline. Use the clean PR
-checkout at `3f701e5fe` for new implementation. Keep the [design
+sibling source files are unsuitable as a build baseline. Use the clean checkout
+of the latest PR branch for new implementation. Keep the [design
 ledger][history], [validation index][validation] and earlier receipts for
 completed work.
 
@@ -171,6 +171,7 @@ remain open.
 | `52825ab20` / `47c51369c` — local rebase candidate | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 2/9 (22.2%) | **3/63 (4.8%)** | F1.a and F1.b. Fetched and recorded both heads; rebase completed with merge topology preserved. The range-diff matched all 4,764 non-merge commits; 14 SHAs were rewritten with matching patches. Fifteen first-parent merges matched in order; one merge SHA changed. Ancestry, worktree and feature diff checks passed. See the [rebase map](offset_curve_2961_rebase_map.txt). The candidate was then published as `474a6124d`. |
 | `474a6124d` / `47c51369c` — pushed rebased candidate | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 3/9 (33.3%) | **4/63 (6.3%)** | F1.a, F1.b and F1.c; gate F1 is closed. GitHub confirmed head `474a6124dd80ff5ce75a6849ef56abe902743598`, base `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`, open/draft and mergeable. Mapping is recorded; exact-head CI is pending. |
 | `3f701e5fe` / `474a6124d` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 3/9 (33.3%) | **4/63 (6.3%)** | No milestone change. Recorded publication of the rebased candidate and closed F1.c. Exact-head CI and final-candidate validation remain open. |
+| `b4a87807c` / `3f701e5fe` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 3/9 (33.3%) | **4/63 (6.3%)** | No milestone change. Added 28 ordered implementation packets, S2 display break contract and witnesses, and a complete per-commit progress template. `git diff --check` passed; no tests run for this plan-only change. |
 
 **After every accepted commit:** include a `Progress after this commit:` line
 in the commit body naming completed, reopened or unchanged milestone IDs and
@@ -711,9 +712,9 @@ exceeds GitHub's path-filter comparison window. The rebased branch was
 published with a lease against the verified old head. GitHub confirmed PR head
 `474a6124dd80ff5ce75a6849ef56abe902743598`, base
 `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`, open/draft and mergeable. The
-subsequent plan-only commit `3f701e5fe` updated the published ledger without
-changing code. The latest PR head recorded by this plan is `3f701e5fe`; exact-head
-CI and final-candidate validation remain open.
+subsequent plan-only commits `3f701e5fe` and `b4a87807c` updated the published
+ledger without changing code. The latest PR head recorded by this plan is
+`b4a87807c`; exact-head CI and final-candidate validation remain open.
 
 At `f5c11e8a1`, all five push-triggered Pixi jobs and Linux, Windows x64 and
 Windows ARM64 DWG/DXF jobs passed, including worker relocation. The retained
