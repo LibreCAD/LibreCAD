@@ -205,13 +205,13 @@ jobs:
           persist-credentials: false
 
       - name: Install Qt6
-        uses: jurplel/install-qt-action@v4
+        uses: jurplel/install-qt-action@v4.5.0
         with:
           version: '6.9.*'
           modules: 'qt5compat'
 
       - name: install snap
-        uses: samuelmeuli/action-snapcraft@v2
+        uses: samuelmeuli/action-snapcraft@v2.1.1
 
       - name: Create snapcraft
         run: |
@@ -222,7 +222,7 @@ jobs:
           mv librecad*.snap LibreCAD-`git describe --always`.snap
 
       - name: Uploading snap
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: snapAssets
           path: ${{github.workspace}}/LibreCAD*.snap
@@ -246,7 +246,7 @@ jobs:
           brew uninstall p7zip
 
       - name: Install Qt6
-        uses: jurplel/install-qt-action@v4
+        uses: jurplel/install-qt-action@v4.5.0
         with:
           version: '6.9.*'
           modules: 'qt5compat qtpdf'
@@ -328,7 +328,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Qt6
-        uses: jurplel/install-qt-action@v4
+        uses: jurplel/install-qt-action@v4.5.0
         env:
           AQT_CONFIG: ${{ github.workspace }}/.github/aqt-windows.ini
         with:
@@ -341,7 +341,7 @@ jobs:
           tools: 'tools_cmake'
 
       - name: (3) Add MSBuild to PATH
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@v2.0.0
 
       - name: Install boost
         run: |
@@ -524,7 +524,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Qt6
-        uses: jurplel/install-qt-action@v4
+        uses: jurplel/install-qt-action@v4.5.0
         with:
           version: '6.9.*'
           host: 'windows_arm64'
@@ -535,7 +535,7 @@ jobs:
           modules: 'qt5compat qtimageformats qtshadertools'
 
       - name: (3) Add MSBuild to PATH
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@v2.0.0
         with:
           msbuild-architecture: arm64
 
@@ -938,7 +938,7 @@ jobs:
 
       - name: Upload latest pre-release
         if: steps.head.outputs.publish == 'true'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v2.6.2
         with:
           name: ${{ steps.release_metadata.outputs.release_name }}
           tag_name: ${{ steps.release_metadata.outputs.release_tag }}

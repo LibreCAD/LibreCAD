@@ -19,7 +19,7 @@ jobs:
         os: [windows-latest, ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel]
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v6.1.0
       name: Checkout
       with:
         persist-credentials: false

@@ -58,7 +58,7 @@ jobs:
       matrix:
         opentype: ['ON', 'OFF']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           submodules: recursive
           persist-credentials: false
@@ -86,7 +86,7 @@ jobs:
         run: ctest --test-dir text-tests -L text-foundation --no-tests=error --verbose --output-junit text-foundations.xml
       - name: Retain test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: text-foundations-${{ matrix.opentype }}
           path: |
