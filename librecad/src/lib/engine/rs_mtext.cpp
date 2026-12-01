@@ -27,6 +27,7 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <utility>
 
 #include "rs_mtext.h"
 
@@ -214,8 +215,10 @@ void RS_MText::update() {
   RS_Vector letterSpace{font->getLetterSpacing(), 0.0};
   RS_Vector space{font->getWordSpacing(), 0.0};
 
-  // Support right-to-left lext layout direction
-  if (data.drawingDirection == RS_MTextData::RightToLeft) {
+  const bool flowsFromLeft = data.drawingDirection != RS_MTextData::RightToLeft;
+  const RS_Vector runLetterSpace = letterSpace;
+  const RS_Vector runSpace = space;
+  if (!flowsFromLeft) {
     letterSpace.x = -letterSpace.x;
     space.x = -space.x;
   }
@@ -228,9 +231,96 @@ void RS_MText::update() {
   // The advance of the spaces in front of the first letter of the line: its
   // indentation. Only a line that is laid out from the left has one. In a
   // right-to-left line the first letter is at the right end.
-  const bool flowsFromLeft = data.drawingDirection != RS_MTextData::RightToLeft;
   double leadingAdvance = 0.0;
+
+  // Lay out each left-to-right run at x = 0, then move its glyphs into place.
+  int runStart = -1;
+  RS_Vector runPos{0.0, -9.0};
+  RS_Vector runBasePos = runPos;
+  QString pendingNeutrals;
+  QString closingBrackets;
+  const auto placeOnLine = [&](QChar letter) {
+    if (letter == QLatin1Char(' ')) {
+      if (oneLine->count() == 0) {
+        leadingAdvance += space.x;
+      }
+      letterPos += space;
+    } else {
+      addLetter(*oneLine, flowsFromLeft ? letter : letter.mirroredChar(),
+                *font, letterSpace, letterPos);
+    }
+  };
+  const auto appendToRun = [&](QChar letter) {
+    if (letter == QLatin1Char(' ')) {
+      runPos += runSpace;
+      return;
+    }
+    if (QStringLiteral("([{<").contains(letter)) {
+      closingBrackets += letter.mirroredChar();
+    } else if (!closingBrackets.isEmpty() && letter == closingBrackets.back()) {
+      closingBrackets.chop(1);
+    }
+    runBasePos = runPos;
+    addLetter(*oneLine, letter, *font, runLetterSpace, runPos);
+  };
+  const auto flushRun = [&]() {
+    if (runStart < 0) {
+      return;
+    }
+    // Exclude the trailing letter gap when positioning the run's right edge.
+    const RS_Vector offset{letterPos.x - runPos.x + runLetterSpace.x, 0.0};
+    for (auto it = oneLine->begin() + runStart; it != oneLine->end(); ++it) {
+      (*it)->move(offset);
+    }
+    letterPos.x -= runPos.x;
+    runStart = -1;
+    runPos = RS_Vector{0.0, -9.0};
+    closingBrackets.clear();
+    for (QChar letter : std::as_const(pendingNeutrals)) {
+      placeOnLine(letter);
+    }
+    pendingNeutrals.clear();
+  };
+  const auto placeLetter = [&](QChar letter) {
+    if (flowsFromLeft) {
+      placeOnLine(letter);
+      return;
+    }
+    const bool inRun = runStart >= 0;
+    const auto category = letter.category();
+    if (inRun && pendingNeutrals.isEmpty() &&
+        (category == QChar::Mark_NonSpacing || category == QChar::Mark_Enclosing)) {
+      RS_Vector markPos = runBasePos;
+      addLetter(*oneLine, letter, *font, runLetterSpace, markPos);
+      return;
+    }
+    const auto direction = letter.direction();
+    const bool closesBracket = !closingBrackets.isEmpty() &&
+                               letter == closingBrackets.back();
+    if (direction == QChar::DirL || direction == QChar::DirEN ||
+        direction == QChar::DirAN || closesBracket) {
+      if (!inRun) {
+        runStart = static_cast<int>(oneLine->count());
+      }
+      for (QChar pending : std::as_const(pendingNeutrals)) {
+        appendToRun(pending);
+      }
+      pendingNeutrals.clear();
+      appendToRun(letter);
+      return;
+    }
+    if (inRun && direction != QChar::DirR && direction != QChar::DirAL &&
+        direction != QChar::DirNSM) {
+      // Keep neutrals with the run only if left-to-right text follows.
+      pendingNeutrals += letter;
+      return;
+    }
+    flushRun();
+    placeOnLine(letter);
+  };
+
   auto closeLine = [&]() {
+    flushRun();
     updateAddLine(oneLine, lineCounter++, flowsFromLeft ? leadingAdvance : 0.0);
     oneLine = new RS_EntityContainer(this);
     letterPos = RS_Vector(0.0, -9.0);
@@ -248,14 +338,14 @@ void RS_MText::update() {
     // Handle \F not followed by {<codePage>}
     if (data.text.mid(i).startsWith(R"(\F)") &&
         data.text.mid(i).indexOf(R"(^\\[Ff]\{[\d\w]*\})") != 0) {
-      addLetter(*oneLine, data.text.at(i), *font, letterSpace, letterPos);
+      placeLetter(data.text.at(i));
       continue;
     } else if (data.text.mid(i).startsWith(R"(\\)")) {
       // Allow escape '\', needed to support "\S" and "\P" in string
       // "\S" is used for super/subscripts
       // "\P" is used to start a new line
       // "\\S" and "\\P" to get literal strings "\S" and "\P"
-      addLetter(*oneLine, data.text.at(i++), *font, letterSpace, letterPos);
+      placeLetter(data.text.at(i++));
       continue;
     }
 
@@ -265,14 +355,6 @@ void RS_MText::update() {
     case 0x0A:
       // line feed:
       closeLine();
-      break;
-
-    case 0x20:
-      // Space:
-      if (oneLine->count() == 0) {
-        leadingAdvance += space.x;
-      }
-      letterPos += space;
       break;
 
     case 0x5C: {
@@ -301,6 +383,7 @@ void RS_MText::update() {
 
         qsizetype j{data.text.indexOf('}', i)};
         if (j > i) {
+          flushRun();
           QString fontName = data.text.mid(i + 1, j - i - 1);
 
           RS_Font *fontNew{RS_FONTLIST->requestFont(fontName)};
@@ -316,6 +399,7 @@ void RS_MText::update() {
       } // inner case 'f','F'
 
       case 'S': {
+        flushRun();
         QString upperText;
         QString lowerText;
 
@@ -383,8 +467,7 @@ void RS_MText::update() {
     // if char is not handled
     // fall-through
     default: {
-      // One Letter:
-      addLetter(*oneLine, data.text.at(i), *font, letterSpace, letterPos);
+      placeLetter(data.text.at(i));
       break;
     } // outer default
     } // outer switch (data.text.at(i).unicode())
@@ -393,6 +476,7 @@ void RS_MText::update() {
   usedTextHeight -=
           data.height * data.lineSpacingFactor * 5.0 / 3.0 - data.height;
 
+  flushRun();
   updateAddLine(oneLine, lineCounter, flowsFromLeft ? leadingAdvance : 0.0);
 
   forcedCalculateBorders();

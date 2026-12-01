@@ -994,6 +994,7 @@ if(BUILD_TESTS)
             "$<TARGET_FILE_DIR:librecad_mtext_indentation_tests>/resources/fonts"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${CMAKE_CURRENT_SOURCE_DIR}/librecad/support/fonts/standard.lff"
+            "${CMAKE_CURRENT_SOURCE_DIR}/librecad/support/fonts/unicode.lff"
             "$<TARGET_FILE_DIR:librecad_mtext_indentation_tests>/resources/fonts"
         VERBATIM)
 endif()
