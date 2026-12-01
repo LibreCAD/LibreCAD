@@ -291,3 +291,11 @@ void LC_LineTypeList::merge(const LC_LineTypeList& source, const std::vector<QSt
         }
     }
 }
+
+void LC_LineTypeList::merge(const LC_LineType& entry) {
+    // A record that only names a line type, or names nothing, brings nothing.
+    if (entry.key().isEmpty() || entry.pattern.empty()) {
+        return;
+    }
+    take(&entry);
+}
