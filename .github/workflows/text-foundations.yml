@@ -61,6 +61,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+          persist-credentials: false
       - name: Install build dependencies
         run: |
           sudo apt-get update

@@ -21,6 +21,8 @@ jobs:
     steps:
     - uses: actions/checkout@v6
       name: Checkout
+      with:
+        persist-credentials: false
 
     - uses: prefix-dev/setup-pixi@v0.8.1
       with:

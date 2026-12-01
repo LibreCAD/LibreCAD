@@ -30,6 +30,7 @@ jobs:
         uses: actions/checkout@main
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Detect MSIX inputs
         id: msix-changes
@@ -75,6 +76,7 @@ jobs:
         with:
           fetch-depth: 0
           submodules: recursive
+          persist-credentials: false
 
       - name: Install dependencies
         run: |
@@ -135,6 +137,7 @@ jobs:
         uses: actions/checkout@main
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Qt and dependencies
         run: |
@@ -199,6 +202,7 @@ jobs:
         uses: actions/checkout@main
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Qt6
         uses: jurplel/install-qt-action@v4
@@ -235,6 +239,7 @@ jobs:
         uses: actions/checkout@main
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: uninstall p7zip
         run: |
@@ -320,6 +325,7 @@ jobs:
         uses: actions/checkout@main
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Qt6
         uses: jurplel/install-qt-action@v4
@@ -515,6 +521,7 @@ jobs:
         uses: actions/checkout@main
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Qt6
         uses: jurplel/install-qt-action@v4
@@ -703,6 +710,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@main
+        with:
+          persist-credentials: false
 
       - name: Download x64 package
         uses: actions/download-artifact@main

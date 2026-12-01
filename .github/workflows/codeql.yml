@@ -46,6 +46,7 @@ jobs:
       uses: actions/checkout@main
       with:
         fetch-depth: 0
+        persist-credentials: false
 
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
@@ -77,6 +78,7 @@ jobs:
         uses: actions/checkout@main
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Qt6
         uses: jurplel/install-qt-action@v4
