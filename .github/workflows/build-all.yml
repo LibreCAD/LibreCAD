@@ -43,7 +43,7 @@ jobs:
             echo 'arm64_changed=true' >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if grep -Eq '^(\.github/workflows/build-all\.yml|scripts/build-msix[^/]*\.ps1|scripts/msix/|scripts/copy-vc-runtime\.ps1|scripts/postprocess-windows/nsis-msvc\.nsi|licenses/|LICENSE$)' <<< "$files"; then
+          if grep -Eq '^(\.github/(workflows/build-all\.yml|aqt-windows\.ini)|scripts/build-msix[^/]*\.ps1|scripts/msix/|scripts/copy-vc-runtime\.ps1|scripts/postprocess-windows/nsis-msvc\.nsi|licenses/|LICENSE$)' <<< "$files"; then
             echo 'msix_changed=true' >> "$GITHUB_OUTPUT"
             echo 'arm64_changed=true' >> "$GITHUB_OUTPUT"
           else
@@ -318,6 +318,8 @@ jobs:
 
       - name: Install Qt6
         uses: jurplel/install-qt-action@v4
+        env:
+          AQT_CONFIG: ${{ github.workspace }}/.github/aqt-windows.ini
         with:
           version: '6.9.*'
           host: 'windows'
