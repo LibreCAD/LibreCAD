@@ -308,6 +308,14 @@ bool LC_DocumentsStorage::doSave(RS_Graphic* graphic, const bool sameFile) {
         if (result) {
             const QFileInfo actualFileInfo(actualName);
             graphic->markSaved(actualFileInfo.lastModified());
+            if (actualType == RS2::FormatDXFRW12) {
+                const QStringList names = graphic->getLineTypeList().namesOutsideR12();
+                if (!names.isEmpty()) {
+                    RS_DIALOGFACTORY->commandMessage(
+                        tr("R12 holds line type names of up to 31 letters, digits, $, - and _; programs that read R12 may reject: %1")
+                            .arg(names.join(QStringLiteral(", "))));
+                }
+            }
         }
     }
 

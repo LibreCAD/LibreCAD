@@ -168,7 +168,13 @@ bool LC_LineTypeList::isRemoved(const QString& name) const {
 }
 
 QStringList LC_LineTypeList::namesOutsideR12() const {
-    return {};
+    QStringList names;
+    for (const LC_LineType* entry : m_entries) {
+        if (!LC_LineType::fitsR12Name(entry->name)) {
+            names.append(entry->name);
+        }
+    }
+    return names;
 }
 
 LC_LineType* LC_LineTypeList::add(LC_LineType* entry) {

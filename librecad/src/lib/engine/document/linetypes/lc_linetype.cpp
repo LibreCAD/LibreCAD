@@ -67,6 +67,17 @@ bool LC_LineType::isValidName(const QString& name) {
     return checkName(name) == NameCheck::Ok;
 }
 
-bool LC_LineType::fitsR12Name(const QString& /*name*/) {
+bool LC_LineType::fitsR12Name(const QString& name) {
+    if (name.size() < 1 || name.size() > 31) {
+        return false;
+    }
+    for (const QChar c : name) {
+        const ushort u = c.unicode();
+        const bool asciiLetter = (u >= 'A' && u <= 'Z') || (u >= 'a' && u <= 'z');
+        const bool asciiDigit = (u >= '0' && u <= '9');
+        if (!asciiLetter && !asciiDigit && u != '$' && u != '-' && u != '_') {
+            return false;
+        }
+    }
     return true;
 }
