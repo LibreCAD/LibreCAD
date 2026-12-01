@@ -66,3 +66,7 @@ LC_LineType::NameCheck LC_LineType::checkName(const QString& name) {
 bool LC_LineType::isValidName(const QString& name) {
     return checkName(name) == NameCheck::Ok;
 }
+
+bool LC_LineType::fitsR12Name(const QString& /*name*/) {
+    return true;
+}

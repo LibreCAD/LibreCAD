@@ -189,6 +189,22 @@ TEST_CASE("LC_LineTypeNames::builtinMetrics lists the 35 rows of writeLTypes()' 
     }
 }
 
+TEST_CASE("LC_LineTypeList::namesOutsideR12 lists the names an R12 symbol table cannot hold",
+          "[linetype][list][name]") {
+    LC_LineTypeList list;
+    CHECK(list.namesOutsideR12().isEmpty());
+
+    REQUIRE(list.add(makeRecord(QStringLiteral("VENDOR_TAB"), {10.0, -5.0})) != nullptr);
+    REQUIRE(list.add(makeRecord(QStringLiteral("Vendor tab"), {2.0, -2.0})) != nullptr);
+    const QString tooLong(40, QChar(u'A'));
+    REQUIRE(list.add(makeRecord(tooLong, {1.0, -1.0})) != nullptr);
+
+    const QStringList names = list.namesOutsideR12();
+    REQUIRE(names.size() == 2);
+    CHECK(names[0] == QStringLiteral("Vendor tab"));
+    CHECK(names[1] == tooLong);
+}
+
 TEST_CASE("LC_LineTypeList::find resolves a name by its folded key",
           "[linetype][list][fold]") {
     LC_LineTypeList list;

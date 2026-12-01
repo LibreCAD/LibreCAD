@@ -56,6 +56,10 @@ struct LC_LineType {
     static NameCheck checkName(const QString& name);
     static bool isValidName(const QString& name);
 
+    /// whether an R12 symbol table can hold the name: 1 to 31 ASCII letters,
+    /// digits, $, - and _, spaces included in the count
+    static bool fitsR12Name(const QString& name);
+
     /// what two spellings of one line type share: trimmed, NFC, ASCII upper case
     QString key() const;
 };

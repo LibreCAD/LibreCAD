@@ -167,6 +167,10 @@ bool LC_LineTypeList::isRemoved(const QString& name) const {
     return m_removedKeys.contains(key) && find(key) == nullptr;
 }
 
+QStringList LC_LineTypeList::namesOutsideR12() const {
+    return {};
+}
+
 LC_LineType* LC_LineTypeList::add(LC_LineType* entry) {
     if (entry == nullptr || m_entries.contains(entry)) {
         return entry;
