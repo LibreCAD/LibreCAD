@@ -23,386 +23,635 @@ USA.
 -->
 # Editable Offset Curves Closeout Plan (#2961)
 
-Updated 2026-11-30. [Issue #2961][issue] · [PR #3193][pr]
+Updated 2026-12-01. [Issue #2961][issue] · [Draft PR #3193][pr]
 
-The candidate extends PR head `46137d924d20ce7fba9248c007e6b1ceb4fe6943`
-with upstream `b7bd6b692804bb657b050c6a5652a231d3b566b6` and the full-ellipse
-DWG correction. The remaining work includes spline interoperability,
-acceptance and disposition of unresolved observations. Use the [design and variant ledger][history]
-for admitted geometry and refusal boundaries, and the [R01–R15 validation index][validation]
-for ownership and existing checks.
+Issue #2961 asks for an ellipse offset that can be edited without exposing a
+large set of spline control points. The PR adds that editing model, broadens
+geometric Offset and typed source support, and preserves an ordinary drawing
+entity when a result cannot remain editable. The coverage map below describes
+the product as implemented. The numbered gates track the remaining work.
 
-## Remaining work
-
-| Gate | Next action | Close when |
+| Snapshot | Verified revision | Role |
 | --- | --- | --- |
-| Spline interoperability | Preserve the quadratic fit-point source locus and its editable intent across DXF and DWG, with safe treatment of foreign or stale metadata. | Fresh versioned files preserve geometry and editability through independent readers and LibreCAD reopen. |
-| Intermittent Trim results | Give the maintainer the original misses and the completed bounded comparisons. Replay the relevant case on recurrence or after a change to its path. | Each unresolved observation has a documented disposition. Any confirmed defect has a regression and affected-suite evidence. |
-| Packaged-app walkthrough | Obtain an observable desktop or an operator and stage a package from the acceptance candidate. | The operator records the interactions, screenshots and reopened drawing outcomes below. |
-| Independent CAD | Arrange an AutoCAD operator and a viewport comparison using the retained corpus. | Viewport results and AutoCAD open, audit, save/reopen and LibreCAD readback are recorded. |
-| macOS release qualification | Arrange a signed and notarized package with the release owner and access to macOS 14.4. | The downloaded, installed package passes signature/staple checks and completes a real worker-backed edit and save/reopen on 14.4. |
-| Maintainer acceptance | Ask for the D0 grip decision in parallel. Reconcile upstream, exact-head checks and the acceptance evidence before requesting final review. | The D0 decision, disposition of any blocking findings and final review are recorded. |
+| Draft PR #3193 | `bb8c08945` (parent `f5c11e8a1`) | Pushed after the scoped changed-open-knot fix on 2026-12-01. The local branch began from the verified full PR head `f5c11e8a16a8648ca1b91b79e4414dd8b4102f20`. |
+| Desktop worktree | `5741be24282fcb47ea920fad24f45653fa75dea1` | Ancestor of the PR head. Its local remote-tracking branch is at the intermediate `8e2b74571`. Use a clean checkout of the verified PR head for new implementation. |
+| GitHub master | `15c4856121c489c40ca68ff1244ca5b2277c4416` | Master tip confirmed on 2026-12-01. A fresh fetch and ancestry check are required for the rebase gate. |
+| Local upstream merge | `e447e5fa5906408edbec680d0a699e158ffa757b` | Earlier unpushed merge against `b9ccc928d`. Scoped tests remain evidence for that snapshot. |
 
-## Candidate changes
+GitHub reports the draft as conflicted. The requested rebase is open. The plan
+directory is a standalone source copy with mixed revisions. Its sibling source
+files are unsuitable as a build baseline. Keep the [design ledger][history],
+[validation index][validation] and earlier receipts for completed work.
 
-DWG full ellipses now encode the complete `0..2π` interval. Partial arcs,
-extrusion and caller geometry remain unchanged. The Linux workflow exercises
-the versioned regression.
+The machine-readable validation inventory is preserved in the separate
+[inventory fixture][inventory]. The local inventory runner defaults to this
+fixture, and qualification runs can pin it through
+`LC_OFFSET_ROADMAP_SNAPSHOT`. The identity test passes with this fixture.
 
-The R2007–R2018 DWG writer now places dictionary names directly after the
-packed numeric fields. Empty dictionaries and VXCONTROL retain their existing
-framing. The Linux workflow runs the dictionary bit-boundary regression.
+## Feature coverage at the PR head
 
-The Properties source chooser shares its missing and ambiguous placeholder
-rules across immediate and sliced scans. Its regression exercises both
-paths, the placeholder identity, selection enablement and unchanged geometry.
+### Source families and expected outputs
 
-Hyperbola profile 19 and rational degree-6 spline profile 44 have explicit
-Trim Two modes. Profile 44 checks both operands, retained SPLINE and LINE
-fragments, undo/redo and two R2018 DWG reopens. The profile runner records
-the active modes and the Windows x64 workflow runs each mode alongside its
-one-sided control. Local receipts are in [historical evidence](#54-historical-candidate-evidence).
-The focused Linux, Windows x64 and Windows ARM64 artifacts have been inspected at the candidate head.
+`LC_OffsetSourceGeometry::SupportedKinds` lists nine typed sources. The standard
+Offset action promotes eligible top-level ellipse results and can repeat an
+existing native offset. New offsets from the other ordinary source families
+remain ordinary geometry. Typed source replacement, native regeneration and
+file admission can use eligible definitions from all nine kinds. Generation
+can return ordinary branches, an empty result, or a refusal, depending on the
+geometry. Native editability requires an admitted, representable cache.
 
-## Candidate CI and remaining variant rows
+| Source kind | Geometry and existing coverage to retain | Rows to check when affected |
+| --- | --- | --- |
+| Ellipse | Full ellipse and bounded elliptic arc, on both sides, with direction, endpoint, through-point, cusp and region cases. | Issue #2961 acceptance, D0 grips, closed result from an open arc, high-origin thin reversed arc, full-interval DWG and cache admission. |
+| Spline (`RS_Spline`) | Polynomial and rational nets, repeated knots, periodic seams and high-degree working examples. Source profile 44 covers the rational degree-6 Trim case. | Changed knot versus bit-identical no-op, closed and periodic geometry, one-sided limits, high-origin frames and fit data accompanying an explicit net. |
+| Spline Points (`LC_SplinePoints`) | Fit and control modes, tangent constraints, repeated fit points and bounded rejection of ill-conditioned chords. | Fit-only, control-only and mixed input, branch provenance, accepted edits, fallback, and persistence after transformations. |
+| Parabola | Bounded analytic, four-point reconstruction and endpoint-tangent sources. | Asymmetric ranges, endpoint/curvature boundaries and small-scale high-origin input with its expected promotion or refusal. |
+| Bounded hyperbola | Finite branch and interval, including asymmetric and cusp-boundary cases. Profile 19 covers high-origin Trim. | Both branches and orientations where supported, cusp boundary, translation/scale, plain fragments and unbounded-source refusal. |
+| Line | Bounded segment with an exact straight locus. | Both sides, endpoint order, zero-length refusal, attributes and an independent LINE control through reopen. |
+| Arc | Bounded circular arc with analytic offset radius and directed sweep. | Reversed and partial arcs, endpoint and radius-collapse behavior, plain versus native outcome for the operation. |
+| Circle | Closed circular source with analytic radius change. | Inward collapse, outward radius, seam independence and legacy ordinary Offset behavior. |
+| Polyline | Open or closed chains of line and arc segments, including mixed bulges and region routing. | Chain order, join type, reversal, seam placement, concave and crossing regions, offset component counts and plain/empty outcomes. |
 
-At `46137d924`, the DWG/DXF workflow passed on Linux, Windows x64 and
-Windows ARM64, including the focused profile and helper relocation jobs.
-The profile artifacts contain the expected modes, nonzero assertions and
-unchanged test binaries. Text foundations, Pixi and CodeQL also passed.
-The continuous-build Windows ARM64 job passed. Its macOS packaging job was cancelled after a newer head superseded it. The upstream
-merge and ellipse correction require new exact-head CI.
-See the [candidate DWG/DXF workflow][candidate-ci] and
-[continuous build][candidate-build].
+Start with `offset worker source codecs preserve all typed source families`
+in `librecad_offset_worker_request_tests` and `Worker client joins typed source
+generation for every modeled source family` in `librecad_offset_worker_client_tests`.
+Use the relevant geometry cases in `librecad/src/lib/offset_worker/tests/lc_offsetworkerkernel_tests.cpp`
+for branch and cache decisions. Compare endpoints, sidedness, orientation,
+components and shape using an analytic evaluator for primitives and conics, an
+independent spline evaluator and one-sided limits for knots, and boundary
+membership for polyline regions. Include ordinary, reversed, high-origin and
+scaled witnesses where the operation or changed code makes them meaningful.
 
-Work outward from these three profiles using the [recorded profile requirements][required-profiles]
-and the [variant ledger][history]. Match evidence by family, exact geometry
-and transform, operation, version, platform and configuration. For an uncovered
-row name the selector, runner and expected assertion or refusal. Run only the
-missing or invalidated rows. If a pin is missing, add it to the existing case,
-cover its endpoint and invalid IDs, and preserve the unpinned inventory and
-Catch ordering. Compare partition coverage with the original generators and
-nested format loops before excluding a case from a split run.
+### Product workflows and qualification gaps
 
-Credit each existing witness for its operation. The all-family Properties
-case checks replacement, highlight transfer and reopen across seven ASCII
-DXF and six DWG versions. The all-family worker-client case covers generation
-and cache admission. The typed-source Trim file case checks plain fragments
-across five lanes. The `high-origin-typed` and conic-cutter action tests cover
-different fixtures than the degree-6 profile.
+| Workflow | Implemented behavior and code/test entry | Remaining evidence or decision |
+| --- | --- | --- |
+| Create and repeat | `LC_ActionModifyOffset`, `RS_Modification::prepareOffsetSourceImpl` and `lc_offsetcurveagain.cpp`. Fixed or mouse distance, side, copy series, keep/remove original, layer policy and eligible native adoption. `librecad_offset_creation_action_tests` covers the option and commit path. | §4 runs the option in standard and compact controls, shows the ellipse-specific native outcome, and records preview/commit parity, one-step undo/redo, ordinary fallback and a representative mixed batch. |
+| Distance, grips, snaps and transforms | `lc_offsetcurvegrips.cpp`, `lc_offsetcurvesnaps.cpp`, `lc_offsetcurvetransform.cpp` and `librecad_offset_grip_tests`. Native grips follow displayed geometry, including reversed caches and visible corners. `LC_OffsetCurve::prepareThrough` covers the through-point edit path. | §4 resolves D0 placement and checks no-op, refusal and a successful edit on a real viewport. §§2–3 address spline-source geometry where transforms and knot edits can change the underlying locus. |
+| Properties and source choice | `librecad_offset_properties_dialog_tests` and `librecad_offset_properties_sheet_tests`. Source family selection/highlight, staged single and batch edits, and acceptance or refusal with undo behavior. | §4 checks placeholders, keyboard/compact layout, drawing selection, representative family changes and rollback in the packaged app. |
+| Restore Original | `lc_action_offsetcurve_restoreoriginal.cpp` and its registered tests. Restores a fresh entity from the embedded source with an independent undoable insertion. | §4 records restored type, location, attributes and undo/redo followed by Save As and reopen. |
+| Trim and Trim Two | `librecad_offset_trim_tests` for actions and `librecad_offset_source_persistence_tests` for typed sources and saved fragments. Both-operand profiles 19 and 44 are already implemented. | §4 dispositions the old intermittent results and checks plain fragments and atomic undo in the packaged app. §5 reruns invalidated or required candidate rows. |
+| Render and derived operations | `lc_offsetcurve_cached_dispatch_tests.cpp` exercises painter paths, pattern and hatch use of displayed geometry. Output can remain usable as ordinary geometry without an editable definition. | §3 fixes ordinary spline break/seam behavior. §§4–5 compare actual viewport and exported geometry after changes to shared rendering or cache paths. |
+| File and worker interoperability | The app saves supported native carriers when admitted, and ordinary geometry otherwise. The focused source persistence test target, worker request/result/client targets, and independent fixture corpus cover different layers. | §1 covers cross-platform cache selection. §2 covers mixed fit data and persistence. §§4–5 check independent readers, relocation and installed runtime. |
 
-For affected version rows check R2007 membership explicitly and retain
-schema-1 ellipse and schema-2 typed carrier compatibility, layer/pen and
-supported foreign metadata, malformed-carrier behavior and refused writes.
-Native ASCII DXF lanes are R14 and R2000/04/07/10/13/18. Native DWG covers
-R2000/04/07/10/13/18, with R13/R14 as fixture-input lanes. R12 DXF is
-geometry-only. Binary DXF R14/R2018 has fixture/import coverage. Application
-DXF export is ASCII.
+Do not infer feature coverage from worker capability alone. For a changed row,
+record the source kind and variant, user entry point, mode, expected native or
+ordinary output, geometry checks, attribute and undo outcomes, and reopen
+result. Record refusal as an expected outcome only when the documented contract
+calls for it.
 
-If a required Windows profile run exposes the separate parent-exit race,
-reproduce it with a started child holding an inherited pipe after its parent
-exits. Use the shared [case runner][case-runner] to verify bounded return,
-retained output and child termination.
+## Completion by commit
 
-## Disposition of intermittent Trim results
+**Current closeout completion: 1.6% (1/63 milestones; 0/21 gates).** This
+measures the remaining closeout scope, not completed feature work or time
+remaining. The milestone checklist below subdivides each of the 21 existing
+gates into three equally weighted binary outcomes. Count
+one milestone when its entire exit condition has durable evidence for the
+candidate. Overall completion is `100 × completed milestones / 63`,
+rounded to one decimal place. A section percentage uses its own milestone
+count; §2 is the sum of §§2.1–2.3. The overall total counts each milestone once.
+A gate closes only when all three of its milestones and its detailed acceptance
+criteria in §§1–5 are satisfied. Credit each gate's `.c` milestone only after
+its own stated outcome and any remaining detailed acceptance criteria for that
+gate have been met. This makes 63/63 equivalent to all 21 gates closed while
+allowing `.a` and `.b` to be earned independently. Gate completion remains a separate
+readiness signal, and one completed milestone gives 1.6% overall.
 
-The saved seed-3193 full run and the 12 bounded Release and ASan/UBSan
-comparisons passed. The original failures remain unexplained. Keep their
-artifacts with the new receipts and review the following observations
-individually.
+This is a measurement change from 21 equal binary gates to 63 equal milestones,
+effective 2026-12-01. It does not change the underlying 21-gate scope. The
+baseline below starts at 0/63 because the earlier receipts and prototype fixes
+are inputs to the newly defined closeout milestones, rather than completed
+durable outcomes for those milestones. The previously recorded 0/21 snapshots
+remain under their original measure. Do not infer historical milestone counts.
 
-| Original observation | Replay and attribution on recurrence |
+| Plan / sub-plan | Completed / total | Completion | Gate definition |
+| --- | ---: | ---: | --- |
+| 1. Cache admission | 0/9 | 0.0% | Gates C1–C3 in §1. |
+| 2. Fit-source preservation and editing | 0/24 | 0.0% | Sum of §§2.1–2.3; do not count again in the overall total. |
+| 2.1 Authority and unchanged files | 0/9 | 0.0% | Gates A1–A3 in §2.1. |
+| 2.2 Edits and provenance | 0/9 | 0.0% | Gates E1–E3 in §2.2. |
+| 2.3 Persistence and cross-platform | 0/6 | 0.0% | Gates P1–P2 in §2.3. |
+| 3. Other spline correctness | 1/9 | 11.1% | Gates S1–S3 in §3. |
+| 4. Acceptance and disposition | 0/12 | 0.0% | Gates U1–U4 in §4. |
+| 5. Final candidate and review | 0/9 | 0.0% | Gates F1–F3 in §5. |
+| **Overall closeout** | **1/63** | **1.6%** | Sum of §1, §§2.1–2.3 and §§3–5. |
+
+The latest recorded CI and persistence profiles cover `f5c11e8a1`. Commit
+`bb8c08945` adds changed-open-knot validation. Its focused ASan/UBSan run passed
+39 assertions in the new case and 1,193 assertions across 35
+`[RS_Spline]` cases, with leak detection disabled. The test units match the
+verified PR source, linked into the available e447 sanitizer build. The baseline
+regression failed nine assertions. PR-head CI is pending. The pushed no-op
+setter and existing Trim Two profiles remain covered by earlier receipts.
+Wrapped-closed knot behavior, display/export gaps, historical Trim disposition
+and validation after the rebase remain open.
+
+| Historical commit snapshot, 21-gate measure | 1 | 2.1 | 2.2 | 2.3 | 2 total | 3 | 4 | 5 | Overall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `f5c11e8a1` — pushed PR head | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | **0% (0/21)** |
+| `c8e942c33` — earlier local merge, unpushed | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | **0% (0/21)** |
+| `245a309ce` — local painter-test fix, unpushed | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | **0% (0/21)** |
+| `e447e5fa5` — prepared local merge, unpushed | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | **0% (0/21)** |
+
+| Milestone-measure snapshot | 1 | 2.1 | 2.2 | 2.3 | 2 total | 3 | 4 | 5 | Overall | Completed milestone and evidence |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `f5c11e8a1` — starting PR baseline | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 0/9 (0.0%) | 0/12 (0.0%) | 0/9 (0.0%) | **0/63 (0.0%)** | Starting denominator for the new milestone measure. |
+| `bb8c08945` / `f5c11e8a1` — pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 0/9 (0.0%) | **1/63 (1.6%)** | S1.a. `Changed open knot edits validate atomically and invalidate fit data`: 39 assertions passed. Full `[RS_Spline]`: 1,193 assertions in 35 cases passed. Scoped ASan/UBSan build, leak detection disabled. |
+
+**After every commit:** identify the SHA and parent, assess changed or
+invalidated milestone IDs, and append a snapshot even when counts do not
+change. Record each newly completed or reopened ID with its durable evidence,
+command, result and tested SHA. Update the summary table, headings and the
+checklist. Each milestone remains open until all of its exit condition passes.
+If CI or human acceptance arrives after the commit, update that commit's row
+and cite the result. Carry that credit into the current candidate only if the
+relevant inputs and acceptance conditions remain valid. A later commit that invalidates evidence reopens the
+affected milestone in its own snapshot. Preserve earlier snapshots as assessed
+for their own SHAs.
+
+If a choice makes a milestone inapplicable, record the decision and replacement
+acceptance or an explicit scope change, then update the denominator and
+recalculate with the old denominator retained in the ledger. Do not award
+completion merely because an approach was rejected. If the plan changes, record
+the old and new denominator and assessment date. Temporary rebase replay
+objects are not accepted commits. For rewritten commits retain the old-to-new
+SHA mapping; mark individual snapshots `not assessed` where evidence is
+missing instead of inventing percentages.
+
+**Example:** if C1.a alone is completed, §1 is 1/9 (11.1%), overall is 1/63
+(1.6%), and the gate total remains 0/21. An unrelated next commit still gets
+a row showing the same counts. If that next commit invalidates C1.a's evidence,
+reopen it and record 0/63 for the later commit.
+
+Copy a ledger row after each accepted commit. Replace all bracketed fields with
+counts, calculated percentages and actual evidence. Record `none` when there is
+no change in milestone status.
+
+| Commit / parent and state | 1 | 2.1 | 2.2 | 2.3 | 2 total | 3 | 4 | 5 | Overall | Closed gates | Changed IDs and evidence |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `{sha}` / `{parent}` (local or pushed) | {n}/9 ({percent}%) | {n}/9 ({percent}%) | {n}/9 ({percent}%) | {n}/6 ({percent}%) | {n}/24 ({percent}%) | {n}/9 ({percent}%) | {n}/12 ({percent}%) | {n}/9 ({percent}%) | {n}/63 ({percent}%) | {n}/21 | {completed/reopened IDs, evidence, tested SHA and result} |
+
+The post-commit ledger may live in this separate working plan. If the plan is
+committed with code, record each new SHA and post-commit CI in a separate
+ledger such as the PR description, then refresh the tracked snapshot on the
+next plan edit. This avoids an endless sequence of documentation commits: a
+commit cannot contain its own final SHA or future CI results. The final-candidate
+gates use the actual final head, not an earlier passing head or a locally
+prepared merge.
+
+### Milestone checklist and commit boundaries
+
+Each row maps to the corresponding gate in §§1–5. The three lettered items
+are binary milestones. Items `.a` and `.b` can be credited independently.
+Item `.c` also requires the remaining detailed gate criteria. Unchecked means open; the checkbox changes
+only after the stated evidence is recorded against a commit or an attributable
+decision. A decision or external acceptance received between commits is
+associated with the SHA it evaluated and entered in that SHA's ledger row.
+For code milestones, land the focused regression with the implementation
+when the regression fails on the current head. Fixture preparation can be
+credited when a milestone explicitly calls for a durable witness. Evidence
+for a final-candidate milestone must name the final candidate SHA and reopens
+if that SHA or its qualifying inputs change.
+
+| Gate and parent condition | Three binary milestones |
 | --- | --- |
-| Public mouse Trim/Trim Two retry, `Both=true`, missed at 2,009 ms with the second child sampled running. | Replay the exact two-case order in `/private/tmp/offset-3193-stage-retry-20261128/manifest.json`. Compare the action guard with the overall Trim worker and both client outcomes. |
-| High-origin typed Trim Two row 0 at frame `1e12`, family 0, cutter first. The preview was empty without a worker warning. | Run `high-origin-typed --profile 0`. Trace the guard, delivered completion, final input/owner checks and overlay staging. |
-| Typed ellipse Trim Two row 24, profile 12, cutter first. Overall result was `TimedOut` with last client outcome `Completed`. | Run `ellipse --profile 24`. Compare request submissions, actual child starts and delivered callbacks. If isolated runs pass and the shared failure recurs, replay the saved seed order and preserve the prefix. |
-| Historical no-outcome preview and polyline Update failures. A separate ASan attempt reported a Qt/macOS child pre-exec crash. | Record the affected request, helper identity and child exit, reap or crash report. Preserve distinct launch, timeout and crash observations. |
+| C1 — cache policy (§1 item 1) | ☐ **C1.a** Record an attributable choice of saved or regenerated authority and exact-fallback behavior. <br> ☐ **C1.b** Record the approved error metric, scale and numerical bound, or explicitly choose exact equality. <br> ☐ **C1.c** Record seam, topology, derivative and stale one-ULP behavior with examples for the chosen policy. |
+| C2 — admission tests (§1 item 2) | ☐ **C2.a** Preserve the cross-platform witness or reproducible generator with field and hash expectations, and pass the signed-side cases under the chosen policy. <br> ☐ **C2.b** Pass transformed, fractional and high-origin cases in `librecad_offset_worker_kernel_tests`. <br> ☐ **C2.c** Pass policy-specific stale, altered, reordered and degenerate cases with their admission or fallback outcomes recorded. |
+| C3 — implementation and platforms (§1 item 3) | ☐ **C3.a** Implement the approved rule or explicitly accept the existing exact rule, with focused kernel results. <br> ☐ **C3.b** Pass affected worker and format tests, including applicable schema compatibility and fallback cases. <br> ☐ **C3.c** Record macOS-authored input read, edit, undo/redo, save and reopen on Linux and Windows, with hashes, geometry and native/fallback outcomes. |
+| A1 — authority contract (§2.1 bullet 1) | ☐ **A1.a** Identify authoritative net, knots, weights, fit points, tangents and parameters in an attributable decision. <br> ☐ **A1.b** Specify how ambiguity, stale data and unavailable fit edits are presented while retaining the file curve. <br> ☐ **A1.c** Record the accepted behavior for open, closed and periodic inputs and the distinction between field binding and geometric validity. |
+| A2 — unchanged fit files (§2.1 bullet 2) | ☐ **A2.a** Preserve the mixed-quadratic witness and independent evaluator in reviewed test data or a durable generator, with recorded baseline mismatch. <br> ☐ **A2.b** Pass a regression for unchanged mixed DXF import, raw fields, independent locus and save/reopen on the selected authority contract. <br> ☐ **A2.c** Pass genuine-edit and stale-payload behavior plus supported DWG, closed/periodic, attributes and tangent-constrained round trips. |
+| A3 — verifier (§2.1 bullet 3) | ☐ **A3.a** Specify verifier resource bounds, accepted inputs and atomic refusal. <br> ☐ **A3.b** Pass degeneracy, overflow, fractional, high-origin, tiny-curve and ambiguous-branch tests against independent expectations. <br> ☐ **A3.c** Qualify the selected verifier or equivalent policy with stale-data, resource-limit and unchanged-state refusal evidence. |
+| E1 — fit-edit contract (§2.2 bullet 1) | ☐ **E1.a** Record supported editing operations and branch or explicit conversion behavior. <br> ☐ **E1.b** Record approved geometry and derivative tolerances, topology and conditioning limits. <br> ☐ **E1.c** Record unsatisfiable-edit feedback, atomicity and the selected implementation approach. |
+| E2 — provenance and transforms (§2.2 bullet 2) | ☐ **E2.a** Implement or qualify authority binding across all fields, construction and direct mutation, with stale-data tests. <br> ☐ **E2.b** Pass move, rotation, nonuniform scale, shear and high-origin-to-small-frame transform cases with independent geometry checks. <br> ☐ **E2.c** Pass callback mutation, worker localization and undo/redo state checks without retaining stale authority. |
+| E3 — edit transactions (§2.2 bullet 3) | ☐ **E3.a** Pass preview, commit, no-op, undo/redo and reopen for advertised edit modes, including add/move/remove where offered. <br> ☐ **E3.b** Pass refused and failed transaction/allocation cases with complete pre-edit state preserved. <br> ☐ **E3.c** Pass applicable resource-bound and fit-authoring cases, preserving the existing 4,096, 16,384 and 65,536 limits. |
+| P1 — persistence design (§2.3 bullet 1) | ☐ **P1.a** Record the selected representation, request/carrier versioning and helper-compatibility behavior. <br> ☐ **P1.b** Pass request/result and affected file tests for supported schemas, tuple shapes and geometry-preserving fallback. <br> ☐ **P1.c** Pass helper-version mismatch, unknown/stale data and size-bound tests in the affected worker and format targets. |
+| P2 — cross-platform fit data (§2.3 bullet 2) | ☐ **P2.a** Generate fresh fractional and high-origin macOS-authored inputs with hashes and source/version receipts. <br> ☐ **P2.b** Record Linux and Windows read, edit, undo/redo, source capture, generation and save/reopen outcomes. <br> ☐ **P2.c** Record independent locus and attribute comparisons, reader versions, tolerances and any accepted compatibility limitation. |
+| S1 — knot and closed files (§3 bullet 1) | ☑ **S1.a** Specify changed-open knot semantics and pass no-op, invalid-input and atomic changed-open setter cases in `librecad_tests '[RS_Spline]'`. <br> ☐ **S1.b** Record wrapped-tail and closed-file policy, including ambiguous legacy representation and fallback. <br> ☐ **S1.c** Pass first/interior/tail edits and canonical/noncanonical DXF/DWG reopen checks with independently compared loci. |
+| S2 — display and export (§3 bullet 2) | ☐ **S2.a** Specify break, seam and capacity behavior and preserve a gap witness plus continuous and genuine-seam controls. <br> ☐ **S2.b** Pass displayed-child and hit-test cases without false chords, including bounded 4,096/4,097-component behavior. <br> ☐ **S2.c** Pass R12 export or explicit failure tests, including the vertex cap, existing-output preservation and continuous/closed controls. |
+| S3 — mirror (§3 bullet 3) | ☐ **S3.a** Record fixed-axis, derived-state and floating-point behavior, including no-op and exception expectations. <br> ☐ **S3.b** Pass the chosen mirror implementation with alias, signed-zero, rounded-away and nontrivial transformation tests. <br> ☐ **S3.c** Pass closed-fit, derived-type and applicable platform/floating-point checks with recorded build and results. |
+| U1 — Trim disposition (§4 bullet 1) | ☐ **U1.a** Preserve a durable inventory of each original miss, diagnostic conditions and associated receipts. <br> ☐ **U1.b** Record an attributable disposition for every observation, with a regression and fix for any reproduced defect. <br> ☐ **U1.c** Run and record affected Release and sanitizer selections and unpinned inventories when a relevant path changes, or document why existing evidence applies. |
+| U2 — D0 and interactive (§4 bullet 2) | ☐ **U2.a** Record the maintainer's D0 grip and snap decision. <br> ☐ **U2.b** Complete the final-candidate creation, repeat, source selection, property, grip, Restore and Trim action matrix with outcomes. <br> ☐ **U2.c** Preserve screenshots, app/worker hashes, DPR, undo/redo and native DXF/DWG and R12 reopen receipts for the walkthrough. |
+| U3 — independent CAD (§4 bullet 3) | ☐ **U3.a** Prepare fresh candidate files and controls with corpus, input/output and helper hashes. <br> ☐ **U3.b** Record independent viewport and ODA Audit observations with reader versions and warnings. <br> ☐ **U3.c** Record AutoCAD open/AUDIT, geometry/attributes, Save As/reopen and LibreCAD readback results. |
+| U4 — macOS package (§4 bullet 4) | ☐ **U4.a** Build the final-candidate package and record its source, OS, architecture and package/helper hashes. <br> ☐ **U4.b** Record the mounted-app runtime check and installed application launch on macOS 14.4. <br> ☐ **U4.c** Record an installed worker-backed edit and native save/reopen on macOS 14.4, including helper launch path and results. |
+| F1 — rebase (§5 gate 1) | ☐ **F1.a** Fetch and record upstream and PR heads and record the method for mapping rewritten commits. <br> ☐ **F1.b** Complete the rebase, record the old-to-new mapping, confirm upstream ancestry and compare the feature diff and working tree with intended changes. <br> ☐ **F1.c** Publish the accepted candidate and record the PR head and base SHAs with the completed mapping. |
+| F2 — validation (§5 gate 2) | ☐ **F2.a** Record final-SHA required CI job outcomes, including explicit trigger coverage and skips. <br> ☐ **F2.b** Audit final-SHA version/profile artifacts, assertions and worker relocation outcomes against the required matrix. <br> ☐ **F2.c** Record applicable focused spline, sanitizer, build and packaging evidence for the final candidate, including any accepted limitations. |
+| F3 — review (§5 gate 3) | ☐ **F3.a** Publish the final behavior, scope and remaining dispositions in the PR description. <br> ☐ **F3.b** Obtain an attributable human review of the candidate. <br> ☐ **F3.c** Resolve blocking findings and record their disposition against the reviewed final SHA. |
 
-Use `QT_QPA_PLATFORM=offscreen`, the recorded test-only wait
-`LIBRECAD_TEST_OFFSET_WORKER_TIMEOUT_MS=30000` for comparable local runs
-and `LC_OFFSET_TRIM_DIAGNOSTICS=1` for tracing. Include an untraced control
-when comparing timings. Keep the production preview bound at two seconds.
-The [action][trim-action] guard starts before snapshotting.
-`LC_OffsetTrimWorker` measures preparation and the request sequence.
-The [client][trim-client] measures startup, exchange, decode and delivery.
-Two submitted requests and one delivered outcome locate a gap in delivery
-for the second request. An observed process start establishes launch. If
-both completions arrive, inspect final resealing and overlay publication.
+The existing receipts for the six cache mismatches, mixed-spline witness, Trim
+profiles, partial sanitizer checks and older candidate builds provide starting
+evidence. They have been reviewed for this baseline and do not by themselves
+satisfy the durable combined outcomes above. When a narrower receipt fully
+satisfies an item, credit it only after its inputs and candidate applicability
+are documented.
 
-Change the narrowest existing owner if a reproducible defect or invariant
-violation warrants a fix. Keep exact first-result work accounting before
-the reversed second request, stale-input rejection, cancellation and reaping,
-atomic publication and the 16-entity cap. Use the deterministic
-`[trim-worker-two-stage-diagnostics]` case in `librecad_offset_trim_tests`
-and adjacent action and ownership cases. After a change to shared preparation
-or publication, run the affected Release and ASan/UBSan suite and reconcile
-the complete `librecad_tests '[lc-offsetcurve][trim-action]'` inventory in
-declaration order and seed-3193 random order. Clear all profile pins and
-the three hyperbola mode variables for the unpinned run. Retain case
-identities, generator counts, options, assertions, exit status and raw logs.
-Otherwise, submit the bounded evidence and original observations for
-maintainer disposition.
+## Execution and gates
 
-## Packaged-app walkthrough
+| Order | Deliverable | Entry / decision | Done when |
+| --- | --- | --- | --- |
+| 1 | Cache admission | Fidelity decision below | Chosen rule and cross-platform native round trips pass, or exact fallback remains explicitly accepted. |
+| 2 | Fit-source preservation and edits | Editing and authority contract below | Unchanged file net survives; edits either meet that contract or refuse atomically. |
+| 3 | Remaining spline correctness | Independent of cache decision where noted below | Setter and rendering/export cases have bounded, geometry-correct behavior. |
+| 4 | Acceptance | Run independent operator work in parallel | Open observations are dispositioned and the required candidate walkthroughs are recorded. |
+| 5 | Final PR | All required code and decisions available | Exact-head checks, artifacts and review are reconciled. |
 
-Use an isolated or approved settings profile and disposable native R2018
-DXF/DWG drawings. Identify the candidate app and worker by hash and bundle
-identifier, and record input hashes, actual window DPR and the OS. An older
-ad-hoc package at `/private/tmp/LibreCAD-PR3193-visible.app` can check whether
-desktop interaction is observable. Use the final candidate for acceptance.
+### Implementation sequence by commit
 
-1. Open offset Properties. Check first show and minimum dialog size for
-   clipping and overlap. Tab through **Source type**, **Source curve** and
-   **Select in drawing**. Cycle all nine families and **All supported types**
-   while observing the accepted source and highlight. Compare a match and a
-   missing or ambiguous source in small and large drawings. Exercise
-   representative ellipse, generalized source and actual parabola replacements,
-   plus a different native offset captured as a spline. Pick a different
-   family from **All supported types** and check that the filter follows the
-   accepted type and the highlight transfers. Verify drawing selection for
-   a visible unlocked match. Check that wrong-family, self/clone, stale and
-   cancelled inputs preserve geometry, source and undo state. Verify one-step
-   undo/redo on an accepted replacement.
-2. Capture live preview and commit in the same viewport for Offset create
-   and repeat. Check compact options and context menus, held-grip away/back,
-   Escape and a stale peer before publication. In **Update from Source**, change
-   the family twice during the canvas pick and check the prompt and eligible
-   hover targets. Check Escape and a successful pick of a visible locked
-   source as read-only input. Exercise **Restore Original**, Trim and Trim Two,
-   including notices, resulting geometry and atomic undo/redo.
-3. Save and reopen disposable native DXF/DWG and R12 geometry-only copies.
-   Include Restore Original followed by Undo, Redo, Save and Open. Record
-   geometry, selection, editability and the undo result where applicable.
-   Retain before/preview/commit views and a result per interaction. See the
-   [interactive record][interactive] for setup and historical runs.
+| Slice | Entry condition and owner | Implementation and verification | Exit evidence |
+| --- | --- | --- | --- |
+| A. Fixtures and decisions | Implementer starts with the verified PR head. Maintainers decide the contracts below. | Reproduce the six cache downgrades and deterministic mixed-quadratic mismatch. Capture the changed-open knot and display-break witnesses for slice F in parallel. Record cache, fit authority/editing and D0 decisions independently. | Each witness records expected and observed behavior and can be rebuilt from a source fixture or generator. Credit each recorded decision only against its stated gate. |
+| B. Cache admission | Cache decision recorded; implementer. | Add decision-specific kernel cases before changing `validateSourceCache`; implement the selected rule and run the focused worker/format selections in §1. | Case-by-case admission and fallback outcomes plus cross-platform reopen/edit/save receipts satisfy all three §1 items. |
+| C. Unchanged fit geometry | Authority and unsupported-edit behavior recorded. The native fit-edit algorithm can follow in slice D. | Land the mixed-quadratic import/unchanged-export test with the correction. Preserve the file net and retained fit data, and expose only edit operations that honor the contract. | Raw net, independent locus and attributes survive unchanged DXF and supported DWG reopen. Test the specified behavior for pending or unavailable fit edits. |
+| D. Fit edits and transformations | Slice C and the branch/provenance contract are available; implementer. | Add a bounded verifier and edit/transform handling in small reviewed commits, with atomic rejection and undo/redo tests. | The §2.1–§2.2 cases pass for all claimed modes, including resource and transaction failures. |
+| E. Persistence and readers | Slice D's representation is settled; implementer plus platform operators. | Exercise worker requests and supported file versions with fresh authored inputs, then independently compare reopen results. | §2.3 receipts identify versions, hashes, reader outcomes and geometry/attribute comparisons. |
+| F. Spline correctness | Implementer can start changed-open knots and display-break tests while policy decisions are pending. | Sequence changed-open knots, wrapped-closed persistence, display and R12, then mirror. Keep independent changes in separate commits. | Each §3 gate meets its full state, geometry and resource conditions. A partial knot fix leaves the combined knot/closed gate open. |
+| G. Acceptance and final candidate | Relevant code and candidate are ready; maintainers and platform operators. | Run the acceptance matrix below, recheck upstream and candidate head, then collect exact-head CI, artifacts and review. | Each §4 item and all three §5 gates have dated, attributable results. |
 
-## Independent CAD and deployed macOS
+For each slice: record its entry decision, create or select the failing witness,
+make the smallest complete change, run the named focused tests and affected
+adjacent suite, then record the exact source head, build configuration,
+command, test/case counts, binary/helper hashes and result. A refused operation
+must retain its prior geometry and state. Run independent slices in parallel
+only when they do not modify the same files or invalidate each other's evidence.
+Update the per-commit ledger after every accepted commit, even if its percentage
+is unchanged.
 
-1. Use disposable copies of the hash-identified all-family corpus and the
-   degree-1 SPLINE, degree-3 SPLINE and LINE controls described in the
-   [fixture README][fixtures]. The independent reader comparisons are recorded
-   below. Retain a viewport comparison for both DXF and DWG including the LINE
-   controls, with reader version, input hashes and screenshots. Regenerate
-   affected files only if a candidate change invalidates their evidence.
-2. In AutoCAD, record the version, open and AUDIT outcomes, then sample
-   geometry and attributes, Save As and reopen. Capture saved hashes and the
-   resulting metadata and native adoption when read back into LibreCAD.
-   Keep FreeCAD's earlier DWG display and DXF exits as separate observations.
-   If an independent reader exits again, retain its logs and use another reader
-   for the affected comparison.
-3. The release owner builds the candidate with [build-osx.sh][mac-build].
-   Verify the downloaded artifact using [verify-osx-package.sh][mac-verify]
-   with `--dmg "$dmg" --mode notarized --architectures arm64,x86_64 --report "$report"`.
-   Run the [DMG runtime check][mac-runtime] as a launch control. Record the
-   release source, DMG hash, app/helper architectures, Developer ID and
-   notarization and staple results. On actual macOS 14.4, install the same
-   DMG, launch the app, run a worker-backed source edit and save/reopen a
-   native drawing. Retain the OS build and architecture and the observed
-   helper launch path and hash from the installed package.
+### Decision records required before dependent code
 
-## Independent viewport findings
+| Decision | Owner | Record before implementation |
+| --- | --- | --- |
+| Cache fidelity | Maintainers | Saved versus regenerated net, any permitted error and scale, topology/derivative requirements, and stale-data fallback. |
+| Fit authority and edits | Maintainers and geometry implementer | First record authoritative fields and how unavailable edits are presented. Then record parameter provenance, branch choice or explicit conversion, permitted edit error and atomic refusal behavior. |
+| D0 grips | Maintainers | Distance-grip locations, snap behavior and acceptance examples. |
 
-The retained all-family files were produced from `cf9c09092884ae16877f38e857979ef2e06b86fe`, before the dictionary fix. The R2000–R2018 DXF/DWG pairs and fresh Release LINE controls were rendered with ezdxf 1.4.5 after LibreDWG 0.14 conversion. Fixed-coordinate side-by-side views, overlays, commands, input/output SHA-256 values, entity counts and diagnostics are in `/private/tmp/offset-3193-visual-comparison/manifest.json` and `attribution.json`. The six LINE pairs rendered identically. Across all six all-family versions, the remaining entities rendered identically after excluding handles `6B` and `6D` in the original DXF and the LibreDWG-converted DWG. This is a visual comparison, not a substitute for the independent geometry checks or AutoCAD acceptance.
+**Cache decision needed:** six macOS-written schema-2 native offsets reopen on
+Linux as ordinary splines because regenerated controls differ by 1–4 ULP. May
+a validated tiny geometry change be made to retain native editability, or must
+saved geometry stay bit-exact with ordinary-spline fallback? Keep the exact
+admission comparison until a decision is recorded. The choice does not approve
+any separate tolerance for fit-point editing.
 
-- **Full ellipse `6B`:** The original DXF stores parameters `0` and `2π`; LibreDWG reports the corresponding DWG ellipse as `0` and `0`, and its converted DXF renders no ellipse in ezdxf. ODA 27.1 with Audit removed the ellipse from all six DWG-to-DXF conversions. For R2018, the original DWG SHA-256 is `e4b836781a68557058043b8baf1b9d85e05220e3a57b3cb1e7083c389f67949f` and the ODA DXF is `6f700ca22e7b156612a116709425d05fa1839fd62a798d1574548433e7e736ae`. The DWG encoder now normalizes equal endpoints. The regression passed 408 assertions across all six DWG versions, covering full, shifted-full, tilted full and partial intervals and caller immutability. LibreDWG independently read all 24 ellipses (`/private/tmp/offset-3193-ellipse-fixtures/independent-readback.json`). A freshly generated all-family corpus has matching full-ellipse parameters and matching renders for all entities except `6D`; see `/private/tmp/offset-3193-visual-integration/manifest.json` and `isolate.json`. ODA Audit and final-candidate verification remain open.
-- **Fit-point spline `6D`:** The source fixture is a quadratic `LC_SplinePoints` curve through five fit points. The application DXF stores degree 2 with fit points only; the application DWG stores the corresponding degree-2 control net. ezdxf constructs fit-only splines as cubic, and ODA's independent DXF-to-DWG conversion changes the retained fit-only entity to degree 3. The ODA and LibreDWG interpretations of the application DWG agree, but their locus differs from ezdxf's source-DXF interpretation by about `0.2` drawing units in the sampled comparison. The input DXF SHA-256 is `dc8908f98abe325b415ede46efbf76989473a36623cbd7253f04e1ff8ac1c12d`; the ODA-converted DWG is `266702f8d510cb26af96b9a3ad85477095eba3f1c60a56d2e0b81367fbbc1e72`. See `spline_analysis.json` in the visual evidence directory for 10,001-point nearest-sample estimates, hashes and limits. A mixed control/fit DXF attempt in `9facb00cc` retained the intended net but its exact fit regeneration failed on Linux for a macOS-authored fixture, so that attempt was reverted. Complete the cross-platform fix without replacing the authoritative file net. Preserve it through source snapshots, worker requests, persistence and nonuniform transforms, with backward-compatible opaque fallback for older readers. Validate independently on fresh versioned files and check source editability, attributes and reopen.
+**Fit-edit decision needed:** a control net and ordered fit points alone can
+admit multiple parameter branches with different edited loci. Retain trustworthy
+parameter provenance or agree on an explicit branch/conversion interaction and
+its geometry fidelity contract before claiming native fit edits. A silent
+first-edit refit is not sufficient. The exact branch witness is in
+`/private/tmp/offset-3193-fit-branch-ambiguity/README.md`.
 
-The pre-fix all-family R2010–R2018 conversions also report a root-dictionary string overflow, consistent with the subsequently corrected dictionary framing. R2007 reports an unnamed zero-page section; the independently ODA-authored R2007 LINE control produces the same warning. These diagnostics are retained in `trace-{2007,2010,2013,2018}.log` and `oda-2007-trace.log` in the visual evidence directory. Fresh all-family files after the dictionary and ellipse fixes no longer show the R2010–R2018 dictionary overflows. R2007 retains the same zero-page warning. Regenerate affected files after the spline fix and retain any remaining diagnostics separately.
+**Reproducible handoff:** before a slice is considered implemented, promote its
+minimal fixtures or deterministic generators, expected raw fields and hashes to
+tracked test data or a durable reviewed artifact. The `/private/tmp` paths below
+are investigation receipts, not a durable substitute. Record the source head,
+build configuration, helper and reader versions, exact commands and results.
+For a configured Catch2 test build, begin with the named focused case in its
+actual target (for example:
+`librecad_offset_worker_kernel_tests "offset worker op8 accepts only the exact canonical source cache"`),
+then run the relevant adjacent suite and required platform/format matrix. Confirm the binary and worker configuration and report
+zero-test selections as failures, not passes.
 
+## 1. Cache admission — 0.0% (0/9 milestones, 0/3 gates)
 
-### Remaining DWG fit-point work
+**Entry:** cache-fidelity decision recorded. **Owner:** geometry implementer;
+platform operators supply the cross-platform receipts. **Target:**
+`librecad_offset_worker_kernel_tests`; retain the exact canonical-cache case
+and `spline and fit-point caches promote on both signed offset sides`. Build the
+target with `cmake --build <build-dir> --target librecad_offset_worker_kernel_tests`
+and run the named Catch2 cases from that build. The existing exact comparison and
+ordinary-spline fallback stay in effect while the decision is pending.
 
-DWG spline records store either a control net or fit points. A bounded XDATA-only
-sidecar cannot cover the supported fit-point range without rejecting existing
-large drawings. Investigate an entity extension dictionary and a uniquely
-named XRECORD for fit intent while keeping the explicit net authoritative. A
-six-version codec witness wrote and reopened a 4,096-point record beside a
-pre-existing foreign entry; LibreDWG independently checked its ownership and
-payload. Receipt: `/private/tmp/offset-3193-large-xrecord-typed/independent-readback.json`.
+Evidence: `/private/tmp/offset-3193-schema2-probe/` and
+`/private/tmp/offset-3193-schema2-geometry/results.json`. The six affected
+carriers differ in 1–9 coordinates, by at most `8.881784197001252e-16` in a
+coordinate; degree, flags, knots and weights match bitwise. Some have open
+flags with coincident endpoint controls or high knot multiplicity. A stale
+one-ULP cache cannot be distinguished from roundoff by the present metadata.
 
-Document integration must reserve and admit object identities before emission,
-merge foreign dictionaries in an output snapshot, and resolve the complete
-graph after OBJECTS import. Preserve unknown, stale, duplicate, aliased and
-foreign records. XRECORD data does not automatically follow external
-transforms. Validate any transform-aware provenance before restoring fit
-editing and keep the original spline on uncertainty. Cover large records,
-clones, blocks, undo/redo, atomic refusal and independent Save As/reopen.
+1. Record the chosen net, allowed error and scale, seam/topology and derivative
+   requirements, and stale-input behavior. If exact fidelity is required,
+   preserve fallback until a safe exact scheme exists. If replacement is
+   permitted, define and justify its bound; do not infer a general epsilon from
+   the nine observed carriers.
+2. Add policy-specific tests at `LC_OffsetWorkerKernel::validateSourceCache`
+   in `librecad/src/lib/offset_worker/lc_offsetworkerkernel.cpp` and the
+   adjacent `lc_offsetworkerkernel_tests.cpp` exact canonical cache case. Cover
+   the retained macOS files, both signed offset sides, transformed, fractional
+   and high-origin inputs, and stale one-ULP, altered, malformed, reordered,
+   near-but-materially-different and seam/degeneracy negatives. State expected
+   admission or fallback for each case.
+3. Implement only the approved rule. Preserve regeneration, branch and
+   representability checks, resource limits, atomic fallback and schema-1/2/3
+   compatibility. Run affected kernel and worker/format suites, then reopen,
+   edit, undo/redo, save and reopen macOS-authored carriers on Linux and
+   Windows. Record hashes, selected cache, geometry and fallback outcome.
+   Refusal must retain the saved visible net.
 
-## Final review
+## 2. Fit-source preservation and editing — 0.0% (0/24 milestones, 0/8 gates)
 
-- Ask maintainers to decide D0. The provisional policy uses eligible axis
-  vertices and the arc midpoint for distance grips and the centre for snap.
-  Include the packaged walkthrough observations with the decision.
-- Compare the candidate with current upstream. For source or geometry changes,
-  refresh the affected variant, worker and version rows. For UI or transaction
-  changes, refresh affected cancellation, undo and visible checks. For codec
-  changes, refresh affected version and independent-reader evidence. For
-  protocol or packaging changes, verify affected CMake and qmake paths,
-  relocation and the installed worker. Document which earlier receipts still
-  apply by source and input scope.
-- Verify the required GitHub jobs and artifacts at the final pushed head.
-  Record passes, skips and cancellations individually. Summarize the
-  candidate, evidence, accepted limits and dispositions in the PR, then
-  request human review. Resolve any blocking findings and record approval.
-  Maintainers own merge and release decisions.
+The mixed quadratic witness in `/private/tmp/offset-3193-mixed-import-repro/`
+imports four controls, seven knots and five on-curve fit points as a refit;
+sampled nearest-locus discrepancy reaches about 0.615 drawing units, and
+unchanged DXF export loses the control net. This is sampled evidence, not a
+continuous bound. The separate quadratic fit-only fixture `6D` differs between
+independent DXF and DWG readers; see
+`/private/tmp/offset-3193-visual-comparison/spline_analysis.json`.
 
-## Retained evidence
+### 2.1 Establish authority and preserve unchanged files — 0.0% (0/9 milestones, 0/3 gates)
 
-### 5.4 Historical Candidate Evidence
+**Entry:** authority and behavior for unavailable fit edits recorded. The
+deterministic witness can run before the decision. **Targets:**
+`RS_FilterDXFRW::addSpline`, the ordinary DXF writer and
+`librecad_tests` for `dxf_closed_spline_tests.cpp`. Start with the existing
+`Fit-point SPLINE intent survives DXF and DWG file round trips` and
+`Tangent-constrained quadratic fit SPLINE preserves DXF fit data and DWG control net`
+cases, then add the independent mixed-quadratic witness as a separate case.
+Compare the original net and attributes before any edit, after import, and
+after unchanged save/reopen. A sampled comparison must state its tolerance and
+must not be described as a continuous bound.
 
-- **Trim.** The 2026-11-29 macOS ASan/UBSan seed-3193 run completed
-  **594,791 assertions / 104 cases**, with 3,351 duration entries matching
-  the previous declaration run's labels and multiplicities. The detached
-  child exit code was unrecorded. Leak detection was disabled. Retained
-  files are `/private/tmp/offset-3193-stage-full-random-report.txt` and
-  `/private/tmp/offset-3193-stage-full-random-output.log`. The earlier
-  declaration-order pass was **594,788 / 104** on a different build. The
-  earlier random failure completed 83 cases, failed row 24 and left 20 unrun.
-  Their reports are `/private/tmp/offset-3193-merged-asan-decl-idle-report.txt`
-  and `/private/tmp/offset-3193-merged-asan-rand-idle-report.txt`.
-  The **12** traced and untraced comparisons in
-  `/private/tmp/offset-3193-triage-20261129/manifest.json` all exited 0
-  without matching sanitizer diagnostics. The retry was **593 / 2**,
-  high-origin row 0 **92 / 1**, and ellipse row 24 **154 / 1** in each
-  configuration. The manifest pins the test and helper hashes.
-- **Local candidate changes.** The Properties picker regression reproduced
-  two failures before the fix. The final offscreen source-dialog suite passed
-  **21,944 / 55** with `--warn NoAssertions`. The eight setup-only sections
-  now assert their setup. See `/private/tmp/offset-3193-picker-parity-before.log`
-  and `/private/tmp/offset-3193-picker-fixed-group.txt`. Hyperbola row 19
-  passed **343 / 1** in macOS Release in both modes and in ASan/UBSan with
-  Trim Two. The local manifests are
-  `/private/tmp/offset-3193-cov-original.json`,
-  `/private/tmp/offset-3193-cov-both.json` and
-  `/private/tmp/offset-3193-cov-both-asan.json`. Degree-6 profile 44 passed
-  in both modes on macOS Release and ASan/UBSan with LibreDWG enabled.
-  Each final Trim Two run passed **1,428 / 1** and each one-sided run passed
-  **1,464 / 1**. The manifests are
-  `/private/tmp/offset-3193-verified-{release,asan}-{one,both}.json`.
-  The mode rejects profile 43.
-- **Published CI.** All five workflows succeeded on `8e2b74571`, with 13
-  successful jobs and seven skips. Windows x64 ran one-sided `hyperbola/19`, `high-degree-spline/44` and
-  `periodic-spline/1079` with **184**, **416** and **54** assertions,
-  respectively, using LibreCAD save/reopen. Optional LibreDWG on the
-  comparable macOS control added reader assertions. Linux passed the
-  deterministic Trim regression (**46 / 1**). Linux and both Windows
-  architectures exercised helper relocation. The macOS 15 Intel job passed
-  the ad-hoc universal DMG and mounted-app `--help` checks with target 14.4.
-  [CI and profiles][ci-format] · [Profile manifests][ci-windows-artifact] ·
-  [macOS packaging][ci-macos]
-- **DWG dictionary framing.** The candidate format matrix initially failed
-  20 LibreDWG checks because R2007–R2018 root dictionaries lost the
-  `ACAD_GROUP` name. With the writer correction, LibreDWG 0.14 passed the
-  complete matrix (**61,013 / 22**), including 27 R2007 sections. The writer
-  dictionary/VX group passed **943 / 17**, and filter round trips passed
-  **1,405 / 23**. The new native bit-boundary regression failed in each of
-  the four affected versions with the prior writer and passed **174 / 1**
-  with the fix. Raw reports, hashes and baseline are retained in
-  `/private/tmp/offset-3193-dictionary-final.7cqsO7/`.
-- **High-origin ordinary generation.** The worker-client RegionBoundary
-  case covers the section 1669 bow-tie at `(1e9,-2e9)`, scale 1000 and
-  rotation 0.63, reversed, with both signed distances. It checks ordinary
-  closed SPLINE output and refusal of native admission. The focused Release
-  case passed twice and the adjacent selector passed **45,750 / 5**. See
-  `/private/tmp/offset-3193-bowtie-witness.ll__mn2p/`. The wire request uses
-  NonZero fill. The same frame and signs passed the ordinary SPLINE
-  round-trip through R14/R2000/R2018 DXF and R2000/R2018 DWG twice, with
-  **648 / 1** in Release. See
-  `/private/tmp/offset-3193-high-origin-file-witness/final.log`. These tests
-  used source-equivalent existing Release libraries and helper.
-- **Independent geometry.** ezdxf 1.4.5 and LibreDWG 0.14 compared all six
-  retained all-family DXF/DWG version pairs from source `cf9c09092884`.
-  Their 18 model-space entities per pair agree in applicable attributes and
-  geometry. Twelve explicit SPLINEs per pair match control data and 129
-  sampled points each, with maximum sampled distance `6.59e-15`. One
-  fit-point source SPLINE was compared at its endpoints. Script, exact
-  invocation, hashes and repeated results are in
-  `/private/tmp/offset-3193-independent-cad.ERCncj/`. The same directory
-  retains a repeated independent check of 24 ODA DWG and six ACadSharp binary
-  DXF degree-1, degree-3 and LINE controls, with geometry, pen, layer and
-  metadata comparisons. Independent readers also checked 74 freshly
-  LibreCAD-written control files per Release and ASan build, with identical
-  bytes across builds and 7,869 samples. The receipt is
-  `/private/tmp/offset-3193-writer-independent-cad.H4zPvt/results.json`.
-  Viewport and AutoCAD acceptance remain open.
-- **External readers.** LibreDWG 0.14 was explicitly invoked for all six DWG
-  versions in the merged-source picker run (**2,147 / 1**). See
-  `/private/tmp/offset-3193-merged-external-manifest.json`. ODA 27.1 with
-  Audit converted six DWGs to R2010 ASCII DXF and six ASCII DXFs back to
-  their corresponding DWG versions. The LibreCAD codec comparisons passed
-  **20,575 / 1** each way. FreeCAD 1.1.4 displayed R2018 DWG without a
-  per-entity comparison and exited on the matching DXF attempts.
-  [Previous evidence ledger][prior-roadmap]
-- **Historical records.** The [previous evidence ledger][prior-roadmap] retains
-  the original failed runs, bounded profile partitions, integration, worker
-  and qmake runs and their source pins. The [pinned design and variant ledger][history]
-  retains the mathematical and format contracts and test inventory.
-  The [validation index][validation] and [interactive record][interactive]
-  retain the scope of historical checkpoints and UI observations.
+- Define which imported control net, knots, weights, fit points, tangents,
+  closed/periodic state and parameters are authoritative; distinguish a binding
+  of bytes from proof of geometric consistency. On uncertainty retain the
+  exact file net and do not silently refit. Define explicit behavior when a
+  fit edit cannot honor the chosen contract.
+- Turn the mixed witness into a regression at `RS_FilterDXFRW::addSpline` and
+  `writeSplinePoints` in `librecad/src/lib/filters/rs_filterdxfrw.cpp`, with
+  tests alongside `dxf_closed_spline_tests.cpp`. Check raw fields and an
+  independently evaluated locus before and after unchanged DXF and supported
+  DWG reopen; also test a genuine edit and stale or modified fit payload. The
+  unmerged deterministic DXF regression and independent oracle in
+  `/private/tmp/offset-3193-mixed-regression-evidence/` are red on the
+  baseline; incorporate the test with the fix, not by itself. Keep
+  the tangent-constrained quadratic case separate. Preserve layer, pen and
+  unrelated supported metadata. Include closed and periodic conversion.
+  For the mixed witness compare exact serialized fields separately from the
+  sampled locus test. Track which of fit-only, control-only and mixed data
+  becomes the active curve and which fit information remains available.
+  Run the proposed regression as `librecad_tests '[mixed-quadratic]'` once
+  incorporated, followed by `librecad_tests '[dxf][fit-points]'`.
+- Qualify a bounded verifier against degeneracy, overflow, fractional and
+  high-origin curves, a tiny curve at `1e16`, stale or modified payloads and
+  ambiguity. `/private/tmp/offset-3193-affine-proof/` and
+  `/private/tmp/offset-3193-parameter-discovery/` are experiments, not proofs
+  of a unique global preimage or source authority. Specify resource limits and
+  atomic refusal. A control-net-only importer branch is insufficient if it
+  loses fit intent, leaves stale fit metadata, or exposes inert grips; see
+  `/private/tmp/offset-3193-fit-control-authority-proof/README.md` and
+  `/private/tmp/offset-3193-control-grips-proof/README.md`.
+
+### 2.2 Implement qualified edits and provenance — 0.0% (0/9 milestones, 0/3 gates)
+
+**Entry:** §2.1 defines the authoritative representation and edit contract.
+**Targets:** `RS_Spline` and `LC_SplinePoints` entity code and their adjacent
+unit tests. Run `librecad_tests '[RS_Spline]'` and
+`librecad_hatch_tests '[LC_SplinePoints]'` after new focused cases. Compare
+the full stored state, evaluated
+locus, bounds and length for no-op and rejected edits; compare the specified
+edited locus and valid retained intent after an accepted edit. Verify one
+undo/redo transaction restores each complete state.
+
+- Define edit semantics, admissible geometric and derivative error, topology,
+  conditioning, and behavior on an unsatisfiable edit before choosing a
+  deformation or conversion. Fixed original controls/knots/weights cannot
+  satisfy every fit edit; see
+  `/private/tmp/offset-3193-fit-fixed-net-obstruction/README.md`. Knot insertion
+  and rational-bump experiments are not production-ready; high-origin rounding
+  can materially change geometry. See
+  `/private/tmp/offset-3193-bounded-knot-prototype/README.md` and
+  `/private/tmp/offset-3193-smoothstep-fit-experiment/RATIONAL_BUMP.md`.
+- Bind retained authority to all relevant fields and prove supported moves,
+  rotations, nonuniform scales and shears, including high-origin-to-small-frame
+  transforms. Direct mutable-data access, construction, undo/redo, source
+  capture and worker localization must not silently preserve stale authority.
+  Stage intended state before callbacks and verify it after them; a callback can
+  mutate fit data during update. The non-authorizing prototype and its test
+  scope are in `/private/tmp/offset-3193-fit-binding-evidence/README.md` and
+  the callback witness in `/private/tmp/offset-3193-binding-callback-proof/README.md`.
+- Test preview, commit, undo/redo and reopen, stale and rejected authority,
+  allocation/transaction failure and resource exhaustion. Keep existing limits:
+  4,096 `RS_SplineData.fitPoints`, 16,384
+  `LC_SplinePointsData.splinePoints`, and the separate 65,536-sample bound;
+  conversion must not silently narrow accepted inputs.
+  Before exposing new grips, cover add, move and remove for each advertised
+  edit mode. If the chosen representation changes newly authored fit
+  sources, exercise `LC_ActionDrawSplinePoints` in an action-level case for
+  open and closed authoring, point undo/redo, commit, document undo/redo,
+  source capture and unchanged reopen. Existing control-spline command tests
+  do not qualify that authoring path.
+
+### 2.3 Persistence and cross-platform qualification — 0.0% (0/6 milestones, 0/2 gates)
+
+**Entry:** the representation and versioning behavior from §2.2 are fixed.
+**Targets:** the separate `librecad_offset_worker_request_tests`,
+`librecad_offset_worker_result_tests`, `librecad_offset_worker_process_tests`
+and `librecad_offset_worker_client_tests` targets, plus affected file-round-trip
+cases. Verify helper and request versions as a matrix before platform runs;
+record whether each input retains editability or reopens as ordinary geometry.
+
+- Select a persistence and worker design after the authority contract. Version
+  incompatible requests or carriers if needed; retain ordinary tuple shapes,
+  schema-1/2/3 behavior and geometry-preserving fallback for malformed, stale,
+  unknown and mismatched data. Cover size bounds and helper-version mismatch in
+  `lc_offsetworkerrequest_tests.cpp` and affected format tests.
+- Generate fresh macOS-authored fractional and high-origin inputs; on Linux and
+  Windows check read, edit, undo/redo, source capture, worker generation and
+  save/reopen across affected DXF/DWG versions. Independently compare the
+  authoritative locus and attributes, recording input/helper hashes, reader
+  versions and tolerances. An old writer's cross-version Save As dropped an
+  unknown XRECORD in a retained witness; do not promise intent recovery through
+  that path. See `/private/tmp/offset-old-root-carrier*.dxf`.
+
+## 3. Other spline correctness — 11.1% (1/9 milestones, 0/3 gates)
+
+**Entry:** each bullet can start independently after its own behavior is
+specified. **Targets:** `librecad/src/lib/engine/document/entities/rs_spline.cpp`,
+`lc_splinepoints.cpp` and their adjacent `entities/tests` files. Build
+`librecad_tests` for `[RS_Spline]` and the closed SPLINE file tests.
+Run `[LC_SplinePoints]` in `librecad_hatch_tests` for the second entity type.
+Preserve the landed exact no-op, explicit control/weight/knot-vector edits,
+endpoint and covered identity/rounded-away transform cases. For rejected
+edits compare the complete state before and after. For accepted edits check
+validation, evaluated geometry,
+bounds, length and save/reopen where applicable.
+
+- **Knot mutation and closed round trips:** **S1.a complete at `bb8c08945`.**
+  The new changed-open setter case and full `[RS_Spline]` selection pass in
+  the scoped run above. The implementation stages a changed open knot through
+  `setKnotVector`, so finite/order/layout checks and rollback govern the
+  mutation. Bit-identical no-ops retain their existing refresh behavior.
+  This closes only the open-setter milestone. Start with wrapped-closed
+  `RS_Spline::setKnot` assignments. Use the existing `setKnotVector`
+  validation and rollback behavior where the open representation permits it.
+  A valid noncanonical wrapped-closed net can change
+  geometry on DXF/DWG reopen. Specify tail-index edit semantics and
+  error reporting, stage and validate finite values, order, multiplicity and
+  domain atomically, and invalidate stale fit intent on real edits. Cover
+  no-ops and first/interior/tail one-ULP edits for canonical and noncanonical
+  nets through save/reopen. Keep the pushed no-op regression when qualifying
+  real edits; evidence is in `/private/tmp/offset-3193-setknot-noop-evidence/`.
+  `RS_Spline::validate()` alone is insufficient.
+  Identical serialized fields can encode distinct legacy and wrapped loci;
+  any discriminator needs a geometry-preserving stale/malformed fallback.
+  See `/private/tmp/offset-3193-setknot-proof/README.md` and
+  `/private/tmp/offset-3193-ambiguous-legacy-witness/README.md`.
+- **Discontinuous and closed display/export:** full-multiplicity knots can
+  produce distinct one-sided limits, while current display and R12 strokes
+  can bridge them; wrapped-closed display may append a visible closing segment.
+  First add a regression that checks displayed LINE children and hit-testing
+  across a known gap, with controls for continuous repeated knots and a
+  genuine closed seam. `RS_Spline::tryStroke` evaluates both limits and returns
+  a flat vector. Trace any change to its output through `RS_Spline::update`,
+  `displayEntityUpperBound` and `r12SplineVertices`.
+  Design bounded display, hit-testing and R12 behavior that preserves every
+  component and seam within the supported envelope. A 4,097-component
+  witness exceeds the 4,096-segment fallback, and large valid inputs can exceed
+  the 32,767-vertex R12 cap. Decide whether to support multiple bounded
+  R12 outputs or use an explicit failed write for unsupported geometry.
+  Test that failure before changing budgets. See
+  `/private/tmp/offset-3193-display-break-proof/README.md` and
+  `/private/tmp/offset-3193-spline-component-bounds/README.md`.
+- **Mirror and floating-point edge cases:** a fixed-axis mirror can refit an
+  otherwise unchanged fit spline and change control bits. The candidate at
+  `/private/tmp/offset-3193-mirror-study-proof/README.md` is exploratory and
+  retains an existing shared-static race. An e447 sanitizer overlay preserves
+  derived-type updates and passes focused geometry cases, but remains unmerged:
+  preflight can alter signaling-NaN exception order, and skipping the old refit
+  changed the raised FP flags in one fixed-axis witness. That is not a proof
+  that all alternative designs fail. See
+  `/private/tmp/offset-3193-e447-mirror-candidate/README.md`. Define and test
+  the intended FP behavior, closed-fit cases and platform coverage before adoption.
+
+## 4. Acceptance and disposition — 0.0% (0/12 milestones, 0/4 gates)
+
+| Gate | Owner / environment | Prerequisite | Record for exit |
+| --- | --- | --- | --- |
+| Trim disposition | Maintainer; recorded diagnostic environments | Original observations and receipts available | Attribution or accepted disposition for each observation, plus affected reruns for any fix. |
+| D0 and interactive | Maintainer for policy; operator on final packaged candidate | D0 decision and isolated or approved profile | OS, actual DPR, app/worker and input hashes, action results, screenshots, undo/redo and save/reopen. |
+| Independent CAD | CAD operator on fresh final-candidate files | Hash-identified all-family corpus | Reader/version, Audit outcome, geometry and attributes, Save As/reopen, warnings and LibreCAD readback. |
+| macOS release | Release owner and macOS 14.4 operator | Final packaged candidate | Install and worker-backed edit, OS/architecture and package/helper hashes. |
+
+- **Trim:** maintainers disposition the original intermittent misses using
+  `/private/tmp/offset-3193-triage-20261129/manifest.json` and the
+  [historical ledger][prior-roadmap]. The typed-source Trim Two modes and their
+  existing profile receipts cover the rational degree-6 spline and hyperbola
+  variants. The older intermittent observations require their own disposition.
+  On recurrence use the existing `[trim-worker-two-stage-diagnostics]`
+  selection in `librecad_offset_trim_tests` and replay the corresponding
+  original case order with an untraced timing control. Preserve
+  request/child/callback evidence and distinguish launch, timeout and crash.
+  Use `QT_QPA_PLATFORM=offscreen`,
+  test-only `LIBRECAD_TEST_OFFSET_WORKER_TIMEOUT_MS=30000`, and
+  `LC_OFFSET_TRIM_DIAGNOSTICS=1` for the diagnostic replay. Keep the production
+  preview bound at two seconds. Fix a reproducible defect and refresh affected
+  Release, ASan/UBSan and unpinned declaration/seed-3193 inventories after a
+  shared preparation or publication change.
+- **D0 and interactive acceptance:** obtain the maintainer grip-policy decision. The
+  provisional policy uses eligible axis vertices and the arc midpoint for
+  distance grips, and the centre for snap. Complete the
+  [interactive record][interactive] on the final packaged candidate with an
+  isolated or approved profile. Record OS, actual DPR,
+  app/worker and input hashes, screenshots and save/reopen outcomes. Cover
+  family and missing/ambiguous source choices, canvas filtering and rollback,
+  create and repeat with Editable on and off, fixed and mouse distance,
+  inward/outward direction, multi-copy and mixed-source selection. Check
+  default and saved option values, visible output and source attributes,
+  compact controls and dialog layout at the recorded DPR. Cover distance and
+  snap grips, Escape, stale peers, Properties family changes, Restore Original
+  for shared definitions, Trim/Trim Two and native DXF/DWG plus R12
+  geometry-only output. For each accepted sequence record native or ordinary
+  entity type, one-step undo/redo where applicable and save/reopen. For
+  cancellation and unchanged repeat compare drawing and undo state.
+  Older Linux GUI receipts are supporting evidence, not current-head or macOS
+  acceptance.
+- **Independent CAD:** use the hash-identified all-family
+  [fixture corpus and recipes][corpus] to produce fresh candidate outputs.
+  Record reader versions, hashes, screenshots, geometry, attributes,
+  exits and warnings. Include an independent LINE control alongside native
+  carriers, full and partial
+  ellipses, the mixed quadratic when fixed, and ordinary fallback copies.
+  Verify the full ellipse with ODA Audit. In AutoCAD record open/AUDIT,
+  Save As/reopen, attributes and LibreCAD readback. Compare the viewport in
+  DXF and DWG and keep warning and exit outcomes separate.
+- **macOS release:** the release owner builds the final candidate with
+  [build-osx.sh][mac-build]. The [runtime check][mac-runtime] mounts the DMG
+  and runs the app with `--help`. On macOS 14.4 install the candidate, perform a
+  worker-backed edit and native save/reopen, and record OS build, architecture,
+  package and installed helper hashes, and helper launch path.
+
+## 5. Final candidate and review — 0.0% (0/9 milestones, 0/3 gates)
+
+At `f5c11e8a1`, all five push-triggered Pixi jobs and Linux, Windows x64 and
+Windows ARM64 DWG/DXF jobs passed, including worker relocation. The retained
+artifacts contain 11 passing source-persistence invocations with matching
+modes and nonzero assertion counts.
+The artifacts contain binary hashes but not binaries for independent rehashing;
+high-degree and periodic logs include fixed-handle raw DWG replay warnings. These
+results describe the pushed baseline. Inspect all required jobs and artifacts
+on the final head, recording passes, skips, cancellations and accepted
+limitations. A fresh or demonstrably matching sanitizer run is still
+required; the retained
+macOS sanitizer archive has unpinned source and intervening type-layout changes.
+A clean exact-`c616781fb` ASan/UBSan target built successfully at
+`/private/tmp/offset-3193-c616-sanitizer-nqLrv3/`. Its installed Catch2 3.16.1
+aborted filtered tests during startup; a separate executable built with the
+project-pinned instrumented Catch2 3.8.1 runs. With `--warn NoAssertions`, five
+spline cases report 37 failures from operation-only SECTION blocks despite
+passing shared checks afterward. Without that optional warning, all 27 spline
+cases pass. An unmerged test-only scratch patch moves the same checks into
+the sections; the warning-enabled sanitizer selection then passes the same
+3,553 assertions in 27 cases without duplicating them. A separate scoped f5 source/test overlay against the c616 sanitized
+archive passes 1,154 adjacent spline assertions; leak detection was disabled.
+The named hatch endpoint witness passed 8 assertions under the same c616
+harness. The broader `[lc-hatchfix]` run was intentionally canceled while
+executing an unrelated hidden density stress case to avoid continued resource
+use; its full result is incomplete, not a pass. Evidence is in
+`/private/tmp/offset-3193-c616-sanitizer-tests-RhmIHd/`. Neither run is a full
+current-head build; requalify the final candidate.
+
+After each change, select invalidated cases using the [variant ledger][history]
+and [profile requirements][required-profiles] by family, geometry, transform,
+operation, version, platform and configuration. Use the smallest targeted
+lane during development. Run each required lane on the final candidate and
+document coverage after the source or configuration changes.
+
+| Lane | Required checks and evidence |
+| --- | --- |
+| Focused spline behavior | Explicitly build `librecad_tests` for `[RS_Spline]`, closed SPLINE round trips and `[dxf][fit-points]`. Run `[LC_SplinePoints]` in `librecad_hatch_tests`. The bounded DXF targets alone omit `rs_spline_tests.cpp` and `dxf_closed_spline_tests.cpp`. Record named cases, nonzero assertions and Release/ASan/UBSan configurations for affected cases. |
+| File versions | ASCII DXF R14 and R2000/04/07/10/13/18, native DWG R2000/04/07/10/13/18, and DWG R13/R14 fixture inputs. Check R2007 explicitly. Binary DXF R14/R2018 has import coverage. Application DXF export is ASCII. Verify R12 geometry-only and schema-1/2/3 compatibility where supported, refused writes and unrelated metadata. |
+| Source-persistence profiles | Use `scripts/run_offset_trim_profile_matrix.py` with `librecad_offset_source_persistence_tests`. Linux and Windows ARM64 use hyperbola 19 Trim Two, rational spline 44 Trim Two and periodic spline 1079. Windows x64 also runs one-sided controls for 19 and 44. Retain mode variables, assertions, exits and run artifacts. The per-profile worker override is test-only. |
+| CI triggers and packaging | Inspect Pixi and DWG/DXF verification on the pushed candidate, including Linux and Windows x64/ARM64 helper relocation. The current push path filter omits `rs_spline.*` while pull-request and manual triggers are available. For source-only spline changes, verify that a PR or manual run covers the accepted SHA, or correct the push filter and verify it. Refresh affected CMake/qmake, relocation and installed-worker checks for protocol or packaging changes. |
+
+Close the three final-candidate gates separately:
+
+1. **Rebase:** on the accepted candidate, record the current `origin/master`
+   and candidate SHAs, verify master is an ancestor, retain the old-to-new
+   commit map, and compare the resulting feature diff and working tree with
+   the intended changes. Use the freshly fetched master rather than the base
+   recorded by the earlier merge.
+2. **Exact-head validation:** on the final pushed SHA, collect required build,
+   worker relocation, file/version, platform and sanitizer results plus their
+   artifacts. Record passes, skips, cancellations, nonzero test counts and
+   any accepted limitations; prior-head results count only where the gate
+   explicitly permits source-equivalent evidence.
+3. **Review:** summarize final behavior and outstanding dispositions in the
+   PR, obtain human review and resolve blocking findings. Maintainers own the
+   merge and release decisions.
+
+### 5.4 Historical candidate evidence
+
+The validation index and interactive smoke script link here. Use the
+[archived candidate receipts][historical-candidate] for previous source
+identities, test counts, and GUI observations. Their scope remains tied to
+the builds and fixtures recorded there.
 
 [issue]: https://github.com/LibreCAD/LibreCAD/issues/2961
 [pr]: https://github.com/LibreCAD/LibreCAD/pull/3193
+[inventory]: offset_curve_2961_validation_inventory.txt
+[corpus]: https://github.com/LibreCAD/LibreCAD/blob/f5c11e8a16a8648ca1b91b79e4414dd8b4102f20/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/README.md
 [history]: https://github.com/LibreCAD/LibreCAD/blob/6a5e702ec643173a715b6f39a4d33169b1b5b90e/docs/plan_offset_curve_2961.md
 [prior-roadmap]: https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md
 [required-profiles]: https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L238-L242
-[validation]: offset_curve_2961_validation.md
-[interactive]: offset_curve_interactive_smoke.md
-[candidate-ci]: https://github.com/LibreCAD/LibreCAD/actions/runs/46364393328
-[candidate-build]: https://github.com/LibreCAD/LibreCAD/actions/runs/46364393405
-[ci-format]: https://github.com/LibreCAD/LibreCAD/actions/runs/46220859227
-[ci-windows-artifact]: https://github.com/LibreCAD/LibreCAD/actions/runs/46220859227/artifacts/15298510166
-[ci-macos]: https://github.com/LibreCAD/LibreCAD/actions/runs/46220859138/job/141215057793
-[case-runner]: ../scripts/run_offset_trim_case_matrix.py
-[trim-action]: ../librecad/src/actions/drawing/modify/lc_action_modify_trim.cpp
-[trim-client]: ../librecad/src/lib/offset_worker/lc_offsetworkerclient.cpp
-[fixtures]: ../librecad/src/lib/filters/tests/testdata/offsetcurve_independent/README.md
-[mac-build]: ../scripts/build-osx.sh
-[mac-verify]: ../scripts/verify-osx-package.sh
-[mac-runtime]: ../scripts/test-osx-dmg-runtime.sh
-
-## Preserved H6 Refusal Inventory
-
-The developer validation runner reads the marked inventory below.
-
-<!-- lc2961-h6-original-inventory-v1:begin -->
-| IDs | Single condition(s), in suffix order | Expected boundary |
-|---|---|---|
-| H6-CLI-01 | Missing --run | CLI / RUN_MODE_REQUIRED |
-| H6-CLI-02 | Unknown option | CLI / ARG_UNKNOWN_OPTION |
-| H6-CLI-03 | Duplicate --run | CLI / ARG_DUPLICATE_OPTION |
-| H6-CLI-04 | Missing option value | CLI / ARG_MISSING_VALUE |
-| H6-CLI-05,06,07 | Zero, one, three receipt paths | CLI / RECEIPT_COUNT |
-| H6-CLI-08 | Repeated path | CLI / RECEIPT_PATH_DUPLICATE |
-| H6-CLI-09 | Distinct paths with duplicate IDs through real CLI | RECEIPT_JOIN / RECEIPT_ID_DUPLICATE |
-| H6-CLI-10 | Reversed expected pair through real CLI | RECEIPT_JOIN / RECEIPT_ORDER_MISMATCH |
-| H6-CLI-11 | Relative receipt path | CLI / ARG_RELATIVE_PATH |
-| H6-ID-01 | Missing file | RECEIPT_IO / RECEIPT_NOT_FOUND |
-| H6-ID-02a..02f | Stale revisions V506,V507,V508,V509,V510,V511 | IDENTITY / REVISION_MISMATCH |
-| H6-ID-03a..03c | Synthetic stale candidate tuples V509,V510,V511 | IDENTITY / CANDIDATE_MISMATCH |
-| H6-ID-04 | Stale manifest tuple | IDENTITY / MANIFEST_MISMATCH |
-| H6-ID-05 | Other candidate field mismatch | IDENTITY / CANDIDATE_MISMATCH |
-| H6-ID-06 | Other manifest field mismatch | IDENTITY / MANIFEST_MISMATCH |
-| H6-ID-07 | Environment digest mismatch | IDENTITY / ENVIRONMENT_MISMATCH |
-| H6-ID-08 | Runtime mismatch | IDENTITY / NODE_MISMATCH |
-| H6-ID-09 | Runner source mismatch | IDENTITY / RUNNER_MISMATCH |
-| H6-ID-10 | Canonical cwd mismatch | IDENTITY / CWD_MISMATCH |
-| H6-ID-11 | Expected output-root mismatch | IDENTITY / RUN_ROOT_MISMATCH |
-| H6-TREE-01a..01b | Invalid UTF-8; malformed JSON | RECEIPT_PARSE / REPORT_PARSE_FAILED |
-| H6-TREE-02a..02h | Duplicate/reordered/missing/extra key; BOM; CR; double LF; other noncanonical bytes | RECEIPT_CANONICAL / REPORT_NONCANONICAL |
-| H6-TREE-03a..03d | Non-PASS; nonzero exit; signal; spawn-error shape | RECEIPT_RESULT / CHILD_NOT_PASS |
-| H6-TREE-04a..04c | Zero/multiple/noncanonical stdout line | RECEIPT_STREAM / STDOUT_SHAPE |
-| H6-TREE-05a..05c | Persisted genuine report bytes/hash/size binding substitution, H5 owned readback throws | READBACK / MANIFEST_MISMATCH |
-| H6-TREE-05d..05f | Stdout/stderr sidecar; basename/ID, H3 receipt binding | RECEIPT_BINDING / FILE_BINDING_MISMATCH |
-| H6-TREE-06a..06b | Wrong mode; nonregular file | FILESYSTEM / FILE_METADATA_MISMATCH |
-| H6-TREE-07a..07b | Missing/extra tree entry | FILESYSTEM / RECEIPT_TREE_MEMBERSHIP |
-| H6-TREE-08a..08c | Symlink; hardlink; alias | FILESYSTEM / PATH_NOT_REGULAR_SINGLE_LINK |
-| H6-TREE-09a..09c | Overlap; ancestor/descendant; protected-path overlap | PATH_POLICY / PATH_POLICY_VIOLATION |
-| H6-RACE-01 | Parent changes before exclusive creation | ROOT_PREFLIGHT / PARENT_IDENTITY_CHANGED |
-| H6-RACE-02a..02b | Report/sidecar changes between validations | REVALIDATION / RECEIPT_CHANGED |
-| H6-RACE-03 | Readback differs | REVALIDATION / READBACK_MISMATCH |
-| H6-RACE-04 | Output root appears after final check | ROOT_CAS / ROOT_ALREADY_EXISTS |
-| H6-JOIN-01 | Same receipt tree/path through exported transaction | CLI / RECEIPT_PATH_DUPLICATE |
-| H6-JOIN-02 | Duplicate ID through exported transaction | RECEIPT_JOIN / RECEIPT_ID_DUPLICATE |
-| H6-JOIN-03 | Pair order mismatch through exported transaction | RECEIPT_JOIN / RECEIPT_ORDER_MISMATCH |
-| H6-JOIN-04 | Self-consistent H3 output digest/bytes disagree with actual persisted prefix; H4 owned join throws | JOIN / OUTPUT_MISMATCH |
-<!-- lc2961-h6-original-inventory-v1:end -->
+[historical-candidate]: https://github.com/LibreCAD/LibreCAD/blob/f5c11e8a16a8648ca1b91b79e4414dd8b4102f20/docs/plan_offset_curve_2961.md#54-historical-candidate-evidence
+[validation]: https://github.com/LibreCAD/LibreCAD/blob/f5c11e8a16a8648ca1b91b79e4414dd8b4102f20/docs/offset_curve_2961_validation.md
+[interactive]: https://github.com/LibreCAD/LibreCAD/blob/f5c11e8a16a8648ca1b91b79e4414dd8b4102f20/docs/offset_curve_interactive_smoke.md
+[fixtures]: https://github.com/LibreCAD/LibreCAD/blob/f5c11e8a16a8648ca1b91b79e4414dd8b4102f20/librecad/src/lib/filters/tests/testdata/offsetcurve_independent/README.md
+[mac-build]: https://github.com/LibreCAD/LibreCAD/blob/f5c11e8a16a8648ca1b91b79e4414dd8b4102f20/scripts/build-osx.sh
+[mac-runtime]: https://github.com/LibreCAD/LibreCAD/blob/f5c11e8a16a8648ca1b91b79e4414dd8b4102f20/scripts/test-osx-dmg-runtime.sh

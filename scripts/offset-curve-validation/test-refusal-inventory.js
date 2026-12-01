@@ -326,11 +326,11 @@ register('H6-CONTROL-03', {prepare: f => ({args: ['--preflight-receipt', f.reque
 for (const [id, definition] of post.DEFINITIONS) register(id, definition);
 
 function roadmapOriginalRows() {
-    // Qualification pins an immutable copy as a real H2 input. Normal local
-    // tests still check the live roadmap; later plan commits cannot rewrite an
-    // already captured qualification's expectations.
+    // Qualification pins an immutable copy as a real H2 input. Local tests
+    // read the separate inventory fixture so plan edits do not change the
+    // refusal-case expectations.
     const roadmapPath = process.env.LC_OFFSET_ROADMAP_SNAPSHOT ||
-        path.join(__dirname, '..', '..', 'docs', 'plan_offset_curve_2961.md');
+        path.join(__dirname, '..', '..', 'docs', 'offset_curve_2961_validation_inventory.txt');
     require('./input-capture').canonicalPath(roadmapPath);
     return parseRoadmapOriginalRows(fs.readFileSync(roadmapPath, 'utf8'));
 }

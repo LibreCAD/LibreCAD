@@ -272,7 +272,8 @@ async function generateSuiteInventory(options) {
     const actualGroups = options.groups === null;
     const refusal = actualGroups ? require('./refusal-inventory') : null;
     const required = refusal ? [...refusal.IDS] : suites.flatMap(suite => suite.cases.map(row => row.id)).filter(id => id.startsWith('H6-') && id !== 'H6-000-inventory').sort();
-    const inputs = actualGroups ? [pinFile(environment.LC_OFFSET_ROADMAP_SNAPSHOT || path.join(__dirname, '..', '..', 'docs', 'plan_offset_curve_2961.md'))] : [];
+    const inputs = actualGroups ? [pinFile(environment.LC_OFFSET_ROADMAP_SNAPSHOT ||
+        path.join(__dirname, '..', '..', 'docs', 'offset_curve_2961_validation_inventory.txt'))] : [];
     const definitions = {schema_version: 1, purpose: options.purpose, kind: 'canonical-node-suites', worker: pinFile(WORKER_PATH), runtime, cwd: __dirname, environment,
         sources, inputs, h6: {required_ids: required, original_ids: refusal ? [...refusal.ORIGINAL_IDS] : [],
             pending_ids: refusal ? refusal.PENDING.map(row => row.id).sort() : []}, normalization: NORMALIZATION, suites};

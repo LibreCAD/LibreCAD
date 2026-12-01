@@ -106,7 +106,7 @@ node scripts/offset-curve-validation/qualify-worker-runner.js \
   --directory /absolute/existing-parent/new-qualification \
   --base /absolute/base-artifact.cpp --product /absolute/product-artifact.cpp \
   --candidate /absolute/current-artifact.cpp \
-  --roadmap /absolute/docs/plan_offset_curve_2961.md
+  --roadmap /absolute/docs/offset_curve_2961_validation_inventory.txt
 ```
 
 All inputs must already exist and remain unchanged; the destination must not.
