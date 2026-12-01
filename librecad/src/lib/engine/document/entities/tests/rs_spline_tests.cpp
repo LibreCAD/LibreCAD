@@ -372,6 +372,90 @@ TEST_CASE("Out-of-range single knot setter leaves spline and display untouched",
     CHECK(spline.count() == 0);
 }
 
+TEST_CASE("Changed open knot edits validate atomically and invalidate fit data",
+          "[RS_Spline][fit-points][knots]") {
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}});
+    REQUIRE(spline.validate());
+    spline.getData().fitTangentsConstrained = true;
+    spline.getData().fitStartTangent = {1., 0.};
+    spline.getData().fitEndTangent = {0., 1.};
+
+    const auto original = spline.getData();
+    constexpr size_t interior = 4;
+
+    SECTION("a valid one ULP interior edit commits once") {
+        const double replacement =
+            std::nextafter(original.knotslist[interior], INFINITY);
+        spline.clear();
+        spline.setKnot(interior, replacement);
+
+        REQUIRE(spline.validate());
+        CHECK(sameDoubleBits(spline.getData().knotslist[interior], replacement));
+        for (size_t index = 0; index < original.knotslist.size(); ++index) {
+            if (index == interior) continue;
+            CHECK(sameDoubleBits(spline.getData().knotslist[index],
+                                 original.knotslist[index]));
+        }
+        CHECK(samePointsBits(spline.getData().controlPoints,
+                             original.controlPoints));
+        CHECK(sameDoublesBits(spline.getData().weights, original.weights));
+        CHECK(spline.getData().fitPoints.empty());
+        CHECK_FALSE(spline.getData().fitTangentsConstrained);
+        CHECK(spline.count() > 0);
+    }
+
+    SECTION("a nonfinite edit preserves all state and display") {
+        spline.clear();
+        const auto before = spline.getData();
+        const double replacement = std::numeric_limits<double>::quiet_NaN();
+        spline.setKnot(interior, replacement);
+
+        CHECK(sameDoublesBits(spline.getData().knotslist, before.knotslist));
+        CHECK(sameDoublesBits(spline.getData().weights, before.weights));
+        CHECK(samePointsBits(spline.getData().controlPoints,
+                             before.controlPoints));
+        CHECK(samePointsBits(spline.getData().fitPoints, before.fitPoints));
+        CHECK(spline.getData().fitTangentsConstrained ==
+              before.fitTangentsConstrained);
+        CHECK(samePointBits(spline.getData().fitStartTangent,
+                            before.fitStartTangent));
+        CHECK(samePointBits(spline.getData().fitEndTangent,
+                            before.fitEndTangent));
+        CHECK(spline.count() == 0);
+    }
+
+    SECTION("an unsorted edit preserves all state and display") {
+        spline.clear();
+        const auto before = spline.getData();
+        spline.setKnot(interior, -1.0);
+
+        CHECK(sameDoublesBits(spline.getData().knotslist, before.knotslist));
+        CHECK(sameDoublesBits(spline.getData().weights, before.weights));
+        CHECK(samePointsBits(spline.getData().controlPoints,
+                             before.controlPoints));
+        CHECK(samePointsBits(spline.getData().fitPoints, before.fitPoints));
+        CHECK(spline.getData().fitTangentsConstrained ==
+              before.fitTangentsConstrained);
+        CHECK(spline.count() == 0);
+    }
+
+    SECTION("an invalid repeated endpoint preserves all state and display") {
+        spline.clear();
+        const auto before = spline.getData();
+        spline.setKnot(interior, original.knotslist.back());
+
+        CHECK(sameDoublesBits(spline.getData().knotslist, before.knotslist));
+        CHECK(sameDoublesBits(spline.getData().weights, before.weights));
+        CHECK(samePointsBits(spline.getData().controlPoints,
+                             before.controlPoints));
+        CHECK(samePointsBits(spline.getData().fitPoints, before.fitPoints));
+        CHECK(spline.getData().fitTangentsConstrained ==
+              before.fitTangentsConstrained);
+        CHECK(spline.count() == 0);
+    }
+}
+
 TEST_CASE("Single knot no-op preserves exact floating-point representations", "[RS_Spline][fit-points][knot-bits]") {
     RS_Spline spline(nullptr, RS_SplineData(3, false));
     spline.setFitPoints({{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.}, {12., 2.}});
