@@ -1,0 +1,39 @@
+# Rebase mapping for PR #3193
+
+Created after `git rebase --rebase-merges gh/master`.
+
+- Prior base: `b7bd6b692804bb657b050c6a5652a231d3b566b6`
+- Prior pushed head: `00a316a7b40cc11627798c28fbb931d72c5a12fd`
+- Rebase base: `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`
+- Rebased head at capture: `52825ab202632bfbd18d8b7feb5060a4c60e9c33`
+- `git merge-base gh/master HEAD` returned the rebase base; the worktree was clean.
+- `git diff --check gh/master...HEAD` passed.
+- The feature diff has 489 changed paths both before and after rebase.
+- Non-merge range-diff: 4764 matched commit pairs; 4750 kept their SHA and 14 were rewritten with patch-equivalent entries.
+- First-parent merges: 15 matched in order; 14 kept their SHA and 1 was recreated.
+- Full non-merge mapping report: `/private/tmp/offset3193-range-diff.txt`.
+
+## Rewritten non-merge commits
+
+| Old SHA | New SHA |
+| --- | --- |
+| `09ee71d8bd9bb4dee4e06bb62cd0e18727e1f7f7` | `da8bb38b44711521e24e9e8187ca8e00b280dea2` |
+| `9facb00cc9bcd975ea6c43364b8aca8dfc429b96` | `ba7dae7cd729cb5efa42439efe45219a267dcf99` |
+| `95dff99c401dfff6d19548cd389cdd69d45d47ec` | `8bf326531e90cc18428a84c7635a9c735badfda1` |
+| `66005d601821f9a84289508d8ffbf0550f10d39f` | `af20e4362c6e783237ee43a7aee052b677244302` |
+| `b5bd8da91ccb9cf8cfde73b8e2e5954d0036fada` | `2792a2ca3dbb724c6e89e1c1380e7e94f6232c12` |
+| `836652d1bc633e8ee61387bb0f2f1d29c2b1fd00` | `bd9595653740ce182600dc47d1046dabc8bc4c51` |
+| `af13fba5d9c46b568a27274ffc7b237d9f4d2158` | `621a12305be6ee8cf0b72657a225aa4daadec77c` |
+| `a36307624c0491dc833afe38e640a7ebb2a7ccde` | `e30fd87a4c7609fee029da7c44765a0822164eca` |
+| `cacfaf064470471c19333eabd7de42f3345da994` | `35225df12d62c313db34ccfd9d0c827b745c9606` |
+| `c616781fb9d573dfe79b73bc7394be75640f61ae` | `b8603416e6539bb6bb2da02f286d3a5fe5d28080` |
+| `f5c11e8a16a8648ca1b91b79e4414dd8b4102f20` | `f38c622d8a53ca305249bd88d141ac936157d376` |
+| `bb8c08945111dcfa97fd06e7efea2dfa079034bb` | `5263f7a7b55e6ad24dda16cdba23be5bc1dc4744` |
+| `e9f34e45b3a48a0e812709d3a539c61e9d690c47` | `acbc4167fe3ddb94d0cb4fa7e97e2a948fd5be34` |
+| `00a316a7b40cc11627798c28fbb931d72c5a12fd` | `52825ab202632bfbd18d8b7feb5060a4c60e9c33` |
+
+## Recreated merge commits
+
+| Old SHA | New SHA | Subject |
+| --- | --- | --- |
+| `9807d1db9b44af72234fa709351cdc72b8e7b9b3` | `58784da9e12f2e3c473a4c81009e16fd0c411186` | Merge commit 'b7bd6b692804bb657b050c6a5652a231d3b566b6' into HEAD |

@@ -33,15 +33,20 @@ the product as implemented. The numbered gates track the remaining work.
 
 | Snapshot | Verified revision | Role |
 | --- | --- | --- |
-| Draft PR #3193 | `bb8c08945` (parent `f5c11e8a1`) | Pushed after the scoped changed-open-knot fix on 2026-12-01. The local branch began from the verified full PR head `f5c11e8a16a8648ca1b91b79e4414dd8b4102f20`. |
+| Draft PR #3193, before rebase | `00a316a7b` (parent `e9f34e45b`) | Head confirmed through GitHub immediately before rebase; base was `b7bd6b692804bb657b050c6a5652a231d3b566b6`. |
+| Rebased code candidate, local | `52825ab20` (parent `acbc4167f`) | Rebased with `--rebase-merges` onto the freshly fetched master `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`. Local verification is complete; force-with-lease publication is pending. |
+| Pre-rebase backup ref | `00a316a7b40cc11627798c28fbb931d72c5a12fd` | Preserved locally as `codex/offset-2961-pre-rebase-00a316a7` for SHA mapping and rollback. |
 | Desktop worktree | `5741be24282fcb47ea920fad24f45653fa75dea1` | Ancestor of the PR head. Its local remote-tracking branch is at the intermediate `8e2b74571`. Use a clean checkout of the verified PR head for new implementation. |
-| GitHub master | `15c4856121c489c40ca68ff1244ca5b2277c4416` | Master tip confirmed on 2026-12-01. A fresh fetch and ancestry check are required for the rebase gate. |
+| GitHub master | `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` | Freshly fetched from GitHub on 2026-12-01 for this rebase. |
 | Local upstream merge | `e447e5fa5906408edbec680d0a699e158ffa757b` | Earlier unpushed merge against `b9ccc928d`. Scoped tests remain evidence for that snapshot. |
 
-GitHub reports the draft as conflicted. The requested rebase is open. The plan
-directory is a standalone source copy with mixed revisions. Its sibling source
-files are unsuitable as a build baseline. Keep the [design ledger][history],
-[validation index][validation] and earlier receipts for completed work.
+GitHub reported the draft as conflicted against the old base. Rebase onto the
+freshly fetched master is complete locally. F1.a and F1.b are recorded below;
+F1.c remains open until the candidate is published. The standalone source copy
+under `/private/tmp/offset-3193-current` has mixed revisions; its sibling source
+files are unsuitable as a build baseline. Use the verified candidate checkout
+for new implementation. Keep the [design ledger][history], [validation
+index][validation] and earlier receipts for completed work.
 
 The machine-readable validation inventory is preserved in the separate
 [inventory fixture][inventory]. The local inventory runner defaults to this
@@ -102,7 +107,7 @@ calls for it.
 
 ## Completion by commit
 
-**Current closeout completion: 1.6% (1/63 milestones; 0/21 gates).** This
+**Current closeout completion: 4.8% (3/63 milestones; 0/21 gates).** This
 measures the remaining closeout scope, not completed feature work or time
 remaining. The milestone checklist below subdivides each of the 21 existing
 gates into three equally weighted binary outcomes. Count
@@ -133,8 +138,8 @@ remain under their original measure. Do not infer historical milestone counts.
 | 2.3 Persistence and cross-platform | 0/6 | 0.0% | Gates P1–P2 in §2.3. |
 | 3. Other spline correctness | 1/9 | 11.1% | Gates S1–S3 in §3. |
 | 4. Acceptance and disposition | 0/12 | 0.0% | Gates U1–U4 in §4. |
-| 5. Final candidate and review | 0/9 | 0.0% | Gates F1–F3 in §5. |
-| **Overall closeout** | **1/63** | **1.6%** | Sum of §1, §§2.1–2.3 and §§3–5. |
+| 5. Final candidate and review | 2/9 | 22.2% | Gates F1–F3 in §5. |
+| **Overall closeout** | **3/63** | **4.8%** | Sum of §1, §§2.1–2.3 and §§3–5. |
 
 The latest recorded CI and persistence profiles cover `f5c11e8a1`. Commit
 `bb8c08945` adds changed-open-knot validation. Its focused ASan/UBSan run passed
@@ -143,8 +148,9 @@ The latest recorded CI and persistence profiles cover `f5c11e8a1`. Commit
 verified PR source, linked into the available e447 sanitizer build. The baseline
 regression failed nine assertions. PR-head CI is pending. The pushed no-op
 setter and existing Trim Two profiles remain covered by earlier receipts.
-Wrapped-closed knot behavior, display/export gaps, historical Trim disposition
-and validation after the rebase remain open.
+Wrapped-closed knot behavior, display/export gaps and historical Trim
+disposition remain open. The locally rebased candidate has not yet been
+published or built; exact-head validation remains open.
 
 | Historical commit snapshot, 21-gate measure | 1 | 2.1 | 2.2 | 2.3 | 2 total | 3 | 4 | 5 | Overall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -158,6 +164,8 @@ and validation after the rebase remain open.
 | `f5c11e8a1` — starting PR baseline | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 0/9 (0.0%) | 0/12 (0.0%) | 0/9 (0.0%) | **0/63 (0.0%)** | Starting denominator for the new milestone measure. |
 | `bb8c08945` / `f5c11e8a1` — pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 0/9 (0.0%) | **1/63 (1.6%)** | S1.a. `Changed open knot edits validate atomically and invalidate fit data`: 39 assertions passed. Full `[RS_Spline]`: 1,193 assertions in 35 cases passed. Scoped ASan/UBSan build, leak detection disabled. |
 | `e9f34e45b` / `bb8c08945` — pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 0/9 (0.0%) | **1/63 (1.6%)** | No milestone change. Expanded the milestone ledger and sub-plans, added the durable refusal-inventory fixture, and pointed default inventory runners at it. Verification: 94 inventory, 23 suite-worker and 5 roadmap-parser tests passed. |
+| `00a316a7b` / `e9f34e45b` — pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 0/9 (0.0%) | **1/63 (1.6%)** | No milestone change. Added commit-sized spline sub-plans and clarified that each accepted commit carries its updated percentage. |
+| `52825ab20` / `47c51369c` — local rebase candidate | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 2/9 (22.2%) | **3/63 (4.8%)** | F1.a and F1.b. Fetched and recorded both heads; rebase completed with merge topology preserved. The range-diff matched all 4,764 non-merge commits; 14 SHAs were rewritten with matching patches. Fifteen first-parent merges matched in order; one merge SHA changed. Ancestry, worktree and feature diff checks passed. See the [rebase map](offset_curve_2961_rebase_map.txt). Publication is pending, so F1.c remains open. |
 
 **After every accepted commit:** include a `Progress after this commit:` line
 in the commit body naming changed or reopened milestone IDs and the updated
@@ -241,7 +249,7 @@ if that SHA or its qualifying inputs change.
 | U2 — D0 and interactive (§4 bullet 2) | ☐ **U2.a** Record the maintainer's D0 grip and snap decision. <br> ☐ **U2.b** Complete the final-candidate creation, repeat, source selection, property, grip, Restore and Trim action matrix with outcomes. <br> ☐ **U2.c** Preserve screenshots, app/worker hashes, DPR, undo/redo and native DXF/DWG and R12 reopen receipts for the walkthrough. |
 | U3 — independent CAD (§4 bullet 3) | ☐ **U3.a** Prepare fresh candidate files and controls with corpus, input/output and helper hashes. <br> ☐ **U3.b** Record independent viewport and ODA Audit observations with reader versions and warnings. <br> ☐ **U3.c** Record AutoCAD open/AUDIT, geometry/attributes, Save As/reopen and LibreCAD readback results. |
 | U4 — macOS package (§4 bullet 4) | ☐ **U4.a** Build the final-candidate package and record its source, OS, architecture and package/helper hashes. <br> ☐ **U4.b** Record the mounted-app runtime check and installed application launch on macOS 14.4. <br> ☐ **U4.c** Record an installed worker-backed edit and native save/reopen on macOS 14.4, including helper launch path and results. |
-| F1 — rebase (§5 gate 1) | ☐ **F1.a** Fetch and record upstream and PR heads and record the method for mapping rewritten commits. <br> ☐ **F1.b** Complete the rebase, record the old-to-new mapping, confirm upstream ancestry and compare the feature diff and working tree with intended changes. <br> ☐ **F1.c** Publish the accepted candidate and record the PR head and base SHAs with the completed mapping. |
+| F1 — rebase (§5 gate 1) | ☑ **F1.a** Fetch and record upstream and PR heads and record the method for mapping rewritten commits. <br> ☑ **F1.b** Complete the rebase, record the old-to-new mapping, confirm upstream ancestry and compare the feature diff and working tree with intended changes. <br> ☐ **F1.c** Publish the accepted candidate and record the PR head and base SHAs with the completed mapping. |
 | F2 — validation (§5 gate 2) | ☐ **F2.a** Record final-SHA required CI job outcomes, including explicit trigger coverage and skips. <br> ☐ **F2.b** Audit final-SHA version/profile artifacts, assertions and worker relocation outcomes against the required matrix. <br> ☐ **F2.c** Record applicable focused spline, sanitizer, build and packaging evidence for the final candidate, including any accepted limitations. |
 | F3 — review (§5 gate 3) | ☐ **F3.a** Publish the final behavior, scope and remaining dispositions in the PR description. <br> ☐ **F3.b** Obtain an attributable human review of the candidate. <br> ☐ **F3.c** Resolve blocking findings and record their disposition against the reviewed final SHA. |
 
@@ -602,7 +610,31 @@ crediting a milestone.
   worker-backed edit and native save/reopen, and record OS build, architecture,
   package and installed helper hashes, and helper launch path.
 
-## 5. Final candidate and review — 0.0% (0/9 milestones, 0/3 gates)
+## 5. Final candidate and review — 22.2% (2/9 milestones, 0/3 gates)
+
+### Rebase receipt
+
+The PR was fetched at `00a316a7b40cc11627798c28fbb931d72c5a12fd` on base
+`b7bd6b692804bb657b050c6a5652a231d3b566b6`. GitHub master was fetched at
+`47c51369c0aa9debbb0e3ebed14825c8395fd8fd`. The branch was rebased with
+`git rebase --rebase-merges gh/master`; the resulting local code candidate is
+`52825ab202632bfbd18d8b7feb5060a4c60e9c33`. `git merge-base gh/master HEAD`
+returned the fetched master SHA, the worktree was clean, and
+`git diff --check gh/master...HEAD` passed.
+
+`git range-diff` matched 4,764 non-merge commit pairs. Fourteen commit SHAs
+changed and every paired patch matched; 4,750 non-merge commits retain their
+SHA. All 15 first-parent merge commits matched in order; one merge commit was
+recreated. The feature diff contains 489 paths before and after rebase. The
+changed commit IDs are listed in the [rebase map](offset_curve_2961_rebase_map.txt).
+
+The two merge conflicts were resolved by retaining the current master's
+`DetectMsixChanges` dependency and conditional for macOS packaging while
+keeping the explicit Intel runner used by this PR's Pixi matrix. The DWG/DXF
+workflow keeps master's push-path filters and this PR's unconditional
+pull-request trigger, which avoids skipping checks when a large feature diff
+exceeds GitHub's path-filter comparison window. The rebase has not yet been
+published; PR-head CI and exact-head validation remain open.
 
 At `f5c11e8a1`, all five push-triggered Pixi jobs and Linux, Windows x64 and
 Windows ARM64 DWG/DXF jobs passed, including worker relocation. The retained
