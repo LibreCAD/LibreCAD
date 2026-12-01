@@ -161,6 +161,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   VerifyDwgDxfFast:
     runs-on: ubuntu-24.04

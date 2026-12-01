@@ -14,6 +14,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Read-only token by default. The Analyze job lists the scopes it needs, and
+# the report is pushed to another repository with its own secret.
+permissions:
+  contents: read
+
 jobs:
   analyze:
     name: Analyze

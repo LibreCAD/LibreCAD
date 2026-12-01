@@ -13,6 +13,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Read-only token for every job. UpdateAssets, the only job that writes to
+# the repository, asks for contents: write itself.
+permissions:
+  contents: read
+
 jobs:
   DetectMsixChanges:
     runs-on: ubuntu-24.04
