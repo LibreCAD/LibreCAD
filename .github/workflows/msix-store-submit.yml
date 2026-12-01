@@ -88,14 +88,14 @@ jobs:
     env:
       MICROSOFT_STORE_PRODUCT_ID: ${{ vars.MICROSOFT_STORE_BETA_PRODUCT_ID }}
     steps:
-      - name: Select build run
+      - name: Select and verify the build run
         id: select-build
         shell: pwsh
         run: |
           $runId = $env:EVENT_RUN_ID
           if ($env:EVENT_NAME -eq 'schedule') {
             $branch = gh api "repos/$env:GITHUB_REPOSITORY/branches/master" | ConvertFrom-Json
-            if ($LASTEXITCODE -ne 0 -or -not $branch) { throw 'Could not inspect the current master commit.' }
+            if ($LASTEXITCODE -ne 0 -or -not $branch.commit.sha) { throw 'Could not inspect the current master commit.' }
             $runs = gh api "repos/$env:GITHUB_REPOSITORY/actions/workflows/build-all.yml/runs?branch=master&event=push&status=success&per_page=100" | ConvertFrom-Json
             if ($LASTEXITCODE -ne 0 -or -not $runs) { throw 'Could not inspect successful Continuous build runs.' }
             $candidate = $runs.workflow_runs | Where-Object { $_.head_sha -eq $branch.commit.sha } | Select-Object -First 1
@@ -108,36 +108,37 @@ jobs:
             $runId = [string]$candidate.id
           }
           if ($runId -notmatch '^[0-9]+$') { throw "No valid build run ID was selected: '$runId'." }
+          # Manual dispatch can select an older build. Automatic submissions
+          # only proceed once the selected run and its package are verified.
+          if ($env:EVENT_NAME -ne 'workflow_dispatch') {
+            $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$runId" | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or -not $run.head_sha) { throw "Could not read the commit for run $runId." }
+
+            $branch = gh api "repos/$env:GITHUB_REPOSITORY/branches/master" | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or -not $branch.commit.sha) { throw 'Could not verify the current master commit.' }
+            if ($run.head_sha -ne $branch.commit.sha) {
+              $reason = "Build run $runId was superseded. It built $($run.head_sha) and master is at $($branch.commit.sha). Nothing was submitted."
+              Write-Host "::notice::$reason"
+              @('### Microsoft Store submission', '', $reason) |
+                Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+              'run_id=' | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+              exit 0
+            }
+
+            $runJobs = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$runId/jobs?per_page=100" | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or -not $runJobs) { throw "Could not inspect jobs for run $runId." }
+            $packageJob = $runJobs.jobs | Where-Object { $_.name -eq 'PackageWindowsMsix' } | Select-Object -First 1
+            if (-not $packageJob -or $packageJob.conclusion -ne 'success') {
+              $result = if ($packageJob) { $packageJob.conclusion } else { 'not found' }
+              throw "Run $runId cannot be submitted: PackageWindowsMsix concluded '$result'."
+            }
+            Write-Host "Run $runId is current on master and PackageWindowsMsix succeeded."
+          }
           "run_id=$runId" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
           EVENT_RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
-
-      - name: Verify the completed build
-        if: ${{ steps.select-build.outputs.run_id != '' && github.event_name != 'workflow_dispatch' }}
-        run: |
-          $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:RUN_ID" | ConvertFrom-Json
-          if ($LASTEXITCODE -ne 0 -or -not $run) { throw "Run $env:RUN_ID was not found." }
-
-          $branch = gh api "repos/$env:GITHUB_REPOSITORY/branches/master" | ConvertFrom-Json
-          if ($LASTEXITCODE -ne 0 -or -not $branch) { throw 'Could not verify the current master commit.' }
-          if ($run.head_sha -ne $branch.commit.sha) {
-            throw "Run $env:RUN_ID is for $($run.head_sha), but master is now $($branch.commit.sha); refusing to submit a stale build."
-          }
-
-          $runJobs = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:RUN_ID/jobs?per_page=100" | ConvertFrom-Json
-          if ($LASTEXITCODE -ne 0 -or -not $runJobs) { throw "Could not inspect jobs for run $env:RUN_ID." }
-          $packageJob = $runJobs.jobs | Where-Object { $_.name -eq 'PackageWindowsMsix' } | Select-Object -First 1
-          if (-not $packageJob -or $packageJob.conclusion -ne 'success') {
-            $result = if ($packageJob) { $packageJob.conclusion } else { 'not found' }
-            throw "Run $env:RUN_ID cannot be submitted: PackageWindowsMsix concluded '$result'."
-          }
-          Write-Host "Run $env:RUN_ID is current on master and PackageWindowsMsix succeeded."
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ steps.select-build.outputs.run_id }}
 
       - name: Check the Store configuration
         if: ${{ steps.select-build.outputs.run_id != '' }}
