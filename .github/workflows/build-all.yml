@@ -46,7 +46,7 @@ jobs:
           if ! files=$(git diff --name-only HEAD^1 HEAD); then
             echo '::warning::Could not inspect the PR diff; running the MSIX check.'
             echo 'changed=true' >> "$GITHUB_OUTPUT"
-          elif grep -Eq '^(\.github/workflows/build-all\.yml|scripts/build-msix[^/]*\.ps1|scripts/msix/|scripts/copy-vc-runtime\.ps1|scripts/build-windows\.bat|scripts/postprocess-windows/nsis-msvc\.nsi|licenses/|LICENSE$)' <<< "$files"; then
+          elif grep -Eq '^(\.github/(workflows/build-all\.yml|aqt-windows\.ini)|scripts/build-msix[^/]*\.ps1|scripts/msix/|scripts/copy-vc-runtime\.ps1|scripts/build-windows\.bat|scripts/postprocess-windows/nsis-msvc\.nsi|licenses/|LICENSE$)' <<< "$files"; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           else
             echo 'changed=false' >> "$GITHUB_OUTPUT"
@@ -356,6 +356,8 @@ jobs:
 
       - name: Install Qt-5.15 (MSVC 2019 64-bit)
         uses: jurplel/install-qt-action@v3
+        env:
+          AQT_CONFIG: ${{ github.workspace }}/.github/aqt-windows.ini
         with:
           version: '5.15.*'
           host: 'windows'
