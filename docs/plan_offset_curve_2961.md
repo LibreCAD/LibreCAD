@@ -157,8 +157,12 @@ and validation after the rebase remain open.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | `f5c11e8a1` — starting PR baseline | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 0/9 (0.0%) | 0/12 (0.0%) | 0/9 (0.0%) | **0/63 (0.0%)** | Starting denominator for the new milestone measure. |
 | `bb8c08945` / `f5c11e8a1` — pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 0/9 (0.0%) | **1/63 (1.6%)** | S1.a. `Changed open knot edits validate atomically and invalidate fit data`: 39 assertions passed. Full `[RS_Spline]`: 1,193 assertions in 35 cases passed. Scoped ASan/UBSan build, leak detection disabled. |
+| `e9f34e45b` / `bb8c08945` — pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 0/9 (0.0%) | **1/63 (1.6%)** | No milestone change. Expanded the milestone ledger and sub-plans, added the durable refusal-inventory fixture, and pointed default inventory runners at it. Verification: 94 inventory, 23 suite-worker and 5 roadmap-parser tests passed. |
 
-**After every commit:** identify the SHA and parent, assess changed or
+**After every accepted commit:** include a `Progress after this commit:` line
+in the commit body naming changed or reopened milestone IDs and the updated
+section, overall and gate percentages, including unchanged counts. Identify the
+SHA and parent, assess changed or
 invalidated milestone IDs, and append a snapshot even when counts do not
 change. Record each newly completed or reopened ID with its durable evidence,
 command, result and tested SHA. Update the summary table, headings and the
@@ -168,6 +172,12 @@ and cite the result. Carry that credit into the current candidate only if the
 relevant inputs and acceptance conditions remain valid. A later commit that invalidates evidence reopens the
 affected milestone in its own snapshot. Preserve earlier snapshots as assessed
 for their own SHAs.
+
+A commit cannot include its own final SHA in the tree it creates. For a
+plan-only commit, use its commit body for the immediate progress line and add
+its full SHA and parent to this ledger in the next plan edit. For a code commit,
+also record its SHA and evidence in the next ledger update or the PR
+description. Do not omit an unchanged-count commit from the history.
 
 If a choice makes a milestone inapplicable, record the decision and replacement
 acceptance or an explicit scope change, then update the denominator and
@@ -191,13 +201,11 @@ no change in milestone status.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | `{sha}` / `{parent}` (local or pushed) | {n}/9 ({percent}%) | {n}/9 ({percent}%) | {n}/9 ({percent}%) | {n}/6 ({percent}%) | {n}/24 ({percent}%) | {n}/9 ({percent}%) | {n}/12 ({percent}%) | {n}/9 ({percent}%) | {n}/63 ({percent}%) | {n}/21 | {completed/reopened IDs, evidence, tested SHA and result} |
 
-The post-commit ledger may live in this separate working plan. If the plan is
-committed with code, record each new SHA and post-commit CI in a separate
-ledger such as the PR description, then refresh the tracked snapshot on the
-next plan edit. This avoids an endless sequence of documentation commits: a
-commit cannot contain its own final SHA or future CI results. The final-candidate
-gates use the actual final head, not an earlier passing head or a locally
-prepared merge.
+The post-commit ledger lives in this plan. A commit cannot contain its own
+final SHA or future CI results, so use its commit-body progress line
+immediately and add its full SHA and evidence in the next plan edit. The
+final-candidate gates use the actual final head, not an earlier passing head
+or a locally prepared merge.
 
 ### Milestone checklist and commit boundaries
 
@@ -518,6 +526,24 @@ bounds, length and save/reopen where applicable.
   that all alternative designs fail. See
   `/private/tmp/offset-3193-e447-mirror-candidate/README.md`. Define and test
   the intended FP behavior, closed-fit cases and platform coverage before adoption.
+
+### Section 3 commit sub-plans
+
+Keep the three spline workstreams in separate commits so each regression and
+evidence set has a clear boundary. Use the smallest focused selection while
+developing; run adjacent entity and file-round-trip selections before
+crediting a milestone.
+
+| Packet | Entry and implementation steps | Focused checks | Commit evidence |
+| --- | --- | --- | --- |
+| S1.b — wrapped-closed knot policy | Start from the S1.a-tested setter. Reproduce first, interior and wrapped-tail assignments on canonical and noncanonical closed nets. Compare the pre/post locus and serialized DXF/DWG reopen behavior. Record whether tail indices address logical or storage knots, how ambiguity is detected, and when the setter refuses atomically. Then route changed values through staged validation and invalidate stale fit intent; preserve bit-identical no-ops. | `librecad_tests '[RS_Spline]'`; focused closed-spline DXF/DWG round trips. Include one-ULP edits, invalid finite/order/multiplicity/domain values and exact state equality after refusal. | Policy record, durable canonical and noncanonical fixtures, actual-locus comparisons before and after reopen, and named test counts on the tested SHA. Keep S1.b open until policy and implementation both pass. |
+| S1.c — closed-file qualification | Using the selected S1.b rule, cover first/interior/tail edits through DXF and supported DWG versions. Distinguish legacy and wrapped layouts using geometry-preserving evidence; malformed or stale discriminators must fall back without replacing visible geometry. | Closed SPLINE round-trip tests plus `librecad_tests '[RS_Spline]'` and affected version selections from §5. | Field-level before/after records, independent locus comparisons, format/version, source and reopened-file hashes, plus atomic-refusal evidence. |
+| S2.a — discontinuity witness and contract | Add a full-multiplicity-knot witness with distinct one-sided limits, plus continuous repeated-knot and genuine closed-seam controls. Decide how a stroke represents breaks and how display, hit-testing and component limits consume that representation before changing consumers. | Entity tests for `tryStroke`, displayed LINE children and hit-testing; exercise 4,096 and 4,097 components. | Durable witness, expected component/seam map, resource bound and focused regression that fails on the current head. |
+| S2.b — display and hit-testing | Propagate the bounded stroke representation through `RS_Spline::update` and `displayEntityUpperBound`. Do not create a chord across a break or append an unintended closed segment. Keep overflow/refusal atomic and bounded. | `librecad_tests '[RS_Spline]'`; focused display-child, hit-test, continuous-knot, true-seam and component-limit cases. | Displayed-segment endpoint map, hit-test outcomes around each gap, resource use and adjacent spline suite results. |
+| S2.c — R12 export | Apply the same break/seam contract in `r12SplineVertices`. Check the 32,767-vertex cap and determine whether bounded multi-output is supported; otherwise fail the write before publishing partial output. | R12 export round trips for continuous, discontinuous, closed and over-cap controls; verify a pre-existing destination survives refusal. | Exported component/vertex counts, refusal result and output-preservation check on the tested SHA. |
+| S3.a — mirror behavior contract | Pin fixed-axis no-op, signed-zero, rounded-away and nontrivial mirror expectations, including floating-point exception flags, aliasing, derived-state refresh and closed-fit behavior. Resolve shared-static state before adopting an implementation. | Existing mirror/transform entity cases with focused FP-flag and derived-type assertions in Release and sanitizer builds. | Attributable behavior contract and baseline witness/result for each FP-sensitive case; do not credit implementation from an experiment alone. |
+| S3.b — mirror implementation | Implement the selected behavior with isolated state and staged updates where needed. Preserve derived-type updates and avoid changing FP exception ordering without an explicit accepted contract. | `librecad_tests '[RS_Spline]'`; alias, signed-zero, fixed-axis, rounded-away and nontrivial transform regressions. | Before/after state and geometry, FP flags, failure atomicity, and focused Release/sanitizer results on the tested SHA. |
+| S3.c — mirror qualification | Exercise closed-fit and other derived spline types on supported platforms/builds. Compare stored fit data and locus, and retain any accepted limitation in the result record. | Closed-fit and affected platform/floating-point selections listed in §5. | Platform, compiler/build mode, source/test hashes, nonzero assertions and explicit limitation or pass result. |
 
 ## 4. Acceptance and disposition — 0.0% (0/12 milestones, 0/4 gates)
 
