@@ -43,7 +43,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@main
+      uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 0
         persist-credentials: false
@@ -75,7 +75,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@main
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -121,7 +121,7 @@ jobs:
 
       - name: Push changes
         if: github.event_name != 'pull_request' && github.repository_owner == 'LibreCAD'
-        uses: ad-m/github-push-action@master
+        uses: ad-m/github-push-action@v1.3.0
         with:
           repository: ${{github.repository_owner}}/static-analyzer-reports
           github_token: ${{secrets.LC_PUSH_ANALYZER_REPORT}}
