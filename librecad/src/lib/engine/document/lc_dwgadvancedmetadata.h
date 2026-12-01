@@ -25,18 +25,47 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 
 #include "drw_classes.h"
 #include "drw_datastorage.h"
 #include "drw_entities.h"
+#include "drw_interface.h"
 #include "drw_objects.h"
 
 class LC_DwgAdvancedMetadata {
 public:
   enum class ReplayState { ReplayAllowed, ReplayInvalidated, ReplayReplaced };
+#ifdef LIBDXFRW_HAS_DXF_RASTER_SOURCE_HANDLER
+  static constexpr std::size_t MaxDxfRasterSourcesPerKind = 512u;
+  // Allow one reactor per retained image plus the previous fixed-field headroom.
+  static constexpr std::size_t MaxDxfImageDefSourceGroups = MaxDxfRasterSourcesPerKind + 128u;
+  // 30 fixed IMAGE groups plus two coordinates for each of 256 clip vertices.
+  static constexpr std::size_t MaxDxfImageSourceGroups = 542u;
+  // 512 images with distinct definitions require more than 4 MiB of
+  // accounted source records. Both maps share this bounded logical budget.
+  static constexpr std::size_t MaxDxfRasterSourceBytes = 6u * 1024u * 1024u;
+#else
+  static constexpr std::size_t MaxDxfRasterSourcesPerKind = 32u;
+  static constexpr std::size_t MaxDxfImageDefSourceGroups = 64u;
+  static constexpr std::size_t MaxDxfImageSourceGroups = 64u;
+#endif
+
+  struct DxfMaterialEntityReference {
+    std::uint32_t source = 0, target = 0;
+    bool block = false;
+    std::string blockName;
+    unsigned long long lineage = 0;
+    bool operator==(const DxfMaterialEntityReference &other) const {
+      return source == other.source && target == other.target &&
+             block == other.block && blockName == other.blockName && lineage == other.lineage;
+    }
+  };
+  enum class DxfMaterialSimpleKind : std::uint8_t { Line, Circle, Arc, Point, LWPolyline, Ellipse };
 
   enum class ReplayBlocker {
     None,
@@ -90,7 +119,11 @@ public:
     AcDbAssocActionBody,
     AcDbEvalExpr,
     AcDbShHistoryNode,
-    AcShActionBody
+    AcShActionBody,
+    AcDbAssocValueDependency,
+    AcDbAssocDependencyBody,
+    AcDbAssoc2dConstraintGroup,
+    AcDbAssocVariable
   };
 
   enum class AssociativePrefixParseStatus {
@@ -270,6 +303,96 @@ public:
     std::int32_t classUnknown1 = 0;
     std::int32_t classUnknown2 = 0;
   };
+
+  // Immutable, bounded table-frame evidence; it does not authorize output.
+  struct DwgLayerSourceRecord {
+    std::shared_ptr<const DRW_UnsupportedObject> raw;
+    std::uint32_t offset = 0;
+    std::uint64_t ordinal = 0;
+    DRW_DwgFrameOffsetSpace space = DRW_DwgFrameOffsetSpace::Unknown;
+  };
+  struct DwgHeaderMaterialSourceRecord {
+    std::uint32_t target = 0;
+    std::uint8_t size = 0;
+  };
+
+  // A bounded, read-scoped refusal receipt. Even an eligible receipt is not
+  // proof of complete HEADER interpretation or of source/output graph closure.
+  struct DwgReadEvidence {
+    bool available = false;
+    bool readSucceeded = false;
+    bool noReadError = false;
+    DRW::Version version = DRW::UNKNOWNV;
+    bool completeFrames = false;
+    bool semanticGaps = false;
+    bool incompleteDiagnostics = false;
+    bool blockingDiagnostic = false;
+    bool eligible() const noexcept {
+      return available && readSucceeded && noReadError && version != DRW::UNKNOWNV &&
+          completeFrames && !semanticGaps && !incompleteDiagnostics &&
+          !blockingDiagnostic;
+    }
+    bool eligibleFor(DRW::Version sourceVersion) const noexcept {
+      return eligible() && version == sourceVersion;
+    }
+  };
+
+  // Identity-only physical observation. This is neither slot semantics nor
+  // authority to publish an output graph.
+  struct DwgPhysicalSourceReceipt {
+    std::uint16_t schema = 0, kind = 0, version = 0;
+    std::uint32_t handle = 0, offset = 0;
+    std::uint64_t ordinal = 0;
+    std::uint8_t offsetSpace = 0;
+    std::uint32_t relatedHandle = 0, relatedOffset = 0;
+  };
+
+  struct DwgMaterialTypedDelivery {
+    int type = 0;
+    std::uint32_t parent = DRW::NoHandle;
+    std::string blockName;
+  };
+
+  // Bounded typed LINE callback geometry, not a physical DWG frame proof.
+  struct DwgPlanarLineSource {
+    std::uint32_t handle = DRW::NoHandle;
+    std::uint32_t layerHandle = DRW::NoHandle;
+    std::uint8_t layerRole = 0;
+    std::array<double, 4> coordinates{};
+  };
+
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+  // Owned copies of borrowed codec views; these are source observations,
+  // not proof of exact wire spans or of supported output.
+  enum class DwgPlanarBlockNameProfile : std::uint8_t {
+    Unmatched, TerminatedSixZeroTail, UnterminatedNoTail
+  };
+  struct DwgPlanarBlockLinks {
+    std::uint32_t parent = 0, block = 0, entity = 0, endBlock = 0, layout = 0;
+    bool operator==(const DwgPlanarBlockLinks &other) const noexcept {
+      return parent == other.parent && block == other.block && entity == other.entity &&
+          endBlock == other.endBlock && layout == other.layout;
+    }
+  };
+  struct DwgPlanarFrame {
+    DRW_DwgAc1024PlanarSource::Kind kind;
+    std::uint32_t handle, offset;
+    std::uint64_t ordinal;
+    DRW_DwgFrameOffsetSpace space;
+    std::uint32_t bodyBitSize;
+    std::vector<std::uint8_t> body;
+    DwgPlanarLineSource line;
+    bool planarValid = false;
+    bool lineExact = false;
+    DwgPlanarBlockNameProfile blockNameProfile = DwgPlanarBlockNameProfile::Unmatched;
+    std::array<std::uint8_t, 51> classifiedBody{};
+    std::string blockName;
+    DwgPlanarBlockLinks block, verifiedBlock;
+    bool blockObserved = false, blockReachable = false;
+  };
+  const std::vector<DwgPlanarFrame> &dwgPlanarFrames() const noexcept { return m_dwgPlanarFrames; }
+  bool dwgPlanarFramesComplete() const noexcept { return m_dwgPlanarFramesComplete; }
+#endif
 
   enum class DwgSourceGraphStatus { Complete, Refused };
 
@@ -980,6 +1103,7 @@ public:
   };
 
   struct Ole2FrameRecord {
+    bool unsafeDxfPlacement = false; // Observed block/paper or unresolved callback scope.
     std::uint32_t handle = 0;
     std::uint32_t parentHandle = 0;
     std::uint16_t flags = 0;
@@ -998,12 +1122,14 @@ public:
     bool previewFrameInvalidated = false;
     ReplayState replayState = ReplayState::ReplayAllowed;
     std::uint16_t oleVersion = 2;           // DXF 70
+    std::string oleClient = "OLE";          // DXF 3
     DRW_Coord pt1;                          // DXF 10/20/30 upper-left
     DRW_Coord pt2;                          // DXF 11/21/31 lower-right
     std::vector<std::uint8_t> payloadBytes; // opaque OLE payload (DXF 310)
   };
 
   struct OleFrameRecord {
+    bool unsafeDxfPlacement = false; // Observed block/paper or unresolved callback scope.
     std::uint32_t handle = 0;
     std::uint32_t parentHandle = 0;
     std::uint16_t flags = 0;
@@ -1573,6 +1699,16 @@ public:
     std::uint32_t rawDataBitSize = 0;
     DRW::Version rawDataVersion = DRW::UNKNOWNV;
     bool rawDataValid = false;
+    // Bounded, immutable source state for the first three default materials.
+    // Semantic completeness and source/output checks remain separate gates.
+    std::shared_ptr<const DRW_Material> dwgMaterialSnapshot;
+    // A partial DXF MATERIAL must never be reconstructed as a complete typed
+    // record when its raw carrier is unavailable or targets another version.
+    bool requiresRawDxfReplay = false;
+    // Optional immutable source copy for a bounded raw-only DXF profile.
+    // Absence or a conflict never authorizes replay.
+    std::shared_ptr<const DRW_RawDxfObject> rawDxfSource;
+    bool rawDxfSourceConflict = false;
     ReplayState replayState = ReplayState::ReplayAllowed;
   };
 
@@ -2183,6 +2319,11 @@ public:
     size_t boundedCountOverflow = 0;
     size_t decodedHandleCount = 0;
     size_t decodedValueCount = 0;
+    // Append new counters to preserve offsets of existing diagnostic fields.
+    size_t assocValueDependency = 0;
+    size_t assocDependencyBody = 0;
+    size_t assoc2dConstraintGroup = 0;
+    size_t assocVariable = 0;
   };
 
   struct TableRecord {
@@ -2692,6 +2833,8 @@ public:
   struct DictionaryEntryRecord {
     std::string name;
     std::uint32_t handle = 0;
+    // Zero means no DXF edge code was captured (for example, DWG input).
+    std::uint16_t dxfHandleCode = 0;
   };
   struct DictionaryRecord {
     std::uint32_t handle = 0;
@@ -2709,6 +2852,7 @@ public:
     std::int32_t numReactors = 0;
     std::uint8_t xDictFlag = 0;
     bool hasDsData = false;
+    bool dwgCommonLinkTailValidated = false;
     bool typedPayloadComplete = true;
     ReplayState replayState = ReplayState::ReplayAllowed;
   };
@@ -3428,10 +3572,82 @@ public:
     ReplayState replayState = ReplayState::ReplayAllowed;
   };
 
+  const DwgReadEvidence &dwgReadEvidence() const noexcept { return m_dwgReadEvidence; }
+
+  const DRW_DwgFramePublication *uniqueDwgSourcePublication(std::uint32_t handle) const noexcept {
+    if (!m_dwgFramePublicationCoverageComplete) return nullptr;
+    const DRW_DwgFramePublication *publication = nullptr;
+    for (const auto &candidate : m_dwgFramePublications) {
+      if (candidate.m_handle != handle) continue;
+      if (publication) return nullptr;
+      publication = &candidate;
+    }
+    if (!publication || !publication->m_hasSourceLocation ||
+        (publication->m_sourceOffsetSpace != DRW_DwgFrameOffsetSpace::PhysicalFile &&
+         publication->m_sourceOffsetSpace != DRW_DwgFrameOffsetSpace::DecodedBuffer)) return nullptr;
+    unsigned count = 0;
+    for (const auto &coverage : m_dwgFrameCoverageReport.m_entries) {
+      if (coverage.m_handle != handle) continue;
+      if (++count != 1u || coverage.m_sourceOffset != publication->m_sourceOffset ||
+          coverage.m_sourceMapOrdinal != publication->m_sourceMapOrdinal ||
+          coverage.m_sourceOffsetSpace != publication->m_sourceOffsetSpace ||
+          coverage.m_disposition != DRW_DwgFrameDisposition::Published || coverage.m_publicationCount != 1u)
+        return nullptr;
+    }
+    return count == 1u ? publication : nullptr;
+  }
+
+  const DwgPhysicalSourceReceipt *dwgPhysicalSourceReceipt() const noexcept {
+    if (m_dwgPhysicalSourceRejected || !m_dwgPhysicalSourceReceipt || m_sourceDwgVersion != DRW::AC1024 ||
+        !m_dwgReadEvidence.eligibleFor(m_sourceDwgVersion)) return nullptr;
+    const auto &receipt = *m_dwgPhysicalSourceReceipt;
+    const auto matches = [&](std::uint32_t handle, std::uint32_t offset, int type,
+                             bool control) {
+      const auto *found = uniqueDwgSourcePublication(handle);
+      return found && found->m_version == DRW::AC1024 && found->m_sourceOffset == offset &&
+          static_cast<std::uint8_t>(found->m_sourceOffsetSpace) == receipt.offsetSpace &&
+          found->m_encodedType == type && found->m_resolvedType == type &&
+          !found->m_isEntity && !found->m_isCustomClass &&
+          (control ? found->m_sourceMapOrdinal == receipt.ordinal &&
+                     found->m_carrier == DRW_DwgFramePublication::Carrier::Control
+                   : found->m_carrier == DRW_DwgFramePublication::Carrier::Typed ||
+                     found->m_carrier == DRW_DwgFramePublication::Carrier::TypedAndRaw);
+    };
+    return matches(receipt.handle, receipt.offset, DRW::DwgLTypeControlObjectType, true) &&
+        matches(receipt.relatedHandle, receipt.relatedOffset, DRW::DwgLTypeObjectType, false)
+        ? &receipt : nullptr;
+  }
+
   void clear() {
     m_sourceDwgVersion = DRW::UNKNOWNV;
+    m_dwgReadEvidence = {};
+    m_dwgReadEvidenceSet = false;
+    m_dwgPhysicalSourceReceipt.reset();
+    m_dwgPhysicalSourceRejected = false;
     m_rawObjects.clear();
+    m_dwgLayerSources.clear();
+    m_dwgLayerSourceCaptureFailed = false;
+    m_dwgHeaderMaterialSource.reset();
+    m_dwgHeaderMaterialSourceFailed = false;
+    m_plotRawSources.clear();
+    m_plotTypedSources.clear();
     m_dwgFramePublications.clear();
+    m_dwgMaterialFrameDeliveries.clear();
+    m_dwgMaterialRawDeliveries.clear();
+    m_dwgMaterialTypedDeliveries.clear();
+    m_dwgPlanarLineSource.reset();
+    m_dwgPlanarLineSourceFailed = false;
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+    m_dwgPlanarFrames.clear();
+    m_dwgPlanarFramesComplete = false;
+    m_dwgPlanarFramesEnded = false;
+    m_dwgPlanarFramesFailed = false;
+#endif
+    m_dwgMaterialDeliveryFailed = false;
+    m_dwgLtypeDeliveryHandles.clear();
+    m_dwgLtypeDeliveryFailed = false;
+    m_dwgLtypeControlSeen = false;
+    m_dwgLtypeControlDeliveryFailed = false;
     m_dwgDictionaryMemberships.clear();
     m_dwgGroupMemberships.clear();
     m_dwgSortEntsMemberships.clear();
@@ -3452,10 +3668,33 @@ public:
     m_lineTypeTableEntries.clear();
     m_textStyleTableEntries.clear();
     m_layerTableEntries.clear();
+    m_layerTableIdentities.clear();
     m_dimStyleTableEntries.clear();
     m_appIdTableEntries.clear();
     m_spaceBlockRecords.clear();
     m_rawDxfObjects.clear();
+    m_dxfRootDictionarySource.reset();
+    m_dxfFixedGroupDictionarySource.reset();
+    m_dxfMaterialDictionarySource.reset();
+    m_dxfMaterialDictionarySourceConflict = false;
+    m_dxfMaterialLayerSources.clear();
+    m_dxfMaterialLayerSourceConflict = false;
+    m_dxfMaterialHeaderSourceCaptured = false;
+    m_dxfMaterialHeaderSourceConflict = false;
+    m_dxfMaterialHeaderSource.reset();
+    m_dxfMaterialEntitySources.reset();
+    m_dxfMaterialTrueColorFallbacks.clear();
+    m_dxfMaterialEntitySourcesConflict = false;
+    m_dxfMaterialEntitySourcesComplete = false;
+    m_dxfMaterialHeaderSourceVersion = DRW::UNKNOWNV;
+#ifdef LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER
+    m_dxfMaterialHeaderPhysicalSource.reset();
+#endif
+    m_dxfImageDefSources.clear();
+    m_dxfImageSources.clear();
+    m_dxfRasterSourceBytes = 0;
+    m_dxfRasterSourceConflict = false;
+    m_dxfDictionarySourceConflict = false;
     m_rawDxfEntities.clear();
     m_rawDxfSections.clear();
     m_views.clear();
@@ -3477,6 +3716,10 @@ public:
     m_suns.clear();
     m_backgrounds.clear();
     m_materials.clear();
+    m_sourceHatchBoundaries.clear();
+    m_dxfEntitySourceOwners.clear();
+    m_dxfEntitySourceOwnersAvailable = true;
+    m_unidentifiedHatchBoundaries.clear();
     m_renderSettings.clear();
     m_sunStudies.clear();
     m_motionPaths.clear();
@@ -3515,6 +3758,7 @@ public:
     m_shapes.clear();
     m_ole2Frames.clear();
     m_oleFrames.clear();
+    m_oleAmbiguousBlockScope = false;
     m_imageDefinitionReactors.clear();
     m_spatialFilters.clear();
     m_geoData.clear();
@@ -3584,8 +3828,140 @@ public:
     record.classMaintenanceVersion = object.m_classMaintenanceVersion;
     record.classUnknown1 = object.m_classUnknown1;
     record.classUnknown2 = object.m_classUnknown2;
+    if ((record.recordName == "PLOTSETTINGS" || record.className == "AcDbPlotSettings") &&
+        record.parentHandle == 0u && record.rawBytes.size() <= 4096u) {
+      const auto inserted = m_plotRawSources.emplace(record.handle, record);
+      if (!inserted.second)
+        inserted.first->second.handle = DRW::NoHandle;
+    }
     m_rawObjects.push_back(std::move(record));
   }
+
+  void addDwgAc1024LayerSource(const DRW_UnsupportedObject &raw,
+                               std::uint32_t offset, std::uint64_t ordinal,
+                               DRW_DwgFrameOffsetSpace space) noexcept {
+    if (m_dwgLayerSourceCaptureFailed) return;
+    try {
+      if (raw.m_version != DRW::AC1024 || raw.m_objectType != 51 || raw.m_isEntity ||
+          raw.m_isCustomClass || !raw.m_handle || raw.m_handle == DRW::NoHandle ||
+          raw.m_rawBytes.empty() || raw.m_rawBytes.size() > 1024u ||
+          !raw.m_bodyBitSize || raw.m_bodyBitSize >= raw.m_rawBytes.size() * 8u ||
+          raw.m_reactorHandles.size() > 128u || raw.m_recordName.size() > 128u ||
+          raw.m_className.size() > 128u || raw.m_classAppName.size() > 128u ||
+          raw.m_objectSize != raw.m_rawBytes.size() || raw.m_objectOffset != offset ||
+          (space != DRW_DwgFrameOffsetSpace::PhysicalFile &&
+           space != DRW_DwgFrameOffsetSpace::DecodedBuffer) || m_dwgLayerSources.size() >= 3u ||
+          m_dwgLayerSources.count(raw.m_handle)) {
+        m_dwgLayerSources.clear();
+        m_dwgLayerSourceCaptureFailed = true;
+        return;
+      }
+      m_dwgLayerSources.emplace(raw.m_handle,
+          DwgLayerSourceRecord{std::make_shared<const DRW_UnsupportedObject>(raw), offset, ordinal, space});
+    } catch (...) {
+      m_dwgLayerSources.clear();
+      m_dwgLayerSourceCaptureFailed = true;
+    }
+  }
+
+  const std::map<std::uint32_t, DwgLayerSourceRecord> &dwgLayerSources() const {
+    return m_dwgLayerSources;
+  }
+  bool dwgLayerSourceCaptureFailed() const { return m_dwgLayerSourceCaptureFailed; }
+
+  void addDwgAc1024HeaderMaterialSource(std::uint8_t role, std::uint8_t rawRole,
+      std::uint8_t size, std::uint32_t target, std::uint64_t wideTarget) noexcept {
+    if (m_dwgHeaderMaterialSourceFailed) return;
+    if (m_dwgHeaderMaterialSource || role != 5u || rawRole != 5u || size == 0u || size > 4u ||
+        target == 0u || target == DRW::NoHandle || wideTarget != target ||
+        (size < 4u && size > 0u && target >= (std::uint32_t{1} << (size * 8u)))) {
+      m_dwgHeaderMaterialSource.reset();
+      m_dwgHeaderMaterialSourceFailed = true;
+      return;
+    }
+    m_dwgHeaderMaterialSource = DwgHeaderMaterialSourceRecord{target, size};
+  }
+  const std::optional<DwgHeaderMaterialSourceRecord> &dwgHeaderMaterialSource() const {
+    return m_dwgHeaderMaterialSource;
+  }
+  bool dwgHeaderMaterialSourceFailed() const { return m_dwgHeaderMaterialSourceFailed; }
+  void invalidateDwgHeaderMaterialSource() noexcept {
+    m_dwgHeaderMaterialSource.reset();
+    m_dwgHeaderMaterialSourceFailed = true;
+  }
+
+  const RawObjectRecord *plotRawSource(std::uint32_t handle) const {
+    const auto found = m_plotRawSources.find(handle);
+    return found == m_plotRawSources.end() ? nullptr : &found->second;
+  }
+
+  const DRW_PlotSettings *plotTypedSource(std::uint32_t handle) const {
+    const auto found = m_plotTypedSources.find(handle);
+    return found == m_plotTypedSources.end() ? nullptr : &found->second;
+  }
+
+  // Bounded callback census for the first 32-frame MATERIAL source profile.
+  // Exceeding it changes only candidate eligibility, never normal import.
+  void noteDwgMaterialFrameDelivery(std::uint32_t handle) noexcept {
+    noteDwgMaterialDelivery(m_dwgMaterialFrameDeliveries, handle, 32u);
+  }
+  void noteDwgMaterialRawDelivery(std::uint32_t handle) noexcept {
+    noteDwgMaterialDelivery(m_dwgMaterialRawDeliveries, handle, 8u);
+  }
+  void noteDwgMaterialTypedDelivery(std::uint32_t handle, int type, std::uint32_t parent,
+                                    const std::string &blockName) noexcept {
+    if (m_dwgMaterialDeliveryFailed) return;
+    if (!handle || handle == DRW::NoHandle || blockName.size() > 64u ||
+        m_dwgMaterialTypedDeliveries.size() >= 15u) {
+      m_dwgMaterialDeliveryFailed = true;
+      return;
+    }
+    try {
+      if (!m_dwgMaterialTypedDeliveries.emplace(handle, DwgMaterialTypedDelivery{type, parent, blockName}).second)
+        m_dwgMaterialDeliveryFailed = true;
+    } catch (...) { m_dwgMaterialDeliveryFailed = true; }
+  }
+  void noteDwgPlanarLineSource(const DwgPlanarLineSource &source, bool valid) noexcept {
+    if (m_dwgPlanarLineSourceFailed) return;
+    if (!valid || m_dwgPlanarLineSource || !source.handle || source.handle == DRW::NoHandle) {
+      m_dwgPlanarLineSource.reset();
+      m_dwgPlanarLineSourceFailed = true;
+      return;
+    }
+    m_dwgPlanarLineSource = source;
+  }
+  const std::optional<DwgPlanarLineSource> &dwgPlanarLineSource() const noexcept { return m_dwgPlanarLineSource; }
+  bool dwgPlanarLineSourceFailed() const noexcept { return m_dwgPlanarLineSourceFailed; }
+  bool dwgMaterialDeliveryFailed() const noexcept { return m_dwgMaterialDeliveryFailed; }
+  const std::set<std::uint32_t> &dwgMaterialFrameDeliveries() const noexcept { return m_dwgMaterialFrameDeliveries; }
+  const std::set<std::uint32_t> &dwgMaterialRawDeliveries() const noexcept { return m_dwgMaterialRawDeliveries; }
+  const std::map<std::uint32_t, DwgMaterialTypedDelivery> &dwgMaterialTypedDeliveries() const noexcept {
+    return m_dwgMaterialTypedDeliveries;
+  }
+
+  void noteDwgLtypeControlDelivery(const DRW_DwgFramePublication &publication) noexcept {
+    if (publication.m_recordName != "LTYPE_CONTROL" &&
+        publication.m_encodedType != DRW::DwgLTypeControlObjectType &&
+        publication.m_resolvedType != DRW::DwgLTypeControlObjectType) return;
+    if (m_dwgLtypeControlSeen) m_dwgLtypeControlDeliveryFailed = true;
+    m_dwgLtypeControlSeen = true;
+  }
+  void noteDwgLtypeDelivery(const DRW_LType &record) noexcept {
+    if (m_dwgLtypeDeliveryFailed) return;
+    if (!record.handle || record.handle == DRW::NoHandle || record.name.empty() ||
+        m_dwgLtypeDeliveryHandles.size() >= 100000u) {
+      m_dwgLtypeDeliveryFailed = true;
+      return;
+    }
+    try {
+      if (!m_dwgLtypeDeliveryHandles.insert(record.handle).second)
+        m_dwgLtypeDeliveryFailed = true;
+    } catch (...) { m_dwgLtypeDeliveryFailed = true; }
+  }
+  bool dwgLtypeDeliveryFailed() const noexcept { return m_dwgLtypeDeliveryFailed; }
+  bool dwgLtypeControlDeliveryFailed() const noexcept { return m_dwgLtypeControlDeliveryFailed; }
+  bool dwgLtypeControlSeen() const noexcept { return m_dwgLtypeControlSeen; }
+  const std::set<std::uint32_t> &dwgLtypeDeliveryHandles() const noexcept { return m_dwgLtypeDeliveryHandles; }
 
   void addDwgFramePublication(const DRW_DwgFramePublication &publication) {
     const auto existing = std::find_if(
@@ -3741,6 +4117,11 @@ public:
   }
 
   void addPlotSettings(const DRW_PlotSettings &data) {
+    if (data.parentHandle == 0u && data.extData.empty() && data.appData.empty()) {
+      const auto inserted = m_plotTypedSources.emplace(data.handle, data);
+      if (!inserted.second)
+        inserted.first->second.handle = DRW::NoHandle;
+    }
     m_plotSettings.push_back(data);
     noteFamilyExposure("PLOTSETTINGS", data.handle,
                        static_cast<std::uint32_t>(data.parentHandle),
@@ -3757,8 +4138,470 @@ public:
   // Slice A2: lossless DXF passthrough store (group-text records captured by
   // the DXF reader's processRawObject/processRawEntity). Kept on the graphic so
   // a read filter and a later write filter share them across a DXF round-trip.
+  // Source associations are kept separately from reconstructed hatch loops:
+  // the latter can be reordered or edited and cannot yet replay these links.
+  // An imported owner is a decoded candidate, not proof of an unambiguous
+  // physical record. Duplicate identities and capture overflow fail closed.
+  void addDxfEntitySourceOwner(std::uint32_t handle, std::uint32_t owner) {
+    if (!m_dxfEntitySourceOwnersAvailable || handle == 0 || handle == DRW::NoHandle)
+      return;
+    try {
+      const auto found = m_dxfEntitySourceOwners.find(handle);
+      if (found != m_dxfEntitySourceOwners.end()) {
+        found->second = 0;
+      } else if (m_dxfEntitySourceOwners.size() == 65536u) {
+        m_dxfEntitySourceOwners.clear();
+        m_dxfEntitySourceOwnersAvailable = false;
+      } else {
+        m_dxfEntitySourceOwners.emplace(handle, owner == DRW::NoHandle ? 0u : owner);
+      }
+    } catch (...) {
+      m_dxfEntitySourceOwners.clear();
+      m_dxfEntitySourceOwnersAvailable = false;
+    }
+  }
+
+  bool dxfEntitySourceOwner(std::uint32_t handle, std::uint32_t &owner) const {
+    const auto found = m_dxfEntitySourceOwners.find(handle);
+    if (!m_dxfEntitySourceOwnersAvailable || found == m_dxfEntitySourceOwners.end() ||
+        found->second == 0 || found->second == DRW::NoHandle) return false;
+    owner = found->second;
+    return true;
+  }
+
+  void addSourceHatchBoundaries(std::uint32_t hatch,
+                                const std::vector<std::uint32_t> &boundaries) {
+    if (hatch == 0 || hatch == DRW::NoHandle) {
+      m_unidentifiedHatchBoundaries.insert(boundaries.begin(), boundaries.end());
+      return;
+    }
+    auto &stored = m_sourceHatchBoundaries[hatch];
+    for (const auto boundary : boundaries) {
+      if (boundary != 0 && boundary != DRW::NoHandle)
+        stored.insert(boundary);
+    }
+  }
+
+  const std::set<std::uint32_t> &unidentifiedHatchBoundaries() const {
+    return m_unidentifiedHatchBoundaries;
+  }
+
+  bool hasSourceHatchAssociation(std::uint32_t hatch) const {
+    return m_sourceHatchBoundaries.count(hatch) != 0;
+  }
+
+  bool isSourceHatchBoundary(std::uint32_t hatch,
+                             std::uint32_t boundary) const {
+    const auto it = m_sourceHatchBoundaries.find(hatch);
+    return it != m_sourceHatchBoundaries.end() &&
+           it->second.count(boundary) != 0;
+  }
+
   void addRawDxfObject(const DRW_RawDxfObject &object) {
     m_rawDxfObjects.push_back(object);
+  }
+
+  // The codec publishes the typed MATERIAL immediately before its raw
+  // carrier. Capture only that bounded raw-only source, and fail closed on
+  // duplicate identities or allocation failure. This does not admit replay.
+  void addDxfRawMaterialSource(const DRW_RawDxfObject &source) {
+    if (source.name != "MATERIAL" || m_materials.empty())
+      return;
+    if (source.handle == 0 || source.handle == DRW::NoHandle) {
+      markDxfRawMaterialSourceUnavailable(source.handle);
+      return;
+    }
+    auto &current = m_materials.back();
+    if (!current.requiresRawDxfReplay || current.handle != source.handle)
+      return;
+    // This first source profile is limited to three total materials. The
+    // bound also keeps repeated capture attempts from scanning an unbounded
+    // list; larger graphs remain outside the replay profile.
+    if (m_materials.size() > 3u || source.m_version == DRW::UNKNOWNV ||
+        source.groups.size() > 64u || source.rawValues.size() > 64u ||
+        (source.hasRawValues && source.rawValues.size() != source.groups.size())) {
+      current.rawDxfSourceConflict = true;
+      return;
+    }
+    std::size_t captured = 0;
+    for (auto &material : m_materials) {
+      if (material.rawDxfSource)
+        ++captured;
+      if (&material != &current && material.handle == source.handle) {
+        material.rawDxfSource.reset();
+        material.rawDxfSourceConflict = true;
+        current.rawDxfSourceConflict = true;
+      }
+    }
+    if (current.rawDxfSource || current.rawDxfSourceConflict || captured >= 3u) {
+      current.rawDxfSource.reset();
+      current.rawDxfSourceConflict = true;
+      return;
+    }
+    try {
+      current.rawDxfSource = std::make_shared<const DRW_RawDxfObject>(source);
+    } catch (...) {
+      current.rawDxfSourceConflict = true;
+    }
+  }
+
+  void markDxfRawMaterialSourceUnavailable(std::uint32_t handle) noexcept {
+    if (m_materials.empty())
+      return;
+    auto &current = m_materials.back();
+    if (current.requiresRawDxfReplay && current.handle == handle) {
+      current.rawDxfSource.reset();
+      current.rawDxfSourceConflict = true;
+    }
+  }
+
+  void addDxfRootDictionarySource(const DRW_RawDxfObject &source) {
+    if (m_dxfRootDictionarySource)
+      m_dxfDictionarySourceConflict = true;
+    else {
+      try {
+        m_dxfRootDictionarySource = source;
+      } catch (...) {
+        m_dxfDictionarySourceConflict = true;
+      }
+    }
+  }
+
+  void addDxfFixedGroupDictionarySource(const DRW_RawDxfObject &source) {
+    if (m_dxfFixedGroupDictionarySource)
+      m_dxfDictionarySourceConflict = true;
+    else {
+      try {
+        m_dxfFixedGroupDictionarySource = source;
+      } catch (...) {
+        m_dxfDictionarySourceConflict = true;
+      }
+    }
+  }
+
+  const DRW_RawDxfObject *dxfRootDictionarySource() const {
+    return m_dxfDictionarySourceConflict || !m_dxfRootDictionarySource
+               ? nullptr : &*m_dxfRootDictionarySource;
+  }
+
+  const DRW_RawDxfObject *dxfFixedGroupDictionarySource() const {
+    return m_dxfDictionarySourceConflict || !m_dxfFixedGroupDictionarySource
+               ? nullptr : &*m_dxfFixedGroupDictionarySource;
+  }
+
+  void addDxfMaterialDictionarySource(const DRW_RawDxfObject &source) {
+    if (m_dxfMaterialDictionarySource || m_dxfMaterialDictionarySourceConflict) {
+      m_dxfMaterialDictionarySource.reset();
+      m_dxfMaterialDictionarySourceConflict = true;
+      return;
+    }
+    try {
+      m_dxfMaterialDictionarySource = source;
+    } catch (...) {
+      m_dxfMaterialDictionarySourceConflict = true;
+    }
+  }
+
+  const DRW_RawDxfObject *dxfMaterialDictionarySource() const {
+    return m_dxfMaterialDictionarySourceConflict || !m_dxfMaterialDictionarySource
+               ? nullptr : &*m_dxfMaterialDictionarySource;
+  }
+
+  void markDxfMaterialLayerSourceUnavailable() {
+    m_dxfMaterialLayerSources.clear();
+    m_dxfMaterialLayerSourceConflict = true;
+  }
+
+  void addDxfMaterialLayerSource(const DRW_RawDxfObject &source) {
+    if (m_dxfMaterialLayerSourceConflict || source.handle == 0 ||
+        source.handle == DRW::NoHandle || m_dxfMaterialLayerSources.size() >= 32u) {
+      markDxfMaterialLayerSourceUnavailable();
+      return;
+    }
+    try {
+      if (!m_dxfMaterialLayerSources.emplace(source.handle, source).second)
+        markDxfMaterialLayerSourceUnavailable();
+    } catch (...) {
+      markDxfMaterialLayerSourceUnavailable();
+    }
+  }
+
+  const DRW_RawDxfObject *dxfMaterialLayerSource(std::uint32_t handle) const {
+    if (m_dxfMaterialLayerSourceConflict)
+      return nullptr;
+    const auto found = m_dxfMaterialLayerSources.find(handle);
+    return found == m_dxfMaterialLayerSources.end() ? nullptr : &found->second;
+  }
+
+  void beginDxfMaterialEntitySources(bool physical) {
+    m_dxfMaterialEntitySources.emplace();
+    m_dxfMaterialEntitySourcesConflict = false;
+    m_dxfMaterialEntitySourcesComplete = false;
+    m_dxfMaterialPhysicalRequested = physical;
+    m_dxfMaterialAutomaticReplayCandidate = physical;
+    m_dxfMaterialPhysicalEntities = m_dxfMaterialPhysicalBlocks = m_dxfMaterialExpectedBlocks = 0;
+    m_dxfMaterialInventoryEntities = m_dxfMaterialInventoryBlocks = 0;
+    m_dxfMaterialInventoryVerified = false;
+    m_dxfMaterialPhysicalReferences.clear();
+    m_dxfMaterialPhysicalRecords.clear();
+    m_dxfMaterialPhysicalSimple.clear();
+    m_dxfMaterialDeliveredSimple.clear();
+    m_dxfMaterialTrueColorFallbacks.clear();
+  }
+
+  void expectDxfMaterialPhysicalBlock() { ++m_dxfMaterialExpectedBlocks; }
+  bool dxfMaterialPhysicalRequested() const { return m_dxfMaterialPhysicalRequested; }
+  void rejectDxfMaterialAutomaticReplay() { m_dxfMaterialAutomaticReplayCandidate = false; }
+  bool dxfMaterialAutomaticReplayEligible() const {
+    return m_dxfMaterialAutomaticReplayCandidate && m_dxfMaterialEntitySourcesComplete &&
+           !m_dxfMaterialEntitySourcesConflict && m_dxfMaterialPhysicalEntities == 1u &&
+           !m_dxfMaterialPhysicalSimple.empty() &&
+           m_dxfMaterialPhysicalSimple.size() == m_dxfMaterialPhysicalRecords.size();
+  }
+  using DxfMaterialTrueColorFallbacks = std::map<std::uint32_t, std::pair<int, int>>;
+  // An indexed entity with a non-BYLAYER delivered width also needs a
+  // temporary observation until its physical appearance has been checked.
+  static constexpr int DxfMaterialIndexedWidthMarker = -2;
+  void addDxfMaterialTypedColor(std::uint32_t handle, int aci, int rgb, int width) {
+    if (!m_dxfMaterialPhysicalRequested || (rgb < 0 && width == -1)) return;
+    if (!handle || handle == DRW::NoHandle || m_dxfMaterialTrueColorFallbacks.size() >= 4096u) {
+      markDxfMaterialEntitySourcesUnavailable(); return;
+    }
+    try {
+      if (!m_dxfMaterialTrueColorFallbacks.emplace(
+              handle, std::make_pair(aci, rgb < 0 ? DxfMaterialIndexedWidthMarker : rgb)).second)
+        markDxfMaterialEntitySourcesUnavailable();
+    } catch (...) { markDxfMaterialEntitySourcesUnavailable(); }
+  }
+  void setDxfMaterialTrueColorFallbacks(DxfMaterialTrueColorFallbacks values) {
+    m_dxfMaterialTrueColorFallbacks = std::move(values);
+  }
+  const std::pair<int, int> *dxfMaterialTrueColorFallback(std::uint32_t handle) const {
+    const auto found = m_dxfMaterialTrueColorFallbacks.find(handle);
+    return found == m_dxfMaterialTrueColorFallbacks.end() ? nullptr : &found->second;
+  }
+  void addDxfMaterialPhysicalScope(bool block) {
+    if (block) ++m_dxfMaterialPhysicalBlocks;
+    else ++m_dxfMaterialPhysicalEntities;
+  }
+  void addDxfMaterialPhysicalRecord(std::size_t begin, std::size_t end) {
+    if (!begin || end <= begin || m_dxfMaterialPhysicalRecords.size() >= 65536u) {
+      markDxfMaterialEntitySourcesUnavailable(); return;
+    }
+    try { m_dxfMaterialPhysicalRecords.emplace_back(begin, end); }
+    catch (...) { markDxfMaterialEntitySourcesUnavailable(); }
+  }
+  void verifyDxfMaterialPhysicalInventory(std::size_t entities, std::size_t blocks,
+      std::vector<std::pair<std::size_t, std::size_t>> records) {
+    if (m_dxfMaterialInventoryVerified || entities > 1u ||
+        records.size() != m_dxfMaterialPhysicalRecords.size()) {
+      markDxfMaterialEntitySourcesUnavailable(); return;
+    }
+    std::sort(records.begin(), records.end());
+    std::sort(m_dxfMaterialPhysicalRecords.begin(), m_dxfMaterialPhysicalRecords.end());
+    if (records != m_dxfMaterialPhysicalRecords ||
+        std::adjacent_find(records.begin(), records.end()) != records.end()) {
+      markDxfMaterialEntitySourcesUnavailable(); return;
+    }
+    m_dxfMaterialInventoryEntities = entities;
+    m_dxfMaterialInventoryBlocks = blocks;
+    m_dxfMaterialInventoryVerified = true;
+  }
+  void addDxfMaterialPhysicalReference(std::uint32_t source, std::uint32_t target) {
+    if (!source || source == DRW::NoHandle || !target || target == DRW::NoHandle ||
+        m_dxfMaterialPhysicalReferences.size() >= 4096u) {
+      markDxfMaterialEntitySourcesUnavailable(); return;
+    }
+    try { m_dxfMaterialPhysicalReferences.emplace_back(source, target); }
+    catch (...) { markDxfMaterialEntitySourcesUnavailable(); }
+  }
+
+  void addDxfMaterialSimpleDelivery(std::uint32_t source, bool block,
+                                    DxfMaterialSimpleKind kind, bool physical) {
+    if (!m_dxfMaterialPhysicalRequested) return;
+    auto &entities = physical ? m_dxfMaterialPhysicalSimple : m_dxfMaterialDeliveredSimple;
+    if (!source || source == DRW::NoHandle || entities.size() >= 4096u) {
+      markDxfMaterialEntitySourcesUnavailable(); return;
+    }
+    try { entities.emplace_back(source, block, kind); }
+    catch (...) { markDxfMaterialEntitySourcesUnavailable(); }
+  }
+
+  void markDxfMaterialEntitySourcesUnavailable() {
+    m_dxfMaterialEntitySourcesConflict = true;
+  }
+
+  void addDxfMaterialEntitySource(DxfMaterialEntityReference source) {
+    if (!m_dxfMaterialEntitySources || m_dxfMaterialEntitySourcesConflict ||
+        !source.source || source.source == DRW::NoHandle || !source.target || !source.lineage ||
+        source.target == DRW::NoHandle || source.blockName.size() > 1024u ||
+        m_dxfMaterialEntitySources->size() >= 4096u) {
+      markDxfMaterialEntitySourcesUnavailable();
+      return;
+    }
+    try { m_dxfMaterialEntitySources->push_back(std::move(source)); }
+    catch (...) { markDxfMaterialEntitySourcesUnavailable(); }
+  }
+
+  void finishDxfMaterialEntitySources() {
+    if (!m_dxfMaterialEntitySources || m_dxfMaterialEntitySourcesConflict) return;
+    auto &sources = *m_dxfMaterialEntitySources;
+    std::sort(sources.begin(), sources.end(), [](const auto &a, const auto &b) { return a.source < b.source; });
+    std::sort(m_dxfMaterialPhysicalReferences.begin(), m_dxfMaterialPhysicalReferences.end());
+    std::sort(m_dxfMaterialPhysicalSimple.begin(), m_dxfMaterialPhysicalSimple.end());
+    std::sort(m_dxfMaterialDeliveredSimple.begin(), m_dxfMaterialDeliveredSimple.end());
+    if (!m_dxfMaterialPhysicalRequested || !m_dxfMaterialInventoryVerified ||
+        m_dxfMaterialPhysicalEntities != m_dxfMaterialInventoryEntities ||
+        m_dxfMaterialPhysicalBlocks != m_dxfMaterialInventoryBlocks ||
+        m_dxfMaterialPhysicalBlocks != m_dxfMaterialExpectedBlocks ||
+        m_dxfMaterialPhysicalSimple != m_dxfMaterialDeliveredSimple ||
+        std::adjacent_find(m_dxfMaterialPhysicalSimple.begin(), m_dxfMaterialPhysicalSimple.end(),
+            [](const auto &a, const auto &b) { return std::get<0>(a) == std::get<0>(b); }) != m_dxfMaterialPhysicalSimple.end() ||
+        m_dxfMaterialPhysicalReferences.size() != sources.size()) {
+      markDxfMaterialEntitySourcesUnavailable(); return;
+    }
+    for (std::size_t i = 0; i < sources.size(); ++i)
+      if ((i && sources[i - 1].source == sources[i].source) ||
+          m_dxfMaterialPhysicalReferences[i] != std::make_pair(sources[i].source, sources[i].target)) {
+        markDxfMaterialEntitySourcesUnavailable(); return;
+      }
+    m_dxfMaterialEntitySourcesComplete = true;
+  }
+
+  const std::vector<DxfMaterialEntityReference> *dxfMaterialEntitySources() const {
+    return m_dxfMaterialEntitySourcesComplete && !m_dxfMaterialEntitySourcesConflict && m_dxfMaterialEntitySources
+        ? &*m_dxfMaterialEntitySources : nullptr;
+  }
+
+  void addDxfMaterialHeaderSource(DRW::Version version,
+                                  std::optional<std::uint32_t> handle) {
+    if (m_dxfMaterialHeaderSourceCaptured || version == DRW::UNKNOWNV) {
+      m_dxfMaterialHeaderSourceConflict = true;
+      return;
+    }
+    m_dxfMaterialHeaderSourceCaptured = true;
+    m_dxfMaterialHeaderSourceVersion = version;
+    m_dxfMaterialHeaderSource = handle;
+  }
+
+#ifdef LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER
+  void addDxfMaterialHeaderPhysicalSource(const DRW_DxfHeaderMaterialSource &source) {
+    if (m_dxfMaterialHeaderPhysicalSource ||
+        source.status != DRW_DxfHeaderMaterialSource::Status::Complete ||
+        source.version == DRW::UNKNOWNV) {
+      m_dxfMaterialHeaderSourceConflict = true;
+      return;
+    }
+    m_dxfMaterialHeaderPhysicalSource = source;
+  }
+
+  const DRW_DxfHeaderMaterialSource *dxfMaterialHeaderPhysicalSource() const {
+    return !m_dxfMaterialHeaderSourceConflict && m_dxfMaterialHeaderPhysicalSource
+        ? &*m_dxfMaterialHeaderPhysicalSource : nullptr;
+  }
+#endif
+
+  void markDxfMaterialHeaderSourceUnavailable() {
+    m_dxfMaterialHeaderSourceConflict = true;
+  }
+
+  bool dxfMaterialHeaderSource(DRW::Version version, bool &present,
+                               std::uint32_t &handle) const {
+    if (!m_dxfMaterialHeaderSourceCaptured || m_dxfMaterialHeaderSourceConflict ||
+        m_dxfMaterialHeaderSourceVersion != version)
+      return false;
+    present = m_dxfMaterialHeaderSource.has_value();
+    handle = m_dxfMaterialHeaderSource.value_or(0);
+    return true;
+  }
+
+  void addDxfRasterSource(std::map<std::uint32_t, DRW_RawDxfObject> &sources,
+                          const DRW_RawDxfObject &source, const char *kind) {
+    if (m_dxfRasterSourceConflict)
+      return;
+    const auto maxGroups = source.name == "IMAGEDEF" ? MaxDxfImageDefSourceGroups :
+                           source.name == "IMAGE" ? MaxDxfImageSourceGroups : 64u;
+    if (source.name != kind || source.handle == 0 || source.handle == DRW::NoHandle ||
+        source.m_version == DRW::UNKNOWNV || sources.size() >= MaxDxfRasterSourcesPerKind ||
+        source.groups.size() > maxGroups || source.rawValues.size() > maxGroups ||
+        (source.hasRawValues && source.rawValues.size() != source.groups.size())) {
+      m_dxfRasterSourceConflict = true;
+      return;
+    }
+    std::size_t charge = 0;
+#ifdef LIBDXFRW_HAS_DXF_RASTER_SOURCE_HANDLER
+    // Bound both maps together, including copied vector elements and payloads.
+    // This is logical retained storage, not allocator-capacity or RSS accounting.
+    const std::size_t fixed = sizeof(std::pair<const std::uint32_t, DRW_RawDxfObject>) +
+        4u * sizeof(void *) + source.groups.size() * sizeof(DRW_Variant) +
+        source.rawValues.size() * sizeof(std::string);
+    if (m_dxfRasterSourceBytes > MaxDxfRasterSourceBytes ||
+        fixed > MaxDxfRasterSourceBytes - m_dxfRasterSourceBytes) {
+      m_dxfRasterSourceConflict = true;
+      return;
+    }
+    const std::size_t allowance = std::min<std::size_t>(64u * 1024u,
+        MaxDxfRasterSourceBytes - m_dxfRasterSourceBytes - fixed);
+    std::size_t remaining = allowance;
+    if (source.name.size() >= remaining) {
+      m_dxfRasterSourceConflict = true;
+      return;
+    }
+    remaining -= source.name.size() + 1u;
+    for (const auto &group : source.groups) {
+      std::size_t bytes = 0;
+      if (!group.estimateRetainedPayloadBytes(remaining, bytes)) {
+        m_dxfRasterSourceConflict = true;
+        return;
+      }
+      remaining -= bytes;
+    }
+    for (const auto &value : source.rawValues) {
+      if (value.size() >= remaining) {
+        m_dxfRasterSourceConflict = true;
+        return;
+      }
+      remaining -= value.size() + 1u;
+    }
+    charge = fixed + allowance - remaining;
+#endif
+    try {
+      if (!sources.emplace(source.handle, source).second)
+        m_dxfRasterSourceConflict = true;
+      else
+        m_dxfRasterSourceBytes += charge;
+    } catch (...) {
+      m_dxfRasterSourceConflict = true;
+    }
+  }
+
+  const DRW_RawDxfObject *dxfRasterSource(
+      const std::map<std::uint32_t, DRW_RawDxfObject> &sources,
+      std::uint32_t handle) const {
+    if (m_dxfDictionarySourceConflict || m_dxfRasterSourceConflict || sources.empty())
+      return nullptr;
+    if (handle == 0)
+      return sources.size() == 1u ? &sources.begin()->second : nullptr;
+    const auto found = sources.find(handle);
+    return found == sources.end() ? nullptr : &found->second;
+  }
+
+  void markDxfRasterSourceUnavailable() { m_dxfRasterSourceConflict = true; }
+
+  void addDxfImageDefSource(const DRW_RawDxfObject &source) {
+    addDxfRasterSource(m_dxfImageDefSources, source, "IMAGEDEF");
+  }
+
+  const DRW_RawDxfObject *dxfImageDefSource(std::uint32_t handle = 0) const {
+    return dxfRasterSource(m_dxfImageDefSources, handle);
+  }
+
+  void addDxfImageSource(const DRW_RawDxfObject &source) {
+    addDxfRasterSource(m_dxfImageSources, source, "IMAGE");
+  }
+
+  const DRW_RawDxfObject *dxfImageSource(std::uint32_t handle = 0) const {
+    return dxfRasterSource(m_dxfImageSources, handle);
   }
 
   void addRawDxfEntity(const DRW_RawDxfObject &entity) {
@@ -3794,9 +4637,13 @@ public:
     }
   }
 
-  void addLayerTableEntry(const DRW_Layer &data) {
-    if (!data.name.empty())
+  void addLayerTableEntry(const DRW_Layer &data,
+                          const std::shared_ptr<const void> &identity = {}) {
+    if (!data.name.empty()) {
       m_layerTableEntries[data.name] = data;
+      if (identity)
+        m_layerTableIdentities[identity] = data.name;
+    }
   }
 
   void addDimStyleTableEntry(const DRW_Dimstyle &data) {
@@ -4260,8 +5107,41 @@ public:
     m_backgrounds.push_back(std::move(record));
   }
 
+  template <typename Material>
+  static auto materialRequiresRawDxfReplay(const Material &material, int)
+      -> decltype(material.requiresRawDxfMaterialReplay(), bool()) {
+    return material.requiresRawDxfMaterialReplay();
+  }
+
+  template <typename Material>
+  static bool materialRequiresRawDxfReplay(const Material &, long) {
+    return false; // Bundled codecs without the optional raw-only marker.
+  }
+
+  template <typename Material>
+  static auto captureDefaultDwgMaterial(const Material &material, int)
+      -> decltype(material.hasCompleteDwgSemanticFields(), std::shared_ptr<const DRW_Material>{}) {
+    const bool defaultName = material.m_name == "Global" || material.m_name == "ByLayer" ||
+                             material.m_name == "ByBlock";
+    if (!defaultName || !material.hasDwgRawData() ||
+        material.dwgRawData().size() > 4096u || !material.m_description.empty() ||
+        material.name.size() > 256u || !material.appData.empty() || !material.extData.empty() ||
+        material.reactorHandles.size() > 16u || !material.pendingAppIdResolutions.empty() ||
+        !material.pendingLayerRefResolutions.empty() || !material.m_diffuseMapFileName.empty() ||
+        !material.m_specularMapFileName.empty() || !material.m_reflectionMapFileName.empty() ||
+        !material.m_opacityMapFileName.empty() || !material.m_bumpMapFileName.empty() ||
+        !material.m_refractionMapFileName.empty() || !material.m_normalMapFileName.empty()) return {};
+    return std::make_shared<const DRW_Material>(material);
+  }
+
+  template <typename Material>
+  static std::shared_ptr<const DRW_Material> captureDefaultDwgMaterial(const Material &, long) {
+    return {}; // Bundled codecs without complete DWG material fields.
+  }
+
   void addMaterial(const DRW_Material &material) {
     MaterialRecord record;
+    record.requiresRawDxfReplay = materialRequiresRawDxfReplay(material, 0);
     record.handle = material.handle;
     record.parentHandle = material.parentHandle;
     record.name = material.m_name;
@@ -4277,6 +5157,8 @@ public:
     record.rawDataBitSize = material.dwgRawDataBitSize();
     record.rawDataVersion = material.dwgRawDataVersion();
     record.rawDataValid = material.hasDwgRawData();
+    if (m_materials.size() < 3u)
+      record.dwgMaterialSnapshot = captureDefaultDwgMaterial(material, 0);
     m_materials.push_back(std::move(record));
   }
 
@@ -5376,8 +6258,9 @@ public:
     m_shapes.push_back(record);
   }
 
-  void addOle2Frame(const DRW_Ole2Frame &ole2Frame) {
+  void addOle2Frame(const DRW_Ole2Frame &ole2Frame, bool unsafeDxfPlacement = false) {
     Ole2FrameRecord record;
+    record.unsafeDxfPlacement = unsafeDxfPlacement;
     record.handle = ole2Frame.handle;
     record.parentHandle = ole2Frame.parentHandle;
     record.flags = ole2Frame.m_flags;
@@ -5393,14 +6276,16 @@ public:
     record.lockAspect = ole2Frame.m_lockAspect;
     record.rawByteCount = ole2Frame.m_rawBytes.size();
     record.oleVersion = ole2Frame.m_oleVersion;
+    record.oleClient = ole2Frame.m_oleClient;
     record.pt1 = ole2Frame.m_pt1;
     record.pt2 = ole2Frame.m_pt2;
     record.payloadBytes = ole2Frame.m_payloadBytes;
-    m_ole2Frames.push_back(record);
+    m_ole2Frames.push_back(std::move(record));
   }
 
-  void addOleFrame(const DRW_OleFrame &oleFrame) {
+  void addOleFrame(const DRW_OleFrame &oleFrame, bool unsafeDxfPlacement = false) {
     OleFrameRecord record;
+    record.unsafeDxfPlacement = unsafeDxfPlacement;
     record.handle = oleFrame.handle;
     record.parentHandle = oleFrame.parentHandle;
     record.flags = oleFrame.m_flags;
@@ -5495,6 +6380,25 @@ public:
     m_placeholders.push_back(record);
   }
 
+  template <typename Entry>
+  static auto dictionaryDxfHandleCode(const Entry &entry, int)
+      -> decltype(entry.m_dxfHandleCode, std::uint16_t{}) {
+    return static_cast<std::uint16_t>(entry.m_dxfHandleCode);
+  }
+
+  template <typename Entry>
+  static std::uint16_t dictionaryDxfHandleCode(const Entry &, long) {
+    return 0;
+  }
+
+  template <typename Dictionary>
+  static auto dictionaryDwgCommonLinkTail(const Dictionary &dictionary, int)
+      -> decltype(dictionary.hasDwgCommonLinkTail(), bool()) {
+    return dictionary.hasDwgCommonLinkTail();
+  }
+  template <typename Dictionary>
+  static bool dictionaryDwgCommonLinkTail(const Dictionary &, long) { return false; }
+
   void addDictionary(const DRW_Dictionary &dictionary) {
     DictionaryRecord record;
     record.handle = dictionary.handle;
@@ -5510,12 +6414,14 @@ public:
     record.numReactors = dictionary.reactorCount();
     record.xDictFlag = dictionary.extensionDictionaryFlag();
     record.hasDsData = dictionary.hasDataStorageBinaryData();
+    record.dwgCommonLinkTailValidated = dictionaryDwgCommonLinkTail(dictionary, 0);
     record.typedPayloadComplete = dictionary.hasCompleteDwgEntries();
     record.entries.reserve(dictionary.m_entries.size());
     for (const DRW_Dictionary::Entry &entry : dictionary.m_entries) {
       DictionaryEntryRecord er;
       er.name = entry.m_name;
       er.handle = entry.m_handle;
+      er.dxfHandleCode = dictionaryDxfHandleCode(entry, 0);
       record.entries.push_back(std::move(er));
     }
     m_dictionaries.push_back(std::move(record));
@@ -7078,6 +7984,11 @@ public:
     const auto it = m_layerTableEntries.find(name);
     return it == m_layerTableEntries.end() ? nullptr : &it->second;
   }
+  const DRW_Layer *findLayerTableEntryByIdentity(
+      const std::shared_ptr<const void> &identity) const {
+    const auto it = m_layerTableIdentities.find(identity);
+    return it == m_layerTableIdentities.end() ? nullptr : findLayerTableEntryByName(it->second);
+  }
   const DRW_Dimstyle *
   findDimStyleTableEntryByName(const std::string &name) const {
     for (const auto &entry : m_dimStyleTableEntries) {
@@ -7268,6 +8179,9 @@ public:
     return m_rasterVariables;
   }
   const std::vector<ShapeRecord> &shapes() const { return m_shapes; }
+  void noteOleAmbiguousBlockScope() noexcept { m_oleAmbiguousBlockScope = true; }
+  bool oleAmbiguousBlockScope() const noexcept { return m_oleAmbiguousBlockScope; }
+
   const std::vector<Ole2FrameRecord> &ole2Frames() const {
     return m_ole2Frames;
   }
@@ -10594,6 +11508,14 @@ public:
       return "AcDbShHistoryNode";
     case AssociativePrefixKind::AcShActionBody:
       return "AcShActionBody";
+    case AssociativePrefixKind::AcDbAssocValueDependency:
+      return "AcDbAssocValueDependency";
+    case AssociativePrefixKind::AcDbAssocDependencyBody:
+      return "AcDbAssocDependencyBody";
+    case AssociativePrefixKind::AcDbAssoc2dConstraintGroup:
+      return "AcDbAssoc2dConstraintGroup";
+    case AssociativePrefixKind::AcDbAssocVariable:
+      return "AcDbAssocVariable";
     }
     return "unknown";
   }
@@ -12383,6 +13305,16 @@ private:
       return AssociativePrefixKind::AcDbShHistoryNode;
     case DRW_AssociativePrefixStatus::Kind::AcShActionBody:
       return AssociativePrefixKind::AcShActionBody;
+#ifdef LIBDXFRW_HAS_EXTENDED_ASSOCIATIVE_PREFIX_KINDS
+    case DRW_AssociativePrefixStatus::Kind::AcDbAssocValueDependency:
+      return AssociativePrefixKind::AcDbAssocValueDependency;
+    case DRW_AssociativePrefixStatus::Kind::AcDbAssocDependencyBody:
+      return AssociativePrefixKind::AcDbAssocDependencyBody;
+    case DRW_AssociativePrefixStatus::Kind::AcDbAssoc2dConstraintGroup:
+      return AssociativePrefixKind::AcDbAssoc2dConstraintGroup;
+    case DRW_AssociativePrefixStatus::Kind::AcDbAssocVariable:
+      return AssociativePrefixKind::AcDbAssocVariable;
+#endif
     }
     return AssociativePrefixKind::AcDbAssocAction;
   }
@@ -12611,6 +13543,18 @@ private:
       break;
     case AssociativePrefixKind::AcShActionBody:
       ++counts.shActionBody;
+      break;
+    case AssociativePrefixKind::AcDbAssocValueDependency:
+      ++counts.assocValueDependency;
+      break;
+    case AssociativePrefixKind::AcDbAssocDependencyBody:
+      ++counts.assocDependencyBody;
+      break;
+    case AssociativePrefixKind::AcDbAssoc2dConstraintGroup:
+      ++counts.assoc2dConstraintGroup;
+      break;
+    case AssociativePrefixKind::AcDbAssocVariable:
+      ++counts.assocVariable;
       break;
     }
     switch (prefix.status) {
@@ -13318,7 +14262,70 @@ private:
 
   DRW::Version m_sourceDwgVersion = DRW::UNKNOWNV;
   std::vector<RawObjectRecord> m_rawObjects;
+  std::map<std::uint32_t, DwgLayerSourceRecord> m_dwgLayerSources;
+  bool m_dwgLayerSourceCaptureFailed = false;
+  std::optional<DwgHeaderMaterialSourceRecord> m_dwgHeaderMaterialSource;
+  bool m_dwgHeaderMaterialSourceFailed = false;
+  friend class RS_FilterDXFRW;
+  friend class LC_DwgReadEvidenceTestAccess;
+  void setDwgReadEvidence(const DwgReadEvidence &receipt) noexcept {
+    if (m_dwgReadEvidenceSet) {
+      m_dwgReadEvidence = {};
+      return;
+    }
+    m_dwgReadEvidence = receipt;
+    m_dwgReadEvidenceSet = true;
+  }
+  DwgReadEvidence m_dwgReadEvidence;
+  bool m_dwgReadEvidenceSet = false;
+  void noteDwgPhysicalSourceReceipt(const DwgPhysicalSourceReceipt &receipt) noexcept {
+    if (m_dwgPhysicalSourceRejected || m_dwgPhysicalSourceReceipt || receipt.schema != 1u ||
+        receipt.kind != 1u || receipt.version != static_cast<std::uint16_t>(DRW::AC1024) ||
+        !receipt.handle || !receipt.relatedHandle || receipt.handle == receipt.relatedHandle ||
+        receipt.offsetSpace != static_cast<std::uint8_t>(DRW_DwgFrameOffsetSpace::DecodedBuffer) ||
+        receipt.relatedOffset <= receipt.offset) {
+      m_dwgPhysicalSourceReceipt.reset();
+      m_dwgPhysicalSourceRejected = true;
+      return;
+    }
+    m_dwgPhysicalSourceReceipt = receipt;
+  }
+  void invalidateDwgPhysicalSourceReceipt() noexcept {
+    m_dwgPhysicalSourceReceipt.reset();
+    m_dwgPhysicalSourceRejected = true;
+  }
+  std::optional<DwgPhysicalSourceReceipt> m_dwgPhysicalSourceReceipt;
+  bool m_dwgPhysicalSourceRejected = false;
+  std::map<std::uint32_t, RawObjectRecord> m_plotRawSources;
+  std::map<std::uint32_t, DRW_PlotSettings> m_plotTypedSources;
   std::vector<DRW_DwgFramePublication> m_dwgFramePublications;
+  void noteDwgMaterialDelivery(std::set<std::uint32_t> &handles, std::uint32_t handle,
+                               std::size_t limit) noexcept {
+    if (m_dwgMaterialDeliveryFailed) return;
+    if (!handle || handle == DRW::NoHandle || handles.size() >= limit) {
+      m_dwgMaterialDeliveryFailed = true;
+      return;
+    }
+    try {
+      if (!handles.insert(handle).second) m_dwgMaterialDeliveryFailed = true;
+    } catch (...) { m_dwgMaterialDeliveryFailed = true; }
+  }
+  std::set<std::uint32_t> m_dwgMaterialFrameDeliveries;
+  std::set<std::uint32_t> m_dwgMaterialRawDeliveries;
+  std::map<std::uint32_t, DwgMaterialTypedDelivery> m_dwgMaterialTypedDeliveries;
+  std::optional<DwgPlanarLineSource> m_dwgPlanarLineSource;
+  bool m_dwgPlanarLineSourceFailed = false;
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+  std::vector<DwgPlanarFrame> m_dwgPlanarFrames;
+  bool m_dwgPlanarFramesComplete = false;
+  bool m_dwgPlanarFramesEnded = false;
+  bool m_dwgPlanarFramesFailed = false;
+#endif
+  bool m_dwgMaterialDeliveryFailed = false;
+  std::set<std::uint32_t> m_dwgLtypeDeliveryHandles;
+  bool m_dwgLtypeDeliveryFailed = false;
+  bool m_dwgLtypeControlSeen = false;
+  bool m_dwgLtypeControlDeliveryFailed = false;
   std::vector<DRW_DwgDictionaryMembership> m_dwgDictionaryMemberships;
   std::vector<DRW_DwgDictionaryWithDefaultMembership>
       m_dwgDictionaryWithDefaultMemberships;
@@ -13341,10 +14348,43 @@ private:
   std::map<std::string, DRW_LType> m_lineTypeTableEntries;
   std::map<std::string, DRW_Textstyle> m_textStyleTableEntries;
   std::map<std::string, DRW_Layer> m_layerTableEntries;
+  std::map<std::shared_ptr<const void>, std::string,
+           std::owner_less<std::shared_ptr<const void>>> m_layerTableIdentities;
   std::map<std::uint32_t, std::string> m_spaceBlockRecords;
   std::map<std::string, DRW_Dimstyle> m_dimStyleTableEntries;
   std::map<std::string, DRW_AppId> m_appIdTableEntries;
   std::vector<DRW_RawDxfObject> m_rawDxfObjects;
+  std::optional<DRW_RawDxfObject> m_dxfRootDictionarySource;
+  std::optional<DRW_RawDxfObject> m_dxfFixedGroupDictionarySource;
+  std::optional<DRW_RawDxfObject> m_dxfMaterialDictionarySource;
+  bool m_dxfMaterialDictionarySourceConflict = false;
+  std::map<std::uint32_t, DRW_RawDxfObject> m_dxfMaterialLayerSources;
+  bool m_dxfMaterialLayerSourceConflict = false;
+  std::optional<std::uint32_t> m_dxfMaterialHeaderSource;
+  std::optional<std::vector<DxfMaterialEntityReference>> m_dxfMaterialEntitySources;
+  bool m_dxfMaterialEntitySourcesConflict = false;
+  bool m_dxfMaterialEntitySourcesComplete = false;
+  bool m_dxfMaterialPhysicalRequested = false;
+  bool m_dxfMaterialAutomaticReplayCandidate = false;
+  DxfMaterialTrueColorFallbacks m_dxfMaterialTrueColorFallbacks;
+  std::size_t m_dxfMaterialPhysicalEntities = 0, m_dxfMaterialPhysicalBlocks = 0, m_dxfMaterialExpectedBlocks = 0;
+  std::vector<std::pair<std::uint32_t, std::uint32_t>> m_dxfMaterialPhysicalReferences;
+  using DxfMaterialSimpleDelivery = std::tuple<std::uint32_t, bool, DxfMaterialSimpleKind>;
+  std::vector<DxfMaterialSimpleDelivery> m_dxfMaterialPhysicalSimple, m_dxfMaterialDeliveredSimple;
+  std::size_t m_dxfMaterialInventoryEntities = 0, m_dxfMaterialInventoryBlocks = 0;
+  bool m_dxfMaterialInventoryVerified = false;
+  std::vector<std::pair<std::size_t, std::size_t>> m_dxfMaterialPhysicalRecords;
+  DRW::Version m_dxfMaterialHeaderSourceVersion = DRW::UNKNOWNV;
+  bool m_dxfMaterialHeaderSourceCaptured = false;
+  bool m_dxfMaterialHeaderSourceConflict = false;
+#ifdef LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER
+  std::optional<DRW_DxfHeaderMaterialSource> m_dxfMaterialHeaderPhysicalSource;
+#endif
+  std::map<std::uint32_t, DRW_RawDxfObject> m_dxfImageDefSources;
+  std::map<std::uint32_t, DRW_RawDxfObject> m_dxfImageSources;
+  std::size_t m_dxfRasterSourceBytes = 0;
+  bool m_dxfRasterSourceConflict = false;
+  bool m_dxfDictionarySourceConflict = false;
   std::vector<DRW_RawDxfObject> m_rawDxfEntities;
   std::vector<DRW_RawDxfSection> m_rawDxfSections;
   std::vector<ViewRecord> m_views;
@@ -13368,6 +14408,10 @@ private:
   std::vector<SunRecord> m_suns;
   std::vector<BackgroundRecord> m_backgrounds;
   std::vector<MaterialRecord> m_materials;
+  std::map<std::uint32_t, std::set<std::uint32_t>> m_sourceHatchBoundaries;
+  std::map<std::uint32_t, std::uint32_t> m_dxfEntitySourceOwners;
+  bool m_dxfEntitySourceOwnersAvailable = true;
+  std::set<std::uint32_t> m_unidentifiedHatchBoundaries;
   std::vector<RenderSettingsRecord> m_renderSettings;
   std::vector<SunStudyRecord> m_sunStudies;
   std::vector<MotionPathRecord> m_motionPaths;
@@ -13407,6 +14451,7 @@ private:
   std::vector<PointCloudColorMapRecord> m_pointCloudColorMaps;
   std::vector<RasterVariablesRecord> m_rasterVariables;
   std::vector<ShapeRecord> m_shapes;
+  bool m_oleAmbiguousBlockScope = false;
   std::vector<Ole2FrameRecord> m_ole2Frames;
   std::vector<OleFrameRecord> m_oleFrames;
   std::vector<ImageDefinitionReactorRecord> m_imageDefinitionReactors;

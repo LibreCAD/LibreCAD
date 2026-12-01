@@ -377,6 +377,7 @@ RS_Vector RS_Circle::dualLineTangentPoint(const RS_Vector& line) const {
 }
 
 void RS_Circle::move(const RS_Vector& offset) {
+    translateDrwExtData(offset);
     m_data.center.move(offset);
     moveBorders(offset);
     //    calculateBorders();
@@ -421,16 +422,22 @@ bool RS_Circle::offset(const RS_Vector& coord, const double distance) {
 }
 
 void RS_Circle::rotate(const RS_Vector& center, const double angle) {
+    rotateDrwExtData(center, RS_Vector{angle});
     m_data.center.rotate(center, angle);
     calculateBorders();
 }
 
 void RS_Circle::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
+    rotateDrwExtData(center, angleVector);
     m_data.center.rotate(center, angleVector);
     calculateBorders();
 }
 
 void RS_Circle::scale(const RS_Vector& center, const RS_Vector& factor) {
+    if (factor.x > 0.0 && factor.x == factor.y)
+        scaleDrwExtData(center, factor);
+    else
+        markDrwScaleUncertain(factor);
     m_data.center.scale(center, factor);
     //radius always is positive
     m_data.radius *= std::abs(factor.x);
@@ -447,8 +454,33 @@ double RS_Circle::getDirection2() const {
 }
 
 void RS_Circle::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+    mirrorDrwExtData(axisPoint1, axisPoint2);
     m_data.center.mirror(axisPoint1, axisPoint2);
     calculateBorders();
+}
+
+void RS_Circle::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
+    const RS_Vector center = getCenter();
+    if (!offset.valid || offset.z != 0.0 || !std::isfinite(offset.x) || !std::isfinite(offset.y)
+        || !firstCorner.valid || !secondCorner.valid
+        || !std::isfinite(firstCorner.x) || !std::isfinite(firstCorner.y)
+        || !std::isfinite(secondCorner.x) || !std::isfinite(secondCorner.y)
+        || !center.valid || !std::isfinite(center.x) || !std::isfinite(center.y)
+        || !std::isfinite(center.z))
+        return;
+    if (offset.x == 0.0 && offset.y == 0.0)
+        return;
+
+    if (center.isInWindow(firstCorner, secondCorner)) {
+        const RS_Vector minimum = getMin(), maximum = getMax();
+        if (!minimum.valid || !maximum.valid
+            || !std::isfinite(center.x + offset.x) || !std::isfinite(center.y + offset.y)
+            || !std::isfinite(minimum.x + offset.x) || !std::isfinite(minimum.y + offset.y)
+            || !std::isfinite(maximum.x + offset.x) || !std::isfinite(maximum.y + offset.y))
+            return;
+        moveForStretch(firstCorner, secondCorner, offset);
+    } else
+        stretchDrwExtData(firstCorner, secondCorner, offset);
 }
 
 RS_Entity& RS_Circle::shear(const double k) {

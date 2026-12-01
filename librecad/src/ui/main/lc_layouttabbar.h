@@ -85,7 +85,7 @@ private:
     QTabBar* m_tabBar = nullptr;
     QTimer* m_pollTimer = nullptr;
 
-    /** Tab-index → layout handle.  Empty for the modelspace tab (handle 0). */
+    /** Tab-index → layout handle.  Model uses 0 when no unique source is known. */
     std::vector<std::uint32_t> m_handlesByIndex;
 
     /** Cached state used to suppress redundant rebuilds. */

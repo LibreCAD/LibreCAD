@@ -214,10 +214,11 @@ void RS_Leader::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2)
 }
 
 void RS_Leader::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
+    stretchDrwExtData(firstCorner, secondCorner, offset);
     const RS_Vector vLow{std::min(firstCorner.x, secondCorner.x), std::min(firstCorner.y, secondCorner.y)};
     const RS_Vector vHigh{std::max(firstCorner.x, secondCorner.x), std::max(firstCorner.y, secondCorner.y)};
     for (auto& v : m_data.vertexes) {
-        if (getStartpoint().isInWindowOrdered(vLow, vHigh)) {
+        if (v.isInWindowOrdered(vLow, vHigh)) {
             v.move(offset);
         }
     }

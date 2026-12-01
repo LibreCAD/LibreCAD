@@ -62,7 +62,8 @@ struct RS_TextData {
     enum TextGeneration {
         None, /**< Normal text */
         Backward, /**< Mirrored in X */
-        UpsideDown /**< Mirrored in Y */
+        UpsideDown, /**< Mirrored in Y */
+        BackwardUpsideDown /**< Mirrored in both axes */
     };
 
     /**
@@ -220,9 +221,7 @@ public:
         return m_data.textGeneration;
     }
 
-    void setTextGeneration(const RS_TextData::TextGeneration v) {
-        m_data.textGeneration = v;
-    }
+    void setTextGeneration(RS_TextData::TextGeneration v);
 
     RS_TextData::DrawingDirection getDrawingDirection() const {
       return m_data.drawingDirection;

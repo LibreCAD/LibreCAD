@@ -116,6 +116,22 @@ QByteArray shapeFileBytes() {
     return bytes;
 }
 
+QByteArray classifiedShapeFileBytes(const QByteArray &first, const QByteArray &second,
+                                    std::uint16_t secondIndex = 131u) {
+    QByteArray bytes("AutoCAD-86 shapes 1.0\r\n\x1a");
+    const auto word = [&bytes](unsigned value) {
+        bytes.append(static_cast<char>(value & 0xffu));
+        bytes.append(static_cast<char>(value >> 8u));
+    };
+    word(130u); word(secondIndex); word(2u);
+    word(130u); word(static_cast<unsigned>(first.size()) + 2u);
+    word(secondIndex); word(static_cast<unsigned>(second.size()) + 2u);
+    bytes.append(first); bytes.append('\0'); bytes.append('\0');
+    bytes.append(second); bytes.append('\0'); bytes.append('\0');
+    bytes.append("EOF");
+    return bytes;
+}
+
 void addShapeFileStyle(RS_Graphic &graphic, const std::string &filename,
                        std::uint32_t handle = 0x887) {
     DRW_Textstyle style;
@@ -340,6 +356,43 @@ TEST_CASE("SHX shape names are bounded by the indexed records",
     CHECK_FALSE(LC_ShxShapeNames::parse(QByteArray("not a compiled shape file")).has_value());
 }
 
+TEST_CASE("SHX names classify high bytes without guessing their encoding",
+          "[dxf][filter][shape][shx]") {
+    const QByteArray high = QByteArray("OTHER") + static_cast<char>(0x80);
+    const auto ascii = classifiedShapeFileBytes("MY-SHAPE", "OTHER");
+    const auto all = LC_ShxShapeNames::parseClassified(ascii);
+    REQUIRE(all);
+    CHECK_FALSE(all->hasUnclassifiableNames);
+    REQUIRE(all->names.size() == 2u);
+    CHECK(all->names.at(130u) == "MY-SHAPE");
+    CHECK(all->names.at(131u) == "OTHER");
+    CHECK(LC_ShxShapeNames::parse(ascii));
+
+    const auto otherHigh = classifiedShapeFileBytes("MY-SHAPE", high);
+    const auto selected = LC_ShxShapeNames::parseClassified(otherHigh);
+    REQUIRE(selected);
+    CHECK(selected->hasUnclassifiableNames);
+    REQUIRE(selected->names.size() == 1u);
+    CHECK(selected->names.at(130u) == "MY-SHAPE");
+    CHECK_FALSE(LC_ShxShapeNames::parse(otherHigh));
+
+    const auto chosenHigh = classifiedShapeFileBytes(high, "MY-SHAPE");
+    const auto omitted = LC_ShxShapeNames::parseClassified(chosenHigh);
+    REQUIRE(omitted);
+    CHECK(omitted->hasUnclassifiableNames);
+    CHECK(omitted->names.count(130u) == 0u);
+    CHECK(omitted->names.at(131u) == "MY-SHAPE");
+    CHECK_FALSE(LC_ShxShapeNames::parse(chosenHigh));
+
+    // Duplicates remain invalid even when one name cannot be classified.
+    CHECK_FALSE(LC_ShxShapeNames::parseClassified(classifiedShapeFileBytes(high, "MY-SHAPE", 130u)));
+    CHECK_FALSE(LC_ShxShapeNames::parseClassified(classifiedShapeFileBytes("MY-SHAPE", high, 130u)));
+    CHECK_FALSE(LC_ShxShapeNames::parseClassified(classifiedShapeFileBytes("MY-SHAPE", QByteArray("A\n") + high)));
+    CHECK_FALSE(LC_ShxShapeNames::parseClassified(classifiedShapeFileBytes("MY-SHAPE", QByteArray("A\x7f", 2) + high)));
+    for (qsizetype size = 0; size < otherHigh.size(); ++size)
+        CHECK_FALSE(LC_ShxShapeNames::parseClassified(otherHigh.left(size)));
+}
+
 TEST_CASE("a DWG SHAPE gets its DXF glyph name from its SHX file",
           "[dxf][filter][shape][shx][roundtrip]") {
     ensureSettings();
@@ -373,7 +426,288 @@ TEST_CASE("a DWG SHAPE gets its DXF glyph name from its SHX file",
     CHECK(countShapeRecords(out.toStdString()) == 0);
 }
 
+TEST_CASE("numbered SHAPE resolves ASCII names beside unclassified SHX names",
+          "[dxf][filter][shape][shx][roundtrip]") {
+    ensureSettings();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    const QString resource = dir.filePath("symbols.shx");
+    const auto writeResource = [&](const QByteArray &bytes) {
+        QFile file(resource);
+        REQUIRE(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        REQUIRE(file.write(bytes) == bytes.size());
+    };
+    const QByteArray high = QByteArray("OTHER") + static_cast<char>(0x80);
+    writeResource(classifiedShapeFileBytes("MY-SHAPE", high));
+    CHECK_FALSE(LC_ShxShapeNames::read(resource));
+    REQUIRE(LC_ShxShapeNames::readClassified(resource));
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addShapeFileStyle(graphic, "symbols.shx");
+    addNumberedShape(graphic);
+    RS_FilterDXFRW filter;
+    const QString output = dir.filePath("shape.dxf");
+    REQUIRE(filter.fileExport(graphic, output, RS2::FormatDXFRW));
+    CHECK(filter.exportReport().isEmpty());
+    RS_Graphic reopened;
+    RS_FilterDXFRW reader;
+    REQUIRE(reader.fileImport(reopened, output, RS2::FormatDXFRW));
+    REQUIRE(reopened.dwgAdvancedMetadata().shapes().size() == 1u);
+    CHECK(reopened.dwgAdvancedMetadata().shapes().front().styleName == "MY-SHAPE");
+
+    // A selected unclassifiable name remains unavailable and is reported.
+    writeResource(classifiedShapeFileBytes(high, "MY-SHAPE"));
+    REQUIRE(filter.fileExport(graphic, output, RS2::FormatDXFRW));
+    CHECK(filter.exportReport().contains("SHAPE without a name"));
+    CHECK(countShapeRecords(output.toStdString()) == 0u);
+    writeResource(classifiedShapeFileBytes("MY-SHAPE", high));
+    REQUIRE(filter.fileExport(graphic, output, RS2::FormatDXFRW));
+    CHECK(filter.exportReport().isEmpty());
+    CHECK(countShapeRecords(output.toStdString()) == 1u);
+}
+
 #ifdef DWGSUPPORT
+TEST_CASE("unclassified SHX names refuse ambiguous reverse lookup and retry",
+          "[dwg][filter][shape][shx][roundtrip]") {
+    ensureSettings();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    const auto writeResource = [&](const QString &name, const QByteArray &bytes) {
+        QFile file(dir.filePath(name));
+        REQUIRE(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        REQUIRE(file.write(bytes) == bytes.size());
+    };
+    const QByteArray ascii = classifiedShapeFileBytes("MY-SHAPE", "OTHER");
+    const QByteArray high = QByteArray("UNKNOWN") + static_cast<char>(0x80);
+    writeResource("first.shx", ascii);
+    writeResource("second.shx", classifiedShapeFileBytes("DIFFERENT", high));
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setFilename(dir.filePath("source.dxf"));
+    addShapeFileStyle(graphic, "first.shx", 0x887u);
+    addShapeFileStyle(graphic, "second.shx", 0x888u);
+    DRW_Shape shape;
+    shape.handle = 0x889u;
+    shape.m_styleName = "MY-SHAPE";
+    graphic.dwgAdvancedMetadata().addShape(shape);
+    // The readable ASCII STYLE retains its resolved path, but inspecting an
+    // opaque competing resource must not rewrite that STYLE's font.
+    RS_FilterDXFRW filter;
+    const QString dxfOutput = dir.filePath("output.dxf");
+    REQUIRE(filter.fileExport(graphic, dxfOutput, RS2::FormatDXFRW));
+    RS_Graphic dxfReopened;
+    RS_FilterDXFRW dxfReader;
+    REQUIRE(dxfReader.fileImport(dxfReopened, dxfOutput, RS2::FormatDXFRW));
+    std::set<std::string> fonts;
+    for (const auto &item : dxfReopened.dwgAdvancedMetadata().textStyles())
+        if ((item.second.flags & 1) != 0) fonts.insert(item.second.font);
+    CHECK(fonts.count(QFileInfo(dir.filePath("first.shx")).canonicalFilePath().toStdString()) == 1u);
+    CHECK(fonts.count("second.shx") == 1u);
+    REQUIRE(dxfReopened.dwgAdvancedMetadata().shapes().size() == 1u);
+    CHECK(dxfReopened.dwgAdvancedMetadata().shapes().front().styleName == "MY-SHAPE");
+    const QString output = dir.filePath("output.dwg");
+    {
+        QFile sentinel(output);
+        REQUIRE(sentinel.open(QIODevice::WriteOnly));
+        REQUIRE(sentinel.write("sentinel") == 8);
+    }
+    CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDWG2018));
+    {
+        QFile destination(output);
+        REQUIRE(destination.open(QIODevice::ReadOnly));
+        CHECK(destination.readAll() == QByteArray("sentinel"));
+    }
+    writeResource("second.shx", classifiedShapeFileBytes("DIFFERENT", "OTHER"));
+    REQUIRE(filter.fileExport(graphic, output, RS2::FormatDWG2018));
+    RS_Graphic reopened;
+    RS_FilterDXFRW reader;
+    REQUIRE(reader.fileImport(reopened, output, RS2::FormatDWG2018));
+    REQUIRE(reopened.dwgAdvancedMetadata().shapes().size() == 1u);
+    CHECK(reopened.dwgAdvancedMetadata().shapes().front().shapeIndex == 130u);
+}
+
+TEST_CASE("SHAPE reverse lookup refuses missing or malformed first resource",
+          "[dwg][filter][shape][shx][roundtrip]") {
+    ensureSettings();
+    QTemporaryDir source, destination;
+    REQUIRE(source.isValid()); REQUIRE(destination.isValid());
+    const auto writeFile = [](const QString &name, const QByteArray &bytes) {
+        QFile file(name);
+        REQUIRE(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        REQUIRE(file.write(bytes) == bytes.size());
+    };
+    const QByteArray valid = classifiedShapeFileBytes("MY-SHAPE", "OTHER");
+    writeFile(source.filePath("first.shx"), valid);
+    // A malformed source-side file has precedence over a valid destination copy.
+    writeFile(source.filePath("second.shx"), "broken");
+    writeFile(destination.filePath("second.shx"), valid);
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setFilename(source.filePath("source.dxf"));
+    addShapeFileStyle(graphic, "first.shx", 0x887u);
+    addShapeFileStyle(graphic, "second.shx", 0x888u);
+    DRW_Shape shape;
+    shape.handle = 0x889u;
+    shape.m_styleName = "MY-SHAPE";
+    graphic.dwgAdvancedMetadata().addShape(shape);
+    const QString output = destination.filePath("output.dwg");
+    RS_FilterDXFRW filter;
+    for (bool missing : {false, true}) {
+        if (missing) {
+            REQUIRE(QFile::remove(source.filePath("second.shx")));
+            REQUIRE(QFile::remove(destination.filePath("second.shx")));
+        }
+        writeFile(output, "sentinel");
+        CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDWG2018));
+        QFile prior(output);
+        REQUIRE(prior.open(QIODevice::ReadOnly));
+        CHECK(prior.readAll() == QByteArray("sentinel"));
+    }
+    writeFile(source.filePath("second.shx"), classifiedShapeFileBytes("DIFFERENT", "OTHER"));
+    REQUIRE(filter.fileExport(graphic, output, RS2::FormatDWG2018));
+}
+
+TEST_CASE("duplicate ASCII SHX glyph names do not pick an arbitrary index",
+          "[dwg][filter][shape][shx][roundtrip]") {
+    ensureSettings();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    const QString resource = dir.filePath("symbols.shx");
+    const auto writeResource = [&](const QByteArray &bytes) {
+        QFile file(resource);
+        REQUIRE(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        REQUIRE(file.write(bytes) == bytes.size());
+    };
+    writeResource(classifiedShapeFileBytes("MY-SHAPE", "my-shape"));
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setFilename(dir.filePath("source.dxf"));
+    addShapeFileStyle(graphic, "symbols.shx");
+    DRW_Shape shape;
+    shape.handle = 0x889u;
+    shape.m_styleName = "MY-SHAPE";
+    graphic.dwgAdvancedMetadata().addShape(shape);
+    RS_FilterDXFRW filter;
+    const QString output = dir.filePath("output.dwg");
+    REQUIRE(filter.fileExport(graphic, output, RS2::FormatDWG2018));
+    CHECK(filter.exportReport().contains("SHAPE without a resolved"));
+    RS_Graphic omitted;
+    RS_FilterDXFRW reader;
+    REQUIRE(reader.fileImport(omitted, output, RS2::FormatDWG2018));
+    CHECK(omitted.dwgAdvancedMetadata().shapes().empty());
+    writeResource(classifiedShapeFileBytes("MY-SHAPE", "OTHER"));
+    REQUIRE(filter.fileExport(graphic, output, RS2::FormatDWG2018));
+    RS_Graphic retried;
+    REQUIRE(reader.fileImport(retried, output, RS2::FormatDWG2018));
+    REQUIRE(retried.dwgAdvancedMetadata().shapes().size() == 1u);
+    CHECK(retried.dwgAdvancedMetadata().shapes().front().shapeIndex == 130u);
+}
+
+TEST_CASE("ambiguous ASCII SHX names preserve independent STYLE paths on Save As",
+          "[dxf][filter][shape][shx][roundtrip]") {
+    ensureSettings();
+    QTemporaryDir source, destination;
+    REQUIRE(source.isValid()); REQUIRE(destination.isValid());
+    for (const QString &name : {QStringLiteral("first.shx"), QStringLiteral("second.shx")}) {
+        QFile file(source.filePath(name));
+        const QByteArray data = classifiedShapeFileBytes("MY-SHAPE", "OTHER");
+        REQUIRE(file.open(QIODevice::WriteOnly));
+        REQUIRE(file.write(data) == data.size());
+    }
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setFilename(source.filePath("source.dxf"));
+    addShapeFileStyle(graphic, "first.shx", 0x887u);
+    addShapeFileStyle(graphic, "second.shx", 0x888u);
+    DRW_Shape shape;
+    shape.handle = 0x889u;
+    shape.m_styleName = "MY-SHAPE";
+    graphic.dwgAdvancedMetadata().addShape(shape);
+    RS_FilterDXFRW filter;
+    const QString output = destination.filePath("shape.dxf");
+    REQUIRE(filter.fileExport(graphic, output, RS2::FormatDXFRW));
+    RS_Graphic reopened;
+    RS_FilterDXFRW reader;
+    REQUIRE(reader.fileImport(reopened, output, RS2::FormatDXFRW));
+    REQUIRE(reopened.dwgAdvancedMetadata().shapes().size() == 1u);
+    CHECK(reopened.dwgAdvancedMetadata().shapes().front().styleName == "MY-SHAPE");
+    std::set<QString> fonts;
+    for (const auto &item : reopened.dwgAdvancedMetadata().textStyles())
+        if ((item.second.flags & 1) != 0) fonts.insert(QString::fromStdString(item.second.font));
+    CHECK(fonts.count(QFileInfo(source.filePath("first.shx")).canonicalFilePath()) == 1u);
+    CHECK(fonts.count(QFileInfo(source.filePath("second.shx")).canonicalFilePath()) == 1u);
+}
+
+TEST_CASE("duplicate names in two SHX STYLE resources do not bind a DWG index",
+          "[dwg][filter][shape][shx][roundtrip]") {
+    ensureSettings();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    for (const QString &name : {QStringLiteral("first.shx"), QStringLiteral("second.shx")}) {
+        QFile file(dir.filePath(name));
+        const QByteArray data = classifiedShapeFileBytes("MY-SHAPE", "OTHER");
+        REQUIRE(file.open(QIODevice::WriteOnly));
+        REQUIRE(file.write(data) == data.size());
+    }
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setFilename(dir.filePath("source.dxf"));
+    addShapeFileStyle(graphic, "first.shx", 0x887u);
+    addShapeFileStyle(graphic, "second.shx", 0x888u);
+    DRW_Shape shape;
+    shape.handle = 0x889u;
+    shape.m_styleName = "MY-SHAPE";
+    graphic.dwgAdvancedMetadata().addShape(shape);
+    RS_FilterDXFRW filter;
+    const QString output = dir.filePath("shape.dwg");
+    REQUIRE(filter.fileExport(graphic, output, RS2::FormatDWG2018));
+    CHECK(filter.exportReport().contains("SHAPE without a resolved"));
+    RS_Graphic omitted;
+    RS_FilterDXFRW reader;
+    REQUIRE(reader.fileImport(omitted, output, RS2::FormatDWG2018));
+    CHECK(omitted.dwgAdvancedMetadata().shapes().empty());
+}
+
+TEST_CASE("one SHAPE STYLE cannot bind different source resources",
+          "[dxf][dwg][filter][shape][shx][roundtrip]") {
+    ensureSettings();
+    QTemporaryDir first, second, destination;
+    REQUIRE(first.isValid()); REQUIRE(second.isValid()); REQUIRE(destination.isValid());
+    const auto writeResource = [](const QString &path, const QByteArray &bytes) {
+        QFile file(path);
+        REQUIRE(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        REQUIRE(file.write(bytes) == bytes.size());
+    };
+    writeResource(first.filePath("symbols.shx"), classifiedShapeFileBytes("FIRST", "OTHER"));
+    writeResource(second.filePath("symbols.shx"), classifiedShapeFileBytes("SECOND", "OTHER"));
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addShapeFileStyle(graphic, "symbols.shx");
+    for (const auto &source : {first.path(), second.path()}) {
+        DRW_Shape shape;
+        shape.handle = source == first.path() ? 0x889u : 0x88au;
+        shape.m_shapeFileHandle = 0x887u;
+        shape.m_shapeIndex = 130u;
+        graphic.dwgAdvancedMetadata().addShape(shape, source.toStdString());
+    }
+    auto &records = const_cast<std::vector<LC_DwgAdvancedMetadata::ShapeRecord>&>(
+        graphic.dwgAdvancedMetadata().shapes());
+    REQUIRE(records.size() == 2u);
+    RS_FilterDXFRW filter;
+    for (auto format : {RS2::FormatDXFRW, RS2::FormatDWG2018}) {
+        const QString output = destination.filePath(format == RS2::FormatDXFRW ? "shape.dxf" : "shape.dwg");
+        records[1].sourceDirectory = second.path().toStdString();
+        writeResource(output, "sentinel");
+        CHECK_FALSE(filter.fileExport(graphic, output, format));
+        QFile prior(output);
+        REQUIRE(prior.open(QIODevice::ReadOnly));
+        CHECK(prior.readAll() == QByteArray("sentinel"));
+        prior.close();
+        records[1].sourceDirectory = first.path().toStdString();
+        REQUIRE(filter.fileExport(graphic, output, format));
+    }
+}
+
 TEST_CASE("native DWG line-only interoperability controls round-trip",
           "[dwg][filter][container][roundtrip]") {
     ensureSettings();

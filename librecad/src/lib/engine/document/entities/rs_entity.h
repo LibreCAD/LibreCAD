@@ -48,6 +48,7 @@ class RS_Graphic;
 class RS_EntityContainer;
 class LC_Quadratic;
 class DRW_Variant; // fixme - it seems that this is not good depenency as it ties generic entity to format.
+namespace lc::drwsidecar { class Access; }
 /**
  * Base class for an entity (line, arc, circle, ...)
  *
@@ -514,6 +515,8 @@ public:
     const std::vector<std::shared_ptr<DRW_Variant>> &getDrwExtData() const;
     void setDrwExtData(std::vector<std::shared_ptr<DRW_Variant>> extData);
     bool hasDrwExtData() const;
+    // An edit left some retained XDATA without a qualified transformation.
+    bool drwExtDataNeedsReview() const;
 
     // Passive metadata sidecars — DXF/DWG fields that round-trip through
     // LibreCAD without affecting equality, rendering, or any in-app
@@ -640,6 +643,19 @@ m0 x + m1 y + m2 =0
     bool isParentIgnoredOnModifications() const;
 
 protected:
+    // Translate XDATA world positions without modifying shared clone data.
+    void translateDrwExtData(const RS_Vector& offset);
+    void rotateDrwExtData(const RS_Vector& center, const RS_Vector& angleVector);
+    void rotateDrwExtData(const RS_Vector& center, const RS_Vector& angleVector, bool planeSafe);
+    void scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor);
+    void scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor, bool planeSafe);
+    void markDrwScaleUncertain(const RS_Vector& factor);
+    void mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2);
+    void mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2, bool planeSafe);
+    void stretchDrwExtData(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset);
+    void swapDrwExtData(RS_Entity& other) noexcept;
+    void moveForStretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset);
+
     //! Entity's parent entity or nullptr is this entity has no parent.
     mutable RS_EntityContainer* m_parent = nullptr;
     //! minimum coordinates
@@ -757,5 +773,6 @@ private:
     std::unique_ptr<Impl> m_pImpl;
 
     friend class RS_Document;
+    friend class lc::drwsidecar::Access;
 };
 #endif

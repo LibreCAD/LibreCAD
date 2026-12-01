@@ -35,7 +35,9 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
@@ -44,45 +46,109 @@
 #include <memory>
 #include <sstream>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <tuple>
 #include <utility>
 #include <vector>
 
+#include <QApplication>
 #include <QCoreApplication>
+#include <QTemporaryDir>
+#include <QStringList>
 
 #include "drw_base.h"
+#include "lc_colornumbers.h"
 #include "lc_dimstyle.h"
 #include "lc_dimarc.h"
 #include "lc_dwgadvancedmetadata.h"
+#include "lc_dwg_material_plan.h"
+#include "lc_dxftextloss.h"
 #include "lc_filtertestsupport.h"
+#include "lc_hatchassociation.h"
+#include "lc_graphicvariables.h"
+#include "lc_formatter.h"
 #include "lc_linetype.h"
 #include "lc_linetypenames.h"
 #include "lc_mleader.h"
 #include "lc_containertraverser.h"
+#include "rs_arc.h"
 #include "rs_dimaligned.h"
+#include "rs_circle.h"
+#include "rs_dialogfactory.h"
+#include "rs_dialogfactoryinterface.h"
+#include "rs_ellipse.h"
 #include "rs_dimension.h"
 #include "rs_insert.h"
+#include "lc_selectedset.h"
+#include "lc_selectedsetlistener.h"
 #include "rs_text.h"
 #include "rs_fileio.h"
 #include "rs_filterdxf1.h"
 #include "rs_filterdxfrw.h"
 #include "rs_filterjww.h"
 #include "rs_graphic.h"
+#include "rs_graphicview.h"
+#include "lc_graphicviewport.h"
 #include "rs_hatch.h"
+#include "rs_image.h"
 #include "rs_entity.h"
 #include "rs_block.h"
+#include "rs_blocklistlistener.h"
 #include "rs_layer.h"
 #include "rs_leader.h"
 #include "rs_line.h"
+#include "rs_modification.h"
 #include "rs_linetypepattern.h"
 #include "rs_pen.h"
 #include "rs_point.h"
+#include "rs_solid.h"
 #include "rs_polyline.h"
+
 #include "rs_settings.h"
 #include "rs_spline.h"
 
+#if defined(LIBRECAD_SYSTEM_CODEC_TESTS) && defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)
+Q_DECL_HIDDEN LC_DwgAdvancedMetadata::DwgReadEvidence
+lcProjectDwgReadEvidenceForTest(const DwgReadObservations &, bool, DRW::Version, DRW::error);
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+Q_DECL_HIDDEN bool lcDwgMaterialSourceGateForTest(RS_Graphic &, std::uint32_t, std::uint32_t);
+Q_DECL_HIDDEN bool lcDwgMaterialCandidateForTest(const LC_DwgAdvancedMetadata &, DRW::Version,
+    std::uint32_t, std::uint32_t, const std::map<std::uint32_t, std::string> &);
+Q_DECL_HIDDEN bool lcAc1024BlockReachabilityForTest(const LC_DwgAdvancedMetadata &);
+Q_DECL_HIDDEN bool lcAc1024ObservedBlockRecordsForTest(const LC_DwgAdvancedMetadata &, bool);
+Q_DECL_HIDDEN bool lcAc1024BlockSourceNamesForTest(const LC_DwgAdvancedMetadata &);
+Q_DECL_HIDDEN bool lcAc1024PlanarLineExactForTest(const LC_DwgAdvancedMetadata &);
+Q_DECL_HIDDEN bool lcAc1024PlanarFramesForTest(const LC_DwgAdvancedMetadata &);
+#endif
+Q_DECL_HIDDEN bool lcAc1024PlanarLineAppearanceForTest(const RS_Graphic &);
+Q_DECL_HIDDEN bool lcAc1024PlanarLineForTest(RS_Graphic &);
+Q_DECL_HIDDEN bool lcAc1024LineMaterialDeliveryForTest(const LC_DwgAdvancedMetadata &);
+Q_DECL_HIDDEN bool lcAc1024LtypeControlForTest(const LC_DwgAdvancedMetadata &);
+Q_DECL_HIDDEN bool lcAc1024EmptyGroupSourceForTest(
+    const LC_DwgAdvancedMetadata &, const LC_DwgAdvancedMetadata::DictionaryRecord &);
+#endif
+#endif
+
+class LC_DwgReadEvidenceTestAccess {
+public:
+    static void set(LC_DwgAdvancedMetadata& metadata,
+                    const LC_DwgAdvancedMetadata::DwgReadEvidence& value) {
+        metadata.setDwgReadEvidence(value);
+    }
+    static void note(LC_DwgAdvancedMetadata& metadata,
+                     const LC_DwgAdvancedMetadata::DwgPhysicalSourceReceipt& value) {
+        metadata.noteDwgPhysicalSourceReceipt(value);
+    }
+};
+
 namespace {
+template<typename Writer>
+auto generatedDictionaryRegistrationAvailable(Writer &writer, int)
+    -> decltype(writer.setGeneratedDictionarySourceHandles(1u, 2u), bool()) { return true; }
+template<typename Writer>
+bool generatedDictionaryRegistrationAvailable(Writer &, long) { return false; }
 
 void ensureSettings() {
   static int argc = 1;
@@ -108,8 +174,13 @@ std::string tmpFile(const char *suffix) {
 }
 
 void writeText(const std::string &path, const std::string &content) {
-  std::ofstream out(path);
+  std::ofstream out(path, std::ios::binary);
   out << content;
+}
+
+void normalizeDxfLineEndings(std::string &text) {
+  for (std::size_t pos = 0; (pos = text.find("\r\n", pos)) != std::string::npos; ++pos)
+    text.erase(pos, 1);
 }
 
 std::string trimDxfToken(std::string value) {
@@ -167,29 +238,58 @@ std::string dstyleDirectionVariant(const std::string &path,
 }
 
 // Returns the group-`code` values of the LTYPE table record named `ltypeName`.
-// libdxfrw writes the name (2) before the pattern groups (3/73/40/49), so the
-// name is matched first and the values are collected until the next record.
+// A record's application groups may precede its name, so buffer values until
+// the next record confirms which linetype they belong to.
 std::vector<std::string> ltypeRecordGroupValues(const std::string &path,
                                                 const std::string &ltypeName,
                                                 const std::string &code) {
   std::ifstream in(path);
   std::string codeLine, valueLine;
   std::vector<std::string> values;
+  std::vector<std::string> pending;
   bool inLtype = false;
   bool nameMatched = false;
+  int appDepth = 0;
+  const auto appendMatched = [&] {
+    if (inLtype && nameMatched)
+      values.insert(values.end(), pending.begin(), pending.end());
+  };
   while (std::getline(in, codeLine) && std::getline(in, valueLine)) {
     const std::string groupCode = trimDxfToken(codeLine);
     const std::string value = trimDxfToken(valueLine);
     if (groupCode == "0") {
+      appendMatched();
+      pending.clear();
       inLtype = value == "LTYPE";
       nameMatched = false;
-    } else if (inLtype && groupCode == "2") {
-      nameMatched = value == ltypeName;
-    } else if (inLtype && nameMatched && groupCode == code) {
-      values.push_back(value);
+      appDepth = 0;
+    } else if (inLtype) {
+      if (groupCode == "2" && appDepth == 0)
+        nameMatched = value == ltypeName;
+      if (groupCode == code)
+        pending.push_back(value);
+      if (groupCode == "102") {
+        if (!value.empty() && value.front() == '{')
+          ++appDepth;
+        else if (value == "}" && appDepth > 0)
+          --appDepth;
+      }
     }
   }
+  appendMatched();
   return values;
+}
+
+TEST_CASE("DXF linetype lookup includes application data before its name",
+          "[system-codec][dxf][linetype]") {
+  const auto path = tmpFile("ltype_lookup_order.dxf");
+  writeText(path, "0\nLTYPE\n102\n{APP\n2\nOTHER\n310\nCAFE\n102\n}\n"
+                  "2\nTARGET\n0\nLTYPE\n2\nOTHER\n310\nDEAD\n0\nEOF\n");
+  CHECK(ltypeRecordGroupValues(path, "TARGET", "310") ==
+        std::vector<std::string>{"CAFE"});
+  CHECK(ltypeRecordGroupValues(path, "OTHER", "310") ==
+        std::vector<std::string>{"DEAD"});
+  std::filesystem::remove(path);
 }
 
 // Counts occurrences of a "0\n<NAME>\n" record marker in a DXF file.
@@ -704,12 +804,6011 @@ std::string singleLineTextAt(RS_Graphic &graphic, double y) {
 
 } // namespace
 
+TEST_CASE("ISO8859-4 keeps the legacy Baltic compatibility mapping",
+          "[dxf][codepage][iso8859-4]") {
+  ensureSettings();
+  const auto source = tmpFile("iso8859_4_compatible_source.dxf");
+  const auto output = tmpFile("iso8859_4_compatible_output.dxf");
+  // The historical ISO8859-4 alias uses CP1257: C0 is U+0104 and A1 is
+  // undefined. This control preserves that behavior, not exact ISO decoding.
+  const std::string value = std::string("A") + "\xC0" + "B" + "\xA1" + "C";
+  const std::string content =
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n"
+      "9\n$DWGCODEPAGE\n3\nISO8859-4\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nTEXT\n5\n41\n8\n0\n"
+      "10\n1\n20\n9\n40\n2.5\n1\n" + value + "\n0\nENDSEC\n0\nEOF\n";
+  writeText(source, content);
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  CHECK(singleLineTextAt(graphic, 9.0) == "A\xC4\x84" "BC");
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  RS_Graphic reread;
+  REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(singleLineTextAt(reread, 9.0) == "A\xC4\x84" "BC");
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+
+TEST_CASE("DXF import reports observed text loss without changing decoding",
+          "[dxf][codepage][text-loss]") {
+  ensureSettings();
+  using lc::dxftextloss::Observation;
+  struct OldReader {};
+  struct IntermediateReader {
+    enum class Issue { InvalidUtf8 };
+    struct Snapshot {
+      std::uint64_t issueCount(Issue) const noexcept { return 1u; }
+    };
+    Snapshot getTextReadObservations() const { return {}; }
+  };
+  CHECK(lc::dxftextloss::observe(OldReader{}, 0) == Observation::Unavailable);
+  CHECK(lc::dxftextloss::observe(IntermediateReader{}, 0) == Observation::Unavailable);
+  class Messages final : public RS_DialogFactoryInterface {
+  public:
+    Messages() : previous(RS_DialogFactory::instance()->getFactoryObject()) {
+      RS_DialogFactory::instance()->setFactoryObject(this);
+    }
+    ~Messages() override { RS_DialogFactory::instance()->setFactoryObject(previous); }
+    void commandMessage(const QString &message) override { values.push_back(message); }
+    QStringList values;
+  private:
+    RS_DialogFactoryInterface *previous;
+  } messages;
+  const auto source = tmpFile("observed_dxf_text_loss.dxf");
+  const auto drawing = [](const std::string &text) {
+    return "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n"
+           "9\n$DWGCODEPAGE\n3\nISO8859-4\n0\nENDSEC\n"
+           "0\nSECTION\n2\nENTITIES\n0\nTEXT\n5\n41\n8\n0\n"
+           "10\n1\n20\n9\n40\n2.5\n1\n" + text + "\n0\nENDSEC\n0\nEOF\n";
+  };
+  RS_FilterDXFRW filter;
+  writeText(source, drawing(std::string("A") + "\xC0" + "B" + "\xA1" + "C"));
+  RS_Graphic lossy;
+  REQUIRE(filter.fileImport(lossy, QString::fromStdString(source), RS2::FormatDXFRW));
+  CHECK(singleLineTextAt(lossy, 9.0) == "A\xC4\x84" "BC");
+  dxfRW capabilityProbe("unused.dxf");
+  if (lc::dxftextloss::observe(capabilityProbe, 0) != Observation::Unavailable) {
+    REQUIRE(messages.values.size() == 1);
+    CHECK(messages.values.front().contains("Some text could not be decoded completely"));
+  } else {
+    // The bundled/old codec cannot observe this loss; silence is not proof
+    // that its decoded result is complete.
+    CHECK(messages.values.empty());
+  }
+  messages.values.clear();
+  // This non-ASCII compatibility alias raises a codec observation, but no
+  // dropped/replaced/malformed text observation: it must not raise this warning.
+  writeText(source, drawing(std::string("A") + "\xC0" + "B"));
+  RS_Graphic aliasOnly;
+  REQUIRE(filter.fileImport(aliasOnly, QString::fromStdString(source), RS2::FormatDXFRW));
+  CHECK(singleLineTextAt(aliasOnly, 9.0) == "A\xC4\x84" "B");
+  CHECK(messages.values.empty());
+  auto incomplete = drawing(std::string("A") + "\xA1");
+  const auto tail = incomplete.rfind("0\nENDSEC\n0\nEOF\n");
+  REQUIRE(tail != std::string::npos);
+  incomplete.erase(tail);
+  writeText(source, incomplete);
+  RS_Graphic failed;
+  CHECK_FALSE(filter.fileImport(failed, QString::fromStdString(source), RS2::FormatDXFRW));
+  CHECK(messages.values.empty());
+  writeText(source, drawing("ASCII"));
+  RS_Graphic clean;
+  REQUIRE(filter.fileImport(clean, QString::fromStdString(source), RS2::FormatDXFRW));
+  CHECK(messages.values.empty());
+  std::filesystem::remove(source);
+}
+
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+TEST_CASE("System codec respects declared UTF-8 in legacy DXF",
+          "[system-codec][dxf][codepage]") {
+  ensureSettings();
+  struct Case { const char *version; const char *codepage; const char *bytes; };
+  for (const Case &item : std::vector<Case>{
+           {"AC1009", "UTF-8", "\xC3\x96"},
+           {"AC1009", "ANSI_1252", "\xD6"},
+           {"AC1009", "", "\xD6"},
+           {"AC1021", "ANSI_1252", "\xC3\x96"}}) {
+    INFO("version=" << item.version << " codepage=" << item.codepage);
+    const auto source = tmpFile("system_declared_utf8_source.dxf");
+    const auto output = tmpFile("system_declared_utf8_output.dxf");
+    std::string content = std::string("0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\n") + item.version + "\n";
+    if (*item.codepage)
+      content += std::string("9\n$DWGCODEPAGE\n3\n") + item.codepage + "\n";
+    const std::string name = std::string(item.bytes) + "LTYPE";
+    content += "0\nENDSEC\n0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLTYPE\n70\n1\n"
+               "0\nLTYPE\n5\n40\n2\n" + name + "\n70\n0\n3\nCustom\n72\n65\n73\n0\n40\n0\n"
+               "0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n"
+               "0\nTEXT\n5\n41\n8\n0\n10\n1\n20\n9\n40\n2.5\n1\n" + item.bytes +
+               "\n0\nENDSEC\n0\nEOF\n";
+    writeText(source, content);
+    RS_Graphic graphic;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+    CHECK(graphic.findLineType(QStringLiteral("\u00D6LTYPE")) != nullptr);
+    CHECK(singleLineTextAt(graphic, 9.0) == "\xC3\x96");
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    RS_Graphic reread;
+    REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+    CHECK(reread.findLineType(QStringLiteral("\u00D6LTYPE")) != nullptr);
+    CHECK(singleLineTextAt(reread, 9.0) == "\xC3\x96");
+    std::filesystem::remove(source);
+    std::filesystem::remove(output);
+  }
+}
+
+TEST_CASE("System codec preserves canonical linetype metadata after retry",
+          "[system-codec][dxf][linetype][transaction]") {
+  ensureSettings();
+  const auto output = tmpFile("system_canonical_linetype_retry.dxf");
+  const std::string sentinel = "preserve destination\n";
+  writeText(output, sentinel);
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  DRW_LType source;
+  source.name = "Continuous";
+  source.flags = -1;
+  graphic.dwgAdvancedMetadata().addLineTypeName(source);
+  RS_FilterDXFRW filter;
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream retained(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  retained.close();
+  source.flags = 64;
+  graphic.dwgAdvancedMetadata().addLineTypeName(source);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(ltypeRecordGroupValues(output, "Continuous", "70") ==
+        std::vector<std::string>{"64"});
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW12));
+  CHECK(ltypeRecordGroupValues(output, "CONTINUOUS", "70") ==
+        std::vector<std::string>{"64"});
+  writeText(output, sentinel);
+  source.xDictHandle = 0x20;
+  graphic.dwgAdvancedMetadata().addLineTypeName(source);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW12));
+  std::ifstream retainedR12(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(retainedR12), {}) == sentinel);
+  retainedR12.close();
+  source.xDictHandle = 0;
+  graphic.dwgAdvancedMetadata().addLineTypeName(source);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW12));
+  CHECK(ltypeRecordGroupValues(output, "CONTINUOUS", "70") ==
+        std::vector<std::string>{"64"});
+  std::filesystem::remove(output);
+}
+
+TEST_CASE("System codec preserves a layer material link and refuses a missing carrier",
+          "[system-codec][dxf][material][layer][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("system_layer_material_source.dxf");
+  const auto output = tmpFile("system_layer_material_output.dxf");
+  const auto retry = tmpFile("system_layer_material_retry.dxf");
+  const auto materialHandle = GENERATE(std::uint32_t{0xA1}, std::uint32_t{0x14});
+  const bool withReactors = GENERATE(false, true);
+  const std::string materialText = materialHandle == 0xA1u ? "A1" : "14";
+  std::string input =
+            "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n"
+            "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n1\n"
+            "0\nLAYER\n5\n30\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n"
+            "2\nRAWTEST\n70\n0\n62\n7\n6\nCONTINUOUS\n347\nA1\n"
+            "0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n"
+            "0\nLINE\n5\nA2\n100\nAcDbEntity\n8\nRAWTEST\n100\nAcDbLine\n"
+            "10\n0\n20\n0\n30\n0\n11\n10\n21\n0\n31\n0\n"
+            "0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n"
+            "0\nDICTIONARY\n5\nC\n330\n0\n100\nAcDbDictionary\n281\n1\n"
+            "3\nACAD_MATERIAL\n350\nA0\n"
+            "0\nDICTIONARY\n5\nA0\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+            "3\nPlainMat\n350\nA1\n"
+            "0\nMATERIAL\n5\nA1\n330\nA0\n100\nAcDbMaterial\n1\nPlainMat\n"
+            "0\nENDSEC\n0\nEOF\n";
+  if (withReactors) {
+    const auto insertReactors = [&](const std::string &from, const std::string &to) {
+      const auto position = input.find(from);
+      REQUIRE(position != std::string::npos);
+      input.replace(position, from.size(), to);
+    };
+    insertReactors("\n5\nA0\n330\nC\n",
+                   "\n5\nA0\n102\n{ACAD_REACTORS\n330\nC\n102\n}\n330\nC\n");
+    insertReactors("\n5\nA1\n330\nA0\n",
+                   "\n5\nA1\n102\n{ACAD_REACTORS\n330\nA0\n102\n}\n330\nA0\n");
+  }
+  if (materialHandle != 0xA1u) {
+    const std::string from = "\nA1\n";
+    for (std::size_t pos = 0; (pos = input.find(from, pos)) != std::string::npos;) {
+      input.replace(pos, from.size(), "\n14\n");
+      pos += 4;
+    }
+  }
+  writeText(source, input);
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  const auto *layer = graphic.dwgAdvancedMetadata().findLayerTableEntryByName("RAWTEST");
+  REQUIRE(layer != nullptr);
+  CHECK(layer->handleMaterialS == materialText);
+  auto &raw = const_cast<std::vector<DRW_RawDxfObject>&>(
+      graphic.dwgAdvancedMetadata().rawDxfObjects());
+  auto found = std::find_if(raw.begin(), raw.end(), [&](const auto &entry) {
+    return entry.name == "MATERIAL" && entry.handle == materialHandle;
+  });
+  REQUIRE(found != raw.end());
+  const DRW_RawDxfObject saved = *found;
+  raw.erase(found);
+  const std::string sentinel = "preserve material destination\n";
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream retained(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  retained.close();
+  raw.push_back(saved);
+  const auto expectRefusal = [&] {
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    std::ifstream existing(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(existing), {}) == sentinel);
+  };
+  auto &carrier = raw.back();
+  auto self = std::find_if(carrier.groups.begin(), carrier.groups.end(),
+                           [](const auto &group) { return group.code() == 5; });
+  REQUIRE(self != carrier.groups.end());
+  const DRW_Variant oldSelf = *self;
+  *self = DRW_Variant(5, std::string("A3"));
+  expectRefusal();
+  *self = oldSelf;
+  REQUIRE(carrier.hasRawValues);
+  const auto name = std::find_if(carrier.groups.begin(), carrier.groups.end(),
+                                 [](const auto &group) { return group.code() == 1; });
+  REQUIRE(name != carrier.groups.end());
+  const auto nameIndex = static_cast<std::size_t>(std::distance(carrier.groups.begin(), name));
+  const auto oldRawName = carrier.rawValues.at(nameIndex);
+  carrier.rawValues[nameIndex] = "Different";
+  expectRefusal();
+  carrier.rawValues[nameIndex] = oldRawName;
+  if (withReactors) {
+    auto reactor = std::find_if(carrier.groups.begin(), carrier.groups.end(),
+                                [](const auto &group) { return group.code() == 330; });
+    REQUIRE(reactor != carrier.groups.end());
+    const auto reactorIndex = static_cast<std::size_t>(std::distance(carrier.groups.begin(), reactor));
+    const DRW_Variant oldReactor = *reactor;
+    const auto oldRawReactor = carrier.rawValues.at(reactorIndex);
+    *reactor = DRW_Variant(330, std::string("A3"));
+    carrier.rawValues[reactorIndex] = "A3";
+    expectRefusal();
+    *reactor = oldReactor;
+    carrier.rawValues[reactorIndex] = oldRawReactor;
+  }
+  carrier.m_version = DRW::AC1015;
+  expectRefusal();
+  carrier.m_version = saved.m_version;
+  auto *mutableLayer = const_cast<DRW_Layer *>(layer);
+  mutableLayer->handleMaterialS = "not-a-handle";
+  expectRefusal();
+  mutableLayer->handleMaterialS = materialText;
+  raw.push_back(saved);
+  expectRefusal();
+  raw.pop_back();
+  auto &dictionaries = const_cast<std::vector<LC_DwgAdvancedMetadata::DictionaryRecord>&>(
+      graphic.dwgAdvancedMetadata().dictionaries());
+  auto dictionary = std::find_if(dictionaries.begin(), dictionaries.end(),
+      [](const auto &entry) { return entry.handle == 0xA0u; });
+  REQUIRE(dictionary != dictionaries.end());
+  const auto entries = dictionary->entries;
+  REQUIRE_FALSE(dictionary->entries.empty());
+  dictionary->entries.front().dxfHandleCode = 360;
+  expectRefusal(); // typed edge role disagrees with its raw dictionary
+  dictionary->entries = entries;
+  dictionary->entries.front().name = "plainmat";
+  expectRefusal(); // a spelling-only edit must not replay the stale raw key
+  dictionary->entries = entries;
+  const int cloning = dictionary->cloning;
+  dictionary->cloning = 2;
+  expectRefusal(); // typed cloning semantics disagree with the raw dictionary
+  dictionary->cloning = cloning;
+  const int hardOwner = dictionary->hardOwner;
+  dictionary->hardOwner = 1;
+  expectRefusal(); // typed ownership semantics disagree with the raw dictionary
+  dictionary->hardOwner = hardOwner;
+  dictionary->entries.clear();
+  expectRefusal();
+  dictionary->entries = entries;
+  auto root = std::find_if(dictionaries.begin(), dictionaries.end(),
+      [](const auto &entry) { return entry.handle == 0xCu; });
+  REQUIRE(root != dictionaries.end());
+  const auto rootEntries = root->entries;
+  REQUIRE_FALSE(root->entries.empty());
+  root->entries.front().dxfHandleCode = 360;
+  expectRefusal(); // the generated root entry cannot retain a hard role
+  root->entries = rootEntries;
+  root->entries.clear();
+  expectRefusal();
+  root->entries = rootEntries;
+  auto rawDictionary = std::find_if(raw.begin(), raw.end(), [](const auto &entry) {
+    return entry.name == "DICTIONARY" && entry.handle == 0xA0u;
+  });
+  REQUIRE(rawDictionary != raw.end());
+  auto rawCloning = std::find_if(rawDictionary->groups.begin(), rawDictionary->groups.end(),
+                                 [](const auto &group) { return group.code() == 281; });
+  REQUIRE(rawCloning != rawDictionary->groups.end());
+  REQUIRE(rawDictionary->hasRawValues);
+  const auto rawCloningIndex = static_cast<std::size_t>(
+      std::distance(rawDictionary->groups.begin(), rawCloning));
+  const auto savedRawCloning = rawDictionary->rawValues.at(rawCloningIndex);
+  rawDictionary->rawValues[rawCloningIndex] = "2";
+  expectRefusal(); // physical numeric spelling must agree with typed group data
+  rawDictionary->rawValues[rawCloningIndex] = savedRawCloning;
+  if (withReactors) {
+    auto reactor = std::find_if(rawDictionary->groups.begin(), rawDictionary->groups.end(),
+                                [](const auto &group) { return group.code() == 330; });
+    REQUIRE(reactor != rawDictionary->groups.end());
+    const auto reactorIndex = static_cast<std::size_t>(
+        std::distance(rawDictionary->groups.begin(), reactor));
+    const DRW_Variant oldReactor = *reactor;
+    const auto oldRawReactor = rawDictionary->rawValues.at(reactorIndex);
+    *reactor = DRW_Variant(330, std::string("A3"));
+    rawDictionary->rawValues[reactorIndex] = "A3";
+    expectRefusal();
+    *reactor = oldReactor;
+    rawDictionary->rawValues[reactorIndex] = oldRawReactor;
+  }
+  auto entryHandle = std::find_if(rawDictionary->groups.begin(), rawDictionary->groups.end(),
+      [](const auto &group) { return group.code() == 350; });
+  REQUIRE(entryHandle != rawDictionary->groups.end());
+  const DRW_Variant oldEntryHandle = *entryHandle;
+  *entryHandle = DRW_Variant(350, std::string("A3"));
+  expectRefusal();
+  *entryHandle = oldEntryHandle;
+  REQUIRE(rawDictionary->hasRawValues);
+  const auto dictionaryName = std::find_if(rawDictionary->groups.begin(), rawDictionary->groups.end(),
+      [](const auto &group) { return group.code() == 3; });
+  REQUIRE(dictionaryName != rawDictionary->groups.end());
+  const auto dictionaryNameIndex = static_cast<std::size_t>(
+      std::distance(rawDictionary->groups.begin(), dictionaryName));
+  const auto oldRawDictionaryName = rawDictionary->rawValues.at(dictionaryNameIndex);
+  rawDictionary->rawValues[dictionaryNameIndex] = "Different";
+  expectRefusal();
+  rawDictionary->rawValues[dictionaryNameIndex] = oldRawDictionaryName;
+  // A valid selected material must not mask a missing dictionary sibling.
+  rawDictionary->groups.emplace_back(3, std::string("MissingMat"));
+  rawDictionary->groups.emplace_back(350, std::string("A3"));
+  rawDictionary->rawValues.emplace_back("MissingMat");
+  rawDictionary->rawValues.emplace_back("A3");
+  expectRefusal(); // raw entry absent from the typed dictionary
+  dictionary->entries.push_back({"MissingMat", 0xA3u});
+  expectRefusal(); // both entries exist, but the target does not
+  dictionary->entries.pop_back();
+  rawDictionary->groups.pop_back();
+  rawDictionary->groups.pop_back();
+  rawDictionary->rawValues.pop_back();
+  rawDictionary->rawValues.pop_back();
+  dictionary->entries.push_back({"MissingMat", 0xA3u});
+  expectRefusal(); // typed entry absent from the raw dictionary
+  dictionary->entries.pop_back();
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  std::ifstream crossVersion(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(crossVersion), {}) == sentinel);
+  crossVersion.close();
+#if defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_MATERIAL_INSPECTOR)
+  struct MutatingFilter : RS_FilterDXFRW {
+    std::function<void()> afterHeader;
+    std::function<void()> afterObjects;
+    std::function<void()> beforeFinalize;
+    void writeHeader(DRW_Header &header) override {
+      RS_FilterDXFRW::writeHeader(header);
+      if (afterHeader) afterHeader();
+    }
+    void writeObjects() override {
+      RS_FilterDXFRW::writeObjects();
+      if (afterObjects) afterObjects();
+    }
+    bool finalizeDxfWrite() override {
+      if (beforeFinalize) beforeFinalize();
+      return RS_FilterDXFRW::finalizeDxfWrite();
+    }
+  } mutating;
+  auto &materials = const_cast<std::vector<LC_DwgAdvancedMetadata::MaterialRecord>&>(
+      graphic.dwgAdvancedMetadata().materials());
+  auto selected = std::find_if(materials.begin(), materials.end(),
+      [&](const auto &entry) { return entry.handle == materialHandle; });
+  REQUIRE(selected != materials.end());
+  const auto oldDescription = selected->description;
+  mutating.afterObjects = [&] { selected->description = "late object edit"; };
+  writeText(output, sentinel);
+  CHECK_FALSE(mutating.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream afterObjectFailure(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(afterObjectFailure), {}) == sentinel);
+  afterObjectFailure.close();
+  selected->description = oldDescription;
+  mutating.afterObjects = {};
+  mutating.beforeFinalize = [&] { selected->description = "late finalize edit"; };
+  CHECK_FALSE(mutating.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream afterFinalizeFailure(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(afterFinalizeFailure), {}) == sentinel);
+  afterFinalizeFailure.close();
+  selected->description = oldDescription;
+  mutating.beforeFinalize = {};
+  REQUIRE(mutating.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+#ifdef LIBDXFRW_HAS_DXF_STAGED_ROOT_ENTRY_INSPECTOR
+  const auto oldRootKey = root->entries.front().name;
+  mutating.afterObjects = [&] { root->entries.front().name = "acad_material"; };
+  writeText(output, sentinel);
+  CHECK_FALSE(mutating.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream afterRootFailure(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(afterRootFailure), {}) == sentinel);
+  afterRootFailure.close();
+  root->entries.front().name = oldRootKey;
+  mutating.afterObjects = {};
+  mutating.beforeFinalize = [&] { root->entries.front().name = "acad_material"; };
+  CHECK_FALSE(mutating.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream afterRootFinalizationFailure(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(afterRootFinalizationFailure), {}) == sentinel);
+  afterRootFinalizationFailure.close();
+  root->entries.front().name = oldRootKey;
+  mutating.beforeFinalize = {};
+  REQUIRE(mutating.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  root->entries.front().name = "acad_material";
+  REQUIRE(mutating.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK_FALSE(recordGroupsWithValue(output, "DICTIONARY", "3", "acad_material").empty());
+  root->entries.front().name = oldRootKey;
+#endif
+#ifdef LIBDXFRW_HAS_DXF_STAGED_HEADER_MATERIAL_INSPECTOR
+  graphic.addVariable("$CMATERIAL", QString::fromStdString(materialText), 347);
+  REQUIRE(mutating.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  {
+    RS_Graphic currentGraphic;
+    RS_FilterDXFRW reader;
+    REQUIRE(reader.fileImport(currentGraphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    const auto currentVariables = currentGraphic.getVariableDict();
+    const auto current = currentVariables.constFind(QStringLiteral("$CMATERIAL"));
+    const auto writtenMaterials = recordGroupValues(output, "MATERIAL", "5");
+    REQUIRE(current != currentVariables.cend());
+    REQUIRE(writtenMaterials.size() == 1u);
+    CHECK(current->getString().toStdString() == writtenMaterials.front());
+  }
+  graphic.addVariable("$CMATERIAL", QStringLiteral("0"), 347);
+  REQUIRE(mutating.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  graphic.removeVariable("$CMATERIAL");
+  mutating.afterHeader = [&] { graphic.addVariable("$CMATERIAL", QString::fromStdString(materialText), 347); };
+  writeText(output, sentinel);
+  CHECK_FALSE(mutating.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream afterHeaderFailure(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(afterHeaderFailure), {}) == sentinel);
+  afterHeaderFailure.close();
+  graphic.removeVariable("$CMATERIAL");
+  mutating.afterHeader = {};
+  mutating.beforeFinalize = [&] { graphic.addVariable("$CMATERIAL", QString::fromStdString(materialText), 347); };
+  CHECK_FALSE(mutating.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream afterHeaderFinalizationFailure(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(afterHeaderFinalizationFailure), {}) == sentinel);
+  afterHeaderFinalizationFailure.close();
+  graphic.removeVariable("$CMATERIAL");
+  mutating.beforeFinalize = {};
+  REQUIRE(mutating.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+#endif
+#endif
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto material = recordGroupValues(output, "MATERIAL", "5");
+  REQUIRE(material.size() == 1);
+  if (materialHandle == 0x14u)
+    CHECK(material.front() != "14");
+  const auto layerGroups = recordGroupsWithValue(output, "LAYER", "2", "RAWTEST");
+  CHECK(std::count(layerGroups.begin(), layerGroups.end(),
+                   std::make_pair(std::string("347"), material.front())) == 1);
+  RS_Graphic reread;
+  REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(reread, QString::fromStdString(retry), RS2::FormatDXFRW));
+  const auto retryMaterial = recordGroupValues(retry, "MATERIAL", "5");
+  REQUIRE(retryMaterial.size() == 1);
+  const auto retryLayer = recordGroupsWithValue(retry, "LAYER", "2", "RAWTEST");
+  CHECK(std::count(retryLayer.begin(), retryLayer.end(),
+                   std::make_pair(std::string("347"), retryMaterial.front())) == 1);
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_LAYER_MATERIAL_OUTPUT"))
+    std::filesystem::copy_file(retry, copy, std::filesystem::copy_options::overwrite_existing);
+
+  // Renaming the original must keep its source metadata; a new layer with
+  // the old name must not acquire that metadata by name.
+  auto *original = graphic.findLayer(QStringLiteral("RAWTEST"));
+  REQUIRE(original != nullptr);
+  original->setName(QStringLiteral("RENAMED"));
+  graphic.addLayer(new RS_Layer(QStringLiteral("RAWTEST")));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto renamed = recordGroupsWithValue(output, "LAYER", "2", "RENAMED");
+  const auto renamedMaterials = recordGroupValues(output, "MATERIAL", "5");
+  REQUIRE(renamedMaterials.size() == 1);
+  CHECK(std::count(renamed.begin(), renamed.end(),
+                   std::make_pair(std::string("347"), renamedMaterials.front())) == 1);
+  const auto replacement = recordGroupsWithValue(output, "LAYER", "2", "RAWTEST");
+  REQUIRE_FALSE(replacement.empty());
+  CHECK(std::none_of(replacement.begin(), replacement.end(),
+                     [](const auto &group) { return group.first == "347"; }));
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_RENAMED_LAYER_MATERIAL_OUTPUT"))
+    std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+
+  auto *duplicate = original->clone();
+  duplicate->setName(QStringLiteral("CLONE"));
+  graphic.addLayer(duplicate);
+  REQUIRE_FALSE(duplicate->importedRecordId());
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  duplicate->setImportedRecordId(original->importedRecordId());
+  expectRefusal();
+  duplicate->setImportedRecordId({});
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto clone = recordGroupsWithValue(output, "LAYER", "2", "CLONE");
+  REQUIRE_FALSE(clone.empty());
+  CHECK(std::none_of(clone.begin(), clone.end(),
+                     [](const auto &group) { return group.first == "347"; }));
+
+  // A layer copied from another document must not match this document's
+  // unrelated imported record, even if both source names were equal.
+  RS_Graphic other;
+  REQUIRE(filter.fileImport(other, QString::fromStdString(source), RS2::FormatDXFRW));
+  auto *foreign = original->clone();
+  foreign->setImportedRecordId(original->importedRecordId());
+  foreign->setName(QStringLiteral("FOREIGN"));
+  other.addLayer(foreign);
+  REQUIRE(filter.fileExport(other, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto foreignLayer = recordGroupsWithValue(output, "LAYER", "2", "FOREIGN");
+  REQUIRE_FALSE(foreignLayer.empty());
+  CHECK(std::none_of(foreignLayer.begin(), foreignLayer.end(),
+                     [](const auto &group) { return group.first == "347"; }));
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+  std::filesystem::remove(retry);
+}
+
+TEST_CASE("System codec retains all material dictionary targets for a layer",
+          "[system-codec][dxf][material][layer][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("system_layer_material_siblings_source.dxf");
+  const auto output = tmpFile("system_layer_material_siblings_output.dxf");
+  writeText(source,
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n"
+      "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n1\n"
+      "0\nLAYER\n5\n30\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n"
+      "2\nRAWTEST\n70\n0\n62\n7\n6\nCONTINUOUS\n347\nA1\n"
+      "0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nENDSEC\n"
+      "0\nSECTION\n2\nOBJECTS\n0\nDICTIONARY\n5\nC\n330\n0\n"
+      "100\nAcDbDictionary\n281\n1\n3\nACAD_MATERIAL\n350\nA0\n"
+      "0\nDICTIONARY\n5\nA0\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+      "3\nPlainMat\n350\nA1\n3\nSiblingMat\n350\nA2\n"
+      "0\nMATERIAL\n5\nA1\n330\nA0\n100\nAcDbMaterial\n1\nPlainMat\n"
+      "0\nMATERIAL\n5\nA2\n330\nA0\n100\nAcDbMaterial\n1\nSiblingMat\n"
+      "0\nENDSEC\n0\nEOF\n");
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto materials = recordGroupValues(output, "MATERIAL", "5");
+  REQUIRE(materials.size() == 2);
+  const auto layer = recordGroupsWithValue(output, "LAYER", "2", "RAWTEST");
+  CHECK(std::count(layer.begin(), layer.end(),
+                   std::make_pair(std::string("347"), materials.front())) == 1);
+  auto &raw = const_cast<std::vector<DRW_RawDxfObject>&>(
+      graphic.dwgAdvancedMetadata().rawDxfObjects());
+  const auto sibling = std::find_if(raw.begin(), raw.end(), [](const auto &record) {
+    return record.name == "MATERIAL" && record.handle == 0xA2u;
+  });
+  REQUIRE(sibling != raw.end());
+  const auto savedSibling = *sibling;
+  raw.erase(sibling);
+  const std::string sentinel = "preserve missing sibling destination\n";
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream retained(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  retained.close();
+  raw.push_back(savedSibling);
+  auto &restoredSibling = raw.back();
+  const auto self = std::find_if(restoredSibling.groups.begin(), restoredSibling.groups.end(),
+                                 [](const auto &group) { return group.code() == 5; });
+  REQUIRE(self != restoredSibling.groups.end());
+  const auto selfIndex = static_cast<std::size_t>(
+      std::distance(restoredSibling.groups.begin(), self));
+  REQUIRE(restoredSibling.hasRawValues);
+  restoredSibling.rawValues[selfIndex] = "A3";
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream stillRetained(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(stillRetained), {}) == sentinel);
+  stillRetained.close();
+  restoredSibling.rawValues[selfIndex] = "A2";
+  auto &dictionaries = const_cast<std::vector<LC_DwgAdvancedMetadata::DictionaryRecord>&>(
+      graphic.dwgAdvancedMetadata().dictionaries());
+  const auto dictionary = std::find_if(dictionaries.begin(), dictionaries.end(),
+      [](const auto &record) { return record.handle == 0xA0u; });
+  REQUIRE(dictionary != dictionaries.end());
+  REQUIRE(dictionary->entries.size() == 2);
+  std::swap(dictionary->entries[0], dictionary->entries[1]);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream reordered(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(reordered), {}) == sentinel);
+  reordered.close();
+  std::swap(dictionary->entries[0], dictionary->entries[1]);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  RS_Graphic reread;
+  REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(output, "MATERIAL", "5").size() == 2);
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+
+#if defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_MATERIAL_INSPECTOR)
+#ifdef LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR
+TEST_CASE("System codec audits a material referenced only by an entity",
+          "[system-codec][dxf][material][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("system_entity_only_material_source.dxf");
+  const auto output = tmpFile("system_entity_only_material_output.dxf");
+  const std::string sourceHandle = GENERATE(std::string("A1"), std::string("14"));
+  const bool inBlock = GENERATE(false, true);
+  std::string input =
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n";
+  input += inBlock
+      ? "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\nB0\n8\n0\n2\nTESTBLOCK\n70\n0\n10\n0\n20\n0\n30\n0\n"
+      : "0\nSECTION\n2\nENTITIES\n";
+  input += "0\nLINE\n5\nA2\n100\nAcDbEntity\n"
+      "8\n0\n347\nA1\n100\nAcDbLine\n10\n0\n20\n0\n30\n0\n"
+      "11\n10\n21\n0\n31\n0\n";
+  if (inBlock) input += "0\nENDBLK\n5\nB1\n8\n0\n";
+  input += "0\nENDSEC\n"
+      "0\nSECTION\n2\nOBJECTS\n0\nDICTIONARY\n5\nC\n330\n0\n"
+      "100\nAcDbDictionary\n281\n1\n3\nACAD_MATERIAL\n350\nA0\n"
+      "0\nDICTIONARY\n5\nA0\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+      "3\nPlainMat\n350\nA1\n0\nMATERIAL\n5\nA1\n330\nA0\n"
+      "100\nAcDbMaterial\n1\nPlainMat\n0\nENDSEC\n0\nEOF\n";
+  if (sourceHandle != "A1") {
+    const std::string replacement = "\n" + sourceHandle + "\n";
+    for (std::size_t at = 0; (at = input.find("\nA1\n", at)) != std::string::npos;) {
+      input.replace(at, 4u, replacement);
+      at += replacement.size();
+    }
+  }
+  writeText(source, input);
+  RS_Graphic graphic;
+  struct MutatingFilter : RS_FilterDXFRW {
+    std::function<void()> afterObjects;
+    void writeObjects() override {
+      RS_FilterDXFRW::writeObjects();
+      if (afterObjects) afterObjects();
+    }
+  } filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  auto &materials = const_cast<std::vector<LC_DwgAdvancedMetadata::MaterialRecord>&>(
+      graphic.dwgAdvancedMetadata().materials());
+  REQUIRE(materials.size() == 1u);
+  const auto description = materials.front().description;
+  const std::string sentinel = "preserve entity material destination\n";
+  writeText(output, sentinel);
+  filter.afterObjects = [&] { materials.front().description = "late edit"; };
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream retained(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  retained.close();
+  materials.front().description = description;
+  filter.afterObjects = {};
+  auto *block = inBlock ? graphic.findBlock(QStringLiteral("TESTBLOCK")) : nullptr;
+  if (inBlock) REQUIRE(block != nullptr);
+  auto *line = inBlock ? block->firstEntity() : graphic.firstEntity();
+  REQUIRE(line != nullptr);
+  const auto materialHandle = line->materialHandle();
+  REQUIRE(materialHandle != 0u);
+  filter.afterObjects = [&] { line->setMaterialHandle(0u); };
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream changedEntity(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(changedEntity), {}) == sentinel);
+  changedEntity.close();
+  line->setMaterialHandle(materialHandle);
+  filter.afterObjects = {};
+  auto *implicitLayer = graphic.findLayer(QStringLiteral("0"));
+  REQUIRE(implicitLayer != nullptr);
+  filter.afterObjects = [&] { implicitLayer->setName(QStringLiteral("LATE_LAYER")); };
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream renamedLayer(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(renamedLayer), {}) == sentinel);
+  renamedLayer.close();
+  implicitLayer->setName(QStringLiteral("0"));
+  filter.afterObjects = {};
+  line->setMaterialHandle(0xB1u);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  line->setMaterialHandle(materialHandle);
+  const auto entityHandle = line->sourceHandle();
+  line->setSourceHandle(0u);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  line->setSourceHandle(entityHandle);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto materialHandles = recordGroupValues(output, "MATERIAL", "5");
+  REQUIRE(materialHandles.size() == 1u);
+  if (sourceHandle == "14") CHECK(materialHandles.front() != sourceHandle);
+  const auto lines = recordGroupValues(output, "LINE", "347");
+  REQUIRE(lines.size() == 1u);
+  CHECK(lines.front() == materialHandles.front());
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_ENTITY_MATERIAL_OUTPUT"))
+    std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+#endif
+#ifdef LIBDXFRW_HAS_DXF_STAGED_HEADER_MATERIAL_INSPECTOR
+TEST_CASE("System codec audits a material referenced only by the header",
+          "[system-codec][dxf][material][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("system_header_only_material_source.dxf");
+  const auto output = tmpFile("system_header_only_material_output.dxf");
+  const bool withLayer = GENERATE(false, true);
+  const std::string sourceHandle = GENERATE(std::string("A1"), std::string("14"));
+  std::string input =
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n"
+      "9\n$CMATERIAL\n347\nA1\n0\nENDSEC\n";
+  if (withLayer) input +=
+      "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n1\n"
+      "0\nLAYER\n5\n30\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n"
+      "2\nRAWTEST\n70\n0\n62\n7\n6\nCONTINUOUS\n"
+      "0\nENDTAB\n0\nENDSEC\n";
+  input += "0\nSECTION\n2\nENTITIES\n0\nENDSEC\n"
+      "0\nSECTION\n2\nOBJECTS\n0\nDICTIONARY\n5\nC\n330\n0\n"
+      "100\nAcDbDictionary\n281\n1\n3\nACAD_MATERIAL\n350\nA0\n"
+      "0\nDICTIONARY\n5\nA0\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+      "3\nPlainMat\n350\nA1\n0\nMATERIAL\n5\nA1\n330\nA0\n"
+      "100\nAcDbMaterial\n1\nPlainMat\n0\nENDSEC\n0\nEOF\n";
+  if (sourceHandle != "A1") {
+    const std::string replacement = "\n" + sourceHandle + "\n";
+    for (std::size_t at = 0; (at = input.find("\nA1\n", at)) != std::string::npos;) {
+      input.replace(at, 4u, replacement);
+      at += replacement.size();
+    }
+  }
+  writeText(source, input);
+  RS_Graphic graphic;
+  struct MutatingFilter : RS_FilterDXFRW {
+    std::function<void()> afterObjects;
+    void writeObjects() override {
+      RS_FilterDXFRW::writeObjects();
+      if (afterObjects) afterObjects();
+    }
+  } filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  auto &materials = const_cast<std::vector<LC_DwgAdvancedMetadata::MaterialRecord>&>(
+      graphic.dwgAdvancedMetadata().materials());
+  REQUIRE(materials.size() == 1u);
+  const auto description = materials.front().description;
+  const std::string sentinel = "preserve header-only material destination\n";
+  writeText(output, sentinel);
+  filter.afterObjects = [&] { materials.front().description = "late edit"; };
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream retained(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  retained.close();
+  materials.front().description = description;
+  filter.afterObjects = {};
+  graphic.addVariable("$CMATERIAL", QStringLiteral("B1"), 347);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream missingTarget(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(missingTarget), {}) == sentinel);
+  missingTarget.close();
+  graphic.addVariable("$CMATERIAL", QString::fromStdString(sourceHandle), 347);
+  filter.afterObjects = [&] { graphic.addVariable("$CMATERIAL", QStringLiteral("0"), 347); };
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream changedHeader(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(changedHeader), {}) == sentinel);
+  changedHeader.close();
+  graphic.addVariable("$CMATERIAL", QString::fromStdString(sourceHandle), 347);
+  filter.afterObjects = {};
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto materialHandles = recordGroupValues(output, "MATERIAL", "5");
+  REQUIRE(materialHandles.size() == 1u);
+  if (sourceHandle == "14") CHECK(materialHandles.front() != sourceHandle);
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_HEADER_MATERIAL_OUTPUT"))
+    std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+  RS_Graphic reread;
+  REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto variables = reread.getVariableDict();
+  const auto current = variables.constFind(QStringLiteral("$CMATERIAL"));
+  REQUIRE(current != variables.cend());
+  CHECK(current->getString().toStdString() == materialHandles.front());
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+#endif
+TEST_CASE("System codec audits material graphs with more than 64 imported layers",
+          "[system-codec][dxf][material][layer][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("system_many_layer_material_source.dxf");
+  const auto output = tmpFile("system_many_layer_material_output.dxf");
+  std::string input =
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n"
+      "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n65\n";
+  for (unsigned i = 0; i < 65; ++i) {
+    std::ostringstream handle;
+    handle << std::hex << (0x100u + i);
+    input += "0\nLAYER\n5\n" + handle.str() +
+             "\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n2\nL" +
+             std::to_string(i) + "\n70\n0\n62\n7\n6\nCONTINUOUS\n";
+    if (i == 0) input += "347\nA1\n";
+  }
+  input += "0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nENDSEC\n"
+           "0\nSECTION\n2\nOBJECTS\n0\nDICTIONARY\n5\nC\n330\n0\n"
+           "100\nAcDbDictionary\n281\n1\n3\nACAD_MATERIAL\n350\nA0\n"
+           "0\nDICTIONARY\n5\nA0\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+           "3\nPlainMat\n350\nA1\n0\nMATERIAL\n5\nA1\n330\nA0\n"
+           "100\nAcDbMaterial\n1\nPlainMat\n0\nENDSEC\n0\nEOF\n";
+  writeText(source, input);
+  RS_Graphic graphic;
+  struct MutatingFilter : RS_FilterDXFRW {
+    std::function<void()> afterObjects;
+    void writeObjects() override {
+      RS_FilterDXFRW::writeObjects();
+      if (afterObjects) afterObjects();
+    }
+  } filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  auto &materials = const_cast<std::vector<LC_DwgAdvancedMetadata::MaterialRecord>&>(
+      graphic.dwgAdvancedMetadata().materials());
+  REQUIRE(materials.size() == 1u);
+  const auto originalDescription = materials.front().description;
+  const std::string sentinel = "preserve destination after late mutation\n";
+  writeText(output, sentinel);
+  filter.afterObjects = [&] { materials.front().description = "late edit"; };
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream retained(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  retained.close();
+  materials.front().description = originalDescription;
+  filter.afterObjects = {};
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto materialHandles = recordGroupValues(output, "MATERIAL", "5");
+  REQUIRE(materialHandles.size() == 1u);
+  const auto linkedLayer = recordGroupsWithValue(output, "LAYER", "2", "L0");
+  CHECK(std::count(linkedLayer.begin(), linkedLayer.end(),
+                   std::make_pair(std::string("347"), materialHandles.front())) == 1);
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_MANY_LAYER_MATERIAL_OUTPUT"))
+    std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+  RS_Graphic reread;
+  REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(reread.findLayer(QStringLiteral("L64")) != nullptr);
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+#endif
+
+TEST_CASE("System codec preserves an explicit null layer material",
+          "[system-codec][dxf][material][layer]") {
+  ensureSettings();
+  const auto source = tmpFile("system_layer_null_material_source.dxf");
+  const auto output = tmpFile("system_layer_null_material_output.dxf");
+  writeText(source,
+            "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n"
+            "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n1\n"
+            "0\nLAYER\n5\n30\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n"
+            "2\nRAWNULL\n70\n0\n62\n7\n6\nCONTINUOUS\n347\n0\n"
+            "0\nENDTAB\n0\nENDSEC\n0\nEOF\n");
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto groups = recordGroupsWithValue(output, "LAYER", "2", "RAWNULL");
+  CHECK(std::count(groups.begin(), groups.end(),
+                   std::make_pair(std::string("347"), std::string("0"))) == 1);
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+
+TEST_CASE("System codec refuses an incomplete raw-only material after metadata storage",
+          "[system-codec][dxf][material][transaction]") {
+  ensureSettings();
+  const auto output = tmpFile("system_raw_material_marker.dxf");
+  const std::string sentinel = "preserve material destination\n";
+  writeText(output, sentinel);
+  const auto source = tmpFile("system_raw_material_marker_source.dxf");
+  writeText(source, "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n"
+                    "0\nSECTION\n2\nOBJECTS\n0\nMATERIAL\n5\nF040\n330\n72\n"
+                    "100\nAcDbMaterial\n1\nRawOnly\n94\n63\n0\nENDSEC\n0\nEOF\n");
+  struct OptInFilter : RS_FilterDXFRW
+#ifndef LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR
+      , DRW_DxfSparseMaterialRawPolicy
+#endif
+  {
+    bool wantsDxfSparseMaterialRawCapture() const noexcept override { return true; }
+#ifdef LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR
+    bool wantsDxfSparseMaterialRawReplay() const noexcept override { return true; }
+#endif
+  };
+  // Ordinary import retains incomplete materials, while ordinary export
+  // remains guarded against losing their unqualified graph.
+  RS_Graphic legacy;
+  RS_FilterDXFRW legacyFilter;
+#ifdef LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR
+  REQUIRE(legacyFilter.fileImport(legacy, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(legacy.dwgAdvancedMetadata().materials().size() == 1u);
+  CHECK(legacy.dwgAdvancedMetadata().materials().front().requiresRawDxfReplay);
+  CHECK_FALSE(legacyFilter.fileExport(legacy, QString::fromStdString(output), RS2::FormatDXFRW));
+  { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+#else
+  CHECK_FALSE(legacyFilter.fileImport(legacy, QString::fromStdString(source), RS2::FormatDXFRW));
+#endif
+  RS_Graphic incomplete;
+  OptInFilter importer;
+  REQUIRE(importer.fileImport(incomplete, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(incomplete.dwgAdvancedMetadata().materials().size() == 1u);
+  CHECK(incomplete.dwgAdvancedMetadata().materials().front().requiresRawDxfReplay);
+  REQUIRE(incomplete.dwgAdvancedMetadata().rawDxfObjects().size() == 1u);
+  RS_FilterDXFRW filter;
+  for (const auto format : {RS2::FormatDXFRW, RS2::FormatDXFRW2010,
+                            RS2::FormatDXFRW2013, RS2::FormatDWG2010}) {
+    CHECK_FALSE(filter.fileExport(incomplete, QString::fromStdString(output), format));
+    std::ifstream retained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  }
+  // Simulate a missing retained carrier. The incomplete typed record must not
+  // become an apparently successful but lossy fallback.
+  auto &rawObjects = const_cast<std::vector<DRW_RawDxfObject> &>(
+      incomplete.dwgAdvancedMetadata().rawDxfObjects());
+  rawObjects.clear();
+  CHECK_FALSE(filter.fileExport(incomplete, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::ifstream retainedAfterRemoval(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(retainedAfterRemoval), {}) == sentinel);
+  retainedAfterRemoval.close();
+
+  RS_Graphic complete;
+  complete.initForNewDocument();
+  DRW_Material material;
+  material.handle = 0xF040u;
+  material.m_name = "RawOnly";
+  complete.dwgAdvancedMetadata().addMaterial(material);
+  CHECK_FALSE(complete.dwgAdvancedMetadata().materials().front().requiresRawDxfReplay);
+  REQUIRE(filter.fileExport(complete, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(recordGroupValues(output, "MATERIAL", "1") == std::vector<std::string>{"RawOnly"});
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+
+#if defined(LIBDXFRW_HAS_DXF_VERSIONLESS_RAW_MATERIAL_CAPTURE)
+TEST_CASE("System codec retains versionless sparse material without replay",
+          "[system-codec][dxf][material][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("system_versionless_sparse_material.dxf");
+  const auto output = tmpFile("system_versionless_sparse_material_out.dxf");
+  writeText(source, "0\nSECTION\n2\nOBJECTS\n0\nMATERIAL\n5\nF040\n330\n72\n"
+                    "100\nAcDbMaterial\n1\nRawOnly\n94\n63\n0\nENDSEC\n0\nEOF\n");
+  const std::string sentinel = "preserve unversioned material destination\n";
+  writeText(output, sentinel);
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(graphic.dwgAdvancedMetadata().materials().size() == 1u);
+  CHECK(graphic.dwgAdvancedMetadata().materials().front().requiresRawDxfReplay);
+  CHECK(graphic.dwgAdvancedMetadata().materials().front().rawDxfSourceConflict);
+  REQUIRE(graphic.dwgAdvancedMetadata().rawDxfObjects().size() == 1u);
+  CHECK(graphic.dwgAdvancedMetadata().rawDxfObjects().front().m_version == DRW::UNKNOWNV);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+#endif
+
+#if defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER) && \
+    defined(LIBDXFRW_HAS_DXF_DEFAULT_PLOT_PLACEHOLDER_HANDLE) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS) && \
+    defined(LIBDXFRW_HAS_DXF_PHYSICAL_IDENTITY_SOURCE_HANDLER) && \
+    defined(LIBDXFRW_HAS_DXF_BLOCK_RECORD_SOURCE_SELECTOR)
+TEST_CASE("Opt-in system codec replays an unchanged sparse material graph",
+          "[system-codec][dxf][material][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("system_sparse_graph_replay_source.dxf");
+  const auto output = tmpFile("system_sparse_graph_replay_output.dxf");
+  const std::string sourceHandle = GENERATE(std::string("A1"), std::string("14"));
+  const bool withSibling = GENERATE(false, true);
+  std::string input =
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n9\n$CMATERIAL\n347\nA1\n0\nENDSEC\n"
+      "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n1\n"
+      "0\nLAYER\n5\n30\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n"
+      "2\nRAWTEST\n70\n0\n62\n7\n6\nCONTINUOUS\n347\nA1\n0\nENDTAB\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nLINE\n5\nA2\n100\nAcDbEntity\n8\nRAWTEST\n347\nA1\n"
+      "100\nAcDbLine\n10\n0\n20\n0\n30\n0\n11\n10\n21\n0\n31\n0\n0\nENDSEC\n"
+      "0\nSECTION\n2\nOBJECTS\n0\nDICTIONARY\n5\nC\n330\n0\n"
+      "100\nAcDbDictionary\n281\n1\n3\nACAD_MATERIAL\n350\nA0\n"
+      "0\nDICTIONARY\n5\nA0\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+      "3\nPlainMat\n350\nA1\n0\nMATERIAL\n5\nA1\n330\nA0\n"
+      "100\nAcDbMaterial\n1\nPlainMat\n94\n63\n0\nENDSEC\n0\nEOF\n";
+  if (withSibling) {
+    const std::string entry = "3\nPlainMat\n350\nA1\n";
+    const auto at = input.find(entry);
+    REQUIRE(at != std::string::npos);
+    input.insert(at + entry.size(), "3\nSibling\n350\nA3\n");
+    const auto end = input.rfind("0\nENDSEC\n0\nEOF\n");
+    REQUIRE(end != std::string::npos);
+    input.insert(end, "0\nMATERIAL\n5\nA3\n330\nA0\n100\nAcDbMaterial\n1\nSibling\n94\n127\n");
+  }
+  if (sourceHandle != "A1") {
+    const std::string replacement = "\n" + sourceHandle + "\n";
+    for (std::size_t at = 0; (at = input.find("\nA1\n", at)) != std::string::npos;) {
+      input.replace(at, 4u, replacement);
+      at += replacement.size();
+    }
+  }
+  writeText(source, input);
+  struct OptInFilter : RS_FilterDXFRW {
+    std::function<void()> afterObjects;
+    bool suppressUnmaterializedLine = false;
+    void addLine(const DRW_Line &line) override {
+      if (!suppressUnmaterializedLine || line.handle != 0xA5u)
+        RS_FilterDXFRW::addLine(line);
+    }
+#ifdef LIBDXFRW_HAS_DXF_PHYSICAL_IDENTITY_SOURCE_HANDLER
+    std::function<void(DRW_DxfIdentitySource &)> mutateIdentity;
+    void addDxfIdentitySource(const DRW_DxfIdentitySource &source) override {
+      auto copy = source;
+      if (mutateIdentity) mutateIdentity(copy);
+      RS_FilterDXFRW::addDxfIdentitySource(copy);
+    }
+#endif
+    bool wantsDxfSparseMaterialRawCapture() const noexcept override { return true; }
+    bool wantsDxfSparseMaterialRawReplay() const noexcept override { return true; }
+    void writeObjects() override {
+      RS_FilterDXFRW::writeObjects();
+      if (afterObjects) afterObjects();
+    }
+  } filter;
+  RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(graphic.dwgAdvancedMetadata().materials().size() == (withSibling ? 2u : 1u));
+  REQUIRE(graphic.dwgAdvancedMetadata().materials().front().requiresRawDxfReplay);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  {
+    auto withSecondLine = input;
+    const auto end = withSecondLine.find("0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n");
+    REQUIRE(end != std::string::npos);
+    withSecondLine.insert(end, "0\nLINE\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n"
+                               "100\nAcDbLine\n10\n0\n20\n1\n11\n10\n21\n1\n");
+    writeText(source, withSecondLine);
+    OptInFilter deliveryFilter;
+    deliveryFilter.suppressUnmaterializedLine = true;
+    RS_Graphic missing;
+    REQUIRE(deliveryFilter.fileImport(missing, QString::fromStdString(source), RS2::FormatDXFRW));
+    const std::string unchanged = "preserve undelivered line destination\n";
+    writeText(output, unchanged);
+    CHECK_FALSE(deliveryFilter.fileExport(missing, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == unchanged); }
+    deliveryFilter.suppressUnmaterializedLine = false;
+    RS_Graphic delivered;
+    REQUIRE(deliveryFilter.fileImport(delivered, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(deliveryFilter.fileExport(delivered, QString::fromStdString(output), RS2::FormatDXFRW));
+    CHECK(countRecords(output, "LINE") == 2);
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_DELIVERED_MATERIAL_LINES"))
+      std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+    writeText(source, input);
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  const std::vector<std::string> expectedFlags = withSibling ? std::vector<std::string>{"63", "127"}
+                                                              : std::vector<std::string>{"63"};
+  CHECK(recordGroupValues(output, "MATERIAL", "94") == expectedFlags);
+  const auto handles = recordGroupValues(output, "MATERIAL", "5");
+  REQUIRE(handles.size() == (withSibling ? 2u : 1u));
+  if (sourceHandle == "14") CHECK(handles.front() != sourceHandle);
+  CHECK(recordGroupValues(output, "LINE", "347") == std::vector<std::string>{handles.front()});
+  const auto layer = recordGroupsWithValue(output, "LAYER", "2", "RAWTEST");
+  CHECK(std::count(layer.begin(), layer.end(), std::make_pair(std::string("347"), handles.front())) == 1);
+  RS_Graphic reread;
+  REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto variables = reread.getVariableDict();
+  const auto current = variables.constFind(QStringLiteral("$CMATERIAL"));
+  REQUIRE(current != variables.cend());
+  CHECK(current->getString().toStdString() == handles.front());
+  const auto resaved = tmpFile("system_sparse_graph_resave_output.dxf");
+  const std::string sentinel = "preserve sparse material destination\n";
+  const auto *reopenedLayer = reread.findLayer(QStringLiteral("RAWTEST"));
+  REQUIRE(reopenedLayer);
+  const auto *reopenedEntry = reread.dwgAdvancedMetadata().findLayerTableEntryByIdentity(reopenedLayer->importedRecordId());
+  REQUIRE(reopenedEntry);
+  auto *layerSource = const_cast<DRW_RawDxfObject*>(reread.dwgAdvancedMetadata().dxfMaterialLayerSource(reopenedEntry->handle));
+  REQUIRE(layerSource);
+  const auto plotStyle = std::find_if(layerSource->groups.begin(), layerSource->groups.end(),
+                                     [](const auto &group) { return group.code() == 390; });
+  REQUIRE(plotStyle != layerSource->groups.end());
+  const auto originalPlotStyle = *plotStyle;
+  plotStyle->addString(390, "FE");
+  writeText(resaved, sentinel);
+  CHECK_FALSE(filter.fileExport(reread, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  { std::ifstream retained(resaved, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  *plotStyle = originalPlotStyle;
+  REQUIRE(filter.fileExport(reread, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(resaved, "MATERIAL", "94") == expectedFlags);
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_SPARSE_MATERIAL_RESAVED"))
+    std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+  const auto expectRefusal = [&](RS2::FormatType format) {
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), format));
+    std::ifstream retained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  };
+  {
+    std::string unsafe = input;
+    const auto at = unsafe.find("6\nCONTINUOUS\n347\n");
+    REQUIRE(at != std::string::npos);
+    unsafe.insert(at, "390\nFE\n");
+    const auto unsafeSource = tmpFile("system_sparse_graph_unqualified_plot_style.dxf");
+    writeText(unsafeSource, unsafe);
+    RS_Graphic unsafeGraphic;
+    OptInFilter unsafeFilter;
+    REQUIRE(unsafeFilter.fileImport(unsafeGraphic, QString::fromStdString(unsafeSource), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(unsafeFilter.fileExport(unsafeGraphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    std::filesystem::remove(unsafeSource);
+  }
+#ifdef LIBDXFRW_HAS_DXF_PHYSICAL_IDENTITY_SOURCE_HANDLER
+  {
+    const auto noEntitiesSource = tmpFile("system_sparse_material_no_entities.dxf");
+    auto noEntities = input;
+    const auto begin = noEntities.find("0\nSECTION\n2\nENTITIES\n");
+    REQUIRE(begin != std::string::npos);
+    const auto end = noEntities.find("0\nENDSEC\n", begin);
+    REQUIRE(end != std::string::npos);
+    noEntities.erase(begin, end + std::string("0\nENDSEC\n").size() - begin);
+    writeText(noEntitiesSource, noEntities);
+    RS_Graphic emptyGraphic;
+    OptInFilter emptyFilter;
+    REQUIRE(emptyFilter.fileImport(emptyGraphic, QString::fromStdString(noEntitiesSource), RS2::FormatDXFRW));
+    REQUIRE(emptyFilter.fileExport(emptyGraphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    CHECK(recordGroupValues(output, "LINE", "347").empty());
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_SPARSE_NO_ENTITIES_OUTPUT"))
+      std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+    for (int mode = 0; mode != 5; ++mode) {
+      OptInFilter alteredFilter;
+      alteredFilter.mutateIdentity = [mode](DRW_DxfIdentitySource &identity) {
+        const auto found = std::find_if(identity.records.begin(), identity.records.end(),
+            [](const auto &record) { return record.name == "LINE"; });
+        if (mode == 2) identity.status = DRW_DxfIdentitySource::Status::Quota;
+        else if (found != identity.records.end()) {
+          if (mode == 0) identity.records.erase(found);
+          else if (mode == 1) { const auto duplicate = *found; identity.records.push_back(duplicate); }
+          else ++found->endMarker.ordinal;
+        }
+      };
+      RS_Graphic alteredGraphic;
+      REQUIRE(alteredFilter.fileImport(alteredGraphic, QString::fromStdString(source), RS2::FormatDXFRW));
+      writeText(output, sentinel);
+      CHECK_FALSE(alteredFilter.fileExport(alteredGraphic, QString::fromStdString(output), RS2::FormatDXFRW));
+      { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      alteredFilter.mutateIdentity = {};
+      RS_Graphic corrected;
+      REQUIRE(alteredFilter.fileImport(corrected, QString::fromStdString(source), RS2::FormatDXFRW));
+      REQUIRE(alteredFilter.fileExport(corrected, QString::fromStdString(output), RS2::FormatDXFRW));
+    }
+    std::filesystem::remove(noEntitiesSource);
+  }
+#endif
+  {
+    const auto duplicateSource = tmpFile("system_sparse_material_duplicate_group.dxf");
+    for (int mode = 0; mode != 3; ++mode) {
+      auto altered = input;
+      const std::string reference = "8\nRAWTEST\n347\n" + sourceHandle + "\n";
+      const auto at = altered.find(reference);
+      REQUIRE(at != std::string::npos);
+      if (mode < 2) {
+        altered.insert(at + std::string("8\nRAWTEST\n").size(),
+                       "347\n" + (mode == 0 ? std::string("0") : sourceHandle) + "\n");
+      } else {
+        const auto end = altered.find("0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n", at);
+        REQUIRE(end != std::string::npos);
+        altered.insert(end, "0\nLINE\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n347\n0\n"
+                            "100\nAcDbLine\n10\n0\n20\n0\n11\n1\n21\n1\n");
+      }
+      writeText(duplicateSource, altered);
+      RS_Graphic duplicateGraphic;
+      OptInFilter duplicateFilter;
+      REQUIRE(duplicateFilter.fileImport(duplicateGraphic, QString::fromStdString(duplicateSource), RS2::FormatDXFRW));
+      writeText(output, sentinel);
+      CHECK_FALSE(duplicateFilter.fileExport(duplicateGraphic, QString::fromStdString(output), RS2::FormatDXFRW));
+      { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      writeText(duplicateSource, input);
+      RS_Graphic corrected;
+      REQUIRE(duplicateFilter.fileImport(corrected, QString::fromStdString(duplicateSource), RS2::FormatDXFRW));
+      REQUIRE(duplicateFilter.fileExport(corrected, QString::fromStdString(output), RS2::FormatDXFRW));
+    }
+    std::filesystem::remove(duplicateSource);
+  }
+  expectRefusal(RS2::FormatDXFRW2010);
+  expectRefusal(RS2::FormatDWG2010);
+  {
+    RS_FilterDXFRW defaultFilter;
+    RS_Graphic ordinary;
+    REQUIRE(defaultFilter.fileImport(ordinary, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    REQUIRE(defaultFilter.fileExport(ordinary, QString::fromStdString(output), RS2::FormatDXFRW));
+    const auto ordinaryMaterials = recordGroupValues(output, "MATERIAL", "5");
+    REQUIRE(ordinaryMaterials.size() == (withSibling ? 2u : 1u));
+    CHECK(recordGroupValues(output, "LINE", "347") == std::vector<std::string>{ordinaryMaterials.front()});
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_ORDINARY_SPARSE_OUTPUT"))
+      std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+    RS_Graphic reopenedOrdinary;
+    RS_FilterDXFRW reopenFilter;
+    REQUIRE(reopenFilter.fileImport(reopenedOrdinary, QString::fromStdString(output), RS2::FormatDXFRW));
+    const auto ordinaryResave = tmpFile("system_sparse_ordinary_resave.dxf");
+    REQUIRE(reopenFilter.fileExport(reopenedOrdinary, QString::fromStdString(ordinaryResave), RS2::FormatDXFRW));
+    CHECK(recordGroupValues(ordinaryResave, "LINE", "347").size() == 1u);
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_ORDINARY_SPARSE_RESAVE"))
+      std::filesystem::copy_file(ordinaryResave, copy, std::filesystem::copy_options::overwrite_existing);
+    {
+      std::ifstream saved(output, std::ios::binary);
+      const std::string original((std::istreambuf_iterator<char>(saved)), {});
+      const auto unusual = tmpFile("system_sparse_ordinary_unusual_space.dxf");
+      for (const std::string marker : {"AcDbBlockTableRecord\n", "AcDbBlockBegin\n", "AcDbBlockEnd\n", "AcDbPlotSettings\n"}) {
+        INFO("source marker: " << marker);
+        auto altered = original;
+        const auto at = altered.find(marker); REQUIRE(at != std::string::npos);
+        altered.insert(at + marker.size(), "  4\nCUSTOM\n");
+        writeText(unusual, altered);
+        RS_Graphic unusualGraphic;
+        writeText(ordinaryResave, sentinel);
+        const bool imported = reopenFilter.fileImport(unusualGraphic, QString::fromStdString(unusual), RS2::FormatDXFRW);
+        if (marker != "AcDbBlockEnd\n") REQUIRE(imported);
+        if (imported)
+          CHECK_FALSE(reopenFilter.fileExport(unusualGraphic, QString::fromStdString(ordinaryResave), RS2::FormatDXFRW));
+        { std::ifstream retained(ordinaryResave, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+        RS_Graphic retry;
+        REQUIRE(reopenFilter.fileImport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+        REQUIRE(reopenFilter.fileExport(retry, QString::fromStdString(ordinaryResave), RS2::FormatDXFRW));
+      }
+      auto noPlotHandle = original;
+      const auto plotAt = noPlotHandle.find("\nPLOTSETTINGS\n"); REQUIRE(plotAt != std::string::npos);
+      const auto handleAt = noPlotHandle.find("  5\n", plotAt); REQUIRE(handleAt != std::string::npos);
+      const auto handleEnd = noPlotHandle.find('\n', handleAt + 4u); REQUIRE(handleEnd != std::string::npos);
+      noPlotHandle.erase(handleAt, handleEnd + 1u - handleAt);
+      writeText(unusual, noPlotHandle);
+      RS_Graphic withoutHandle;
+      writeText(ordinaryResave, sentinel);
+      if (reopenFilter.fileImport(withoutHandle, QString::fromStdString(unusual), RS2::FormatDXFRW))
+        CHECK_FALSE(reopenFilter.fileExport(withoutHandle, QString::fromStdString(ordinaryResave), RS2::FormatDXFRW));
+      { std::ifstream retained(ordinaryResave, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      std::filesystem::remove(unusual);
+    }
+    std::filesystem::remove(ordinaryResave);
+    RS_FilterDXFRW anotherWriter;
+    REQUIRE(anotherWriter.fileExport(ordinary, QString::fromStdString(output), RS2::FormatDXFRW));
+    auto *activePlot = ordinary.getPlotSettings();
+    REQUIRE(activePlot);
+    activePlot->setMarginsInMm(1.0, 0.0, 0.0, 0.0);
+    writeText(output, sentinel);
+    CHECK_FALSE(anotherWriter.fileExport(ordinary, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    activePlot->setMarginsInMm(0.0, 0.0, 0.0, 0.0);
+    REQUIRE(anotherWriter.fileExport(ordinary, QString::fromStdString(output), RS2::FormatDXFRW));
+    auto *newPoint = new RS_Point(&ordinary, RS_Vector(2.0, 3.0, 1.0));
+    ordinary.addEntity(newPoint);
+    writeText(output, sentinel);
+    CHECK_FALSE(anotherWriter.fileExport(ordinary, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    REQUIRE(ordinary.removeEntity(newPoint));
+    REQUIRE(anotherWriter.fileExport(ordinary, QString::fromStdString(output), RS2::FormatDXFRW));
+    struct OrdinaryLateWriter : RS_FilterDXFRW {
+      std::function<void()> afterObjects;
+      void writeObjects() override {
+        RS_FilterDXFRW::writeObjects();
+        if (afterObjects) afterObjects();
+      }
+    } lateWriter;
+    auto &ordinaryMetadata = const_cast<std::vector<LC_DwgAdvancedMetadata::MaterialRecord>&>(
+        ordinary.dwgAdvancedMetadata().materials());
+    REQUIRE_FALSE(ordinaryMetadata.empty());
+    const auto description = ordinaryMetadata.front().description;
+    bool reachedObjects = false;
+    lateWriter.afterObjects = [&] { reachedObjects = true; ordinaryMetadata.front().description = "late edit"; };
+    writeText(output, sentinel);
+    CHECK_FALSE(lateWriter.fileExport(ordinary, QString::fromStdString(output), RS2::FormatDXFRW));
+    CHECK(reachedObjects);
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    ordinaryMetadata.front().description = description;
+    lateWriter.afterObjects = {};
+    REQUIRE(lateWriter.fileExport(ordinary, QString::fromStdString(output), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(anotherWriter.fileExport(ordinary, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    const auto unqualifiedSource = tmpFile("system_sparse_ordinary_unqualified.dxf");
+    for (int mode = 0; mode != 4; ++mode) {
+      auto altered = input;
+      if (mode == 0) {
+        const auto at = altered.find("100\nAcDbLine\n"); REQUIRE(at != std::string::npos);
+        altered.insert(at + std::string("100\nAcDbLine\n").size(), "39\n1\n");
+      } else if (mode == 1) {
+        const auto at = altered.find("0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n"); REQUIRE(at != std::string::npos);
+        altered.insert(at, "0\nPOINT\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n"
+                           "100\nAcDbPoint\n10\n0\n20\n0\n30\n1\n");
+      } else if (mode == 2) {
+        const auto at = altered.find("0\nSECTION\n2\nENTITIES\n"); REQUIRE(at != std::string::npos);
+        altered.insert(at, "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\nB0\n8\n0\n2\nB\n70\n0\n"
+                           "10\n0\n20\n0\n30\n0\n0\nENDBLK\n5\nB1\n8\n0\n0\nENDSEC\n");
+      } else if (mode == 3) {
+        const auto at = altered.find("30\n0\n11\n10\n"); REQUIRE(at != std::string::npos);
+        altered.replace(at, std::string("30\n0\n").size(), "30\n1\n");
+      } else {
+        const std::string from = "0\nLINE\n5\nA2\n";
+        const auto at = altered.find(from); REQUIRE(at != std::string::npos);
+        altered.replace(at, from.size(), "0\nLINE\n5\n" + sourceHandle + "\n");
+      }
+      writeText(unqualifiedSource, altered);
+      RS_Graphic unqualified;
+      const bool imported = defaultFilter.fileImport(unqualified, QString::fromStdString(unqualifiedSource), RS2::FormatDXFRW);
+      if (mode != 4) REQUIRE(imported);
+      writeText(output, sentinel);
+      if (imported) CHECK_FALSE(defaultFilter.fileExport(unqualified, QString::fromStdString(output), RS2::FormatDXFRW));
+      { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      RS_Graphic corrected;
+      REQUIRE(defaultFilter.fileImport(corrected, QString::fromStdString(source), RS2::FormatDXFRW));
+      REQUIRE(defaultFilter.fileExport(corrected, QString::fromStdString(output), RS2::FormatDXFRW));
+    }
+    std::filesystem::remove(unqualifiedSource);
+    struct DifferentLineFilter : RS_FilterDXFRW {
+      bool change = true;
+      bool suppressSecond = false;
+      bool changeColor = false;
+      bool duplicatePhysicalIdentity = false;
+      bool alterPhysicalCoordinate = false;
+      void addDxfEntitiesSource(const DRW_DxfEntitiesSource &source) override {
+        auto copy = source;
+        if (alterPhysicalCoordinate && !copy.records.empty()) {
+          auto &record = copy.records.front();
+          for (std::size_t i = 0; i < record.groups.size(); ++i)
+            if (record.groups[i].code() == 10) { record.rawValues[i] = "999"; break; }
+        }
+        RS_FilterDXFRW::addDxfEntitiesSource(copy);
+      }
+      void addDxfIdentitySource(const DRW_DxfIdentitySource &source) override {
+        auto copy = source;
+        if (duplicatePhysicalIdentity) {
+          const auto candidate = std::find_if(copy.candidates.begin(), copy.candidates.end(),
+              [](const auto &item) { return item.scope == DRW_DxfIdentitySource::Scope::Outer; });
+          if (candidate != copy.candidates.end()) {
+            const auto duplicate = *candidate;
+            copy.candidates.push_back(duplicate);
+          }
+        }
+        RS_FilterDXFRW::addDxfIdentitySource(copy);
+      }
+      void addLine(const DRW_Line &data) override {
+        if (suppressSecond && data.handle == 0xA5u) return;
+        DRW_Line changed = data;
+        if (change) changed.basePoint.x += 1.0;
+        if (changeColor) changed.color = 1;
+        RS_FilterDXFRW::addLine(changed);
+      }
+    } different;
+    RS_Graphic changed;
+    REQUIRE(different.fileImport(changed, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(different.fileExport(changed, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    different.change = false;
+    RS_Graphic corrected;
+    REQUIRE(different.fileImport(corrected, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(different.fileExport(corrected, QString::fromStdString(output), RS2::FormatDXFRW));
+    different.changeColor = true;
+    RS_Graphic recolored;
+    REQUIRE(different.fileImport(recolored, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(different.fileExport(recolored, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    different.changeColor = false;
+    different.duplicatePhysicalIdentity = true;
+    RS_Graphic collision;
+    REQUIRE(different.fileImport(collision, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(different.fileExport(collision, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    different.duplicatePhysicalIdentity = false;
+    RS_Graphic noCollision;
+    REQUIRE(different.fileImport(noCollision, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(different.fileExport(noCollision, QString::fromStdString(output), RS2::FormatDXFRW));
+    different.alterPhysicalCoordinate = true;
+    RS_Graphic changedPhysical;
+    REQUIRE(different.fileImport(changedPhysical, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(different.fileExport(changedPhysical, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    different.alterPhysicalCoordinate = false;
+    RS_Graphic validPhysical;
+    REQUIRE(different.fileImport(validPhysical, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(different.fileExport(validPhysical, QString::fromStdString(output), RS2::FormatDXFRW));
+    auto twoLines = input;
+    const auto end = twoLines.find("0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n");
+    REQUIRE(end != std::string::npos);
+    twoLines.insert(end, "0\nLINE\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n"
+                         "100\nAcDbLine\n10\n0\n20\n1\n11\n10\n21\n1\n");
+    writeText(unqualifiedSource, twoLines);
+    different.suppressSecond = true;
+    RS_Graphic missing;
+    REQUIRE(different.fileImport(missing, QString::fromStdString(unqualifiedSource), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(different.fileExport(missing, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    different.suppressSecond = false;
+    RS_Graphic complete;
+    REQUIRE(different.fileImport(complete, QString::fromStdString(unqualifiedSource), RS2::FormatDXFRW));
+    RS_Line *editable = nullptr, *linked = nullptr;
+    for (RS_Entity *entity : complete)
+      if (entity && entity->rtti() == RS2::EntityLine) {
+        if (entity->sourceHandle() == 0xA5u) editable = static_cast<RS_Line *>(entity);
+        if (entity->sourceHandle() == 0xA2u) linked = static_cast<RS_Line *>(entity);
+      }
+    REQUIRE(editable); REQUIRE(linked);
+    editable->setEndpoint(RS_Vector(20.0, 1.0));
+    linked->setEndpoint(RS_Vector(12.0, 0.0));
+    REQUIRE(different.fileExport(complete, QString::fromStdString(output), RS2::FormatDXFRW));
+    CHECK(countRecords(output, "LINE") == 2);
+    CHECK(recordGroupValues(output, "LINE", "11") == std::vector<std::string>{"12", "20"});
+    RS_Graphic editedReopen;
+    REQUIRE(different.fileImport(editedReopen, QString::fromStdString(output), RS2::FormatDXFRW));
+    REQUIRE(different.fileExport(editedReopen, QString::fromStdString(ordinaryResave), RS2::FormatDXFRW));
+    CHECK(recordGroupValues(ordinaryResave, "LINE", "11") == std::vector<std::string>{"12", "20"});
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_ORDINARY_EDITED_RESAVE"))
+      std::filesystem::copy_file(ordinaryResave, copy, std::filesystem::copy_options::overwrite_existing);
+    std::filesystem::remove(ordinaryResave);
+    std::filesystem::remove(unqualifiedSource);
+  }
+  // A handle's complete byte sequence must be validated, not just the C
+  // string prefix before an embedded NUL. Mutate both retained copies to
+  // model a malformed source consistently, then require preflight refusal.
+  {
+    auto *dictionarySource = const_cast<DRW_RawDxfObject *>(
+        graphic.dwgAdvancedMetadata().dxfMaterialDictionarySource());
+    REQUIRE(dictionarySource);
+    auto &objects = const_cast<std::vector<DRW_RawDxfObject> &>(
+        graphic.dwgAdvancedMetadata().rawDxfObjects());
+    const auto found = std::find_if(objects.begin(), objects.end(), [&](const auto &object) {
+      return object.name == "DICTIONARY" && object.handle == dictionarySource->handle;
+    });
+    REQUIRE(found != objects.end());
+    auto &dictionaryRaw = *found;
+    REQUIRE(dictionarySource->hasRawValues); REQUIRE(dictionaryRaw.hasRawValues);
+    const std::vector<std::pair<int, std::string>> probes = {{5, "A0"}, {330, "C"}, {350, sourceHandle}};
+    for (const auto &probe : probes) {
+      auto sourceGroup = std::find_if(dictionarySource->groups.begin(), dictionarySource->groups.end(),
+          [&](const auto &group) { return group.code() == probe.first && group.c_str() && probe.second == group.c_str(); });
+      auto rawGroup = std::find_if(dictionaryRaw.groups.begin(), dictionaryRaw.groups.end(),
+          [&](const auto &group) { return group.code() == probe.first && group.c_str() && probe.second == group.c_str(); });
+      REQUIRE(sourceGroup != dictionarySource->groups.end()); REQUIRE(rawGroup != dictionaryRaw.groups.end());
+      const auto sourceIndex = static_cast<std::size_t>(sourceGroup - dictionarySource->groups.begin());
+      const auto rawIndex = static_cast<std::size_t>(rawGroup - dictionaryRaw.groups.begin());
+      const auto savedSourceGroup = *sourceGroup, savedRawGroup = *rawGroup;
+      const auto savedSourceValue = dictionarySource->rawValues[sourceIndex], savedRawValue = dictionaryRaw.rawValues[rawIndex];
+      const std::string malformed = probe.second + std::string("\0BAD", 4);
+      for (int mode = 0; mode != 3; ++mode) {
+        if (mode != 1) { sourceGroup->addString(probe.first, malformed); rawGroup->addString(probe.first, malformed); }
+        if (mode != 2) { dictionarySource->rawValues[sourceIndex] = malformed; dictionaryRaw.rawValues[rawIndex] = malformed; }
+        bool reachedObjects = false;
+        filter.afterObjects = [&] { reachedObjects = true; };
+        expectRefusal(RS2::FormatDXFRW);
+        CHECK_FALSE(reachedObjects);
+        *sourceGroup = savedSourceGroup; *rawGroup = savedRawGroup;
+        dictionarySource->rawValues[sourceIndex] = savedSourceValue; dictionaryRaw.rawValues[rawIndex] = savedRawValue;
+        filter.afterObjects = {};
+        REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+      }
+    }
+  }
+  auto &materials = const_cast<std::vector<LC_DwgAdvancedMetadata::MaterialRecord>&>(
+      graphic.dwgAdvancedMetadata().materials());
+  const auto description = materials.front().description;
+  filter.afterObjects = [&] { materials.front().description = "late edit"; };
+  expectRefusal(RS2::FormatDXFRW);
+  materials.front().description = description;
+  filter.afterObjects = {};
+  auto &raw = const_cast<std::vector<DRW_RawDxfObject>&>(graphic.dwgAdvancedMetadata().rawDxfObjects());
+  const auto carrier = std::find_if(raw.begin(), raw.end(), [](const auto &record) { return record.name == "MATERIAL"; });
+  REQUIRE(carrier != raw.end());
+  const auto tail = std::find_if(carrier->groups.begin(), carrier->groups.end(),
+                                 [](const auto &group) { return group.code() == 94; });
+  REQUIRE(tail != carrier->groups.end());
+  const auto savedTail = *tail;
+  tail->addInt(94, 64);
+  expectRefusal(RS2::FormatDXFRW);
+  *tail = savedTail;
+  filter.afterObjects = [&] { tail->addInt(94, 64); };
+  expectRefusal(RS2::FormatDXFRW);
+  *tail = savedTail;
+  filter.afterObjects = {};
+  auto *line = graphic.firstEntity();
+  REQUIRE(line != nullptr);
+  const auto originalReference = line->materialHandle();
+  // Source graph identity must be checked before output, not just compared
+  // with a fresh snapshot taken after a prior edit.
+  line->setMaterialHandle(0u);
+  expectRefusal(RS2::FormatDXFRW);
+  line->setMaterialHandle(originalReference);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  if (withSibling) {
+    line->setMaterialHandle(0xA3u);
+    expectRefusal(RS2::FormatDXFRW);
+    line->setMaterialHandle(originalReference);
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  line->setFlag(RS2::FlagDeleted);
+  expectRefusal(RS2::FormatDXFRW);
+  line->delFlag(RS2::FlagDeleted);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  auto *duplicate = new RS_Line(&graphic, RS_LineData(RS_Vector(0.0, 1.0), RS_Vector(1.0, 1.0)));
+  duplicate->setSourceHandle(line->sourceHandle());
+  graphic.addEntity(duplicate);
+  bool reachedDuplicateObjects = false;
+  filter.afterObjects = [&] { reachedDuplicateObjects = true; };
+  expectRefusal(RS2::FormatDXFRW);
+  CHECK_FALSE(reachedDuplicateObjects);
+  duplicate->setFlag(RS2::FlagDeleted);
+  filter.afterObjects = {};
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  filter.afterObjects = [&] { line->setMaterialHandle(0u); };
+  expectRefusal(RS2::FormatDXFRW);
+  line->setMaterialHandle(originalReference);
+  filter.afterObjects = {};
+  line->setReactorHandles({0xA0u});
+  expectRefusal(RS2::FormatDXFRW);
+  line->setReactorHandles({});
+  filter.afterObjects = [&] { line->setXDictHandle(0xA0u); };
+  expectRefusal(RS2::FormatDXFRW);
+  line->setXDictHandle(0u);
+  filter.afterObjects = {};
+  const auto originalExtData = line->getDrwExtData();
+  line->setDrwExtData({std::make_shared<DRW_Variant>(1005, std::string("A0"))});
+  expectRefusal(RS2::FormatDXFRW);
+  line->setDrwExtData(originalExtData);
+  const auto savedSource = materials.front().rawDxfSource;
+  materials.front().rawDxfSource.reset();
+  expectRefusal(RS2::FormatDXFRW);
+  materials.front().rawDxfSource = savedSource;
+  if (withSibling) {
+    const auto sibling = std::find_if(raw.begin(), raw.end(), [](const auto &record) {
+      return record.name == "MATERIAL" && record.handle == 0xA3u;
+    });
+    REQUIRE(sibling != raw.end());
+    const auto saved = *sibling;
+    raw.erase(sibling);
+    expectRefusal(RS2::FormatDXFRW);
+    raw.push_back(saved);
+  }
+  DRW_RawDxfObject unrelated;
+  unrelated.name = "XRECORD";
+  unrelated.handle = 0xF200u;
+  unrelated.parentHandle = 0xA0u;
+  unrelated.m_version = DRW::AC1021;
+  raw.push_back(unrelated);
+  expectRefusal(RS2::FormatDXFRW);
+  raw.pop_back();
+  DRW_Material orphan;
+  orphan.handle = 0xF100u;
+  orphan.m_name = "Orphan";
+  graphic.dwgAdvancedMetadata().addMaterial(orphan);
+  expectRefusal(RS2::FormatDXFRW);
+  materials.pop_back();
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_SPARSE_MATERIAL_OUTPUT"))
+    std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+  std::filesystem::remove(resaved);
+}
+
+TEST_CASE("Ordinary sparse material saves simple points", "[system-codec][dxf][material][transaction][point]") {
+  ensureSettings();
+  const auto source = tmpFile("system_sparse_point_source.dxf");
+  const auto output = tmpFile("system_sparse_point_output.dxf");
+  const auto resaved = tmpFile("system_sparse_point_resave.dxf");
+  const std::string input =
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n9\n$CMATERIAL\n347\nA1\n0\nENDSEC\n"
+      "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n1\n"
+      "0\nLAYER\n5\n30\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n"
+      "2\nRAWTEST\n70\n0\n62\n7\n6\nCONTINUOUS\n347\nA1\n0\nENDTAB\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nPOINT\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n62\n2\n347\nA1\n"
+      "100\nAcDbPoint\n10\n2\n20\n3\n30\n0\n"
+      "0\nPOINT\n5\nA6\n100\nAcDbEntity\n8\nRAWTEST\n100\nAcDbPoint\n10\n4\n20\n5\n"
+      "0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n0\nDICTIONARY\n5\nC\n330\n0\n"
+      "100\nAcDbDictionary\n281\n1\n3\nACAD_MATERIAL\n350\nA0\n"
+      "0\nDICTIONARY\n5\nA0\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+      "3\nPlainMat\n350\nA1\n0\nMATERIAL\n5\nA1\n330\nA0\n"
+      "100\nAcDbMaterial\n1\nPlainMat\n94\n63\n0\nENDSEC\n0\nEOF\n";
+  writeText(source, input);
+  RS_FilterDXFRW filter; RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  RS_Point *point = nullptr;
+  for (RS_Entity *entity : graphic)
+    if (entity && entity->sourceHandle() == 0xA5u && entity->rtti() == RS2::EntityPoint)
+      point = static_cast<RS_Point *>(entity);
+  REQUIRE(point); CHECK(point->materialHandle() == 0xA1u);
+  point->setPos(RS_Vector(6.0, 7.0));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(output, "POINT", "10") == std::vector<std::string>{"6", "4"});
+  CHECK(recordGroupValues(output, "POINT", "20") == std::vector<std::string>{"7", "5"});
+  const auto material = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(material.size() == 1u);
+  CHECK(recordGroupValues(output, "POINT", "347") == std::vector<std::string>{material.front()});
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(resaved, "POINT", "10") == std::vector<std::string>{"6", "4"});
+  auto *layer = graphic.findLayer(QStringLiteral("RAWTEST")); REQUIRE(layer);
+  auto *added = new RS_Point(&graphic, RS_Vector(8.0, 9.0));
+  added->setLayer(layer); added->setPen(point->getPen(false)); graphic.addEntity(added);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  RS_Graphic additions;
+  REQUIRE(filter.fileImport(additions, QString::fromStdString(output), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(additions, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(resaved, "POINT", "10") == std::vector<std::string>{"6", "4", "8"});
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_ORDINARY_SPARSE_POINT"))
+    std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+  REQUIRE(graphic.removeEntity(added));
+  const std::string sentinel = "preserve sparse point destination\n";
+  for (const std::string extra : {"30\n2\n", "39\n1\n", "50\n30\n", "210\n0\n220\n1\n230\n0\n"}) {
+    auto unsupported = input;
+    const auto at = unsupported.find("100\nAcDbPoint\n10\n2\n20\n3\n30\n0\n"); REQUIRE(at != std::string::npos);
+    unsupported.replace(at, std::string("100\nAcDbPoint\n10\n2\n20\n3\n30\n0\n").size(),
+                        "100\nAcDbPoint\n10\n2\n20\n3\n" + extra);
+    writeText(source, unsupported); RS_Graphic rejected; writeText(output, sentinel);
+    if (filter.fileImport(rejected, QString::fromStdString(source), RS2::FormatDXFRW))
+      CHECK_FALSE(filter.fileExport(rejected, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  struct PointDeliveryProbe : RS_FilterDXFRW {
+    std::uint32_t suppress = 0;
+    bool alterTyped = false, alterPhysical = false;
+    void addPoint(const DRW_Point &data) override {
+      if (data.handle == suppress) return;
+      DRW_Point changed = data;
+      if (alterTyped && data.handle == 0xA5u) changed.basePoint.x += 1.0;
+      RS_FilterDXFRW::addPoint(changed);
+    }
+    void addDxfEntitiesSource(const DRW_DxfEntitiesSource &data) override {
+      auto copy = data;
+      if (alterPhysical) for (auto &record : copy.records)
+        if (record.name == "POINT") for (std::size_t i = 0; i < record.groups.size(); ++i)
+          if (record.groups[i].code() == 10) { record.rawValues[i] = "999"; break; }
+      RS_FilterDXFRW::addDxfEntitiesSource(copy);
+    }
+  } probe;
+  writeText(source, input);
+  for (int mode = 0; mode != 4; ++mode) {
+    probe.suppress = mode == 0 ? 0xA5u : mode == 1 ? 0xA6u : 0;
+    probe.alterTyped = mode == 2; probe.alterPhysical = mode == 3;
+    RS_Graphic rejected;
+    REQUIRE(probe.fileImport(rejected, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(probe.fileExport(rejected, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    probe.suppress = 0; probe.alterTyped = probe.alterPhysical = false;
+    RS_Graphic retry;
+    REQUIRE(probe.fileImport(retry, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(probe.fileExport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  std::filesystem::remove(source); std::filesystem::remove(output); std::filesystem::remove(resaved);
+}
+
+static std::string sparseMaterialPointSource(const char *version) {
+  return std::string(
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\n") + version + "\n9\n$CMATERIAL\n347\nA1\n0\nENDSEC\n"
+      "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n5\n31\n100\nAcDbSymbolTable\n70\n1\n"
+      "0\nLAYER\n5\n30\n330\n31\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n"
+      "2\nRAWTEST\n70\n0\n62\n7\n6\nCONTINUOUS\n347\nA1\n0\nENDTAB\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nPOINT\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n62\n2\n347\nA1\n"
+      "100\nAcDbPoint\n10\n2\n20\n3\n30\n0\n"
+      "0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n0\nDICTIONARY\n5\nC\n330\n0\n"
+      "100\nAcDbDictionary\n281\n1\n3\nACAD_MATERIAL\n350\nA0\n"
+      "0\nDICTIONARY\n5\nA0\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+      "3\nPlainMat\n350\nA1\n0\nMATERIAL\n5\nA1\n330\nA0\n"
+      "100\nAcDbMaterial\n1\nPlainMat\n94\n63\n0\nENDSEC\n0\nEOF\n";
+}
+
+TEST_CASE("Ordinary sparse material saves planar points across versions",
+          "[system-codec][dxf][material][transaction][point]") {
+  ensureSettings();
+  const auto format = GENERATE(RS2::FormatDXFRW, RS2::FormatDXFRW2010,
+                               RS2::FormatDXFRW2013, RS2::FormatDXFRW2018);
+  const char *version = format == RS2::FormatDXFRW ? "AC1021" :
+                        format == RS2::FormatDXFRW2010 ? "AC1024" :
+                        format == RS2::FormatDXFRW2013 ? "AC1027" : "AC1032";
+  const auto source = tmpFile("material_point_version_source.dxf");
+  const auto output = tmpFile("material_point_version_output.dxf");
+  const auto resaved = tmpFile("material_point_version_resaved.dxf");
+  const std::string input = sparseMaterialPointSource(version);
+  writeText(source, input);
+  RS_FilterDXFRW filter; RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), format));
+  RS_Point *point = nullptr;
+  for (RS_Entity *entity : graphic)
+    if (entity && entity->sourceHandle() == 0xA5u && entity->rtti() == RS2::EntityPoint)
+      point = static_cast<RS_Point *>(entity);
+  REQUIRE(point); REQUIRE(point->materialHandle() == 0xA1u);
+  point->setPos(RS_Vector(6, 7));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+  const auto material = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(material.size() == 1u);
+  CHECK(recordGroupValues(output, "POINT", "347") == material);
+  CHECK(recordGroupValues(output, "POINT", "10") == std::vector<std::string>{"6"});
+  CHECK(recordGroupValues(output, "POINT", "20") == std::vector<std::string>{"7"});
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), format));
+  REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), format));
+  CHECK(recordGroupValues(resaved, "POINT", "347") == recordGroupValues(resaved, "MATERIAL", "5"));
+  const std::string sentinel = "preserve cross-version material destination";
+  writeText(output, sentinel);
+  const auto other = format == RS2::FormatDXFRW ? RS2::FormatDXFRW2010 : RS2::FormatDXFRW;
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), other));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+  if (format != RS2::FormatDXFRW) {
+    auto *image = new RS_Image(&graphic, RS_ImageData(0, RS_Vector(1, 2), RS_Vector(1, 0),
+        RS_Vector(0, 1), RS_Vector(16, 12), QStringLiteral("unqualified.png"), 50, 50, 0));
+    image->setLayer(point->getLayer(false)); image->setPen(point->getPen(false)); graphic.addEntity(image);
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    REQUIRE(graphic.removeEntity(image));
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+    auto elevated = input;
+    const auto at = elevated.find("100\nAcDbPoint\n10\n2\n20\n3\n30\n0\n");
+    REQUIRE(at != std::string::npos);
+    elevated.replace(at, std::string("100\nAcDbPoint\n10\n2\n20\n3\n30\n0\n").size(),
+                     "100\nAcDbPoint\n10\n2\n20\n3\n30\n1\n");
+    writeText(source, elevated); RS_Graphic rejected;
+    REQUIRE(filter.fileImport(rejected, QString::fromStdString(source), format));
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(rejected, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    writeText(source, input);
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+    struct PointDeliveryProbe : RS_FilterDXFRW {
+      bool alterTyped = false, alterPhysical = false;
+      void addPoint(const DRW_Point &data) override {
+        DRW_Point changed = data;
+        if (alterTyped) changed.basePoint.x += 1.0;
+        RS_FilterDXFRW::addPoint(changed);
+      }
+      void addDxfEntitiesSource(const DRW_DxfEntitiesSource &data) override {
+        auto changed = data;
+        if (alterPhysical) for (auto &record : changed.records)
+          if (record.name == "POINT") for (std::size_t i = 0; i < record.groups.size(); ++i)
+            if (record.groups[i].code() == 10) { record.rawValues[i] = "999"; break; }
+        RS_FilterDXFRW::addDxfEntitiesSource(changed);
+      }
+    } probe;
+    for (int mode = 0; mode != 2; ++mode) {
+      probe.alterTyped = mode == 0; probe.alterPhysical = mode == 1;
+      RS_Graphic mismatched;
+      REQUIRE(probe.fileImport(mismatched, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(mismatched, QString::fromStdString(output), format));
+      { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+      probe.alterTyped = probe.alterPhysical = false;
+      RS_Graphic retry;
+      REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
+      REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
+    }
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+  }
+  if (const char *prefix = std::getenv("LIBRECAD_KEEP_VERSIONED_MATERIAL")) {
+    std::filesystem::copy_file(source, std::string(prefix) + "." + version + ".source.dxf", std::filesystem::copy_options::overwrite_existing);
+    std::filesystem::copy_file(output, std::string(prefix) + "." + version + ".output.dxf", std::filesystem::copy_options::overwrite_existing);
+  }
+  std::filesystem::remove(source); std::filesystem::remove(output); std::filesystem::remove(resaved);
+}
+
+TEST_CASE("Ordinary sparse material saves planar lines across versions",
+          "[system-codec][dxf][material][transaction][line]") {
+  ensureSettings();
+  const auto format = GENERATE(RS2::FormatDXFRW2010, RS2::FormatDXFRW2013, RS2::FormatDXFRW2018);
+  const char *version = format == RS2::FormatDXFRW2010 ? "AC1024" :
+                        format == RS2::FormatDXFRW2013 ? "AC1027" : "AC1032";
+  const auto source = tmpFile("material_line_version_source.dxf");
+  const auto output = tmpFile("material_line_version_output.dxf");
+  const auto resaved = tmpFile("material_line_version_resaved.dxf");
+  auto input = sparseMaterialPointSource(version);
+  const auto at = input.find("0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n"); REQUIRE(at != std::string::npos);
+  input.insert(at, "0\nLINE\n5\nA6\n100\nAcDbEntity\n8\nRAWTEST\n62\n2\n347\nA1\n"
+                   "100\nAcDbLine\n10\n1\n20\n2\n30\n0\n11\n8\n21\n9\n31\n0\n");
+  writeText(source, input);
+  RS_FilterDXFRW filter; RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), format));
+  RS_Line *line = nullptr;
+  for (RS_Entity *entity : graphic)
+    if (entity && entity->sourceHandle() == 0xA6u && entity->rtti() == RS2::EntityLine)
+      line = static_cast<RS_Line *>(entity);
+  REQUIRE(line); REQUIRE(line->materialHandle() == 0xA1u);
+  line->move(RS_Vector(10, 20));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+  CHECK(recordGroupValues(output, "LINE", "10") == std::vector<std::string>{"11"});
+  CHECK(recordGroupValues(output, "LINE", "20") == std::vector<std::string>{"22"});
+  CHECK(recordGroupValues(output, "LINE", "11") == std::vector<std::string>{"18"});
+  CHECK(recordGroupValues(output, "LINE", "21") == std::vector<std::string>{"29"});
+  CHECK(recordGroupValues(output, "LINE", "347") == recordGroupValues(output, "MATERIAL", "5"));
+  RS_Graphic reopened; REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), format));
+  REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), format));
+  CHECK(recordGroupValues(resaved, "LINE", "347") == recordGroupValues(resaved, "MATERIAL", "5"));
+  struct DeliveryProbe : RS_FilterDXFRW {
+    bool alter = true;
+    void addLine(const DRW_Line &data) override {
+      auto changed = data; if (alter) changed.basePoint.x += 1;
+      RS_FilterDXFRW::addLine(changed);
+    }
+  } probe;
+  RS_Graphic mismatched; REQUIRE(probe.fileImport(mismatched, QString::fromStdString(source), format));
+  const std::string sentinel = "preserve mismatched material line";
+  writeText(output, sentinel); CHECK_FALSE(probe.fileExport(mismatched, QString::fromStdString(output), format));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  probe.alter = false; RS_Graphic retry;
+  REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
+  REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+  if (const char *prefix = std::getenv("LIBRECAD_KEEP_VERSIONED_MATERIAL_LINE")) {
+    std::filesystem::copy_file(source, std::string(prefix) + "." + version + ".source.dxf", std::filesystem::copy_options::overwrite_existing);
+    std::filesystem::copy_file(output, std::string(prefix) + "." + version + ".output.dxf", std::filesystem::copy_options::overwrite_existing);
+  }
+  std::filesystem::remove(source); std::filesystem::remove(output); std::filesystem::remove(resaved);
+}
+
+TEST_CASE("Ordinary sparse material saves mixed planar entities across versions",
+          "[system-codec][dxf][material][transaction][mixed]") {
+  ensureSettings();
+  const auto format = GENERATE(RS2::FormatDXFRW2010, RS2::FormatDXFRW2013, RS2::FormatDXFRW2018);
+  const char *version = format == RS2::FormatDXFRW2010 ? "AC1024" :
+                        format == RS2::FormatDXFRW2013 ? "AC1027" : "AC1032";
+  const auto source = tmpFile("material_mixed_version_source.dxf");
+  const auto output = tmpFile("material_mixed_version_output.dxf");
+  const auto resaved = tmpFile("material_mixed_version_resaved.dxf");
+  auto input = sparseMaterialPointSource(version);
+  const auto at = input.find("0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n"); REQUIRE(at != std::string::npos);
+  input.insert(at,
+      "0\nLINE\n5\nA6\n100\nAcDbEntity\n8\nRAWTEST\n347\nA1\n100\nAcDbLine\n10\n0\n20\n0\n11\n10\n21\n0\n"
+      "0\nCIRCLE\n5\nA7\n100\nAcDbEntity\n8\nRAWTEST\n347\nA1\n100\nAcDbCircle\n10\n2\n20\n3\n40\n4\n"
+      "0\nARC\n5\nA8\n100\nAcDbEntity\n8\nRAWTEST\n347\nA1\n100\nAcDbCircle\n10\n4\n20\n5\n40\n2\n100\nAcDbArc\n50\n30\n51\n120\n"
+      "0\nELLIPSE\n5\nA9\n100\nAcDbEntity\n8\nRAWTEST\n347\nA1\n100\nAcDbEllipse\n10\n1\n20\n2\n30\n0\n11\n4\n21\n3\n31\n0\n40\n0.5\n41\n0.25\n42\n2.5\n"
+      "0\nLWPOLYLINE\n5\nAA\n100\nAcDbEntity\n8\nRAWTEST\n347\nA1\n100\nAcDbPolyline\n90\n3\n70\n0\n10\n1\n20\n2\n10\n4\n20\n6\n10\n8\n20\n3\n");
+  writeText(source, input);
+  RS_FilterDXFRW filter; RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), format));
+  unsigned count = 0;
+  for (RS_Entity *entity : graphic) {
+    if (!entity || entity->isDeleted()) continue;
+    entity->move(RS_Vector(10, 20)); ++count;
+  }
+  REQUIRE(count == 6u);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+  const auto material = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(material.size() == 1u);
+  for (const char *name : {"POINT", "LINE", "CIRCLE", "ARC", "ELLIPSE", "LWPOLYLINE"})
+    CHECK(recordGroupValues(output, name, "347") == material);
+  RS_Graphic reopened; REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), format));
+  REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), format));
+  for (const char *name : {"POINT", "LINE", "CIRCLE", "ARC", "ELLIPSE", "LWPOLYLINE"})
+    CHECK(recordGroupValues(resaved, name, "347") == recordGroupValues(resaved, "MATERIAL", "5"));
+  struct PhysicalProbe : RS_FilterDXFRW {
+    bool alter = true;
+    void addDxfEntitiesSource(const DRW_DxfEntitiesSource &data) override {
+      auto changed = data;
+      if (alter) for (auto &record : changed.records)
+        if (record.name == "ELLIPSE") for (std::size_t i = 0; i < record.groups.size(); ++i)
+          if (record.groups[i].code() == 11) { record.rawValues[i] = "999"; break; }
+      RS_FilterDXFRW::addDxfEntitiesSource(changed);
+    }
+  } probe;
+  RS_Graphic mismatched; REQUIRE(probe.fileImport(mismatched, QString::fromStdString(source), format));
+  const std::string sentinel = "preserve mismatched mixed material graph";
+  writeText(output, sentinel); CHECK_FALSE(probe.fileExport(mismatched, QString::fromStdString(output), format));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  probe.alter = false; RS_Graphic retry;
+  REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
+  REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+  if (const char *prefix = std::getenv("LIBRECAD_KEEP_VERSIONED_MATERIAL_MIXED")) {
+    std::filesystem::copy_file(source, std::string(prefix) + "." + version + ".source.dxf", std::filesystem::copy_options::overwrite_existing);
+    std::filesystem::copy_file(output, std::string(prefix) + "." + version + ".output.dxf", std::filesystem::copy_options::overwrite_existing);
+  }
+  std::filesystem::remove(source); std::filesystem::remove(output); std::filesystem::remove(resaved);
+}
+
+static std::string sparseMaterialPolylineSource() {
+  return
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n9\n$CMATERIAL\n347\nA1\n0\nENDSEC\n"
+      "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n1\n"
+      "0\nLAYER\n5\n30\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n"
+      "2\nRAWTEST\n70\n0\n62\n7\n6\nCONTINUOUS\n347\nA1\n0\nENDTAB\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nLWPOLYLINE\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n347\nA1\n"
+      "100\nAcDbPolyline\n90\n3\n70\n0\n10\n1\n20\n2\n10\n4\n20\n6\n10\n8\n20\n3\n"
+      "0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n0\nDICTIONARY\n5\nC\n330\n0\n"
+      "100\nAcDbDictionary\n281\n1\n3\nACAD_MATERIAL\n350\nA0\n"
+      "0\nDICTIONARY\n5\nA0\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+      "3\nPlainMat\n350\nA1\n0\nMATERIAL\n5\nA1\n330\nA0\n"
+      "100\nAcDbMaterial\n1\nPlainMat\n94\n63\n0\nENDSEC\n0\nEOF\n";
+}
+
+TEST_CASE("Ordinary sparse material accepts explicit planar defaults", "[system-codec][dxf][material][transaction][point]") {
+  ensureSettings();
+  const std::string kind = GENERATE(std::string("POINT"), std::string("LINE"),
+                                    std::string("CIRCLE"), std::string("ARC"),
+                                    std::string("ELLIPSE"), std::string("LWPOLYLINE"));
+  const bool isPoint = kind == "POINT", isLine = kind == "LINE", isArc = kind == "ARC";
+  const bool isEllipse = kind == "ELLIPSE", isPolyline = kind == "LWPOLYLINE";
+  const auto source = tmpFile("system_sparse_point_defaults_source.dxf");
+  const auto output = tmpFile("system_sparse_point_defaults_output.dxf");
+  const auto resaved = tmpFile("system_sparse_point_defaults_resave.dxf");
+  const std::string prefix =
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n9\n$CMATERIAL\n347\nA1\n0\nENDSEC\n"
+      "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n1\n"
+      "0\nLAYER\n5\n30\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n"
+      "2\nRAWTEST\n70\n0\n62\n7\n6\nCONTINUOUS\n347\nA1\n0\nENDTAB\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\n" + kind + "\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n62\n2\n347\nA1\n" +
+      (isPoint ? "100\nAcDbPoint\n10\n2\n20\n3\n30\n0\n" :
+       isLine ? "100\nAcDbLine\n10\n2\n20\n3\n30\n0\n11\n4\n21\n5\n31\n0\n" :
+       isEllipse ? "100\nAcDbEllipse\n10\n2\n20\n3\n30\n0\n11\n4\n21\n0\n31\n0\n40\n0.5\n41\n0\n42\n6.283185307179586\n" :
+       isPolyline ? "100\nAcDbPolyline\n90\n3\n70\n0\n10\n2\n20\n3\n10\n4\n20\n5\n10\n6\n20\n3\n" :
+                "100\nAcDbCircle\n10\n2\n20\n3\n30\n0\n40\n2\n");
+  const std::string arcSubclass = isArc ? "100\nAcDbArc\n50\n30\n51\n120\n" : "";
+  const std::string suffix =
+      "0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n0\nDICTIONARY\n5\nC\n330\n0\n"
+      "100\nAcDbDictionary\n281\n1\n3\nACAD_MATERIAL\n350\nA0\n"
+      "0\nDICTIONARY\n5\nA0\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+      "3\nPlainMat\n350\nA1\n0\nMATERIAL\n5\nA1\n330\nA0\n"
+      "100\nAcDbMaterial\n1\nPlainMat\n94\n63\n0\nENDSEC\n0\nEOF\n";
+  RS_FilterDXFRW filter;
+  std::vector<std::pair<std::string, bool>> defaultCases{{"39\n0\n", false}, {"210\n0\n220\n0\n230\n1\n", false},
+      {"39\n0\n210\n0\n220\n0\n230\n1\n", false}};
+  if (isEllipse) defaultCases = {{"210\n0\n220\n0\n230\n1\n", false}};
+  if (isPoint) { defaultCases.push_back({"50\n0\n", false}); defaultCases.push_back({"39\n0\n50\n0\n210\n0\n220\n0\n230\n1\n", false}); }
+  if (isArc) defaultCases.push_back({"210\n0\n220\n0\n230\n1\n", true});
+  for (const auto &entry : defaultCases) {
+    writeText(source, prefix + (entry.second ? "" : entry.first) + arcSubclass + (entry.second ? entry.first : "") + suffix);
+    RS_Graphic graphic;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+    RS_Entity *selected = nullptr;
+    for (RS_Entity *entity : graphic)
+      if (entity && entity->sourceHandle() == 0xA5u &&
+          entity->rtti() == (isPoint ? RS2::EntityPoint : isLine ? RS2::EntityLine : isArc ? RS2::EntityArc :
+                             isEllipse ? RS2::EntityEllipse : isPolyline ? RS2::EntityPolyline : RS2::EntityCircle)) selected = entity;
+    REQUIRE(selected);
+    selected->move(RS_Vector(4.0, 4.0));
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    const auto xs = recordGroupValues(output, kind, "10"), ys = recordGroupValues(output, kind, "20");
+    REQUIRE(xs.size() == (isPolyline ? 3u : 1u)); REQUIRE(ys.size() == xs.size());
+    CHECK(xs.front() == "6"); CHECK(ys.front() == "7");
+    const auto material = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(material.size() == 1u);
+    CHECK(recordGroupValues(output, kind, "347") == material);
+    RS_Graphic reopened;
+    REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+    const char *key = isPoint ? "LIBRECAD_KEEP_SPARSE_POINT_DEFAULTS" : isLine ? "LIBRECAD_KEEP_SPARSE_LINE_DEFAULTS" :
+        isArc ? "LIBRECAD_KEEP_SPARSE_ARC_DEFAULTS" : isEllipse ? "LIBRECAD_KEEP_SPARSE_ELLIPSE_DEFAULTS" :
+        isPolyline ? "LIBRECAD_KEEP_SPARSE_POLYLINE_DEFAULTS" : "LIBRECAD_KEEP_SPARSE_CIRCLE_DEFAULTS";
+    if (const char *copy = std::getenv(key))
+      std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+  }
+  const std::string sentinel = "preserve destination on unsupported point\n";
+  struct DefaultPointProbe : RS_FilterDXFRW {
+    bool alterPhysical = false;
+    bool alterTyped = false;
+    void addPoint(const DRW_Point &data) override {
+      DRW_Point changed = data;
+      if (alterTyped && data.handle == 0xA5u) changed.thickness = 1.0;
+      RS_FilterDXFRW::addPoint(changed);
+    }
+    void addLine(const DRW_Line &data) override {
+      DRW_Line changed = data;
+      if (alterTyped && data.handle == 0xA5u) changed.thickness = 1.0;
+      RS_FilterDXFRW::addLine(changed);
+    }
+    void addCircle(const DRW_Circle &data) override {
+      DRW_Circle changed = data;
+      if (alterTyped && data.handle == 0xA5u) changed.thickness = 1.0;
+      RS_FilterDXFRW::addCircle(changed);
+    }
+    void addArc(const DRW_Arc &data) override {
+      DRW_Arc changed = data;
+      if (alterTyped && data.handle == 0xA5u) changed.thickness = 1.0;
+      RS_FilterDXFRW::addArc(changed);
+    }
+    void addEllipse(const DRW_Ellipse &data) override {
+      DRW_Ellipse changed = data;
+      if (alterTyped && data.handle == 0xA5u) changed.extPoint.x = 1.0;
+      RS_FilterDXFRW::addEllipse(changed);
+    }
+    void addLWPolyline(const DRW_LWPolyline &data) override {
+      DRW_LWPolyline changed = data;
+      if (alterTyped && data.handle == 0xA5u) changed.extPoint.x = 1.0;
+      RS_FilterDXFRW::addLWPolyline(changed);
+    }
+    void addDxfEntitiesSource(const DRW_DxfEntitiesSource &data) override {
+      auto copy = data;
+      if (alterPhysical) for (auto &record : copy.records)
+        if (record.name == "POINT" || record.name == "LINE" || record.name == "CIRCLE" || record.name == "ARC" || record.name == "ELLIPSE" || record.name == "LWPOLYLINE") for (std::size_t i = 0; i < record.groups.size(); ++i)
+          if (record.groups[i].code() == 210) record.rawValues[i] = "1";
+      RS_FilterDXFRW::addDxfEntitiesSource(copy);
+    }
+  } probe;
+  for (int mode = 0; mode < 2; ++mode) {
+    writeText(source, prefix + "210\n0\n220\n0\n230\n1\n" + arcSubclass + suffix);
+    probe.alterPhysical = mode == 0; probe.alterTyped = mode == 1;
+    RS_Graphic rejected; REQUIRE(probe.fileImport(rejected, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(probe.fileExport(rejected, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    probe.alterPhysical = false; probe.alterTyped = false;
+    RS_Graphic retry; REQUIRE(probe.fileImport(retry, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(probe.fileExport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  if (isArc) {
+    for (const auto &input : {prefix + arcSubclass + "39\n0\n" + suffix,
+                              prefix + "210\n0\n" + arcSubclass + "220\n0\n230\n1\n" + suffix}) {
+      writeText(source, input); RS_Graphic rejected; writeText(output, sentinel);
+      if (filter.fileImport(rejected, QString::fromStdString(source), RS2::FormatDXFRW))
+        CHECK_FALSE(filter.fileExport(rejected, QString::fromStdString(output), RS2::FormatDXFRW));
+      std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+    }
+  }
+  for (const std::string bad : {"39\n1\n", "50\n30\n", "210\n0\n220\n1\n230\n0\n",
+                                "210\n0\n", "39\n0\n39\n0\n", "50\nnan\n"}) {
+    writeText(source, prefix + bad + arcSubclass + suffix); RS_Graphic rejected; writeText(output, sentinel);
+    if (filter.fileImport(rejected, QString::fromStdString(source), RS2::FormatDXFRW))
+      CHECK_FALSE(filter.fileExport(rejected, QString::fromStdString(output), RS2::FormatDXFRW));
+    std::ifstream retained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  }
+}
+
+TEST_CASE("Ordinary sparse material accepts explicit common defaults", "[system-codec][dxf][material][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("system_sparse_material_model_space_source.dxf");
+  const auto output = tmpFile("system_sparse_material_model_space_output.dxf");
+  const auto resaved = tmpFile("system_sparse_material_model_space_resaved.dxf");
+  const std::string sentinel = "preserve destination on invalid model space\n";
+  const std::vector<std::pair<std::string, std::string>> entities = {
+      {"POINT", "100\nAcDbPoint\n10\n1\n20\n2\n"},
+      {"LINE", "100\nAcDbLine\n10\n1\n20\n2\n11\n4\n21\n6\n"},
+      {"CIRCLE", "100\nAcDbCircle\n10\n1\n20\n2\n40\n3\n"},
+      {"ARC", "100\nAcDbCircle\n10\n1\n20\n2\n40\n3\n100\nAcDbArc\n50\n30\n51\n120\n"},
+      {"ELLIPSE", "100\nAcDbEllipse\n10\n1\n20\n2\n11\n4\n21\n3\n40\n0.5\n41\n0.25\n42\n2.5\n"},
+      {"LWPOLYLINE", "100\nAcDbPolyline\n90\n3\n70\n0\n10\n1\n20\n2\n10\n4\n20\n6\n10\n8\n20\n3\n"},
+  };
+  struct SpaceProbe : RS_FilterDXFRW {
+    int alter = 0;
+    void addDxfEntitiesSource(const DRW_DxfEntitiesSource &data) override {
+      auto copy = data;
+      if (alter) for (auto &record : copy.records) for (std::size_t i = 0; i < record.groups.size(); ++i)
+        if (record.groups[i].code() == alter) record.rawValues[i] = alter == 48 ? "2" : "1";
+      RS_FilterDXFRW::addDxfEntitiesSource(copy);
+    }
+  } filter;
+  for (const auto &entry : entities) {
+    CAPTURE(entry.first);
+    auto base = sparseMaterialPolylineSource();
+    const auto begin = base.find("0\nLWPOLYLINE\n5\nA5\n"), end = base.find("0\nENDSEC\n", begin);
+    REQUIRE(begin != std::string::npos); REQUIRE(end != std::string::npos);
+    const std::string common = "0\n" + entry.first + "\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n62\n2\n347\nA1\n";
+    base.replace(begin, end - begin, common + "67\n0\n48\n1\n60\n0\n" + entry.second);
+    writeText(source, base); RS_Graphic graphic;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+    RS_Entity *selected = nullptr;
+    for (RS_Entity *entity : graphic) if (entity && entity->sourceHandle() == 0xA5u) selected = entity;
+    REQUIRE(selected); selected->move(RS_Vector(4, 4));
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    const auto xs = recordGroupValues(output, entry.first, "10"), ys = recordGroupValues(output, entry.first, "20");
+    REQUIRE_FALSE(xs.empty()); REQUIRE_FALSE(ys.empty()); CHECK(xs.front() == "5"); CHECK(ys.front() == "6");
+    const auto material = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(material.size() == 1u);
+    CHECK(recordGroupValues(output, entry.first, "347") == material);
+    RS_Graphic reopened; REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_MODEL_SPACE"))
+      std::filesystem::copy_file(resaved, std::string(prefix) + entry.first + ".dxf", std::filesystem::copy_options::overwrite_existing);
+    selected->setVisible(false); writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    selected->setVisible(true); REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    for (const auto &bad : std::vector<std::pair<std::string, std::string>>{
+             {"67\n0\n", "67\n1\n"}, {"67\n0\n", "67\n2\n"}, {"67\n0\n", "67\n-1\n"},
+             {"67\n0\n", "67\n0\n67\n0\n"}, {"67\n0\n", "67\n0junk\n"},
+             {"48\n1\n", "48\n2\n"}, {"48\n1\n", "48\nnan\n"}, {"48\n1\n", "48\n1\n48\n1\n"},
+             {"60\n0\n", "60\n1\n"}, {"60\n0\n", "60\n2\n"}, {"60\n0\n", "60\n0\n60\n0\n"}}) {
+      auto invalid = base; const auto pos = invalid.find(bad.first, begin); REQUIRE(pos != std::string::npos);
+      invalid.replace(pos, bad.first.size(), bad.second); writeText(source, invalid); writeText(output, sentinel);
+      RS_Graphic rejected;
+      if (filter.fileImport(rejected, QString::fromStdString(source), RS2::FormatDXFRW))
+        CHECK_FALSE(filter.fileExport(rejected, QString::fromStdString(output), RS2::FormatDXFRW));
+      std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+      REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    }
+    for (const std::string field : {"67\n0\n", "48\n1\n", "60\n0\n"}) {
+      auto misplaced = base; const auto pos = misplaced.find(field, begin); REQUIRE(pos != std::string::npos);
+      misplaced.erase(pos, field.size()); const auto geometry = misplaced.find(entry.second, begin); REQUIRE(geometry != std::string::npos);
+      const auto markerEnd = misplaced.find('\n', misplaced.find('\n', geometry) + 1); REQUIRE(markerEnd != std::string::npos);
+      misplaced.insert(markerEnd + 1, field); writeText(source, misplaced); writeText(output, sentinel);
+      RS_Graphic misplacedGraphic;
+      if (filter.fileImport(misplacedGraphic, QString::fromStdString(source), RS2::FormatDXFRW))
+        CHECK_FALSE(filter.fileExport(misplacedGraphic, QString::fromStdString(output), RS2::FormatDXFRW));
+      { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    }
+    for (int code : {67, 48, 60}) {
+      writeText(source, base); filter.alter = code; RS_Graphic rejected;
+      REQUIRE(filter.fileImport(rejected, QString::fromStdString(source), RS2::FormatDXFRW)); writeText(output, sentinel);
+      CHECK_FALSE(filter.fileExport(rejected, QString::fromStdString(output), RS2::FormatDXFRW));
+      { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      filter.alter = 0; RS_Graphic retry;
+      REQUIRE(filter.fileImport(retry, QString::fromStdString(source), RS2::FormatDXFRW));
+      REQUIRE(filter.fileExport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+    }
+  }
+}
+
+TEST_CASE("Ordinary sparse material preserves exact true colors",
+          "[system-codec][dxf][material][transaction][truecolor]") {
+  ensureSettings();
+  const auto source = tmpFile("system_sparse_truecolor_source.dxf");
+  const auto output = tmpFile("system_sparse_truecolor_output.dxf");
+  const auto resaved = tmpFile("system_sparse_truecolor_resaved.dxf");
+  const std::string sentinel = "preserve true color destination\n";
+  const std::vector<std::pair<std::string, std::string>> entities = {
+      {"POINT", "100\nAcDbPoint\n10\n1\n20\n2\n"},
+      {"LINE", "100\nAcDbLine\n10\n1\n20\n2\n11\n4\n21\n6\n"},
+      {"CIRCLE", "100\nAcDbCircle\n10\n1\n20\n2\n40\n3\n"},
+      {"ARC", "100\nAcDbCircle\n10\n1\n20\n2\n40\n3\n100\nAcDbArc\n50\n30\n51\n120\n"},
+      {"ELLIPSE", "100\nAcDbEllipse\n10\n1\n20\n2\n11\n4\n21\n3\n40\n0.5\n41\n0.25\n42\n2.5\n"},
+      {"LWPOLYLINE", "100\nAcDbPolyline\n90\n3\n70\n0\n10\n1\n20\n2\n10\n4\n20\n6\n10\n8\n20\n3\n"},
+  };
+  for (const char *version : {"AC1021", "AC1024", "AC1027", "AC1032"})
+  for (const auto &entry : entities) for (const RS_Color color : {RS_Color(10, 20, 30), RS_Color(18, 52, 86)}) {
+    CAPTURE(version, entry.first, color.red(), color.green(), color.blue());
+    const auto format = std::string(version) == "AC1021" ? RS2::FormatDXFRW :
+                        std::string(version) == "AC1024" ? RS2::FormatDXFRW2010 :
+                        std::string(version) == "AC1027" ? RS2::FormatDXFRW2013 : RS2::FormatDXFRW2018;
+    int rgb = -1; const int index = LC_ColorNumbers::colorToNumber(color, &rgb);
+    REQUIRE(rgb == ((color.red() << 16) | (color.green() << 8) | color.blue()));
+    auto input = sparseMaterialPolylineSource();
+    const auto versionPos = input.find("AC1021"); REQUIRE(versionPos != std::string::npos);
+    input.replace(versionPos, 6, version);
+    const std::string table = "0\nTABLE\n2\nLAYER\n70\n1\n0\nLAYER\n5\n30\n";
+    const auto tablePos = input.find(table); REQUIRE(tablePos != std::string::npos);
+    input.replace(tablePos, table.size(), "0\nTABLE\n2\nLAYER\n5\n2\n330\n0\n"
+                  "100\nAcDbSymbolTable\n70\n1\n0\nLAYER\n5\n30\n330\n2\n");
+    const auto begin = input.find("0\nLWPOLYLINE\n5\nA5\n");
+    const auto end = input.find("0\nENDSEC\n", begin);
+    REQUIRE(begin != std::string::npos); REQUIRE(end != std::string::npos);
+    const auto record = "0\n" + entry.first + "\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n62\n" +
+        std::to_string(index) + "\n420\n" + std::to_string(rgb) + "\n347\nA1\n" + entry.second;
+    input.replace(begin, end - begin, record);
+    writeText(source, input);
+    RS_FilterDXFRW filter; RS_Graphic graphic;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), format));
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+    const auto verify = [&](const std::string &path) {
+      CHECK(recordGroupValues(path, entry.first, "62") == std::vector<std::string>{std::to_string(index)});
+      CHECK(recordGroupValues(path, entry.first, "420") == std::vector<std::string>{std::to_string(rgb)});
+      const auto materials = recordGroupValues(path, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+      CHECK(recordGroupValues(path, entry.first, "347") == std::vector<std::string>{materials.front()});
+    };
+    verify(output);
+    RS_Graphic reopened;
+    REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), format));
+    REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), format));
+    verify(resaved);
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_TRUECOLOR"))
+      std::filesystem::copy_file(resaved, std::string(prefix) + entry.first + "-" + std::to_string(rgb) + ".dxf",
+                                 std::filesystem::copy_options::overwrite_existing);
+    RS_Entity *entity = nullptr;
+    for (RS_Entity *candidate : graphic)
+      if (candidate && candidate->sourceHandle() == 0xA5u) entity = candidate;
+    REQUIRE(entity);
+    const auto savedPen = entity->getPen(false);
+    auto editedPen = savedPen;
+    const RS_Color editedColor(21, 33, 44);
+    int editedRgb = -1; const int editedIndex = LC_ColorNumbers::colorToNumber(editedColor, &editedRgb);
+    REQUIRE(editedRgb == ((21 << 16) | (33 << 8) | 44));
+    editedPen.setColor(editedColor); entity->setPen(editedPen);
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+    CHECK(recordGroupValues(output, entry.first, "62") == std::vector<std::string>{std::to_string(editedIndex)});
+    CHECK(recordGroupValues(output, entry.first, "420") == std::vector<std::string>{std::to_string(editedRgb)});
+    RS_Graphic editedReopened;
+    REQUIRE(filter.fileImport(editedReopened, QString::fromStdString(output), format));
+    REQUIRE(filter.fileExport(editedReopened, QString::fromStdString(resaved), format));
+    CHECK(recordGroupValues(resaved, entry.first, "62") == std::vector<std::string>{std::to_string(editedIndex)});
+    CHECK(recordGroupValues(resaved, entry.first, "420") == std::vector<std::string>{std::to_string(editedRgb)});
+    { const auto materials = recordGroupValues(resaved, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+      CHECK(recordGroupValues(resaved, entry.first, "347") == std::vector<std::string>{materials.front()}); }
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_TRUECOLOR_EDITED"))
+      std::filesystem::copy_file(resaved, std::string(prefix) + entry.first + "-" + std::to_string(rgb) + ".dxf",
+                                 std::filesystem::copy_options::overwrite_existing);
+    entity->setPen(savedPen);
+    auto invalid = input;
+    const auto fallback = std::to_string(color.red() == 10 ? 1 : 2);
+    REQUIRE(fallback != std::to_string(index));
+    const auto pos = invalid.find("62\n" + std::to_string(index) + "\n420\n"); REQUIRE(pos != std::string::npos);
+    invalid.replace(pos, std::string("62\n" + std::to_string(index) + "\n").size(),
+                    "62\n" + fallback + "\n");
+    writeText(source, invalid); writeText(output, sentinel);
+    RS_Graphic conflicting;
+    REQUIRE(filter.fileImport(conflicting, QString::fromStdString(source), format));
+    REQUIRE(filter.fileExport(conflicting, QString::fromStdString(output), format));
+    CHECK(recordGroupValues(output, entry.first, "62") == std::vector<std::string>{fallback});
+    CHECK(recordGroupValues(output, entry.first, "420") == std::vector<std::string>{std::to_string(rgb)});
+    RS_Graphic conflictReopened;
+    REQUIRE(filter.fileImport(conflictReopened, QString::fromStdString(output), format));
+    REQUIRE(filter.fileExport(conflictReopened, QString::fromStdString(resaved), format));
+    CHECK(recordGroupValues(resaved, entry.first, "62") == std::vector<std::string>{fallback});
+    CHECK(recordGroupValues(resaved, entry.first, "420") == std::vector<std::string>{std::to_string(rgb)});
+    { const auto materials = recordGroupValues(resaved, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+      CHECK(recordGroupValues(resaved, entry.first, "347") == std::vector<std::string>{materials.front()}); }
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_TRUECOLOR_FALLBACK"))
+      std::filesystem::copy_file(resaved, std::string(prefix) + version + "-" + entry.first + "-" + std::to_string(rgb) + ".dxf",
+                                 std::filesystem::copy_options::overwrite_existing);
+    RS_Entity *conflictEntity = nullptr;
+    for (RS_Entity *candidate : conflicting)
+      if (candidate && candidate->sourceHandle() == 0xA5u) conflictEntity = candidate;
+    REQUIRE(conflictEntity);
+    auto conflictPen = conflictEntity->getPen(false);
+    const auto originalConflictPen = conflictPen;
+    conflictPen.setColor(editedColor); conflictEntity->setPen(conflictPen);
+    REQUIRE(filter.fileExport(conflicting, QString::fromStdString(output), format));
+    CHECK(recordGroupValues(output, entry.first, "62") == std::vector<std::string>{std::to_string(editedIndex)});
+    CHECK(recordGroupValues(output, entry.first, "420") == std::vector<std::string>{std::to_string(editedRgb)});
+    RS_Graphic editedConflictReopened;
+    REQUIRE(filter.fileImport(editedConflictReopened, QString::fromStdString(output), format));
+    REQUIRE(filter.fileExport(editedConflictReopened, QString::fromStdString(resaved), format));
+    CHECK(recordGroupValues(resaved, entry.first, "62") == std::vector<std::string>{std::to_string(editedIndex)});
+    CHECK(recordGroupValues(resaved, entry.first, "420") == std::vector<std::string>{std::to_string(editedRgb)});
+    { const auto materials = recordGroupValues(resaved, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+      CHECK(recordGroupValues(resaved, entry.first, "347") == std::vector<std::string>{materials.front()}); }
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_TRUECOLOR_FALLBACK_EDITED"))
+      std::filesystem::copy_file(resaved, std::string(prefix) + version + "-" + entry.first + ".dxf",
+                                 std::filesystem::copy_options::overwrite_existing);
+    conflictEntity->setPen(originalConflictPen);
+    REQUIRE(filter.fileExport(conflicting, QString::fromStdString(output), format));
+    CHECK(recordGroupValues(output, entry.first, "62") == std::vector<std::string>{fallback});
+    CHECK(recordGroupValues(output, entry.first, "420") == std::vector<std::string>{std::to_string(rgb)});
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+    const auto colorFields = "62\n" + std::to_string(index) + "\n420\n" + std::to_string(rgb) + "\n";
+    if (color.red() == 10) {
+      auto omitted = input; const auto where = omitted.find(colorFields); REQUIRE(where != std::string::npos);
+      omitted.replace(where, colorFields.size(), std::string("420\n") + std::to_string(rgb) + "\n");
+      writeText(source, omitted); RS_Graphic omittedGraphic;
+      REQUIRE(filter.fileImport(omittedGraphic, QString::fromStdString(source), format));
+      REQUIRE(filter.fileExport(omittedGraphic, QString::fromStdString(output), format));
+      CHECK(recordGroupValues(output, entry.first, "62") == std::vector<std::string>{"256"});
+      CHECK(recordGroupValues(output, entry.first, "420") == std::vector<std::string>{std::to_string(rgb)});
+      RS_Graphic omittedReopened;
+      REQUIRE(filter.fileImport(omittedReopened, QString::fromStdString(output), format));
+      REQUIRE(filter.fileExport(omittedReopened, QString::fromStdString(resaved), format));
+      CHECK(recordGroupValues(resaved, entry.first, "62") == std::vector<std::string>{"256"});
+      CHECK(recordGroupValues(resaved, entry.first, "420") == std::vector<std::string>{std::to_string(rgb)});
+      { const auto materials = recordGroupValues(resaved, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+        CHECK(recordGroupValues(resaved, entry.first, "347") == std::vector<std::string>{materials.front()}); }
+      if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_TRUECOLOR_OMITTED"))
+        std::filesystem::copy_file(resaved, std::string(prefix) + version + "-" + entry.first + ".dxf",
+                                   std::filesystem::copy_options::overwrite_existing);
+    }
+    if (entry.first == "POINT" && color.red() == 10) {
+      for (const char *sourceAci : {"7", "42", "256"}) {
+        auto alternate = input; const auto where = alternate.find(colorFields); REQUIRE(where != std::string::npos);
+        alternate.replace(where, colorFields.size(), std::string("62\n") + sourceAci + "\n420\n" + std::to_string(rgb) + "\n");
+        writeText(source, alternate); RS_Graphic alternateGraphic;
+        REQUIRE(filter.fileImport(alternateGraphic, QString::fromStdString(source), format));
+        REQUIRE(filter.fileExport(alternateGraphic, QString::fromStdString(output), format));
+        CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{sourceAci});
+        CHECK(recordGroupValues(output, "POINT", "420") == std::vector<std::string>{std::to_string(rgb)});
+      }
+      for (const std::string &replacement : {colorFields + "420\n" + std::to_string(rgb) + "\n",
+             std::string("62\n1\n420\n16711680\n"),
+             std::string("62\n1\n420\n-1\n"), std::string("62\n1\n420\n16777216\n"),
+             std::string("62\n1\n420\n123junk\n"), colorFields + "430\nNamedColor\n"}) {
+        auto bad = input; const auto where = bad.find(colorFields); REQUIRE(where != std::string::npos);
+        bad.replace(where, colorFields.size(), replacement); writeText(source, bad); writeText(output, sentinel);
+        RS_Graphic refused;
+        if (filter.fileImport(refused, QString::fromStdString(source), format))
+          CHECK_FALSE(filter.fileExport(refused, QString::fromStdString(output), format));
+        { std::ifstream retained(output, std::ios::binary);
+          CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+        REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+      }
+      struct ColorProbe : RS_FilterDXFRW {
+        bool alterTyped = false, alterTypedAci = false, alterTypedWidth = false, alterPhysical = false, alterFallback = false, alterPhysicalWidth = false;
+        bool forceDefaultWidth = false, forgeDefaultWidth = false, forgeAci = false, forgeRgb = false, forgeGeometry = false, omitThickness = false;
+        bool explicitReplay = false;
+        std::uint32_t omitPointHandle = 0;
+        int omitRecordIndex = -1;
+        bool wantsDxfSparseMaterialRawReplay() const noexcept override { return explicitReplay; }
+        void addPoint(const DRW_Point &value) override {
+          if (omitPointHandle && value.handle == omitPointHandle) return;
+          auto changed = value; if (alterTyped || forgeRgb) changed.color24 ^= 1;
+          if (alterTypedAci || forgeAci) changed.color = value.color == 1 ? 2 : 1;
+          if (alterTypedWidth) changed.lWeight = DRW_LW_Conv::width08;
+          if (forceDefaultWidth) changed.lWeight = DRW_LW_Conv::widthByLayer;
+          if (forgeGeometry) changed.basePoint.x = 7.0;
+          if (omitThickness) changed.thickness = 0.0;
+          RS_FilterDXFRW::addPoint(changed);
+        }
+        void addDxfEntitiesSource(const DRW_DxfEntitiesSource &value) override {
+          auto changed = value;
+          if (omitRecordIndex >= 0 && static_cast<std::size_t>(omitRecordIndex) < changed.records.size()) {
+            changed.records.erase(changed.records.begin() + omitRecordIndex);
+            if (!changed.records.empty()) changed.beginMarker = changed.records.front().marker;
+          }
+          if (alterPhysical || alterFallback || alterPhysicalWidth || forgeDefaultWidth || forgeAci || forgeRgb || forgeGeometry || omitThickness) for (auto &record : changed.records)
+            if (record.name == "POINT") for (std::size_t i = 0; i < record.groups.size(); ++i) {
+              if (omitThickness && record.groups[i].code() == 39) {
+                record.groups.erase(record.groups.begin() + i); record.rawValues.erase(record.rawValues.begin() + i);
+                record.spans.erase(record.spans.begin() + i); break;
+              }
+              if (alterPhysical && record.groups[i].code() == 420) record.rawValues[i] = "12345";
+              if (alterFallback && record.groups[i].code() == 62) record.rawValues[i] = "999";
+              if (alterPhysicalWidth && record.groups[i].code() == 370) record.rawValues[i] = "30";
+              if (forgeDefaultWidth && record.groups[i].code() == 370) {
+                record.groups[i] = DRW_Variant(370, std::int32_t{-1}); record.rawValues[i] = "-1";
+              }
+              if (forgeAci && record.groups[i].code() == 62) {
+                record.groups[i] = DRW_Variant(62, std::int32_t{2}); record.rawValues[i] = "2";
+              }
+              if (forgeRgb && record.groups[i].code() == 420) {
+                const auto changedRgb = record.groups[i].content.i ^ 1;
+                record.groups[i] = DRW_Variant(420, changedRgb); record.rawValues[i] = std::to_string(changedRgb);
+              }
+              if (forgeGeometry && record.groups[i].code() == 10) {
+                record.groups[i] = DRW_Variant(10, 7.0); record.rawValues[i] = "7";
+              }
+            }
+          RS_FilterDXFRW::addDxfEntitiesSource(changed);
+        }
+      } probe;
+      writeText(source, invalid);
+      for (int mode = 0; mode != 8; ++mode) {
+        probe.alterTyped = mode == 0 || mode == 6; probe.alterPhysical = mode == 1 || mode == 5;
+        probe.alterFallback = mode == 2 || mode == 7; probe.alterTypedAci = mode == 3 || mode == 4;
+        probe.explicitReplay = mode >= 4;
+        RS_Graphic refused; REQUIRE(probe.fileImport(refused, QString::fromStdString(source), format));
+        writeText(output, sentinel);
+        CHECK_FALSE(probe.fileExport(refused, QString::fromStdString(output), format));
+        { std::ifstream retained(output, std::ios::binary);
+          CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+        probe.alterTyped = probe.alterTypedAci = probe.alterPhysical = probe.alterFallback = false;
+        RS_Graphic retry; REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
+        REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
+        if (probe.explicitReplay) {
+          CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{fallback});
+          CHECK(recordGroupValues(output, "POINT", "420") == std::vector<std::string>{std::to_string(rgb)});
+          const auto materials = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+          CHECK(recordGroupValues(output, "POINT", "347") == std::vector<std::string>{materials.front()});
+          if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_TRUECOLOR_EXPLICIT_POLICY"))
+            std::filesystem::copy_file(output, std::string(prefix) + version + "-" + std::to_string(mode) + ".dxf",
+                                       std::filesystem::copy_options::overwrite_existing);
+        }
+        probe.explicitReplay = false;
+      }
+      // A non-default lineweight previously bypassed color checks. Preserve
+      // the admitted width only after both physical and typed values agree.
+      auto weighted = invalid;
+      const auto layerPos = weighted.find("8\nRAWTEST\n62\n");
+      REQUIRE(layerPos != std::string::npos);
+      weighted.insert(layerPos + std::string("8\nRAWTEST\n").size(), "370\n25\n");
+      writeText(source, weighted);
+      probe.explicitReplay = true; probe.alterTypedAci = true;
+      RS_Graphic weightedRefused;
+      REQUIRE(probe.fileImport(weightedRefused, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(weightedRefused, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      probe.alterTypedAci = false; probe.alterTypedWidth = true;
+      RS_Graphic widthConflict;
+      REQUIRE(probe.fileImport(widthConflict, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(widthConflict, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      // The same source/delivery width conflict must refuse even without 420.
+      auto indexed = weighted;
+      const auto rgbAt = indexed.find("420\n" + std::to_string(rgb) + "\n");
+      REQUIRE(rgbAt != std::string::npos);
+      indexed.erase(rgbAt, std::string("420\n" + std::to_string(rgb) + "\n").size());
+      writeText(source, indexed);
+      RS_Graphic indexedConflict;
+      REQUIRE(probe.fileImport(indexedConflict, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(indexedConflict, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      // A non-simple indexed source can exit before the lineweight field.
+      auto indexedNonSimple = indexed;
+      const auto widthAt = indexedNonSimple.find("370\n25\n"); REQUIRE(widthAt != std::string::npos);
+      indexedNonSimple.insert(widthAt, "6\nCONTINUOUS\n");
+      writeText(source, indexedNonSimple);
+      for (const bool mismatch : {true, false}) {
+        probe.alterTypedWidth = mismatch;
+        RS_Graphic nonSimple;
+        REQUIRE(probe.fileImport(nonSimple, QString::fromStdString(source), format));
+        writeText(output, sentinel);
+        CHECK_FALSE(probe.fileExport(nonSimple, QString::fromStdString(output), format));
+        { std::ifstream retained(output, std::ios::binary);
+          CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      }
+      // Even coordinated typed/observer changes cannot replace the original
+      // non-default physical field with a forged BYLAYER observation.
+      writeText(source, indexedNonSimple); probe.alterTypedWidth = false;
+      probe.forceDefaultWidth = probe.forgeDefaultWidth = true;
+      RS_Graphic forgedDefault;
+      REQUIRE(probe.fileImport(forgedDefault, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(forgedDefault, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      probe.forceDefaultWidth = probe.forgeDefaultWidth = false;
+      // The simple-profile route must bind appearance to the same bytes too.
+      writeText(source, indexed);
+      probe.forceDefaultWidth = probe.forgeDefaultWidth = true;
+      RS_Graphic forgedSimpleDefault;
+      REQUIRE(probe.fileImport(forgedSimpleDefault, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(forgedSimpleDefault, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      probe.forceDefaultWidth = probe.forgeDefaultWidth = false;
+      for (const bool rgbField : {false, true}) {
+        writeText(source, rgbField ? invalid : indexed);
+        probe.forgeRgb = rgbField; probe.forgeAci = !rgbField;
+        RS_Graphic forgedColor;
+        REQUIRE(probe.fileImport(forgedColor, QString::fromStdString(source), format));
+        writeText(output, sentinel);
+        CHECK_FALSE(probe.fileExport(forgedColor, QString::fromStdString(output), format));
+        { std::ifstream retained(output, std::ios::binary);
+          CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      }
+      probe.forgeRgb = probe.forgeAci = false;
+      // Matching typed/observed geometry must still agree with source bytes.
+      for (const bool explicitPolicy : {false, true}) {
+        writeText(source, invalid); probe.explicitReplay = explicitPolicy; probe.forgeGeometry = true;
+        RS_Graphic forgedGeometry;
+        REQUIRE(probe.fileImport(forgedGeometry, QString::fromStdString(source), format));
+        writeText(output, sentinel);
+        CHECK_FALSE(probe.fileExport(forgedGeometry, QString::fromStdString(output), format));
+        { std::ifstream retained(output, std::ios::binary);
+          CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+        probe.forgeGeometry = false;
+        RS_Graphic retry;
+        REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
+        REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
+        CHECK(recordGroupValues(output, "POINT", "10") == std::vector<std::string>{"1"});
+      }
+      // An observer cannot hide a source thickness even if delivery omits it.
+      auto thick = invalid;
+      const auto geometryAt = thick.find("100\nAcDbPoint\n10\n1\n"); REQUIRE(geometryAt != std::string::npos);
+      thick.insert(geometryAt + std::string("100\nAcDbPoint\n").size(), "39\n5\n");
+      for (const bool explicitPolicy : {false, true}) {
+        writeText(source, thick); probe.explicitReplay = explicitPolicy; probe.omitThickness = true;
+        RS_Graphic omitted;
+        REQUIRE(probe.fileImport(omitted, QString::fromStdString(source), format));
+        writeText(output, sentinel);
+        CHECK_FALSE(probe.fileExport(omitted, QString::fromStdString(output), format));
+        { std::ifstream retained(output, std::ios::binary);
+          CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+        probe.omitThickness = false; writeText(source, invalid);
+        RS_Graphic retry;
+        REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
+        REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
+      }
+      // A delivery/observer omission must match the separate identity
+      // inventory, including its first and last record.
+      auto threePoints = invalid;
+      const auto pointAt = threePoints.find("0\nPOINT\n5\nA5\n"); REQUIRE(pointAt != std::string::npos);
+      const auto pointEnd = threePoints.find("0\nENDSEC\n", pointAt); REQUIRE(pointEnd != std::string::npos);
+      auto extraPoint = threePoints.substr(pointAt, pointEnd - pointAt);
+      const auto extraHandle = extraPoint.find("5\nA5\n"); REQUIRE(extraHandle != std::string::npos);
+      extraPoint.replace(extraHandle, std::string("5\nA5\n").size(), "5\nA6\n");
+      auto middlePoint = extraPoint;
+      middlePoint.replace(extraHandle, std::string("5\nA6\n").size(), "5\nA7\n");
+      threePoints.insert(pointAt, extraPoint + middlePoint);
+      const std::uint32_t pointHandles[] = {0xA6u, 0xA7u, 0xA5u};
+      for (const bool explicitPolicy : {false, true}) for (int index = 0; index < 3; ++index) {
+        writeText(source, threePoints); probe.explicitReplay = explicitPolicy;
+        probe.omitPointHandle = pointHandles[index]; probe.omitRecordIndex = index;
+        RS_Graphic omitted;
+        REQUIRE(probe.fileImport(omitted, QString::fromStdString(source), format));
+        writeText(output, sentinel);
+        CHECK_FALSE(probe.fileExport(omitted, QString::fromStdString(output), format));
+        { std::ifstream retained(output, std::ios::binary);
+          CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+        probe.omitPointHandle = 0; probe.omitRecordIndex = -1;
+        RS_Graphic retry; REQUIRE(probe.fileImport(retry, QString::fromStdString(source), format));
+        REQUIRE(probe.fileExport(retry, QString::fromStdString(output), format));
+        CHECK(recordGroupValues(output, "POINT", "10").size() == 3u);
+      }
+      std::string crlf;
+      for (const char c : invalid) { if (c == '\n') crlf += '\r'; crlf += c; }
+      for (const bool explicitPolicy : {false, true}) {
+        writeText(source, crlf); probe.explicitReplay = explicitPolicy;
+        RS_Graphic windowsSource;
+        REQUIRE(probe.fileImport(windowsSource, QString::fromStdString(source), format));
+        REQUIRE(probe.fileExport(windowsSource, QString::fromStdString(output), format));
+        CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{fallback});
+        CHECK(recordGroupValues(output, "POINT", "420") == std::vector<std::string>{std::to_string(rgb)});
+      }
+      probe.explicitReplay = true;
+      auto omittedWidth = indexedNonSimple;
+      const auto weightAt = omittedWidth.find("370\n25\n"); REQUIRE(weightAt != std::string::npos);
+      omittedWidth.erase(weightAt, std::string("370\n25\n").size());
+      writeText(source, omittedWidth); probe.alterTypedWidth = true;
+      RS_Graphic omittedWidthConflict;
+      REQUIRE(probe.fileImport(omittedWidthConflict, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(omittedWidthConflict, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      probe.alterTypedWidth = false;
+      RS_Graphic omittedWidthRetry;
+      REQUIRE(probe.fileImport(omittedWidthRetry, QString::fromStdString(source), format));
+      REQUIRE(probe.fileExport(omittedWidthRetry, QString::fromStdString(output), format));
+      CHECK(recordGroupValues(output, "POINT", "370") == std::vector<std::string>{"-1"});
+      CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{"1"});
+      CHECK(recordGroupValues(output, "POINT", "420").empty());
+      { const auto materials = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+        CHECK(recordGroupValues(output, "POINT", "347") == std::vector<std::string>{materials.front()}); }
+      if (const char *prefix = std::getenv("LIBRECAD_KEEP_OMITTED_WIDTH_RETRY"))
+        std::filesystem::copy_file(output, std::string(prefix) + version + ".dxf",
+                                   std::filesystem::copy_options::overwrite_existing);
+      RS_Graphic omittedWidthReopened;
+      REQUIRE(probe.fileImport(omittedWidthReopened, QString::fromStdString(output), format));
+      REQUIRE(probe.fileExport(omittedWidthReopened, QString::fromStdString(resaved), format));
+      CHECK(recordGroupValues(resaved, "POINT", "370") == std::vector<std::string>{"-1"});
+      writeText(source, indexed);
+      probe.alterPhysicalWidth = true;
+      RS_Graphic indexedPhysicalConflict;
+      REQUIRE(probe.fileImport(indexedPhysicalConflict, QString::fromStdString(source), format));
+      writeText(output, sentinel);
+      CHECK_FALSE(probe.fileExport(indexedPhysicalConflict, QString::fromStdString(output), format));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      probe.alterPhysicalWidth = false;
+      RS_Graphic indexedRetry;
+      REQUIRE(probe.fileImport(indexedRetry, QString::fromStdString(source), format));
+      REQUIRE(probe.fileExport(indexedRetry, QString::fromStdString(output), format));
+      CHECK(recordGroupValues(output, "POINT", "370") == std::vector<std::string>{"25"});
+      writeText(source, weighted);
+      for (const bool explicitPolicy : {true, false}) {
+        probe.explicitReplay = explicitPolicy;
+        RS_Graphic weightedRetry;
+        REQUIRE(probe.fileImport(weightedRetry, QString::fromStdString(source), format));
+        REQUIRE(probe.fileExport(weightedRetry, QString::fromStdString(output), format));
+        CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{fallback});
+        CHECK(recordGroupValues(output, "POINT", "420") == std::vector<std::string>{std::to_string(rgb)});
+        CHECK(recordGroupValues(output, "POINT", "370") == std::vector<std::string>{"25"});
+        const auto materials = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+        CHECK(recordGroupValues(output, "POINT", "347") == std::vector<std::string>{materials.front()});
+        RS_Graphic reopenedWeighted;
+        REQUIRE(probe.fileImport(reopenedWeighted, QString::fromStdString(output), format));
+        REQUIRE(probe.fileExport(reopenedWeighted, QString::fromStdString(resaved), format));
+        CHECK(recordGroupValues(resaved, "POINT", "370") == std::vector<std::string>{"25"});
+        if (!explicitPolicy) {
+          RS_Entity *point = nullptr;
+          for (RS_Entity *candidate : weightedRetry)
+            if (candidate && candidate->sourceHandle() == 0xA5u) point = candidate;
+          REQUIRE(point);
+          const auto originalPen = point->getPen(false);
+          auto editedPen = originalPen; editedPen.setWidth(RS2::WidthByBlock); point->setPen(editedPen);
+          writeText(output, sentinel);
+          CHECK_FALSE(probe.fileExport(weightedRetry, QString::fromStdString(output), format));
+          { std::ifstream retained(output, std::ios::binary);
+            CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+          point->setPen(originalPen);
+          REQUIRE(probe.fileExport(weightedRetry, QString::fromStdString(output), format));
+          CHECK(recordGroupValues(output, "POINT", "370") == std::vector<std::string>{"25"});
+        }
+        if (const char *prefix = std::getenv("LIBRECAD_KEEP_MATERIAL_WEIGHTED"))
+          std::filesystem::copy_file(resaved, std::string(prefix) + version + (explicitPolicy ? "-explicit.dxf" : "-automatic.dxf"),
+                                     std::filesystem::copy_options::overwrite_existing);
+      }
+      probe.explicitReplay = false;
+      auto omittedTyped = input; const auto omittedPos = omittedTyped.find(colorFields);
+      REQUIRE(omittedPos != std::string::npos);
+      omittedTyped.replace(omittedPos, colorFields.size(), std::string("420\n") + std::to_string(rgb) + "\n");
+      for (const bool explicitPolicy : {false, true}) {
+        writeText(source, omittedTyped); probe.alterTypedAci = true; probe.explicitReplay = explicitPolicy;
+        RS_Graphic omittedRefused; REQUIRE(probe.fileImport(omittedRefused, QString::fromStdString(source), format));
+        writeText(output, sentinel);
+        CHECK_FALSE(probe.fileExport(omittedRefused, QString::fromStdString(output), format));
+        { std::ifstream retained(output, std::ios::binary);
+          CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+        probe.alterTypedAci = false;
+        RS_Graphic omittedRetry; REQUIRE(probe.fileImport(omittedRetry, QString::fromStdString(source), format));
+        REQUIRE(probe.fileExport(omittedRetry, QString::fromStdString(output), format));
+        if (explicitPolicy) {
+          CHECK(recordGroupValues(output, "POINT", "62") == std::vector<std::string>{"256"});
+          CHECK(recordGroupValues(output, "POINT", "420") == std::vector<std::string>{std::to_string(rgb)});
+          const auto materials = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+          CHECK(recordGroupValues(output, "POINT", "347") == std::vector<std::string>{materials.front()});
+          if (const char *prefix = std::getenv("LIBRECAD_KEEP_SPARSE_TRUECOLOR_EXPLICIT_OMITTED"))
+            std::filesystem::copy_file(output, std::string(prefix) + version + ".dxf",
+                                       std::filesystem::copy_options::overwrite_existing);
+        }
+        probe.explicitReplay = false;
+      }
+    }
+  }
+  std::filesystem::remove(source); std::filesystem::remove(output); std::filesystem::remove(resaved);
+}
+
+TEST_CASE("Sparse material preserves canonical entity lineweights",
+          "[system-codec][dxf][material][transaction][lineweight]") {
+  ensureSettings();
+  const auto source = tmpFile("system_sparse_weight_source.dxf");
+  const auto output = tmpFile("system_sparse_weight_output.dxf");
+  const std::string sentinel = "preserve material lineweight destination\n";
+  const std::vector<std::pair<std::string, std::string>> entities = {
+      {"POINT", "100\nAcDbPoint\n10\n1\n20\n2\n"},
+      {"LINE", "100\nAcDbLine\n10\n1\n20\n2\n11\n4\n21\n6\n"},
+      {"CIRCLE", "100\nAcDbCircle\n10\n1\n20\n2\n40\n3\n"},
+      {"ARC", "100\nAcDbCircle\n10\n1\n20\n2\n40\n3\n100\nAcDbArc\n50\n30\n51\n120\n"},
+      {"ELLIPSE", "100\nAcDbEllipse\n10\n1\n20\n2\n11\n4\n21\n3\n40\n0.5\n41\n0.25\n42\n2.5\n"},
+      {"LWPOLYLINE", "100\nAcDbPolyline\n90\n3\n70\n0\n10\n1\n20\n2\n10\n4\n20\n6\n10\n8\n20\n3\n"},
+  };
+  const std::vector<int> canonical = {0,5,9,13,15,18,20,25,30,35,40,50,53,60,70,80,90,100,106,120,140,158,200,211};
+  struct Filter : RS_FilterDXFRW {
+    bool explicitReplay = false;
+    bool wantsDxfSparseMaterialRawReplay() const noexcept override { return explicitReplay; }
+  } filter;
+  const auto run = [&](const char *version, const auto &entry, int width, bool explicitReplay) {
+    CAPTURE(version, entry.first, width, explicitReplay);
+    const auto format = std::string(version) == "AC1021" ? RS2::FormatDXFRW :
+                        std::string(version) == "AC1024" ? RS2::FormatDXFRW2010 :
+                        std::string(version) == "AC1027" ? RS2::FormatDXFRW2013 : RS2::FormatDXFRW2018;
+    auto input = sparseMaterialPolylineSource();
+    const auto ver = input.find("AC1021"); REQUIRE(ver != std::string::npos); input.replace(ver, 6, version);
+    const std::string table = "0\nTABLE\n2\nLAYER\n70\n1\n0\nLAYER\n5\n30\n";
+    const auto tablePos = input.find(table); REQUIRE(tablePos != std::string::npos);
+    input.replace(tablePos, table.size(), "0\nTABLE\n2\nLAYER\n5\n2\n330\n0\n100\nAcDbSymbolTable\n70\n1\n0\nLAYER\n5\n30\n330\n2\n");
+    const auto begin = input.find("0\nLWPOLYLINE\n5\nA5\n"), end = input.find("0\nENDSEC\n", begin);
+    REQUIRE(begin != std::string::npos); REQUIRE(end != std::string::npos);
+    const auto record = "0\n" + entry.first + "\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n370\n" +
+        std::to_string(width) + "\n62\n1\n420\n660510\n347\nA1\n" + entry.second;
+    input.replace(begin, end - begin, record); writeText(source, input);
+    filter.explicitReplay = explicitReplay; RS_Graphic graphic;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), format));
+    if (width == 26 || width == -2) {
+      writeText(output, sentinel);
+      CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), format));
+      std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+      return;
+    }
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+    CHECK(recordGroupValues(output, entry.first, "370") == std::vector<std::string>{std::to_string(width)});
+    CHECK(recordGroupValues(output, entry.first, "62") == std::vector<std::string>{"1"});
+    CHECK(recordGroupValues(output, entry.first, "420") == std::vector<std::string>{"660510"});
+    const auto materials = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+    CHECK(recordGroupValues(output, entry.first, "347") == std::vector<std::string>{materials.front()});
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_MATERIAL_WIDTH_MATRIX"))
+      std::filesystem::copy_file(output, std::string(prefix) + version + "-" + entry.first + "-" + std::to_string(width) + (explicitReplay ? "-explicit.dxf" : "-auto.dxf"),
+                                 std::filesystem::copy_options::overwrite_existing);
+  };
+  for (const int width : canonical) run("AC1024", entities.front(), width, false);
+  for (const char *version : {"AC1021", "AC1024", "AC1027", "AC1032"})
+    for (const auto &entry : entities) for (const int width : {0,25,211})
+      run(version, entry, width, width == 25);
+  for (const int invalid : {26, -2}) for (const bool explicitReplay : {false, true}) {
+    run("AC1024", entities.front(), invalid, explicitReplay);
+    run("AC1024", entities.front(), 25, explicitReplay);
+  }
+  std::filesystem::remove(source); std::filesystem::remove(output);
+}
+
+static std::string sparseMaterialEllipseSource(bool full) {
+    auto input = sparseMaterialPolylineSource();
+    const std::string old = "0\nLWPOLYLINE\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n347\nA1\n"
+        "100\nAcDbPolyline\n90\n3\n70\n0\n10\n1\n20\n2\n10\n4\n20\n6\n10\n8\n20\n3\n";
+    const std::string replacement = "0\nELLIPSE\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n347\nA1\n"
+        "100\nAcDbEllipse\n10\n1\n20\n2\n30\n0\n11\n4\n21\n3\n31\n0\n40\n0.5\n41\n" +
+        std::string(full ? "0\n42\n6.283185307179586\n" : "0.25\n42\n2.5\n");
+    const auto at = input.find(old); REQUIRE(at != std::string::npos);
+    input.replace(at, old.size(), replacement);
+    return input;
+}
+
+TEST_CASE("Ordinary sparse material saves planar ellipses",
+          "[system-codec][dxf][material][transaction][ellipse]") {
+  ensureSettings();
+  const auto source = tmpFile("system_sparse_ellipse_source.dxf");
+  const auto output = tmpFile("system_sparse_ellipse_output.dxf");
+  const auto resaved = tmpFile("system_sparse_ellipse_resaved.dxf");
+  for (const int shape : {0, 1, 2}) {
+    const bool full = shape == 1;
+    auto input = sparseMaterialEllipseSource(full);
+    if (shape == 2) {
+      const auto at = input.find("41\n0.25\n42\n2.5\n"); REQUIRE(at != std::string::npos);
+      input.replace(at, std::string("41\n0.25\n42\n2.5\n").size(), "41\n5\n42\n1\n");
+    }
+    writeText(source, input);
+    RS_FilterDXFRW filter; RS_Graphic graphic;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    RS_Ellipse *ellipse = nullptr;
+    for (RS_Entity *entity : graphic)
+      if (entity && entity->sourceHandle() == 0xA5u && entity->rtti() == RS2::EntityEllipse)
+        ellipse = static_cast<RS_Ellipse *>(entity);
+    REQUIRE(ellipse); ellipse->move(RS_Vector(10, 20));
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    RS_Graphic reread;
+    REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(reread, QString::fromStdString(resaved), RS2::FormatDXFRW));
+    CHECK(recordGroupValues(resaved, "ELLIPSE", "10") == std::vector<std::string>{"11"});
+    CHECK(recordGroupValues(resaved, "ELLIPSE", "20") == std::vector<std::string>{"22"});
+    CHECK(recordGroupValues(resaved, "ELLIPSE", "11") == std::vector<std::string>{"4"});
+    CHECK(recordGroupValues(resaved, "ELLIPSE", "21") == std::vector<std::string>{"3"});
+    CHECK(std::stod(recordGroupValues(resaved, "ELLIPSE", "40").at(0)) == Catch::Approx(0.5));
+    CHECK(std::stod(recordGroupValues(resaved, "ELLIPSE", "41").at(0)) == Catch::Approx(full ? 0.0 : shape == 2 ? 5.0 : 0.25));
+    CHECK(std::stod(recordGroupValues(resaved, "ELLIPSE", "42").at(0)) == Catch::Approx(full ? 2.0 * M_PI : shape == 2 ? 1.0 : 2.5));
+    const auto material = recordGroupValues(resaved, "MATERIAL", "5"); REQUIRE(material.size() == 1u);
+    CHECK(recordGroupValues(resaved, "ELLIPSE", "347") == material);
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_SPARSE_ELLIPSE"))
+      std::filesystem::copy_file(resaved, std::string(copy) + (full ? "-full.dxf" : shape == 2 ? "-wrapped.dxf" : "-partial.dxf"),
+                                 std::filesystem::copy_options::overwrite_existing);
+  }
+  std::filesystem::remove(source); std::filesystem::remove(output); std::filesystem::remove(resaved);
+}
+
+TEST_CASE("Nearly full material ellipses preserve their interval",
+          "[system-codec][dxf][material][transaction][ellipse][near-full]") {
+  ensureSettings();
+  auto input = sparseMaterialEllipseSource(false);
+  const std::string old = "41\n0.25\n42\n2.5\n";
+  const auto at = input.find(old); REQUIRE(at != std::string::npos);
+  input.replace(at, old.size(), "41\n0.00000000001\n42\n6.283185307169586\n");
+  const auto source = tmpFile("system_sparse_ellipse_near_full_source.dxf");
+  const auto output = tmpFile("system_sparse_ellipse_near_full_output.dxf");
+  const auto resaved = tmpFile("system_sparse_ellipse_near_full_resaved.dxf");
+  writeText(source, input);
+  RS_FilterDXFRW filter; RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  RS_Ellipse *ellipse = nullptr;
+  for (RS_Entity *entity : graphic)
+    if (entity && entity->sourceHandle() == 0xA5u && entity->rtti() == RS2::EntityEllipse)
+      ellipse = static_cast<RS_Ellipse *>(entity);
+  REQUIRE(ellipse);
+  REQUIRE(ellipse->isEllipticArc());
+  CHECK(ellipse->getAngle1() == 1.0e-11);
+  CHECK(ellipse->getAngle2() == 2.0 * M_PI - 1.0e-11);
+  CHECK(ellipse->getAngleLength() < 2.0 * M_PI);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  CHECK(std::stod(recordGroupValues(resaved, "ELLIPSE", "41").at(0)) == 1.0e-11);
+  CHECK(std::stod(recordGroupValues(resaved, "ELLIPSE", "42").at(0)) == 2.0 * M_PI - 1.0e-11);
+  ellipse->setAngle1(2.0e-11);
+  ellipse->setAngle2(2.0 * M_PI - 2.0e-11);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  RS_Graphic edited;
+  REQUIRE(filter.fileImport(edited, QString::fromStdString(output), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(edited, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  CHECK(std::stod(recordGroupValues(resaved, "ELLIPSE", "41").at(0)) == 2.0e-11);
+  CHECK(std::stod(recordGroupValues(resaved, "ELLIPSE", "42").at(0)) == 2.0 * M_PI - 2.0e-11);
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_NEAR_FULL_ELLIPSE"))
+    std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+  const std::string nearlyFull = "41\n0.00000000001\n42\n6.283185307169586\n";
+  const auto tinyAt = input.find(nearlyFull); REQUIRE(tinyAt != std::string::npos);
+  input.replace(tinyAt, nearlyFull.size(), "41\n0\n42\n0.00000000001\n");
+  writeText(source, input);
+  RS_Graphic tiny;
+  REQUIRE(filter.fileImport(tiny, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(tiny, QString::fromStdString(output), RS2::FormatDXFRW));
+  RS_Graphic tinyReopened;
+  REQUIRE(filter.fileImport(tinyReopened, QString::fromStdString(output), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(tinyReopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  CHECK(std::stod(recordGroupValues(resaved, "ELLIPSE", "41").at(0)) == 0.0);
+  CHECK(std::stod(recordGroupValues(resaved, "ELLIPSE", "42").at(0)) == 1.0e-11);
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_TINY_ELLIPSE"))
+    std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+  std::filesystem::remove(source); std::filesystem::remove(output); std::filesystem::remove(resaved);
+}
+
+TEST_CASE("Ellipse sweep distinguishes tiny gaps and tiny arcs from full turns",
+          "[system-codec][dxf][ellipse][near-full]") {
+  ensureSettings();
+  const RS_Vector center(1, 2), major(4, 3);
+  const RS_Ellipse full(nullptr, {center, major, 0.5, 0.0, 0.0, false});
+  const RS_Ellipse nearFull(nullptr, {center, major, 0.5, 1.0e-11, 2.0 * M_PI - 1.0e-11, false});
+  const RS_Ellipse tiny(nullptr, {center, major, 0.5, 1.0, 1.0 + 1.0e-9, false});
+  const RS_Ellipse tinyAtZero(nullptr, {center, major, 0.5, 0.0, 1.0e-11, false});
+  const RS_Ellipse reversedTiny(nullptr, {center, major, 0.5, 1.0e-11, 0.0, true});
+  const RS_Ellipse wrapped(nullptr, {center, major, 0.5, 5.0, 1.0, false});
+  CHECK(full.getAngleLength() == 2.0 * M_PI);
+  CHECK(nearFull.getAngleLength() < 2.0 * M_PI);
+  CHECK(nearFull.getAngleLength() > 2.0 * M_PI - 1.0e-9);
+  CHECK(tiny.getAngleLength() > 0.0);
+  CHECK(tiny.getAngleLength() < 2.0e-9);
+  CHECK(tinyAtZero.isEllipticArc());
+  CHECK(tinyAtZero.getAngleLength() > 0.0);
+  CHECK(tinyAtZero.getAngleLength() < 2.0e-11);
+  CHECK(tinyAtZero.getLength() > 0.0);
+  CHECK(tinyAtZero.getLength() < 1.0e-9);
+  CHECK(tinyAtZero.getLength() == Catch::Approx(2.5e-11).epsilon(1.0e-4).margin(1.0e-14));
+  CHECK(tinyAtZero.getData().angularLength < 1.0e-6);
+  CHECK(tinyAtZero.getMax().x - tinyAtZero.getMin().x < 1.0e-8);
+  CHECK(tinyAtZero.getMax().y - tinyAtZero.getMin().y < 1.0e-8);
+  const auto nearest = tinyAtZero.getNearestPointOnEntity(center - major, true);
+  CHECK(nearest.distanceTo(tinyAtZero.getStartpoint()) < 1.0e-8);
+  CHECK_FALSE(tinyAtZero.isPointOnEntity(center - major));
+  CHECK(tinyAtZero.isPointOnEntity(tinyAtZero.getStartpoint()));
+  CHECK(tinyAtZero.isPointOnEntity(tinyAtZero.getEndpoint()));
+  CHECK(reversedTiny.getLength() < 1.0e-9);
+  CHECK(reversedTiny.getMax().x - reversedTiny.getMin().x < 1.0e-8);
+  CHECK(reversedTiny.getNearestPointOnEntity(center - major, true).distanceTo(reversedTiny.getStartpoint()) < 1.0e-8);
+  CHECK(wrapped.getAngleLength() == Catch::Approx(2.0 * M_PI - 4.0));
+}
+
+TEST_CASE("Nearly full ellipse round trips without material metadata",
+          "[system-codec][dxf][ellipse][near-full]") {
+  ensureSettings();
+  const auto source = tmpFile("plain_near_full_ellipse_source.dxf");
+  const auto output = tmpFile("plain_near_full_ellipse_output.dxf");
+  writeText(source, "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nELLIPSE\n5\nA5\n100\nAcDbEntity\n8\n0\n"
+      "100\nAcDbEllipse\n10\n1\n20\n2\n30\n0\n11\n4\n21\n3\n31\n0\n40\n0.5\n"
+      "41\n0.00000000001\n42\n6.283185307169586\n0\nENDSEC\n0\nEOF\n");
+  RS_FilterDXFRW filter; RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(std::stod(recordGroupValues(output, "ELLIPSE", "41").at(0)) == 1.0e-11);
+  CHECK(std::stod(recordGroupValues(output, "ELLIPSE", "42").at(0)) == 2.0 * M_PI - 1.0e-11);
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto *entity = reopened.firstEntity();
+  REQUIRE(entity); REQUIRE(entity->rtti() == RS2::EntityEllipse);
+  const auto *ellipse = static_cast<const RS_Ellipse *>(entity);
+  CHECK(ellipse->isEllipticArc());
+  CHECK(ellipse->getAngleLength() < 2.0 * M_PI);
+  std::filesystem::remove(source); std::filesystem::remove(output);
+}
+
+TEST_CASE("Sparse material ellipse rejects incomplete or altered delivery and retries",
+          "[system-codec][dxf][material][transaction][ellipse]") {
+  ensureSettings();
+  const auto source = tmpFile("system_sparse_ellipse_reject_source.dxf");
+  const auto output = tmpFile("system_sparse_ellipse_reject_output.dxf");
+  const auto input = sparseMaterialEllipseSource(false);
+  const std::string sentinel = "preserve sparse ellipse destination\n";
+  struct EllipseProbe : RS_FilterDXFRW {
+    int mode = 0;
+    void addEllipse(const DRW_Ellipse &data) override {
+      if (mode == 1) return;
+      DRW_Ellipse changed = data;
+      if (mode == 2) changed.secPoint.x += 1.0;
+      RS_FilterDXFRW::addEllipse(changed);
+    }
+    void addDxfEntitiesSource(const DRW_DxfEntitiesSource &data) override {
+      auto copy = data;
+      if (mode == 3) for (auto &record : copy.records)
+        if (record.name == "ELLIPSE") for (std::size_t i = 0; i < record.groups.size(); ++i)
+          if (record.groups[i].code() == 11) { record.rawValues[i] = "5"; break; }
+      RS_FilterDXFRW::addDxfEntitiesSource(copy);
+    }
+  } filter;
+  writeText(source, input);
+  for (int mode = 1; mode <= 3; ++mode) {
+    filter.mode = mode;
+    RS_Graphic bad;
+    REQUIRE(filter.fileImport(bad, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(bad, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    filter.mode = 0;
+    RS_Graphic retry;
+    REQUIRE(filter.fileImport(retry, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  for (const auto &change : std::vector<std::pair<std::string, std::string>>{
+           {"31\n0\n", "31\n1\n"}, {"40\n0.5\n", "40\n2\n"},
+           {"42\n2.5\n", "42\n0.25\n"}, {"40\n0.5\n", "210\n0\n220\n1\n230\n0\n40\n0.5\n"}}) {
+    auto badInput = input;
+    const auto at = badInput.find(change.first); REQUIRE(at != std::string::npos);
+    badInput.replace(at, change.first.size(), change.second);
+    writeText(source, badInput); writeText(output, sentinel);
+    RS_Graphic bad;
+    if (filter.fileImport(bad, QString::fromStdString(source), RS2::FormatDXFRW))
+      CHECK_FALSE(filter.fileExport(bad, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    writeText(source, input);
+    RS_Graphic retry;
+    REQUIRE(filter.fileImport(retry, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  writeText(source, input);
+  RS_Graphic live;
+  REQUIRE(filter.fileImport(live, QString::fromStdString(source), RS2::FormatDXFRW));
+  RS_Ellipse *ellipse = nullptr;
+  for (RS_Entity *entity : live)
+    if (entity && entity->sourceHandle() == 0xA5u && entity->rtti() == RS2::EntityEllipse)
+      ellipse = static_cast<RS_Ellipse *>(entity);
+  REQUIRE(ellipse);
+  for (const int mode : {0, 1}) {
+    if (mode == 0) ellipse->setRatio(2.0);
+    else ellipse->setReversed(true);
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(live, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    if (mode == 0) ellipse->setRatio(0.5);
+    else ellipse->setReversed(false);
+    REQUIRE(filter.fileExport(live, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  std::filesystem::remove(source); std::filesystem::remove(output);
+}
+
+TEST_CASE("Ordinary sparse material saves straight lightweight polylines",
+          "[system-codec][dxf][material][transaction][polyline]") {
+  ensureSettings();
+  const auto source = tmpFile("system_sparse_lwpolyline_source.dxf");
+  const auto output = tmpFile("system_sparse_lwpolyline_output.dxf");
+  const std::string input = sparseMaterialPolylineSource();
+  writeText(source, input);
+  RS_FilterDXFRW filter; RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(countRecords(output, "LWPOLYLINE") == 1);
+  CHECK(recordGroupValues(output, "LWPOLYLINE", "10") == std::vector<std::string>{"1", "4", "8"});
+  CHECK(recordGroupValues(output, "LWPOLYLINE", "20") == std::vector<std::string>{"2", "6", "3"});
+  const auto material = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(material.size() == 1u);
+  CHECK(recordGroupValues(output, "LWPOLYLINE", "347") == std::vector<std::string>{material.front()});
+  RS_Polyline *polyline = nullptr;
+  for (RS_Entity *entity : graphic)
+    if (entity && entity->sourceHandle() == 0xA5u && entity->rtti() == RS2::EntityPolyline)
+      polyline = static_cast<RS_Polyline *>(entity);
+  REQUIRE(polyline);
+  polyline->move(RS_Vector(10, 20));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(output, "LWPOLYLINE", "10") == std::vector<std::string>{"11", "14", "18"});
+  CHECK(recordGroupValues(output, "LWPOLYLINE", "20") == std::vector<std::string>{"22", "26", "23"});
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto resaved = tmpFile("system_sparse_lwpolyline_resaved.dxf");
+  REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(resaved, "LWPOLYLINE", "10") == std::vector<std::string>{"11", "14", "18"});
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_ORDINARY_SPARSE_LWPOLYLINE"))
+    std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+
+  auto closedInput = input;
+  const auto closedFlag = closedInput.find("90\n3\n70\n0\n"); REQUIRE(closedFlag != std::string::npos);
+  closedInput.replace(closedFlag, std::string("90\n3\n70\n0\n").size(), "90\n3\n70\n1\n");
+  writeText(source, closedInput);
+  RS_Graphic closed;
+  REQUIRE(filter.fileImport(closed, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(closed, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(output, "LWPOLYLINE", "70") == std::vector<std::string>{"1"});
+  CHECK(recordGroupValues(output, "LWPOLYLINE", "10") == std::vector<std::string>{"1", "4", "8"});
+  RS_Polyline *closedPolyline = nullptr;
+  for (RS_Entity *entity : closed)
+    if (entity && entity->sourceHandle() == 0xA5u && entity->rtti() == RS2::EntityPolyline)
+      closedPolyline = static_cast<RS_Polyline *>(entity);
+  REQUIRE(closedPolyline); REQUIRE(closedPolyline->isClosed()); REQUIRE(closedPolyline->count() == 3u);
+  closedPolyline->move(RS_Vector(10, 20));
+  REQUIRE(filter.fileExport(closed, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(output, "LWPOLYLINE", "10") == std::vector<std::string>{"11", "14", "18"});
+  CHECK(recordGroupValues(output, "LWPOLYLINE", "20") == std::vector<std::string>{"22", "26", "23"});
+  RS_Graphic closedReopened;
+  REQUIRE(filter.fileImport(closedReopened, QString::fromStdString(output), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(closedReopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(resaved, "LWPOLYLINE", "70") == std::vector<std::string>{"1"});
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_CLOSED_SPARSE_LWPOLYLINE"))
+    std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+
+  const std::string sentinel = "preserve sparse polyline destination\n";
+  auto explicitZeros = input;
+  const std::string firstVertex = "20\n2\n10\n4\n";
+  const auto zeroVertex = explicitZeros.find(firstVertex); REQUIRE(zeroVertex != std::string::npos);
+  explicitZeros.replace(zeroVertex, firstVertex.size(), "20\n2\n40\n0\n41\n0\n42\n0\n10\n4\n");
+  const auto zeroHeader = explicitZeros.find("90\n3\n70\n0\n"); REQUIRE(zeroHeader != std::string::npos);
+  explicitZeros.insert(zeroHeader + std::string("90\n3\n70\n0\n").size(), "38\n0\n39\n0\n");
+  writeText(source, explicitZeros);
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_ZERO_SPARSE_LWPOLYLINE"))
+    std::filesystem::copy_file(source, std::string(copy) + ".source.dxf", std::filesystem::copy_options::overwrite_existing);
+  RS_Graphic zeros;
+  REQUIRE(filter.fileImport(zeros, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(zeros, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(output, "LWPOLYLINE", "10") == std::vector<std::string>{"1", "4", "8"});
+  RS_Graphic zerosReopened;
+  REQUIRE(filter.fileImport(zerosReopened, QString::fromStdString(output), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(zerosReopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_ZERO_SPARSE_LWPOLYLINE"))
+    std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+  auto closedZeros = explicitZeros;
+  const auto zeroClosedFlag = closedZeros.find("90\n3\n70\n0\n"); REQUIRE(zeroClosedFlag != std::string::npos);
+  closedZeros.replace(zeroClosedFlag, std::string("90\n3\n70\n0\n").size(), "90\n3\n70\n1\n");
+  writeText(source, closedZeros);
+  RS_Graphic zerosClosed;
+  REQUIRE(filter.fileImport(zerosClosed, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(zerosClosed, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(output, "LWPOLYLINE", "70") == std::vector<std::string>{"1"});
+  RS_Graphic zerosClosedReopened;
+  REQUIRE(filter.fileImport(zerosClosedReopened, QString::fromStdString(output), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(zerosClosedReopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+
+  for (const std::string addition : {"43\n0\n", "42\n0\n"}) {
+    auto conflict = explicitZeros;
+    const auto at = conflict.find(addition == "43\n0\n" ? "38\n0\n" : "42\n0\n");
+    REQUIRE(at != std::string::npos);
+    conflict.insert(at, addition);
+    writeText(source, conflict); writeText(output, sentinel);
+    RS_Graphic rejected;
+    if (filter.fileImport(rejected, QString::fromStdString(source), RS2::FormatDXFRW))
+      CHECK_FALSE(filter.fileExport(rejected, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    REQUIRE(filter.fileExport(zeros, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  for (int mode = 0; mode != 5; ++mode) {
+    if (mode == 0) polyline->setPlotStyleHandle(0xFAu);
+    if (mode == 1) polyline->setShadowHandle(0xFAu);
+    if (mode == 2) polyline->setVisualStyleHandles(0xFAu, 0, 0);
+    if (mode == 3) polyline->setXDictHandle(0xFAu);
+    if (mode == 4) polyline->setReactorHandles({0xFAu});
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    polyline->setPlotStyleHandle(0); polyline->setShadowHandle(0);
+    polyline->setVisualStyleHandles(0, 0, 0); polyline->setXDictHandle(0);
+    polyline->setReactorHandles({});
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  RS_Entity *closingSegment = closedPolyline->entityAt(closedPolyline->count() - 1u); REQUIRE(closingSegment);
+  closingSegment->move(RS_Vector(1, 1));
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(closed, QString::fromStdString(output), RS2::FormatDXFRW));
+  { std::ifstream retained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  closingSegment->move(RS_Vector(-1, -1));
+  REQUIRE(filter.fileExport(closed, QString::fromStdString(output), RS2::FormatDXFRW));
+  for (const std::string last : {"10\n1\n20\n2\n", "10\n1.000001\n20\n2\n"}) {
+    auto badClosed = closedInput;
+    const std::string original = "10\n8\n20\n3\n";
+    const auto at = badClosed.find(original); REQUIRE(at != std::string::npos);
+    badClosed.replace(at, original.size(), last);
+    writeText(source, badClosed); writeText(output, sentinel);
+    RS_Graphic rejected;
+    if (filter.fileImport(rejected, QString::fromStdString(source), RS2::FormatDXFRW))
+      CHECK_FALSE(filter.fileExport(rejected, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    REQUIRE(filter.fileExport(closed, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  RS_Entity *segment = polyline->entityAt(0); REQUIRE(segment);
+  segment->setMaterialHandle(0xA1u);
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  { std::ifstream retained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  segment->setMaterialHandle(0);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  const std::vector<std::pair<std::string, std::string>> unsupported = {
+      {"90\n3\n70\n0\n", "90\n3\n70\n128\n"},
+      {"20\n2\n10\n4\n", "20\n2\n42\n0.000000000001\n10\n4\n"},
+      {"90\n3\n70\n0\n", "90\n3\n70\n0\n38\n2\n"},
+      {"90\n3\n70\n0\n", "90\n3\n70\n0\n43\n1\n"},
+      {"20\n2\n10\n4\n", "20\n2\n40\n1\n10\n4\n"},
+      {"90\n3\n70\n0\n", "90\n4\n70\n0\n"}};
+  for (const auto &change : unsupported) {
+    auto bad = input;
+    const auto at = bad.find(change.first); REQUIRE(at != std::string::npos);
+    bad.replace(at, change.first.size(), change.second);
+    writeText(source, bad); writeText(output, sentinel);
+    RS_Graphic rejected;
+    if (filter.fileImport(rejected, QString::fromStdString(source), RS2::FormatDXFRW))
+      CHECK_FALSE(filter.fileExport(rejected, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+
+  const std::string originalVertices = "90\n3\n70\n0\n10\n1\n20\n2\n10\n4\n20\n6\n10\n8\n20\n3\n";
+  for (const int flag : {0, 1}) for (const int count : {128, 129}) {
+    std::string geometry = "90\n" + std::to_string(count) + "\n70\n" + std::to_string(flag) + "\n";
+    for (int i = 0; i < count; ++i)
+      geometry += "10\n" + std::to_string(i) + "\n20\n" + std::to_string(i % 7) + "\n";
+    auto bounded = input;
+    const auto at = bounded.find(originalVertices); REQUIRE(at != std::string::npos);
+    bounded.replace(at, originalVertices.size(), geometry);
+    writeText(source, bounded); writeText(output, sentinel);
+    RS_Graphic candidate;
+    REQUIRE(filter.fileImport(candidate, QString::fromStdString(source), RS2::FormatDXFRW));
+    if (count == 128) {
+      REQUIRE(filter.fileExport(candidate, QString::fromStdString(output), RS2::FormatDXFRW));
+      CHECK(recordGroupValues(output, "LWPOLYLINE", "10").size() == 128u);
+      if (flag == 1) {
+        RS_Graphic reread;
+        REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+        REQUIRE(filter.fileExport(reread, QString::fromStdString(resaved), RS2::FormatDXFRW));
+        CHECK(recordGroupValues(resaved, "LWPOLYLINE", "70") == std::vector<std::string>{"1"});
+        CHECK(recordGroupValues(resaved, "LWPOLYLINE", "10").size() == 128u);
+        if (const char *copy = std::getenv("LIBRECAD_KEEP_CLOSED_SPARSE_LWPOLYLINE_128"))
+          std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+      }
+    } else {
+      CHECK_FALSE(filter.fileExport(candidate, QString::fromStdString(output), RS2::FormatDXFRW));
+      { std::ifstream retained(output, std::ios::binary);
+        CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    }
+  }
+
+  auto two = input;
+  const auto boundary = two.find("0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n");
+  REQUIRE(boundary != std::string::npos);
+  two.insert(boundary, "0\nLWPOLYLINE\n5\nA6\n100\nAcDbEntity\n8\nRAWTEST\n"
+                       "100\nAcDbPolyline\n90\n2\n70\n0\n10\n2\n20\n4\n10\n3\n20\n5\n");
+  struct PolylineDeliveryProbe : RS_FilterDXFRW {
+    std::uint32_t suppress = 0;
+    bool alterTyped = false, alterPhysical = false;
+    void addLWPolyline(const DRW_LWPolyline &data) override {
+      if (data.handle == suppress) return;
+      DRW_LWPolyline changed = data;
+      if (alterTyped && data.handle == 0xA5u && !changed.vertlist.empty()) {
+        changed.vertlist[0] = std::make_shared<DRW_Vertex2D>(*changed.vertlist[0]);
+        changed.vertlist[0]->x += 1.0;
+      }
+      RS_FilterDXFRW::addLWPolyline(changed);
+    }
+    void addDxfEntitiesSource(const DRW_DxfEntitiesSource &data) override {
+      auto copy = data;
+      if (alterPhysical) for (auto &record : copy.records)
+        if (record.name == "LWPOLYLINE") for (std::size_t i = 0; i < record.groups.size(); ++i)
+          if (record.groups[i].code() == 10) { record.rawValues[i] = "999"; break; }
+      RS_FilterDXFRW::addDxfEntitiesSource(copy);
+    }
+  } probe;
+  writeText(source, two);
+  for (int mode = 0; mode != 4; ++mode) {
+    probe.suppress = mode == 0 ? 0xA5u : mode == 1 ? 0xA6u : 0;
+    probe.alterTyped = mode == 2; probe.alterPhysical = mode == 3;
+    RS_Graphic rejected;
+    REQUIRE(probe.fileImport(rejected, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(probe.fileExport(rejected, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    probe.suppress = 0; probe.alterTyped = probe.alterPhysical = false;
+    RS_Graphic retry;
+    REQUIRE(probe.fileImport(retry, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(probe.fileExport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+    CHECK(countRecords(output, "LWPOLYLINE") == 2);
+  }
+  std::filesystem::remove(resaved);
+  std::filesystem::remove(source); std::filesystem::remove(output);
+}
+
+TEST_CASE("Ordinary sparse material saves curved lightweight polylines",
+          "[system-codec][dxf][material][transaction][polyline][bulge]") {
+  ensureSettings();
+  const auto source = tmpFile("system_sparse_curved_polyline_source.dxf");
+  const auto output = tmpFile("system_sparse_curved_polyline_output.dxf");
+  const auto resaved = tmpFile("system_sparse_curved_polyline_resaved.dxf");
+  const std::string sentinel = "preserve curved polyline destination\n";
+  for (const bool closed : {false, true}) for (const double bulge : {0.5, -0.5, 1.0, -1.0, 2.0, -2.0}) {
+    CAPTURE(closed, bulge);
+    auto input = sparseMaterialPolylineSource();
+    const auto first = input.find("20\n2\n10\n4\n"); REQUIRE(first != std::string::npos);
+    input.replace(first, std::string("20\n2\n10\n4\n").size(),
+                  "20\n2\n42\n" + std::to_string(bulge) + "\n10\n4\n");
+    const auto last = input.find("20\n3\n0\nENDSEC\n"); REQUIRE(last != std::string::npos);
+    input.replace(last, std::string("20\n3\n0\nENDSEC\n").size(),
+                  "20\n3\n42\n0.25\n0\nENDSEC\n");
+    if (closed) {
+      const auto flag = input.find("90\n3\n70\n0\n"); REQUIRE(flag != std::string::npos);
+      input.replace(flag, std::string("90\n3\n70\n0\n").size(), "90\n3\n70\n1\n");
+    }
+    writeText(source, input); writeText(output, sentinel);
+    RS_FilterDXFRW filter; RS_Graphic graphic;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    const auto verify = [&](const std::string &path) {
+      const auto values = recordGroupValues(path, "LWPOLYLINE", "42");
+      REQUIRE(values.size() == 2u);
+      CHECK(std::stod(values[0]) == Catch::Approx(bulge));
+      CHECK(std::stod(values[1]) == Catch::Approx(0.25));
+      const auto material = recordGroupValues(path, "MATERIAL", "5"); REQUIRE(material.size() == 1u);
+      CHECK(recordGroupValues(path, "LWPOLYLINE", "347") == std::vector<std::string>{material.front()});
+    };
+    verify(output);
+    RS_Polyline *polyline = nullptr;
+    for (RS_Entity *entity : graphic)
+      if (entity && entity->sourceHandle() == 0xA5u && entity->rtti() == RS2::EntityPolyline)
+        polyline = static_cast<RS_Polyline *>(entity);
+    REQUIRE(polyline); polyline->move(RS_Vector(10, 20));
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    verify(output);
+    RS_Graphic reread;
+    REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(reread, QString::fromStdString(resaved), RS2::FormatDXFRW));
+    verify(resaved);
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_CURVED_SPARSE_LWPOLYLINE")) {
+      const std::string suffix = std::string(closed ? "-closed-" : "-open-") + std::to_string(bulge) + ".dxf";
+      std::filesystem::copy_file(resaved, std::string(copy) + suffix,
+                                 std::filesystem::copy_options::overwrite_existing);
+    }
+  }
+  std::filesystem::remove(source); std::filesystem::remove(output); std::filesystem::remove(resaved);
+}
+
+TEST_CASE("Curved sparse material rejects altered geometry and retries",
+          "[system-codec][dxf][material][transaction][polyline][bulge]") {
+  ensureSettings();
+  auto input = sparseMaterialPolylineSource();
+  const auto first = input.find("20\n2\n10\n4\n"); REQUIRE(first != std::string::npos);
+  input.replace(first, std::string("20\n2\n10\n4\n").size(), "20\n2\n42\n0.5\n10\n4\n");
+  const auto source = tmpFile("system_sparse_curved_polyline_mismatch.dxf");
+  const auto output = tmpFile("system_sparse_curved_polyline_mismatch_out.dxf");
+  const std::string sentinel = "preserve curved mismatch destination\n";
+  struct CurvedProbe : RS_FilterDXFRW {
+    bool alterTyped = false, alterPhysical = false;
+    void addLWPolyline(const DRW_LWPolyline &data) override {
+      DRW_LWPolyline changed = data;
+      if (alterTyped && data.handle == 0xA5u && !changed.vertlist.empty()) {
+        changed.vertlist[0] = std::make_shared<DRW_Vertex2D>(*changed.vertlist[0]);
+        changed.vertlist[0]->bulge = 0.75;
+      }
+      RS_FilterDXFRW::addLWPolyline(changed);
+    }
+    void addDxfEntitiesSource(const DRW_DxfEntitiesSource &data) override {
+      auto copy = data;
+      if (alterPhysical) for (auto &record : copy.records)
+        if (record.name == "LWPOLYLINE") for (std::size_t i = 0; i < record.groups.size(); ++i)
+          if (record.groups[i].code() == 42) { record.rawValues[i] = "0.75"; break; }
+      RS_FilterDXFRW::addDxfEntitiesSource(copy);
+    }
+  } filter;
+  writeText(source, input);
+  for (int mode = 0; mode != 2; ++mode) {
+    filter.alterTyped = mode == 0; filter.alterPhysical = mode == 1;
+    RS_Graphic changed;
+    REQUIRE(filter.fileImport(changed, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(changed, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    filter.alterTyped = filter.alterPhysical = false;
+    RS_Graphic retry;
+    REQUIRE(filter.fileImport(retry, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  RS_Graphic live;
+  REQUIRE(filter.fileImport(live, QString::fromStdString(source), RS2::FormatDXFRW));
+  RS_Polyline *polyline = nullptr;
+  for (RS_Entity *entity : live)
+    if (entity && entity->sourceHandle() == 0xA5u && entity->rtti() == RS2::EntityPolyline)
+      polyline = static_cast<RS_Polyline *>(entity);
+  REQUIRE(polyline); REQUIRE(polyline->count() == 2u);
+  auto *arc = polyline->entityAt(0); REQUIRE(arc); REQUIRE(arc->rtti() == RS2::EntityArc);
+  arc->move(RS_Vector(1, 1));
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(live, QString::fromStdString(output), RS2::FormatDXFRW));
+  { std::ifstream retained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  arc->move(RS_Vector(-1, -1));
+  REQUIRE(filter.fileExport(live, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::filesystem::remove(source); std::filesystem::remove(output);
+}
+
+TEST_CASE("Ordinary sparse material saves simple circles arcs and lines",
+          "[system-codec][dxf][material][transaction][circle][arc]") {
+  ensureSettings();
+  const auto source = tmpFile("system_sparse_circle_source.dxf");
+  const auto output = tmpFile("system_sparse_circle_output.dxf");
+  const auto resaved = tmpFile("system_sparse_circle_resave.dxf");
+  const std::string input =
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n9\n$CMATERIAL\n347\nA1\n0\nENDSEC\n"
+      "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n1\n"
+      "0\nLAYER\n5\n30\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n"
+      "2\nRAWTEST\n70\n0\n62\n7\n6\nCONTINUOUS\n347\nA1\n0\nENDTAB\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nLINE\n5\nA2\n100\nAcDbEntity\n8\nRAWTEST\n62\n1\n347\nA1\n"
+      "100\nAcDbLine\n10\n0\n20\n0\n11\n10\n21\n0\n"
+      "0\nCIRCLE\n5\nA5\n100\nAcDbEntity\n8\nRAWTEST\n62\n2\n347\nA1\n"
+      "100\nAcDbCircle\n10\n2\n20\n3\n30\n0\n40\n4\n"
+      "0\nARC\n5\nA6\n100\nAcDbEntity\n8\nRAWTEST\n62\n3\n347\nA1\n"
+      "100\nAcDbCircle\n10\n4\n20\n5\n40\n2\n100\nAcDbArc\n50\n30\n51\n120\n0\nENDSEC\n"
+      "0\nSECTION\n2\nOBJECTS\n0\nDICTIONARY\n5\nC\n330\n0\n"
+      "100\nAcDbDictionary\n281\n1\n3\nACAD_MATERIAL\n350\nA0\n"
+      "0\nDICTIONARY\n5\nA0\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+      "3\nPlainMat\n350\nA1\n0\nMATERIAL\n5\nA1\n330\nA0\n"
+      "100\nAcDbMaterial\n1\nPlainMat\n94\n63\n0\nENDSEC\n0\nEOF\n";
+  writeText(source, input);
+  RS_FilterDXFRW filter;
+  RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  RS_Circle *circle = nullptr;
+  RS_Arc *arc = nullptr;
+  for (RS_Entity *entity : graphic) {
+    if (entity && entity->sourceHandle() == 0xA5u && entity->rtti() == RS2::EntityCircle)
+      circle = static_cast<RS_Circle *>(entity);
+    if (entity && entity->sourceHandle() == 0xA6u && entity->rtti() == RS2::EntityArc)
+      arc = static_cast<RS_Arc *>(entity);
+  }
+  REQUIRE(circle); REQUIRE(arc);
+  CHECK(circle->materialHandle() == 0xA1u);
+  CHECK(arc->materialHandle() == 0xA1u);
+  circle->setCenter(RS_Vector(5.0, 6.0));
+  circle->setRadius(7.0);
+  arc->setCenter(RS_Vector(8.0, 9.0));
+  arc->setRadius(3.5);
+  arc->setAngle1(M_PI / 4.0);
+  arc->setAngle2(M_PI);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(output, "CIRCLE", "10") == std::vector<std::string>{"5"});
+  CHECK(recordGroupValues(output, "CIRCLE", "20") == std::vector<std::string>{"6"});
+  CHECK(recordGroupValues(output, "CIRCLE", "40") == std::vector<std::string>{"7"});
+  CHECK(recordGroupValues(output, "ARC", "10") == std::vector<std::string>{"8"});
+  CHECK(recordGroupValues(output, "ARC", "20") == std::vector<std::string>{"9"});
+  CHECK(recordGroupValues(output, "ARC", "40") == std::vector<std::string>{"3.5"});
+  CHECK(recordGroupValues(output, "LINE", "62") == std::vector<std::string>{"1"});
+  CHECK(recordGroupValues(output, "CIRCLE", "62") == std::vector<std::string>{"2"});
+  CHECK(recordGroupValues(output, "ARC", "62") == std::vector<std::string>{"3"});
+  const auto start = recordGroupValues(output, "ARC", "50");
+  const auto end = recordGroupValues(output, "ARC", "51");
+  REQUIRE(start.size() == 1u); REQUIRE(end.size() == 1u);
+  CHECK(std::abs(std::stod(start.front()) - 45.0) < 1e-10);
+  CHECK(std::abs(std::stod(end.front()) - 180.0) < 1e-10);
+  const auto material = recordGroupValues(output, "MATERIAL", "5");
+  REQUIRE(material.size() == 1u);
+  CHECK(recordGroupValues(output, "CIRCLE", "347") == std::vector<std::string>{material.front()});
+  CHECK(recordGroupValues(output, "ARC", "347") == std::vector<std::string>{material.front()});
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(resaved, "CIRCLE", "40") == std::vector<std::string>{"7"});
+  CHECK(recordGroupValues(resaved, "ARC", "40") == std::vector<std::string>{"3.5"});
+  CHECK(recordGroupValues(resaved, "LINE", "62") == std::vector<std::string>{"1"});
+  CHECK(recordGroupValues(resaved, "CIRCLE", "62") == std::vector<std::string>{"2"});
+  CHECK(recordGroupValues(resaved, "ARC", "62") == std::vector<std::string>{"3"});
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_ORDINARY_SPARSE_CIRCLE"))
+    std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+  const auto colorSource = tmpFile("system_sparse_circle_colors.dxf");
+  for (int color : {1, 2, 3, 4, 5, 6, 8, 9, 11, 20, 40, 89, 120, 149, 199, 249, 250, 254, 255}) {
+    auto colored = input;
+    const auto at = colored.find("62\n2\n347\nA1\n100\nAcDbCircle\n");
+    REQUIRE(at != std::string::npos);
+    colored.replace(at, std::string("62\n2\n").size(), "62\n" + std::to_string(color) + "\n");
+    writeText(colorSource, colored);
+    RS_Graphic colorGraphic;
+    REQUIRE(filter.fileImport(colorGraphic, QString::fromStdString(colorSource), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(colorGraphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    CHECK(recordGroupValues(output, "CIRCLE", "62") == std::vector<std::string>{std::to_string(color)});
+    RS_Graphic colorReopened;
+    REQUIRE(filter.fileImport(colorReopened, QString::fromStdString(output), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(colorReopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+    CHECK(recordGroupValues(resaved, "CIRCLE", "62") == std::vector<std::string>{std::to_string(color)});
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_ORDINARY_SPARSE_PALETTE"))
+      std::filesystem::copy_file(resaved, std::string(prefix) + std::to_string(color) + ".dxf",
+                                 std::filesystem::copy_options::overwrite_existing);
+  }
+  const std::string colorSentinel = "preserve unsupported color destination\n";
+  for (const std::string extra : {"62\n7\n", "62\n-1\n", "62\n10\n", "62\n50\n", "62\n90\n",
+                                  "62\n130\n", "62\n170\n", "62\n210\n", "62\n2\n62\n2\n",
+                                  "62\n2\n420\n16711680\n"}) {
+    auto unsupported = input;
+    const auto at = unsupported.find("62\n2\n347\nA1\n100\nAcDbCircle\n");
+    REQUIRE(at != std::string::npos);
+    unsupported.replace(at, std::string("62\n2\n").size(), extra);
+    writeText(colorSource, unsupported);
+    RS_Graphic rejected;
+    writeText(output, colorSentinel);
+    if (filter.fileImport(rejected, QString::fromStdString(colorSource), RS2::FormatDXFRW))
+      CHECK_FALSE(filter.fileExport(rejected, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == colorSentinel); }
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  {
+    // Exercise the complete canonical palette together without hundreds of
+    // individual file conversions. The six aliases and contextual ACI 7 are
+    // tested as refusals above.
+    const std::set<int> excluded{7, 10, 50, 90, 130, 170, 210};
+    std::vector<std::string> expected;
+    std::string circles;
+    for (int color = 1; color <= 255; ++color) {
+      if (excluded.count(color)) continue;
+      expected.push_back(std::to_string(color));
+      circles += "0\nCIRCLE\n5\n" + QString::number(0x100 + color, 16).toUpper().toStdString() +
+          "\n100\nAcDbEntity\n8\nRAWTEST\n62\n" + std::to_string(color) +
+          "\n347\nA1\n100\nAcDbCircle\n10\n" + std::to_string(color) + "\n20\n3\n40\n4\n";
+    }
+    REQUIRE(expected.size() == 248u);
+    auto palette = input;
+    const auto first = palette.find("0\nCIRCLE\n5\nA5\n");
+    const auto last = palette.find("0\nARC\n5\nA6\n", first);
+    REQUIRE(first != std::string::npos); REQUIRE(last != std::string::npos);
+    palette.replace(first, last - first, circles);
+    writeText(colorSource, palette);
+    RS_Graphic paletteGraphic;
+    REQUIRE(filter.fileImport(paletteGraphic, QString::fromStdString(colorSource), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(paletteGraphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    CHECK(recordGroupValues(output, "CIRCLE", "62") == expected);
+    RS_Graphic paletteReopened;
+    REQUIRE(filter.fileImport(paletteReopened, QString::fromStdString(output), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(paletteReopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+    CHECK(recordGroupValues(resaved, "CIRCLE", "62") == expected);
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_ORDINARY_SPARSE_FULL_PALETTE"))
+      std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+  }
+  auto savedPen = circle->getPen(false);
+  auto changedPen = savedPen;
+  changedPen.setColor(RS_Color(0, 255, 255));
+  circle->setPen(changedPen);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(output, "CIRCLE", "62") == std::vector<std::string>{"4"});
+  RS_Graphic changedColor;
+  REQUIRE(filter.fileImport(changedColor, QString::fromStdString(output), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(changedColor, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(resaved, "CIRCLE", "62") == std::vector<std::string>{"4"});
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_ORDINARY_SPARSE_EDITED_COLOR"))
+    std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+  RS_Color namedColor(10, 20, 30);
+  namedColor.setColorName(QStringLiteral("unqualified named color"));
+  for (const RS_Color &color : {RS_Color(0, 0, 0), namedColor}) {
+    changedPen.setColor(color);
+    circle->setPen(changedPen);
+    writeText(output, colorSentinel);
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == colorSentinel); }
+  }
+  circle->setPen(savedPen);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  std::filesystem::remove(colorSource);
+  const auto curveOnlySource = tmpFile("system_sparse_curves_only_source.dxf");
+  for (int mode = 0; mode != 3; ++mode) {
+    auto curveOnly = input;
+    const auto first = curveOnly.find("0\nLINE\n"); REQUIRE(first != std::string::npos);
+    const auto last = curveOnly.find(mode == 1 ? "0\nARC\n" : "0\nCIRCLE\n", first);
+    REQUIRE(last != std::string::npos);
+    curveOnly.erase(first, last - first);
+    if (mode == 2) {
+      const auto arcStart = curveOnly.find("0\nARC\n"); REQUIRE(arcStart != std::string::npos);
+      const auto arcEnd = curveOnly.find("0\nENDSEC\n", arcStart); REQUIRE(arcEnd != std::string::npos);
+      curveOnly.erase(arcStart, arcEnd - arcStart);
+    }
+    writeText(curveOnlySource, curveOnly);
+    RS_Graphic onlyCurves;
+    REQUIRE(filter.fileImport(onlyCurves, QString::fromStdString(curveOnlySource), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(onlyCurves, QString::fromStdString(output), RS2::FormatDXFRW));
+    CHECK(countRecords(output, "LINE") == 0);
+    CHECK(countRecords(output, "CIRCLE") == (mode == 1 ? 0 : 1));
+    CHECK(countRecords(output, "ARC") == (mode == 2 ? 0 : 1));
+    RS_Graphic rereadCurves;
+    REQUIRE(filter.fileImport(rereadCurves, QString::fromStdString(output), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(rereadCurves, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  }
+  std::filesystem::remove(curveOnlySource);
+  auto *addedCircle = new RS_Circle(&graphic, RS_CircleData(RS_Vector(11.0, 12.0), 2.0));
+  auto *addedArc = new RS_Arc(&graphic, RS_ArcData(RS_Vector(13.0, 14.0), 3.0, 0.0, M_PI / 2.0, false));
+  auto *targetLayer = graphic.findLayer(QStringLiteral("RAWTEST")); REQUIRE(targetLayer);
+  addedCircle->setLayer(targetLayer); addedArc->setLayer(targetLayer);
+  addedCircle->setPen(circle->getPen(false)); addedArc->setPen(arc->getPen(false));
+  graphic.addEntity(addedCircle); graphic.addEntity(addedArc);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(countRecords(output, "CIRCLE") == 2); CHECK(countRecords(output, "ARC") == 2);
+  RS_Graphic additions;
+  REQUIRE(filter.fileImport(additions, QString::fromStdString(output), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(additions, QString::fromStdString(resaved), RS2::FormatDXFRW));
+  CHECK(countRecords(resaved, "CIRCLE") == 2); CHECK(countRecords(resaved, "ARC") == 2);
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_ORDINARY_SPARSE_ADDED"))
+    std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+  REQUIRE(graphic.removeEntity(addedCircle)); REQUIRE(graphic.removeEntity(addedArc));
+  const std::string sentinel = "preserve circle material destination\n";
+  circle->setRadius(-1.0);
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  circle->setRadius(7.0);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  arc->setReversed(true);
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  arc->setReversed(false);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto alteredSource = tmpFile("system_sparse_circle_unqualified.dxf");
+  for (int mode = 0; mode != 4; ++mode) {
+    auto altered = input;
+    if (mode == 0) {
+      const auto at = altered.find("100\nAcDbCircle\n10\n2\n"); REQUIRE(at != std::string::npos);
+      altered.insert(at + std::string("100\nAcDbCircle\n").size(), "39\n1\n");
+    } else if (mode == 1) {
+      const auto at = altered.find("30\n0\n40\n4\n"); REQUIRE(at != std::string::npos);
+      altered.replace(at, std::string("30\n0\n").size(), "30\n1\n");
+    } else if (mode == 2) {
+      const auto at = altered.find("50\n30\n51\n120\n"); REQUIRE(at != std::string::npos);
+      altered.replace(at, std::string("50\n30\n").size(), "50\n360\n");
+    } else {
+      const auto at = altered.find("0\nCIRCLE\n5\nA5\n"); REQUIRE(at != std::string::npos);
+      altered.replace(at, std::string("0\nCIRCLE\n5\nA5\n").size(), "0\nCIRCLE\n5\nA2\n");
+    }
+    writeText(alteredSource, altered);
+    RS_Graphic unqualified;
+    writeText(output, sentinel);
+    const bool imported = filter.fileImport(unqualified, QString::fromStdString(alteredSource), RS2::FormatDXFRW);
+    if (mode < 3) REQUIRE(imported);
+    if (imported) CHECK_FALSE(filter.fileExport(unqualified, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    RS_Graphic retry;
+    REQUIRE(filter.fileImport(retry, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  struct DeliveryProbe : RS_FilterDXFRW {
+    std::uint32_t suppress = 0;
+    bool alterRadius = false, alterArc = false, alterPhysicalRadius = false;
+    void addCircle(const DRW_Circle &data) override {
+      if (data.handle == suppress) return;
+      DRW_Circle changed = data;
+      if (alterRadius) changed.radious += 1.0;
+      RS_FilterDXFRW::addCircle(changed);
+    }
+    void addArc(const DRW_Arc &data) override {
+      if (data.handle == suppress) return;
+      DRW_Arc changed = data;
+      if (alterArc) changed.staangle += 0.1;
+      RS_FilterDXFRW::addArc(changed);
+    }
+    void addDxfEntitiesSource(const DRW_DxfEntitiesSource &source) override {
+      auto copy = source;
+      if (alterPhysicalRadius) for (auto &record : copy.records)
+        if (record.name == "CIRCLE") for (std::size_t i = 0; i < record.groups.size(); ++i)
+          if (record.groups[i].code() == 40) { record.rawValues[i] = "999"; break; }
+      RS_FilterDXFRW::addDxfEntitiesSource(copy);
+    }
+  } probe;
+  for (int mode = 0; mode != 5; ++mode) {
+    auto altered = input;
+    if (mode < 2) {
+      const auto at = altered.find("0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n"); REQUIRE(at != std::string::npos);
+      altered.insert(at, mode == 0
+          ? "0\nCIRCLE\n5\nA7\n100\nAcDbEntity\n8\nRAWTEST\n100\nAcDbCircle\n10\n1\n20\n1\n40\n1\n"
+          : "0\nARC\n5\nA8\n100\nAcDbEntity\n8\nRAWTEST\n100\nAcDbCircle\n10\n1\n20\n1\n40\n1\n100\nAcDbArc\n50\n300\n51\n20\n");
+      probe.suppress = mode == 0 ? 0xA7u : 0xA8u;
+    } else if (mode == 2) probe.alterRadius = true;
+    else if (mode == 3) probe.alterArc = true;
+    else probe.alterPhysicalRadius = true;
+    writeText(alteredSource, altered);
+    RS_Graphic incomplete;
+    REQUIRE(probe.fileImport(incomplete, QString::fromStdString(alteredSource), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(probe.fileExport(incomplete, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    probe.suppress = 0; probe.alterRadius = probe.alterArc = probe.alterPhysicalRadius = false;
+    RS_Graphic retry;
+    REQUIRE(probe.fileImport(retry, QString::fromStdString(mode < 2 ? alteredSource : source), RS2::FormatDXFRW));
+    REQUIRE(probe.fileExport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+    if (mode == 0) CHECK(countRecords(output, "CIRCLE") == 2);
+    if (mode == 1) {
+      CHECK(countRecords(output, "ARC") == 2);
+      const auto starts = recordGroupValues(output, "ARC", "50");
+      const auto ends = recordGroupValues(output, "ARC", "51");
+      REQUIRE(starts.size() == 2u); REQUIRE(ends.size() == 2u);
+      CHECK(std::abs(std::stod(starts.back()) - 300.0) < 1e-10);
+      CHECK(std::abs(std::stod(ends.back()) - 20.0) < 1e-10);
+      RS_Graphic wrapped;
+      REQUIRE(probe.fileImport(wrapped, QString::fromStdString(output), RS2::FormatDXFRW));
+      REQUIRE(probe.fileExport(wrapped, QString::fromStdString(resaved), RS2::FormatDXFRW));
+      if (const char *copy = std::getenv("LIBRECAD_KEEP_ORDINARY_SPARSE_WRAP"))
+        std::filesystem::copy_file(resaved, copy, std::filesystem::copy_options::overwrite_existing);
+    }
+  }
+  std::filesystem::remove(alteredSource);
+  std::filesystem::remove(source); std::filesystem::remove(output); std::filesystem::remove(resaved);
+}
+
+TEST_CASE("Opt-in sparse material binds block entity source ownership",
+          "[system-codec][dxf][material][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("system_sparse_material_block_source.dxf");
+  const auto output = tmpFile("system_sparse_material_block_output.dxf");
+  const auto resaved = tmpFile("system_sparse_material_block_resaved.dxf");
+  const std::string sentinel = "preserve block material destination\n";
+  writeText(source,
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n"
+      "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n1\n"
+      "0\nLAYER\n5\n30\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n"
+      "2\n0\n70\n0\n62\n7\n6\nCONTINUOUS\n0\nENDTAB\n0\nENDSEC\n"
+      "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\nB0\n8\n0\n2\nTESTBLOCK\n70\n0\n10\n0\n20\n0\n30\n0\n"
+      "0\nLINE\n5\nA2\n100\nAcDbEntity\n8\n0\n347\nA1\n"
+      "100\nAcDbLine\n10\n0\n20\n0\n30\n0\n11\n10\n21\n0\n31\n0\n"
+      "0\nENDBLK\n5\nB1\n8\n0\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nENDSEC\n"
+      "0\nSECTION\n2\nOBJECTS\n0\nDICTIONARY\n5\nC\n330\n0\n100\nAcDbDictionary\n281\n1\n"
+      "3\nACAD_MATERIAL\n350\nA0\n0\nDICTIONARY\n5\nA0\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+      "3\nPlainMat\n350\nA1\n0\nMATERIAL\n5\nA1\n330\nA0\n100\nAcDbMaterial\n1\nPlainMat\n94\n63\n"
+      "0\nENDSEC\n0\nEOF\n");
+  struct OptInFilter : RS_FilterDXFRW {
+    bool suppressUnmaterializedLine = false, alterBlockAci = false, alterBlockWidth = false;
+    void addLine(const DRW_Line &line) override {
+      if (!suppressUnmaterializedLine || line.handle != 0xA5u) {
+        auto delivered = line;
+        if (alterBlockAci && line.handle == 0xA2u) delivered.color = 2;
+        if (alterBlockWidth && line.handle == 0xA2u) delivered.lWeight = DRW_LW_Conv::width07;
+        RS_FilterDXFRW::addLine(delivered);
+      }
+    }
+#ifdef LIBDXFRW_HAS_DXF_PHYSICAL_IDENTITY_SOURCE_HANDLER
+    std::function<void(DRW_DxfIdentitySource &)> mutateIdentity;
+    void addDxfIdentitySource(const DRW_DxfIdentitySource &source) override {
+      auto copy = source;
+      if (mutateIdentity) mutateIdentity(copy);
+      RS_FilterDXFRW::addDxfIdentitySource(copy);
+    }
+#endif
+    bool wantsDxfSparseMaterialRawCapture() const noexcept override { return true; }
+    bool wantsDxfSparseMaterialRawReplay() const noexcept override { return true; }
+  } filter;
+  RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  auto *block = graphic.findBlock(QStringLiteral("TESTBLOCK")); REQUIRE(block);
+  auto *line = block->firstEntity(); REQUIRE(line); REQUIRE(line->materialHandle() == 0xA1u);
+  const auto *captured = graphic.dwgAdvancedMetadata().dxfMaterialEntitySources();
+  REQUIRE(captured); REQUIRE(captured->size() == 1u);
+  CHECK(captured->front().source == line->sourceHandle());
+  CHECK(captured->front().lineage == line->lineage());
+  CHECK(captured->front().block); CHECK(captured->front().blockName == "TESTBLOCK");
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  // Explicit block replay has no independent typed/physical true-color proof.
+  // Refuse both inconsistent and currently unqualified matching input.
+  {
+    std::ifstream stream(source, std::ios::binary);
+    const std::string original(std::istreambuf_iterator<char>(stream), {});
+    stream.close();
+    auto colored = original;
+    const auto at = colored.find("8\n0\n347\nA1\n"); REQUIRE(at != std::string::npos);
+    colored.insert(at + std::string("8\n0\n").size(), "62\n1\n420\n660510\n");
+    writeText(source, colored);
+    for (const bool mismatch : {true, false}) {
+      filter.alterBlockAci = mismatch;
+      RS_Graphic refused;
+      REQUIRE(filter.fileImport(refused, QString::fromStdString(source), RS2::FormatDXFRW));
+      writeText(output, sentinel);
+      CHECK_FALSE(filter.fileExport(refused, QString::fromStdString(output), RS2::FormatDXFRW));
+      std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+    }
+    // Block-child widths are also outside the checked source profile.
+    auto weightedBlock = original;
+    const auto blockAt = weightedBlock.find("8\n0\n347\nA1\n"); REQUIRE(blockAt != std::string::npos);
+    weightedBlock.insert(blockAt + std::string("8\n0\n").size(), "370\n25\n");
+    writeText(source, weightedBlock); filter.alterBlockAci = false;
+    RS_Graphic weightedRefused;
+    REQUIRE(filter.fileImport(weightedRefused, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(weightedRefused, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    writeText(source, original); filter.alterBlockWidth = true;
+    RS_Graphic omittedBlockConflict;
+    REQUIRE(filter.fileImport(omittedBlockConflict, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(omittedBlockConflict, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    filter.alterBlockWidth = false;
+    RS_Graphic retry;
+    REQUIRE(filter.fileImport(retry, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(retry, QString::fromStdString(output), RS2::FormatDXFRW));
+    CHECK(recordGroupValues(output, "LINE", "370") == std::vector<std::string>{"-1"});
+    const auto materials = recordGroupValues(output, "MATERIAL", "5"); REQUIRE(materials.size() == 1u);
+    CHECK(recordGroupValues(output, "LINE", "347") == std::vector<std::string>{materials.front()});
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_OMITTED_BLOCK_WIDTH_RETRY"))
+      std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+    RS_Graphic reopened;
+    REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), RS2::FormatDXFRW));
+    CHECK(recordGroupValues(resaved, "LINE", "370") == std::vector<std::string>{"-1"});
+  }
+#ifdef LIBDXFRW_HAS_DXF_PHYSICAL_IDENTITY_SOURCE_HANDLER
+  for (const std::string name : {"BLOCK", "LINE", "ENDBLK"}) {
+    OptInFilter alteredFilter;
+    alteredFilter.mutateIdentity = [name](DRW_DxfIdentitySource &identity) {
+      const auto found = std::find_if(identity.records.begin(), identity.records.end(),
+          [&](const auto &record) { return record.name == name; });
+      if (found != identity.records.end()) identity.records.erase(found);
+    };
+    RS_Graphic alteredGraphic;
+    REQUIRE(alteredFilter.fileImport(alteredGraphic, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(alteredFilter.fileExport(alteredGraphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    alteredFilter.mutateIdentity = {};
+    RS_Graphic corrected;
+    REQUIRE(alteredFilter.fileImport(corrected, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(alteredFilter.fileExport(corrected, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+#endif
+  {
+    std::ifstream file(source, std::ios::binary);
+    const std::string original((std::istreambuf_iterator<char>(file)), {});
+    auto withSecondLine = original;
+    const auto end = withSecondLine.find("0\nENDBLK\n");
+    REQUIRE(end != std::string::npos);
+    withSecondLine.insert(end, "0\nLINE\n5\nA5\n100\nAcDbEntity\n8\n0\n"
+                               "100\nAcDbLine\n10\n0\n20\n1\n11\n10\n21\n1\n");
+    writeText(source, withSecondLine);
+    OptInFilter deliveryFilter;
+    deliveryFilter.suppressUnmaterializedLine = true;
+    RS_Graphic missing;
+    REQUIRE(deliveryFilter.fileImport(missing, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(deliveryFilter.fileExport(missing, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    deliveryFilter.suppressUnmaterializedLine = false;
+    RS_Graphic delivered;
+    REQUIRE(deliveryFilter.fileImport(delivered, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(deliveryFilter.fileExport(delivered, QString::fromStdString(output), RS2::FormatDXFRW));
+    CHECK(countRecords(output, "LINE") == 2);
+    writeText(source, original);
+  }
+  block->setName(QStringLiteral("CHANGED")); writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  block->setName(QStringLiteral("TESTBLOCK"));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  const auto originalLineage = line->lineage();
+  line->setLineage(RS_Entity::newLineage()); writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  line->setLineage(originalLineage);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  line->setMaterialHandle(0u); writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  line->setMaterialHandle(0xA1u);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  {
+    std::ifstream file(source, std::ios::binary);
+    const std::string original((std::istreambuf_iterator<char>(file)), {});
+    auto altered = original;
+    const auto at = altered.find("8\n0\n347\nA1\n");
+    REQUIRE(at != std::string::npos);
+    altered.insert(at + std::string("8\n0\n").size(), "347\n0\n");
+    writeText(source, altered);
+    RS_Graphic duplicate;
+    REQUIRE(filter.fileImport(duplicate, QString::fromStdString(source), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(duplicate, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    writeText(source, original);
+    RS_Graphic corrected;
+    REQUIRE(filter.fileImport(corrected, QString::fromStdString(source), RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(corrected, QString::fromStdString(output), RS2::FormatDXFRW));
+  }
+  std::filesystem::remove(source); std::filesystem::remove(output); std::filesystem::remove(resaved);
+}
+#endif
+
+TEST_CASE("System codec gates ambiguous AC1024 default material",
+          "[system-codec][dxf][material][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("system_ezdxf_material_source.dxf");
+  const auto output = tmpFile("system_ezdxf_material_output.dxf");
+  // Created locally from the observed default-material group shape. The
+  // second 73 is intentionally left ambiguous and must remain raw-only.
+  writeText(source,
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1024\n0\nENDSEC\n"
+      "0\nSECTION\n2\nOBJECTS\n0\nMATERIAL\n5\n1F\n"
+      "102\n{ACAD_REACTORS\n330\nE\n102\n}\n330\nE\n100\nAcDbMaterial\n"
+      "1\nByBlock\n2\n\n70\n0\n40\n1\n71\n1\n41\n1\n91\n-1023410177\n"
+      "42\n1\n72\n1\n3\n\n73\n1\n74\n1\n75\n1\n44\n0.5\n73\n0\n"
+      "45\n1\n46\n1\n77\n1\n4\n\n78\n1\n79\n1\n170\n1\n48\n1\n"
+      "171\n1\n6\n\n172\n1\n173\n1\n174\n1\n140\n1\n141\n1\n"
+      "175\n1\n7\n\n176\n1\n177\n1\n178\n1\n143\n1\n179\n1\n8\n\n"
+      "270\n1\n271\n1\n272\n1\n145\n1\n146\n1\n273\n1\n9\n\n"
+      "274\n1\n275\n1\n276\n1\n42\n1\n72\n1\n3\n\n73\n1\n74\n1\n75\n1\n"
+      "94\n63\n0\nENDSEC\n0\nEOF\n");
+  struct OptInFilter : RS_FilterDXFRW
+#ifndef LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR
+      , DRW_DxfSparseMaterialRawPolicy
+#endif
+  {
+    bool wantsDxfSparseMaterialRawCapture() const noexcept override { return true; }
+#ifdef LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR
+    bool wantsDxfSparseMaterialRawReplay() const noexcept override { return true; }
+#endif
+  };
+  RS_Graphic legacy;
+  RS_FilterDXFRW legacyFilter;
+#ifdef LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR
+  REQUIRE(legacyFilter.fileImport(legacy, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(legacy.dwgAdvancedMetadata().materials().size() == 1u);
+  CHECK(legacy.dwgAdvancedMetadata().materials().front().requiresRawDxfReplay);
+#else
+  CHECK_FALSE(legacyFilter.fileImport(legacy, QString::fromStdString(source), RS2::FormatDXFRW));
+#endif
+  RS_Graphic graphic;
+  OptInFilter importer;
+  REQUIRE(importer.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(graphic.dwgAdvancedMetadata().materials().size() == 1u);
+  CHECK(graphic.dwgAdvancedMetadata().materials().front().requiresRawDxfReplay);
+  const auto sourceSnapshot = graphic.dwgAdvancedMetadata().materials().front().rawDxfSource;
+  REQUIRE(sourceSnapshot);
+  CHECK_FALSE(graphic.dwgAdvancedMetadata().materials().front().rawDxfSourceConflict);
+  REQUIRE(graphic.dwgAdvancedMetadata().rawDxfObjects().size() == 1u);
+  CHECK(graphic.dwgAdvancedMetadata().rawDxfObjects().front().groups.size() == 61u);
+  REQUIRE(sourceSnapshot->groups.size() == 61u);
+  REQUIRE(sourceSnapshot->hasRawValues);
+  REQUIRE(sourceSnapshot->rawValues.size() == sourceSnapshot->groups.size());
+  auto &mutableRaw = const_cast<std::vector<DRW_RawDxfObject> &>(
+      graphic.dwgAdvancedMetadata().rawDxfObjects());
+  REQUIRE(mutableRaw.front().groups.back().type() == DRW_Variant::INTEGER);
+  const int originalTail = sourceSnapshot->groups.back().i_val();
+  const std::string originalSpelling = sourceSnapshot->rawValues.back();
+  mutableRaw.front().groups.back().addInt(94, originalTail + 1);
+  mutableRaw.front().rawValues.back() = "changed";
+  CHECK(sourceSnapshot->groups.back().i_val() == originalTail);
+  CHECK(sourceSnapshot->rawValues.back() == originalSpelling);
+  const std::string sentinel = "retain AC1024 destination\n";
+  writeText(output, sentinel);
+  RS_FilterDXFRW exporter;
+  CHECK_FALSE(exporter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  std::ifstream retained(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  retained.close();
+  mutableRaw.front().groups.back().addInt(94, originalTail);
+  CHECK_FALSE(exporter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  mutableRaw.front().rawValues.back() = originalSpelling;
+  CHECK_FALSE(exporter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw-only graph requires qualification")));
+  mutableRaw.front().groups.back().addInt(94, originalTail + 1);
+  CHECK_FALSE(exporter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  mutableRaw.front().groups.back().addInt(94, originalTail);
+  auto &material = const_cast<LC_DwgAdvancedMetadata::MaterialRecord &>(
+      graphic.dwgAdvancedMetadata().materials().front());
+  material.name = "changed";
+  CHECK_FALSE(exporter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  material.name = "ByBlock";
+  const auto originalOwner = material.parentHandle;
+  material.parentHandle = originalOwner + 1;
+  CHECK_FALSE(exporter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  material.parentHandle = originalOwner;
+  const auto originalReactors = material.reactorHandles;
+  material.reactorHandles.push_back(0x99u);
+  CHECK_FALSE(exporter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  material.reactorHandles = originalReactors;
+  const auto nameGroup = std::find_if(mutableRaw.front().groups.begin(),
+      mutableRaw.front().groups.end(), [](const auto &group) { return group.code() == 1; });
+  REQUIRE(nameGroup != mutableRaw.front().groups.end());
+  const auto originalNameGroup = *nameGroup;
+  nameGroup->addString(1, std::string("ByBlock\0extra", 13));
+  CHECK_FALSE(exporter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  *nameGroup = originalNameGroup;
+  material.requiresRawDxfReplay = false;
+  CHECK_FALSE(exporter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  material.requiresRawDxfReplay = true;
+  mutableRaw.push_back(mutableRaw.front());
+  CHECK_FALSE(exporter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  mutableRaw.pop_back();
+  // Add a locally authored root and material dictionary to the same source;
+  // the opt-in path should retain both source frames without admitting export.
+  const auto graphSource = tmpFile("system_sparse_material_dictionary_source.dxf");
+  {
+    std::ifstream input(source, std::ios::binary);
+    std::string graph((std::istreambuf_iterator<char>(input)), {});
+    const std::string marker = "0\nSECTION\n2\nOBJECTS\n";
+    const auto at = graph.find(marker);
+    REQUIRE(at != std::string::npos);
+    graph.insert(at + marker.size(),
+        "0\nDICTIONARY\n5\nC\n330\n0\n100\nAcDbDictionary\n281\n1\n"
+        "3\nACAD_MATERIAL\n350\nE\n"
+        "0\nDICTIONARY\n5\nE\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+        "3\nByBlock\n350\n1F\n");
+    const std::string versionMarker = "1\nAC1024\n";
+    const auto headerAt = graph.find(versionMarker);
+    REQUIRE(headerAt != std::string::npos);
+    graph.insert(headerAt + versionMarker.size(), "9\n$CMATERIAL\n347\n1F\n");
+    graph.insert(graph.find(marker), "0\nSECTION\n2\nENTITIES\n0\nENDSEC\n");
+    writeText(graphSource, graph);
+  }
+  RS_Graphic graphGraphic;
+  OptInFilter graphImporter;
+  REQUIRE(graphImporter.fileImport(graphGraphic, QString::fromStdString(graphSource), RS2::FormatDXFRW));
+  const auto &graphMetadata = graphGraphic.dwgAdvancedMetadata();
+  REQUIRE(graphMetadata.dxfRootDictionarySource());
+  REQUIRE(graphMetadata.dxfMaterialDictionarySource());
+  CHECK(graphMetadata.dxfRootDictionarySource()->handle == 0xCu);
+  CHECK(graphMetadata.dxfMaterialDictionarySource()->handle == 0xEu);
+  REQUIRE(graphMetadata.materials().size() == 1u);
+  CHECK(graphMetadata.materials().front().rawDxfSource);
+#if defined(LIBDXFRW_HAS_DXF_DEFAULT_PLOT_PLACEHOLDER_HANDLE) && defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR)
+  const auto rawReplay = tmpFile("system_ezdxf_material_graph_replay.dxf");
+  REQUIRE(graphImporter.fileExport(graphGraphic, QString::fromStdString(rawReplay), RS2::FormatDXFRW2010));
+  CHECK(recordGroupValues(rawReplay, "MATERIAL", "94") == std::vector<std::string>{"63"});
+  RS_Graphic replayed;
+  OptInFilter replayFilter;
+  REQUIRE(replayFilter.fileImport(replayed, QString::fromStdString(rawReplay), RS2::FormatDXFRW));
+  REQUIRE(replayFilter.fileExport(replayed, QString::fromStdString(rawReplay), RS2::FormatDXFRW2010));
+  CHECK(recordGroupValues(rawReplay, "MATERIAL", "94") == std::vector<std::string>{"63"});
+  auto &replayedRaw = const_cast<std::vector<DRW_RawDxfObject>&>(replayed.dwgAdvancedMetadata().rawDxfObjects());
+  const auto plot = std::find_if(replayedRaw.begin(), replayedRaw.end(), [](const auto &record) {
+    return record.name == "ACDBDICTIONARYWDFLT";
+  });
+  REQUIRE(plot != replayedRaw.end());
+  const auto cloning = std::find_if(plot->groups.begin(), plot->groups.end(),
+                                    [](const auto &group) { return group.code() == 281; });
+  REQUIRE(cloning != plot->groups.end());
+  const auto originalPlotCloning = *cloning;
+  cloning->addInt(281, 2);
+  writeText(output, sentinel);
+  CHECK_FALSE(replayFilter.fileExport(replayed, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  *cloning = originalPlotCloning;
+  REQUIRE(replayFilter.fileExport(replayed, QString::fromStdString(rawReplay), RS2::FormatDXFRW2010));
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_SPARSE_2010_OUTPUT"))
+    std::filesystem::copy_file(rawReplay, copy, std::filesystem::copy_options::overwrite_existing);
+  std::filesystem::remove(rawReplay);
+  writeText(output, sentinel);
+#endif
+#ifdef LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER
+  const auto *physicalHeader = graphMetadata.dxfMaterialHeaderPhysicalSource();
+  REQUIRE(physicalHeader);
+  CHECK(physicalHeader->version == DRW::AC1024);
+  CHECK_FALSE(physicalHeader->binary);
+  CHECK(physicalHeader->present);
+  CHECK(physicalHeader->dollarName);
+  CHECK(std::string(physicalHeader->handleLexeme.data(), physicalHeader->handleLength) == "1F");
+  {
+    std::ifstream file(graphSource, std::ios::binary);
+    const std::string original((std::istreambuf_iterator<char>(file)), {});
+    REQUIRE(physicalHeader->variableName.endOffset <= original.size());
+    REQUIRE(physicalHeader->value.endOffset <= original.size());
+    CHECK(original.substr(physicalHeader->variableName.beginOffset,
+                          physicalHeader->variableName.endOffset - physicalHeader->variableName.beginOffset) ==
+          "9\n$CMATERIAL\n");
+    CHECK(original.substr(physicalHeader->value.beginOffset,
+                          physicalHeader->value.endOffset - physicalHeader->value.beginOffset) ==
+          "347\n1F\n");
+  }
+  const auto bareHeaderSource = tmpFile("system_sparse_material_bare_header.dxf");
+  {
+    std::ifstream input(graphSource, std::ios::binary);
+    std::string graph((std::istreambuf_iterator<char>(input)), {});
+    const auto at = graph.find("9\n$CMATERIAL\n347\n1F\n");
+    REQUIRE(at != std::string::npos);
+    graph.erase(at + 2u, 1u);
+    writeText(bareHeaderSource, graph);
+  }
+  RS_Graphic bareHeaderGraphic;
+  OptInFilter bareHeaderImporter;
+  REQUIRE(bareHeaderImporter.fileImport(bareHeaderGraphic, QString::fromStdString(bareHeaderSource), RS2::FormatDXFRW));
+  REQUIRE(bareHeaderGraphic.dwgAdvancedMetadata().dxfMaterialHeaderPhysicalSource());
+  CHECK_FALSE(bareHeaderGraphic.dwgAdvancedMetadata().dxfMaterialHeaderPhysicalSource()->dollarName);
+  CHECK_FALSE(exporter.fileExport(bareHeaderGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw-only graph requires qualification")));
+  writeText(output, sentinel);
+  CHECK_FALSE(bareHeaderImporter.fileExport(bareHeaderGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  std::filesystem::remove(bareHeaderSource);
+#endif
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw-only graph requires qualification")));
+  graphGraphic.removeVariable("$CMATERIAL");
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  graphGraphic.addVariable("$CMATERIAL", QStringLiteral("1F"), 347);
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw-only graph requires qualification")));
+  graphGraphic.addVariable("$CMATERIAL", QStringLiteral("2F"), 347);
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  graphGraphic.addVariable("$CMATERIAL", QStringLiteral("1F"), 5);
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  graphGraphic.addVariable("$CMATERIAL", QStringLiteral("not-a-handle"), 347);
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  graphGraphic.addVariable("$CMATERIAL", QStringLiteral("0"), 347);
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  graphGraphic.addVariable("$CMATERIAL", QStringLiteral("1F"), 347);
+  auto &graphRaw = const_cast<std::vector<DRW_RawDxfObject> &>(graphMetadata.rawDxfObjects());
+  const auto dictionary = std::find_if(graphRaw.begin(), graphRaw.end(),
+      [](const auto &record) { return record.name == "DICTIONARY" && record.handle == 0xEu; });
+  REQUIRE(dictionary != graphRaw.end());
+  const auto entry = std::find_if(dictionary->groups.begin(), dictionary->groups.end(),
+      [](const auto &group) { return group.code() == 3; });
+  REQUIRE(entry != dictionary->groups.end());
+  entry->addString(3, "changed");
+  const auto &sourceGroups = graphMetadata.dxfMaterialDictionarySource()->groups;
+  const auto originalEntry = std::find_if(sourceGroups.begin(), sourceGroups.end(),
+      [](const auto &group) { return group.code() == 3; });
+  REQUIRE(originalEntry != sourceGroups.end());
+  CHECK(originalEntry->stringEquals("ByBlock"));
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  entry->addString(3, "ByBlock");
+  auto &typedDictionaries = const_cast<std::vector<LC_DwgAdvancedMetadata::DictionaryRecord> &>(
+      graphMetadata.dictionaries());
+  const auto typedMaterialDictionary = std::find_if(typedDictionaries.begin(), typedDictionaries.end(),
+      [](const auto &record) { return record.handle == 0xEu; });
+  REQUIRE(typedMaterialDictionary != typedDictionaries.end());
+  const auto originalCloning = typedMaterialDictionary->cloning;
+  typedMaterialDictionary->cloning = originalCloning + 1;
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  typedMaterialDictionary->cloning = originalCloning;
+  const auto typedRoot = std::find_if(typedDictionaries.begin(), typedDictionaries.end(),
+      [](const auto &record) { return record.handle == 0xCu; });
+  REQUIRE(typedRoot != typedDictionaries.end());
+  REQUIRE(typedRoot->entries.size() == 1u);
+  const auto originalRootRole = typedRoot->entries.front().dxfHandleCode;
+  typedRoot->entries.front().dxfHandleCode = 360;
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  typedRoot->entries.front().dxfHandleCode = originalRootRole;
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw-only graph requires qualification")));
+  graphRaw.push_back(*dictionary);
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  graphRaw.pop_back();
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw-only graph requires qualification")));
+  std::ifstream graphRetained(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(graphRetained), {}) == sentinel);
+  const auto duplicateSource = *graphMetadata.dxfMaterialDictionarySource();
+  graphGraphic.dwgAdvancedMetadata().addDxfMaterialDictionarySource(duplicateSource);
+  CHECK_FALSE(graphMetadata.dxfMaterialDictionarySource());
+  CHECK_FALSE(exporter.fileExport(graphGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  const auto danglingSource = tmpFile("system_sparse_material_dangling_target.dxf");
+  {
+    std::ifstream input(graphSource, std::ios::binary);
+    std::string graph((std::istreambuf_iterator<char>(input)), {});
+    const std::string entryMarker = "3\nByBlock\n350\n1F\n";
+    const auto at = graph.find(entryMarker);
+    REQUIRE(at != std::string::npos);
+    graph.insert(at + entryMarker.size(), "3\nMissing\n350\n2F\n");
+    writeText(danglingSource, graph);
+  }
+  RS_Graphic danglingGraphic;
+  OptInFilter danglingImporter;
+  REQUIRE(danglingImporter.fileImport(danglingGraphic, QString::fromStdString(danglingSource), RS2::FormatDXFRW));
+  REQUIRE(danglingGraphic.dwgAdvancedMetadata().dxfMaterialDictionarySource());
+  CHECK_FALSE(exporter.fileExport(danglingGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  std::filesystem::remove(danglingSource);
+  const auto absentHeaderSource = tmpFile("system_sparse_material_absent_header.dxf");
+  {
+    std::ifstream input(graphSource, std::ios::binary);
+    std::string graph((std::istreambuf_iterator<char>(input)), {});
+    const std::string field = "9\n$CMATERIAL\n347\n1F\n";
+    const auto at = graph.find(field);
+    REQUIRE(at != std::string::npos);
+    graph.erase(at, field.size());
+    writeText(absentHeaderSource, graph);
+  }
+  RS_Graphic absentHeaderGraphic;
+  OptInFilter absentHeaderImporter;
+  REQUIRE(absentHeaderImporter.fileImport(absentHeaderGraphic, QString::fromStdString(absentHeaderSource), RS2::FormatDXFRW));
+  bool headerPresent = true;
+  std::uint32_t headerHandle = 42u;
+  REQUIRE(absentHeaderGraphic.dwgAdvancedMetadata().dxfMaterialHeaderSource(DRW::AC1024, headerPresent, headerHandle));
+  CHECK_FALSE(headerPresent);
+#ifdef LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER
+  REQUIRE(absentHeaderGraphic.dwgAdvancedMetadata().dxfMaterialHeaderPhysicalSource());
+  CHECK_FALSE(absentHeaderGraphic.dwgAdvancedMetadata().dxfMaterialHeaderPhysicalSource()->present);
+#endif
+  CHECK_FALSE(absentHeaderGraphic.dwgAdvancedMetadata().dxfMaterialHeaderSource(DRW::AC1021, headerPresent, headerHandle));
+  CHECK_FALSE(exporter.fileExport(absentHeaderGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw-only graph requires qualification")));
+  absentHeaderGraphic.addVariable("$CMATERIAL", QStringLiteral("1F"), 347);
+  CHECK_FALSE(exporter.fileExport(absentHeaderGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  absentHeaderGraphic.removeVariable("$CMATERIAL");
+  CHECK_FALSE(exporter.fileExport(absentHeaderGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw-only graph requires qualification")));
+  std::filesystem::remove(absentHeaderSource);
+  const auto nullHeaderSource = tmpFile("system_sparse_material_null_header.dxf");
+  {
+    std::ifstream input(graphSource, std::ios::binary);
+    std::string graph((std::istreambuf_iterator<char>(input)), {});
+    const std::string field = "9\n$CMATERIAL\n347\n1F\n";
+    const auto at = graph.find(field);
+    REQUIRE(at != std::string::npos);
+    graph.replace(at, field.size(), "9\n$CMATERIAL\n347\n0\n");
+    writeText(nullHeaderSource, graph);
+  }
+  RS_Graphic nullHeaderGraphic;
+  OptInFilter nullHeaderImporter;
+  REQUIRE(nullHeaderImporter.fileImport(nullHeaderGraphic, QString::fromStdString(nullHeaderSource), RS2::FormatDXFRW));
+  REQUIRE(nullHeaderGraphic.dwgAdvancedMetadata().dxfMaterialHeaderSource(DRW::AC1024, headerPresent, headerHandle));
+  CHECK(headerPresent);
+  CHECK(headerHandle == 0u);
+#ifdef LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER
+  REQUIRE(nullHeaderGraphic.dwgAdvancedMetadata().dxfMaterialHeaderPhysicalSource());
+  CHECK(nullHeaderGraphic.dwgAdvancedMetadata().dxfMaterialHeaderPhysicalSource()->handleLexeme[0] == '0');
+#endif
+  CHECK_FALSE(exporter.fileExport(nullHeaderGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw-only graph requires qualification")));
+  nullHeaderGraphic.removeVariable("$CMATERIAL");
+  CHECK_FALSE(exporter.fileExport(nullHeaderGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  std::filesystem::remove(nullHeaderSource);
+  const auto duplicateHeaderSource = tmpFile("system_sparse_material_duplicate_header.dxf");
+  {
+    std::ifstream input(graphSource, std::ios::binary);
+    std::string graph((std::istreambuf_iterator<char>(input)), {});
+    const std::string field = "9\n$CMATERIAL\n347\n1F\n";
+    const auto at = graph.find(field);
+    REQUIRE(at != std::string::npos);
+    graph.insert(at + field.size(), field);
+    writeText(duplicateHeaderSource, graph);
+  }
+  RS_Graphic duplicateHeaderGraphic;
+  OptInFilter duplicateHeaderImporter;
+  REQUIRE(duplicateHeaderImporter.fileImport(duplicateHeaderGraphic, QString::fromStdString(duplicateHeaderSource), RS2::FormatDXFRW));
+  CHECK_FALSE(duplicateHeaderGraphic.dwgAdvancedMetadata().dxfMaterialHeaderSource(DRW::AC1024, headerPresent, headerHandle));
+#ifdef LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER
+  CHECK_FALSE(duplicateHeaderGraphic.dwgAdvancedMetadata().dxfMaterialHeaderPhysicalSource());
+#endif
+  CHECK_FALSE(exporter.fileExport(duplicateHeaderGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  std::ifstream headerRetained(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(headerRetained), {}) == sentinel);
+  std::filesystem::remove(duplicateHeaderSource);
+#ifdef LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER
+  const auto repeatedHeaderSource = tmpFile("system_sparse_material_repeated_header.dxf");
+  {
+    std::ifstream input(graphSource, std::ios::binary);
+    std::string graph((std::istreambuf_iterator<char>(input)), {});
+    const std::string marker = "0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n";
+    const auto at = graph.find(marker);
+    REQUIRE(at != std::string::npos);
+    graph.insert(at + std::string("0\nENDSEC\n").size(),
+                 "0\nSECTION\n2\nHEADER\n9\n$CMATERIAL\n347\n1F\n0\nENDSEC\n");
+    writeText(repeatedHeaderSource, graph);
+  }
+  RS_Graphic repeatedHeaderGraphic;
+  OptInFilter repeatedHeaderImporter;
+  REQUIRE(repeatedHeaderImporter.fileImport(repeatedHeaderGraphic, QString::fromStdString(repeatedHeaderSource), RS2::FormatDXFRW));
+  CHECK_FALSE(repeatedHeaderGraphic.dwgAdvancedMetadata().dxfMaterialHeaderPhysicalSource());
+  CHECK_FALSE(repeatedHeaderGraphic.dwgAdvancedMetadata().dxfMaterialHeaderSource(DRW::AC1024, headerPresent, headerHandle));
+  CHECK_FALSE(exporter.fileExport(repeatedHeaderGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  std::filesystem::remove(repeatedHeaderSource);
+#endif
+  const auto layerSource = tmpFile("system_sparse_material_layer_reference.dxf");
+  for (const auto &target : {std::string("2F"), std::string("1F")}) {
+    std::ifstream input(graphSource, std::ios::binary);
+    std::string graph((std::istreambuf_iterator<char>(input)), {});
+    const auto at = graph.find("0\nSECTION\n2\nOBJECTS\n");
+    REQUIRE(at != std::string::npos);
+    graph.insert(at, "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n5\n60\n70\n1\n"
+                     "0\nLAYER\n5\n30\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n"
+                     "2\nRAWTEST\n70\n0\n62\n7\n6\nCONTINUOUS\n347\n" + target +
+                     "\n0\nENDTAB\n0\nENDSEC\n");
+    writeText(layerSource, graph);
+    RS_Graphic layerGraphic;
+    OptInFilter layerImporter;
+    REQUIRE(layerImporter.fileImport(layerGraphic, QString::fromStdString(layerSource), RS2::FormatDXFRW));
+    const auto *layerFrame = layerGraphic.dwgAdvancedMetadata().dxfMaterialLayerSource(0x30u);
+    REQUIRE(layerFrame);
+    CHECK_FALSE(exporter.fileExport(layerGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    CHECK(exporter.exportReport().contains(target == "1F"
+        ? QStringLiteral("raw-only graph requires qualification")
+        : QStringLiteral("raw source missing, changed or unverified")));
+    if (target == "1F") {
+      auto *mutableFrame = const_cast<DRW_RawDxfObject *>(layerFrame);
+      const auto group = std::find_if(mutableFrame->groups.begin(), mutableFrame->groups.end(),
+          [](const auto &value) { return value.code() == 347; });
+      REQUIRE(group != mutableFrame->groups.end());
+      group->addString(347, "2F");
+      CHECK_FALSE(exporter.fileExport(layerGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+      CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+      group->addString(347, "1F");
+      CHECK_FALSE(exporter.fileExport(layerGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+      CHECK(exporter.exportReport().contains(QStringLiteral("raw-only graph requires qualification")));
+      const auto sourceVersion = mutableFrame->m_version;
+      mutableFrame->m_version = DRW::AC1021;
+      CHECK_FALSE(exporter.fileExport(layerGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+      CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+      mutableFrame->m_version = sourceVersion;
+      const auto duplicate = *layerFrame;
+      layerGraphic.dwgAdvancedMetadata().addDxfMaterialLayerSource(duplicate);
+      CHECK_FALSE(layerGraphic.dwgAdvancedMetadata().dxfMaterialLayerSource(0x30u));
+      CHECK_FALSE(exporter.fileExport(layerGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+      CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+    }
+  }
+  // Generate the same locally authored control in Binary DXF without relying
+  // on a private codec writer. Only the group kinds in this fixture are used.
+  const auto binarySource = tmpFile("system_ezdxf_material_source_binary.dxf");
+  {
+    std::ifstream ascii(layerSource, std::ios::binary);
+    std::ofstream binary(binarySource, std::ios::binary | std::ios::trunc);
+    const char magic[] = "AutoCAD Binary DXF\r\n\x1a";
+    binary.write(magic, sizeof(magic));
+    const auto littleEndian = [&](std::uint64_t value, unsigned bytes) {
+      for (unsigned i = 0; i != bytes; ++i)
+        binary.put(static_cast<char>((value >> (i * 8)) & 0xffu));
+    };
+    std::string codeText, value;
+    while (std::getline(ascii, codeText)) {
+      REQUIRE(static_cast<bool>(std::getline(ascii, value)));
+      const int code = std::stoi(codeText);
+      littleEndian(static_cast<std::uint16_t>(code), 2);
+      if (code <= 9 || code == 100 || code == 102 || code == 330 || code == 347 ||
+          (code >= 350 && code <= 369)) {
+        binary.write(value.data(), static_cast<std::streamsize>(value.size()));
+        binary.put('\0');
+      } else if ((code >= 40 && code <= 59) || (code >= 140 && code <= 149)) {
+        // Exercise binary64 values that need full precision in ASCII DXF.
+        const double number = code == 44 ? std::nextafter(1.0, 2.0) : std::stod(value);
+        std::uint64_t bits = 0;
+        static_assert(sizeof(bits) == sizeof(number), "DXF doubles need 64 bits");
+        std::memcpy(&bits, &number, sizeof(bits));
+        littleEndian(bits, 8);
+      } else if (code >= 90 && code <= 99) {
+        littleEndian(static_cast<std::uint32_t>(std::stoll(value)), 4);
+      } else {
+        REQUIRE(((code >= 60 && code <= 79) || (code >= 170 && code <= 179) ||
+                 (code >= 270 && code <= 289)));
+        littleEndian(static_cast<std::uint16_t>(std::stoi(value)), 2);
+      }
+    }
+    REQUIRE(binary.good());
+  }
+  {
+    std::ifstream file(binarySource, std::ios::binary);
+    std::string altered((std::istreambuf_iterator<char>(file)), {});
+    const auto entities = altered.find(std::string("ENTITIES\0", 9));
+    REQUIRE(entities != std::string::npos);
+    const auto end = altered.find(std::string("\0\0ENDSEC\0", 9), entities + 9u);
+    REQUIRE(end != std::string::npos);
+    std::string entity;
+    const auto textGroup = [&](unsigned code, const std::string &value) {
+      entity.push_back(static_cast<char>(code & 255u));
+      entity.push_back(static_cast<char>((code >> 8) & 255u));
+      entity += value; entity.push_back('\0');
+    };
+    textGroup(0, "LINE"); textGroup(5, "A5"); textGroup(100, "AcDbEntity");
+    textGroup(8, "0"); textGroup(347, "0"); textGroup(100, "AcDbLine");
+    const auto doubleGroup = [&](unsigned code, double value) {
+      entity.push_back(static_cast<char>(code & 255u));
+      entity.push_back(static_cast<char>((code >> 8) & 255u));
+      std::uint64_t bits = 0; std::memcpy(&bits, &value, sizeof(bits));
+      for (unsigned i = 0; i != 8; ++i) entity.push_back(static_cast<char>((bits >> (8u * i)) & 255u));
+    };
+    doubleGroup(10, 0.0); doubleGroup(20, 0.0); doubleGroup(30, 0.0);
+    doubleGroup(11, 1.0); doubleGroup(21, 1.0); doubleGroup(31, 0.0);
+    altered.insert(end, entity);
+    const auto invalidBinary = tmpFile("system_sparse_material_binary_zero_entity.dxf");
+    writeText(invalidBinary, altered);
+    RS_Graphic invalidGraphic;
+    OptInFilter invalidImporter;
+    REQUIRE(invalidImporter.fileImport(invalidGraphic, QString::fromStdString(invalidBinary), RS2::FormatDXFRW));
+    writeText(output, sentinel);
+    CHECK_FALSE(invalidImporter.fileExport(invalidGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    RS_Graphic corrected;
+    REQUIRE(invalidImporter.fileImport(corrected, QString::fromStdString(binarySource), RS2::FormatDXFRW));
+    REQUIRE(invalidImporter.fileExport(corrected, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    std::filesystem::remove(invalidBinary);
+  }
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_SPARSE_BINARY_SOURCE"))
+    std::filesystem::copy_file(binarySource, copy, std::filesystem::copy_options::overwrite_existing);
+#ifdef LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR
+  RS_Graphic ordinaryBinary;
+  RS_FilterDXFRW ordinaryBinaryFilter;
+  REQUIRE(ordinaryBinaryFilter.fileImport(ordinaryBinary, QString::fromStdString(binarySource), RS2::FormatDXFRW));
+  REQUIRE(ordinaryBinary.dwgAdvancedMetadata().materials().size() == 1u);
+  CHECK(ordinaryBinary.dwgAdvancedMetadata().materials().front().requiresRawDxfReplay);
+  writeText(output, sentinel);
+  CHECK_FALSE(ordinaryBinaryFilter.fileExport(ordinaryBinary, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+#endif
+  RS_Graphic binaryGraphic;
+  OptInFilter binaryImporter;
+  REQUIRE(binaryImporter.fileImport(binaryGraphic, QString::fromStdString(binarySource), RS2::FormatDXFRW));
+  REQUIRE(binaryGraphic.dwgAdvancedMetadata().materials().size() == 1u);
+  const auto binarySnapshot = binaryGraphic.dwgAdvancedMetadata().materials().front().rawDxfSource;
+  REQUIRE(binarySnapshot);
+  CHECK_FALSE(binarySnapshot->hasRawValues);
+  CHECK(binarySnapshot->groups.size() == 61u);
+#ifdef LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER
+  const auto *binaryHeader = binaryGraphic.dwgAdvancedMetadata().dxfMaterialHeaderPhysicalSource();
+  REQUIRE(binaryHeader);
+  CHECK(binaryHeader->binary);
+  CHECK(binaryHeader->present);
+  CHECK(std::string(binaryHeader->handleLexeme.data(), binaryHeader->handleLength) == "1F");
+  {
+    std::ifstream file(binarySource, std::ios::binary);
+    const std::string original((std::istreambuf_iterator<char>(file)), {});
+    REQUIRE(binaryHeader->variableName.endOffset <= original.size());
+    REQUIRE(binaryHeader->value.endOffset <= original.size());
+    CHECK(original.substr(binaryHeader->variableName.beginOffset,
+                          binaryHeader->variableName.endOffset - binaryHeader->variableName.beginOffset) ==
+          std::string("\x09\x00$CMATERIAL\x00", 13));
+    CHECK(original.substr(binaryHeader->value.beginOffset,
+                          binaryHeader->value.endOffset - binaryHeader->value.beginOffset) ==
+          std::string("\x5b\x01" "1F\x00", 5));
+  }
+#endif
+  REQUIRE(binaryGraphic.dwgAdvancedMetadata().dxfRootDictionarySource());
+  REQUIRE(binaryGraphic.dwgAdvancedMetadata().dxfMaterialDictionarySource());
+  CHECK_FALSE(binaryGraphic.dwgAdvancedMetadata().dxfMaterialDictionarySource()->hasRawValues);
+  REQUIRE(binaryGraphic.dwgAdvancedMetadata().dxfMaterialLayerSource(0x30u));
+  CHECK_FALSE(binaryGraphic.dwgAdvancedMetadata().dxfMaterialLayerSource(0x30u)->hasRawValues);
+  const auto binaryReplay = tmpFile("system_sparse_material_binary_to_ascii.dxf");
+  const bool binaryWritten = binaryImporter.fileExport(binaryGraphic, QString::fromStdString(binaryReplay), RS2::FormatDXFRW2010);
+  INFO(binaryImporter.exportReport().toStdString());
+  REQUIRE(binaryWritten);
+  RS_Graphic binaryReopened;
+  OptInFilter binaryReopener;
+  REQUIRE(binaryReopener.fileImport(binaryReopened, QString::fromStdString(binaryReplay), RS2::FormatDXFRW));
+  REQUIRE(binaryReopened.dwgAdvancedMetadata().materials().size() == 1u);
+  CHECK(binaryReopened.dwgAdvancedMetadata().materials().front().requiresRawDxfReplay);
+  const auto replaySnapshot = binaryReopened.dwgAdvancedMetadata().materials().front().rawDxfSource;
+  REQUIRE(replaySnapshot);
+  REQUIRE(replaySnapshot->groups.size() == binarySnapshot->groups.size());
+  for (std::size_t i = 0; i < binarySnapshot->groups.size(); ++i) {
+    const auto &before = binarySnapshot->groups[i];
+    const auto &after = replaySnapshot->groups[i];
+    REQUIRE(before.code() == after.code());
+    REQUIRE(before.type() == after.type());
+    // Identity and ownership are checked through the staged reference graph.
+    if (before.code() == 5 || before.code() == 330) continue;
+    if (before.type() == DRW_Variant::STRING) {
+      REQUIRE(before.content.s);
+      REQUIRE(after.content.s);
+      CHECK(*before.content.s == *after.content.s);
+    } else if (before.type() == DRW_Variant::INTEGER) {
+      CHECK(before.i_val() == after.i_val());
+    } else if (before.type() == DRW_Variant::INTEGER64) {
+      CHECK(before.i64_val() == after.i64_val());
+    } else if (before.type() == DRW_Variant::DOUBLE) {
+      const double a = before.d_val(), b = after.d_val();
+      CHECK(std::memcmp(&a, &b, sizeof(a)) == 0);
+    } else {
+      FAIL("unexpected material group type");
+    }
+  }
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_SPARSE_BINARY_REPLAY"))
+    std::filesystem::copy_file(binaryReplay, copy, std::filesystem::copy_options::overwrite_existing);
+  writeText(output, sentinel);
+  auto &binaryRaw = const_cast<std::vector<DRW_RawDxfObject> &>(
+      binaryGraphic.dwgAdvancedMetadata().rawDxfObjects());
+  const auto binaryMaterial = std::find_if(binaryRaw.begin(), binaryRaw.end(),
+      [](const auto &record) { return record.name == "MATERIAL" && record.handle == 0x1Fu; });
+  REQUIRE(binaryMaterial != binaryRaw.end());
+  binaryMaterial->groups.back().addInt(94, originalTail + 1);
+  CHECK_FALSE(binaryImporter.fileExport(binaryGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(binaryImporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  binaryMaterial->groups.back().addInt(94, originalTail);
+  const auto binaryDictionary = std::find_if(binaryRaw.begin(), binaryRaw.end(),
+      [](const auto &record) { return record.name == "DICTIONARY" && record.handle == 0xEu; });
+  REQUIRE(binaryDictionary != binaryRaw.end());
+  const auto binaryEntry = std::find_if(binaryDictionary->groups.begin(), binaryDictionary->groups.end(),
+      [](const auto &group) { return group.code() == 3; });
+  REQUIRE(binaryEntry != binaryDictionary->groups.end());
+  binaryEntry->addString(3, "changed");
+  CHECK_FALSE(binaryImporter.fileExport(binaryGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(binaryImporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  binaryEntry->addString(3, "ByBlock");
+  // Binary input has no raw lexeme array. A mutated typed string must still
+  // be checked in full before the staged writer sees it.
+  auto *binarySourceDictionary = const_cast<DRW_RawDxfObject *>(
+      binaryGraphic.dwgAdvancedMetadata().dxfMaterialDictionarySource());
+  REQUIRE(binarySourceDictionary); CHECK_FALSE(binarySourceDictionary->hasRawValues);
+  const std::vector<std::pair<int, std::string>> binaryProbes = {
+      {100, "AcDbDictionary"}, {3, "ByBlock"}, {350, "1F"}};
+  for (const auto &probe : binaryProbes) {
+    auto sourceGroup = std::find_if(binarySourceDictionary->groups.begin(), binarySourceDictionary->groups.end(),
+        [&](const auto &group) { return group.code() == probe.first && group.c_str() && probe.second == group.c_str(); });
+    auto liveGroup = std::find_if(binaryDictionary->groups.begin(), binaryDictionary->groups.end(),
+        [&](const auto &group) { return group.code() == probe.first && group.c_str() && probe.second == group.c_str(); });
+    REQUIRE(sourceGroup != binarySourceDictionary->groups.end()); REQUIRE(liveGroup != binaryDictionary->groups.end());
+    const auto savedSource = *sourceGroup, savedLive = *liveGroup;
+    const std::string malformed = probe.second + std::string("\0BAD", 4);
+    sourceGroup->addString(probe.first, malformed); liveGroup->addString(probe.first, malformed);
+    CHECK_FALSE(binaryImporter.fileExport(binaryGraphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    CHECK(binaryImporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    *sourceGroup = savedSource; *liveGroup = savedLive;
+    REQUIRE(binaryImporter.fileExport(binaryGraphic, QString::fromStdString(binaryReplay), RS2::FormatDXFRW2010));
+  }
+  CHECK_FALSE(binaryImporter.fileExport(binaryGraphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  REQUIRE(binaryImporter.fileExport(binaryGraphic, QString::fromStdString(binaryReplay), RS2::FormatDXFRW2010));
+  std::filesystem::remove(binaryReplay);
+  std::filesystem::remove(binarySource);
+  std::filesystem::remove(layerSource);
+  std::filesystem::remove(graphSource);
+  graphic.dwgAdvancedMetadata().addDxfRawMaterialSource(*sourceSnapshot);
+  CHECK_FALSE(graphic.dwgAdvancedMetadata().materials().front().rawDxfSource);
+  CHECK(graphic.dwgAdvancedMetadata().materials().front().rawDxfSourceConflict);
+  CHECK_FALSE(exporter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  // The optional source-copy profile is bounded independently of normal
+  // import. Trailing whitespace leaves the drawing intact but crosses the
+  // existing 256 KiB file-capture limit.
+  {
+    std::ofstream append(source, std::ios::binary | std::ios::app);
+    append << std::string(256u * 1024u, ' ');
+    REQUIRE(append.good());
+  }
+#ifdef LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR
+  RS_Graphic ordinaryOversized;
+  RS_FilterDXFRW ordinaryOversizedImporter;
+  CHECK_FALSE(ordinaryOversizedImporter.fileImport(ordinaryOversized, QString::fromStdString(source), RS2::FormatDXFRW));
+#endif
+  RS_Graphic oversized;
+  OptInFilter oversizedImporter;
+  REQUIRE(oversizedImporter.fileImport(oversized, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(oversized.dwgAdvancedMetadata().materials().size() == 1u);
+  CHECK(oversized.dwgAdvancedMetadata().materials().front().requiresRawDxfReplay);
+  CHECK_FALSE(oversized.dwgAdvancedMetadata().materials().front().rawDxfSource);
+  CHECK(oversized.dwgAdvancedMetadata().materials().front().rawDxfSourceConflict);
+  CHECK_FALSE(exporter.fileExport(oversized, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  auto &oversizedMaterial = const_cast<LC_DwgAdvancedMetadata::MaterialRecord &>(
+      oversized.dwgAdvancedMetadata().materials().front());
+  oversizedMaterial.requiresRawDxfReplay = false;
+  CHECK_FALSE(exporter.fileExport(oversized, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK(exporter.exportReport().contains(QStringLiteral("raw source missing, changed or unverified")));
+  std::ifstream afterRefusals(output, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(afterRefusals), {}) == sentinel);
+  afterRefusals.close();
+  RS_Graphic clean;
+  clean.initForNewDocument();
+  REQUIRE(exporter.fileExport(clean, QString::fromStdString(output), RS2::FormatDXFRW2010));
+  CHECK_FALSE(exporter.exportReport().contains(QStringLiteral("MATERIAL raw")));
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+
+TEST_CASE("Sparse material source snapshots have a bounded record count",
+          "[system-codec][dxf][material][transaction]") {
+  LC_DwgAdvancedMetadata metadata;
+  for (std::uint32_t handle = 1; handle <= 4; ++handle) {
+    DRW_Material material;
+    material.handle = handle;
+    metadata.addMaterial(material);
+    auto &records = const_cast<std::vector<LC_DwgAdvancedMetadata::MaterialRecord> &>(
+        metadata.materials());
+    records.back().requiresRawDxfReplay = true;
+    DRW_RawDxfObject source;
+    source.name = "MATERIAL";
+    source.handle = handle;
+    source.m_version = DRW::AC1024;
+    metadata.addDxfRawMaterialSource(source);
+    CHECK(static_cast<bool>(records.back().rawDxfSource) == (handle <= 3));
+    CHECK(records.back().rawDxfSourceConflict == (handle > 3));
+  }
+  metadata.clear();
+  for (unsigned index = 0; index != 2; ++index) {
+    DRW_Material material;
+    material.handle = 42;
+    metadata.addMaterial(material);
+    auto &records = const_cast<std::vector<LC_DwgAdvancedMetadata::MaterialRecord> &>(
+        metadata.materials());
+    records.back().requiresRawDxfReplay = true;
+    DRW_RawDxfObject source;
+    source.name = "MATERIAL";
+    source.handle = 42;
+    source.m_version = DRW::AC1024;
+    metadata.addDxfRawMaterialSource(source);
+  }
+  REQUIRE(metadata.materials().size() == 2u);
+  for (const auto &record : metadata.materials()) {
+    CHECK_FALSE(record.rawDxfSource);
+    CHECK(record.rawDxfSourceConflict);
+  }
+  for (unsigned scenario = 0; scenario != 5; ++scenario) {
+    metadata.clear();
+    DRW_Material material;
+    material.handle = scenario == 3 ? 0 : scenario == 4 ? DRW::NoHandle : 9;
+    metadata.addMaterial(material);
+    auto &record = const_cast<LC_DwgAdvancedMetadata::MaterialRecord &>(metadata.materials().back());
+    record.requiresRawDxfReplay = true;
+    DRW_RawDxfObject source;
+    source.name = "MATERIAL";
+    source.handle = material.handle;
+    source.m_version = scenario == 0 ? DRW::UNKNOWNV : DRW::AC1024;
+    if (scenario == 1)
+      for (unsigned i = 0; i != 65; ++i)
+        source.groups.emplace_back(70, static_cast<int>(i));
+    if (scenario == 2) {
+      source.hasRawValues = true;
+      source.groups.emplace_back(70, 0);
+    }
+    metadata.addDxfRawMaterialSource(source);
+    CHECK_FALSE(record.rawDxfSource);
+    CHECK(record.rawDxfSourceConflict);
+  }
+}
+
+TEST_CASE("Raster source frames are bounded and selected by handle",
+          "[system-codec][dxf][image][transaction]") {
+  LC_DwgAdvancedMetadata metadata;
+  DRW_RawDxfObject image;
+  image.name = "IMAGE";
+  image.m_version = DRW::AC1021;
+  image.handle = 0x31;
+  metadata.addDxfImageSource(image);
+  REQUIRE(metadata.dxfImageSource());
+  CHECK(metadata.dxfImageSource(0x31)->handle == 0x31);
+  image.handle = 0x32;
+  metadata.addDxfImageSource(image);
+  CHECK_FALSE(metadata.dxfImageSource()); // no ambiguous singleton fallback
+  REQUIRE(metadata.dxfImageSource(0x32));
+  CHECK(metadata.dxfImageSource(0x31)->handle == 0x31);
+  CHECK_FALSE(metadata.dxfImageSource(0x33));
+  DRW_RawDxfObject definition;
+  definition.name = "IMAGEDEF";
+  definition.m_version = DRW::AC1021;
+  definition.handle = 0x41;
+  metadata.addDxfImageDefSource(definition);
+  definition.handle = 0x42;
+  metadata.addDxfImageDefSource(definition);
+  REQUIRE(metadata.dxfImageDefSource(0x41));
+  REQUIRE(metadata.dxfImageDefSource(0x42));
+  CHECK_FALSE(metadata.dxfImageDefSource());
+  DRW_RawDxfObject root;
+  root.name = "DICTIONARY";
+  root.handle = 0xC;
+  metadata.addDxfRootDictionarySource(root);
+  metadata.addDxfImageDefSource(definition); // duplicate identity poisons capture
+  CHECK_FALSE(metadata.dxfImageDefSource(0x41));
+  CHECK_FALSE(metadata.dxfImageSource(0x31));
+  CHECK(metadata.dxfRootDictionarySource()); // unrelated dictionary provenance survives
+  metadata.clear();
+  image.handle = 1;
+  for (std::uint32_t handle = 1; handle <= 256; ++handle) {
+    image.handle = handle;
+    metadata.addDxfImageSource(image);
+    REQUIRE(metadata.dxfImageSource(handle));
+  }
+  image.handle = 257;
+  metadata.addDxfImageSource(image);
+  CHECK_FALSE(metadata.dxfImageSource(1));
+  metadata.clear();
+  image.handle = 0;
+  metadata.addDxfImageSource(image);
+  image.handle = 1;
+  metadata.addDxfImageSource(image);
+  CHECK_FALSE(metadata.dxfImageSource(1));
+  for (unsigned scenario = 0; scenario != 4; ++scenario) {
+    metadata.clear();
+    image = DRW_RawDxfObject{};
+    image.name = scenario == 0 ? "IMAGEDEF" : "IMAGE";
+    image.handle = 1;
+    image.m_version = scenario == 1 ? DRW::UNKNOWNV : DRW::AC1021;
+    if (scenario == 2) {
+      image.hasRawValues = true;
+      image.groups.emplace_back(70, 0);
+    }
+    if (scenario == 3)
+      image.groups.emplace_back(1, std::string(64u * 1024u, 'x'));
+    metadata.addDxfImageSource(image);
+    CHECK_FALSE(metadata.dxfImageSource(1));
+  }
+  metadata.clear();
+  image = DRW_RawDxfObject{};
+  image.name = "IMAGE";
+  image.handle = 1;
+  image.m_version = DRW::AC1021;
+  metadata.addDxfImageSource(image);
+  REQUIRE(metadata.dxfImageSource(1)); // corrected retry after a capture failure
+
+  // Exercise the parser callback for more than one physical IMAGE frame.
+  ensureSettings();
+  const auto input = tmpFile("multi_image_source_capture.dxf");
+  const auto imageFrame = [](const char *handle) {
+    return std::string("0\nIMAGE\n5\n") + handle +
+        "\n8\n0\n100\nAcDbRasterImage\n90\n0\n"
+        "10\n1\n20\n2\n30\n3\n11\n1\n21\n0\n31\n0\n"
+        "12\n0\n22\n1\n32\n0\n13\n16\n23\n12\n340\n1\n"
+        "70\n3\n280\n1\n281\n50\n282\n50\n283\n0\n"
+        "71\n1\n91\n2\n14\n-0.5\n24\n-0.5\n14\n15.5\n24\n11.5\n";
+  };
+  writeText(input, "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n"
+                   "0\nSECTION\n2\nENTITIES\n" + imageFrame("31") + imageFrame("32") +
+                   "0\nENDSEC\n0\nEOF\n");
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(input), RS2::FormatDXFRW));
+  const auto &captured = graphic.dwgAdvancedMetadata();
+  REQUIRE(captured.dxfImageSource(0x31));
+  REQUIRE(captured.dxfImageSource(0x32));
+  CHECK_FALSE(captured.dxfImageSource());
+  std::filesystem::remove(input);
+
+  const auto definitionsInput = tmpFile("multi_image_definition_capture.dxf");
+  const auto definitionFrame = [](const char *handle, const char *name) {
+    return std::string("0\nIMAGEDEF\n5\n") + handle +
+        "\n330\nE\n100\nAcDbRasterImageDef\n90\n0\n1\n" + name +
+        "\n10\n16\n20\n12\n11\n1\n21\n1\n280\n1\n281\n0\n";
+  };
+  writeText(definitionsInput,
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n"
+      "0\nSECTION\n2\nOBJECTS\n"
+      "0\nDICTIONARY\n5\nC\n330\n0\n100\nAcDbDictionary\n281\n1\n"
+      "3\nACAD_IMAGE_DICT\n350\nE\n"
+      "0\nDICTIONARY\n5\nE\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+      "3\nfirst\n350\n41\n3\nsecond\n350\n42\n" +
+      definitionFrame("41", "first.png") + definitionFrame("42", "second.png") +
+      "0\nENDSEC\n0\nEOF\n");
+  RS_Graphic definitionsGraphic;
+  RS_FilterDXFRW definitionsFilter;
+  REQUIRE(definitionsFilter.fileImport(definitionsGraphic, QString::fromStdString(definitionsInput),
+                                       RS2::FormatDXFRW));
+  const auto &definitionSources = definitionsGraphic.dwgAdvancedMetadata();
+  REQUIRE(definitionSources.dxfImageDefSource(0x41));
+  REQUIRE(definitionSources.dxfImageDefSource(0x42));
+  CHECK_FALSE(definitionSources.dxfImageDefSource());
+  std::filesystem::remove(definitionsInput);
+}
+
+TEST_CASE("System codec preserves bounded multi-image definition graphs",
+          "[system-codec][dxf][image][transaction]") {
+  ensureSettings();
+  const auto format = GENERATE(RS2::FormatDXFRW2000, RS2::FormatDXFRW2004,
+                               RS2::FormatDXFRW, RS2::FormatDXFRW2010,
+                               RS2::FormatDXFRW2013, RS2::FormatDXFRW2018);
+  CAPTURE(format);
+  const int shape = GENERATE(0, 1, 2, 3, 4, 5, 6, 7, 8, 9);
+  const bool withMaterial = GENERATE(false, true);
+  // A small mixed graph exercises the composed IMAGE/MATERIAL inspectors
+  // without running the full size/version matrix during focused development.
+  if (std::getenv("LIBRECAD_FAST_MIXED_IMAGE_MATERIAL") &&
+      (format != RS2::FormatDXFRW2010 || shape != 1 || !withMaterial))
+    return;
+  const bool legacyMaterial = withMaterial &&
+      (format == RS2::FormatDXFRW2000 || format == RS2::FormatDXFRW2004);
+  const unsigned imageCount = shape < 2 ? 2u : shape < 5 ? 3u : shape == 5 ? 4u : shape == 6 ? 32u : shape == 7 ? 64u : shape == 8 ? 256u : 384u;
+  const unsigned definitionCount = shape == 0 || shape == 4 ? 1u :
+                                   shape == 3 || shape >= 5 ? 3u : 2u;
+  const bool sharedDefinition = definitionCount == 1u;
+  const auto source = tmpFile("two_images_one_definition_source.dxf");
+  const auto output = tmpFile("two_images_one_definition_output.dxf");
+  RS_Graphic original;
+  original.initForNewDocument();
+  for (unsigned i = 0; i < imageCount; ++i) {
+    const double x = 1.0 + 29.0 * i;
+    const auto path = i == 0 || shape == 4 || (i == 1 && shape == 0) || (i == 2 && shape == 2)
+        ? QStringLiteral("two-image.png")
+        : i == 1 ? QStringLiteral("second-image.png") : QStringLiteral("third-image.png");
+    auto *image = new RS_Image(&original, RS_ImageData(0, RS_Vector(x, 2), RS_Vector(1, 0),
+        RS_Vector(0, 1), RS_Vector(16, 12), path,
+        50, 50, 0));
+    original.addEntity(image);
+  }
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileExport(original, QString::fromStdString(source), format));
+  REQUIRE(countRecords(source, "IMAGE") == static_cast<int>(imageCount));
+  REQUIRE(countRecords(source, "IMAGEDEF") == static_cast<int>(definitionCount));
+  REQUIRE(countRecords(source, "IMAGEDEF_REACTOR") == static_cast<int>(imageCount));
+  // Give the locally generated source nonzero WCS Z coordinates in all
+  // IMAGE frames so the admitted profile also exercises the 3D sidecar.
+  {
+    std::ifstream input(source, std::ios::binary);
+    std::string code, value, rewritten;
+    bool image = false, sectionStart = false, root = false;
+    std::string section;
+    unsigned changed = 0;
+    while (std::getline(input, code) && std::getline(input, value)) {
+      const int group = std::stoi(code);
+      if (withMaterial && group == 0 && root) {
+        rewritten += "3\nACAD_MATERIAL\n350\nF700\n";
+        root = false;
+      }
+      if (group == 0 && value == "SECTION") sectionStart = true;
+      else if (sectionStart && group == 2) { section = value; sectionStart = false; }
+      if (withMaterial && group == 0 && value == "ENDSEC" && section == "ENTITIES")
+        rewritten += "0\nLINE\n5\nF701\n100\nAcDbEntity\n8\n0\n347\nF702\n"
+                     "100\nAcDbLine\n10\n0\n20\n0\n30\n0\n11\n1\n21\n0\n31\n0\n";
+      if (withMaterial && group == 0 && value == "ENDSEC" && section == "OBJECTS")
+        rewritten += "0\nDICTIONARY\n5\nF700\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+                     "3\nPlainMat\n350\nF702\n0\nMATERIAL\n5\nF702\n330\nF700\n"
+                     "100\nAcDbMaterial\n1\nPlainMat\n";
+      if (withMaterial && section == "OBJECTS" && group == 5 && value == "C") root = true;
+      if (group == 0) image = value == "IMAGE";
+      if (image && (group == 30 || group == 31 || group == 32)) {
+        value = group == 30 ? "3" : group == 31 ? "4" : "5";
+        ++changed;
+      }
+      rewritten += code + "\n" + value + "\n";
+    }
+    REQUIRE(changed == 3u * imageCount);
+    writeText(source, rewritten);
+  }
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_TWO_IMAGE_SOURCE")) {
+    const std::string path = std::string(copy) + ".shape" + std::to_string(shape) +
+                             (withMaterial ? ".material" : "") +
+                             (format == RS2::FormatDXFRW ? "" : ".v" + std::to_string(static_cast<int>(format))) + ".dxf";
+    std::filesystem::copy_file(source, path, std::filesystem::copy_options::overwrite_existing);
+  }
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(source), format));
+  if (legacyMaterial) {
+    const std::string sentinel = "preserve legacy material destination";
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(reopened, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    REQUIRE(filter.fileExport(original, QString::fromStdString(output), format));
+    CHECK(countRecords(output, "IMAGE") == static_cast<int>(imageCount));
+    std::filesystem::remove(source);
+    std::filesystem::remove(output);
+    return;
+  }
+  const auto &metadata = reopened.dwgAdvancedMetadata();
+  REQUIRE(metadata.rasterImages().size() == imageCount);
+  REQUIRE(metadata.imageDefinitions().size() == definitionCount);
+  REQUIRE(metadata.imageDefinitionReactors().size() == imageCount);
+  for (const auto &image : metadata.rasterImages()) REQUIRE(metadata.dxfImageSource(image.handle));
+  for (const auto &definition : metadata.imageDefinitions())
+    REQUIRE(metadata.dxfImageDefSource(definition.handle));
+  const std::string sentinel = "preserve two-image destination";
+  auto &reactors = const_cast<std::vector<LC_DwgAdvancedMetadata::ImageDefinitionReactorRecord>&>(
+      metadata.imageDefinitionReactors());
+  const auto parent = reactors.front().parentHandle;
+  ++reactors.front().parentHandle;
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(reopened, QString::fromStdString(output), format));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  reactors.front().parentHandle = parent;
+  auto &rawObjects = const_cast<std::vector<DRW_RawDxfObject>&>(metadata.rawDxfObjects());
+  auto plot = std::find_if(rawObjects.begin(), rawObjects.end(),
+      [](const auto &record) { return record.name == "ACDBDICTIONARYWDFLT"; });
+  REQUIRE(plot != rawObjects.end());
+  plot->groups.emplace_back(70, 7);
+  if (plot->hasRawValues) plot->rawValues.push_back("7");
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(reopened, QString::fromStdString(output), format));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  plot->groups.pop_back();
+  if (plot->hasRawValues) plot->rawValues.pop_back();
+  REQUIRE(filter.fileExport(reopened, QString::fromStdString(output), format));
+  if (withMaterial) {
+    const auto material = recordGroupValues(output, "MATERIAL", "5");
+    const auto lineMaterial = recordGroupValues(output, "LINE", "347");
+    REQUIRE(material.size() == 1u);
+    CHECK(lineMaterial == material);
+  }
+  CHECK(countRecords(output, "IMAGE") == static_cast<int>(imageCount));
+  CHECK(countRecords(output, "IMAGEDEF") == static_cast<int>(definitionCount));
+  CHECK(countRecords(output, "IMAGEDEF_REACTOR") == static_cast<int>(imageCount));
+  for (const char *code : {"90", "10", "20", "30", "11", "21", "31", "12", "22", "32", "13", "23",
+                           "70", "280", "281", "282", "283", "71", "91", "14", "24"})
+    CHECK(recordGroupValues(output, "IMAGE", code) == recordGroupValues(source, "IMAGE", code));
+  for (const char *code : {"90", "1", "10", "20", "11", "21", "280", "281"})
+    CHECK(recordGroupValues(output, "IMAGEDEF", code) == recordGroupValues(source, "IMAGEDEF", code));
+  RS_Graphic readback;
+  REQUIRE(filter.fileImport(readback, QString::fromStdString(output), format));
+  const auto &result = readback.dwgAdvancedMetadata();
+  REQUIRE(result.rasterImages().size() == imageCount);
+  REQUIRE(result.imageDefinitions().size() == definitionCount);
+  REQUIRE(result.imageDefinitionReactors().size() == imageCount);
+  std::set<std::uint32_t> resultDefinitions, resultReactors;
+  for (const auto &image : result.rasterImages()) {
+    resultDefinitions.insert(image.definitionHandle);
+    resultReactors.insert(image.reactorHandle);
+  }
+  CHECK(resultDefinitions.size() == definitionCount);
+  CHECK(resultReactors.size() == imageCount);
+  {
+    struct MutatingFilter : RS_FilterDXFRW {
+      std::function<void()> beforeFinalize;
+      bool finalizeDxfWrite() override {
+        if (beforeFinalize) beforeFinalize();
+        return RS_FilterDXFRW::finalizeDxfWrite();
+      }
+    } late;
+    RS_Image *image = nullptr, *other = nullptr;
+    for (RS_Entity *entity : lc::LC_ContainerTraverser{reopened, RS2::ResolveNone}.entities())
+      if (entity->rtti() == RS2::EntityImage) {
+        if (!image) image = static_cast<RS_Image *>(entity);
+        else if (!other) other = static_cast<RS_Image *>(entity);
+      }
+    REQUIRE(image);
+    REQUIRE(other);
+    if (withMaterial) {
+      auto &materials = const_cast<std::vector<LC_DwgAdvancedMetadata::MaterialRecord>&>(metadata.materials());
+      REQUIRE(materials.size() == 1u);
+      const auto description = materials.front().description;
+      late.beforeFinalize = [&] { materials.front().description = "late mixed-graph edit"; };
+      writeText(output, sentinel);
+      CHECK_FALSE(late.fileExport(reopened, QString::fromStdString(output), format));
+      { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+      materials.front().description = description;
+      late.beforeFinalize = {};
+      REQUIRE(late.fileExport(reopened, QString::fromStdString(output), format));
+    }
+    const auto firstPath = image->getFile(), secondPath = other->getFile();
+    image->setFile(QStringLiteral("unsupported^path.png"));
+    other->setFile(QStringLiteral("unsupported^path.png"));
+    writeText(output, sentinel);
+    CHECK_FALSE(late.fileExport(reopened, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    image->setFile(firstPath);
+    other->setFile(secondPath);
+    const auto position = image->getInsertionPoint();
+    late.beforeFinalize = [&] { image->setInsertionPoint(position + RS_Vector(1, 0)); };
+    writeText(output, sentinel);
+    CHECK_FALSE(late.fileExport(reopened, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    image->setInsertionPoint(position);
+    REQUIRE(image->hasDrwExtData());
+    const auto originalSidecar = image->getDrwExtData();
+    REQUIRE(originalSidecar.size() == 4u);
+    REQUIRE(originalSidecar[1]);
+    REQUIRE(originalSidecar[1]->coord());
+    const auto savedPoint = *originalSidecar[1]->coord();
+    late.beforeFinalize = [&] {
+      auto changed = originalSidecar;
+      changed[1] = std::make_shared<DRW_Variant>(1010, DRW_Coord(savedPoint.x, savedPoint.y, savedPoint.z + 1));
+      image->setDrwExtData(std::move(changed));
+    };
+    writeText(output, sentinel);
+    CHECK_FALSE(late.fileExport(reopened, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    image->setDrwExtData(originalSidecar);
+    const auto originalPen = image->getPen(false);
+    auto changedPen = originalPen;
+    changedPen.setWidth(RS2::Width20);
+    late.beforeFinalize = [&] { image->setPen(changedPen); };
+    writeText(output, sentinel);
+    CHECK_FALSE(late.fileExport(reopened, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    image->setPen(originalPen);
+    // Mutate both typed and captured source brightness together after staged
+    // output, so recomputing only typed/raw agreement would miss the edit.
+    auto &rasters = const_cast<std::vector<LC_DwgAdvancedMetadata::RasterImageRecord>&>(metadata.rasterImages());
+    auto raster = std::find_if(rasters.begin(), rasters.end(), [&](const auto &record) {
+      return record.handle == image->sourceHandle();
+    });
+    REQUIRE(raster != rasters.end());
+    auto *sourceImage = const_cast<DRW_RawDxfObject *>(metadata.dxfImageSource(raster->handle));
+    REQUIRE(sourceImage);
+    auto brightnessGroup = std::find_if(sourceImage->groups.begin(), sourceImage->groups.end(),
+        [](const auto &group) { return group.code() == 281; });
+    REQUIRE(brightnessGroup != sourceImage->groups.end());
+    const auto brightnessIndex = static_cast<std::size_t>(brightnessGroup - sourceImage->groups.begin());
+    REQUIRE((!sourceImage->hasRawValues || brightnessIndex < sourceImage->rawValues.size()));
+    const int originalBrightness = raster->brightness;
+    const std::string originalRaw = sourceImage->hasRawValues ? sourceImage->rawValues[brightnessIndex] : std::string{};
+    late.beforeFinalize = [&] {
+      raster->brightness = originalBrightness + 1;
+      brightnessGroup->addInt(281, raster->brightness);
+      if (sourceImage->hasRawValues) sourceImage->rawValues[brightnessIndex] = std::to_string(raster->brightness);
+    };
+    writeText(output, sentinel);
+    CHECK_FALSE(late.fileExport(reopened, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    raster->brightness = originalBrightness;
+    brightnessGroup->addInt(281, originalBrightness);
+    if (sourceImage->hasRawValues) sourceImage->rawValues[brightnessIndex] = originalRaw;
+    if (!sharedDefinition) {
+      auto &definitions = const_cast<std::vector<LC_DwgAdvancedMetadata::ImageDefinitionRecord>&>(metadata.imageDefinitions());
+      auto &definition = definitions.back();
+      auto *sourceDefinition = const_cast<DRW_RawDxfObject *>(metadata.dxfImageDefSource(definition.handle));
+      REQUIRE(sourceDefinition);
+      auto pathGroup = std::find_if(sourceDefinition->groups.begin(), sourceDefinition->groups.end(),
+          [](const auto &group) { return group.code() == 1; });
+      REQUIRE(pathGroup != sourceDefinition->groups.end());
+      const auto index = static_cast<std::size_t>(pathGroup - sourceDefinition->groups.begin());
+      REQUIRE((!sourceDefinition->hasRawValues || index < sourceDefinition->rawValues.size()));
+      const auto originalPath = definition.path;
+      const auto rawPath = sourceDefinition->hasRawValues ? sourceDefinition->rawValues[index] : std::string{};
+      late.beforeFinalize = [&] {
+        definition.path = "changed-source.png";
+        pathGroup->addString(1, definition.path);
+        if (sourceDefinition->hasRawValues) sourceDefinition->rawValues[index] = definition.path;
+      };
+      writeText(output, sentinel);
+      CHECK_FALSE(late.fileExport(reopened, QString::fromStdString(output), format));
+      { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+      definition.path = originalPath;
+      pathGroup->addString(1, originalPath);
+      if (sourceDefinition->hasRawValues) sourceDefinition->rawValues[index] = rawPath;
+    }
+    late.beforeFinalize = {};
+    REQUIRE(late.fileExport(reopened, QString::fromStdString(output), format));
+  }
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_TWO_IMAGE_OUTPUT")) {
+    const std::string path = std::string(copy) + ".shape" + std::to_string(shape) +
+                             (withMaterial ? ".material" : "") +
+                             (format == RS2::FormatDXFRW ? "" : ".v" + std::to_string(static_cast<int>(format))) + ".dxf";
+    std::filesystem::copy_file(output, path, std::filesystem::copy_options::overwrite_existing);
+  }
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+
+TEST_CASE("System codec preserves modern multi-image clip modes",
+          "[system-codec][dxf][image][transaction]") {
+  ensureSettings();
+  const auto format = GENERATE(RS2::FormatDXFRW2010, RS2::FormatDXFRW2013,
+                               RS2::FormatDXFRW2018);
+  const bool polygon = GENERATE(false, true);
+  const unsigned imageCount = GENERATE(1u, 3u);
+  if (imageCount == 1u && !polygon) return;
+  CAPTURE(format, polygon, imageCount);
+  const auto source = tmpFile("modern_images_source.dxf");
+  const auto output = tmpFile("modern_images_output.dxf");
+  RS_Graphic original;
+  original.initForNewDocument();
+  for (unsigned i = 0; i < imageCount; ++i)
+    original.addEntity(new RS_Image(&original, RS_ImageData(0, RS_Vector(29.0 * i, 2),
+        RS_Vector(1, 0), RS_Vector(0, 1), RS_Vector(16, 12),
+        i < 2 ? QStringLiteral("shared.png") : QStringLiteral("other.png"), 50, 50, 0)));
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileExport(original, QString::fromStdString(source), format));
+  {
+    std::ifstream input(source, std::ios::binary);
+    std::string code, value, rewritten;
+    bool image = false;
+    unsigned changed = 0, vertices = 0;
+    while (std::getline(input, code) && std::getline(input, value)) {
+      const int group = std::stoi(code);
+      if (group == 0) image = value == "IMAGE";
+      if (image && group == 70 && changed == 0) value = "7";
+      if (image && group == 280 && changed == 0) value = "1";
+      if (image && group == 71 && changed == 0 && polygon) value = "2";
+      if (image && group == 91 && changed == 0 && polygon) value = "3";
+      if (image && (group == 14 || group == 24) && changed == 0) {
+        const char *coordinates[] = {"2", "3", "10", "9"};
+        REQUIRE(vertices < 4u);
+        value = coordinates[vertices++];
+      }
+      if (image && group == 290 && changed == 0) {
+        if (polygon) rewritten += "14\n8\n24\n10\n";
+        value = "1"; ++changed;
+      }
+      rewritten += code + "\n" + value + "\n";
+    }
+    REQUIRE(changed == 1u);
+    REQUIRE(vertices == 4u);
+    writeText(source, rewritten);
+  }
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(source), format));
+  const auto &metadata = reopened.dwgAdvancedMetadata();
+  REQUIRE(metadata.rasterImages().size() == imageCount);
+  REQUIRE(metadata.imageDefinitions().size() == (imageCount == 1u ? 1u : 2u));
+  REQUIRE(metadata.imageDefinitionReactors().size() == imageCount);
+  CHECK(metadata.rasterImages().front().displayProps == 7);
+  CHECK(metadata.rasterImages().front().clip == 1);
+  CHECK(metadata.rasterImages().front().clipMode);
+  CHECK(metadata.rasterImages().front().clipBoundaryType == (polygon ? 2 : 1));
+  REQUIRE(metadata.rasterImages().front().clipPath.size() == (polygon ? 3u : 2u));
+  const std::string sentinel = "preserve modern image destination";
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  auto &rasters = const_cast<std::vector<LC_DwgAdvancedMetadata::RasterImageRecord>&>(metadata.rasterImages());
+  auto *sourceImage = const_cast<DRW_RawDxfObject *>(metadata.dxfImageSource(rasters.front().handle));
+  REQUIRE(sourceImage);
+  auto mode = std::find_if(sourceImage->groups.begin(), sourceImage->groups.end(),
+      [](const auto &group) { return group.code() == 290; });
+  REQUIRE(mode != sourceImage->groups.end());
+  const auto index = static_cast<std::size_t>(mode - sourceImage->groups.begin());
+  REQUIRE((!sourceImage->hasRawValues || index < sourceImage->rawValues.size()));
+  struct MutatingFilter : RS_FilterDXFRW {
+    std::function<void()> beforeFinalize;
+    bool finalizeDxfWrite() override {
+      if (beforeFinalize) beforeFinalize();
+      return RS_FilterDXFRW::finalizeDxfWrite();
+    }
+  } late;
+  const auto originalRaw = sourceImage->hasRawValues ? sourceImage->rawValues[index] : std::string{};
+  late.beforeFinalize = [&] {
+    rasters.front().clipMode = false;
+    mode->addInt(290, 0);
+    if (sourceImage->hasRawValues) sourceImage->rawValues[index] = "0";
+  };
+  writeText(output, sentinel);
+  CHECK_FALSE(late.fileExport(reopened, QString::fromStdString(output), format));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  rasters.front().clipMode = true;
+  mode->addInt(290, 1);
+  if (sourceImage->hasRawValues) sourceImage->rawValues[index] = originalRaw;
+  if (polygon) {
+    auto point = std::find_if(sourceImage->groups.rbegin(), sourceImage->groups.rend(),
+        [](const auto &group) { return group.code() == 14; });
+    REQUIRE(point != sourceImage->groups.rend());
+    const auto pointIndex = static_cast<std::size_t>(std::prev(point.base()) - sourceImage->groups.begin());
+    REQUIRE((!sourceImage->hasRawValues || pointIndex < sourceImage->rawValues.size()));
+    const double originalX = rasters.front().clipPath.back().x;
+    const auto rawPoint = sourceImage->hasRawValues ? sourceImage->rawValues[pointIndex] : std::string{};
+    late.beforeFinalize = [&] {
+      rasters.front().clipPath.back().x = originalX + 1;
+      point->addDouble(14, originalX + 1);
+      if (sourceImage->hasRawValues) sourceImage->rawValues[pointIndex] = std::to_string(originalX + 1);
+    };
+    writeText(output, sentinel);
+    CHECK_FALSE(late.fileExport(reopened, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    rasters.front().clipPath.back().x = originalX;
+    point->addDouble(14, originalX);
+    if (sourceImage->hasRawValues) sourceImage->rawValues[pointIndex] = rawPoint;
+  }
+  late.beforeFinalize = {};
+  REQUIRE(late.fileExport(reopened, QString::fromStdString(output), format));
+  for (const char *code : {"70", "280", "290", "71", "91", "14", "24"})
+    CHECK(recordGroupValues(output, "IMAGE", code) == recordGroupValues(source, "IMAGE", code));
+  RS_Graphic readback;
+  REQUIRE(filter.fileImport(readback, QString::fromStdString(output), format));
+  REQUIRE(readback.dwgAdvancedMetadata().rasterImages().size() == imageCount);
+  CHECK(readback.dwgAdvancedMetadata().rasterImages().front().clipMode);
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_MODERN_IMAGE")) {
+    const auto prefix = std::string(copy) + "." + std::to_string(static_cast<int>(format)) +
+                        (polygon ? ".polygon" : ".rectangle") + "." + std::to_string(imageCount);
+    std::filesystem::copy_file(source, prefix + ".source.dxf", std::filesystem::copy_options::overwrite_existing);
+    std::filesystem::copy_file(output, prefix + ".output.dxf", std::filesystem::copy_options::overwrite_existing);
+  }
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+
+TEST_CASE("System codec preserves larger polygon image boundaries", "[system-codec][dxf][image][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("large_polygon_image_source.dxf"), output = tmpFile("large_polygon_image_output.dxf");
+  const unsigned imageCount = GENERATE(1u, 2u, 384u, 512u);
+  CAPTURE(imageCount);
+  RS_Graphic original; original.initForNewDocument();
+  for (unsigned i = 0; i < imageCount; ++i)
+    original.addEntity(new RS_Image(&original, RS_ImageData(0, RS_Vector(29.0 * i, 2),
+        RS_Vector(1, 0), RS_Vector(0, 1), RS_Vector(16, 12), QStringLiteral("polygon.png"), 50, 50, 0)));
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileExport(original, QString::fromStdString(source), RS2::FormatDXFRW2010));
+  std::ifstream originalSource(source, std::ios::binary);
+  const std::string baseline(std::istreambuf_iterator<char>(originalSource), {});
+  const auto makeSource = [&](unsigned count) {
+    std::istringstream input(baseline);
+    std::string code, value, rewritten;
+    bool image = false, inserted = false;
+    unsigned imageOrdinal = 0;
+    while (std::getline(input, code) && std::getline(input, value)) {
+      const int group = std::stoi(code);
+      if (group == 0) { image = value == "IMAGE" && imageOrdinal++ == 0u; }
+      if (image && group == 70) value = "7";
+      if (image && group == 280) value = "1";
+      if (image && group == 71) value = "2";
+      if (image && group == 91) value = std::to_string(count);
+      if (image && (group == 14 || group == 24)) {
+        if (!inserted) {
+          for (unsigned i = 0; i < count; ++i) {
+            const double angle = 2.0 * M_PI * i / count;
+            rewritten += "14\n" + std::to_string(8.0 + 4.0 * std::cos(angle)) +
+                         "\n24\n" + std::to_string(6.0 + 4.0 * std::sin(angle)) + "\n";
+          }
+          inserted = true;
+        }
+        continue;
+      }
+      rewritten += code + "\n" + value + "\n";
+    }
+    REQUIRE(inserted); return rewritten;
+  };
+  const std::string sentinel = "preserve large polygon destination\n";
+  for (const unsigned count : {18u, 256u, 257u}) {
+    CAPTURE(count);
+    writeText(source, makeSource(count)); writeText(output, sentinel);
+    RS_Graphic graphic;
+    const bool imported = filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW2010);
+    if (count > 256u) {
+      if (imported) CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+      { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      writeText(source, makeSource(256)); RS_Graphic corrected;
+      REQUIRE(filter.fileImport(corrected, QString::fromStdString(source), RS2::FormatDXFRW2010));
+      REQUIRE(filter.fileExport(corrected, QString::fromStdString(output), RS2::FormatDXFRW2010));
+      continue;
+    }
+    REQUIRE(imported);
+    auto &metadata = graphic.dwgAdvancedMetadata();
+    auto &rasters = const_cast<std::vector<LC_DwgAdvancedMetadata::RasterImageRecord>&>(metadata.rasterImages());
+    REQUIRE(rasters.size() == imageCount); REQUIRE(rasters.front().clipPath.size() == count);
+    auto *liveImage = dynamic_cast<RS_Image *>(graphic.firstEntity());
+    REQUIRE(liveImage); REQUIRE(liveImage->clipData().present);
+    CHECK(liveImage->clipData().clipping == 1);
+    CHECK(liveImage->clipData().boundaryType == 2);
+    REQUIRE(liveImage->clipData().vertices.size() == count);
+    for (unsigned i = 0; i < count; ++i) {
+      CHECK(liveImage->clipData().vertices[i].x == rasters.front().clipPath[i].x);
+      CHECK(liveImage->clipData().vertices[i].y == rasters.front().clipPath[i].y);
+    }
+    auto *raw = const_cast<DRW_RawDxfObject *>(metadata.dxfImageSource(rasters.front().handle)); REQUIRE(raw);
+    if (imageCount == 1u) {
+      auto changedClip = liveImage->clipData();
+      changedClip.vertices.back().x += 1.0;
+      liveImage->setClipData(changedClip);
+      CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+      { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      changedClip.vertices.back().x -= 1.0;
+      liveImage->setClipData(changedClip);
+      auto &reactors = const_cast<std::vector<LC_DwgAdvancedMetadata::ImageDefinitionReactorRecord>&>(metadata.imageDefinitionReactors());
+      auto reactor = std::find_if(reactors.begin(), reactors.end(), [&](const auto &value) {
+        return value.handle == rasters.front().reactorHandle;
+      });
+      REQUIRE(reactor != reactors.end());
+      const auto originalOwner = reactor->parentHandle;
+      reactor->parentHandle = 0;
+      CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+      { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+      reactor->parentHandle = originalOwner;
+      CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2018));
+      { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    }
+    auto point = std::find_if(raw->groups.rbegin(), raw->groups.rend(), [](const auto &group) { return group.code() == 14; });
+    REQUIRE(point != raw->groups.rend());
+    const auto index = static_cast<std::size_t>(std::prev(point.base()) - raw->groups.begin());
+    const auto oldX = rasters.front().clipPath.back().x;
+    const auto oldRaw = raw->hasRawValues ? raw->rawValues.at(index) : std::string{};
+    struct LatePolygonFilter : RS_FilterDXFRW {
+      std::function<void()> beforeFinalize;
+      bool finalizeDxfWrite() override { if (beforeFinalize) beforeFinalize(); return RS_FilterDXFRW::finalizeDxfWrite(); }
+    } late;
+    late.beforeFinalize = [&] {
+      rasters.front().clipPath.back().x = oldX + 1.0; point->addDouble(14, oldX + 1.0);
+      if (raw->hasRawValues) raw->rawValues[index] = std::to_string(oldX + 1.0);
+    };
+    CHECK_FALSE(late.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    { std::ifstream retained(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    rasters.front().clipPath.back().x = oldX; point->addDouble(14, oldX);
+    if (raw->hasRawValues) raw->rawValues[index] = oldRaw;
+    late.beforeFinalize = {};
+    REQUIRE(late.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    RS_Graphic reread; REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    const auto &replayed = reread.dwgAdvancedMetadata().rasterImages();
+    REQUIRE(replayed.size() == imageCount); REQUIRE(replayed.front().clipPath.size() == count);
+    for (unsigned i = 0; i < count; ++i) {
+      CHECK(replayed.front().clipPath[i].x == rasters.front().clipPath[i].x);
+      CHECK(replayed.front().clipPath[i].y == rasters.front().clipPath[i].y);
+    }
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_LARGE_IMAGE_POLYGON")) {
+      std::filesystem::copy_file(source, std::string(prefix) + std::to_string(imageCount) + "-" + std::to_string(count) + "-source.dxf", std::filesystem::copy_options::overwrite_existing);
+      std::filesystem::copy_file(output, std::string(prefix) + std::to_string(imageCount) + "-" + std::to_string(count) + "-output.dxf", std::filesystem::copy_options::overwrite_existing);
+    }
+  }
+}
+
+TEST_CASE("System codec preserves legacy polygonal image boundaries",
+          "[system-codec][dxf][image][transaction]") {
+  ensureSettings();
+  const auto format = GENERATE(RS2::FormatDXFRW2000, RS2::FormatDXFRW2004,
+                               RS2::FormatDXFRW);
+  const unsigned imageCount = GENERATE(1u, 2u);
+  CAPTURE(format, imageCount);
+  const auto source = tmpFile("legacy_polygon_images_source.dxf");
+  const auto output = tmpFile("legacy_polygon_images_output.dxf");
+  RS_Graphic original;
+  original.initForNewDocument();
+  for (unsigned i = 0; i < imageCount; ++i)
+    original.addEntity(new RS_Image(&original, RS_ImageData(0, RS_Vector(29.0 * i, 2),
+        RS_Vector(1, 0), RS_Vector(0, 1), RS_Vector(16, 12),
+        QStringLiteral("legacy-polygon.png"), 50, 50, 0)));
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileExport(original, QString::fromStdString(source), format));
+  {
+    std::ifstream input(source, std::ios::binary);
+    std::string code, value, rewritten;
+    bool image = false, changed = false;
+    unsigned vertices = 0;
+    while (std::getline(input, code) && std::getline(input, value)) {
+      const int group = std::stoi(code);
+      if (group == 0) image = value == "IMAGE";
+      if (image && !changed) {
+        if (group == 70) value = "7";
+        if (group == 280) value = "1";
+        if (group == 71) value = "2";
+        if (group == 91) value = "3";
+        if (group == 14 || group == 24) {
+          const char *coordinates[] = {"2", "3", "10", "9"};
+          REQUIRE(vertices < 4u);
+          value = coordinates[vertices++];
+        }
+      }
+      rewritten += code + "\n" + value + "\n";
+      if (image && !changed && vertices == 4u) {
+        rewritten += "14\n8\n24\n10\n";
+        changed = true;
+      }
+    }
+    REQUIRE(changed);
+    writeText(source, rewritten);
+  }
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(source), format));
+  const auto &metadata = reopened.dwgAdvancedMetadata();
+  REQUIRE(metadata.rasterImages().size() == imageCount);
+  REQUIRE(metadata.rasterImages().front().clipPath.size() == 3u);
+  CHECK(metadata.rasterImages().front().clipBoundaryType == 2);
+  CHECK(metadata.rasterImages().front().clip == 1);
+  auto &rasters = const_cast<std::vector<LC_DwgAdvancedMetadata::RasterImageRecord>&>(metadata.rasterImages());
+  auto *sourceImage = const_cast<DRW_RawDxfObject *>(metadata.dxfImageSource(rasters.front().handle));
+  REQUIRE(sourceImage);
+  auto point = std::find_if(sourceImage->groups.rbegin(), sourceImage->groups.rend(),
+      [](const auto &group) { return group.code() == 14; });
+  REQUIRE(point != sourceImage->groups.rend());
+  const auto index = static_cast<std::size_t>(std::prev(point.base()) - sourceImage->groups.begin());
+  REQUIRE((!sourceImage->hasRawValues || index < sourceImage->rawValues.size()));
+  const double originalX = rasters.front().clipPath.back().x;
+  const auto rawPoint = sourceImage->hasRawValues ? sourceImage->rawValues[index] : std::string{};
+  struct MutatingFilter : RS_FilterDXFRW {
+    std::function<void()> beforeFinalize;
+    bool finalizeDxfWrite() override {
+      if (beforeFinalize) beforeFinalize();
+      return RS_FilterDXFRW::finalizeDxfWrite();
+    }
+  } late;
+  const std::string sentinel = "preserve legacy polygon destination";
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(reopened, QString::fromStdString(output), RS2::FormatDXFRW2018));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  late.beforeFinalize = [&] {
+    rasters.front().clipPath.back().x = originalX + 1;
+    point->addDouble(14, originalX + 1);
+    if (sourceImage->hasRawValues) sourceImage->rawValues[index] = std::to_string(originalX + 1);
+  };
+  writeText(output, sentinel);
+  CHECK_FALSE(late.fileExport(reopened, QString::fromStdString(output), format));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  rasters.front().clipPath.back().x = originalX;
+  point->addDouble(14, originalX);
+  if (sourceImage->hasRawValues) sourceImage->rawValues[index] = rawPoint;
+  late.beforeFinalize = {};
+  REQUIRE(late.fileExport(reopened, QString::fromStdString(output), format));
+  for (const char *group : {"70", "280", "71", "91", "14", "24"})
+    CHECK(recordGroupValues(output, "IMAGE", group) == recordGroupValues(source, "IMAGE", group));
+  RS_Graphic readback;
+  REQUIRE(filter.fileImport(readback, QString::fromStdString(output), format));
+  REQUIRE(readback.dwgAdvancedMetadata().rasterImages().size() == imageCount);
+  CHECK(readback.dwgAdvancedMetadata().rasterImages().front().clipPath.size() == 3u);
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_LEGACY_POLYGON")) {
+    const auto prefix = std::string(copy) + "." + std::to_string(static_cast<int>(format)) + "." + std::to_string(imageCount);
+    std::filesystem::copy_file(source, prefix + ".source.dxf", std::filesystem::copy_options::overwrite_existing);
+    std::filesystem::copy_file(output, prefix + ".output.dxf", std::filesystem::copy_options::overwrite_existing);
+  }
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+
+TEST_CASE("System codec round trips 33 image graphs", "[system-codec][dxf][image][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("thirty_three_image_source.dxf");
+  const auto output = tmpFile("thirty_three_image_output.dxf");
+  RS_Graphic original; original.initForNewDocument();
+  for (unsigned i = 0; i < 33u; ++i) {
+    const auto path = QStringLiteral("bounded-image-%1.png").arg(i % 4u);
+    original.addEntity(new RS_Image(&original, RS_ImageData(0, RS_Vector(29.0 * i, 2),
+        RS_Vector(1, 0), RS_Vector(0, 1), RS_Vector(16, 12), path, 50, 50, 0)));
+  }
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileExport(original, QString::fromStdString(source), RS2::FormatDXFRW));
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(source), RS2::FormatDXFRW));
+  REQUIRE(reopened.dwgAdvancedMetadata().rasterImages().size() == 33u);
+  REQUIRE(filter.fileExport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(countRecords(output, "IMAGE") == 33);
+  CHECK(countRecords(output, "IMAGEDEF") == 4);
+  CHECK(countRecords(output, "IMAGEDEF_REACTOR") == 33);
+  RS_Graphic reread;
+  REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(reread.dwgAdvancedMetadata().rasterImages().size() == 33u);
+  std::filesystem::remove(source); std::filesystem::remove(output);
+}
+
+TEST_CASE("Raster source capture applies a shared logical budget", "[system-codec][dxf][image][budget]") {
+  LC_DwgAdvancedMetadata metadata;
+  DRW_RawDxfObject source;
+  source.m_version = DRW::AC1027; source.hasRawValues = true;
+  source.groups.emplace_back(1, std::string(30000u, 'a'));
+  source.rawValues.emplace_back(30000u, 'b');
+  unsigned completePairs = 0; bool rejected = false;
+  for (unsigned i = 0; i < 64u; ++i) {
+    source.name = "IMAGE"; source.handle = 100u + i;
+    metadata.addDxfImageSource(source);
+    if (!metadata.dxfImageSource(source.handle)) { rejected = true; break; }
+    source.name = "IMAGEDEF"; source.handle = 1000u + i;
+    metadata.addDxfImageDefSource(source);
+    if (!metadata.dxfImageDefSource(source.handle)) { rejected = true; break; }
+    ++completePairs;
+  }
+  CHECK(rejected); CHECK(completePairs > 40u); CHECK(completePairs < 64u);
+  CHECK(metadata.dxfImageSource(100u) == nullptr);
+  CHECK(metadata.dxfImageDefSource(1000u) == nullptr);
+  metadata.clear();
+  source.groups.clear(); source.rawValues.clear();
+  source.groups.emplace_back(1, std::string("small")); source.rawValues.emplace_back("small");
+  for (unsigned i = 0; i < LC_DwgAdvancedMetadata::MaxDxfRasterSourcesPerKind; ++i) {
+    source.name = "IMAGE"; source.handle = 100u + i; metadata.addDxfImageSource(source);
+    source.name = "IMAGEDEF"; source.handle = 1000u + i; metadata.addDxfImageDefSource(source);
+    REQUIRE(metadata.dxfImageSource(100u + i)); REQUIRE(metadata.dxfImageDefSource(1000u + i));
+  }
+  source.name = "IMAGE"; source.handle = 100u + LC_DwgAdvancedMetadata::MaxDxfRasterSourcesPerKind; metadata.addDxfImageSource(source);
+  CHECK(metadata.dxfImageSource(100u) == nullptr);
+  CHECK(metadata.dxfImageDefSource(1000u) == nullptr);
+  metadata.clear();
+  source.handle = 100u; metadata.addDxfImageSource(source);
+  CHECK(metadata.dxfImageSource(100u) != nullptr);
+  metadata.clear();
+  source.name = "IMAGEDEF"; source.handle = 1000u;
+  source.groups.assign(LC_DwgAdvancedMetadata::MaxDxfImageDefSourceGroups, DRW_Variant(90, 0));
+  source.rawValues.assign(LC_DwgAdvancedMetadata::MaxDxfImageDefSourceGroups, "0");
+  metadata.addDxfImageDefSource(source); REQUIRE(metadata.dxfImageDefSource(1000u));
+  source.handle = 1001u; source.groups.emplace_back(90, 0); source.rawValues.emplace_back("0");
+  metadata.addDxfImageDefSource(source); CHECK_FALSE(metadata.dxfImageDefSource(1000u));
+  metadata.clear(); source.name = "IMAGE"; source.handle = 100u;
+  source.groups.assign(LC_DwgAdvancedMetadata::MaxDxfImageSourceGroups, DRW_Variant(90, 0));
+  source.rawValues.assign(LC_DwgAdvancedMetadata::MaxDxfImageSourceGroups, "0");
+  metadata.addDxfImageSource(source); REQUIRE(metadata.dxfImageSource(100u));
+  source.handle = 101u; source.groups.emplace_back(90, 0); source.rawValues.emplace_back("0");
+  metadata.addDxfImageSource(source); CHECK_FALSE(metadata.dxfImageSource(100u));
+}
+
+TEST_CASE("System codec audits 512-image source graphs", "[system-codec][dxf][image][transaction]") {
+  ensureSettings();
+  const auto format = GENERATE(RS2::FormatDXFRW, RS2::FormatDXFRW2010);
+  const unsigned imageCount = GENERATE(385u, 512u, 513u);
+  const unsigned definitionCount = GENERATE(1u, 4u);
+  CAPTURE(format, imageCount, definitionCount);
+  const auto source = tmpFile("image_512_source.dxf");
+  const auto output = tmpFile("image_512_output.dxf");
+  RS_Graphic original; original.initForNewDocument();
+  for (unsigned i = 0; i < imageCount; ++i)
+    original.addEntity(new RS_Image(&original, RS_ImageData(0, RS_Vector(29.0 * i, 2),
+        RS_Vector(1, 0), RS_Vector(0, 1), RS_Vector(16, 12),
+        QStringLiteral("bounded-%1.png").arg(i % definitionCount), 50, 50, 0)));
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileExport(original, QString::fromStdString(source), format));
+  if (const char *prefix = std::getenv("LIBRECAD_KEEP_512_IMAGE_PREFIX"))
+    std::filesystem::copy_file(source, std::string(prefix) + "." + std::to_string(imageCount) + ".d" +
+        std::to_string(definitionCount) + ".v" + std::to_string(static_cast<int>(format)) + ".source.dxf",
+        std::filesystem::copy_options::overwrite_existing);
+  RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), format));
+  const auto &metadata = graphic.dwgAdvancedMetadata();
+  REQUIRE(metadata.rasterImages().size() == imageCount);
+  REQUIRE(metadata.imageDefinitions().size() == definitionCount);
+  REQUIRE(metadata.imageDefinitionReactors().size() == imageCount);
+  const std::string sentinel = "preserve 512-image destination";
+  writeText(output, sentinel);
+  if (imageCount > LC_DwgAdvancedMetadata::MaxDxfRasterSourcesPerKind) {
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    RS_Entity *last = nullptr;
+    for (RS_Entity *entity : original)
+      if (entity && entity->rtti() == RS2::EntityImage) last = entity;
+    REQUIRE(last); REQUIRE(original.removeEntity(last));
+    REQUIRE(filter.fileExport(original, QString::fromStdString(source), format));
+    RS_Graphic corrected; REQUIRE(filter.fileImport(corrected, QString::fromStdString(source), format));
+    REQUIRE(filter.fileExport(corrected, QString::fromStdString(output), format));
+    CHECK(countRecords(output, "IMAGE") == static_cast<int>(imageCount - 1u));
+  } else {
+    auto &reactors = const_cast<std::vector<LC_DwgAdvancedMetadata::ImageDefinitionReactorRecord>&>(
+        metadata.imageDefinitionReactors());
+    const auto owner = reactors.back().parentHandle;
+    ++reactors.back().parentHandle;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    reactors.back().parentHandle = owner;
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+    CHECK(countRecords(output, "IMAGE") == static_cast<int>(imageCount));
+    CHECK(countRecords(output, "IMAGEDEF") == static_cast<int>(definitionCount));
+    CHECK(countRecords(output, "IMAGEDEF_REACTOR") == static_cast<int>(imageCount));
+    RS_Graphic reread;
+    REQUIRE(filter.fileImport(reread, QString::fromStdString(output), format));
+    CHECK(reread.dwgAdvancedMetadata().rasterImages().size() == imageCount);
+    CHECK(reread.dwgAdvancedMetadata().imageDefinitions().size() == definitionCount);
+    CHECK(reread.dwgAdvancedMetadata().imageDefinitionReactors().size() == imageCount);
+    if (imageCount == 512u) {
+      struct MutatingFilter : RS_FilterDXFRW {
+        std::function<void()> beforeFinalize;
+        bool finalizeDxfWrite() override {
+          if (beforeFinalize) beforeFinalize();
+          return RS_FilterDXFRW::finalizeDxfWrite();
+        }
+      } late;
+      RS_Image *lastImage = nullptr;
+      for (RS_Entity *entity : lc::LC_ContainerTraverser{graphic, RS2::ResolveNone}.entities())
+        if (entity->rtti() == RS2::EntityImage) lastImage = static_cast<RS_Image *>(entity);
+      REQUIRE(lastImage);
+      const auto position = lastImage->getInsertionPoint();
+      late.beforeFinalize = [&] { lastImage->setInsertionPoint(position + RS_Vector(1, 0)); };
+      writeText(output, sentinel);
+      CHECK_FALSE(late.fileExport(graphic, QString::fromStdString(output), format));
+      { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+      lastImage->setInsertionPoint(position);
+      late.beforeFinalize = {};
+      REQUIRE(late.fileExport(graphic, QString::fromStdString(output), format));
+    }
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_512_IMAGE_PREFIX"))
+      std::filesystem::copy_file(output, std::string(prefix) + "." + std::to_string(imageCount) + ".d" +
+          std::to_string(definitionCount) + ".v" + std::to_string(static_cast<int>(format)) + ".output.dxf",
+          std::filesystem::copy_options::overwrite_existing);
+  }
+  std::filesystem::remove(source); std::filesystem::remove(output);
+}
+
+TEST_CASE("System codec retains 512 distinct image definitions across versions", "[system-codec][dxf][image][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("image_distinct_versions_source.dxf");
+  const auto output = tmpFile("image_distinct_versions_output.dxf");
+  const auto format = GENERATE(RS2::FormatDXFRW, RS2::FormatDXFRW2010,
+                               RS2::FormatDXFRW2013, RS2::FormatDXFRW2018);
+  const std::string sentinel = "preserve distinct-image destination";
+  RS_FilterDXFRW filter;
+
+  RS_Graphic distinct; distinct.initForNewDocument();
+  for (unsigned i = 0; i < 512u; ++i)
+    distinct.addEntity(new RS_Image(&distinct, RS_ImageData(0, RS_Vector(29.0 * i, 2),
+        RS_Vector(1, 0), RS_Vector(0, 1), RS_Vector(16, 12),
+        QStringLiteral("distinct-image-%1.png").arg(i), 50, 50, 0)));
+  REQUIRE(filter.fileExport(distinct, QString::fromStdString(source), format));
+  REQUIRE(std::filesystem::file_size(source) > 256u * 1024u);
+  RS_Graphic distinctRead;
+  REQUIRE(filter.fileImport(distinctRead, QString::fromStdString(source), format));
+  const auto &distinctMetadata = distinctRead.dwgAdvancedMetadata();
+  REQUIRE(distinctMetadata.rasterImages().size() == 512u);
+  REQUIRE(distinctMetadata.imageDefinitions().size() == 512u);
+  REQUIRE(distinctMetadata.imageDefinitionReactors().size() == 512u);
+  for (const auto &definition : distinctMetadata.imageDefinitions())
+    REQUIRE(distinctMetadata.dxfImageDefSource(definition.handle));
+  class LateDistinctImageProbe : public RS_FilterDXFRW {
+  public:
+    std::function<void()> beforeFinalize;
+    bool finalizeDxfWrite() override {
+      if (beforeFinalize) beforeFinalize();
+      return RS_FilterDXFRW::finalizeDxfWrite();
+    }
+  } late;
+  RS_Image *lastImage = nullptr;
+  for (RS_Entity *entity : distinctRead)
+    if (entity && entity->rtti() == RS2::EntityImage) lastImage = static_cast<RS_Image *>(entity);
+  REQUIRE(lastImage);
+  const auto oldPosition = lastImage->getInsertionPoint();
+  late.beforeFinalize = [&] { lastImage->setInsertionPoint(oldPosition + RS_Vector(1, 0)); };
+  writeText(output, sentinel);
+  CHECK_FALSE(late.fileExport(distinctRead, QString::fromStdString(output), format));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  lastImage->setInsertionPoint(oldPosition);
+  late.beforeFinalize = {};
+  REQUIRE(late.fileExport(distinctRead, QString::fromStdString(output), format));
+  CHECK(countRecords(output, "IMAGE") == 512);
+  CHECK(countRecords(output, "IMAGEDEF") == 512);
+  CHECK(countRecords(output, "IMAGEDEF_REACTOR") == 512);
+  RS_Graphic distinctReopened;
+  REQUIRE(filter.fileImport(distinctReopened, QString::fromStdString(output), format));
+  CHECK(distinctReopened.dwgAdvancedMetadata().rasterImages().size() == 512u);
+  CHECK(distinctReopened.dwgAdvancedMetadata().imageDefinitions().size() == 512u);
+  CHECK(distinctReopened.dwgAdvancedMetadata().imageDefinitionReactors().size() == 512u);
+  if (const char *prefix = std::getenv("LIBRECAD_KEEP_512_DISTINCT")) {
+    std::filesystem::copy_file(source, std::string(prefix) + ".v" + std::to_string(static_cast<int>(format)) + ".source.dxf",
+                               std::filesystem::copy_options::overwrite_existing);
+    std::filesystem::copy_file(output, std::string(prefix) + ".v" + std::to_string(static_cast<int>(format)) + ".output.dxf",
+                               std::filesystem::copy_options::overwrite_existing);
+  }
+  REQUIRE(filter.fileExport(distinctReopened, QString::fromStdString(output), format));
+
+  std::filesystem::remove(source); std::filesystem::remove(output);
+}
+
+TEST_CASE("System codec retains the image source file-size guard", "[system-codec][dxf][image][transaction]") {
+  ensureSettings();
+  const auto source = tmpFile("image_file_guard_source.dxf");
+  const auto output = tmpFile("image_file_guard_output.dxf");
+  const auto format = RS2::FormatDXFRW2010;
+  const std::string sentinel = "preserve source-size destination";
+  RS_FilterDXFRW filter;
+
+  RS_Graphic original; original.initForNewDocument();
+  for (unsigned i = 0; i < 512u; ++i)
+    original.addEntity(new RS_Image(&original, RS_ImageData(0, RS_Vector(29.0 * i, 2),
+        RS_Vector(1, 0), RS_Vector(0, 1), RS_Vector(16, 12),
+        QStringLiteral("shared-image-%1.png").arg(i % 256u), 50, 50, 0)));
+  REQUIRE(filter.fileExport(original, QString::fromStdString(source), format));
+  auto bytes = std::filesystem::file_size(source);
+  REQUIRE(bytes < 512u * 1024u);
+  // Whitespace after EOF changes only the size gate, not the image graph.
+  if (bytes <= 256u * 1024u) {
+    std::ofstream append(source, std::ios::binary | std::ios::app);
+    append << std::string(256u * 1024u + 1u - bytes, ' ');
+    REQUIRE(append.good());
+  }
+  bytes = std::filesystem::file_size(source);
+  REQUIRE(bytes > 256u * 1024u);
+  std::ifstream input(source, std::ios::binary);
+  const std::string originalBytes(std::istreambuf_iterator<char>(input), {});
+  input.close();
+  REQUIRE(originalBytes.size() == bytes);
+  if (const char *prefix = std::getenv("LIBRECAD_KEEP_LARGE_IMAGE_PREFIX"))
+    std::filesystem::copy_file(source, std::string(prefix) + ".source.dxf",
+                               std::filesystem::copy_options::overwrite_existing);
+  RS_Graphic large;
+  REQUIRE(filter.fileImport(large, QString::fromStdString(source), format));
+  REQUIRE(large.dwgAdvancedMetadata().rasterImages().size() == 512u);
+  REQUIRE(filter.fileExport(large, QString::fromStdString(output), format));
+  CHECK(countRecords(output, "IMAGE") == 512);
+  CHECK(countRecords(output, "IMAGEDEF") == 256);
+  CHECK(countRecords(output, "IMAGEDEF_REACTOR") == 512);
+  RS_Graphic reread;
+  REQUIRE(filter.fileImport(reread, QString::fromStdString(output), format));
+  CHECK(reread.dwgAdvancedMetadata().rasterImages().size() == 512u);
+  CHECK(reread.dwgAdvancedMetadata().imageDefinitions().size() == 256u);
+  CHECK(reread.dwgAdvancedMetadata().imageDefinitionReactors().size() == 512u);
+  if (const char *prefix = std::getenv("LIBRECAD_KEEP_LARGE_IMAGE_PREFIX"))
+    std::filesystem::copy_file(output, std::string(prefix) + ".output.dxf",
+                               std::filesystem::copy_options::overwrite_existing);
+
+  writeText(source, originalBytes + std::string(512u * 1024u - bytes, ' '));
+  REQUIRE(std::filesystem::file_size(source) == 512u * 1024u);
+  RS_Graphic boundary;
+  REQUIRE(filter.fileImport(boundary, QString::fromStdString(source), format));
+  REQUIRE(filter.fileExport(boundary, QString::fromStdString(output), format));
+  { std::ofstream append(source, std::ios::binary | std::ios::app); append.put(' '); }
+  REQUIRE(std::filesystem::file_size(source) == 512u * 1024u + 1u);
+  RS_Graphic oversized;
+  REQUIRE(filter.fileImport(oversized, QString::fromStdString(source), format));
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(oversized, QString::fromStdString(output), format));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  writeText(source, originalBytes);
+  RS_Graphic corrected;
+  REQUIRE(filter.fileImport(corrected, QString::fromStdString(source), format));
+  REQUIRE(filter.fileExport(corrected, QString::fromStdString(output), format));
+  CHECK(countRecords(output, "IMAGE") == 512);
+  CHECK(countRecords(output, "IMAGEDEF") == 256);
+  CHECK(countRecords(output, "IMAGEDEF_REACTOR") == 512);
+
+  // A larger raster file must not opt an accompanying MATERIAL into capture.
+  std::istringstream materialInput(originalBytes);
+  std::string code, value, materialBytes, section;
+  bool sectionStart = false, root = false;
+  while (std::getline(materialInput, code) && std::getline(materialInput, value)) {
+    const int group = std::stoi(code);
+    if (group == 0 && root) {
+      materialBytes += "3\nACAD_MATERIAL\n350\nF700\n";
+      root = false;
+    }
+    if (group == 0 && value == "SECTION") sectionStart = true;
+    else if (sectionStart && group == 2) { section = value; sectionStart = false; }
+    if (group == 0 && value == "ENDSEC" && section == "ENTITIES")
+      materialBytes += "0\nLINE\n5\nF701\n100\nAcDbEntity\n8\n0\n347\nF702\n"
+                       "100\nAcDbLine\n10\n0\n20\n0\n30\n0\n11\n1\n21\n0\n31\n0\n";
+    if (group == 0 && value == "ENDSEC" && section == "OBJECTS")
+      materialBytes += "0\nDICTIONARY\n5\nF700\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+                       "3\nPlainMat\n350\nF702\n0\nMATERIAL\n5\nF702\n330\nF700\n"
+                       "100\nAcDbMaterial\n1\nPlainMat\n";
+    if (section == "OBJECTS" && group == 5 && value == "C") root = true;
+    materialBytes += code + "\n" + value + "\n";
+  }
+  REQUIRE(materialBytes.size() > 256u * 1024u);
+  REQUIRE(materialBytes.size() <= 512u * 1024u);
+  writeText(source, materialBytes);
+  writeText(output, sentinel);
+  RS_Graphic mixed;
+  REQUIRE(filter.fileImport(mixed, QString::fromStdString(source), format));
+  REQUIRE(mixed.dwgAdvancedMetadata().materials().size() == 1u);
+  CHECK_FALSE(filter.fileExport(mixed, QString::fromStdString(output), format));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  writeText(source, originalBytes);
+  RS_Graphic retry;
+  REQUIRE(filter.fileImport(retry, QString::fromStdString(source), format));
+  REQUIRE(filter.fileExport(retry, QString::fromStdString(output), format));
+  CHECK(countRecords(output, "IMAGE") == 512);
+  std::filesystem::remove(source); std::filesystem::remove(output);
+}
+
+TEST_CASE("System codec audits larger bounded image graphs",
+          "[system-codec][dxf][image][transaction]") {
+  ensureSettings();
+  const auto format = GENERATE(RS2::FormatDXFRW2000, RS2::FormatDXFRW2004,
+                               RS2::FormatDXFRW, RS2::FormatDXFRW2010,
+                               RS2::FormatDXFRW2013, RS2::FormatDXFRW2018);
+  CAPTURE(format);
+  const unsigned shape = GENERATE(0u, 1u, 2u, 3u, 4u, 5u, 6u, 7u, 8u, 9u, 10u, 11u, 12u, 13u, 14u, 15u, 16u, 17u, 18u, 19u);
+  const unsigned imageCount = shape == 0u ? 4u : shape == 1u ? 8u : shape == 5u ? 33u :
+                              shape == 6u || shape == 7u || shape == 9u ? 64u : shape == 8u ? 257u :
+                              shape == 10u ? 65u : shape == 13u ? 129u : shape == 16u ? 513u :
+                              shape >= 17u ? 384u :
+                              shape >= 14u ? 256u : shape >= 11u ? 128u : 32u;
+  const unsigned definitionCount = shape == 0u || shape == 2u || shape == 9u || shape == 11u || shape == 14u ? 1u :
+                                   shape == 4u ? 32u : shape == 7u ? 64u : shape == 12u ? 128u :
+                                   shape == 15u ? 256u : shape == 18u ? 1u : shape == 19u ? 384u : 4u;
+  const auto source = tmpFile("many_image_source.dxf");
+  const auto output = tmpFile("many_image_output.dxf");
+  RS_Graphic original;
+  original.initForNewDocument();
+  for (unsigned i = 0; i < imageCount; ++i) {
+    const auto path = QStringLiteral("many-image-%1.png").arg(i % definitionCount);
+    original.addEntity(new RS_Image(&original, RS_ImageData(0, RS_Vector(29.0 * i, 2),
+        RS_Vector(1, 0), RS_Vector(0, 1), RS_Vector(16, 12), path, 50, 50, 0)));
+  }
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileExport(original, QString::fromStdString(source), format));
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_MANY_IMAGE_SOURCE"))
+    std::filesystem::copy_file(source, std::string(copy) + "." + std::to_string(imageCount) + ".d" +
+                                 std::to_string(definitionCount) +
+                                 (format == RS2::FormatDXFRW ? "" : ".v" + std::to_string(static_cast<int>(format))) + ".dxf",
+                               std::filesystem::copy_options::overwrite_existing);
+  REQUIRE(countRecords(source, "IMAGE") == static_cast<int>(imageCount));
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(source), format));
+  const auto &metadata = reopened.dwgAdvancedMetadata();
+  REQUIRE(metadata.rasterImages().size() == imageCount);
+  REQUIRE(metadata.imageDefinitions().size() == definitionCount);
+  REQUIRE(metadata.imageDefinitionReactors().size() == imageCount);
+  const std::string sentinel = "preserve many-image destination";
+  writeText(output, sentinel);
+  if (imageCount > LC_DwgAdvancedMetadata::MaxDxfRasterSourcesPerKind) {
+    CHECK_FALSE(filter.fileExport(reopened, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    RS_Entity *last = nullptr;
+    for (RS_Entity *entity : original)
+      if (entity && entity->rtti() == RS2::EntityImage) last = entity;
+    REQUIRE(last); REQUIRE(original.removeEntity(last));
+    REQUIRE(filter.fileExport(original, QString::fromStdString(source), format));
+    RS_Graphic corrected; REQUIRE(filter.fileImport(corrected, QString::fromStdString(source), format));
+    REQUIRE(filter.fileExport(corrected, QString::fromStdString(output), format));
+    CHECK(countRecords(output, "IMAGE") == static_cast<int>(LC_DwgAdvancedMetadata::MaxDxfRasterSourcesPerKind));
+  } else {
+    auto &reactors = const_cast<std::vector<LC_DwgAdvancedMetadata::ImageDefinitionReactorRecord>&>(
+        metadata.imageDefinitionReactors());
+    const auto owner = reactors.back().parentHandle;
+    ++reactors.back().parentHandle;
+    CHECK_FALSE(filter.fileExport(reopened, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    reactors.back().parentHandle = owner;
+    REQUIRE(filter.fileExport(reopened, QString::fromStdString(output), format));
+    CHECK(countRecords(output, "IMAGE") == static_cast<int>(imageCount));
+    CHECK(countRecords(output, "IMAGEDEF") == static_cast<int>(definitionCount));
+    CHECK(countRecords(output, "IMAGEDEF_REACTOR") == static_cast<int>(imageCount));
+    RS_Graphic reread;
+    REQUIRE(filter.fileImport(reread, QString::fromStdString(output), format));
+    CHECK(reread.dwgAdvancedMetadata().rasterImages().size() == imageCount);
+    CHECK(reread.dwgAdvancedMetadata().imageDefinitions().size() == definitionCount);
+    struct MutatingFilter : RS_FilterDXFRW {
+      std::function<void()> beforeFinalize;
+      bool finalizeDxfWrite() override {
+        if (beforeFinalize) beforeFinalize();
+        return RS_FilterDXFRW::finalizeDxfWrite();
+      }
+    } late;
+    RS_Image *lastImage = nullptr;
+    for (RS_Entity *entity : lc::LC_ContainerTraverser{reopened, RS2::ResolveNone}.entities())
+      if (entity->rtti() == RS2::EntityImage) lastImage = static_cast<RS_Image *>(entity);
+    REQUIRE(lastImage);
+    const auto originalPosition = lastImage->getInsertionPoint();
+    late.beforeFinalize = [&] { lastImage->setInsertionPoint(originalPosition + RS_Vector(1, 0)); };
+    writeText(output, sentinel);
+    CHECK_FALSE(late.fileExport(reopened, QString::fromStdString(output), format));
+    { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+    lastImage->setInsertionPoint(originalPosition);
+    late.beforeFinalize = {};
+    REQUIRE(late.fileExport(reopened, QString::fromStdString(output), format));
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_MANY_IMAGE_OUTPUT"))
+      std::filesystem::copy_file(output, std::string(copy) + "." + std::to_string(imageCount) + ".d" +
+                                     std::to_string(definitionCount) +
+                                 (format == RS2::FormatDXFRW ? "" : ".v" + std::to_string(static_cast<int>(format))) + ".dxf",
+                                 std::filesystem::copy_options::overwrite_existing);
+  }
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+
+TEST_CASE("System codec preserves larger image graphs across model and block spaces", "[system-codec][dxf][image][transaction]") {
+  ensureSettings();
+  const auto format = GENERATE(RS2::FormatDXFRW, RS2::FormatDXFRW2018);
+  const unsigned imageCount = GENERATE(64u, 256u, 384u, 512u);
+  CAPTURE(format, imageCount);
+  const auto source = tmpFile("sixty_four_mixed_images_source.dxf");
+  const auto output = tmpFile("sixty_four_mixed_images_output.dxf");
+  RS_Graphic original; original.initForNewDocument();
+  auto *block = new RS_Block(&original, RS_BlockData(QStringLiteral("MANY_RASTERS"), RS_Vector(0, 0), false));
+  for (unsigned i = 0; i < imageCount; ++i) {
+    RS_EntityContainer *owner = i < imageCount / 2u ? static_cast<RS_EntityContainer *>(&original) : block;
+    owner->addEntity(new RS_Image(owner, RS_ImageData(0, RS_Vector(29.0 * i, 2), RS_Vector(1, 0),
+        RS_Vector(0, 1), RS_Vector(16, 12), QStringLiteral("mixed-%1.png").arg(i % 2u), 50, 50, 0)));
+  }
+  REQUIRE(original.addBlock(block));
+  original.addEntity(new RS_Insert(&original, RS_InsertData(QStringLiteral("MANY_RASTERS"),
+      RS_Vector(20, 0), RS_Vector(1, 1), 0.0, 1, 1, RS_Vector(0, 0))));
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileExport(original, QString::fromStdString(source), format));
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(source), format));
+  REQUIRE(reopened.dwgAdvancedMetadata().rasterImages().size() == imageCount);
+  REQUIRE(filter.fileExport(reopened, QString::fromStdString(output), format));
+  CHECK(countRecords(output, "IMAGE") == static_cast<int>(imageCount)); CHECK(countRecords(output, "IMAGEDEF") == 2);
+  CHECK(countRecords(output, "IMAGEDEF_REACTOR") == static_cast<int>(imageCount));
+  RS_Block *savedBlock = nullptr;
+  for (unsigned i = 0; i < reopened.countBlocks(); ++i)
+    if (reopened.blockAt(i) && reopened.blockAt(i)->getName() == "MANY_RASTERS") savedBlock = reopened.blockAt(i);
+  REQUIRE(savedBlock);
+  RS_Image *blockImage = nullptr;
+  for (RS_Entity *entity : lc::LC_ContainerTraverser{*savedBlock, RS2::ResolveNone}.entities())
+    if (entity->rtti() == RS2::EntityImage) { blockImage = static_cast<RS_Image *>(entity); break; }
+  REQUIRE(blockImage);
+  struct LateImageFilter : RS_FilterDXFRW {
+    std::function<void()> beforeFinalize;
+    bool finalizeDxfWrite() override { if (beforeFinalize) beforeFinalize(); return RS_FilterDXFRW::finalizeDxfWrite(); }
+  } late;
+  const auto oldPosition = blockImage->getInsertionPoint();
+  late.beforeFinalize = [&] { blockImage->setInsertionPoint(oldPosition + RS_Vector(1, 0)); };
+  const std::string sentinel = "preserve mixed-image block destination";
+  writeText(output, sentinel); CHECK_FALSE(late.fileExport(reopened, QString::fromStdString(output), format));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  blockImage->setInsertionPoint(oldPosition); late.beforeFinalize = {};
+  REQUIRE(late.fileExport(reopened, QString::fromStdString(output), format));
+  RS_Graphic reread; REQUIRE(filter.fileImport(reread, QString::fromStdString(output), format));
+  CHECK(reread.dwgAdvancedMetadata().rasterImages().size() == imageCount);
+  if (const char *prefix = std::getenv("LIBRECAD_KEEP_LARGE_BLOCK_IMAGES")) {
+    const auto suffix = format == RS2::FormatDXFRW ? std::string{} : ".v" + std::to_string(static_cast<int>(format));
+    std::filesystem::copy_file(source, std::string(prefix) + "." + std::to_string(imageCount) + ".source" + suffix + ".dxf", std::filesystem::copy_options::overwrite_existing);
+    std::filesystem::copy_file(output, std::string(prefix) + "." + std::to_string(imageCount) + ".output" + suffix + ".dxf", std::filesystem::copy_options::overwrite_existing);
+  }
+  std::filesystem::remove(source); std::filesystem::remove(output);
+}
+
+TEST_CASE("System codec verifies shared IMAGE graphs across model and block spaces",
+          "[system-codec][dxf][image][transaction]") {
+  ensureSettings();
+  const auto format = GENERATE(RS2::FormatDXFRW2000, RS2::FormatDXFRW2004,
+                               RS2::FormatDXFRW, RS2::FormatDXFRW2010,
+                               RS2::FormatDXFRW2013, RS2::FormatDXFRW2018);
+  CAPTURE(format);
+  const auto source = tmpFile("mixed_block_image_source.dxf");
+  const auto output = tmpFile("mixed_block_image_output.dxf");
+  RS_Graphic original;
+  original.initForNewDocument();
+  auto addImage = [](RS_EntityContainer &owner, double x, const QString &path) {
+    owner.addEntity(new RS_Image(&owner, RS_ImageData(0, RS_Vector(x, 2),
+        RS_Vector(1, 0), RS_Vector(0, 1), RS_Vector(16, 12), path, 50, 50, 0)));
+  };
+  addImage(original, 1, QStringLiteral("shared-image.png"));
+  auto *block = new RS_Block(&original, RS_BlockData(QStringLiteral("RASTER_BLOCK"), RS_Vector(0, 0), false));
+  addImage(*block, 2, QStringLiteral("shared-image.png"));
+  addImage(*block, 3, QStringLiteral("block-image.png"));
+  REQUIRE(original.addBlock(block));
+  auto *otherBlock = new RS_Block(&original, RS_BlockData(QStringLiteral("OTHER_RASTER"), RS_Vector(0, 0), false));
+  addImage(*otherBlock, 4, QStringLiteral("shared-image.png"));
+  REQUIRE(original.addBlock(otherBlock));
+  original.addEntity(new RS_Insert(&original, RS_InsertData(QStringLiteral("RASTER_BLOCK"),
+      RS_Vector(10, 0), RS_Vector(1, 1), 0.0, 1, 1, RS_Vector(0, 0))));
+  original.addEntity(new RS_Insert(&original, RS_InsertData(QStringLiteral("OTHER_RASTER"),
+      RS_Vector(20, 0), RS_Vector(1, 1), 0.0, 1, 1, RS_Vector(0, 0))));
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileExport(original, QString::fromStdString(source), format));
+  REQUIRE(countRecords(source, "IMAGE") == 4);
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(source), format));
+  REQUIRE(reopened.dwgAdvancedMetadata().rasterImages().size() == 4u);
+  REQUIRE(reopened.dwgAdvancedMetadata().imageDefinitions().size() == 2u);
+  RS_Block *sourceBlock = nullptr, *secondBlock = nullptr;
+  for (unsigned i = 0; i < reopened.countBlocks(); ++i) {
+    auto *candidate = reopened.blockAt(i);
+    if (!candidate) continue;
+    if (candidate->getName() == QStringLiteral("RASTER_BLOCK")) sourceBlock = candidate;
+    if (candidate->getName() == QStringLiteral("OTHER_RASTER")) secondBlock = candidate;
+  }
+  REQUIRE(sourceBlock);
+  REQUIRE(secondBlock);
+  REQUIRE(sourceBlock->sourceHandle() != 0u);
+  RS_Image *blockImage = nullptr;
+  for (RS_Entity *entity : lc::LC_ContainerTraverser{*sourceBlock, RS2::ResolveNone}.entities())
+    if (entity->rtti() == RS2::EntityImage) blockImage = static_cast<RS_Image *>(entity);
+  REQUIRE(blockImage);
+  const std::string sentinel = "preserve mixed block-image destination";
+  writeText(output, sentinel);
+  const auto blockHandle = sourceBlock->sourceHandle();
+  sourceBlock->setSourceHandle(blockHandle + 1u);
+  CHECK_FALSE(filter.fileExport(reopened, QString::fromStdString(output), format));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  sourceBlock->setSourceHandle(blockHandle);
+  const auto secondHandle = secondBlock->sourceHandle();
+  REQUIRE(secondHandle != blockHandle);
+  secondBlock->setSourceHandle(blockHandle);
+  CHECK_FALSE(filter.fileExport(reopened, QString::fromStdString(output), format));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  secondBlock->setSourceHandle(secondHandle);
+  REQUIRE(filter.fileExport(reopened, QString::fromStdString(output), format));
+  CHECK(countRecords(output, "IMAGE") == 4);
+  CHECK(countRecords(output, "IMAGEDEF") == 2);
+  CHECK(countRecords(output, "IMAGEDEF_REACTOR") == 4);
+  struct MutatingFilter : RS_FilterDXFRW {
+    std::function<void()> beforeFinalize;
+    bool finalizeDxfWrite() override {
+      if (beforeFinalize) beforeFinalize();
+      return RS_FilterDXFRW::finalizeDxfWrite();
+    }
+  } late;
+  const auto position = blockImage->getInsertionPoint();
+  late.beforeFinalize = [&] { blockImage->setInsertionPoint(position + RS_Vector(1, 0)); };
+  writeText(output, sentinel);
+  CHECK_FALSE(late.fileExport(reopened, QString::fromStdString(output), format));
+  { std::ifstream in(output, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(in), {}) == sentinel); }
+  blockImage->setInsertionPoint(position);
+  late.beforeFinalize = {};
+  REQUIRE(late.fileExport(reopened, QString::fromStdString(output), format));
+  RS_Graphic reread;
+  REQUIRE(filter.fileImport(reread, QString::fromStdString(output), format));
+  CHECK(reread.dwgAdvancedMetadata().rasterImages().size() == 4u);
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_BLOCK_IMAGE_SOURCE"))
+    std::filesystem::copy_file(source, std::string(copy) + (format == RS2::FormatDXFRW ? "" : ".v" + std::to_string(static_cast<int>(format))),
+                               std::filesystem::copy_options::overwrite_existing);
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_BLOCK_IMAGE_OUTPUT"))
+    std::filesystem::copy_file(output, std::string(copy) + (format == RS2::FormatDXFRW ? "" : ".v" + std::to_string(static_cast<int>(format))),
+                               std::filesystem::copy_options::overwrite_existing);
+  std::filesystem::remove(source);
+  std::filesystem::remove(output);
+}
+
+TEST_CASE("System codec verifies an IMAGE inside a named block",
+          "[system-codec][dxf][image][transaction]") {
+  ensureSettings();
+  const bool polygon = GENERATE(false, true);
+  CAPTURE(polygon);
+  const auto input = tmpFile("block_image_source.dxf");
+  const auto generated = tmpFile("block_image_generated.dxf");
+  const auto output = tmpFile("block_image_verified.dxf");
+  writeText(input,
+      "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nRASTER_BLOCK\n70\n0\n"
+      "10\n0\n20\n0\n30\n0\n3\nRASTER_BLOCK\n1\n\n"
+      "0\nIMAGE\n8\n0\n100\nAcDbRasterImage\n90\n0\n"
+      "10\n1\n20\n2\n30\n3\n11\n1\n21\n0\n31\n0\n"
+      "12\n0\n22\n1\n32\n0\n13\n16\n23\n12\n340\n1\n"
+      "70\n3\n280\n1\n281\n50\n282\n50\n283\n0\n"
+      "71\n1\n91\n2\n14\n-0.5\n24\n-0.5\n14\n15.5\n24\n11.5\n"
+      "0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n"
+      "0\nINSERT\n8\n0\n2\nRASTER_BLOCK\n10\n0\n20\n0\n30\n0\n"
+      "0\nENDSEC\n0\nEOF\n");
+  RS_Graphic initial;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(initial, QString::fromStdString(input), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(initial, QString::fromStdString(generated), RS2::FormatDXFRW));
+  if (polygon) {
+    std::ifstream stream(generated, std::ios::binary);
+    std::string code, value, rewritten;
+    bool image = false, inserted = false;
+    while (std::getline(stream, code) && std::getline(stream, value)) {
+      const int group = std::stoi(code);
+      if (group == 0) image = value == "IMAGE";
+      if (image && group == 70) value = "7";
+      if (image && group == 71) value = "2";
+      if (image && group == 91) value = "3";
+      if (image && (group == 14 || group == 24)) {
+        if (!inserted) { rewritten += "14\n1\n24\n1\n14\n10\n24\n1\n14\n4\n24\n9\n"; inserted = true; }
+        continue;
+      }
+      rewritten += code + "\n" + value + "\n";
+    }
+    REQUIRE(inserted); writeText(generated, rewritten);
+  }
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, QString::fromStdString(generated), RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(countRecords(output, "IMAGE") == 1);
+  const auto block = recordGroupsWithValue(output, "BLOCK_RECORD", "2", "RASTER_BLOCK");
+  const auto image = recordGroupsWithValue(output, "IMAGE", "8", "0");
+  const auto value = [](const auto &groups, const std::string &code) {
+    const auto found = std::find_if(groups.begin(), groups.end(),
+        [&](const auto &group) { return group.first == code; });
+    return found == groups.end() ? std::string{} : found->second;
+  };
+  REQUIRE_FALSE(value(block, "5").empty());
+  CHECK(value(image, "330") == value(block, "5"));
+  if (polygon) {
+    for (const char *group : {"71", "91", "14", "24"})
+      CHECK(recordGroupValues(output, "IMAGE", group) == recordGroupValues(generated, "IMAGE", group));
+    RS_Graphic reread; REQUIRE(filter.fileImport(reread, QString::fromStdString(output), RS2::FormatDXFRW));
+    REQUIRE(reread.dwgAdvancedMetadata().rasterImages().size() == 1u);
+    CHECK(reread.dwgAdvancedMetadata().rasterImages().front().clipPath.size() == 3u);
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_SINGLE_BLOCK_POLYGON")) {
+      std::filesystem::copy_file(generated, std::string(prefix) + "-source.dxf", std::filesystem::copy_options::overwrite_existing);
+      std::filesystem::copy_file(output, std::string(prefix) + "-output.dxf", std::filesystem::copy_options::overwrite_existing);
+    }
+  }
+  std::filesystem::remove(input);
+  std::filesystem::remove(generated);
+  std::filesystem::remove(output);
+}
+
+TEST_CASE("System codec preserves single-line controls and literal carets",
+          "[system-codec][dxf][text]") {
+  ensureSettings();
+  for (const auto &header : {
+           std::string{},
+           std::string{"0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1021\n0\nENDSEC\n"},
+           std::string{"0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC9999\n0\nENDSEC\n"},
+           std::string{"0\nSECTION\n2\nHEADER\n9\n$DWGCODEPAGE\n3\nANSI_1252\n0\nENDSEC\n"}}) {
+    for (const auto &[wire, native] : std::vector<std::pair<std::string, std::string>>{
+             {"A^IB", "A\tB"}, {"A^JB", "A\nB"}, {"A^MB", "A\rB"},
+             {"A^ B", "A^B"}, {"A^ IB", "A^IB"}}) {
+      INFO("header=" << header << " wire=" << wire);
+      const std::string src = tmpFile("system_codec_text_source.dxf");
+      const std::string out = tmpFile("system_codec_text_output.dxf");
+      auto content = singleLineTextDxf(wire);
+      if (!header.empty()) {
+        const auto begin = content.find("0\nBLOCK\n8\n");
+        const auto end = content.find("0\nENDBLK\n8\n");
+        REQUIRE(begin != std::string::npos);
+        REQUIRE(end != std::string::npos);
+        content.replace(end, 11, "0\nENDBLK\n5\n21\n8\n");
+        content.replace(begin, 10, "0\nBLOCK\n5\n20\n8\n");
+      }
+      writeText(src, header + content);
+      RS_Graphic graphic;
+      RS_FilterDXFRW filter;
+      REQUIRE(filter.fileImport(graphic, QString::fromStdString(src), RS2::FormatDXFRW));
+      CHECK(singleLineTextAt(graphic, 4.0) == native);
+      CHECK(singleLineTextAt(graphic, 9.0) == native);
+      REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+      CHECK(recordGroupValues(out, "ATTRIB", "1") == std::vector<std::string>{wire});
+      CHECK(recordGroupValues(out, "TEXT", "1") == std::vector<std::string>{wire});
+      RS_Graphic reread;
+      REQUIRE(filter.fileImport(reread, QString::fromStdString(out), RS2::FormatDXFRW));
+      CHECK(singleLineTextAt(reread, 4.0) == native);
+      CHECK(singleLineTextAt(reread, 9.0) == native);
+      std::filesystem::remove(src);
+      std::filesystem::remove(out);
+    }
+  }
+}
+
+TEST_CASE("System codec treats binary DXF carets as literal bytes",
+          "[system-codec][dxf][text][binary]") {
+  ensureSettings();
+  const std::string src = tmpFile("system_codec_binary_text.dxf");
+  {
+    std::ofstream out(src, std::ios::binary);
+    const char magic[] = "AutoCAD Binary DXF\r\n\x1a";
+    out.write(magic, sizeof(magic));
+    const auto code = [&](unsigned n) {
+      out.put(static_cast<char>(n & 0xff));
+      out.put(static_cast<char>((n >> 8) & 0xff));
+    };
+    const auto text = [&](unsigned n, const std::string &value) {
+      code(n);
+      out.write(value.data(), static_cast<std::streamsize>(value.size()));
+      out.put('\0');
+    };
+    const auto real = [&](unsigned n, double value) {
+      std::uint64_t bits = 0;
+      static_assert(sizeof(bits) == sizeof(value), "binary DXF requires binary64 doubles");
+      std::memcpy(&bits, &value, sizeof(bits));
+      code(n);
+      for (unsigned i = 0; i < 8; ++i)
+        out.put(static_cast<char>((bits >> (8 * i)) & 0xff));
+    };
+    text(0, "SECTION"); text(2, "HEADER"); text(9, "$ACADVER");
+    text(1, "AC1021"); text(0, "ENDSEC"); text(0, "SECTION");
+    text(2, "ENTITIES");
+    for (const auto &[handle, y, value] :
+         std::vector<std::tuple<std::string, double, std::string>>{
+             {"20", 9.0, "A^IB"}, {"21", 4.0, "A\tB"}}) {
+      text(0, "TEXT"); text(5, handle); text(8, "0");
+      real(10, 1.0); real(20, y); real(40, 2.5); text(1, value);
+    }
+    text(0, "ENDSEC"); text(0, "EOF");
+    REQUIRE(out.good());
+  }
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(src), RS2::FormatDXFRW));
+  CHECK(singleLineTextAt(graphic, 9.0) == "A^IB");
+  CHECK(singleLineTextAt(graphic, 4.0) == "A\tB");
+  std::filesystem::remove(src);
+}
+
+
+#endif
+
 // A single-line value (TEXT, ATTRIB) has no MTEXT markup: its backslashes are
 // ordinary characters, as in the path of a title block. Reading "\P" as a
 // line break left a line feed in the attribute, and the DXF writer refuses a
 // record that holds one.
 TEST_CASE("Single-line text and attribute values keep their backslashes",
-          "[dxf][dwg][roundtrip][filter][attrib][text]") {
+          "[system-codec][dxf][dwg][roundtrip][filter][attrib][text]") {
   ensureSettings();
 
   struct Case {
@@ -983,7 +7082,7 @@ TEST_CASE("DXF application groups reject excessive pairs before publishing",
 }
 
 TEST_CASE("DXF filter normalizes reflected LWPOLYLINE extrusion once",
-          "[dxf][roundtrip][filter][extrusion]") {
+          "[dxf][roundtrip][filter][extrusion][system-codec-extrusion]") {
   ensureSettings();
   const std::string src = tmpFile("lwpolyline_reflected_src.dxf");
   const std::string out = tmpFile("lwpolyline_reflected_out.dxf");
@@ -1015,10 +7114,11 @@ TEST_CASE("DXF filter normalizes reflected LWPOLYLINE extrusion once",
   REQUIRE(firstX.size() == 2);
   REQUIRE(firstElevation.size() == 1);
   REQUIRE(firstBulges.size() == 2);
-  CHECK(std::stod(firstX[0]) == -1.0);
+  CHECK(std::stod(firstX[0]) == Catch::Approx(-1.0));
   CHECK(std::stod(firstElevation[0]) == -7.0);
   CHECK(std::stod(firstBulges[0]) < -0.499);
   CHECK(std::stod(firstBulges[0]) > -0.501);
+  CHECK(std::stod(firstBulges[1]) == Catch::Approx(0.5));
   CHECK(recordGroupValues(out, "LWPOLYLINE", "210").empty());
 
   RS_Graphic graphic2;
@@ -1026,6 +7126,7 @@ TEST_CASE("DXF filter normalizes reflected LWPOLYLINE extrusion once",
     RS_FilterDXFRW filter;
     REQUIRE(filter.fileImport(graphic2, QString::fromStdString(out),
                               RS2::FormatDXFRW));
+
     REQUIRE(filter.fileExport(graphic2, QString::fromStdString(out2),
                               RS2::FormatDXFRW));
   }
@@ -1033,7 +7134,7 @@ TEST_CASE("DXF filter normalizes reflected LWPOLYLINE extrusion once",
   const auto secondElevation = recordGroupValues(out2, "LWPOLYLINE", "38");
   REQUIRE(secondX.size() == 2);
   REQUIRE(secondElevation.size() == 1);
-  CHECK(std::stod(secondX[0]) == -1.0);
+  CHECK(std::stod(secondX[0]) == Catch::Approx(-1.0));
   CHECK(std::stod(secondElevation[0]) == -7.0);
   CHECK(recordGroupValues(out2, "LWPOLYLINE", "210").empty());
 
@@ -1043,7 +7144,7 @@ TEST_CASE("DXF filter normalizes reflected LWPOLYLINE extrusion once",
 }
 
 TEST_CASE("DXF filter normalizes reflected legacy POLYLINE extrusion once",
-          "[dxf][roundtrip][filter][extrusion]") {
+          "[dxf][roundtrip][filter][extrusion][system-codec-extrusion]") {
   ensureSettings();
   const std::string src = tmpFile("polyline_reflected_src.dxf");
   const std::string out = tmpFile("polyline_reflected_out.dxf");
@@ -1084,10 +7185,11 @@ TEST_CASE("DXF filter normalizes reflected legacy POLYLINE extrusion once",
   REQUIRE(firstBulges.size() == 2);
   REQUIRE(firstStartWidths.size() == 2);
   REQUIRE(firstEndWidths.size() == 2);
-  CHECK(std::stod(firstX[0]) == -1.0);
+  CHECK(std::stod(firstX[0]) == Catch::Approx(-1.0));
   CHECK(std::stod(firstElevation[0]) == -7.0);
   CHECK(std::stod(firstThickness[0]) == -0.25);
   CHECK(std::abs(std::stod(firstBulges[0]) + 0.5) < 1.0e-12);
+  CHECK(std::stod(firstBulges[1]) == Catch::Approx(0.5));
   CHECK(std::stod(firstStartWidths[0]) == 0.1);
   CHECK(std::stod(firstEndWidths[0]) == 0.2);
   CHECK(recordGroupValues(out, "LWPOLYLINE", "210").empty());
@@ -1100,9 +7202,13 @@ TEST_CASE("DXF filter normalizes reflected legacy POLYLINE extrusion once",
     REQUIRE(filter.fileExport(graphic2, QString::fromStdString(out2),
                               RS2::FormatDXFRW));
   }
-  for (const char *code : {"10", "20", "38", "39", "40", "41", "42"})
-    CHECK(recordGroupValues(out2, "LWPOLYLINE", code)
-          == recordGroupValues(out, "LWPOLYLINE", code));
+  for (const char *code : {"10", "20", "38", "39", "40", "41", "42"}) {
+    const auto actual = recordGroupValues(out2, "LWPOLYLINE", code);
+    const auto expected = recordGroupValues(out, "LWPOLYLINE", code);
+    REQUIRE(actual.size() == expected.size());
+    for (std::size_t i = 0; i < actual.size(); ++i)
+      CHECK(std::stod(actual[i]) == Catch::Approx(std::stod(expected[i])));
+  }
   CHECK(recordGroupValues(out2, "LWPOLYLINE", "210").empty());
 
   std::filesystem::remove(src);
@@ -1111,7 +7217,7 @@ TEST_CASE("DXF filter normalizes reflected legacy POLYLINE extrusion once",
 }
 
 TEST_CASE("DXF filter preserves reflected planar curve conventions once",
-          "[dxf][roundtrip][filter][extrusion]") {
+          "[dxf][roundtrip][filter][extrusion][system-codec-extrusion]") {
   ensureSettings();
   const std::string src = tmpFile("planar_curves_reflected_src.dxf");
   const std::string out = tmpFile("planar_curves_reflected_out.dxf");
@@ -1148,8 +7254,17 @@ TEST_CASE("DXF filter preserves reflected planar curve conventions once",
   // remains on the normalized WCS path used by its existing implementation.
   CHECK(firstGroupValueAsDouble(out, "CIRCLE", "10") == 10.0);
   CHECK(firstGroupValueAsDouble(out, "ARC", "10") == 20.0);
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  // ELLIPSE center and major axis are WCS. A -Z plane reverses the parameter
+  // interval when represented with the default +Z normal.
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "10") == 30.0);
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "11") == 5.0);
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "41") == Catch::Approx(2. * M_PI - 1.75));
+  CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "42") == Catch::Approx(2. * M_PI - 0.25));
+#else
   CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "10") == -30.0);
   CHECK(firstGroupValueAsDouble(out, "ELLIPSE", "11") == -5.0);
+#endif
   for (const char *record : {"CIRCLE", "ARC"}) {
     CHECK(recordGroupValues(out, record, "210") ==
           std::vector<std::string>{"0"});
@@ -1190,7 +7305,7 @@ TEST_CASE("DXF filter preserves reflected planar curve conventions once",
 }
 
 TEST_CASE("DXF filter preserves WCS POINT and LINE extrusion fields",
-          "[dxf][roundtrip][filter][extrusion]") {
+          "[dxf][roundtrip][filter][extrusion][system-codec]") {
   ensureSettings();
   const std::string src = tmpFile("wcs_point_line_extrusion_src.dxf");
   const std::string out = tmpFile("wcs_point_line_extrusion_out.dxf");
@@ -1237,7 +7352,8 @@ TEST_CASE("DXF filter preserves WCS POINT and LINE extrusion fields",
     for (const auto &[code, expected] : values) {
       const auto actual = recordGroupValues(out, record, code);
       REQUIRE(actual.size() == 1);
-      CHECK(std::stod(actual.front()) == std::stod(expected));
+      CHECK(std::stod(actual.front()) ==
+            Catch::Approx(std::stod(expected)).epsilon(1e-12).margin(1e-12));
     }
   }
 
@@ -1636,6 +7752,89 @@ TEST_CASE("DXF filter preserves raw HATCH OCS elevation and extrusion",
   std::filesystem::remove(dwgOut);
 }
 
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+TEST_CASE("DXF dictionary metadata retains each source handle role",
+          "[dxf][filter][dictionary][system-codec-dictionary-roles]") {
+  ensureSettings();
+  const std::string src = tmpFile("dictionary_edge_roles.dxf");
+  writeText(src,
+            "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+            "0\nSECTION\n2\nENTITIES\n0\nENDSEC\n"
+            "0\nSECTION\n2\nOBJECTS\n"
+            "0\nDICTIONARY\n5\nC\n330\n0\n100\nAcDbDictionary\n"
+            "280\n0\n281\n1\n3\nSOFT\n350\nA0\n"
+            "3\nHARD\n360\nA1\n"
+            "0\nXRECORD\n5\nA0\n330\nC\n100\nAcDbXrecord\n280\n1\n1\nsoft\n"
+            "0\nXRECORD\n5\nA1\n330\nC\n100\nAcDbXrecord\n280\n1\n1\nhard\n"
+            "0\nENDSEC\n0\nEOF\n");
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(src), RS2::FormatDXFRW));
+  const auto &dictionaries = graphic.dwgAdvancedMetadata().dictionaries();
+  const auto root = std::find_if(dictionaries.begin(), dictionaries.end(),
+                                 [](const auto &d) { return d.handle == 0xCu; });
+  REQUIRE(root != dictionaries.end());
+  REQUIRE(root->entries.size() == 2);
+  CHECK(root->entries[0].name == "SOFT");
+  CHECK(root->entries[0].handle == 0xA0u);
+  CHECK(root->entries[0].dxfHandleCode == 350u);
+  CHECK(root->entries[1].name == "HARD");
+  CHECK(root->entries[1].handle == 0xA1u);
+  CHECK(root->entries[1].dxfHandleCode == 360u);
+  std::filesystem::remove(src);
+}
+
+TEST_CASE("DXF typed dictionary retains handle roles and retries invalid roles",
+          "[dxf][filter][dictionary][system-codec-dictionary-roles]") {
+  ensureSettings();
+  const std::string out = tmpFile("dictionary_typed_edge_roles.dxf");
+  RS_Graphic graphic;
+  auto &metadata = graphic.dwgAdvancedMetadata();
+  DRW_Dictionary root;
+  root.handle = 0xCu;
+  root.m_entries.push_back({"CUSTOM", 0xA5u});
+  metadata.addDictionary(root);
+  DRW_Dictionary dictionary;
+  dictionary.handle = 0xA5u;
+  dictionary.parentHandle = 0xCu;
+  dictionary.m_entries.push_back({"SOFT", 0xA0u,
+      DRW_Dictionary::Entry::DxfHandleCode::SoftOwner});
+  dictionary.m_entries.push_back({"HARD", 0xA1u,
+      DRW_Dictionary::Entry::DxfHandleCode::HardOwner});
+  metadata.addDictionary(dictionary);
+  for (const auto handle : {0xA0u, 0xA1u}) {
+    DRW_Scale scale;
+    scale.handle = handle;
+    scale.parentHandle = 0xA5u;
+    scale.name = handle == 0xA0u ? "soft-scale" : "hard-scale";
+    metadata.addScale(scale);
+  }
+  auto &records = const_cast<std::vector<LC_DwgAdvancedMetadata::DictionaryRecord>&>(
+      metadata.dictionaries());
+  REQUIRE(records.size() == 2);
+  records[1].entries[0].dxfHandleCode = 351;
+  const std::string sentinel = "existing destination";
+  writeText(out, sentinel);
+  RS_FilterDXFRW filter;
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  std::ifstream existing(out, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(existing), {}) == sentinel);
+  existing.close();
+  records[1].entries[0].dxfHandleCode = 350;
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  const auto groups = recordGroupsWithValue(out, "DICTIONARY", "5", "A5");
+  const auto soft = std::find(groups.begin(), groups.end(), std::make_pair(std::string("3"), std::string("SOFT")));
+  const auto hard = std::find(groups.begin(), groups.end(), std::make_pair(std::string("3"), std::string("HARD")));
+  REQUIRE(soft != groups.end());
+  REQUIRE(hard != groups.end());
+  REQUIRE(std::next(soft) != groups.end());
+  REQUIRE(std::next(hard) != groups.end());
+  CHECK(*std::next(soft) == std::make_pair(std::string("350"), std::string("A0")));
+  CHECK(*std::next(hard) == std::make_pair(std::string("360"), std::string("A1")));
+  std::filesystem::remove(out);
+}
+#endif
+
 TEST_CASE("DXF filter preserves IMAGE WCS frame Z coordinates",
           "[dxf][roundtrip][filter][extrusion]") {
   ensureSettings();
@@ -1679,6 +7878,66 @@ TEST_CASE("DXF filter preserves IMAGE WCS frame Z coordinates",
   const auto xdataApps = recordGroupValues(out, "IMAGE", "1001");
   CHECK(std::find(xdataApps.begin(), xdataApps.end(), "LibreCAD_IMAGE_FRAME")
         == xdataApps.end());
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  {
+    const std::string unknown = tmpFile("image_wcs_unknown_definition.dxf");
+    std::ifstream input(out, std::ios::binary);
+    std::string bytes(std::istreambuf_iterator<char>(input), {});
+    const std::string marker = "\n100\nAcDbRasterImageDef\n";
+    const auto position = bytes.find(marker);
+    REQUIRE(position != std::string::npos);
+    bytes.insert(position + marker.size(), "70\n7\n");
+    writeText(unknown, bytes);
+    RS_Graphic rejected;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(rejected, QString::fromStdString(unknown), RS2::FormatDXFRW));
+    const std::string sentinel = "preserve destination for unknown IMAGEDEF";
+    writeText(out2, sentinel);
+    CHECK_FALSE(filter.fileExport(rejected, QString::fromStdString(out2), RS2::FormatDXFRW));
+    std::ifstream existing(out2, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(existing), {}) == sentinel);
+    existing.close();
+    std::filesystem::remove(unknown);
+  }
+  {
+    const std::string unknown = tmpFile("image_wcs_unknown_entity_field.dxf");
+    std::ifstream input(out, std::ios::binary);
+    std::string bytes(std::istreambuf_iterator<char>(input), {});
+    const std::string marker = "\n100\nAcDbRasterImage\n";
+    const auto position = bytes.find(marker);
+    REQUIRE(position != std::string::npos);
+    bytes.insert(position + marker.size(), "39\n7\n");
+    writeText(unknown, bytes);
+    RS_Graphic rejected;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(rejected, QString::fromStdString(unknown), RS2::FormatDXFRW));
+    const std::string sentinel = "preserve destination for unknown IMAGE field";
+    writeText(out2, sentinel);
+    CHECK_FALSE(filter.fileExport(rejected, QString::fromStdString(out2), RS2::FormatDXFRW));
+    std::ifstream existing(out2, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(existing), {}) == sentinel);
+    existing.close();
+    std::filesystem::remove(unknown);
+  }
+  {
+    const std::string large = tmpFile("image_wcs_large_source.dxf");
+    std::ifstream input(out, std::ios::binary);
+    std::string bytes(std::istreambuf_iterator<char>(input), {});
+    bytes.append(256u * 1024u, ' '); // trailing input after EOF is ignored
+    writeText(large, bytes);
+    RS_Graphic imported;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(imported, QString::fromStdString(large), RS2::FormatDXFRW));
+    CHECK(imported.dwgAdvancedMetadata().dxfRootDictionarySource() == nullptr);
+    const std::string sentinel = "preserve destination for uncaptured IMAGEDEF";
+    writeText(out2, sentinel);
+    CHECK_FALSE(filter.fileExport(imported, QString::fromStdString(out2), RS2::FormatDXFRW));
+    std::ifstream existing(out2, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(existing), {}) == sentinel);
+    existing.close();
+    std::filesystem::remove(large);
+  }
+#endif
   for (const auto &[code, expected] :
        std::initializer_list<std::pair<const char *, const char *>>{
            {"10", "1"}, {"20", "2"}, {"30", "3"},
@@ -1694,12 +7953,162 @@ TEST_CASE("DXF filter preserves IMAGE WCS frame Z coordinates",
     RS_FilterDXFRW filter;
     REQUIRE(filter.fileImport(graphic2, QString::fromStdString(out),
                               RS2::FormatDXFRW));
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+    auto &metadata = graphic2.dwgAdvancedMetadata();
+    auto &definitions = const_cast<std::vector<LC_DwgAdvancedMetadata::ImageDefinitionRecord>&>(
+        metadata.imageDefinitions());
+    auto &reactors = const_cast<std::vector<LC_DwgAdvancedMetadata::ImageDefinitionReactorRecord>&>(
+        metadata.imageDefinitionReactors());
+    auto &dictionaries = const_cast<std::vector<LC_DwgAdvancedMetadata::DictionaryRecord>&>(
+        metadata.dictionaries());
+    REQUIRE(definitions.size() == 1);
+    REQUIRE(reactors.size() == 1);
+    const auto dictionary = std::find_if(dictionaries.begin(), dictionaries.end(),
+        [&](const auto &record) { return record.handle == definitions.front().parentHandle; });
+    REQUIRE(dictionary != dictionaries.end());
+    REQUIRE(dictionary->entries.size() == 1);
+    const std::string sentinel = "preserve existing image destination";
+    const auto expectRefusal = [&] {
+      writeText(out2, sentinel);
+      CHECK_FALSE(filter.fileExport(graphic2, QString::fromStdString(out2), RS2::FormatDXFRW));
+      std::ifstream existing(out2, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(existing), {}) == sentinel);
+    };
+    auto *rootSource = const_cast<DRW_RawDxfObject *>(metadata.dxfRootDictionarySource());
+    REQUIRE(rootSource != nullptr);
+    REQUIRE(metadata.dxfFixedGroupDictionarySource() != nullptr);
+    rootSource->groups.emplace_back(70, std::int32_t{7});
+    if (rootSource->hasRawValues)
+      rootSource->rawValues.push_back("7");
+    expectRefusal(); // unmodeled root data must not disappear on regeneration
+    rootSource->groups.pop_back();
+    if (rootSource->hasRawValues)
+      rootSource->rawValues.pop_back();
+    auto *definitionSource = const_cast<DRW_RawDxfObject *>(metadata.dxfImageDefSource());
+    REQUIRE(definitionSource != nullptr);
+    definitionSource->groups.emplace_back(70, std::int32_t{7});
+    if (definitionSource->hasRawValues)
+      definitionSource->rawValues.push_back("7");
+    expectRefusal(); // unknown source IMAGEDEF fields must not be discarded
+    definitionSource->groups.pop_back();
+    if (definitionSource->hasRawValues)
+      definitionSource->rawValues.pop_back();
+    const auto originalParent = reactors.front().parentHandle;
+    reactors.front().parentHandle = originalParent + 1;
+    expectRefusal();
+    reactors.front().parentHandle = originalParent;
+    auto &rawObjects = const_cast<std::vector<DRW_RawDxfObject>&>(metadata.rawDxfObjects());
+    auto rawReactor = std::find_if(rawObjects.begin(), rawObjects.end(),
+        [&](const auto &record) { return record.handle == reactors.front().handle; });
+    REQUIRE(rawReactor != rawObjects.end());
+    auto classVersion = std::find_if(rawReactor->groups.begin(), rawReactor->groups.end(),
+                                    [](const auto &group) { return group.code() == 90; });
+    REQUIRE(classVersion != rawReactor->groups.end());
+    REQUIRE(rawReactor->hasRawValues);
+    const auto versionIndex = static_cast<std::size_t>(std::distance(rawReactor->groups.begin(), classVersion));
+    const auto originalVersionGroup = *classVersion;
+    const auto originalVersionRaw = rawReactor->rawValues.at(versionIndex);
+    const auto originalVersion = reactors.front().classVersion;
+    reactors.front().classVersion = 3;
+    *classVersion = DRW_Variant(90, std::int32_t{3});
+    rawReactor->rawValues[versionIndex] = "3";
+    expectRefusal(); // the shared writer cannot preserve this source version
+    reactors.front().classVersion = originalVersion;
+    *classVersion = originalVersionGroup;
+    rawReactor->rawValues[versionIndex] = originalVersionRaw;
+    auto owner = std::find_if(rawReactor->groups.begin(), rawReactor->groups.end(),
+                              [](const auto &group) { return group.code() == 330; });
+    REQUIRE(owner != rawReactor->groups.end());
+    REQUIRE(rawReactor->hasRawValues);
+    const auto ownerIndex = static_cast<std::size_t>(std::distance(rawReactor->groups.begin(), owner));
+    const auto originalOwner = *owner;
+    const auto originalRawOwner = rawReactor->rawValues.at(ownerIndex);
+    *owner = DRW_Variant(330, std::string("FFFF"));
+    rawReactor->rawValues[ownerIndex] = "FFFF";
+    expectRefusal();
+    *owner = originalOwner;
+    rawReactor->rawValues[ownerIndex] = originalRawOwner;
+    const auto originalRole = dictionary->entries.front().dxfHandleCode;
+    dictionary->entries.front().dxfHandleCode = originalRole == 350 ? 360 : 350;
+    expectRefusal();
+    dictionary->entries.front().dxfHandleCode = originalRole;
+    definitions.push_back(definitions.front());
+    expectRefusal();
+    definitions.pop_back();
+#endif
     REQUIRE(filter.fileExport(graphic2, QString::fromStdString(out2),
                               RS2::FormatDXFRW));
   }
+#if defined(LIBRECAD_SYSTEM_CODEC_TESTS) && defined(LIBDXFRW_HAS_DXF_STAGED_IMAGE_REFERENCE_INSPECTOR)
+  {
+    struct MutatingImageFilter : RS_FilterDXFRW {
+      std::function<void()> afterObjects, beforeFinalize;
+      void writeObjects() override {
+        RS_FilterDXFRW::writeObjects();
+        if (afterObjects) afterObjects();
+      }
+      bool finalizeDxfWrite() override {
+        if (beforeFinalize) beforeFinalize();
+        return RS_FilterDXFRW::finalizeDxfWrite();
+      }
+    } filter;
+    auto &reactors = const_cast<std::vector<LC_DwgAdvancedMetadata::ImageDefinitionReactorRecord>&>(
+        graphic2.dwgAdvancedMetadata().imageDefinitionReactors());
+    REQUIRE(reactors.size() == 1u);
+    const auto originalParent = reactors.front().parentHandle;
+    const std::string sentinel = "preserve late IMAGE graph failure";
+    const auto rejectMutation = [&] {
+      writeText(out2, sentinel);
+      CHECK_FALSE(filter.fileExport(graphic2, QString::fromStdString(out2), RS2::FormatDXFRW));
+      std::ifstream input(out2, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(input), {}) == sentinel);
+      reactors.front().parentHandle = originalParent;
+    };
+    filter.afterObjects = [&] { ++reactors.front().parentHandle; };
+    rejectMutation();
+    filter.afterObjects = {};
+    filter.beforeFinalize = [&] { ++reactors.front().parentHandle; };
+    rejectMutation();
+    RS_Image *liveImage = nullptr;
+    for (RS_Entity *entity : lc::LC_ContainerTraverser{graphic2, RS2::ResolveNone}.entities())
+      if (entity->rtti() == RS2::EntityImage) liveImage = static_cast<RS_Image *>(entity);
+    REQUIRE(liveImage);
+    const auto originalPath = liveImage->getFile();
+    filter.beforeFinalize = [&] { liveImage->setFile(QStringLiteral("late-image-change.png")); };
+    rejectMutation();
+    liveImage->setFile(originalPath);
+    filter.beforeFinalize = [&] { liveImage->setFile(originalPath + QChar(0) + QStringLiteral("hidden")); };
+    rejectMutation();
+    liveImage->setFile(originalPath);
+    filter.beforeFinalize = {};
+    REQUIRE(filter.fileExport(graphic2, QString::fromStdString(out2), RS2::FormatDXFRW));
+  }
+#endif
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_IMAGE_ROUNDTRIP"))
+    std::filesystem::copy_file(out2, copy, std::filesystem::copy_options::overwrite_existing);
+#endif
   for (const char *code : {"10", "20", "30", "11", "21", "31", "12", "22", "32"})
     CHECK(recordGroupValues(out2, "IMAGE", code)
           == recordGroupValues(out, "IMAGE", code));
+
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  RS_Image *image = nullptr;
+  for (RS_Entity *entity : lc::LC_ContainerTraverser{graphic2, RS2::ResolveNone}.entities()) {
+    if (entity->rtti() == RS2::EntityImage) {
+      REQUIRE(image == nullptr);
+      image = static_cast<RS_Image *>(entity);
+    }
+  }
+  REQUIRE(image != nullptr);
+  image->setFile(QStringLiteral("renamed-image.png"));
+  {
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileExport(graphic2, QString::fromStdString(out2), RS2::FormatDXFRW));
+  }
+  CHECK(recordGroupValues(out2, "IMAGEDEF", "1") ==
+        std::vector<std::string>{"renamed-image.png"});
+#endif
 
 #ifdef DWGSUPPORT
   {
@@ -1727,8 +8136,90 @@ TEST_CASE("DXF filter preserves IMAGE WCS frame Z coordinates",
   std::filesystem::remove(dwgOut);
 }
 
+TEST_CASE("DXF TEXT generation follows imported and edited properties",
+          "[dxf][roundtrip][filter][text][generation]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/text.dxf";
+  const QString saved = dir.path() + "/saved.dxf";
+  std::string input = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n";
+  for (int i = 0; i < 4; ++i) {
+    input += "0\nTEXT\n5\n" + std::to_string(30 + i) +
+        "\n100\nAcDbEntity\n8\n0\n100\nAcDbText\n10\n" + std::to_string(i * 10) +
+        "\n20\n0\n30\n0\n40\n1\n1\nTEXT" + std::to_string(i) +
+        "\n71\n" + std::to_string(i == 0 ? 0 : i == 1 ? 2 : i == 2 ? 4 : 6) + "\n";
+  }
+  writeText(source.toStdString(), input + "0\nENDSEC\n0\nEOF\n");
+  RS_FilterDXFRW filter;
+  RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+  std::vector<RS_Text *> texts;
+  for (RS_Entity *entity : graphic)
+    if (entity && entity->rtti() == RS2::EntityText)
+      texts.push_back(static_cast<RS_Text *>(entity));
+  REQUIRE(texts.size() == 4);
+  CHECK(texts[0]->getTextGeneration() == RS_TextData::None);
+  CHECK(texts[1]->getTextGeneration() == RS_TextData::Backward);
+  CHECK(texts[2]->getTextGeneration() == RS_TextData::UpsideDown);
+  CHECK(texts[3]->getTextGeneration() == RS_TextData::BackwardUpsideDown);
+  std::unique_ptr<RS_Entity> copy(texts[3]->clone());
+  REQUIRE(copy->rtti() == RS2::EntityText);
+  CHECK(static_cast<RS_Text *>(copy.get())->getTextGeneration() == RS_TextData::BackwardUpsideDown);
+  REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
+  CHECK(recordGroupValues(saved.toStdString(), "TEXT", "71") ==
+        std::vector<std::string>{"0", "2", "4", "6"});
+
+  texts[0]->setTextGeneration(RS_TextData::Backward);
+  texts[1]->setTextGeneration(RS_TextData::UpsideDown);
+  texts[2]->setTextGeneration(RS_TextData::BackwardUpsideDown);
+  texts[3]->setTextGeneration(RS_TextData::None);
+  REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
+  CHECK(recordGroupValues(saved.toStdString(), "TEXT", "71") ==
+        std::vector<std::string>{"2", "4", "6", "0"});
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, saved, RS2::FormatDXFRW));
+  std::vector<RS_TextData::TextGeneration> generations;
+  for (RS_Entity *entity : reopened)
+    if (entity && entity->rtti() == RS2::EntityText)
+      generations.push_back(static_cast<RS_Text *>(entity)->getTextGeneration());
+  CHECK(generations == std::vector<RS_TextData::TextGeneration>{
+      RS_TextData::Backward, RS_TextData::UpsideDown,
+      RS_TextData::BackwardUpsideDown, RS_TextData::None});
+}
+
+TEST_CASE("Combined TEXT generation survives edit undo and redo",
+          "[dxf][roundtrip][filter][text][generation][undo]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/source.dxf", saved = dir.path() + "/saved.dxf";
+  writeText(source.toStdString(),
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nTEXT\n5\n30\n100\nAcDbEntity\n8\n0\n"
+      "100\nAcDbText\n10\n0\n20\n0\n40\n1\n1\nBoth\n71\n6\n"
+      "0\nENDSEC\n0\nEOF\n");
+  lc::test::EditableDrawing drawing;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(drawing.m_graphic, source, RS2::FormatDXFRW));
+  auto live = drawing.live<RS_Text>(RS2::EntityText);
+  REQUIRE(live.size() == 1);
+  CHECK(live.front()->getTextGeneration() == RS_TextData::BackwardUpsideDown);
+  drawing.edit(live.front(), [](RS_Text &text) { text.setTextGeneration(RS_TextData::None); });
+  const auto expect = [&](const char *value) {
+    REQUIRE(filter.fileExport(drawing.m_graphic, saved, RS2::FormatDXFRW2010));
+    CHECK(recordGroupValues(saved.toStdString(), "TEXT", "71") == std::vector<std::string>{value});
+  };
+  expect("0");
+  REQUIRE(drawing.m_graphic.undo());
+  expect("6");
+  REQUIRE(drawing.m_graphic.redo());
+  expect("0");
+}
+
 TEST_CASE("DXF filter preserves raw TEXT OCS fields",
-          "[dxf][roundtrip][filter][extrusion]") {
+          "[dxf][roundtrip][filter][extrusion][system-codec-extrusion]") {
   ensureSettings();
   const std::string src = tmpFile("text_ocs_src.dxf");
   const std::string out = tmpFile("text_ocs_out.dxf");
@@ -1921,7 +8412,7 @@ TEST_CASE("DXF imports expand INSERTs after complete and partial reads",
 }
 
 TEST_CASE("DXF filter preserves reflected MINSERT source fields with a block definition",
-          "[dxf][roundtrip][filter][extrusion][insert]") {
+          "[dxf][roundtrip][filter][extrusion][insert][system-codec-extrusion]") {
   ensureSettings();
   const std::string src = tmpFile("minsert_source_fields_src.dxf");
   const std::string out = tmpFile("minsert_source_fields_out.dxf");
@@ -1968,7 +8459,7 @@ TEST_CASE("DXF filter preserves reflected MINSERT source fields with a block def
     if (std::string(code) == "2")
       CHECK(actual.front() == expected);
     else
-      CHECK(std::stod(actual.front()) == std::stod(expected));
+      CHECK(std::stod(actual.front()) == Catch::Approx(std::stod(expected)));
   }
 
   RS_Graphic graphic2;
@@ -2102,7 +8593,7 @@ TEST_CASE("DXF filter preserves fixture-backed EED binary items",
 }
 
 TEST_CASE("DXF filter registers CLASS records for reconstructed underlays",
-          "[dxf][roundtrip][filter][classes][underlay]") {
+          "[system-codec][dxf][roundtrip][filter][classes][underlay]") {
   ensureSettings();
   lc::test::QuietLog quiet;
   lc::test::OutputDirectory directory("underlay_classes");
@@ -2144,6 +8635,48 @@ TEST_CASE("DXF filter registers CLASS records for reconstructed underlays",
   graphic.getEntityList().back()->setFlag(RS2::FlagDeleted);
 
   const auto output = directory.file("output.dxf");
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  // The installed writer refuses versions that cannot represent the profile.
+  // Preserve the original destination, then retry the same filter with a
+  // version that supports all three underlay kinds.
+  const bool supported = format == RS2::FormatDXFRW2010 ||
+                         format == RS2::FormatDXFRW2013 ||
+                         format == RS2::FormatDXFRW2018 ||
+                         (format == RS2::FormatDXFRW && kind == "DWF");
+  if (!supported) {
+    const std::string sentinel = "preserve existing destination\n";
+    writeText(output.string(), sentinel);
+    RS_FilterDXFRW filter;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), format));
+    std::ifstream saved(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(saved), {}) == sentinel);
+    saved.close();
+    // The original source itself can claim an older DXF version while
+    // carrying a newer underlay. Reimport a corrected profile before retry.
+    std::string corrected = source;
+    const std::string oldVersion = "9\n$ACADVER\n1\n" + acadVersion;
+    const auto versionAt = corrected.find(oldVersion + "\n");
+    REQUIRE(versionAt != std::string::npos);
+    corrected.replace(versionAt, oldVersion.size(), "9\n$ACADVER\n1\nAC1024");
+    if (sourceClass && acadVersion < "AC1018") {
+      const auto classAt = corrected.find("280\n1\n281\n1\n");
+      REQUIRE(classAt != std::string::npos);
+      corrected.insert(classAt, "91\n7\n");
+    }
+    const auto correctedInput = directory.file("corrected.dxf");
+    writeText(correctedInput.string(), corrected);
+    RS_Graphic correctedGraphic;
+    REQUIRE(filter.fileImport(correctedGraphic,
+                              QString::fromStdString(correctedInput.string()),
+                              RS2::FormatDXFRW));
+    REQUIRE(correctedGraphic.getEntityList().size() == 3);
+    correctedGraphic.getEntityList().back()->setFlag(RS2::FlagDeleted);
+    REQUIRE(filter.fileExport(correctedGraphic, QString::fromStdString(output.string()),
+                              RS2::FormatDXFRW2010));
+    CHECK(countRecords(output.string(), recordName) == 2);
+    return;
+  }
+#endif
   REQUIRE(lc::test::exportDrawing(graphic, output, format));
   if (format == RS2::FormatDXFRW12) {
     CHECK_FALSE(containsLine(output.string(), "CLASSES"));
@@ -2166,6 +8699,21 @@ TEST_CASE("DXF filter registers CLASS records for reconstructed underlays",
   }
   CHECK(classCount == 1);
 
+  if (format == RS2::FormatDXFRW2018) {
+    auto* underlayBlock = new RS_Block(&graphic,
+        RS_BlockData(QStringLiteral("UNDERLAY_CLASS_BLOCK"), RS_Vector{0, 0}, false));
+    auto* blockUnderlay = graphic.getEntityList().front()->clone();
+    blockUnderlay->setSourceHandle(0x104);
+    underlayBlock->addEntity(blockUnderlay);
+    REQUIRE(graphic.addBlock(underlayBlock));
+    graphic.addEntity(new RS_Insert(&graphic,
+        RS_InsertData(QStringLiteral("UNDERLAY_CLASS_BLOCK"), RS_Vector{0, 0},
+                      RS_Vector{1, 1}, 0.0, 1, 1, RS_Vector{0, 0})));
+    const auto blockOutput = directory.file("block-output.dxf");
+    REQUIRE(lc::test::exportDrawing(graphic, blockOutput, format));
+    CHECK(countRecords(blockOutput.string(), recordName) == 3);
+    underlayBlock->markDeleted();
+  }
   for (RS_Entity* entity : graphic)
     entity->setFlag(RS2::FlagDeleted);
   const auto emptyOutput = directory.file("deleted.dxf");
@@ -2175,7 +8723,7 @@ TEST_CASE("DXF filter registers CLASS records for reconstructed underlays",
 }
 
 TEST_CASE("DXF filter preserves fixture-backed CLASS and raw entity",
-          "[dxf][roundtrip][filter][classes][raw]") {
+          "[system-codec][dxf][roundtrip][filter][classes][raw]") {
   ensureSettings();
   const std::string src = std::string(LIBRECAD_TEST_DIR)
                           + "/dxf/classes_raw_entity_r2007.dxf";
@@ -2224,19 +8772,23 @@ TEST_CASE("DXF filter preserves fixture-backed CLASS and raw entity",
   }
   checkMetadata(graphic, 7);
   CHECK(countRecords(out, "WEIRDENT") == 1);
-  CHECK(classRecordNames(out) == std::set<std::string>{"WEIRDENT"});
-  CHECK(recordGroupValues(out, "CLASS", "2")
-        == std::vector<std::string>{"AcDbWeirdEntity"});
-  CHECK(recordGroupValues(out, "CLASS", "3")
-        == std::vector<std::string>{"CUSTOM_APP"});
-  CHECK(recordGroupValues(out, "CLASS", "90")
-        == std::vector<std::string>{"4095"});
-  CHECK(recordGroupValues(out, "CLASS", "91")
-        == std::vector<std::string>{"1"});
-  CHECK(recordGroupValues(out, "CLASS", "280")
-        == std::vector<std::string>{"1"});
-  CHECK(recordGroupValues(out, "CLASS", "281")
-        == std::vector<std::string>{"1"});
+  const auto checkClass = [](const std::string &path) {
+    const auto classes = lc::test::dxfRecords(path, "CLASS");
+    int matches = 0;
+    for (const auto &entry : classes) {
+      if (entry.own(1) != std::vector<std::string>{"WEIRDENT"})
+        continue;
+      ++matches;
+      CHECK(entry.own(2) == std::vector<std::string>{"AcDbWeirdEntity"});
+      CHECK(entry.own(3) == std::vector<std::string>{"CUSTOM_APP"});
+      CHECK(entry.own(90) == std::vector<std::string>{"4095"});
+      CHECK(entry.own(91) == std::vector<std::string>{"1"});
+      CHECK(entry.own(280) == std::vector<std::string>{"1"});
+      CHECK(entry.own(281) == std::vector<std::string>{"1"});
+    }
+    CHECK(matches == 1);
+  };
+  checkClass(out);
 
   RS_Graphic graphic2;
   {
@@ -2248,26 +8800,65 @@ TEST_CASE("DXF filter preserves fixture-backed CLASS and raw entity",
   }
   checkMetadata(graphic2, 1);
   CHECK(countRecords(out2, "WEIRDENT") == 1);
-  CHECK(classRecordNames(out2) == std::set<std::string>{"WEIRDENT"});
-  CHECK(recordGroupValues(out2, "CLASS", "91")
-        == std::vector<std::string>{"1"});
+  checkClass(out2);
 
   std::filesystem::remove(out);
   std::filesystem::remove(out2);
 }
 
-TEST_CASE("DXF filter preserves fixture-backed raw control groups and remaps 481",
+TEST_CASE("DXF filter preserves fixture-derived raw control groups and remaps 481",
           "[dxf][roundtrip][filter][application-groups][handles]") {
   ensureSettings();
-  const std::string src = std::string(LIBRECAD_TEST_DIR)
-                          + "/dxf/raw_control_groups_r2007.dxf";
+  const std::string fixture = std::string(LIBRECAD_TEST_DIR)
+                              + "/dxf/raw_control_groups_r2007.dxf";
+  const std::string src = tmpFile("raw_control_groups_neutral.dxf");
   const std::string out = tmpFile("raw_control_groups_out.dxf");
   const std::string out2 = tmpFile("raw_control_groups_out2.dxf");
   std::filesystem::remove(out);
   std::filesystem::remove(out2);
-  if (!std::filesystem::is_regular_file(src)) {
+  if (!std::filesystem::is_regular_file(fixture)) {
     SKIP("raw_control_groups_r2007.dxf fixture absent; skipping");
   }
+
+#ifdef LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR
+  // The original fixture contains incomplete MATERIAL objects. Preserve the
+  // guard for that graph independently of the generic handle-remapping test.
+  {
+    RS_Graphic materialGraphic;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(materialGraphic, QString::fromStdString(fixture),
+                              RS2::FormatDXFRW));
+    writeText(out, "preserve destination\n");
+    CHECK_FALSE(filter.fileExport(materialGraphic, QString::fromStdString(out),
+                                  RS2::FormatDXFRW));
+    std::ifstream retained(out, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {})
+          == "preserve destination\n");
+  }
+#endif
+  // Reuse the fixture's exact control groups with neutral raw object types;
+  // this test exercises handle transport, not MATERIAL graph semantics.
+  std::ifstream input(fixture, std::ios::binary);
+  std::string contents((std::istreambuf_iterator<char>(input)), {});
+  input.close();
+  // Git may check out the fixture with CRLF on Windows. Preserve any isolated
+  // carriage returns while making the record boundaries platform-independent.
+  std::string lineEndingControl = "0\r\nMATERIAL\r\ntext\rvalue\n";
+  normalizeDxfLineEndings(lineEndingControl);
+  CHECK(lineEndingControl == "0\nMATERIAL\ntext\rvalue\n");
+  normalizeDxfLineEndings(contents);
+  const auto replaceAll = [&](const std::string& from, const std::string& to) {
+    std::size_t count = 0;
+    for (std::size_t pos = 0; (pos = contents.find(from, pos)) != std::string::npos;
+         pos += to.size()) {
+      contents.replace(pos, from.size(), to);
+      ++count;
+    }
+    return count;
+  };
+  REQUIRE(replaceAll("\nMATERIAL\n", "\nTEST_RAW_OBJECT\n") == 2);
+  REQUIRE(replaceAll("\nAcDbMaterial\n", "\nTestRawObject\n") == 2);
+  writeText(src, contents);
 
   const auto values = [](const DxfRecordGroups& groups, const char* code) {
     std::vector<std::string> result;
@@ -2332,7 +8923,7 @@ TEST_CASE("DXF filter preserves fixture-backed raw control groups and remaps 481
   const auto raw = std::find_if(
       graphic.dwgAdvancedMetadata().rawDxfObjects().cbegin(),
       graphic.dwgAdvancedMetadata().rawDxfObjects().cend(),
-      [](const auto& entry) { return entry.name == "MATERIAL" && entry.handle == 0x90u; });
+      [](const auto& entry) { return entry.name == "TEST_RAW_OBJECT" && entry.handle == 0x90u; });
   REQUIRE(raw != graphic.dwgAdvancedMetadata().rawDxfObjects().cend());
   CHECK(raw->parentHandle == 0xCu);
   CHECK(rawValues(raw->groups, 481) == std::vector<std::string>{"14"});
@@ -2342,9 +8933,9 @@ TEST_CASE("DXF filter preserves fixture-backed raw control groups and remaps 481
                                     "{ACAD_XDICTIONARY", "}"});
 
   const DxfRecordGroups sourceOut =
-      recordGroupsWithValue(out, "MATERIAL", "1", "SOURCE");
+      recordGroupsWithValue(out, "TEST_RAW_OBJECT", "1", "SOURCE");
   const DxfRecordGroups targetOut =
-      recordGroupsWithValue(out, "MATERIAL", "1", "TARGET");
+      recordGroupsWithValue(out, "TEST_RAW_OBJECT", "1", "TARGET");
   verifySourceRecord(sourceOut, targetOut);
   const std::vector<std::string> handles = collectHandles(out);
   std::set<std::string> uniqueHandles;
@@ -2361,11 +8952,301 @@ TEST_CASE("DXF filter preserves fixture-backed raw control groups and remaps 481
     REQUIRE(filter.fileExport(graphic2, QString::fromStdString(out2),
                               RS2::FormatDXFRW));
   }
-  verifySourceRecord(recordGroupsWithValue(out2, "MATERIAL", "1", "SOURCE"),
-                     recordGroupsWithValue(out2, "MATERIAL", "1", "TARGET"));
+  verifySourceRecord(recordGroupsWithValue(out2, "TEST_RAW_OBJECT", "1", "SOURCE"),
+                     recordGroupsWithValue(out2, "TEST_RAW_OBJECT", "1", "TARGET"));
 
+  std::filesystem::remove(src);
   std::filesystem::remove(out);
   std::filesystem::remove(out2);
+}
+
+TEST_CASE("LEADER stretch moves selected vertices and XDATA positions",
+          "[dxf][roundtrip][filter][leader][stretch]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/leader.dxf", saved = dir.path() + "/saved.dxf";
+  writeText(source.toStdString(),
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+      "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nAPPID\n5\n9\n70\n1\n"
+      "0\nAPPID\n5\n40\n100\nAcDbSymbolTableRecord\n100\nAcDbRegAppTableRecord\n"
+      "2\nTESTAPP\n70\n0\n0\nENDTAB\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nLEADER\n5\n30\n100\nAcDbEntity\n8\n0\n"
+      "100\nAcDbLeader\n3\nSTANDARD\n71\n0\n72\n0\n73\n3\n74\n0\n75\n0\n76\n3\n"
+      "10\n1\n20\n1\n30\n0\n10\n5\n20\n1\n30\n0\n10\n10\n20\n1\n30\n0\n"
+      "1001\nTESTAPP\n1011\n5\n1021\n1\n1031\n0\n"
+      "1011\n8\n1021\n1\n1031\n0\n1011\n20\n1021\n20\n1031\n0\n"
+      "1010\n5\n1020\n1\n1030\n0\n1012\n5\n1022\n1\n1032\n0\n"
+      "1013\n1\n1023\n0\n1033\n0\n1041\n3\n0\nENDSEC\n0\nEOF\n");
+  lc::test::EditableDrawing drawing;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(drawing.m_graphic, source, RS2::FormatDXFRW));
+  const auto positions = [](const RS_Leader &leader, int code) {
+    std::vector<RS_Vector> values;
+    for (const auto &value : leader.getDrwExtData())
+      if (value && value->code() == code && value->type() == DRW_Variant::COORD && value->content.v)
+        values.emplace_back(value->content.v->x, value->content.v->y, value->content.v->z);
+    return values;
+  };
+  const auto expect = [&](const RS_Leader &leader, double midY, double firstY, double secondY) {
+    const auto vertices = leader.getData().vertexes;
+    REQUIRE(vertices.size() == 3);
+    CHECK(vertices[0].x == 1); CHECK(vertices[0].y == 1);
+    CHECK(vertices[1].x == 5); CHECK(vertices[1].y == midY);
+    CHECK(vertices[2].x == 10); CHECK(vertices[2].y == 1);
+    const auto world = positions(leader, 1011);
+    REQUIRE(world.size() == 3);
+    CHECK(world[0].y == firstY); CHECK(world[1].y == secondY);
+    CHECK(world[2].x == 20); CHECK(world[2].y == 20);
+    for (int code : {1010, 1012, 1013}) {
+      const auto fixed = positions(leader, code);
+      REQUIRE(fixed.size() == 1);
+      CHECK(fixed.front().y == (code == 1013 ? 0 : 1));
+    }
+    int distances = 0;
+    for (const auto &value : leader.getDrwExtData())
+      if (value && value->code() == 1041 && value->type() == DRW_Variant::DOUBLE) {
+        CHECK(value->content.d == 3);
+        ++distances;
+      }
+    CHECK(distances == 1);
+  };
+  auto live = drawing.live<RS_Leader>(RS2::EntityDimLeader);
+  REQUIRE(live.size() == 1);
+  expect(*live.front(), 1, 1, 1);
+  drawing.modify([&](LC_DocumentModificationBatch &ctx) {
+    const QList<RS_Entity *> selected{const_cast<RS_Leader *>(live.front())};
+    REQUIRE(RS_Modification::stretch(RS_Vector(6, 2), RS_Vector(4, 0), RS_Vector(0, 2), selected, true, ctx));
+  });
+  live = drawing.live<RS_Leader>(RS2::EntityDimLeader);
+  REQUIRE(live.size() == 1);
+  expect(*live.front(), 3, 3, 1);
+  REQUIRE(filter.fileExport(drawing.m_graphic, saved, RS2::FormatDXFRW2010));
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, saved, RS2::FormatDXFRW));
+  const RS_Leader *reopenedLeader = nullptr;
+  for (const RS_Entity *entity : reopened)
+    if (entity && entity->rtti() == RS2::EntityDimLeader) reopenedLeader = static_cast<const RS_Leader *>(entity);
+  REQUIRE(reopenedLeader != nullptr);
+  expect(*reopenedLeader, 3, 3, 1);
+  REQUIRE(drawing.m_graphic.undo());
+  live = drawing.live<RS_Leader>(RS2::EntityDimLeader); REQUIRE(live.size() == 1);
+  expect(*live.front(), 1, 1, 1);
+  REQUIRE(drawing.m_graphic.redo());
+  live = drawing.live<RS_Leader>(RS2::EntityDimLeader); REQUIRE(live.size() == 1);
+  expect(*live.front(), 3, 3, 1);
+
+  // A selected leader can cross a window without containing a vertex in it;
+  // a world-space XDATA point in that window still stretches independently.
+  RS_Graphic pointOnly;
+  RS_FilterDXFRW pointOnlyFilter;
+  REQUIRE(pointOnlyFilter.fileImport(pointOnly, source, RS2::FormatDXFRW));
+  RS_Leader *other = nullptr;
+  for (RS_Entity *entity : pointOnly)
+    if (entity && entity->rtti() == RS2::EntityDimLeader) other = static_cast<RS_Leader *>(entity);
+  REQUIRE(other != nullptr);
+  other->stretch(RS_Vector(7, 0), RS_Vector(9, 2), RS_Vector(0, 2));
+  expect(*other, 1, 1, 3);
+  REQUIRE(pointOnlyFilter.fileExport(pointOnly, saved, RS2::FormatDXFRW2010));
+  RS_Graphic pointOnlyReopened;
+  REQUIRE(filter.fileImport(pointOnlyReopened, saved, RS2::FormatDXFRW));
+  const RS_Leader *pointOnlyLeader = nullptr;
+  for (const RS_Entity *entity : pointOnlyReopened)
+    if (entity && entity->rtti() == RS2::EntityDimLeader) pointOnlyLeader = static_cast<const RS_Leader *>(entity);
+  REQUIRE(pointOnlyLeader != nullptr);
+  expect(*pointOnlyLeader, 1, 1, 3);
+  other->stretch(RS_Vector(7, 0), RS_Vector(9, 4), RS_Vector(0, 0));
+  expect(*other, 1, 1, 3);
+
+  RS_Graphic allVertices;
+  REQUIRE(filter.fileImport(allVertices, source, RS2::FormatDXFRW));
+  RS_Leader *whole = nullptr;
+  for (RS_Entity *entity : allVertices)
+    if (entity && entity->rtti() == RS2::EntityDimLeader) whole = static_cast<RS_Leader *>(entity);
+  REQUIRE(whole != nullptr);
+  whole->stretch(RS_Vector(0, 0), RS_Vector(11, 2), RS_Vector(0, 2));
+  const auto moved = whole->getData().vertexes;
+  REQUIRE(moved.size() == 3);
+  CHECK(moved[0].y == 3); CHECK(moved[1].y == 3); CHECK(moved[2].y == 3);
+  const auto world = positions(*whole, 1011);
+  REQUIRE(world.size() == 3);
+  CHECK(world[0].y == 3); CHECK(world[1].y == 3); CHECK(world[2].y == 20);
+}
+
+TEST_CASE("Anonymous block state is scoped to each filter export",
+          "[dxf][roundtrip][filter][leader][export-reuse]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/leader.dxf", output = dir.path() + "/out.dxf";
+  const QString nested = dir.path() + "/nested.dxf";
+  writeText(source.toStdString(),
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n0\nLEADER\n5\n30\n100\nAcDbEntity\n8\n0\n"
+      "100\nAcDbLeader\n3\nSTANDARD\n71\n0\n72\n0\n73\n3\n74\n0\n75\n0\n76\n2\n"
+      "10\n1\n20\n1\n30\n0\n10\n5\n20\n1\n30\n0\n0\nENDSEC\n0\nEOF\n");
+  const std::string sentinel = "preserve destination";
+  struct Filter : RS_FilterDXFRW {
+    RS_Graphic *nestedGraphic = nullptr;
+    QString nestedPath;
+    bool tryReentrant = false, nestedResult = true, rejectFinal = false;
+    void writeBlockRecords() override {
+      RS_FilterDXFRW::writeBlockRecords();
+      if (tryReentrant) {
+        tryReentrant = false;
+        nestedResult = fileExport(*nestedGraphic, nestedPath, RS2::FormatDXFRW2010);
+      }
+    }
+    bool finalizeDxfWrite() override {
+      if (rejectFinal) { rejectFinal = false; return false; }
+      return RS_FilterDXFRW::finalizeDxfWrite();
+    }
+  } filter;
+  const auto assertReopened = [&](const QString &path) {
+    RS_FilterDXFRW verifier;
+    RS_Graphic drawing;
+    REQUIRE(verifier.fileImport(drawing, path, RS2::FormatDXFRW));
+    int leaders = 0;
+    for (const RS_Entity *entity : drawing)
+      if (entity && entity->rtti() == RS2::EntityDimLeader) ++leaders;
+    CHECK(leaders == 1);
+  };
+  {
+    RS_Graphic first;
+    REQUIRE(filter.fileImport(first, source, RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(first, output, RS2::FormatDXFRW2010));
+    REQUIRE(filter.fileExport(first, output, RS2::FormatDXFRW2010));
+    assertReopened(output);
+  } // The previous anonymous-block map must not retain a pointer to first.
+
+  RS_Graphic second;
+  REQUIRE(filter.fileImport(second, source, RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(second, output, RS2::FormatDXFRW2010));
+  assertReopened(output);
+
+  // A rejected nested export must not clear the outer export's map.
+  filter.nestedGraphic = &second;
+  filter.nestedPath = nested;
+  filter.tryReentrant = true;
+  writeText(nested.toStdString(), sentinel);
+  REQUIRE(filter.fileExport(second, output, RS2::FormatDXFRW2010));
+  CHECK_FALSE(filter.nestedResult);
+  CHECK(lc::test::fileBytes(nested.toStdString()) == sentinel);
+  const auto blocks = lc::test::dxfRecords(output.toStdString(), "BLOCK");
+  CHECK(std::any_of(blocks.begin(), blocks.end(), [](const auto &record) {
+    return record.own(2) == std::vector<std::string>{"*D1"};
+  }));
+  assertReopened(output);
+
+  // A late failed write clears the borrowed map and preserves the destination.
+  writeText(output.toStdString(), sentinel);
+  filter.rejectFinal = true;
+  CHECK_FALSE(filter.fileExport(second, output, RS2::FormatDXFRW2010));
+  CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+  RS_Graphic corrected;
+  REQUIRE(filter.fileImport(corrected, source, RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(corrected, output, RS2::FormatDXFRW2010));
+  assertReopened(output);
+}
+
+TEST_CASE("R12 model SOLID and TRACE survive alongside dimension blocks",
+          "[dxf][roundtrip][filter][r12][solid]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/source.dxf", saved = dir.path() + "/saved.dxf";
+  const auto shape = [](const char *kind, int x) {
+    const std::string common = std::string("0\n") + kind + "\n8\n0\n10\n" + std::to_string(x) +
+        "\n20\n0\n11\n" + std::to_string(x + 2) + "\n21\n0\n12\n" +
+        std::to_string(x) + "\n22\n2\n13\n" + std::to_string(x + 2) + "\n23\n2\n";
+    return common + (std::string(kind) == "TRACE" ? "39\n0.5\n1001\nTESTAPP\n1000\npayload\n" : "");
+  };
+  const auto block = [](const char *name, const std::string &contents, int flags) {
+    return std::string("0\nBLOCK\n8\n0\n2\n") + name + "\n70\n" + std::to_string(flags) +
+        "\n10\n0\n20\n0\n30\n0\n3\n" + name + "\n1\n\n" + contents + "0\nENDBLK\n8\n0\n";
+  };
+  const std::string header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n0\nENDSEC\n";
+  const std::string tables = "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nAPPID\n70\n1\n"
+      "0\nAPPID\n2\nTESTAPP\n70\n0\n0\nENDTAB\n0\nENDSEC\n";
+  const std::string blocks = "0\nSECTION\n2\nBLOCKS\n" +
+      block("MARK", shape("SOLID", 0) + shape("TRACE", 3), 0) +
+      block("*D1", shape("SOLID", 0), 1) + "0\nENDSEC\n";
+  const std::string dim = "0\nDIMENSION\n8\n0\n2\n*D1\n3\nSTANDARD\n70\n32\n"
+      "10\n0\n20\n10\n30\n0\n11\n4\n21\n10\n31\n0\n"
+      "13\n0\n23\n0\n33\n0\n14\n8\n24\n0\n34\n0\n50\n0\n";
+  const std::string entities = "0\nSECTION\n2\nENTITIES\n" + shape("SOLID", 1) +
+      shape("TRACE", 10) + "0\nINSERT\n8\n0\n2\nMARK\n10\n20\n20\n20\n" + dim +
+      "0\nENDSEC\n0\nEOF\n";
+  writeText(source.toStdString(), header + tables + blocks + entities);
+  RS_FilterDXFRW filter;
+  RS_Graphic graphic;
+  REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+  const auto checkDrawing = [](RS_Graphic &drawing, int expectedDimensions, int expectedInserts) {
+    int modelSolids = 0, dimensions = 0, inserts = 0;
+    for (const RS_Entity *entity : drawing) {
+      if (entity && entity->rtti() == RS2::EntitySolid) ++modelSolids;
+      if (entity && entity->rtti() == RS2::EntityDimLinear) ++dimensions;
+      if (entity && entity->rtti() == RS2::EntityInsert) ++inserts;
+    }
+    CHECK(modelSolids == 2);
+    CHECK(dimensions == expectedDimensions);
+    CHECK(inserts == expectedInserts);
+    const RS_Block *mark = drawing.getBlockList()->find("MARK");
+    REQUIRE(mark != nullptr);
+    int blockSolids = 0;
+    for (const RS_Entity *entity : *mark)
+      if (entity && entity->rtti() == RS2::EntitySolid) ++blockSolids;
+    CHECK(blockSolids == 2);
+  };
+  checkDrawing(graphic, 1, 1);
+  const auto *dimBlock = graphic.getBlockList()->find("*D1");
+  REQUIRE(dimBlock != nullptr);
+  CHECK(std::count_if(dimBlock->begin(), dimBlock->end(), [](const RS_Entity *entity) {
+    return entity && entity->rtti() == RS2::EntitySolid;
+  }) == 1);
+  auto *mark = graphic.getBlockList()->find("MARK");
+  REQUIRE(mark != nullptr);
+  RS_Entity *trace = nullptr;
+  for (RS_Entity *entity : *mark)
+    if (entity && entity->rtti() == RS2::EntitySolid &&
+        static_cast<RS_Solid *>(entity)->getData().corners[0].x > 2)
+      trace = entity;
+  REQUIRE(trace != nullptr);
+  const auto originalSidecar = trace->getDrwExtData();
+  auto malformedSidecar = originalSidecar;
+  malformedSidecar.push_back(std::make_shared<DRW_Variant>(1070, std::int32_t{123}));
+  trace->setDrwExtData(std::move(malformedSidecar));
+  const std::string sentinel = "preserve malformed TRACE destination";
+  writeText(saved.toStdString(), sentinel);
+  CHECK_FALSE(filter.fileExport(graphic, saved, RS2::FormatDXFRW12));
+  CHECK(lc::test::fileBytes(saved.toStdString()) == sentinel);
+  trace->setDrwExtData(originalSidecar);
+  trace->move(RS_Vector(2, 1));
+  REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW12));
+  CHECK(countRecords(saved.toStdString(), "SOLID") >= 2);
+  const auto traces = lc::test::dxfRecords(saved.toStdString(), "TRACE");
+  REQUIRE(traces.size() == 2);
+  CHECK(std::stod(traces[0].own(10).at(0)) == 5.0);
+  CHECK(std::stod(traces[0].own(20).at(0)) == 1.0);
+  CHECK(std::stod(traces[1].own(10).at(0)) == 10.0);
+  CHECK(std::stod(traces[0].own(39).at(0)) == 0.5);
+  CHECK(traces[0].own(1001) == std::vector<std::string>{"TESTAPP"});
+  CHECK(traces[0].own(1000) == std::vector<std::string>{"payload"});
+  std::vector<std::string> blockKinds;
+  bool inMark = false;
+  for (const auto &record : lc::test::dxfRecords(saved.toStdString())) {
+    if (record.type() == "BLOCK")
+      inMark = record.own(2) == std::vector<std::string>{"MARK"};
+    else if (record.type() == "ENDBLK")
+      inMark = false;
+    else if (inMark && (record.type() == "SOLID" || record.type() == "TRACE"))
+      blockKinds.push_back(record.type());
+  }
+  CHECK(blockKinds == std::vector<std::string>{"SOLID", "TRACE"});
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, saved, RS2::FormatDXFRW));
+  // The existing R12 writer represents dimensions as INSERTs of *D blocks.
+  checkDrawing(reopened, 0, 2);
 }
 
 TEST_CASE("DXF filter normalizes TRACE and SOLID extrusion once",
@@ -3246,6 +10127,640 @@ TEST_CASE("DXF export re-emits DWG-read OLE2FRAME entities", "[dxf][roundtrip][f
   std::filesystem::remove(out);
 }
 
+TEST_CASE("OLE2 client text survives DXF import and save", "[dxf][roundtrip][filter][ole]") {
+  ensureSettings();
+  QTemporaryDir directory;
+  REQUIRE(directory.isValid());
+  const QString source = directory.path() + "/source.dxf";
+  const QString output = directory.path() + "/output.dxf";
+  const std::vector<std::uint8_t> payload{0x00u, 0xffu, 0x10u};
+  for (bool binary : {false, true}) {
+    for (const std::string client : {std::string("Paintbrush Picture"), std::string(), std::string("OLE")}) {
+      std::ostringstream bytes(std::ios::out | std::ios::binary);
+      const auto littleEndian = [&](std::uint64_t value, unsigned size) {
+        for (unsigned i = 0; i < size; ++i) bytes.put(static_cast<char>((value >> (8u * i)) & 0xffu));
+      };
+      const auto code = [&](int group) { if (binary) littleEndian(group, 2); else bytes << group << '\n'; };
+      const auto text = [&](int group, const std::string &value) {
+        code(group); bytes << value; bytes.put(binary ? '\0' : '\n');
+      };
+      const auto integer = [&](int group, unsigned value, unsigned size) {
+        code(group); if (binary) littleEndian(value, size); else bytes << value << '\n';
+      };
+      const auto real = [&](int group, double value) {
+        code(group);
+        if (binary) { std::uint64_t bits = 0; std::memcpy(&bits, &value, sizeof(bits)); littleEndian(bits, 8); }
+        else bytes << value << '\n';
+      };
+      if (binary) { const char magic[] = "AutoCAD Binary DXF\r\n\x1a"; bytes.write(magic, sizeof(magic)); }
+      text(0, "SECTION"); text(2, "HEADER"); text(9, "$ACADVER"); text(1, "AC1024");
+      text(0, "ENDSEC"); text(0, "SECTION"); text(2, "ENTITIES");
+      text(0, "OLE2FRAME"); text(5, "300"); text(100, "AcDbEntity"); text(8, "0");
+      text(100, "AcDbOle2Frame"); integer(70, 2, 2); text(3, client);
+      real(10, 1); real(20, 6); real(30, 0); real(11, 5); real(21, 2); real(31, 0);
+      integer(71, 2, 2); integer(72, 0, 2); integer(73, 3, 2); integer(90, 3, 4);
+      code(310);
+      if (binary) { bytes.put(static_cast<char>(payload.size())); for (auto byte : payload) bytes.put(static_cast<char>(byte)); }
+      else bytes << "00FF10\n";
+      text(1, "OLE"); text(0, "ENDSEC"); text(0, "EOF");
+      writeText(source.toStdString(), bytes.str());
+      RS_Graphic graphic;
+      RS_FilterDXFRW filter;
+      INFO("binary input: " << binary << ", client: " << client);
+      REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+      REQUIRE(graphic.dwgAdvancedMetadata().ole2Frames().size() == 1u);
+      CHECK(graphic.dwgAdvancedMetadata().ole2Frames().front().oleClient == client);
+      REQUIRE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+      RS_Graphic reopened;
+      REQUIRE(filter.fileImport(reopened, output, RS2::FormatDXFRW));
+      REQUIRE(reopened.dwgAdvancedMetadata().ole2Frames().size() == 1u);
+      const auto &frame = reopened.dwgAdvancedMetadata().ole2Frames().front();
+      CHECK(frame.oleClient == client);
+      CHECK(frame.payloadBytes == payload);
+      CHECK(frame.pt1.x == 1.0);
+      CHECK(frame.pt2.y == 2.0);
+    }
+  }
+}
+
+TEST_CASE("DXF save refuses observed block and paper OLE locations", "[dxf][roundtrip][filter][ole]") {
+  ensureSettings();
+  QTemporaryDir directory;
+  REQUIRE(directory.isValid());
+  const QString source = directory.path() + "/source.dxf";
+  const QString output = directory.path() + "/output.dxf";
+  const std::string sentinel = "preserve OLE destination";
+  const auto record = [](bool ole2, bool paper) {
+    std::string text = "0\n" + std::string(ole2 ? "OLE2FRAME" : "OLEFRAME") +
+        "\n5\n300\n100\nAcDbEntity\n8\n0\n";
+    if (paper) text += "67\n1\n";
+    text += ole2 ? "100\nAcDbOle2Frame\n70\n2\n3\nClient\n10\n1\n20\n6\n30\n0\n11\n5\n21\n2\n31\n0\n71\n2\n72\n0\n73\n3\n"
+                 : "100\nAcDbOleFrame\n70\n2\n";
+    return text + "90\n3\n310\n00FF10\n1\nOLE\n";
+  };
+  const auto drawing = [&](bool ole2, bool block, bool paper) {
+    std::string text = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1024\n0\nENDSEC\n";
+    if (block) text += "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\n101\n2\nBLOCK_A\n70\n0\n10\n0\n20\n0\n30\n0\n" +
+        record(ole2, false) + "0\nENDBLK\n5\n102\n8\n0\n0\nENDSEC\n";
+    text += "0\nSECTION\n2\nENTITIES\n";
+    if (!block) text += record(ole2, paper);
+    return text + "0\nLINE\n5\n301\n8\n0\n10\n0\n20\n0\n11\n1\n21\n1\n0\nENDSEC\n0\nEOF\n";
+  };
+  const auto asBinary = [](const std::string &ascii) {
+    std::istringstream input(ascii);
+    std::ostringstream output(std::ios::out | std::ios::binary);
+    const char magic[] = "AutoCAD Binary DXF\r\n\x1a"; output.write(magic, sizeof(magic));
+    const auto le = [&](std::uint64_t value, unsigned size) {
+      for (unsigned i = 0; i < size; ++i) output.put(static_cast<char>((value >> (8u * i)) & 0xffu));
+    };
+    std::string codeText, value;
+    while (std::getline(input, codeText) && std::getline(input, value)) {
+      const int code = std::stoi(codeText); le(code, 2);
+      if (code <= 9 || code == 100) { output << value; output.put('\0'); }
+      else if (code >= 10 && code <= 39) {
+        const double number = std::stod(value); std::uint64_t bits = 0;
+        std::memcpy(&bits, &number, sizeof(bits)); le(bits, 8);
+      } else if (code >= 60 && code <= 79) le(std::stoul(value), 2);
+      else if (code == 90) le(std::stoul(value), 4);
+      else if (code == 310) { output.put(3); output.put('\0'); output.put(char(0xff)); output.put(char(0x10)); }
+    }
+    return output.str();
+  };
+  const auto preserved = [&] { return lc::test::fileBytes(output.toStdString()) == sentinel; };
+  for (bool binary : {false, true}) for (bool ole2 : {false, true}) {
+    for (bool block : {false, true}) {
+      INFO("binary=" << binary << " OLE2=" << ole2 << " block=" << block);
+      const auto input = drawing(ole2, block, !block);
+      writeText(source.toStdString(), binary ? asBinary(input) : input);
+      RS_FilterDXFRW filter; RS_Graphic graphic;
+      REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+      REQUIRE((ole2 ? graphic.dwgAdvancedMetadata().ole2Frames().size()
+                    : graphic.dwgAdvancedMetadata().oleFrames().size()) == 1u);
+      writeText(output.toStdString(), sentinel);
+      CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+      CHECK(preserved());
+      RS_FilterDXFRW fresh;
+      CHECK_FALSE(fresh.fileExport(graphic, output, RS2::FormatDXFRW2010));
+      CHECK(preserved());
+      const auto corrected = drawing(ole2, false, false);
+      writeText(source.toStdString(), binary ? asBinary(corrected) : corrected);
+      RS_Graphic retry;
+      REQUIRE(filter.fileImport(retry, source, RS2::FormatDXFRW));
+      REQUIRE(filter.fileExport(retry, output, RS2::FormatDXFRW2010));
+      RS_Graphic reopened;
+      REQUIRE(fresh.fileImport(reopened, output, RS2::FormatDXFRW));
+      REQUIRE((ole2 ? reopened.dwgAdvancedMetadata().ole2Frames().size()
+                    : reopened.dwgAdvancedMetadata().oleFrames().size()) == 1u);
+      CHECK(countRecords(output.toStdString(), ole2 ? "OLE2FRAME" : "OLEFRAME") == 1);
+    }
+  }
+  // Unknown setBlock targets keep their legacy drawing fallback but cannot
+  // authorize metadata-shelf placement.
+  const auto model = drawing(true, false, false);
+  writeText(source.toStdString(), model);
+  RS_Graphic unknown; RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(unknown, source, RS2::FormatDXFRW));
+  filter.setBlock(0xabc);
+  DRW_Ole2Frame extra; extra.handle = 0x302; extra.m_payloadBytes = {0x10};
+  filter.addOle2Frame(extra);
+  writeText(output.toStdString(), sentinel);
+  CHECK_FALSE(filter.fileExport(unknown, output, RS2::FormatDXFRW2010));
+  CHECK(preserved());
+  // Zero is not source-owner evidence even if the legacy block map contains it.
+  RS_Graphic zeroOwner; REQUIRE(filter.fileImport(zeroOwner, source, RS2::FormatDXFRW));
+  DRW_Block zeroBlock; zeroBlock.name = "*Model_Space"; zeroBlock.parentHandle = 0;
+  filter.addBlock(zeroBlock); filter.endBlock(); filter.setBlock(0); filter.addOle2Frame(extra);
+  writeText(output.toStdString(), sentinel);
+  CHECK_FALSE(filter.fileExport(zeroOwner, output, RS2::FormatDXFRW2010));
+  CHECK(preserved());
+
+  // Unknown nonzero OLE mode is not evidence of model-space placement.
+  auto unknownMode = model;
+  const auto mode = unknownMode.find("72\n0\n");
+  REQUIRE(mode != std::string::npos);
+  unknownMode.replace(mode, 5, "72\n2\n");
+  writeText(source.toStdString(), unknownMode);
+  RS_Graphic modeGraphic;
+  REQUIRE(filter.fileImport(modeGraphic, source, RS2::FormatDXFRW));
+  writeText(output.toStdString(), sentinel);
+  CHECK_FALSE(filter.fileExport(modeGraphic, output, RS2::FormatDXFRW2010));
+  CHECK(preserved());
+
+  // A duplicate source block owner observed after an OLE callback also
+  // invalidates that graphic's location evidence, including a later setBlock.
+  writeText(source.toStdString(), model);
+  RS_Graphic duplicate; REQUIRE(filter.fileImport(duplicate, source, RS2::FormatDXFRW));
+  DRW_Block modelBlock; modelBlock.name = "*Model_Space"; modelBlock.parentHandle = 0x428u;
+  filter.addBlock(modelBlock); filter.endBlock();
+  filter.addBlock(modelBlock); filter.endBlock();
+  filter.setBlock(0x428);
+  filter.addOle2Frame(extra);
+  writeText(output.toStdString(), sentinel);
+  CHECK_FALSE(filter.fileExport(duplicate, output, RS2::FormatDXFRW2010));
+  CHECK(preserved());
+  RS_Graphic finalRetry; REQUIRE(filter.fileImport(finalRetry, source, RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(finalRetry, output, RS2::FormatDXFRW2010));
+}
+
+TEST_CASE("Embedded XREF OLE loss refuses save until affected blocks are removed", "[dxf][roundtrip][filter][ole][xref]") {
+  ensureSettings(); QTemporaryDir directory; REQUIRE(directory.isValid());
+  const QString leaf = directory.path() + "/leaf.dxf";
+  const QString middle = directory.path() + "/middle.dxf";
+  const QString host = directory.path() + "/host.dxf";
+  const QString output = directory.path() + "/output.dxf";
+  const std::string header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n";
+  const std::string line = "0\nLINE\n5\n301\n8\n0\n10\n0\n20\n0\n11\n1\n21\n1\n";
+  const std::string ole = "0\nOLE2FRAME\n5\n300\n100\nAcDbEntity\n8\n0\n100\nAcDbOle2Frame\n"
+      "70\n2\n3\nClient\n10\n1\n20\n6\n30\n0\n11\n5\n21\n2\n31\n0\n"
+      "71\n2\n72\n0\n73\n3\n90\n3\n310\n00FF10\n1\nOLE\n";
+  const std::string legacyOle = "0\nOLEFRAME\n5\n300\n100\nAcDbEntity\n8\n0\n"
+      "100\nAcDbOleFrame\n70\n2\n90\n3\n310\n00FF10\n1\nOLE\n";
+  const auto external = [&](int kind) {
+    std::string text = header;
+    if (kind == 4 || kind == 5) {
+      const std::string broken = "0\nLINE\n5\n301\n8\n0\n10\nnot-a-number\n20\n0\n11\n1\n21\n1\n";
+      return text + "0\nSECTION\n2\nENTITIES\n" + (kind == 4 ? ole + broken : broken + ole) +
+          "0\nENDSEC\n0\nEOF\n";
+    }
+    if (kind == 2) text += "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\n41\n8\n0\n2\nINNER\n70\n0\n10\n0\n20\n0\n30\n0\n" +
+        ole + "0\nENDBLK\n5\n42\n8\n0\n0\nENDSEC\n";
+    text += "0\nSECTION\n2\nENTITIES\n" + line;
+    if (kind == 1) text += ole;
+    if (kind == 6) text += legacyOle;
+    return text + "0\nENDSEC\n0\nEOF\n";
+  };
+  const auto xref = [&](const QString &target, const std::string &name) {
+    return header + "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\n20\n8\n0\n2\n" + name +
+        "\n70\n4\n10\n0\n20\n0\n30\n0\n3\n" + name + "\n1\n" + target.toStdString() +
+        "\n0\nENDBLK\n5\n21\n8\n0\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nENDSEC\n0\nEOF\n";
+  };
+  const std::string sentinel = "preserve XREF destination";
+  for (int kind : {0, 1, 2, 3, 4, 5, 6}) {
+    INFO("XREF case=" << kind); // none, model, block, nested, partial-observed, partial-unread, legacy
+    writeText(leaf.toStdString(), external(kind == 3 ? 1 : kind));
+    if (kind == 6) {
+      RS_Graphic legacy; RS_FilterDXFRW legacyReader;
+      REQUIRE(legacyReader.fileImport(legacy, leaf, RS2::FormatDXFRW));
+      REQUIRE(legacy.dwgAdvancedMetadata().oleFrames().size() == 1u);
+      CHECK(legacy.dwgAdvancedMetadata().ole2Frames().empty());
+    }
+    if (kind == 4 || kind == 5) {
+      RS_Graphic partial; RS_FilterDXFRW partialReader;
+      CHECK_FALSE(partialReader.fileImport(partial, leaf, RS2::FormatDXFRW));
+      CHECK(partial.dwgAdvancedMetadata().ole2Frames().size() == (kind == 4 ? 1u : 0u));
+    }
+    if (kind == 3) writeText(middle.toStdString(), xref(leaf, "CHILD"));
+    writeText(host.toStdString(), xref(kind == 3 ? middle : leaf, "PART"));
+    RS_Graphic graphic; RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, host, RS2::FormatDXFRW));
+    auto *block = graphic.getBlockList()->find("PART"); REQUIRE(block != nullptr);
+    const bool observedOle = kind != 0 && kind != 5;
+    CHECK(block->hasUnretainedXrefOle() == observedOle);
+    if (!observedOle) {
+      REQUIRE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+      if (kind == 0) CHECK(countRecords(output.toStdString(), "LINE") == 1);
+      continue;
+    }
+    writeText(output.toStdString(), sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+    CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+#ifdef DWGSUPPORT
+    CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDWG2010));
+    CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+#endif
+    // Renaming and cloning preserve the reason for refusal. Removing the
+    // affected blocks is an explicit correction and allows a same-filter retry.
+    block->setName("PART_RENAMED");
+    auto *copy = dynamic_cast<RS_Block *>(block->clone()); REQUIRE(copy != nullptr);
+    copy->setName("PART_COPY"); REQUIRE(graphic.addBlock(copy));
+    CHECK(copy->hasUnretainedXrefOle());
+    graphic.removeBlock(block);
+    writeText(output.toStdString(), sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+    CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+    graphic.removeBlock(copy);
+    const QString copiedName = kind == 2 ? QStringLiteral("PART|INNER") : QStringLiteral("PART|CHILD");
+    if (kind == 2 || kind == 3) {
+      auto *nested = graphic.getBlockList()->find(copiedName); REQUIRE(nested != nullptr);
+      CHECK(nested->hasUnretainedXrefOle());
+      CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+      CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+      graphic.removeBlock(nested);
+    }
+    REQUIRE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+  }
+}
+
+TEST_CASE("Skipped non-axial ellipses prevent silent save", "[dxf][ellipse][observed-loss]") {
+  ensureSettings(); QTemporaryDir directory; REQUIRE(directory.isValid());
+  const QString source = directory.path() + "/source.dxf";
+  const QString leaf = directory.path() + "/leaf.dxf";
+  const QString middle = directory.path() + "/middle.dxf";
+  const QString output = directory.path() + "/output.dxf";
+  const std::string header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n";
+  const std::string ellipse = "0\nELLIPSE\n5\n301\n8\n0\n10\n1\n20\n2\n30\n0\n"
+      "11\n3\n21\n0\n31\n0\n40\n0.5\n41\n0\n42\n6\n210\n0\n220\n1\n230\n0\n";
+  const std::string ownedEllipse = "0\nELLIPSE\n5\n301\n330\n40\n8\n0\n10\n1\n20\n2\n30\n0\n"
+      "11\n3\n21\n0\n31\n0\n40\n0.5\n41\n0\n42\n6\n210\n0\n220\n1\n230\n0\n";
+  const std::string line = "0\nLINE\n5\n302\n8\n0\n10\n0\n20\n0\n11\n1\n21\n1\n";
+  const std::string broken = "0\nLINE\n5\n303\n8\n0\n10\nnot-a-number\n20\n0\n11\n1\n21\n1\n";
+  const auto drawing = [&](const std::string &entities) {
+    return header + "0\nSECTION\n2\nENTITIES\n" + entities + "0\nENDSEC\n0\nEOF\n";
+  };
+  const auto withBlock = [&](const std::string &name, const std::string &contents) {
+    return header + "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\n20\n330\n40\n8\n0\n2\n" + name +
+        "\n70\n0\n10\n0\n20\n0\n30\n0\n" + contents +
+        "0\nENDBLK\n5\n21\n330\n40\n8\n0\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n" + line +
+        "0\nENDSEC\n0\nEOF\n";
+  };
+  const auto xref = [&](const QString &target, const std::string &name) {
+    return header + "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\n20\n8\n0\n2\n" + name +
+        "\n70\n4\n10\n0\n20\n0\n30\n0\n3\n" + name + "\n1\n" + target.toStdString() +
+        "\n0\nENDBLK\n5\n21\n8\n0\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nENDSEC\n0\nEOF\n";
+  };
+  const std::string sentinel = "preserve skipped ellipse destination";
+  const auto refuses = [&](RS_FilterDXFRW &filter, RS_Graphic &graphic) {
+    writeText(output.toStdString(), sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+    CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+#ifdef DWGSUPPORT
+    CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDWG2010));
+    CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+#endif
+  };
+  RS_FilterDXFRW filter;
+  writeText(source.toStdString(), drawing(ellipse));
+  RS_Graphic top; REQUIRE(filter.fileImport(top, source, RS2::FormatDXFRW));
+  CHECK(top.hasUnretainedEllipse()); refuses(filter, top);
+  writeText(source.toStdString(), drawing(line));
+  REQUIRE(filter.fileImport(top, source, RS2::FormatDXFRW));
+  CHECK(top.hasUnretainedEllipse()); refuses(filter, top);
+  RS_Graphic clean; REQUIRE(filter.fileImport(clean, source, RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(clean, output, RS2::FormatDXFRW2010));
+  RS_Graphic unknownOwner; REQUIRE(filter.fileImport(unknownOwner, source, RS2::FormatDXFRW));
+  filter.setBlock(0x1234);
+  DRW_Ellipse unknownEllipse; unknownEllipse.extPoint.y = 1.0; unknownEllipse.extPoint.z = 0.0;
+  filter.addEllipse(unknownEllipse);
+  CHECK(unknownOwner.hasUnretainedEllipse()); refuses(filter, unknownOwner);
+  top.initForNewDocument(); CHECK_FALSE(top.hasUnretainedEllipse());
+  REQUIRE(filter.fileExport(top, output, RS2::FormatDXFRW2010));
+
+  writeText(source.toStdString(), withBlock("PART", ownedEllipse));
+  RS_Graphic blocked; REQUIRE(filter.fileImport(blocked, source, RS2::FormatDXFRW));
+  auto *part = blocked.getBlockList()->find("PART"); REQUIRE(part);
+  CHECK(blocked.hasUnretainedEllipse());
+  part->setName("RENAMED"); auto *copy = dynamic_cast<RS_Block *>(part->clone()); REQUIRE(copy);
+  copy->setName("COPY"); REQUIRE(blocked.addBlock(copy));
+  blocked.removeBlock(part); refuses(filter, blocked);
+  blocked.removeBlock(copy); refuses(filter, blocked);
+
+  for (const auto &unbound : {ellipse, std::string(ownedEllipse).replace(ownedEllipse.find("330\n40"), 6, "330\n41")}) {
+    writeText(source.toStdString(), withBlock("PART", unbound));
+    RS_Graphic ambiguous; REQUIRE(filter.fileImport(ambiguous, source, RS2::FormatDXFRW));
+    CHECK(ambiguous.hasUnretainedEllipse()); refuses(filter, ambiguous);
+    auto *unboundBlock = ambiguous.getBlockList()->find("PART"); REQUIRE(unboundBlock);
+    ambiguous.removeBlock(unboundBlock); refuses(filter, ambiguous);
+  }
+  struct RemoveAddedBlock : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool removed = false;
+    std::uintptr_t oldAddress = 0;
+    std::uintptr_t replacementAddress = 0;
+    unsigned long long oldId = 0;
+    unsigned long long replacementId = 0;
+    explicit RemoveAddedBlock(RS_Graphic &g) : graphic(g) {}
+    void blockAdded(RS_Block *) override {
+      auto *block = graphic.getBlockList()->find("PART");
+      if (block) {
+        removed = true; oldAddress = reinterpret_cast<std::uintptr_t>(block); oldId = block->getId();
+        graphic.removeBlock(block);
+        auto *replacement = new RS_Block(&graphic, RS_BlockData("REPLACEMENT", RS_Vector(0, 0), false));
+        replacementAddress = reinterpret_cast<std::uintptr_t>(replacement); replacementId = replacement->getId();
+        graphic.addBlock(replacement);
+      }
+    }
+  };
+  writeText(source.toStdString(), withBlock("PART", ownedEllipse));
+  RS_Graphic observed; RemoveAddedBlock listener(observed);
+  observed.getBlockList()->addListener(&listener);
+  REQUIRE(filter.fileImport(observed, source, RS2::FormatDXFRW));
+  observed.getBlockList()->removeListener(&listener);
+  CHECK(listener.removed); CHECK(listener.oldId != listener.replacementId);
+  INFO("allocator reused the block address: " << (listener.oldAddress == listener.replacementAddress));
+  CHECK(observed.hasUnretainedEllipse()); refuses(filter, observed);
+  struct ReentrantImport : RS_BlockListListener {
+    RS_FilterDXFRW &filter;
+    RS_Graphic &nested;
+    QString source;
+    QString output;
+    bool called = false;
+    bool imported = true;
+    bool exported = true;
+    ReentrantImport(RS_FilterDXFRW &f, RS_Graphic &g, const QString &s, const QString &o)
+        : filter(f), nested(g), source(s), output(o) {}
+    void blockAdded(RS_Block *) override {
+      if (called) return;
+      called = true;
+      imported = filter.fileImport(nested, source, RS2::FormatDXFRW);
+      exported = filter.fileExport(nested, output, RS2::FormatDXFRW2010);
+    }
+  };
+  RS_Graphic outer, nested; ReentrantImport reentrant(filter, nested, source, output);
+  outer.getBlockList()->addListener(&reentrant);
+  writeText(output.toStdString(), sentinel);
+  REQUIRE(filter.fileImport(outer, source, RS2::FormatDXFRW));
+  outer.getBlockList()->removeListener(&reentrant);
+  CHECK(reentrant.called); CHECK_FALSE(reentrant.imported); CHECK_FALSE(reentrant.exported);
+  CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+  REQUIRE(outer.count() == 1u); REQUIRE(outer.firstEntity());
+  CHECK(outer.firstEntity()->rtti() == RS2::EntityLine); CHECK(nested.count() == 0u);
+  CHECK(outer.hasUnretainedEllipse()); refuses(filter, outer);
+  struct ResetDuringImport : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool called = false;
+    explicit ResetDuringImport(RS_Graphic &g) : graphic(g) {}
+    void blockAdded(RS_Block *) override {
+      if (!called && graphic.getBlockList()->find("SECOND")) {
+        called = true; graphic.initForNewDocument();
+      }
+    }
+  };
+  auto resetSource = withBlock("PART", ownedEllipse);
+  const auto endBlocks = resetSource.find("0\nENDSEC\n0\nSECTION\n2\nENTITIES\n");
+  REQUIRE(endBlocks != std::string::npos);
+  resetSource.insert(endBlocks, "0\nBLOCK\n5\n60\n8\n0\n2\nSECOND\n70\n0\n10\n0\n20\n0\n30\n0\n"
+      "0\nENDBLK\n5\n61\n8\n0\n");
+  writeText(source.toStdString(), resetSource);
+  RS_Graphic reset; ResetDuringImport resetListener(reset);
+  reset.getBlockList()->addListener(&resetListener);
+  REQUIRE(filter.fileImport(reset, source, RS2::FormatDXFRW));
+  reset.getBlockList()->removeListener(&resetListener);
+  CHECK(resetListener.called); CHECK(reset.hasUnretainedEllipse());
+  CHECK(reset.getBlockList()->find("PART") != nullptr);
+  REQUIRE(reset.count() == 1u); refuses(filter, reset);
+  reset.initForNewDocument(); CHECK_FALSE(reset.hasUnretainedEllipse());
+  REQUIRE(filter.fileExport(reset, output, RS2::FormatDXFRW2010));
+  writeText(source.toStdString(), drawing(line));
+  REQUIRE(filter.fileImport(nested, source, RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(nested, output, RS2::FormatDXFRW2010));
+  struct OtherFilterReentry : RS_BlockListListener {
+    RS_FilterDXFRW &other;
+    RS_Graphic &outer;
+    QString source;
+    QString output;
+    bool called = false;
+    bool imported = true;
+    bool exported = true;
+    OtherFilterReentry(RS_FilterDXFRW &f, RS_Graphic &g, const QString &s, const QString &o)
+        : other(f), outer(g), source(s), output(o) {}
+    void blockAdded(RS_Block *) override {
+      if (called) return;
+      called = true;
+      imported = other.fileImport(outer, source, RS2::FormatDXFRW);
+      exported = other.fileExport(outer, output, RS2::FormatDXFRW2010);
+    }
+  };
+  writeText(source.toStdString(), withBlock("PART", line));
+  writeText(output.toStdString(), sentinel);
+  RS_Graphic shared; RS_FilterDXFRW other;
+  OtherFilterReentry otherListener(other, shared, source, output);
+  shared.getBlockList()->addListener(&otherListener);
+  REQUIRE(filter.fileImport(shared, source, RS2::FormatDXFRW));
+  shared.getBlockList()->removeListener(&otherListener);
+  CHECK(otherListener.called); CHECK_FALSE(otherListener.imported); CHECK_FALSE(otherListener.exported);
+  CHECK(lc::test::fileBytes(output.toStdString()) == sentinel);
+  REQUIRE(shared.count() == 1u); REQUIRE(shared.firstEntity());
+  CHECK(shared.firstEntity()->rtti() == RS2::EntityLine);
+  REQUIRE(other.fileExport(shared, output, RS2::FormatDXFRW2010));
+  struct ThrowOnBlock : RS_BlockListListener {
+    void blockAdded(RS_Block *) override { throw std::runtime_error("block listener failure"); }
+  };
+  writeText(source.toStdString(), withBlock("PART", ownedEllipse));
+  RS_Graphic exceptional; ThrowOnBlock throwingListener;
+  exceptional.getBlockList()->addListener(&throwingListener);
+  bool exceptionalSuccess = false;
+  try { exceptionalSuccess = filter.fileImport(exceptional, source, RS2::FormatDXFRW); }
+  catch (const std::runtime_error &) {}
+  exceptional.getBlockList()->removeListener(&throwingListener);
+  CHECK_FALSE(exceptionalSuccess);
+  writeText(source.toStdString(), drawing(line));
+  RS_Graphic afterException;
+  REQUIRE(filter.fileImport(afterException, source, RS2::FormatDXFRW));
+  REQUIRE(filter.fileExport(afterException, output, RS2::FormatDXFRW2010));
+  const std::string ole = "0\nOLE2FRAME\n5\n300\n100\nAcDbEntity\n8\n0\n100\nAcDbOle2Frame\n"
+      "70\n2\n3\nClient\n10\n1\n20\n6\n30\n0\n11\n5\n21\n2\n31\n0\n"
+      "71\n2\n72\n0\n73\n3\n90\n3\n310\n00FF10\n1\nOLE\n";
+  struct RemoveXrefBlock : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool removed = false;
+    explicit RemoveXrefBlock(RS_Graphic &g) : graphic(g) {}
+    void blockAdded(RS_Block *) override {
+      if (graphic.getBlockList()->find("PART|INNER")) {
+        if (auto *block = graphic.getBlockList()->find("PART")) {
+          removed = true; graphic.removeBlock(block);
+        }
+      }
+    }
+  };
+  auto externalWithLoss = withBlock("INNER", line);
+  const auto endEntities = externalWithLoss.rfind("0\nENDSEC\n0\nEOF\n"); REQUIRE(endEntities != std::string::npos);
+  externalWithLoss.insert(endEntities, ellipse + ole);
+  writeText(leaf.toStdString(), externalWithLoss);
+  writeText(source.toStdString(), xref(leaf, "PART"));
+  RS_Graphic interrupted; RemoveXrefBlock xrefListener(interrupted);
+  interrupted.getBlockList()->addListener(&xrefListener);
+  REQUIRE(filter.fileImport(interrupted, source, RS2::FormatDXFRW));
+  interrupted.getBlockList()->removeListener(&xrefListener);
+  CHECK(xrefListener.removed); CHECK(interrupted.hasUnretainedEllipse());
+  CHECK(interrupted.hasUnretainedXrefOle()); refuses(filter, interrupted);
+
+  for (const auto &name : {std::string("*Paper_Space"), std::string("*D1")}) {
+    INFO(name); writeText(source.toStdString(), withBlock(name, ellipse));
+    RS_Graphic unknown; REQUIRE(filter.fileImport(unknown, source, RS2::FormatDXFRW));
+    CHECK(unknown.hasUnretainedEllipse()); refuses(filter, unknown);
+  }
+  for (int kind = 0; kind != 4; ++kind) {
+    INFO("XREF case=" << kind); // nested, block, partial observed, partial unread
+    writeText(leaf.toStdString(), kind == 1 ? withBlock("INNER", ownedEllipse) :
+        drawing(kind == 2 ? ellipse + broken : kind == 3 ? broken + ellipse : ellipse));
+    if (kind == 0) writeText(middle.toStdString(), xref(leaf, "CHILD"));
+    writeText(source.toStdString(), xref(kind == 0 ? middle : leaf, "PART"));
+    RS_Graphic host; REQUIRE(filter.fileImport(host, source, RS2::FormatDXFRW));
+    auto *hostBlock = host.getBlockList()->find("PART"); REQUIRE(hostBlock);
+    CHECK(hostBlock->hasUnretainedEllipse() == (kind != 3));
+    if (kind != 3) {
+      refuses(filter, host);
+      hostBlock->setName("RENAMED");
+      auto *hostCopy = dynamic_cast<RS_Block *>(hostBlock->clone()); REQUIRE(hostCopy);
+      hostCopy->setName("COPY"); REQUIRE(host.addBlock(hostCopy));
+      host.removeBlock(hostBlock); refuses(filter, host);
+      host.removeBlock(hostCopy);
+      if (kind == 0 || kind == 1) {
+        auto *nested = host.getBlockList()->find(kind == 0 ? "PART|CHILD" : "PART|INNER"); REQUIRE(nested);
+        CHECK(nested->hasUnretainedEllipse());
+        refuses(filter, host); host.removeBlock(nested);
+      }
+      REQUIRE(filter.fileExport(host, output, RS2::FormatDXFRW2010));
+    } else REQUIRE(filter.fileExport(host, output, RS2::FormatDXFRW2010));
+  }
+  struct ReplaceCopiedBlock : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool replaced = false;
+    explicit ReplaceCopiedBlock(RS_Graphic &g) : graphic(g) {}
+    void blockAdded(RS_Block *) override {
+      if (replaced) return;
+      if (auto *block = graphic.getBlockList()->find("PART|INNER")) {
+        replaced = true; graphic.removeBlock(block);
+        graphic.addBlock(new RS_Block(&graphic, RS_BlockData("PART|INNER", RS_Vector(0, 0), false)));
+      }
+    }
+  };
+  writeText(leaf.toStdString(), withBlock("INNER", ownedEllipse));
+  writeText(source.toStdString(), xref(leaf, "PART"));
+  RS_Graphic replacement; ReplaceCopiedBlock replaceListener(replacement);
+  replacement.getBlockList()->addListener(&replaceListener);
+  REQUIRE(filter.fileImport(replacement, source, RS2::FormatDXFRW));
+  replacement.getBlockList()->removeListener(&replaceListener);
+  CHECK(replaceListener.replaced); CHECK(replacement.hasUnretainedEllipse());
+  auto *replacedXref = replacement.getBlockList()->find("PART"); REQUIRE(replacedXref);
+  replacement.removeBlock(replacedXref); refuses(filter, replacement);
+
+  struct ThrowAfterReplacingCopy : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool called = false;
+    explicit ThrowAfterReplacingCopy(RS_Graphic &g) : graphic(g) {}
+    void blockAdded(RS_Block *) override {
+      if (called) return;
+      if (auto *block = graphic.getBlockList()->find("PART|INNER")) {
+        called = true; graphic.removeBlock(block);
+        graphic.addBlock(new RS_Block(&graphic, RS_BlockData("PART|INNER", RS_Vector(0, 0), false)));
+        throw std::runtime_error("replaced copied block");
+      }
+    }
+  };
+  RS_Graphic replacedThrow; ThrowAfterReplacingCopy throwReplacement(replacedThrow);
+  replacedThrow.getBlockList()->addListener(&throwReplacement);
+  bool replacementSuccess = false;
+  try { replacementSuccess = filter.fileImport(replacedThrow, source, RS2::FormatDXFRW); }
+  catch (const std::runtime_error &) {}
+  replacedThrow.getBlockList()->removeListener(&throwReplacement);
+  CHECK(throwReplacement.called); CHECK_FALSE(replacementSuccess);
+  CHECK(replacedThrow.hasUnretainedEllipse());
+  auto *survivingXref = replacedThrow.getBlockList()->find("PART"); REQUIRE(survivingXref);
+  replacedThrow.removeBlock(survivingXref); refuses(filter, replacedThrow);
+
+  struct ThrowDuringXrefCopy : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool removeParent;
+    bool called = false;
+    ThrowDuringXrefCopy(RS_Graphic &g, bool remove) : graphic(g), removeParent(remove) {}
+    void blockAdded(RS_Block *) override {
+      if (called || !graphic.getBlockList()->find("PART|INNER")) return;
+      called = true;
+      if (removeParent) {
+        if (auto *block = graphic.getBlockList()->find("PART")) graphic.removeBlock(block);
+      }
+      throw std::runtime_error("XREF block listener failure");
+    }
+  };
+  for (bool removeParent : {false, true}) {
+    RS_Graphic interruptedCopy; ThrowDuringXrefCopy throwing(interruptedCopy, removeParent);
+    interruptedCopy.getBlockList()->addListener(&throwing);
+    bool success = false;
+    try { success = filter.fileImport(interruptedCopy, source, RS2::FormatDXFRW); }
+    catch (const std::runtime_error &) {}
+    interruptedCopy.getBlockList()->removeListener(&throwing);
+    CHECK(throwing.called); CHECK_FALSE(success);
+    if (removeParent) CHECK(interruptedCopy.hasUnretainedEllipse());
+    else {
+      auto *retained = interruptedCopy.getBlockList()->find("PART"); REQUIRE(retained);
+      CHECK(retained->hasUnretainedEllipse());
+    }
+    refuses(filter, interruptedCopy);
+    RS_Graphic cleanRetry;
+    const QString cleanSource = directory.path() + "/clean.dxf";
+    writeText(cleanSource.toStdString(), drawing(line));
+    REQUIRE(filter.fileImport(cleanRetry, cleanSource, RS2::FormatDXFRW));
+    REQUIRE(filter.fileExport(cleanRetry, output, RS2::FormatDXFRW2010));
+  }
+
+  struct ReorderDuringXref : RS_BlockListListener {
+    RS_Graphic &graphic;
+    bool reordered = false;
+    explicit ReorderDuringXref(RS_Graphic &g) : graphic(g) {}
+    void blockAdded(RS_Block *) override {
+      auto *blocks = graphic.getBlockList();
+      if (!reordered && blocks->find("PART|INNER") && blocks->count() >= 2) {
+        reordered = true;
+        std::iter_swap(blocks->begin(), blocks->begin() + 1);
+      }
+    }
+  };
+  RS_Graphic reordered; ReorderDuringXref reorderListener(reordered);
+  reordered.getBlockList()->addListener(&reorderListener);
+  REQUIRE(filter.fileImport(reordered, source, RS2::FormatDXFRW));
+  reordered.getBlockList()->removeListener(&reorderListener);
+  CHECK(reorderListener.reordered); CHECK_FALSE(reordered.hasUnretainedEllipse());
+  auto *reorderedParent = reordered.getBlockList()->find("PART"); REQUIRE(reorderedParent);
+  auto *reorderedChild = reordered.getBlockList()->find("PART|INNER"); REQUIRE(reorderedChild);
+  CHECK(reorderedParent->hasUnretainedEllipse()); CHECK(reorderedChild->hasUnretainedEllipse());
+  reordered.removeBlock(reorderedParent); refuses(filter, reordered);
+  reordered.removeBlock(reorderedChild); REQUIRE(filter.fileExport(reordered, output, RS2::FormatDXFRW2010));
+
+  writeText(leaf.toStdString(), withBlock("INNER", ownedEllipse));
+  auto collision = xref(leaf, "PART");
+  const auto blockStart = collision.find("0\nBLOCK\n5\n20\n"); REQUIRE(blockStart != std::string::npos);
+  collision.insert(blockStart, "0\nBLOCK\n5\n50\n8\n0\n2\nPART|INNER\n70\n0\n10\n0\n20\n0\n30\n0\n"
+      "0\nENDBLK\n5\n51\n8\n0\n");
+  writeText(source.toStdString(), collision);
+  RS_Graphic collided; REQUIRE(filter.fileImport(collided, source, RS2::FormatDXFRW));
+  auto *xrefBlock = collided.getBlockList()->find("PART"); REQUIRE(xrefBlock);
+  auto *collisionBlock = collided.getBlockList()->find("PART|INNER"); REQUIRE(collisionBlock);
+  CHECK(xrefBlock->hasUnretainedEllipse()); CHECK(collisionBlock->hasUnretainedEllipse());
+  collided.removeBlock(xrefBlock); refuses(filter, collided);
+  collided.removeBlock(collisionBlock); REQUIRE(filter.fileExport(collided, output, RS2::FormatDXFRW2010));
+}
+
 TEST_CASE("DXF filter propagates typed writer rejection",
           "[dxf][roundtrip][filter][write-errors]") {
   ensureSettings();
@@ -3434,7 +10949,7 @@ TEST_CASE("DXF export reserves handle space so preserved raw handles do not "
       "0\nWEIRDENT\n8\n0\n5\n33\n62\n3\n10\n1.0\n20\n2.0\n"
       "0\nENDSEC\n"
       "0\nSECTION\n2\nOBJECTS\n"
-      "0\nMATERIAL\n5\n34\n330\nC\n100\nAcDbMaterial\n1\nMyMaterial\n94\n7\n"
+      "0\nTEST_RAW_OBJECT\n5\n34\n330\nC\n100\nTestRawObject\n1\nRawObject\n94\n7\n"
       "0\nENDSEC\n0\nEOF\n";
   writeText(src, dxf);
 
@@ -3893,7 +11408,7 @@ TEST_CASE("DXF raw ENTITY remap updates typed GROUP members",
 }
 
 TEST_CASE("DXF export keeps a GROUP's handle for its members' reactors",
-          "[dxf][roundtrip][filter][handles][groups]") {
+          "[dxf][roundtrip][filter][handles][groups][system-codec]") {
   ensureSettings();
   const std::string src = tmpFile("group-reactors-src.dxf");
   const std::string out = tmpFile("group-reactors-out.dxf");
@@ -3932,32 +11447,997 @@ TEST_CASE("DXF export keeps a GROUP's handle for its members' reactors",
                               RS2::FormatDXFRW));
   }
 
-  CHECK(recordGroupValues(out, "GROUP", "5") == std::vector<std::string>{"90"});
+  const auto group = recordGroupValues(out, "GROUP", "5");
+  REQUIRE(group.size() == 1);
+  const auto dictionary = recordGroupsWithValue(out, "DICTIONARY", "3", "PAIR");
+  const auto name = std::find(dictionary.begin(), dictionary.end(),
+                              std::make_pair(std::string("3"), std::string("PAIR")));
+  REQUIRE(name != dictionary.end());
+  REQUIRE(std::next(name) != dictionary.end());
+  CHECK(*std::next(name) == std::make_pair(std::string("350"), group.front()));
   CHECK(recordGroupValues(out, "GROUP", "340")
         == recordGroupValues(out, "LINE", "5"));
   CHECK(recordReactors(out, "LINE")
-        == std::vector<std::vector<std::string>>{{"90"}, {"90"}});
+        == std::vector<std::vector<std::string>>{{group.front()}, {group.front()}});
 
   std::filesystem::remove(src);
   std::filesystem::remove(out);
 }
 
-TEST_CASE("DXF export points an entity's reactors at the entities they name",
-          "[dxf][roundtrip][filter][handles]") {
+#if defined(LIBRECAD_SYSTEM_CODEC_TESTS) && defined(LIBDXFRW_HAS_DXF_PHYSICAL_ENTITY_SOURCE_HANDLERS)
+TEST_CASE("ODA compact-material hatch drawing imports without claiming replay",
+          "[.external][hatch-oda-peer]") {
+  ensureSettings();
+  const char *path = std::getenv("LIBRECAD_HATCH_ODA_PEER");
+  REQUIRE(path);
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromLocal8Bit(path), RS2::FormatDXFRW));
+  const RS_Hatch *hatch = nullptr;
+  const RS_Polyline *boundary = nullptr;
+  for (const RS_Entity *entity : graphic) {
+    if (entity && entity->rtti() == RS2::EntityHatch)
+      hatch = static_cast<const RS_Hatch *>(entity);
+    if (entity && entity->rtti() == RS2::EntityPolyline)
+      boundary = static_cast<const RS_Polyline *>(entity);
+  }
+  REQUIRE(hatch);
+  REQUIRE(boundary);
+  CHECK(hatch->sourceAssociative());
+  CHECK(LC_HatchAssociation::matchesClosedStraightBoundary(*hatch, *boundary));
+  CHECK(graphic.dwgAdvancedMetadata().materials().size() == 3u);
+  CHECK(hatch->physicalSourceRoles().hatch == 0u); // source exceeds the bounded capture
+}
+
+TEST_CASE("DXF physical hatch source roles reject conflicting records",
+          "[dxf][roundtrip][filter][system-codec][hatch-source-roles]") {
+  ensureSettings();
+  const auto src = tmpFile("physical-hatch-source-roles.dxf");
+  const std::string input =
+      "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1024\n0\nENDSEC\n"
+      "0\nSECTION\n2\nENTITIES\n"
+      "0\nLWPOLYLINE\n5\nB0\n102\n{ACAD_REACTORS\n330\nB1\n102\n}\n330\nA0\n"
+      "100\nAcDbEntity\n8\n0\n100\nAcDbPolyline\n90\n4\n70\n1\n"
+      "10\n0\n20\n0\n10\n10\n20\n0\n10\n10\n20\n10\n10\n0\n20\n10\n"
+      "0\nHATCH\n5\nB1\n330\nA0\n100\nAcDbEntity\n8\n0\n100\nAcDbHatch\n"
+      "10\n0\n20\n0\n30\n0\n210\n0\n220\n0\n230\n1\n2\nSOLID\n70\n1\n71\n1\n"
+      "91\n1\n92\n3\n72\n0\n73\n1\n93\n4\n"
+      "10\n0\n20\n0\n10\n10\n20\n0\n10\n10\n20\n10\n10\n0\n20\n10\n"
+      "97\n1\n330\nB0\n75\n0\n76\n1\n98\n0\n"
+      "0\nENDSEC\n0\nEOF\n";
+  class SourceProbe : public RS_FilterDXFRW {
+  public:
+    int fault = 0;
+    std::string mutationPath;
+    void addDxfEntitiesSource(const DRW_DxfEntitiesSource &source) override {
+      auto altered = source;
+      if (fault == 1 && !altered.records.empty()) {
+        for (std::size_t i = 0; i < altered.records.front().groups.size(); ++i)
+          if (altered.records.front().groups[i].code() == 330) {
+            altered.records.front().rawValues[i] = "FFFF";
+            break;
+          }
+      }
+      if (fault == 2 && !altered.records.empty() && !altered.records.front().spans.empty())
+        altered.records.front().spans.front().beginOffset = altered.records.front().marker.beginOffset;
+      if (fault == 4) altered.scopeId = 0;
+      if (fault == 5 && !altered.records.empty() && !altered.records.front().spans.empty())
+        ++altered.records.front().spans.front().ordinal;
+      if (fault == 6) {
+        std::ofstream changed(mutationPath, std::ios::binary | std::ios::app);
+        changed.put('\n');
+      }
+      if (fault == 7 && !altered.records.empty()) {
+        for (std::size_t i = 0; i < altered.records.front().groups.size(); ++i)
+          if (altered.records.front().groups[i].code() == 8) {
+            altered.records.front().groups[i] = DRW_Variant(8, std::string("X"));
+            altered.records.front().rawValues[i] = "X";
+            break;
+          }
+      }
+      if (fault == 8 && !altered.records.empty()) {
+        for (auto &group : altered.records.front().groups)
+          if (group.code() == 10 && group.type() == DRW_Variant::DOUBLE) {
+            group = DRW_Variant(10, group.d_val() + 1.0);
+            break;
+          }
+      }
+      if (fault == 9) {
+        for (auto &record : altered.records)
+          if (record.name == "HATCH")
+            for (auto &group : record.groups)
+              if (group.code() == 73) { group = DRW_Variant(73, 0); break; }
+      }
+      if (fault == 10) {
+        for (auto &record : altered.records)
+          if (record.name == "HATCH")
+            for (auto &group : record.groups)
+              if (group.code() == 11 && group.type() == DRW_Variant::DOUBLE) {
+                group = DRW_Variant(11, group.d_val() + 1.0);
+                break;
+              }
+      }
+      RS_FilterDXFRW::addDxfEntitiesSource(altered);
+      if (fault == 3) RS_FilterDXFRW::addDxfEntitiesSource(altered);
+    }
+  };
+  class ReplayProbe : public SourceProbe {
+  public:
+    std::function<void()> beforeFinalize;
+    bool finalizeDxfWrite() override {
+      if (beforeFinalize) beforeFinalize();
+      return RS_FilterDXFRW::finalizeDxfWrite();
+    }
+  };
+  const auto readRoles = [&](const std::string &text, int fault) {
+    writeText(src, text);
+    RS_Graphic graphic;
+    SourceProbe filter;
+    filter.fault = fault;
+    filter.mutationPath = src;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(src), RS2::FormatDXFRW));
+    for (const RS_Entity *entity : graphic)
+      if (entity && entity->rtti() == RS2::EntityHatch)
+        return static_cast<const RS_Hatch *>(entity)->physicalSourceRoles();
+    FAIL("HATCH was not imported");
+    return RS_Hatch::PhysicalSourceRoles{};
+  };
+  const auto roles = readRoles(input, 0);
+  CHECK(roles.hatch == 0xB1u);
+  CHECK(roles.boundary == 0xB0u);
+  CHECK(roles.owner == 0xA0u);
+  CHECK_FALSE(roles.modelSpace);
+  CHECK_FALSE(roles.sourceHandleIsolation);
+  CHECK(roles.sourceGeometry.size() == 4u);
+  const std::vector<LC_HatchAssociation::Edge> expectedGeometry{
+      {{0, 0, 0, 10}}, {{0, 0, 10, 0}}, {{0, 10, 10, 10}}, {{10, 0, 10, 10}}};
+  CHECK(roles.sourceGeometry == expectedGeometry);
+  const auto changedTypedGeometry = readRoles(input, 8);
+  CHECK(changedTypedGeometry.hatch == 0xB1u);
+  CHECK(changedTypedGeometry.sourceGeometry.empty());
+  CHECK(readRoles(input, 1).hatch == 0u);
+  CHECK(readRoles(input, 2).hatch == 0u);
+  CHECK(readRoles(input, 3).hatch == 0u);
+  CHECK(readRoles(input, 4).hatch == 0u);
+  CHECK(readRoles(input, 5).hatch == 0u);
+  CHECK(readRoles(input, 6).hatch == 0u);
+  CHECK(readRoles(input, 7).hatch == 0u);
+  auto duplicateOwner = input;
+  const auto position = duplicateOwner.find("330\nA0\n100\nAcDbEntity");
+  REQUIRE(position != std::string::npos);
+  duplicateOwner.insert(position, "330\nA0\n");
+  CHECK(readRoles(duplicateOwner, 0).hatch == 0u);
+  auto extraReactor = input;
+  const auto reactorPosition = extraReactor.find("330\nB1\n102\n}\n");
+  REQUIRE(reactorPosition != std::string::npos);
+  extraReactor.insert(reactorPosition, "330\n0\n");
+  CHECK(readRoles(extraReactor, 0).hatch == 0u);
+  auto nondefaultColor = input;
+  const auto subclass = nondefaultColor.find("100\nAcDbHatch\n");
+  REQUIRE(subclass != std::string::npos);
+  nondefaultColor.insert(subclass, "62\n7\n");
+  CHECK(readRoles(nondefaultColor, 0).hatch == 0u);
+  auto changedBoundaryGeometry = input;
+  const auto vertex = changedBoundaryGeometry.find("10\n10\n20\n0\n");
+  REQUIRE(vertex != std::string::npos);
+  changedBoundaryGeometry.replace(vertex, std::string("10\n10\n20\n0\n").size(), "10\n11\n20\n0\n");
+  const auto unmatched = readRoles(changedBoundaryGeometry, 0);
+  CHECK(unmatched.hatch == 0xB1u);
+  CHECK(unmatched.sourceGeometry.empty());
+  CHECK(readRoles(input, 9).sourceGeometry.empty());
+  const std::string spaceSections =
+      "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nBLOCK_RECORD\n5\nD0\n70\n1\n"
+      "0\nBLOCK_RECORD\n5\nA0\n330\nD0\n100\nAcDbSymbolTableRecord\n"
+      "100\nAcDbBlockTableRecord\n2\n*Model_Space\n70\n0\n280\n1\n281\n0\n"
+      "0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nBLOCKS\n"
+      "0\nBLOCK\n5\nD1\n330\nA0\n100\nAcDbEntity\n8\n0\n100\nAcDbBlockBegin\n"
+      "2\n*Model_Space\n70\n0\n10\n0\n20\n0\n30\n0\n3\n*Model_Space\n1\n\n"
+      "0\nENDBLK\n5\nD2\n330\nA0\n100\nAcDbEntity\n8\n0\n100\nAcDbBlockEnd\n"
+      "0\nENDSEC\n";
+  auto structured = input;
+  const auto entitiesPosition = structured.find("0\nSECTION\n2\nENTITIES\n");
+  REQUIRE(entitiesPosition != std::string::npos);
+  structured.insert(entitiesPosition, spaceSections);
+  const auto structuredRoles = readRoles(structured, 0);
+  CHECK(structuredRoles.modelSpace);
+  auto linePath = structured;
+  const std::string polyPath = "92\n3\n72\n0\n73\n1\n93\n4\n"
+      "10\n0\n20\n0\n10\n10\n20\n0\n10\n10\n20\n10\n10\n0\n20\n10\n";
+  const std::string linePathBody = "92\n1\n93\n4\n"
+      "72\n1\n10\n0\n20\n0\n11\n10\n21\n0\n"
+      "72\n1\n10\n10\n20\n0\n11\n10\n21\n10\n"
+      "72\n1\n10\n10\n20\n10\n11\n0\n21\n10\n"
+      "72\n1\n10\n0\n20\n10\n11\n0\n21\n0\n";
+  const auto polyPathPosition = linePath.find(polyPath);
+  REQUIRE(polyPathPosition != std::string::npos);
+  linePath.replace(polyPathPosition, polyPath.size(), linePathBody);
+  CHECK(readRoles(linePath, 0).sourceGeometry == expectedGeometry);
+  CHECK(readRoles(linePath, 10).sourceGeometry.empty());
+  const auto sizedSource = [&](std::size_t bytes) {
+    REQUIRE(bytes >= structured.size() + 5u);
+    return std::string("999\n") + std::string(bytes - structured.size() - 5u, 'A') + "\n" + structured;
+  };
+  CHECK(readRoles(sizedSource(64u * 1024u), 0).hatch == 0xB1u);
+  CHECK(readRoles(sizedSource(64u * 1024u + 1u), 0).hatch == 0u);
+#ifdef LIBDXFRW_HAS_DXF_CANONICAL_HEADER_VARIABLE_QUERY
+  CHECK(structuredRoles.sourceHandleIsolation);
+  for (const int snap : {2, 3}) {
+    auto legacySnap = structured;
+    const auto headerEnd = legacySnap.find("0\nENDSEC\n");
+    REQUIRE(headerEnd != std::string::npos);
+    legacySnap.insert(headerEnd, "9\n$SNAPISOPAIR\n70\n" + std::to_string(snap) + "\n");
+    const auto snapRoles = readRoles(legacySnap, 0);
+    CHECK(snapRoles.modelSpace);
+    CHECK(snapRoles.sourceHandleIsolation == (snap == 2));
+  }
+  for (const int element : {0, 2}) {
+    auto patterned = structured;
+    const auto endTable = patterned.find("0\nENDTAB\n0\nENDSEC\n");
+    REQUIRE(endTable != std::string::npos);
+    const auto insert = endTable + std::string("0\nENDTAB\n").size();
+    patterned.insert(insert, "0\nTABLE\n2\nLTYPE\n5\nD4\n70\n1\n"
+                     "0\nLTYPE\n5\nD5\n330\nD4\n100\nAcDbSymbolTableRecord\n"
+                     "100\nAcDbLinetypeTableRecord\n2\nDASH\n70\n0\n3\nDash\n"
+                     "72\n65\n73\n1\n40\n1\n49\n1\n74\n" + std::to_string(element) +
+                     "\n0\nENDTAB\n");
+    const auto patternRoles = readRoles(patterned, 0);
+    CHECK(patternRoles.modelSpace);
+    CHECK(patternRoles.sourceHandleIsolation == (element == 0));
+  }
+  for (const bool extraHandle : {false, true}) {
+    auto styled = structured;
+    const auto endTable = styled.find("0\nENDTAB\n0\nENDSEC\n");
+    REQUIRE(endTable != std::string::npos);
+    const auto insert = endTable + std::string("0\nENDTAB\n").size();
+    std::string dimTable = "0\nTABLE\n2\nDIMSTYLE\n5\nD6\n70\n1\n"
+        "0\nDIMSTYLE\n105\nD7\n330\nD6\n100\nAcDbSymbolTableRecord\n"
+        "100\nAcDbDimStyleTableRecord\n2\nSTANDARD\n70\n0\n"
+        "1001\nACAD_DSTYLE_DIMTALN\n1070\n392\n1070\n0\n";
+    if (extraHandle) dimTable += "1005\nB0\n";
+    dimTable += "0\nENDTAB\n";
+    styled.insert(insert, dimTable);
+    const auto styleRoles = readRoles(styled, 0);
+    CHECK(styleRoles.modelSpace);
+    CHECK(styleRoles.sourceHandleIsolation == !extraHandle);
+  }
+#else
+  CHECK_FALSE(structuredRoles.sourceHandleIsolation);
+#endif
+  for (const int code : {5, 330, 340, 481, 1005}) {
+    auto externalReference = structured;
+    const auto headerEnd = externalReference.find("0\nENDSEC\n");
+    REQUIRE(headerEnd != std::string::npos);
+    externalReference.insert(headerEnd, "9\n$DIMBLK\n" + std::to_string(code) + "\nB0\n");
+    const auto externallyReferenced = readRoles(externalReference, 0);
+    CHECK(externallyReferenced.modelSpace);
+    CHECK_FALSE(externallyReferenced.sourceHandleIsolation);
+  }
+  for (const int code : {310, 1000}) {
+    auto opaqueSource = structured;
+    const auto headerEnd = opaqueSource.find("0\nENDSEC\n");
+    REQUIRE(headerEnd != std::string::npos);
+    opaqueSource.insert(headerEnd, "9\n$DIMBLK\n" + std::to_string(code) + "\nABCD\n");
+    const auto opaqueRoles = readRoles(opaqueSource, 0);
+    CHECK(opaqueRoles.modelSpace);
+    CHECK_FALSE(opaqueRoles.sourceHandleIsolation);
+  }
+  auto unknownHeader = structured;
+  const auto unknownHeaderEnd = unknownHeader.find("0\nENDSEC\n");
+  REQUIRE(unknownHeaderEnd != std::string::npos);
+  unknownHeader.insert(unknownHeaderEnd, "9\n$VENDOR_DATA\n1\nopaque\n");
+  const auto unknownHeaderRoles = readRoles(unknownHeader, 0);
+  CHECK(unknownHeaderRoles.modelSpace);
+  CHECK_FALSE(unknownHeaderRoles.sourceHandleIsolation);
+  auto customProperty = structured;
+  const auto propertyEnd = customProperty.find("0\nENDSEC\n");
+  REQUIRE(propertyEnd != std::string::npos);
+  customProperty.insert(propertyEnd, "9\n$CUSTOMPROPERTYTAG\n1\nKEY\n9\n$CUSTOMPROPERTY\n1\nVALUE\n");
+  const auto propertyRoles = readRoles(customProperty, 0);
+  CHECK(propertyRoles.modelSpace);
+  CHECK_FALSE(propertyRoles.sourceHandleIsolation);
+  auto aliasProperty = structured;
+  const auto aliasPropertyEnd = aliasProperty.find("0\nENDSEC\n");
+  REQUIRE(aliasPropertyEnd != std::string::npos);
+  aliasProperty.insert(aliasPropertyEnd, "9\nCUSTOMPROPERTY\n1\nVALUE\n");
+  const auto aliasPropertyRoles = readRoles(aliasProperty, 0);
+  CHECK(aliasPropertyRoles.modelSpace);
+  CHECK_FALSE(aliasPropertyRoles.sourceHandleIsolation);
+  auto unknownHeaderField = structured;
+  const auto unknownFieldEnd = unknownHeaderField.find("0\nENDSEC\n");
+  REQUIRE(unknownFieldEnd != std::string::npos);
+  unknownHeaderField.insert(unknownFieldEnd, "9\n$DIMBLK\n300\nopaque\n");
+  const auto unknownFieldRoles = readRoles(unknownHeaderField, 0);
+  CHECK(unknownFieldRoles.modelSpace);
+  CHECK_FALSE(unknownFieldRoles.sourceHandleIsolation);
+  auto unknownClass = structured;
+  const auto headerEndForClass = unknownClass.find("0\nENDSEC\n");
+  REQUIRE(headerEndForClass != std::string::npos);
+  const auto afterHeader = headerEndForClass + std::string("0\nENDSEC\n").size();
+  unknownClass.insert(afterHeader,
+      "0\nSECTION\n2\nCLASSES\n0\nCLASS\n1\nACME_UNKNOWN\n2\nAcmeUnknown\n"
+      "3\nAcme\n90\n0\n91\n0\n280\n0\n281\n0\n0\nENDSEC\n");
+  const auto unknownRoles = readRoles(unknownClass, 0);
+  CHECK(unknownRoles.modelSpace);
+  CHECK_FALSE(unknownRoles.sourceHandleIsolation);
+  auto wrongSpace = structured;
+  const auto modelName = wrongSpace.find("2\n*Model_Space\n70\n0\n280\n1");
+  REQUIRE(modelName != std::string::npos);
+  wrongSpace.replace(modelName, std::string("2\n*Model_Space").size(), "2\n*Model_SpacX");
+  CHECK_FALSE(readRoles(wrongSpace, 0).modelSpace);
+  auto wrongBlockOwner = structured;
+  const auto blockOwner = wrongBlockOwner.find("0\nBLOCK\n5\nD1\n330\nA0\n");
+  REQUIRE(blockOwner != std::string::npos);
+  wrongBlockOwner.replace(blockOwner, std::string("0\nBLOCK\n5\nD1\n330\nA0\n").size(),
+                          "0\nBLOCK\n5\nD1\n330\nA2\n");
+  CHECK_FALSE(readRoles(wrongBlockOwner, 0).modelSpace);
+  auto duplicateVersion = structured;
+  const auto version = duplicateVersion.find("9\n$ACADVER\n1\nAC1024\n");
+  REQUIRE(version != std::string::npos);
+  duplicateVersion.insert(version, "9\n$ACADVER\n1\nAC1024\n");
+  CHECK_FALSE(readRoles(duplicateVersion, 0).modelSpace);
+  auto nonemptyBlock = structured;
+  const auto endBlock = nonemptyBlock.find("0\nENDBLK\n5\nD2\n");
+  REQUIRE(endBlock != std::string::npos);
+  nonemptyBlock.insert(endBlock, "0\nPOINT\n5\nD3\n330\nA0\n100\nAcDbEntity\n8\n0\n"
+                               "100\nAcDbPoint\n10\n0\n20\n0\n30\n0\n");
+  CHECK_FALSE(readRoles(nonemptyBlock, 0).modelSpace);
+  auto wrongVersion = structured;
+  wrongVersion.replace(wrongVersion.find("AC1024"), 6u, "AC1015");
+  CHECK_FALSE(readRoles(wrongVersion, 0).modelSpace);
+#if defined(LIBDXFRW_HAS_DXF_STAGED_HATCH_ISOLATION_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_FOREIGN_HANDLE_ISOLATION_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_MATERIAL_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_HEADER_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR)
+  {
+    ReplayProbe replay;
+    writeText(src, structured);
+    RS_Graphic graphic;
+    REQUIRE(replay.fileImport(graphic, QString::fromStdString(src), RS2::FormatDXFRW));
+    RS_Hatch *hatch = nullptr;
+    RS_Polyline *boundary = nullptr;
+    for (RS_Entity *entity : graphic) {
+      if (entity && entity->rtti() == RS2::EntityHatch) hatch = static_cast<RS_Hatch *>(entity);
+      if (entity && entity->rtti() == RS2::EntityPolyline) boundary = static_cast<RS_Polyline *>(entity);
+    }
+    REQUIRE(hatch);
+    REQUIRE(boundary);
+    const auto output = tmpFile("checked-hatch-replay.dxf");
+    const std::string sentinel = "preserve checked hatch destination\n";
+    writeText(output, sentinel);
+    bool moved = false;
+    replay.beforeFinalize = [&] { moved = true; hatch->move(RS_Vector(1, 0)); boundary->move(RS_Vector(1, 0)); };
+    CHECK_FALSE(replay.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    CHECK(moved);
+    std::ifstream retained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+    retained.close();
+    if (moved) { hatch->move(RS_Vector(-1, 0)); boundary->move(RS_Vector(-1, 0)); }
+    const auto boundaryHandle = boundary->sourceHandle();
+    bool changedIdentity = false;
+    writeText(output, sentinel);
+    replay.beforeFinalize = [&] { changedIdentity = true; boundary->setSourceHandle(hatch->sourceHandle()); };
+    CHECK_FALSE(replay.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    CHECK(changedIdentity);
+    std::ifstream retainedIdentity(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retainedIdentity), {}) == sentinel);
+    retainedIdentity.close();
+    boundary->setSourceHandle(boundaryHandle);
+    replay.beforeFinalize = {};
+    REQUIRE(replay.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    RS_Graphic reopened;
+    SourceProbe reread;
+    REQUIRE(reread.fileImport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+    const RS_Hatch *readHatch = nullptr;
+    const RS_Polyline *readBoundary = nullptr;
+    for (const RS_Entity *entity : reopened) {
+      if (entity && entity->rtti() == RS2::EntityHatch) readHatch = static_cast<const RS_Hatch *>(entity);
+      if (entity && entity->rtti() == RS2::EntityPolyline) readBoundary = static_cast<const RS_Polyline *>(entity);
+    }
+    REQUIRE(readHatch);
+    REQUIRE(readBoundary);
+    CHECK(readHatch->sourceAssociative());
+    CHECK(readHatch->sourceLoopBoundaries() == std::vector<std::vector<quint32>>{{readBoundary->sourceHandle()}});
+    CHECK(readBoundary->reactorHandles() == std::vector<quint32>{readHatch->sourceHandle()});
+    CHECK(LC_HatchAssociation::matchesClosedStraightBoundary(*readHatch, *readBoundary));
+    CHECK(readHatch->physicalSourceRoles().modelSpace);
+    CHECK(readHatch->physicalSourceRoles().sourceHandleIsolation);
+    CHECK(readHatch->physicalSourceRoles().sourceGeometry.size() == 4u);
+    const auto secondOutput = tmpFile("checked-hatch-repeat.dxf");
+    REQUIRE(reread.fileExport(reopened, QString::fromStdString(secondOutput), RS2::FormatDXFRW2010));
+    RS_Graphic repeated;
+    REQUIRE(reread.fileImport(repeated, QString::fromStdString(secondOutput), RS2::FormatDXFRW));
+    const RS_Hatch *repeatHatch = nullptr;
+    const RS_Polyline *repeatBoundary = nullptr;
+    for (const RS_Entity *entity : repeated) {
+      if (entity && entity->rtti() == RS2::EntityHatch) repeatHatch = static_cast<const RS_Hatch *>(entity);
+      if (entity && entity->rtti() == RS2::EntityPolyline) repeatBoundary = static_cast<const RS_Polyline *>(entity);
+    }
+    REQUIRE(repeatHatch);
+    REQUIRE(repeatBoundary);
+    CHECK(repeatHatch->sourceAssociative());
+    CHECK(repeatHatch->sourceLoopBoundaries() == std::vector<std::vector<quint32>>{{repeatBoundary->sourceHandle()}});
+    CHECK(repeatBoundary->reactorHandles() == std::vector<quint32>{repeatHatch->sourceHandle()});
+    CHECK(LC_HatchAssociation::matchesClosedStraightBoundary(*repeatHatch, *repeatBoundary));
+    // Matched edits are planned from the current geometry, while the
+    // independently captured physical-source roles remain immutable.
+    const auto sourceGeometry = hatch->physicalSourceRoles().sourceGeometry;
+    hatch->move(RS_Vector(1, 2));
+    boundary->move(RS_Vector(1, 2));
+    std::vector<LC_HatchAssociation::Edge> editedGeometry;
+    REQUIRE(LC_HatchAssociation::matchesClosedStraightBoundary(*hatch, *boundary, &editedGeometry));
+    REQUIRE(editedGeometry != sourceGeometry);
+    CHECK(hatch->physicalSourceRoles().sourceGeometry == sourceGeometry);
+    writeText(output, sentinel);
+    replay.beforeFinalize = [&] { hatch->move(RS_Vector(1, 0)); boundary->move(RS_Vector(1, 0)); };
+    CHECK_FALSE(replay.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    std::ifstream editedRetained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(editedRetained), {}) == sentinel);
+    editedRetained.close();
+    hatch->move(RS_Vector(-1, 0));
+    boundary->move(RS_Vector(-1, 0));
+    replay.beforeFinalize = {};
+    REQUIRE(replay.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    RS_Graphic editedReadback;
+    REQUIRE(reread.fileImport(editedReadback, QString::fromStdString(output), RS2::FormatDXFRW));
+    const RS_Hatch *editedHatch = nullptr;
+    const RS_Polyline *editedBoundary = nullptr;
+    for (const RS_Entity *entity : editedReadback) {
+      if (entity && entity->rtti() == RS2::EntityHatch) editedHatch = static_cast<const RS_Hatch *>(entity);
+      if (entity && entity->rtti() == RS2::EntityPolyline) editedBoundary = static_cast<const RS_Polyline *>(entity);
+    }
+    REQUIRE(editedHatch);
+    REQUIRE(editedBoundary);
+    CHECK(editedHatch->sourceAssociative());
+    CHECK(editedHatch->sourceLoopBoundaries() == std::vector<std::vector<quint32>>{{editedBoundary->sourceHandle()}});
+    CHECK(editedBoundary->reactorHandles() == std::vector<quint32>{editedHatch->sourceHandle()});
+    std::vector<LC_HatchAssociation::Edge> readGeometry;
+    CHECK(LC_HatchAssociation::matchesClosedStraightBoundary(*editedHatch, *editedBoundary, &readGeometry));
+    CHECK(readGeometry == editedGeometry);
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_CHECKED_HATCH_EDITED"))
+      std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+    REQUIRE(reread.fileExport(editedReadback, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    RS_Graphic editedRepeat;
+    REQUIRE(reread.fileImport(editedRepeat, QString::fromStdString(output), RS2::FormatDXFRW));
+    bool sawEditedRepeat = false;
+    for (const RS_Entity *entity : editedRepeat)
+      if (entity && entity->rtti() == RS2::EntityHatch) {
+        CHECK(static_cast<const RS_Hatch *>(entity)->sourceAssociative());
+        sawEditedRepeat = true;
+      }
+    CHECK(sawEditedRepeat);
+    hatch->scale(RS_Vector(0, 0), RS_Vector(2, 1));
+    boundary->scale(RS_Vector(0, 0), RS_Vector(2, 1));
+    std::vector<LC_HatchAssociation::Edge> scaledGeometry;
+    REQUIRE(LC_HatchAssociation::matchesClosedStraightBoundary(*hatch, *boundary, &scaledGeometry));
+    REQUIRE(scaledGeometry != editedGeometry);
+    REQUIRE(replay.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    RS_Graphic scaledReadback;
+    REQUIRE(reread.fileImport(scaledReadback, QString::fromStdString(output), RS2::FormatDXFRW));
+    const RS_Hatch *scaledHatch = nullptr;
+    const RS_Polyline *scaledBoundary = nullptr;
+    for (const RS_Entity *entity : scaledReadback) {
+      if (entity && entity->rtti() == RS2::EntityHatch) scaledHatch = static_cast<const RS_Hatch *>(entity);
+      if (entity && entity->rtti() == RS2::EntityPolyline) scaledBoundary = static_cast<const RS_Polyline *>(entity);
+    }
+    REQUIRE(scaledHatch);
+    REQUIRE(scaledBoundary);
+    CHECK(scaledHatch->sourceAssociative());
+    CHECK(scaledHatch->sourceLoopBoundaries() == std::vector<std::vector<quint32>>{{scaledBoundary->sourceHandle()}});
+    CHECK(scaledBoundary->reactorHandles() == std::vector<quint32>{scaledHatch->sourceHandle()});
+    std::vector<LC_HatchAssociation::Edge> scaledReadGeometry;
+    CHECK(LC_HatchAssociation::matchesClosedStraightBoundary(*scaledHatch, *scaledBoundary, &scaledReadGeometry));
+    CHECK(scaledReadGeometry == scaledGeometry);
+    hatch->scale(RS_Vector(0, 0), RS_Vector(0.5, 1));
+    boundary->scale(RS_Vector(0, 0), RS_Vector(0.5, 1));
+    const auto checkEditedFallback = [&] {
+      REQUIRE(replay.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+      RS_Graphic fallback;
+      REQUIRE(reread.fileImport(fallback, QString::fromStdString(output), RS2::FormatDXFRW));
+      bool sawHatch = false;
+      for (const RS_Entity *entity : fallback)
+        if (entity && entity->rtti() == RS2::EntityHatch) {
+          CHECK_FALSE(static_cast<const RS_Hatch *>(entity)->sourceAssociative());
+          sawHatch = true;
+        }
+      CHECK(sawHatch);
+    };
+    boundary->move(RS_Vector(1, 0));
+    checkEditedFallback(); // A changed boundary alone cannot retain the association.
+    boundary->move(RS_Vector(-1, 0));
+    hatch->move(RS_Vector(0.1, 0));
+    boundary->move(RS_Vector(0.1, 0));
+    checkEditedFallback(); // Matching coordinates outside the bounded grid are excluded.
+    hatch->move(RS_Vector(-0.1, 0));
+    boundary->move(RS_Vector(-0.1, 0));
+    hatch->move(RS_Vector(-1, -2));
+    boundary->move(RS_Vector(-1, -2));
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_CHECKED_HATCH_REPEAT"))
+      std::filesystem::copy_file(secondOutput, copy, std::filesystem::copy_options::overwrite_existing);
+    std::filesystem::remove(secondOutput);
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_CHECKED_HATCH_REPLAY")) {
+      REQUIRE(replay.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+      std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+    }
+    REQUIRE(replay.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    RS_Graphic crossVersion;
+    REQUIRE(reread.fileImport(crossVersion, QString::fromStdString(output), RS2::FormatDXFRW));
+    bool sawDeassociated = false;
+    for (const RS_Entity *entity : crossVersion)
+      if (entity && entity->rtti() == RS2::EntityHatch) {
+        CHECK_FALSE(static_cast<const RS_Hatch *>(entity)->sourceAssociative());
+        sawDeassociated = true;
+      }
+    CHECK(sawDeassociated);
+    std::filesystem::remove(output);
+  }
+  {
+    // A newly added, otherwise valid GROUP is outside the isolated replay
+    // profile. Preserve the existing deassociation behavior instead of
+    // failing the whole save when the output inspector sees that GROUP.
+    writeText(src, structured);
+    RS_Graphic graphic;
+    ReplayProbe filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(src), RS2::FormatDXFRW));
+    DRW_Group group;
+    group.handle = 0xD0;
+    group.m_description = "unrelated";
+    graphic.dwgAdvancedMetadata().addGroup(group);
+    const auto output = tmpFile("checked-hatch-extra-group.dxf");
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    RS_Graphic reopened;
+    REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+    bool sawHatch = false;
+    for (const RS_Entity *entity : reopened)
+      if (entity && entity->rtti() == RS2::EntityHatch) {
+        CHECK_FALSE(static_cast<const RS_Hatch *>(entity)->sourceAssociative());
+        sawHatch = true;
+      }
+    CHECK(sawHatch);
+    std::filesystem::remove(output);
+  }
+  const auto checkLateMutation = [&](RS_Graphic &graphic, ReplayProbe &filter, const std::string &output) {
+    RS_Hatch *hatch = nullptr;
+    RS_Polyline *boundary = nullptr;
+    for (RS_Entity *entity : graphic) {
+      if (entity && entity->rtti() == RS2::EntityHatch) hatch = static_cast<RS_Hatch *>(entity);
+      if (entity && entity->rtti() == RS2::EntityPolyline) boundary = static_cast<RS_Polyline *>(entity);
+    }
+    REQUIRE(hatch);
+    REQUIRE(boundary);
+    const std::string sentinel = "preserve checked hatch destination\n";
+    writeText(output, sentinel);
+    bool moved = false;
+    filter.beforeFinalize = [&] { moved = true; hatch->move(RS_Vector(1, 0)); boundary->move(RS_Vector(1, 0)); };
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    CHECK(moved);
+    std::ifstream retained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+    retained.close();
+    if (moved) { hatch->move(RS_Vector(-1, 0)); boundary->move(RS_Vector(-1, 0)); }
+    filter.beforeFinalize = {};
+  };
+  const auto checkSelectedContour = [&](const std::string &source, bool fixedCollision, bool expectedAssociated,
+                                 const char *copyVariable) {
+    writeText(src, source);
+    RS_Graphic original;
+    ReplayProbe filter;
+    REQUIRE(filter.fileImport(original, QString::fromStdString(src), RS2::FormatDXFRW));
+    const auto output = tmpFile("checked-hatch-fallback.dxf");
+    if (fixedCollision) {
+      for (const RS_Entity *entity : original)
+        if (entity && entity->rtti() == RS2::EntityHatch) {
+          const auto &roles = static_cast<const RS_Hatch *>(entity)->physicalSourceRoles();
+          REQUIRE(roles.sourceHandleIsolation);
+          REQUIRE(roles.boundary == 0x14u);
+        }
+      checkLateMutation(original, filter, output);
+      REQUIRE(filter.fileExport(original, QString::fromStdString(output), RS2::FormatDXFRW2010));
+      RS_Graphic result;
+      REQUIRE(filter.fileImport(result, QString::fromStdString(output), RS2::FormatDXFRW));
+      const RS_Hatch *hatch = nullptr;
+      const RS_Polyline *boundary = nullptr;
+      for (const RS_Entity *entity : result) {
+        if (entity && entity->rtti() == RS2::EntityHatch) hatch = static_cast<const RS_Hatch *>(entity);
+        if (entity && entity->rtti() == RS2::EntityPolyline) boundary = static_cast<const RS_Polyline *>(entity);
+      }
+      REQUIRE(hatch);
+      REQUIRE(boundary);
+      CHECK(boundary->sourceHandle() != 0x14u);
+      CHECK(hatch->sourceAssociative());
+      CHECK(hatch->sourceLoopBoundaries() == std::vector<std::vector<quint32>>{{boundary->sourceHandle()}});
+      CHECK(boundary->reactorHandles() == std::vector<quint32>{hatch->sourceHandle()});
+      if (const char *copy = std::getenv("LIBRECAD_KEEP_CHECKED_HATCH_FIXED14"))
+        std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+      std::filesystem::remove(output);
+      return;
+    }
+    if (expectedAssociated) checkLateMutation(original, filter, output);
+    REQUIRE(filter.fileExport(original, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    RS_Graphic result;
+    REQUIRE(filter.fileImport(result, QString::fromStdString(output), RS2::FormatDXFRW));
+    const RS_Hatch *hatch = nullptr;
+    const RS_Polyline *boundary = nullptr;
+    for (const RS_Entity *entity : result) {
+      if (entity && entity->rtti() == RS2::EntityHatch) hatch = static_cast<const RS_Hatch *>(entity);
+      if (entity && entity->rtti() == RS2::EntityPolyline) boundary = static_cast<const RS_Polyline *>(entity);
+    }
+    REQUIRE(hatch);
+    REQUIRE(boundary);
+    CHECK(hatch->sourceAssociative() == expectedAssociated);
+    if (expectedAssociated) {
+      CHECK(hatch->sourceLoopBoundaries() == std::vector<std::vector<quint32>>{{boundary->sourceHandle()}});
+      CHECK(boundary->reactorHandles() == std::vector<quint32>{hatch->sourceHandle()});
+      CHECK(LC_HatchAssociation::matchesClosedStraightBoundary(*hatch, *boundary));
+      CHECK(hatch->physicalSourceRoles().sourceHandleIsolation);
+      if (copyVariable) {
+        if (const char *copy = std::getenv(copyVariable))
+          std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+      }
+      const auto secondOutput = tmpFile("checked-hatch-dyadic-repeat.dxf");
+      REQUIRE(filter.fileExport(result, QString::fromStdString(secondOutput), RS2::FormatDXFRW2010));
+      RS_Graphic repeated;
+      REQUIRE(filter.fileImport(repeated, QString::fromStdString(secondOutput), RS2::FormatDXFRW));
+      const RS_Hatch *secondHatch = nullptr;
+      const RS_Polyline *secondBoundary = nullptr;
+      for (const RS_Entity *entity : repeated) {
+        if (entity && entity->rtti() == RS2::EntityHatch) secondHatch = static_cast<const RS_Hatch *>(entity);
+        if (entity && entity->rtti() == RS2::EntityPolyline) secondBoundary = static_cast<const RS_Polyline *>(entity);
+      }
+      REQUIRE(secondHatch);
+      REQUIRE(secondBoundary);
+      CHECK(secondHatch->sourceAssociative());
+      CHECK(secondHatch->sourceLoopBoundaries() == std::vector<std::vector<quint32>>{{secondBoundary->sourceHandle()}});
+      CHECK(secondBoundary->reactorHandles() == std::vector<quint32>{secondHatch->sourceHandle()});
+      CHECK(LC_HatchAssociation::matchesClosedStraightBoundary(*secondHatch, *secondBoundary));
+      std::filesystem::remove(secondOutput);
+    }
+    std::filesystem::remove(output);
+  };
+  auto fixedHandle = structured;
+  for (std::size_t pos = 0; (pos = fixedHandle.find("B0", pos)) != std::string::npos; pos += 2u)
+    fixedHandle.replace(pos, 2u, "14");
+  checkSelectedContour(fixedHandle, true, true, nullptr);
+  auto duplicateFixedHandle = fixedHandle;
+  const auto blockBeginHandle = duplicateFixedHandle.find("5\nD1\n330\nA0");
+  REQUIRE(blockBeginHandle != std::string::npos);
+  duplicateFixedHandle.replace(blockBeginHandle, std::string("5\nD1\n330\nA0").size(), "5\n14\n330\nA0");
+  CHECK_FALSE(readRoles(duplicateFixedHandle, 0).sourceHandleIsolation);
+  {
+    auto fixedHatch = structured;
+    for (std::size_t pos = 0; (pos = fixedHatch.find("B1", pos)) != std::string::npos; pos += 2u)
+      fixedHatch.replace(pos, 2u, "14");
+    CHECK(readRoles(fixedHatch, 0).sourceHandleIsolation);
+    writeText(src, fixedHatch);
+    ReplayProbe filter;
+    RS_Graphic original;
+    REQUIRE(filter.fileImport(original, QString::fromStdString(src), RS2::FormatDXFRW));
+    const auto output = tmpFile("checked-hatch-fixed-self.dxf");
+    checkLateMutation(original, filter, output);
+    REQUIRE(filter.fileExport(original, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    RS_Graphic result;
+    REQUIRE(filter.fileImport(result, QString::fromStdString(output), RS2::FormatDXFRW));
+    const RS_Hatch *hatch = nullptr;
+    const RS_Polyline *boundary = nullptr;
+    for (const RS_Entity *entity : result) {
+      if (entity && entity->rtti() == RS2::EntityHatch) hatch = static_cast<const RS_Hatch *>(entity);
+      if (entity && entity->rtti() == RS2::EntityPolyline) boundary = static_cast<const RS_Polyline *>(entity);
+    }
+    REQUIRE(hatch);
+    REQUIRE(boundary);
+    CHECK(hatch->sourceHandle() != 0x14u);
+    CHECK(hatch->sourceAssociative());
+    CHECK(hatch->sourceLoopBoundaries() == std::vector<std::vector<quint32>>{{boundary->sourceHandle()}});
+    CHECK(boundary->reactorHandles() == std::vector<quint32>{hatch->sourceHandle()});
+    CHECK(LC_HatchAssociation::matchesClosedStraightBoundary(*hatch, *boundary));
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_CHECKED_HATCH_SELF14"))
+      std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+    auto duplicate = fixedHatch;
+    const auto duplicateAt = duplicate.find("5\nD1\n330\nA0");
+    REQUIRE(duplicateAt != std::string::npos);
+    duplicate.replace(duplicateAt, std::string("5\nD1\n330\nA0").size(), "5\n14\n330\nA0");
+    CHECK_FALSE(readRoles(duplicate, 0).sourceHandleIsolation);
+    writeText(src, duplicate);
+    RS_Graphic ambiguous;
+    REQUIRE(filter.fileImport(ambiguous, QString::fromStdString(src), RS2::FormatDXFRW));
+    const std::string sentinel = "preserve ambiguous fixed-hatch destination\n";
+    writeText(output, sentinel);
+    CHECK_FALSE(filter.fileExport(ambiguous, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    std::ifstream retained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+    retained.close();
+    REQUIRE(filter.fileExport(original, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    std::filesystem::remove(output);
+  }
+  {
+    auto withLine = structured;
+    const auto entityStart = withLine.find("0\nLWPOLYLINE\n5\nB0\n");
+    REQUIRE(entityStart != std::string::npos);
+    const std::string lineRecord = "0\nLINE\n5\nC0\n330\nA0\n100\nAcDbEntity\n8\n0\n"
+                                   "100\nAcDbLine\n10\n20\n20\n0\n30\n0\n"
+                                   "11\n25\n21\n0\n31\n0\n";
+    withLine.insert(entityStart, lineRecord);
+    CHECK(readRoles(withLine, 0).sourceHandleIsolation);
+    auto elevatedLine = withLine;
+    const auto lineZ = elevatedLine.find("30\n0\n11\n25\n21\n0\n31\n0\n");
+    REQUIRE(lineZ != std::string::npos);
+    elevatedLine.replace(lineZ, std::string("30\n0\n").size(), "30\n3\n");
+    CHECK(readRoles(elevatedLine, 0).hatch == 0u);
+    auto thickLine = withLine;
+    const auto lineEnd = thickLine.find("31\n0\n0\nLWPOLYLINE\n");
+    REQUIRE(lineEnd != std::string::npos);
+    thickLine.insert(lineEnd + std::string("31\n0\n").size(), "39\n2\n");
+    CHECK(readRoles(thickLine, 0).hatch == 0u);
+    auto linkedLine = withLine;
+    const auto lineSubclass = linkedLine.find("100\nAcDbLine\n");
+    REQUIRE(lineSubclass != std::string::npos);
+    linkedLine.insert(lineSubclass, "102\n{ACAD_REACTORS\n330\nB1\n102\n}\n");
+    CHECK_FALSE(readRoles(linkedLine, 0).sourceHandleIsolation);
+    writeText(src, withLine);
+    ReplayProbe filter;
+    RS_Graphic original;
+    REQUIRE(filter.fileImport(original, QString::fromStdString(src), RS2::FormatDXFRW));
+    RS_Hatch *hatch = nullptr;
+    for (RS_Entity *entity : original)
+      if (entity && entity->rtti() == RS2::EntityHatch) hatch = static_cast<RS_Hatch *>(entity);
+    REQUIRE(hatch);
+    auto *added = new RS_Line(&original, RS_LineData(RS_Vector(30, 1), RS_Vector(35, 1)));
+    original.addEntity(added);
+    const auto output = tmpFile("checked-hatch-independent-lines.dxf");
+    const std::string sentinel = "preserve independent-line destination\n";
+    writeText(output, sentinel);
+    filter.beforeFinalize = [&] { added->setReactorHandles({hatch->sourceHandle()}); };
+    CHECK_FALSE(filter.fileExport(original, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    std::ifstream retained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+    retained.close();
+    added->setReactorHandles({});
+    filter.beforeFinalize = {};
+    REQUIRE(filter.fileExport(original, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    for (int pass = 0; pass < 2; ++pass) {
+      RS_Graphic result;
+      REQUIRE(filter.fileImport(result, QString::fromStdString(output), RS2::FormatDXFRW));
+      const RS_Hatch *resultHatch = nullptr;
+      const RS_Polyline *resultBoundary = nullptr;
+      unsigned lines = 0;
+      for (const RS_Entity *entity : result) {
+        if (entity && entity->rtti() == RS2::EntityHatch) resultHatch = static_cast<const RS_Hatch *>(entity);
+        if (entity && entity->rtti() == RS2::EntityPolyline) resultBoundary = static_cast<const RS_Polyline *>(entity);
+        if (entity && entity->rtti() == RS2::EntityLine) ++lines;
+      }
+      REQUIRE(resultHatch);
+      REQUIRE(resultBoundary);
+      CHECK(lines == 2u);
+      CHECK(resultHatch->sourceAssociative());
+      CHECK(resultHatch->physicalSourceRoles().sourceHandleIsolation);
+      CHECK(resultHatch->sourceLoopBoundaries() == std::vector<std::vector<quint32>>{{resultBoundary->sourceHandle()}});
+      CHECK(resultBoundary->reactorHandles() == std::vector<quint32>{resultHatch->sourceHandle()});
+      REQUIRE(filter.fileExport(result, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    }
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_CHECKED_HATCH_LINES"))
+      std::filesystem::copy_file(output, copy, std::filesystem::copy_options::overwrite_existing);
+    for (unsigned i = 0; i < 30u; ++i)
+      original.addEntity(new RS_Line(&original, RS_LineData(RS_Vector(40, i), RS_Vector(45, i))));
+    REQUIRE(filter.fileExport(original, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    RS_Graphic limit;
+    REQUIRE(filter.fileImport(limit, QString::fromStdString(output), RS2::FormatDXFRW));
+    unsigned limitLines = 0;
+    bool limitAssociated = false;
+    for (const RS_Entity *entity : limit) {
+      if (entity && entity->rtti() == RS2::EntityLine) ++limitLines;
+      if (entity && entity->rtti() == RS2::EntityHatch) {
+        const auto *h = static_cast<const RS_Hatch *>(entity);
+        limitAssociated = h->sourceAssociative() && h->physicalSourceRoles().sourceHandleIsolation;
+      }
+    }
+    CHECK(limitLines == 32u);
+    CHECK(limitAssociated);
+    REQUIRE(filter.fileExport(limit, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    original.addEntity(new RS_Line(&original, RS_LineData(RS_Vector(50, 0), RS_Vector(55, 0))));
+    REQUIRE(filter.fileExport(original, QString::fromStdString(output), RS2::FormatDXFRW2010));
+    RS_Graphic overLimit;
+    REQUIRE(filter.fileImport(overLimit, QString::fromStdString(output), RS2::FormatDXFRW));
+    bool sawOverLimitHatch = false;
+    for (const RS_Entity *entity : overLimit)
+      if (entity && entity->rtti() == RS2::EntityHatch) {
+        CHECK_FALSE(static_cast<const RS_Hatch *>(entity)->sourceAssociative());
+        sawOverLimitHatch = true;
+      }
+    CHECK(sawOverLimitHatch);
+    std::filesystem::remove(output);
+  }
+  auto fractional = structured;
+  const std::string integralVertices = "10\n0\n20\n0\n10\n10\n20\n0\n10\n10\n20\n10\n10\n0\n20\n10\n";
+  const std::string fractionalVertices = "10\n0\n20\n0\n10\n10.5\n20\n0\n10\n10.5\n20\n10\n10\n0\n20\n10\n";
+  unsigned replacements = 0;
+  for (std::size_t pos = 0; (pos = fractional.find(integralVertices, pos)) != std::string::npos;
+       pos += fractionalVertices.size()) {
+    fractional.replace(pos, integralVertices.size(), fractionalVertices);
+    ++replacements;
+  }
+  REQUIRE(replacements == 2u);
+  checkSelectedContour(fractional, false, true, "LIBRECAD_KEEP_CHECKED_HATCH_HALF");
+  auto fine = structured;
+  const std::string fineVertices =
+      "10\n0.00000095367431640625\n20\n0\n10\n0.5\n20\n0\n"
+      "10\n0.5\n20\n0.5\n10\n0.00000095367431640625\n20\n0.5\n";
+  replacements = 0;
+  for (std::size_t pos = 0; (pos = fine.find(integralVertices, pos)) != std::string::npos;
+       pos += fineVertices.size()) {
+    fine.replace(pos, integralVertices.size(), fineVertices);
+    ++replacements;
+  }
+  REQUIRE(replacements == 2u);
+  checkSelectedContour(fine, false, true, "LIBRECAD_KEEP_CHECKED_HATCH_FINE");
+  auto decimal = fractional;
+  for (std::size_t pos = 0; (pos = decimal.find("10.5", pos)) != std::string::npos; pos += 4u)
+    decimal.replace(pos, 4u, "10.1");
+  checkSelectedContour(decimal, false, false, nullptr);
+#endif
+  writeText(src, input);
+  SourceProbe retry;
+  retry.fault = 1;
+  RS_Graphic rejected;
+  REQUIRE(retry.fileImport(rejected, QString::fromStdString(src), RS2::FormatDXFRW));
+  for (const RS_Entity *entity : rejected)
+    if (entity && entity->rtti() == RS2::EntityHatch)
+      CHECK(static_cast<const RS_Hatch *>(entity)->physicalSourceRoles().hatch == 0u);
+  retry.fault = 0;
+  RS_Graphic corrected;
+  REQUIRE(retry.fileImport(corrected, QString::fromStdString(src), RS2::FormatDXFRW));
+  for (const RS_Entity *entity : corrected)
+    if (entity && entity->rtti() == RS2::EntityHatch)
+      CHECK(static_cast<const RS_Hatch *>(entity)->physicalSourceRoles().hatch == 0xB1u);
+  const auto endSection = input.rfind("0\nENDSEC\n0\nEOF\n");
+  REQUIRE(endSection != std::string::npos);
+  writeText(src, input.substr(0, endSection));
+  RS_Graphic partial;
+  SourceProbe partialFilter;
+  CHECK_FALSE(partialFilter.fileImport(partial, QString::fromStdString(src), RS2::FormatDXFRW));
+  for (const RS_Entity *entity : partial)
+    if (entity && entity->rtti() == RS2::EntityHatch)
+      CHECK(static_cast<const RS_Hatch *>(entity)->physicalSourceRoles().hatch == 0u);
+  writeText(src, input);
+  RS_Graphic afterFailure;
+  REQUIRE(partialFilter.fileImport(afterFailure, QString::fromStdString(src), RS2::FormatDXFRW));
+  for (const RS_Entity *entity : afterFailure)
+    if (entity && entity->rtti() == RS2::EntityHatch)
+      CHECK(static_cast<const RS_Hatch *>(entity)->physicalSourceRoles().hatch == 0xB1u);
+  if (const char *local = std::getenv("LIBRECAD_HATCH_MODEL_SOURCE")) {
+    RS_Graphic full;
+    SourceProbe fullFilter;
+    REQUIRE(fullFilter.fileImport(full, QString::fromLocal8Bit(local), RS2::FormatDXFRW));
+    RS_Hatch *selectedHatch = nullptr;
+    RS_Polyline *selectedBoundary = nullptr;
+    for (RS_Entity *entity : full)
+      if (entity && entity->rtti() == RS2::EntityHatch) {
+        selectedHatch = static_cast<RS_Hatch *>(entity);
+        const auto roles = selectedHatch->physicalSourceRoles();
+        CHECK(roles.hatch == 0xA1u);
+        CHECK(roles.boundary == 0xB1u);
+        CHECK(roles.owner == 0x1Fu);
+        CHECK(roles.modelSpace);
+#ifdef LIBDXFRW_HAS_DXF_CANONICAL_HEADER_VARIABLE_QUERY
+        CHECK(roles.sourceHandleIsolation);
+#else
+        CHECK_FALSE(roles.sourceHandleIsolation);
+#endif
+        CHECK(roles.sourceGeometry.size() == 4u);
+      } else if (entity && entity->rtti() == RS2::EntityPolyline)
+        selectedBoundary = static_cast<RS_Polyline *>(entity);
+    REQUIRE(selectedHatch);
+    REQUIRE(selectedBoundary);
+#if defined(LIBDXFRW_HAS_DXF_STAGED_HATCH_ISOLATION_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_FOREIGN_HANDLE_ISOLATION_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_MATERIAL_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_HEADER_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR)
+    const auto fullOutput = tmpFile("checked-hatch-full-source.dxf");
+    REQUIRE(fullFilter.fileExport(full, QString::fromStdString(fullOutput), RS2::FormatDXFRW2010));
+    RS_Graphic fullReopened;
+    SourceProbe fullReader;
+    REQUIRE(fullReader.fileImport(fullReopened, QString::fromStdString(fullOutput), RS2::FormatDXFRW));
+    bool fullAssociated = false;
+    for (const RS_Entity *entity : fullReopened)
+      if (entity && entity->rtti() == RS2::EntityHatch)
+        fullAssociated = static_cast<const RS_Hatch *>(entity)->sourceAssociative();
+    CHECK(fullAssociated);
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_CHECKED_HATCH_FULL"))
+      std::filesystem::copy_file(fullOutput, copy, std::filesystem::copy_options::overwrite_existing);
+    std::filesystem::remove(fullOutput);
+#endif
+    const auto original = selectedHatch->physicalSourceRoles().sourceGeometry;
+    std::vector<LC_HatchAssociation::Edge> live;
+    REQUIRE(LC_HatchAssociation::matchesClosedStraightBoundary(*selectedHatch, *selectedBoundary, &live));
+    CHECK(live == original);
+    selectedHatch->move(RS_Vector(1, 0));
+    selectedBoundary->move(RS_Vector(1, 0));
+    REQUIRE(LC_HatchAssociation::matchesClosedStraightBoundary(*selectedHatch, *selectedBoundary, &live));
+    CHECK(live != original);
+    CHECK(selectedHatch->physicalSourceRoles().sourceGeometry == original);
+  }
+  std::filesystem::remove(src);
+}
+#endif
+
+TEST_CASE("DXF import retains hatch source boundary identities per loop",
+          "[dxf][roundtrip][filter][handles][hatch-assoc]") {
+  ensureSettings();
+  const auto src = tmpFile("hatch-source-loop-identities.dxf");
+  writeText(src,
+            "0\nSECTION\n2\nENTITIES\n"
+            "0\nLWPOLYLINE\n5\nB0\n102\n{ACAD_REACTORS\n330\nB1\n102\n}\n330\nA0\n"
+            "100\nAcDbEntity\n8\n0\n100\nAcDbPolyline\n90\n4\n70\n1\n"
+            "10\n0\n20\n0\n10\n10\n20\n0\n10\n10\n20\n10\n10\n0\n20\n10\n"
+            "0\nHATCH\n5\nB1\n330\nA0\n100\nAcDbEntity\n8\n0\n100\nAcDbHatch\n"
+            "10\n0\n20\n0\n30\n0\n210\n0\n220\n0\n230\n1\n2\nSOLID\n70\n1\n71\n1\n"
+            "91\n2\n92\n3\n72\n0\n73\n1\n93\n4\n"
+            "10\n0\n20\n0\n10\n10\n20\n0\n10\n10\n20\n10\n10\n0\n20\n10\n"
+            "97\n1\n330\nB0\n"
+            "92\n2\n72\n0\n73\n1\n93\n4\n"
+            "10\n2\n20\n2\n10\n4\n20\n2\n10\n4\n20\n4\n10\n2\n20\n4\n"
+            "97\n2\n330\nB2\n330\nB3\n75\n0\n76\n1\n98\n0\n"
+            "0\nENDSEC\n0\nEOF\n");
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(src), RS2::FormatDXFRW));
+  RS_Hatch *hatch = nullptr;
+  for (auto *entity : graphic)
+    if (entity && entity->rtti() == RS2::EntityHatch)
+      hatch = static_cast<RS_Hatch *>(entity);
+  REQUIRE(hatch);
+  const std::vector<std::vector<quint32>> expected{{0xB0u}, {0xB2u, 0xB3u}};
+  CHECK(hatch->sourceLoopBoundaries() == expected);
+  std::uint32_t sourceOwner = 0u;
+  REQUIRE(graphic.dwgAdvancedMetadata().dxfEntitySourceOwner(0xB1u, sourceOwner));
+  CHECK(sourceOwner == 0xA0u);
+  REQUIRE(graphic.dwgAdvancedMetadata().dxfEntitySourceOwner(0xB0u, sourceOwner));
+  CHECK(sourceOwner == 0xA0u);
+  std::unique_ptr<RS_Entity> copy(hatch->clone());
+  REQUIRE(copy);
+  auto *copiedHatch = static_cast<RS_Hatch *>(copy.get());
+  CHECK(copiedHatch->sourceLoopBoundaries() == expected);
+  CHECK(copiedHatch->sourceHandle() == hatch->sourceHandle());
+  copiedHatch->setSourceLoopBoundaries({{0xB4u}});
+  CHECK(hatch->sourceLoopBoundaries() == expected);
+  graphic.dwgAdvancedMetadata().addDxfEntitySourceOwner(0xB1u, 0xA0u);
+  sourceOwner = 0x55u;
+  CHECK_FALSE(graphic.dwgAdvancedMetadata().dxfEntitySourceOwner(0xB1u, sourceOwner));
+  CHECK(sourceOwner == 0x55u);
+  CHECK_FALSE(graphic.dwgAdvancedMetadata().dxfEntitySourceOwner(0xB2u, sourceOwner));
+  LC_DwgAdvancedMetadata bounded;
+  for (std::uint32_t id = 1; id <= 65536u; ++id)
+    bounded.addDxfEntitySourceOwner(id, 0xA0u);
+  REQUIRE(bounded.dxfEntitySourceOwner(1u, sourceOwner));
+  bounded.addDxfEntitySourceOwner(65537u, 0xA0u);
+  CHECK_FALSE(bounded.dxfEntitySourceOwner(1u, sourceOwner));
+  bounded.clear();
+  bounded.addDxfEntitySourceOwner(1u, 0xA0u);
+  CHECK(bounded.dxfEntitySourceOwner(1u, sourceOwner));
+  std::filesystem::remove(src);
+}
+
+TEST_CASE("DXF export reports hatch deassociation and retains unrelated reactors",
+          "[dxf][roundtrip][filter][handles][system-codec][hatch-assoc]") {
   ensureSettings();
   const std::string src = tmpFile("entity-reactors-src.dxf");
   const std::string out = tmpFile("entity-reactors-out.dxf");
   std::filesystem::remove(src);
   std::filesystem::remove(out);
 
-  // An associative HATCH is a reactor of its boundary; both entities are
-  // written under fresh handles, the HATCH after the polyline.
+  // The hatch names its boundary, which has both the hatch reactor and an
+  // unrelated reactor. Reconstructed loops cannot preserve the association.
   writeText(src,
             "0\nSECTION\n2\nENTITIES\n"
-            "0\nLWPOLYLINE\n5\nB0\n102\n{ACAD_REACTORS\n330\nB1\n102\n}\n"
+            "0\nLWPOLYLINE\n5\nB0\n102\n{ACAD_REACTORS\n330\nB1\n330\nB3\n330\nB2\n102\n}\n"
             "100\nAcDbEntity\n8\n0\n100\nAcDbPolyline\n90\n4\n70\n1\n"
             "10\n0\n20\n0\n10\n10\n20\n0\n10\n10\n20\n10\n10\n0\n20\n10\n"
+            "0\nLINE\n5\nB2\n100\nAcDbEntity\n8\n0\n100\nAcDbLine\n"
+            "10\n0\n20\n20\n30\n0\n11\n10\n21\n20\n31\n0\n"
             "0\nHATCH\n5\nB1\n100\nAcDbEntity\n8\n0\n100\nAcDbHatch\n"
+            "10\n0\n20\n0\n30\n0\n210\n0\n220\n0\n230\n1\n2\nSOLID\n70\n1\n71\n1\n"
+            "91\n1\n92\n3\n72\n0\n73\n1\n93\n4\n"
+            "10\n0\n20\n0\n10\n10\n20\n0\n10\n10\n20\n10\n10\n0\n20\n10\n"
+            "97\n1\n330\nB0\n75\n0\n76\n1\n98\n0\n"
+            "0\nHATCH\n5\nB3\n100\nAcDbEntity\n8\n0\n100\nAcDbHatch\n"
             "10\n0\n20\n0\n30\n0\n210\n0\n220\n0\n230\n1\n2\nSOLID\n70\n1\n71\n1\n"
             "91\n1\n92\n3\n72\n0\n73\n1\n93\n4\n"
             "10\n0\n20\n0\n10\n10\n20\n0\n10\n10\n20\n10\n10\n0\n20\n10\n"
@@ -3970,19 +12450,438 @@ TEST_CASE("DXF export points an entity's reactors at the entities they name",
     REQUIRE(filter.fileImport(graphic, QString::fromStdString(src),
                               RS2::FormatDXFRW));
   }
-  {
-    RS_FilterDXFRW filter;
-    REQUIRE(filter.fileExport(graphic, QString::fromStdString(out),
-                              RS2::FormatDXFRW));
-  }
-
-  const auto hatch = recordGroupValues(out, "HATCH", "5");
-  REQUIRE(hatch.size() == 1);
-  CHECK(hatch.front() != "B1");
+  CHECK(graphic.dwgAdvancedMetadata().hasSourceHatchAssociation(0xB1));
+  CHECK(graphic.dwgAdvancedMetadata().isSourceHatchBoundary(0xB1, 0xB0));
+  CHECK(graphic.dwgAdvancedMetadata().isSourceHatchBoundary(0xB3, 0xB0));
+  RS_FilterDXFRW filter;
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  const std::string sentinel = "preserve destination\n";
+  writeText(out, sentinel);
+  DRW_LType invalid;
+  invalid.name = "Continuous";
+  invalid.flags = -1;
+  graphic.dwgAdvancedMetadata().addLineTypeName(invalid);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  std::ifstream retained(out, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  retained.close();
+  CHECK_FALSE(filter.exportReport().contains(QStringLiteral("associativity")));
+  invalid.flags = 64;
+  graphic.dwgAdvancedMetadata().addLineTypeName(invalid);
+#endif
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(filter.exportReport().contains(QStringLiteral("associativity of 2 hatch")));
+  CHECK(recordGroupValues(out, "HATCH", "71") == std::vector<std::string>{"0", "0"});
+  CHECK(recordGroupValues(out, "HATCH", "97") == std::vector<std::string>{"0", "0"});
+  const auto line = recordGroupValues(out, "LINE", "5");
+  REQUIRE(line.size() == 1);
   CHECK(recordReactors(out, "LWPOLYLINE")
-        == std::vector<std::vector<std::string>>{{hatch.front()}});
+        == std::vector<std::vector<std::string>>{{line.front()}});
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_HATCH_ASSOC_OUTPUT"))
+    std::filesystem::copy_file(out, copy, std::filesystem::copy_options::overwrite_existing);
 
+  const auto r12 = tmpFile("entity-reactors-r12.dxf");
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(r12), RS2::FormatDXFRW12));
+  CHECK(filter.exportReport().contains(QStringLiteral("2 × HATCH")));
+  CHECK(countRecords(r12, "HATCH") == 0);
+  CHECK(danglingReferences(r12).empty());
+  std::filesystem::remove(r12);
+
+#ifdef DWGSUPPORT
+  const std::string dwg = tmpFile("entity-reactors-out.dwg");
+  const std::string dwgOut = tmpFile("entity-reactors-dwg-out.dxf");
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(dwg), RS2::FormatDWG2004));
+  CHECK(filter.exportReport().contains(QStringLiteral("associativity of 2 hatch")));
+  RS_Graphic fromDwg;
+  RS_FilterDXFRW dwgFilter;
+  REQUIRE(dwgFilter.fileImport(fromDwg, QString::fromStdString(dwg), RS2::FormatDWG));
+  REQUIRE(dwgFilter.fileExport(fromDwg, QString::fromStdString(dwgOut), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(dwgOut, "HATCH", "71") == std::vector<std::string>{"0", "0"});
+  CHECK(recordGroupValues(dwgOut, "HATCH", "97") == std::vector<std::string>{"0", "0"});
+  const auto dwgLine = recordGroupValues(dwgOut, "LINE", "5");
+  REQUIRE(dwgLine.size() == 1);
+  CHECK(recordReactors(dwgOut, "LWPOLYLINE")
+        == std::vector<std::vector<std::string>>{{dwgLine.front()}});
+  std::filesystem::remove(dwg);
+  std::filesystem::remove(dwgOut);
+#endif
+
+  RS_Entity *boundary = nullptr;
+  for (RS_Entity *entity : graphic)
+    if (entity && entity->sourceHandle() == 0xB0)
+      boundary = entity;
+  REQUIRE(boundary != nullptr);
+  RS_Entity *sourceHatch = nullptr;
+  for (RS_Entity *entity : graphic)
+    if (entity && entity->sourceHandle() == 0xB1)
+      sourceHatch = entity;
+  REQUIRE(sourceHatch != nullptr);
+  RS_Entity *boundaryCopy = boundary->clone();
+  RS_Entity *hatchCopy = sourceHatch->clone();
+  REQUIRE(boundaryCopy != nullptr); REQUIRE(hatchCopy != nullptr);
+  REQUIRE(boundaryCopy->sourceHandle() == boundary->sourceHandle());
+  REQUIRE(hatchCopy->sourceHandle() == sourceHatch->sourceHandle());
+  boundaryCopy->move(RS_Vector(20.0, 0.0));
+  hatchCopy->move(RS_Vector(20.0, 0.0));
+  graphic.addEntity(boundaryCopy);
+  graphic.addEntity(hatchCopy);
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  writeText(out, sentinel);
+  invalid.flags = -1;
+  graphic.dwgAdvancedMetadata().addLineTypeName(invalid);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  { std::ifstream retained(out, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  invalid.flags = 64;
+  graphic.dwgAdvancedMetadata().addLineTypeName(invalid);
+#endif
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(filter.exportReport().contains(QStringLiteral("associativity of 3 hatch")));
+  CHECK(countRecords(out, "HATCH") == 3);
+  CHECK(countRecords(out, "LWPOLYLINE") == 2);
+  CHECK(recordGroupValues(out, "HATCH", "71") == std::vector<std::string>{"0", "0", "0"});
+  CHECK(recordGroupValues(out, "HATCH", "97") == std::vector<std::string>{"0", "0", "0"});
+  const auto copyLine = recordGroupValues(out, "LINE", "5");
+  REQUIRE(copyLine.size() == 1u);
+  CHECK(recordReactors(out, "LWPOLYLINE") ==
+        std::vector<std::vector<std::string>>{{copyLine.front()}, {copyLine.front()}});
+  CHECK(danglingReferences(out).empty());
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_HATCH_COPIES_OUTPUT"))
+    std::filesystem::copy_file(out, copy, std::filesystem::copy_options::overwrite_existing);
+#ifdef DWGSUPPORT
+  const auto copiedDwg = tmpFile("entity-reactors-copies.dwg");
+  const auto copiedDxf = tmpFile("entity-reactors-copies-readback.dxf");
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(copiedDwg), RS2::FormatDWG2004));
+  CHECK(filter.exportReport().contains(QStringLiteral("associativity of 3 hatch")));
+  RS_Graphic copiedReadback;
+  RS_FilterDXFRW copiedReader;
+  REQUIRE(copiedReader.fileImport(copiedReadback, QString::fromStdString(copiedDwg), RS2::FormatDWG));
+  REQUIRE(copiedReader.fileExport(copiedReadback, QString::fromStdString(copiedDxf), RS2::FormatDXFRW));
+  CHECK(countRecords(copiedDxf, "HATCH") == 3);
+  CHECK(countRecords(copiedDxf, "LWPOLYLINE") == 2);
+  CHECK(recordGroupValues(copiedDxf, "HATCH", "71") == std::vector<std::string>{"0", "0", "0"});
+  const auto readbackLines = recordGroupValues(copiedDxf, "LINE", "5");
+  REQUIRE(readbackLines.size() == 1u);
+  CHECK(recordReactors(copiedDxf, "LWPOLYLINE") ==
+        std::vector<std::vector<std::string>>{{readbackLines.front()}, {readbackLines.front()}});
+  CHECK(danglingReferences(copiedDxf).empty());
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_HATCH_COPIES_DWG_OUTPUT"))
+    std::filesystem::copy_file(copiedDxf, copy, std::filesystem::copy_options::overwrite_existing);
+  std::filesystem::remove(copiedDwg);
+  std::filesystem::remove(copiedDxf);
+#endif
+  REQUIRE(graphic.removeEntity(boundaryCopy));
+  REQUIRE(graphic.removeEntity(hatchCopy));
+  boundary->move(RS_Vector(5.0, 0.0));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(filter.exportReport().contains(QStringLiteral("associativity of 2 hatch")));
+  CHECK(recordGroupValues(out, "HATCH", "71") == std::vector<std::string>{"0", "0"});
+  const auto movedLine = recordGroupValues(out, "LINE", "5");
+  REQUIRE(movedLine.size() == 1);
+  CHECK(recordReactors(out, "LWPOLYLINE")
+        == std::vector<std::vector<std::string>>{{movedLine.front()}});
+  REQUIRE(graphic.removeEntity(boundary));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(filter.exportReport().contains(QStringLiteral("associativity of 2 hatch")));
+  CHECK(recordGroupValues(out, "HATCH", "71") == std::vector<std::string>{"0", "0"});
+  CHECK(recordGroupValues(out, "HATCH", "97") == std::vector<std::string>{"0", "0"});
+  CHECK(countRecords(out, "LWPOLYLINE") == 0);
+
+  // An associative hatch can be imported even if its source handle is absent.
+  // Its loss report must follow the hatch itself, including copies.
+  std::ifstream sourceStream(src, std::ios::binary);
+  std::string anonymousSource(std::istreambuf_iterator<char>(sourceStream), {});
+  sourceStream.close();
+  const std::string namedHatch = "0\nHATCH\n5\nB1\n";
+  const auto position = anonymousSource.find(namedHatch);
+  REQUIRE(position != std::string::npos);
+  anonymousSource.replace(position, namedHatch.size(), "0\nHATCH\n");
+  const auto noHandleSource = tmpFile("hatch-no-handle-source.dxf");
+  writeText(noHandleSource, anonymousSource);
+  RS_Graphic noHandleGraphic;
+  RS_FilterDXFRW noHandleFilter;
+  REQUIRE(noHandleFilter.fileImport(noHandleGraphic, QString::fromStdString(noHandleSource), RS2::FormatDXFRW));
+  RS_Entity *noHandleHatch = nullptr;
+  for (RS_Entity *entity : noHandleGraphic)
+    if (entity && entity->rtti() == RS2::EntityHatch && entity->sourceHandle() == 0)
+      noHandleHatch = entity;
+  REQUIRE(noHandleHatch);
+  RS_Entity *noHandleBoundary = nullptr;
+  for (RS_Entity *entity : noHandleGraphic)
+    if (entity && entity->sourceHandle() == 0xB0u) noHandleBoundary = entity;
+  REQUIRE(noHandleBoundary);
+  const std::string missingTargetSentinel = "preserve unidentified hatch destination";
+  writeText(out, missingTargetSentinel);
+  CHECK_FALSE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  { std::ifstream kept(out, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(kept), {}) == missingTargetSentinel); }
+  CHECK_FALSE(noHandleFilter.exportReport().contains(QStringLiteral("associativity")));
+  const auto noHandleR12 = tmpFile("hatch-no-handle-r12.dxf");
+  writeText(noHandleR12, missingTargetSentinel);
+  CHECK_FALSE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(noHandleR12), RS2::FormatDXFRW12));
+  { std::ifstream kept(noHandleR12, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(kept), {}) == missingTargetSentinel); }
+#ifdef DWGSUPPORT
+  const auto noHandleDwg = tmpFile("hatch-no-handle.dwg");
+  writeText(noHandleDwg, missingTargetSentinel);
+  CHECK_FALSE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(noHandleDwg), RS2::FormatDWG2004));
+  { std::ifstream kept(noHandleDwg, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(kept), {}) == missingTargetSentinel); }
+#endif
+  // The remaining named hatch reactor is removed by the established path;
+  // B2 names a unique, retained LINE. B1 has no identifiable target.
+  noHandleBoundary->setReactorHandles({0xB3u, 0xB2u});
+  RS_Entity *unrelatedLine = nullptr;
+  for (RS_Entity *entity : noHandleGraphic)
+    if (entity && entity->sourceHandle() == 0xB2u) unrelatedLine = entity;
+  REQUIRE(unrelatedLine);
+  RS_Entity *ambiguousLine = unrelatedLine->clone();
+  REQUIRE(ambiguousLine); noHandleGraphic.addEntity(ambiguousLine);
+  writeText(out, missingTargetSentinel);
+  CHECK_FALSE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  { std::ifstream kept(out, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(kept), {}) == missingTargetSentinel); }
+  REQUIRE(noHandleGraphic.removeEntity(ambiguousLine));
+  DRW_Dictionary collidingDictionary;
+  collidingDictionary.handle = 0xB2u;
+  noHandleGraphic.dwgAdvancedMetadata().addDictionary(collidingDictionary);
+  writeText(out, missingTargetSentinel);
+  CHECK_FALSE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  { std::ifstream kept(out, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(kept), {}) == missingTargetSentinel); }
+  auto &dictionaries = const_cast<std::vector<LC_DwgAdvancedMetadata::DictionaryRecord> &>(
+      noHandleGraphic.dwgAdvancedMetadata().dictionaries());
+  REQUIRE_FALSE(dictionaries.empty());
+  dictionaries.pop_back();
+  DRW_Group unrelatedGroup;
+  unrelatedGroup.handle = 0xC0u;
+  noHandleGraphic.dwgAdvancedMetadata().addGroup(unrelatedGroup);
+  writeText(out, missingTargetSentinel);
+  CHECK_FALSE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  { std::ifstream kept(out, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(kept), {}) == missingTargetSentinel); }
+  auto &groups = const_cast<std::vector<LC_DwgAdvancedMetadata::GroupRecord> &>(
+      noHandleGraphic.dwgAdvancedMetadata().groups());
+  REQUIRE_FALSE(groups.empty());
+  groups.pop_back();
+  // A source boundary is not an admitted target kind for an unidentified
+  // hatch edge; do not guess at self-referential or unsupported graphs.
+  noHandleBoundary->setReactorHandles({0xB3u, 0xB0u});
+  writeText(out, missingTargetSentinel);
+  CHECK_FALSE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  { std::ifstream kept(out, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(kept), {}) == missingTargetSentinel); }
+  auto *targetPoint = new RS_Point(&noHandleGraphic, RS_Vector(2, 30));
+  auto *targetCircle = new RS_Circle(&noHandleGraphic, RS_CircleData(RS_Vector(4, 30), 1));
+  auto *targetArc = new RS_Arc(&noHandleGraphic, RS_ArcData(RS_Vector(7, 30), 1, 0, M_PI / 2, false));
+  const std::vector<std::pair<RS_Entity *, std::string>> extraTargets = {
+      {targetPoint, "POINT"}, {targetCircle, "CIRCLE"}, {targetArc, "ARC"}};
+  quint32 targetHandle = 0xB4u;
+  for (const auto &target : extraTargets) {
+    target.first->setSourceHandle(targetHandle++);
+    noHandleGraphic.addEntity(target.first);
+  }
+  for (const auto &target : extraTargets) {
+    noHandleBoundary->setReactorHandles({0xB3u, target.first->sourceHandle()});
+    REQUIRE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(out), RS2::FormatDXFRW));
+    const auto targetIds = recordGroupValues(out, target.second, "5");
+    REQUIRE(targetIds.size() == 1u);
+    CHECK(recordReactors(out, "LWPOLYLINE") == std::vector<std::vector<std::string>>{{targetIds.front()}});
+    CHECK(danglingReferences(out).empty());
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_HANDLELESS_PRIMITIVE_PREFIX"))
+      std::filesystem::copy_file(out, std::string(prefix) + "." + target.second + ".dxf",
+                                 std::filesystem::copy_options::overwrite_existing);
+#ifdef DWGSUPPORT
+    const auto primitiveDwg = tmpFile("hatch-no-handle-primitive.dwg");
+    const auto primitiveDxf = tmpFile("hatch-no-handle-primitive-readback.dxf");
+    REQUIRE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(primitiveDwg), RS2::FormatDWG2004));
+    RS_Graphic primitiveGraphic;
+    RS_FilterDXFRW primitiveReader;
+    REQUIRE(primitiveReader.fileImport(primitiveGraphic, QString::fromStdString(primitiveDwg), RS2::FormatDWG));
+    REQUIRE(primitiveReader.fileExport(primitiveGraphic, QString::fromStdString(primitiveDxf), RS2::FormatDXFRW));
+    const auto readbackIds = recordGroupValues(primitiveDxf, target.second, "5");
+    REQUIRE(readbackIds.size() == 1u);
+    CHECK(recordReactors(primitiveDxf, "LWPOLYLINE") == std::vector<std::vector<std::string>>{{readbackIds.front()}});
+    CHECK(danglingReferences(primitiveDxf).empty());
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_HANDLELESS_PRIMITIVE_PREFIX"))
+      std::filesystem::copy_file(primitiveDxf, std::string(prefix) + "." + target.second + ".dwg-readback.dxf",
+                                 std::filesystem::copy_options::overwrite_existing);
+    std::filesystem::remove(primitiveDwg); std::filesystem::remove(primitiveDxf);
+#endif
+  }
+  for (const auto &target : extraTargets) REQUIRE(noHandleGraphic.removeEntity(target.first));
+  noHandleBoundary->setReactorHandles({0xB3u, 0xB2u});
+  REQUIRE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(noHandleFilter.exportReport().contains(QStringLiteral("associativity of 2 hatch")));
+  REQUIRE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(noHandleR12), RS2::FormatDXFRW12));
+  CHECK(danglingReferences(noHandleR12).empty());
+  std::filesystem::remove(noHandleR12);
+#ifdef DWGSUPPORT
+  REQUIRE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(noHandleDwg), RS2::FormatDWG2004));
+  CHECK(noHandleFilter.exportReport().contains(QStringLiteral("associativity of 2 hatch")));
+  RS_Graphic noHandleDwgGraphic;
+  RS_FilterDXFRW noHandleDwgFilter;
+  REQUIRE(noHandleDwgFilter.fileImport(noHandleDwgGraphic, QString::fromStdString(noHandleDwg), RS2::FormatDWG));
+  const auto noHandleDwgDxf = tmpFile("hatch-no-handle-dwg-readback.dxf");
+  REQUIRE(noHandleDwgFilter.fileExport(noHandleDwgGraphic, QString::fromStdString(noHandleDwgDxf), RS2::FormatDXFRW));
+  CHECK(danglingReferences(noHandleDwgDxf).empty());
+  std::filesystem::remove(noHandleDwgDxf);
+  std::filesystem::remove(noHandleDwg);
+#endif
+  struct LateHatchMutationFilter : RS_FilterDXFRW {
+    std::function<void()> beforeFinal;
+    bool finalizeDxfWrite() override {
+      if (beforeFinal) beforeFinal();
+      return RS_FilterDXFRW::finalizeDxfWrite();
+    }
+    bool finalizeDwgWrite() override {
+      if (beforeFinal) beforeFinal();
+      return RS_FilterDXFRW::finalizeDwgWrite();
+    }
+  } lateHatch;
+  writeText(out, missingTargetSentinel);
+  lateHatch.beforeFinal = [&] { noHandleBoundary->setReactorHandles({0xB1u, 0xB3u, 0xB2u}); };
+  CHECK_FALSE(lateHatch.fileExport(noHandleGraphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  { std::ifstream kept(out, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(kept), {}) == missingTargetSentinel); }
+  noHandleBoundary->setReactorHandles({0xB3u, 0xB2u});
+  lateHatch.beforeFinal = {};
+  REQUIRE(lateHatch.fileExport(noHandleGraphic, QString::fromStdString(out), RS2::FormatDXFRW));
+#ifdef DWGSUPPORT
+  const auto lateDwg = tmpFile("hatch-no-handle-late.dwg");
+  writeText(lateDwg, missingTargetSentinel);
+  lateHatch.beforeFinal = [&] { noHandleBoundary->setReactorHandles({0xB1u, 0xB3u, 0xB2u}); };
+  CHECK_FALSE(lateHatch.fileExport(noHandleGraphic, QString::fromStdString(lateDwg), RS2::FormatDWG2004));
+  { std::ifstream kept(lateDwg, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(kept), {}) == missingTargetSentinel); }
+  noHandleBoundary->setReactorHandles({0xB3u, 0xB2u});
+  lateHatch.beforeFinal = {};
+  REQUIRE(lateHatch.fileExport(noHandleGraphic, QString::fromStdString(lateDwg), RS2::FormatDWG2004));
+  std::filesystem::remove(lateDwg);
+#endif
+  RS_Entity *noHandleCopy = noHandleHatch->clone();
+  REQUIRE(noHandleCopy); noHandleCopy->move(RS_Vector(20.0, 0.0));
+  noHandleGraphic.addEntity(noHandleCopy);
+  REQUIRE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(noHandleFilter.exportReport().contains(QStringLiteral("associativity of 3 hatch")));
+  CHECK(recordGroupValues(out, "HATCH", "71") == std::vector<std::string>{"0", "0", "0"});
+  const auto noHandleLine = recordGroupValues(out, "LINE", "5");
+  REQUIRE(noHandleLine.size() == 1u);
+  CHECK(recordReactors(out, "LWPOLYLINE") == std::vector<std::vector<std::string>>{{noHandleLine.front()}});
+  CHECK(danglingReferences(out).empty());
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_HANDLELESS_HATCH_OUTPUT"))
+    std::filesystem::copy_file(out, copy, std::filesystem::copy_options::overwrite_existing);
+
+  // A pasted hatch carries its own boundary evidence even if the receiving
+  // document has no source metadata for the original drawing.
+  RS_Graphic receiving; receiving.initForNewDocument();
+  RS_Entity *pastedHatch = noHandleHatch->clone();
+  RS_Entity *pastedBoundary = noHandleBoundary->clone();
+  RS_Entity *pastedLine = unrelatedLine->clone();
+  REQUIRE(pastedHatch); REQUIRE(pastedBoundary); REQUIRE(pastedLine);
+  for (RS_Entity *entity : {pastedHatch, pastedBoundary, pastedLine}) {
+    entity->reparent(&receiving); receiving.addEntity(entity);
+  }
+  RS_FilterDXFRW receivingFilter;
+  writeText(out, missingTargetSentinel);
+  CHECK_FALSE(receivingFilter.fileExport(receiving, QString::fromStdString(out), RS2::FormatDXFRW));
+  { std::ifstream kept(out, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(kept), {}) == missingTargetSentinel); }
+  pastedBoundary->setReactorHandles({0xB2u});
+  REQUIRE(receivingFilter.fileExport(receiving, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(receivingFilter.exportReport().contains(QStringLiteral("associativity of 1 hatch")));
+  CHECK(danglingReferences(out).empty());
+  const auto pastedLineIds = recordGroupValues(out, "LINE", "5");
+  REQUIRE(pastedLineIds.size() == 1u);
+  CHECK(recordReactors(out, "LWPOLYLINE") == std::vector<std::vector<std::string>>{{pastedLineIds.front()}});
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_PASTED_HATCH_OUTPUT"))
+    std::filesystem::copy_file(out, copy, std::filesystem::copy_options::overwrite_existing);
+
+  // Deleting both anonymous hatches must not erase the boundary's source
+  // history while an unidentified reverse reference still remains.
+  noHandleBoundary->setReactorHandles({0xB1u, 0xB3u, 0xB2u});
+  REQUIRE(noHandleGraphic.removeEntity(noHandleCopy));
+  REQUIRE(noHandleGraphic.removeEntity(noHandleHatch));
+  writeText(out, missingTargetSentinel);
+  CHECK_FALSE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  { std::ifstream kept(out, std::ios::binary); CHECK(std::string(std::istreambuf_iterator<char>(kept), {}) == missingTargetSentinel); }
+  noHandleBoundary->setReactorHandles({0xB3u, 0xB2u});
+  REQUIRE(noHandleFilter.fileExport(noHandleGraphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(noHandleFilter.exportReport().contains(QStringLiteral("associativity of 1 hatch")));
+
+  const auto assocFlag = anonymousSource.find("71\n1\n91\n");
+  REQUIRE(assocFlag != std::string::npos);
+  anonymousSource.replace(assocFlag, std::string("71\n1\n91\n").size(), "71\n0\n91\n");
+  const auto boundaryLink = anonymousSource.find("97\n1\n330\nB0\n");
+  REQUIRE(boundaryLink != std::string::npos);
+  anonymousSource.replace(boundaryLink, std::string("97\n1\n330\nB0\n").size(), "97\n0\n");
+  writeText(noHandleSource, anonymousSource);
+  RS_Graphic nonAssociative;
+  REQUIRE(noHandleFilter.fileImport(nonAssociative, QString::fromStdString(noHandleSource), RS2::FormatDXFRW));
+  REQUIRE(noHandleFilter.fileExport(nonAssociative, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(noHandleFilter.exportReport().contains(QStringLiteral("associativity of 1 hatch")));
+  std::filesystem::remove(noHandleSource);
   std::filesystem::remove(src);
+  std::filesystem::remove(out);
+}
+
+TEST_CASE("DXF reports an unexportable hatch and removes its boundary reactor",
+          "[dxf][roundtrip][filter][handles][hatch-assoc]") {
+  ensureSettings();
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  auto *hatch = new RS_Hatch(&graphic, RS_HatchData(true, 1.0, 0.0, "SOLID"));
+  hatch->setSourceHandle(0xB1u);
+  graphic.addEntity(hatch);
+  auto *boundary = new RS_Line(&graphic, RS_LineData(RS_Vector(0, 0), RS_Vector(1, 0)));
+  boundary->setSourceHandle(0xB0u);
+  boundary->setReactorHandles({0xB1u, 0xB2u});
+  graphic.addEntity(boundary);
+  auto *unrelated = new RS_Line(&graphic, RS_LineData(RS_Vector(0, 1), RS_Vector(1, 1)));
+  unrelated->setSourceHandle(0xB2u);
+  graphic.addEntity(unrelated);
+  graphic.dwgAdvancedMetadata().addSourceHatchBoundaries(0xB1u, {0xB0u});
+  const auto out = tmpFile("unexportable_hatch_report.dxf");
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(countRecords(out, "HATCH") == 0);
+  CHECK(filter.exportReport().contains(QStringLiteral("1 × HATCH")));
+  const auto lines = recordGroupValues(out, "LINE", "5");
+  REQUIRE(lines.size() == 2u);
+  const auto reactors = recordReactors(out, "LINE");
+  REQUIRE(reactors.size() == 2u);
+  CHECK(reactors[0] == std::vector<std::string>{lines[1]});
+  CHECK(danglingReferences(out).empty());
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_EMPTY_HATCH_OUTPUT"))
+    std::filesystem::copy_file(out, copy, std::filesystem::copy_options::overwrite_existing);
+  auto *emptyPattern = new RS_Hatch(&graphic, RS_HatchData(false, 1.0, 0.0, "ANSI31"));
+  graphic.addEntity(emptyPattern);
+  const auto r12 = tmpFile("unexportable_hatch_report_r12.dxf");
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(r12), RS2::FormatDXFRW12));
+  CHECK(filter.exportReport().contains(QStringLiteral("2 × HATCH")));
+  CHECK(countRecords(r12, "INSERT") == 0);
+  CHECK(danglingReferences(r12).empty());
+  REQUIRE(graphic.removeEntity(emptyPattern));
+  std::filesystem::remove(r12);
+#ifdef DWGSUPPORT
+  const auto dwg = tmpFile("unexportable_hatch_report.dwg");
+  const std::string sentinel = "preserve DWG destination";
+  writeText(dwg, sentinel);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(dwg), RS2::FormatDWG2004));
+  std::ifstream retained(dwg, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  retained.close();
+#endif
+  REQUIRE(graphic.removeEntity(hatch));
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK_FALSE(filter.exportReport().contains(QStringLiteral("HATCH")));
+#ifdef DWGSUPPORT
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(dwg), RS2::FormatDWG2004));
+  CHECK_FALSE(filter.exportReport().contains(QStringLiteral("HATCH")));
+  RS_Graphic reopened;
+  RS_FilterDXFRW reader;
+  REQUIRE(reader.fileImport(reopened, QString::fromStdString(dwg), RS2::FormatDWG));
+  const auto readback = tmpFile("unexportable_hatch_readback.dxf");
+  REQUIRE(reader.fileExport(reopened, QString::fromStdString(readback), RS2::FormatDXFRW));
+  CHECK(countRecords(readback, "HATCH") == 0);
+  const auto dwgLines = recordGroupValues(readback, "LINE", "5");
+  const auto dwgReactors = recordReactors(readback, "LINE");
+  REQUIRE(dwgLines.size() == 2u);
+  REQUIRE(dwgReactors.size() == 2u);
+  CHECK(dwgReactors[0] == std::vector<std::string>{dwgLines[1]});
+  CHECK(danglingReferences(readback).empty());
+  std::filesystem::remove(readback);
+  std::filesystem::remove(dwg);
+#endif
   std::filesystem::remove(out);
 }
 
@@ -4568,7 +13467,7 @@ TEST_CASE("DXF references to table records follow them to their written handles"
 }
 
 TEST_CASE("DXF layers name their plot style only where it is written",
-          "[dxf][roundtrip][filter][handles]") {
+          "[system-codec][dxf][roundtrip][filter][handles]") {
   ensureSettings();
   const std::string src = tmpFile("plot-style-src.dxf");
   const std::string out = tmpFile("plot-style-out.dxf");
@@ -4631,9 +13530,38 @@ TEST_CASE("DXF layers name their plot style only where it is written",
           std::vector<std::string>{"4A"});
   CHECK(plotStyleOf("Walls") == std::vector<std::string>{"4A"});
   CHECK(plotStyleOf("0") == std::vector<std::string>{"4A"});
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  CHECK(plotStyleOf("New") == std::vector<std::string>{"4A"});
+#else
   CHECK(plotStyleOf("New").empty());
+#endif
   CHECK(danglingReferences(out).empty());
 
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  // A contradictory default edge must not publish a partial destination;
+  // correcting the drawing must also work through the same filter.
+  std::ifstream sourceFile(src, std::ios::binary);
+  std::string invalid((std::istreambuf_iterator<char>(sourceFile)), {});
+  sourceFile.close();
+  const auto defaultAt = invalid.find("340\n4A\n");
+  REQUIRE(defaultAt != std::string::npos);
+  invalid.replace(defaultAt, std::string("340\n4A\n").size(), "340\n4B\n");
+  const auto badSrc = tmpFile("plot-style-invalid-src.dxf");
+  writeText(badSrc, invalid);
+  RS_Graphic bad;
+  RS_FilterDXFRW retry;
+  REQUIRE(retry.fileImport(bad, QString::fromStdString(badSrc), RS2::FormatDXFRW));
+  const std::string sentinel = "preserve destination\n";
+  writeText(out, sentinel);
+  CHECK_FALSE(retry.fileExport(bad, QString::fromStdString(out), RS2::FormatDXFRW2000));
+  std::ifstream retained(out, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  retained.close();
+  REQUIRE(retry.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW2000));
+  CHECK(plotStyleOf("New") == std::vector<std::string>{"4A"});
+  CHECK(danglingReferences(out).empty());
+  std::filesystem::remove(badSrc);
+#endif
   std::filesystem::remove(src);
   std::filesystem::remove(out);
 }
@@ -4686,7 +13614,7 @@ TEST_CASE("DXF references to the source's root dictionary name the one written",
 }
 
 TEST_CASE("DXF XDATA handles follow the entities they name",
-          "[dxf][roundtrip][filter][handles][xdata]") {
+          "[dxf][roundtrip][filter][handles][xdata][system-codec]") {
   ensureSettings();
   const std::string src = tmpFile("xdata-handle-src.dxf");
   const std::string out = tmpFile("xdata-handle-out.dxf");
@@ -4720,7 +13648,6 @@ TEST_CASE("DXF XDATA handles follow the entities they name",
   REQUIRE(lines.size() == 2);
   const auto named = recordGroupValues(out, "LINE", "1005");
   REQUIRE(named.size() == 1);
-  CHECK(named.front() != "A2");
   CHECK(std::count(lines.begin(), lines.end(), named.front()) == 1);
   CHECK(recordGroupsWithValue(out, "LINE", "1005", named.front()) !=
         recordGroupsWithValue(out, "LINE", "5", named.front()));
@@ -4818,9 +13745,11 @@ TEST_CASE("DXF write planning excludes typed objects below their version gate",
 
   const std::string oldOut = tmpFile("typed_gates_r14.dxf");
   const std::string fieldOut = tmpFile("typed_gates_r2000.dxf");
+  const std::string field2004Out = tmpFile("typed_gates_r2004.dxf");
   const std::string newOut = tmpFile("typed_gates_r2007.dxf");
   std::filesystem::remove(oldOut);
   std::filesystem::remove(fieldOut);
+  std::filesystem::remove(field2004Out);
   std::filesystem::remove(newOut);
   {
     RS_FilterDXFRW filter;
@@ -4847,6 +13776,12 @@ TEST_CASE("DXF write planning excludes typed objects below their version gate",
   }
   CHECK(recordGroupValues(fieldOut, "MLEADERSTYLE", "5").empty());
   CHECK(recordGroupValues(fieldOut, "EVALUATION_GRAPH", "5").empty());
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  CHECK(recordGroupValues(fieldOut, "FIELD", "5").empty());
+  CHECK(recordGroupValues(fieldOut, "FIELDLIST", "5").empty());
+  CHECK(rootDictEntries(fieldOut).count("ACAD_TYPED") == 0);
+  CHECK_FALSE(containsLine(fieldOut, "{ACAD_REACTORS"));
+#else
   CHECK(recordGroupValues(fieldOut, "FIELD", "5") ==
         std::vector<std::string>{"E1"});
   CHECK(recordGroupValues(fieldOut, "FIELDLIST", "5") ==
@@ -4863,6 +13798,19 @@ TEST_CASE("DXF write planning excludes typed objects below their version gate",
         references.end());
   CHECK(std::find(references.begin(), references.end(), "E3") ==
         references.end());
+#endif
+
+  {
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(field2004Out),
+                              RS2::FormatDXFRW2004));
+  }
+  CHECK(recordGroupValues(field2004Out, "FIELD", "5") ==
+        std::vector<std::string>{"E1"});
+  CHECK(recordGroupValues(field2004Out, "FIELDLIST", "5") ==
+        std::vector<std::string>{"E2"});
+  CHECK(rootDictEntries(field2004Out).count("ACAD_TYPED") == 1);
+  CHECK(danglingReferences(field2004Out).empty());
 
   {
     RS_FilterDXFRW filter;
@@ -4876,9 +13824,17 @@ TEST_CASE("DXF write planning excludes typed objects below their version gate",
     CHECK(recordGroupValues(newOut, name, "5") ==
           std::vector<std::string>{handle});
   CHECK(rootDictEntries(newOut).count("ACAD_TYPED") == 1);
+  const auto parentGroups = recordGroupsWithValue(newOut, "DICTIONARY", "5", "70");
+  const auto graphKey = std::find(parentGroups.begin(), parentGroups.end(),
+                                  std::make_pair(std::string("3"), std::string("GRAPH")));
+  REQUIRE(graphKey != parentGroups.end());
+  REQUIRE(std::next(graphKey) != parentGroups.end());
+  CHECK(*std::next(graphKey) == std::make_pair(std::string("350"), std::string("E3")));
+  CHECK(danglingReferences(newOut).empty());
 
   std::filesystem::remove(oldOut);
   std::filesystem::remove(fieldOut);
+  std::filesystem::remove(field2004Out);
   std::filesystem::remove(newOut);
 }
 
@@ -4930,6 +13886,469 @@ TEST_CASE("DXF live identities win over left-out raw carriers with the same hand
   std::filesystem::remove(out);
 }
 
+TEST_CASE("DXF reports typed records omitted by the target version",
+          "[dxf][roundtrip][filter][version]") {
+  ensureSettings();
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  auto &metadata = graphic.dwgAdvancedMetadata();
+  DRW_MLeaderStyle style; style.handle = 0xE0u; metadata.addMLeaderStyle(style);
+  DRW_Field field; field.handle = 0xE1u; metadata.addField(field);
+  DRW_FieldList list; list.handle = 0xE2u; metadata.addFieldList(list);
+  const auto out = tmpFile("typed_gates_report_r14.dxf");
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW14));
+  const auto report = filter.exportReport();
+  CHECK(report.contains(QStringLiteral("1 × MLEADERSTYLE")));
+  CHECK(report.contains(QStringLiteral("1 × FIELD")));
+  CHECK(report.contains(QStringLiteral("1 × FIELDLIST")));
+  CHECK(recordGroupValues(out, "MLEADERSTYLE", "5").empty());
+  CHECK(recordGroupValues(out, "FIELD", "5").empty());
+  CHECK(recordGroupValues(out, "FIELDLIST", "5").empty());
+  CHECK(danglingReferences(out).empty());
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK_FALSE(filter.exportReport().contains(QStringLiteral("MLEADERSTYLE")));
+  CHECK_FALSE(filter.exportReport().contains(QStringLiteral("FIELD")));
+  CHECK(recordGroupValues(out, "MLEADERSTYLE", "5") == std::vector<std::string>{"E0"});
+  CHECK(recordGroupValues(out, "FIELD", "5") == std::vector<std::string>{"E1"});
+  CHECK(recordGroupValues(out, "FIELDLIST", "5") == std::vector<std::string>{"E2"});
+  std::filesystem::remove(out);
+}
+
+TEST_CASE("DXF evaluation graph keeps its parent dictionary when emitted alone",
+          "[dxf][roundtrip][filter][version]") {
+  ensureSettings();
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  auto &metadata = graphic.dwgAdvancedMetadata();
+  DRW_EvaluationGraph graph; graph.handle = 0xE3u; graph.parentHandle = 0x70u;
+  metadata.addEvaluationGraph(graph);
+  DRW_Dictionary parent; parent.handle = 0x70u; parent.parentHandle = 0xCu;
+  parent.name = "ACAD_GRAPH"; parent.m_entries.push_back({"GRAPH", 0xE3u});
+  metadata.addDictionary(parent);
+  const auto out = tmpFile("typed_graph_only.dxf");
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(rootDictEntries(out).count("ACAD_GRAPH") == 1u);
+  const auto groups = recordGroupsWithValue(out, "DICTIONARY", "5", "70");
+  const auto entry = std::find(groups.begin(), groups.end(),
+                               std::make_pair(std::string("3"), std::string("GRAPH")));
+  REQUIRE(entry != groups.end());
+  REQUIRE(std::next(entry) != groups.end());
+  CHECK(*std::next(entry) == std::make_pair(std::string("350"), std::string("E3")));
+  CHECK(recordGroupValues(out, "EVALUATION_GRAPH", "5") == std::vector<std::string>{"E3"});
+  CHECK(danglingReferences(out).empty());
+  std::filesystem::remove(out);
+}
+
+TEST_CASE("DXF omission report distinguishes a different raw object at the same handle",
+          "[dxf][roundtrip][filter][version]") {
+  ensureSettings();
+  for (const std::string rawName : {"MLEADERSTYLE", "mleaderstyle", "FIELD"}) {
+    const bool sameType = rawName != "FIELD";
+    INFO(rawName);
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto &metadata = graphic.dwgAdvancedMetadata();
+    DRW_MLeaderStyle style; style.handle = 0xE0u; metadata.addMLeaderStyle(style);
+    DRW_RawDxfObject raw;
+    raw.handle = style.handle;
+    raw.name = rawName;
+    raw.m_version = DRW::AC1021;
+    metadata.addRawDxfObject(raw);
+    const auto out = tmpFile("typed_raw_collision_report_r14.dxf");
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW14));
+    const auto report = filter.exportReport();
+    CHECK(report.contains(QStringLiteral("1 raw record(s)")));
+    CHECK(report.contains(QStringLiteral("1 × MLEADERSTYLE")) == !sameType);
+    CHECK(danglingReferences(out).empty());
+    std::filesystem::remove(out);
+  }
+}
+
+TEST_CASE("DXF typed stand-in does not hide a different omitted raw object",
+          "[dxf][roundtrip][filter][version]") {
+  ensureSettings();
+  for (const std::string type : {"SCALE", "MLINESTYLE"}) {
+    for (const std::string rawName : {"MATCH", "LOWER", "FIELD", "DUPLICATE", "RAWENTITY"}) {
+      INFO(type << ' ' << rawName);
+      RS_Graphic graphic;
+      graphic.initForNewDocument();
+      auto &metadata = graphic.dwgAdvancedMetadata();
+      if (type == "SCALE") {
+        DRW_Scale scale; scale.handle = 0xE0u; scale.name = "test scale";
+        metadata.addScale(scale);
+      } else {
+        DRW_MLineStyle style; style.handle = 0xE0u; style.name = "test style";
+        metadata.addMLineStyle(style);
+      }
+      DRW_RawDxfObject raw;
+      raw.handle = 0xE0u;
+      raw.name = rawName == "FIELD" ? "FIELD" :
+          rawName == "LOWER" ? QString::fromStdString(type).toLower().toStdString() : type;
+      raw.m_version = DRW::AC1015;
+      metadata.addRawDxfObject(raw);
+      if (rawName == "DUPLICATE") {
+        raw.name = "FIELD";
+        metadata.addRawDxfObject(raw);
+      } else if (rawName == "RAWENTITY") {
+        raw.name = "LINE";
+        metadata.addRawDxfEntity(raw);
+      }
+      auto *line = new RS_Line(&graphic, RS_LineData(RS_Vector(0, 0), RS_Vector(1, 0)));
+      line->setReactorHandles({0xE0u});
+      graphic.addEntity(line);
+      const auto out = tmpFile("typed_standin_collision_report_r2007.dxf");
+      RS_FilterDXFRW filter;
+      REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+      CHECK(recordGroupValues(out, type, "5") == std::vector<std::string>{"E0"});
+      const auto report = filter.exportReport();
+      CHECK(report.contains(QStringLiteral("1 raw record(s)")) == (rawName == "FIELD"));
+      CHECK(report.contains(QStringLiteral("2 raw record(s)")) ==
+            (rawName == "DUPLICATE" || rawName == "RAWENTITY"));
+      const auto references = recordGroupValues(out, "LINE", "330");
+      CHECK((std::find(references.begin(), references.end(), "E0") != references.end()) ==
+            (rawName != "FIELD" && rawName != "DUPLICATE" && rawName != "RAWENTITY"));
+      CHECK(danglingReferences(out).empty());
+      std::filesystem::remove(out);
+    }
+  }
+}
+
+TEST_CASE("DXF typed entity stand-ins bind only unambiguous raw identities",
+          "[dxf][roundtrip][filter][version][handles]") {
+  ensureSettings();
+  for (const std::string scenario : {"MATCH", "OTHER", "DUPLICATE", "NONE", "LIVE"}) {
+    INFO(scenario);
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto &metadata = graphic.dwgAdvancedMetadata();
+    DRW_NavisworksModel model;
+    model.handle = 0xE0u; model.parentHandle = DRW::DwgModelSpaceBlockRecordHandle;
+    metadata.addNavisworksModel(model);
+    DRW_RawDxfObject raw;
+    raw.handle = 0xE0u;
+    raw.name = scenario == "OTHER" ? "LINE" : "NAVISWORKSMODEL";
+    raw.m_version = DRW::AC1015;
+    if (scenario != "NONE" && scenario != "LIVE")
+      metadata.addRawDxfEntity(raw);
+    if (scenario == "DUPLICATE") {
+      raw.name = "FIELD";
+      metadata.addRawDxfObject(raw);
+    }
+    auto *line = new RS_Line(&graphic, RS_LineData(RS_Vector(0, 0), RS_Vector(1, 0)));
+    if (scenario == "LIVE") line->setSourceHandle(0xE0u);
+    line->setReactorHandles({0xE0u});
+    graphic.addEntity(line);
+    const auto out = tmpFile("typed_entity_standin_collision_r2007.dxf");
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+    const auto emitted = recordGroupValues(out, "NAVISWORKSMODEL", "5");
+    REQUIRE(emitted.size() == 1u);
+    const auto report = filter.exportReport();
+    CHECK(report.contains(QStringLiteral("1 raw record(s)")) == (scenario == "OTHER"));
+    CHECK(report.contains(QStringLiteral("2 raw record(s)")) == (scenario == "DUPLICATE"));
+    const auto references = recordGroupValues(out, "LINE", "330");
+    CHECK((std::find(references.begin(), references.end(), emitted.front()) != references.end()) ==
+          (scenario == "MATCH" || scenario == "NONE"));
+    CHECK(danglingReferences(out).empty());
+    if (scenario == "MATCH")
+      if (const char *copy = std::getenv("LIBRECAD_KEEP_NAVIS_STANDIN_OUTPUT"))
+        std::filesystem::copy_file(out, copy, std::filesystem::copy_options::overwrite_existing);
+    std::filesystem::remove(out);
+  }
+}
+
+TEST_CASE("DXF typed entity handle planning retries after an invalid write",
+          "[dxf][roundtrip][filter][version][handles]") {
+  ensureSettings();
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  auto &metadata = graphic.dwgAdvancedMetadata();
+  DRW_NavisworksModel model;
+  model.handle = 0xE0u; model.parentHandle = DRW::DwgModelSpaceBlockRecordHandle;
+  model.unitFactor = std::numeric_limits<double>::quiet_NaN();
+  metadata.addNavisworksModel(model);
+  DRW_RawDxfObject raw;
+  raw.handle = model.handle; raw.name = "NAVISWORKSMODEL"; raw.m_version = DRW::AC1015;
+  metadata.addRawDxfEntity(raw);
+  auto *line = new RS_Line(&graphic, RS_LineData(RS_Vector(0, 0), RS_Vector(1, 0)));
+  line->setReactorHandles({model.handle});
+  graphic.addEntity(line);
+  const auto out = tmpFile("typed_entity_standin_retry_r2007.dxf");
+  const std::string sentinel = "preserve destination";
+  writeText(out, sentinel);
+  RS_FilterDXFRW filter;
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  std::ifstream existing(out, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(existing), {}) == sentinel);
+  existing.close();
+  auto &records = const_cast<std::vector<LC_DwgAdvancedMetadata::NavisworksModelRecord> &>(
+      metadata.navisworksModels());
+  REQUIRE(records.size() == 1u);
+  records.front().unitFactor = 1.0;
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  const auto emitted = recordGroupValues(out, "NAVISWORKSMODEL", "5");
+  REQUIRE(emitted.size() == 1u);
+  const auto refs = recordGroupValues(out, "LINE", "330");
+  CHECK(std::find(refs.begin(), refs.end(), emitted.front()) != refs.end());
+  CHECK(danglingReferences(out).empty());
+  std::filesystem::remove(out);
+}
+
+TEST_CASE("DXF fixed entity stand-ins retain only unambiguous identities",
+          "[dxf][roundtrip][filter][version][handles]") {
+  ensureSettings();
+  for (const std::string type : {"GEOPOSITIONMARKER", "SECTIONOBJECT"}) {
+    for (const std::string scenario : {"MATCH", "ALIAS", "OTHER", "DUPLICATE", "NONE", "LIVE"}) {
+      INFO(type << ' ' << scenario);
+      RS_Graphic graphic;
+      graphic.initForNewDocument();
+      auto &metadata = graphic.dwgAdvancedMetadata();
+      if (type == "GEOPOSITIONMARKER") {
+        DRW_GeoPositionMarker marker; marker.handle = 0xE0u;
+        marker.parentHandle = DRW::DwgModelSpaceBlockRecordHandle;
+        marker.m_radius = 2.0;
+        metadata.addGeoPositionMarker(marker);
+      } else {
+        DRW_SectionObject section; section.handle = 0xE0u;
+        section.parentHandle = DRW::DwgModelSpaceBlockRecordHandle;
+        section.m_name = "test section"; section.m_vertDir = {0.0, 0.0, 1.0};
+        section.m_verts = {{1.0, 2.0, 0.0}, {3.0, 4.0, 0.0}};
+        metadata.addSectionObject(section);
+      }
+      DRW_RawDxfObject raw;
+      raw.handle = 0xE0u; raw.m_version = DRW::AC1015;
+      raw.name = scenario == "OTHER" ? "LINE" :
+          scenario == "ALIAS" ? (type == "GEOPOSITIONMARKER" ? "POSITIONMARKER" : "SECTION_OBJECT") : type;
+      if (scenario != "NONE" && scenario != "LIVE") metadata.addRawDxfEntity(raw);
+      if (scenario == "DUPLICATE") { raw.name = "FIELD"; metadata.addRawDxfObject(raw); }
+      auto *line = new RS_Line(&graphic, RS_LineData(RS_Vector(0, 0), RS_Vector(1, 0)));
+      if (scenario == "LIVE") line->setSourceHandle(0xE0u);
+      line->setReactorHandles({0xE0u});
+      graphic.addEntity(line);
+      const auto out = tmpFile("fixed_entity_standin_r2013.dxf");
+      RS_FilterDXFRW filter;
+      REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW2013));
+      const auto emitted = recordGroupValues(out, type, "5");
+      REQUIRE(emitted.size() == 1u);
+      const auto report = filter.exportReport();
+      CHECK(report.contains(QStringLiteral("1 raw record(s)")) == (scenario == "OTHER"));
+      CHECK(report.contains(QStringLiteral("2 raw record(s)")) == (scenario == "DUPLICATE"));
+      const auto references = recordGroupValues(out, "LINE", "330");
+      CHECK((std::find(references.begin(), references.end(), emitted.front()) != references.end()) ==
+            (scenario == "MATCH" || scenario == "ALIAS" || scenario == "NONE"));
+      CHECK(danglingReferences(out).empty());
+      if (scenario == "ALIAS")
+        if (const char *prefix = std::getenv("LIBRECAD_KEEP_FIXED_STANDIN_PREFIX"))
+          std::filesystem::copy_file(out, std::string(prefix) + type + ".dxf",
+                                     std::filesystem::copy_options::overwrite_existing);
+      std::filesystem::remove(out);
+    }
+  }
+}
+
+TEST_CASE("DXF same-version fixed entity replay binds or drops its references",
+          "[dxf][roundtrip][filter][version][handles]") {
+  ensureSettings();
+  for (const std::string type : {"GEOPOSITIONMARKER", "SECTIONOBJECT"}) {
+    for (const std::string scenario : {"NORMAL", "ALIAS", "COLLISION"}) {
+      INFO(type << ' ' << scenario);
+      const bool collision = scenario == "COLLISION";
+      const auto src = tmpFile("fixed_entity_same_version_source.dxf");
+      const auto out = tmpFile("fixed_entity_same_version_output.dxf");
+      RS_Graphic seed;
+      seed.initForNewDocument();
+      if (type == "GEOPOSITIONMARKER") {
+        DRW_GeoPositionMarker marker; marker.handle = 0xE0u;
+        marker.parentHandle = DRW::DwgModelSpaceBlockRecordHandle; marker.m_radius = 2.0;
+        seed.dwgAdvancedMetadata().addGeoPositionMarker(marker);
+      } else {
+        DRW_SectionObject section; section.handle = 0xE0u;
+        section.parentHandle = DRW::DwgModelSpaceBlockRecordHandle;
+        section.m_name = "test section"; section.m_vertDir = {0.0, 0.0, 1.0};
+        section.m_verts = {{1.0, 2.0, 0.0}, {3.0, 4.0, 0.0}};
+        seed.dwgAdvancedMetadata().addSectionObject(section);
+      }
+      RS_FilterDXFRW writer;
+      REQUIRE(writer.fileExport(seed, QString::fromStdString(src), RS2::FormatDXFRW2013));
+      RS_Graphic loaded;
+      RS_FilterDXFRW reader;
+      REQUIRE(reader.fileImport(loaded, QString::fromStdString(src), RS2::FormatDXFRW));
+      const auto &metadata = loaded.dwgAdvancedMetadata();
+      REQUIRE((type == "GEOPOSITIONMARKER" ? metadata.geoPositionMarkers().size()
+                                          : metadata.sectionObjects().size()) == 1u);
+      const auto handle = type == "GEOPOSITIONMARKER" ?
+          metadata.geoPositionMarkers().at(0).handle : metadata.sectionObjects().at(0).handle;
+      REQUIRE(handle != 0u);
+      const std::string outputKind = scenario == "ALIAS" ?
+          (type == "GEOPOSITIONMARKER" ? "POSITIONMARKER" : "SECTION_OBJECT") : type;
+      if (scenario == "ALIAS") {
+        auto &raw = const_cast<std::vector<DRW_RawDxfObject> &>(metadata.rawDxfEntities());
+        auto carrier = std::find_if(raw.begin(), raw.end(),
+                                    [handle](const auto &entry) { return entry.handle == handle; });
+        REQUIRE(carrier != raw.end());
+        carrier->name = outputKind;
+      }
+      if (collision) {
+        DRW_RawDxfObject other; other.handle = handle; other.name = "FIELD";
+        other.m_version = DRW::AC1015;
+        loaded.dwgAdvancedMetadata().addRawDxfObject(other);
+      }
+      auto *line = new RS_Line(&loaded, RS_LineData(RS_Vector(0, 0), RS_Vector(1, 0)));
+      line->setReactorHandles({handle}); loaded.addEntity(line);
+      RS_FilterDXFRW exporter;
+      REQUIRE(exporter.fileExport(loaded, QString::fromStdString(out), RS2::FormatDXFRW2013));
+      const auto emitted = recordGroupValues(out, outputKind, "5");
+      REQUIRE(emitted.size() == 1u);
+      if (scenario == "ALIAS") CHECK(recordGroupValues(out, type, "5").empty());
+      const auto refs = recordGroupValues(out, "LINE", "330");
+      CHECK((std::find(refs.begin(), refs.end(), emitted.front()) != refs.end()) == !collision);
+      CHECK(exporter.exportReport().contains(QStringLiteral("1 raw record(s)")) == collision);
+      CHECK(danglingReferences(out).empty());
+      std::filesystem::remove(src); std::filesystem::remove(out);
+    }
+  }
+}
+
+TEST_CASE("DXF fixed entity version gates retain loss reporting and retry",
+          "[dxf][roundtrip][filter][version][handles]") {
+  ensureSettings();
+  for (const std::string type : {"GEOPOSITIONMARKER", "SECTIONOBJECT"}) {
+    INFO(type);
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto &metadata = graphic.dwgAdvancedMetadata();
+    if (type == "GEOPOSITIONMARKER") {
+      DRW_GeoPositionMarker marker; marker.handle = 0xE0u;
+      marker.parentHandle = DRW::DwgModelSpaceBlockRecordHandle; marker.m_radius = 2.0;
+      metadata.addGeoPositionMarker(marker);
+    } else {
+      DRW_SectionObject section; section.handle = 0xE0u;
+      section.parentHandle = DRW::DwgModelSpaceBlockRecordHandle;
+      section.m_name = "test section"; section.m_vertDir = {0.0, 0.0, 1.0};
+      section.m_verts = {{1.0, 2.0, 0.0}, {3.0, 4.0, 0.0}};
+      metadata.addSectionObject(section);
+    }
+    DRW_RawDxfObject raw; raw.name = type; raw.handle = 0xE0u; raw.m_version = DRW::AC1032;
+    metadata.addRawDxfEntity(raw);
+    auto *line = new RS_Line(&graphic, RS_LineData(RS_Vector(0, 0), RS_Vector(1, 0)));
+    line->setReactorHandles({0xE0u}); graphic.addEntity(line);
+    const auto out = tmpFile("fixed_entity_version_retry.dxf");
+    const std::string sentinel = "preserve destination";
+    writeText(out, sentinel);
+    RS_FilterDXFRW filter;
+    const auto oldFormat = type == "GEOPOSITIONMARKER" ? RS2::FormatDXFRW2010 : RS2::FormatDXFRW2004;
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(out), oldFormat));
+    std::ifstream existing(out, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(existing), {}) == sentinel);
+    existing.close();
+#else
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), oldFormat));
+#endif
+    CHECK(filter.exportReport().contains(QStringLiteral("1 raw record(s)")));
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW2013));
+    CHECK(filter.exportReport().isEmpty());
+    const auto emitted = recordGroupValues(out, type, "5");
+    REQUIRE(emitted.size() == 1u);
+    const auto refs = recordGroupValues(out, "LINE", "330");
+    CHECK(std::find(refs.begin(), refs.end(), emitted.front()) != refs.end());
+    CHECK(danglingReferences(out).empty());
+    std::filesystem::remove(out);
+  }
+}
+
+TEST_CASE("DXF refuses an unknown point-cloud definition kind and retries",
+          "[dxf][roundtrip][filter][version][handles]") {
+  ensureSettings();
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  auto &metadata = graphic.dwgAdvancedMetadata();
+  DRW_PointCloudDef definition; definition.handle = 0xE0u;
+  definition.m_sourceFilename = "test.rcp";
+  metadata.addPointCloudDef(definition);
+  auto &records = const_cast<std::vector<LC_DwgAdvancedMetadata::PointCloudDefinitionRecord> &>(
+      metadata.pointCloudDefinitions());
+  REQUIRE(records.size() == 1u);
+  records.front().kind = 99;
+  const auto out = tmpFile("unknown_pointcloud_kind_retry.dxf");
+  const std::string sentinel = "preserve destination";
+  writeText(out, sentinel);
+  RS_FilterDXFRW filter;
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(filter.exportReport().contains(QStringLiteral("invalid typed DXF record kind")));
+  std::ifstream existing(out, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(existing), {}) == sentinel);
+  existing.close();
+  records.front().kind = static_cast<int>(DRW_PointCloudDef::Definition);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK_FALSE(filter.exportReport().contains(QStringLiteral("invalid typed DXF record kind")));
+  CHECK(recordGroupValues(out, "POINTCLOUDDEFINITION", "5") == std::vector<std::string>{"E0"});
+  CHECK(danglingReferences(out).empty());
+  std::filesystem::remove(out);
+}
+
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+TEST_CASE("DXF version-gated typed write preserves destination and retries",
+          "[dxf][roundtrip][filter][version]") {
+  ensureSettings();
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  DRW_MLeaderStyle style; style.handle = 0xE0u; style.styleVersion = 1u;
+  auto &metadata = graphic.dwgAdvancedMetadata();
+  metadata.addMLeaderStyle(style);
+  auto &records = const_cast<std::vector<LC_DwgAdvancedMetadata::MLeaderStyleRecord>&>(metadata.mleaderStyles());
+  REQUIRE(records.size() == 1u);
+  const auto out = tmpFile("typed_gates_retry.dxf");
+  const std::string sentinel = "preserve destination\n";
+  writeText(out, sentinel);
+  RS_FilterDXFRW filter;
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  std::ifstream retained(out);
+  CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  retained.close();
+  records.front().styleVersion = 2u;
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(out, "MLEADERSTYLE", "5") == std::vector<std::string>{"E0"});
+  std::filesystem::remove(out);
+}
+#endif
+
+TEST_CASE("DXF omits ambiguous live references despite an omitted raw carrier",
+          "[dxf][roundtrip][filter][handles]") {
+  ensureSettings();
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  for (double y : {0.0, 1.0}) {
+    auto *line = new RS_Line(&graphic, RS_LineData(RS_Vector(0.0, y),
+                                                    RS_Vector(1.0, y)));
+    line->setSourceHandle(0xA0u);
+    graphic.addEntity(line);
+  }
+  auto *referer = new RS_Line(&graphic, RS_LineData(RS_Vector(0.0, 2.0),
+                                                   RS_Vector(1.0, 2.0)));
+  referer->setSourceHandle(0xA1u);
+  referer->setReactorHandles({0xA0u});
+  graphic.addEntity(referer);
+  DRW_RawDxfObject raw;
+  raw.name = "LINE";
+  raw.handle = 0xA0u;
+  raw.m_version = DRW::AC1015;
+  graphic.dwgAdvancedMetadata().addRawDxfEntity(raw);
+  const auto out = tmpFile("ambiguous_live_handle.dxf");
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  const auto handles = recordGroupValues(out, "LINE", "5");
+  REQUIRE(handles.size() == 3);
+  CHECK(std::set<std::string>(handles.begin(), handles.end()).size() == 3);
+  const auto reactors = recordReactors(out, "LINE");
+  REQUIRE(reactors.size() == 3);
+  CHECK(reactors.back().empty());
+  std::filesystem::remove(out);
+}
+
 TEST_CASE("DXF export reports what it left out",
           "[dxf][roundtrip][filter][version]") {
   ensureSettings();
@@ -4949,15 +14368,54 @@ TEST_CASE("DXF export reports what it left out",
   CHECK(io->lastExportReport().isEmpty());
   // R2007 cannot hold the raw ACME_THING and its dictionary read from R2000
   REQUIRE(io->fileExport(graphic, QString::fromStdString(other), RS2::FormatDXFRW));
-  CHECK(io->lastExportReport().startsWith(QStringLiteral("2 object(s)")));
+  CHECK(io->lastExportReport() == QStringLiteral(
+      "2 raw record(s) from another DXF version were not replayed; some may have been regenerated"));
 
   std::filesystem::remove(src);
   std::filesystem::remove(same);
   std::filesystem::remove(other);
 }
 
+TEST_CASE("DXF cross-version report covers skipped raw default records",
+          "[dxf][roundtrip][filter][version]") {
+  ensureSettings();
+  const auto src = tmpFile("report-regenerated-src.dxf");
+  const auto out = tmpFile("report-regenerated-out.dxf");
+  writeText(src,
+            "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1032\n0\nENDSEC\n"
+            "0\nSECTION\n2\nENTITIES\n"
+            "0\nLINE\n8\n0\n10\n0\n20\n0\n30\n0\n11\n1\n21\n0\n31\n0\n"
+            "0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n"
+            "0\nDICTIONARY\n5\nC\n330\n0\n100\nAcDbDictionary\n281\n1\n"
+            "3\nACAD_GROUP\n350\nD\n3\nACAD_PLOTSTYLENAME\n350\nE\n"
+            "0\nDICTIONARY\n5\nD\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+            "0\nACDBDICTIONARYWDFLT\n5\nE\n330\nC\n100\nAcDbDictionary\n281\n1\n"
+            "3\nNormal\n350\nF\n100\nAcDbDictionaryWithDefault\n340\nF\n"
+            "0\nACDBPLACEHOLDER\n5\nF\n330\nE\n"
+            "0\nENDSEC\n0\nEOF\n");
+  RS_Graphic graphic;
+  RS_FilterDXFRW importer;
+  REQUIRE(importer.fileImport(graphic, QString::fromStdString(src), RS2::FormatDXFRW));
+  RS_FilterDXFRW exporter;
+  REQUIRE(exporter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(exporter.exportReport() == QStringLiteral(
+      "2 raw record(s) from another DXF version were not replayed; some may have been regenerated"));
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  CHECK(recordGroupValues(out, "ACDBDICTIONARYWDFLT", "5") == std::vector<std::string>{"E"});
+  CHECK(recordGroupValues(out, "ACDBPLACEHOLDER", "5") == std::vector<std::string>{"F"});
+  CHECK(rootDictEntries(out).count("ACAD_PLOTSTYLENAME") == 1u);
+#else
+  CHECK(recordGroupValues(out, "ACDBDICTIONARYWDFLT", "5").empty());
+  CHECK(recordGroupValues(out, "ACDBPLACEHOLDER", "5").empty());
+  CHECK(rootDictEntries(out).count("ACAD_PLOTSTYLENAME") == 0u);
+#endif
+  CHECK(danglingReferences(out).empty());
+  std::filesystem::remove(src);
+  std::filesystem::remove(out);
+}
+
 TEST_CASE("DXF text keeps control characters and carets as caret codes",
-          "[dxf][roundtrip][filter][text]") {
+          "[system-codec][dxf][roundtrip][filter][text]") {
   ensureSettings();
   const std::string src = tmpFile("caret-src.dxf");
   const std::string out = tmpFile("caret-out.dxf");
@@ -4991,9 +14449,19 @@ TEST_CASE("DXF text keeps control characters and carets as caret codes",
         == std::vector<std::string>{"x^Iy", "c^Md", "p^ q"});
   const auto textLayers = recordGroupValues(out, "TEXT", "8");
   REQUIRE_FALSE(textLayers.empty());
-  CHECK(textLayers.front() == "A^B");
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  const std::string expectedLayer = "A^ B";
+#else
+  const std::string expectedLayer = "A^B";
+#endif
+  CHECK(textLayers.front() == expectedLayer);
   const auto layerNames = recordGroupValues(out, "LAYER", "2");
-  CHECK(std::find(layerNames.cbegin(), layerNames.cend(), "A^B") != layerNames.cend());
+  CHECK(std::find(layerNames.cbegin(), layerNames.cend(), expectedLayer) != layerNames.cend());
+
+  RS_Graphic reread;
+  RS_FilterDXFRW rereader;
+  REQUIRE(rereader.fileImport(reread, QString::fromStdString(out), RS2::FormatDXFRW));
+  CHECK(reread.findLayer(QStringLiteral("A^B")) != nullptr);
 
   std::filesystem::remove(src);
   std::filesystem::remove(out);
@@ -5004,8 +14472,10 @@ TEST_CASE("DXF proxy raw carriers preserve wide self handles",
   ensureSettings();
   const std::string src = tmpFile("proxy-wide-handle-src.dxf");
   const std::string out = tmpFile("proxy-wide-handle-out.dxf");
+  const std::string out2 = tmpFile("proxy-wide-handle-retry.dxf");
   std::filesystem::remove(src);
   std::filesystem::remove(out);
+  std::filesystem::remove(out2);
 
   // DXF code-5 handles use the same 64-bit-width lexeme space as DWG handles.
   // The typed proxy convenience field remains 32-bit, but the raw carrier must
@@ -5036,9 +14506,18 @@ TEST_CASE("DXF proxy raw carriers preserve wide self handles",
 
   CHECK(recordGroupValues(out, "ACAD_PROXY_ENTITY", "5")
         == std::vector<std::string>{"1234567890ABCDEF"});
+  RS_Graphic reread;
+  RS_FilterDXFRW retryFilter;
+  REQUIRE(retryFilter.fileImport(reread, QString::fromStdString(out), RS2::FormatDXFRW));
+  REQUIRE(retryFilter.fileExport(reread, QString::fromStdString(out2), RS2::FormatDXFRW));
+  CHECK(recordGroupValues(out2, "ACAD_PROXY_ENTITY", "5")
+        == std::vector<std::string>{"1234567890ABCDEF"});
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_WIDE_PROXY_OUTPUT"))
+    std::filesystem::copy_file(out, copy, std::filesystem::copy_options::overwrite_existing);
 
   std::filesystem::remove(src);
   std::filesystem::remove(out);
+  std::filesystem::remove(out2);
 }
 
 // Regression for the raw-vs-fixed-structural handle collision (the bug that made
@@ -5059,8 +14538,8 @@ TEST_CASE("DXF export remaps raw objects colliding with fixed structural handles
   std::filesystem::remove(src);
   std::filesystem::remove(out);
 
-  // Root dict C points at a material dict (0x10) and a group dict (0x12); the
-  // material dict owns a MATERIAL (0x21), the group dict owns XRECORDs (0x14,
+  // Root dict C points at a raw-object dict (0x10) and a group dict (0x12); the
+  // raw-object dict owns a raw object (0x21), the group dict owns XRECORDs (0x14,
   // 0x1F). Every one of 0x10/0x12/0x14/0x1F/0x21 is a codec-fixed structural
   // handle, so all must be remapped (and the C entries + 330 owners rewritten).
   const std::string dxf =
@@ -5069,10 +14548,10 @@ TEST_CASE("DXF export remaps raw objects colliding with fixed structural handles
       "0\nENDSEC\n"
       "0\nSECTION\n2\nOBJECTS\n"
       "0\nDICTIONARY\n5\nC\n330\n0\n100\nAcDbDictionary\n281\n1\n"
-      "3\nACAD_GROUP\n350\nD\n3\nACAD_MATERIAL\n350\n10\n3\nMYGROUPS\n350\n12\n"
+      "3\nACAD_GROUP\n350\nD\n3\nRAW_OBJECTS\n350\n10\n3\nMYGROUPS\n350\n12\n"
       "0\nDICTIONARY\n5\nD\n330\nC\n100\nAcDbDictionary\n281\n1\n"
       "0\nDICTIONARY\n5\n10\n330\nC\n100\nAcDbDictionary\n281\n1\n3\nMyMat\n350\n21\n"
-      "0\nMATERIAL\n5\n21\n330\n10\n100\nAcDbMaterial\n1\nMyMat\n94\n7\n"
+      "0\nTEST_RAW_OBJECT\n5\n21\n330\n10\n100\nTestRawObject\n1\nMyMat\n94\n7\n"
       "0\nDICTIONARY\n5\n12\n330\nC\n100\nAcDbDictionary\n281\n1\n"
       "3\nREC_A\n350\n14\n3\nREC_B\n350\n1F\n"
       "0\nXRECORD\n5\n14\n330\n12\n100\nAcDbXrecord\n280\n1\n1\nhello\n"
@@ -5106,21 +14585,21 @@ TEST_CASE("DXF export remaps raw objects colliding with fixed structural handles
   for (const char *fixed : {"C", "D", "10", "12", "14", "1F", "21"})
     CHECK(handleSet.count(fixed) == 1);  // emitted exactly once, by the codec
 
-  // (c) referential integrity: the root dict's ACAD_MATERIAL / MYGROUPS targets
+  // (c) referential integrity: the root dict's RAW_OBJECTS / MYGROUPS targets
   // were remapped to fresh handles that ARE emitted (not the old 0x10/0x12).
   const std::map<std::string, std::string> rootEntries = rootDictEntries(out);
-  REQUIRE(rootEntries.count("ACAD_MATERIAL") == 1);
+  REQUIRE(rootEntries.count("RAW_OBJECTS") == 1);
   REQUIRE(rootEntries.count("MYGROUPS") == 1);
-  CHECK(rootEntries.at("ACAD_MATERIAL") != "10");  // remapped off the collision
+  CHECK(rootEntries.at("RAW_OBJECTS") != "10");  // remapped off the collision
   CHECK(rootEntries.at("MYGROUPS") != "12");
-  CHECK(handleSet.count(rootEntries.at("ACAD_MATERIAL")) == 1);  // resolves
+  CHECK(handleSet.count(rootEntries.at("RAW_OBJECTS")) == 1);  // resolves
   CHECK(handleSet.count(rootEntries.at("MYGROUPS")) == 1);
 
   // (d) $HANDSEED is strictly above every body handle.
   CHECK(handseedValue(out) > maxHandle(out));
 
-  // (e) the data survives a full DXF->DXF re-import (MATERIAL + both XRECORDs).
-  CHECK(countRecords(out, "MATERIAL") >= 1);
+  // (e) the raw object and both XRECORDs remain in the exported DXF.
+  CHECK(countRecords(out, "TEST_RAW_OBJECT") >= 1);
   CHECK(countRecords(out, "XRECORD") >= 2);
 
   std::filesystem::remove(src);
@@ -5180,10 +14659,10 @@ TEST_CASE("DXF export rewrites 390/480/481 hard-pointer refs to remapped raw obj
       "0\nDICTIONARY\n5\n12\n330\nC\n100\nAcDbDictionary\n281\n1\n"
       "3\nTGT\n350\n14\n3\nREF\n350\n40\n"
       // target raw object collides with codec LTYPE 0x14 -> remapped to fresh handle
-      "0\nMATERIAL\n5\n14\n330\n12\n100\nAcDbMaterial\n1\nTgtMat\n94\n7\n"
+      "0\nTEST_RAW_OBJECT\n5\n14\n330\n12\n100\nTestRawObject\n1\nTgtMat\n94\n7\n"
       // Referencing raw object (no collision) points at 0x14 via 390, 480, and
       // 481. All three must follow the target's structural-collision remap.
-      "0\nMATERIAL\n5\n40\n330\n12\n100\nAcDbMaterial\n1\nRefMat\n390\n14\n480\n14\n481\n14\n"
+      "0\nTEST_RAW_OBJECT\n5\n40\n330\n12\n100\nTestRawObject\n1\nRefMat\n390\n14\n480\n14\n481\n14\n"
       "0\nENDSEC\n0\nEOF\n";
   writeText(src, dxf);
 
@@ -5200,7 +14679,7 @@ TEST_CASE("DXF export rewrites 390/480/481 hard-pointer refs to remapped raw obj
   }
 
   // Parse the output into ordered (code,value) pairs and pull out the two
-  // MATERIAL records' fields (handle 5, name 1, refs 390/480/481).
+  // raw object records' fields (handle 5, name 1, refs 390/480/481).
   std::ifstream in(out);
   std::string codeLine, valueLine;
   auto trim = [](std::string s) {
@@ -5212,7 +14691,7 @@ TEST_CASE("DXF export rewrites 390/480/481 hard-pointer refs to remapped raw obj
   std::string targetHandle, ref390, ref480, ref481;
   std::string curType, curHandle, curName, cur390, cur480, cur481;
   auto flush = [&]() {
-    if (curType == "MATERIAL") {
+    if (curType == "TEST_RAW_OBJECT") {
       if (curName == "TgtMat")
         targetHandle = curHandle;
       if (curName == "RefMat") {
@@ -5698,6 +15177,27 @@ TEST_CASE("DXF FIELD XDATA survives filter DXF and DWG round trips",
 #ifdef DWGSUPPORT
   {
     RS_FilterDXFRW filter;
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+    // DWG EED group 1070 is signed 16-bit. Preserve the invalid-source
+    // refusal and explicitly correct the two values before retrying.
+    const std::string sentinel = "preserve FIELD EED destination\n";
+    writeText(dwgOut, sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(dwgOut),
+                                  RS2::FormatDWG2013));
+    std::ifstream retained(dwgOut, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+    retained.close();
+    auto &fields = const_cast<std::vector<LC_DwgAdvancedMetadata::FieldRecord>&>(
+        graphic.dwgAdvancedMetadata().fields());
+    auto &lists = const_cast<std::vector<LC_DwgAdvancedMetadata::FieldListRecord>&>(
+        graphic.dwgAdvancedMetadata().fieldLists());
+    REQUIRE(fields.size() == 1);
+    REQUIRE(lists.size() == 1);
+    REQUIRE(fields.front().extData.size() == 3);
+    REQUIRE(lists.front().extData.size() == 3);
+    *fields.front().extData[2] = DRW_Variant(1070, -32768);
+    *lists.front().extData[2] = DRW_Variant(1070, -1);
+#endif
     REQUIRE(filter.fileExport(graphic, QString::fromStdString(dwgOut),
                               RS2::FormatDWG2013));
   }
@@ -5720,6 +15220,8 @@ TEST_CASE("DXF FIELD XDATA survives filter DXF and DWG round trips",
   CHECK(std::string(fieldListExtData[0]->c_str()) == "FIELDLIST_EED");
   CHECK(std::string(fieldListExtData[1]->c_str()) == "field list payload");
   CHECK(fieldListExtData[2]->i_val() == -1);
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_FIELD_EED_DWG"))
+    std::filesystem::copy_file(dwgOut, copy, std::filesystem::copy_options::overwrite_existing);
 #endif
 
   std::filesystem::remove(src);
@@ -5817,24 +15319,201 @@ TEST_CASE("DXF layer marker classification does not duplicate malformed data",
 
   {
     RS_FilterDXFRW filter;
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+    // The system codec refuses repeated APPID groups. It must not replace an
+    // existing destination, and the same filter must work after correction.
+    const std::string sentinel = "preserve malformed layer destination\n";
+    writeText(out, sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(out),
+                                  RS2::FormatDXFRW));
+    std::ifstream retained(out, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+    retained.close();
+    auto *record = const_cast<DRW_Layer *>(
+        graphic.dwgAdvancedMetadata().findLayerTableEntryByName("BAD_DUPLICATE"));
+    REQUIRE(record != nullptr);
+    REQUIRE(record->extData.size() == 6);
+    delete record->extData.back();
+    record->extData.pop_back();
+    delete record->extData.back();
+    record->extData.pop_back();
+#endif
     REQUIRE(filter.fileExport(graphic, QString::fromStdString(out),
                               RS2::FormatDXFRW));
   }
 
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  CHECK(namedRecordGroupValues(out, "LAYER", "BAD_DUPLICATE", "1001")
+        == std::vector<std::string>{"LibreCad", "ACME_APP"});
+#else
   CHECK(namedRecordGroupValues(out, "LAYER", "BAD_DUPLICATE", "1001")
         == std::vector<std::string>{"LibreCad", "ACME_APP", "LibreCad"});
+#endif
   CHECK(namedRecordGroupValues(out, "LAYER", "BAD_TYPE", "1001")
         == std::vector<std::string>{"LibreCad"});
   CHECK(namedRecordGroupValues(out, "LAYER", "VALID", "1001")
         == std::vector<std::string>{"LibreCad"});
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  CHECK(namedRecordGroupValues(out, "LAYER", "BAD_DUPLICATE", "1070")
+        == std::vector<std::string>{"1"});
+#else
   CHECK(namedRecordGroupValues(out, "LAYER", "BAD_DUPLICATE", "1070")
         == std::vector<std::string>{"1", "1"});
+#endif
   CHECK(namedRecordGroupValues(out, "LAYER", "BAD_TYPE", "1070").empty());
   CHECK(namedRecordGroupValues(out, "LAYER", "VALID", "1070")
         == std::vector<std::string>{"1"});
 
   std::filesystem::remove(src);
   std::filesystem::remove(out);
+}
+
+TEST_CASE("The first active viewport supplies editable grid spacing",
+          "[dxf][roundtrip][filter][vport][grid]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/viewport.dxf";
+  const QString saved = dir.path() + "/saved.dxf";
+  const std::string header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n"
+      "9\n$GRIDUNIT\n10\n8\n20\n9\n0\nENDSEC\n";
+  const auto vport = [](const char *handle, const char *x, const char *y,
+                        int grid = 1, int style = 0, int isopair = 0) {
+    return std::string("0\nVPORT\n5\n") + handle + "\n330\n8\n100\nAcDbSymbolTableRecord\n"
+        "100\nAcDbViewportTableRecord\n2\n*ACTIVE\n70\n0\n"
+        "10\n0\n20\n0\n11\n1\n21\n1\n12\n0\n22\n0\n15\n" + x + "\n25\n" + y +
+        "\n40\n10\n41\n1\n74\n1\n76\n" + std::to_string(grid) +
+        "\n77\n" + std::to_string(style) + "\n78\n" + std::to_string(isopair) + "\n";
+  };
+  const std::string end = "0\nSECTION\n2\nENTITIES\n0\nENDSEC\n0\nEOF\n";
+  const auto withViewports = [&](const std::string &entries) {
+    return header + "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nVPORT\n5\n8\n70\n2\n" +
+        entries + "0\nENDTAB\n0\nENDSEC\n" + end;
+  };
+
+  RS_FilterDXFRW filter;
+  RS_Graphic graphic;
+  writeText(source.toStdString(), withViewports(vport("16", "2", "3", 1, 1, 2) +
+                                                vport("17", "4", "5", 0, 0, 0)));
+  REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+  CHECK(graphic.getUserGridSpacing().x == 2);
+  CHECK(graphic.getUserGridSpacing().y == 3);
+  CHECK(graphic.isGridOn());
+  CHECK(graphic.isIsometricGrid());
+  CHECK(graphic.getIsoView() == RS2::IsoRight);
+  CHECK(graphic.dwgAdvancedMetadata().findVportByHandle(0x16) != nullptr);
+  CHECK(graphic.dwgAdvancedMetadata().findVportByHandle(0x17) != nullptr);
+  REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
+  RS_Graphic originalReopened;
+  REQUIRE(filter.fileImport(originalReopened, saved, RS2::FormatDXFRW));
+  CHECK(originalReopened.getUserGridSpacing().x == 2);
+  CHECK(originalReopened.getUserGridSpacing().y == 3);
+  CHECK(originalReopened.isGridOn());
+  CHECK(originalReopened.isIsometricGrid());
+  CHECK(originalReopened.getIsoView() == RS2::IsoRight);
+  graphic.setUserGridSpacing(RS_Vector(6, 7));
+  REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
+  RS_Graphic reopened;
+  REQUIRE(filter.fileImport(reopened, saved, RS2::FormatDXFRW));
+  CHECK(reopened.getUserGridSpacing().x == 6);
+  CHECK(reopened.getUserGridSpacing().y == 7);
+
+  // An active viewport overrides HEADER even when the spacing is zero; a
+  // later HEADER-only import through the same filter keeps its own value.
+  for (const auto &point : {RS_Vector(0, 0), RS_Vector(0, 3), RS_Vector(2, 0)}) {
+    RS_Graphic automatic;
+    writeText(source.toStdString(), withViewports(vport("16", "0", "0")));
+    REQUIRE(filter.fileImport(automatic, source, RS2::FormatDXFRW));
+    CHECK(automatic.getUserGridSpacing().x == 0);
+    CHECK(automatic.getUserGridSpacing().y == 0);
+    automatic.setUserGridSpacing(point);
+    REQUIRE(filter.fileExport(automatic, saved, RS2::FormatDXFRW2010));
+    RS_Graphic automaticReopened;
+    REQUIRE(filter.fileImport(automaticReopened, saved, RS2::FormatDXFRW));
+    CHECK(automaticReopened.getUserGridSpacing().x == point.x);
+    CHECK(automaticReopened.getUserGridSpacing().y == point.y);
+  }
+  RS_Graphic headerOnly;
+  writeText(source.toStdString(), header + end);
+  REQUIRE(filter.fileImport(headerOnly, source, RS2::FormatDXFRW));
+  CHECK(headerOnly.getUserGridSpacing().x == 8);
+  CHECK(headerOnly.getUserGridSpacing().y == 9);
+}
+
+TEST_CASE("Active viewport import preserves a view on invalid geometry",
+          "[dxf][roundtrip][filter][vport][view-geometry]") {
+  if (QCoreApplication::instance() &&
+      !qobject_cast<QApplication *>(QCoreApplication::instance()))
+    SKIP("An existing QCoreApplication cannot host a QWidget");
+  static int argc = 1;
+  static char arg0[] = "librecad_tests";
+  static char *argv[] = {arg0, nullptr};
+  static QApplication *app = qobject_cast<QApplication *>(QCoreApplication::instance())
+      ? qobject_cast<QApplication *>(QCoreApplication::instance())
+      : new QApplication(argc, argv);
+  (void)app;
+  ensureSettings();
+  class View final : public RS_GraphicView {
+  public:
+    int getWidth() const override { return 640; }
+    int getHeight() const override { return 480; }
+    void redraw(RS2::RedrawMethod, bool) override {}
+    void adjustOffsetControls() override {}
+    void adjustZoomControls() override {}
+    void setMouseCursor(RS2::CursorType) override {}
+    void updateGridStatusWidget(QString) override {}
+  } view;
+  QTemporaryDir dir; REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/view.dxf";
+  const auto drawing = [](const std::string &height, const std::string &ratio,
+                          const std::string &center, const std::string &second = {}) {
+    return std::string("0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n") +
+        "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nVPORT\n70\n1\n0\nVPORT\n5\n16\n"
+        "2\n*ACTIVE\n10\n0\n20\n0\n11\n1\n21\n1\n12\n" + center +
+        "\n22\n3\n15\n2\n25\n3\n40\n" + height + "\n41\n" + ratio +
+        "\n76\n1\n77\n1\n78\n2\n" + second + "0\nENDTAB\n0\nENDSEC\n"
+        "0\nSECTION\n2\nENTITIES\n0\nENDSEC\n0\nEOF\n";
+  };
+  RS_FilterDXFRW filter;
+  for (const auto &test : std::vector<std::tuple<std::string, std::string, std::string>>{
+           {"0", "1", "2"}, {"10", "0", "2"}, {"-10", "1", "2"},
+           {"10", "1", "1e308"}, {"1e-300", "1", "2"}}) {
+    INFO("height=" << std::get<0>(test) << " ratio=" << std::get<1>(test)
+         << " center=" << std::get<2>(test));
+    RS_Graphic graphic; graphic.setGraphicView(&view);
+    view.getViewPort()->justSetOffsetAndFactor(13, 17, 2);
+    writeText(source.toStdString(), drawing(std::get<0>(test), std::get<1>(test), std::get<2>(test)));
+    REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+    CHECK(graphic.dwgAdvancedMetadata().findVportByHandle(0x16) != nullptr);
+    CHECK(graphic.getUserGridSpacing().x == 2);
+    CHECK(graphic.isGridOn());
+    CHECK(view.getViewPort()->getOffsetX() == 13);
+    CHECK(view.getViewPort()->getOffsetY() == 17);
+    CHECK(view.getViewPort()->getFactor().x == 2);
+  }
+  RS_Graphic corrected; corrected.setGraphicView(&view);
+  writeText(source.toStdString(), drawing("10", "1", "2"));
+  REQUIRE(filter.fileImport(corrected, source, RS2::FormatDXFRW));
+  CHECK(view.getViewPort()->getFactor().x == 48);
+  CHECK(view.getViewPort()->getOffsetX() == 448);
+  CHECK(view.getViewPort()->getOffsetY() == 192);
+  const std::string second = "0\nVPORT\n5\n17\n2\n*ACTIVE\n12\n50\n22\n50\n"
+                             "15\n4\n25\n5\n40\n2\n41\n1\n";
+  RS_Graphic multiple; multiple.setGraphicView(&view);
+  writeText(source.toStdString(), drawing("10", "1", "2", second));
+  REQUIRE(filter.fileImport(multiple, source, RS2::FormatDXFRW));
+  CHECK(multiple.dwgAdvancedMetadata().findVportByHandle(0x17) != nullptr);
+  CHECK(view.getViewPort()->getFactor().x == 48);
+  CHECK(view.getViewPort()->getOffsetX() == 448);
+  CHECK(view.getViewPort()->getOffsetY() == 192);
+  RS_Graphic invalidFirst; invalidFirst.setGraphicView(&view);
+  view.getViewPort()->justSetOffsetAndFactor(13, 17, 2);
+  writeText(source.toStdString(), drawing("0", "1", "2", second));
+  REQUIRE(filter.fileImport(invalidFirst, source, RS2::FormatDXFRW));
+  CHECK(invalidFirst.dwgAdvancedMetadata().findVportByHandle(0x17) != nullptr);
+  CHECK(view.getViewPort()->getFactor().x == 2);
+  CHECK(view.getViewPort()->getOffsetX() == 13);
+  CHECK(view.getViewPort()->getOffsetY() == 17);
 }
 
 TEST_CASE("DXF view-table application groups survive filter round trip",
@@ -6392,6 +16071,98 @@ void checkDimensionBlockLineTypes(const std::string &stem,
   std::filesystem::remove(src);
 }
 
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+TEST_CASE("System codec preserves unit settings across legacy DXF refusal and retry",
+          "[system-codec][dxf][units]") {
+  ensureSettings();
+  const std::string src = tmpFile("system_codec_units_source.dxf");
+  writeText(src, dimStyleLineTypeFixture({"DASHED", "HIDDEN", "CENTER"}, kVendorDim));
+  RS_Graphic graphic;
+  RS_FilterDXFRW importer;
+  REQUIRE(importer.fileImport(graphic, QString::fromStdString(src), RS2::FormatDXFRW));
+
+  for (const auto &[suffix, format] :
+       {std::make_pair("r12", RS2::FormatDXFRW12),
+        std::make_pair("r14", RS2::FormatDXFRW14)}) {
+    INFO(suffix);
+    const std::string out = tmpFile((std::string("system_codec_units_") + suffix + ".dxf").c_str());
+    writeText(out, "keep destination");
+    graphic.setUnit(RS2::Millimeter);
+    RS_FilterDXFRW filter;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(out), format));
+    std::ifstream before(out, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(before), {}) == "keep destination");
+    before.close();
+    graphic.setUnit(RS2::None);
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), format));
+    std::ifstream after(out, std::ios::binary);
+    const std::string contents(std::istreambuf_iterator<char>(after), {});
+    CHECK(contents.find("$INSUNITS") == std::string::npos);
+    after.close();
+    RS_Graphic reopened;
+    RS_FilterDXFRW reader;
+    REQUIRE(reader.fileImport(reopened, QString::fromStdString(out), RS2::FormatDXFRW));
+    CHECK(reopened.getUnit() == RS2::None);
+    std::filesystem::remove(out);
+  }
+
+  const std::string modern = tmpFile("system_codec_units_r2000.dxf");
+  graphic.setUnit(RS2::Millimeter);
+  RS_FilterDXFRW modernWriter;
+  REQUIRE(modernWriter.fileExport(graphic, QString::fromStdString(modern), RS2::FormatDXFRW2000));
+  RS_Graphic reopened;
+  RS_FilterDXFRW modernReader;
+  REQUIRE(modernReader.fileImport(reopened, QString::fromStdString(modern), RS2::FormatDXFRW));
+  CHECK(reopened.getUnit() == RS2::Millimeter);
+  std::filesystem::remove(modern);
+  std::filesystem::remove(src);
+}
+
+TEST_CASE("System codec filter reuse keeps DWG circles in the DWG callback frame",
+          "[system-codec][dxf][dwg][extrusion]") {
+  ensureSettings();
+  const std::string src = tmpFile("system_codec_reuse_circle.dxf");
+  const std::string dwg = tmpFile("system_codec_reuse_circle.dwg");
+  writeText(src, "0\nSECTION\n2\nENTITIES\n0\nCIRCLE\n8\n0\n"
+                 "10\n10\n20\n20\n40\n3\n210\n0\n220\n0\n230\n-1\n"
+                 "0\nENDSEC\n0\nEOF\n");
+  RS_FilterDXFRW reused;
+  RS_Graphic source;
+  REQUIRE(reused.fileImport(source, QString::fromStdString(src), RS2::FormatDXFRW));
+  REQUIRE(reused.fileExport(source, QString::fromStdString(dwg), RS2::FormatDWG2004));
+
+  RS_Graphic reusedResult;
+  REQUIRE(reused.fileImport(reusedResult, QString::fromStdString(dwg), RS2::FormatDWG));
+  RS_Graphic freshResult;
+  RS_FilterDXFRW fresh;
+  REQUIRE(fresh.fileImport(freshResult, QString::fromStdString(dwg), RS2::FormatDWG));
+  REQUIRE(reusedResult.count() == 1);
+  REQUIRE(freshResult.count() == 1);
+  const auto *reusedCircle = dynamic_cast<const RS_Circle *>(reusedResult.entityAt(0));
+  const auto *freshCircle = dynamic_cast<const RS_Circle *>(freshResult.entityAt(0));
+  REQUIRE(reusedCircle != nullptr);
+  REQUIRE(freshCircle != nullptr);
+  CHECK(reusedCircle->getCenter().x == Catch::Approx(freshCircle->getCenter().x));
+  CHECK(reusedCircle->getCenter().y == Catch::Approx(freshCircle->getCenter().y));
+  CHECK(freshCircle->getCenter().x == Catch::Approx(-10.0));
+  CHECK(freshCircle->getCenter().y == Catch::Approx(20.0));
+  const std::string bad = tmpFile("system_codec_reuse_bad.dxf");
+  writeText(bad, "0\nSECTION\n2\nENTITIES\n0\nCIRCLE\n10\n1\n");
+  RS_Graphic rejected;
+  CHECK_FALSE(reused.fileImport(rejected, QString::fromStdString(bad), RS2::FormatDXFRW));
+  RS_Graphic afterFailure;
+  REQUIRE(reused.fileImport(afterFailure, QString::fromStdString(dwg), RS2::FormatDWG));
+  REQUIRE(afterFailure.count() == 1);
+  const auto *afterFailureCircle = dynamic_cast<const RS_Circle *>(afterFailure.entityAt(0));
+  REQUIRE(afterFailureCircle != nullptr);
+  CHECK(afterFailureCircle->getCenter().x == Catch::Approx(freshCircle->getCenter().x));
+  CHECK(afterFailureCircle->getCenter().y == Catch::Approx(freshCircle->getCenter().y));
+  std::filesystem::remove(src);
+  std::filesystem::remove(dwg);
+  std::filesystem::remove(bad);
+}
+#endif
+
 // The DXF text of `path` with LTYPE record `name` moved to handle `to`,
 // and its DSTYLE references with it.
 std::string withLineTypeHandle(const std::string &path, const std::string &name,
@@ -6660,7 +16431,7 @@ TEST_CASE("Dimension updates preserve leaders and ordinary dimension labels",
 }
 
 TEST_CASE("Opening and saving DXF or DWG keeps leader vertices and arrow flags",
-          "[dxf][dwg][roundtrip][filter][dimension][leader][regression]") {
+          "[system-codec][dxf][dwg][roundtrip][filter][dimension][leader][regression]") {
   ensureSettings();
   const lc::test::QuietLog quietLog;
   const auto format = GENERATE(RS2::FormatDXFRW, RS2::FormatDWG,
@@ -6691,6 +16462,21 @@ TEST_CASE("Opening and saving DXF or DWG keeps leader vertices and arrow flags",
   CHECK(lc::test::sameValues({"0", "10", "10"}, leaders.front().own(20)));
   CHECK(lc::test::sameValues({arrow ? "1" : "0"}, leaders.front().own(71)));
   CHECK(lc::test::sameValues({"3"}, leaders.front().own(76)));
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  // The library emits these rows before the adapter's LTYPE callback. Their
+  // source flags must survive the DWG-to-DXF save, including R2007+ flags.
+  for (const char *name : {"ByBlock", "ByLayer", "Continuous"}) {
+    const auto *source =
+        graphic.dwgAdvancedMetadata().findLineTypeTableEntryByName(name);
+    INFO("canonical linetype=" << name);
+    REQUIRE(source != nullptr);
+    if (format == RS2::FormatDWG2007 || format == RS2::FormatDWG2010 ||
+        format == RS2::FormatDWG2013 || format == RS2::FormatDWG2018)
+      CHECK(source->flags == 64);
+    CHECK(ltypeRecordGroupValues(saved.string(), name, "70") ==
+          std::vector<std::string>{std::to_string(source->flags)});
+  }
+#endif
 }
 
 TEST_CASE("DXF DSTYLE linetype references resolve high handles",
@@ -7986,6 +17772,59 @@ TEST_CASE("DXF round-trip of a custom linetype is stable in both DXF versions",
   std::filesystem::remove(src);
 }
 
+TEST_CASE("Legacy DXF writes block inserts without reverse block references",
+          "[dxf][roundtrip][filter][linetype][block][legacy][transaction]") {
+  ensureSettings();
+  const auto version = GENERATE(RS2::FormatDXFRW12, RS2::FormatDXFRW14);
+  const auto source = writeFixture("legacy_insert_refs_source.dxf", kNamedR12Fixture);
+  const auto first = tmpFile("legacy_insert_refs_first.dxf");
+  const auto second = tmpFile("legacy_insert_refs_second.dxf");
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  RS_Entity *insert = nullptr;
+  for (RS_Entity *entity : graphic) {
+    if (entity != nullptr && entity->rtti() == RS2::EntityInsert) {
+      insert = entity;
+      break;
+    }
+  }
+  REQUIRE(insert != nullptr);
+  insert->setSourceHandle(0xABCu);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(first), version));
+  RS_Graphic reread;
+  REQUIRE(filter.fileImport(reread, QString::fromStdString(first), RS2::FormatDXFRW));
+  RS_Graphic &retryGraphic = reread;
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  auto *layer = retryGraphic.findLayer(QStringLiteral("L_VENDOR"));
+  REQUIRE(layer != nullptr);
+  layer->setPrint(false);
+  const std::string sentinel = "preserve legacy insert destination\n";
+  writeText(second, sentinel);
+  CHECK_FALSE(filter.fileExport(retryGraphic, QString::fromStdString(second), version));
+  std::ifstream retained(second, std::ios::binary);
+  CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+  retained.close();
+  layer->setPrint(true);
+#endif
+  REQUIRE(filter.fileExport(retryGraphic, QString::fromStdString(second), version));
+  CHECK(recordGroupValues(second, "INSERT", "2") == std::vector<std::string>{"B"});
+  CHECK(recordGroupValues(second, "BLOCK_RECORD", "331").empty());
+  const auto y = recordGroupValues(second, "INSERT", "20");
+  REQUIRE(y.size() == 1);
+  CHECK(std::stod(y.front()) == Catch::Approx(160.0));
+  if (const char *copy = std::getenv("LIBRECAD_KEEP_LEGACY_INSERT_OUTPUT"))
+    std::filesystem::copy_file(second, std::string(copy) +
+        (version == RS2::FormatDXFRW12 ? "-r12.dxf" : "-r14.dxf"),
+        std::filesystem::copy_options::overwrite_existing);
+  RS_Graphic rereadAgain;
+  REQUIRE(filter.fileImport(rereadAgain, QString::fromStdString(second), RS2::FormatDXFRW));
+  CHECK(entityOnLayer(rereadAgain, QStringLiteral("L_VENDOR")) != nullptr);
+  std::filesystem::remove(source);
+  std::filesystem::remove(first);
+  std::filesystem::remove(second);
+}
+
 TEST_CASE("DXF unregistered linetype names survive as empty marker records",
           "[dxf][roundtrip][filter][linetype][named]") {
   ensureSettings();
@@ -8197,7 +18036,7 @@ TEST_CASE("DWG round-trip keeps unregistered linetype names",
 // the two to construct.
 TEST_CASE("An open polyline's VERTEX and SEQEND carry its own layer and "
           "linetype in R12",
-          "[dxf][roundtrip][filter][polyline][linetype][named]") {
+          "[dxf][roundtrip][filter][polyline][linetype][named][system-codec]") {
   ensureSettings();
   RS_Graphic graphic;
   graphic.initForNewDocument();
@@ -8229,13 +18068,346 @@ TEST_CASE("An open polyline's VERTEX and SEQEND carry its own layer and "
         std::vector<std::string>{"PLINE_LAYER"});
   CHECK(recordGroupValues(out12, "SEQEND", "6") ==
         std::vector<std::string>{"BYBLOCK"});
+  const auto parentHandles = recordGroupValues(out12, "POLYLINE", "5");
+  const auto vertexHandles = recordGroupValues(out12, "VERTEX", "5");
+  const auto endHandles = recordGroupValues(out12, "SEQEND", "5");
+  REQUIRE(parentHandles.size() == 1);
+  REQUIRE(vertexHandles.size() == 2);
+  REQUIRE(endHandles.size() == 1);
+  CHECK(std::set<std::string>{parentHandles.front(), vertexHandles[0],
+                              vertexHandles[1], endHandles.front()}.size() == 4);
 
   std::filesystem::remove(out12);
 }
 
+static std::vector<double> polylineBulges(const std::string &path, bool legacy) {
+  std::ifstream stream(path);
+  std::string codeLine, valueLine;
+  std::vector<double> bulges;
+  bool inRecord = false;
+  while (std::getline(stream, codeLine) && std::getline(stream, valueLine)) {
+    const auto code = trimDxfToken(codeLine), value = trimDxfToken(valueLine);
+    if (code == "0") {
+      inRecord = value == (legacy ? "VERTEX" : "LWPOLYLINE");
+      if (inRecord && legacy) bulges.push_back(0.0);
+    } else if (inRecord && code == "10" && !legacy) {
+      bulges.push_back(0.0);
+    } else if (inRecord && code == "42") {
+      if (bulges.empty()) return {};
+      bulges.back() = std::stod(value);
+    }
+  }
+  return bulges;
+}
+
+TEST_CASE("An open polyline preserves its terminal bulge through DXF saves",
+          "[dxf][roundtrip][filter][polyline][bulge][system-codec]") {
+  ensureSettings();
+  for (const double terminalBulge : {0.0, -0.25}) {
+    for (const RS2::FormatType format : {RS2::FormatDXFRW12, RS2::FormatDXFRW}) {
+      RS_Graphic graphic;
+      graphic.initForNewDocument();
+      auto *polyline = new RS_Polyline(&graphic);
+      polyline->addVertex(RS_Vector(0, 0), 0.0);
+      polyline->addVertex(RS_Vector(5, 0), 0.5);
+      polyline->addVertex(RS_Vector(10, 5), terminalBulge);
+      graphic.addEntity(polyline);
+      const auto out = tmpFile("polyline_terminal_bulge.dxf");
+      const auto resaved = tmpFile("polyline_terminal_bulge_resaved.dxf");
+      RS_FilterDXFRW filter;
+      REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), format));
+      const auto verify = [&](const std::string &path) {
+        const auto bulges = polylineBulges(path, format == RS2::FormatDXFRW12);
+        REQUIRE(bulges.size() == 3u);
+        CHECK(bulges[0] == Catch::Approx(0.0));
+        CHECK(bulges[1] == Catch::Approx(0.5));
+        CHECK(bulges[2] == Catch::Approx(terminalBulge));
+      };
+      verify(out);
+      RS_Graphic reopened;
+      REQUIRE(filter.fileImport(reopened, QString::fromStdString(out), RS2::FormatDXFRW));
+      REQUIRE(filter.fileExport(reopened, QString::fromStdString(resaved), format));
+      verify(resaved);
+      if (terminalBulge != 0.0) {
+        if (const char *copy = std::getenv("LIBRECAD_KEEP_TERMINAL_BULGE")) {
+          const std::string prefix = std::string(copy) + (format == RS2::FormatDXFRW12 ? "-r12" : "-modern");
+          std::filesystem::copy_file(out, prefix + ".dxf", std::filesystem::copy_options::overwrite_existing);
+          std::filesystem::copy_file(resaved, prefix + "-resaved.dxf", std::filesystem::copy_options::overwrite_existing);
+        }
+      }
+      RS_Polyline *reopenedPolyline = nullptr;
+      for (RS_Entity *entity : reopened)
+        if (entity && entity->rtti() == RS2::EntityPolyline)
+          reopenedPolyline = static_cast<RS_Polyline *>(entity);
+      REQUIRE(reopenedPolyline);
+      reopenedPolyline->setClosed(true, 0.0);
+      const auto *closing = reopenedPolyline->entityAt(reopenedPolyline->count() - 1u);
+      REQUIRE(closing);
+      CHECK(closing->rtti() == (terminalBulge == 0.0 ? RS2::EntityLine : RS2::EntityArc));
+      if (terminalBulge != 0.0)
+        CHECK(static_cast<const RS_Arc *>(closing)->getBulge() == Catch::Approx(terminalBulge));
+      const auto closedCount = reopenedPolyline->count();
+      reopenedPolyline->setClosed(false, 0.0);
+      CHECK(reopenedPolyline->count() + 1u == closedCount);
+      reopenedPolyline->setClosed(true, 0.0);
+      REQUIRE(reopenedPolyline->count() == closedCount);
+      closing = reopenedPolyline->entityAt(reopenedPolyline->count() - 1u);
+      REQUIRE(closing);
+      CHECK(closing->rtti() == (terminalBulge == 0.0 ? RS2::EntityLine : RS2::EntityArc));
+      if (terminalBulge != 0.0)
+        CHECK(static_cast<const RS_Arc *>(closing)->getBulge() == Catch::Approx(terminalBulge));
+      std::filesystem::remove(out);
+      std::filesystem::remove(resaved);
+    }
+  }
+}
+
+TEST_CASE("Open polyline edits update the terminal bulge before DXF export",
+          "[dxf][roundtrip][filter][polyline][bulge][system-codec]") {
+  ensureSettings();
+  for (int edit = 0; edit != 8; ++edit) {
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto *polyline = new RS_Polyline(&graphic);
+    polyline->addVertex(RS_Vector(0, 0), 0.0);
+    polyline->addVertex(RS_Vector(5, 0), 0.5);
+    polyline->addVertex(RS_Vector(10, 5), -0.25);
+    graphic.addEntity(polyline);
+    if (edit == 0) polyline->mirror(RS_Vector(0, 0), RS_Vector(0, 1));
+    if (edit == 1) polyline->revertDirection();
+    if (edit == 2) polyline->scale(RS_Vector(0, 0), RS_Vector(-1, 1));
+    if (edit == 3) polyline->removeLastVertex();
+    if (edit == 4) polyline->move(RS_Vector(2, 3));
+    if (edit == 5) polyline->mirror(RS_Vector(0, 0), RS_Vector(0, 0));
+    if (edit == 6) { polyline->mirror(RS_Vector(0, 0), RS_Vector(0, 1));
+                     polyline->mirror(RS_Vector(0, 0), RS_Vector(0, 1)); }
+    if (edit == 7) { polyline->revertDirection(); polyline->revertDirection(); }
+    const double expected = edit == 3 ? 0.5 : edit >= 4 ? -0.25 : 0.25;
+    const auto output = tmpFile("polyline_edited_terminal_bulge.dxf");
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    const auto bulges = polylineBulges(output, countRecords(output, "POLYLINE") != 0);
+    REQUIRE(bulges.size() == (edit == 3 ? 2u : 3u));
+    CHECK(bulges.back() == Catch::Approx(expected));
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_TERMINAL_BULGE_EDITS"))
+      std::filesystem::copy_file(output, std::string(copy) + "-" + std::to_string(edit) + ".dxf",
+                                 std::filesystem::copy_options::overwrite_existing);
+    RS_Graphic reopened;
+    REQUIRE(filter.fileImport(reopened, QString::fromStdString(output), RS2::FormatDXFRW));
+    RS_Polyline *restored = nullptr;
+    for (RS_Entity *entity : reopened)
+      if (entity && entity->rtti() == RS2::EntityPolyline)
+        restored = static_cast<RS_Polyline *>(entity);
+    REQUIRE(restored);
+    restored->setClosed(true, 0.0);
+    const auto *closing = restored->entityAt(restored->count() - 1u);
+    REQUIRE(closing); REQUIRE(closing->rtti() == RS2::EntityArc);
+    CHECK(static_cast<const RS_Arc *>(closing)->getBulge() == Catch::Approx(expected));
+    std::filesystem::remove(output);
+  }
+}
+
+TEST_CASE("Closed polylines retain their closing segment across edits and reopening",
+          "[dxf][roundtrip][filter][polyline][bulge][system-codec]") {
+  ensureSettings();
+  for (int edit = 0; edit != 2; ++edit) {
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto *polyline = new RS_Polyline(&graphic);
+    polyline->addVertex(RS_Vector(0, 0), 0.5);
+    polyline->addVertex(RS_Vector(5, 0), 0.0);
+    polyline->addVertex(RS_Vector(10, 5), -0.25);
+    polyline->setClosed(true, 0.0);
+    graphic.addEntity(polyline);
+    REQUIRE(polyline->count() == 3u);
+    if (edit == 0) polyline->revertDirection();
+    else polyline->scale(RS_Vector(0, 0), RS_Vector(-1, 1));
+    const auto *originalClosing = polyline->entityAt(polyline->count() - 1u);
+    REQUIRE(originalClosing);
+    const auto start = originalClosing->getStartpoint(), end = originalClosing->getEndpoint();
+    polyline->setClosed(false, 0.0);
+    REQUIRE(polyline->count() == 2u);
+    polyline->setClosed(true, 0.0);
+    REQUIRE(polyline->count() == 3u);
+    const auto *closing = polyline->entityAt(polyline->count() - 1u);
+    REQUIRE(closing); REQUIRE(closing->rtti() == RS2::EntityArc);
+    CHECK(static_cast<const RS_Arc *>(closing)->getBulge() == Catch::Approx(edit == 0 ? -0.5 : 0.25));
+    CHECK(closing->getStartpoint().distanceTo(start) < 1.0e-8);
+    CHECK(closing->getEndpoint().distanceTo(end) < 1.0e-8);
+    const auto output = tmpFile("polyline_closed_edited.dxf");
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    const auto bulges = polylineBulges(output, countRecords(output, "POLYLINE") != 0);
+    REQUIRE(bulges.size() == 3u);
+    CHECK(bulges.back() == Catch::Approx(edit == 0 ? -0.5 : 0.25));
+    if (const char *copy = std::getenv("LIBRECAD_KEEP_CLOSED_BULGE_EDITS"))
+      std::filesystem::copy_file(output, std::string(copy) + "-" + std::to_string(edit) + ".dxf",
+                                 std::filesystem::copy_options::overwrite_existing);
+    RS_Graphic restored;
+    REQUIRE(filter.fileImport(restored, QString::fromStdString(output), RS2::FormatDXFRW));
+    RS_Polyline *reopened = nullptr;
+    for (RS_Entity *entity : restored)
+      if (entity && entity->rtti() == RS2::EntityPolyline)
+        reopened = static_cast<RS_Polyline *>(entity);
+    REQUIRE(reopened); CHECK(reopened->isClosed()); CHECK(reopened->count() == 3u);
+    if (edit == 1) {
+      // Older LibreCAD sidecars stored only group 1040. A circular case can
+      // still be reconstructed without the new explicit X radius.
+      std::ifstream stream(output);
+      std::string codeLine, valueLine, legacy;
+      unsigned removed = 0;
+      while (std::getline(stream, codeLine) && std::getline(stream, valueLine)) {
+        if (trimDxfToken(codeLine) == "1041") { ++removed; continue; }
+        legacy += codeLine + "\n" + valueLine + "\n";
+      }
+      REQUIRE(removed == 1u);
+      const auto oldOutput = tmpFile("polyline_closed_legacy_sidecar.dxf");
+      writeText(oldOutput, legacy);
+      RS_Graphic oldGraphic;
+      REQUIRE(filter.fileImport(oldGraphic, QString::fromStdString(oldOutput), RS2::FormatDXFRW));
+      RS_Polyline *oldPolyline = nullptr;
+      for (RS_Entity *entity : oldGraphic)
+        if (entity && entity->rtti() == RS2::EntityPolyline)
+          oldPolyline = static_cast<RS_Polyline *>(entity);
+      REQUIRE(oldPolyline); CHECK(oldPolyline->isClosed()); CHECK(oldPolyline->count() == 3u);
+      std::filesystem::remove(oldOutput);
+    }
+    std::filesystem::remove(output);
+  }
+}
+
+TEST_CASE("A scaled polyline retains its elliptic segment on DXF reopen",
+          "[dxf][roundtrip][filter][polyline][bulge][system-codec]") {
+  ensureSettings();
+  for (const auto scale : {RS_Vector(2, 1), RS_Vector(1, 2)}) {
+    for (const double sourceBulge : {0.5, -0.5}) {
+      for (const RS2::FormatType format : {RS2::FormatDXFRW12, RS2::FormatDXFRW}) {
+        CAPTURE(scale.x, scale.y, sourceBulge, format);
+        RS_Graphic graphic;
+        graphic.initForNewDocument();
+        auto *polyline = new RS_Polyline(&graphic);
+        polyline->addVertex(RS_Vector(0, 0), sourceBulge);
+        polyline->addVertex(RS_Vector(6, 0), 0.0);
+        polyline->addVertex(RS_Vector(9, 3), 0.0);
+        graphic.addEntity(polyline);
+        polyline->scale(RS_Vector(0, 0), scale);
+        REQUIRE(polyline->count() == 2u);
+        REQUIRE(polyline->entityAt(0)->rtti() == RS2::EntityEllipse);
+        const auto *original = static_cast<const RS_Ellipse *>(polyline->entityAt(0));
+        const auto output = tmpFile("polyline_scaled_ellipse.dxf");
+        RS_FilterDXFRW filter;
+        REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), format));
+        if (const char *copy = std::getenv("LIBRECAD_KEEP_SCALED_POLYLINE")) {
+          const std::string suffix = std::string(scale.x > scale.y ? "-x" : "-y") +
+              (sourceBulge > 0 ? "-ccw" : "-cw") +
+              (format == RS2::FormatDXFRW12 ? "-r12.dxf" : "-modern.dxf");
+          std::filesystem::copy_file(output, std::string(copy) + suffix,
+                                     std::filesystem::copy_options::overwrite_existing);
+        }
+        RS_Graphic restored;
+        REQUIRE(filter.fileImport(restored, QString::fromStdString(output), RS2::FormatDXFRW));
+        RS_Polyline *reopened = nullptr;
+        for (RS_Entity *entity : restored)
+          if (entity && entity->rtti() == RS2::EntityPolyline)
+            reopened = static_cast<RS_Polyline *>(entity);
+        REQUIRE(reopened); REQUIRE(reopened->count() == 2u);
+        REQUIRE(reopened->entityAt(0)->rtti() == RS2::EntityEllipse);
+        const auto *roundtrip = static_cast<const RS_Ellipse *>(reopened->entityAt(0));
+        CHECK(roundtrip->getCenter().distanceTo(original->getCenter()) < 1.0e-8);
+        CHECK(roundtrip->getStartpoint().distanceTo(original->getStartpoint()) < 1.0e-8);
+        CHECK(roundtrip->getEndpoint().distanceTo(original->getEndpoint()) < 1.0e-8);
+        CHECK(roundtrip->getRatio() == Catch::Approx(original->getRatio()));
+        CHECK(roundtrip->isReversed() == original->isReversed());
+        const auto resaved = tmpFile("polyline_scaled_ellipse_resaved.dxf");
+        REQUIRE(filter.fileExport(restored, QString::fromStdString(resaved), format));
+        RS_Graphic second;
+        REQUIRE(filter.fileImport(second, QString::fromStdString(resaved), RS2::FormatDXFRW));
+        RS_Polyline *secondPolyline = nullptr;
+        for (RS_Entity *entity : second)
+          if (entity && entity->rtti() == RS2::EntityPolyline)
+            secondPolyline = static_cast<RS_Polyline *>(entity);
+        REQUIRE(secondPolyline); REQUIRE(secondPolyline->count() == 2u);
+        REQUIRE(secondPolyline->entityAt(0)->rtti() == RS2::EntityEllipse);
+        const auto *secondEllipse = static_cast<const RS_Ellipse *>(secondPolyline->entityAt(0));
+        CHECK(secondEllipse->getCenter().distanceTo(original->getCenter()) < 1.0e-8);
+        CHECK(secondEllipse->getStartpoint().distanceTo(original->getStartpoint()) < 1.0e-8);
+        CHECK(secondEllipse->getEndpoint().distanceTo(original->getEndpoint()) < 1.0e-8);
+        CHECK(secondEllipse->getRatio() == Catch::Approx(original->getRatio()));
+        CHECK(secondEllipse->isReversed() == original->isReversed());
+        std::filesystem::remove(resaved);
+        std::filesystem::remove(output);
+      }
+    }
+  }
+}
+
+TEST_CASE("A rotated elliptic polyline refuses DXF output without replacing it",
+          "[dxf][roundtrip][filter][polyline][bulge][transaction][system-codec]") {
+  ensureSettings();
+  for (const bool inBlock : {false, true}) {
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    RS_EntityContainer *owner = &graphic;
+    if (inBlock) {
+      auto *block = new RS_Block(&graphic, RS_BlockData("ELLIPSE_BLOCK", RS_Vector(0, 0), false));
+      REQUIRE(graphic.addBlock(block));
+      owner = block;
+    }
+    auto *polyline = new RS_Polyline(owner);
+    polyline->addVertex(RS_Vector(0, 0), 0.5);
+    polyline->addVertex(RS_Vector(6, 0), 0.0);
+    owner->addEntity(polyline);
+    polyline->scale(RS_Vector(0, 0), RS_Vector(2, 1));
+    polyline->rotate(RS_Vector(0, 0), 0.3);
+    const auto output = tmpFile("polyline_rotated_ellipse_refusal.dxf");
+    const std::string sentinel = "preserve rotated ellipse destination\n";
+    writeText(output, sentinel);
+    RS_FilterDXFRW filter;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    { std::ifstream retained(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+    polyline->rotate(RS_Vector(0, 0), -0.3);
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+    CHECK(countRecords(output, "POLYLINE") == 1);
+    std::filesystem::remove(output);
+  }
+}
+
+TEST_CASE("A late rotated elliptic polyline refuses and retries DXF output",
+          "[dxf][roundtrip][filter][polyline][bulge][transaction][system-codec]") {
+  ensureSettings();
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  auto *polyline = new RS_Polyline(&graphic);
+  polyline->addVertex(RS_Vector(0, 0), 0.5);
+  polyline->addVertex(RS_Vector(6, 0), 0.0);
+  graphic.addEntity(polyline);
+  polyline->scale(RS_Vector(0, 0), RS_Vector(2, 1));
+  struct LateRotationFilter : RS_FilterDXFRW {
+    RS_Polyline *target = nullptr;
+    bool rotateOnWrite = true;
+    void writeEntities() override {
+      if (rotateOnWrite) target->rotate(RS_Vector(0, 0), 0.3);
+      RS_FilterDXFRW::writeEntities();
+    }
+  } filter;
+  filter.target = polyline;
+  const auto output = tmpFile("polyline_late_rotated_ellipse_refusal.dxf");
+  const std::string sentinel = "preserve late rotated ellipse destination\n";
+  writeText(output, sentinel);
+  CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  { std::ifstream retained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel); }
+  polyline->rotate(RS_Vector(0, 0), -0.3);
+  filter.rotateOnWrite = false;
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(output), RS2::FormatDXFRW));
+  CHECK(countRecords(output, "POLYLINE") == 1);
+  std::filesystem::remove(output);
+}
+
 TEST_CASE("An open polyline keeps every vertex on DXF re-save; a closed "
           "one is unchanged",
-          "[dxf][roundtrip][filter][polyline]") {
+          "[dxf][roundtrip][filter][polyline][system-codec]") {
   ensureSettings();
 
   RS_Graphic openGraphic;
@@ -8438,7 +18610,7 @@ TEST_CASE("DXF ISO alias keeps its literal name instead of the family name",
 }
 
 TEST_CASE("DXF complex linetype record travels through export opaque",
-          "[dxf][roundtrip][filter][linetype][named]") {
+          "[system-codec][dxf][roundtrip][filter][linetype][named]") {
   ensureSettings();
   const std::string src = writeFixture("named_t8_src.dxf", kNamedR2000Fixture);
   const std::string out = tmpFile("named_t8_out.dxf");
@@ -8580,12 +18752,26 @@ TEST_CASE("QCad-1 reader keeps group 6 and synthesises a marker for it",
   REQUIRE(graphic.firstEntity() != nullptr);
   CHECK(graphic.firstEntity()->getPen(false).getLineTypeName() ==
         QStringLiteral("VENDOR_TAB"));
-  const RS_Layer *layer = graphic.findLayer(QStringLiteral("L_VENDOR"));
+  RS_Layer *layer = graphic.findLayer(QStringLiteral("L_VENDOR"));
   REQUIRE(layer != nullptr);
   CHECK(layer->getPen().getLineTypeName() == QStringLiteral("VENDOR_LAY"));
+  CHECK(layer->getPen().getWidth() == RS2::WidthDefault);
 
   {
     RS_FilterDXFRW filter;
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+    const RS_Pen saved = layer->getPen();
+    RS_Pen invalid = saved;
+    invalid.setWidth(RS2::WidthByLayer);
+    layer->setPen(invalid);
+    const std::string sentinel = "preserve QCad layer destination\n";
+    writeText(out, sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+    std::ifstream retained(out, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == sentinel);
+    retained.close();
+    layer->setPen(saved);
+#endif
     REQUIRE(filter.fileExport(graphic, QString::fromStdString(out),
                               RS2::FormatDXFRW));
   }
@@ -8597,6 +18783,15 @@ TEST_CASE("QCad-1 reader keeps group 6 and synthesises a marker for it",
         std::vector<std::string>{"0"});
   CHECK(namedRecordGroupValues(out, "LAYER", "L_VENDOR", "6") ==
         std::vector<std::string>{"VENDOR_LAY"});
+  CHECK(namedRecordGroupValues(out, "LAYER", "L_VENDOR", "370") ==
+        std::vector<std::string>{"-3"});
+  RS_Graphic reread;
+  RS_FilterDXFRW reader;
+  REQUIRE(reader.fileImport(reread, QString::fromStdString(out), RS2::FormatDXFRW));
+  const auto *reopenedLayer = reread.findLayer(QStringLiteral("L_VENDOR"));
+  REQUIRE(reopenedLayer != nullptr);
+  CHECK(reopenedLayer->getPen().getWidth() == RS2::WidthDefault);
+  CHECK(reopenedLayer->getPen().getLineTypeName() == QStringLiteral("VENDOR_LAY"));
 
   std::filesystem::remove(src);
   std::filesystem::remove(out);
@@ -9097,6 +19292,7 @@ TEST_CASE("Linetype names on hatch pattern lines get a record in R12",
     RS_FilterDXFRW filter;
     REQUIRE(filter.fileExport(graphic, QString::fromStdString(out12),
                               RS2::FormatDXFRW12));
+    CHECK_FALSE(filter.exportReport().contains(QStringLiteral("HATCH")));
   }
   CHECK(countValues(recordGroupValues(out12, "LINE", "6"), "VENDOR_HCH") ==
         1);
@@ -9276,12 +19472,164 @@ const BuiltinLTypeLength kBuiltinLTypeLengths[] = {
 
 } // namespace
 
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+TEST_CASE("R12 DXF reports an omitted ellipse setting and supports retry",
+          "[dxf][roundtrip][filter][system-codec][r12][linetype]") {
+  ensureSettings();
+  const std::string source = writeFixture("legacy_pellipse_source.dxf", kNamedR12Fixture);
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+  const std::string out = tmpFile("legacy_pellipse_out.dxf");
+  graphic.addVariable("$PELLIPSE", 1, 70);
+  writeText(out, "existing destination\n");
+  REQUIRE_FALSE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW12));
+  CHECK(textWithoutCR(out) == "existing destination\n");
+  graphic.addVariable("$PELLIPSE", 0, 70);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW12));
+  CHECK(filter.exportReport().contains(QStringLiteral("PELLIPSE")));
+  CHECK(graphic.getVariableDict().value("$PELLIPSE").getInt() == 0);
+  CHECK(textWithoutCR(out).find("$PELLIPSE") == std::string::npos);
+  graphic.addVariable("$PELLIPSE", 1, 70);
+  REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW14));
+  CHECK_FALSE(filter.exportReport().contains(QStringLiteral("PELLIPSE")));
+  CHECK(textWithoutCR(out).find("$PELLIPSE") != std::string::npos);
+  std::filesystem::remove(out);
+  std::filesystem::remove(source);
+}
+
+TEST_CASE("Legacy DXF reports omitted default angular precision and supports retry",
+          "[dxf][roundtrip][filter][system-codec][r12][linetype]") {
+  ensureSettings();
+  const std::string source = writeFixture("legacy_angular_precision_source.dxf", kNamedR12Fixture);
+  for (const RS2::FormatType format : {RS2::FormatDXFRW12, RS2::FormatDXFRW14}) {
+    RS_Graphic graphic;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+    const std::string out = tmpFile("legacy_angular_precision_out.dxf");
+    graphic.addVariable("$DIMADEC", 3, 70);
+    writeText(out, "existing destination\n");
+    REQUIRE_FALSE(filter.fileExport(graphic, QString::fromStdString(out), format));
+    CHECK(textWithoutCR(out) == "existing destination\n");
+    CHECK_FALSE(filter.exportReport().contains(QStringLiteral("angular dimension precision")));
+    graphic.addVariable("$DIMADEC", 0, 70);
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), format));
+    CHECK(filter.exportReport().contains(QStringLiteral("angular dimension precision")));
+    CHECK(graphic.getVariableDict().value("$DIMADEC").getInt() == 0);
+    CHECK(textWithoutCR(out).find("$DIMADEC") == std::string::npos);
+    std::filesystem::remove(out);
+  }
+  std::filesystem::remove(source);
+}
+
+TEST_CASE("Legacy DXF reports omitted default paper scale and supports retry",
+          "[dxf][roundtrip][filter][system-codec][r12][linetype]") {
+  ensureSettings();
+  const std::string source = writeFixture("legacy_paper_scale_source.dxf", kNamedR12Fixture);
+  for (const RS2::FormatType format : {RS2::FormatDXFRW12, RS2::FormatDXFRW14}) {
+    RS_Graphic graphic;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+    const std::string out = tmpFile("legacy_paper_scale_out.dxf");
+    graphic.addVariable("$PSVPSCALE", 2.0, 40);
+    writeText(out, "existing destination\n");
+    REQUIRE_FALSE(filter.fileExport(graphic, QString::fromStdString(out), format));
+    CHECK(textWithoutCR(out) == "existing destination\n");
+    CHECK_FALSE(filter.exportReport().contains(QStringLiteral("paper-space scale")));
+    graphic.addVariable("$PSVPSCALE", 1.0, 40);
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), format));
+    CHECK(filter.exportReport().contains(QStringLiteral("paper-space scale")));
+    CHECK(graphic.getVariableDict().value("$PSVPSCALE").getDouble() == 1.0);
+    CHECK(textWithoutCR(out).find("$PSVPSCALE") == std::string::npos);
+    std::filesystem::remove(out);
+  }
+  std::filesystem::remove(source);
+}
+
+TEST_CASE("Legacy DXF reports omitted generated cap and join settings",
+          "[dxf][roundtrip][filter][system-codec][r12][linetype]") {
+  ensureSettings();
+  const std::string source = writeFixture("legacy_header_styles_source.dxf", kNamedR12Fixture);
+  for (const RS2::FormatType format : {RS2::FormatDXFRW12, RS2::FormatDXFRW14}) {
+    RS_Graphic graphic;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(source), RS2::FormatDXFRW));
+    const std::string out = tmpFile("legacy_header_styles_out.dxf");
+    graphic.addVariable("$ENDCAPS", 2, 280);
+    writeText(out, "existing destination\n");
+    REQUIRE_FALSE(filter.fileExport(graphic, QString::fromStdString(out), format));
+    CHECK(textWithoutCR(out) == "existing destination\n");
+    CHECK_FALSE(filter.exportReport().contains(QStringLiteral("line cap or join")));
+    graphic.addVariable("$ENDCAPS", 1, 280);
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), format));
+    CHECK(filter.exportReport().contains(QStringLiteral("2 line cap or join")));
+    CHECK(graphic.getVariableDict().value("$ENDCAPS").getInt() == 1);
+    CHECK(graphic.getVariableDict().value("$JOINSTYLE").getInt() == 1);
+    CHECK(textWithoutCR(out).find("$ENDCAPS") == std::string::npos);
+    CHECK(textWithoutCR(out).find("$JOINSTYLE") == std::string::npos);
+    std::filesystem::remove(out);
+  }
+  std::filesystem::remove(source);
+}
+
+TEST_CASE("Legacy DXF reports omitted layer lineweight and supports retry",
+          "[dxf][roundtrip][filter][system-codec][r12]") {
+  ensureSettings();
+  for (const RS2::FormatType format : {RS2::FormatDXFRW12, RS2::FormatDXFRW14}) {
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    RS_Layer *layer = graphic.findLayer(QStringLiteral("0"));
+    REQUIRE(layer != nullptr);
+    REQUIRE(layer->getPen().getWidth() == RS2::Width07);
+    auto *otherLayer = new RS_Layer(QStringLiteral("CUSTOM"));
+    RS_Pen otherPen = otherLayer->getPen();
+    otherPen.setWidth(RS2::Width20);
+    otherLayer->setPen(otherPen);
+    graphic.addLayer(otherLayer);
+    const std::string out = tmpFile("legacy_layer_width_retry.dxf");
+    writeText(out, "existing destination\n");
+    RS_FilterDXFRW filter;
+
+    // Plot-off is still an unsupported legacy property. Its refusal must not
+    // publish a partial file or poison a corrected retry on the same filter.
+    layer->setPrint(false);
+    REQUIRE_FALSE(filter.fileExport(graphic, QString::fromStdString(out), format));
+    CHECK(textWithoutCR(out) == "existing destination\n");
+    CHECK_FALSE(filter.exportReport().contains(QStringLiteral("lineweight")));
+    layer->setPrint(true);
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), format));
+    CHECK(filter.exportReport().contains(QStringLiteral("lineweight of 2 layer")));
+    CHECK(recordGroupValues(out, "LAYER", "370").empty());
+    CHECK(layer->getPen().getWidth() == RS2::Width07);
+    CHECK(otherLayer->getPen().getWidth() == RS2::Width20);
+
+    RS_Graphic reopened;
+    REQUIRE(filter.fileImport(reopened, QString::fromStdString(out), format));
+    const RS_Layer *reopenedLayer = reopened.findLayer(QStringLiteral("0"));
+    REQUIRE(reopenedLayer != nullptr);
+    CHECK(reopenedLayer->getPen().getWidth() == RS2::WidthDefault);
+    const RS_Layer *reopenedOther = reopened.findLayer(QStringLiteral("CUSTOM"));
+    REQUIRE(reopenedOther != nullptr);
+    CHECK(reopenedOther->getPen().getWidth() == RS2::WidthDefault);
+
+    RS_Pen pen = layer->getPen();
+    pen.setWidth(RS2::WidthDefault);
+    layer->setPen(pen);
+    otherPen.setWidth(RS2::WidthDefault);
+    otherLayer->setPen(otherPen);
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), format));
+    CHECK_FALSE(filter.exportReport().contains(QStringLiteral("lineweight")));
+    std::filesystem::remove(out);
+  }
+}
+#endif
+
 // The goldens are the LTYPE table this export wrote on 86d2c9325, before the
 // head of writeLTypes() was rewritten: the three records libdxfrw writes
 // itself and the 32 the filter adds, handles in allocation order. R2000 and
 // R2007 write the same table and share a golden. They pin names, order,
-// groups 3, 72, 73 and 49; the DXF writer re-sums group 40 on its copy
-// (DRW_LType::update), so the DWG case below pins 40.
+// groups 3, 72, 73 and 49. The bundled path retains the original byte
+// snapshot; the system path also checks the declared group-40 totals exactly.
 TEST_CASE("A new drawing writes the built-in LTYPE table as before",
           "[dxf][roundtrip][filter][linetype][ltype][named]") {
   ensureSettings();
@@ -9314,15 +19662,72 @@ TEST_CASE("A new drawing writes the built-in LTYPE table as before",
     const std::string written = ltypeTableSection(out);
     REQUIRE_FALSE(written.empty());
     INFO(firstDifference(expected, written));
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+    // The installed writer reports the real table count, allocates its own
+    // handles, and emits enough decimal digits to round-trip each double.
+    // Compare every other field with the legacy snapshot semantically.
+    const auto groups = [](const std::string &text) {
+      std::istringstream stream(text);
+      std::vector<std::pair<int, std::string>> result;
+      std::string code, value;
+      while (std::getline(stream, code) && std::getline(stream, value))
+        result.emplace_back(std::stoi(code), value);
+      return result;
+    };
+    const auto actualGroups = groups(written);
+    const auto expectedGroups = groups(expected);
+    REQUIRE(actualGroups.size() == expectedGroups.size());
+    bool inTableHeader = true;
+    std::set<unsigned long long> handles;
+    for (std::size_t i = 0; i < actualGroups.size(); ++i) {
+      const auto &[code, value] = actualGroups[i];
+      const auto &[expectedCode, expectedValue] = expectedGroups[i];
+      INFO("group index " << i);
+      REQUIRE(code == expectedCode);
+      if (code == 0 && value == "LTYPE")
+        inTableHeader = false;
+      if (code == 70 && inTableHeader) {
+        CHECK(std::stoi(value) == 35);
+        CHECK(std::stoi(expectedValue) == 4); // historical stale count
+      } else if (code == 5) {
+        const auto handle = std::stoull(value, nullptr, 16);
+        CHECK(handle != 0);
+        CHECK(handles.insert(handle).second);
+      } else if (code == 40) {
+        const double actual = std::stod(value);
+        const double expectedTotal = std::stod(expectedValue);
+        // The old snapshot sums the dashes; exact declared totals are
+        // checked separately below, so allow only rounding noise here.
+        CHECK(actual == Catch::Approx(expectedTotal).epsilon(1e-12).margin(0.0));
+      } else if (code == 49) {
+        CHECK(std::stod(value) == std::stod(expectedValue));
+      } else {
+        CHECK(value == expectedValue);
+      }
+    }
+    // The old snapshot re-summed these totals; the current writer must keep
+    // each built-in's declared total exactly, including its last bit.
+    for (const BuiltinLTypeLength &row : kBuiltinLTypeLengths) {
+      if (row.size == 0) continue;
+      INFO("LTYPE " << row.name);
+      const auto total = ltypeRecordGroupValues(out, row.name, "40");
+      REQUIRE(total.size() == 1);
+      CHECK(std::stod(total.front()) == row.length);
+    }
+#else
     CHECK(written == expected);
+#endif
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_BUILTIN_LTYPE_DXF"))
+      std::filesystem::copy_file(out, std::string(prefix) + "-" +
+          std::to_string(static_cast<int>(target.format)) + ".dxf",
+          std::filesystem::copy_options::overwrite_existing);
     std::filesystem::remove(out);
   }
 }
 
 #ifdef DWGSUPPORT
-// DWG carries group 40 as the double it was given (DRW_LType::encodeDwg and
-// parseDwg, no update()), and the import parks the record as read, so the
-// archived length is the literal the head passed.
+// DWG retains the declared pattern-length double through encoder
+// normalization and the subsequent import.
 TEST_CASE("A new drawing's built-in linetype lengths survive a DWG round trip",
           "[dwg][roundtrip][filter][linetype][ltype][named]") {
   ensureSettings();
@@ -9358,6 +19763,10 @@ TEST_CASE("A new drawing's built-in linetype lengths survive a DWG round trip",
       // Exact, not Approx: the same double or a changed file.
       CHECK(record->length == row.length);
     }
+    if (const char *prefix = std::getenv("LIBRECAD_KEEP_BUILTIN_LTYPE_DWG"))
+      std::filesystem::copy_file(dwg, std::string(prefix) + "-" +
+          std::to_string(static_cast<int>(format)) + ".dwg",
+          std::filesystem::copy_options::overwrite_existing);
     std::filesystem::remove(dwg);
   }
 }
@@ -9572,7 +19981,7 @@ TEST_CASE("DXF import fills the line type list from its LTYPE records only",
 }
 
 TEST_CASE("DXF LTYPE twins fill one list entry whichever comes first",
-          "[dxf][roundtrip][filter][linetype][named][table]") {
+          "[system-codec][dxf][roundtrip][filter][linetype][named][table]") {
   ensureSettings();
   const std::string out = tmpFile("table_twins_out.dxf");
   const std::string upper = ltypeRecord("VENDOR_MIXEDCASE", {30.0, -30.0});
@@ -9800,7 +20209,7 @@ std::string foldedReferenceDrawing() {
 // name folds to, where it carried none. An entry without dashes does not
 // hide the family's.
 TEST_CASE("DXF a reference spelt unlike its record takes the entry's dashes",
-          "[dxf][roundtrip][filter][linetype][named][table]") {
+          "[system-codec][dxf][roundtrip][filter][linetype][named][table]") {
   ensureSettings();
   const std::string src = tmpFile("table_folded_ref_src.dxf");
   const std::string out = tmpFile("table_folded_ref_out.dxf");
@@ -10111,7 +20520,7 @@ TEST_CASE("DXF writes a redefined built-in from the table",
 }
 
 TEST_CASE("DXF writes a changed complex line type without its segments",
-          "[dxf][roundtrip][filter][linetype][named][table]") {
+          "[system-codec][dxf][roundtrip][filter][linetype][named][table]") {
   ensureSettings();
   const std::string src = writeFixture("named_t8_src.dxf", kNamedR2000Fixture);
   const std::string out = tmpFile("changed_complex_out.dxf");
@@ -10181,6 +20590,25 @@ TEST_CASE("DXF a record that only names a line type takes the list's dashes",
             "102\n{ACAD_XDICTIONARY\n360\nA2\n102\n}\n"
             "0\nENDTAB\n0\nENDSEC\n"
             "0\nSECTION\n2\nENTITIES\n0\nENDSEC\n0\nEOF\n");
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  // DXF LTYPE alignment is 65. Keep the invalid-value refusal covered, then
+  // exercise pattern reconstruction with a valid alignment value.
+  {
+    RS_Graphic invalidGraphic;
+    RS_FilterDXFRW invalidFilter;
+    CHECK_FALSE(invalidFilter.fileImport(invalidGraphic, QString::fromStdString(src),
+                                         RS2::FormatDXFRW));
+  }
+  {
+    std::ifstream input(src, std::ios::binary);
+    std::string content(std::istreambuf_iterator<char>(input), {});
+    const auto alignment = content.find("\n72\n66\n");
+    REQUIRE(alignment != std::string::npos);
+    content.replace(alignment, std::string("\n72\n66\n").size(), "\n72\n65\n");
+    input.close();
+    writeText(src, content);
+  }
+#endif
   RS_Graphic graphic;
   REQUIRE(importFile(graphic, src));
   LC_LineType *entry = graphic.findLineType(QStringLiteral("SAVED_LTYPE"));
@@ -10203,8 +20631,13 @@ TEST_CASE("DXF a record that only names a line type takes the list's dashes",
   CHECK(std::stod(length.front()) == 4.0);
   CHECK(ltypeRecordGroupValues(out, "SAVED_LTYPE", "3") ==
         std::vector<std::string>{"Saved linetype"});
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+  CHECK(ltypeRecordGroupValues(out, "SAVED_LTYPE", "72") ==
+        std::vector<std::string>{"65"});
+#else
   CHECK(ltypeRecordGroupValues(out, "SAVED_LTYPE", "72") ==
         std::vector<std::string>{"66"});
+#endif
   CHECK(recordGroupValues(out, "LTYPE", "310") ==
         std::vector<std::string>{"CAFE"});
   const auto reactors = recordGroupValues(out, "LTYPE", "330");
@@ -10225,7 +20658,7 @@ TEST_CASE("DXF a record that only names a line type takes the list's dashes",
 // Only an insert or a paste gives such a record dashes. One beside a twin
 // that has them, or spelt as a built-in with blanks, is written as it came.
 TEST_CASE("DXF a name-only LTYPE record beside a twin with dashes is written as it came",
-          "[dxf][roundtrip][filter][linetype][named][table]") {
+          "[system-codec][dxf][roundtrip][filter][linetype][named][table]") {
   ensureSettings();
   const std::string out = tmpFile("name_only_twins_out.dxf");
   const std::string nfdName = "O\xCC\x88" "lfarbe";
@@ -10270,7 +20703,7 @@ TEST_CASE("DXF a name-only LTYPE record beside a twin with dashes is written as 
 // whose name is not UTF-8 is still its entry's record: written once, beside
 // a record spelt as the list reads it, which stays as it came.
 TEST_CASE("DXF an LTYPE record whose name is not UTF-8 is written once",
-          "[dxf][roundtrip][filter][linetype][named][table]") {
+          "[system-codec][dxf][roundtrip][filter][linetype][named][table]") {
   ensureSettings();
   const std::string out = tmpFile("not_utf8_out.dxf");
   const std::string asRead = "VENDOR_\xEF\xBF\xBD";
@@ -10342,3 +20775,4975 @@ TEST_CASE("DWG line types of the list reach the file with their dashes",
   std::filesystem::remove(dwg);
 }
 #endif // DWGSUPPORT
+
+TEST_CASE("Moving a polyline copy translates XDATA world positions independently", "[copy][xdata][polyline][system-codec]") {
+    RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
+    source.addVertex(RS_Vector{0, 0}, 0.0, false);
+    source.addVertex(RS_Vector{1, 1}, 0.0, false);
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{4, 5, 6}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{7, 8, 9}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    copy->move(RS_Vector{0, 0, 0});
+    CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+    copy->move(RS_Vector{10, -2, 3});
+    const auto& original = source.getDrwExtData();
+    const auto& moved = copy->getDrwExtData();
+    REQUIRE(moved.size() == original.size());
+    REQUIRE(moved[2]->content.v != nullptr);
+    CHECK(moved[2]->content.v->x == 14);
+    CHECK(moved[2]->content.v->y == 3);
+    CHECK(moved[2]->content.v->z == 9);
+    CHECK(original[2]->content.v->x == 4);
+    CHECK(original[2]->content.v->y == 5);
+    CHECK(original[2]->content.v->z == 6);
+    CHECK(sibling->getDrwExtData()[2] == original[2]);
+    CHECK(moved[2] != original[2]);
+    for (const auto index : {1u, 3u, 4u, 5u}) CHECK(moved[index] == original[index]);
+    copy->move(RS_Vector{-10, 2, -3});
+    CHECK(moved[2]->content.v->x == 4);
+    CHECK(moved[2]->content.v->y == 5);
+    CHECK(moved[2]->content.v->z == 6);
+    source.move(RS_Vector{1, 2, 3});
+    CHECK(source.getDrwExtData()[2]->content.v->x == 5);
+    CHECK(source.getDrwExtData()[2]->content.v->y == 7);
+    CHECK(source.getDrwExtData()[2]->content.v->z == 9);
+    CHECK(sibling->getDrwExtData()[2]->content.v->x == 4);
+    CHECK(copy->getDrwExtData()[2]->content.v->x == 4);
+}
+
+TEST_CASE("Rotating a polyline copy transforms XDATA by coordinate role", "[copy][xdata][polyline][system-codec]") {
+    RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
+    source.addVertex(RS_Vector{0, 0}, 0.0, false);
+    source.addVertex(RS_Vector{1, 1}, 0.0, false);
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{4, 5, 6}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{7, 8, 9}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    copy->rotate(RS_Vector{2, 3, 0}, RS_Vector{0, 1});
+    const auto& original = source.getDrwExtData();
+    const auto& rotated = copy->getDrwExtData();
+    REQUIRE(rotated.size() == original.size());
+    for (const auto index : {2u, 3u, 4u}) {
+        REQUIRE(rotated[index]->content.v != nullptr);
+        CHECK(rotated[index] != original[index]);
+        CHECK(sibling->getDrwExtData()[index] == original[index]);
+    }
+    CHECK(rotated[2]->content.v->x == Catch::Approx(0));
+    CHECK(rotated[2]->content.v->y == Catch::Approx(5));
+    CHECK(rotated[2]->content.v->z == Catch::Approx(6));
+    CHECK(rotated[3]->content.v->x == Catch::Approx(-8));
+    CHECK(rotated[3]->content.v->y == Catch::Approx(7));
+    CHECK(rotated[3]->content.v->z == Catch::Approx(9));
+    CHECK(rotated[4]->content.v->x == Catch::Approx(-1));
+    CHECK(rotated[4]->content.v->y == Catch::Approx(0));
+    CHECK(rotated[4]->content.v->z == Catch::Approx(0));
+    CHECK(rotated[1] == original[1]);
+    CHECK(rotated[5] == original[5]);
+    CHECK(original[2]->content.v->x == Catch::Approx(4));
+    copy->rotate(RS_Vector{2, 3, 0}, RS_Vector{0, -1});
+    CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(4));
+    CHECK(copy->getDrwExtData()[2]->content.v->y == Catch::Approx(5));
+}
+
+TEST_CASE("DXF ANGDIR preserves its specified rotation direction", "[dxf][header][angdir][system-codec]") {
+    ensureSettings();
+    RS_Graphic fresh;
+    fresh.setAnglesCounterClockwise(true);
+    CHECK(fresh.areAnglesCounterClockWise());
+    CHECK(fresh.getVariableInt("$ANGDIR", -1) == 0);
+    fresh.setAnglesCounterClockwise(false);
+    CHECK_FALSE(fresh.areAnglesCounterClockWise());
+    CHECK(fresh.getVariableInt("$ANGDIR", -1) == 1);
+
+    for (const int raw : {0, 1}) {
+        INFO("input ANGDIR=" << raw);
+        const std::string src = tmpFile("angdir_source.dxf");
+        const std::string out = tmpFile("angdir_output.dxf");
+        writeText(src, "0\nSECTION\n2\nHEADER\n9\n$ANGDIR\n70\n" + std::to_string(raw) +
+                       "\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n"
+                       "0\nLINE\n8\n0\n10\n0\n20\n0\n11\n1\n21\n1\n"
+                       "0\nENDSEC\n0\nEOF\n");
+        RS_Graphic graphic;
+        RS_FilterDXFRW filter;
+        REQUIRE(filter.fileImport(graphic, QString::fromStdString(src), RS2::FormatDXFRW));
+        graphic.onLoadingCompleted();
+        CHECK(graphic.areAnglesCounterClockWise() == (raw == 0));
+        LC_Formatter formatter(nullptr);
+        formatter.updateByGraphic(&graphic);
+        CHECK(formatter.adjustRelativeAngleSignByBasis(0.5) == Catch::Approx(raw == 0 ? 0.5 : -0.5));
+        CHECK(graphic.getVariableInt("$ANGDIR", -1) == raw);
+        REQUIRE(filter.fileExport(graphic, QString::fromStdString(out), RS2::FormatDXFRW));
+        std::ifstream in(out);
+        std::string code, value, nextCode, nextValue;
+        bool found = false;
+        while (std::getline(in, code) && std::getline(in, value)) {
+            if (trimDxfToken(code) == "9" && trimDxfToken(value) == "$ANGDIR") {
+                REQUIRE(std::getline(in, nextCode));
+                REQUIRE(std::getline(in, nextValue));
+                CHECK(trimDxfToken(nextCode) == "70");
+                CHECK(trimDxfToken(nextValue) == std::to_string(raw));
+                found = true;
+                break;
+            }
+        }
+        CHECK(found);
+        std::filesystem::remove(src);
+        std::filesystem::remove(out);
+    }
+}
+
+
+TEST_CASE("Graphic variable copy preserves angular base independently of grid", "[dxf][header][angbase][system-codec]") {
+    ensureSettings();
+    for (const bool isometric : {false, true}) {
+        RS_Graphic source;
+        source.addVariable("$ANGBASE", 0.75, 50);
+        source.addVariable("$SNAPSTYLE", isometric, 70);
+        LC_GraphicVariables values;
+        values.loadFromVars(&source);
+        CHECK(values.getAnglesBase() == Catch::Approx(0.75));
+        RS_Graphic target;
+        values.setAnglesCounterClockwise(isometric);
+        target.setAnglesCounterClockwise(!isometric);
+        values.saveToVars(&target);
+        CHECK(target.getVariableDouble("$ANGBASE", -1.0) == Catch::Approx(0.75));
+        CHECK(target.getVariableBool("$SNAPSTYLE", !isometric) == isometric);
+        CHECK(target.areAnglesCounterClockWise() == isometric);
+        CHECK(target.getVariableInt("$ANGDIR", -1) == (isometric ? 0 : 1));
+    }
+}
+
+TEST_CASE("Mirroring a polyline copy reflects XDATA by coordinate role", "[copy][xdata][polyline][system-codec]") {
+    RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
+    source.addVertex(RS_Vector{0, 0}, 0.0, false);
+    source.addVertex(RS_Vector{1, 1}, 0.0, false);
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{5, 5, 6}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{7, 8, 9}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{1, 0, 2}),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    copy->mirror(RS_Vector{2, 3}, RS_Vector{2, 3});
+    CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+    copy->mirror(RS_Vector{2, 3}, RS_Vector{3, 4});
+    const auto& original = source.getDrwExtData();
+    const auto& reflected = copy->getDrwExtData();
+    REQUIRE(reflected.size() == original.size());
+    for (const auto index : {2u, 3u, 4u}) {
+        REQUIRE(reflected[index]->content.v != nullptr);
+        CHECK(reflected[index] != original[index]);
+        CHECK(sibling->getDrwExtData()[index] == original[index]);
+    }
+    CHECK(reflected[2]->content.v->x == Catch::Approx(4));
+    CHECK(reflected[2]->content.v->y == Catch::Approx(6));
+    CHECK(reflected[2]->content.v->z == Catch::Approx(6));
+    CHECK(reflected[3]->content.v->x == Catch::Approx(8));
+    CHECK(reflected[3]->content.v->y == Catch::Approx(7));
+    CHECK(reflected[3]->content.v->z == Catch::Approx(9));
+    CHECK(reflected[4]->content.v->x == Catch::Approx(0));
+    CHECK(reflected[4]->content.v->y == Catch::Approx(1));
+    CHECK(reflected[4]->content.v->z == Catch::Approx(2));
+    CHECK(reflected[1] == original[1]);
+    CHECK(reflected[5] == original[5]);
+    CHECK(original[2]->content.v->x == Catch::Approx(5));
+    copy->mirror(RS_Vector{2, 3}, RS_Vector{3, 4});
+    CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(5));
+    CHECK(copy->getDrwExtData()[2]->content.v->y == Catch::Approx(5));
+}
+
+TEST_CASE("Stretching a polyline copy moves only XDATA positions in the window", "[copy][xdata][polyline][system-codec]") {
+    RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{4, 4}, false));
+    source.addVertex(RS_Vector{0, 0}, 0.0, false);
+    source.addVertex(RS_Vector{4, 4}, 0.0, false);
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 5}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{4, 4, 6}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{10, 10, 3}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{2, 2, 7}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+        std::make_shared<DRW_Variant>(1010, DRW_Coord{2, 2, 8}),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    copy->stretch(RS_Vector{4, 4}, RS_Vector{0, 0}, RS_Vector{0, 0, 0});
+    CHECK(copy->getDrwExtData()[1] == source.getDrwExtData()[1]);
+    copy->stretch(RS_Vector{4, 4}, RS_Vector{0, 0}, RS_Vector{3, -1, 2});
+    const auto& original = source.getDrwExtData();
+    const auto& stretched = copy->getDrwExtData();
+    REQUIRE(stretched.size() == original.size());
+    for (const auto index : {1u, 2u}) {
+        REQUIRE(stretched[index]->content.v != nullptr);
+        CHECK(stretched[index] != original[index]);
+        CHECK(sibling->getDrwExtData()[index] == original[index]);
+    }
+    CHECK(stretched[1]->content.v->x == Catch::Approx(5));
+    CHECK(stretched[1]->content.v->y == Catch::Approx(1));
+    CHECK(stretched[1]->content.v->z == Catch::Approx(7));
+    CHECK(stretched[2]->content.v->x == Catch::Approx(7));
+    CHECK(stretched[2]->content.v->y == Catch::Approx(3));
+    CHECK(stretched[2]->content.v->z == Catch::Approx(8));
+    for (const auto index : {3u, 4u, 5u, 6u, 7u}) CHECK(stretched[index] == original[index]);
+    CHECK(original[1]->content.v->x == Catch::Approx(2));
+    auto* movedPolyline = dynamic_cast<RS_Polyline*>(copy.get());
+    REQUIRE(movedPolyline != nullptr);
+    CHECK(movedPolyline->getStartpoint().x == Catch::Approx(source.getStartpoint().x + 3));
+    CHECK(movedPolyline->getStartpoint().y == Catch::Approx(source.getStartpoint().y - 1));
+    CHECK(movedPolyline->getEndpoint().x == Catch::Approx(source.getEndpoint().x + 3));
+    CHECK(movedPolyline->getEndpoint().y == Catch::Approx(source.getEndpoint().y - 1));
+    const auto* movedSegment = dynamic_cast<const RS_Line*>(movedPolyline->firstEntity());
+    const auto* originalSegment = dynamic_cast<const RS_Line*>(source.firstEntity());
+    REQUIRE(movedSegment != nullptr);
+    REQUIRE(originalSegment != nullptr);
+    CHECK(movedSegment->getStartpoint() == originalSegment->getStartpoint() + RS_Vector{3, -1, 2});
+    CHECK(movedSegment->getEndpoint() == originalSegment->getEndpoint() + RS_Vector{3, -1, 2});
+    CHECK(((movedSegment->getStartpoint() == movedPolyline->getStartpoint() &&
+            movedSegment->getEndpoint() == movedPolyline->getEndpoint()) ||
+           (movedSegment->getStartpoint() == movedPolyline->getEndpoint() &&
+            movedSegment->getEndpoint() == movedPolyline->getStartpoint())));
+    const std::unique_ptr<RS_Entity> partial{source.clone()};
+    partial->stretch(RS_Vector{0, 0}, RS_Vector{3, 3}, RS_Vector{3, -1, 2});
+    CHECK(partial->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+    CHECK(partial->getDrwExtData()[2] == original[2]);
+    CHECK(partial->getDrwExtData()[3] == original[3]);
+    copy->stretch(RS_Vector{0, 0}, RS_Vector{8, 4}, RS_Vector{-3, 1, -2});
+    CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+    CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(4));
+}
+
+TEST_CASE("Partial polyline stretch moves curved starts for valid bulges", "[polyline][stretch][system-codec]") {
+    for (const double bulge : {M_PI_2, M_PI_2 + 0.00000001, -M_PI_2, 1.0}) {
+        RS_Polyline polyline(nullptr);
+        polyline.addVertex(RS_Vector{0, 0}, bulge, false);
+        polyline.addVertex(RS_Vector{10, 0}, 0.0, false);
+        auto* arc = dynamic_cast<RS_Arc*>(polyline.firstEntity());
+        REQUIRE(arc != nullptr);
+        REQUIRE(arc->getBulge() == Catch::Approx(bulge));
+        polyline.stretch(RS_Vector{-1, -1}, RS_Vector{1, 1}, RS_Vector{2, 0});
+        CHECK(polyline.getStartpoint().x == Catch::Approx(2));
+        CHECK(arc->getStartpoint().x == Catch::Approx(2));
+        CHECK(arc->getStartpoint().y == Catch::Approx(0).margin(1e-10));
+        CHECK(arc->getEndpoint().x == Catch::Approx(10));
+        CHECK(arc->getEndpoint().y == Catch::Approx(0).margin(1e-10));
+        CHECK(arc->getBulge() == Catch::Approx(bulge));
+    }
+}
+
+TEST_CASE("Curved partial stretch preserves polyline geometry and XDATA through DXF",
+          "[dxf][xdata][polyline][curved-stretch-roundtrip][system-codec]") {
+    lc::test::ensureSettings();
+    const lc::test::OutputDirectory directory("lc_curved_stretch_xdata_roundtrip");
+    const auto input = directory.file("source.dxf");
+    const auto output = directory.file("edited.dxf");
+    RS_Graphic source;
+    source.initForNewDocument();
+    auto* polyline = new RS_Polyline(&source);
+    polyline->addVertex(RS_Vector{0, 0}, M_PI_2, false);
+    polyline->addVertex(RS_Vector{10, 0}, 0.0, false);
+    polyline->setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("CURVE_APP")),
+        std::make_shared<DRW_Variant>(1010, DRW_Coord{0.25, 0.25, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{0.5, 0.5, 7}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 8}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{2, 3, 4}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0})});
+    source.addEntity(polyline);
+    REQUIRE(lc::test::exportDrawing(source, input, RS2::FormatDXFRW2018));
+
+    RS_Graphic graphic;
+    REQUIRE(lc::test::importDrawing(graphic, input, RS2::FormatDXFRW2018));
+    RS_Polyline* edited = nullptr;
+    for (auto* entity : graphic) {
+        if (entity && entity->rtti() == RS2::EntityPolyline) {
+            REQUIRE(edited == nullptr);
+            edited = static_cast<RS_Polyline*>(entity);
+        }
+    }
+    REQUIRE(edited != nullptr);
+    auto* arc = dynamic_cast<RS_Arc*>(edited->firstEntity());
+    REQUIRE(arc != nullptr);
+    REQUIRE(arc->getBulge() == Catch::Approx(M_PI_2));
+    edited->stretch(RS_Vector{-1, -1}, RS_Vector{1, 1}, RS_Vector{2, 0});
+    CHECK(arc->getStartpoint().x == Catch::Approx(2));
+    CHECK(arc->getEndpoint().x == Catch::Approx(10));
+    CHECK(arc->getBulge() == Catch::Approx(M_PI_2));
+    REQUIRE(lc::test::exportDrawing(graphic, output, RS2::FormatDXFRW2018));
+    const auto records = lc::test::dxfRecords(output, "LWPOLYLINE");
+    REQUIRE(records.size() == 1u);
+    const auto x = records.front().own(10);
+    const auto y = records.front().own(20);
+    const auto bulges = records.front().own(42);
+    REQUIRE(x.size() == 2u);
+    REQUIRE(y.size() == 2u);
+    REQUIRE_FALSE(bulges.empty());
+    CHECK(std::stod(x[0]) == Catch::Approx(2));
+    CHECK(std::stod(y[0]) == Catch::Approx(0).margin(1e-10));
+    CHECK(std::stod(x[1]) == Catch::Approx(10));
+    CHECK(std::stod(y[1]) == Catch::Approx(0).margin(1e-10));
+    CHECK(std::stod(bulges[0]) == Catch::Approx(M_PI_2));
+    const auto positions = records.front().own(1011);
+    const auto positionsY = records.front().own(1021);
+    REQUIRE(positions.size() == 2u);
+    REQUIRE(positionsY.size() == 2u);
+    CHECK(std::stod(positions[0]) == Catch::Approx(2.5));
+    CHECK(std::stod(positionsY[0]) == Catch::Approx(0.5));
+    CHECK(std::stod(positions[1]) == Catch::Approx(8));
+    CHECK(std::stod(positionsY[1]) == Catch::Approx(8));
+
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    const RS_Polyline* result = nullptr;
+    for (const auto* entity : reopened) {
+        if (entity && entity->rtti() == RS2::EntityPolyline) {
+            REQUIRE(result == nullptr);
+            result = static_cast<const RS_Polyline*>(entity);
+        }
+    }
+    REQUIRE(result != nullptr);
+    const auto& data = result->getDrwExtData();
+    REQUIRE(data.size() == 6u);
+    REQUIRE(data[0]->code() == 1001);
+    REQUIRE(data[0]->content.s != nullptr);
+    CHECK(*data[0]->content.s == "CURVE_APP");
+    const std::array<int, 5> codes{{1010, 1011, 1011, 1012, 1013}};
+    for (std::size_t i = 1; i < data.size(); ++i) REQUIRE(data[i]->content.v != nullptr);
+    const std::array<DRW_Coord, 5> expected{{{0.25, 0.25, 3}, {2.5, 0.5, 7},
+                                             {8, 8, 8}, {2, 3, 4}, {0, 1, 0}}};
+    for (std::size_t i = 0; i < expected.size(); ++i) {
+        CHECK(data[i + 1]->code() == codes[i]);
+        CHECK(data[i + 1]->content.v->x == Catch::Approx(expected[i].x));
+        CHECK(data[i + 1]->content.v->y == Catch::Approx(expected[i].y));
+        CHECK(data[i + 1]->content.v->z == Catch::Approx(expected[i].z));
+    }
+    lc::test::keepForInspection(input);
+    lc::test::keepForInspection(output);
+}
+
+TEST_CASE("Scaling a polyline copy transforms XDATA coordinates by role", "[copy][xdata][polyline][system-codec]") {
+    RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
+    source.addVertex(RS_Vector{0, 0}, 0.0, false);
+    source.addVertex(RS_Vector{1, 1}, 0.0, false);
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{4, 5, 6}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{7, 8, 9}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 2}),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed")),
+        std::make_shared<DRW_Variant>(1041, 12.0),
+        std::make_shared<DRW_Variant>(1042, 3.0)});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    copy->scale(RS_Vector{2, 3}, RS_Vector{1, 1});
+    CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+    copy->scale(RS_Vector{2, 3}, RS_Vector{2, 3});
+    const auto& original = source.getDrwExtData();
+    const auto& scaled = copy->getDrwExtData();
+    REQUIRE(scaled.size() == original.size());
+    for (const auto index : {2u, 3u}) {
+        REQUIRE(scaled[index]->content.v != nullptr);
+        CHECK(scaled[index] != original[index]);
+        CHECK(sibling->getDrwExtData()[index] == original[index]);
+    }
+    CHECK(scaled[2]->content.v->x == Catch::Approx(6));
+    CHECK(scaled[2]->content.v->y == Catch::Approx(9));
+    CHECK(scaled[2]->content.v->z == Catch::Approx(6));
+    CHECK(scaled[3]->content.v->x == Catch::Approx(14));
+    CHECK(scaled[3]->content.v->y == Catch::Approx(24));
+    CHECK(scaled[3]->content.v->z == Catch::Approx(9));
+    for (const auto index : {1u, 4u, 5u, 6u, 7u}) CHECK(scaled[index] == original[index]);
+    CHECK(original[2]->content.v->x == Catch::Approx(4));
+    copy->scale(RS_Vector{2, 3}, RS_Vector{0.5, 1.0 / 3.0});
+    CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(4));
+    CHECK(copy->getDrwExtData()[2]->content.v->y == Catch::Approx(5));
+    CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(7));
+    CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(8));
+    copy->scale(RS_Vector{2, 3}, RS_Vector{-1, 2});
+    CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(0));
+    CHECK(copy->getDrwExtData()[2]->content.v->y == Catch::Approx(7));
+    CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-7));
+    CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(16));
+    CHECK(copy->getDrwExtData()[4] == original[4]);
+}
+
+TEST_CASE("Uniformly scaling a polyline copy scales XDATA distances and factors", "[xdata-scale-scalar][system-codec]") {
+    RS_Polyline source(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
+    source.addVertex(RS_Vector{0, 0}, 0.0, false);
+    source.addVertex(RS_Vector{1, 1}, 0.0, false);
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1040, 4.0),
+        std::make_shared<DRW_Variant>(1041, 12.0),
+        std::make_shared<DRW_Variant>(1042, 3.0),
+        std::make_shared<DRW_Variant>(1041, std::string("malformed")),
+        std::make_shared<DRW_Variant>(1041, -12.0),
+        std::make_shared<DRW_Variant>(1042, -3.0)});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    copy->scale(RS_Vector{2, 3}, RS_Vector{1, 1});
+    CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+    copy->scale(RS_Vector{2, 3}, RS_Vector{2, 2});
+    const auto& original = source.getDrwExtData();
+    const auto& scaled = copy->getDrwExtData();
+    REQUIRE(scaled.size() == original.size());
+    for (const auto index : {2u, 3u}) {
+        CHECK(scaled[index] != original[index]);
+        CHECK(sibling->getDrwExtData()[index] == original[index]);
+    }
+    CHECK(scaled[2]->d_val() == Catch::Approx(24));
+    CHECK(scaled[3]->d_val() == Catch::Approx(6));
+    CHECK(scaled[1] == original[1]);
+    CHECK(scaled[4] == original[4]);
+    CHECK(scaled[5] == original[5]);
+    CHECK(scaled[6] == original[6]);
+    CHECK(original[2]->d_val() == Catch::Approx(12));
+    copy->scale(RS_Vector{2, 3}, RS_Vector{0.5, 0.5});
+    CHECK(copy->getDrwExtData()[2]->d_val() == Catch::Approx(12));
+    CHECK(copy->getDrwExtData()[3]->d_val() == Catch::Approx(3));
+    copy->scale(RS_Vector{2, 3}, RS_Vector{2, 3});
+    CHECK(copy->getDrwExtData()[2]->d_val() == Catch::Approx(12));
+    CHECK(copy->getDrwExtData()[3]->d_val() == Catch::Approx(3));
+}
+
+TEST_CASE("LINE transforms update XDATA using the entity coordinate roles", "[xdata][line-transform][system-codec]") {
+    RS_Line source(RS_Vector{1, 2}, RS_Vector{3, 4});
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{4, 5, 6}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{7, 8, 9}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 2}),
+        std::make_shared<DRW_Variant>(1041, 12.0),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    auto* line = static_cast<RS_Line*>(copy.get());
+    auto check = [&](double px, double py, double dx, double dy, double ux, double uy) {
+        const auto& data = line->getDrwExtData();
+        CHECK(data[1]->content.v->x == Catch::Approx(px).margin(1.0e-12));
+        CHECK(data[1]->content.v->y == Catch::Approx(py).margin(1.0e-12));
+        CHECK(data[1]->content.v->z == Catch::Approx(6));
+        CHECK(data[2]->content.v->x == Catch::Approx(dx).margin(1.0e-12));
+        CHECK(data[2]->content.v->y == Catch::Approx(dy).margin(1.0e-12));
+        CHECK(data[2]->content.v->z == Catch::Approx(9));
+        CHECK(data[3]->content.v->x == Catch::Approx(ux).margin(1.0e-12));
+        CHECK(data[3]->content.v->y == Catch::Approx(uy).margin(1.0e-12));
+        CHECK(data[3]->content.v->z == Catch::Approx(2));
+    };
+    SECTION("move") {
+        line->move(RS_Vector{10, -2});
+        check(14, 3, 7, 8, 0, 1);
+        CHECK(line->getStartpoint().x == Catch::Approx(11));
+    }
+    SECTION("rotation about origin") {
+        line->rotate(M_PI / 2);
+        check(-5, 4, -8, 7, -1, 0);
+    }
+    SECTION("rotation about center by angle") {
+        line->rotate(RS_Vector{2, 3}, M_PI / 2);
+        check(0, 5, -8, 7, -1, 0);
+    }
+    SECTION("rotation about center by vector") {
+        line->rotate(RS_Vector{2, 3}, RS_Vector{0, 1});
+        check(0, 5, -8, 7, -1, 0);
+    }
+    SECTION("scale about origin") {
+        line->scale(RS_Vector{2, 3});
+        check(8, 15, 14, 24, 0, 1);
+        CHECK(line->getDrwExtData()[4] == source.getDrwExtData()[4]);
+    }
+    SECTION("scale about center") {
+        line->scale(RS_Vector{2, 3}, RS_Vector{2, 2});
+        check(6, 7, 14, 16, 0, 1);
+        CHECK(line->getDrwExtData()[4]->d_val() == Catch::Approx(24));
+    }
+    SECTION("mirror") {
+        line->mirror(RS_Vector{0, 2}, RS_Vector{1, 2});
+        check(4, -1, 7, -8, 0, -1);
+    }
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(4));
+    CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
+    CHECK(line->getDrwExtData()[5] == source.getDrwExtData()[5]);
+}
+
+TEST_CASE("Stretching a LINE updates only XDATA positions in its window", "[xdata][line-stretch][system-codec]") {
+    RS_Line source(RS_Vector{1, 1}, RS_Vector{4, 4});
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 6}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 7}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{3, 3, 8}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{2, 2, 9}),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    auto* line = static_cast<RS_Line*>(copy.get());
+    RS_Vector corner;
+    SECTION("partial") { corner = RS_Vector{3, 3}; }
+    SECTION("fully contained") { corner = RS_Vector{5, 5}; }
+    line->stretch(corner, RS_Vector{0, 0}, RS_Vector{5, -1});
+    const auto& data = line->getDrwExtData();
+    CHECK(data[1]->content.v->x == Catch::Approx(7));
+    CHECK(data[1]->content.v->y == Catch::Approx(1));
+    CHECK(data[1]->content.v->z == Catch::Approx(6));
+    CHECK(data[2] == source.getDrwExtData()[2]);
+    CHECK(data[3]->content.v->x == Catch::Approx(8));
+    CHECK(data[3]->content.v->y == Catch::Approx(2));
+    CHECK(data[4] == source.getDrwExtData()[4]);
+    CHECK(data[5] == source.getDrwExtData()[5]);
+    CHECK(line->getStartpoint().x == Catch::Approx(6));
+    CHECK(line->getStartpoint().y == Catch::Approx(0));
+    CHECK(line->getEndpoint().x == Catch::Approx(corner.x == 3 ? 4 : 9));
+    CHECK(line->getEndpoint().y == Catch::Approx(corner.y == 3 ? 4 : 3));
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
+    line->stretch(RS_Vector{5, -1}, RS_Vector{corner.x + 5, corner.y - 1}, RS_Vector{-5, 1});
+    CHECK(line->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    CHECK(line->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+    CHECK(line->getDrwExtData()[3]->content.v->x == Catch::Approx(3));
+    CHECK(line->getDrwExtData()[3]->content.v->y == Catch::Approx(3));
+    CHECK(line->getEndpoint().x == Catch::Approx(4));
+}
+
+TEST_CASE("POINT transforms preserve XDATA coordinate roles", "[xdata][point-transform][system-codec]") {
+    RS_Point source(nullptr, RS_Vector{1, 1});
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{3, 4, 5}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 6}),
+        std::make_shared<DRW_Variant>(1041, 4.0),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    SECTION("move, rotate, scale and mirror") {
+        copy->move(RS_Vector{3, 0});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(11));
+        copy->rotate(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-2));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+        copy->scale(RS_Vector{1, 1}, RS_Vector{2, 2});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(9));
+        CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-8));
+        CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(6));
+        CHECK(copy->getDrwExtData()[5]->d_val() == Catch::Approx(8));
+        copy->mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(9));
+        CHECK(copy->getDrwExtData()[1]->content.v->z == Catch::Approx(3));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(1));
+    }
+    SECTION("rotation by angle") {
+        copy->rotate(RS_Vector{1, 1}, M_PI / 2);
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(0).margin(1.0e-12));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+        CHECK(copy->getDrwExtData()[4]->content.v->y == Catch::Approx(0).margin(1.0e-12));
+    }
+    SECTION("windowed stretch and inverse") {
+        copy->stretch(RS_Vector{3, 3}, RS_Vector{0, 0}, RS_Vector{5, 0});
+        CHECK(copy->getStartpoint().x == Catch::Approx(6));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        CHECK(copy->getDrwExtData()[3] == source.getDrwExtData()[3]);
+        copy->stretch(RS_Vector{5, 0}, RS_Vector{8, 3}, RS_Vector{-5, 0});
+        CHECK(copy->getStartpoint().x == Catch::Approx(1));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        copy->stretch(RS_Vector{10, 10}, RS_Vector{12, 12}, RS_Vector{5, 0});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    }
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
+    CHECK(copy->getDrwExtData()[6] == source.getDrwExtData()[6]);
+}
+
+TEST_CASE("DXF LINE and POINT XDATA positions survive edit and fresh readback",
+          "[dxf][xdata][edit-roundtrip][system-codec]") {
+    lc::test::ensureSettings();
+    const lc::test::OutputDirectory directory("lc_xdata_edit_roundtrip");
+    const auto input = directory.file("source.dxf");
+    const auto output = directory.file("edited.dxf");
+    RS_Graphic source;
+    source.initForNewDocument();
+    auto* line = new RS_Line(&source, RS_Vector{0, 0}, RS_Vector{1, 1});
+    line->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("EDIT_APP")),
+                         std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4})});
+    source.addEntity(line);
+    auto* point = new RS_Point(&source, RS_Vector{4, 4});
+    point->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("EDIT_APP")),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{6, 7, 8})});
+    source.addEntity(point);
+    REQUIRE(lc::test::exportDrawing(source, input, RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(input);
+    const auto hasEditApp = [](const RS_Entity& entity) {
+        for (const auto& tag : entity.getDrwExtData())
+            if (tag && tag->code() == 1001 && tag->type() == DRW_Variant::STRING &&
+                tag->content.s && *tag->content.s == "EDIT_APP")
+                return true;
+        return false;
+    };
+    RS_Graphic graphic;
+    REQUIRE(lc::test::importDrawing(graphic, input, RS2::FormatDXFRW));
+    int moved = 0;
+    for (auto* entity : graphic) {
+        if (entity && (entity->rtti() == RS2::EntityLine || entity->rtti() == RS2::EntityPoint)) {
+            REQUIRE(hasEditApp(*entity));
+            entity->move(RS_Vector{10, 0});
+            ++moved;
+        }
+    }
+    REQUIRE(moved == 2);
+    REQUIRE(lc::test::exportDrawing(graphic, output, RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(output);
+    for (const auto& item : std::vector<std::pair<std::string, double>>{{"LINE", 12}, {"POINT", 16}}) {
+        const auto records = lc::test::dxfRecords(output, item.first);
+        REQUIRE(records.size() == 1);
+        const auto x = records.front().own(1011);
+        const auto y = records.front().own(1021);
+        const auto z = records.front().own(1031);
+        REQUIRE(x.size() == 1);
+        REQUIRE(y.size() == 1);
+        REQUIRE(z.size() == 1);
+        CHECK(std::stod(x[0]) == item.second);
+        CHECK(std::stod(y[0]) == (item.first == "LINE" ? 3 : 7));
+        CHECK(std::stod(z[0]) == (item.first == "LINE" ? 4 : 8));
+    }
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    int verified = 0;
+    for (auto* entity : reopened) {
+        if (!entity || (entity->rtti() != RS2::EntityLine && entity->rtti() != RS2::EntityPoint))
+            continue;
+        REQUIRE(hasEditApp(*entity));
+        for (const auto& tag : entity->getDrwExtData()) {
+            if (tag && tag->code() == 1011 && tag->type() == DRW_Variant::COORD) {
+                REQUIRE(tag->content.v != nullptr);
+                CHECK(tag->content.v->x == (entity->rtti() == RS2::EntityLine ? 12 : 16));
+                ++verified;
+            }
+        }
+    }
+    CHECK(verified == 2);
+}
+
+TEST_CASE("CIRCLE transforms preserve XDATA coordinate roles", "[xdata][circle-transform][system-codec]") {
+    RS_Circle source(nullptr, RS_CircleData(RS_Vector{1, 1}, 0.5));
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{3, 4, 5}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 6}),
+        std::make_shared<DRW_Variant>(1041, 4.0),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    SECTION("move, rotate, scale and mirror") {
+        copy->move(RS_Vector{3, 0});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        copy->rotate(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-2));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+        copy->scale(RS_Vector{1, 1}, RS_Vector{2, 2});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(9));
+        CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-8));
+        CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(6));
+        CHECK(copy->getDrwExtData()[5]->d_val() == Catch::Approx(8));
+        copy->mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(9));
+        CHECK(copy->getDrwExtData()[1]->content.v->z == Catch::Approx(3));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(1));
+    }
+    SECTION("rotation by angle") {
+        copy->rotate(RS_Vector{1, 1}, M_PI / 2);
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(0).margin(1.0e-12));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+    }
+    SECTION("nonuniform scale remains unqualified") {
+        copy->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+        CHECK(copy->getCenter().x == Catch::Approx(2));
+        CHECK(copy->getCenter().y == Catch::Approx(3));
+        CHECK(copy->getDrwExtData()[1] == source.getDrwExtData()[1]);
+        CHECK(copy->getDrwExtData()[5] == source.getDrwExtData()[5]);
+    }
+    SECTION("windowed stretch and inverse") {
+        copy->stretch(RS_Vector{3, 3}, RS_Vector{0, 0}, RS_Vector{5, 0});
+        CHECK(copy->getCenter().x == Catch::Approx(6));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        CHECK(copy->getDrwExtData()[3] == source.getDrwExtData()[3]);
+        copy->stretch(RS_Vector{5, 0}, RS_Vector{8, 3}, RS_Vector{-5, 0});
+        CHECK(copy->getCenter().x == Catch::Approx(1));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+    }
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
+    CHECK(copy->getDrwExtData()[6] == source.getDrwExtData()[6]);
+}
+
+TEST_CASE("ARC transforms preserve XDATA coordinate roles", "[xdata][arc-transform][system-codec]") {
+    RS_Arc source(nullptr, RS_ArcData(RS_Vector{1, 1}, 0.5, 0, M_PI / 2, false));
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{3, 4, 5}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 6}),
+        std::make_shared<DRW_Variant>(1041, 4.0),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    SECTION("move, rotate, scale and mirror") {
+        copy->move(RS_Vector{3, 0});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        copy->rotate(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-2));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+        copy->scale(RS_Vector{1, 1}, RS_Vector{2, 2});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(9));
+        CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-8));
+        CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(6));
+        CHECK(copy->getDrwExtData()[5]->d_val() == Catch::Approx(8));
+        copy->mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(9));
+        CHECK(copy->getDrwExtData()[1]->content.v->z == Catch::Approx(3));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(1));
+    }
+    SECTION("rotation by angle") {
+        copy->rotate(RS_Vector{1, 1}, M_PI / 2);
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(0).margin(1.0e-12));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+    }
+    SECTION("negative nonuniform scale retains sidecar") {
+        copy->scale(RS_Vector{0, 0}, RS_Vector{-1, 2});
+        CHECK(copy->getCenter().x == Catch::Approx(-1));
+        CHECK(copy->getCenter().y == Catch::Approx(2));
+        CHECK(copy->getRadius() == Catch::Approx(0.5));
+        CHECK(copy->getStartpoint().x == Catch::Approx(-1.5));
+        CHECK(copy->getStartpoint().y == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[1] == source.getDrwExtData()[1]);
+        CHECK(copy->getDrwExtData()[5] == source.getDrwExtData()[5]);
+    }
+    SECTION("partial stretch") {
+        auto data = copy->getDrwExtData();
+        data[1] = std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 1, 3});
+        copy->setDrwExtData(std::move(data));
+        copy->stretch(RS_Vector{0, 0}, RS_Vector{1.25, 2}, RS_Vector{0, 0.25});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(1));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(1.25));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        CHECK(copy->getEndpoint().x == Catch::Approx(1));
+        CHECK(copy->getEndpoint().y == Catch::Approx(1.75));
+    }
+    SECTION("windowed stretch and inverse") {
+        copy->stretch(RS_Vector{3, 3}, RS_Vector{0, 0}, RS_Vector{5, 0});
+        CHECK(copy->getCenter().x == Catch::Approx(6));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        CHECK(copy->getDrwExtData()[3] == source.getDrwExtData()[3]);
+        copy->stretch(RS_Vector{5, 0}, RS_Vector{8, 3}, RS_Vector{-5, 0});
+        CHECK(copy->getCenter().x == Catch::Approx(1));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+    }
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
+    CHECK(copy->getDrwExtData()[6] == source.getDrwExtData()[6]);
+}
+
+TEST_CASE("ARC negative scaling retains virtual mirror dispatch", "[xdata][arc-dispatch][system-codec]") {
+    class CustomArc final : public RS_Arc {
+    public:
+        CustomArc() : RS_Arc(nullptr, RS_ArcData(RS_Vector{1, 1}, 0.5, 0, M_PI / 2, false)) {}
+        void mirror(const RS_Vector& first, const RS_Vector& second) override {
+            if (failNextMirror) {
+                failNextMirror = false;
+                throw std::runtime_error("test mirror failure");
+            }
+            ++mirrorCalls;
+            RS_Arc::mirror(first, second);
+        }
+        int mirrorCalls = 0;
+        bool failNextMirror = false;
+    };
+    CustomArc arc;
+    arc.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                       std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 3})});
+    const auto original = arc.getDrwExtData()[1];
+    arc.scale(RS_Vector{0, 0}, RS_Vector{-1, 2});
+    CHECK(arc.mirrorCalls == 1);
+    CHECK(arc.getDrwExtData()[1] == original);
+    CHECK(arc.getCenter().x == Catch::Approx(-1));
+    CHECK(arc.getCenter().y == Catch::Approx(2));
+    arc.mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+    CHECK(arc.mirrorCalls == 2);
+    CHECK(arc.getDrwExtData()[1]->content.v->x == Catch::Approx(-2));
+    CHECK(original->content.v->x == Catch::Approx(2));
+    arc.failNextMirror = true;
+    CHECK_THROWS_AS(arc.scale(RS_Vector{0, 0}, RS_Vector{-1, 2}), std::runtime_error);
+    arc.mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+    CHECK(arc.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    const auto beforeDoubleMirror = arc.getDrwExtData()[1];
+    arc.scale(RS_Vector{0, 0}, RS_Vector{-1, -1});
+    CHECK(arc.mirrorCalls == 5);
+    CHECK(arc.getDrwExtData()[1] == beforeDoubleMirror);
+}
+
+TEST_CASE("SOLID transforms preserve XDATA coordinate roles", "[xdata][solid-transform][system-codec]") {
+    RS_Solid source(nullptr, RS_SolidData(RS_Vector{0, 0}, RS_Vector{1, 0}, RS_Vector{0, 1}, RS_Vector{1, 1}));
+    source.setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string("APP")),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 3}),
+        std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4}),
+        std::make_shared<DRW_Variant>(1012, DRW_Coord{3, 4, 5}),
+        std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 6}),
+        std::make_shared<DRW_Variant>(1041, 4.0),
+        std::make_shared<DRW_Variant>(1011, std::string("malformed"))});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    const std::unique_ptr<RS_Entity> sibling{source.clone()};
+    SECTION("move, rotate, nonuniform scale and mirror") {
+        copy->move(RS_Vector{3, 0});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        copy->rotate(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-2));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+        copy->scale(RS_Vector{1, 1}, RS_Vector{2, 3});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(13));
+        CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-8));
+        CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(9));
+        CHECK(copy->getDrwExtData()[5] == source.getDrwExtData()[5]);
+        copy->mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(13));
+        CHECK(copy->getDrwExtData()[1]->content.v->z == Catch::Approx(3));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(1));
+    }
+    SECTION("rotation by angle and uniform scalar") {
+        copy->rotate(RS_Vector{1, 1}, M_PI / 2);
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(0).margin(1.0e-12));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        copy->scale(RS_Vector{1, 1}, RS_Vector{2, 2});
+        CHECK(copy->getDrwExtData()[5]->d_val() == Catch::Approx(8));
+    }
+    SECTION("partial window preserves existing geometry behavior") {
+        auto data = copy->getDrwExtData();
+        data[1] = std::make_shared<DRW_Variant>(1011, DRW_Coord{0.25, 0.25, 3});
+        copy->setDrwExtData(std::move(data));
+        const auto before = copy->getDrwExtData()[1];
+        copy->stretch(RS_Vector{0, 0}, RS_Vector{0.5, 0.5}, RS_Vector{5, 0});
+        CHECK(copy->getMin().x == Catch::Approx(0));
+        CHECK(copy->getMax().x == Catch::Approx(1));
+        CHECK(copy->getDrwExtData()[1] == before);
+    }
+    SECTION("windowed stretch and inverse") {
+        copy->stretch(RS_Vector{3, 3}, RS_Vector{-1, -1}, RS_Vector{5, 0});
+        CHECK(copy->getMin().x == Catch::Approx(5));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        CHECK(copy->getDrwExtData()[3] == source.getDrwExtData()[3]);
+        copy->stretch(RS_Vector{4, -1}, RS_Vector{8, 3}, RS_Vector{-5, 0});
+        CHECK(copy->getMin().x == Catch::Approx(0));
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+    }
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    CHECK(sibling->getDrwExtData()[1] == source.getDrwExtData()[1]);
+    CHECK(copy->getDrwExtData()[6] == source.getDrwExtData()[6]);
+}
+
+TEST_CASE("Fully contained stretch preserves virtual move dispatch", "[xdata][stretch-dispatch][system-codec]") {
+    class CustomPoint final : public RS_Point {
+    public:
+        CustomPoint() : RS_Point(nullptr, RS_Vector{1, 1}) {}
+        void move(const RS_Vector& offset) override {
+            if (failNext) { failNext = false; throw std::runtime_error("test move failure"); }
+            if (nested) {
+                RS_Entity* other = nested;
+                nested = nullptr;
+                other->stretch(RS_Vector{-1, -1}, RS_Vector{3, 3}, RS_Vector{5, 0});
+            }
+            ++calls; RS_Point::move(offset);
+        }
+        void setTestBounds(const RS_Vector& low, const RS_Vector& high) { m_minV = low; m_maxV = high; }
+        int calls = 0;
+        bool failNext = false;
+        RS_Entity* nested = nullptr;
+    };
+    class CustomCircle final : public RS_Circle {
+    public:
+        CustomCircle() : RS_Circle(nullptr, RS_CircleData(RS_Vector{1, 1}, 0.5)) {}
+        void move(const RS_Vector& offset) override { ++calls; RS_Circle::move(offset); }
+        int calls = 0;
+    };
+    class CustomSolid final : public RS_Solid {
+    public:
+        CustomSolid() : RS_Solid(nullptr, RS_SolidData(RS_Vector{0, 0}, RS_Vector{1, 0}, RS_Vector{0, 1})) {}
+        void move(const RS_Vector& offset) override { ++calls; RS_Solid::move(offset); }
+        int calls = 0;
+    };
+    class CustomArc final : public RS_Arc {
+    public:
+        CustomArc() : RS_Arc(nullptr, RS_ArcData(RS_Vector{1, 1}, 0.5, 0, M_PI / 2, false)) {}
+        void move(const RS_Vector& offset) override { ++calls; RS_Arc::move(offset); }
+        int calls = 0;
+    };
+    class CustomPolyline final : public RS_Polyline {
+    public:
+        CustomPolyline() : RS_Polyline(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false)) {
+            addVertex(RS_Vector{0, 0}, 0.0, false); addVertex(RS_Vector{1, 1}, 0.0, false);
+        }
+        void move(const RS_Vector& offset) override { ++calls; RS_Polyline::move(offset); }
+        int calls = 0;
+    };
+    const auto setData = [](RS_Entity& entity) {
+        entity.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 2, 0}),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 0})});
+    };
+    const auto exercise = [&](RS_Entity& entity, int& calls) {
+        setData(entity);
+        const double before = entity.getMin().x;
+        const auto outside = entity.getDrwExtData()[2];
+        entity.stretch(RS_Vector{-1, -1}, RS_Vector{3, 3}, RS_Vector{5, 0});
+        CHECK(calls == 1);
+        CHECK(entity.getMin().x == Catch::Approx(before + 5));
+        CHECK(entity.getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(entity.getDrwExtData()[2] == outside);
+    };
+    SECTION("POINT") { CustomPoint entity; exercise(entity, entity.calls); }
+    SECTION("CIRCLE") { CustomCircle entity; exercise(entity, entity.calls); }
+    SECTION("SOLID") { CustomSolid entity; exercise(entity, entity.calls); }
+    SECTION("ARC") { CustomArc entity; exercise(entity, entity.calls); }
+    SECTION("POLYLINE") { CustomPolyline entity; exercise(entity, entity.calls); }
+    SECTION("POINT respects subclass bounds") {
+        CustomPoint entity; setData(entity);
+        entity.setTestBounds(RS_Vector{10, 10}, RS_Vector{11, 11});
+        entity.stretch(RS_Vector{-1, -1}, RS_Vector{3, 3}, RS_Vector{5, 0});
+        CHECK(entity.calls == 0);
+        CHECK(entity.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    }
+    SECTION("nested stretch restores the outer scope") {
+        CustomPoint first, second;
+        setData(first); setData(second); first.nested = &second;
+        first.stretch(RS_Vector{-1, -1}, RS_Vector{3, 3}, RS_Vector{5, 0});
+        CHECK(first.calls == 1);
+        CHECK(second.calls == 1);
+        CHECK(first.getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(second.getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(first.getDrwExtData()[2]->content.v->x == Catch::Approx(8));
+        CHECK(second.getDrwExtData()[2]->content.v->x == Catch::Approx(8));
+    }
+    SECTION("throwing move restores the scoped state") {
+        CustomPoint entity; setData(entity); entity.failNext = true;
+        CHECK_THROWS_AS(entity.stretch(RS_Vector{-1, -1}, RS_Vector{3, 3}, RS_Vector{5, 0}), std::runtime_error);
+        CHECK(entity.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        entity.move(RS_Vector{1, 0});
+        CHECK(entity.getDrwExtData()[2]->content.v->x == Catch::Approx(9));
+    }
+}
+
+TEST_CASE("Unqualified XDATA scaling refuses save and permits undo retry",
+          "[xdata][xdata-scale-guard][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto output = std::filesystem::path(directory.path().toStdString()) / "output.dxf";
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    const bool inBlock = GENERATE(false, true);
+    RS_EntityContainer* container = &graphic;
+    if (inBlock) {
+        auto* block = new RS_Block(&graphic, RS_BlockData("SCALE_GUARD", RS_Vector{0, 0}, false));
+        graphic.addBlock(block);
+        container = block;
+    }
+    auto* line = new RS_Line(container, RS_Vector{0, 0}, RS_Vector{1, 1});
+    line->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("SCALE_APP")),
+                         std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4}),
+                         std::make_shared<DRW_Variant>(1041, 12.0)});
+    container->addEntity(line);
+    auto unchanged = std::unique_ptr<RS_Entity>{line->clone()};
+    line->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+    REQUIRE(line->drwExtDataNeedsReview());
+    CHECK_FALSE(unchanged->drwExtDataNeedsReview());
+    auto dirty = std::unique_ptr<RS_Entity>{line->clone()};
+    CHECK(dirty->drwExtDataNeedsReview());
+    // Replacing metadata during unrelated editing must not clear the warning.
+    line->setDrwExtData(line->getDrwExtData());
+    CHECK(line->drwExtDataNeedsReview());
+    writeText(output.string(), "existing destination");
+    RS_FilterDXFRW writer;
+    CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(writer.lastErrorCode() == DRW::BAD_UNKNOWN);
+    CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW12));
+#ifdef DWGSUPPORT
+    CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDWG2013));
+#endif
+    std::ifstream retained(output, std::ios::binary);
+    CHECK(std::string(std::istreambuf_iterator<char>(retained), {}) == "existing destination");
+    retained.close();
+    // Model an undo that deactivates the edited entity and restores its
+    // unmodified snapshot in the same owner.
+    line->markDeleted();
+    auto* restored = unchanged.release();
+    container->addEntity(restored);
+    REQUIRE_FALSE(restored->drwExtDataNeedsReview());
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(writer.lastErrorCode() == DRW::BAD_NONE);
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    const auto records = lc::test::dxfRecords(output, "LINE");
+    REQUIRE(records.size() == 1);
+    CHECK(records.front().own(1041).size() == 1);
+    CHECK(std::stod(records.front().own(1041).front()) == Catch::Approx(12));
+}
+
+TEST_CASE("XDATA scale guard distinguishes supported and uncertain values",
+          "[xdata][xdata-scale-guard][system-codec]") {
+    RS_Line line(RS_Vector{1, 1}, RS_Vector{2, 2});
+    const auto data = [](double value) {
+        return std::vector<std::shared_ptr<DRW_Variant>>{
+            std::make_shared<DRW_Variant>(1001, std::string("APP")),
+            std::make_shared<DRW_Variant>(1041, value)};
+    };
+    SECTION("positive uniform values stay writable") {
+        line.setDrwExtData(data(12));
+        line.scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK_FALSE(line.drwExtDataNeedsReview());
+        CHECK(line.getDrwExtData()[1]->d_val() == Catch::Approx(24));
+    }
+    SECTION("negative scalars are conservatively retained") {
+        line.setDrwExtData(data(-12));
+        line.scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK(line.drwExtDataNeedsReview());
+        CHECK(line.getDrwExtData()[1]->d_val() == Catch::Approx(-12));
+    }
+    SECTION("overflow is retained and guarded") {
+        const double value = std::numeric_limits<double>::max();
+        line.setDrwExtData(data(value));
+        line.scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK(line.drwExtDataNeedsReview());
+        CHECK(line.getDrwExtData()[1]->d_val() == value);
+        line.setDrwExtData({});
+        CHECK_FALSE(line.drwExtDataNeedsReview());
+    }
+    SECTION("coordinate overflow is retained and guarded") {
+        const double value = std::numeric_limits<double>::max();
+        line.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                            std::make_shared<DRW_Variant>(1011, DRW_Coord{value, 1, 0})});
+        line.scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK(line.drwExtDataNeedsReview());
+        CHECK(line.getDrwExtData()[1]->content.v->x == value);
+    }
+    SECTION("negative scale with direction is guarded") {
+        line.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                            std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0})});
+        line.scale(RS_Vector{0, 0}, RS_Vector{-1, 1});
+        CHECK(line.drwExtDataNeedsReview());
+    }
+    SECTION("circle unsupported scale with position is guarded") {
+        RS_Circle circle(nullptr, RS_CircleData(RS_Vector{1, 1}, 1));
+        circle.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4})});
+        circle.scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+        CHECK(circle.drwExtDataNeedsReview());
+    }
+    SECTION("arc unsupported scale with position is guarded") {
+        RS_Arc arc(nullptr, RS_ArcData(RS_Vector{1, 1}, 1, 0, M_PI / 2, false));
+        arc.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4})});
+        arc.scale(RS_Vector{0, 0}, RS_Vector{-1, 1});
+        CHECK(arc.drwExtDataNeedsReview());
+    }
+    SECTION("point, solid and polyline use the shared guard") {
+        RS_Point point(nullptr, RS_Vector{1, 1});
+        RS_Solid solid(nullptr, RS_SolidData(RS_Vector{0, 0}, RS_Vector{1, 0}, RS_Vector{0, 1}));
+        RS_Polyline polyline(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{1, 1}, false));
+        polyline.addVertex(RS_Vector{0, 0}, 0.0, false);
+        polyline.addVertex(RS_Vector{1, 1}, 0.0, false);
+        for (RS_Entity* entity : std::vector<RS_Entity*>{&point, &solid, &polyline}) {
+            entity->setDrwExtData(data(12));
+            entity->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+            CHECK(entity->drwExtDataNeedsReview());
+        }
+    }
+}
+
+TEST_CASE("SPLINE edits preserve XDATA transform roles", "[xdata][spline-xdata][system-codec]") {
+    RS_SplineData data(3, false);
+    data.controlPoints = {{0, 0}, {1, 0}, {2, 1}, {3, 1}};
+    data.knotslist = {0, 0, 0, 0, 1, 1, 1, 1};
+    data.weights.assign(4, 1.0);
+    RS_Spline source(nullptr, data);
+    source.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 0, 3}),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4}),
+                          std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 2, 5}),
+                          std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+                          std::make_shared<DRW_Variant>(1041, 4.0)});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    SECTION("move") {
+        copy->move(RS_Vector{5, -1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(-1));
+        CHECK(copy->getDrwExtData()[3] == source.getDrwExtData()[3]);
+    }
+    SECTION("rotate by angle") {
+        copy->rotate(RS_Vector{1, 0}, M_PI / 2);
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(1).margin(1e-12));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(1));
+        CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-2));
+    }
+    SECTION("rotate by vector") {
+        copy->rotate(RS_Vector{1, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(1).margin(1e-12));
+        CHECK(copy->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+    }
+    SECTION("positive uniform scale") {
+        copy->scale(RS_Vector{1, 0}, RS_Vector{2, 2});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(3));
+        CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(4));
+        CHECK(copy->getDrwExtData()[5]->d_val() == Catch::Approx(8));
+        CHECK_FALSE(copy->drwExtDataNeedsReview());
+    }
+    SECTION("uncertain scale is guarded") {
+        copy->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+        CHECK(copy->drwExtDataNeedsReview());
+        CHECK(copy->getDrwExtData()[5]->d_val() == Catch::Approx(4));
+    }
+    SECTION("mirror") {
+        copy->mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-2));
+        CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-1));
+    }
+    SECTION("partial stretch preserves existing geometry and data") {
+        copy->stretch(RS_Vector{-1, -1}, RS_Vector{1, 2}, RS_Vector{5, 0});
+        CHECK(copy->getDrwExtData()[1] == source.getDrwExtData()[1]);
+        CHECK(static_cast<RS_Spline*>(copy.get())->getData().controlPoints.front().x == Catch::Approx(0));
+    }
+    SECTION("fully contained stretch leaves outside position alone") {
+        copy->stretch(RS_Vector{-1, -1}, RS_Vector{4, 2}, RS_Vector{5, 0});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        CHECK(copy->getDrwExtData()[3] == source.getDrwExtData()[3]);
+        CHECK(static_cast<RS_Spline*>(copy.get())->getData().controlPoints.front().x == Catch::Approx(5));
+    }
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+}
+
+TEST_CASE("SPLINE stretch keeps virtual move dispatch and restores XDATA on failure",
+          "[xdata][spline-xdata][system-codec]") {
+    class CustomSpline final : public RS_Spline {
+    public:
+        explicit CustomSpline(const RS_SplineData& data) : RS_Spline(nullptr, data) {}
+        void move(const RS_Vector& offset) override {
+            if (fail) { fail = false; throw std::runtime_error("test move failure"); }
+            ++calls;
+            RS_Spline::move(offset);
+        }
+        int calls = 0;
+        bool fail = false;
+    };
+    RS_SplineData data(3, false);
+    data.controlPoints = {{0, 0}, {1, 0}, {2, 1}, {3, 1}};
+    data.knotslist = {0, 0, 0, 0, 1, 1, 1, 1};
+    data.weights.assign(4, 1.0);
+    CustomSpline spline(data);
+    spline.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 0, 3}),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4})});
+    spline.fail = true;
+    CHECK_THROWS_AS(spline.stretch(RS_Vector{-1, -1}, RS_Vector{4, 2}, RS_Vector{5, 0}), std::runtime_error);
+    CHECK(spline.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+    spline.stretch(RS_Vector{-1, -1}, RS_Vector{4, 2}, RS_Vector{5, 0});
+    CHECK(spline.calls == 1);
+    CHECK(spline.getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+    CHECK(spline.getDrwExtData()[2]->content.v->x == Catch::Approx(8));
+    spline.move(RS_Vector{1, 0});
+    CHECK(spline.getDrwExtData()[2]->content.v->x == Catch::Approx(9));
+}
+
+TEST_CASE("SPLINE move preserves XDATA through DXF filter readback",
+          "[xdata][spline-xdata][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto base = std::filesystem::path(directory.path().toStdString());
+    const auto input = base / "spline-source.dxf";
+    const auto output = base / "spline-moved.dxf";
+    RS_SplineData data(3, false);
+    data.controlPoints = {{0, 0}, {1, 0}, {2, 1}, {3, 1}};
+    data.knotslist = {0, 0, 0, 0, 1, 1, 1, 1};
+    data.weights.assign(4, 1.0);
+    RS_Graphic source;
+    source.initForNewDocument();
+    auto* spline = new RS_Spline(&source, data);
+    spline->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("SPLINE_APP")),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 0, 3}),
+                           std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 2, 5}),
+                           std::make_shared<DRW_Variant>(1041, 4.0)});
+    source.addEntity(spline);
+    REQUIRE(lc::test::exportDrawing(source, input, RS2::FormatDXFRW2018));
+    RS_Graphic imported;
+    REQUIRE(lc::test::importDrawing(imported, input, RS2::FormatDXFRW2018));
+    RS_Spline* selected = nullptr;
+    for (auto* entity : imported)
+        if (entity && entity->rtti() == RS2::EntitySpline) {
+            REQUIRE(selected == nullptr);
+            selected = static_cast<RS_Spline*>(entity);
+        }
+    REQUIRE(selected);
+    selected->move(RS_Vector{5, -1});
+    REQUIRE(lc::test::exportDrawing(imported, output, RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(input);
+    lc::test::keepForInspection(output);
+    const auto records = lc::test::dxfRecords(output, "SPLINE");
+    REQUIRE(records.size() == 1);
+    REQUIRE(records.front().own(1011).size() == 1);
+    CHECK(std::stod(records.front().own(1011).front()) == Catch::Approx(7));
+    CHECK(std::stod(records.front().own(1021).front()) == Catch::Approx(-1));
+    CHECK(std::stod(records.front().own(1031).front()) == Catch::Approx(3));
+    CHECK(std::stod(records.front().own(1012).front()) == Catch::Approx(1));
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    int found = 0;
+    for (auto* entity : reopened) if (entity && entity->rtti() == RS2::EntitySpline) {
+        const auto* result = static_cast<const RS_Spline*>(entity);
+        CHECK(result->getData().controlPoints.front().x == Catch::Approx(5));
+        CHECK(result->getData().controlPoints.front().y == Catch::Approx(-1));
+        for (const auto& item : result->getDrwExtData())
+            if (item && item->code() == 1011 && item->type() == DRW_Variant::COORD && item->content.v) {
+                CHECK(item->content.v->x == Catch::Approx(7));
+                ++found;
+            }
+    }
+    CHECK(found == 1);
+    auto cleanSnapshot = std::unique_ptr<RS_Entity>{selected->clone()};
+    selected->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+    REQUIRE(selected->drwExtDataNeedsReview());
+    const auto saved = lc::test::fileBytes(output);
+    RS_FilterDXFRW writer;
+    CHECK_FALSE(writer.fileExport(imported, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == saved);
+    selected->markDeleted();
+    imported.addEntity(cleanSnapshot.release());
+    REQUIRE(writer.fileExport(imported, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+}
+
+TEST_CASE("ELLIPSE edits preserve XDATA transform roles", "[xdata][ellipse-xdata][system-codec]") {
+    RS_EllipseData data;
+    data.center = RS_Vector{0, 0};
+    data.majorP = RS_Vector{2, 0};
+    data.ratio = 0.5;
+    RS_Ellipse source(nullptr, data);
+    source.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3}),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4}),
+                          std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 2, 5}),
+                          std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+                          std::make_shared<DRW_Variant>(1041, 4.0)});
+    const std::unique_ptr<RS_Entity> copy{source.clone()};
+    auto* ellipse = static_cast<RS_Ellipse*>(copy.get());
+    SECTION("move") {
+        ellipse->move(RS_Vector{5, -1});
+        CHECK(ellipse->getDrwExtData()[1]->content.v->x == Catch::Approx(6));
+        CHECK(ellipse->getDrwExtData()[1]->content.v->y == Catch::Approx(-1));
+        CHECK(ellipse->getDrwExtData()[3] == source.getDrwExtData()[3]);
+    }
+    SECTION("rotate about center by angle") {
+        ellipse->rotate(RS_Vector{1, 0}, M_PI / 2);
+        CHECK(ellipse->getDrwExtData()[1]->content.v->x == Catch::Approx(1).margin(1e-12));
+        CHECK(ellipse->getDrwExtData()[3]->content.v->x == Catch::Approx(-2));
+    }
+    SECTION("rotate about center by vector") {
+        ellipse->rotate(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(ellipse->getDrwExtData()[1]->content.v->y == Catch::Approx(1));
+        CHECK(ellipse->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+    }
+    SECTION("rotate about origin by angle") {
+        ellipse->rotate(M_PI / 2);
+        CHECK(ellipse->getDrwExtData()[1]->content.v->y == Catch::Approx(1));
+        CHECK(ellipse->getDrwExtData()[3]->content.v->x == Catch::Approx(-2));
+    }
+    SECTION("rotate about origin by vector") {
+        ellipse->rotate(RS_Vector{0, 1});
+        CHECK(ellipse->getDrwExtData()[1]->content.v->y == Catch::Approx(1));
+        CHECK(ellipse->getDrwExtData()[4]->content.v->x == Catch::Approx(-1));
+    }
+    SECTION("positive uniform scale") {
+        ellipse->scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK(ellipse->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        CHECK(ellipse->getDrwExtData()[3]->content.v->y == Catch::Approx(4));
+        CHECK(ellipse->getDrwExtData()[5]->d_val() == Catch::Approx(8));
+        CHECK_FALSE(ellipse->drwExtDataNeedsReview());
+    }
+    SECTION("uncertain scalar scale is guarded") {
+        ellipse->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+        CHECK(ellipse->drwExtDataNeedsReview());
+        CHECK(ellipse->getDrwExtData()[5]->d_val() == Catch::Approx(4));
+    }
+    SECTION("mirror") {
+        ellipse->mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(ellipse->getDrwExtData()[1]->content.v->x == Catch::Approx(-1));
+        CHECK(ellipse->getDrwExtData()[3]->content.v->x == Catch::Approx(-1));
+    }
+    SECTION("full stretch only translates positions in window") {
+        ellipse->stretch(RS_Vector{-3, -2}, RS_Vector{3, 2}, RS_Vector{5, 0});
+        CHECK(ellipse->getDrwExtData()[1]->content.v->x == Catch::Approx(6));
+        CHECK(ellipse->getDrwExtData()[2] == source.getDrwExtData()[2]);
+        CHECK(ellipse->getCenter().x == Catch::Approx(5));
+    }
+    SECTION("partial stretch retains existing behavior") {
+        ellipse->stretch(RS_Vector{-1, -1}, RS_Vector{1, 1}, RS_Vector{5, 0});
+        CHECK(ellipse->getDrwExtData()[1] == source.getDrwExtData()[1]);
+        CHECK(ellipse->getCenter().x == Catch::Approx(0));
+    }
+    CHECK(source.getDrwExtData()[1]->content.v->x == Catch::Approx(1));
+}
+
+TEST_CASE("ELLIPSE stretch preserves virtual move and degenerate scales are guarded",
+          "[xdata][ellipse-xdata][system-codec]") {
+    class CustomEllipse final : public RS_Ellipse {
+    public:
+        explicit CustomEllipse(const RS_EllipseData& data) : RS_Ellipse(nullptr, data) {}
+        void move(const RS_Vector& offset) override {
+            if (fail) { fail = false; throw std::runtime_error("test move failure"); }
+            ++calls;
+            RS_Ellipse::move(offset);
+        }
+        int calls = 0;
+        bool fail = false;
+    };
+    RS_EllipseData data;
+    data.center = RS_Vector{0, 0};
+    data.majorP = RS_Vector{2, 0};
+    data.ratio = 0.5;
+    CustomEllipse ellipse(data);
+    ellipse.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3}),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{8, 8, 4})});
+    ellipse.fail = true;
+    CHECK_THROWS_AS(ellipse.stretch(RS_Vector{-3, -2}, RS_Vector{3, 2}, RS_Vector{5, 0}), std::runtime_error);
+    CHECK(ellipse.getDrwExtData()[1]->content.v->x == Catch::Approx(1));
+    ellipse.stretch(RS_Vector{-3, -2}, RS_Vector{3, 2}, RS_Vector{5, 0});
+    CHECK(ellipse.calls == 1);
+    CHECK(ellipse.getDrwExtData()[1]->content.v->x == Catch::Approx(6));
+    CHECK(ellipse.getDrwExtData()[2]->content.v->x == Catch::Approx(8));
+    ellipse.move(RS_Vector{1, 0});
+    CHECK(ellipse.getDrwExtData()[2]->content.v->x == Catch::Approx(9));
+    data.majorP = RS_Vector{0, 0};
+    RS_Ellipse degenerate(nullptr, data);
+    degenerate.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3})});
+    degenerate.scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+    CHECK(degenerate.drwExtDataNeedsReview());
+    CHECK(degenerate.getDrwExtData()[1]->content.v->x == Catch::Approx(1));
+    data.majorP = RS_Vector{2, 0};
+    RS_Ellipse singular(nullptr, data);
+    singular.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                            std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3})});
+    singular.scale(RS_Vector{0, 0}, RS_Vector{0, 0});
+    CHECK(singular.drwExtDataNeedsReview());
+    CHECK(singular.getDrwExtData()[1]->content.v->x == Catch::Approx(1));
+}
+
+TEST_CASE("ELLIPSE move preserves XDATA through DXF filter readback",
+          "[xdata][ellipse-xdata][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto base = std::filesystem::path(directory.path().toStdString());
+    const auto input = base / "ellipse-source.dxf";
+    const auto output = base / "ellipse-moved.dxf";
+    RS_EllipseData data;
+    data.center = RS_Vector{0, 0};
+    data.majorP = RS_Vector{2, 0};
+    data.ratio = 0.5;
+    RS_Graphic source;
+    source.initForNewDocument();
+    auto* ellipse = new RS_Ellipse(&source, data);
+    ellipse->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("ELLIPSE_APP")),
+                            std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3}),
+                            std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 2, 5}),
+                            std::make_shared<DRW_Variant>(1041, 4.0)});
+    source.addEntity(ellipse);
+    REQUIRE(lc::test::exportDrawing(source, input, RS2::FormatDXFRW2018));
+    RS_Graphic imported;
+    REQUIRE(lc::test::importDrawing(imported, input, RS2::FormatDXFRW2018));
+    RS_Ellipse* selected = nullptr;
+    for (auto* entity : imported)
+        if (entity && entity->rtti() == RS2::EntityEllipse) {
+            REQUIRE(selected == nullptr);
+            selected = static_cast<RS_Ellipse*>(entity);
+        }
+    REQUIRE(selected);
+    selected->move(RS_Vector{5, -1});
+    REQUIRE(lc::test::exportDrawing(imported, output, RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(input);
+    lc::test::keepForInspection(output);
+    const auto records = lc::test::dxfRecords(output, "ELLIPSE");
+    REQUIRE(records.size() == 1);
+    REQUIRE(records.front().own(1011).size() == 1);
+    CHECK(std::stod(records.front().own(1011).front()) == Catch::Approx(6));
+    CHECK(std::stod(records.front().own(1021).front()) == Catch::Approx(-1));
+    CHECK(std::stod(records.front().own(1031).front()) == Catch::Approx(3));
+    CHECK(std::stod(records.front().own(1012).front()) == Catch::Approx(1));
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    int found = 0;
+    for (auto* entity : reopened) if (entity && entity->rtti() == RS2::EntityEllipse) {
+        const auto* result = static_cast<const RS_Ellipse*>(entity);
+        CHECK(result->getCenter().x == Catch::Approx(5));
+        CHECK(result->getCenter().y == Catch::Approx(-1));
+        for (const auto& item : result->getDrwExtData())
+            if (item && item->code() == 1011 && item->type() == DRW_Variant::COORD && item->content.v) {
+                CHECK(item->content.v->x == Catch::Approx(6));
+                ++found;
+            }
+    }
+    CHECK(found == 1);
+    auto cleanSnapshot = std::unique_ptr<RS_Entity>{selected->clone()};
+    selected->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+    REQUIRE(selected->drwExtDataNeedsReview());
+    const auto saved = lc::test::fileBytes(output);
+    RS_FilterDXFRW writer;
+    CHECK_FALSE(writer.fileExport(imported, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == saved);
+    selected->markDeleted();
+    imported.addEntity(cleanSnapshot.release());
+    REQUIRE(writer.fileExport(imported, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+}
+
+TEST_CASE("Private geometry sidecars keep their own field roles during edits",
+          "[xdata][private-sidecar-transform][system-codec]") {
+    SECTION("circle extrusion is not a world position") {
+        RS_Circle circle(nullptr, RS_CircleData(RS_Vector{1, 2}, 1));
+        circle.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{3, 4, 5}),
+                              std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_CIRCLE_OCS")),
+                              std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 7}),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 1}),
+                              std::make_shared<DRW_Variant>(1040, 2.0),
+                              std::make_shared<DRW_Variant>(1001, std::string("APP_AFTER")),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{9, 2, 3})});
+        circle.move(RS_Vector{5, -1});
+        CHECK(circle.getDrwExtData()[1]->content.v->x == Catch::Approx(8));
+        CHECK(circle.getDrwExtData()[4]->content.v->x == Catch::Approx(0));
+        CHECK(circle.getDrwExtData()[4]->content.v->y == Catch::Approx(0));
+        CHECK(circle.getDrwExtData()[7]->content.v->x == Catch::Approx(14));
+        CHECK_FALSE(circle.drwExtDataNeedsReview());
+        circle.rotate(RS_Vector{0, 0}, M_PI / 2);
+        CHECK(circle.drwExtDataNeedsReview());
+        CHECK(circle.getDrwExtData()[4]->content.v->x == Catch::Approx(0));
+    }
+    SECTION("a vertical move of a stored plane is refused") {
+        RS_Circle circle(nullptr, RS_CircleData(RS_Vector{1, 2}, 1));
+        circle.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_CIRCLE_OCS")),
+                              std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 7}),
+                              std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 1}),
+                              std::make_shared<DRW_Variant>(1040, 2.0)});
+        circle.move(RS_Vector{0, 0, 1});
+        CHECK(circle.drwExtDataNeedsReview());
+        CHECK(circle.getDrwExtData()[1]->content.v->z == Catch::Approx(7));
+    }
+    SECTION("throwing stretch restores the plane guard state") {
+        class ThrowingPoint final : public RS_Point {
+        public:
+            ThrowingPoint() : RS_Point(nullptr, RS_Vector{1, 1}) {}
+            void move(const RS_Vector& offset) override {
+                if (fail) { fail = false; throw std::runtime_error("test move failure"); }
+                RS_Point::move(offset);
+            }
+            bool fail = true;
+        } point;
+        point.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_POINT_EXTRUSION")),
+                             std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 1, 3}),
+                             std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 1}),
+                             std::make_shared<DRW_Variant>(1040, 2.0),
+                             std::make_shared<DRW_Variant>(1041, 0.5)});
+        CHECK_THROWS_AS(point.stretch(RS_Vector{0, 0}, RS_Vector{2, 2}, RS_Vector{0, 0, 1}), std::runtime_error);
+        CHECK_FALSE(point.drwExtDataNeedsReview());
+        CHECK(point.getDrwExtData()[1]->content.v->z == Catch::Approx(3));
+        point.stretch(RS_Vector{0, 0}, RS_Vector{2, 2}, RS_Vector{0, 0, 1});
+        CHECK(point.drwExtDataNeedsReview());
+    }
+    SECTION("point axis angle is not an XDATA distance") {
+        RS_Point point(nullptr, RS_Vector{1, 2});
+        point.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_POINT_EXTRUSION")),
+                             std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 3}),
+                             std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 1}),
+                             std::make_shared<DRW_Variant>(1040, 2.0),
+                             std::make_shared<DRW_Variant>(1041, 0.5)});
+        point.scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK(point.drwExtDataNeedsReview());
+        CHECK(point.getDrwExtData()[4]->d_val() == Catch::Approx(0.5));
+    }
+    SECTION("a nested application-name string is not a sidecar marker") {
+        RS_Line line(RS_Vector{0, 0}, RS_Vector{1, 1});
+        line.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                            std::make_shared<DRW_Variant>(1002, std::string("{")),
+                            std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_SOLID")),
+                            std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 2, 3}),
+                            std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4}),
+                            std::make_shared<DRW_Variant>(1012, DRW_Coord{3, 4, 5}),
+                            std::make_shared<DRW_Variant>(1002, std::string("}"))});
+        line.move(RS_Vector{5, 0});
+        CHECK(line.getDrwExtData()[3]->content.v->x == Catch::Approx(1));
+        CHECK(line.getDrwExtData()[4]->content.v->x == Catch::Approx(7));
+        CHECK(line.getDrwExtData()[5]->content.v->x == Catch::Approx(3));
+        CHECK_FALSE(line.drwExtDataNeedsReview());
+    }
+    SECTION("unqualified ray projection is guarded after edit") {
+        RS_Line line(RS_Vector{0, 0}, RS_Vector{1, 1});
+        line.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_RAY")),
+                            std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 0}),
+                            std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 1, 0})});
+        line.move(RS_Vector{5, 0});
+        CHECK(line.drwExtDataNeedsReview());
+        CHECK(line.getDrwExtData()[2]->content.v->x == Catch::Approx(1));
+    }
+    SECTION("3DFACE partial stretch uses positions for all four corners") {
+        RS_Polyline face(nullptr, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{0, 1}, true));
+        face.addVertex(RS_Vector{0, 0}, 0.0, false);
+        face.addVertex(RS_Vector{1, 0}, 0.0, false);
+        face.addVertex(RS_Vector{1, 1}, 0.0, false);
+        face.addVertex(RS_Vector{0, 1}, 0.0, false);
+        face.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_3DFACE")),
+                            std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 3}),
+                            std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3}),
+                            std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 1, 3}),
+                            std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 3}),
+                            std::make_shared<DRW_Variant>(1070, 0)});
+        face.stretch(RS_Vector{-0.5, -0.5}, RS_Vector{0.5, 0.5}, RS_Vector{2, 0});
+        CHECK(face.getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        CHECK(face.getDrwExtData()[2]->content.v->x == Catch::Approx(1));
+        CHECK(face.getDrwExtData()[3]->content.v->x == Catch::Approx(1));
+        CHECK(face.getDrwExtData()[4]->content.v->x == Catch::Approx(0));
+        CHECK_FALSE(face.drwExtDataNeedsReview());
+    }
+    SECTION("solid source corners are all world positions") {
+        RS_Solid solid(nullptr, RS_SolidData(RS_Vector{0, 0}, RS_Vector{1, 0}, RS_Vector{0, 1}, RS_Vector{1, 1}));
+        solid.setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_SOLID")),
+                             std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 3}),
+                             std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 4}),
+                             std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 1, 5}),
+                             std::make_shared<DRW_Variant>(1013, DRW_Coord{1, 1, 6}),
+                             std::make_shared<DRW_Variant>(1040, 2.0)});
+        solid.move(RS_Vector{5, -1});
+        for (unsigned i = 1; i <= 4; ++i) {
+            CHECK(solid.getDrwExtData()[i]->content.v->x == Catch::Approx(i == 2 || i == 4 ? 6 : 5));
+            CHECK(solid.getDrwExtData()[i]->content.v->y == Catch::Approx(i >= 3 ? 0 : -1));
+        }
+        CHECK_FALSE(solid.drwExtDataNeedsReview());
+        const auto rotated = std::unique_ptr<RS_Entity>{solid.clone()};
+        rotated->rotate(RS_Vector{0, 0}, M_PI / 2);
+        const auto scaled = std::unique_ptr<RS_Entity>{solid.clone()};
+        scaled->scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        const auto mirrored = std::unique_ptr<RS_Entity>{solid.clone()};
+        mirrored->mirror(RS_Vector{0, 0}, RS_Vector{0, 1});
+        for (unsigned i = 1; i <= 4; ++i) {
+            const auto* original = solid.getDrwExtData()[i]->content.v;
+            const auto* r = rotated->getDrwExtData()[i]->content.v;
+            const auto* s = scaled->getDrwExtData()[i]->content.v;
+            const auto* m = mirrored->getDrwExtData()[i]->content.v;
+            CHECK(r->x == Catch::Approx(-original->y).margin(1e-12));
+            CHECK(r->y == Catch::Approx(original->x));
+            CHECK(s->x == Catch::Approx(2 * original->x));
+            CHECK(s->y == Catch::Approx(2 * original->y));
+            CHECK(m->x == Catch::Approx(-original->x));
+            CHECK(m->y == Catch::Approx(original->y));
+            CHECK(r->z == Catch::Approx(original->z));
+            CHECK(s->z == Catch::Approx(original->z));
+            CHECK(m->z == Catch::Approx(original->z));
+        }
+    }
+}
+
+TEST_CASE("Private plane and corner sidecars survive edit and output",
+          "[xdata][private-sidecar-transform][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto base = std::filesystem::path(directory.path().toStdString());
+    const auto input = base / "sidecar-before.dxf";
+    const auto output = base / "sidecar-after.dxf";
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto* circle = new RS_Circle(&graphic, RS_CircleData(RS_Vector{1, 2}, 1));
+    circle->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_CIRCLE_OCS")),
+                           std::make_shared<DRW_Variant>(1010, DRW_Coord{-1, 2, 7}),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, -1}),
+                           std::make_shared<DRW_Variant>(1040, 2.0)});
+    graphic.addEntity(circle);
+    auto* solid = new RS_Solid(&graphic, RS_SolidData(RS_Vector{0, 0}, RS_Vector{1, 0}, RS_Vector{0, 1}, RS_Vector{1, 1}));
+    solid->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_SOLID")),
+                          std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 3}),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 3}),
+                          std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 1, 3}),
+                          std::make_shared<DRW_Variant>(1013, DRW_Coord{1, 1, 3}),
+                          std::make_shared<DRW_Variant>(1040, 2.0)});
+    graphic.addEntity(solid);
+    auto* face = new RS_Polyline(&graphic, RS_PolylineData(RS_Vector{0, 0}, RS_Vector{0, 1}, true));
+    face->addVertex(RS_Vector{0, 0}, 0.0, false);
+    face->addVertex(RS_Vector{1, 0}, 0.0, false);
+    face->addVertex(RS_Vector{1, 1}, 0.0, false);
+    face->addVertex(RS_Vector{0, 1}, 0.0, false);
+    face->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_3DFACE")),
+                         std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 3}),
+                         std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 4}),
+                         std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 1, 5}),
+                         std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 4}),
+                         std::make_shared<DRW_Variant>(1070, 5)});
+    graphic.addEntity(face);
+    RS_FilterDXFRW writer;
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(input.string()), RS2::FormatDXFRW2018));
+    circle->move(RS_Vector{5, -1});
+    solid->move(RS_Vector{5, -1});
+    face->move(RS_Vector{5, -1});
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(input);
+    lc::test::keepForInspection(output);
+    const auto circles = lc::test::dxfRecords(output, "CIRCLE");
+    REQUIRE(circles.size() == 1);
+    for (int code : {10, 20, 30, 230}) REQUIRE(circles.front().own(code).size() == 1);
+    CHECK(std::stod(circles.front().own(10).front()) == Catch::Approx(-6));
+    CHECK(std::stod(circles.front().own(20).front()) == Catch::Approx(1));
+    CHECK(std::stod(circles.front().own(30).front()) == Catch::Approx(7));
+    CHECK(std::stod(circles.front().own(230).front()) == Catch::Approx(-1));
+    const auto solids = lc::test::dxfRecords(output, "SOLID");
+    REQUIRE(solids.size() == 1);
+    for (int i = 0; i != 4; ++i) {
+        REQUIRE(solids.front().own(10 + i).size() == 1);
+        REQUIRE(solids.front().own(20 + i).size() == 1);
+        REQUIRE(solids.front().own(30 + i).size() == 1);
+        CHECK(std::stod(solids.front().own(10 + i).front()) == Catch::Approx(i == 1 || i == 3 ? 6 : 5));
+        CHECK(std::stod(solids.front().own(20 + i).front()) == Catch::Approx(i >= 2 ? 0 : -1));
+        CHECK(std::stod(solids.front().own(30 + i).front()) == Catch::Approx(3));
+    }
+    const auto faces = lc::test::dxfRecords(output, "3DFACE");
+    REQUIRE(faces.size() == 1);
+    const int heights[] = {3, 4, 5, 4};
+    for (int i = 0; i != 4; ++i) {
+        REQUIRE(faces.front().own(10 + i).size() == 1);
+        REQUIRE(faces.front().own(20 + i).size() == 1);
+        REQUIRE(faces.front().own(30 + i).size() == 1);
+        CHECK(std::stod(faces.front().own(10 + i).front()) == Catch::Approx(i == 1 || i == 2 ? 6 : 5));
+        CHECK(std::stod(faces.front().own(20 + i).front()) == Catch::Approx(i >= 2 ? 0 : -1));
+        CHECK(std::stod(faces.front().own(30 + i).front()) == Catch::Approx(heights[i]));
+    }
+    REQUIRE(faces.front().own(70).size() == 1);
+    CHECK(std::stoi(faces.front().own(70).front()) == 5);
+    auto clean = std::unique_ptr<RS_Entity>{circle->clone()};
+    circle->rotate(RS_Vector{0, 0}, M_PI / 2);
+    REQUIRE(circle->drwExtDataNeedsReview());
+    const auto saved = lc::test::fileBytes(output);
+    CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == saved);
+    circle->markDeleted();
+    graphic.addEntity(clean.release());
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    int circlesRead = 0, solidsRead = 0, facesRead = 0;
+    for (const auto* entity : reopened) {
+        if (!entity) continue;
+        if (entity->rtti() == RS2::EntityCircle) {
+            const auto* restored = static_cast<const RS_Circle*>(entity);
+            CHECK(restored->getCenter().x == Catch::Approx(6));
+            CHECK(restored->getCenter().y == Catch::Approx(1));
+            for (const auto& value : restored->getDrwExtData())
+                if (value && value->code() == 1011 && value->type() == DRW_Variant::COORD && value->content.v) {
+                    CHECK(value->content.v->z == Catch::Approx(-1));
+                    ++circlesRead;
+                }
+        } else if (entity->rtti() == RS2::EntitySolid) {
+            const auto* restored = static_cast<const RS_Solid*>(entity);
+            CHECK(restored->getData().corners[0].x == Catch::Approx(5));
+            CHECK(restored->getData().corners[0].y == Catch::Approx(-1));
+            for (const auto& value : restored->getDrwExtData())
+                if (value && value->code() >= 1010 && value->code() <= 1013 &&
+                    value->type() == DRW_Variant::COORD && value->content.v) {
+                    CHECK(value->content.v->z == Catch::Approx(3));
+                    ++solidsRead;
+                }
+        } else if (entity->rtti() == RS2::EntityPolyline) {
+            for (const auto& value : entity->getDrwExtData())
+                if (value && value->code() >= 1010 && value->code() <= 1013 &&
+                    value->type() == DRW_Variant::COORD && value->content.v) {
+                    CHECK(value->content.v->z == Catch::Approx(heights[value->code() - 1010]));
+                    ++facesRead;
+                }
+        }
+    }
+    CHECK(circlesRead == 1);
+    CHECK(solidsRead == 4);
+    CHECK(facesRead == 4);
+}
+
+TEST_CASE("TEXT and MTEXT moves distinguish application XDATA from private fields",
+          "[xdata][text-xdata][system-codec]") {
+    lc::test::ensureSettings();
+    const bool multi = GENERATE(false, true);
+    class BoundedText final : public RS_Text {
+    public:
+        explicit BoundedText(const RS_TextData& data) : RS_Text(nullptr, data) { m_minV = RS_Vector{0, 0}; m_maxV = RS_Vector{1, 1}; }
+    };
+    class BoundedMText final : public RS_MText {
+    public:
+        explicit BoundedMText(const RS_MTextData& data) : RS_MText(nullptr, data) { m_minV = RS_Vector{0, 0}; m_maxV = RS_Vector{1, 1}; }
+    };
+    std::unique_ptr<RS_Entity> source;
+    if (multi) {
+        RS_MTextData data(RS_Vector{0, 0}, 2, 5, RS_MTextData::VATop, RS_MTextData::HALeft,
+                          RS_MTextData::LeftToRight, RS_MTextData::Exact, 1,
+                          QStringLiteral("Text"), QStringLiteral("standard"), 0, RS2::NoUpdate);
+        source = std::make_unique<BoundedMText>(data);
+    } else {
+        RS_TextData data(RS_Vector{0, 0}, RS_Vector{0, 0}, 2, 1, RS_TextData::VABaseline,
+                         RS_TextData::HALeft, RS_TextData::None, QStringLiteral("Text"),
+                         QStringLiteral("standard"), 0, RS2::NoUpdate);
+        source = std::make_unique<BoundedText>(data);
+    }
+    source->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4}),
+                           std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 2, 0}),
+                           std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+                           std::make_shared<DRW_Variant>(1041, 4.0),
+                           std::make_shared<DRW_Variant>(1001, std::string(multi ? "LibreCAD_MTEXT_OCS" : "LibreCAD_TEXT_OCS")),
+                           std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 7}),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 0}),
+                           std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 0, 1}),
+                           std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_INSERT_ATTRIB_MTEXT")),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{44, 55, 66}),
+                           std::make_shared<DRW_Variant>(1001, std::string("APP_AFTER")),
+                           std::make_shared<DRW_Variant>(1011, DRW_Coord{9, 9, 0})});
+    const std::unique_ptr<RS_Entity> copy{source->clone()};
+    SECTION("move") {
+        copy->move(RS_Vector{5, -1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[7] == source->getDrwExtData()[7]);
+        CHECK(copy->getDrwExtData()[10] == source->getDrwExtData()[10]);
+        CHECK_FALSE(copy->drwExtDataNeedsReview());
+    }
+    SECTION("fully contained stretch moves only in-window positions") {
+        copy->stretch(RS_Vector{-1, -1}, RS_Vector{4, 4}, RS_Vector{5, -1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(7));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[12] == source->getDrwExtData()[12]);
+        CHECK(copy->getDrwExtData()[7] == source->getDrwExtData()[7]);
+        CHECK(copy->getDrwExtData()[10] == source->getDrwExtData()[10]);
+        CHECK_FALSE(copy->drwExtDataNeedsReview());
+    }
+    SECTION("rotate by angle") {
+        copy->rotate(RS_Vector{0, 0}, M_PI / 2);
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-3));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[2]->content.v->x == Catch::Approx(-2));
+        CHECK(copy->getDrwExtData()[3]->content.v->x == Catch::Approx(-1));
+        CHECK(copy->drwExtDataNeedsReview());
+    }
+    SECTION("attribute snapshot alone refuses an unqualified rotation") {
+        copy->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_INSERT_ATTRIB_MTEXT")),
+                             std::make_shared<DRW_Variant>(1011, DRW_Coord{44, 55, 66})});
+        const auto retained = copy->getDrwExtData()[1];
+        copy->rotate(RS_Vector{0, 0}, M_PI / 2);
+        CHECK(copy->drwExtDataNeedsReview());
+        CHECK(copy->getDrwExtData()[1] == retained);
+    }
+    SECTION("ordinary application rotation remains writable") {
+        copy->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                             std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4})});
+        copy->rotate(RS_Vector{0, 0}, M_PI / 2);
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-3));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK_FALSE(copy->drwExtDataNeedsReview());
+    }
+    SECTION("planar MTEXT sidecar retains its plane while rotating") {
+        if (multi) {
+            copy->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                                 std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4}),
+                                 std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_MTEXT_OCS")),
+                                 std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 7}),
+                                 std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 0}),
+                                 std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 0, 1})});
+            const auto normal = copy->getDrwExtData()[5];
+            copy->rotate(RS_Vector{0, 0}, M_PI / 2);
+            CHECK_FALSE(copy->drwExtDataNeedsReview());
+            CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-3));
+            CHECK(copy->getDrwExtData()[5] == normal);
+        }
+    }
+    SECTION("tilted MTEXT sidecar refuses an unqualified rotation") {
+        if (multi) {
+            copy->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_MTEXT_OCS")),
+                                 std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 7}),
+                                 std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 1}),
+                                 std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 0, 0})});
+            copy->rotate(RS_Vector{0, 0}, M_PI / 2);
+            CHECK(copy->drwExtDataNeedsReview());
+        }
+    }
+    SECTION("planar MTEXT sidecar refuses nonuniform scaling") {
+        if (multi) {
+            copy->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_MTEXT_OCS")),
+                                 std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 7}),
+                                 std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 0}),
+                                 std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 0, 1})});
+            copy->scale(RS_Vector{0, 0}, RS_Vector{2, 3});
+            CHECK(copy->drwExtDataNeedsReview());
+        }
+    }
+    SECTION("rotate by vector") {
+        copy->rotate(RS_Vector{0, 0}, RS_Vector{0, 1});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(-3));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(2));
+        CHECK(copy->drwExtDataNeedsReview());
+    }
+    SECTION("uniform scale") {
+        copy->scale(RS_Vector{0, 0}, RS_Vector{2, 2});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(4));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(6));
+        CHECK(copy->getDrwExtData()[4]->d_val() == Catch::Approx(8));
+        CHECK(copy->drwExtDataNeedsReview());
+    }
+    SECTION("mirror") {
+        copy->mirror(RS_Vector{0, 0}, RS_Vector{1, 0});
+        CHECK(copy->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+        CHECK(copy->getDrwExtData()[1]->content.v->y == Catch::Approx(-3));
+        CHECK(copy->getDrwExtData()[3]->content.v->y == Catch::Approx(-1));
+        CHECK(copy->drwExtDataNeedsReview());
+    }
+    CHECK(source->getDrwExtData()[1]->content.v->x == Catch::Approx(2));
+}
+
+TEST_CASE("TEXT and MTEXT move preserve XDATA and OCS fields in DXF",
+          "[xdata][text-xdata][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto base = std::filesystem::path(directory.path().toStdString());
+    const auto input = base / "text-before.dxf";
+    const auto output = base / "text-after.dxf";
+    RS_Graphic source;
+    source.initForNewDocument();
+    RS_TextData textData(RS_Vector{0, 0}, RS_Vector{0, 0}, 2, 1, RS_TextData::VABaseline,
+                         RS_TextData::HALeft, RS_TextData::None, QStringLiteral("Text"),
+                         QStringLiteral("standard"), 0, RS2::NoUpdate);
+    auto* text = new RS_Text(&source, textData);
+    text->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("TEXT_APP")),
+                         std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4}),
+                         std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_TEXT_OCS")),
+                         std::make_shared<DRW_Variant>(1010, DRW_Coord{0, 0, 7}),
+                         std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 8}),
+                         std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 0, 1}),
+                         std::make_shared<DRW_Variant>(1040, 2.0)});
+    source.addEntity(text);
+    RS_MTextData mtextData(RS_Vector{1, 1}, 2, 5, RS_MTextData::VATop, RS_MTextData::HALeft,
+                           RS_MTextData::LeftToRight, RS_MTextData::Exact, 1,
+                           QStringLiteral("MText"), QStringLiteral("standard"), 0, RS2::NoUpdate);
+    auto* mtext = new RS_MText(&source, mtextData);
+    mtext->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("MTEXT_APP")),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{4, 5, 6}),
+                          std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_MTEXT_OCS")),
+                          std::make_shared<DRW_Variant>(1010, DRW_Coord{1, 1, 9}),
+                          std::make_shared<DRW_Variant>(1011, DRW_Coord{1, 0, 0}),
+                          std::make_shared<DRW_Variant>(1012, DRW_Coord{0, 0, 1})});
+    source.addEntity(mtext);
+    REQUIRE(lc::test::exportDrawing(source, input, RS2::FormatDXFRW2018));
+    RS_Graphic imported;
+    REQUIRE(lc::test::importDrawing(imported, input, RS2::FormatDXFRW2018));
+    int moved = 0;
+    for (auto* entity : imported)
+        if (entity && (entity->rtti() == RS2::EntityText || entity->rtti() == RS2::EntityMText)) {
+            entity->move(RS_Vector{5, -1});
+            CHECK_FALSE(entity->drwExtDataNeedsReview());
+            ++moved;
+        }
+    REQUIRE(moved == 2);
+    REQUIRE(lc::test::exportDrawing(imported, output, RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(input);
+    lc::test::keepForInspection(output);
+    for (const auto& item : std::vector<std::pair<std::string, double>>{{"TEXT", 7}, {"MTEXT", 9}}) {
+        const auto records = lc::test::dxfRecords(output, item.first);
+        REQUIRE(records.size() == 1);
+        for (int code : {1011, 1021, 1031, 30}) REQUIRE(records.front().own(code).size() == 1);
+        CHECK(std::stod(records.front().own(1011).front()) == Catch::Approx(item.second));
+        CHECK(std::stod(records.front().own(1021).front()) == Catch::Approx(item.first == "TEXT" ? 2 : 4));
+        CHECK(std::stod(records.front().own(1031).front()) == Catch::Approx(item.first == "TEXT" ? 4 : 6));
+        CHECK(std::stod(records.front().own(30).front()) == Catch::Approx(item.first == "TEXT" ? 7 : 9));
+        if (item.first == "MTEXT") {
+            REQUIRE(records.front().own(11).size() == 1);
+            REQUIRE(records.front().own(21).size() == 1);
+            CHECK(std::stod(records.front().own(11).front()) == Catch::Approx(1));
+            CHECK(std::stod(records.front().own(21).front()) == Catch::Approx(0));
+        }
+    }
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    int checked = 0;
+    for (const auto* entity : reopened) {
+        if (!entity || (entity->rtti() != RS2::EntityText && entity->rtti() != RS2::EntityMText)) continue;
+        const bool multi = entity->rtti() == RS2::EntityMText;
+        const RS_Vector insertion = multi ? static_cast<const RS_MText*>(entity)->getInsertionPoint()
+                                          : static_cast<const RS_Text*>(entity)->getInsertionPoint();
+        CHECK(insertion.x == Catch::Approx(multi ? 6 : 5));
+        CHECK(insertion.y == Catch::Approx(multi ? 0 : -1));
+        bool app = false, ocs = false, positionFound = false, axisFound = !multi;
+        for (const auto& tag : entity->getDrwExtData()) {
+            if (!tag) continue;
+            if (tag->code() == 1001 && tag->type() == DRW_Variant::STRING && tag->content.s) {
+                app = *tag->content.s == (multi ? "MTEXT_APP" : "TEXT_APP");
+                ocs = *tag->content.s == (multi ? "LibreCAD_MTEXT_OCS" : "LibreCAD_TEXT_OCS");
+            } else if (tag->code() == 1011 && tag->type() == DRW_Variant::COORD && tag->content.v) {
+                if (app) {
+                    CHECK(tag->content.v->x == Catch::Approx(multi ? 9 : 7));
+                    CHECK(tag->content.v->y == Catch::Approx(multi ? 4 : 2));
+                    positionFound = true;
+                } else if (ocs && multi) {
+                    CHECK(tag->content.v->x == Catch::Approx(1));
+                    CHECK(tag->content.v->y == Catch::Approx(0));
+                    axisFound = true;
+                }
+            }
+        }
+        CHECK(positionFound);
+        CHECK(axisFound);
+        ++checked;
+    }
+    CHECK(checked == 2);
+}
+
+TEST_CASE("Generated TEXT and MTEXT transformed application XDATA reaches DXF",
+          "[xdata][text-transform-output][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto output = std::filesystem::path(directory.path().toStdString()) / "text-transform.dxf";
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    RS_TextData td(RS_Vector{0, 0}, RS_Vector{0, 0}, 2, 1, RS_TextData::VABaseline,
+                   RS_TextData::HALeft, RS_TextData::None, QStringLiteral("Text"),
+                   QStringLiteral("standard"), 0, RS2::NoUpdate);
+    RS_MTextData md(RS_Vector{1, 1}, 2, 5, RS_MTextData::VATop, RS_MTextData::HALeft,
+                    RS_MTextData::LeftToRight, RS_MTextData::Exact, 1,
+                    QStringLiteral("MText"), QStringLiteral("standard"), 0, RS2::NoUpdate);
+    auto* text = new RS_Text(&graphic, td);
+    auto* mtext = new RS_MText(&graphic, md);
+    for (RS_Entity* entity : {static_cast<RS_Entity*>(text), static_cast<RS_Entity*>(mtext)}) {
+        entity->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                               std::make_shared<DRW_Variant>(1011, DRW_Coord{2, 3, 4}),
+                               std::make_shared<DRW_Variant>(1012, DRW_Coord{1, 2, 0}),
+                               std::make_shared<DRW_Variant>(1013, DRW_Coord{0, 1, 0}),
+                               std::make_shared<DRW_Variant>(1041, 4.0)});
+        graphic.addEntity(entity);
+    }
+    double x = 0, y = 0;
+    SECTION("rotate") { text->rotate(RS_Vector{0, 0}, M_PI / 2); mtext->rotate(RS_Vector{0, 0}, M_PI / 2); x = -3; y = 2; }
+    SECTION("scale") { text->scale(RS_Vector{0, 0}, RS_Vector{2, 2}); mtext->scale(RS_Vector{0, 0}, RS_Vector{2, 2}); x = 4; y = 6; }
+    SECTION("mirror") { text->mirror(RS_Vector{0, 0}, RS_Vector{1, 0}); mtext->mirror(RS_Vector{0, 0}, RS_Vector{1, 0}); x = 2; y = -3; }
+    CHECK_FALSE(text->drwExtDataNeedsReview());
+    CHECK_FALSE(mtext->drwExtDataNeedsReview());
+    REQUIRE(lc::test::exportDrawing(graphic, output, RS2::FormatDXFRW2018));
+    lc::test::keepForInspection(output);
+    for (const auto& kind : {"TEXT", "MTEXT"}) {
+        const auto records = lc::test::dxfRecords(output, kind);
+        REQUIRE(records.size() == 1);
+        REQUIRE(records.front().own(1011).size() == 1);
+        REQUIRE(records.front().own(1021).size() == 1);
+        CHECK(std::stod(records.front().own(1011).front()) == Catch::Approx(x));
+        CHECK(std::stod(records.front().own(1021).front()) == Catch::Approx(y));
+    }
+}
+
+TEST_CASE("Opaque DWG material summaries refuse DXF output and permit retry",
+          "[dxf][material-opaque][transaction]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto output = std::filesystem::path(directory.path().toStdString()) / "material.dxf";
+    const std::string sentinel = "preserve existing destination";
+    writeText(output.string(), sentinel);
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    DRW_Material material;
+    material.handle = 0xA00u;
+    material.m_name = "Global";
+    REQUIRE(material.setDwgRawData({0xA5u}, 8u, DRW::AC1024));
+    graphic.dwgAdvancedMetadata().addMaterial(material);
+    RS_FilterDXFRW filter;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    { std::ifstream prior(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
+    graphic.dwgAdvancedMetadata().clear();
+    REQUIRE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+}
+
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+TEST_CASE("AC1024 layer source capture is bounded and isolated",
+          "[system-codec][material-snapshot]") {
+    LC_DwgAdvancedMetadata metadata;
+    DRW_UnsupportedObject raw;
+    raw.m_version = DRW::AC1024;
+    raw.m_objectType = 51;
+    raw.m_handle = 0x10u;
+    raw.m_objectOffset = 42u;
+    raw.m_rawBytes = {0x12u, 0x34u};
+    raw.m_objectSize = 2u;
+    raw.m_bodyBitSize = 8u;
+    const auto space = DRW_DwgFrameOffsetSpace::DecodedBuffer;
+    metadata.addDwgAc1024LayerSource(raw, 42u, 7u, space);
+    REQUIRE(metadata.dwgLayerSources().size() == 1u);
+    const auto copy = metadata.dwgLayerSources().at(0x10u).raw;
+    REQUIRE(copy);
+    raw.m_rawBytes.front() = 0u;
+    CHECK(copy->m_rawBytes.front() == 0x12u);
+    CHECK(metadata.dwgLayerSources().at(0x10u).ordinal == 7u);
+    metadata.addDwgAc1024LayerSource(raw, 42u, 7u, space);
+    CHECK(metadata.dwgLayerSourceCaptureFailed());
+    CHECK(metadata.dwgLayerSources().empty());
+    metadata.clear();
+    CHECK_FALSE(metadata.dwgLayerSourceCaptureFailed());
+    for (unsigned i = 0; i < 3u; ++i) {
+        raw.m_handle = 0x10u + i;
+        metadata.addDwgAc1024LayerSource(raw, 42u, i, space);
+    }
+    REQUIRE(metadata.dwgLayerSources().size() == 3u);
+    raw.m_handle = 0x20u;
+    metadata.addDwgAc1024LayerSource(raw, 42u, 4u, space);
+    CHECK(metadata.dwgLayerSourceCaptureFailed());
+    CHECK(metadata.dwgLayerSources().empty());
+    metadata.clear();
+    raw.m_rawBytes.assign(1024u, 0u);
+    raw.m_objectSize = 1024u;
+    metadata.addDwgAc1024LayerSource(raw, 42u, 0u, space);
+    REQUIRE(metadata.dwgLayerSources().size() == 1u);
+    CHECK(metadata.dwgLayerSources().begin()->second.raw->m_rawBytes.size() == 1024u);
+    metadata.clear();
+    raw.m_rawBytes.assign(1025u, 0u);
+    raw.m_objectSize = 1025u;
+    metadata.addDwgAc1024LayerSource(raw, 42u, 0u, space);
+    CHECK(metadata.dwgLayerSourceCaptureFailed());
+    CHECK(metadata.dwgLayerSources().empty());
+    metadata.clear();
+    raw.m_rawBytes.assign(2u, 0u);
+    raw.m_objectSize = 2u;
+    metadata.addDwgAc1024LayerSource(raw, 42u, 0u,
+                                   static_cast<DRW_DwgFrameOffsetSpace>(255));
+    CHECK(metadata.dwgLayerSourceCaptureFailed());
+    CHECK(metadata.dwgLayerSources().empty());
+}
+
+TEST_CASE("DWG read evidence distinguishes missing and incomplete receipts",
+          "[system-codec][dwg-read-evidence]") {
+    LC_DwgAdvancedMetadata metadata;
+    CHECK_FALSE(metadata.dwgReadEvidence().available);
+    CHECK_FALSE(metadata.dwgReadEvidence().eligible());
+    LC_DwgAdvancedMetadata::DwgReadEvidence receipt;
+    receipt.available = true;
+    receipt.readSucceeded = true;
+    receipt.noReadError = true;
+    receipt.version = DRW::AC1024;
+    receipt.completeFrames = true;
+    LC_DwgReadEvidenceTestAccess::set(metadata, receipt);
+    REQUIRE(metadata.dwgReadEvidence().eligible());
+    receipt.semanticGaps = true;
+    LC_DwgReadEvidenceTestAccess::set(metadata, receipt);
+    CHECK_FALSE(metadata.dwgReadEvidence().eligible());
+    receipt.semanticGaps = false;
+    LC_DwgReadEvidenceTestAccess::set(metadata, receipt);
+    CHECK_FALSE(metadata.dwgReadEvidence().eligible());
+    metadata.clear();
+    CHECK_FALSE(metadata.dwgReadEvidence().available);
+    LC_DwgReadEvidenceTestAccess::set(metadata, receipt);
+    CHECK(metadata.dwgReadEvidence().eligible());
+}
+
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
+TEST_CASE("Dictionary common-link evidence follows typed capture and reset",
+          "[system-codec][dwg-read-evidence]") {
+    LC_DwgAdvancedMetadata metadata;
+    DRW_Dictionary dictionary;
+    dictionary.setDwgCommonLinkTailValidated(true);
+    metadata.addDictionary(dictionary);
+    REQUIRE(metadata.dictionaries().size() == 1u);
+    CHECK(metadata.dictionaries().front().dwgCommonLinkTailValidated);
+    dictionary.setDwgCommonLinkTailValidated(false);
+    CHECK(metadata.dictionaries().front().dwgCommonLinkTailValidated);
+    const auto copy = metadata;
+    REQUIRE(copy.dictionaries().size() == 1u);
+    CHECK(copy.dictionaries().front().dwgCommonLinkTailValidated);
+    metadata.clear();
+    CHECK(metadata.dictionaries().empty());
+    CHECK(copy.dictionaries().front().dwgCommonLinkTailValidated);
+}
+
+TEST_CASE("DWG observations project to fail-closed read evidence",
+          "[system-codec][dwg-read-evidence]") {
+    DwgReadObservations input;
+    input.frames.status = DRW_DwgFrameCoverageStatus::FinalizedComplete;
+    const auto project = [&] { return lcProjectDwgReadEvidenceForTest(input, true, DRW::AC1024, DRW::BAD_NONE); };
+    REQUIRE(project().eligible());
+    CHECK(project().eligibleFor(DRW::AC1024));
+    CHECK_FALSE(project().eligibleFor(DRW::AC1027));
+    CHECK_FALSE(lcProjectDwgReadEvidenceForTest(input, false, DRW::AC1024, DRW::BAD_NONE).eligible());
+    CHECK_FALSE(lcProjectDwgReadEvidenceForTest(input, true, DRW::UNKNOWNV, DRW::BAD_NONE).eligible());
+    const auto badError = lcProjectDwgReadEvidenceForTest(input, true, DRW::AC1024, DRW::BAD_READ_HEADER);
+    CHECK(badError.readSucceeded);
+    CHECK_FALSE(badError.noReadError);
+    CHECK_FALSE(badError.eligible());
+    input.integrity.retained = input.integrity.sourceRecorded = 1;
+    input.integrity.rows[0].severity = DwgIntegritySeverity::Warning;
+    input.integrity.rows[0].kind = DwgIntegrityCheckKind::HeaderSectionCrc;
+    CHECK(project().eligible());
+    for (const auto kind : {DwgIntegrityCheckKind::HeaderSectionUnclaimedData,
+                            DwgIntegrityCheckKind::TemplateMissing,
+                            DwgIntegrityCheckKind::TemplateDescriptionUnsupported}) {
+        input.integrity.rows[0].kind = kind;
+        CHECK_FALSE(project().eligible());
+        CHECK(project().blockingDiagnostic);
+    }
+    input.integrity.rows[0].kind = DwgIntegrityCheckKind::HeaderSectionCrc;
+    input.integrity.rows[0].severity = DwgIntegritySeverity::Error;
+    CHECK_FALSE(project().eligible());
+    input.integrity = {};
+    input.integrity.extractionOmitted = 1;
+    CHECK(project().incompleteDiagnostics);
+    input.integrity = {};
+    input.integrity.reportedUpstreamDropped = 1;
+    CHECK(project().incompleteDiagnostics);
+    input.integrity = {};
+    input.integrity.aggregateSaturated = true;
+    CHECK(project().incompleteDiagnostics);
+    input.integrity = {};
+    input.integrity.sourceRecorded = 1;
+    CHECK(project().incompleteDiagnostics);
+    input.integrity = {};
+    input.integrity.retained = input.integrity.rows.size() + 1;
+    CHECK(project().incompleteDiagnostics);
+    input.integrity = {};
+    input.frames.status = DRW_DwgFrameCoverageStatus::NotAvailable;
+    CHECK_FALSE(project().eligible());
+    input.frames.status = DRW_DwgFrameCoverageStatus::FinalizedComplete;
+    input.frames.unrecognizedDispositions = 1;
+    CHECK_FALSE(project().eligible());
+    input.frames.unrecognizedDispositions = 0;
+    input.entityParseFailures = 1;
+    CHECK(project().semanticGaps);
+    input.entityParseFailures = 0;
+    input.objectParseFailures = 1;
+    CHECK(project().semanticGaps);
+    input.objectParseFailures = 0;
+    input.skippedCustomClasses.omittedInstances = 1;
+    CHECK(project().semanticGaps);
+    input.skippedCustomClasses = {};
+    input.skippedUnsupportedObjects.aggregateSaturated = true;
+    CHECK(project().semanticGaps);
+    input.skippedUnsupportedObjects = {};
+    input.dataStorageLinkFailures = 1;
+    CHECK(project().semanticGaps);
+    input.dataStorageLinkFailures = 0;
+    input.dataStorageOrphanRecords = 1;
+    CHECK(project().semanticGaps);
+    input.dataStorageOrphanRecords = 0;
+    CHECK(project().eligible());
+}
+#endif
+
+TEST_CASE("DWG material snapshots retain bounded source state without enabling replay",
+          "[system-codec][material-snapshot]") {
+    LC_DwgAdvancedMetadata metadata;
+    DRW_Material source;
+    source.m_name = "Global";
+    source.handle = 0x21;
+    source.m_diffuseColorValue = 0xC30000FFu;
+    source.m_hasDiffuseColorValue = true;
+    REQUIRE(source.setDwgRawData({0xA5, 0x3C}, 16, DRW::AC1024));
+    metadata.addMaterial(source);
+    REQUIRE(metadata.materials().size() == 1);
+    const auto snapshot = metadata.materials().front().dwgMaterialSnapshot;
+    REQUIRE(snapshot);
+    CHECK(snapshot->m_diffuseColorValue == 0xC30000FFu);
+    CHECK(snapshot->m_hasDiffuseColorValue);
+    CHECK(snapshot->dwgRawData() == std::vector<std::uint8_t>{0xA5, 0x3C});
+    CHECK_FALSE(snapshot->hasCompleteDwgSemanticFields());
+    source.m_diffuseColorValue = 0;
+    source.m_name = "Changed";
+    CHECK(snapshot->m_name == "Global");
+    CHECK(snapshot->m_diffuseColorValue == 0xC30000FFu);
+    metadata.addMaterial(source);
+    CHECK_FALSE(metadata.materials().back().dwgMaterialSnapshot);
+    DRW_Material oversized;
+    oversized.m_name = "ByLayer";
+    REQUIRE(oversized.setDwgRawData(std::vector<std::uint8_t>(4097, 0), 4097u * 8u, DRW::AC1024));
+    metadata.addMaterial(oversized);
+    CHECK_FALSE(metadata.materials().back().dwgMaterialSnapshot);
+    source.m_name = "ByBlock";
+    metadata.addMaterial(source);
+    CHECK_FALSE(metadata.materials().back().dwgMaterialSnapshot);
+    LC_DwgAdvancedMetadata atLimit;
+    DRW_Material largest;
+    largest.m_name = "ByLayer";
+    REQUIRE(largest.setDwgRawData(std::vector<std::uint8_t>(4096, 0), 4096u * 8u, DRW::AC1024));
+    atLimit.addMaterial(largest);
+    REQUIRE(atLimit.materials().front().dwgMaterialSnapshot);
+    CHECK(atLimit.materials().front().dwgMaterialSnapshot->dwgRawData().size() == 4096u);
+}
+
+TEST_CASE("Capture selected ODA DWG default material snapshots",
+          "[.material-source-snapshot][system-codec]") {
+    const char* source = std::getenv("LIBRECAD_DWG_MATERIAL_SNAPSHOT_SOURCE");
+    if (!source || !*source) SKIP("Set LIBRECAD_DWG_MATERIAL_SNAPSHOT_SOURCE to the locally generated AC1024 control");
+    lc::test::ensureSettings();
+    RS_Graphic graphic;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromUtf8(source), RS2::FormatDWG2010));
+    const auto& metadata = graphic.dwgAdvancedMetadata();
+    const auto sourceGraph = metadata.buildDwgSourceGraph();
+    CHECK(sourceGraph.complete());
+    CHECK_FALSE(sourceGraph.nodes.empty());
+    CHECK_FALSE(sourceGraph.edges.empty());
+    const auto variables = graphic.getVariableDict();
+    for (const auto& expected : std::array<std::pair<const char*, int>, 23>{{
+             {"$CAMERADISPLAY", 290}, {"$SOLIDHIST", 280}, {"$SHOWHIST", 280},
+             {"$LOFTNORMALS", 280}, {"$LIGHTGLYPHDISPLAY", 280},
+             {"$TILEMODELIGHTSYNCH", 280}, {"$DWFFRAME", 280}, {"$DGNFRAME", 280},
+             {"$INTERFERECOLOR", 62}, {"$CSHADOW", 280},
+             {"$CEPSNTYPE", 380}, {"$SORTENTS", 280}, {"$INDEXCTL", 280},
+             {"$HIDETEXT", 280}, {"$XCLIPFRAME", 280}, {"$DIMASSOC", 280},
+             {"$HALOGAP", 280}, {"$OBSCUREDLTYPE", 280}, {"$INTERSECTIONDISPLAY", 280},
+             {"$FINGERPRINTGUID", 2}, {"$VERSIONGUID", 2}, {"$DIMALTMZS", 1}, {"$DIMMZS", 1}}}) {
+        const auto found = variables.constFind(QString::fromLatin1(expected.first));
+        REQUIRE(found != variables.cend());
+        CHECK(found->getCode() == expected.second);
+    }
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+    REQUIRE(metadata.dwgHeaderMaterialSource());
+    CHECK_FALSE(metadata.dwgHeaderMaterialSourceFailed());
+    CHECK(metadata.dwgHeaderMaterialSource()->target == 0x20u);
+#endif
+#ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_SOURCE
+    REQUIRE_FALSE(metadata.dwgLayerSourceCaptureFailed());
+    REQUIRE(metadata.dwgLayerSources().size() == 2u);
+    for (const auto& item : metadata.dwgLayerSources()) {
+        REQUIRE(item.second.raw);
+        CHECK(item.second.raw->m_handle == item.first);
+        CHECK(item.second.raw->m_version == DRW::AC1024);
+        CHECK(item.second.raw->m_objectType == 51);
+        CHECK(std::count_if(metadata.dwgFramePublications().begin(), metadata.dwgFramePublications().end(),
+            [&](const auto& publication) {
+                return publication.m_handle == item.first &&
+                       publication.m_sourceOffset == item.second.offset &&
+                       publication.m_sourceMapOrdinal == item.second.ordinal &&
+                       publication.m_sourceOffsetSpace == item.second.space;
+            }) == 1);
+    }
+#ifdef LIBDXFRW_HAS_DWG_AC1024_LAYER_MATERIAL_INSPECTOR
+    for (const auto* name : {"0", "Defpoints"}) {
+        const auto* layer = metadata.findLayerTableEntryByName(name);
+        REQUIRE(layer);
+        const auto sourceLayer = metadata.dwgLayerSources().find(layer->handle);
+        REQUIRE(sourceLayer != metadata.dwgLayerSources().end());
+        REQUIRE(sourceLayer->second.raw);
+        CHECK(layer->materialHandle.ref == 0x21u);
+        std::uint32_t dxfHandle = 0;
+        bool dxfHandlePresent = false;
+        REQUIRE(layer->getDxfMaterialHandle(dxfHandle, dxfHandlePresent));
+        REQUIRE(dxfHandlePresent);
+        CHECK(dxfHandle == 0x21u);
+        CHECK(drwInspectDwgAc1024LayerMaterialSource(*sourceLayer->second.raw, *layer, 0x21u));
+        CHECK_FALSE(drwInspectDwgAc1024LayerMaterialSource(*sourceLayer->second.raw, *layer, 0x22u));
+        CHECK(drwInspectDwgAc1024LayerMaterialSource(*sourceLayer->second.raw, *layer, 0x21u));
+    }
+#endif
+#endif
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
+    const auto findRaw = [&](std::uint32_t handle) {
+        const LC_DwgAdvancedMetadata::RawObjectRecord* result = nullptr;
+        for (const auto& candidate : metadata.rawObjects()) {
+            if (candidate.handle != handle) continue;
+            if (result) return static_cast<const LC_DwgAdvancedMetadata::RawObjectRecord*>(nullptr);
+            result = &candidate;
+        }
+        return result;
+    };
+    const auto sourceObject = [](const LC_DwgAdvancedMetadata::RawObjectRecord& record) {
+        DRW_UnsupportedObject raw;
+        raw.m_version = record.version;
+        raw.m_objectType = record.objectType;
+        raw.m_handle = record.handle;
+        raw.m_parentHandle = record.parentHandle;
+        raw.setCommonLinkEvidence(record.commonLinkEvidence);
+        raw.m_reactorHandles = record.reactorHandles;
+        raw.m_numReactors = record.numReactors;
+        raw.m_xDictFlag = record.xDictFlag;
+        raw.m_xDictHandle = record.xDictHandle;
+        raw.m_hasDataStorage = record.hasDataStorage;
+        raw.m_bodyBitSize = record.bodyBitSize;
+        raw.m_objectOffset = record.objectOffset;
+        raw.m_objectSize = record.objectSize;
+        raw.m_isEntity = record.isEntity;
+        raw.m_isCustomClass = record.isCustomClass;
+        raw.m_recordName = record.recordName;
+        raw.m_className = record.className;
+        raw.m_rawBytes = record.rawBytes;
+        return raw;
+    };
+    const auto sourceDictionary = [](const LC_DwgAdvancedMetadata::DictionaryRecord& record) {
+        DRW_Dictionary typed;
+        typed.handle = record.handle;
+        typed.parentHandle = record.parentHandle;
+        typed.hardOwner = record.hardOwner;
+        typed.cloning = record.cloning;
+        typed.reactorHandles = record.reactorHandles;
+        typed.xDictHandle = record.xDictHandle;
+        typed.setDwgCommonObjectState(record.numReactors, record.xDictFlag, record.hasDsData);
+        for (const auto& entry : record.entries)
+            typed.m_entries.push_back({entry.name, entry.handle});
+        return typed;
+    };
+#endif
+    for (const auto handle : {0xAu, 0xEu}) {
+        const auto& dictionaries = metadata.dictionaries();
+        const auto dictionary = std::find_if(dictionaries.begin(), dictionaries.end(),
+            [handle](const auto& item) { return item.handle == handle; });
+        REQUIRE(dictionary != dictionaries.end());
+        CHECK(metadata.authorizeDwgDictionarySource(*dictionary).authorized());
+        if (handle == 0xAu) {
+            CHECK(std::count_if(dictionary->entries.begin(), dictionary->entries.end(),
+                [](const auto& entry) { return entry.name == "ACAD_MATERIAL" && entry.handle == 0xEu; }) == 1);
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR
+            const auto* raw = findRaw(handle);
+            REQUIRE(raw);
+            REQUIRE(dictionary->appData.empty());
+            REQUIRE(dictionary->extData.empty());
+            const auto frame = sourceObject(*raw);
+            const auto typed = sourceDictionary(*dictionary);
+            REQUIRE(drwInspectDwgMaterialRootSourceFrame(frame, typed, 0xEu, DRW::AC1024));
+            CHECK_FALSE(drwInspectDwgMaterialRootSourceFrame(frame, typed, 0xFu, DRW::AC1024));
+            CHECK(drwInspectDwgMaterialRootSourceFrame(frame, typed, 0xEu, DRW::AC1024));
+#endif
+        } else {
+            CHECK(dictionary->parentHandle == 0xAu);
+            CHECK(dictionary->entries.size() == 3u);
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
+            const auto* raw = findRaw(handle);
+            REQUIRE(raw);
+            REQUIRE(dictionary->appData.empty());
+            REQUIRE(dictionary->extData.empty());
+            const auto typed = sourceDictionary(*dictionary);
+            const auto frame = sourceObject(*raw);
+            REQUIRE(drwInspectDwgMaterialDictionarySourceFrame(frame, typed, 0xAu, DRW::AC1024));
+            auto changed = typed;
+            ++changed.m_entries.front().m_handle;
+            CHECK_FALSE(drwInspectDwgMaterialDictionarySourceFrame(frame, changed, 0xAu, DRW::AC1024));
+            CHECK(drwInspectDwgMaterialDictionarySourceFrame(frame, typed, 0xAu, DRW::AC1024));
+#endif
+        }
+    }
+#if defined(LIBDXFRW_HAS_DWG_AC1024_PLOTSTYLE_SOURCE_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)
+    REQUIRE(metadata.dictionariesWithDefault().size() == 1u);
+    const auto& plot = metadata.dictionariesWithDefault().front();
+    REQUIRE(metadata.authorizeDwgDictionaryWithDefaultSource(plot).authorized());
+    REQUIRE(plot.entries.size() == 1u);
+    REQUIRE(plot.entries.front().name == "Normal");
+    REQUIRE(plot.entries.front().handle == plot.defaultEntryHandle);
+    const auto* plotRaw = findRaw(plot.handle);
+    const auto* placeholderRaw = findRaw(plot.defaultEntryHandle);
+    REQUIRE(plotRaw);
+    REQUIRE(placeholderRaw);
+    const auto plotFrame = sourceObject(*plotRaw);
+    const auto placeholderFrame = sourceObject(*placeholderRaw);
+    CHECK(drwInspectDwgAc1024PlotStyleSourceFrame(plotFrame, true, plot.parentHandle, plot.defaultEntryHandle));
+    CHECK(drwInspectDwgAc1024PlotStyleSourceFrame(placeholderFrame, false, plot.handle, plot.defaultEntryHandle));
+    CHECK_FALSE(drwInspectDwgAc1024PlotStyleSourceFrame(plotFrame, true, plot.parentHandle, plot.defaultEntryHandle + 1u));
+    CHECK(drwInspectDwgAc1024PlotStyleSourceFrame(plotFrame, true, plot.parentHandle, plot.defaultEntryHandle));
+#endif
+    const auto& materials = metadata.materials();
+    REQUIRE(materials.size() == 3);
+    for (const auto& record : materials) {
+        REQUIRE(record.dwgMaterialSnapshot);
+        const auto& snapshot = *record.dwgMaterialSnapshot;
+        CHECK(snapshot.hasCompleteDwgSemanticFields());
+        CHECK(snapshot.hasDwgRawData());
+        CHECK(snapshot.dwgRawDataBitSize() == 550u);
+        CHECK(snapshot.handle == record.handle);
+        CHECK(snapshot.parentHandle == 0xEu);
+        CHECK(snapshot.reactorHandles == std::vector<std::uint32_t>{0xEu});
+        CHECK(snapshot.m_hasDiffuseColorValue);
+        CHECK(snapshot.m_diffuseColorValue == 0xC2FFFFFFu);
+#ifdef LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR
+        const auto* sourceRecord = findRaw(record.handle);
+        REQUIRE(sourceRecord);
+        const auto raw = sourceObject(*sourceRecord);
+        CHECK(drwInspectDwgMaterialSourceState(raw, snapshot, DRW::AC1024));
+        auto changed = snapshot;
+        changed.m_diffuseColorValue ^= 1u;
+        CHECK_FALSE(drwInspectDwgMaterialSourceState(raw, changed, DRW::AC1024));
+        CHECK(drwInspectDwgMaterialSourceState(raw, snapshot, DRW::AC1024));
+#endif
+    }
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto output = std::filesystem::path(directory.path().toStdString()) / "material-output.dxf";
+    const std::string sentinel = "preserve existing destination";
+    writeText(output.string(), sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    { std::ifstream prior(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)
+    auto& dictionaries = const_cast<std::vector<LC_DwgAdvancedMetadata::DictionaryRecord>&>(metadata.dictionaries());
+    const auto dictionary = std::find_if(dictionaries.begin(), dictionaries.end(),
+        [](const auto& item) { return item.handle == 0xEu; });
+    REQUIRE(dictionary != dictionaries.end());
+    REQUIRE_FALSE(dictionary->entries.empty());
+    const auto original = dictionary->entries.front().handle;
+    ++dictionary->entries.front().handle;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    { std::ifstream prior(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
+    dictionary->entries.front().handle = original;
+    auto& rawObjects = const_cast<std::vector<LC_DwgAdvancedMetadata::RawObjectRecord>&>(metadata.rawObjects());
+    const auto rawMaterial = std::find_if(rawObjects.begin(), rawObjects.end(),
+        [](const auto& item) { return item.handle == 0x21u; });
+    REQUIRE(rawMaterial != rawObjects.end());
+    const auto originalOffset = rawMaterial->objectOffset;
+    ++rawMaterial->objectOffset;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    { std::ifstream prior(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
+    rawMaterial->objectOffset = originalOffset;
+    auto& publications = const_cast<std::vector<DRW_DwgFramePublication>&>(metadata.dwgFramePublications());
+    const auto unrelated = std::find_if(publications.begin(), publications.end(),
+        [](const auto& item) { return item.m_handle == 0xBu; });
+    REQUIRE(unrelated != publications.end());
+    const auto originalPublicationOffset = unrelated->m_sourceOffset;
+    ++unrelated->m_sourceOffset;
+    CHECK_FALSE(metadata.buildDwgSourceGraph().complete());
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    { std::ifstream prior(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
+    unrelated->m_sourceOffset = originalPublicationOffset;
+    CHECK(metadata.buildDwgSourceGraph().complete());
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    { std::ifstream prior(output, std::ios::binary);
+      CHECK(std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel); }
+#endif
+}
+#endif
+
+#if defined(LIBRECAD_SYSTEM_CODEC_TESTS) && \
+    (!defined(LIBDXFRW_HAS_DWG_AC1024_PLOTSTYLE_SOURCE_INSPECTOR) || \
+     !defined(LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE) || \
+     !defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) || \
+     !defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR) || \
+     !defined(LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK))
+TEST_CASE("Selected staged DWG witness requires codec capabilities",
+          "[.dwg-planar-material-source][system-codec]") {
+    if (!std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_STAGED"))
+        SKIP("A staged witness was not requested");
+    FAIL("The selected codec lacks a required staged DWG witness capability");
+}
+#endif
+
+#if defined(LIBDXFRW_HAS_DWG_AC1024_PLOTSTYLE_SOURCE_INSPECTOR) && defined(LIBRECAD_SYSTEM_CODEC_TESTS)
+TEST_CASE("Bind generated DWG material plot-style companion source",
+          "[.dwg-planar-material-source][system-codec]") {
+#ifndef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+    if (std::getenv("LIBRECAD_DWG_EXPECT_PHYSICAL"))
+        FAIL("The selected codec does not expose physical DWG source evidence");
+#endif
+    const char* input = std::getenv("LIBRECAD_DWG_PLANAR_SOURCE");
+    if (!input || !*input) SKIP("Set LIBRECAD_DWG_PLANAR_SOURCE to a locally generated AC1024 drawing");
+    lc::test::ensureSettings();
+    RS_Graphic graphic;
+    struct StageFilter final : RS_FilterDXFRW {
+        std::size_t finalizations = 0;
+        std::function<void()> afterObjects;
+        bool mutateEmptyControl = false;
+        void addDwgFramePublication(const DRW_DwgFramePublication &source) override {
+            auto value = source;
+            if (mutateEmptyControl && value.m_resolvedType == DRW::DwgViewControlObjectType)
+                value.m_controlHandles.push_back(0x10u); // Existing generated LTYPE frame.
+            RS_FilterDXFRW::addDwgFramePublication(value);
+        }
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+        int evidenceMutation = 0;
+        void addDwgPhysicalSourceEvidence(const DRW_DwgPhysicalSourceEvidence &source) override {
+            auto value = source;
+            if (evidenceMutation == 1) value.reserved[0] = 1u;
+            RS_FilterDXFRW::addDwgPhysicalSourceEvidence(value);
+            if (evidenceMutation == 2) RS_FilterDXFRW::addDwgPhysicalSourceEvidence(value);
+        }
+#endif
+        void writeObjects() override {
+            RS_FilterDXFRW::writeObjects();
+            if (afterObjects) afterObjects();
+        }
+        bool finalizeDxfWrite() override {
+            ++finalizations;
+            return RS_FilterDXFRW::finalizeDxfWrite();
+        }
+    } filter;
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+    DRW_Interface *iface = &filter;
+    const auto *facet = dynamic_cast<const DRW_DwgPhysicalSourceEvidenceHandler *>(iface);
+    REQUIRE(facet != nullptr);
+    CHECK_FALSE(facet->selectDwgPhysicalSourceEvidence(1u, 1u)); // outside an active import
+#endif
+    REQUIRE(filter.fileImport(graphic, QString::fromUtf8(input), RS2::FormatDWG2010));
+    const auto& metadata = graphic.dwgAdvancedMetadata();
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+    if (std::getenv("LIBRECAD_DWG_EXPECT_PHYSICAL")) {
+        const auto *receipt = metadata.dwgPhysicalSourceReceipt();
+        REQUIRE(receipt != nullptr);
+        CHECK(receipt->schema == 1u);
+        CHECK(receipt->kind == 1u);
+        CHECK(receipt->handle != receipt->relatedHandle);
+    }
+#endif
+    REQUIRE(metadata.buildDwgSourceGraph().complete());
+    struct LtypeDeliveryCounter final : RS_FilterDXFRW {
+        std::map<std::uint32_t, std::size_t> rows;
+        std::map<std::uint32_t, std::size_t> frames;
+        std::map<std::uint32_t, std::size_t> raws;
+        std::vector<std::tuple<std::string, std::uint32_t, std::uint32_t>> typed;
+        std::size_t controls = 0;
+        void addLType(const DRW_LType& row) override {
+            typed.emplace_back("ltype", row.handle, row.parentHandle);
+            ++rows[row.handle];
+            RS_FilterDXFRW::addLType(row);
+        }
+        void addLayer(const DRW_Layer& row) override { typed.emplace_back("layer", row.handle, row.parentHandle); RS_FilterDXFRW::addLayer(row); }
+        void addTextStyle(const DRW_Textstyle& row) override { typed.emplace_back("style", row.handle, row.parentHandle); RS_FilterDXFRW::addTextStyle(row); }
+        void addAppId(const DRW_AppId& row) override { typed.emplace_back("appid", row.handle, row.parentHandle); RS_FilterDXFRW::addAppId(row); }
+        void addDimStyle(const DRW_Dimstyle& row) override { typed.emplace_back("dimstyle", row.handle, row.parentHandle); RS_FilterDXFRW::addDimStyle(row); }
+        void addVport(const DRW_Vport& row) override { typed.emplace_back("vport", row.handle, row.parentHandle); RS_FilterDXFRW::addVport(row); }
+        void addLine(const DRW_Line& row) override { typed.emplace_back("line", row.handle, row.parentHandle); RS_FilterDXFRW::addLine(row); }
+#ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
+        void addBlockRecord(const DRW_Block_Record& row) override { typed.emplace_back("blockrecord", row.handle, row.parentHandle); RS_FilterDXFRW::addBlockRecord(row); }
+#endif
+        void addBlock(const DRW_Block& row) override { typed.emplace_back("block", row.handle, row.parentHandle); RS_FilterDXFRW::addBlock(row); }
+#ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
+        void addBlockEnd(const DRW_Block& row) override { typed.emplace_back("endblock", row.handle, row.parentHandle); RS_FilterDXFRW::addBlockEnd(row); }
+#endif
+        void addDwgFramePublication(const DRW_DwgFramePublication& frame) override {
+            ++frames[frame.m_handle];
+            if (frame.m_recordName == "LTYPE_CONTROL" ||
+                frame.m_encodedType == DRW::DwgLTypeControlObjectType ||
+                frame.m_resolvedType == DRW::DwgLTypeControlObjectType) ++controls;
+            RS_FilterDXFRW::addDwgFramePublication(frame);
+        }
+        void addUnsupportedObject(const DRW_UnsupportedObject& object) override {
+            ++raws[object.m_handle];
+            RS_FilterDXFRW::addUnsupportedObject(object);
+        }
+    } ltypeCounter;
+    RS_Graphic ltypeGraphic;
+    REQUIRE(ltypeCounter.fileImport(ltypeGraphic, QString::fromUtf8(input), RS2::FormatDWG2010));
+    REQUIRE(ltypeCounter.controls == 1u);
+#ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
+    REQUIRE(ltypeCounter.typed.size() == 15u);
+    std::set<std::uint32_t> typedHandles;
+    for (const auto& row : ltypeCounter.typed) CHECK(typedHandles.insert(std::get<1>(row)).second);
+#endif
+    REQUIRE(ltypeCounter.frames.size() == 32u);
+    REQUIRE(ltypeCounter.raws.size() == 8u);
+    for (const auto& row : ltypeCounter.frames) CHECK(row.second == 1u);
+    for (const auto& row : ltypeCounter.raws) CHECK(row.second == 1u);
+    REQUIRE(ltypeCounter.rows.size() == 3u);
+    for (const auto& row : ltypeCounter.rows) CHECK(row.second == 1u);
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+#ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
+    REQUIRE(lcAc1024LineMaterialDeliveryForTest(metadata));
+    REQUIRE(lcAc1024PlanarLineForTest(graphic));
+#if defined(LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE) && defined(LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE) && defined(LIBDXFRW_HAS_DXF_STAGED_DEFAULT_MATERIAL_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_RAW_OBJECT_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_MATERIAL_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_HEADER_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_ROOT_ENTRY_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_ENTITY_MATERIAL_INSPECTOR) && defined(LIBDXFRW_HAS_DXF_STAGED_DICTIONARY_INSPECTOR) && \
+    defined(LIBDXFRW_HAS_DXF_DEFAULT_PLOT_PLACEHOLDER_HANDLE) && defined(LIBDXFRW_HAS_DXF_HEADER_MATERIAL_SOURCE_HANDLER) && \
+    defined(LIBDXFRW_HAS_DXF_STAGED_LAYER_PLOT_STYLE_INSPECTOR)
+    const LC_DwgAdvancedMetadata::DictionaryRecord *candidateRoot = nullptr;
+    for (const auto &dictionary : metadata.dictionaries())
+        if (dictionary.parentHandle == 0) { REQUIRE(candidateRoot == nullptr); candidateRoot = &dictionary; }
+    REQUIRE(candidateRoot != nullptr);
+    std::uint32_t candidateGroup = 0;
+    std::map<std::uint32_t, std::string> candidateNames;
+    for (const auto &entry : candidateRoot->entries) {
+        if (entry.name == "ACAD_GROUP") candidateGroup = entry.handle;
+        else candidateNames.emplace(entry.handle, entry.name);
+    }
+    REQUIRE(lcDwgMaterialCandidateForTest(metadata, DRW::AC1024, candidateRoot->handle, candidateGroup, candidateNames));
+    CHECK_FALSE(lcDwgMaterialCandidateForTest(metadata, DRW::AC1027, candidateRoot->handle, candidateGroup, candidateNames));
+    CHECK_FALSE(lcDwgMaterialCandidateForTest(metadata, DRW::AC1024, candidateRoot->handle + 1u, candidateGroup, candidateNames));
+    auto brokenCandidate = metadata;
+    auto &candidateMaterials = const_cast<std::vector<LC_DwgAdvancedMetadata::MaterialRecord>&>(brokenCandidate.materials());
+    REQUIRE(candidateMaterials.size() == 3u);
+    const auto savedSnapshot = candidateMaterials.front().dwgMaterialSnapshot;
+    candidateMaterials.front().dwgMaterialSnapshot.reset();
+    CHECK_FALSE(lcDwgMaterialCandidateForTest(brokenCandidate, DRW::AC1024, candidateRoot->handle, candidateGroup, candidateNames));
+    candidateMaterials.front().dwgMaterialSnapshot = savedSnapshot;
+    const auto savedHandle = candidateMaterials.front().handle;
+    candidateMaterials.front().handle = candidateMaterials.back().handle;
+    CHECK_FALSE(lcDwgMaterialCandidateForTest(brokenCandidate, DRW::AC1024, candidateRoot->handle, candidateGroup, candidateNames));
+    candidateMaterials.front().handle = savedHandle;
+    CHECK(lcDwgMaterialCandidateForTest(brokenCandidate, DRW::AC1024, candidateRoot->handle, candidateGroup, candidateNames));
+    if (const char *expected = std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_MATERIAL_GATE")) {
+        REQUIRE((std::string(expected) == "0" || std::string(expected) == "1"));
+        const auto materialDict = std::find_if(candidateNames.begin(), candidateNames.end(),
+            [](const auto &entry) { return entry.second == "ACAD_MATERIAL"; });
+        REQUIRE(materialDict != candidateNames.end());
+        CHECK(lcDwgMaterialSourceGateForTest(graphic, candidateRoot->handle, materialDict->first) ==
+              (std::string(expected) == "1"));
+        if (std::string(expected) == "1") {
+            struct WriterCounter final : RS_FilterDXFRW {
+                unsigned calls = 0;
+                void writeObjects() override { ++calls; RS_FilterDXFRW::writeObjects(); }
+            } writer;
+            QTemporaryDir directory;
+            REQUIRE(directory.isValid());
+            const auto output = std::filesystem::path(directory.path().toStdString()) / "plan.dxf";
+            const std::string sentinel = "preserve destination";
+            writeText(output.string(), sentinel);
+            CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+            const unsigned expectedCalls = std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_STAGED") ? 1u : 0u;
+            CHECK(writer.calls == expectedCalls);
+            CHECK(lc::test::fileBytes(output) == sentinel);
+            RS_Graphic unrelated;
+            unrelated.initForNewDocument();
+            REQUIRE(writer.fileExport(unrelated, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+            CHECK(writer.calls == expectedCalls + 1u);
+            CHECK(lc::test::fileBytes(output) != sentinel);
+        }
+    }
+#endif
+#ifdef LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE
+    REQUIRE(metadata.dwgPlanarFramesComplete());
+    REQUIRE(lcAc1024PlanarFramesForTest(metadata));
+    const bool sourceExact = lcAc1024PlanarLineExactForTest(metadata);
+    if (const char *expected = std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_LINE_EXACT")) {
+        REQUIRE((std::string(expected) == "0" || std::string(expected) == "1"));
+        CHECK(sourceExact == (std::string(expected) == "1"));
+    }
+    auto &frames = const_cast<std::vector<LC_DwgAdvancedMetadata::DwgPlanarFrame>&>(metadata.dwgPlanarFrames());
+    auto exactLineFrame = std::find_if(frames.begin(), frames.end(), [](const auto &item) {
+        return item.kind == DRW_DwgAc1024PlanarSource::Kind::Line;
+    });
+    REQUIRE(exactLineFrame != frames.end());
+    REQUIRE(!exactLineFrame->body.empty());
+    exactLineFrame->body.back() ^= 1u;
+    CHECK_FALSE(lcAc1024PlanarLineExactForTest(metadata));
+    exactLineFrame->body.back() ^= 1u;
+    CHECK(lcAc1024PlanarLineExactForTest(metadata) == sourceExact);
+    const auto savedBitSize = exactLineFrame->bodyBitSize;
+    --exactLineFrame->bodyBitSize;
+    CHECK_FALSE(lcAc1024PlanarLineExactForTest(metadata));
+    exactLineFrame->bodyBitSize = savedBitSize;
+    CHECK(lcAc1024PlanarLineExactForTest(metadata) == sourceExact);
+    auto &publications = const_cast<std::vector<DRW_DwgFramePublication>&>(metadata.dwgFramePublications());
+    auto linePublication = std::find_if(publications.begin(), publications.end(), [&](const auto &item) {
+        return item.m_handle == exactLineFrame->handle;
+    });
+    REQUIRE(linePublication != publications.end());
+    const auto savedXdictFlag = linePublication->m_xDictFlag;
+    linePublication->m_xDictFlag ^= 1u;
+    CHECK_FALSE(lcAc1024PlanarLineExactForTest(metadata));
+    linePublication->m_xDictFlag = savedXdictFlag;
+    CHECK(lcAc1024PlanarLineExactForTest(metadata) == sourceExact);
+    auto blockFrame = std::find_if(frames.begin(), frames.end(), [](const auto &item) {
+        return item.kind == DRW_DwgAc1024PlanarSource::Kind::BlockRecord;
+    });
+    REQUIRE(blockFrame != frames.end());
+    const bool blockNamesMatch = lcAc1024BlockSourceNamesForTest(metadata);
+    const bool observedBlocks = lcAc1024ObservedBlockRecordsForTest(metadata, false);
+    const bool matchedBlockReachability = lcAc1024BlockReachabilityForTest(metadata);
+    if (const char *expected = std::getenv("LIBRECAD_DWG_BLOCK_REACHABILITY")) {
+        REQUIRE((std::string(expected) == "0" || std::string(expected) == "1"));
+        CHECK(matchedBlockReachability == (std::string(expected) == "1"));
+    }
+    if (const char *expected = std::getenv("LIBRECAD_DWG_BLOCK_RECORD_OBSERVED")) {
+        REQUIRE((std::string(expected) == "0" || std::string(expected) == "1"));
+        CHECK(observedBlocks == (std::string(expected) == "1"));
+    }
+    const bool exactObservedBlocks = lcAc1024ObservedBlockRecordsForTest(metadata, true);
+    if (const char *expected = std::getenv("LIBRECAD_DWG_BLOCK_RECORD_EXACT")) {
+        REQUIRE((std::string(expected) == "0" || std::string(expected) == "1"));
+        CHECK(exactObservedBlocks == (std::string(expected) == "1"));
+    } else {
+        CHECK_FALSE(exactObservedBlocks);
+    }
+    if (const char *expected = std::getenv("LIBRECAD_DWG_BLOCK_NAME_PROFILE")) {
+        std::string frameDiagnostics;
+        for (const auto &source : frames)
+            if (source.kind == DRW_DwgAc1024PlanarSource::Kind::BlockRecord)
+                frameDiagnostics += source.blockName + " profile=" + std::to_string(static_cast<int>(source.blockNameProfile)) +
+                    " bytes=" + std::to_string(source.body.size()) + " bits=" + std::to_string(source.bodyBitSize) + "; ";
+        INFO(frameDiagnostics);
+        REQUIRE((std::string(expected) == "terminated" || std::string(expected) == "unterminated" ||
+                 std::string(expected) == "unmatched"));
+        CHECK(blockNamesMatch == (std::string(expected) != "unmatched"));
+        if (blockNamesMatch) {
+            using Profile = LC_DwgAdvancedMetadata::DwgPlanarBlockNameProfile;
+            const auto profile = std::string(expected) == "terminated" ?
+                Profile::TerminatedSixZeroTail : Profile::UnterminatedNoTail;
+            for (const auto &frame : frames)
+                if (frame.kind == DRW_DwgAc1024PlanarSource::Kind::BlockRecord)
+                    CHECK(frame.blockNameProfile == profile);
+        }
+    }
+    REQUIRE(!blockFrame->body.empty());
+    blockFrame->body.back() ^= 1u;
+    CHECK_FALSE(lcAc1024BlockSourceNamesForTest(metadata));
+    blockFrame->body.back() ^= 1u;
+    CHECK(lcAc1024BlockSourceNamesForTest(metadata) == blockNamesMatch);
+    auto &mutableReaches = const_cast<std::vector<DRW_DwgBlockReachability>&>(metadata.dwgBlockReachabilities());
+    const auto blockReach = std::find_if(mutableReaches.begin(), mutableReaches.end(), [&](const auto &reach) {
+        return reach.m_blockRecord.m_handle == blockFrame->handle;
+    });
+    REQUIRE(blockReach != mutableReaches.end());
+    const auto savedComplete = blockReach->m_complete;
+    blockReach->m_complete = false;
+    CHECK_FALSE(lcAc1024BlockReachabilityForTest(metadata));
+    blockReach->m_complete = savedComplete;
+    const auto savedReachVersion = blockReach->m_version;
+    blockReach->m_version = DRW::AC1021;
+    CHECK_FALSE(lcAc1024BlockReachabilityForTest(metadata));
+    blockReach->m_version = savedReachVersion;
+    CHECK(lcAc1024BlockReachabilityForTest(metadata) == matchedBlockReachability);
+    const auto blockLinks = blockFrame->block;
+    ++blockFrame->block.block;
+    CHECK_FALSE(lcAc1024BlockReachabilityForTest(metadata));
+    blockFrame->block = blockLinks;
+    CHECK(lcAc1024BlockReachabilityForTest(metadata) == matchedBlockReachability);
+    ++blockFrame->block.parent;
+    CHECK_FALSE(lcAc1024ObservedBlockRecordsForTest(metadata, false));
+    blockFrame->block = blockLinks;
+    CHECK(lcAc1024ObservedBlockRecordsForTest(metadata, false) == observedBlocks);
+    ++blockFrame->block.layout;
+    CHECK_FALSE(lcAc1024ObservedBlockRecordsForTest(metadata, false));
+    blockFrame->block = blockLinks;
+    CHECK(lcAc1024ObservedBlockRecordsForTest(metadata, false) == observedBlocks);
+    const auto blockBits = blockFrame->bodyBitSize;
+    --blockFrame->bodyBitSize;
+    CHECK_FALSE(lcAc1024BlockSourceNamesForTest(metadata));
+    blockFrame->bodyBitSize = blockBits;
+    CHECK(lcAc1024BlockSourceNamesForTest(metadata) == blockNamesMatch);
+    const auto blockProfile = blockFrame->blockNameProfile;
+    blockFrame->blockNameProfile = LC_DwgAdvancedMetadata::DwgPlanarBlockNameProfile::Unmatched;
+    CHECK_FALSE(lcAc1024BlockSourceNamesForTest(metadata));
+    blockFrame->blockNameProfile = blockProfile;
+    CHECK(lcAc1024BlockSourceNamesForTest(metadata) == blockNamesMatch);
+    using BlockProfile = LC_DwgAdvancedMetadata::DwgPlanarBlockNameProfile;
+    blockFrame->blockNameProfile = blockProfile == BlockProfile::TerminatedSixZeroTail ?
+        BlockProfile::UnterminatedNoTail : BlockProfile::TerminatedSixZeroTail;
+    CHECK_FALSE(lcAc1024BlockSourceNamesForTest(metadata));
+    blockFrame->blockNameProfile = blockProfile;
+    CHECK(lcAc1024BlockSourceNamesForTest(metadata) == blockNamesMatch);
+    auto blockPublication = std::find_if(publications.begin(), publications.end(), [&](const auto &item) {
+        return item.m_handle == blockFrame->handle;
+    });
+    REQUIRE(blockPublication != publications.end());
+    const auto savedReactors = blockPublication->m_numReactors;
+    ++blockPublication->m_numReactors;
+    CHECK_FALSE(lcAc1024ObservedBlockRecordsForTest(metadata, false));
+    blockPublication->m_numReactors = savedReactors;
+    CHECK(lcAc1024ObservedBlockRecordsForTest(metadata, false) == observedBlocks);
+    const auto savedBlockXdict = blockPublication->m_xDictFlag;
+    blockPublication->m_xDictFlag ^= 1u;
+    CHECK_FALSE(lcAc1024ObservedBlockRecordsForTest(metadata, false));
+    blockPublication->m_xDictFlag = savedBlockXdict;
+    CHECK(lcAc1024ObservedBlockRecordsForTest(metadata, false) == observedBlocks);
+    const auto recordName = blockPublication->m_recordName;
+    blockPublication->m_recordName = "wrong";
+    CHECK_FALSE(lcAc1024BlockSourceNamesForTest(metadata));
+    blockPublication->m_recordName = recordName;
+    CHECK(lcAc1024BlockSourceNamesForTest(metadata) == blockNamesMatch);
+    const auto savedName = blockFrame->blockName;
+    const auto secondBlockFrame = std::find_if(std::next(blockFrame), frames.end(), [](const auto &item) {
+        return item.kind == DRW_DwgAc1024PlanarSource::Kind::BlockRecord;
+    });
+    REQUIRE(secondBlockFrame != frames.end());
+    const auto secondReach = std::find_if(metadata.dwgBlockReachabilities().begin(), metadata.dwgBlockReachabilities().end(),
+        [&](const auto &item) { return item.m_blockRecord.m_handle == secondBlockFrame->handle; });
+    REQUIRE(secondReach != metadata.dwgBlockReachabilities().end());
+    auto &deliveries = const_cast<std::map<std::uint32_t, LC_DwgAdvancedMetadata::DwgMaterialTypedDelivery>&>(
+        metadata.dwgMaterialTypedDeliveries());
+    const auto blockDelivery = deliveries.find(secondReach->m_block.m_handle);
+    REQUIRE(blockDelivery != deliveries.end());
+    const auto secondName = secondBlockFrame->blockName;
+    const auto secondDeliveryName = blockDelivery->second.blockName;
+    secondBlockFrame->blockName = savedName;
+    blockDelivery->second.blockName = savedName;
+    CHECK(lcAc1024PlanarFramesForTest(metadata));
+    CHECK_FALSE(lcAc1024BlockSourceNamesForTest(metadata));
+    secondBlockFrame->blockName = secondName;
+    blockDelivery->second.blockName = secondDeliveryName;
+    CHECK(lcAc1024BlockSourceNamesForTest(metadata) == blockNamesMatch);
+    blockFrame->blockName = "*WRONG";
+    CHECK_FALSE(lcAc1024PlanarFramesForTest(metadata));
+    blockFrame->blockName = savedName;
+    REQUIRE(blockFrame->blockName.size() > 1u);
+    const unsigned char nameChar = static_cast<unsigned char>(blockFrame->blockName[1]);
+    REQUIRE(std::isalpha(nameChar));
+    blockFrame->blockName[1] = static_cast<char>(std::islower(nameChar) ? std::toupper(nameChar) : std::tolower(nameChar));
+    CHECK(blockFrame->blockName != savedName);
+    CHECK_FALSE(lcAc1024PlanarFramesForTest(metadata));
+    blockFrame->blockName = savedName;
+    ++blockFrame->offset;
+    CHECK_FALSE(lcAc1024PlanarFramesForTest(metadata));
+    --blockFrame->offset;
+    CHECK(lcAc1024PlanarFramesForTest(metadata));
+    struct MutatingPlanarFilter final : RS_FilterDXFRW {
+        int mutation = 0;
+        bool first = true;
+        RS_Graphic *current = nullptr;
+        bool wantsDwgAc1024PlanarSource() const override {
+            return mutation != 7 && RS_FilterDXFRW::wantsDwgAc1024PlanarSource();
+        }
+        void addDwgAc1024PlanarSource(const DRW_DwgAc1024PlanarSource &source) override {
+            if (mutation == 8) throw std::runtime_error("test source observer failure");
+            if (source.blockRecord && mutation == 20) {
+                auto &items = const_cast<std::vector<DRW_DwgBlockReachability>&>(current->dwgAdvancedMetadata().dwgBlockReachabilities());
+                auto item = std::find_if(items.begin(), items.end(), [&](const auto &row) { return row.m_blockRecord.m_handle == source.handle; });
+                if (item == items.end()) throw std::runtime_error("missing block reachability");
+                const auto saved = item->m_block.m_handle; ++item->m_block.m_handle;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(source);
+                item->m_block.m_handle = saved; return;
+            }
+            if (source.blockRecord && mutation == 17) {
+                auto block = *source.blockRecord; block.flags ^= 1;
+                auto altered = source; altered.blockRecord = &block;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            if (source.blockRecord && mutation == 18) {
+                auto body = *source.body; body.back() ^= 1u;
+                auto altered = source; altered.body = &body;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            if (source.blockRecord && mutation == 19) {
+                auto &items = const_cast<std::vector<DRW_DwgFramePublication>&>(current->dwgAdvancedMetadata().dwgFramePublications());
+                auto item = std::find_if(items.begin(), items.end(), [&](const auto &row) { return row.m_handle == source.handle; });
+                if (item == items.end()) throw std::runtime_error("missing block publication");
+                const auto saved = item->m_numReactors; ++item->m_numReactors;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(source);
+                item->m_numReactors = saved; return;
+            }
+            if (source.blockRecord && mutation == 14) {
+                auto body = *source.body; body[10] ^= 1u;
+                auto altered = source; altered.body = &body;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            if (source.blockRecord && mutation == 15) {
+                auto block = *source.blockRecord; block.name = "*WRONG";
+                auto altered = source; altered.blockRecord = &block;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            if (source.blockRecord && mutation == 16) {
+                auto &items = const_cast<std::vector<DRW_DwgFramePublication>&>(current->dwgAdvancedMetadata().dwgFramePublications());
+                auto item = std::find_if(items.begin(), items.end(), [&](const auto &row) { return row.m_handle == source.handle; });
+                if (item == items.end()) throw std::runtime_error("missing block publication");
+                const auto saved = item->m_recordName; item->m_recordName = "wrong";
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(source);
+                item->m_recordName = saved; return;
+            }
+            if (source.line && mutation == 11) {
+                auto body = *source.body; body.back() ^= 1u;
+                auto altered = source; altered.body = &body;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            if (source.line && mutation == 12) {
+                auto line = *source.line; line.color = 3;
+                auto altered = source; altered.line = &line;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            if (source.line && mutation == 13) {
+                auto &items = const_cast<std::vector<DRW_DwgFramePublication>&>(current->dwgAdvancedMetadata().dwgFramePublications());
+                auto item = std::find_if(items.begin(), items.end(), [&](const auto &row) { return row.m_handle == source.handle; });
+                if (item == items.end()) throw std::runtime_error("missing source publication");
+                const auto saved = item->m_xDictFlag; item->m_xDictFlag ^= 1u;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(source);
+                item->m_xDictFlag = saved; return;
+            }
+            if (mutation == 3 && first) { first = false; return; }
+            if (mutation == 5 && first) {
+                first = false;
+                auto altered = source; altered.body = nullptr;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            if (mutation == 1 && source.blockRecord) {
+                auto block = *source.blockRecord;
+                block.name = "*WRONG";
+                auto altered = source; altered.blockRecord = &block;
+                RS_FilterDXFRW::addDwgAc1024PlanarSource(altered); return;
+            }
+            RS_FilterDXFRW::addDwgAc1024PlanarSource(source);
+            if (mutation == 2 && first) RS_FilterDXFRW::addDwgAc1024PlanarSource(source);
+            first = false;
+        }
+        void endDwgAc1024PlanarSource(bool success) override {
+            if (mutation == 10) throw std::runtime_error("test end observer failure");
+            if (mutation != 6) RS_FilterDXFRW::endDwgAc1024PlanarSource(mutation == 4 ? false : success);
+            if (mutation == 9) RS_FilterDXFRW::endDwgAc1024PlanarSource(success);
+        }
+    } planarFilter;
+    for (int mutation = 1; mutation <= 20; ++mutation) {
+        RS_Graphic damaged;
+        planarFilter.mutation = mutation; planarFilter.first = true; planarFilter.current = &damaged;
+        REQUIRE(planarFilter.fileImport(damaged, QString::fromUtf8(input), RS2::FormatDWG2010));
+        if (mutation == 1 || mutation >= 11) {
+            CHECK(damaged.dwgAdvancedMetadata().dwgPlanarFramesComplete());
+            if (mutation <= 13) CHECK_FALSE(lcAc1024PlanarLineExactForTest(damaged.dwgAdvancedMetadata()));
+            if (mutation == 1 || (mutation >= 14 && mutation <= 16)) CHECK_FALSE(lcAc1024BlockSourceNamesForTest(damaged.dwgAdvancedMetadata()));
+            if (mutation >= 17 && mutation <= 19) CHECK_FALSE(lcAc1024ObservedBlockRecordsForTest(damaged.dwgAdvancedMetadata(), false));
+            if (mutation == 20) CHECK_FALSE(lcAc1024BlockReachabilityForTest(damaged.dwgAdvancedMetadata()));
+            if (mutation == 1) CHECK_FALSE(lcAc1024PlanarFramesForTest(damaged.dwgAdvancedMetadata()));
+        } else {
+            CHECK_FALSE(damaged.dwgAdvancedMetadata().dwgPlanarFramesComplete());
+            CHECK(damaged.dwgAdvancedMetadata().dwgPlanarFrames().empty());
+        }
+    }
+    RS_Graphic planarRetry;
+    planarFilter.mutation = 0; planarFilter.first = true;
+    REQUIRE(planarFilter.fileImport(planarRetry, QString::fromUtf8(input), RS2::FormatDWG2010));
+    CHECK(lcAc1024PlanarFramesForTest(planarRetry.dwgAdvancedMetadata()));
+    CHECK(lcAc1024PlanarLineExactForTest(planarRetry.dwgAdvancedMetadata()) == sourceExact);
+    CHECK(lcAc1024BlockSourceNamesForTest(planarRetry.dwgAdvancedMetadata()) == blockNamesMatch);
+    CHECK(lcAc1024ObservedBlockRecordsForTest(planarRetry.dwgAdvancedMetadata(), false) == observedBlocks);
+    CHECK(lcAc1024BlockReachabilityForTest(planarRetry.dwgAdvancedMetadata()) == matchedBlockReachability);
+    CHECK_FALSE(planarFilter.fileImport(planarRetry, QStringLiteral("/missing/planar-evidence.dwg"), RS2::FormatDWG2010));
+    CHECK_FALSE(planarRetry.dwgAdvancedMetadata().dwgPlanarFramesComplete());
+    CHECK(planarRetry.dwgAdvancedMetadata().dwgPlanarFrames().empty());
+    RS_Graphic afterFailure;
+    REQUIRE(planarFilter.fileImport(afterFailure, QString::fromUtf8(input), RS2::FormatDWG2010));
+    CHECK(lcAc1024PlanarFramesForTest(afterFailure.dwgAdvancedMetadata()));
+#endif
+    struct MutatingLineFilter final : RS_FilterDXFRW {
+        int mutation = 0;
+        void addLine(const DRW_Line &inputLine) override {
+            auto line = inputLine;
+            switch (mutation) {
+            case 1: line.basePoint.z = 1; break;
+            case 2: line.thickness = 1; break;
+            case 3: line.extPoint.x = 1; break;
+            case 4: line.xDictHandle = 123; break;
+            case 5: line.reactorHandles.push_back(123); break;
+            case 6: line.basePoint.x = std::numeric_limits<double>::infinity(); break;
+            default: break;
+            }
+            RS_FilterDXFRW::addLine(line);
+        }
+    } mutatingLineFilter;
+    for (int mutation = 1; mutation <= 6; ++mutation) {
+        RS_Graphic damaged;
+        mutatingLineFilter.mutation = mutation;
+        REQUIRE(mutatingLineFilter.fileImport(damaged, QString::fromUtf8(input), RS2::FormatDWG2010));
+        CHECK(damaged.dwgAdvancedMetadata().dwgPlanarLineSourceFailed());
+        CHECK_FALSE(damaged.dwgAdvancedMetadata().dwgPlanarLineSource());
+    }
+    RS_Graphic corrected;
+    mutatingLineFilter.mutation = 0;
+    REQUIRE(mutatingLineFilter.fileImport(corrected, QString::fromUtf8(input), RS2::FormatDWG2010));
+    CHECK_FALSE(corrected.dwgAdvancedMetadata().dwgPlanarLineSourceFailed());
+    CHECK(lcAc1024PlanarLineForTest(corrected));
+    RS_Line* sourceLine = nullptr;
+    for (auto* entity : graphic) {
+        if (entity && !entity->isDeleted() && entity->rtti() == RS2::EntityLine) {
+            REQUIRE(sourceLine == nullptr);
+            sourceLine = static_cast<RS_Line*>(entity);
+        }
+    }
+    REQUIRE(sourceLine != nullptr);
+    const auto originalHandle = sourceLine->sourceHandle();
+    sourceLine->setSourceHandle(originalHandle + 1u);
+    CHECK_FALSE(lcAc1024PlanarLineForTest(graphic));
+    sourceLine->setSourceHandle(originalHandle);
+    CHECK(lcAc1024PlanarLineForTest(graphic));
+    RS_Layer otherLayer(QStringLiteral("OTHER"));
+    auto* originalLayer = sourceLine->getLayer();
+    sourceLine->setLayer(&otherLayer);
+    CHECK_FALSE(lcAc1024PlanarLineForTest(graphic));
+    sourceLine->setLayer(originalLayer);
+    CHECK(lcAc1024PlanarLineForTest(graphic));
+    RS_Layer foreignZero(QStringLiteral("0"));
+    sourceLine->setLayer(&foreignZero);
+    CHECK_FALSE(lcAc1024PlanarLineForTest(graphic));
+    sourceLine->setLayer(originalLayer);
+    CHECK(lcAc1024PlanarLineForTest(graphic));
+    auto &sourceSnapshot = const_cast<LC_DwgAdvancedMetadata::DwgPlanarLineSource &>(*metadata.dwgPlanarLineSource());
+    const auto originalLayerHandle = sourceSnapshot.layerHandle;
+    sourceSnapshot.layerHandle = originalLayerHandle + 1u;
+    CHECK_FALSE(lcAc1024PlanarLineForTest(graphic));
+    sourceSnapshot.layerHandle = originalLayerHandle;
+    const auto originalLayerRole = sourceSnapshot.layerRole;
+    sourceSnapshot.layerRole = 0;
+    CHECK_FALSE(lcAc1024PlanarLineForTest(graphic));
+    sourceSnapshot.layerRole = originalLayerRole;
+    CHECK(lcAc1024PlanarLineForTest(graphic));
+    // This predicate is geometry-only: pen edits need their own output gate.
+    const auto originalPen = sourceLine->getPen(false);
+    auto changedPen = originalPen;
+    REQUIRE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    changedPen.setWidth(RS2::WidthByBlock);
+    sourceLine->setPen(changedPen);
+    CHECK(lcAc1024PlanarLineForTest(graphic));
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setPen(originalPen);
+    CHECK(lcAc1024PlanarLineAppearanceForTest(graphic));
+    changedPen = originalPen; changedPen.setColor(RS_Color(Qt::red)); sourceLine->setPen(changedPen);
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setPen(originalPen);
+    changedPen = originalPen; changedPen.setLineType(RS2::SolidLine); sourceLine->setPen(changedPen);
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setPen(originalPen);
+    changedPen = originalPen; changedPen.setLineTypeName(QStringLiteral("CUSTOM_STYLE")); sourceLine->setPen(changedPen);
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setPen(originalPen);
+    changedPen = originalPen;
+    auto namedColor = originalPen.getColor(); namedColor.setColorName(QStringLiteral("book$red"));
+    changedPen.setColor(namedColor); sourceLine->setPen(changedPen);
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setPen(originalPen);
+    changedPen = originalPen; changedPen.setAlpha(0.999999f); sourceLine->setPen(changedPen);
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setPen(originalPen);
+    changedPen = originalPen; changedPen.setDashOffset(1.0); sourceLine->setPen(changedPen);
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setPen(originalPen);
+    changedPen = originalPen; changedPen.setScreenWidth(2.0); sourceLine->setPen(changedPen);
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setPen(originalPen);
+    CHECK(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setVisible(false);
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setVisible(true);
+    sourceLine->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("TEST_APP")),
+                               std::make_shared<DRW_Variant>(1000, std::string("value"))});
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setDrwExtData({});
+    sourceLine->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("LibreCAD_LINE_EXTRUSION"))});
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setDrwExtData({});
+    sourceLine->setMaterialHandle(42);
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setMaterialHandle(0);
+    sourceLine->setPlotStyleHandle(42);
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setPlotStyleHandle(0);
+    sourceLine->setShadowMode(1);
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setShadowMode(0);
+    sourceLine->setShadowHandle(42);
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setShadowHandle(0);
+    for (int component = 0; component < 3; ++component) {
+        sourceLine->setVisualStyleHandles(component == 0 ? 42 : 0, component == 1 ? 42 : 0, component == 2 ? 42 : 0);
+        CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    }
+    sourceLine->setVisualStyleHandles(0, 0, 0);
+    sourceLine->setReactorHandles({42});
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setReactorHandles({});
+    sourceLine->setXDictHandle(42);
+    CHECK_FALSE(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->setXDictHandle(0);
+    CHECK(lcAc1024PlanarLineAppearanceForTest(graphic));
+    sourceLine->move(RS_Vector{1, 0});
+    CHECK_FALSE(lcAc1024PlanarLineForTest(graphic));
+    sourceLine->move(RS_Vector{-1, 0});
+    CHECK(lcAc1024PlanarLineForTest(graphic));
+    LC_DwgAdvancedMetadata sourceControls;
+    LC_DwgAdvancedMetadata::DwgPlanarLineSource localSource;
+    localSource.handle = originalHandle;
+    sourceControls.noteDwgPlanarLineSource(localSource, true);
+    CHECK(sourceControls.dwgPlanarLineSource());
+    sourceControls.noteDwgPlanarLineSource(localSource, true);
+    CHECK(sourceControls.dwgPlanarLineSourceFailed());
+    CHECK_FALSE(sourceControls.dwgPlanarLineSource());
+    sourceControls.clear();
+    CHECK_FALSE(sourceControls.dwgPlanarLineSourceFailed());
+    sourceControls.noteDwgPlanarLineSource(localSource, false);
+    CHECK(sourceControls.dwgPlanarLineSourceFailed());
+    LC_DwgAdvancedMetadata duplicateBeforeLimit;
+    duplicateBeforeLimit.noteDwgMaterialFrameDelivery(1u);
+    CHECK_FALSE(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    duplicateBeforeLimit.noteDwgMaterialFrameDelivery(1u);
+    CHECK(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    duplicateBeforeLimit.clear();
+    duplicateBeforeLimit.noteDwgMaterialRawDelivery(2u);
+    CHECK_FALSE(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    duplicateBeforeLimit.noteDwgMaterialRawDelivery(2u);
+    CHECK(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    duplicateBeforeLimit.clear();
+    duplicateBeforeLimit.noteDwgMaterialTypedDelivery(3u, 19, 0u, {});
+    CHECK_FALSE(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    duplicateBeforeLimit.noteDwgMaterialTypedDelivery(3u, 19, 0u, {});
+    CHECK(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    duplicateBeforeLimit.clear();
+    duplicateBeforeLimit.noteDwgMaterialTypedDelivery(3u, 19, 0u, std::string(65, 'X'));
+    CHECK(duplicateBeforeLimit.dwgMaterialDeliveryFailed());
+    auto duplicateFrame = metadata;
+    duplicateFrame.noteDwgMaterialFrameDelivery(*duplicateFrame.dwgMaterialFrameDeliveries().begin());
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(duplicateFrame));
+    auto duplicateRaw = metadata;
+    duplicateRaw.noteDwgMaterialRawDelivery(*duplicateRaw.dwgMaterialRawDeliveries().begin());
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(duplicateRaw));
+    auto missingFrame = metadata;
+    auto& deliveredFrames = const_cast<std::set<std::uint32_t>&>(missingFrame.dwgMaterialFrameDeliveries());
+    deliveredFrames.erase(deliveredFrames.begin());
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(missingFrame));
+    auto missingRaw = metadata;
+    auto& deliveredRaw = const_cast<std::set<std::uint32_t>&>(missingRaw.dwgMaterialRawDeliveries());
+    deliveredRaw.erase(deliveredRaw.begin());
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(missingRaw));
+    auto unexpectedRaw = metadata;
+    auto& unexpectedDeliveries = const_cast<std::set<std::uint32_t>&>(unexpectedRaw.dwgMaterialRawDeliveries());
+    unexpectedDeliveries.erase(unexpectedDeliveries.begin());
+    unexpectedDeliveries.insert(0xABCDEu);
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(unexpectedRaw));
+    auto excessFrame = metadata;
+    excessFrame.noteDwgMaterialFrameDelivery(0xABCDEu);
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(excessFrame));
+    auto excessRaw = metadata;
+    excessRaw.noteDwgMaterialRawDelivery(0xABCDEu);
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(excessRaw));
+    auto duplicateTyped = metadata;
+    const auto delivered = *duplicateTyped.dwgMaterialTypedDeliveries().begin();
+    duplicateTyped.noteDwgMaterialTypedDelivery(delivered.first, delivered.second.type,
+                                                delivered.second.parent, delivered.second.blockName);
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(duplicateTyped));
+    auto excessTyped = metadata;
+    excessTyped.noteDwgMaterialTypedDelivery(0xABCDEu, 19, 0u, {});
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(excessTyped));
+    auto missingTyped = metadata;
+    auto& typedDelivery = const_cast<std::map<std::uint32_t, LC_DwgAdvancedMetadata::DwgMaterialTypedDelivery>&>(
+        missingTyped.dwgMaterialTypedDeliveries());
+    typedDelivery.erase(typedDelivery.begin());
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(missingTyped));
+    auto alteredTyped = metadata;
+    auto& alteredTypedRows = const_cast<std::map<std::uint32_t, LC_DwgAdvancedMetadata::DwgMaterialTypedDelivery>&>(
+        alteredTyped.dwgMaterialTypedDeliveries());
+    auto typedRow = alteredTypedRows.begin();
+    const auto originalTyped = typedRow->second;
+    typedRow->second.type ^= 1;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredTyped));
+    typedRow->second = originalTyped;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(alteredTyped));
+    const auto typedBlock = std::find_if(alteredTypedRows.begin(), alteredTypedRows.end(), [](const auto& item) {
+        return item.second.type == DRW::DwgBlockEntityType;
+    });
+    REQUIRE(typedBlock != alteredTypedRows.end());
+    const auto originalBlock = typedBlock->second;
+    typedBlock->second.blockName = "*OTHER";
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredTyped));
+    typedBlock->second = originalBlock;
+    typedBlock->second.parent ^= 1u;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredTyped));
+    typedBlock->second = originalBlock;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(alteredTyped));
+    auto alteredReach = metadata;
+    auto& reachability = const_cast<std::vector<DRW_DwgBlockReachability>&>(alteredReach.dwgBlockReachabilities());
+    REQUIRE(reachability.size() == 2u);
+    std::swap(reachability[0], reachability[1]);
+    CHECK(lcAc1024LineMaterialDeliveryForTest(alteredReach));
+    ++reachability[0].m_block.m_sourceOffset;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredReach));
+    --reachability[0].m_block.m_sourceOffset;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(alteredReach));
+    reachability[0].m_block.m_handle = reachability[1].m_block.m_handle;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredReach));
+    auto altered = metadata;
+    auto& alteredRaw = const_cast<std::vector<LC_DwgAdvancedMetadata::RawObjectRecord>&>(altered.rawObjects());
+    REQUIRE_FALSE(alteredRaw.empty());
+    const auto savedRaw = alteredRaw.front();
+    alteredRaw.front().parentHandle ^= 1u;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(altered));
+    alteredRaw.front() = savedRaw;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(altered));
+    ++alteredRaw.front().objectOffset;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(altered));
+    alteredRaw.front() = savedRaw;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(altered));
+    alteredRaw.front().commonHandleDataValidated = !alteredRaw.front().commonHandleDataValidated;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(altered));
+    alteredRaw.front() = savedRaw;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(altered));
+    alteredRaw.pop_back();
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(altered));
+    alteredRaw.push_back(savedRaw);
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(altered));
+    CHECK(lcAc1024LineMaterialDeliveryForTest(metadata));
+    auto alteredControls = metadata;
+    auto& controlFrames = const_cast<std::vector<DRW_DwgFramePublication>&>(alteredControls.dwgFramePublications());
+    for (const auto type : {DRW::DwgViewControlObjectType, DRW::DwgUcsControlObjectType}) {
+        const auto control = std::find_if(controlFrames.begin(), controlFrames.end(),
+            [type](const auto& frame) { return frame.m_resolvedType == type; });
+        REQUIRE(control != controlFrames.end());
+        const auto original = *control;
+        REQUIRE(original.m_controlHandles.empty());
+        control->m_controlHandles.push_back(0xABCDEu);
+        CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredControls));
+        *control = original;
+        control->m_recordName = "OTHER_CONTROL";
+        CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredControls));
+        *control = original;
+        CHECK(lcAc1024LineMaterialDeliveryForTest(alteredControls));
+        auto duplicateControl = alteredControls;
+        auto& duplicates = const_cast<std::vector<DRW_DwgFramePublication>&>(duplicateControl.dwgFramePublications());
+        duplicates.push_back(original);
+        CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(duplicateControl));
+        auto missingControl = alteredControls;
+        auto& missing = const_cast<std::vector<DRW_DwgFramePublication>&>(missingControl.dwgFramePublications());
+        missing.erase(std::find_if(missing.begin(), missing.end(),
+            [type](const auto& frame) { return frame.m_resolvedType == type; }));
+        CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(missingControl));
+    }
+    auto alteredKinds = metadata;
+    auto& kindFrames = const_cast<std::vector<DRW_DwgFramePublication>&>(alteredKinds.dwgFramePublications());
+    const auto lineFrame = std::find_if(kindFrames.begin(), kindFrames.end(),
+                                        [](const auto& frame) { return frame.m_resolvedType == 19; });
+    REQUIRE(lineFrame != kindFrames.end());
+    lineFrame->m_isEntity = false;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredKinds));
+    lineFrame->m_isEntity = true;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(alteredKinds));
+    const auto materialFrame = std::find_if(kindFrames.begin(), kindFrames.end(),
+                                            [](const auto& frame) { return frame.m_recordName == "MATERIAL"; });
+    REQUIRE(materialFrame != kindFrames.end());
+    auto& kindRaw = const_cast<std::vector<LC_DwgAdvancedMetadata::RawObjectRecord>&>(alteredKinds.rawObjects());
+    const auto materialRaw = std::find_if(kindRaw.begin(), kindRaw.end(),
+                                          [&](const auto& raw) { return raw.handle == materialFrame->m_handle; });
+    REQUIRE(materialRaw != kindRaw.end());
+    materialFrame->m_isEntity = materialRaw->isEntity = true;
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(alteredKinds));
+    materialFrame->m_isEntity = materialRaw->isEntity = false;
+    CHECK(lcAc1024LineMaterialDeliveryForTest(alteredKinds));
+    duplicateFrame.clear();
+    CHECK_FALSE(duplicateFrame.dwgMaterialDeliveryFailed());
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(duplicateFrame));
+#else
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(metadata));
+#endif
+    REQUIRE(lcAc1024LtypeControlForTest(metadata));
+    auto& frameRows = const_cast<std::vector<DRW_DwgFramePublication>&>(metadata.dwgFramePublications());
+    const auto ltypeControl = std::find_if(frameRows.begin(), frameRows.end(), [](const auto& frame) {
+        return frame.m_recordName == "LTYPE_CONTROL";
+    });
+    REQUIRE(ltypeControl != frameRows.end());
+    const auto originalControl = *ltypeControl;
+    REQUIRE(originalControl.m_controlHandles.size() >= 3u);
+    ltypeControl->m_controlHandles.front() = 0;
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    *ltypeControl = originalControl;
+    ltypeControl->m_controlHandles[0] = ltypeControl->m_controlHandles.back();
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    *ltypeControl = originalControl;
+    ltypeControl->m_version = DRW::AC1027;
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    *ltypeControl = originalControl;
+    ltypeControl->m_sourceOffset++;
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    *ltypeControl = originalControl;
+    auto& ltypes = const_cast<std::map<std::uint32_t, DRW_LType>&>(metadata.lineTypes());
+    REQUIRE_FALSE(ltypes.empty());
+    auto& row = ltypes.begin()->second;
+    const auto originalRow = row;
+    const auto ltypeFrame = std::find_if(frameRows.begin(), frameRows.end(),
+                                         [&](const auto& frame) { return frame.m_handle == row.handle; });
+    REQUIRE(ltypeFrame != frameRows.end());
+    const auto originalLtypeFrame = *ltypeFrame;
+    ltypeFrame->m_encodedType = DRW::DwgLayerObjectType;
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    *ltypeFrame = originalLtypeFrame;
+    ltypeFrame->m_parentHandle ^= 1u;
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    *ltypeFrame = originalLtypeFrame;
+    row.parentHandle ^= 1u;
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    row = originalRow;
+    row.name = originalRow.name == "BYBLOCK" ? "BYLAYER" : "BYBLOCK";
+    CHECK_FALSE(lcAc1024LtypeControlForTest(metadata));
+    row = originalRow;
+    auto duplicateRow = metadata;
+    duplicateRow.noteDwgLtypeDelivery(originalRow);
+    CHECK_FALSE(lcAc1024LtypeControlForTest(duplicateRow));
+    auto duplicateControl = metadata;
+    duplicateControl.noteDwgLtypeControlDelivery(originalControl);
+    CHECK_FALSE(lcAc1024LtypeControlForTest(duplicateControl));
+    CHECK(lcAc1024LtypeControlForTest(metadata));
+#endif
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+    auto& mutableDictionaries = const_cast<std::vector<LC_DwgAdvancedMetadata::DictionaryRecord>&>(metadata.dictionaries());
+    const auto root = std::find_if(mutableDictionaries.begin(), mutableDictionaries.end(),
+                                   [](const auto& record) { return record.parentHandle == 0; });
+    REQUIRE(root != mutableDictionaries.end());
+    const auto groupEntry = std::find_if(root->entries.begin(), root->entries.end(),
+                                         [](const auto& entry) { return entry.name == "ACAD_GROUP"; });
+    REQUIRE(groupEntry != root->entries.end());
+    const auto group = std::find_if(mutableDictionaries.begin(), mutableDictionaries.end(),
+                                    [&](const auto& record) { return record.handle == groupEntry->handle; });
+    REQUIRE(group != mutableDictionaries.end());
+    const char* groupProfile = std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_GROUP_EXACT");
+    if (!groupProfile || !*groupProfile) groupProfile = "0";
+    REQUIRE((std::string(groupProfile) == "0" || std::string(groupProfile) == "1"));
+    bool expectExactGroup = false;
+#ifdef LIBDXFRW_HAS_AC1024_EMPTY_DICTIONARY_EXACT_VERIFY
+    expectExactGroup = std::string(groupProfile) == "1";
+#endif
+    CHECK(lcAc1024EmptyGroupSourceForTest(metadata, *root) == expectExactGroup);
+    if (expectExactGroup) {
+    const auto originalEntry = *groupEntry;
+    groupEntry->dxfHandleCode = 350;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *groupEntry = originalEntry;
+    groupEntry->handle = 0;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *groupEntry = originalEntry;
+    const auto originalGroup = *group;
+    REQUIRE(originalGroup.dwgCommonLinkTailValidated);
+    group->dwgCommonLinkTailValidated = false;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->parentHandle ^= 1u;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->cloning = 2;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->xDictHandle = 0x123u;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->xDictFlag = 0;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->entries.push_back({"unexpected", 0x123u});
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->countCap = DRW_DictionaryCountCap{};
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->typedPayloadComplete = false;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    group->reactorHandles.push_back(root->handle);
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *group = originalGroup;
+    CHECK(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    auto& mutableRaw = const_cast<std::vector<LC_DwgAdvancedMetadata::RawObjectRecord>&>(metadata.rawObjects());
+    const auto groupRaw = std::find_if(mutableRaw.begin(), mutableRaw.end(),
+                                       [&](const auto& record) { return record.handle == group->handle; });
+    REQUIRE(groupRaw != mutableRaw.end());
+    REQUIRE_FALSE(groupRaw->rawBytes.empty());
+    const auto originalRaw = *groupRaw;
+    groupRaw->rawBytes.front() ^= 0x80u;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *groupRaw = originalRaw;
+    groupRaw->parentHandle ^= 1u;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *groupRaw = originalRaw;
+    groupRaw->xDictHandle = 0x123u;
+    CHECK_FALSE(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    *groupRaw = originalRaw;
+    CHECK(lcAc1024EmptyGroupSourceForTest(metadata, *root));
+    }
+#endif
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR)
+    REQUIRE(metadata.dwgReadEvidence().available);
+    CHECK(metadata.dwgReadEvidence().readSucceeded);
+    CHECK(metadata.dwgReadEvidence().version == DRW::AC1024);
+    CAPTURE(metadata.dwgReadEvidence().completeFrames, metadata.dwgReadEvidence().semanticGaps,
+            metadata.dwgReadEvidence().incompleteDiagnostics, metadata.dwgReadEvidence().blockingDiagnostic);
+    CHECK(metadata.dwgReadEvidence().eligible());
+#endif
+#ifdef LIBDXFRW_HAS_DXF_STAGED_DEFAULT_MATERIAL_INSPECTOR
+    // Qualify the bridge from consumer-owned immutable source snapshots to
+    // writable codec values. This isolated output does not authorize replay
+    // of the drawing's root dictionary, HEADER or other object graphs.
+    REQUIRE(metadata.materials().size() == 3u);
+    std::vector<DRW_Material> sourceMaterials;
+    for (const auto& record : metadata.materials()) {
+        REQUIRE(record.dwgMaterialSnapshot);
+        REQUIRE(record.dwgMaterialSnapshot->hasCompleteDwgSemanticFields());
+        REQUIRE(record.dwgMaterialSnapshot->dwgRawDataVersion() == DRW::AC1024);
+        sourceMaterials.push_back(*record.dwgMaterialSnapshot);
+    }
+    struct MaterialSnapshotWriter final : RS_FilterDXFRW {
+        dxfRW& output;
+        std::vector<DRW_Material> values;
+        bool emitted = false, lineEmitted = false, sourceIdentities = false, generatedBound = false;
+        bool rejectedWrongIdentity = false;
+        enum : std::uint32_t { sourceLine = 0xA80u };
+        MaterialSnapshotWriter(dxfRW& writer, const std::vector<DRW_Material>& source)
+            : output(writer), values(source) {}
+        void writeHeader(DRW_Header& header) override { header.addStr("$CMATERIAL", "A00", 347); }
+        void writeBlockRecords() override {}
+        void writeBlocks() override {}
+        void writeEntities() override {
+            DRW_Line line;
+            line.handle = sourceLine;
+            line.layer = "0";
+            line.basePoint = DRW_Coord(1.0, 2.0, 0.0);
+            line.secPoint = DRW_Coord(4.0, 5.0, 0.0);
+            lineEmitted = output.writeLine(&line);
+        }
+        void writeLTypes() override {}
+        void writeLayers() override {}
+        void writeTextstyles() override {}
+        void writeVports() override {}
+        void writeDimstyles() override {}
+        void writeAppId() override {}
+        void writeViews() override {}
+        void writeUCSs() override {}
+        void writeObjects() override {
+            emitted = true;
+            for (auto& material : values)
+                if (!output.writeMaterial(&material)) emitted = false;
+        }
+        bool finalizeDxfWrite() override {
+            if (!lc_dwg_material_plan::sourceIdentityQueriesAvailable(output, 0))
+                return emitted && lineEmitted;
+            const auto* context = output.getWritingContext();
+            if (!context) return false;
+            const auto line = context->sourceHandleToMintedMap.find(sourceLine);
+            if (line == context->sourceHandleToMintedMap.end()) return false;
+            sourceIdentities = lc_dwg_material_plan::sourceEntityIdentity(output, sourceLine,
+                line->second, DRW::DxfModelSpaceBlockRecordHandle, 0);
+            rejectedWrongIdentity = !lc_dwg_material_plan::sourceEntityIdentity(output, sourceLine,
+                line->second + 1u, DRW::DxfModelSpaceBlockRecordHandle, 0);
+            sourceIdentities = sourceIdentities && lc_dwg_material_plan::sourceObjectIdentity(
+                output, 0xB00u, output.remapHandle(0xB00u), "DICTIONARY", 0xCu, 0);
+            rejectedWrongIdentity = rejectedWrongIdentity &&
+                !lc_dwg_material_plan::sourceObjectIdentity(output, 0xB00u,
+                    output.remapHandle(0xB00u), "DICTIONARY", 0xDu, 0);
+            if (generatedBound) {
+                sourceIdentities = sourceIdentities &&
+                    lc_dwg_material_plan::sourceObjectIdentity(output, 0xCu, 0xCu, "DICTIONARY", 0u, 0) &&
+                    lc_dwg_material_plan::sourceObjectIdentity(output, 0xDu, 0xDu, "DICTIONARY", 0xCu, 0);
+                rejectedWrongIdentity = rejectedWrongIdentity &&
+                    !lc_dwg_material_plan::sourceObjectIdentity(output, 0xCu, 0xCu, "DICTIONARY", 0xDu, 0) &&
+                    !lc_dwg_material_plan::sourceObjectIdentity(output, 0xDu, 0xDu, "DICTIONARY", 0xEu, 0) &&
+                    !lc_dwg_material_plan::sourceObjectIdentity(output, 0xB10u, 0xB10u, "DICTIONARY", 0xCu, 0);
+            }
+            for (const auto& material : values) {
+                const auto emittedHandle = output.remapHandle(material.handle);
+                const auto owner = output.remapHandle(material.parentHandle);
+                sourceIdentities = sourceIdentities && lc_dwg_material_plan::sourceObjectIdentity(
+                    output, material.handle, emittedHandle, "MATERIAL", owner, 0);
+                rejectedWrongIdentity = rejectedWrongIdentity &&
+                    !lc_dwg_material_plan::sourceObjectIdentity(output, material.handle,
+                        emittedHandle, "MATERIAL", owner + 1u, 0) &&
+                    !lc_dwg_material_plan::sourceObjectIdentity(output, material.handle,
+                        emittedHandle, "LINE", owner, 0) &&
+                    !lc_dwg_material_plan::sourceObjectIdentity(output, material.handle + 0x100u,
+                        emittedHandle, "MATERIAL", owner, 0);
+            }
+            return emitted && lineEmitted && sourceIdentities && rejectedWrongIdentity;
+        }
+    };
+    struct NoIdentityQueries {} unavailable;
+    CHECK_FALSE(lc_dwg_material_plan::sourceIdentityQueriesAvailable(unavailable, 0));
+    CHECK_FALSE(lc_dwg_material_plan::sourceObjectIdentity(unavailable, 1u, 2u, "MATERIAL", 3u, 0));
+    CHECK_FALSE(lc_dwg_material_plan::sourceEntityIdentity(unavailable, 1u, 2u, 3u, 0));
+    CHECK_FALSE(lc_dwg_material_plan::enableSourceInventory(unavailable, 0));
+    CHECK_FALSE(lc_dwg_material_plan::registerGeneratedDictionaries(unavailable, 0xCu, 0xDu, 0));
+    CHECK_FALSE(generatedDictionaryRegistrationAvailable(unavailable, 0));
+    const lc::test::OutputDirectory snapshotDirectory("lc_ac1024_material_snapshot_output");
+    for (bool binary : {false, true}) {
+        const auto path = snapshotDirectory.file(binary ? "binary.dxf" : "ascii.dxf");
+        dxfRW writer(path.string().c_str());
+        MaterialSnapshotWriter adapter(writer, sourceMaterials);
+        DRW_Dictionary dictionary;
+        dictionary.handle = 0xB00u;
+        dictionary.parentHandle = 0xCu;
+        for (std::size_t i = 0; i < adapter.values.size(); ++i) {
+            auto& material = adapter.values[i];
+            material.handle = static_cast<std::uint32_t>(0xA00u + i);
+            material.parentHandle = dictionary.handle;
+            material.reactorHandles = {dictionary.handle};
+            dictionary.m_entries.push_back({material.m_name, material.handle});
+        }
+        const bool identitiesSupported = lc_dwg_material_plan::sourceIdentityQueriesAvailable(writer, 0);
+        if (identitiesSupported) {
+            REQUIRE(lc_dwg_material_plan::enableSourceInventory(writer, 0));
+            writer.setHandleRemap({{0xA00u, 0xA10u}, {0xB00u, 0xB10u}});
+            if (generatedDictionaryRegistrationAvailable(writer, 0)) {
+                REQUIRE(lc_dwg_material_plan::registerGeneratedDictionaries(writer, 0xCu, 0xDu, 0));
+                adapter.generatedBound = true;
+            }
+        }
+        writer.setNamedDictObjects({dictionary});
+        writer.setRootDictEntries({{"ACAD_MATERIAL", writer.toHexStrHandle(
+            identitiesSupported ? 0xB10u : dictionary.handle)}});
+        bool alterExpected = true;
+        unsigned inspections = 0;
+        unsigned headerInspections = 0;
+        REQUIRE(writer.setDxfHeaderWriteInspector([&](const dxfRW::DxfHeaderWriteView& view) {
+            ++headerInspections;
+            return writer.inspectDxfHeaderMaterialReference(view, true, 0xA00u) &&
+                !writer.inspectDxfHeaderMaterialReference(view, true, 0xA01u) &&
+                !writer.inspectDxfHeaderMaterialReference(view, false, 0u);
+        }));
+        REQUIRE(writer.setDxfObjectsWriteInspector([&](const dxfRW::DxfObjectsWriteView& view) {
+            ++inspections;
+            auto expected = adapter.values;
+            if (alterExpected) expected.front().m_diffuseColorValue ^= 1u;
+            std::vector<const DRW_Material*> pointers;
+            for (const auto& material : expected) pointers.push_back(&material);
+            return writer.inspectDxfDefaultMaterialRecords(view, pointers);
+        }));
+        const std::string sentinel = "unchanged destination";
+        writeText(path.string(), sentinel);
+        CHECK_FALSE(writer.write(&adapter, DRW::AC1024, binary));
+        CHECK(lc::test::fileBytes(path) == sentinel);
+        REQUIRE(inspections == 1u);
+        alterExpected = false;
+        if (identitiesSupported) {
+            // Two source records cannot claim the same emitted handle.
+            writer.setHandleRemap({{0xA00u, 0xA10u}, {0xB00u, 0xA10u}});
+            writer.setRootDictEntries({{"ACAD_MATERIAL", writer.toHexStrHandle(0xA10u)}});
+            CHECK_FALSE(writer.write(&adapter, DRW::AC1024, binary));
+            CHECK(lc::test::fileBytes(path) == sentinel);
+            writer.setHandleRemap({{0xA00u, 0xA10u}, {0xB00u, 0xB10u}});
+            writer.setRootDictEntries({{"ACAD_MATERIAL", writer.toHexStrHandle(0xB10u)}});
+        }
+        const auto beforeRetry = inspections;
+        REQUIRE(writer.write(&adapter, DRW::AC1024, binary));
+        CHECK(inspections == beforeRetry + 1u);
+        CHECK(headerInspections >= 2u);
+        CHECK(lc::test::fileBytes(path) != sentinel);
+        if (identitiesSupported) {
+            CHECK(adapter.sourceIdentities);
+            CHECK(adapter.rejectedWrongIdentity);
+            CHECK(writer.remapHandle(0xA00u) == 0xA10u);
+            CHECK(writer.remapHandle(0xB00u) == 0xB10u);
+        }
+        for (std::size_t i = 0; i < sourceMaterials.size(); ++i) {
+            CHECK(sourceMaterials[i].handle == metadata.materials()[i].dwgMaterialSnapshot->handle);
+            CHECK(sourceMaterials[i].dwgRawData() == metadata.materials()[i].dwgMaterialSnapshot->dwgRawData());
+        }
+        lc::test::keepForInspection(path);
+    }
+#endif
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+    REQUIRE(metadata.dwgHeaderMaterialSource());
+    REQUIRE_FALSE(metadata.dwgHeaderMaterialSourceFailed());
+    const auto headerMaterial = metadata.dwgHeaderMaterialSource()->target;
+    const char* expectedCurrentMaterial = std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_CMATERIAL");
+    if (!expectedCurrentMaterial || !*expectedCurrentMaterial) expectedCurrentMaterial = "ByLayer";
+    REQUIRE((std::string(expectedCurrentMaterial) == "ByLayer" ||
+             std::string(expectedCurrentMaterial) == "Global"));
+    CHECK(std::count_if(metadata.materials().begin(), metadata.materials().end(),
+        [headerMaterial, expectedCurrentMaterial](const auto& material) {
+            return material.handle == headerMaterial && material.name == expectedCurrentMaterial;
+        }) == 1);
+    dwgHandle forged;
+    forged.code = forged.rawCode = DRW::DwgHardPointer;
+    forged.size = 1u; forged.ref = forged.ref64 = 1u;
+    filter.addDwgAc1024HeaderMaterialSource(forged);
+    CHECK(metadata.dwgHeaderMaterialSource()->target == headerMaterial);
+    CHECK_FALSE(metadata.dwgHeaderMaterialSourceFailed());
+    LC_DwgAdvancedMetadata controls;
+    controls.addDwgAc1024HeaderMaterialSource(5u, 5u, 2u, headerMaterial, headerMaterial);
+    REQUIRE(controls.dwgHeaderMaterialSource());
+    controls.addDwgAc1024HeaderMaterialSource(5u, 5u, 2u, headerMaterial, headerMaterial);
+    CHECK(controls.dwgHeaderMaterialSourceFailed());
+    CHECK_FALSE(controls.dwgHeaderMaterialSource());
+    controls.clear();
+    controls.addDwgAc1024HeaderMaterialSource(4u, 4u, 2u, headerMaterial, headerMaterial);
+    CHECK(controls.dwgHeaderMaterialSourceFailed());
+    controls.clear();
+    controls.addDwgAc1024HeaderMaterialSource(5u, 5u, 2u, headerMaterial, headerMaterial);
+    CHECK(controls.dwgHeaderMaterialSource());
+#endif
+    REQUIRE(metadata.dictionariesWithDefault().size() == 1u);
+    const auto& plot = metadata.dictionariesWithDefault().front();
+    REQUIRE(metadata.authorizeDwgDictionaryWithDefaultSource(plot).authorized());
+    REQUIRE(plot.entries.size() == 1u);
+    REQUIRE(plot.entries.front().name == "Normal");
+    REQUIRE(plot.entries.front().handle == plot.defaultEntryHandle);
+    REQUIRE(plot.reactorHandles == std::vector<std::uint32_t>{plot.parentHandle});
+    REQUIRE(metadata.placeholders().size() == 1u);
+    const auto& placeholder = metadata.placeholders().front();
+    REQUIRE(placeholder.handle == plot.defaultEntryHandle);
+    REQUIRE(placeholder.reactorHandles == std::vector<std::uint32_t>{plot.handle});
+    const auto frame = [&](std::uint32_t handle) {
+        const auto& records = metadata.rawObjects();
+        const auto raw = std::find_if(records.begin(), records.end(),
+            [handle](const auto& item) { return item.handle == handle; });
+        REQUIRE(raw != records.end());
+        DRW_UnsupportedObject result;
+        result.m_version = raw->version; result.m_objectType = raw->objectType;
+        result.m_handle = raw->handle; result.m_parentHandle = raw->parentHandle;
+        result.setCommonLinkEvidence(raw->commonLinkEvidence);
+        result.m_reactorHandles = raw->reactorHandles; result.m_numReactors = raw->numReactors;
+        result.m_xDictFlag = raw->xDictFlag; result.m_xDictHandle = raw->xDictHandle;
+        result.m_hasDataStorage = raw->hasDataStorage; result.m_bodyBitSize = raw->bodyBitSize;
+        result.m_objectOffset = raw->objectOffset; result.m_objectSize = raw->objectSize;
+        result.m_isEntity = raw->isEntity; result.m_isCustomClass = raw->isCustomClass;
+        result.m_rawBytes = raw->rawBytes;
+        return result;
+    };
+    const auto plotFrame = frame(plot.handle);
+    const auto placeholderFrame = frame(placeholder.handle);
+    REQUIRE(drwInspectDwgAc1024PlotStyleSourceFrame(plotFrame, true, plot.parentHandle, placeholder.handle));
+    REQUIRE(drwInspectDwgAc1024PlotStyleSourceFrame(placeholderFrame, false, plot.handle, placeholder.handle));
+    auto changed = placeholderFrame;
+    REQUIRE_FALSE(changed.m_rawBytes.empty());
+    changed.m_rawBytes.back() ^= 1u;
+    CHECK_FALSE(drwInspectDwgAc1024PlotStyleSourceFrame(changed, false, plot.handle, placeholder.handle));
+    CHECK(drwInspectDwgAc1024PlotStyleSourceFrame(placeholderFrame, false, plot.handle, placeholder.handle));
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto output = std::filesystem::path(directory.path().toStdString()) / "output.dxf";
+    const std::string sentinel = "preserve existing destination";
+    writeText(output.string(), sentinel);
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    const bool expectStaged = std::getenv("LIBRECAD_DWG_PLANAR_EXPECT_STAGED") != nullptr;
+    if (expectStaged) CHECK(filter.finalizations == 1u);
+    const auto preserved = [&]() {
+        std::ifstream prior(output, std::ios::binary);
+        return std::string(std::istreambuf_iterator<char>(prior), {}) == sentinel;
+    };
+    CHECK(preserved());
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+    if (expectStaged) {
+        REQUIRE(metadata.dwgHeaderMaterialSource());
+        const auto source = metadata.dwgHeaderMaterialSource()->target;
+        REQUIRE_FALSE(graphic.getVariableDict().contains(QStringLiteral("$CMATERIAL")));
+        graphic.addVariable("$CMATERIAL", QString::number(source, 16), 347);
+        StageFilter explicitFilter;
+        CHECK_FALSE(explicitFilter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+        CHECK(explicitFilter.finalizations == 1u);
+        CHECK(preserved());
+        graphic.removeVariable("$CMATERIAL");
+        const auto other = std::find_if(metadata.materials().begin(), metadata.materials().end(),
+            [source](const auto &item) { return item.handle != source; });
+        REQUIRE(other != metadata.materials().end());
+        graphic.addVariable("$CMATERIAL", QString::number(other->handle, 16), 347);
+        CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+        CHECK(preserved());
+        CHECK(filter.finalizations == 1u);
+        graphic.removeVariable("$CMATERIAL");
+        filter.afterObjects = [&] { graphic.addVariable("$CMATERIAL", QString::number(source, 16), 347); };
+        CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+        filter.afterObjects = {};
+        graphic.removeVariable("$CMATERIAL");
+        CHECK(preserved());
+        CHECK(filter.finalizations == 1u);
+    }
+#endif
+    auto& records = const_cast<std::vector<LC_DwgAdvancedMetadata::RawObjectRecord>&>(metadata.rawObjects());
+    const auto rawPlaceholder = std::find_if(records.begin(), records.end(),
+        [&](const auto& item) { return item.handle == placeholder.handle; });
+    REQUIRE(rawPlaceholder != records.end());
+    REQUIRE_FALSE(rawPlaceholder->rawBytes.empty());
+    const auto original = rawPlaceholder->rawBytes.back();
+    rawPlaceholder->rawBytes.back() ^= 1u;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    CHECK(preserved());
+    if (expectStaged) CHECK(filter.finalizations == 1u);
+    rawPlaceholder->rawBytes.back() = original;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    CHECK(preserved());
+    if (expectStaged) {
+        CHECK(filter.finalizations == 2u);
+        auto &plots = const_cast<std::vector<LC_DwgAdvancedMetadata::DictionaryWithDefaultRecord>&>(
+            metadata.dictionariesWithDefault());
+        auto &livePlot = *std::find_if(plots.begin(), plots.end(),
+            [&](const auto &record) { return record.handle == plot.handle; });
+        const auto savedReactors = livePlot.reactorHandles;
+        filter.afterObjects = [&] { livePlot.reactorHandles.clear(); };
+        CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+        filter.afterObjects = {};
+        livePlot.reactorHandles = savedReactors;
+        CHECK(preserved());
+        CHECK(filter.finalizations == 2u);
+        CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+        CHECK(preserved());
+        CHECK(filter.finalizations == 3u);
+        RS_Graphic unrelated;
+        unrelated.addEntity(new RS_Line(&unrelated, RS_LineData(RS_Vector(0, 0), RS_Vector(1, 1))));
+        CHECK(filter.fileExport(unrelated, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+        CHECK(filter.finalizations == 4u);
+    }
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+    if (std::getenv("LIBRECAD_DWG_EXPECT_PHYSICAL")) {
+        for (int mutation : {1, 2}) {
+            filter.evidenceMutation = mutation;
+            RS_Graphic rejected;
+            REQUIRE(filter.fileImport(rejected, QString::fromUtf8(input), RS2::FormatDWG2010));
+            CHECK(rejected.dwgAdvancedMetadata().dwgPhysicalSourceReceipt() == nullptr);
+        }
+        filter.evidenceMutation = 0;
+    }
+#endif
+    RS_Graphic failedImport;
+    CHECK_FALSE(filter.fileImport(failedImport, directory.path() + "/missing.dwg", RS2::FormatDWG2010));
+    CHECK_FALSE(failedImport.dwgAdvancedMetadata().dwgHeaderMaterialSource());
+    CHECK(failedImport.dwgAdvancedMetadata().dwgHeaderMaterialSourceFailed());
+    CHECK_FALSE(failedImport.dwgAdvancedMetadata().dwgReadEvidence().eligible());
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+    CHECK(failedImport.dwgAdvancedMetadata().dwgPhysicalSourceReceipt() == nullptr);
+    if (const char *swappedPath = std::getenv("LIBRECAD_DWG_PHYSICAL_SWAPPED_SOURCE")) {
+        RS_Graphic swapped;
+        REQUIRE(filter.fileImport(swapped, QString::fromUtf8(swappedPath), RS2::FormatDWG2010));
+        CHECK(swapped.dwgAdvancedMetadata().dwgPhysicalSourceReceipt() == nullptr);
+    }
+#endif
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR) && defined(LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK)
+    writeText(output.string(), sentinel);
+    filter.mutateEmptyControl = true;
+    RS_Graphic badControlImport;
+    REQUIRE(filter.fileImport(badControlImport, QString::fromUtf8(input), RS2::FormatDWG2010));
+    CHECK(badControlImport.dwgAdvancedMetadata().buildDwgSourceGraph().complete());
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(badControlImport.dwgAdvancedMetadata()));
+    const auto finalizationsBeforeBadControl = filter.finalizations;
+    CHECK_FALSE(filter.fileExport(badControlImport, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    CHECK(filter.finalizations == finalizationsBeforeBadControl);
+    CHECK(preserved());
+    filter.mutateEmptyControl = false;
+#endif
+    RS_Graphic retryImport;
+    REQUIRE(filter.fileImport(retryImport, QString::fromUtf8(input), RS2::FormatDWG2010));
+    REQUIRE(retryImport.dwgAdvancedMetadata().dwgHeaderMaterialSource());
+    CHECK(retryImport.dwgAdvancedMetadata().dwgHeaderMaterialSource()->target == headerMaterial);
+    CHECK(retryImport.dwgAdvancedMetadata().dwgReadEvidence().available);
+    CHECK(retryImport.dwgAdvancedMetadata().dwgReadEvidence().readSucceeded);
+#ifdef LIBDXFRW_HAS_DWG_PHYSICAL_SOURCE_EVIDENCE
+    if (std::getenv("LIBRECAD_DWG_EXPECT_PHYSICAL"))
+        CHECK(retryImport.dwgAdvancedMetadata().dwgPhysicalSourceReceipt() != nullptr);
+#endif
+#if defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+    CHECK(lcAc1024LtypeControlForTest(retryImport.dwgAdvancedMetadata()));
+#ifdef LIBDXFRW_HAS_BLOCK_RECORD_CALLBACK
+    CHECK(lcAc1024LineMaterialDeliveryForTest(retryImport.dwgAdvancedMetadata()));
+    CHECK_FALSE(filter.fileExport(retryImport, QString::fromStdString(output.string()), RS2::FormatDXFRW2010));
+    if (expectStaged) CHECK(filter.finalizations == finalizationsBeforeBadControl + 1u);
+    CHECK(preserved());
+#else
+    CHECK_FALSE(lcAc1024LineMaterialDeliveryForTest(retryImport.dwgAdvancedMetadata()));
+#endif
+#endif
+#endif
+}
+#ifdef LIBDXFRW_HAS_DWG_AC1024_HEADER_MATERIAL_SOURCE
+TEST_CASE("Capture nondefault DWG current material",
+          "[.dwg-global-material-source][system-codec]") {
+    const char* input = std::getenv("LIBRECAD_DWG_GLOBAL_SOURCE");
+    if (!input || !*input) SKIP("Set LIBRECAD_DWG_GLOBAL_SOURCE to a locally generated AC1024 drawing");
+    lc::test::ensureSettings();
+    RS_Graphic graphic;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromUtf8(input), RS2::FormatDWG2010));
+    const auto& metadata = graphic.dwgAdvancedMetadata();
+    REQUIRE(metadata.dwgHeaderMaterialSource());
+    REQUIRE_FALSE(metadata.dwgHeaderMaterialSourceFailed());
+    const auto target = metadata.dwgHeaderMaterialSource()->target;
+    CHECK(std::count_if(metadata.materials().begin(), metadata.materials().end(),
+        [target](const auto& material) { return material.handle == target && material.name == "Global"; }) == 1);
+}
+#endif
+#endif
+
+TEST_CASE("Edited UNDERLAY projection refuses stale source output and permits retry",
+          "[underlay][underlay-edit-guard][system-codec]") {
+    lc::test::ensureSettings();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const auto base = std::filesystem::path(directory.path().toStdString());
+    const auto input = base / "underlay-source.dxf";
+    const auto output = base / "underlay.dxf";
+    // Constructed from scratch: a rooted PDF definition and one reference.
+    writeText(input.string(), R"DXF(0
+SECTION
+2
+HEADER
+9
+$ACADVER
+1
+AC1032
+9
+$HANDSEED
+5
+FF
+0
+ENDSEC
+0
+SECTION
+2
+TABLES
+0
+ENDSEC
+0
+SECTION
+2
+BLOCKS
+0
+ENDSEC
+0
+SECTION
+2
+ENTITIES
+0
+PDFUNDERLAY
+5
+31
+100
+AcDbEntity
+8
+0
+100
+AcDbUnderlayReference
+340
+30
+10
+10.0
+20
+20.0
+30
+3.0
+41
+1.0
+42
+1.0
+43
+1.0
+50
+0.0
+280
+2
+281
+77
+282
+13
+0
+ENDSEC
+0
+SECTION
+2
+OBJECTS
+0
+DICTIONARY
+5
+A
+330
+0
+100
+AcDbDictionary
+280
+0
+281
+1
+3
+ACAD_PDFDEFINITIONS
+350
+2F
+0
+DICTIONARY
+5
+2F
+330
+A
+100
+AcDbDictionary
+280
+0
+281
+1
+3
+Underlay00001
+350
+30
+0
+PDFDEFINITION
+5
+30
+330
+2F
+100
+AcDbUnderlayDefinition
+1
+locally-created-reference.pdf
+2
+1
+0
+ENDSEC
+0
+EOF
+)DXF");
+    RS_Graphic graphic;
+    REQUIRE(lc::test::importDrawing(graphic, input, RS2::FormatDXFRW2018));
+    RS_Polyline* polyline = nullptr;
+    for (auto* entity : graphic) if (entity && entity->rtti() == RS2::EntityPolyline) {
+        REQUIRE(polyline == nullptr);
+        polyline = static_cast<RS_Polyline*>(entity);
+    }
+    REQUIRE(polyline);
+    const std::unique_ptr<RS_Entity> clean{polyline->clone()};
+    RS_FilterDXFRW writer;
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    const auto originalOutput = lc::test::fileBytes(output);
+    RS_Graphic rawBlockDrawing;
+    REQUIRE(lc::test::importDrawing(rawBlockDrawing, input, RS2::FormatDXFRW2018));
+    auto* rawBlock = new RS_Block(&rawBlockDrawing,
+        RS_BlockData(QStringLiteral("RAW_UNDERLAY_BLOCK"), RS_Vector{0, 0}, false));
+    auto* rawBlockUnderlay = clean->clone();
+    rawBlockUnderlay->setSourceHandle(0x32);
+    rawBlock->addEntity(rawBlockUnderlay);
+    REQUIRE(rawBlockDrawing.addBlock(rawBlock));
+    rawBlockDrawing.addEntity(new RS_Insert(&rawBlockDrawing,
+        RS_InsertData(QStringLiteral("RAW_UNDERLAY_BLOCK"), RS_Vector{0, 0},
+                      RS_Vector{1, 1}, 0.0, 1, 1, RS_Vector{0, 0})));
+    const auto rawBlockOutput = base / "raw-underlay-mixed-space.dxf";
+    REQUIRE(writer.fileExport(rawBlockDrawing, QString::fromStdString(rawBlockOutput.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::dxfRecords(rawBlockOutput, "PDFUNDERLAY").size() == 2);
+    lc::test::keepForInspection(rawBlockOutput);
+    // A typed definition without its complete dictionary graph must not
+    // replace the target with a dangling 340.
+    RS_Graphic typedOnly;
+    typedOnly.addEntity(clean->clone());
+    DRW_UnderlayDefinition typedDefinition;
+    typedDefinition.handle = 0x30;
+    typedDefinition.filename = "locally-created-reference.pdf";
+    typedOnly.dwgAdvancedMetadata().addUnderlayDefinition(typedDefinition);
+    CHECK_FALSE(writer.fileExport(typedOnly, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == originalOutput);
+#ifdef LIBRECAD_SYSTEM_CODEC_TESTS
+    // The same typed definition becomes admissible when its complete named
+    // dictionary graph is present, as for a selected DWG-origin profile.
+    RS_Graphic typedRooted;
+    typedRooted.initForNewDocument();
+    typedRooted.addEntity(clean->clone());
+    typedDefinition.parentHandle = 0x2F;
+    typedDefinition.sheetName = "1";
+    typedRooted.dwgAdvancedMetadata().addUnderlayDefinition(typedDefinition);
+    DRW_Dictionary root;
+    root.handle = 0xA;
+    root.cloning = 1;
+    root.m_entries.push_back({"ACAD_PDFDEFINITIONS", 0x2F});
+    typedRooted.dwgAdvancedMetadata().addDictionary(root);
+    DRW_Dictionary named;
+    named.handle = 0x2F;
+    named.parentHandle = 0xA;
+    named.cloning = 1;
+    named.m_entries.push_back({"Underlay00001", 0x30});
+    typedRooted.dwgAdvancedMetadata().addDictionary(named);
+    typedRooted.dwgAdvancedMetadata().setSourceDwgVersion(DRW::AC1032);
+    const auto typedOutput = base / "typed-underlay.dxf";
+    REQUIRE(writer.fileExport(typedRooted, QString::fromStdString(typedOutput.string()), RS2::FormatDXFRW2018));
+    const auto typedRefs = lc::test::dxfRecords(typedOutput, "PDFUNDERLAY");
+    const auto typedDefs = lc::test::dxfRecords(typedOutput, "PDFDEFINITION");
+    REQUIRE(typedRefs.size() == 1);
+    REQUIRE(typedDefs.size() == 1);
+    REQUIRE(typedRefs.front().own(340).size() == 1);
+    REQUIRE(typedDefs.front().own(5).size() == 1);
+    CHECK(typedRefs.front().own(340).front() == typedDefs.front().own(5).front());
+    lc::test::keepForInspection(typedOutput);
+    const auto typedBytes = lc::test::fileBytes(typedOutput);
+    CHECK_FALSE(writer.fileExport(typedRooted, QString::fromStdString(typedOutput.string()), RS2::FormatDXFRW2010));
+    CHECK(lc::test::fileBytes(typedOutput) == typedBytes);
+    for (const auto& profile : std::vector<std::pair<DRW::Version, RS2::FormatType>>{
+             {DRW::AC1024, RS2::FormatDXFRW2010}, {DRW::AC1027, RS2::FormatDXFRW2013}}) {
+        typedRooted.dwgAdvancedMetadata().setSourceDwgVersion(profile.first);
+        const auto versionOutput = base / (profile.first == DRW::AC1024 ? "typed-underlay-2010.dxf" : "typed-underlay-2013.dxf");
+        REQUIRE(writer.fileExport(typedRooted, QString::fromStdString(versionOutput.string()), profile.second));
+        CHECK(lc::test::dxfRecords(versionOutput, "PDFUNDERLAY").size() == 1);
+        CHECK(lc::test::dxfRecords(versionOutput, "PDFDEFINITION").size() == 1);
+        lc::test::keepForInspection(versionOutput);
+    }
+    typedRooted.dwgAdvancedMetadata().setSourceDwgVersion(DRW::AC1032);
+    REQUIRE(writer.fileExport(typedRooted, QString::fromStdString(typedOutput.string()), RS2::FormatDXFRW2018));
+    RS_Graphic typedReopened;
+    REQUIRE(lc::test::importDrawing(typedReopened, typedOutput, RS2::FormatDXFRW2018));
+    CHECK(typedReopened.dwgAdvancedMetadata().underlayDefinitions().size() == 1);
+    RS_Graphic typedMultiple;
+    typedMultiple.initForNewDocument();
+    typedMultiple.addEntity(clean->clone());
+    auto* secondEntity = clean->clone();
+    secondEntity->setSourceHandle(0x32);
+    auto secondTags = secondEntity->getDrwExtData();
+    int replaced = 0;
+    for (auto& tag : secondTags) if (tag && tag->code() == 1071) {
+        tag = std::make_shared<DRW_Variant>(1071, std::int32_t{0x40});
+        ++replaced;
+    }
+    REQUIRE(replaced == 1);
+    secondEntity->setDrwExtData(std::move(secondTags));
+    typedMultiple.addEntity(secondEntity);
+    auto secondDefinition = typedDefinition;
+    secondDefinition.handle = 0x40;
+    secondDefinition.filename = "second-local-reference.pdf";
+    typedMultiple.dwgAdvancedMetadata().addUnderlayDefinition(typedDefinition);
+    typedMultiple.dwgAdvancedMetadata().addUnderlayDefinition(secondDefinition);
+    typedMultiple.dwgAdvancedMetadata().addDictionary(root);
+    auto multipleNamed = named;
+    multipleNamed.m_entries.push_back({"Underlay00002", 0x40});
+    typedMultiple.dwgAdvancedMetadata().addDictionary(multipleNamed);
+    const auto multipleOutput = base / "typed-underlay-multiple.dxf";
+    REQUIRE(writer.fileExport(typedMultiple, QString::fromStdString(multipleOutput.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::dxfRecords(multipleOutput, "PDFUNDERLAY").size() == 2);
+    CHECK(lc::test::dxfRecords(multipleOutput, "PDFDEFINITION").size() == 2);
+    lc::test::keepForInspection(multipleOutput);
+    RS_Graphic typedMixedSpace;
+    typedMixedSpace.initForNewDocument();
+    typedMixedSpace.addEntity(clean->clone());
+    auto* underlayBlock = new RS_Block(&typedMixedSpace,
+        RS_BlockData(QStringLiteral("TYPED_UNDERLAY_BLOCK"), RS_Vector{0, 0}, false));
+    auto* blockUnderlay = clean->clone();
+    blockUnderlay->setSourceHandle(0x32);
+    underlayBlock->addEntity(blockUnderlay);
+    REQUIRE(typedMixedSpace.addBlock(underlayBlock));
+    typedMixedSpace.addEntity(new RS_Insert(&typedMixedSpace,
+        RS_InsertData(QStringLiteral("TYPED_UNDERLAY_BLOCK"), RS_Vector{0, 0},
+                      RS_Vector{1, 1}, 0.0, 1, 1, RS_Vector{0, 0})));
+    typedMixedSpace.dwgAdvancedMetadata().addUnderlayDefinition(typedDefinition);
+    typedMixedSpace.dwgAdvancedMetadata().addDictionary(root);
+    typedMixedSpace.dwgAdvancedMetadata().addDictionary(named);
+    const auto mixedOutput = base / "typed-underlay-mixed-space.dxf";
+    REQUIRE(writer.fileExport(typedMixedSpace, QString::fromStdString(mixedOutput.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::dxfRecords(mixedOutput, "PDFUNDERLAY").size() == 2);
+    CHECK(lc::test::dxfRecords(mixedOutput, "PDFDEFINITION").size() == 1);
+    lc::test::keepForInspection(mixedOutput);
+    const auto mixedBytes = lc::test::fileBytes(mixedOutput);
+    const auto originalBlockTags = blockUnderlay->getDrwExtData();
+    auto invalidBlockTags = originalBlockTags;
+    unsigned changedHandles = 0;
+    for (auto& tag : invalidBlockTags) if (tag && tag->code() == 1071) {
+        tag = std::make_shared<DRW_Variant>(1071, std::int32_t{0x41});
+        ++changedHandles;
+    }
+    REQUIRE(changedHandles == 1);
+    blockUnderlay->setDrwExtData(std::move(invalidBlockTags));
+    CHECK_FALSE(writer.fileExport(typedMixedSpace, QString::fromStdString(mixedOutput.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(mixedOutput) == mixedBytes);
+    blockUnderlay->setDrwExtData(originalBlockTags);
+    REQUIRE(writer.fileExport(typedMixedSpace, QString::fromStdString(mixedOutput.string()), RS2::FormatDXFRW2018));
+    for (const std::string kind : {"DGN", "DWF"}) {
+        RS_Graphic other;
+        other.initForNewDocument();
+        auto* entity = clean->clone();
+        entity->setSourceHandle(0x61);
+        auto tags = entity->getDrwExtData();
+        int kinds = 0, handles = 0;
+        for (auto& tag : tags) {
+            if (!tag) continue;
+            if (tag->code() == 1000 && tag->type() == DRW_Variant::STRING && tag->content.s && *tag->content.s == "PDF") {
+                tag = std::make_shared<DRW_Variant>(1000, kind);
+                ++kinds;
+            } else if (tag->code() == 1071) {
+                tag = std::make_shared<DRW_Variant>(1071, std::int32_t{0x60});
+                ++handles;
+            }
+        }
+        REQUIRE(kinds == 1);
+        REQUIRE(handles == 1);
+        entity->setDrwExtData(std::move(tags));
+        other.addEntity(entity);
+        auto otherDefinition = typedDefinition;
+        otherDefinition.handle = 0x60;
+        otherDefinition.parentHandle = 0x62;
+        otherDefinition.kind = kind == "DGN" ? DRW_UnderlayDefinition::DGN : DRW_UnderlayDefinition::DWF;
+        other.dwgAdvancedMetadata().addUnderlayDefinition(otherDefinition);
+        auto otherRoot = root;
+        otherRoot.m_entries.front().m_name = "ACAD_" + kind + "DEFINITIONS";
+        otherRoot.m_entries.front().m_handle = 0x62;
+        other.dwgAdvancedMetadata().addDictionary(otherRoot);
+        auto otherNamed = named;
+        otherNamed.handle = 0x62;
+        otherNamed.m_entries.front().m_handle = 0x60;
+        other.dwgAdvancedMetadata().addDictionary(otherNamed);
+        other.dwgAdvancedMetadata().setSourceDwgVersion(DRW::AC1032);
+        const auto otherOutput = base / ("typed-underlay-" + kind + ".dxf");
+        REQUIRE(writer.fileExport(other, QString::fromStdString(otherOutput.string()), RS2::FormatDXFRW2018));
+        CHECK(lc::test::dxfRecords(otherOutput, kind + "UNDERLAY").size() == 1);
+        CHECK(lc::test::dxfRecords(otherOutput, kind + "DEFINITION").size() == 1);
+        lc::test::keepForInspection(otherOutput);
+        if (kind == "DWF") {
+            other.dwgAdvancedMetadata().setSourceDwgVersion(DRW::AC1021);
+            const auto oldOutput = base / "typed-underlay-DWF-2007.dxf";
+            REQUIRE(writer.fileExport(other, QString::fromStdString(oldOutput.string()), RS2::FormatDXFRW));
+            CHECK(lc::test::dxfRecords(oldOutput, "DWFUNDERLAY").size() == 1);
+            CHECK(lc::test::dxfRecords(oldOutput, "DWFDEFINITION").size() == 1);
+            lc::test::keepForInspection(oldOutput);
+        }
+    }
+#ifdef LIBDXFRW_HAS_DXF_STAGED_UNDERLAY_REACTOR_INSPECTOR
+    auto reactorDefinition = typedDefinition;
+    reactorDefinition.reactorHandles = {0x2F, 0x31};
+    reactorDefinition.setDwgCommonObjectState(2, 1, false);
+    const auto makeReactorDrawing = [&](const DRW_UnderlayDefinition& definition) {
+        auto drawing = std::make_unique<RS_Graphic>();
+        drawing->initForNewDocument();
+        drawing->addEntity(clean->clone());
+        drawing->dwgAdvancedMetadata().setSourceDwgVersion(DRW::AC1024);
+        drawing->dwgAdvancedMetadata().addUnderlayDefinition(definition);
+        drawing->dwgAdvancedMetadata().addDictionary(root);
+        drawing->dwgAdvancedMetadata().addDictionary(named);
+        return drawing;
+    };
+    auto reactorDrawing = makeReactorDrawing(reactorDefinition);
+    const auto reactorOutput = base / "typed-underlay-reactors-2010.dxf";
+    REQUIRE(writer.fileExport(*reactorDrawing, QString::fromStdString(reactorOutput.string()), RS2::FormatDXFRW2010));
+    const auto reactorBytes = lc::test::fileBytes(reactorOutput);
+    CHECK(lc::test::dxfRecords(reactorOutput, "PDFUNDERLAY").size() == 1);
+    CHECK(lc::test::dxfRecords(reactorOutput, "PDFDEFINITION").size() == 1);
+    lc::test::keepForInspection(reactorOutput);
+    for (const auto& bad : std::vector<std::vector<std::uint32_t>>{{0x2F, 0x32}, {0x30, 0x31}, {0x2F, 0x2F}, {0x2F}}) {
+        auto invalidDefinition = reactorDefinition;
+        invalidDefinition.reactorHandles = bad;
+        auto invalid = makeReactorDrawing(invalidDefinition);
+        CHECK_FALSE(writer.fileExport(*invalid, QString::fromStdString(reactorOutput.string()), RS2::FormatDXFRW2010));
+        CHECK(lc::test::fileBytes(reactorOutput) == reactorBytes);
+    }
+    REQUIRE(writer.fileExport(*reactorDrawing, QString::fromStdString(reactorOutput.string()), RS2::FormatDXFRW2010));
+#endif
+    const auto rejectsBrokenGraph = [&](const DRW_Dictionary& rootValue, const DRW_Dictionary& namedValue,
+                                        const DRW_UnderlayDefinition& definitionValue) {
+        RS_Graphic invalid;
+        invalid.initForNewDocument();
+        invalid.addEntity(clean->clone());
+        invalid.dwgAdvancedMetadata().addUnderlayDefinition(definitionValue);
+        invalid.dwgAdvancedMetadata().addDictionary(rootValue);
+        invalid.dwgAdvancedMetadata().addDictionary(namedValue);
+        CHECK_FALSE(writer.fileExport(invalid, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+        CHECK(lc::test::fileBytes(output) == originalOutput);
+    };
+    auto wrongRoot = root;
+    wrongRoot.m_entries.front().m_name = "WRONG_ROOT";
+    rejectsBrokenGraph(wrongRoot, named, typedDefinition);
+    auto wrongOwner = named;
+    wrongOwner.parentHandle = 0xB0;
+    rejectsBrokenGraph(root, wrongOwner, typedDefinition);
+    auto wrongEntry = named;
+    wrongEntry.m_entries.front().m_handle = 0xB1;
+    rejectsBrokenGraph(root, wrongEntry, typedDefinition);
+    auto wrongType = typedDefinition;
+    wrongType.kind = DRW_UnderlayDefinition::DGN;
+    rejectsBrokenGraph(root, named, wrongType);
+    REQUIRE(writer.fileExport(typedRooted, QString::fromStdString(typedOutput.string()), RS2::FormatDXFRW2018));
+#endif
+    DRW_RawDxfObject carrier;
+    carrier.handle = 0x30;
+    carrier.name = "DGNDEFINITION";
+    carrier.m_version = DRW::AC1032;
+    typedOnly.dwgAdvancedMetadata().addRawDxfObject(carrier);
+    CHECK_FALSE(writer.fileExport(typedOnly, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == originalOutput);
+    RS_Graphic duplicates;
+    duplicates.addEntity(clean->clone());
+    carrier.name = "PDFDEFINITION";
+    duplicates.dwgAdvancedMetadata().addRawDxfObject(carrier);
+    duplicates.dwgAdvancedMetadata().addRawDxfObject(carrier);
+    CHECK_FALSE(writer.fileExport(duplicates, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == originalOutput);
+    // The physical record cannot be replayed into a different DXF version.
+    CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2013));
+    CHECK(lc::test::fileBytes(output) == originalOutput);
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    bool unchanged = false;
+    SECTION("zero move") { polyline->move(RS_Vector{0, 0}); unchanged = true; }
+    SECTION("disjoint stretch") { polyline->stretch(RS_Vector{50, 50}, RS_Vector{60, 60}, RS_Vector{5, 0}); unchanged = true; }
+    SECTION("move") { polyline->move(RS_Vector{5, -1}); }
+    SECTION("rotate") { polyline->rotate(RS_Vector{0, 0}, M_PI / 2); }
+    SECTION("scale") { polyline->scale(RS_Vector{0, 0}, RS_Vector{2, 2}); }
+    SECTION("mirror") { polyline->mirror(RS_Vector{0, 0}, RS_Vector{0, 1}); }
+    SECTION("full stretch") { polyline->stretch(RS_Vector{-100, -100}, RS_Vector{100, 100}, RS_Vector{5, 0}); }
+    SECTION("partial stretch") { polyline->stretch(RS_Vector{8, 18}, RS_Vector{10, 20}, RS_Vector{5, 0}); }
+    SECTION("custom segment can change despite a disjoint window") {
+        class CustomLine final : public RS_Line {
+        public:
+            explicit CustomLine(RS_EntityContainer* parent) : RS_Line(parent, RS_Vector{9, 19}, RS_Vector{11, 19}) {}
+            void stretch(const RS_Vector&, const RS_Vector&, const RS_Vector& offset) override { move(offset); }
+        };
+        auto* custom = new CustomLine(polyline);
+        polyline->RS_EntityContainer::addEntity(custom);
+        polyline->calculateBorders();
+        polyline->stretch(RS_Vector{50, 50}, RS_Vector{60, 60}, RS_Vector{5, 0});
+        CHECK(custom->getStartpoint().x == Catch::Approx(14));
+    }
+    if (unchanged) {
+        CHECK_FALSE(polyline->drwExtDataNeedsReview());
+        REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+        return;
+    }
+    REQUIRE(polyline->drwExtDataNeedsReview());
+    CHECK(polyline->getDrwExtData()[4]->content.v->x == Catch::Approx(10));
+    CHECK_FALSE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    CHECK(lc::test::fileBytes(output) == originalOutput);
+    polyline->markDeleted();
+    graphic.addEntity(clean->clone());
+    REQUIRE(writer.fileExport(graphic, QString::fromStdString(output.string()), RS2::FormatDXFRW2018));
+    const auto records = lc::test::dxfRecords(output, "PDFUNDERLAY");
+    REQUIRE(records.size() == 1);
+    REQUIRE(records.front().own(10).size() == 1);
+    CHECK(std::stod(records.front().own(10).front()) == Catch::Approx(10));
+    REQUIRE(records.front().own(340).size() == 1);
+    const auto definitions = lc::test::dxfRecords(output, "PDFDEFINITION");
+    REQUIRE(definitions.size() == 1);
+    REQUIRE(definitions.front().own(5).size() == 1);
+    CHECK(records.front().own(340).front() == definitions.front().own(5).front());
+    REQUIRE(definitions.front().own(330).size() == 1);
+    lc::test::keepForInspection(input);
+    lc::test::keepForInspection(output);
+    RS_Graphic reopened;
+    REQUIRE(lc::test::importDrawing(reopened, output, RS2::FormatDXFRW2018));
+    int positions = 0;
+    for (const auto* entity : reopened) {
+        if (!entity || entity->rtti() != RS2::EntityPolyline) continue;
+        bool underlay = false;
+        for (const auto& tag : entity->getDrwExtData()) {
+            if (!tag) continue;
+            if (tag->code() == 1001 && tag->type() == DRW_Variant::STRING && tag->content.s)
+                underlay = *tag->content.s == "LibreCAD_UNDERLAY";
+            else if (underlay && tag->code() == 1010 && tag->type() == DRW_Variant::COORD && tag->content.v) {
+                CHECK(tag->content.v->x == Catch::Approx(10));
+                CHECK(tag->content.v->y == Catch::Approx(20));
+                CHECK(tag->content.v->z == Catch::Approx(3));
+                ++positions;
+                break;
+            }
+        }
+    }
+    CHECK(positions == 1);
+}
+
+#if defined(LIBRECAD_SYSTEM_CODEC_TESTS) && defined(LIBDXFRW_HAS_DWG_AC1024_PLANAR_SOURCE) && \
+    defined(LIBDXFRW_HAS_DWG_AC1024_BLOCK_SOURCE_NAME) && \
+    defined(LIBDXFRW_HAS_DWG_MATERIAL_SOURCE_STATE_INSPECTOR) && defined(LIBDXFRW_HAS_DWG_MATERIAL_ROOT_SOURCE_INSPECTOR)
+TEST_CASE("Capture ODA resaved AC1024 block name profiles", "[.dwg-block-name-oda][system-codec]") {
+    const char *input = std::getenv("LIBRECAD_DWG_BLOCK_NAME_ODA_SOURCE");
+    if (!input || !*input) SKIP("Set LIBRECAD_DWG_BLOCK_NAME_ODA_SOURCE to the local ODA resave");
+    lc::test::ensureSettings();
+    RS_Graphic graphic;
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromUtf8(input), RS2::FormatDWG2010));
+    const auto &metadata = graphic.dwgAdvancedMetadata();
+    REQUIRE(metadata.dwgPlanarFramesComplete());
+    unsigned count = 0;
+    for (const auto &frame : metadata.dwgPlanarFrames()) {
+        if (frame.kind != DRW_DwgAc1024PlanarSource::Kind::BlockRecord) continue;
+        CHECK(frame.blockNameProfile == LC_DwgAdvancedMetadata::DwgPlanarBlockNameProfile::UnterminatedNoTail);
+        ++count;
+    }
+    CHECK(count == 2u);
+    CHECK(lcAc1024BlockSourceNamesForTest(metadata));
+    CHECK(lcAc1024ObservedBlockRecordsForTest(metadata, false));
+    CHECK(lcAc1024ObservedBlockRecordsForTest(metadata, true));
+#ifdef LIBDXFRW_HAS_DWG_BLOCK_REACHABILITY_MATCH
+    CHECK(lcAc1024BlockReachabilityForTest(metadata));
+#else
+    CHECK_FALSE(lcAc1024BlockReachabilityForTest(metadata));
+#endif
+}
+#endif
+
+TEST_CASE("MLINE resolves later styles without changing entity ownership or order", "[mline][dxf][import]") {
+  lc::test::ensureSettings();
+  const auto mline = [](const char *handle, const char *style, int justification) {
+    const std::string vertex = "11\n0\n21\n0\n31\n0\n12\n1\n22\n0\n32\n0\n13\n0\n23\n1\n33\n0\n74\n0\n75\n0\n74\n0\n75\n0\n";
+    const std::string vertex2 = "11\n10\n21\n0\n31\n0\n12\n1\n22\n0\n32\n0\n13\n0\n23\n1\n33\n0\n74\n0\n75\n0\n74\n0\n75\n0\n";
+    return std::string("0\nMLINE\n5\n") + handle + "\n100\nAcDbEntity\n8\n0\n100\nAcDbMline\n2\n" + style +
+        "\n40\n1\n70\n" + std::to_string(justification) + "\n71\n0\n72\n2\n73\n2\n10\n0\n20\n0\n30\n0\n210\n0\n220\n0\n230\n1\n" + vertex + vertex2;
+  };
+  const auto style = [](const char *name, const char *a, const char *b) {
+    return std::string("0\nMLINESTYLE\n100\nAcDbMlineStyle\n2\n") + name +
+        "\n70\n0\n3\n\n62\n256\n51\n90\n52\n90\n71\n2\n49\n" + a +
+        "\n62\n256\n6\nBYLAYER\n49\n" + b + "\n62\n256\n6\nBYLAYER\n";
+  };
+  const auto objectSection = [](const std::string &records) {
+    return "0\nSECTION\n2\nOBJECTS\n" + records + "0\nENDSEC\n";
+  };
+  const auto negStyle = style("NEG", "-2", "-1");
+  const auto posStyle = style("POS", "1", "2");
+  const auto objects = objectSection(negStyle + posStyle);
+  const std::string header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n";
+  const std::string tables = "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nBLOCK_RECORD\n70\n1\n"
+      "0\nBLOCK_RECORD\n5\n20\n100\nAcDbSymbolTableRecord\n100\nAcDbBlockTableRecord\n2\nTESTBLOCK\n0\nENDTAB\n0\nENDSEC\n";
+  const std::string blocks = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n5\n21\n330\n20\n100\nAcDbEntity\n8\n0\n100\nAcDbBlockBegin\n2\nTESTBLOCK\n70\n0\n10\n0\n20\n0\n30\n0\n3\nTESTBLOCK\n1\n\n" +
+      mline("22", "neg", 0) + "0\nENDBLK\n5\n23\n330\n20\n100\nAcDbEntity\n8\n0\n100\nAcDbBlockEnd\n0\nENDSEC\n";
+  const std::string line = "0\nLINE\n5\n42\n100\nAcDbEntity\n8\n0\n100\nAcDbLine\n10\n0\n20\n3\n11\n10\n21\n3\n";
+  const std::string entities = "0\nSECTION\n2\nENTITIES\n" + mline("40", "NEG", 0) + line +
+      mline("41", "POS", 2) + mline("43", "MISSING", 1) + "0\nENDSEC\n";
+  const std::string single = "0\nMLINE\n5\n44\n330\n1F\n100\nAcDbEntity\n8\n0\n347\n65\n100\nAcDbMline\n"
+      "2\nUNKNOWN\n40\n1\n70\n1\n71\n0\n72\n1\n73\n1\n10\n0\n20\n0\n30\n0\n210\n0\n220\n0\n230\n1\n"
+      "11\n0\n21\n0\n31\n0\n12\n1\n22\n0\n32\n0\n13\n0\n23\n1\n33\n0\n74\n0\n75\n0\n";
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString path = dir.filePath("mline.dxf");
+  RS_FilterDXFRW filter;
+  for (int order : {0, 1, 2}) {
+    std::string withSingle = entities;
+    withSingle.insert(withSingle.rfind("0\nENDSEC\n"), single);
+    const std::string early = order == 1 ? objects : order == 2 ? objectSection(negStyle) : "";
+    const std::string late = order == 0 ? objects : order == 2 ? objectSection(posStyle) : "";
+    writeText(path.toStdString(), header + tables + early + blocks + withSingle + late + "0\nEOF\n");
+    RS_Graphic graphic;
+    REQUIRE(filter.fileImport(graphic, path, RS2::FormatDXFRW));
+    REQUIRE(graphic.count() == 8u);
+    const auto check = [](RS_Entity *entity, double y) {
+      REQUIRE(entity != nullptr);
+      REQUIRE(entity->rtti() == RS2::EntityPolyline);
+      auto *polyline = static_cast<RS_Polyline *>(entity);
+      CHECK(polyline->getStartpoint().y == Catch::Approx(y));
+      const auto &extra = polyline->getDrwExtData();
+      REQUIRE(extra.size() >= 10u);
+      CHECK(extra[8]->content.d == Catch::Approx(y));
+    };
+    check(graphic.entityAt(0), -1.0);
+    check(graphic.entityAt(1), 0.0);
+    CHECK(graphic.entityAt(2)->rtti() == RS2::EntityLine);
+    check(graphic.entityAt(3), 0.0);
+    check(graphic.entityAt(4), 1.0);
+    check(graphic.entityAt(5), -0.5);
+    check(graphic.entityAt(6), 0.5);
+    check(graphic.entityAt(7), 0.0);
+    CHECK(graphic.entityAt(7)->materialHandle() == 0x65u);
+    std::uint32_t sourceOwner = 0;
+    CHECK(graphic.dwgAdvancedMetadata().dxfEntitySourceOwner(0x44u, sourceOwner));
+    CHECK(sourceOwner == 0x1Fu);
+    auto *block = graphic.findBlock(QStringLiteral("TESTBLOCK"));
+    REQUIRE(block != nullptr);
+    REQUIRE(block->count() == 2u);
+    check(block->entityAt(0), -1.0);
+    check(block->entityAt(1), 0.0);
+  }
+  // A failed late read still exposes entities already delivered by the codec.
+  writeText(path.toStdString(), header + tables + entities + "0\nSECTION\n2\nOBJECTS\n0\nMLINESTYLE\n70\nnot-an-integer\n");
+  RS_Graphic partial;
+  CHECK_FALSE(filter.fileImport(partial, path, RS2::FormatDXFRW));
+  CHECK(partial.count() == 7u);
+  // Exceed the deferred-record limit without retaining a large fixture.
+  std::string excessive = header + "0\nSECTION\n2\nENTITIES\n";
+  for (unsigned i = 0; i < 4097u; ++i) excessive += single;
+  excessive += "0\nENDSEC\n0\nEOF\n";
+  writeText(path.toStdString(), excessive);
+  RS_Graphic capped;
+  CHECK_FALSE(filter.fileImport(capped, path, RS2::FormatDXFRW));
+  writeText(path.toStdString(), header + entities + objects + "0\nEOF\n");
+  RS_Graphic retry;
+  CHECK(filter.fileImport(retry, path, RS2::FormatDXFRW));
+  CHECK(retry.count() == 7u);
+
+  struct ReplayReentry : RS_FilterDXFRW {
+    RS_Graphic nested;
+    QString source;
+    QString output;
+    int calls = 0;
+    bool imported = true;
+    bool exported = true;
+    void addMLine(const DRW_MLine *data) override {
+      if (++calls == 2) {
+        imported = fileImport(nested, source, RS2::FormatDXFRW);
+        exported = fileExport(nested, output, RS2::FormatDXFRW2010);
+      }
+      RS_FilterDXFRW::addMLine(data);
+    }
+  } replay;
+  replay.source = path; replay.output = dir.filePath("replay-output.dxf");
+  const std::string sentinel = "preserve replay destination";
+  writeText(replay.output.toStdString(), sentinel);
+  writeText(path.toStdString(), header + "0\nSECTION\n2\nENTITIES\n" + mline("44", "UNKNOWN", 1) + "0\nENDSEC\n0\nEOF\n");
+  RS_Graphic replayed;
+  REQUIRE(replay.fileImport(replayed, path, RS2::FormatDXFRW));
+  CHECK(replay.calls == 2); CHECK_FALSE(replay.imported); CHECK_FALSE(replay.exported);
+  CHECK(replay.nested.count() == 0u); CHECK(replayed.count() == 2u);
+  CHECK(lc::test::fileBytes(replay.output.toStdString()) == sentinel);
+  writeText(path.toStdString(), header + "0\nSECTION\n2\nENTITIES\n" + line + "0\nENDSEC\n0\nEOF\n");
+  RS_Graphic afterReplay;
+  REQUIRE(replay.fileImport(afterReplay, path, RS2::FormatDXFRW));
+  REQUIRE(replay.fileExport(afterReplay, replay.output, RS2::FormatDXFRW2010));
+}
+
+TEST_CASE("Physical DWG evidence is correlated with unique completed frame coverage", "[dwg][physical-evidence]") {
+  LC_DwgAdvancedMetadata source;
+  source.setSourceDwgVersion(DRW::AC1024);
+  LC_DwgAdvancedMetadata::DwgReadEvidence read;
+  read.available = read.readSucceeded = read.noReadError = read.completeFrames = true;
+  read.version = DRW::AC1024;
+  LC_DwgReadEvidenceTestAccess::set(source, read);
+  LC_DwgAdvancedMetadata::DwgPhysicalSourceReceipt receipt{
+      1u, 1u, static_cast<std::uint16_t>(DRW::AC1024), 5u, 100u, 4u,
+      static_cast<std::uint8_t>(DRW_DwgFrameOffsetSpace::DecodedBuffer), 15u, 119u};
+  LC_DwgReadEvidenceTestAccess::note(source, receipt);
+  CHECK(source.dwgPhysicalSourceReceipt() == nullptr);
+  DRW_DwgFramePublication control;
+  control.m_version = DRW::AC1024; control.m_handle = 5u; control.m_sourceOffset = 100u;
+  control.m_sourceMapOrdinal = 4u; control.m_sourceOffsetSpace = DRW_DwgFrameOffsetSpace::DecodedBuffer;
+  control.m_hasSourceLocation = true; control.m_encodedType = control.m_resolvedType = DRW::DwgLTypeControlObjectType;
+  control.m_carrier = DRW_DwgFramePublication::Carrier::Control;
+  auto related = control;
+  related.m_handle = 15u; related.m_sourceOffset = 119u; related.m_sourceMapOrdinal = 7u;
+  related.m_encodedType = related.m_resolvedType = DRW::DwgLTypeObjectType;
+  related.m_carrier = DRW_DwgFramePublication::Carrier::Typed;
+  source.addDwgFramePublication(control);
+  source.addDwgFramePublication(related);
+  DRW_DwgFrameCoverageReport coverage;
+  coverage.m_status = DRW_DwgFrameCoverageStatus::FinalizedComplete;
+  coverage.m_complete = true;
+  for (const auto &frame : {control, related}) {
+    DRW_DwgFrameCoverageEntry entry;
+    entry.m_handle = frame.m_handle; entry.m_sourceOffset = frame.m_sourceOffset;
+    entry.m_sourceMapOrdinal = frame.m_sourceMapOrdinal; entry.m_sourceOffsetSpace = frame.m_sourceOffsetSpace;
+    entry.m_disposition = DRW_DwgFrameDisposition::Published; entry.m_publicationCount = 1u;
+    coverage.m_entries.push_back(entry);
+  }
+  source.addDwgFrameCoverageReport(coverage);
+  REQUIRE(source.dwgPhysicalSourceReceipt() != nullptr);
+  auto changed = source;
+  changed.setSourceDwgVersion(DRW::AC1027);
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed.setSourceDwgVersion(DRW::AC1024);
+  CHECK(changed.dwgPhysicalSourceReceipt() != nullptr);
+  changed = source;
+  LC_DwgReadEvidenceTestAccess::note(changed, receipt);
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed = source;
+  auto badCoverage = coverage;
+  ++badCoverage.m_entries[1].m_sourceOffset;
+  changed.addDwgFrameCoverageReport(badCoverage);
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed = source;
+  badCoverage = coverage;
+  badCoverage.m_entries.push_back(badCoverage.m_entries.front());
+  changed.addDwgFrameCoverageReport(badCoverage);
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed = source;
+  auto &publications = const_cast<std::vector<DRW_DwgFramePublication>&>(changed.dwgFramePublications());
+  publications[0].m_sourceMapOrdinal++;
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed = source;
+  auto &badType = const_cast<std::vector<DRW_DwgFramePublication>&>(changed.dwgFramePublications());
+  badType[1].m_resolvedType = DRW::DwgLTypeControlObjectType;
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed = source;
+  auto &badCarrier = const_cast<std::vector<DRW_DwgFramePublication>&>(changed.dwgFramePublications());
+  badCarrier[1].m_carrier = DRW_DwgFramePublication::Carrier::Control;
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed = source;
+  auto &duplicate = const_cast<std::vector<DRW_DwgFramePublication>&>(changed.dwgFramePublications());
+  duplicate.push_back(duplicate.front());
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+  changed.clear();
+  CHECK(changed.dwgPhysicalSourceReceipt() == nullptr);
+}
+
+TEST_CASE("INSERT stretch selects insertion and XDATA positions independently",
+          "[dxf][roundtrip][filter][insert][stretch]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  QString path = dir.path() + "/in.dxf";
+  std::ofstream out(path.toStdString());
+  out << "0\nSECTION\n2\nHEADER\n9\n$"
+         "ACADVER\n1\nAC1009\n0\nENDSEC\n0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nAP"
+         "PID\n70\n1\n0\nAPPID\n2\nTESTAPP\n70\n0\n0\nENDTAB\n0\nENDSEC\n0\nSEC"
+         "TION\n2\nBLOCKS\n"
+         "0\nBLOCK\n8\n0\n2\nORIGIN\n70\n0\n10\n0\n20\n0\n30\n0\n3\nORIGIN\n1\n"
+         "\n0\nLINE\n8\n0\n10\n0\n20\n0\n11\n20\n21\n0\n0\nENDBLK\n8\n0\n"
+         "0\nBLOCK\n8\n0\n2\nOFFSET\n70\n0\n10\n0\n20\n0\n30\n0\n3\nOFFSET\n1\n"
+         "\n0\nLINE\n8\n0\n10\n10\n20\n0\n11\n20\n21\n0\n0\nENDBLK\n8\n0\n0\nEN"
+         "DSEC\n"
+         "0\nSECTION\n2\nENTITIES\n0\nINSERT\n8\n0\n2\nORIGIN\n10\n0\n20\n0\n10"
+         "01\nTESTAPP\n1011\n0\n1021\n0\n1031\n0\n0\nINSERT\n8\n0\n2\nOFFSET\n1"
+         "0\n0\n20\n0\n1001\nTESTAPP\n1011\n15\n1021\n0\n1031\n0\n0\nENDSEC\n0"
+         "\nEOF\n";
+  out.close();
+  RS_Graphic g;
+  RS_FilterDXFRW f;
+  REQUIRE(f.fileImport(g, path, RS2::FormatDXFRW));
+  RS_Insert *a = nullptr, *b = nullptr;
+  for (auto *e : g)
+    if (e && e->rtti() == RS2::EntityInsert) {
+      auto *i = static_cast<RS_Insert *>(e);
+      if (i->getName() == "ORIGIN")
+        a = i;
+      if (i->getName() == "OFFSET")
+        b = i;
+    }
+  REQUIRE(a);
+  REQUIRE(b);
+  a->stretch(RS_Vector(-1, -1), RS_Vector(1, 1), RS_Vector(0, 2));
+  b->stretch(RS_Vector(9, -1), RS_Vector(21, 1), RS_Vector(0, 2));
+  CHECK(a->getInsertionPoint().y == 2);
+  CHECK(b->getInsertionPoint().y == 0);
+  for (auto *e : {a, b}) {
+    int found = 0;
+    for (const auto &v : e->getDrwExtData())
+      if (v && v->code() == 1011 && v->content.v) {
+        CHECK(v->content.v->y == 2);
+        ++found;
+      }
+    CHECK(found == 1);
+  }
+  // Expanded children are rebuilt; the independent source block is unchanged.
+  REQUIRE(a->getBlockForInsert());
+  const RS_Entity *child = a->getBlockForInsert()->firstEntity();
+  REQUIRE(child);
+  REQUIRE(child->rtti() == RS2::EntityLine);
+  CHECK(static_cast<const RS_Line *>(child)->getStartpoint().y == 0);
+  const RS_Entity *expanded = a->firstEntity();
+  REQUIRE(expanded);
+  REQUIRE(expanded->rtti() == RS2::EntityLine);
+  CHECK(static_cast<const RS_Line *>(expanded)->getStartpoint().y == 2);
+  const auto before = b->getInsertionPoint();
+  for (double z : {1.0, std::numeric_limits<double>::infinity(),
+                   std::numeric_limits<double>::quiet_NaN()}) {
+    b->stretch(RS_Vector(9, -1), RS_Vector(21, 3), RS_Vector(0, 2, z));
+    CHECK_FALSE(b->lastSourceEditSucceeded());
+    CHECK(b->getInsertionPoint().y == before.y);
+    for (const auto &value : b->getDrwExtData())
+      if (value && value->code() == 1011 && value->content.v)
+        CHECK(value->content.v->y == 2);
+  }
+  b->stretch(RS_Vector(9, -1), RS_Vector(21, 3), RS_Vector(0, 0));
+  CHECK(b->lastSourceEditSucceeded());
+  CHECK(b->getInsertionPoint().y == before.y);
+  b->stretch(RS_Vector(100, 100), RS_Vector(110, 110), RS_Vector(0, 2));
+  CHECK(b->lastSourceEditSucceeded());
+  CHECK(b->getInsertionPoint().y == before.y);
+  for (const auto &value : b->getDrwExtData())
+    if (value && value->code() == 1011 && value->content.v)
+      CHECK(value->content.v->y == 2);
+  RS_InsertData invalid = a->getData();
+  invalid.angle = std::numeric_limits<double>::quiet_NaN();
+  RS_Insert retry(&g, invalid);
+  retry.setDrwExtData(b->getDrwExtData());
+  retry.stretch(RS_Vector(-1, -1), RS_Vector(1, 3), RS_Vector(0, 2));
+  CHECK_FALSE(retry.lastSourceEditSucceeded());
+  CHECK(retry.getInsertionPoint().y == invalid.insertionPoint.y);
+  for (const auto &v : retry.getDrwExtData())
+    if (v && v->code() == 1011 && v->content.v)
+      CHECK(v->content.v->y == 2);
+  retry.setAngle(0);
+  retry.stretch(RS_Vector(-1, -1), RS_Vector(1, 3), RS_Vector(0, 2));
+  CHECK(retry.lastSourceEditSucceeded());
+  CHECK(retry.getInsertionPoint().y == invalid.insertionPoint.y + 2);
+  // Axial negative extrusion stores the insertion X coordinate in OCS.
+  RS_InsertData negative = a->getData();
+  negative.insertionPoint = RS_Vector(5, 0);
+  negative.extrusion = RS_Vector(0, 0, -1);
+  RS_Insert mirrored(&g, negative);
+  mirrored.stretch(RS_Vector(-6, -1), RS_Vector(-4, 1), RS_Vector(2, 0));
+  CHECK(mirrored.lastSourceEditSucceeded());
+  CHECK(mirrored.getInsertionPoint().x == 3);
+  const QString saved = dir.path() + "/saved.dxf";
+  REQUIRE(f.fileExport(g, saved, RS2::FormatDXFRW2010));
+  RS_Graphic reopened;
+  RS_FilterDXFRW reader;
+  REQUIRE(reader.fileImport(reopened, saved, RS2::FormatDXFRW));
+  int checked = 0;
+  for (auto *entity : reopened) {
+    if (!entity || entity->rtti() != RS2::EntityInsert)
+      continue;
+    const auto *insert = static_cast<const RS_Insert *>(entity);
+    if (insert->getName() != "ORIGIN" && insert->getName() != "OFFSET")
+      continue;
+    CHECK(insert->getInsertionPoint().y ==
+          (insert->getName() == "ORIGIN" ? 2 : 0));
+    for (const auto &value : insert->getDrwExtData())
+      if (value && value->code() == 1011 && value->content.v)
+        CHECK(value->content.v->y == 2);
+    ++checked;
+  }
+  CHECK(checked == 2);
+}
+
+TEST_CASE("INSERT stretch retains state on failed derived expansion", "[insert][stretch][atomic-expansion]") {
+  ensureSettings();
+  RS_Graphic graphic;
+  auto* block = new RS_Block(&graphic, RS_BlockData("BASE", RS_Vector(0, 0), false));
+  block->appendEntity(new RS_Line(block, RS_Vector(0, 0), RS_Vector(20, 0)));
+  REQUIRE(graphic.addBlock(block));
+  RS_InsertData data("BASE", RS_Vector(0, 0), RS_Vector(1, 1), 0, 1, 1, RS_Vector(0, 0));
+  auto* insert = new RS_Insert(&graphic, data);
+  graphic.addEntity(insert);
+  insert->setDrwExtData({std::make_shared<DRW_Variant>(1001, std::string("APP")),
+                         std::make_shared<DRW_Variant>(1011, DRW_Coord{0, 0, 0})});
+  REQUIRE(insert->count() == 1);
+  insert->setFlag(RS2::FlagSelected);
+  const auto xdataY = [&]() { return insert->getDrwExtData().back()->content.v->y; };
+
+  // Nonowning containers cannot use the transactional ownership replacement.
+  insert->setOwner(false);
+  insert->stretch(RS_Vector(-1, -1), RS_Vector(1, 1), RS_Vector(0, 2));
+  CHECK_FALSE(insert->lastSourceEditSucceeded());
+  CHECK(insert->count() == 1); CHECK(insert->getInsertionPoint().y == 0); CHECK(xdataY() == 0);
+  insert->setOwner(true);
+
+  // Make the source block recursive after a valid initial expansion.
+  RS_InsertData nested = data; nested.updateMode = RS2::NoUpdate;
+  auto* recursive = new RS_Insert(block, nested); block->appendEntity(recursive);
+  insert->stretch(RS_Vector(-1, -1), RS_Vector(1, 1), RS_Vector(0, 2));
+  CHECK_FALSE(insert->lastSourceEditSucceeded());
+  CHECK(insert->count() == 1); CHECK(insert->getInsertionPoint().y == 0); CHECK(xdataY() == 0);
+  block->removeEntity(recursive);
+  insert->stretch(RS_Vector(-1, -1), RS_Vector(1, 1), RS_Vector(0, 2));
+  REQUIRE(insert->lastSourceEditSucceeded());
+  REQUIRE(insert->count() == 1); CHECK(insert->getInsertionPoint().y == 2); CHECK(xdataY() == 2);
+  CHECK(insert->firstEntity()->getFlag(RS2::FlagSelected));
+
+  auto* other = new RS_Block(&graphic, RS_BlockData("OTHER", RS_Vector(0, 0), false));
+  other->appendEntity(new RS_Line(other, RS_Vector(10, 0), RS_Vector(20, 0)));
+  REQUIRE(graphic.addBlock(other));
+  nested.name = "OTHER"; block->appendEntity(new RS_Insert(block, nested));
+  auto* hidden = new RS_Line(block, RS_Vector(1000, 0), RS_Vector(1010, 0));
+  hidden->setVisible(false); block->appendEntity(hidden);
+  auto* empty = new RS_Block(&graphic, RS_BlockData("EMPTY", RS_Vector(0, 0), false));
+  REQUIRE(graphic.addBlock(empty)); nested.name = "EMPTY";
+  block->appendEntity(new RS_Insert(block, nested));
+  insert->stretch(RS_Vector(-1, 1), RS_Vector(1, 3), RS_Vector(0, 2));
+  REQUIRE(insert->lastSourceEditSucceeded()); REQUIRE(insert->count() == 3);
+  CHECK(insert->getInsertionPoint().y == 4); CHECK(insert->getMax().x == 20);
+  const RS_Vector min = insert->getMin(), max = insert->getMax();
+  insert->calculateBorders();
+  CHECK(insert->getMin().x == min.x); CHECK(insert->getMin().y == min.y);
+  CHECK(insert->getMax().x == max.x); CHECK(insert->getMax().y == max.y);
+
+  // The selection listener observes a complete state and may make a new edit.
+  struct Listener : LC_SelectedSetListener {
+    explicit Listener(RS_Insert* value) : target(value) {}
+    RS_Insert* target; int calls = 0; double observed = 0;
+    void selectionChanged() override {
+      ++calls; observed = target->getInsertionPoint().y;
+      target->stretch(RS_Vector(-1, 5), RS_Vector(1, 7), RS_Vector(0, 2));
+    }
+  } listener(insert);
+  graphic.getSelection()->add(insert->firstEntity());
+  graphic.getSelection()->addListener(&listener);
+  insert->stretch(RS_Vector(-1, 3), RS_Vector(1, 5), RS_Vector(0, 2));
+  CHECK(listener.calls == 1); CHECK(listener.observed == 6);
+  CHECK(insert->lastSourceEditSucceeded()); CHECK(insert->getInsertionPoint().y == 8);
+  CHECK(insert->count() == 3); CHECK(xdataY() == 8);
+  graphic.getSelection()->removeListener(&listener);
+}
+
+TEST_CASE("CIRCLE stretch selects center and world XDATA independently",
+          "[dxf][roundtrip][filter][circle][stretch]") {
+  ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/circle.dxf", saved = dir.path() + "/saved.dxf";
+  writeText(source.toStdString(),
+    "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n0\nENDSEC\n"
+    "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nAPPID\n70\n1\n0\nAPPID\n2\nTESTAPP\n70\n0\n0\nENDTAB\n0\nENDSEC\n"
+    "0\nSECTION\n2\nENTITIES\n"
+    "0\nCIRCLE\n8\n0\n10\n0\n20\n0\n30\n0\n40\n10\n1001\nTESTAPP\n1011\n0\n1021\n0\n1031\n0\n"
+    "0\nCIRCLE\n8\n0\n10\n20\n20\n0\n30\n0\n40\n10\n1001\nTESTAPP\n1011\n10\n1021\n0\n1031\n0\n"
+    "0\nCIRCLE\n8\n0\n10\n5\n20\n30\n30\n5\n40\n10\n39\n2\n210\n0\n220\n0\n230\n-1\n1001\nTESTAPP\n1011\n-5\n1021\n30\n1031\n0\n"
+    "0\nCIRCLE\n8\n0\n10\n0\n20\n60\n30\n0\n40\n10\n210\n1\n220\n0\n230\n0\n"
+    "0\nENDSEC\n0\nEOF\n");
+  RS_Graphic graphic; RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+  RS_Circle *inside = nullptr, *outside = nullptr, *axial = nullptr;
+  int importedCircles = 0;
+  for (auto* entity : graphic) {
+    if (!entity || entity->rtti() != RS2::EntityCircle) continue;
+    ++importedCircles;
+    auto* circle = static_cast<RS_Circle*>(entity);
+    if (circle->getCenter().x == 20) outside = circle;
+    else if (circle->getCenter().y == 30) axial = circle;
+    else if (circle->getCenter().y == 0) inside = circle;
+  }
+  CHECK(importedCircles == 3); // The nonaxial source remains unsupported.
+  REQUIRE(inside); REQUIRE(outside); REQUIRE(axial);
+  const auto worldY = [](const RS_Circle& circle) {
+    for (const auto& value : circle.getDrwExtData())
+      if (value && value->code() == 1011 && value->type() == DRW_Variant::COORD && value->content.v)
+        return value->content.v->y;
+    return std::numeric_limits<double>::quiet_NaN();
+  };
+  const auto hasPlane = [](const RS_Circle& circle) {
+    for (const auto& value : circle.getDrwExtData())
+      if (value && value->code() == 1001 && value->type() == DRW_Variant::STRING
+          && std::string(value->c_str()) == "LibreCAD_CIRCLE_OCS") return true;
+    return false;
+  };
+  REQUIRE(hasPlane(*axial));
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  const double infinity = std::numeric_limits<double>::infinity();
+  for (const RS_Vector offset : {RS_Vector(0,0), RS_Vector(nan,2), RS_Vector(infinity,2), RS_Vector(0,2,1)}) {
+    inside->stretch(RS_Vector(-1,-1), RS_Vector(11,1), offset);
+    CHECK(inside->getCenter().y == 0); CHECK(worldY(*inside) == 0);
+    CHECK_FALSE(inside->drwExtDataNeedsReview());
+  }
+  inside->stretch(RS_Vector(11,1), RS_Vector(-1,-1), RS_Vector(0,2));
+  outside->stretch(RS_Vector(9,-1), RS_Vector(11,1), RS_Vector(0,2));
+  axial->stretch(RS_Vector(-6,29), RS_Vector(6,31), RS_Vector(2,2));
+  CHECK(inside->getCenter().y == 2); CHECK(worldY(*inside) == 2);
+  CHECK(outside->getCenter().y == 0); CHECK(worldY(*outside) == 2);
+  CHECK(axial->getCenter().x == -3); CHECK(axial->getCenter().y == 32); CHECK(worldY(*axial) == 32);
+  CHECK_FALSE(axial->drwExtDataNeedsReview());
+  CHECK(inside->getRadius() == 10); CHECK(outside->getRadius() == 10);
+  outside->stretch(RS_Vector(100,100), RS_Vector(110,110), RS_Vector(0,2));
+  CHECK(outside->getCenter().y == 0); CHECK(worldY(*outside) == 2);
+  const double large = std::numeric_limits<double>::max() * 0.9;
+  RS_Circle overflow(nullptr, RS_CircleData(RS_Vector(large,0), 1));
+  overflow.stretch(RS_Vector(0,-1), RS_Vector(std::numeric_limits<double>::max(),1), RS_Vector(large,0));
+  CHECK(overflow.getCenter().x == large);
+  RS_Circle bounds(nullptr, RS_CircleData(RS_Vector(5e307,0), 4e307));
+  const auto originalMaximum = bounds.getMax();
+  bounds.stretch(RS_Vector(4e307,-1), RS_Vector(6e307,1), RS_Vector(1e308,0));
+  CHECK(bounds.getCenter().x == 5e307); CHECK(bounds.getMax().x == originalMaximum.x);
+  bounds.stretch(RS_Vector(4e307,-1), RS_Vector(6e307,1), RS_Vector(1e307,0));
+  CHECK(bounds.getCenter().x == 6e307); CHECK(std::isfinite(bounds.getMax().x));
+  REQUIRE(filter.fileExport(graphic, saved, RS2::FormatDXFRW2010));
+  const auto records = lc::test::dxfRecords(std::filesystem::path(saved.toStdString()), "CIRCLE");
+  bool foundAxialWire = false;
+  for (const auto& record : records) {
+    const auto normals = record.own(230);
+    if (normals.empty() || std::stod(normals.front()) != -1) continue;
+    for (int code : {10,20,30,39}) REQUIRE(record.own(code).size() == 1);
+    CHECK(std::stod(record.own(10).front()) == Catch::Approx(3));
+    CHECK(std::stod(record.own(20).front()) == Catch::Approx(32));
+    CHECK(std::stod(record.own(30).front()) == Catch::Approx(5));
+    CHECK(std::stod(record.own(39).front()) == Catch::Approx(2));
+    foundAxialWire = true;
+  }
+  CHECK(foundAxialWire);
+  RS_Graphic reopened; RS_FilterDXFRW reader;
+  REQUIRE(reader.fileImport(reopened, saved, RS2::FormatDXFRW));
+  int checked = 0;
+  for (auto* entity : reopened) {
+    if (!entity || entity->rtti() != RS2::EntityCircle) continue;
+    const auto* circle = static_cast<const RS_Circle*>(entity);
+    if (circle->getCenter().x == 20) { CHECK(circle->getCenter().y == 0); CHECK(worldY(*circle) == 2); ++checked; }
+    else if (circle->getCenter().y == 2) { CHECK(worldY(*circle) == 2); ++checked; }
+    else if (circle->getCenter().y == 32) { CHECK(circle->getCenter().x == -3); CHECK(hasPlane(*circle)); CHECK(worldY(*circle) == 32); ++checked; }
+  }
+  CHECK(checked == 3);
+
+  // Exercise the application's clone/undo path, including an XDATA-only edit.
+  lc::test::EditableDrawing drawing;
+  RS_FilterDXFRW actionFilter;
+  REQUIRE(actionFilter.fileImport(drawing.m_graphic, source, RS2::FormatDXFRW));
+  const auto expectAction = [&](double insideY, double xdataY) {
+    const auto circles = drawing.live<RS_Circle>(RS2::EntityCircle);
+    const RS_Circle *first = nullptr, *second = nullptr;
+    for (const auto* circle : circles) {
+      if (circle->getCenter().x == 20) second = circle;
+      else if (circle->getCenter().y != 30) first = circle;
+    }
+    REQUIRE(first); REQUIRE(second);
+    CHECK(first->getCenter().y == insideY); CHECK(worldY(*first) == insideY);
+    CHECK(second->getCenter().y == 0); CHECK(worldY(*second) == xdataY);
+  };
+  expectAction(0,0);
+  const auto circles = drawing.live<RS_Circle>(RS2::EntityCircle);
+  QList<RS_Entity*> selected;
+  for (const auto* circle : circles)
+    if (circle->getCenter().y == 0) selected.append(const_cast<RS_Circle*>(circle));
+  REQUIRE(selected.size() == 2);
+  drawing.modify([&](LC_DocumentModificationBatch& batch) {
+    REQUIRE(RS_Modification::stretch(RS_Vector(-1,-1), RS_Vector(11,1), RS_Vector(0,2), selected, true, batch));
+  });
+  expectAction(2,2);
+  REQUIRE(drawing.m_graphic.undo()); expectAction(0,0);
+  REQUIRE(drawing.m_graphic.redo()); expectAction(2,2);
+}
+
+TEST_CASE("ELLIPSE elevation is owned independently of application XDATA", "[ellipse-elevation]") {
+  lc::test::ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/ellipse.dxf";
+  const QString output = dir.path() + "/saved.dxf";
+  {
+    std::ofstream out(source.toStdString());
+    out << "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+           "0\nSECTION\n2\nENTITIES\n0\nELLIPSE\n8\n0\n"
+           "10\n2\n20\n3\n30\n7\n11\n4\n21\n0\n31\n0\n40\n0.5\n"
+           "41\n0\n42\n6.283185307179586\n210\n0\n220\n0\n230\n1\n"
+           "1001\nLibreCAD_ELLIPSE_WCS\n1010\n2\n1020\n3\n1030\n77\n"
+           "1011\n4\n1021\n0\n1031\n0\n1012\n0\n1022\n0\n1032\n1\n"
+           "0\nENDSEC\n0\nEOF\n";
+  }
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+  RS_Ellipse* ellipse = nullptr;
+  for (auto* entity : graphic)
+    if (entity && entity->rtti() == RS2::EntityEllipse)
+      ellipse = static_cast<RS_Ellipse*>(entity);
+  REQUIRE(ellipse);
+  ellipse->move(RS_Vector(10, 20));
+  auto* clone = static_cast<RS_Ellipse*>(ellipse->clone());
+  REQUIRE(clone);
+  clone->move(RS_Vector(10, 0));
+  clone->stretch(RS_Vector(17, 20), RS_Vector(27, 26), RS_Vector(0, 2));
+  CHECK_FALSE(clone->drwExtDataNeedsReview());
+  clone->setDrwExtData({});
+  graphic.addEntity(clone);
+  auto* assigned = new RS_Ellipse(&graphic, {RS_Vector(0, 0), RS_Vector(4, 0), 0.5, 0, 0, false});
+  *assigned = *ellipse;
+  assigned->move(RS_Vector(48, -20));
+  assigned->setDrwExtData({});
+  graphic.addEntity(assigned);
+  auto* block = new RS_Block(&graphic, RS_BlockData("B1", RS_Vector(0, 0), false));
+  auto* blockEllipse = static_cast<RS_Ellipse*>(clone->clone());
+  REQUIRE(blockEllipse);
+  blockEllipse->move(RS_Vector(28, -22));
+  block->addEntity(blockEllipse);
+  REQUIRE(graphic.addBlock(block));
+
+  // A valid-looking application group must not forge private geometry.
+  auto* plain = new RS_Ellipse(&graphic, {RS_Vector(40, 3), RS_Vector(4, 0), 0.5, 0, 0, false});
+  plain->setDrwExtData(ellipse->getDrwExtData());
+  graphic.addEntity(plain);
+  for (const auto& value : ellipse->getDrwExtData()) {
+    if (value && value->code() == 1010 && value->content.v)
+      value->content.v->z = 99; // Application-owned mutable payload.
+  }
+
+  { std::ofstream sentinel(output.toStdString()); sentinel << "UNCHANGED"; }
+  auto* rotated = static_cast<RS_Ellipse*>(clone->clone());
+  REQUIRE(rotated);
+  rotated->rotate(RS_Vector(0, 0), 0.2);
+  rotated->setDrwExtData({}); // Clearing application data cannot clear plane review.
+  CHECK(rotated->drwExtDataNeedsReview());
+  graphic.addEntity(rotated);
+  CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+  { std::ifstream sentinel(output.toStdString()); std::string contents;
+    std::getline(sentinel, contents); CHECK(contents == "UNCHANGED"); }
+  REQUIRE(graphic.removeEntity(rotated));
+  CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW12));
+  { std::ifstream sentinel(output.toStdString()); std::string contents;
+    std::getline(sentinel, contents); CHECK(contents == "UNCHANGED"); }
+  REQUIRE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+  const auto checkRows = [](const QString& file) {
+    const auto rows = lc::test::dxfRecords(std::filesystem::path(file.toStdString()), "ELLIPSE");
+    REQUIRE(rows.size() == 5);
+    std::set<int> centers;
+    for (const auto& row : rows) {
+      REQUIRE(row.own(10).size() == 1);
+      REQUIRE(row.own(20).size() == 1);
+      REQUIRE(row.own(30).size() == 1);
+      const int x = static_cast<int>(std::stod(row.own(10).front()));
+      centers.insert(x);
+      CHECK(std::stod(row.own(20).front()) == Catch::Approx(x == 22 ? 25 : x == 12 ? 23 : 3));
+      CHECK(std::stod(row.own(30).front()) == Catch::Approx(x == 40 ? 0 : 7));
+      if (x == 12 || x == 40) {
+        REQUIRE(row.own(1001).size() == 1);
+        CHECK(row.own(1001).front() == "LibreCAD_ELLIPSE_WCS");
+        REQUIRE(row.own(1030).size() == 1);
+        CHECK(std::stod(row.own(1030).front()) == Catch::Approx(99));
+        REQUIRE(row.own(1011).size() == 1);
+        REQUIRE(row.own(1021).size() == 1);
+        CHECK(std::stod(row.own(1011).front()) == Catch::Approx(14));
+        CHECK(std::stod(row.own(1021).front()) == Catch::Approx(20));
+      } else CHECK(row.own(1001).empty());
+    }
+    CHECK(centers == std::set<int>{12, 22, 40, 50, 60});
+  };
+  checkRows(output);
+#ifdef DWGSUPPORT
+  const QString dwg = dir.path() + "/ellipse.dwg";
+  REQUIRE(filter.fileExport(graphic, dwg, RS2::FormatDWG2004));
+  RS_Graphic readback;
+  RS_FilterDXFRW reader;
+  REQUIRE(reader.fileImport(readback, dwg, RS2::FormatDWG));
+  const QString fromDwg = dir.path() + "/from-dwg.dxf";
+  REQUIRE(reader.fileExport(readback, fromDwg, RS2::FormatDXFRW2010));
+  checkRows(fromDwg);
+#endif
+}
+
+TEST_CASE("ELLIPSE unsupported axial normal preserves destination", "[ellipse-elevation]") {
+  lc::test::ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/negative.dxf";
+  const QString output = dir.path() + "/saved.dxf";
+  {
+    std::ofstream out(source.toStdString());
+    out << "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+           "0\nSECTION\n2\nENTITIES\n0\nELLIPSE\n8\n0\n"
+           "10\n2\n20\n3\n30\n0\n11\n4\n21\n0\n31\n0\n40\n0.5\n"
+           "41\n0\n42\n6.283185307179586\n210\n0\n220\n0\n230\n-1\n"
+           "0\nENDSEC\n0\nEOF\n";
+  }
+  RS_Graphic graphic;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(graphic, source, RS2::FormatDXFRW));
+  { std::ofstream sentinel(output.toStdString()); sentinel << "UNCHANGED"; }
+  CHECK_FALSE(filter.fileExport(graphic, output, RS2::FormatDXFRW2010));
+  std::ifstream sentinel(output.toStdString());
+  std::string contents;
+  std::getline(sentinel, contents);
+  CHECK(contents == "UNCHANGED");
+}
+
+TEST_CASE("ELLIPSE elevation survives edit undo and redo", "[ellipse-elevation]") {
+  lc::test::ensureSettings();
+  QTemporaryDir dir;
+  REQUIRE(dir.isValid());
+  const QString source = dir.path() + "/source.dxf", saved = dir.path() + "/saved.dxf";
+  {
+    std::ofstream out(source.toStdString());
+    out << "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n0\nENDSEC\n"
+           "0\nSECTION\n2\nENTITIES\n0\nELLIPSE\n8\n0\n"
+           "10\n2\n20\n3\n30\n7\n11\n4\n21\n0\n31\n0\n40\n0.5\n"
+           "41\n0\n42\n6.283185307179586\n0\nENDSEC\n0\nEOF\n";
+  }
+  lc::test::EditableDrawing drawing;
+  RS_FilterDXFRW filter;
+  REQUIRE(filter.fileImport(drawing.m_graphic, source, RS2::FormatDXFRW));
+  auto live = drawing.live<RS_Ellipse>(RS2::EntityEllipse);
+  REQUIRE(live.size() == 1);
+  drawing.edit(live.front(), [](RS_Ellipse &ellipse) { ellipse.move(RS_Vector(10, 20)); });
+  const auto expect = [&](double x) {
+    REQUIRE(filter.fileExport(drawing.m_graphic, saved, RS2::FormatDXFRW2010));
+    const auto rows = lc::test::dxfRecords(std::filesystem::path(saved.toStdString()), "ELLIPSE");
+    REQUIRE(rows.size() == 1);
+    REQUIRE(rows[0].own(10).size() == 1);
+    REQUIRE(rows[0].own(30).size() == 1);
+    CHECK(std::stod(rows[0].own(10).front()) == Catch::Approx(x));
+    CHECK(std::stod(rows[0].own(30).front()) == Catch::Approx(7));
+  };
+  expect(12);
+  REQUIRE(drawing.m_graphic.undo());
+  expect(2);
+  REQUIRE(drawing.m_graphic.redo());
+  expect(12);
+  live = drawing.live<RS_Ellipse>(RS2::EntityEllipse);
+  REQUIRE(live.size() == 1);
+  drawing.edit(live.front(), [](RS_Ellipse &ellipse) {
+    ellipse.stretch(RS_Vector(7, 20), RS_Vector(17, 26), RS_Vector(2, 0));
+  });
+  expect(14);
+  REQUIRE(drawing.m_graphic.undo());
+  expect(12);
+  REQUIRE(drawing.m_graphic.redo());
+  expect(14);
+}

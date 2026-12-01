@@ -952,6 +952,7 @@ RS_Vector RS_Spline::doGetNearestDist(const double distance, const RS_Vector &co
  * hit-tested and bounded by; transforming the points alone left those lines where they were.
  */
 void RS_Spline::move(const RS_Vector &offset) {
+  translateDrwExtData(offset);
   for (auto &cp : m_data.controlPoints) {
       cp += offset;
   }
@@ -962,6 +963,7 @@ void RS_Spline::move(const RS_Vector &offset) {
 }
 
 void RS_Spline::rotate(const RS_Vector &center, const double angle) {
+  rotateDrwExtData(center, RS_Vector{angle});
   for (auto &cp : m_data.controlPoints) {
       cp.rotate(center, angle);
   }
@@ -972,6 +974,7 @@ void RS_Spline::rotate(const RS_Vector &center, const double angle) {
 }
 
 void RS_Spline::rotate(const RS_Vector &center, const RS_Vector &angleVector) {
+  rotateDrwExtData(center, angleVector);
   for (auto &cp : m_data.controlPoints) {
       cp.rotate(center, angleVector);
   }
@@ -982,6 +985,7 @@ void RS_Spline::rotate(const RS_Vector &center, const RS_Vector &angleVector) {
 }
 
 void RS_Spline::scale(const RS_Vector &center, const RS_Vector &factor) {
+  scaleDrwExtData(center, factor);
   for (auto &cp : m_data.controlPoints) {
       cp.scale(center, factor);
   }
@@ -989,6 +993,20 @@ void RS_Spline::scale(const RS_Vector &center, const RS_Vector &factor) {
       fp.scale(center, factor);
   }
   update();
+}
+
+void RS_Spline::stretch(const RS_Vector &firstCorner, const RS_Vector &secondCorner,
+                        const RS_Vector &offset) {
+  if (getMin().isInWindow(firstCorner, secondCorner) &&
+      getMax().isInWindow(firstCorner, secondCorner)) {
+    moveForStretch(firstCorner, secondCorner, offset);
+    update();
+    calculateBorders();
+  } else {
+    // The inherited partial path rebuilds the drawn segments from unchanged
+    // control points, so it does not change this spline's geometry or XDATA.
+    RS_EntityContainer::stretch(firstCorner, secondCorner, offset);
+  }
 }
 
 RS_Entity &RS_Spline::shear(const double k) {
@@ -1003,6 +1021,7 @@ RS_Entity &RS_Spline::shear(const double k) {
 }
 
 void RS_Spline::mirror(const RS_Vector &a1, const RS_Vector &a2) {
+  mirrorDrwExtData(a1, a2);
   for (auto &cp : m_data.controlPoints) {
       cp.mirror(a1, a2);
   }

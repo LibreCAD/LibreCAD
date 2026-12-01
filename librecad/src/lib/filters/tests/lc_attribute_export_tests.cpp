@@ -1857,6 +1857,19 @@ TEST_CASE("a standalone MTEXT keeps a rotation made in the drawing",
             // gives no direction to compare.
             const bool alongZ = !row.m_sameAxis.empty() && row.m_sameAxis[0] == 0.0 && row.m_sameAxis[1] == 0.0;
 
+            // Rotating a tilted MTEXT plane needs a qualified normal/axis
+            // transform. Preserve the target until that profile is supported.
+            if (std::string(row.m_name) == "up_a_wall_rotated") {
+                const auto blocked = bench.m_out.file(std::string(row.m_name) + "_guarded" + to.m_suffix);
+                const std::string sentinel = "preserve destination";
+                { std::ofstream file(blocked, std::ios::binary); file << sentinel; }
+                RS_FilterDXFRW filter;
+                CHECK_FALSE(filter.fileExport(drawing.m_graphic, lc::test::toQString(blocked), to.m_format));
+                std::ifstream file(blocked, std::ios::binary);
+                CHECK(std::string(std::istreambuf_iterator<char>(file), {}) == sentinel);
+                continue;
+            }
+
             const auto out = save(bench, drawing, row.m_name, to);
             if (to.m_dxf) {
                 checkWrittenDxf(out);
@@ -3805,11 +3818,8 @@ TEST_CASE("an attribute keeps its own width factor and text generation flags",
         }
     }
 
-    // Group 71 of a text: 2 for backward, 4 for upside down, 6 for both. A
-    // text of the drawing is one of the two at most, and a 6 is shown as
-    // neither: it is kept as long as the drawing does not say otherwise. A
-    // value that means nothing, such as a 3, is shown as neither too and is
-    // written as 0, so that the text is shown the same when it is read back.
+    // Group 71 of a text: 2 for backward, 4 for upside down, 6 for both.
+    // Unsupported values, such as 3, are represented and written as normal.
     SECTION("the generation flags of a single-line attribute") {
         struct Row {
             const char* m_name;
@@ -3820,10 +3830,13 @@ TEST_CASE("an attribute keeps its own width factor and text generation flags",
         };
         const std::vector<Row> rows{
             {"both", "6", false, RS_TextData::None, 6},
+            {"both_to_none", "6", true, RS_TextData::None, 0},
             {"both_to_backward", "6", true, RS_TextData::Backward, 2},
+            {"both_to_upside_down", "6", true, RS_TextData::UpsideDown, 4},
             {"backward", "2", false, RS_TextData::None, 2},
             {"backward_to_none", "2", true, RS_TextData::None, 0},
             {"none_to_upside_down", "0", true, RS_TextData::UpsideDown, 4},
+            {"none_to_both", "0", true, RS_TextData::BackwardUpsideDown, 6},
             {"another_value", "3", false, RS_TextData::None, 0},
         };
         for (const Row& row : rows) {

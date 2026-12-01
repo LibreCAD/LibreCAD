@@ -120,13 +120,26 @@ void LC_LayoutTabBar::rebuildTabs() {
     }
     setVisible(true);
 
-    // AutoCAD shows the Model tab first.  LibreCAD's modelspace isn't
-    // represented as a LayoutRecord (it lives on the BLOCK_RECORD side),
-    // so synthesize a fixed first tab with handle == 0 — clicking it
-    // calls setActiveLayoutHandle(0) which falls back to legacy margins
-    // via activeLayoutMargins().
+    // Prefer the imported model LAYOUT when its block-record role is known.
+    // Keep all metadata and use its real handle for activation and margins.
+    // Ambiguous model associations are left visible rather than guessed.
+    const auto& spaces = m_graphic->dwgAdvancedMetadata().spaceBlockRecords();
+    const LC_Layout* modelLayout = nullptr;
+    bool ambiguousModel = false;
+    for (const auto& layout : layouts) {
+        const auto space = spaces.find(layout.paperSpaceBlockRecordHandle);
+        if (layout.handle == 0u || space == spaces.end() ||
+            QString::fromStdString(space->second).compare(
+                QStringLiteral("*Model_Space"), Qt::CaseInsensitive) != 0)
+            continue;
+        if (modelLayout != nullptr)
+            ambiguousModel = true;
+        modelLayout = &layout;
+    }
+    if (ambiguousModel)
+        modelLayout = nullptr;
     m_tabBar->addTab(QStringLiteral("Model"));
-    m_handlesByIndex.push_back(0);
+    m_handlesByIndex.push_back(modelLayout ? modelLayout->handle : 0u);
 
     // Sort paper-space layouts by tabOrder (AutoCAD convention).  The
     // backing storage isn't pre-sorted by the reader — addLayout pushes
@@ -135,7 +148,8 @@ void LC_LayoutTabBar::rebuildTabs() {
     std::vector<const LC_Layout*> sorted;
     sorted.reserve(layouts.size());
     for (const auto& layout : layouts) {
-        sorted.push_back(&layout);
+        if (&layout != modelLayout)
+            sorted.push_back(&layout);
     }
     std::stable_sort(sorted.begin(), sorted.end(),
                      [](const LC_Layout* a, const LC_Layout* b) {

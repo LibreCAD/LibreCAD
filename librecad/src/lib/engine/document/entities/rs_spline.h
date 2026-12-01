@@ -203,6 +203,10 @@ public:
   /** Scale by factor */
   void scale(const RS_Vector &center, const RS_Vector &factor) override;
 
+  /** Stretch using the existing full/partial geometry behavior. */
+  void stretch(const RS_Vector &firstCorner, const RS_Vector &secondCorner,
+               const RS_Vector &offset) override;
+
   /** Shear by factor */
   RS_Entity &shear(double k) override;
 

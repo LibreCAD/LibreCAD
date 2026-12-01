@@ -156,28 +156,39 @@ void RS_Point::moveStartpoint(const RS_Vector& pos) {
 }
 
 void RS_Point::move(const RS_Vector& offset) {
+    translateDrwExtData(offset);
     m_data.pos.move(offset);
     calculateBorders();
 }
 
 void RS_Point::rotate(const RS_Vector& center, const double angle) {
+    rotateDrwExtData(center, RS_Vector{angle});
     m_data.pos.rotate(center, angle);
     calculateBorders();
 }
 
 void RS_Point::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
+    rotateDrwExtData(center, angleVector);
     m_data.pos.rotate(center, angleVector);
     calculateBorders();
 }
 
 void RS_Point::scale(const RS_Vector& center, const RS_Vector& factor) {
+    scaleDrwExtData(center, factor);
     m_data.pos.scale(center, factor);
     calculateBorders();
 }
 
 void RS_Point::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+    mirrorDrwExtData(axisPoint1, axisPoint2);
     m_data.pos.mirror(axisPoint1, axisPoint2);
     calculateBorders();
+}
+
+void RS_Point::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
+    if (getMin().isInWindow(firstCorner, secondCorner) && getMax().isInWindow(firstCorner, secondCorner)) {
+        moveForStretch(firstCorner, secondCorner, offset);
+    }
 }
 
 RS_Entity& RS_Point::shear(const double k) {

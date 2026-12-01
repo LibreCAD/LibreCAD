@@ -28,14 +28,19 @@
 #include "rs_entity.h"
 
 #include <QString>
+#include <algorithm>
+#include <cmath>
 #include <iostream>
 #include <map>
+#include <memory>
+#include <typeinfo>
 #include <utility>
 
 #include <QPolygon>
 #include <QString>
 
 #include "drw_base.h"
+#include "lc_drw_sidecar.h"
 #include "lc_hyperbola.h"
 #include "lc_quadratic.h"
 #include "rs_arc.h"
@@ -68,6 +73,11 @@ struct RS_Entity::Impl {
     /// entity holds them (the DWG reader edits them before the entity
     /// exists), so replace the whole list with setDrwExtData() instead.
     std::vector<std::shared_ptr<DRW_Variant>> drwExtData;
+    bool drwExtDataNeedsReview = false;
+    // ELLIPSE WCS elevation is owned state, never application XDATA.
+    bool hasEllipsePlane = false;
+    bool ellipsePlaneNeedsReview = false;
+    double ellipsePlaneZ = 0.0;
 
     // Passive metadata sidecars (DBCOLOR-style). All defaults map to
     // libdxfrw "ByLayer / no override" sentinels — round-trip skips
@@ -1084,9 +1094,342 @@ RS_Entity::getDrwExtData() const {
 void RS_Entity::setDrwExtData(
     std::vector<std::shared_ptr<DRW_Variant>> extData) {
   m_pImpl->drwExtData = std::move(extData);
+  if (m_pImpl->drwExtData.empty())
+    m_pImpl->drwExtDataNeedsReview = false;
 }
 
 bool RS_Entity::hasDrwExtData() const { return !m_pImpl->drwExtData.empty(); }
+bool RS_Entity::drwExtDataNeedsReview() const {
+  return m_pImpl->drwExtDataNeedsReview || m_pImpl->ellipsePlaneNeedsReview;
+}
+
+void lc::drwsidecar::Access::retainEllipsePlane(RS_Entity& entity, double z,
+                                                 bool supported) {
+  entity.m_pImpl->hasEllipsePlane = true;
+  entity.m_pImpl->ellipsePlaneZ = z;
+  entity.m_pImpl->ellipsePlaneNeedsReview = !supported || !std::isfinite(z);
+}
+
+lc::drwsidecar::EllipsePlane lc::drwsidecar::Access::ellipsePlane(
+    const RS_Entity& entity, double& z) {
+  if (!entity.m_pImpl->hasEllipsePlane) return EllipsePlane::Absent;
+  z = entity.m_pImpl->ellipsePlaneZ;
+  return entity.m_pImpl->ellipsePlaneNeedsReview ? EllipsePlane::Unsafe
+                                                  : EllipsePlane::Safe;
+}
+
+namespace {
+// A fully contained stretch still calls the virtual move, but only its
+// in-window XDATA positions should be translated.
+thread_local const RS_Entity* stretchMoveEntity = nullptr;
+
+class StretchMoveScope {
+public:
+  explicit StretchMoveScope(const RS_Entity* entity) : previous(stretchMoveEntity) { stretchMoveEntity = entity; }
+  ~StretchMoveScope() { stretchMoveEntity = previous; }
+private:
+  const RS_Entity* previous;
+};
+
+struct SidecarContext {
+  lc::drwsidecar::Roles roles = lc::drwsidecar::Roles::XData;
+  std::size_t depth = 0;
+
+  bool observe(const std::shared_ptr<DRW_Variant>& item) {
+    if (!item) return false;
+    if (item->code() == 1002 && item->type() == DRW_Variant::STRING && item->content.s) {
+      if (std::strcmp(item->c_str(), "{") == 0)
+        ++depth;
+      else if (std::strcmp(item->c_str(), "}") == 0 && depth != 0)
+        --depth;
+    } else if (item->code() == 1001 && depth == 0) {
+      roles = item->type() == DRW_Variant::STRING && item->content.s
+                  ? lc::drwsidecar::roles(item->c_str())
+                  : lc::drwsidecar::Roles::XData;
+      return true;
+    }
+    return false;
+  }
+};
+
+template <typename Transform>
+void transformDrwCoordinates(std::vector<std::shared_ptr<DRW_Variant>>& data,
+                             bool& needsReview, bool planeTranslationSafe,
+                             bool geometryMayChange, Transform transform, bool planeSafe = false) {
+  if (data.empty())
+    return;
+  auto updated = data;
+  bool changed = false;
+  bool updatedNeedsReview = needsReview;
+  SidecarContext context;
+  for (auto& item : updated) {
+    if (!item) continue;
+    if (context.observe(item)) {
+      if (geometryMayChange &&
+          (context.roles == lc::drwsidecar::Roles::Unqualified ||
+           (context.roles == lc::drwsidecar::Roles::Plane && !planeTranslationSafe && !planeSafe) ||
+           (context.roles == lc::drwsidecar::Roles::Snapshot && !planeTranslationSafe)))
+        updatedNeedsReview = true;
+      continue;
+    }
+    if (context.roles == lc::drwsidecar::Roles::Plane ||
+        context.roles == lc::drwsidecar::Roles::Snapshot ||
+        context.roles == lc::drwsidecar::Roles::Unqualified)
+      continue;
+    int code = item->code();
+    if (context.roles == lc::drwsidecar::Roles::Corners) {
+      if (code < 1010 || code > 1013) continue;
+      if (item->type() != DRW_Variant::COORD || !item->content.v) {
+        updatedNeedsReview = true;
+        continue;
+      }
+      code = 1011; // each source corner is a world-space position
+    }
+    if (item->type() != DRW_Variant::COORD || !item->content.v)
+      continue;
+    DRW_Coord coord = *item->content.v;
+    if (!transform(code, coord))
+      continue;
+    if (!std::isfinite(coord.x) || !std::isfinite(coord.y) || !std::isfinite(coord.z)) {
+      updatedNeedsReview = true;
+      continue;
+    }
+    auto copy = std::make_shared<DRW_Variant>(*item);
+    *copy->content.v = coord;
+    item = std::move(copy);
+    changed = true;
+  }
+  if (changed)
+    data.swap(updated);
+  // Some existing transforms also mark review from their callback.
+  needsReview = needsReview || updatedNeedsReview;
+}
+} // namespace
+
+void RS_Entity::translateDrwExtData(const RS_Vector& offset) {
+  if (stretchMoveEntity == this)
+    return;
+  if (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0)
+    return;
+  if (m_pImpl->hasEllipsePlane &&
+      (offset.z != 0.0 || !std::isfinite(offset.x) || !std::isfinite(offset.y)))
+    m_pImpl->ellipsePlaneNeedsReview = true;
+  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview,
+                          offset.z == 0.0 && std::isfinite(offset.x) && std::isfinite(offset.y),
+                          true, [&offset](int code, DRW_Coord& coord) {
+    if (code != 1011)
+      return false;
+    coord.x += offset.x;
+    coord.y += offset.y;
+    coord.z += offset.z;
+    return true;
+  });
+}
+
+void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angleVector) {
+  rotateDrwExtData(center, angleVector, false);
+}
+
+void RS_Entity::rotateDrwExtData(const RS_Vector& center, const RS_Vector& angleVector, bool planeSafe) {
+  if (angleVector.x == 1.0 && angleVector.y == 0.0)
+    return;
+  if (m_pImpl->hasEllipsePlane) m_pImpl->ellipsePlaneNeedsReview = true;
+  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false, true,
+                          [&](int code, DRW_Coord& coord) {
+    if (code < 1011 || code > 1013)
+      return false;
+    RS_Vector v{coord.x, coord.y, coord.z};
+    if (code == 1011)
+      v.rotate(center, angleVector);
+    else
+      v.rotate(angleVector);
+    coord.x = v.x;
+    coord.y = v.y;
+    coord.z = v.z;
+    return true;
+  }, planeSafe);
+}
+
+void RS_Entity::markDrwScaleUncertain(const RS_Vector& factor) {
+  if (factor.x == 1.0 && factor.y == 1.0)
+    return;
+  if (m_pImpl->hasEllipsePlane) m_pImpl->ellipsePlaneNeedsReview = true;
+  for (const auto& item : m_pImpl->drwExtData) {
+    if (item && ((item->code() >= 1011 && item->code() <= 1013) ||
+                 item->code() == 1041 || item->code() == 1042)) {
+      m_pImpl->drwExtDataNeedsReview = true;
+      return;
+    }
+  }
+}
+
+void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor) {
+  scaleDrwExtData(center, factor, false);
+}
+
+void RS_Entity::scaleDrwExtData(const RS_Vector& center, const RS_Vector& factor, bool planeSafe) {
+  if (factor.x == 1.0 && factor.y == 1.0)
+    return;
+  if (m_pImpl->hasEllipsePlane) m_pImpl->ellipsePlaneNeedsReview = true;
+  const bool uniform = factor.x > 0.0 && factor.x == factor.y && std::isfinite(factor.x);
+  SidecarContext context;
+  for (const auto& item : m_pImpl->drwExtData) {
+    if (!item) continue;
+    context.observe(item);
+    if (context.roles != lc::drwsidecar::Roles::XData) continue;
+    const int code = item->code();
+    if ((code == 1011 || code == 1012) &&
+        (item->type() != DRW_Variant::COORD || !item->content.v ||
+         !std::isfinite(factor.x) || !std::isfinite(factor.y)))
+      m_pImpl->drwExtDataNeedsReview = true;
+    // Negative factors can include a reflection, whose direction semantics
+    // have not yet been established for this scaling operation.
+    if (code == 1013 && (factor.x < 0.0 || factor.y < 0.0 ||
+                         !std::isfinite(factor.x) || !std::isfinite(factor.y)))
+      m_pImpl->drwExtDataNeedsReview = true;
+    if (code == 1041 || code == 1042) {
+      if (!uniform || item->type() != DRW_Variant::DOUBLE ||
+          !std::isfinite(item->d_val()) || item->d_val() < 0.0 ||
+          !std::isfinite(item->d_val() * factor.x))
+        m_pImpl->drwExtDataNeedsReview = true;
+    }
+  }
+  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false, true,
+                          [&](int code, DRW_Coord& coord) {
+    if (code != 1011 && code != 1012)
+      return false;
+    const double ox = code == 1011 ? center.x : 0.0;
+    const double oy = code == 1011 ? center.y : 0.0;
+    const double x = ox + (coord.x - ox) * factor.x;
+    const double y = oy + (coord.y - oy) * factor.y;
+    if (!std::isfinite(x) || !std::isfinite(y)) {
+      m_pImpl->drwExtDataNeedsReview = true;
+      return false;
+    }
+    coord.x = x;
+    coord.y = y;
+    return true;
+  }, planeSafe);
+  if (uniform) {
+    auto updated = m_pImpl->drwExtData;
+    bool changed = false;
+    SidecarContext scalarContext;
+    for (auto& item : updated) {
+      if (!item) continue;
+      scalarContext.observe(item);
+      if (scalarContext.roles != lc::drwsidecar::Roles::XData || item->type() != DRW_Variant::DOUBLE ||
+          (item->code() != 1041 && item->code() != 1042) ||
+          !std::isfinite(item->d_val()) || item->d_val() < 0.0 ||
+          !std::isfinite(item->d_val() * factor.x))
+        continue;
+      auto copy = std::make_shared<DRW_Variant>(*item);
+      copy->content.d *= factor.x;
+      item = std::move(copy);
+      changed = true;
+    }
+    if (changed)
+      m_pImpl->drwExtData.swap(updated);
+  }
+}
+
+void RS_Entity::mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+  mirrorDrwExtData(axisPoint1, axisPoint2, false);
+}
+
+void RS_Entity::mirrorDrwExtData(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2, bool planeSafe) {
+  const double dx = axisPoint2.x - axisPoint1.x;
+  const double dy = axisPoint2.y - axisPoint1.y;
+  const double lengthSquared = dx * dx + dy * dy;
+  if (lengthSquared < RS_TOLERANCE2)
+    return;
+  if (m_pImpl->hasEllipsePlane) m_pImpl->ellipsePlaneNeedsReview = true;
+  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview, false, true,
+                          [&](int code, DRW_Coord& coord) {
+    if (code < 1011 || code > 1013)
+      return false;
+    const double ox = code == 1011 ? axisPoint1.x : 0.0;
+    const double oy = code == 1011 ? axisPoint1.y : 0.0;
+    const double projection = ((coord.x - ox) * dx + (coord.y - oy) * dy) / lengthSquared;
+    coord.x = 2.0 * (ox + projection * dx) - coord.x;
+    coord.y = 2.0 * (oy + projection * dy) - coord.y;
+    return true;
+  }, planeSafe);
+}
+
+
+void RS_Entity::swapDrwExtData(RS_Entity& other) noexcept {
+  m_pImpl->drwExtData.swap(other.m_pImpl->drwExtData);
+  std::swap(m_pImpl->drwExtDataNeedsReview, other.m_pImpl->drwExtDataNeedsReview);
+}
+
+void RS_Entity::stretchDrwExtData(const RS_Vector& firstCorner, const RS_Vector& secondCorner,
+                                  const RS_Vector& offset) {
+  if (offset.x == 0.0 && offset.y == 0.0 && offset.z == 0.0)
+    return;
+  // RS_Ellipse uses this path only for a fully selected translation.
+  if (m_pImpl->hasEllipsePlane &&
+      (offset.z != 0.0 || !std::isfinite(offset.x) || !std::isfinite(offset.y)))
+    m_pImpl->ellipsePlaneNeedsReview = true;
+  const auto minimum = getMin();
+  const auto maximum = getMax();
+  const double left = std::min(firstCorner.x, secondCorner.x);
+  const double right = std::max(firstCorner.x, secondCorner.x);
+  const double bottom = std::min(firstCorner.y, secondCorner.y);
+  const double top = std::max(firstCorner.y, secondCorner.y);
+  const bool boundsUsable = minimum.valid && maximum.valid && firstCorner.valid && secondCorner.valid &&
+      std::isfinite(minimum.x) && std::isfinite(minimum.y) &&
+      std::isfinite(maximum.x) && std::isfinite(maximum.y) &&
+      std::isfinite(firstCorner.x) && std::isfinite(firstCorner.y) &&
+      std::isfinite(secondCorner.x) && std::isfinite(secondCorner.y) &&
+      minimum.x <= maximum.x && minimum.y <= maximum.y;
+  const bool disjoint = boundsUsable &&
+      (maximum.x < left || minimum.x > right || maximum.y < bottom || minimum.y > top);
+  // A disjoint window proves a no-op only for the ordinary line-only
+  // polyline implementation. A subclass or custom segment can override
+  // stretch and change geometry even when the window misses its bounds.
+  const auto* polyline = dynamic_cast<const RS_Polyline*>(this);
+  bool definitelyUnchanged = false;
+  if (disjoint && polyline && typeid(*this) == typeid(RS_Polyline)) {
+    const auto start = polyline->getStartpoint();
+    const auto end = polyline->getEndpoint();
+    definitelyUnchanged = start.valid && end.valid &&
+        std::isfinite(start.x) && std::isfinite(start.y) &&
+        std::isfinite(end.x) && std::isfinite(end.y) &&
+        !start.isInWindow(firstCorner, secondCorner) && !end.isInWindow(firstCorner, secondCorner) &&
+        std::all_of(polyline->cbegin(), polyline->cend(), [](const RS_Entity* child) {
+          return !child || typeid(*child) == typeid(RS_Line);
+        });
+  }
+  transformDrwCoordinates(m_pImpl->drwExtData, m_pImpl->drwExtDataNeedsReview,
+                          offset.z == 0.0 && std::isfinite(offset.x) && std::isfinite(offset.y),
+                          !definitelyUnchanged, [&](int code, DRW_Coord& coord) {
+    if (code != 1011 || !RS_Vector{coord.x, coord.y, coord.z}.isInWindow(firstCorner, secondCorner))
+      return false;
+    coord.x += offset.x;
+    coord.y += offset.y;
+    coord.z += offset.z;
+    return true;
+  });
+}
+
+void RS_Entity::moveForStretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner,
+                               const RS_Vector& offset) {
+  auto previousData = m_pImpl->drwExtData;
+  const bool previousNeedsReview = m_pImpl->drwExtDataNeedsReview;
+  const bool previousPlaneNeedsReview = m_pImpl->ellipsePlaneNeedsReview;
+  try {
+    stretchDrwExtData(firstCorner, secondCorner, offset);
+    const StretchMoveScope scope(this);
+    move(offset);
+  } catch (...) {
+    // Restore the sidecar; geometry follows the move implementation's
+    // own exception guarantees.
+    m_pImpl->drwExtData.swap(previousData);
+    m_pImpl->drwExtDataNeedsReview = previousNeedsReview;
+    m_pImpl->ellipsePlaneNeedsReview = previousPlaneNeedsReview;
+    throw;
+  }
+}
 
 quint32 RS_Entity::materialHandle() const { return m_pImpl->m_materialHandle; }
 void RS_Entity::setMaterialHandle(quint32 h) { m_pImpl->m_materialHandle = h; }

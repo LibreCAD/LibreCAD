@@ -1,0 +1,74 @@
+name: System codec physical-source control
+
+on:
+  push:
+    paths:
+      - '.github/workflows/system-codec-physical-source.yml'
+      - 'CMakeLists.txt'
+      - 'scripts/check-dwg-physical-source.py'
+      - 'librecad/src/lib/filters/**'
+      - 'librecad/src/lib/engine/**'
+      - 'librecad/src/test/**'
+  pull_request:
+    paths:
+      - '.github/workflows/system-codec-physical-source.yml'
+      - 'CMakeLists.txt'
+      - 'scripts/check-dwg-physical-source.py'
+      - 'librecad/src/lib/filters/**'
+      - 'librecad/src/lib/engine/**'
+      - 'librecad/src/test/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generated-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out consumer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      # The facet is on the parity branch until it is integrated upstream.
+      # Update this immutable pin and rerun the control when the codec advances.
+      - name: Check out standalone codec
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: dxli/libdxfrw
+          ref: e061035597c3a03a788246647075b74829869aff
+          path: standalone-libdxfrw
+          persist-credentials: false
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build pkg-config libboost-dev libmuparser-dev \
+            qt6-base-dev qt6-declarative-dev qt6-svg-dev qt6-tools-dev \
+            qt6-tools-dev-tools qt6-l10n-tools libgl-dev
+      - name: Build and install the codec and source generator
+        run: |
+          cmake -S standalone-libdxfrw -B codec-build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+            -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF \
+            -DCMAKE_INSTALL_PREFIX="$GITHUB_WORKSPACE/codec-install" \
+            -DLIBDXFRW_BUILD_TESTS=ON -DLIBDXFRW_BUILD_DOC=OFF \
+            -DLIBDXFRW_BUILD_DWG2DXF=OFF
+          cmake --build codec-build --target libdxfrw_dwg_ac1024_layer_binding_tests --parallel 2
+          cmake --install codec-build
+      # This generated-witness control does not qualify optimized consumer builds.
+      - name: Build the system-codec consumer test
+        run: |
+          cmake -S . -B consumer-build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_FLAGS_RELEASE="-O0 -DNDEBUG" \
+            -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/codec-install" \
+            -DBUILD_TESTS=OFF -DLIBRECAD_ENABLE_OPENTYPE=OFF \
+            -DLIBRECAD_USE_SYSTEM_LIBDXFRW=ON -DLIBRECAD_BUILD_SYSTEM_CODEC_TESTS=ON
+          cmake --build consumer-build --target librecad_system_codec_tests --parallel 2
+      - name: Generate and test source, mutation, staged refusal, and retry
+        run: |
+          python3 -B scripts/check-dwg-physical-source.py \
+            --generator codec-build/tests/libdxfrw_dwg_ac1024_layer_binding_tests \
+            --mutator standalone-libdxfrw/tools/research/mutate_ac1024_ltype_control_slots.py \
+            --consumer consumer-build/librecad_system_codec_tests

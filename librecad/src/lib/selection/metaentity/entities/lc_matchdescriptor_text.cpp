@@ -86,7 +86,8 @@ void LC_MatchDescriptorText::init(QMap<RS2::EntityType, LC_EntityMatchDescriptor
     }, tr("Generation"), tr("Text generation style"), {
         {tr("None"), RS_TextData::TextGeneration::None},
         {tr("Backward"), RS_TextData::TextGeneration::Backward},
-        {tr("Upside-down"), RS_TextData::TextGeneration::UpsideDown}
+        {tr("Upside-down"), RS_TextData::TextGeneration::UpsideDown},
+        {tr("Backward and upside-down"), RS_TextData::TextGeneration::BackwardUpsideDown}
     });
 
     map.insert(RS2::EntityText, entity);

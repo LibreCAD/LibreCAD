@@ -8,6 +8,7 @@
 
 #include <QApplication>
 #include <QClipboard>
+#include <QComboBox>
 #include <QEvent>
 #include <QEventLoop>
 #include <QLineEdit>
@@ -39,6 +40,10 @@
 #include "rs_graphic.h"
 #include "rs_leader.h"
 #include "rs_line.h"
+#include "rs_fontlist.h"
+#include "rs_settings.h"
+#include "rs_system.h"
+#include "rs_text.h"
 
 namespace {
 class ClipboardGuard {
@@ -505,4 +510,67 @@ TEST_CASE("Dimension menu actions copy snapshots of the context entity", "[gui][
     CHECK_FALSE(invalidMenu.actions().at(1)->isEnabled());
     invalidMenu.actions().at(0)->trigger();
     CHECK(QApplication::clipboard()->text() == "preserve");
+}
+
+TEST_CASE("Text generation property rebuilds geometry through undo and redo",
+          "[gui][properties][text][generation]") {
+    if (QCoreApplication::instance() &&
+        !qobject_cast<QApplication *>(QCoreApplication::instance()))
+        SKIP("An existing QCoreApplication cannot host a QWidget");
+    (void)lc::test::application();
+    RS_SYSTEM->init("LibreCAD", "tests", "librecad", "text_generation_tests");
+    struct FontGuard {
+        QString previous;
+        FontGuard() {
+            LC_GROUP_GUARD("Paths"); previous = LC_GET_STR("Fonts", "");
+            LC_SET("Fonts", QStringLiteral(LIBRECAD_SOURCE_DIR "/librecad/support/fonts"));
+            RS_FONTLIST->clearFonts(); RS_FONTLIST->init();
+        }
+        ~FontGuard() {
+            LC_GROUP_GUARD("Paths"); LC_SET("Fonts", previous);
+            RS_FONTLIST->clearFonts(); RS_FONTLIST->init();
+        }
+    } fonts;
+    REQUIRE(RS_FONTLIST->requestFont("iso3098"));
+    LC_ActionContext context; LC_ActionGroupManager actions(nullptr);
+    RS_Graphic graphic; graphic.initForNewDocument();
+    RS_TextData data; data.style = "iso3098"; data.text = "F7";
+    data.insertionPoint = {10, 20}; data.height = 9; data.widthRel = 1;
+    data.updateMode = RS2::Update;
+    auto *original = new RS_Text(&graphic, data); graphic.addEntity(original);
+    const double beforeX = original->getMin().x;
+    graphic.select(QList<RS_Entity *>{original}, true);
+    lc::test::TestGraphicView view; view.setDocument(&graphic);
+    context.setDocumentAndView(&graphic, &view);
+    LC_PropertySheetWidget sheet(nullptr, &context, &actions);
+    sheet.getOptions()->noSelectionWorkspace = false;
+    sheet.getOptions()->noSelectionGraphicView = false;
+    sheet.show(); sheet.setGraphicView(&view); QCoreApplication::processEvents();
+    auto *properties = sheet.findChild<LC_PropertiesSheet *>(); REQUIRE(properties != nullptr);
+    auto *generation = properties->findProperty("$_secText.$_secText$generation");
+    REQUIRE(generation != nullptr);
+    REQUIRE(properties->setActiveProperty(generation, true));
+    (void)properties->grab();
+    QKeyEvent enter(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
+    QCoreApplication::sendEvent(properties, &enter);
+    QComboBox *combo = nullptr;
+    for (auto *candidate : properties->findChildren<QComboBox *>())
+        if (candidate->count() == 4 && candidate->findData(int(RS_TextData::BackwardUpsideDown)) >= 0)
+            combo = candidate;
+    REQUIRE(combo != nullptr);
+    combo->setCurrentIndex(combo->findData(int(RS_TextData::BackwardUpsideDown)));
+    QEventLoop loop; QTimer::singleShot(100, &loop, &QEventLoop::quit); loop.exec();
+    RS_Text *edited = nullptr;
+    for (auto *entity : graphic)
+        if (entity && !entity->isDeleted() && entity->rtti() == RS2::EntityText)
+            edited = static_cast<RS_Text *>(entity);
+    REQUIRE(edited != nullptr); REQUIRE(edited != original);
+    CHECK(edited->getTextGeneration() == RS_TextData::BackwardUpsideDown);
+    CHECK(edited->getMin().x < data.insertionPoint.x);
+    REQUIRE(graphic.undo());
+    CHECK_FALSE(original->isDeleted()); CHECK(edited->isDeleted());
+    CHECK(original->getMin().x == Catch::Approx(beforeX));
+    REQUIRE(graphic.redo());
+    CHECK(original->isDeleted()); CHECK_FALSE(edited->isDeleted());
+    CHECK(edited->getMin().x < data.insertionPoint.x);
 }

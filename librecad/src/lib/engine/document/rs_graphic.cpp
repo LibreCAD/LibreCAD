@@ -305,7 +305,7 @@ void RS_Graphic::onLoadingCompleted() {
     LC_DimStyleToVariablesMapper dimStyleToVariablesMapper;
     dimStyleToVariablesMapper.fromDictionary(fallBackDimStyleFromVars, getVariableDictObjectRef(), getUnit());
 
-    m_anglesCounterClockWize = getVariableBool("$ANGDIR", false);
+    m_anglesCounterClockWize = !getVariableBool("$ANGDIR", false);
 
     if (m_dimstyleList.isEmpty()) {
         // add content of vars to dimstyle list, to ensure that we have at least one style there
@@ -513,6 +513,11 @@ std::vector<QString> RS_Graphic::referencedLineTypeNames() const {
  * A default layer (0) is created.
  */
 void RS_Graphic::initForNewDocument() {
+    // A synchronous import callback must not discard already observed loss
+    // or invalidate containers while the reader is still delivering entities.
+    if (m_importInProgress) return;
+    m_unretainedEllipse = false;
+    m_unretainedXrefOle = false;
     RS_DEBUG->print("RS_Graphic::newDoc: before clear, autosaveFilename='%s'", m_autosaveFilename.toLatin1().data());
     m_dwgAdvancedMetadata.clear();
     m_dxfRecoverySourceFile.clear();
@@ -690,7 +695,7 @@ bool RS_Graphic::areAnglesCounterClockWise() const {
 }
 
 void RS_Graphic::setAnglesCounterClockwise(const bool on) {
-    addVariable("$ANGDIR", on, 70);
+    addVariable("$ANGDIR", !on, 70);
     m_anglesCounterClockWize = on;
 }
 

@@ -25,10 +25,13 @@
 **********************************************************************/
 
 #include "rs_mtext.h"
+#include "lc_drw_sidecar.h"
 #include "lc_textbidi.h"
+#include <drw_base.h>
 
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <iostream>
 #include <limits>
 
@@ -44,6 +47,40 @@
 #include "rs_pen.h"
 
 namespace {
+// The writer already reconstructs a planar MTEXT axis from its current
+// angle. Preserve the saved elevation and normal while permitting that 2D
+// behavior; tilted, malformed or other private planes remain guarded.
+bool hasPlanarMTextSidecar(const RS_MText& text) {
+    bool active = false, seen = false;
+    unsigned fields = 0, depth = 0;
+    for (const auto& tag : text.getDrwExtData()) {
+        if (!tag) { if (active) return false; continue; }
+        if (tag->code() == 1001 && depth == 0) {
+            if (active && fields != 7u) return false;
+            if (tag->type() != DRW_Variant::STRING || !tag->content.s) return false;
+            const auto role = lc::drwsidecar::roles(tag->c_str());
+            active = std::strcmp(tag->c_str(), lc::drwsidecar::mtextOcs) == 0;
+            if (role == lc::drwsidecar::Roles::Plane && !active) return false;
+            if (active) { if (seen) return false; seen = true; fields = 0; }
+            continue;
+        }
+        if (active) {
+            if (tag->type() != DRW_Variant::COORD || !tag->content.v) return false;
+            const auto& v = *tag->content.v;
+            if (!std::isfinite(v.x) || !std::isfinite(v.y) || !std::isfinite(v.z)) return false;
+            unsigned bit = 0;
+            if (tag->code() == 1010) bit = 1u;
+            else if (tag->code() == 1011 && v.z == 0.0) bit = 2u;
+            else if (tag->code() == 1012 && v.x == 0.0 && v.y == 0.0 && v.z == 1.0) bit = 4u;
+            if (!bit || (fields & bit)) return false;
+            fields |= bit;
+        } else if (tag->code() == 1002 && tag->type() == DRW_Variant::STRING && tag->content.s) {
+            if (std::strcmp(tag->c_str(), "{") == 0) ++depth;
+            else if (std::strcmp(tag->c_str(), "}") == 0 && depth) --depth;
+        }
+    }
+    return !active || fields == 7u;
+}
 // Every line is laid out at this height and scaled to the height of the text
 // afterwards.
 constexpr double g_layoutHeight = 9.0;
@@ -1572,6 +1609,7 @@ void RS_MText::moveSelectedRef([[maybe_unused]] const RS_Vector& ref, const RS_V
 }
 
 void RS_MText::move(const RS_Vector& offset) {
+    translateDrwExtData(offset);
     RS_EntityContainer::move(offset);
     m_data.insertionPoint.move(offset);
     //    update();
@@ -1585,6 +1623,7 @@ void RS_MText::move(const RS_Vector& offset) {
 }
 
 void RS_MText::rotate(const RS_Vector& center, const double angle) {
+    rotateDrwExtData(center, RS_Vector{angle}, hasPlanarMTextSidecar(*this));
     RS_EntityContainer::rotate(center, angle);
     m_data.insertionPoint.rotate(center, angle);
 
@@ -1608,6 +1647,7 @@ void RS_MText::rotate(const RS_Vector& center, const double angle) {
 
 // fixme - sand - check whether this function is actually used
 void RS_MText::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
+    rotateDrwExtData(center, angleVector, hasPlanarMTextSidecar(*this));
     RS_EntityContainer::rotate(center, angleVector);
     m_data.insertionPoint.rotate(center, angleVector);
     m_data.angle = RS_Math::correctAngle(m_data.angle + angleVector.angle());
@@ -1626,6 +1666,8 @@ void RS_MText::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
 }
 
 void RS_MText::scale(const RS_Vector& center, const RS_Vector& factor) {
+    scaleDrwExtData(center, factor, factor.x > 0 && factor.x == factor.y &&
+                    std::isfinite(factor.x) && std::isfinite(factor.y) && hasPlanarMTextSidecar(*this));
     m_data.insertionPoint.scale(center, factor);
     m_data.width *= factor.x;
     m_data.height *= factor.x;
@@ -1633,6 +1675,7 @@ void RS_MText::scale(const RS_Vector& center, const RS_Vector& factor) {
 }
 
 void RS_MText::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
+    mirrorDrwExtData(axisPoint1, axisPoint2, hasPlanarMTextSidecar(*this));
     m_data.insertionPoint.mirror(axisPoint1, axisPoint2);
     // double ang = axisPoint1.angleTo(axisPoint2);
     const bool readable = RS_Math::isAngleReadable(m_data.angle);
@@ -1673,7 +1716,7 @@ bool RS_MText::hasEndpointsWithinWindow(const RS_Vector& /*v1*/, const RS_Vector
  */
 void RS_MText::stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner, const RS_Vector& offset) {
     if (getMin().isInWindow(firstCorner, secondCorner) && getMax().isInWindow(firstCorner, secondCorner)) {
-        move(offset);
+        moveForStretch(firstCorner, secondCorner, offset);
     }
 }
 

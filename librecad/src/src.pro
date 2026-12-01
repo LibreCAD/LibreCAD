@@ -563,6 +563,7 @@ HEADERS += \
     lib/engine/document/entities/lc_dimarc.h \
     lib/engine/document/rs_document.h \
     lib/engine/document/entities/rs_ellipse.h \
+    lib/engine/document/entities/lc_drw_sidecar.h \
     lib/engine/document/entities/rs_entity.h \
     lib/engine/document/container/rs_entitycontainer.h \
     lib/engine/rs_flags.h \
@@ -623,9 +624,12 @@ HEADERS += \
     lib/filters/lc_embeddedtextxdata.h \
     lib/filters/lc_embeddedtextmodel.h \
     lib/filters/lc_hatchdefinitionlines.h \
+    lib/filters/lc_hatchassociation.h \
     lib/filters/lc_hyperbolaspline.h \
     lib/filters/lc_parabolaspline.h \
     lib/filters/rs_filtercxf.h \
+    lib/filters/lc_dwg_material_plan.h \
+    lib/filters/lc_dxftextloss.h \
     lib/filters/rs_filterdxfrw.h \
     lib/filters/lc_shxshapenames.h \
     lib/filters/rs_filterdxf1.h \
@@ -1090,6 +1094,7 @@ SOURCES += \
     lib/filters/lc_embeddedtextxdata.cpp \
     lib/filters/lc_embeddedtextmodel.cpp \
     lib/filters/lc_hatchdefinitionlines.cpp \
+    lib/filters/lc_hatchassociation.cpp \
     lib/filters/lc_hyperbolaspline.cpp \
     lib/filters/lc_parabolaspline.cpp \
     lib/generators/layers/lc_layersexporter.cpp \
@@ -1303,6 +1308,7 @@ SOURCES += \
     lib/fileio/rs_fileio.cpp \
     lib/fileio/lc_filenameselectionservice.cpp \
     lib/filters/rs_filtercxf.cpp \
+    lib/filters/lc_dwg_material_plan.cpp \
     lib/filters/rs_filterdxfrw.cpp \
     lib/filters/rs_filterdxf1.cpp \
     lib/filters/rs_filterjww.cpp \
