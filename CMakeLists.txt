@@ -3927,6 +3927,11 @@ if (BUILD_TESTS)
         librecad_entity_container_replace_tests
         librecad/src/lib/engine/document/entities/tests/rs_entitycontainer_replace_tests.cpp)
 
+    # Keep the mirror regression isolated from the full spline test runner in CI.
+    add_librecad_filter_micro_test(
+        librecad_spline_mirror_tests
+        librecad/src/lib/engine/document/entities/tests/rs_spline_tests.cpp)
+
     # Exercise the hatch geometry without building the complete test suite.
     add_librecad_filter_micro_test(
         librecad_hatch_tests
@@ -4452,6 +4457,13 @@ if (BUILD_TESTS)
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS hatch TIMEOUT 300)
+        add_test(NAME librecad_spline_mirror_tests
+            COMMAND $<TARGET_FILE:librecad_spline_mirror_tests>
+                "[RS_Spline][mirror][wrapped]" --reporter compact)
+        set_tests_properties(librecad_spline_mirror_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS spline-mirror TIMEOUT 120)
         add_test(NAME librecad_dimension_clipboard_tests
             COMMAND $<TARGET_FILE:librecad_dimension_clipboard_tests> "[clipboard]" --reporter compact)
         set_tests_properties(librecad_dimension_clipboard_tests PROPERTIES
