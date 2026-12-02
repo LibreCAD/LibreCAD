@@ -88,3 +88,25 @@ The focused kernel case defines the admitted drift and fallback boundaries;
 the existing signed-side kernel case checks spline and fit-point carriers on
 both offset signs. The staged-import case checks the exact tracked carrier
 hash and every source family against the selected all-native policy.
+
+## C3.c cross-platform edit fixture
+
+`offset-ellipse-source-action-r2018.dxf` is a single native editable ellipse
+carrier authored on macOS arm64 for the cross-platform read/edit/undo/redo/save
+workflow. It contains the native spline cache, its ellipse definition, and the
+`C3C_SOURCE` layer/pen attributes. Its SHA-256 is
+`435d451cb2006b5584bee9df157cf90fe41553b2b9b9a36f7c3dbd3f68834d22` (19,781
+bytes). The source is R2018 DXF (`AC1032`).
+
+The intentional fixture-writer selector is
+`[lc-offsetcurve][c3c-fixture-writer]`; set
+`LIBRECAD_C3C_FIXTURE_OUTPUT` to a writable output path to emit it. The
+cross-platform selector
+`[lc-offsetcurve][c3c][platform-fixture]` reads this exact tracked file,
+checks its hash, verifies its admitted native cache, adds the embedded
+original ellipse, undoes and redoes that action, and saves/reopens the initial,
+edited, undone, and redone states. Each reopen checks the complete spline-data
+fingerprint, definition, ellipse count, layer, and pen. In CI it also writes a
+JSON receipt with the candidate SHA, platform, architecture, input hash,
+cache fingerprint, and output-file hashes; the test log and runner hash are
+retained with the offset source-persistence artifacts.

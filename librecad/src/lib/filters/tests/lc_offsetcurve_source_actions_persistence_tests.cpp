@@ -13,6 +13,7 @@
 
 #include <QApplication>
 #include <QCoreApplication>
+#include <QCryptographicHash>
 #include <QCursor>
 #include <QElapsedTimer>
 #include <QEventLoop>
@@ -25,6 +26,7 @@
 #include <QProcess>
 #include <QStandardPaths>
 #include <QStringList>
+#include <QSysInfo>
 #include <QTemporaryDir>
 #include <QThread>
 #include <QTimer>
@@ -384,6 +386,155 @@ TEST_CASE("I UI registered source actions persist updated native and restored el
     CHECK(updated->isDeleted());
     basisEquals(curve->definition().basis, before.basis);
     CHECK_FALSE(graphic.undo());
+}
+
+TEST_CASE("C3c macOS fixture writer emits the R2018 editable ellipse carrier",
+          "[lc-offsetcurve][c3c-fixture-writer]") {
+    REQUIRE(lc::test::application());
+    if (QSysInfo::kernelType() != QStringLiteral("darwin"))
+        SKIP("the committed C3c fixture is authored on macOS");
+    const QString output = qEnvironmentVariable("LIBRECAD_C3C_FIXTURE_OUTPUT");
+    if (output.isEmpty()) SKIP("set LIBRECAD_C3C_FIXTURE_OUTPUT to intentionally generate the fixture");
+
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto* curve = native(graphic);
+    auto* layer = new RS_Layer("C3C_SOURCE");
+    graphic.addLayer(layer);
+    curve->setLayer(layer);
+    curve->setPen(RS_Pen(RS_Color(17, 31, 47), RS2::Width11, RS2::SolidLine));
+
+    const auto path = std::filesystem::path(output.toStdString());
+    REQUIRE(lc::test::exportDrawing(graphic, path, RS2::FormatDXFRW2018));
+    QFile file(output);
+    REQUIRE(file.open(QIODevice::ReadOnly));
+    const QByteArray bytes = file.readAll();
+    CHECK(bytes.contains("$ACADVER"));
+    CHECK(bytes.contains("AC1032"));
+    CHECK(QCryptographicHash::hash(bytes, QCryptographicHash::Sha256).size() == 32);
+}
+
+TEST_CASE("C3c macOS-authored carrier survives read edit undo redo and file reopen",
+          "[lc-offsetcurve][c3c][platform-fixture]") {
+    REQUIRE(lc::test::application());
+    const auto fixture = std::filesystem::path(__FILE__).parent_path() /
+        "testdata" / "offsetcurve_cache_repro" / "offset-ellipse-source-action-r2018.dxf";
+    QFile input(lc::test::toQString(fixture));
+    REQUIRE(input.open(QIODevice::ReadOnly));
+    const QByteArray inputBytes = input.readAll();
+    const QString inputSha = QString::fromLatin1(
+        QCryptographicHash::hash(inputBytes, QCryptographicHash::Sha256).toHex());
+    input.close();
+    CHECK(inputBytes.size() == 19781);
+    CHECK(inputSha == QStringLiteral("435d451cb2006b5584bee9df157cf90fe41553b2b9b9a36f7c3dbd3f68834d22"));
+
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    const auto inputPath = std::filesystem::path(input.fileName().toStdString());
+    REQUIRE(lc::test::importDrawing(graphic, inputPath, RS2::FormatDXFRW2018));
+    graphic.onLoadingCompleted();
+    auto* curve = onlyNative(graphic);
+    certified(*curve);
+    REQUIRE(curve->hasEditableDefinition());
+    const auto expected = curve->definition();
+    const auto cacheFingerprint = RS_Spline::geometryFingerprint(curve->getData());
+    CHECK(QString::number(cacheFingerprint, 16) == QStringLiteral("7a35cffa0c8578d7"));
+    REQUIRE(curve->getLayer(true));
+    const QString layerName = curve->getLayer(true)->getName();
+    const RS_Pen pen = curve->getPen(true);
+    const QString codeSha = qEnvironmentVariable("GITHUB_SHA");
+    QJsonArray saves;
+
+    const auto saveOpen = [&](const QString& stem, int ellipses) {
+        const QString outputPath = directory.filePath(stem + QStringLiteral(".dxf"));
+        const auto path = std::filesystem::path(outputPath.toStdString());
+        REQUIRE(lc::test::exportDrawing(graphic, path, RS2::FormatDXFRW2018));
+        CHECK(RS_Spline::geometryFingerprint(curve->getData()) == cacheFingerprint);
+        QFile output(outputPath);
+        REQUIRE(output.open(QIODevice::ReadOnly));
+        const QByteArray bytes = output.readAll();
+        const QString outputSha = QString::fromLatin1(
+            QCryptographicHash::hash(bytes, QCryptographicHash::Sha256).toHex());
+
+        RS_Graphic loaded;
+        loaded.initForNewDocument();
+        REQUIRE(lc::test::importDrawing(loaded, path, RS2::FormatDXFRW2018));
+        loaded.onLoadingCompleted();
+        auto* reopenedCurve = onlyNative(loaded);
+        CHECK(RS_Spline::geometryFingerprint(reopenedCurve->getData()) == cacheFingerprint);
+        reopened(loaded, expected, ellipses, pen, layerName);
+
+        QJsonObject save;
+        save.insert(QStringLiteral("state"), stem);
+        save.insert(QStringLiteral("sha256"), outputSha);
+        save.insert(QStringLiteral("native_cache_fingerprint"),
+                    QString::number(cacheFingerprint, 16));
+        save.insert(QStringLiteral("native_outcome"), QStringLiteral("native editable"));
+        save.insert(QStringLiteral("ellipse_count_after_reopen"), ellipses);
+        saves.append(save);
+    };
+
+    saveOpen(QStringLiteral("macos-input-no-edit"), 0);
+    if (!curve->isSelected()) graphic.select(QList<RS_Entity*>{curve}, true);
+    lc::test::TestGraphicView view;
+    view.setDocument(&graphic);
+    Context context;
+    context.setDocumentAndView(&graphic, &view);
+    auto restore = LC_ActionsHandlerFactory::createActionInstance(
+        RS2::ActionOffsetCurveRestoreOriginal, &context);
+    REQUIRE(restore);
+    restore->init(0);
+    auto* restoreAction = dynamic_cast<LC_ActionOffsetCurveRestoreOriginal*>(restore.get());
+    REQUIRE(restoreAction);
+    CHECK(restoreAction->lastReport().restored == 1);
+    CHECK(restoreAction->lastReport().refused == 0);
+    saveOpen(QStringLiteral("after-restore"), 1);
+
+    REQUIRE(graphic.undo());
+    CHECK(RS_Spline::geometryFingerprint(curve->getData()) == cacheFingerprint);
+    saveOpen(QStringLiteral("after-undo"), 0);
+    REQUIRE(graphic.redo());
+    CHECK(RS_Spline::geometryFingerprint(curve->getData()) == cacheFingerprint);
+    saveOpen(QStringLiteral("after-redo"), 1);
+
+    const QString receiptPath = qEnvironmentVariable("LIBRECAD_C3C_RECEIPT");
+    if (!receiptPath.isEmpty()) {
+        QJsonObject receipt;
+        receipt.insert(QStringLiteral("candidate_sha"), codeSha);
+        receipt.insert(QStringLiteral("platform"), QSysInfo::productType());
+        receipt.insert(QStringLiteral("architecture"), QSysInfo::currentCpuArchitecture());
+        receipt.insert(QStringLiteral("input_sha256"), inputSha);
+        receipt.insert(QStringLiteral("input_bytes"), static_cast<int>(inputBytes.size()));
+        receipt.insert(QStringLiteral("native_cache_fingerprint"),
+                       QString::number(cacheFingerprint, 16));
+        QJsonObject geometry;
+        geometry.insert(QStringLiteral("center_x"), expected.basis.center.x);
+        geometry.insert(QStringLiteral("center_y"), expected.basis.center.y);
+        geometry.insert(QStringLiteral("major_x"), expected.basis.majorP.x);
+        geometry.insert(QStringLiteral("major_y"), expected.basis.majorP.y);
+        geometry.insert(QStringLiteral("ratio"), expected.basis.ratio);
+        geometry.insert(QStringLiteral("start_angle"), expected.basis.angle1);
+        geometry.insert(QStringLiteral("end_angle"), expected.basis.angle2);
+        geometry.insert(QStringLiteral("distance"), expected.distance);
+        geometry.insert(QStringLiteral("toward_center"), expected.towardCentre);
+        geometry.insert(QStringLiteral("cache_reversed"), expected.cacheReversed);
+        geometry.insert(QStringLiteral("relative_tolerance"), expected.relTolerance);
+        receipt.insert(QStringLiteral("definition_geometry"), geometry);
+        QJsonObject attributes;
+        attributes.insert(QStringLiteral("layer"), layerName);
+        const RS_Color color = pen.getColor();
+        attributes.insert(QStringLiteral("color_rgb"), QJsonArray{color.red(), color.green(), color.blue()});
+        attributes.insert(QStringLiteral("color_flags"), static_cast<int>(color.getFlags()));
+        attributes.insert(QStringLiteral("line_width"), static_cast<int>(pen.getWidth()));
+        attributes.insert(QStringLiteral("line_type"), static_cast<int>(pen.getLineType()));
+        receipt.insert(QStringLiteral("attributes"), attributes);
+        receipt.insert(QStringLiteral("states"), saves);
+        QFile receiptFile(receiptPath);
+        REQUIRE(receiptFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        REQUIRE(receiptFile.write(QJsonDocument(receipt).toJson(QJsonDocument::Indented)) > 0);
+    }
 }
 
 TEST_CASE("I Update from Source preserves every typed source through five DXF and DWG formats",

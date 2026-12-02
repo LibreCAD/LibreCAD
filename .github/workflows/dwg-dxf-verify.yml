@@ -191,6 +191,12 @@ jobs:
           LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=1 \
             python3 scripts/run_offset_trim_profile_matrix.py format-tests/librecad_offset_source_persistence_tests high-degree-spline --profile 44 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "$output/high-degree-trim-two" --summary-json "$output/high-degree-trim-two.json"
           python3 scripts/run_offset_trim_profile_matrix.py format-tests/librecad_offset_source_persistence_tests periodic-spline --profile 1079 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "$output/periodic" --summary-json "$output/periodic.json"
+          mkdir -p "$output/c3c"
+          sha256sum format-tests/librecad_offset_source_persistence_tests > "$output/c3c/test-runner.sha256"
+          LIBRECAD_C3C_RECEIPT="$output/c3c/receipt.json" \
+            format-tests/librecad_offset_source_persistence_tests \
+              "[lc-offsetcurve][c3c][platform-fixture]" --reporter compact \
+              2>&1 | tee "$output/c3c/test.log"
 
       - name: Retain offset source persistence results
         if: always()
@@ -340,6 +346,14 @@ jobs:
           python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe high-degree-spline --profile 44 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\high-degree-trim-two" --summary-json "%RUNNER_TEMP%\offset-source-profiles\high-degree-trim-two.json" || exit /b 1
           set LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=
           python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe periodic-spline --profile 1079 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\periodic" --summary-json "%RUNNER_TEMP%\offset-source-profiles\periodic.json" || exit /b 1
+          if not exist "%RUNNER_TEMP%\offset-source-profiles\c3c" mkdir "%RUNNER_TEMP%\offset-source-profiles\c3c"
+          powershell -NoProfile -Command "(Get-FileHash -Algorithm SHA256 'generated-tests\librecad_offset_source_persistence_tests.exe').Hash" > "%RUNNER_TEMP%\offset-source-profiles\c3c\test-runner.sha256" || exit /b 1
+          set LIBRECAD_C3C_RECEIPT=%RUNNER_TEMP%\offset-source-profiles\c3c\receipt.json
+          generated-tests\librecad_offset_source_persistence_tests.exe "[lc-offsetcurve][c3c][platform-fixture]" --reporter compact > "%RUNNER_TEMP%\offset-source-profiles\c3c\test.log" 2>&1
+          if errorlevel 1 (
+            type "%RUNNER_TEMP%\offset-source-profiles\c3c\test.log"
+            exit /b 1
+          )
         shell: cmd
 
       - name: Retain offset source persistence results
