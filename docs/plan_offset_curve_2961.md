@@ -61,6 +61,7 @@ the product as implemented. The numbered gates track the remaining work.
 | A2.c transform/clone characterization head | `bf942592be1d327e58360cee2e3b0152c86db4df` (parent `da0fde9d007bbe2724ca8b624d30b1ec208e218a`) | Added exact regressions for both rotate paths, nonuniform scale, shear, mirror, direction reversal, and stale-binding preservation across clone plus move. Exact-SHA Release focused, CTest and adjacent spline/fit/XData results pass; packet 6 remains 1/6 and A2.c remains open. |
 | Packet subplan expansion | `409a248cc21146778ac1cf1b51c62ee2f74d3ca0` (parent `8160c61604ccdaa6da56a07e53127d0be30bab10`) | Added commit-sized subplans for packets 1–20, reconciled packet 9's exact-SHA binding evidence, and preserved the 63-milestone baseline. No tests rerun. |
 | Trim inventory and receipts | `450699677690ca885363f5d2670d85ac298f4f13` (parent `409a248cc21146778ac1cf1b51c62ee2f74d3ca0`) | Added a durable 13-observation inventory and hash-pinned receipts; credited U1.a. Verification was limited to diff and receipt checksums; no tests rerun. Current closeout is 16/63 (25.4%), 4/21 gates (19.0%). |
+| Trim dispositions and per-commit detail | `4429aafb5a999757a341c6c7f85e788928198580` (parent `450699677690ca885363f5d2670d85ac298f4f13`) | Split U1.b into M-01–M-13 disposition units and U1.c into Release, sanitizer and unpinned-inventory evidence units. Preserved the 4506996 snapshot; current packet 15 progress is 1/17 (5.9%), while closeout remains 16/63 (25.4%) and 4/21 gates (19.0%). The commit body records the full section, packet and subplan vectors. |
 | Pre-rebase backup ref | `00a316a7b40cc11627798c28fbb931d72c5a12fd` | Preserved locally as `codex/offset-2961-pre-rebase-00a316a7` for SHA mapping and rollback. |
 | Desktop worktree | `5741be24282fcb47ea920fad24f45653fa75dea1` | Ancestor of the PR head. Its local remote-tracking branch is at the intermediate `8e2b74571`; do not use it as the implementation checkout. |
 | GitHub master | `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` | Freshly fetched from GitHub on 2026-12-01 for this rebase. |
@@ -237,6 +238,7 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `8160c61604ccdaa6da56a07e53127d0be30bab10` / `bf942592be1d327e58360cee2e3b0152c86db4df` — pushed plan update | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **15/63 (23.8%)** | No milestone change. Recorded the transform/clone exact-SHA receipts and retained A2.c at 0/1; removed completed packet 6 step 6.1 from the active steps while preserving its 1/6 subplan credit. Documentation-only; `git diff --check` passed; no tests rerun. Immutable body snapshot: packets 1–20 all 0.0%; only then-defined subplan counter packet 6=1/6 (16.7%). |
 | `409a248cc21146778ac1cf1b51c62ee2f74d3ca0` / `8160c61604ccdaa6da56a07e53127d0be30bab10` — pushed plan update | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **15/63 (23.8%)** | No milestone change. Added commit-sized subplans for packets 1–20 and reconciled packet 9 substeps 9.1–9.2 against the exact-SHA Release binding tests; E2.a remains open. Documentation-only; `git diff --check` passed; no tests rerun. Immutable body snapshot: all packet milestones 0.0%; subplans 6=1/6 (16.7%), 9=2/3 (66.7%), all others 0.0%. |
 | `450699677690ca885363f5d2670d85ac298f4f13` / `409a248cc21146778ac1cf1b51c62ee2f74d3ca0` — pushed plan/artifact update | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **16/63 (25.4%)** | Completed U1.a only. Preserved 13 separate observations, the historical source pin, available copied receipts and hash manifests. Source/copy checksum verification passed; no tests run. Immutable body snapshot: packet milestones all 0.0%; subplans 6=1/6 (16.7%), 9=2/3 (66.7%), 15=1/3 (33.3%), all others 0.0%. |
+| `4429aafb5a999757a341c6c7f85e788928198580` / `450699677690ca885363f5d2670d85ac298f4f13` — pushed plan update | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **16/63 (25.4%)** | No milestone change. Split U1.b into 13 individually dispositionable observations and U1.c into Release, sanitizer and unpinned-inventory evidence. Packet 15 is 1/17 (5.9%); packet milestones remain 15=0/2. Subplan vector: 6=1/6, 9=2/3, 15=1/17, others 0. `git diff --check` passed; documentation-only; no tests rerun. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -255,9 +257,11 @@ validation in §5.
 
 **After every commit intended for the PR branch:** include a `Progress after this commit:` line
 in the commit body naming completed, reopened or unchanged milestone IDs and
-the updated numerator, denominator and percentage for every section, §2 total,
-overall milestones, closed gates, all 20 packet-milestone fractions and all 20
-packet subplan fractions. Update both complete vectors after every commit,
+subplan IDs, plus the updated numerator, denominator and percentage for every
+section, §2 total, overall milestones, closed gates, all 20 packet-milestone
+fractions and all 20 packet subplan fractions. Report milestone changes and
+subplan changes separately: a subplan may advance while its parent milestone
+remains open. Update both complete vectors after every commit,
 even when the 63-milestone and packet-milestone percentages are unchanged. Use the same
 denominators and one-decimal rounding as the summary table;
 report `x/21 (y%)` for closed gates, where
@@ -318,16 +322,19 @@ step; include all intervening commit rows in the next planned commit. Record
 | `{sha}` / `{parent}` (local or pushed) | {n}/9 ({percent}%) | {n}/9 ({percent}%) | {n}/9 ({percent}%) | {n}/6 ({percent}%) | {n}/24 ({percent}%) | {n}/9 ({percent}%) | {n}/12 ({percent}%) | {n}/9 ({percent}%) | {n}/63 ({percent}%) | {n}/21 ({percent}%) | {completed/reopened/unchanged IDs; durable evidence, command, tested SHA and result} |
 
 Copy this complete progress line into every commit body, replacing every
-placeholder even when it is unchanged:
+placeholder even when it is unchanged. Name the exact subplan work units that
+completed or reopened; `changed milestones = none` does not imply that the
+subplan vector also stayed unchanged:
 
 ```text
-Progress after this commit: changed IDs = {completed/reopened/none}; §1 {n}/9 ({p}%); §2.1 {n}/9 ({p}%); §2.2 {n}/9 ({p}%); §2.3 {n}/6 ({p}%); §2 total {n}/24 ({p}%); §3 {n}/9 ({p}%); §4 {n}/12 ({p}%); §5 {n}/9 ({p}%); overall {n}/63 ({p}%); closed gates {n}/21 ({p}%); packets {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/1 ({p}%), 5={n}/3 ({p}%), 6={n}/1 ({p}%), 7={n}/2 ({p}%), 8={n}/3 ({p}%), 9={n}/1 ({p}%), 10={n}/2 ({p}%), 11={n}/1 ({p}%), 12={n}/2 ({p}%), 13={n}/3 ({p}%), 14={n}/3 ({p}%), 15={n}/2 ({p}%), 16={n}/3 ({p}%), 17={n}/3 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; subplans {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/3 ({p}%), 5={n}/3 ({p}%), 6={n}/6 ({p}%), 7={n}/3 ({p}%), 8={n}/3 ({p}%), 9={n}/3 ({p}%), 10={n}/4 ({p}%), 11={n}/4 ({p}%), 12={n}/3 ({p}%), 13={n}/3 ({p}%), 14={n}/4 ({p}%), 15={n}/3 ({p}%), 16={n}/4 ({p}%), 17={n}/4 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; evidence: {tested SHA, command, result or unchanged}.
+Progress after this commit: changed milestones = {completed/reopened/none}; changed subplans = {completed/reopened/none}; §1 {n}/9 ({p}%); §2.1 {n}/9 ({p}%); §2.2 {n}/9 ({p}%); §2.3 {n}/6 ({p}%); §2 total {n}/24 ({p}%); §3 {n}/9 ({p}%); §4 {n}/12 ({p}%); §5 {n}/9 ({p}%); overall {n}/63 ({p}%); closed gates {n}/21 ({p}%); packets {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/1 ({p}%), 5={n}/3 ({p}%), 6={n}/1 ({p}%), 7={n}/2 ({p}%), 8={n}/3 ({p}%), 9={n}/1 ({p}%), 10={n}/2 ({p}%), 11={n}/1 ({p}%), 12={n}/2 ({p}%), 13={n}/3 ({p}%), 14={n}/3 ({p}%), 15={n}/2 ({p}%), 16={n}/3 ({p}%), 17={n}/3 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; subplans {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/3 ({p}%), 5={n}/3 ({p}%), 6={n}/6 ({p}%), 7={n}/3 ({p}%), 8={n}/3 ({p}%), 9={n}/3 ({p}%), 10={n}/4 ({p}%), 11={n}/4 ({p}%), 12={n}/3 ({p}%), 13={n}/3 ({p}%), 14={n}/4 ({p}%), 15={n}/17 ({p}%), 16={n}/4 ({p}%), 17={n}/4 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; evidence: {tested SHA, command, result or unchanged}.
 ```
 
-For a commit that changes no completion status, set `changed IDs = none` and
-still copy the complete percentages and current denominator. A milestone can
-be reopened by a later commit; record the resulting lower counts for that
-commit instead of preserving a stale percentage.
+For a commit that changes no milestone or subplan status, set both changed-ID
+fields to `none` and still copy the complete percentages and current
+denominators. A milestone or subplan can be reopened by a later commit; record
+the resulting lower counts for that commit instead of preserving a stale
+percentage.
 
 The packet-progress table measures open milestone IDs assigned to each active
 packet. At every commit recalculate all 20 packet fractions in the progress
@@ -609,6 +616,38 @@ accepted-risk disposition that states the remaining unknown.
 | 15.16 | Sanitizer applicability: historical sanitizer replays include source-specific and shared-process runs. | Run the mapped affected scoped sanitizer selection after relevant fixes/shared-path changes, record sanitizer/build settings and exact hashes, or document why existing evidence applies. Keep diagnostic overhead separate from production timing. |
 | 15.17 | Unpinned inventory applicability: declaration-order and seed-3193 inventories were affected by shared-process failures. | After relevant shared-path changes, run the affected unpinned inventories and record seed/order, omitted or reached cases, binary hashes and result. If no path changed, state why each retained inventory remains applicable; close U1.c only when all applicable rows reconcile. |
 
+#### Packet 15 execution sequence and per-commit credit
+
+Use the current focused runners first; expand to a shared inventory only when a
+shared-path change or the historical observation requires it. Do not rerun the
+full Trim matrix to disposition a row whose original input or identity is
+missing. For each commit, list completed `15.x` units separately from
+milestone IDs in the commit-body progress line. A completed row advances the
+packet 15 subplan numerator by one (1/17 = 5.9 percentage points); U1.b stays
+open until all M-01–M-13 rows have accepted dispositions. U1.c stays open until
+all three evidence-applicability units are reconciled. The packet milestone
+vector therefore remains 0/2 through partial row work.
+
+| Commit slice | Units | Work and review boundary | Exit evidence and counter effect |
+| --- | --- | --- | --- |
+| T1. Historical case-level timeouts | 15.2–15.7 (M-01–M-06) | Batch rows only when one owner can review the shared missing-identity limitation. Check retained profiles and current runner mapping; do not substitute a similar profile for the absent historical input. | For each row, record exact receipt, recoverable identifiers, current mapping, classification, owner decision and any matching candidate result. An accepted unresolved-evidence disposition closes only the corresponding row. A grouped commit may advance several of 15.2–15.7, one per complete record. |
+| T2. Historical Update and launch failures | 15.8–15.9 (M-07, M-08) | Keep the initial Update assertion separate from later process failures. Review the M-07 report only for M-07; preserve M-08's unavailable report and isolated pass as separate evidence. | Each row records whether a product failure, launch interaction, non-reproduction or evidence gap is supported. Product classification requires a current regression and fix before credit. Each completed row advances its own subplan unit. |
+| T3. Overlap, retry and shared-run failures | 15.10–15.12 (M-09–M-11) | Preserve declaration order and load/cancellation conditions. Compare Release and sanitizer outcomes only when source, worker, inputs and ordering match; isolated passes do not explain shared failures. | Record each row's exact run receipt, reached/omitted tests, client/worker result and cause limits, then obtain accepted disposition. Keep M-09, M-10 and M-11 separately creditable. |
+| T4. High-origin typed Trim Two row | 15.13 (M-12) | The current anchor is `T Trim Two trims worker-created high-origin typed source families` in `librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_tests.cpp`; `highOriginTypedRow(false, 0, false, false)` maps to row 0. The historical row is frame `1e12`, unweighted cubic `RS_Spline`, outward, cutter first. `LC_OffsetCacheTrim::prepare` succeeded with no refusal and at least one root before the action's empty-preview assertion. | On the exact candidate, run `python3 scripts/run_offset_trim_profile_matrix.py <build>/librecad_tests high-origin-typed --profile 0 --log-dir <receipt-dir> --summary-json <receipt.json>`. Record test and worker hashes, command, case/assertion count, worker/client outcome, preview diagnostic and elapsed time. If it reproduces as a product failure, add/fix a minimal regression, then rerun the pinned row and adjacent action preview/commit/fault selection. A passing isolated row remains comparison evidence; an accepted unknown-cause disposition is required to close M-12. |
+| T5. Seeded-random ellipse row | 15.14 (M-13) | Use the existing `ellipse` profile runner for profile 24. Preserve cutter-first order and compare the same source/worker binaries with the historical shared-run receipt. | Run `python3 scripts/run_offset_trim_profile_matrix.py <build>/librecad_tests ellipse --profile 24 --log-dir <receipt-dir> --summary-json <receipt.json>`. Record binary/input identities, command, case/assertion count and client/worker outcome. An isolated pass does not explain the earlier shared-run failure; close only with an attributable accepted disposition or a reproduced defect's fix and regression. |
+| T6. Release applicability | 15.15 | Map each dispositioned or fixed row to the controlled Release replays and shared paths that changed. | Record exact candidate/test/worker SHA, applicable inputs, command, row count and result; if no rerun applies, state the path-level reason and the retained receipt it qualifies. Advances only 15.15. |
+| T7. Sanitizer applicability | 15.16 | Apply the same mapping to scoped sanitizer evidence; separate sanitizer overhead from production timing. | Record sanitizer/build options, exact SHA and applicable receipts, or run the affected scoped selection. Advances only 15.16; an unrelated prior pass is not evidence. |
+| T8. Unpinned inventory applicability | 15.17 | Check the declaration-order and seed-3193 inventories against changed worker/action paths, inputs and binaries. Rerun only inventories invalidated by those changes. | Record seed/order, selected and reached cases, omissions, test/worker hashes, commands and results, or document the exact evidence path that remains applicable. Advances only 15.17. |
+| T9. U1 closeout snapshot | U1.b, U1.c | Reconcile all 13 observation rows and the three evidence units against this exact candidate; update inventory links and section/packet summaries. | Close U1.b and/or U1.c only when every unit under that milestone is complete. Recompute §4, overall, closed gates, packet 15 and all 20 subplan fractions. This is an evidence reconciliation, not an extra packet subplan unit. |
+
+The profile runner writes one log and a JSON manifest per invocation; retain
+both as durable receipts. Each result must report one test case with a nonzero
+assertion count, and the binary must remain unchanged through the run. If a
+code or worker change affects Trim, record both binary hashes and rerun only
+its mapped Release/sanitizer lanes before awarding 15.15/15.16. If no affected
+path changed, link the precise prior SHA/input evidence and state why it still
+applies.
+
 #### Packet 6 commit-sized sub-plan progress
 
 Packet 6 remains **0/1 (0.0%)** until the complete A2.c acceptance matrix
@@ -642,8 +681,8 @@ advances it.
 ### Current-codebase micro-plan for the first implementation wave
 
 The code-bearing baseline is `bf942592be1d327e58360cee2e3b0152c86db4df`; the
-plan-bearing PR head before this update is
-`450699677690ca885363f5d2670d85ac298f4f13`. The tree includes the tracked cache
+plan-bearing PR head before this update was
+`4429aafb5a999757a341c6c7f85e788928198580`. The tree includes the tracked cache
 and mixed-fit witnesses, qualified unchanged-file mixed-fit persistence, and
 exact-SHA stale-source binding and raw-net DXF reopen coverage. Cache-fixture
 preparation, A2.a, A1.a's mixed-source geometry authority choice and A2.b are
@@ -675,7 +714,7 @@ commits.
 
 **Current progress calculation for the next commits:** code evidence remains
 anchored to `bf942592be1d327e58360cee2e3b0152c86db4df`; the previous plan head is
-`450699677690ca885363f5d2670d85ac298f4f13`. The Trim inventory artifact closes
+`4429aafb5a999757a341c6c7f85e788928198580`. The Trim inventory artifact closes
 U1.a; the snapshot is §1 0/9, §§2.1–2.3 3/9, 0/9 and 0/6, §2 total 3/24
 (12.5%), §3 9/9, §4 1/12 (8.3%), §5 3/9, overall 16/63 (25.4%), and 4/21
 gates (19.0%). If one additional §2.1 milestone closes by itself,
