@@ -372,6 +372,43 @@ Use this short procedure for each commit:
    state, counts and evidence to the ledger, refresh the summary/checklist, and
    preserve every earlier snapshot. Progress can rise or fall on each commit.
 
+#### Commit-ready work card
+
+Before starting a change, copy this card into the task notes or commit draft.
+Keep one reviewable behavior or evidence boundary per commit; combine units
+only when they share the same code path, focused build and acceptance result.
+Keep policy decisions, unrelated fixtures and platform qualification separate
+so a partial result has a truthful progress effect.
+
+| Field | Required content |
+| --- | --- |
+| Slice and IDs | One sentence naming the change; packet subplan IDs and parent milestone IDs. |
+| Entry state | Current PR code SHA, affected files/functions/tests, required decisions, and exact prerequisite IDs already complete. |
+| Change boundary | Files to change and behavior intentionally covered; list excluded modes or formats so the commit does not imply broader support. |
+| Proof | Baseline failure or reason no failing baseline applies; focused build and exact test command; expected geometry/state assertions; artifact paths and hashes. |
+| Exit rule | Observable result required to call each listed substep complete, including nonzero test counts and atomic unchanged-state checks where relevant. |
+| Progress effect | Expected completed/reopened substep IDs, milestone IDs that could close, and the exact numerators/denominators if all planned evidence passes. If evidence fails or is missing, state the unchanged or reopened result. |
+
+Use the change type to decide the minimum receipt:
+
+| Commit type | Minimum evidence before credit |
+| --- | --- |
+| Decision or contract | Named decision owner, selected behavior, rejected/unsupported cases, user-visible fallback, compatibility impact, and dependent packet IDs. A decision alone never earns an implementation milestone. |
+| Fixture or regression | Source and expected-output hashes, independently explained expected geometry/state, exact selector, failing baseline where applicable, and passing result on the resulting code SHA. Fixture preparation earns credit only where a substep explicitly says so. |
+| Implementation | Focused regression and production change tied to the same behavior, exact-SHA build/test result, and a check that refusal/failure leaves source, undo state and destination output unchanged when applicable. |
+| Platform or external acceptance | Candidate/input/app/helper hashes, platform and tool versions, operator, exact workflow, output files, and observed geometry/attributes. A prior candidate counts only where the gate explicitly permits source-equivalent evidence. |
+| Plan-only or bookkeeping | Diff review and the unchanged or recalculated vectors. Mark `documentation-only; no tests rerun`; do not turn added prose or a newly split subplan into completion credit. |
+
+At commit time, compare the final diff with the work card, not just the commit
+message intent. Mark every planned unit `complete`, `still open`, or `reopened`
+and list unplanned units that became complete. Credit each substep only when
+its own exit rule passes; close a parent milestone only when its entire
+checklist condition passes. Put the post-commit values in the commit body even
+when the change is an intermediate code slice and all percentages stay flat.
+The next plan-bearing commit records the immutable full-SHA ledger row and
+refreshes the current status. This keeps both records available: the commit
+body is immediate, while the plan ledger is the searchable history.
+
 ### Milestone checklist and commit boundaries
 
 Each row maps to the corresponding gate in §§1–5. The three lettered items
@@ -628,13 +665,44 @@ open until all M-01–M-13 rows have accepted dispositions. U1.c stays open unti
 all three evidence-applicability units are reconciled. The packet milestone
 vector therefore remains 0/2 through partial row work.
 
+**Current replay checkpoint:** the latest code-bearing candidate is
+`bf942592be1d327e58360cee2e3b0152c86db4df`; the following PR commits through
+`f6060a44b622db40db0aabac38cf13947684293f` changed documentation only. On the
+Release test binary with SHA-256
+`706552f8078051318dde9d14ad3f36f1da3ea2637ca3f87895bb2402fbd08919` and worker
+binary SHA-256
+`492e602c521ab71d6b2673b67ea0528af30c195db913f2d8acdfc191085c7b03`, pinned
+M-12 row 0 passed 1/1 case and 92 assertions; M-13 ellipse profile 24 passed
+1/1 case and 154 assertions. The local manifests and logs are under
+`/private/tmp/offset3193-m12-f606.json`,
+`/private/tmp/offset3193-m12-f606-logs/high-origin-typed-0.log`,
+`/private/tmp/offset3193-m13-f606.json`, and
+`/private/tmp/offset3193-m13-f606-logs/ellipse-24.log`; these scratch files are
+not in the PR branch. A 13-case shared-process selection containing M-12 row
+0 also passed 32,761 assertions, but its exact invocation/output was not
+retained as a repository receipt. Treat all three passes as comparison
+evidence only: neither observation has an attributable cause or accepted
+unresolved disposition. Progress remains packet 15 = 1/17 (5.9%), packet 15
+milestones = 0/2, U1.b open. The next evidence commit should preserve the
+isolated receipts and, if the shared-process result is used, rerun that exact
+selection to retain its selector, command, log and manifest before requesting
+an observation disposition.
+
+For speed, finish the independent M-12 and M-13 receipt/disposition slices
+before reopening a shared Trim path. If a slice reproduces a product defect,
+keep its minimal regression/fix in a separate code commit with the affected
+Release evidence; then run the mapped sanitizer and unpinned inventory only
+when the changed code path invalidates those receipts. Each evidence-only,
+implementation, and qualification commit gets its own progress line and
+ledger row at the next plan-bearing commit.
+
 | Commit slice | Units | Work and review boundary | Exit evidence and counter effect |
 | --- | --- | --- | --- |
 | T1. Historical case-level timeouts | 15.2–15.7 (M-01–M-06) | Batch rows only when one owner can review the shared missing-identity limitation. Check retained profiles and current runner mapping; do not substitute a similar profile for the absent historical input. | For each row, record exact receipt, recoverable identifiers, current mapping, classification, owner decision and any matching candidate result. An accepted unresolved-evidence disposition closes only the corresponding row. A grouped commit may advance several of 15.2–15.7, one per complete record. |
 | T2. Historical Update and launch failures | 15.8–15.9 (M-07, M-08) | Keep the initial Update assertion separate from later process failures. Review the M-07 report only for M-07; preserve M-08's unavailable report and isolated pass as separate evidence. | Each row records whether a product failure, launch interaction, non-reproduction or evidence gap is supported. Product classification requires a current regression and fix before credit. Each completed row advances its own subplan unit. |
 | T3. Overlap, retry and shared-run failures | 15.10–15.12 (M-09–M-11) | Preserve declaration order and load/cancellation conditions. Compare Release and sanitizer outcomes only when source, worker, inputs and ordering match; isolated passes do not explain shared failures. | Record each row's exact run receipt, reached/omitted tests, client/worker result and cause limits, then obtain accepted disposition. Keep M-09, M-10 and M-11 separately creditable. |
-| T4. High-origin typed Trim Two row | 15.13 (M-12) | The current anchor is `T Trim Two trims worker-created high-origin typed source families` in `librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_tests.cpp`; `highOriginTypedRow(false, 0, false, false)` maps to row 0. The historical row is frame `1e12`, unweighted cubic `RS_Spline`, outward, cutter first. `LC_OffsetCacheTrim::prepare` succeeded with no refusal and at least one root before the action's empty-preview assertion. | On the exact candidate, run `python3 scripts/run_offset_trim_profile_matrix.py <build>/librecad_tests high-origin-typed --profile 0 --log-dir <receipt-dir> --summary-json <receipt.json>`. Record test and worker hashes, command, case/assertion count, worker/client outcome, preview diagnostic and elapsed time. If it reproduces as a product failure, add/fix a minimal regression, then rerun the pinned row and adjacent action preview/commit/fault selection. A passing isolated row remains comparison evidence; an accepted unknown-cause disposition is required to close M-12. |
-| T5. Seeded-random ellipse row | 15.14 (M-13) | Use the existing `ellipse` profile runner for profile 24. Preserve cutter-first order and compare the same source/worker binaries with the historical shared-run receipt. | Run `python3 scripts/run_offset_trim_profile_matrix.py <build>/librecad_tests ellipse --profile 24 --log-dir <receipt-dir> --summary-json <receipt.json>`. Record binary/input identities, command, case/assertion count and client/worker outcome. An isolated pass does not explain the earlier shared-run failure; close only with an attributable accepted disposition or a reproduced defect's fix and regression. |
+| T4. High-origin typed Trim Two row | 15.13 (M-12) | The current anchor is `T Trim Two trims worker-created high-origin typed source families` in `librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_tests.cpp`; `highOriginTypedRow(false, 0, false, false)` maps to row 0. The historical row is frame `1e12`, unweighted cubic `RS_Spline`, outward, cutter first. `LC_OffsetCacheTrim::prepare` succeeded with no refusal and at least one root before the action's empty-preview assertion. The current Release replay on code SHA `bf942592be1d327e58360cee2e3b0152c86db4df` passed 1 case / 92 assertions; its log and JSON manifest are scratch-only. | Preserve the command `python3 scripts/run_offset_trim_profile_matrix.py <build>/librecad_tests high-origin-typed --profile 0 --timeout-seconds 120 --log-dir <receipt-dir> --summary-json <receipt.json>`, test/worker hashes, manifest and log in the tracked observation receipts. Reconcile the isolated preview with direct preparation and the historical shared-process row; retain the exact 13-case selector and result if replayed. If a product failure reproduces, add/fix a minimal regression, then rerun the pinned row and adjacent action preview/commit/fault selection. A passing isolated row remains comparison evidence; M-12 closes only with a reproduced defect's fix and regression or an attributable accepted unknown-cause disposition. |
+| T5. Seeded-random ellipse row | 15.14 (M-13) | Use the existing `ellipse` profile runner for profile 24. Preserve cutter-first order and compare against the seed-3193 shared-run observation. The current Release replay on code SHA `bf942592be1d327e58360cee2e3b0152c86db4df` passed 1 case / 154 assertions; its log and JSON manifest are scratch-only. | Preserve the command `python3 scripts/run_offset_trim_profile_matrix.py <build>/librecad_tests ellipse --profile 24 --timeout-seconds 120 --log-dir <receipt-dir> --summary-json <receipt.json>`, test/worker/input hashes, manifest and log in the tracked observation receipts. Compare the same profile, order and worker outcome to the historical shared-run receipt; do not use an isolated pass as an explanation. If a product failure reproduces, add/fix a minimal regression and rerun the pinned row plus affected adjacent cases. M-13 closes only with an attributable accepted disposition or a reproduced defect's fix and regression. |
 | T6. Release applicability | 15.15 | Map each dispositioned or fixed row to the controlled Release replays and shared paths that changed. | Record exact candidate/test/worker SHA, applicable inputs, command, row count and result; if no rerun applies, state the path-level reason and the retained receipt it qualifies. Advances only 15.15. |
 | T7. Sanitizer applicability | 15.16 | Apply the same mapping to scoped sanitizer evidence; separate sanitizer overhead from production timing. | Record sanitizer/build options, exact SHA and applicable receipts, or run the affected scoped selection. Advances only 15.16; an unrelated prior pass is not evidence. |
 | T8. Unpinned inventory applicability | 15.17 | Check the declaration-order and seed-3193 inventories against changed worker/action paths, inputs and binaries. Rerun only inventories invalidated by those changes. | Record seed/order, selected and reached cases, omissions, test/worker hashes, commands and results, or document the exact evidence path that remains applicable. Advances only 15.17. |
