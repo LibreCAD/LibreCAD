@@ -40,6 +40,7 @@
 #include <string>
 #include <vector>
 
+#include <QCryptographicHash>
 #include <QCoreApplication>
 
 #include "drw_entities.h"
@@ -165,6 +166,7 @@ struct SplineRecord {
   double m_tolFit = 0.0;
   RS_Vector m_tangentStart;
   RS_Vector m_tangentEnd;
+  std::vector<double> m_weights;
 };
 
 /** A DXF holding one SPLINE; no HEADER, so no $ACADVER. */
@@ -183,6 +185,8 @@ std::string splineDxf(const SplineRecord &spline) {
     out << "40\n" << k << "\n";
   for (const RS_Vector &p : spline.m_controlPoints)
     out << "10\n" << p.x << "\n20\n" << p.y << "\n30\n0\n";
+  for (const double weight : spline.m_weights)
+    out << "41\n" << weight << "\n";
   for (const RS_Vector &p : spline.m_fitPoints)
     out << "11\n" << p.x << "\n21\n" << p.y << "\n31\n0\n";
   if (spline.m_tangentStart.magnitude() > 0.0)
@@ -217,6 +221,7 @@ public:
     for (const auto &p : data->fitlist)
       record.m_fitPoints.emplace_back(p->x, p->y);
     record.m_knots = data->knotslist;
+    record.m_weights = data->weightlist;
     m_records.push_back(record);
     RS_FilterDXFRW::addSpline(data);
   }
@@ -267,7 +272,9 @@ void importDxf(RS_Graphic &graphic, const SplineRecord &spline,
 std::vector<RS_Vector> exactCurve(const SplineRecord &spline, int samples) {
   RS_SplineData data(spline.m_degree, false);
   data.controlPoints = spline.m_controlPoints;
-  data.weights.assign(spline.m_controlPoints.size(), 1.0);
+  data.weights = spline.m_weights;
+  if (data.weights.size() != spline.m_controlPoints.size())
+    data.weights.assign(spline.m_controlPoints.size(), 1.0);
   data.knotslist = spline.m_knots;
   const double start = spline.m_knots[spline.m_degree];
   const double end = spline.m_knots[spline.m_controlPoints.size()];
@@ -323,6 +330,77 @@ void checkSameKnots(const std::vector<double> &actual, const std::vector<double>
     INFO("knot " << i);
     CHECK(std::abs(actual[i] - expected[i]) < 1e-12);
   }
+}
+
+RS_SplineData uniformWrappedRationalData() {
+  RS_SplineData data{3, true};
+  data.controlPoints = {{0., 0.}, {2., 1.}, {3., 4.}, {1., 5.},
+                        {-1., 3.}, {0., 0.}, {2., 1.}, {3., 4.}};
+  data.weights = {1., 2., 1.5, .75, 1.25, 1., 2., 1.5};
+  data.knotslist = {0., 1., 2., 3., 4., 5., 6., 7., 8., 9., 10., 11.};
+  return data;
+}
+
+RS_SplineData nonuniformWrappedRationalData() {
+  RS_Spline open{nullptr, RS_SplineData{3, false}};
+  for (const RS_Vector &point :
+       {RS_Vector{0., 0.}, RS_Vector{30., -15.}, RS_Vector{60., 0.},
+        RS_Vector{55., 35.}, RS_Vector{20., 50.}, RS_Vector{-15., 25.}})
+    open.addControlPoint(point);
+  open.setKnotVector({0., 0., 0., 0., 0.5, 2., 3., 3., 3., 3.});
+  if (!open.validate())
+    return {};
+  open.setClosed(true);
+  RS_SplineData data = open.getData();
+  const std::vector<double> baseWeights{0.65, 1.2, 0.85, 1.4, 0.95, 1.1};
+  data.weights = baseWeights;
+  data.weights.insert(data.weights.end(), baseWeights.begin(),
+                      baseWeights.begin() + data.degree);
+  return data;
+}
+
+RS_SplineData noncanonicalWrappedRationalData() {
+  RS_SplineData data{3, true};
+  data.controlPoints = {{0., 0.}, {2., 4.}, {5., 3.}, {8., 0.},
+                        {12., 2.}, {0., 0.}, {2., 4.}, {5., 3.}};
+  data.weights = {1., 2., 1.5, .75, 1.25, 1., 2., 1.5};
+  data.knotslist = {0., 1., 2., 3., 4., 4., 7., 9., 11., 13., 15., 17.};
+  return data;
+}
+
+std::vector<double> splineProbeParameters(const RS_SplineData &data) {
+  std::vector<double> parameters;
+  if (data.controlPoints.empty() || data.degree >= data.knotslist.size())
+    return parameters;
+  const double start = data.knotslist[data.degree];
+  const double end = data.knotslist[data.controlPoints.size()];
+  parameters.push_back(start);
+  parameters.push_back(end);
+  for (size_t i = data.degree; i < data.controlPoints.size(); ++i) {
+    const double left = data.knotslist[i];
+    const double right = data.knotslist[i + 1];
+    if (!(right > left))
+      continue;
+    parameters.push_back(left);
+    parameters.push_back(std::nextafter(left, right));
+    parameters.push_back(left + (right - left) * 0.5);
+    parameters.push_back(std::nextafter(right, left));
+    parameters.push_back(right);
+  }
+  std::sort(parameters.begin(), parameters.end());
+  parameters.erase(std::unique(parameters.begin(), parameters.end()),
+                   parameters.end());
+  return parameters;
+}
+
+std::string sha256File(const std::string &path) {
+  std::ifstream input(path, std::ios::binary);
+  const std::string bytes{std::istreambuf_iterator<char>{input},
+                          std::istreambuf_iterator<char>{}};
+  const QByteArray content(bytes.data(), static_cast<qsizetype>(bytes.size()));
+  return QCryptographicHash::hash(content, QCryptographicHash::Sha256)
+      .toHex()
+      .toStdString();
 }
 
 /** A closed loop of 8 control points, the last on the first. */
@@ -881,6 +959,114 @@ TEST_CASE(
               1.0e-5);
       }
     }
+  }
+}
+
+TEST_CASE("Edited closed wrapped splines survive DXF save and reopen",
+          "[dxf][filter][spline][periodic][roundtrip][knot-edit]") {
+  ensureSettings();
+
+  struct EditCase {
+    std::string name;
+    RS_SplineData data;
+    size_t index;
+    double replacement;
+  };
+  const RS_SplineData uniform = uniformWrappedRationalData();
+  const RS_SplineData nonuniform = nonuniformWrappedRationalData();
+  const RS_SplineData noncanonical = noncanonicalWrappedRationalData();
+  REQUIRE((RS_Spline{nullptr, uniform}.validate()));
+  REQUIRE((RS_Spline{nullptr, nonuniform}.validate()));
+  REQUIRE((RS_Spline{nullptr, noncanonical}.validate()));
+  const double interior = std::nextafter(nonuniform.knotslist[4], INFINITY);
+  const double tail = nonuniform.knotslist[11] +
+                      (nonuniform.knotslist[12] - nonuniform.knotslist[11]) * 0.5;
+  const std::vector<EditCase> cases{
+      {"uniform-noop", uniform, 0, uniform.knotslist[0]},
+      {"uniform-first", uniform, 0, -0.25},
+      {"nonuniform-interior", nonuniform, 4, interior},
+      {"nonuniform-wrapped-tail", nonuniform, 11, tail},
+      {"nonuniform-period-boundary", nonuniform, 12,
+       nonuniform.knotslist[12] + 0.5},
+      {"noncanonical-tail", noncanonical, 10, 15.25},
+  };
+
+  for (const EditCase &edit : cases) {
+    INFO(edit.name << " stored knot " << edit.index);
+    RS_Graphic sourceGraphic;
+    sourceGraphic.initForNewDocument();
+    auto *source = new RS_Spline(&sourceGraphic, edit.data);
+    sourceGraphic.addEntity(source);
+    REQUIRE(source->validate());
+    source->setKnot(edit.index, edit.replacement);
+    REQUIRE(source->validate());
+    REQUIRE(source->count() > 0);
+    const RS_SplineData sourceData = source->getData();
+    SplineRecord expectedRecord;
+    expectedRecord.m_flags = 0x3;
+    expectedRecord.m_degree = static_cast<int>(sourceData.degree);
+    expectedRecord.m_controlPoints = sourceData.controlPoints;
+    expectedRecord.m_knots = sourceData.knotslist;
+    expectedRecord.m_weights = sourceData.weights;
+    const std::vector<RS_Vector> expectedCurve = exactCurve(expectedRecord, 4000);
+
+    const std::string path = tempPath("knot-edit-" + edit.name + ".dxf");
+    std::remove(path.c_str());
+    {
+      RS_FilterDXFRW writer;
+      REQUIRE(writer.fileExport(sourceGraphic, QString::fromStdString(path),
+                                RS2::FormatDXFRW));
+    }
+    const std::string outputHash = sha256File(path);
+    RS_Graphic reopened;
+    std::vector<SplineRecord> written;
+    importFile(reopened, path, RS2::FormatDXFRW, &written);
+    REQUIRE(written.size() == 1);
+    INFO("DXF SHA-256 " << outputHash);
+    CHECK((written.front().m_flags & 0x3) == 0x3);
+    CHECK(written.front().m_degree == expectedRecord.m_degree);
+    CHECK(written.front().m_controlPoints.size() ==
+          expectedRecord.m_controlPoints.size());
+    if (written.front().m_controlPoints.size() ==
+        expectedRecord.m_controlPoints.size())
+      checkSameVectors(written.front().m_controlPoints,
+                       expectedRecord.m_controlPoints);
+    CHECK(written.front().m_knots.size() == expectedRecord.m_knots.size());
+    if (written.front().m_knots.size() == expectedRecord.m_knots.size())
+      checkSameKnots(written.front().m_knots, expectedRecord.m_knots);
+    CHECK(written.front().m_weights.size() == expectedRecord.m_weights.size());
+    if (written.front().m_weights.size() == expectedRecord.m_weights.size())
+      CHECK(written.front().m_weights == expectedRecord.m_weights);
+
+    RS_Spline *received = onlySpline(reopened);
+    CHECK(received->validate());
+    CHECK(received->count() > 0);
+    CHECK(received->getData().type == sourceData.type);
+    CHECK(received->getData().m_closedFlag == sourceData.m_closedFlag);
+    CHECK(received->getData().m_periodicFlag == sourceData.m_periodicFlag);
+    CHECK(received->getData().controlPoints.size() ==
+          sourceData.controlPoints.size());
+    if (received->getData().controlPoints.size() ==
+        sourceData.controlPoints.size())
+      checkSameVectors(received->getData().controlPoints,
+                       sourceData.controlPoints);
+    CHECK(received->getData().knotslist.size() == sourceData.knotslist.size());
+    if (received->getData().knotslist.size() == sourceData.knotslist.size())
+      checkSameKnots(received->getData().knotslist, sourceData.knotslist);
+    CHECK(received->getData().weights == sourceData.weights);
+    CHECK(received->count() == source->count());
+    CHECK(received->getMin().distanceTo(source->getMin()) < 1e-9);
+    CHECK(received->getMax().distanceTo(source->getMax()) < 1e-9);
+    CHECK(curveDistance(expectedCurve, splineCurve(*received, 4000)) < 1e-9);
+    for (const double parameter : splineProbeParameters(sourceData)) {
+      const RS_Vector expected =
+          RS_Spline::evaluateNURBS(sourceData, parameter);
+      const RS_Vector actual = received->getPointAt(parameter);
+      REQUIRE(expected.valid);
+      REQUIRE(actual.valid);
+      CHECK(actual.distanceTo(expected) < 1e-9);
+    }
+    std::filesystem::remove(path);
   }
 }
 
