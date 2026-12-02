@@ -54,6 +54,7 @@ the product as implemented. The numbered gates track the remaining work.
 | S3.c closeout plan head | `0349d82acc0fc1b1102e7e9a51e78ab00e3969a9` (parent `e57cd4ea947fbcf0da830d26ea7f7877911b236b`) | Current plan snapshot: S3.c is complete, §3 is 9/9, overall closeout is 12/63 (19.0%), and four gates are closed. The CTest evidence is recorded in the ledger; the Windows x64 relocation check remains under F2. |
 | Deepened implementation plan | `0d01c4c4ad003cebdd96849ab38f87240f8dd4fd` (parent `0349d82acc0fc1b1102e7e9a51e78ab00e3969a9`) | Updated implementation sub-plans, dependencies and progress arithmetic; counts unchanged at 12/63. |
 | Cross-platform cache witness | `6233727c63647635a803cd638f2208709d5c66f3` (parent `0d01c4c4ad003cebdd96849ab38f87240f8dd4fd`) | Added the hash-pinned all-family R2018 DXF and staged-import regression; exact-SHA Release qualification passed. C2.a fixture preparation is complete, but its policy outcomes and signed-side acceptance remain open. |
+| Mixed-fit characterization | `a633902a3aa4256c1528f70d025f3e6cda366c6b` (parent `041f9953b1df2bdbceb21c07eefe1f239a0ce6af`) | Added the tracked mixed-quadratic DXF, independent de Boor evaluator, focused test target and CTest registration. Its commit body keeps 12/63 pending exact-SHA qualification; the exact-SHA test and CTest pass, allowing the next plan snapshot to credit A2.a. |
 | Pre-rebase backup ref | `00a316a7b40cc11627798c28fbb931d72c5a12fd` | Preserved locally as `codex/offset-2961-pre-rebase-00a316a7` for SHA mapping and rollback. |
 | Desktop worktree | `5741be24282fcb47ea920fad24f45653fa75dea1` | Ancestor of the PR head. Its local remote-tracking branch is at the intermediate `8e2b74571`; do not use it as the implementation checkout. |
 | GitHub master | `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` | Freshly fetched from GitHub on 2026-12-01 for this rebase. |
@@ -127,7 +128,7 @@ calls for it.
 
 ## Completion by commit
 
-**Current closeout completion: 19.0% (12/63 milestones; 4/21 gates).** This
+**Current closeout completion: 20.6% (13/63 milestones; 4/21 gates).** This
 measures the remaining closeout scope, not completed feature work or time
 remaining. The milestone checklist below subdivides each of the 21 existing
 gates into three equally weighted binary outcomes. Count
@@ -152,14 +153,14 @@ remain under their original measure. Do not infer historical milestone counts.
 | Plan / sub-plan | Completed / total | Completion | Gate definition |
 | --- | ---: | ---: | --- |
 | 1. Cache admission | 0/9 | 0.0% | Gates C1–C3 in §1. |
-| 2. Fit-source preservation and editing | 0/24 | 0.0% | Sum of §§2.1–2.3; do not count again in the overall total. |
-| 2.1 Authority and unchanged files | 0/9 | 0.0% | Gates A1–A3 in §2.1. |
+| 2. Fit-source preservation and editing | 1/24 | 4.2% | Sum of §§2.1–2.3; do not count again in the overall total. |
+| 2.1 Authority and unchanged files | 1/9 | 11.1% | Gates A1–A3 in §2.1. |
 | 2.2 Edits and provenance | 0/9 | 0.0% | Gates E1–E3 in §2.2. |
 | 2.3 Persistence and cross-platform | 0/6 | 0.0% | Gates P1–P2 in §2.3. |
 | 3. Other spline correctness | 9/9 | 100.0% | Gates S1–S3 in §3. |
 | 4. Acceptance and disposition | 0/12 | 0.0% | Gates U1–U4 in §4. |
 | 5. Final candidate and review | 3/9 | 33.3% | Gates F1–F3 in §5. |
-| **Overall closeout** | **12/63** | **19.0%** | Sum of §1, §§2.1–2.3 and §§3–5. |
+| **Overall closeout** | **13/63** | **20.6%** | Sum of §1, §§2.1–2.3 and §§3–5. |
 
 S1.c packet-entry head `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d` and its
 implementation chain are historical snapshots now published as ancestors of
@@ -220,8 +221,8 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `ad9ec0b749b8710261a7057e6f481c50f6eb0363` / `e5ccdff5b23a1ab4f97d016f9ac0ff884df389fd` — pushed CI wiring | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 8/9 (88.9%) | 0/12 (0.0%) | 3/9 (33.3%) | **11/63 (17.5%)** | No milestone change. Added `librecad_spline_mirror_tests` from `rs_spline_tests.cpp`, registered `[RS_Spline][mirror][wrapped]` with CTest, and added the target to the Ubuntu and shared Windows target lists. Pre-commit Release configure/build succeeded; `ctest -N` found one matching test and `ctest --output-on-failure -R '^librecad_spline_mirror_tests$'` passed 1/1. Workflow run `46824869155` failed on Windows ARM64 before CTest because the target list named nonexistent `librecad_offset_geometry_timeout_tests`; the follow-up fix is `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32`. Immutable body snapshot: changed/reopened IDs none; §1 0/9, §2.1 0/9, §2.2 0/9, §2.3 0/6, §2 total 0/24, §3 8/9, §4 0/12, §5 3/9, overall 11/63 (17.5%), gates 3/21. |
 | `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32` / `ad9ec0b749b8710261a7057e6f481c50f6eb0363` — pushed CI correction | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 8/9 (88.9%) | 0/12 (0.0%) | 3/9 (33.3%) | **11/63 (17.5%)** | No milestone change. Corrected the Windows target to `librecad_offset_worker_geometry_timeout_tests`. Immutable commit body records no tests rerun for the workflow-only correction and the prior Windows ARM64 failure. Subsequent exact-SHA local qualification on `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32`: focused Release 1,208 assertions/1 case, full Release `[RS_Spline]` 5,240/45, focused ASan/UBSan 1,208/1 and full ASan/UBSan `[RS_Spline]` 5,240/45. Log SHA-256 values: focused Release `02c353c5a6d0a41ff2e668177697fcde7f3e4a695ff5ef7b69183fa420442fa8`; full Release `34cfe1f2ff493f15978d23a24ed992d06ffb80195792d8c9ad203869e9ed1811`; focused sanitizer `9b327a7669c790e0a5e11da3c0ecaaf805ff8a5beee665fced0343f4d3b56d40`; full sanitizer `381fefd55924bfc9d32abb95ae8ee334b92c010af4ccbc11be125fc9a26dc29a`. PR workflow run `46825689576`: Ubuntu job `143270074907` succeeded, including bounded CTest; Windows x64 job `143270075236` and ARM64 job `143270075264` have completed the build step and remain in the bounded CTest step as of this plan snapshot. That run was superseded before those checks finished; the successful current-head CTest receipts are in the following `e57cd4e` ledger row. Immutable body snapshot: changed/reopened IDs none; §1 0/9, §2.1 0/9, §2.2 0/9, §2.3 0/6, §2 total 0/24, §3 8/9, §4 0/12, §5 3/9, overall 11/63 (17.5%), gates 3/21 (14.3%). |
 | `e57cd4ea947fbcf0da830d26ea7f7877911b236b` / `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 8/9 (88.9%) | 0/12 (0.0%) | 3/9 (33.3%) | **11/63 (17.5%)** | No milestone change in this immutable plan-only commit; its commit body snapshot remained §1 0/9, §2.1 0/9, §2.2 0/9, §2.3 0/6, §2 total 0/24, §3 8/9, §4 0/12, §5 3/9, overall 11/63 (17.5%), gates 3/21 (14.3%). The workflow triggered on this source-equivalent head, run `46835705029`, later passed the mirror CTest on Ubuntu job `143303575559` (test 51/60, 0.02 sec) and Windows ARM64 job `143303575586` (test 51/59, 0.06 sec); the Windows x64 job `143303575275` reports its bounded CTest step successful. The x64 job was still in unrelated relocated-worker verification when this evidence was recorded. This follow-up plan commit credits S3.c only for the successful CTest matrix; documentation-only, no tests rerun.
-| `0349d82acc0fc1b1102e7e9a51e78ab00e3969a9` / `e57cd4ea947fbcf0da830d26ea7f7877911b236b` — pushed plan closeout | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **12/63 (19.0%)** | S3.c complete; §3 is 9/9 and four gates are closed. The source/workflow-equivalent head `e57cd4ea947fbcf0da830d26ea7f7877911b236b`, workflow run `46835705029`: Ubuntu job `143303575559` passed test 51/60 in 0.02 s; Windows ARM64 job `143303575586` passed test 51/59 in 0.06 s; Windows x64 job `143303575275` passed the bounded CTest step. Its separate relocation check remained open under F2. Documentation-only; `git diff --check` passed; no tests rerun. |
 | `6233727c63647635a803cd638f2208709d5c66f3` / `0d01c4c4ad003cebdd96849ab38f87240f8dd4fd` — pushed implementation | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **12/63 (19.0%)** | No milestone change. Added the tracked cache witness and staged import regression; C2.a fixture preparation is now complete and removed from active work, while policy-specific outcomes remain open. Exact-SHA Release target `librecad_offset_hostilefile_tests` built; `QT_QPA_PLATFORM=offscreen ./librecad_offset_hostilefile_tests "[lc-offsetcurve][import-session][typed-source][cache-witness]" --reporter compact` passed 1 case / 1,143 assertions. The test asserts fixture identity, one captured and resolved carrier per supported source kind, and bit-for-bit preservation for each resolution path exercised. It leaves the admit/downgrade split platform-dependent. Commit body records unchanged 12/63 progress. |
+| `a633902a3aa4256c1528f70d025f3e6cda366c6b` / `041f9953b1df2bdbceb21c07eefe1f239a0ce6af` — pushed implementation | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **12/63 (19.0%)** | Immutable commit-body snapshot: no milestone change pending exact-SHA checks. Added the tracked mixed quadratic input, independent homogeneous de Boor evaluator, focused Release target, full-suite source registration and bounded CTest registration. On exact SHA `a633902a3aa4256c1528f70d025f3e6cda366c6b`, `cmake --build /private/tmp/offset-3193-s1c-release --target librecad_fit_source_characterization_tests -j 4` succeeded; `QT_QPA_PLATFORM=offscreen ./librecad_fit_source_characterization_tests "[dxf][filter][spline][fit-points][mixed-control-fit][characterization]" --reporter compact` passed 1 case / 1,032 assertions; `ctest --test-dir /private/tmp/offset-3193-s1c-release --output-on-failure -R '^librecad_fit_source_characterization_tests$'` passed 1/1 in 0.20 s. The following plan snapshot credits A2.a after these results. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -358,7 +359,7 @@ if that SHA or its qualifying inputs change.
 | C2 — admission tests (§1 item 2) | ☐ **C2.a** Use the tracked nine-carrier witness at `testdata/offsetcurve_cache_repro/`, record policy-specific outcomes, and pass the existing signed-side cases under the chosen policy. <br> ☐ **C2.b** Pass transformed, fractional and high-origin cases in `librecad_offset_worker_kernel_tests`. <br> ☐ **C2.c** Pass policy-specific stale, altered, reordered and degenerate cases with their admission or fallback outcomes recorded. |
 | C3 — implementation and platforms (§1 item 3) | ☐ **C3.a** Implement the approved rule or explicitly accept the existing exact rule, with focused kernel results. <br> ☐ **C3.b** Pass affected worker and format tests, including applicable schema compatibility and fallback cases. <br> ☐ **C3.c** Record macOS-authored input read, edit, undo/redo, save and reopen on Linux and Windows, with hashes, geometry and native/fallback outcomes. |
 | A1 — authority contract (§2.1 bullet 1) | ☐ **A1.a** Identify authoritative net, knots, weights, fit points, tangents and parameters in an attributable decision. <br> ☐ **A1.b** Specify how ambiguity, stale data and unavailable fit edits are presented while retaining the file curve. <br> ☐ **A1.c** Record the accepted behavior for open, closed and periodic inputs and the distinction between field binding and geometric validity. |
-| A2 — unchanged fit files (§2.1 bullet 2) | ☐ **A2.a** Preserve the mixed-quadratic witness and independent evaluator in reviewed test data or a durable generator, with recorded baseline mismatch. <br> ☐ **A2.b** Pass a regression for unchanged mixed DXF import, raw fields, independent locus and save/reopen on the selected authority contract. <br> ☐ **A2.c** Pass genuine-edit and stale-payload behavior plus supported DWG, closed/periodic, attributes and tangent-constrained round trips. |
+| A2 — unchanged fit files (§2.1 bullet 2) | ☑ **A2.a** Preserve the hash-pinned mixed-quadratic witness and independent evaluator, record the current import baseline, and pass its focused characterization on exact SHA `a633902a3aa4256c1528f70d025f3e6cda366c6b`. <br> ☐ **A2.b** Pass a regression for unchanged mixed DXF import, raw fields, independent locus and save/reopen on the selected authority contract. <br> ☐ **A2.c** Pass genuine-edit and stale-payload behavior plus supported DWG, closed/periodic, attributes and tangent-constrained round trips. |
 | A3 — verifier (§2.1 bullet 3) | ☐ **A3.a** Specify verifier resource bounds, accepted inputs and atomic refusal. <br> ☐ **A3.b** Pass degeneracy, overflow, fractional, high-origin, tiny-curve and ambiguous-branch tests against independent expectations. <br> ☐ **A3.c** Qualify the selected verifier or equivalent policy with stale-data, resource-limit and unchanged-state refusal evidence. |
 | E1 — fit-edit contract (§2.2 bullet 1) | ☐ **E1.a** Record supported editing operations and branch or explicit conversion behavior. <br> ☐ **E1.b** Record approved geometry and derivative tolerances, topology and conditioning limits. <br> ☐ **E1.c** Record unsatisfiable-edit feedback, atomicity and the selected implementation approach. |
 | E2 — provenance and transforms (§2.2 bullet 2) | ☐ **E2.a** Implement or qualify authority binding across all fields, construction and direct mutation, with stale-data tests. <br> ☐ **E2.b** Pass move, rotation, nonuniform scale, shear and high-origin-to-small-frame transform cases with independent geometry checks. <br> ☐ **E2.c** Pass callback mutation, worker localization and undo/redo state checks without retaining stale authority. |
@@ -421,7 +422,7 @@ useful, give that commit its own progress line and ledger row.
 | 2. C2.b/c — cache policy tests | C2.b, C2.c | Requires C1. Extend the existing kernel cases only for uncovered transformed, fractional, high-origin, malformed, reordered, stale, near-material and seam/degeneracy inputs. | A case table names the input variant, expected admit/refuse outcome, fallback entity and cache fields that were compared. Focused kernel selection passes with nonzero case/assertion counts. |
 | 3. C3.a/b — cache rule and format qualification | C3.a, C3.b | Requires C1 and C2 tests. Implement in `validateSourceCache` only; keep generation and fallback publication atomic and preserve schema-1/2/3 behavior. | Exact policy tests, adjacent request/result/client cases and affected DXF/DWG version tests pass. Record implementation SHA, build configuration and test counts. |
 | 4. C3.c — cache cross-platform qualification | C3.c | Requires C3.a/b and a fresh file whose authoring platform and helper are recorded. | macOS-authored file is read, edited, undone/redone, saved and reopened on Linux and Windows; hashes, raw cache, geometry, attributes, and native/fallback result are recorded. |
-| 5. A1 / A2.a / A3.a — fit authority, witness and bounds | A1.a–A1.c, A2.a, A3.a | Maintainers and geometry owner select field authority and unavailable-edit behavior. Make the mixed quadratic fixture and independent evaluator durable; specify verifier limits and atomic refusal. | Decision distinguishes byte binding from geometric validity; witness records baseline field/locus mismatch; verifier input and resource contract is explicit. Do not modify reader authority before this contract is accepted. |
+| 5. A1 / A3.a — fit authority and bounds | A1.a–A1.c, A3.a | A2.a's tracked witness and current import baseline are complete. Maintainers and geometry owner select field authority and unavailable-edit behavior; specify verifier limits and atomic refusal. | Decision distinguishes byte binding from geometric validity; verifier input and resource contract is explicit. Keep A2.b blocked on the authority decision; do not modify reader authority before it is recorded. |
 | 6. A2.b — unchanged mixed-fit preservation | A2.b | Requires A1 contract. Land the failing import/unchanged-export regression with the smallest correction to `RS_FilterDXFRW::addSpline` / `writeSplinePoints`. | Exact raw fields, fit intent, attributes and independent locus survive unchanged DXF save/reopen under the chosen authority. A sampled evaluator records tolerance and is not presented as a continuous bound. |
 | 7. A2.c — fit compatibility | A2.c | Requires A2.b behavior. Extend the contract tests to genuine edits, stale payload, supported DWG, closed/periodic and tangent-constrained inputs. | Each source variant either meets the selected contract or has a named, geometry-preserving refusal/fallback; record affected file versions. |
 | 8. A3.b/c — verifier implementation and qualification | A3.b, A3.c | Requires A3.a limits and A1 authority. Implement bounded checks in isolated commits if the verifier is larger than one change. | Degenerate, overflow, fractional, high-origin, tiny-at-`1e16`, ambiguous and stale cases meet expected outcomes; refusals preserve full state. Record Release and sanitizer runs. |
@@ -441,15 +442,16 @@ useful, give that commit its own progress line and ledger row.
 
 ### Current-codebase micro-plan for the first implementation wave
 
-The current code-bearing baseline is `6233727c63647635a803cd638f2208709d5c66f3`;
+The current code-bearing baseline is `a633902a3aa4256c1528f70d025f3e6cda366c6b`;
 the current plan-bearing PR head before this update is
-`0d01c4c4ad003cebdd96849ab38f87240f8dd4fd`. Start from that PR tree, which
-includes the tracked cache witness and import characterization. C2.a fixture
-preparation is complete; the remaining work is the attributable policy
-decision, its expected outcomes and signed-side qualification. Keep other
-independent characterization moving while decisions are pending; do not
-change file authority, admission tolerance, or fit-edit semantics until the
-relevant owner decision is recorded.
+`041f9953b1df2bdbceb21c07eefe1f239a0ce6af`. The tree includes the tracked
+cache and mixed-fit witnesses, staged cache import characterization, and the
+focused mixed-fit evaluator/test target. Cache-fixture preparation and A2.a
+are complete; the next fit-source outcomes are A1's authority decision,
+A2.b's unchanged DXF import/export/reopen regression, and A3.a's bounded
+verifier contract. Cache policy work remains independently open. Do not change
+file authority, cache admission tolerance, or fit-edit semantics until their
+respective owner decisions are recorded.
 
 | Commit slice | Current code and test anchors | Smallest useful commit and acceptance check | Completion credit |
 | --- | --- | --- | --- |
@@ -458,8 +460,7 @@ relevant owner decision is recorded.
 | C2.b/c policy regressions — tests before admission change | Kernel test file above; adjacent request, result and client tests are `lc_offsetworkerrequest_tests.cpp`, `lc_offsetworkerresult_tests.cpp`, and `lc_offsetworkerclient_tests.cpp`. Existing signed-side case already exercises spline and fit-point caches at `-.25` and `.25`. | Add separate named cases for transform, fractional and high-origin inputs, then stale one-ULP, altered, malformed, reordered, near-material, seam and degeneracy negatives. Include exact expected refusal/admission and unchanged ordinary fallback. For each edit, build and run only `librecad_offset_worker_kernel_tests` first; run adjacent worker targets after the policy matrix passes. | C2.b and C2.c are separate credits. Do not count the existing signed-side case twice or claim coverage for a dimension it does not exercise. |
 | C3.a/b admission implementation — smallest behavior change | `LC_OffsetWorkerKernel::validateSourceCache` regenerates the expected ordinary result, combines it, compares every cache field using `same(input.cache, expected)`, validates the original saved spline, and only then admits it. Schema import branches are in `RS_FilterDXFRW::addSpline` in `librecad/src/lib/filters/rs_filterdxfrw.cpp`. | If exact equality is accepted, keep the implementation and add/record an explicit contract test plus exact fallback result. If a geometric tolerance is approved, change only the admission check needed for that rule; preserve representability, source generation, canonicality, resource checks and fallback atomicity. Run kernel first, then request/result/client, source-persistence and affected DWG/DXF writer tests. | C3.a requires decision-specific tests on the exact code SHA. C3.b requires schema-1/2/3, malformed/stale fallback and all affected format selections on that behavior. |
 | C3.c platform packet — files, not synthetic unit inputs | `librecad/src/lib/filters/tests/lc_offsetcurve_source_actions_persistence_tests.cpp`, the independent corpus README and the import/worker paths above. | Generate a fresh macOS-authored fractional/high-origin native carrier with its source app/helper/build versions and hashes. On Linux and Windows: read, edit, undo/redo, capture source, generate, save, close, reopen, and compare raw fields, independently evaluated geometry and attributes. Retain logs and output hashes per OS. | Credit only completed platform legs whose inputs are proven identical and whose exact candidate code is identified. A local synthetic test is not cross-platform file evidence. |
-| A2.a witness — preserve the mixed quadratic baseline | `RS_FilterDXFRW::addSpline` (`rs_filterdxfrw.cpp`, current implementation near line 9225), `writeSpline` (near 32853), and `writeSplinePoints` (near 33116); test home `librecad/src/lib/filters/tests/dxf_closed_spline_tests.cpp`. Existing named cases include `Fit-point SPLINE intent survives DXF and DWG file round trips`, `Tangent-constrained quadratic fit SPLINE preserves DXF fit data and DWG control net`, and `Edited cubic fit-point SPLINE exports its current control net`. | Promote the exact mixed-quadratic input and independent evaluator from `/private/tmp/offset-3193-mixed-import-repro/`. Record DXF source SHA, import output entity type, controls/knots/weights/fit points/tangents/tolerance, attributes, and bidirectional sampled-locus error with sample count and tolerance. Keep that sampled result explicitly distinct from a continuous bound. | A2.a closes only after the witness is tracked or reproducibly generated, hashes and current-code baseline are captured, and the evaluator runs in the filter test target. |
-| A1/A3.a decisions and A2.b import/export subcommits | `makeSplineFromDrw` / `RS_FilterDXFRW::addSpline` for import; `writeSpline` / `writeSplinePoints` for export; `dxf_closed_spline_tests.cpp` for regression. | First record source authority (raw control net vs fit intent), ambiguous/stale/unavailable-edit behavior, open/closed/periodic handling, and bounded verifier limits. Add the failing import → unchanged DXF export → production-reader reopen case. Split the correction if useful: (1) retain both the raw imported net and fit intent through `addSpline`/the internal entity; (2) make `writeSpline` or `writeSplinePoints` serialize the unchanged entity under the chosen authority. Compare controls, knots, weights, fit points, tangents, fit tolerance, attributes and independent locus at import, before export, and after reopen. | A1.a–A1.c and A3.a are decision/specification evidence. The import-only subcommit carries unchanged A2.b unless its own milestone exit is fully met. Credit A2.b only when the end-to-end DXF regression passes; fixture-only and partial read/write commits do not close it. |
+| A1/A3.a decisions and A2.b import/export subcommits | `makeSplineFromDrw` / `RS_FilterDXFRW::addSpline` for import; `writeSpline` / `writeSplinePoints` for export; `librecad/src/lib/filters/tests/lc_offset_fit_source_characterization_tests.cpp` for the pinned A2.a baseline and `dxf_closed_spline_tests.cpp` for production read/write regressions. | A2.a is complete on exact code SHA `a633902a3aa4256c1528f70d025f3e6cda366c6b`; fixture SHA-256 is `5d4a6ded4e2fb478f107f1fd3883b0c299159d075637a1ceb0fbcab3447ab869`. Raw DXF fields: four quadratic controls `(0,0),(2,8),(8,-1),(10,0)`, seven knots `[0,0,0,0.5,1,1,1]`, and five fit points at parameters `[0,.2,.4,.8,1]`, with tolerance `1e-10`. Current import exposes five fit points and five generated controls. Against independent evaluation of the serialized raw net, the 20,001-to-4,001 sample comparison recorded directed nearest-polyline distances `0.6153784861735268` and `0.615379536484223`; this is sampled evidence, not a continuous bound. Prior exact-head unchanged DXF export SHA `9989696a9eb4baa6bd683c4831759eca678b4da736060a55324449a0e301b4f3` had zero controls, five fit points and zero knots. Use that as a hypothesis/receipt and reproduce the complete failing import → unchanged export → production-reader reopen path in a tracked test. Compare source fields, imported active representation and retained intent, pre-export entity, reopened fields, attributes and independently evaluated locus. Split implementation into (1) preserve the selected authority and fit intent on import/entity state, then (2) serialize that unchanged state under the recorded contract; keep the test with the narrow fix where it fails. Test tangent-constrained, fit-only, control-only, mixed, closed and periodic rows separately. | A1.a–A1.c and A3.a require attributable behavior/resource decisions before dependent behavior changes. A2.b closes only when the tracked end-to-end DXF regression passes under that contract; A2.a's fixture/evaluator work is complete and must not be repeated. An import-only or writer-only commit keeps A2.b open unless the full unchanged round trip is already proven. |
 | A2.c/A3.b/c compatibility and verifier | `RS_Spline::setFitPoints` / `setFitPointsWithTangents`, `LC_SplinePoints::fitControlPoints` and fit-data validation, plus the source codec and file tests above. | Extend the same independent oracle through genuine edit, stale payload, closed/periodic, tangent-constrained, supported DWG and high-origin cases. Bound point count, per-span work, recursion and memory before geometry work; test overflow, coincident chords, tiny local geometry at large origin and ambiguous parameter branches. Require failure to leave source fields, display, bounds, undo state and output file unchanged. | A2.c requires the file-compatibility variants. A3.b requires independent geometry expectations. A3.c requires the bounded implementation and refusal/resource evidence in Release and scoped sanitizer runs. |
 | E/P follow-on — source editing and persistence | `LC_SplinePointsData` and fit provenance in `lc_splinepoints.h/.cpp`; `LC_SplinePoints::fitTangentsMatchCurve` and `fitControlPoints`; transactional typed source replacement in the worker client; request/result codecs and source persistence tests. | Follow packets 9–15 above in order: contract; authority binding; transforms/callbacks/localization; edit transactions; refusal/limits/authoring; versioned protocol and helper compatibility; then cross-platform inputs. For each enabled operation run preview, commit, no-op, undo/redo, save/reopen and stale-input refusal. Keep control-only, fit-only and mixed data as distinct test rows; include add/move/remove only where the UI exposes them. | E/P credits are atomic by the exact .a/.b/.c acceptance outcomes, not by code landing. Unsupported modes remain explicitly unavailable until their fidelity and atomic-failure tests pass. |
 | U/F closeout — candidate-only actions | §§4–5 acceptance matrices and existing inventory/test receipts. | Resolve Trim observations without rerunning unaffected matrices; run packaged-app interaction, independent CAD and macOS release against hash-pinned final outputs; run affected CI/platform/version/sanitizer checks; update PR summary and record human review. | These milestones name the final candidate SHA. Any code/workflow change after qualification reopens the invalidated F2 and affected product evidence. |
@@ -472,23 +473,29 @@ credited independently. Every commit still carries the full progress line,
 including a no-change line for fixture-only, planning, workflow or evidence
 commits.
 
-**Current progress calculation for the next commits:** the latest ledgered
-snapshot is 12/63 (19.0%), §1 0/9, §§2.1–2.3 0/9, 0/9 and 0/6, §2 total 0/24,
-§3 9/9, §4 0/12, §5 3/9, and 4/21 gates. If one §1 milestone closes by itself,
-record §1 1/9 (11.1%), overall 13/63 (20.6%), with gates still 4/21 (19.0%).
-If a commit closes a complete 3-milestone gate, increase closed gates by one
-(4.8 percentage points) in addition to counting each of its three milestone
-increments. If a commit changes no qualifying outcome, record the unchanged
-12/63 (19.0%) state. Calculate from accepted IDs after assessing the diff;
-never copy the previous percentage without checking for invalidated evidence.
+**Current progress calculation for the next commits:** after this plan commit
+credits A2.a, the current snapshot is §1 0/9, §§2.1–2.3 1/9, 0/9 and 0/6,
+§2 total 1/24 (4.2%), §3 9/9, §4 0/12, §5 3/9, overall 13/63 (20.6%), and
+4/21 gates (19.0%). If one additional §2.1 milestone closes by itself, record
+§2.1 2/9 (22.2%), §2 total 2/24 (8.3%), overall 14/63 (22.2%), with gates
+still 4/21 (19.0%). If a commit closes a complete 3-milestone gate, increase
+closed gates by one (4.8 percentage points) in addition to counting each of
+its three milestone increments. If a commit changes no qualifying outcome,
+record the unchanged 13/63 (20.6%) state. Calculate from accepted IDs after
+assessing the diff; never copy the previous percentage without checking for
+invalidated evidence.
 
-**First focused commands:** after selecting the configured build directory,
-use `cmake --build <build-dir> --target librecad_offset_worker_kernel_tests`
-and run each named op-8 case above with `--reporter compact`. For the mixed
-fit path, build `librecad_tests` and run the named fit-point round-trip cases
-with the same reporter. Check the test count is nonzero. These commands are
-development selectors; the file-version, sanitizer and platform lanes remain
-the wider exit criteria in §§1–5.
+**First focused commands:** for cache policy, build
+`librecad_offset_worker_kernel_tests` and run each named op-8 selection with
+`--reporter compact`. For mixed-fit source characterization, build
+`librecad_fit_source_characterization_tests` and run
+`"[dxf][filter][spline][fit-points][mixed-control-fit][characterization]"`;
+that pinned A2.a target and CTest case are complete on SHA
+`a633902a3aa4256c1528f70d025f3e6cda366c6b`. For A2.b production file round
+trips, build `librecad_tests` and run the new named mixed-quadratic case plus
+the existing `[dxf][fit-points]` selection. Check each selector's case count
+is nonzero. These are development selectors; the file-version, sanitizer and
+platform lanes remain the wider exit criteria in §§1–5.
 
 **Fixture provenance correction:** the earlier scratch note described these
 cache carriers as macOS-written. The tracked evidence does not establish the
@@ -773,49 +780,71 @@ geometry without fixing an OS-specific admission count.
    Windows. Record hashes, selected cache, geometry and fallback outcome.
    Refusal must retain the saved visible net.
 
-## 2. Fit-source preservation and editing — 0.0% (0/24 milestones, 0/8 gates)
+## 2. Fit-source preservation and editing — 4.2% (1/24 milestones, 0/8 gates)
 
-The mixed quadratic witness in `/private/tmp/offset-3193-mixed-import-repro/`
-imports four controls, seven knots and five on-curve fit points as a refit;
-sampled nearest-locus discrepancy reaches about 0.615 drawing units, and
-unchanged DXF export loses the control net. This is sampled evidence, not a
-continuous bound. The separate quadratic fit-only fixture `6D` differs between
-independent DXF and DWG readers; see
-`/private/tmp/offset-3193-visual-comparison/spline_analysis.json`.
+The tracked mixed-quadratic witness
+`librecad/src/lib/filters/tests/testdata/offsetcurve_fit_repro/mixed-quadratic-control-fit.dxf`
+(SHA-256 `5d4a6ded4e2fb478f107f1fd3883b0c299159d075637a1ceb0fbcab3447ab869`)
+contains four raw controls, seven knots and five on-curve fit points. Its
+focused independent de Boor characterization passes on code SHA
+`a633902a3aa4256c1528f70d025f3e6cda366c6b`; current import creates a fit-driven
+entity with five generated controls while retaining five fit points. The
+20,001-to-4,001 sample comparison records directed nearest-polyline distances
+of `0.6153784861735268` and `0.615379536484223`, respectively. Treat those as
+sampled discrepancies, not continuous bounds. A prior unchanged DXF export
+receipt had zero control points and zero knots, but the complete production
+round trip remains to be promoted into A2.b. The separate fit-only reader
+disagreement and measurements remain in the historical investigation record
+at `/private/tmp/offset-3193-visual-comparison/spline_analysis.json`.
 
-### 2.1 Establish authority and preserve unchanged files — 0.0% (0/9 milestones, 0/3 gates)
+### 2.1 Establish authority and preserve unchanged files — 11.1% (1/9 milestones, 0/3 gates)
 
-**Entry:** authority and behavior for unavailable fit edits recorded. The
-deterministic witness can run before the decision. **Targets:**
-`RS_FilterDXFRW::addSpline`, the ordinary DXF writer and
-`librecad_tests` for `dxf_closed_spline_tests.cpp`. Start with the existing
-`Fit-point SPLINE intent survives DXF and DWG file round trips` and
-`Tangent-constrained quadratic fit SPLINE preserves DXF fit data and DWG control net`
-cases, then add the independent mixed-quadratic witness as a separate case.
-Compare the original net and attributes before any edit, after import, and
-after unchanged save/reopen. A sampled comparison must state its tolerance and
-must not be described as a continuous bound.
+**Entry:** A2.a's deterministic tracked witness, raw-field record and
+independent baseline are complete. Before implementing changed behavior, record
+the authority and unavailable-edit contract (A1) and bounded verification
+limits/refusal semantics (A3.a). **Targets:**
+`RS_FilterDXFRW::addSpline`, `writeSpline` / `writeSplinePoints` in
+`librecad/src/lib/filters/rs_filterdxfrw.cpp`, the focused
+`librecad_fit_source_characterization_tests` target, and production file cases
+in `librecad_tests` / `dxf_closed_spline_tests.cpp`. A2.b specifically needs
+the unchanged mixed-DXF import → export → production-reader reopen sequence.
+Compare original and reopened raw fields, active representation, retained fit
+intent, attributes and independently evaluated locus. A sampled comparison
+must state both sampling domains and must not be described as a continuous
+bound. Keep the existing fit-point and tangent-constrained cases as separate
+control rows.
 
 - Define which imported control net, knots, weights, fit points, tangents,
   closed/periodic state and parameters are authoritative; distinguish a binding
   of bytes from proof of geometric consistency. On uncertainty retain the
   exact file net and do not silently refit. Define explicit behavior when a
   fit edit cannot honor the chosen contract.
-- Turn the mixed witness into a regression at `RS_FilterDXFRW::addSpline` and
-  `writeSplinePoints` in `librecad/src/lib/filters/rs_filterdxfrw.cpp`, with
-  tests alongside `dxf_closed_spline_tests.cpp`. Check raw fields and an
-  independently evaluated locus before and after unchanged DXF and supported
-  DWG reopen; also test a genuine edit and stale or modified fit payload. The
-  unmerged deterministic DXF regression and independent oracle in
-  `/private/tmp/offset-3193-mixed-regression-evidence/` are red on the
-  baseline; incorporate the test with the fix, not by itself. Keep
-  the tangent-constrained quadratic case separate. Preserve layer, pen and
-  unrelated supported metadata. Include closed and periodic conversion.
-  For the mixed witness compare exact serialized fields separately from the
-  sampled locus test. Track which of fit-only, control-only and mixed data
-  becomes the active curve and which fit information remains available.
-  Run the proposed regression as `librecad_tests '[mixed-quadratic]'` once
-  incorporated, followed by `librecad_tests '[dxf][fit-points]'`.
+- A2.a is complete: its hash-pinned source, field values, independent evaluator,
+  current import characterization and exact-SHA focused test live under
+  `librecad/src/lib/filters/tests/`. Do not recreate this baseline. For A2.b,
+  first extend or complement the focused target with a production-reader
+  round-trip regression. Assert source raw controls, knots, weights, fit
+  points, tangents and tolerance; after import assert the active entity type,
+  generated control net and retained fit data; after unchanged export/reopen
+  compare the same fields, attributes (including layer and pen), entity count
+  and independent locus. The prior export receipt had zero controls and knots;
+  verify this on the current baseline before pinning the expected failure.
+  Keep exact serialized-field assertions distinct from sampled-locus checks;
+  record sample counts and directed errors, with no claim of continuous
+  equivalence. Then implement the narrow import/entity-state and writer changes
+  required by the chosen authority, keeping failing regression and fix in one
+  reviewable commit when appropriate. Re-run A2.a alongside A2.b so no-op
+  preservation does not silently regress.
+- Extend only after unchanged round-trip authority is established: retain
+  layer, pen and unrelated supported metadata; add fit-only, control-only,
+  mixed, tangent-constrained, closed and periodic rows; then genuine edit and
+  stale/modified payload rows under the recorded fit-edit contract. Existing
+  tangent-constrained and fit-point round-trip cases remain independent
+  controls. Focus first on `librecad_fit_source_characterization_tests` and
+  the new `librecad_tests '[mixed-quadratic]'` case; then run
+  `librecad_tests '[dxf][fit-points]'` and the affected supported DWG round
+  trips. Keep each mode's active curve, preserved intent, refusal behavior and
+  reopen outcome explicit.
 - Qualify a bounded verifier against degeneracy, overflow, fractional and
   high-origin curves, a tiny curve at `1e16`, stale or modified payloads and
   ambiguity. `/private/tmp/offset-3193-affine-proof/` and
