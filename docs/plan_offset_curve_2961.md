@@ -206,16 +206,17 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `8dc43d53c16ffd8b96b3b18f930127d27ddba490` / `90af4cee21523fdcfaf0e5edc8adb48035b5d131` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 6/9 (66.7%) | 0/12 (0.0%) | 3/9 (33.3%) | **9/63 (14.3%)** | Changed S1.c; no other milestone changed. Recorded exact-SHA Release and scoped ASan/UBSan results for `90af4cee21523fdcfaf0e5edc8adb48035b5d131`, updated the current-code behavior and evidence, and removed completed S1.c from remaining-work packets. Six Release selections passed (5,819; 52; 8,104; 14,302; 4,027; 2,919 assertions); three scoped sanitizer selections passed (8,104; 52; 2,919 assertions; leak detection disabled). `git diff --check` passed; no tests rerun for the plan-only commit. GitHub confirmed PR #3193 open/draft and mergeable at this SHA against base `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`. |
 | `921f8fe482356b4f59a88ba0405a6b1005c058f6` / `8dc43d53c16ffd8b96b3b18f930127d27ddba490` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 6/9 (66.7%) | 0/12 (0.0%) | 3/9 (33.3%) | **9/63 (14.3%)** | No milestone change. Recorded the full SHA and pushed state for the S1.c closeout snapshot, reconciled the prior local commits as published ancestors, and recorded PR base/head status. `git diff --check` passed; documentation-only, no tests rerun. Commit body reports all percentages unchanged. |
 | `cf5595604a383064891c494ff8fa817b51d3b82d` / `921f8fe482356b4f59a88ba0405a6b1005c058f6` — pushed S3 packet entry | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 6/9 (66.7%) | 0/12 (0.0%) | 3/9 (33.3%) | **9/63 (14.3%)** | No milestone change. Refreshed the S3 packet entry and per-commit progress procedure; `git diff --check` passed, documentation-only, no tests rerun. This is the pre-mirror implementation source SHA for the S3.a baseline below. |
-| `2199a1ecc3585121be9855e4bf7a924307aa3644` / `cf5595604a383064891c494ff8fa817b51d3b82d` — pushed implementation | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 7/9 (77.8%) | 0/12 (0.0%) | 3/9 (33.3%) | **10/63 (15.9%)** | Commit-body snapshot credited S3.a and left S3.b pending exact-SHA qualification. The later Release and scoped ASan/UBSan runs recorded below pass on this exact SHA; this plan update now credits S3.b, raising current evidence to 11/63 (17.5%). |
+| `2199a1ecc3585121be9855e4bf7a924307aa3644` / `cf5595604a383064891c494ff8fa817b51d3b82d` — pushed implementation | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 7/9 (77.8%) | 0/12 (0.0%) | 3/9 (33.3%) | **10/63 (15.9%)** | Commit-body snapshot credited S3.a and left S3.b pending exact-SHA qualification. The later Release and scoped ASan/UBSan runs recorded below pass on this exact SHA; a later plan update credited S3.b, raising cumulative evidence to 11/63 (17.5%). |
+| `65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e` / `8b313d7e1ed0113c2351b9767461921bf8fcd07b` — pushed test | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 8/9 (88.9%) | 0/12 (0.0%) | 3/9 (33.3%) | **11/63 (17.5%)** | No milestone change: added `[RS_Spline][mirror][wrapped]` for canonical wrapped and retained-source-flag spline reflection. Exact-commit Release and scoped ASan/UBSan `[RS_Spline]` each passed 5,240 assertions in 45 cases; the focused Release selection passed 1,208 assertions in one case. Logs: `/private/tmp/offset3193-s3c-rs-spline-release-65e78bd.log` (SHA-256 `548a31ffe7ca00ce7c85b2e4beff16bda8b1b2a486da54b03433fb48bb8bd971`) and `/private/tmp/offset3193-s3c-rs-spline-asan-65e78bd.log` (SHA-256 `a16040531051ff8c128c1d6c06ce21f28dcf2c25ad7c3685e09926dfd32e08fe`). Existing PR CI does not compile or select this mirror case; keep S3.c open until the focused target is wired into platform CI and passes on the resulting exact SHA. |
 
-The latest code commit's own progress line is an immutable per-commit snapshot:
-`2199a1ecc3585121be9855e4bf7a924307aa3644` reports S3.a complete and S3.b
-pending, at 10/63 (15.9%). After that commit, exact-SHA Release and scoped
-ASan/UBSan selections passed; this plan update records that evidence and raises
-the current cumulative status to S3.b complete, 11/63 (17.5%). The ledger
-retains the commit-body snapshot rather than rewriting history. The next
-plan-bearing commit records its own completion snapshot and exact parent; the
-following plan reconciliation adds that commit's full SHA to the ledger.
+The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
+with S3.a complete and S3.b pending. Exact-SHA Release and scoped ASan/UBSan
+results subsequently qualified S3.b. The later test commit
+`65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e` added the S3.c regression but
+correctly kept progress at 11/63 (17.5%) because its required platform CI was
+not yet running that test. The ledger preserves both commit-body snapshots;
+the active S3.c sub-plan below now names the missing CI work and the exact
+commit boundaries needed to finish qualification.
 
 **After every commit intended for the PR branch:** include a `Progress after this commit:` line
 in the commit body naming completed, reopened or unchanged milestone IDs and
@@ -398,7 +399,8 @@ useful, give that commit its own progress line and ledger row.
 
 | Order / packet | Milestones | Entry condition and smallest useful commit | Exit evidence and boundary |
 | --- | --- | --- | --- |
-| 1. S3.c — closed/derived/platform qualification | S3.c | Requires S3.b on exact code SHA `2199a1ecc3585121be9855e4bf7a924307aa3644`. Add the wrapped closed and retained-periodic source-flag mirror cases defined in §3, using `makeCanonicalWrappedData()` in the live `rs_spline_tests.cpp` and an independent same-parameter reflection comparison. | Check wrapped aliases, fit/tangent metadata, retained source flags, unchanged knots/weights, span and seam samples, and rebuilt display. Run the focused test in Release and scoped ASan/UBSan, then applicable supported-platform CI. Record exact test SHA, commands, build/compiler, assertion/case counts and geometry result before crediting S3.c. |
+| 1a. S3.c.2 — focused mirror target and platform CI | S3.c | The regression is complete in `65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e`; add a one-TU `librecad_spline_mirror_tests` target from `rs_spline_tests.cpp`, register its `[RS_Spline][mirror][wrapped]` CTest selector, and add it to the Linux and shared Windows target lists in `dwg-dxf-verify.yml`. | Locally configure/build the target, run the selector and confirm CTest discovery. On the pushed exact SHA, require focused pass outcomes on Ubuntu 24.04 x64, Windows 2022 x64 and Windows 11 ARM64. Record compiler, configuration, assertions, run/job identities and explicit macOS scope; Pixi install checks do not execute this regression. Keep S3.c open until all exact-SHA conditions pass. |
+| 1b. S3.c.3 — exact-SHA qualification and closeout | S3.c | Requires S3.c.2's pushed workflow candidate and passing applicable platform CI. Rebuild the same committed inputs for local Release and scoped ASan/UBSan evidence, then make one plan-bearing commit recording the test, CI and commit snapshots. | Record full SHA and parent, local commands/configurations, case and assertion counts, log hashes, exact workflow jobs and any platform limits. Credit S3.c only after all evidence passes; then update §3 to 9/9, overall to 12/63 and closed gates to 4/21. If CI fails or skips a platform, preserve 11/63 and specify the follow-up. |
 | 2. C1 / C2.a — cache decision and witness | C1.a–C1.c, C2.a | Maintainers choose authority, error/scale, topology/derivative and stale-cache behavior. In parallel, make the six-file witness reproducible and add policy-specific expected outcomes. | Attributable decision and field/hash-identified input set are recorded. A documentation/fixture commit can update progress, but does not claim implementation milestones. |
 | 3. C2 / C3.a — cache rule implementation | C2.b, C2.c, C3.a | Requires C1 decision and policy tests. Implement the chosen admission rule in `validateSourceCache`; keep fallback atomic and preserve unrelated schemas. | Signed-side, transform, fractional, high-origin, stale, reordered, malformed, near-material and degenerate cases match the decision. Run kernel and adjacent request/result/client tests. |
 | 4. C3.b/c — cache format and platform qualification | C3.b, C3.c | Requires the selected implementation and fresh cross-platform inputs. | Affected format/version selections pass; macOS-authored inputs are read, edited, undone/redone, saved and reopened on Linux and Windows with hashes, geometry and native/fallback outcomes. |
@@ -420,7 +422,7 @@ useful, give that commit its own progress line and ledger row.
 | 20. F2 — exact-head qualification | F2.a–F2.c | Requires a pushed candidate containing all accepted changes. | Required CI jobs and triggers, skips, profiles, artifacts, relocation, file-version, sanitizer and packaging results name the exact final SHA. Prior-head results count only when the gate permits source-equivalent evidence. |
 | 21. F3 — review and disposition | F3.a–F3.c | Requires behavior and evidence summaries for the candidate. | PR description states scope and remaining dispositions; human review is attributable; blocking findings are resolved or explicitly dispositioned on the reviewed SHA. |**Historical S1.c implementation chain:** exact implementation head
 `90af4cee21523fdcfaf0e5edc8adb48035b5d131`, published as an ancestor of the
-current code-bearing PR head `2199a1ecc3585121be9855e4bf7a924307aa3644`. The source/test
+S3 implementation baseline `2199a1ecc3585121be9855e4bf7a924307aa3644`. The source/test
 diff from characterization commit `e75b638fac6ced6e014903be2adbc69e78fa6a52`
 has SHA-256 `c73f4afc389bc0e99f851facabb8630cd76b3cfc4d0b447f953033a3eb7d8fa4`.
 The historical packet-entry head was
@@ -791,12 +793,14 @@ record whether each input retains editability or reopens as ordinary geometry.
 specified. **Targets:** `librecad/src/lib/engine/document/entities/rs_spline.cpp`,
 `lc_splinepoints.cpp`, `librecad/src/lib/engine/rs_vector.cpp` and the adjacent
 `librecad/src/lib/engine/document/entities/tests/rs_spline_tests.cpp` and
-`lc_splinepoints_tests.cpp`. Build the shared `librecad_tests` target for
-`[RS_Spline]`, `[LC_SplinePoints]` and the closed SPLINE file tests; both entity
-test files are compiled into that runner. S3.b's exact-SHA run already passed
-both broad entity selections in Release and scoped ASan/UBSan. S3.c should add
-the missing closed/periodic `RS_Spline::mirror` interaction coverage and
-platform evidence, not repeat completed selections as new milestone work.
+`lc_splinepoints_tests.cpp`. Build the shared `librecad_tests` target for the
+broad `[RS_Spline]`, `[LC_SplinePoints]` and closed SPLINE file selections. The
+S3.c regression itself is in `rs_spline_tests.cpp` and already passed the
+exact-commit local Release and scoped ASan/UBSan selections. Add the dedicated
+`librecad_spline_mirror_tests` micro target to the bounded platform workflow;
+do not rebuild the full runner in each CI lane or count the broad selections
+as new S3.c evidence. S3.c's remaining implementation is CI registration and
+exact-SHA platform qualification, not missing test coverage.
 Preserve the landed exact no-op, explicit control/weight/knot-vector edits,
 endpoint and covered identity/rounded-away transform cases. For rejected
 edits compare the complete state before and after. For accepted edits check
@@ -932,21 +936,39 @@ bounds, length and save/reopen where applicable.
 
 ### Section 3 commit sub-plans
 
-S1.a–S1.c, S2.a–S2.c, S3.a and S3.b are complete. Their decision, baseline,
-implementation and exact-SHA evidence is recorded above. Only S3.c remains in
-this actionable sub-plan. The S3 packet started at
-`cf5595604a383064891c494ff8fa817b51d3b82d`; implementation landed at
-`2199a1ecc3585121be9855e4bf7a924307aa3644`. Keep the S3.c qualification in a
-separate commit so its closed/derived/platform evidence has one exact SHA and
-can be credited independently. Avoid a permanent red-test commit unless it
-has independent review value. Every commit gets a progress body line; every
-subsequent plan reconciliation records its full SHA, parent, milestone delta,
-evidence and push state. A non-credit commit from the current state remains at
-11/63 (17.5% overall), §3 8/9 (88.9%), and 3/21 closed gates (14.3%).
+S1.a–S1.c, S2.a–S2.c, S3.a and S3.b are complete. Their decisions,
+implementation and exact-SHA evidence are recorded above. S3.c is split into
+three small commits: the focused regression is already pushed as
+`65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e`; the next commit adds a dedicated
+CTest target to the existing Linux/Windows bounded verification lane; the
+following planned commit records exact-SHA local and CI receipts and credits
+S3.c only if all exit conditions pass. This sequence keeps the test easy to
+review and uses the repository's existing micro-test and CTest mechanisms
+instead of compiling the full application test runner in every CI job.
 
-| Packet | Entry and implementation steps | Focused checks | Commit evidence |
+Current code facts used by this sub-plan:
+
+- `rs_spline_tests.cpp` already contains `makeCanonicalWrappedData()` and
+  `makeNoncanonicalWrappedData()`. The landed test uses both, and an open
+  spline with retained closed/periodic flags; it checks data preservation,
+  aliases, constrained tangents, bounds, display endpoints, same-parameter
+  reflected locus and first-derivative reflection at each nonzero knot span.
+- `add_librecad_filter_micro_test(target, source)` in `CMakeLists.txt` builds
+  one LibreCAD-linked Catch2 translation unit. The existing bounded DWG/DXF
+  workflow configures `BUILD_TESTS=ON` and
+  `LIBRECAD_REGISTER_INTEGRATION_TESTS=ON`, but does not currently build
+  `rs_spline_tests.cpp`. Its CTest run therefore cannot qualify S3.c yet.
+- The DWG/DXF workflow's applicable native test matrix is Ubuntu 24.04 x64,
+  Windows 2022 x64 and Windows 11 ARM64. The five-platform Pixi workflow builds
+  and checks installation, but does not run Catch2 tests; treat its macOS lanes
+  as package-build evidence, not S3.c mirror-test coverage. Record that scope
+  explicitly when assessing the platform exit condition.
+
+| Commit step | Status / progress snapshot | Exact implementation and smallest useful diff | Required checks and exit evidence |
 | --- | --- | --- | --- |
-| S3.c — closed/derived and platform qualification | Requires S3.b and exact-SHA baseline `2199a1ecc3585121be9855e4bf7a924307aa3644`. Add a focused case beside current spline entity tests using `makeCanonicalWrappedData()` from `rs_spline_tests.cpp`; this fixture has wrapped controls, rational weights, fit points and constrained tangents. Add a second open spline case with retained `m_closedFlag`/`m_periodicFlag` set when these source flags need coverage; there is no `isPeriodic()` accessor or periodic `SplineType`. Verify `RS_Spline::mirror` leaves degree, type, flags, weights and both knot vectors unchanged; reflects control/fit points and constrained tangents; preserves wrapped aliases; and rebuilds display children. | Use `[RS_Spline]` from `librecad_tests` in Release and scoped ASan/UBSan. Compare mirrored `getPointAt(t)` against an independent reflection of the pre-mirror evaluation at the same parameter, sampling every nonzero knot span, repeated-knot left/right limits and the closed seam. Check `savedOpenKnots`, bounds, display children and representative tangent directions. The `[LC_SplinePoints]`, alias-transform, `[mirror][fenv]` and per-thread sentinel cases already passed on the S3.b SHA; rerun only if S3.c changes their inputs. Run applicable supported-platform CI against the exact candidate SHA. | Record the focused case name/tag, exact code/test SHA, OS/compiler/build flags, target build and test commands, nonzero assertion/case counts, independent locus/seam result, Release/sanitizer/CI outcomes and explicit platform limitations. Credit S3.c only when the new closed/retained-periodic interaction witness and required platform evidence pass; this closes S3 and §3 at 9/9 only if all other detailed S3 exit conditions are satisfied. |
+| S3.c.1 — geometry regression | **Complete**, commit `65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e`; unchanged at 11/63 (17.5%), §3 8/9 (88.9%), 3/21 gates (14.3%). | Add `[RS_Spline][mirror][wrapped]` beside existing mirror tests. The canonical fixture must retain a continuous wrapped seam; the accepted noncanonical repeated-knot input must preserve its pre-existing seam gap. Keep the asymmetric x-axis reflection oracle independent from production mirroring. | Exact-commit Release and scoped ASan/UBSan `[RS_Spline]` passed 5,240 assertions in 45 cases; focused Release selection passed 1,208 assertions in one case. Log hashes are in the 65e ledger row. This proves local behavior only; no platform CI credit. |
+| S3.c.2 — focused target and CI wiring | **Next**; expected progress remains 11/63 (17.5%), §3 8/9 (88.9%), 3/21 gates (14.3%). | Register `librecad_spline_mirror_tests` with `add_librecad_filter_micro_test` using only `rs_spline_tests.cpp`. Under `LIBRECAD_REGISTER_INTEGRATION_TESTS`, add a CTest case invoking `[RS_Spline][mirror][wrapped] --reporter compact`, with source working directory, `QT_QPA_PLATFORM=offscreen` and a 120-second timeout. Add the target to the Linux and shared Windows target lists in `.github/workflows/dwg-dxf-verify.yml`; rely on the existing `ctest --output-on-failure` step so the selector is exercised on Ubuntu x64, Windows x64 and Windows ARM64. | Reconfigure and build only the new target locally, run its focused selector and CTest registration, then record `ctest -N` confirmation. After push, inspect all three exact-SHA jobs and verify the named test ran with nonzero assertions in each. Existing Pixi install/build does not substitute for this test. Keep all S3.c milestones open until exact-SHA local and platform outcomes are recorded. |
+| S3.c.3 — exact-SHA qualification and plan closeout | **Pending S3.c.2 CI**; progress changes only after required evidence passes. | Use the pushed S3.c.2 code/workflow SHA as the candidate; a documentation-only plan commit follows it and does not change test inputs. Record the full SHA and immediate parent, current PR head, applicable workflow runs/jobs, commands and limitations. | Rebuild and run the focused case and full `[RS_Spline]` selection in Release and scoped ASan/UBSan from the exact code SHA. Require successful Linux x64, Windows x64 and Windows ARM64 focused CI jobs. Record assertion/case counts, compiler/build modes and log hashes. Then credit S3.c, update §3 to 9/9 (100.0%), overall to 12/63 (19.0%) and gates to 4/21 (19.0%); append the commit rows and update the remaining-work register. If any platform result is skipped or fails, keep S3.c open and state the required follow-up instead of claiming qualification. |
 
 ## 4. Acceptance and disposition — 0.0% (0/12 milestones, 0/4 gates)
 
