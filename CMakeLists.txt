@@ -2978,6 +2978,7 @@ if (BUILD_TESTS)
         librecad/src/lib/filters/tests/lc_hatch_export_tests.cpp
         librecad/src/lib/filters/tests/lc_export_commit_tests.cpp
         librecad/src/lib/filters/tests/lc_attribute_export_tests.cpp
+        librecad/src/lib/filters/tests/lc_offset_fit_source_characterization_tests.cpp
         librecad/src/lib/filters/tests/dxf_closed_spline_tests.cpp
         librecad/src/lib/filters/tests/lc_hatch_closed_spline_export_tests.cpp
         librecad/src/lib/filters/tests/jww_import_tests.cpp
@@ -3932,6 +3933,10 @@ if (BUILD_TESTS)
         librecad_spline_mirror_tests
         librecad/src/lib/engine/document/entities/tests/rs_spline_tests.cpp)
 
+    add_librecad_filter_micro_test(
+        librecad_fit_source_characterization_tests
+        librecad/src/lib/filters/tests/lc_offset_fit_source_characterization_tests.cpp)
+
     # Exercise the hatch geometry without building the complete test suite.
     add_librecad_filter_micro_test(
         librecad_hatch_tests
@@ -4464,6 +4469,14 @@ if (BUILD_TESTS)
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS spline-mirror TIMEOUT 120)
+        add_test(NAME librecad_fit_source_characterization_tests
+            COMMAND $<TARGET_FILE:librecad_fit_source_characterization_tests>
+                "[dxf][filter][spline][fit-points][mixed-control-fit][characterization]"
+                --reporter compact)
+        set_tests_properties(librecad_fit_source_characterization_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS spline-fit-source TIMEOUT 120)
         add_test(NAME librecad_dimension_clipboard_tests
             COMMAND $<TARGET_FILE:librecad_dimension_clipboard_tests> "[clipboard]" --reporter compact)
         set_tests_properties(librecad_dimension_clipboard_tests PROPERTIES
