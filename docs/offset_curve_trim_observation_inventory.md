@@ -147,6 +147,31 @@ that can be fixed and regression-tested. The durable receipts are the
 [historical selector inventory](testdata/offset_curve_trim_triage_20261129/trace-shared13-inventory.json),
 and [current manifest/log](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m12-shared13.json).
 
+### M-13 historical/current comparison
+
+Both observations identify ellipse profile 12, cutter first (`ellipseFirst =
+false`), row 24. The historical failure came from the seed-3193 randomized
+104-case sanitizer lane after 83 prior cases. Current Release evidence passes
+the pinned row alone and includes that row in the ellipse action case of the
+ordered 13-case replay, but that replay does not preserve the historical 83-
+case prefix.
+
+| Field | Historical shared-process failure | Current PR-candidate replays |
+| --- | --- | --- |
+| Source and binaries | Merged-source ASan/UBSan test SHA-256 `13c5c1712ad8261f30247a0426a87c05b773efa2cb6879b798d404629a62525a`; worker SHA-256 `4192299a53d323e322273e2889b38fd4608c5d7e026ba1de645f8f28edd9897d`. The copied report does not identify the exact built source SHA. | Code SHA `bf942592be1d327e58360cee2e3b0152c86db4df`; Release test SHA-256 `706552f8078051318dde9d14ad3f36f1da3ea2637ca3f87895bb2402fbd08919`; worker SHA-256 `492e602c521ab71d6b2673b67ea0528af30c195db913f2d8acdfc191085c7b03`. |
+| Selection/order | `Filters: [lc-offsetcurve] [trim-action]`, seed 3193; 83 cases passed before the 84th reached case failed. Twenty of the 104 cases were not reached. | The isolated `ellipse --profile 24` run passed 1 case / 154 assertions. The ordered shared Release run also selected the same ellipse action Catch case unpinned; its current source loops all 76 profile/order rows, including row 24, and the 13-case selection passed. Its preceding 12 cases are not the historical randomized 83-case prefix. |
+| Row and outcome | `profile = 12`, `ellipseFirst = false`, `row = 24`; Update reported one updated and zero refused, then the preview was empty. The enclosing result was `TimedOut`, last client status `Completed`; 583,465/583,466 assertions passed. | `LC_OFFSET_TRIM_TYPED_ELLIPSE_ROW` was unset in the shared replay, so the case exercised the full profile/order loop. The pinned row-24 Release profile passed 154 assertions; the ordered shared run passed 13 cases / 32,761 assertions in 188.701 s. |
+
+The current receipts establish non-reproduction for the pinned row and within a
+different shared selection. They do not match the historical sanitizer build
+or its 83-case prefix, so they do not identify why the old run failed. Keep
+M-13 open until an attributable accepted disposition or a reproduced defect
+with a passing fix and regression is recorded. The historical report and
+known sanitizer binary hashes are linked above; the current profile receipt is
+[here](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m13-ellipse-profile-24.json)
+and the ordered shared receipt is
+[here](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m12-shared13.json).
+
 These current-candidate passes are durable comparison receipts. They
 do not reproduce or explain the historical failures, do not replace the
 original shared-run evidence, do not qualify sanitizer or unpinned inventory
