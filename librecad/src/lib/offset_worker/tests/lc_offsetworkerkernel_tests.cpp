@@ -2712,6 +2712,109 @@ TEST_CASE("offset worker op8 refuses reordered and malformed caches atomically",
     expectRefusal(malformedKnots, "truncated knot vector");
 }
 
+TEST_CASE("offset worker op8 admits exact zero-scale caches but refuses any control drift",
+          "[lc-offsetcurve][worker-kernel][source-cache][degenerate]") {
+    // Local-frame ellipse offsetting is stable here, but translating the small
+    // generated cache back to this world origin rounds every control to the
+    // same representable coordinate. The zero-bbox rule must therefore allow
+    // exact serialized equality only.
+    const LC_OffsetSourceDefinition definition{
+        LC_OffsetSourceGeometry{RS_EllipseData{{1e16, -1e16}, {.25, 0}, .5, 0, 0, false}},
+        .125, 1e-4, false};
+    const auto generatedReply = LC_OffsetWorkerKernel::run(
+        req::Request{token, req::GenerateSource{definition, {}}});
+    const auto& generated = native(generatedReply, 7);
+    INFO("engine=" << (generated.engineStatus ? int(*generated.engineStatus) : -1)
+         << " ordinary=" << int(generated.ordinaryStatus)
+         << " refusal=" << int(generated.refusal));
+    REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
+    REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
+    RS_SplineData canonical;
+    REQUIRE(LC_OffsetWorkerSourceCache::combine(generated.ordinary, canonical));
+    REQUIRE(canonical.controlPoints.size() >= 2);
+    const auto sameXY = [](const RS_Vector& a, const RS_Vector& b) {
+        return a.x == b.x && a.y == b.y;
+    };
+    for (const auto& point : canonical.controlPoints)
+        CHECK(sameXY(point, canonical.controlPoints.front()));
+
+    const req::Request exactRequest{token,
+        req::ValidateSourceCache{canonical, definition, {}}};
+    const auto exactReply = LC_OffsetWorkerKernel::run(exactRequest);
+    const auto& exact = native(exactReply, 8);
+    CHECK(exact.refusal == LC_OffsetCurveRefusal::None);
+    CHECK(exact.changed);
+    CHECK_FALSE(exact.curve);
+
+    auto drifted = canonical;
+    drifted.controlPoints.front().x = std::nextafter(
+        drifted.controlPoints.front().x, std::numeric_limits<double>::infinity());
+    const auto before = RS_Spline::geometryFingerprint(drifted);
+    const req::Request driftRequest{token,
+        req::ValidateSourceCache{drifted, definition, {}}};
+    const auto driftReply = LC_OffsetWorkerKernel::run(driftRequest);
+    const auto& refused = native(driftReply, 8);
+    CHECK(refused.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
+    CHECK_FALSE(refused.changed);
+    CHECK_FALSE(refused.curve);
+    CHECK(RS_Spline::geometryFingerprint(drifted) == before);
+}
+
+TEST_CASE("offset worker op8 refuses repeated-knot topology changes without mutating the saved net",
+          "[lc-offsetcurve][worker-kernel][source-cache][refusal][topology]") {
+    const LC_OffsetSourceDefinition definition{
+        LC_OffsetSourceGeometry{RS_CircleData{{0, 0}, 2}}, .25, 1e-4, false};
+    const auto generatedReply = LC_OffsetWorkerKernel::run(
+        req::Request{token, req::GenerateSource{definition, {}}});
+    const auto& generated = native(generatedReply, 7);
+    REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
+    REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
+    REQUIRE(generated.ordinary.size() == 1);
+    REQUIRE(std::holds_alternative<RS_SplineData>(generated.ordinary.front()));
+    const RS_SplineData canonical = std::get<RS_SplineData>(generated.ordinary.front());
+    REQUIRE(canonical.degree == 3);
+
+    struct KnotRun { std::size_t first; std::size_t last; double value; };
+    std::vector<KnotRun> runs;
+    for (std::size_t i = 0; i < canonical.knotslist.size();) {
+        std::size_t end = i + 1;
+        while (end < canonical.knotslist.size() && canonical.knotslist[end] == canonical.knotslist[i]) ++end;
+        runs.push_back({i, end, canonical.knotslist[i]});
+        i = end;
+    }
+    REQUIRE(runs.size() >= 5);
+    RS_SplineData changedTopology = canonical;
+    bool changedMultiplicity = false;
+    // Transfer one knot from an interior run to its next interior run. The
+    // resulting multiplicity stays within degree+1 while changing topology.
+    for (std::size_t i = 1; i + 2 < runs.size(); ++i) {
+        const bool firstIsInterior = runs[i].value != canonical.knotslist.front() &&
+                                     runs[i].value != canonical.knotslist.back();
+        const bool nextIsInterior = runs[i + 1].value != canonical.knotslist.front() &&
+                                    runs[i + 1].value != canonical.knotslist.back();
+        if (!firstIsInterior || !nextIsInterior || runs[i].last - runs[i].first < 2 ||
+            runs[i + 1].last - runs[i + 1].first >= canonical.degree + 1) continue;
+        changedTopology.knotslist[runs[i].last - 1] = runs[i + 1].value;
+        changedMultiplicity = true;
+        break;
+    }
+    REQUIRE(changedMultiplicity);
+    CHECK(changedTopology.knotslist != canonical.knotslist);
+    RS_Spline structurallyValid{nullptr, changedTopology};
+    REQUIRE(structurallyValid.validate());
+    CHECK(changedTopology.controlPoints == canonical.controlPoints);
+
+    const auto before = RS_Spline::geometryFingerprint(changedTopology);
+    const req::Request request{token,
+        req::ValidateSourceCache{changedTopology, definition, {}}};
+    const auto reply = LC_OffsetWorkerKernel::run(request);
+    const auto& refused = native(reply, 8);
+    CHECK(refused.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
+    CHECK_FALSE(refused.changed);
+    CHECK_FALSE(refused.curve);
+    CHECK(RS_Spline::geometryFingerprint(changedTopology) == before);
+}
+
 TEST_CASE("offset worker op8 admits bounded drift for transformed fractional sources",
           "[lc-offsetcurve][worker-kernel][source-cache][transform][fractional]") {
     const RS_Vector fractionalStart{0.125, -2.75};
