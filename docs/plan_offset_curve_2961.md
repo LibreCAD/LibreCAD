@@ -34,7 +34,7 @@ the product as implemented. The numbered gates track the remaining work.
 | Snapshot | Verified revision | Role |
 | --- | --- | --- |
 | Draft PR #3193, before rebase | `00a316a7b` (parent `e9f34e45b`) | Head confirmed through GitHub immediately before rebase; base was `b7bd6b692804bb657b050c6a5652a231d3b566b6`. |
-| Rebased code candidate, local | `52825ab20` (parent `acbc4167f`) | Rebased with `--rebase-merges` onto the freshly fetched master `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`. Local verification is complete; force-with-lease publication is pending. |
+| Rebased code candidate, historical local preparation | `52825ab20` (parent `acbc4167f`) | Rebased with `--rebase-merges` onto master `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`; subsequently published as `474a6124d`. |
 | Draft PR #3193, rebased code published | `474a6124d` (parent `52825ab20`) | First published code head after the rebase; the following plan-only commits update its ledger. |
 | S2.a/S2.b packet entry PR head | `04fe0a79e9f46c88454afac441010d109eeeeed3` (parent `b4a87807c96921d98f432b6d79c38b34f1d40d81`) | Plan-only update added the per-commit ledger rule. This is the implementation packet's entry head. |
 | S2.a/S2.b implementation head | `9c57e4383d0b63e44d49cca897e78b8597cb554a` (parent `04fe0a79e9f46c88454afac441010d109eeeeed3`) | Pushed display component fix and regressions; scoped sanitizer evidence is recorded below. |
@@ -44,6 +44,7 @@ the product as implemented. The numbered gates track the remaining work.
 | S1.c characterization head | `e75b638fac6ced6e014903be2adbc69e78fa6a52` (parent `2c473f282e3f45369941184169650495e4fecbd1`) | Local failing-baseline witness for edited wrapped-spline file persistence; the 14 failures isolate the noncanonical-tail round-trip defect. |
 | S1.c implementation and exact-tree qualification head | `90af4cee21523fdcfaf0e5edc8adb48035b5d131` (parent `e75b638fac6ced6e014903be2adbc69e78fa6a52`) | Codec and format-matrix implementation, published as an ancestor of PR plan head `8dc43d53c16ffd8b96b3b18f930127d27ddba490`. Exact-SHA Release and scoped ASan/UBSan selections pass. |
 | S1.c completion plan head | `8dc43d53c16ffd8b96b3b18f930127d27ddba490` (parent `90af4cee21523fdcfaf0e5edc8adb48035b5d131`) | Plan-only commit recorded S1.c completion and 9/63 progress. GitHub confirmed PR #3193 open/draft, mergeable, base `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`. |
+| Current PR plan head at this update | `921f8fe482356b4f59a88ba0405a6b1005c058f6` (parent `8dc43d53c16ffd8b96b3b18f930127d27ddba490`) | Published plan-only snapshot; current baseline is 9/63 milestones (14.3%), §3 6/9 (66.7%), and 3/21 gates (14.3%). The next planned code slice is S3 mirror behavior. |
 | Pre-rebase backup ref | `00a316a7b40cc11627798c28fbb931d72c5a12fd` | Preserved locally as `codex/offset-2961-pre-rebase-00a316a7` for SHA mapping and rollback. |
 | Desktop worktree | `5741be24282fcb47ea920fad24f45653fa75dea1` | Ancestor of the PR head. Its local remote-tracking branch is at the intermediate `8e2b74571`; do not use it as the implementation checkout. |
 | GitHub master | `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` | Freshly fetched from GitHub on 2026-12-01 for this rebase. |
@@ -151,8 +152,13 @@ remain under their original measure. Do not infer historical milestone counts.
 | 5. Final candidate and review | 3/9 | 33.3% | Gates F1–F3 in §5. |
 | **Overall closeout** | **9/63** | **14.3%** | Sum of §1, §§2.1–2.3 and §§3–5. |
 
-The fetched PR packet-entry head is `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d`; it is a plan-only child of code commit `f3685807a6c1a0bf8128185311f7556a41f081f5`. The local S1.c branch contains plan commit `2c473f282e3f45369941184169650495e4fecbd1`, characterization commit `e75b638fac6ced6e014903be2adbc69e78fa6a52`, and implementation commit `90af4cee21523fdcfaf0e5edc8adb48035b5d131`. The latter passed the exact-SHA Release and scoped sanitizer selections recorded below. These commits form a fast-forward chain from the fetched packet-entry head. S1.b now
-defines and implements the wrapped-closed `setKnot` contract. Release and scoped
+The S1.c packet-entry head `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d` and
+its implementation chain are historical snapshots now published as ancestors
+of the current PR head. The current code/plan baseline is
+`921f8fe482356b4f59a88ba0405a6b1005c058f6`; S1.c code remains at
+`90af4cee21523fdcfaf0e5edc8adb48035b5d131` and its exact-SHA evidence is
+recorded below. S1.b defines and implements the wrapped-closed `setKnot`
+contract. Release and scoped
 ASan/UBSan overlay builds each passed `[RS_Spline]` with 4,027 assertions in 43
 cases and `[curve-offset][d1][persistence][r12]` with 2,919 assertions in 7
 cases; leak detection was disabled for the sanitizer run. The tests cover full
@@ -197,6 +203,7 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `e75b638fac6ced6e014903be2adbc69e78fa6a52` / `2c473f282e3f45369941184169650495e4fecbd1` — local at creation; now pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 5/9 (55.6%) | 0/12 (0.0%) | 3/9 (33.3%) | **8/63 (12.7%)** | No milestone change. Added rational-weight capture and the edited wrapped-spline save/reopen characterization. On source tree `ac902bcf59094e313444aadc9fbdf95f95a31fac`, `./librecad_tests '[knot-edit]' --reporter compact --durations yes` produced 1 case / 815 assertions: 801 passed, 14 failed for the edited noncanonical tail. Reopen changed controls 8→11, knots 12→15, weights 8→11, bounds and child count; max sampled locus distance was 1.10290643633691654. Export SHA-256 `cbe0d20b5a8a4d2aa0576060283d5f8634dd8bb57eff3f911442a93b55437fbb`; baseline log SHA-256 `820911e8f3f50b9e9397eb96f3c68d1eabfc8c0dd8814483513a74f7ee7e99d2`, at `/private/tmp/offset-3193-s1c-baseline-2c473f282.log`. Expected pre-fix failure; commit body records unchanged progress. |
 | `90af4cee21523fdcfaf0e5edc8adb48035b5d131` / `e75b638fac6ced6e014903be2adbc69e78fa6a52` — local at creation; now pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 5/9 (55.6%) | 0/12 (0.0%) | 3/9 (33.3%) | **8/63 (12.7%)** | No milestone change. Added the reserved `LIBRECAD_SPLINE_RAW_NET` version-1 reader/writer marker and edited DXF/DWG persistence matrix. Exact-commit Release passed `[knot-edit]` (5,819 assertions), marker controls (52), periodic round trips (8,104), broader spline round trips (14,302), `[RS_Spline]` (4,027), and R12 requalification (2,919). Exact-commit ASan/UBSan passed periodic (8,104), marker controls (52), and R12 (2,919); leak detection was disabled. Output manifest SHA-256 `4bf62271619a093a07c94a1747d5155d8dc2ea9422b13262b617199a2cf586a5`. Commit body reports unchanged progress; S1.c is credited only in the following plan-bearing commit after these exact-tree results are reconciled. |
 | `8dc43d53c16ffd8b96b3b18f930127d27ddba490` / `90af4cee21523fdcfaf0e5edc8adb48035b5d131` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 6/9 (66.7%) | 0/12 (0.0%) | 3/9 (33.3%) | **9/63 (14.3%)** | Changed S1.c; no other milestone changed. Recorded exact-SHA Release and scoped ASan/UBSan results for `90af4cee21523fdcfaf0e5edc8adb48035b5d131`, updated the current-code behavior and evidence, and removed completed S1.c from remaining-work packets. Six Release selections passed (5,819; 52; 8,104; 14,302; 4,027; 2,919 assertions); three scoped sanitizer selections passed (8,104; 52; 2,919 assertions; leak detection disabled). `git diff --check` passed; no tests rerun for the plan-only commit. GitHub confirmed PR #3193 open/draft and mergeable at this SHA against base `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`. |
+| `921f8fe482356b4f59a88ba0405a6b1005c058f6` / `8dc43d53c16ffd8b96b3b18f930127d27ddba490` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 6/9 (66.7%) | 0/12 (0.0%) | 3/9 (33.3%) | **9/63 (14.3%)** | No milestone change. Recorded the full SHA and pushed state for the S1.c closeout snapshot, reconciled the prior local commits as published ancestors, and recorded PR base/head status. `git diff --check` passed; documentation-only, no tests rerun. Commit body reports all percentages unchanged. |
 
 **After every commit intended for the PR branch:** include a `Progress after this commit:` line
 in the commit body naming completed, reopened or unchanged milestone IDs and
@@ -240,8 +247,9 @@ reopen it and record 0/63 for the later commit.
 Copy a ledger row for each commit intended for the PR branch. A commit cannot
 record its own final SHA in its tree, so its commit-body progress line is the
 immediate record and the next plan-bearing commit adds the full SHA, parent,
-state, counts and evidence to this table. Keep the summary at the current
-branch head and do not create a ledger-only commit after every implementation
+state, counts and evidence to this table. Keep the summary at the latest
+ledgered plan head; commit bodies carry current progress for commits since
+that snapshot. Do not create a ledger-only commit after every implementation
 step; include all intervening commit rows in the next planned commit. Record
 `none` when milestone status did not change.
 
@@ -262,10 +270,33 @@ be reopened by a later commit; record the resulting lower counts for that
 commit instead of preserving a stale percentage.
 
 The post-commit ledger lives in this plan. A commit cannot contain its own
-final SHA or future CI results, so use its commit-body progress line
-immediately and add its full SHA and evidence in the next plan edit. The
-final-candidate gates use the actual final head, not an earlier passing head
-or a locally prepared merge.
+final SHA or future CI results, so its commit-body line is the immediate
+progress record; add its full SHA and evidence to the next plan edit. The
+branch's latest commit-body line is authoritative between plan edits. Keep the
+summary table at the latest ledgered plan head and list every intervening
+commit in the next substantive plan update. This avoids an extra ledger-only
+commit after each implementation commit while still making progress explicit
+for every commit. Final-candidate gates use the actual final head, not an
+earlier passing head or a locally prepared merge.
+
+Use this short procedure for each commit:
+
+1. Start from the current 63-milestone counts and mark any acceptance evidence
+   invalidated by the diff as reopened for this SHA.
+2. Credit only checklist items whose exit conditions already have durable
+   evidence on this commit or on still-applicable tested inputs. A commit that
+   adds code without its required passing evidence leaves that milestone
+   unchanged; a no-op or documentation commit still repeats the same counts.
+3. Recompute section percentages, §2 total, overall percentage and closed-gate
+   percentage using the denominators below. Never round intermediate ratios;
+   round the displayed result to one decimal place.
+4. Put the complete progress line in the commit body. Name the tested SHA,
+   exact command and result whenever evidence changes; for plan-only commits
+   write `documentation-only; no tests rerun` and identify which previously
+   tested SHA remains applicable.
+5. At the next plan edit, append this commit's full SHA, parent, local/pushed
+   state, counts and evidence to the ledger, refresh the summary/checklist, and
+   preserve every earlier snapshot. Progress can rise or fall on each commit.
 
 ### Milestone checklist and commit boundaries
 
@@ -340,15 +371,16 @@ This register contains remaining implementation packets only; completed
 packet evidence stays in the milestone ledger and section status. The gate
 checklists remain the source of truth for acceptance. A packet is not complete
 because its commit exists; close only the listed milestones whose full exit
-conditions have passed. If a packet must span multiple commits, write the
-progress line and ledger row for each commit, including commits that only add
-a failing regression, fixture, decision record or platform receipt.
+conditions have passed. For speed, keep the red regression local while
+implementing when contract and fix are small enough to review together. If a
+test-only, fixture, decision, code or platform-evidence commit is independently
+useful, give that commit its own progress line and ledger row.
 
 | Order / packet | Milestones | Entry condition and smallest useful commit | Exit evidence and boundary |
 | --- | --- | --- | --- |
-| 1. S3.a — mirror contract | S3.a | Independent of S1/S2. Resolve fixed-axis, signed-zero, rounded-away, aliasing, exception-flag and derived-state expectations before changing implementation. | Attributable contract and named baseline observations exist for every edge case. Experiments alone do not close the milestone. |
-| 2. S3.b — mirror implementation | S3.b | Requires S3.a. Make the smallest implementation that meets the selected behavior and preserves derived spline updates. | Fixed-axis and nontrivial mirror tests pass with alias, signed-zero, rounded-away and failure-state checks; record Release and sanitizer outcomes. |
-| 3. S3.c — mirror qualification | S3.c | Requires S3.b. Exercise closed-fit and affected derived types/builds. | Compare fit data and locus; record OS/compiler/build, exact test selection and any accepted limitation. |
+| 1. S3.a — mirror contract and baseline | S3.a | Independent of S1/S2. Map current code and test paths below; resolve fixed-axis/no-op, signed-zero, rounded-away, degenerate-axis, alias/reference, constrained-tangent, derived-state and FP exception expectations before production changes. | Attributable contract and named baseline observations exist for each input class. Prefer a local red regression paired with the fix; do not credit implementation from a contract or experiment alone. |
+| 2. S3.b — mirror implementation and regressions | S3.b | Requires S3.a. Change only the paths demonstrated by the witness; land regression and fix together when reviewable. Preserve virtual update behavior for non-no-op and derived-type paths. | Fixed-axis, nontrivial, rounded-away, degenerate and alias cases pass with stored-state, geometry, bounds/length, tangent and FP checks; exact-SHA Release and scoped sanitizer outcomes are recorded. |
+| 3. S3.c — closed/derived/platform qualification | S3.c | Requires S3.b. Reuse the same fixtures for closed-fit and derived spline paths on available candidate platforms/builds. | Fit data and independent locus comparisons name OS/compiler/build, exact selections, nonzero assertion counts and any explicit limitation. |
 | 4. C1 / C2.a — cache decision and witness | C1.a–C1.c, C2.a | Maintainers choose authority, error/scale, topology/derivative and stale-cache behavior. In parallel, make the six-file witness reproducible and add policy-specific expected outcomes. | Attributable decision and field/hash-identified input set are recorded. A documentation/fixture commit can update progress, but does not claim implementation milestones. |
 | 5. C2 / C3.a — cache rule implementation | C2.b, C2.c, C3.a | Requires C1 decision and policy tests. Implement the chosen admission rule in `validateSourceCache`; keep fallback atomic and preserve unrelated schemas. | Signed-side, transform, fractional, high-origin, stale, reordered, malformed, near-material and degenerate cases match the decision. Run kernel and adjacent request/result/client tests. |
 | 6. C3.b/c — cache format and platform qualification | C3.b, C3.c | Requires the selected implementation and fresh cross-platform inputs. | Affected format/version selections pass; macOS-authored inputs are read, edited, undone/redone, saved and reopened on Linux and Windows with hashes, geometry and native/fallback outcomes. |
@@ -369,16 +401,17 @@ a failing regression, fixture, decision record or platform receipt.
 | 21. U4 — macOS package | U4.a–U4.c | Requires final source SHA and release owner/macOS 14.4 operator. | Package/helper hashes, mounted runtime, installed launch and worker-backed edit/save/reopen are recorded. |
 | 22. F2 — exact-head qualification | F2.a–F2.c | Requires a pushed candidate containing all accepted changes. | Required CI jobs and triggers, skips, profiles, artifacts, relocation, file-version, sanitizer and packaging results name the exact final SHA. Prior-head results count only when the gate permits source-equivalent evidence. |
 | 23. F3 — review and disposition | F3.a–F3.c | Requires behavior and evidence summaries for the candidate. | PR description states scope and remaining dispositions; human review is attributable; blocking findings are resolved or explicitly dispositioned on the reviewed SHA. |
-**Current local S1.c candidate:** branch `codex/offset3193-s1c-plan`, exact
-implementation head `90af4cee21523fdcfaf0e5edc8adb48035b5d131`. The source/test
+**Historical S1.c implementation chain:** exact implementation head
+`90af4cee21523fdcfaf0e5edc8adb48035b5d131`, published as an ancestor of the
+current PR head `921f8fe482356b4f59a88ba0405a6b1005c058f6`. The source/test
 diff from characterization commit `e75b638fac6ced6e014903be2adbc69e78fa6a52`
 has SHA-256 `c73f4afc389bc0e99f851facabb8630cd76b3cfc4d0b447f953033a3eb7d8fa4`.
-The fetched PR packet-entry head remains
+The historical packet-entry head was
 `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d`; the local commits form a linear
-fast-forward candidate from that point. Exact-SHA Release and sanitizer results
-are recorded below. This
-plan-bearing commit closes S1.c, moving current closeout to 9/63 (14.3%), §3
-6/9 (66.7%), and 3/21 closed gates (14.3%).
+fast-forward chain from that point. Exact-SHA Release and sanitizer results are
+recorded below. The plan-bearing commit `8dc43d53` closed S1.c, moving closeout
+to 9/63 (14.3%), §3 6/9 (66.7%), and 3/21 closed gates (14.3%); later plan
+commit `921f8fe` carried that snapshot without changing milestone status.
 
 S1.a/S1.b and S2.a/S2.b/S2.c are complete; S3 remains open. The mutation entry
 point is `RS_Spline::setKnot` in
@@ -797,32 +830,43 @@ bounds, length and save/reopen where applicable.
   refusal at 4,097. See
   `/private/tmp/offset-3193-display-break-proof/README.md` and
   `/private/tmp/offset-3193-spline-component-bounds/README.md`.
-- **Mirror and floating-point edge cases:** a fixed-axis mirror can refit an
-  otherwise unchanged fit spline and change control bits. The candidate at
+- **Mirror and floating-point edge cases:** current call sites are
+  `LC_SplinePoints::mirror` in `lc_splinepoints.cpp:1508`,
+  `RS_Spline::mirror` in `rs_spline.cpp:1259` and `RS_Vector::mirror` in
+  `rs_vector.cpp:362`. Both entity methods snapshot axis points, transform
+  stored points and constrained tangents, then call `update()`. For
+  `LC_SplinePoints`, `update()` invokes `updateControlPointsUI()` before
+  `calculateBorders()`; the first step can refit controls from fit points.
+  Unlike move/rotate/scale/shear, mirror has no identity or rounded-away guard.
+  `calculateBorders()` also refreshes cached length. `RS_Vector::mirror` keeps
+  its projection/sentinel in a function-static object, so concurrent calls
+  share mutable state. The candidate at
   `/private/tmp/offset-3193-mirror-study-proof/README.md` is exploratory and
-  retains an existing shared-static race. An e447 sanitizer overlay preserves
-  derived-type updates and passes focused geometry cases, but remains unmerged:
-  preflight can alter signaling-NaN exception order, and skipping the old refit
-  changed the raised FP flags in one fixed-axis witness. That is not a proof
-  that all alternative designs fail. See
-  `/private/tmp/offset-3193-e447-mirror-candidate/README.md`. Define and test
-  the intended FP behavior, closed-fit cases and platform coverage before adoption.
+  retains that shared-static state. An e447 sanitizer overlay preserves
+  derived-type updates and passes focused geometry cases, but is unmerged:
+  preflight may alter signaling-NaN exception order, and skipping refit changed
+  FP flags in one fixed-axis witness. Neither experiment settles the intended
+  behavior. Pin the contract and characterize the listed current paths before
+  selecting a fix; see `/private/tmp/offset-3193-e447-mirror-candidate/README.md`.
 
 ### Section 3 commit sub-plans
 
 S1.a–S1.c and S2.a–S2.c are complete and remain in the commit ledger, not this
-remaining-work table. S3.a–S3.c are the remaining §3 packets. Each commit gets
-a `Progress after this commit:` body line and a ledger row, including commits
-that add only a regression, fixture or behavior decision. At the current
-candidate, non-credit commits stay at 9/63 (14.3% overall), §3 6/9 (66.7%),
-and 3/21 closed gates (14.3%). Credit S3 milestones only after their own full
-exit conditions and affected gate criteria pass.
+remaining-work table. S3.a–S3.c are the remaining §3 packets. Start from PR
+head `921f8fe482356b4f59a88ba0405a6b1005c058f6`. The shortest reviewable path
+is: settle and record the behavior contract; add the regression with the
+smallest compatible fix; qualify that exact implementation on closed/derived
+cases and affected builds. Avoid a permanent red-test commit unless it has
+independent review value. Every commit still gets a progress body line and a
+ledger row. A non-credit commit remains at 9/63 (14.3% overall), §3 6/9
+(66.7%), and 3/21 closed gates (14.3%). Credit S3 milestones only after their
+full exit conditions and affected gate criteria pass.
 
 | Packet | Entry and implementation steps | Focused checks | Commit evidence |
 | --- | --- | --- | --- |
-| S3.a — mirror behavior contract | Pin fixed-axis no-op, signed-zero, rounded-away and nontrivial mirror expectations, including floating-point exception flags, aliasing, derived-state refresh and closed-fit behavior. Resolve shared-static state before adopting an implementation. | Existing mirror/transform entity cases with focused FP-flag and derived-type assertions in Release and sanitizer builds. | Attributable contract and baseline witness/result for each FP-sensitive case; do not credit implementation from an experiment alone. |
-| S3.b — mirror implementation | Implement the selected behavior with isolated state and staged updates where needed. Preserve derived-type updates and avoid changing FP exception ordering without an explicit accepted contract. | `librecad_tests '[RS_Spline]'`; alias, signed-zero, fixed-axis, rounded-away and nontrivial transform regressions. | Before/after state and geometry, FP flags, failure atomicity, and focused Release/sanitizer results on the tested SHA. |
-| S3.c — mirror qualification | Exercise closed-fit and other derived spline types on supported platforms/builds. Compare stored fit data and locus, and retain any accepted limitation in the result record. | Closed-fit and affected platform/floating-point selections listed in §5. | Platform, compiler/build mode, source/test hashes, nonzero assertions and explicit limitation or pass result. |
+| S3.a — contract and baseline characterization | Inspect `LC_SplinePoints::mirror` (`lc_splinepoints.cpp`), `RS_Spline::mirror` (`rs_spline.cpp`) and `RS_Vector::mirror` (`rs_vector.cpp`). Record the current-state findings from §3 above. Decide expected fixed-axis/no-op, signed-zero, rounded-away, degenerate-axis, alias/reference, constrained-tangent, derived-state and FP exception/rounding-mode behavior. Specify which cases preserve stored bits and which recompute geometry; keep the behavior decision separate from the implementation choice. | Extend `librecad/src/lib/engine/document/entities/tests/lc_splinepoints_tests.cpp` near the existing tangent-transform, alias, identity, bounds-refresh and rounded-away cases. Reuse `rs_spline_tests.cpp` alias and mirror coverage. Characterize a distinctive stored net/control state, constrained tangents, fixed-axis and oblique-axis cases, a nontrivial reflection, a rounded-away transform, degenerate axis, closed fit and aliased axis arguments. Record FP flags and rounding mode around the documented no-op cases. Run `librecad_tests '[LC_SplinePoints]'` and `librecad_tests '[RS_Spline]'` against the pre-fix source. | Attributable contract plus a case/result matrix containing expected and observed stored points, controls, tangents, fit mode, bounds, cached length, sampled locus, FP flags/mode and reference behavior. Record baseline SHA and exact command/count. An exploratory red test is local evidence; this milestone does not claim an implementation pass. |
+| S3.b — compatible implementation and regressions | Requires S3.a. Start with the smallest path demonstrated by the witness. Candidate location is `LC_SplinePoints::mirror` plus nearby anonymous-namespace helpers; change `RS_Vector::mirror` only if required to meet the chosen degenerate-axis or shared-result contract. Reuse `sameDoubleBits`, `samePointBits`, `finiteValidGeometry` and `transformRoundsAway` where semantics match. Do not introduce FP-sensitive preflight classification before its flag/order behavior is measured. Preserve current invalid, incomplete and empty-net fallbacks, and preserve virtual `update()` for genuinely changed geometry. | Land the regression with the fix when they form one reviewable change. Assert bitwise stored-state preservation for accepted no-ops; assert reflected points/tangents, bounds, length, and evaluated locus for actual transforms; verify alias, closed-fit, degenerate-axis and constrained-tangent behavior. Run `librecad_tests '[LC_SplinePoints]'`, `librecad_tests '[RS_Spline]'`, then the broader spline selections in the same target. Run focused Release and scoped ASan/UBSan configurations. | Exact tested SHA, changed paths, focused/full selection names, nonzero assertion/case counts and results. Record FP flags/mode and before/after state. S3.b closes only when every chosen contract row passes; retain failures or limitations as open items. |
+| S3.c — closed/derived and platform qualification | Requires S3.b. Reuse identical fixtures on closed-fit `LC_SplinePoints`, closed/periodic `RS_Spline` and any derived caller affected by the implementation. Check that display children, borders and cached length refresh while fit/control data follows the accepted contract. | Run affected entity tests in Release and scoped sanitizer builds on supported CI platforms. Compare independent sampled locus and endpoints/tangent directions. Include thread/concurrency exercise only if `RS_Vector::mirror` shared state changes; do not use the old shared-static implementation in a concurrent test. | Exact code/test SHA, OS/compiler/build flags, commands, nonzero assertions/cases, independent geometry result and explicit platform limitations. S3.c and gate S3 close only after all affected-platform conditions and §5 evidence are satisfied. |
 
 ## 4. Acceptance and disposition — 0.0% (0/12 milestones, 0/4 gates)
 
