@@ -33,6 +33,7 @@
 #include <cmath>
 #include <iostream>
 #include <limits>
+#include <optional>
 #include <type_traits>
 #include <utility>
 
@@ -58,6 +59,112 @@ bool sameNumberBits(const std::vector<double> &a, const std::vector<double> &b) 
 
 bool samePointBits(const RS_Vector &a, const RS_Vector &b) noexcept {
   return a.valid == b.valid && sameDoubleBits(a.x, b.x) && sameDoubleBits(a.y, b.y) && sameDoubleBits(a.z, b.z);
+}
+
+double coordinateUlp(const double value) noexcept {
+  const double above = std::nextafter(value, std::numeric_limits<double>::infinity());
+  const double below = std::nextafter(value, -std::numeric_limits<double>::infinity());
+  double step = 0.0;
+  if (std::isfinite(above)) step = std::max(step, std::abs(above - value));
+  if (std::isfinite(below)) step = std::max(step, std::abs(value - below));
+  return step;
+}
+
+double evaluationSeamTolerance(const std::vector<RS_Vector> &controls,
+                               const RS_Vector &first,
+                               const RS_Vector &last) noexcept {
+  if (controls.empty()) return std::numeric_limits<double>::quiet_NaN();
+  RS_Vector low = controls.front();
+  RS_Vector high = low;
+  for (const RS_Vector &control : controls) {
+    low = RS_Vector::minimum(low, control);
+    high = RS_Vector::maximum(high, control);
+  }
+  const double extent = low.distanceTo(high);
+  if (!std::isfinite(extent)) return std::numeric_limits<double>::quiet_NaN();
+  const double pointUlp = std::max(
+      {coordinateUlp(first.x), coordinateUlp(first.y),
+       coordinateUlp(last.x), coordinateUlp(last.y)});
+  return 2.0 * std::max(std::numeric_limits<double>::epsilon() * extent,
+                        pointUlp);
+}
+
+std::optional<bool> geometricSeamStatus(const RS_Spline &spline) {
+  const auto classify = [&](const RS_Vector &first,
+                            const RS_Vector &last) -> std::optional<bool> {
+    const auto finitePoint = [](const RS_Vector &point) {
+      return point.valid && std::isfinite(point.x) && std::isfinite(point.y) &&
+             std::isfinite(point.z);
+    };
+    if (!finitePoint(first) || !finitePoint(last)) return std::nullopt;
+    const double gap = first.distanceTo(last);
+    const double tolerance = evaluationSeamTolerance(
+        spline.getData().controlPoints, first, last);
+    if (!std::isfinite(gap) || !std::isfinite(tolerance)) return std::nullopt;
+    return gap <= tolerance;
+  };
+  const auto displayedStatus = [&](const RS_Spline &displayed)
+      -> std::optional<bool> {
+    if (displayed.count() == 0) return std::nullopt;
+    const RS_Entity *firstEntity = displayed.entityAt(0);
+    const RS_Entity *lastEntity = displayed.entityAt(displayed.count() - 1);
+    if (!firstEntity || !lastEntity) return std::nullopt;
+    return classify(firstEntity->getStartpoint(), lastEntity->getEndpoint());
+  };
+
+  if (const auto displayed = displayedStatus(spline); displayed)
+    return displayed;
+
+  double startParameter = 0.0;
+  double endParameter = 0.0;
+  if (spline.getParameterDomain(startParameter, endParameter)) {
+    if (const auto evaluated = classify(spline.getPointAt(startParameter),
+                                        spline.getPointAt(endParameter));
+        evaluated)
+      return evaluated;
+  }
+
+  // update() may have been called by a client to clear the current display.
+  // Rebuild a disposable source view so the seam check uses the same endpoints
+  // as normal display generation, even for legacy layouts whose direct endpoint
+  // evaluation is not available.
+  RS_Spline rebuilt(nullptr, spline.getData());
+  return displayedStatus(rebuilt);
+}
+
+bool hasFiniteSplineData(const RS_SplineData &data) noexcept {
+  return std::all_of(data.controlPoints.begin(), data.controlPoints.end(),
+                     [](const RS_Vector &point) {
+                       return point.valid && std::isfinite(point.x) &&
+                              std::isfinite(point.y) && std::isfinite(point.z);
+                     }) &&
+         std::all_of(data.weights.begin(), data.weights.end(),
+                     [](const double weight) {
+                       return std::isfinite(weight) && weight > 0.0;
+                     }) &&
+         std::all_of(data.knotslist.begin(), data.knotslist.end(),
+                     [](const double knot) { return std::isfinite(knot); });
+}
+
+bool isPeriodicKnotExtension(const RS_SplineData &data) noexcept {
+  if (data.degree == 0 || data.controlPoints.size() <= data.degree)
+    return false;
+  const size_t periodKnotCount = data.controlPoints.size() - data.degree;
+  if (periodKnotCount == 0 ||
+      data.knotslist.size() != periodKnotCount + 2 * data.degree + 1)
+    return false;
+  const double period = data.knotslist[periodKnotCount] - data.knotslist[0];
+  if (!std::isfinite(period) || !(period > 0.0)) return false;
+  for (size_t i = 0; i + periodKnotCount < data.knotslist.size(); ++i) {
+    const double expected = data.knotslist[i] + period;
+    const double actual = data.knotslist[i + periodKnotCount];
+    if (!std::isfinite(expected) || !std::isfinite(actual)) return false;
+    const double tolerance = 2.0 * std::max(
+        {coordinateUlp(expected), coordinateUlp(actual),
+         std::numeric_limits<double>::epsilon() * std::abs(period)});
+    if (std::abs(actual - expected) > tolerance) return false;
+  }
+  return true;
 }
 
 void transformTangentByMirror(RS_Vector &tangent, const RS_Vector &axisStart,
@@ -787,30 +894,8 @@ void RS_Spline::update() {
       const RS_Vector first = components.front().front();
       const RS_Vector last = components.back().back();
       const double seamGap = first.distanceTo(last);
-      const auto ulp = [](const double value) {
-          const double above = std::nextafter(value, std::numeric_limits<double>::infinity());
-          const double below = std::nextafter(value, -std::numeric_limits<double>::infinity());
-          double step = 0.0;
-          if (std::isfinite(above)) step = std::max(step, std::abs(above - value));
-          if (std::isfinite(below)) step = std::max(step, std::abs(value - below));
-          return step;
-      };
-      double seamTolerance = 0.0;
-      if (!m_data.controlPoints.empty()) {
-          RS_Vector low = m_data.controlPoints.front();
-          RS_Vector high = low;
-          for (const RS_Vector &control : m_data.controlPoints) {
-              low = RS_Vector::minimum(low, control);
-              high = RS_Vector::maximum(high, control);
-          }
-          const double extent = low.distanceTo(high);
-          const double coordinateUlp = std::max(
-              {ulp(first.x), ulp(first.y), ulp(last.x), ulp(last.y)});
-          if (std::isfinite(extent)) {
-              seamTolerance = 2.0 * std::max(
-                  std::numeric_limits<double>::epsilon() * extent, coordinateUlp);
-          }
-      }
+      const double seamTolerance = evaluationSeamTolerance(
+          m_data.controlPoints, first, last);
       if (std::isfinite(seamGap) && seamGap > 0.0 && seamGap <= seamTolerance &&
           segmentCount < g_maximumDisplaySegments) {
           components.back().push_back(first);
@@ -1365,11 +1450,83 @@ void RS_Spline::setKnot(const size_t i, const double k) {
     return;
   }
 
-  m_data.clearFitTangents();
-  m_data.knotslist[i] = k;
-  LC_SplineHelper::ensureMonotonic(m_data.knotslist);
-  updateKnotWrapping();
-  update();  // fixme - is it really necessary? That might not be good for bulk update, probably call update explicitly once after all modifications?
+  // A WrappedClosed knot is addressed in the stored vector. Never normalize a
+  // caller's edit: repeated knots are meaningful, and the final 2p knots may
+  // belong to a noncanonical but valid source representation.
+  if (!validate() || !hasFiniteSplineData(m_data) ||
+      !std::is_sorted(m_data.knotslist.begin(), m_data.knotslist.end()))
+    return;
+
+  std::optional<RS_EntityContainer::OwnedReplacement> notification;
+  try {
+    RS_SplineData candidateData = m_data;
+    const bool periodicKnots = isPeriodicKnotExtension(m_data);
+    const size_t periodKnotCount = getUnwrappedSize();
+    if (periodicKnots && periodKnotCount > 0) {
+      const size_t cycles = i / periodKnotCount;
+      const size_t phase = i % periodKnotCount;
+      const double delta = k - m_data.knotslist[i];
+      if (!std::isfinite(delta)) return;
+      if (phase == 0 && cycles > 0) {
+        // Editing a repeated period boundary changes the period. Shift each
+        // later period by the accumulated change so the entire stored vector
+        // remains a periodic extension.
+        const double periodDelta = delta / static_cast<double>(cycles);
+        if (!std::isfinite(periodDelta)) return;
+        for (size_t index = 0; index < candidateData.knotslist.size(); ++index) {
+          const double replacement =
+              m_data.knotslist[index] +
+              static_cast<double>(index / periodKnotCount) * periodDelta;
+          if (!std::isfinite(replacement)) return;
+          candidateData.knotslist[index] = replacement;
+        }
+      } else if (phase == 0) {
+        // Moving the first period boundary translates its repeated copies
+        // while leaving the period length unchanged.
+        for (size_t index = 0; index < candidateData.knotslist.size();
+             index += periodKnotCount) {
+          const double replacement = m_data.knotslist[index] + delta;
+          if (!std::isfinite(replacement)) return;
+          candidateData.knotslist[index] = replacement;
+        }
+      } else {
+        // A non-boundary knot has the same offset in every repeated period.
+        for (size_t index = phase; index < candidateData.knotslist.size();
+             index += periodKnotCount) {
+          const double replacement = m_data.knotslist[index] + delta;
+          if (!std::isfinite(replacement)) return;
+          candidateData.knotslist[index] = replacement;
+        }
+      }
+    } else {
+      candidateData.knotslist[i] = k;
+    }
+    candidateData.knotslist[i] = k;
+
+    if (!std::all_of(candidateData.knotslist.begin(),
+                     candidateData.knotslist.end(),
+                     [](const double knot) { return std::isfinite(knot); }) ||
+        !std::is_sorted(candidateData.knotslist.begin(),
+                        candidateData.knotslist.end()))
+      return;
+    candidateData.clearFitDefinition();
+
+    RS_Spline prepared(nullptr, candidateData);
+    if (!prepared.validate() ||
+        (periodicKnots && !isPeriodicKnotExtension(prepared.getData())))
+      return;
+    const std::optional<bool> previousSeam = geometricSeamStatus(*this);
+    const std::optional<bool> candidateSeam = geometricSeamStatus(prepared);
+    if (!previousSeam || !candidateSeam || previousSeam != candidateSeam)
+      return;
+    if (count() > 0 && prepared.count() == 0) return;
+    notification.emplace(replacePreparedSpline(prepared));
+  } catch (const std::bad_alloc &) {
+    return;
+  } catch (const std::length_error &) {
+    return;
+  }
+  notification->notify();
 }
 
 /** Insert/remove control point */
