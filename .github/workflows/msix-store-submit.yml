@@ -173,7 +173,7 @@ jobs:
         run: |
           gh run download $env:RUN_ID --repo "$env:GITHUB_REPOSITORY" --name winMsixBundle --dir msix-bundle
           if ($LASTEXITCODE -ne 0) {
-            throw "Run $env:RUN_ID has no winMsixBundle artifact. Its PackageWindowsMsix job failed or never ran (a newer push cancels a run that is still going), or the artifact expired after 30 days. Pick a run whose PackageWindowsMsix job succeeded."
+            throw "Could not download winMsixBundle from run $env:RUN_ID. Check that the artifact is listed and has not expired (30-day retention)."
           }
           # Absent when the runner had no App Certification Kit.
           gh run download $env:RUN_ID --repo "$env:GITHUB_REPOSITORY" --name winMsixWackReport --dir wack
@@ -284,12 +284,30 @@ jobs:
         run: |
           # msstore publish deletes a submission in progress without looking at
           # it, even one in certification or held for release.
-          $app = msstore apps get "$env:MICROSOFT_STORE_PRODUCT_ID" | ConvertFrom-Json
-          if ($LASTEXITCODE -ne 0 -or -not $app) { throw "msstore apps get failed with exit code $LASTEXITCODE." }
-          $pendingId = $app.pendingApplicationSubmission.id
-          if (-not $pendingId) {
+          # Retry this read in case Partner Center temporarily fails to respond.
+          $app = $null
+          foreach ($delay in 0, 15, 45) {
+            if ($delay -gt 0) { Start-Sleep -Seconds $delay }
+            $response = msstore apps get "$env:MICROSOFT_STORE_PRODUCT_ID"
+            $exitCode = $LASTEXITCODE
+            if ($exitCode -eq 0 -and $response) {
+              $app = $response | ConvertFrom-Json
+              if ($env:MICROSOFT_STORE_PRODUCT_ID -ne $app.Id -or
+                  -not $app.PSObject.Properties['PendingApplicationSubmission']) {
+                throw 'msstore apps get did not return the expected Store product and submission state.'
+              }
+              break
+            }
+            Write-Host "::warning::msstore apps get did not return a product (exit code $exitCode)."
+          }
+          if (-not $app) { throw "msstore apps get failed after 3 attempts (last exit code $exitCode)." }
+          if ($null -eq $app.PendingApplicationSubmission) {
             Write-Host 'No submission in progress.'
             exit 0
+          }
+          $pendingId = $app.PendingApplicationSubmission.Id
+          if ([string]::IsNullOrWhiteSpace($pendingId)) {
+            throw 'The pending Store submission has no ID.'
           }
           $pending = msstore submission get "$env:MICROSOFT_STORE_PRODUCT_ID" | ConvertFrom-Json
           $url = "https://partner.microsoft.com/dashboard/products/$env:MICROSOFT_STORE_PRODUCT_ID/submissions/$pendingId"
