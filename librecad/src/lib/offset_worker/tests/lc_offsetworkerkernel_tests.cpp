@@ -2543,7 +2543,7 @@ TEST_CASE("offset worker generates periodic degree-four and degree-six spline so
     }
 }
 
-TEST_CASE("offset worker op8 accepts only the exact canonical source cache",
+TEST_CASE("offset worker op8 admits only canonical caches with bounded control-point drift",
           "[lc-offsetcurve][worker-kernel][source-cache]") {
     const LC_OffsetSourceDefinition definition{
         LC_OffsetSourceGeometry{RS_LineData{{0, 0}, {4, 0}}}, .5, 1e-4, false};
@@ -2554,13 +2554,15 @@ TEST_CASE("offset worker op8 accepts only the exact canonical source cache",
     REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
     REQUIRE(generated.ordinary.size() == 1);
 
-    RS_SplineData cache;
-    if (const auto* spline = std::get_if<RS_SplineData>(&generated.ordinary.front())) cache = *spline;
-    else {
-        const auto& line = std::get<req::Segment>(generated.ordinary.front());
-        cache.degree = 1; cache.controlPoints = {line.start, line.end};
-        cache.knotslist = {0, 0, 1, 1}; cache.weights = {1, 1};
-    }
+    const auto makeCache = [](const result::Native& source) {
+        RS_SplineData data;
+        if (const auto* spline = std::get_if<RS_SplineData>(&source.ordinary.front())) return *spline;
+        const auto& line = std::get<req::Segment>(source.ordinary.front());
+        data.degree = 1; data.controlPoints = {line.start, line.end};
+        data.knotslist = {0, 0, 1, 1}; data.weights = {1, 1};
+        return data;
+    };
+    RS_SplineData cache = makeCache(generated);
     const req::Request input{token, req::ValidateSourceCache{cache, definition, {}}};
     LC_OffsetWorkerKernel::Trace trace;
     const auto reply = LC_OffsetWorkerKernel::run(input, &trace);
@@ -2580,9 +2582,33 @@ TEST_CASE("offset worker op8 accepts only the exact canonical source cache",
     REQUIRE(wire);
     CHECK(result::decode(*wire, input));
 
-    auto altered = std::get<req::ValidateSourceCache>(input.operation);
-    altered.cache.controlPoints.back().y += 1;
-    const auto rejectedRequest = req::Request{token, altered};
+    auto oneUlp = std::get<req::ValidateSourceCache>(input.operation);
+    oneUlp.cache.controlPoints.front().y = std::nextafter(
+        oneUlp.cache.controlPoints.front().y, std::numeric_limits<double>::infinity());
+    const auto oneUlpRequest = req::Request{token, oneUlp};
+    const auto oneUlpReply = LC_OffsetWorkerKernel::run(oneUlpRequest);
+    const auto& oneUlpAccepted = native(oneUlpReply, 8);
+    CHECK(oneUlpAccepted.refusal == LC_OffsetCurveRefusal::None);
+    CHECK(oneUlpAccepted.changed);
+    CHECK_FALSE(oneUlpAccepted.curve);
+
+    auto fourUlps = std::get<req::ValidateSourceCache>(input.operation);
+    for (int i = 0; i < 4; ++i) {
+        fourUlps.cache.controlPoints.front().y = std::nextafter(
+            fourUlps.cache.controlPoints.front().y, std::numeric_limits<double>::infinity());
+    }
+    const auto fourUlpsReply = LC_OffsetWorkerKernel::run(
+        req::Request{token, fourUlps});
+    const auto& fourUlpsAccepted = native(fourUlpsReply, 8);
+    CHECK(fourUlpsAccepted.refusal == LC_OffsetCurveRefusal::None);
+    CHECK(fourUlpsAccepted.changed);
+
+    auto fiveUlps = std::get<req::ValidateSourceCache>(input.operation);
+    for (int i = 0; i < 5; ++i) {
+        fiveUlps.cache.controlPoints.front().y = std::nextafter(
+            fiveUlps.cache.controlPoints.front().y, std::numeric_limits<double>::infinity());
+    }
+    const auto rejectedRequest = req::Request{token, fiveUlps};
     const auto rejectedReply = LC_OffsetWorkerKernel::run(rejectedRequest);
     const auto& rejected = native(rejectedReply, 8);
     CHECK(rejected.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
@@ -2591,6 +2617,35 @@ TEST_CASE("offset worker op8 accepts only the exact canonical source cache",
     const auto rejectedWire = result::encode(rejectedReply, rejectedRequest);
     REQUIRE(rejectedWire);
     CHECK(result::decode(*rejectedWire, rejectedRequest));
+
+    auto staleMetadata = std::get<req::ValidateSourceCache>(input.operation);
+    staleMetadata.cache.knotslist.front() = std::nextafter(
+        staleMetadata.cache.knotslist.front(), std::numeric_limits<double>::infinity());
+    const auto staleMetadataReply = LC_OffsetWorkerKernel::run(
+        req::Request{token, staleMetadata});
+    const auto& staleMetadataRejected = native(staleMetadataReply, 8);
+    CHECK(staleMetadataRejected.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
+    CHECK_FALSE(staleMetadataRejected.changed);
+
+    const double ellipseAngle = 37.0 * M_PI / 180.0;
+    const RS_Vector ellipseMajor{1e5 * std::cos(ellipseAngle), 1e5 * std::sin(ellipseAngle)};
+    const LC_OffsetSourceDefinition highOriginDefinition{
+        LC_OffsetSourceGeometry{RS_EllipseData{{1e12, -2e12}, ellipseMajor, .25, 0, 0, false}},
+        2500.0, 1e-4, false};
+    const auto highOriginGeneratedReply = LC_OffsetWorkerKernel::run(
+        req::Request{token, req::GenerateSource{highOriginDefinition, {}}});
+    const auto& highOriginGenerated = native(highOriginGeneratedReply, 7);
+    REQUIRE(highOriginGenerated.engineStatus == LC_CurveOffsetStatus::Ok);
+    REQUIRE(highOriginGenerated.ordinaryStatus == result::OrdinaryStatus::Complete);
+    REQUIRE_FALSE(highOriginGenerated.ordinary.empty());
+    auto highOrigin = req::ValidateSourceCache{
+        makeCache(highOriginGenerated), highOriginDefinition, {}};
+    highOrigin.cache.controlPoints.front().x = std::nextafter(
+        highOrigin.cache.controlPoints.front().x, std::numeric_limits<double>::infinity());
+    const auto highOriginReply = LC_OffsetWorkerKernel::run(req::Request{token, highOrigin});
+    const auto& highOriginRejected = native(highOriginReply, 8);
+    CHECK(highOriginRejected.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
+    CHECK_FALSE(highOriginRejected.changed);
 }
 
 TEST_CASE("offset worker op8 promotes a wrapped periodic spline source when its cache is canonical",

@@ -2680,6 +2680,8 @@ TEST_CASE("all-family cache witness preserves every admitted or downgraded carri
     CHECK(promoted == outcome->admitted);
     CHECK(downgraded == outcome->downgraded);
     CHECK(promoted + downgraded == kinds.size());
+    CHECK(promoted == kinds.size());
+    CHECK(downgraded == 0);
 }
 
 TEST_CASE("typed source families promote from real DXF and DWG cache carriers",

@@ -12,7 +12,9 @@
 #include "rs_polyline.h"
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <cstring>
+#include <limits>
 #include <stdexcept>
 #include <type_traits>
 
@@ -34,7 +36,66 @@ bool same(const RS_SplineData& a, const RS_SplineData& b) {
     return a.degree == b.degree && a.type == b.type && a.savedOpenType == b.savedOpenType &&
         a.m_closedFlag == b.m_closedFlag && a.m_periodicFlag == b.m_periodicFlag &&
         same(a.controlPoints, b.controlPoints) && same(a.knotslist, b.knotslist) &&
-        same(a.weights, b.weights) && same(a.fitPoints, b.fitPoints) && same(a.savedOpenKnots, b.savedOpenKnots);
+        same(a.weights, b.weights) && same(a.fitPoints, b.fitPoints) && same(a.savedOpenKnots, b.savedOpenKnots) &&
+        same(a.fitTolerance, b.fitTolerance) && a.fitTangentsConstrained == b.fitTangentsConstrained &&
+        same(a.fitStartTangent, b.fitStartTangent) && same(a.fitEndTangent, b.fitEndTangent);
+}
+bool sameCacheMetadata(const RS_SplineData& a, const RS_SplineData& b) {
+    return a.degree == b.degree && a.type == b.type && a.savedOpenType == b.savedOpenType &&
+        a.m_closedFlag == b.m_closedFlag && a.m_periodicFlag == b.m_periodicFlag &&
+        same(a.knotslist, b.knotslist) && same(a.weights, b.weights) &&
+        same(a.fitPoints, b.fitPoints) && same(a.savedOpenKnots, b.savedOpenKnots) &&
+        same(a.fitTolerance, b.fitTolerance) && a.fitTangentsConstrained == b.fitTangentsConstrained &&
+        same(a.fitStartTangent, b.fitStartTangent) && same(a.fitEndTangent, b.fitEndTangent);
+}
+std::uint64_t orderedBits(double value) {
+    static_assert(sizeof(double) == sizeof(std::uint64_t), "cache drift policy requires 64-bit double");
+    std::uint64_t bits = 0;
+    std::memcpy(&bits, &value, sizeof(bits));
+    constexpr std::uint64_t sign = std::uint64_t{1} << 63;
+    return (bits & sign) ? ~bits : (bits | sign);
+}
+bool withinFourUlps(double a, double b) {
+    if (!std::isfinite(a) || !std::isfinite(b)) return false;
+    const auto orderedA = orderedBits(a);
+    const auto orderedB = orderedBits(b);
+    const auto distance = orderedA < orderedB ? orderedB - orderedA : orderedA - orderedB;
+    return distance <= 4;
+}
+// Regenerated output is the comparison oracle; an admitted serialized net stays
+// the geometry used by the opened entity.
+bool sameSourceCacheWithinBoundedDrift(const RS_SplineData& saved, const RS_SplineData& expected) {
+    if (same(saved, expected)) return true;
+    if (!sameCacheMetadata(saved, expected) || saved.controlPoints.size() != expected.controlPoints.size())
+        return false;
+
+    double minX = std::numeric_limits<double>::infinity();
+    double minY = std::numeric_limits<double>::infinity();
+    double maxX = -std::numeric_limits<double>::infinity();
+    double maxY = -std::numeric_limits<double>::infinity();
+    for (const auto& point : expected.controlPoints) {
+        if (!std::isfinite(point.x) || !std::isfinite(point.y)) return false;
+        minX = std::min(minX, point.x);
+        minY = std::min(minY, point.y);
+        maxX = std::max(maxX, point.x);
+        maxY = std::max(maxY, point.y);
+    }
+    const double scale = std::hypot(maxX - minX, maxY - minY);
+    if (!std::isfinite(scale) || scale <= 0.0) return false;
+    const double maximumDisplacement = 8.0 * std::numeric_limits<double>::epsilon() * scale;
+
+    for (std::size_t i = 0; i < saved.controlPoints.size(); ++i) {
+        const auto& actual = saved.controlPoints[i];
+        const auto& canonical = expected.controlPoints[i];
+        if (actual.valid != canonical.valid || !same(actual.z, canonical.z) ||
+            !withinFourUlps(actual.x, canonical.x) || !withinFourUlps(actual.y, canonical.y))
+            return false;
+        const double dx = actual.x - canonical.x;
+        const double dy = actual.y - canonical.y;
+        if (!std::isfinite(dx) || !std::isfinite(dy) ||
+            std::hypot(dx, dy) > maximumDisplacement) return false;
+    }
+    return true;
 }
 result::Curve value(const LC_OffsetCurve& curve) {
     return {curve.getData(), curve.definition(), curve.checkedWorldTolerance(),
@@ -357,7 +418,7 @@ result::Native LC_OffsetWorkerKernel::validateSourceCache(const req::ValidateSou
     RS_SplineData expected;
     if (!LC_OffsetWorkerSourceCache::combine(generated.ordinary, expected)) return output;
 
-    if (!same(input.cache, expected)) return output;
+    if (!sameSourceCacheWithinBoundedDrift(input.cache, expected)) return output;
     RS_Spline checked{nullptr, input.cache};
     if (!checked.validate() || !same(checked.getData(), input.cache)) return output;
     output.refusal = LC_OffsetCurveRefusal::None;

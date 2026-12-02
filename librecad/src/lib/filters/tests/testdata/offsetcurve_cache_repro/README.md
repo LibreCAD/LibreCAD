@@ -51,16 +51,29 @@ largest Euclidean control-point displacement was `8.95090418262362e-16`.
 The six mismatches were handles `74`, `75`, `76`, `78`, `7A` and `7B`.
 Three exact matches were `77`, `79` and `7C`.
 
-## Regression
+## Selected cache-admission policy
+
+The maintainer selected tightly bounded cross-platform drift. The regenerated
+ordinary result is the admission oracle, but the admitted serialized net stays
+as the opened geometry. Admission requires exact degree/type/flags, control
+count and order, control validity and Z, knots, weights, fit data/tolerance/
+tangents and saved-open metadata. XY control coordinates may differ by no more
+than four ULPs per scalar and each point's Euclidean displacement must be at
+most `8 × DBL_EPSILON ×` the regenerated XY control-net bounding-box diagonal.
+No nonzero drift is admitted for zero-size or nonfinite scale. One-ULP XY-only
+staleness is accepted when both bounds pass; a metadata mismatch is rejected.
+On this witness, the expected result is native admission for all nine carriers:
+handles `74`, `75`, `76`, `78`, `7A` and `7B` are the six measured bounded-drift
+cases, and `77`, `79` and `7C` are exact matches. This is the expected policy
+outcome; the import and signed-side regressions must pass on the implementation
+SHA before it is treated as qualified evidence.
 
 The hostile-file test `all-family cache witness preserves every admitted or
 downgraded carrier` imports the tracked fixture through the staged import
 session and real worker helper. It asserts the file identity, one captured
-carrier per supported kind, a resolved native or ordinary result for every
-kind, and bit-for-bit preservation of each selected cache or ordinary
-fallback. The promoted/downgraded counts are observed per host; this fixture
-does not set a platform-independent policy outcome. Run it from a configured
-build with:
+carrier per supported kind, a resolved native result for every carrier under
+the selected policy, and bit-for-bit preservation of each selected serialized
+cache. Run it from a configured build with:
 
 ```sh
 QT_QPA_PLATFORM=offscreen ./librecad_offset_hostilefile_tests \
@@ -68,6 +81,7 @@ QT_QPA_PLATFORM=offscreen ./librecad_offset_hostilefile_tests \
   --reporter compact
 ```
 
-The focused kernel cases remain separate: they define the exact current
-admission rule and exercise both signed offset sides. Maintainer policy is
-still required before changing exact cache fidelity.
+The focused kernel case defines the admitted drift and fallback boundaries;
+the existing signed-side kernel case checks spline and fit-point carriers on
+both offset signs. The staged-import case checks the exact tracked carrier
+hash and every source family against the selected all-native policy.
