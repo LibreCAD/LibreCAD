@@ -13,3 +13,7 @@ ac302343f4e11830de98f2dbd28e22d372853ee382b8a67f446bcb2463cb104d  /private/tmp/o
 1f67fc2891e2b715ca637a4bb02b8a970d75c1e2a97f4dbbc8c1fe8b561e075b  /private/tmp/offset-3193-trace-shared8-output.log
 39f1749c30b41ca62af7dac1b11ae20a28c214575af00553a9f67115892b4cfe  /private/tmp/offset-3193-trace-shared8-report.txt
 cfc7cdebd28947255e7cd8f0e9eeaf830987c4b55dc8aae6cb780318e2593207  /private/tmp/offset-3193-merged-asan-rand-idle-output.log
+e90f2eb548d3d542af6fc4d01e55234632fcacec7ff6d534400b4ddee035ddda  /private/tmp/offset3193-m12-f606.json
+b01d3f76d03ab552ceaa858ac2b2cb40856b20331bb64ff55c341ac0f826f258  /private/tmp/offset3193-m12-f606-logs/high-origin-typed-0.log
+89bf1dc9f654f61081001edf3798a1d9d64cd5f67282778816d2a04a03d4fa0a  /private/tmp/offset3193-m13-f606.json
+f73a99feedcae2c37d2267a742a8f895be046d0789ccc2d72d61c1c4c1e7ba4d  /private/tmp/offset3193-m13-f606-logs/ellipse-24.log
