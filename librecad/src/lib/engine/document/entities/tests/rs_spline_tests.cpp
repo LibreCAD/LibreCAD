@@ -1652,6 +1652,89 @@ TEST_CASE("RS_Spline::tryStroke starts a span after a break at its own point", "
     CHECK(vertices[2].distanceTo(RS_Vector{4, 3}) < 1e-12);
 }
 
+TEST_CASE("RS_Spline display and hit testing preserve discontinuities",
+          "[spline][display-break][RS_Spline]") {
+    RS_SplineData broken(1, false);
+    broken.controlPoints = {{0, 0}, {4, 0}, {4, 3}, {8, 3}};
+    broken.knotslist = {0, 0, 1, 1, 2, 2};
+    broken.weights.assign(4, 1.0);
+    RS_Spline discontinuous(nullptr, broken);
+    REQUIRE(discontinuous.validate());
+
+    CHECK(discontinuous.count() == 32);
+    for (unsigned i = 0; i < discontinuous.count(); ++i) {
+        const RS_Entity* segment = discontinuous.entityAt(static_cast<int>(i));
+        REQUIRE(segment != nullptr);
+        const double startY = segment->getStartpoint().y;
+        const double endY = segment->getEndpoint().y;
+        CHECK(((std::abs(startY) < 1e-12 && std::abs(endY) < 1e-12) ||
+               (std::abs(startY - 3.0) < 1e-12 && std::abs(endY - 3.0) < 1e-12)));
+    }
+
+    double distance = 0.0;
+    const RS_Vector gapPoint = discontinuous.getNearestPointOnEntity({4, 1.5}, true, &distance);
+    CHECK(gapPoint.valid);
+    CHECK(distance == Approx(1.5).margin(1e-12));
+
+    RS_SplineData continuous(1, false);
+    continuous.controlPoints = {{0, 0}, {4, 0}, {4, 0}, {8, 0}};
+    continuous.knotslist = {0, 0, 1, 1, 2, 2};
+    continuous.weights.assign(4, 1.0);
+    RS_Spline repeated(nullptr, continuous);
+    REQUIRE(repeated.validate());
+    CHECK(repeated.count() == 32);
+    for (unsigned i = 0; i < repeated.count(); ++i) {
+        const RS_Entity* segment = repeated.entityAt(static_cast<int>(i));
+        REQUIRE(segment != nullptr);
+        CHECK(std::abs(segment->getStartpoint().y) < 1e-12);
+        CHECK(std::abs(segment->getEndpoint().y) < 1e-12);
+    }
+
+    const std::unique_ptr<RS_Spline> closed = makeCubic(true);
+    REQUIRE(closed->validate());
+    REQUIRE(closed->count() > 0);
+    CHECK(closed->entityAt(0)->getStartpoint().distanceTo(
+              closed->entityAt(static_cast<int>(closed->count() - 1))->getEndpoint()) < 1e-8);
+}
+
+namespace {
+    RS_SplineData disconnectedLineComponents(const std::size_t componentCount) {
+        RS_SplineData data(1, false);
+        data.controlPoints.reserve(2 * componentCount);
+        data.weights.assign(2 * componentCount, 1.0);
+        data.knotslist.reserve(2 * componentCount + 2);
+        for (std::size_t i = 0; i < componentCount; ++i) {
+            const double x = 4.0 * static_cast<double>(i);
+            const double y = 3.0 * static_cast<double>(i);
+            data.controlPoints.emplace_back(x, y);
+            data.controlPoints.emplace_back(x + 1.0, y);
+            data.knotslist.push_back(static_cast<double>(i));
+            data.knotslist.push_back(static_cast<double>(i));
+        }
+        data.knotslist.push_back(static_cast<double>(componentCount));
+        data.knotslist.push_back(static_cast<double>(componentCount));
+        return data;
+    }
+}
+
+TEST_CASE("RS_Spline display component budget is bounded",
+          "[spline][display-break][RS_Spline]") {
+    RS_Spline atLimit(nullptr, disconnectedLineComponents(4096));
+    REQUIRE(atLimit.validate());
+    CHECK(atLimit.count() == 4096);
+    const auto atLimitBound = RS_Spline::displayEntityUpperBound(atLimit.getData());
+    REQUIRE(atLimitBound.has_value());
+    CHECK(*atLimitBound >= atLimit.count());
+
+    RS_Spline overLimit(nullptr, disconnectedLineComponents(4097));
+    REQUIRE(overLimit.validate());
+    CHECK(overLimit.count() == 0);
+    const auto overLimitBound = RS_Spline::displayEntityUpperBound(overLimit.getData());
+    REQUIRE(overLimitBound.has_value());
+    CHECK(*overLimitBound >= overLimit.count());
+    CHECK_FALSE(overLimit.getNearestPointOnEntity({4, 1.5}, true).valid);
+}
+
 namespace {
     // A Standard spline with a repeated inner knot where the periodic knot vector made from its knots
     // ends: closing it gives two equal last knots, which validate() rejects.

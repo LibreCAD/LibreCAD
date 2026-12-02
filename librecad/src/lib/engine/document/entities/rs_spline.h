@@ -458,17 +458,8 @@ private:
   mutable std::uint64_t m_arcLengthFor{0};
   mutable bool m_arcLengthBuilt{false};
 
-  /**
-   * The vertices update() draws the spline with: every knot span a share of
-   * 32 segments over the domain and at least one, more where its chords would
-   * stray from it by more than a thousandth of its control points' extent.
-   * Refinement stops at 4096 vertices, after which each remaining span still
-   * gets the one vertex the curve cannot be drawn without, and one more where
-   * a knot of full multiplicity breaks it. A spline with more knot spans than
-   * that budget is drawn with 4096 uniform samples instead, and one that
-   * cannot be bounded with 32.
-   */
-  void fillDisplayPoints(std::vector<RS_Vector> &points) const;
+  /** Bounded display polylines, split wherever adjacent knot spans are discontinuous. */
+  void fillDisplayComponents(std::vector<std::vector<RS_Vector>> &components) const;
 
   /** Internal spline data */
   RS_SplineData m_data;

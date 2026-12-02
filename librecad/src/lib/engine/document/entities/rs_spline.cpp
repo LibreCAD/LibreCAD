@@ -75,11 +75,10 @@ void transformTangentByScale(RS_Vector &tangent, const RS_Vector &factor) {
   tangent.z *= factor.z;
 }
 
-// update() draws a spline with at least this many segments, more where it bends
-// by more than the relative tolerance. The cap stops the refinement: past it
-// each remaining knot span still gets the vertex it cannot be drawn without,
-// and a spline with more spans than the cap is drawn with that many uniform
-// samples instead.
+// Display polylines use at least this many segments when space permits and
+// refine where the curvature exceeds the relative tolerance. Every component
+// consumes part of the single hard segment budget; excess spans are not joined
+// by a coarse global fallback.
 constexpr int g_minimumDisplaySegments = 32;
 constexpr size_t g_maximumDisplaySegments = 4096;
 constexpr double g_displayRelativeTolerance = 1e-3;
@@ -513,13 +512,8 @@ RS_Entity *RS_Spline::clone() const {
 }
 
 std::optional<std::size_t> RS_Spline::displayEntityUpperBound(const RS_SplineData& data) noexcept {
-    // fillDisplayPoints can continue one segment per span after reaching its
-    // nominal cap, and insert an extra one-sided corner point per break.
-    // The number of breaks is at most the number of stored knots. Include
-    // the uniform fallback and the possible final wrapped closing segment.
-    const std::size_t base = std::max<std::size_t>(g_maximumDisplaySegments, g_minimumDisplaySegments) + 3;
-    if (data.knotslist.size() > (std::numeric_limits<std::size_t>::max() - base) / 2) return std::nullopt;
-    return base + 2 * data.knotslist.size();
+    (void)data;
+    return g_maximumDisplaySegments;
 }
 
 /** M_Data access */
@@ -775,26 +769,85 @@ void RS_Spline::update() {
   if (!validate()) {
       return;
   }
-  std::vector<RS_Vector> points;
-  fillDisplayPoints(points);
-  if (isClosed() && points.size() > 1) {
-      points.push_back(points.front());
+  std::vector<std::vector<RS_Vector>> components;
+  fillDisplayComponents(components);
+
+  size_t segmentCount = 0;
+  for (const auto& component : components) {
+      if (component.size() > 1) {
+          segmentCount += component.size() - 1;
+      }
   }
-  for (size_t i = 0; i + 1 < points.size(); ++i) {
-      // A new entity takes the current layer and pen. Cleared, so that the
-      // line follows the spline's, whatever is current when it is rebuilt.
-      auto *line = new RS_Line(this, points[i], points[i + 1]);
-      line->setLayer(nullptr);
-      line->setPen(RS_Pen(RS2::FlagInvalid));
-      addEntity(line);
+
+  // A wrapped spline may close at the parameter-domain seam. Connect only
+  // endpoints that agree to floating-point evaluation precision; the closed
+  // flag alone must not create a chord across an unrelated component gap.
+  if (isClosed() && !components.empty() && !components.front().empty() &&
+      !components.back().empty()) {
+      const RS_Vector first = components.front().front();
+      const RS_Vector last = components.back().back();
+      const double seamGap = first.distanceTo(last);
+      const auto ulp = [](const double value) {
+          const double above = std::nextafter(value, std::numeric_limits<double>::infinity());
+          const double below = std::nextafter(value, -std::numeric_limits<double>::infinity());
+          double step = 0.0;
+          if (std::isfinite(above)) step = std::max(step, std::abs(above - value));
+          if (std::isfinite(below)) step = std::max(step, std::abs(value - below));
+          return step;
+      };
+      double seamTolerance = 0.0;
+      if (!m_data.controlPoints.empty()) {
+          RS_Vector low = m_data.controlPoints.front();
+          RS_Vector high = low;
+          for (const RS_Vector &control : m_data.controlPoints) {
+              low = RS_Vector::minimum(low, control);
+              high = RS_Vector::maximum(high, control);
+          }
+          const double extent = low.distanceTo(high);
+          const double coordinateUlp = std::max(
+              {ulp(first.x), ulp(first.y), ulp(last.x), ulp(last.y)});
+          if (std::isfinite(extent)) {
+              seamTolerance = 2.0 * std::max(
+                  std::numeric_limits<double>::epsilon() * extent, coordinateUlp);
+          }
+      }
+      if (std::isfinite(seamGap) && seamGap > 0.0 && seamGap <= seamTolerance &&
+          segmentCount < g_maximumDisplaySegments) {
+          components.back().push_back(first);
+          ++segmentCount;
+      }
+  }
+
+  for (const auto& component : components) {
+      for (size_t i = 0; i + 1 < component.size(); ++i) {
+          // A new entity takes the current layer and pen. Cleared, so that the
+          // line follows the spline's, whatever is current when it is rebuilt.
+          auto *line = new RS_Line(this, component[i], component[i + 1]);
+          line->setLayer(nullptr);
+          line->setPen(RS_Pen(RS2::FlagInvalid));
+          addEntity(line);
+      }
   }
 }
 
-void RS_Spline::fillDisplayPoints(std::vector<RS_Vector> &points) const {
-  points.clear();
+void RS_Spline::fillDisplayComponents(
+    std::vector<std::vector<RS_Vector>> &components) const {
+  components.clear();
   double t0 = 0.0;
   double t1 = 0.0;
   const std::vector<double> breaks = getBreakParameters();
+  if (!getParameterDomain(t0, t1) || breaks.size() < 2) {
+    return;
+  }
+  const size_t spanCount = breaks.size() - 1;
+  if (spanCount == 0 || spanCount > g_maximumDisplaySegments) {
+    return;
+  }
+  const double domainLength = t1 - t0;
+  if (!std::isfinite(domainLength) || !(domainLength > 0.0)) {
+    return;
+  }
+
   RS_Vector lo = m_data.controlPoints.empty() ? RS_Vector{} : m_data.controlPoints.front();
   RS_Vector hi = lo;
   for (const RS_Vector &v : m_data.controlPoints) {
@@ -802,70 +855,100 @@ void RS_Spline::fillDisplayPoints(std::vector<RS_Vector> &points) const {
     hi = RS_Vector::maximum(hi, v);
   }
   const double tolerance = g_displayRelativeTolerance * lo.distanceTo(hi);
-  const auto uniform = [&] {
-    points.clear();
-    fillStrokePoints(g_minimumDisplaySegments, points);
-  };
-  if (!getParameterDomain(t0, t1) || breaks.size() < 2 || !std::isfinite(tolerance) || !(tolerance > 0.0)) {
-    uniform();
-    return;
-  }
-  if (breaks.size() - 1 > g_maximumDisplaySegments) {
-    // more spans than the whole budget: a segment each would be tens of
-    // thousands of lines, so the curve is drawn with the budget, uniformly
-    points.clear();
-    fillStrokePoints(static_cast<int>(g_maximumDisplaySegments), points);
-    return;
-  }
-  const auto append = [&](const double t, const LC_CurveEvaluationSide side) {
-    LC_CurveJet jet;
-    if (!tryEvaluateJet(t, side, jet)) {
-      return false;
-    }
-    points.push_back(jet.point);
-    return true;
-  };
-  if (!append(t0, LC_CurveEvaluationSide::Right)) {
-    uniform();
-    return;
-  }
-  // Span by span, uniformly: a share of the minimum count, or more where a
-  // chord, within h^2/8 |C''| of its arc, would stray past the tolerance.
   const auto &U = m_data.knotslist;
   const std::vector<size_t> multiplicity = breakMultiplicities(U, breaks);
+  components.reserve(spanCount);
+
+  const auto appendSpan = [&](const size_t k, const size_t segmentCount) {
+    const double a = breaks[k];
+    const double b = breaks[k + 1];
+    LC_CurveJet start;
+    if (!tryEvaluateJet(a, LC_CurveEvaluationSide::Right, start)) {
+      return false;
+    }
+    if (components.empty()) {
+      components.emplace_back();
+      components.back().push_back(start.point);
+    } else if (k > 0 && multiplicity[k] >= m_data.degree &&
+               start.point != components.back().back()) {
+      components.emplace_back();
+      components.back().push_back(start.point);
+    }
+    for (size_t i = 1; i <= segmentCount; ++i) {
+      const bool end = i == segmentCount;
+      const double t = end ? b : a + (b - a) * static_cast<double>(i) /
+                                             static_cast<double>(segmentCount);
+      LC_CurveJet jet;
+      if (!tryEvaluateJet(t, end ? LC_CurveEvaluationSide::Left
+                                 : LC_CurveEvaluationSide::Interior,
+                         jet)) {
+        return false;
+      }
+      components.back().push_back(jet.point);
+    }
+    return true;
+  };
+
+  const auto uniformFallback = [&] {
+    components.clear();
+    components.reserve(spanCount);
+    const size_t segmentBudget = std::max<size_t>(
+        static_cast<size_t>(g_minimumDisplaySegments), spanCount);
+    size_t segmentsUsed = 0;
+    for (size_t k = 0; k < spanCount; ++k) {
+      const size_t remainingSpans = spanCount - k - 1;
+      const size_t available = segmentBudget - segmentsUsed - remainingSpans;
+      const double share = std::ceil(
+          static_cast<double>(segmentBudget) * (breaks[k + 1] - breaks[k]) /
+          domainLength);
+      const size_t requested = std::isfinite(share)
+          ? std::max<size_t>(1, static_cast<size_t>(share))
+          : available;
+      const size_t count = std::min(available, requested);
+      if (!appendSpan(k, count)) {
+        components.clear();
+        return false;
+      }
+      segmentsUsed += count;
+    }
+    return true;
+  };
+
+  if (!std::isfinite(tolerance) || !(tolerance > 0.0)) {
+    (void)uniformFallback();
+    return;
+  }
+
+  // Refine each knot span while reserving one segment for every remaining
+  // span. Breaks remain component boundaries regardless of tessellation.
+  size_t segmentsUsed = 0;
   for (size_t k = 0; k + 1 < breaks.size(); ++k) {
     const double a = breaks[k];
     const double b = breaks[k + 1];
-    if (k > 0 && multiplicity[k] >= m_data.degree) {
-      // a knot of full multiplicity may break the curve: start at its right limit
-      LC_CurveJet start;
-      if (!tryEvaluateJet(a, LC_CurveEvaluationSide::Right, start)) {
-        uniform();
-        return;
-      }
-      if (start.point != points.back()) {
-        points.push_back(start.point);
-      }
-    }
     LC_CurveJetBounds bounds;
     if (!tryBoundJet(a, b, bounds)) {
-      uniform();
+      (void)uniformFallback();
       return;
     }
     const double bend = std::hypot(std::max(std::abs(bounds.ddx.lo()), std::abs(bounds.ddx.hi())),
                                    std::max(std::abs(bounds.ddy.lo()), std::abs(bounds.ddy.hi())));
-    const double share = std::ceil(g_minimumDisplaySegments * (b - a) / (t1 - t0));
-    const double needed = std::ceil((b - a) * std::sqrt(bend / (8.0 * tolerance)));
-    const double left = static_cast<double>(g_maximumDisplaySegments) - static_cast<double>(points.size());
-    const int count = static_cast<int>(std::clamp(std::max({1.0, share, needed}), 1.0, std::max(1.0, left)));
-    for (int i = 1; i <= count; ++i) {
-      const bool end = i == count;
-      if (!append(end ? b : a + (b - a) * i / count,
-                  end ? LC_CurveEvaluationSide::Left : LC_CurveEvaluationSide::Interior)) {
-        uniform();
-        return;
-      }
+    if (!std::isfinite(bend)) {
+      (void)uniformFallback();
+      return;
     }
+    const double share = std::ceil(g_minimumDisplaySegments * (b - a) / domainLength);
+    const double needed = std::ceil((b - a) * std::sqrt(bend / (8.0 * tolerance)));
+    const size_t remainingSpans = spanCount - k - 1;
+    const size_t available = g_maximumDisplaySegments - segmentsUsed - remainingSpans;
+    const double requested = std::max({1.0, share, needed});
+    const size_t count = !std::isfinite(requested)
+        ? available
+        : std::min(available, static_cast<size_t>(requested));
+    if (!appendSpan(k, count)) {
+      (void)uniformFallback();
+      return;
+    }
+    segmentsUsed += count;
   }
 }
 
