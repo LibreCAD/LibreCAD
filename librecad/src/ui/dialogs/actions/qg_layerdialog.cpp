@@ -56,6 +56,10 @@ void QG_LayerDialog::languageChange() {
     retranslateUi(this);
 }
 
+void QG_LayerDialog::setLineTypesOf(const RS_Graphic* graphic) {
+    wPen->setLineTypesOf(graphic);
+}
+
 void QG_LayerDialog::setLayer(RS_Layer* l) {
     m_layer = l;
     m_layerName = m_layer->getName();
