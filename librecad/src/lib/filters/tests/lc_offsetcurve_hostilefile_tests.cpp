@@ -27,6 +27,7 @@
 #include "../../offset_worker/lc_offsetworkersourcecache.h"
 #include "lc_offsetimportsession.h"
 #include "intern/dwg_dxf_output_transaction.h"
+#include <QCryptographicHash>
 #include <QElapsedTimer>
 #include <QEventLoop>
 #include <QFile>
@@ -2567,6 +2568,118 @@ TEST_CASE("typed source DXF import materializes only an operation-8 validated ca
         REQUIRE(preserved.definition);
         REQUIRE(preserved.definition->source);
     }
+}
+
+TEST_CASE("all-family cache witness preserves every admitted or downgraded carrier",
+          "[lc-offsetcurve][import-session][typed-source][cache-witness]") {
+    Setup setup;
+    namespace xd = LC_OffsetCurveXData;
+    constexpr auto kinds = LC_OffsetSourceGeometry::SupportedKinds;
+    const auto fixture = std::filesystem::path(__FILE__).parent_path() /
+        "testdata" / "offsetcurve_cache_repro" /
+        "offset-source-picker-all-families-r2018.dxf";
+
+    const std::string file = lc::test::fileBytes(fixture);
+    REQUIRE(file.size() == 54652);
+    const QByteArray bytes = QByteArray::fromStdString(file);
+    CHECK(QCryptographicHash::hash(bytes, QCryptographicHash::Sha256).toHex().toStdString() ==
+          "dc8908f98abe325b415ede46efbf76989473a36623cbd7253f04e1ff8ac1c12d");
+
+    const auto cacheSignature = [](const RS_SplineData& data) {
+        std::ostringstream out;
+        cacheState(out, data);
+        return out.str();
+    };
+    std::array<std::optional<std::string>, kinds.size()> savedCaches{};
+    std::array<std::optional<std::string>, kinds.size()> fallbackCaches{};
+    const auto kindIndex = [&](LC_OffsetSourceGeometry::Kind kind)
+        -> std::optional<std::size_t> {
+        const auto it = std::find(kinds.begin(), kinds.end(), kind);
+        if (it == kinds.end()) return std::nullopt;
+        return static_cast<std::size_t>(std::distance(kinds.begin(), it));
+    };
+
+    bool snapshotValid = true;
+    LC_OffsetImportSession session;
+    LC_OffsetImportSessionTestAccess::afterSnapshotParse(session,
+        [&](RS_Graphic& parsed) {
+            for (const RS_Entity* entity : parsed) {
+                const auto* placeholder =
+                    dynamic_cast<const LC_OffsetImportPlaceholder*>(entity);
+                if (!placeholder) continue;
+                const auto& source = placeholder->carrier().definition.source;
+                if (!source) {
+                    snapshotValid = false;
+                    continue;
+                }
+                const auto index = kindIndex(source->source.kind());
+                if (!index || savedCaches[*index]) {
+                    snapshotValid = false;
+                    continue;
+                }
+                savedCaches[*index] = cacheSignature(placeholder->carrier().cache);
+                fallbackCaches[*index] = cacheSignature(placeholder->getData());
+            }
+        });
+
+    std::optional<LC_OffsetImportSession::Outcome> outcome;
+    REQUIRE(session.start(QString::fromStdString(fixture.string()), RS2::FormatDXFRW2018,
+        RS2::DxfTextEncoding::Declared, false,
+        [&](LC_OffsetImportSession::Outcome result) { outcome.emplace(std::move(result)); }));
+    QElapsedTimer elapsed;
+    elapsed.start();
+    while (!outcome) {
+        REQUIRE(elapsed.elapsed() < 35000);
+        QCoreApplication::processEvents(QEventLoop::AllEvents);
+        QThread::msleep(1);
+    }
+    REQUIRE(outcome->status == LC_OffsetImportSession::Status::Complete);
+    REQUIRE(outcome->graphic);
+    CHECK(snapshotValid);
+    CHECK(std::all_of(savedCaches.begin(), savedCaches.end(),
+        [](const auto& cache) { return cache.has_value(); }));
+
+    std::array<bool, kinds.size()> resolved{};
+    std::size_t promoted = 0;
+    std::size_t downgraded = 0;
+    bool placeholderRemains = false;
+    xd::Options encoding;
+    encoding.asciiDxf = true;
+    for (const RS_Entity* entity : *outcome->graphic) {
+        placeholderRemains |=
+            dynamic_cast<const LC_OffsetImportPlaceholder*>(entity) != nullptr;
+        if (const auto* native = dynamic_cast<const LC_OffsetCurve*>(entity)) {
+            REQUIRE(native->sourceDefinition());
+            const auto index = kindIndex(native->sourceDefinition()->source.kind());
+            REQUIRE(index);
+            REQUIRE_FALSE(resolved[*index]);
+            resolved[*index] = true;
+            REQUIRE(savedCaches[*index]);
+            CHECK(cacheSignature(native->getData()) == *savedCaches[*index]);
+            ++promoted;
+            continue;
+        }
+
+        const auto* spline = dynamic_cast<const RS_Spline*>(entity);
+        if (!spline || f::markerCount(entity->getDrwExtData()) == 0) continue;
+        const auto parsed = xd::parseAndStrip(entity->getDrwExtData(), encoding);
+        REQUIRE(parsed.status == xd::Status::Schema2);
+        REQUIRE(parsed.definition);
+        REQUIRE(parsed.definition->source);
+        const auto index = kindIndex(parsed.definition->source->source.kind());
+        REQUIRE(index);
+        REQUIRE_FALSE(resolved[*index]);
+        resolved[*index] = true;
+        REQUIRE(fallbackCaches[*index]);
+        CHECK(cacheSignature(spline->getData()) == *fallbackCaches[*index]);
+        ++downgraded;
+    }
+
+    CHECK_FALSE(placeholderRemains);
+    CHECK(std::all_of(resolved.begin(), resolved.end(), [](bool value) { return value; }));
+    CHECK(promoted == outcome->admitted);
+    CHECK(downgraded == outcome->downgraded);
+    CHECK(promoted + downgraded == kinds.size());
 }
 
 TEST_CASE("typed source families promote from real DXF and DWG cache carriers",
