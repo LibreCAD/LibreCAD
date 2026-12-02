@@ -342,11 +342,12 @@ std::uint64_t splineGeometryFingerprint(const RS_SplineData &data) noexcept {
     std::memcpy(&bits, &value, sizeof bits);
     integer(bits);
   };
-  const auto points = [&integer, &mix](const auto &values) {
+  const auto point = [&integer, &mix](const RS_Vector &value) {
+    mix(value.x); mix(value.y); mix(value.z); integer(value.valid);
+  };
+  const auto points = [&integer, &point](const auto &values) {
     integer(values.size());
-    for (const RS_Vector &point : values) {
-      mix(point.x); mix(point.y); mix(point.z); integer(point.valid);
-    }
+    for (const RS_Vector &value : values) point(value);
   };
   const auto numbers = [&integer, &mix](const auto &values) {
     integer(values.size());
@@ -358,6 +359,9 @@ std::uint64_t splineGeometryFingerprint(const RS_SplineData &data) noexcept {
   integer(data.m_closedFlag); integer(data.m_periodicFlag);
   points(data.controlPoints); points(data.fitPoints);
   numbers(data.knotslist); numbers(data.weights); numbers(data.savedOpenKnots);
+  mix(data.fitTolerance);
+  integer(data.fitTangentsConstrained);
+  point(data.fitStartTangent); point(data.fitEndTangent);
   return hash;
 }
 
@@ -609,6 +613,7 @@ RS_Spline::RS_Spline(RS_EntityContainer *parent, const RS_SplineData &d)
       !hasWrappedControlPoints()) {
     addWrapping();
   }
+  bindFitDefinitionToCurrentData();
   RS_Spline::calculateBorders();
   RS_Spline::update();
 }
@@ -631,6 +636,20 @@ std::uint64_t RS_Spline::geometryFingerprint(const RS_SplineData &data) noexcept
   return splineGeometryFingerprint(data);
 }
 
+bool RS_Spline::hasCurrentFitDefinition() const noexcept {
+  return m_fitDefinitionBound &&
+      (!m_data.fitPoints.empty() || m_data.fitTangentsConstrained) &&
+      m_fitDefinitionFingerprint == geometryFingerprint(m_data);
+}
+
+void RS_Spline::bindFitDefinitionToCurrentData() noexcept {
+  m_fitDefinitionBound = !m_data.fitPoints.empty() ||
+                         m_data.fitTangentsConstrained;
+  m_fitDefinitionFingerprint = m_fitDefinitionBound
+      ? geometryFingerprint(m_data)
+      : 0;
+}
+
 RS_EntityContainer::OwnedReplacement RS_Spline::replacePreparedSpline(RS_Spline &prepared) {
   static_assert(std::is_nothrow_swappable_v<RS_SplineData>);
   const auto minimum = prepared.getMin(), maximum = prepared.getMax();
@@ -638,6 +657,8 @@ RS_EntityContainer::OwnedReplacement RS_Spline::replacePreparedSpline(RS_Spline 
   auto notification = replaceOwnedEntities(std::move(children));
   using std::swap;
   swap(m_data, prepared.m_data);
+  swap(m_fitDefinitionFingerprint, prepared.m_fitDefinitionFingerprint);
+  swap(m_fitDefinitionBound, prepared.m_fitDefinitionBound);
   m_arcLength.t.clear(); m_arcLength.length.clear(); m_arcLengthBuilt = false;
   m_minV = minimum; m_maxV = maximum;
   return notification;
@@ -716,7 +737,7 @@ void RS_Spline::setDegree(const int degree) {
   if (m_data.degree == static_cast<size_t>(degree)) {
       return;
   }
-  m_data.clearFitTangents();
+  m_data.clearFitDefinition();
   // The knot vector, and the control points a closed spline wraps, are sized by the degree: a closed
   // spline is unwrapped with its old degree and wrapped again with the new one, and knots made for
   // the old degree are replaced by uniform knots for the spline's type. Setting the degree alone left
@@ -1194,6 +1215,7 @@ RS_Vector RS_Spline::doGetNearestDist(const double distance, const RS_Vector &co
  * Copy vector arguments because they may alias points that change in the loops below.
  */
 void RS_Spline::move(const RS_Vector &offset) {
+  const bool preserveFitDefinition = hasCurrentFitDefinition();
   const RS_Vector displacement = offset;
   for (auto &cp : m_data.controlPoints) {
       cp += displacement;
@@ -1201,10 +1223,12 @@ void RS_Spline::move(const RS_Vector &offset) {
   for (auto &fp : m_data.fitPoints) {
       fp += displacement;
   }
+  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
   update();
 }
 
 void RS_Spline::rotate(const RS_Vector &center, const double angle) {
+  const bool preserveFitDefinition = hasCurrentFitDefinition();
   const RS_Vector pivot = center;
   for (auto &cp : m_data.controlPoints) {
       cp.rotate(pivot, angle);
@@ -1214,10 +1238,12 @@ void RS_Spline::rotate(const RS_Vector &center, const double angle) {
   }
   m_data.fitStartTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, angle);
   m_data.fitEndTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, angle);
+  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
   update();
 }
 
 void RS_Spline::rotate(const RS_Vector &center, const RS_Vector &angleVector) {
+  const bool preserveFitDefinition = hasCurrentFitDefinition();
   const RS_Vector pivot = center, rotation = angleVector;
   for (auto &cp : m_data.controlPoints) {
       cp.rotate(pivot, rotation);
@@ -1227,10 +1253,12 @@ void RS_Spline::rotate(const RS_Vector &center, const RS_Vector &angleVector) {
   }
   m_data.fitStartTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, rotation);
   m_data.fitEndTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, rotation);
+  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
   update();
 }
 
 void RS_Spline::scale(const RS_Vector &center, const RS_Vector &factor) {
+  const bool preserveFitDefinition = hasCurrentFitDefinition();
   const RS_Vector pivot = center, scaling = factor;
   for (auto &cp : m_data.controlPoints) {
       cp.scale(pivot, scaling);
@@ -1240,10 +1268,12 @@ void RS_Spline::scale(const RS_Vector &center, const RS_Vector &factor) {
   }
   transformTangentByScale(m_data.fitStartTangent, scaling);
   transformTangentByScale(m_data.fitEndTangent, scaling);
+  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
   update();
 }
 
 RS_Entity &RS_Spline::shear(const double k) {
+  const bool preserveFitDefinition = hasCurrentFitDefinition();
   for (auto &cp : m_data.controlPoints) {
       cp.shear(k);
   }
@@ -1252,11 +1282,13 @@ RS_Entity &RS_Spline::shear(const double k) {
   }
   m_data.fitStartTangent.shear(k);
   m_data.fitEndTangent.shear(k);
+  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
   update();
   return *this;
 }
 
 void RS_Spline::mirror(const RS_Vector &a1, const RS_Vector &a2) {
+  const bool preserveFitDefinition = hasCurrentFitDefinition();
   const RS_Vector first = a1, second = a2;
   for (auto &cp : m_data.controlPoints) {
       cp.mirror(first, second);
@@ -1266,6 +1298,7 @@ void RS_Spline::mirror(const RS_Vector &a1, const RS_Vector &a2) {
   }
   transformTangentByMirror(m_data.fitStartTangent, first, second);
   transformTangentByMirror(m_data.fitEndTangent, first, second);
+  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
   update();
 }
 
@@ -1303,6 +1336,7 @@ void RS_Spline::moveRef(const RS_Vector &ref, const RS_Vector &offset) {
 
 /** Revert direction */
 void RS_Spline::revertDirection() {
+  const bool preserveFitDefinition = hasCurrentFitDefinition();
   // The reversed curve runs over the mirrored parameter t' = U[0] + U[m] - t.
   // Reversing a knot vector alone leaves it decreasing, which no spline accepts.
   auto mirror = [](std::vector<double> &knots) {
@@ -1325,6 +1359,7 @@ void RS_Spline::revertDirection() {
   m_data.fitEndTangent *= -1.0;
   mirror(m_data.knotslist);
   mirror(m_data.savedOpenKnots);
+  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
   update();
 }
 
@@ -1348,7 +1383,7 @@ double RS_Spline::getWeight(const size_t i) const {
 
 /** Add control point */
 void RS_Spline::addControlPoint(const RS_Vector &v, const double w) {
-  m_data.clearFitTangents();
+  m_data.clearFitDefinition();
   const RS_SplineData::SplineType newType = m_data.type;
   changeType(RS_SplineData::SplineType::Standard);
   addControlPointRaw(v, w);
@@ -1375,7 +1410,7 @@ void RS_Spline::addControlPointRaw(const RS_Vector &v, const double w) {
 /** Remove last */
 void RS_Spline::removeLastControlPoint() {
   if (!m_data.controlPoints.empty()) {
-    m_data.clearFitTangents();
+    m_data.clearFitDefinition();
     m_data.controlPoints.pop_back();
     m_data.weights.pop_back();
   }
@@ -1531,7 +1566,7 @@ void RS_Spline::setKnot(const size_t i, const double k) {
 
 /** Insert/remove control point */
 void RS_Spline::insertControlPoint(const size_t i, const RS_Vector &v, const double w, const bool preserve) {
-  m_data.clearFitTangents();
+  m_data.clearFitDefinition();
   m_data.controlPoints.insert(m_data.controlPoints.begin() + i, v);
   m_data.weights.insert(m_data.weights.begin() + i, w);
   if (!preserve) {
@@ -1545,7 +1580,7 @@ void RS_Spline::insertControlPoint(const size_t i, const RS_Vector &v, const dou
 
 void RS_Spline::removeControlPoint(const size_t i) {
   if (i < m_data.controlPoints.size()) {
-    m_data.clearFitTangents();
+    m_data.clearFitDefinition();
     m_data.controlPoints.erase(m_data.controlPoints.begin() + i);
     m_data.weights.erase(m_data.weights.begin() + i);
     m_data.knotslist.clear();
@@ -1835,6 +1870,7 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
   m_data.clearFitTangents();
   m_data.fitPoints = fitPoints;
   if (m_data.fitPoints.size() < 2) {
+    bindFitDefinitionToCurrentData();
     update();
     return;
   }
@@ -1886,6 +1922,7 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
     m_data.controlPoints = {fp[0]};
     m_data.weights = {1.0};
     m_data.knotslist = {0, 0, 1, 1};
+    bindFitDefinitionToCurrentData();
     update();
     return;
   }
@@ -1923,6 +1960,7 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
         setClosed(true);
     }
     calculateBorders();
+    bindFitDefinitionToCurrentData();
     update();
     return;
   }
@@ -1979,6 +2017,7 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
   }
 
   calculateBorders();
+  bindFitDefinitionToCurrentData();
   update();
 }
 
@@ -2147,6 +2186,7 @@ bool RS_Spline::setFitPointsWithTangents(
   m_data.fitStartTangent = startTangent;
   m_data.fitEndTangent = endTangent;
   calculateBorders();
+  bindFitDefinitionToCurrentData();
   update();
   return true;
 }

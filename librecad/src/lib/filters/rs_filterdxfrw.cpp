@@ -171,9 +171,9 @@ bool isSplineRawNetAppId(const DRW_Variant *tag) {
                     });
 }
 
-// The marker only restores WrappedClosed interpretation when exactly one
-// complete, supported application group is present. Unknown, malformed and
-// duplicate groups keep the legacy import path.
+// A supported marker preserves the raw control-net entity interpretation;
+// for wrapped closed splines it also restores the noncanonical wrapped layout.
+// Unknown, malformed and duplicate groups keep the legacy import path.
 bool hasSupportedSplineRawNetMarker(
     const std::vector<std::shared_ptr<DRW_Variant>> &extData) {
   std::size_t groups = 0;
@@ -1422,10 +1422,10 @@ bool hasPeriodicKnots(const RS_SplineData &data, double tolerance) {
 }
 
 bool splineNeedsRawNetMarker(const RS_Spline &spline) {
-  if (!spline.isClosed())
-    return false;
   const RS_SplineData &data = spline.getData();
   const std::size_t count = data.controlPoints.size();
+  if (!spline.isClosed())
+    return data.degree == 2 && spline.validate();
   if (data.degree == 0 || data.degree >= count ||
       data.degree >= count - data.degree ||
       !spline.validate())
@@ -9429,6 +9429,7 @@ void RS_FilterDXFRW::addSpline(const DRW_Spline *data) {
   const bool validSplinePointsLayout = validPeriodicControlNet &&
       (!splineClosed || splinePeriodic || data->controllist.empty());
   if (data->degree == 2 && !hasRationalSplineWeights(data) &&
+      !hasSupportedSplineRawNetMarker(data->extData) &&
       validSplinePointsLayout &&
       (!hasFitTangents || data->controllist.empty()) &&
       (data->controllist.empty() || data->fitlist.empty())) {
@@ -9502,6 +9503,7 @@ void RS_FilterDXFRW::addSpline(const DRW_Spline *data) {
   }
 
   const auto preserveFitMetadata = [data, hasFitTangents](RS_Spline *spline) {
+    if (spline == nullptr) return;
     RS_SplineData &target = spline->getData();
     target.fitTangentsConstrained =
         hasFitTangents;
@@ -9509,8 +9511,10 @@ void RS_FilterDXFRW::addSpline(const DRW_Spline *data) {
         {data->tgStart.x, data->tgStart.y, data->tgStart.z};
     target.fitEndTangent =
         {data->tgEnd.x, data->tgEnd.y, data->tgEnd.z};
-    if (data->fitlist.empty())
+    if (data->fitlist.empty()) {
+      spline->bindFitDefinitionToCurrentData();
       return;
+    }
     std::vector<RS_Vector> fitPoints;
     fitPoints.reserve(data->fitlist.size());
     for (const auto &coord : data->fitlist) {
@@ -9521,6 +9525,7 @@ void RS_FilterDXFRW::addSpline(const DRW_Spline *data) {
     target.fitPoints = std::move(fitPoints);
     if (std::isfinite(data->tolfit) && data->tolfit > 0.0)
       target.fitTolerance = data->tolfit;
+    spline->bindFitDefinitionToCurrentData();
   };
 
   if (numCtrl != 0) {
@@ -9570,6 +9575,7 @@ void RS_FilterDXFRW::addSpline(const DRW_Spline *data) {
     spline->setClosed(true);
   }
 
+  spline->bindFitDefinitionToCurrentData();
   spline->update();
 }
 
@@ -32859,7 +32865,8 @@ void RS_FilterDXFRW::writeSpline(RS_Spline *s) {
   const auto degree = s->getDegree();
   const auto &sourceData = s->getData();
   bool writeTangentFitPoints = false;
-  if (m_dwgW && sourceData.fitTangentsConstrained && degree == 3 &&
+  if (m_dwgW && sourceData.fitTangentsConstrained &&
+      s->hasCurrentFitDefinition() && degree == 3 &&
       sourceData.type == RS_SplineData::SplineType::ClampedOpen &&
       sourceData.savedOpenType == RS_SplineData::SplineType::ClampedOpen &&
       !sourceData.m_closedFlag && !sourceData.m_periodicFlag &&
@@ -32904,7 +32911,8 @@ void RS_FilterDXFRW::writeSpline(RS_Spline *s) {
           sameNumbers(regenerated.weights, sourceData.weights);
     }
   }
-  if (m_dwgW && sourceData.fitTangentsConstrained && !writeTangentFitPoints) {
+  if (m_dwgW && sourceData.fitTangentsConstrained &&
+      s->hasCurrentFitDefinition() && !writeTangentFitPoints) {
     RS_DEBUG->print(RS_Debug::D_WARNING,
                     "RS_FilterDXFRW::writeSpline: refusing DWG export of a "
                     "tangent-constrained spline without a verified "
@@ -32986,7 +32994,8 @@ void RS_FilterDXFRW::writeSpline(RS_Spline *s) {
   // mutation and provenance handling remain covered by the fit-edit plan.
   const auto canWriteMixedFitSamples = [&] {
     constexpr std::size_t maxFitSamples = 4096;
-    if (m_dwgW || degree != 2 || splineData.fitTangentsConstrained ||
+    if (m_dwgW || degree != 2 || !s->hasCurrentFitDefinition() ||
+        splineData.fitTangentsConstrained ||
         splineData.fitPoints.empty() ||
         splineData.fitPoints.size() > maxFitSamples ||
         !std::isfinite(splineData.fitTolerance) ||
@@ -33017,12 +33026,13 @@ void RS_FilterDXFRW::writeSpline(RS_Spline *s) {
 
   sp.degree = static_cast<std::int32_t>(degree);
 
-  // RS_Spline keeps fit points alongside the control net derived from them.
-  // Reconstruct that net before using the fit points as file data: callers can
-  // mutate getData() directly, and control-point editing APIs do not all clear
-  // the saved fit list. A mismatch means the control net is authoritative.
+  // RS_Spline keeps source fit intent alongside its active control net. Public
+  // getData() mutation can bypass edit invalidation; only a definition bound to
+  // the current complete state is eligible for output. A stale list must not
+  // be paired with the edited net.
   bool writeFitPoints = false;
-  if (degree == 3 && !s->isClosed() && !splineData.m_closedFlag &&
+  if (s->hasCurrentFitDefinition() && degree == 3 && !s->isClosed() &&
+      !splineData.m_closedFlag &&
       !splineData.m_periodicFlag && !splineData.fitTangentsConstrained &&
       splineData.fitPoints.size() >= 4 &&
       splineData.fitPoints.size() <= maximum &&
@@ -33114,7 +33124,8 @@ void RS_FilterDXFRW::writeSpline(RS_Spline *s) {
     sp.knotslist =
         s->isClosed() ? sourceData.knotslist : s->getUnwrappedKnotVector();
     sp.nknots = static_cast<std::int32_t>(sp.knotslist.size());
-    if (splineData.fitTangentsConstrained && !m_dwgW) {
+    if (splineData.fitTangentsConstrained && !m_dwgW &&
+        s->hasCurrentFitDefinition()) {
       sp.nfit = static_cast<std::int32_t>(splineData.fitPoints.size());
       for (const RS_Vector &point : splineData.fitPoints)
         sp.fitlist.push_back(std::make_shared<DRW_Coord>(point.x, point.y));

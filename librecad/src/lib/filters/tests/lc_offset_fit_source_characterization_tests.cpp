@@ -212,3 +212,158 @@ TEST_CASE("Mixed quadratic control-fit SPLINE preserves its control net and fit 
         CHECK(written.fitPoints[i].distanceTo(source.fitPoints[i]) < 1e-12);
     CHECK(std::abs(written.fitTolerance - source.fitTolerance) < 1e-20);
 }
+
+TEST_CASE("Mixed quadratic SPLINE does not export stale fit source after direct mutation",
+          "[dxf][filter][spline][fit-points][mixed-control-fit][characterization][stale-source]") {
+    lc::test::ensureSettings();
+    lc::test::QuietLog quiet;
+    const auto inputPath = std::filesystem::path(LIBRECAD_TEST_DIR) /
+        "offsetcurve_fit_repro" / "mixed-quadratic-control-fit.dxf";
+
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    CaptureFilter inputFilter;
+    REQUIRE(inputFilter.fileImport(graphic, QString::fromStdString(inputPath.string()),
+                                   RS2::FormatDXFRW));
+    REQUIRE(inputFilter.splines.size() == 1);
+    RS_Spline* spline = nullptr;
+    for (RS_Entity* entity : graphic)
+        if (auto* candidate = dynamic_cast<RS_Spline*>(entity)) spline = candidate;
+    REQUIRE(spline);
+    REQUIRE(spline->hasCurrentFitDefinition());
+    REQUIRE(spline->validate());
+    REQUIRE(spline->getLayer() != nullptr);
+
+    const RS_Pen sourcePen = spline->getPen(false);
+    const auto sourceLayer = spline->getLayer()->getName();
+    const RS_SplineData originalData = spline->getData();
+    RS_Spline transformed(nullptr, originalData);
+    REQUIRE(transformed.hasCurrentFitDefinition());
+    transformed.move({3.0, -4.0});
+    CHECK(transformed.hasCurrentFitDefinition());
+
+    const auto checkDirectMutationMakesFitSourceStale =
+        [&](const auto& mutate) {
+            RS_Spline mutated(nullptr, originalData);
+            REQUIRE(mutated.hasCurrentFitDefinition());
+            mutate(mutated.getData());
+            CHECK_FALSE(mutated.hasCurrentFitDefinition());
+        };
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.controlPoints[1].y += 0.125;
+    });
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.knotslist[1] += 0.001;
+    });
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.weights[0] += 0.001;
+    });
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.fitPoints.front().y += 0.125;
+    });
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.fitTolerance *= 2.0;
+    });
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.fitTangentsConstrained = true;
+    });
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.fitStartTangent.x += 0.125;
+    });
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.fitEndTangent.y += 0.125;
+    });
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.degree = 3;
+    });
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.type = RS_SplineData::SplineType::Standard;
+    });
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.savedOpenType = RS_SplineData::SplineType::Standard;
+    });
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.savedOpenKnots.push_back(0.25);
+    });
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.m_closedFlag = true;
+    });
+    checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
+        data.m_periodicFlag = true;
+    });
+
+    const auto checkEditDropsFitDefinition = [&](const auto& edit) {
+        RS_Spline edited(nullptr, originalData);
+        REQUIRE(edited.hasCurrentFitDefinition());
+        edit(edited);
+        CHECK(edited.getData().fitPoints.empty());
+        CHECK_FALSE(edited.hasCurrentFitDefinition());
+    };
+    checkEditDropsFitDefinition([](RS_Spline& edited) {
+        edited.addControlPoint({12.0, 2.0});
+    });
+    checkEditDropsFitDefinition([](RS_Spline& edited) {
+        edited.removeLastControlPoint();
+    });
+    checkEditDropsFitDefinition([](RS_Spline& edited) {
+        edited.insertControlPoint(1, {1.0, 1.0});
+    });
+    checkEditDropsFitDefinition([](RS_Spline& edited) {
+        edited.removeControlPoint(1);
+    });
+    checkEditDropsFitDefinition([](RS_Spline& edited) {
+        edited.setDegree(3);
+    });
+
+    spline->getData().controlPoints[1].y += 0.125;
+    spline->update();
+    CHECK_FALSE(spline->hasCurrentFitDefinition());
+    REQUIRE(spline->validate());
+
+    const RS_SplineData editedData = spline->getData();
+
+    lc::test::OutputDirectory output("mixed-control-fit-stale-source");
+    const auto outputPath = output.file("edited-control-net.dxf");
+    REQUIRE(lc::test::exportDrawing(graphic, outputPath, RS2::FormatDXFRW));
+
+    RS_Graphic reopened;
+    reopened.initForNewDocument();
+    CaptureFilter outputFilter;
+    REQUIRE(outputFilter.fileImport(reopened, lc::test::toQString(outputPath),
+                                    RS2::FormatDXFRW));
+    REQUIRE(outputFilter.splines.size() == 1);
+    REQUIRE(reopened.count() == 1);
+    RS_Spline* reopenedSpline = nullptr;
+    for (RS_Entity* entity : reopened)
+        if (auto* candidate = dynamic_cast<RS_Spline*>(entity)) reopenedSpline = candidate;
+    REQUIRE(reopenedSpline);
+    REQUIRE(reopenedSpline->getLayer() != nullptr);
+    CHECK(reopenedSpline->getLayer()->getName() == sourceLayer);
+    const RS_Pen reopenedPen = reopenedSpline->getPen(false);
+    CHECK(reopenedPen.getColor().toQColor() == sourcePen.getColor().toQColor());
+    CHECK(reopenedPen.getColor().getFlags() == sourcePen.getColor().getFlags());
+    CHECK(reopenedPen.getWidth() == sourcePen.getWidth());
+    CHECK(reopenedPen.getLineType() == sourcePen.getLineType());
+
+    const RawSpline& written = outputFilter.splines.front();
+    CHECK(written.controls.size() == editedData.controlPoints.size());
+    CHECK(written.knots == editedData.knotslist);
+    CHECK(written.fitPoints.empty());
+    CHECK(reopenedSpline->getData().fitPoints.empty());
+    REQUIRE(written.controls.size() == editedData.controlPoints.size());
+    for (std::size_t i = 0; i < editedData.controlPoints.size(); ++i)
+        CHECK(written.controls[i].distanceTo(editedData.controlPoints[i]) < 1e-12);
+
+    double start = 0.0;
+    double end = 0.0;
+    REQUIRE(reopenedSpline->getParameterDomain(start, end));
+    for (int i = 0; i <= 100; ++i) {
+        const double fraction = static_cast<double>(i) / 100.0;
+        LC_CurveJet jet;
+        const auto side = i == 100 ? LC_CurveEvaluationSide::Left
+                                   : LC_CurveEvaluationSide::Right;
+        REQUIRE(reopenedSpline->tryEvaluateJet(start + (end - start) * fraction,
+                                                side, jet));
+        CHECK(jet.point.distanceTo(evaluateDeBoor(written, fraction)) < 1e-10);
+    }
+}

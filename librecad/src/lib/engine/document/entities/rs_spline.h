@@ -152,6 +152,9 @@ public:
   /** Mutation detector for the complete representation, not a geometric certificate. */
   static std::uint64_t geometryFingerprint(const RS_SplineData &data) noexcept;
 
+  /** True if the stored fit definition still belongs to this complete data state. */
+  bool hasCurrentFitDefinition() const noexcept;
+
   /** Data-only bound for constructor/update display allocation, including fallbacks. */
   static std::optional<std::size_t> displayEntityUpperBound(const RS_SplineData &data) noexcept;
 
@@ -445,6 +448,8 @@ public:
   };
 
 private:
+  friend class RS_FilterDXFRW;
+
   bool tryBoundJetImpl(double a, double b, LC_CurveJetBounds &bounds, bool products,
                        bool cuspPolynomial, double signedDistance) const;
 
@@ -466,6 +471,12 @@ private:
 
   /** Internal spline data */
   RS_SplineData m_data;
+  /** Snapshot token used to reject stale fit metadata after direct getData() mutation. */
+  std::uint64_t m_fitDefinitionFingerprint{0};
+  bool m_fitDefinitionBound{false};
+
+  /** Rebind fit metadata only after operations that knowingly transform both representations. */
+  void bindFitDefinitionToCurrentData() noexcept;
 
   /**
    * Container for position + exact analytical 1st + 2nd derivatives
