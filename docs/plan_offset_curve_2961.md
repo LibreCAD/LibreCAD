@@ -23,7 +23,7 @@ USA.
 -->
 # Editable Offset Curves Closeout Plan (#2961)
 
-Updated 2026-12-01. [Issue #2961][issue] · [Draft PR #3193][pr]
+Updated 2026-12-02. [Issue #2961][issue] · [Draft PR #3193][pr]
 
 Issue #2961 asks for an ellipse offset that can be edited without exposing a
 large set of spline control points. The PR adds that editing model, broadens
@@ -39,9 +39,10 @@ the product as implemented. The numbered gates track the remaining work.
 | S2.a/S2.b packet entry PR head | `04fe0a79e9f46c88454afac441010d109eeeeed3` (parent `b4a87807c96921d98f432b6d79c38b34f1d40d81`) | Plan-only update added the per-commit ledger rule. This is the implementation packet's entry head. |
 | S2.a/S2.b implementation head | `9c57e4383d0b63e44d49cca897e78b8597cb554a` (parent `04fe0a79e9f46c88454afac441010d109eeeeed3`) | Pushed display component fix and regressions; scoped sanitizer evidence is recorded below. |
 | S2.c packet entry PR head | `3a048f888bb39ce43c456824d934aeaafbe1eea6` (parent `9c57e4383d0b63e44d49cca897e78b8597cb554a`) | Plan-only update recorded the S2.a/S2.b SHA, removed those completed packets from the work register, and detailed R12 export acceptance. |
-| Latest code-bearing PR #3193 head | `f3685807a6c1a0bf8128185311f7556a41f081f5` (parent `b6b88402b23ec23415af3725584433632aaf0ac5`) | Pushed S1.b wrapped-knot transaction and regression cases. GitHub confirmed open/draft, mergeable, base `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`. |
+| Latest code-bearing PR head before S1.c | `f3685807a6c1a0bf8128185311f7556a41f081f5` (parent `b6b88402b23ec23415af3725584433632aaf0ac5`) | Pushed S1.b wrapped-knot transaction and regression cases. GitHub confirmed open/draft, mergeable, base `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`. |
 | Fetched PR #3193 packet-entry head | `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d` (parent `f3685807a6c1a0bf8128185311f7556a41f081f5`) | Pushed plan-only snapshot, fetched from the PR branch as the clean implementation base for S1.c. |
-| Current local S1.c test head | `e75b638fac6ced6e014903be2adbc69e78fa6a52` (parent `2c473f282e3f45369941184169650495e4fecbd1`) | Two local commits ahead of the fetched PR head. The first records the detailed plan; the second adds the expected failing edited-file characterization. A codec change and its format-matrix tests are in the working tree, not yet committed. The PR remote has not yet received these local commits. |
+| S1.c characterization head | `e75b638fac6ced6e014903be2adbc69e78fa6a52` (parent `2c473f282e3f45369941184169650495e4fecbd1`) | Local failing-baseline witness for edited wrapped-spline file persistence; the 14 failures isolate the noncanonical-tail round-trip defect. |
+| S1.c implementation and exact-tree qualification head | `90af4cee21523fdcfaf0e5edc8adb48035b5d131` (parent `e75b638fac6ced6e014903be2adbc69e78fa6a52`) | Local codec and format-matrix implementation. Exact-SHA Release and scoped ASan/UBSan selections pass; the following plan-bearing commit records S1.c completion. |
 | Pre-rebase backup ref | `00a316a7b40cc11627798c28fbb931d72c5a12fd` | Preserved locally as `codex/offset-2961-pre-rebase-00a316a7` for SHA mapping and rollback. |
 | Desktop worktree | `5741be24282fcb47ea920fad24f45653fa75dea1` | Ancestor of the PR head. Its local remote-tracking branch is at the intermediate `8e2b74571`; do not use it as the implementation checkout. |
 | GitHub master | `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` | Freshly fetched from GitHub on 2026-12-01 for this rebase. |
@@ -115,7 +116,7 @@ calls for it.
 
 ## Completion by commit
 
-**Current closeout completion: 12.7% (8/63 milestones; 2/21 gates).** This
+**Current closeout completion: 14.3% (9/63 milestones; 3/21 gates).** This
 measures the remaining closeout scope, not completed feature work or time
 remaining. The milestone checklist below subdivides each of the 21 existing
 gates into three equally weighted binary outcomes. Count
@@ -144,12 +145,12 @@ remain under their original measure. Do not infer historical milestone counts.
 | 2.1 Authority and unchanged files | 0/9 | 0.0% | Gates A1–A3 in §2.1. |
 | 2.2 Edits and provenance | 0/9 | 0.0% | Gates E1–E3 in §2.2. |
 | 2.3 Persistence and cross-platform | 0/6 | 0.0% | Gates P1–P2 in §2.3. |
-| 3. Other spline correctness | 5/9 | 55.6% | Gates S1–S3 in §3. |
+| 3. Other spline correctness | 6/9 | 66.7% | Gates S1–S3 in §3. |
 | 4. Acceptance and disposition | 0/12 | 0.0% | Gates U1–U4 in §4. |
 | 5. Final candidate and review | 3/9 | 33.3% | Gates F1–F3 in §5. |
-| **Overall closeout** | **8/63** | **12.7%** | Sum of §1, §§2.1–2.3 and §§3–5. |
+| **Overall closeout** | **9/63** | **14.3%** | Sum of §1, §§2.1–2.3 and §§3–5. |
 
-The fetched PR packet-entry head is `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d`; it is a plan-only child of code commit `f3685807a6c1a0bf8128185311f7556a41f081f5`. The local S1.c branch now contains commits `2c473f282e3f45369941184169650495e4fecbd1` and `e75b638fac6ced6e014903be2adbc69e78fa6a52`, followed by uncommitted codec/test work. Keep this local candidate distinct from the fetched remote PR head until validation and publication. S1.b now
+The fetched PR packet-entry head is `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d`; it is a plan-only child of code commit `f3685807a6c1a0bf8128185311f7556a41f081f5`. The local S1.c branch contains plan commit `2c473f282e3f45369941184169650495e4fecbd1`, characterization commit `e75b638fac6ced6e014903be2adbc69e78fa6a52`, and implementation commit `90af4cee21523fdcfaf0e5edc8adb48035b5d131`. The latter passed the exact-SHA Release and scoped sanitizer selections recorded below. These commits form a fast-forward chain from the fetched packet-entry head. S1.b now
 defines and implements the wrapped-closed `setKnot` contract. Release and scoped
 ASan/UBSan overlay builds each passed `[RS_Spline]` with 4,027 assertions in 43
 cases and `[curve-offset][d1][persistence][r12]` with 2,919 assertions in 7
@@ -159,13 +160,12 @@ rational knot tails, repeated knots, signed zero, invalid-input rollback,
 cleared-display republishing, and fresh-rebuild comparisons at endpoints,
 one-sided knot samples and span interiors. Earlier S2.a–S2.c display and R12
 evidence remains recorded in its commit rows. These are scoped builds, not a
-full candidate-head build. S1.c closed-file qualification, the full
-worker-kernel selection, historical Trim disposition, exact-head CI and final
-candidate validation remain open. S1.c has a reproduced baseline failure and
-an uncommitted candidate codec correction. Its Release and scoped sanitizer
-matrices are green; the S1.c milestone remains open until those results are
-rerun on the committed candidate SHA and recorded in the next plan-bearing
-commit.
+full candidate-head build. S1.c closed-file qualification is complete on exact
+code SHA `90af4cee21523fdcfaf0e5edc8adb48035b5d131`; the full worker-kernel
+selection, historical Trim disposition, exact-head CI and final candidate
+validation remain open. This plan-bearing commit records S1.c as
+complete because its Release format matrix, geometry round trips, marker
+controls, and scoped ASan/UBSan selections all pass on that committed tree.
 
 | Historical commit snapshot, 21-gate measure | 1 | 2.1 | 2.2 | 2.3 | 2 total | 3 | 4 | 5 | Overall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -194,6 +194,7 @@ commit.
 | `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d` / `f3685807a6c1a0bf8128185311f7556a41f081f5` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 5/9 (55.6%) | 0/12 (0.0%) | 3/9 (33.3%) | **8/63 (12.7%)** | No milestone change. Updated the S1.b behavior/evidence and detailed the S1.c characterization, codec and format-acceptance work. Commit body records the full unchanged-progress line. |
 | `2c473f282e3f45369941184169650495e4fecbd1` / `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d` — local | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 5/9 (55.6%) | 0/12 (0.0%) | 3/9 (33.3%) | **8/63 (12.7%)** | No milestone change. Plan-only commit: reconciled the fetched entry head, recorded the full progress-after-each-commit rule and expanded S1.c implementation and evidence requirements. Commit body reports unchanged progress; no tests run. |
 | `e75b638fac6ced6e014903be2adbc69e78fa6a52` / `2c473f282e3f45369941184169650495e4fecbd1` — local | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 5/9 (55.6%) | 0/12 (0.0%) | 3/9 (33.3%) | **8/63 (12.7%)** | No milestone change. Added rational-weight capture and the edited wrapped-spline save/reopen characterization. On source tree `ac902bcf59094e313444aadc9fbdf95f95a31fac`, `./librecad_tests '[knot-edit]' --reporter compact --durations yes` produced 1 case / 815 assertions: 801 passed, 14 failed for the edited noncanonical tail. Reopen changed controls 8→11, knots 12→15, weights 8→11, bounds and child count; max sampled locus distance was 1.10290643633691654. Export SHA-256 `cbe0d20b5a8a4d2aa0576060283d5f8634dd8bb57eff3f911442a93b55437fbb`; baseline log SHA-256 `820911e8f3f50b9e9397eb96f3c68d1eabfc8c0dd8814483513a74f7ee7e99d2`, at `/private/tmp/offset-3193-s1c-baseline-2c473f282.log`. Expected pre-fix failure; commit body records unchanged progress. |
+| `90af4cee21523fdcfaf0e5edc8adb48035b5d131` / `e75b638fac6ced6e014903be2adbc69e78fa6a52` — local | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 5/9 (55.6%) | 0/12 (0.0%) | 3/9 (33.3%) | **8/63 (12.7%)** | No milestone change. Added the reserved `LIBRECAD_SPLINE_RAW_NET` version-1 reader/writer marker and edited DXF/DWG persistence matrix. Exact-commit Release passed `[knot-edit]` (5,819 assertions), marker controls (52), periodic round trips (8,104), broader spline round trips (14,302), `[RS_Spline]` (4,027), and R12 requalification (2,919). Exact-commit ASan/UBSan passed periodic (8,104), marker controls (52), and R12 (2,919); leak detection was disabled. Output manifest SHA-256 `4bf62271619a093a07c94a1747d5155d8dc2ea9422b13262b617199a2cf586a5`. Commit body reports unchanged progress; S1.c is credited only in the following plan-bearing commit after these exact-tree results are reconciled. |
 
 **After every commit intended for the PR branch:** include a `Progress after this commit:` line
 in the commit body naming completed, reopened or unchanged milestone IDs and
@@ -291,7 +292,7 @@ if that SHA or its qualifying inputs change.
 | E3 — edit transactions (§2.2 bullet 3) | ☐ **E3.a** Pass preview, commit, no-op, undo/redo and reopen for advertised edit modes, including add/move/remove where offered. <br> ☐ **E3.b** Pass refused and failed transaction/allocation cases with complete pre-edit state preserved. <br> ☐ **E3.c** Pass applicable resource-bound and fit-authoring cases, preserving the existing 4,096, 16,384 and 65,536 limits. |
 | P1 — persistence design (§2.3 bullet 1) | ☐ **P1.a** Record the selected representation, request/carrier versioning and helper-compatibility behavior. <br> ☐ **P1.b** Pass request/result and affected file tests for supported schemas, tuple shapes and geometry-preserving fallback. <br> ☐ **P1.c** Pass helper-version mismatch, unknown/stale data and size-bound tests in the affected worker and format targets. |
 | P2 — cross-platform fit data (§2.3 bullet 2) | ☐ **P2.a** Generate fresh fractional and high-origin macOS-authored inputs with hashes and source/version receipts. <br> ☐ **P2.b** Record Linux and Windows read, edit, undo/redo, source capture, generation and save/reopen outcomes. <br> ☐ **P2.c** Record independent locus and attribute comparisons, reader versions, tolerances and any accepted compatibility limitation. |
-| S1 — knot and closed files (§3 bullet 1) | ☑ **S1.a** Specify changed-open knot semantics and pass no-op, invalid-input and atomic changed-open setter cases in `librecad_tests '[RS_Spline]'`. <br> ☑ **S1.b** Define stored-vector indexing, preserve valid noncanonical wrapped layouts, propagate periodic aliases, and publish accepted closed edits atomically; evidence is commit `f3685807a6c1a0bf8128185311f7556a41f081f5`. <br> ☐ **S1.c** Pass first/interior/tail edit plus save/reopen checks for representable canonical and noncanonical DXF/DWG layouts, and record a geometry-preserving outcome for ambiguous or unsupported layouts. |
+| S1 — knot and closed files (§3 bullet 1) | ☑ **S1.a** Specify changed-open knot semantics and pass no-op, invalid-input and atomic changed-open setter cases in `librecad_tests '[RS_Spline]'`. <br> ☑ **S1.b** Define stored-vector indexing, preserve valid noncanonical wrapped layouts, propagate periodic aliases, and publish accepted closed edits atomically; evidence is commit `f3685807a6c1a0bf8128185311f7556a41f081f5`. <br> ☑ **S1.c** Pass edited first/interior/tail save/reopen checks across DXF and enabled DWG revisions, preserve the sampled locus and raw fields, and qualify marker fallback controls on exact code SHA `90af4cee21523fdcfaf0e5edc8adb48035b5d131`. |
 | S2 — display and export (§3 bullet 2) | ☑ **S2.a** Specify break, seam and capacity behavior and preserve a gap witness plus continuous and genuine-seam controls. <br> ☑ **S2.b** Pass displayed-child and hit-test cases without false chords, including bounded 4,096/4,097-component behavior. <br> ☑ **S2.c** Pass R12 export or explicit failure tests, including the vertex cap, existing-output preservation and continuous/closed controls. |
 | S3 — mirror (§3 bullet 3) | ☐ **S3.a** Record fixed-axis, derived-state and floating-point behavior, including no-op and exception expectations. <br> ☐ **S3.b** Pass the chosen mirror implementation with alias, signed-zero, rounded-away and nontrivial transformation tests. <br> ☐ **S3.c** Pass closed-fit, derived-type and applicable platform/floating-point checks with recorded build and results. |
 | U1 — Trim disposition (§4 bullet 1) | ☐ **U1.a** Preserve a durable inventory of each original miss, diagnostic conditions and associated receipts. <br> ☐ **U1.b** Record an attributable disposition for every observation, with a regression and fix for any reproduced defect. <br> ☐ **U1.c** Run and record affected Release and sanitizer selections and unpinned inventories when a relevant path changes, or document why existing evidence applies. |
@@ -328,7 +329,7 @@ are documented.
 | C. Unchanged fit geometry | Authority and unsupported-edit behavior recorded. The native fit-edit algorithm can follow in slice D. | Land the mixed-quadratic import/unchanged-export test with the correction. Preserve the file net and retained fit data, and expose only edit operations that honor the contract. | Raw net, independent locus and attributes survive unchanged DXF and supported DWG reopen. Test the specified behavior for pending or unavailable fit edits. |
 | D. Fit edits and transformations | Slice C and the branch/provenance contract are available; implementer. | Add a bounded verifier and edit/transform handling in small reviewed commits, with atomic rejection and undo/redo tests. | The §2.1–§2.2 cases pass for all claimed modes, including resource and transaction failures. |
 | E. Persistence and readers | Slice D's representation is settled; implementer plus platform operators. | Exercise worker requests and supported file versions with fresh authored inputs, then independently compare reopen results. | §2.3 receipts identify versions, hashes, reader outcomes and geometry/attribute comparisons. |
-| F. Spline correctness | Implementer can start changed-open knots and display-break tests while policy decisions are pending. | Sequence changed-open knots, wrapped-closed persistence, display and R12, then mirror. Keep independent changes in separate commits. | Each §3 gate meets its full state, geometry and resource conditions. A partial knot fix leaves the combined knot/closed gate open. |
+| F. Spline correctness | S1.a–S1.c and S2.a–S2.c are complete; S3 mirror work remains. | Specify mirror behavior first, then implement the selected fixed-axis and general transform contract in reviewable commits; qualify derived types and affected platforms. | Each remaining S3 milestone meets its state, geometry, floating-point and platform conditions. Preserve the completed knot/file and display/export evidence unless a later change invalidates it. |
 | G. Acceptance and final candidate | Relevant code and candidate are ready; maintainers and platform operators. | Run the acceptance matrix below, recheck upstream and candidate head, then collect exact-head CI, artifacts and review. | Each §4 item and all three §5 gates have dated, attributable results. |
 
 ### Commit-ready work packets
@@ -343,41 +344,39 @@ a failing regression, fixture, decision record or platform receipt.
 
 | Order / packet | Milestones | Entry condition and smallest useful commit | Exit evidence and boundary |
 | --- | --- | --- | --- |
-| 1. S1.c — edited closed-spline file qualification | S1.c | Characterization commit `e75b638fac6ced6e014903be2adbc69e78fa6a52` is local. The codec correction and Release matrix are in the working tree; finish the explicit periodic selection and scoped ASan/UBSan run, then qualify the exact committed tree. Follow the detailed contract, steps, results and progress thresholds in the Section 3 S1.c sub-plans. | Preserve legacy and noncanonical geometry controls, record complete format/hash/evaluator evidence, and credit only after all criteria pass on one committed SHA. Until then progress stays 8/63 (12.7%), §3 5/9 (55.6%), 2/21 gates (9.5%). |
-
-| 2. S3.a — mirror contract | S3.a | Independent of S1/S2. Resolve fixed-axis, signed-zero, rounded-away, aliasing, exception-flag and derived-state expectations before changing implementation. | Attributable contract and named baseline observations exist for every edge case. Experiments alone do not close the milestone. |
-| 3. S3.b — mirror implementation | S3.b | Requires S3.a. Make the smallest implementation that meets the selected behavior and preserves derived spline updates. | Fixed-axis and nontrivial mirror tests pass with alias, signed-zero, rounded-away and failure-state checks; record Release and sanitizer outcomes. |
-| 4. S3.c — mirror qualification | S3.c | Requires S3.b. Exercise closed-fit and affected derived types/builds. | Compare fit data and locus; record OS/compiler/build, exact test selection and any accepted limitation. |
-| 5. C1 / C2.a — cache decision and witness | C1.a–C1.c, C2.a | Maintainers choose authority, error/scale, topology/derivative and stale-cache behavior. In parallel, make the six-file witness reproducible and add policy-specific expected outcomes. | Attributable decision and field/hash-identified input set are recorded. A documentation/fixture commit can update progress, but does not claim implementation milestones. |
-| 6. C2 / C3.a — cache rule implementation | C2.b, C2.c, C3.a | Requires C1 decision and policy tests. Implement the chosen admission rule in `validateSourceCache`; keep fallback atomic and preserve unrelated schemas. | Signed-side, transform, fractional, high-origin, stale, reordered, malformed, near-material and degenerate cases match the decision. Run kernel and adjacent request/result/client tests. |
-| 7. C3.b/c — cache format and platform qualification | C3.b, C3.c | Requires the selected implementation and fresh cross-platform inputs. | Affected format/version selections pass; macOS-authored inputs are read, edited, undone/redone, saved and reopened on Linux and Windows with hashes, geometry and native/fallback outcomes. |
-| 8. A1 / A2.a / A3.a — fit authority, witness and bounds | A1.a–A1.c, A2.a, A3.a | Maintainers and geometry owner select field authority and unavailable-edit behavior. Make the mixed quadratic fixture and independent evaluator durable; specify verifier limits and atomic refusal. | Decision distinguishes byte binding from geometric validity; witness records baseline field/locus mismatch; verifier input and resource contract is explicit. Do not modify reader authority before this contract is accepted. |
-| 9. A2.b — unchanged mixed-fit preservation | A2.b | Requires A1 contract. Land the failing import/unchanged-export regression with the smallest correction to `RS_FilterDXFRW::addSpline` / `writeSplinePoints`. | Exact raw fields, fit intent, attributes and independent locus survive unchanged DXF save/reopen under the chosen authority. A sampled evaluator records tolerance and is not presented as a continuous bound. |
-| 10. A2.c — fit compatibility | A2.c | Requires A2.b behavior. Extend the contract tests to genuine edits, stale payload, supported DWG, closed/periodic and tangent-constrained inputs. | Each source variant either meets the selected contract or has a named, geometry-preserving refusal/fallback; record affected file versions. |
-| 11. A3.b/c — verifier implementation and qualification | A3.b, A3.c | Requires A3.a limits and A1 authority. Implement bounded checks in isolated commits if the verifier is larger than one change. | Degenerate, overflow, fractional, high-origin, tiny-at-`1e16`, ambiguous and stale cases meet expected outcomes; refusals preserve full state. Record Release and sanitizer runs. |
-| 12. E1 — fit-edit contract | E1.a–E1.c | Requires A1 representation decision. Define advertised operations, parameter/branch provenance, geometry and derivative tolerances, topology/conditioning limits and refusal feedback. | Decision is sufficient to implement without silently refitting or exposing inert grips. Defer incompatible edit operations explicitly; do not count a decision as an implemented edit. |
-| 13. E2.a — authority binding | E2.a | Requires A1 and E1 contracts. Bind retained authority to all relevant net, knot, weight, fit, tangent and parameter fields across constructors and mutation paths. | Stale-data tests cover direct mutation and construction; a real edit updates or invalidates authority consistently. |
-| 14. E2.b/c — transforms, callbacks and worker localization | E2.b, E2.c | Requires E2.a. Keep transform families separable if they touch different paths; stage state around callbacks and source capture. | Move, rotate, nonuniform scale, shear and high-origin-to-small-frame checks use independent geometry. Callback mutation, worker localization, undo and redo cannot retain stale authority. |
-| 15. E3.a — supported edit transactions | E3.a | Requires E1/E2. Add preview/commit/no-op/undo/redo/reopen tests for each advertised mode and add/move/remove operation. | Each enabled operation has one coherent undo transaction and restores the complete expected state on undo/redo. Keep unadvertised operations out of acceptance claims. |
-| 16. E3.b/c — failure, limits and authoring | E3.b, E3.c | Requires E3.a and a settled representation. Test allocation/transaction failure, resource caps and `LC_ActionDrawSplinePoints` where fit-authoring behavior changes. | Failure leaves complete input state unchanged; 4,096, 16,384 and 65,536 limits are retained or changed with explicit compatibility evidence; open/closed authoring commits and reopens correctly. |
-| 17. P1 — persistence and helper compatibility | P1.a–P1.c | Requires A1/E1 representation. Choose versioning before changing protocol fields; retain ordinary tuple shapes and schema compatibility. | Request/result, malformed/unknown/stale data, helper mismatch and size bounds pass in affected worker and file targets with geometry-preserving fallback. |
-| 18. P2 — cross-platform source files | P2.a–P2.c | Requires P1 representation. Generate fresh macOS-authored fractional/high-origin fixtures, then schedule Linux/Windows operators against those hashes. | Read/edit/undo/redo/source-capture/generation/save/reopen is recorded with reader/helper versions, hashes, independent locus and attributes. |
-| 19. U1 — Trim disposition | U1.a–U1.c | Start with the existing inventory and diagnostic receipts. Disposition each observation separately; rerun only paths invalidated by a reproduced defect or shared code change. | Every original observation has an attributable disposition. Reproduced defects include a regression and affected Release/sanitizer plus unpinned-inventory results. |
-| 20. U2 — interactive acceptance | U2.a–U2.c | Obtain the D0 policy before final walkthrough. Run against the packaged final candidate, not a development binary. | Complete action matrix, screenshots, DPR, hashes, native/R12 reopen and undo/redo receipts are attached to the final SHA. |
-| 21. U3 — independent CAD | U3.a–U3.c | Requires fresh outputs from the final candidate and selected independent readers. | ODA and AutoCAD observations include versions, warnings, open/Audit, geometry/attributes, Save As/reopen and LibreCAD readback. |
-| 22. U4 — macOS package | U4.a–U4.c | Requires final source SHA and release owner/macOS 14.4 operator. | Package/helper hashes, mounted runtime, installed launch and worker-backed edit/save/reopen are recorded. |
-| 23. F2 — exact-head qualification | F2.a–F2.c | Requires a pushed candidate containing all accepted changes. | Required CI jobs and triggers, skips, profiles, artifacts, relocation, file-version, sanitizer and packaging results name the exact final SHA. Prior-head results count only when the gate permits source-equivalent evidence. |
-| 24. F3 — review and disposition | F3.a–F3.c | Requires behavior and evidence summaries for the candidate. | PR description states scope and remaining dispositions; human review is attributable; blocking findings are resolved or explicitly dispositioned on the reviewed SHA. |
-
-**Current local S1.c candidate:** branch `codex/offset3193-s1c-plan`, test head
-`e75b638fac6ced6e014903be2adbc69e78fa6a52`, with importer/writer and test
-changes currently uncommitted. The fetched PR packet-entry head remains
-`0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d`; do not describe local work as
-already published. The source and test patch against `e75b638` is identified
-by SHA-256 in the S1.c checkpoint below. Current closeout stays at 8/63
-(12.7%), §3 5/9 (55.6%), and 2/21 closed gates (9.5%): a failing
-baseline characterization and passing working-tree matrix are evidence, not
-S1.c completion.
+| 1. S3.a — mirror contract | S3.a | Independent of S1/S2. Resolve fixed-axis, signed-zero, rounded-away, aliasing, exception-flag and derived-state expectations before changing implementation. | Attributable contract and named baseline observations exist for every edge case. Experiments alone do not close the milestone. |
+| 2. S3.b — mirror implementation | S3.b | Requires S3.a. Make the smallest implementation that meets the selected behavior and preserves derived spline updates. | Fixed-axis and nontrivial mirror tests pass with alias, signed-zero, rounded-away and failure-state checks; record Release and sanitizer outcomes. |
+| 3. S3.c — mirror qualification | S3.c | Requires S3.b. Exercise closed-fit and affected derived types/builds. | Compare fit data and locus; record OS/compiler/build, exact test selection and any accepted limitation. |
+| 4. C1 / C2.a — cache decision and witness | C1.a–C1.c, C2.a | Maintainers choose authority, error/scale, topology/derivative and stale-cache behavior. In parallel, make the six-file witness reproducible and add policy-specific expected outcomes. | Attributable decision and field/hash-identified input set are recorded. A documentation/fixture commit can update progress, but does not claim implementation milestones. |
+| 5. C2 / C3.a — cache rule implementation | C2.b, C2.c, C3.a | Requires C1 decision and policy tests. Implement the chosen admission rule in `validateSourceCache`; keep fallback atomic and preserve unrelated schemas. | Signed-side, transform, fractional, high-origin, stale, reordered, malformed, near-material and degenerate cases match the decision. Run kernel and adjacent request/result/client tests. |
+| 6. C3.b/c — cache format and platform qualification | C3.b, C3.c | Requires the selected implementation and fresh cross-platform inputs. | Affected format/version selections pass; macOS-authored inputs are read, edited, undone/redone, saved and reopened on Linux and Windows with hashes, geometry and native/fallback outcomes. |
+| 7. A1 / A2.a / A3.a — fit authority, witness and bounds | A1.a–A1.c, A2.a, A3.a | Maintainers and geometry owner select field authority and unavailable-edit behavior. Make the mixed quadratic fixture and independent evaluator durable; specify verifier limits and atomic refusal. | Decision distinguishes byte binding from geometric validity; witness records baseline field/locus mismatch; verifier input and resource contract is explicit. Do not modify reader authority before this contract is accepted. |
+| 8. A2.b — unchanged mixed-fit preservation | A2.b | Requires A1 contract. Land the failing import/unchanged-export regression with the smallest correction to `RS_FilterDXFRW::addSpline` / `writeSplinePoints`. | Exact raw fields, fit intent, attributes and independent locus survive unchanged DXF save/reopen under the chosen authority. A sampled evaluator records tolerance and is not presented as a continuous bound. |
+| 9. A2.c — fit compatibility | A2.c | Requires A2.b behavior. Extend the contract tests to genuine edits, stale payload, supported DWG, closed/periodic and tangent-constrained inputs. | Each source variant either meets the selected contract or has a named, geometry-preserving refusal/fallback; record affected file versions. |
+| 10. A3.b/c — verifier implementation and qualification | A3.b, A3.c | Requires A3.a limits and A1 authority. Implement bounded checks in isolated commits if the verifier is larger than one change. | Degenerate, overflow, fractional, high-origin, tiny-at-`1e16`, ambiguous and stale cases meet expected outcomes; refusals preserve full state. Record Release and sanitizer runs. |
+| 11. E1 — fit-edit contract | E1.a–E1.c | Requires A1 representation decision. Define advertised operations, parameter/branch provenance, geometry and derivative tolerances, topology/conditioning limits and refusal feedback. | Decision is sufficient to implement without silently refitting or exposing inert grips. Defer incompatible edit operations explicitly; do not count a decision as an implemented edit. |
+| 12. E2.a — authority binding | E2.a | Requires A1 and E1 contracts. Bind retained authority to all relevant net, knot, weight, fit, tangent and parameter fields across constructors and mutation paths. | Stale-data tests cover direct mutation and construction; a real edit updates or invalidates authority consistently. |
+| 13. E2.b/c — transforms, callbacks and worker localization | E2.b, E2.c | Requires E2.a. Keep transform families separable if they touch different paths; stage state around callbacks and source capture. | Move, rotate, nonuniform scale, shear and high-origin-to-small-frame checks use independent geometry. Callback mutation, worker localization, undo and redo cannot retain stale authority. |
+| 14. E3.a — supported edit transactions | E3.a | Requires E1/E2. Add preview/commit/no-op/undo/redo/reopen tests for each advertised mode and add/move/remove operation. | Each enabled operation has one coherent undo transaction and restores the complete expected state on undo/redo. Keep unadvertised operations out of acceptance claims. |
+| 15. E3.b/c — failure, limits and authoring | E3.b, E3.c | Requires E3.a and a settled representation. Test allocation/transaction failure, resource caps and `LC_ActionDrawSplinePoints` where fit-authoring behavior changes. | Failure leaves complete input state unchanged; 4,096, 16,384 and 65,536 limits are retained or changed with explicit compatibility evidence; open/closed authoring commits and reopens correctly. |
+| 16. P1 — persistence and helper compatibility | P1.a–P1.c | Requires A1/E1 representation. Choose versioning before changing protocol fields; retain ordinary tuple shapes and schema compatibility. | Request/result, malformed/unknown/stale data, helper mismatch and size bounds pass in affected worker and file targets with geometry-preserving fallback. |
+| 17. P2 — cross-platform source files | P2.a–P2.c | Requires P1 representation. Generate fresh macOS-authored fractional/high-origin fixtures, then schedule Linux/Windows operators against those hashes. | Read/edit/undo/redo/source-capture/generation/save/reopen is recorded with reader/helper versions, hashes, independent locus and attributes. |
+| 18. U1 — Trim disposition | U1.a–U1.c | Start with the existing inventory and diagnostic receipts. Disposition each observation separately; rerun only paths invalidated by a reproduced defect or shared code change. | Every original observation has an attributable disposition. Reproduced defects include a regression and affected Release/sanitizer plus unpinned-inventory results. |
+| 19. U2 — interactive acceptance | U2.a–U2.c | Obtain the D0 policy before final walkthrough. Run against the packaged final candidate, not a development binary. | Complete action matrix, screenshots, DPR, hashes, native/R12 reopen and undo/redo receipts are attached to the final SHA. |
+| 20. U3 — independent CAD | U3.a–U3.c | Requires fresh outputs from the final candidate and selected independent readers. | ODA and AutoCAD observations include versions, warnings, open/Audit, geometry/attributes, Save As/reopen and LibreCAD readback. |
+| 21. U4 — macOS package | U4.a–U4.c | Requires final source SHA and release owner/macOS 14.4 operator. | Package/helper hashes, mounted runtime, installed launch and worker-backed edit/save/reopen are recorded. |
+| 22. F2 — exact-head qualification | F2.a–F2.c | Requires a pushed candidate containing all accepted changes. | Required CI jobs and triggers, skips, profiles, artifacts, relocation, file-version, sanitizer and packaging results name the exact final SHA. Prior-head results count only when the gate permits source-equivalent evidence. |
+| 23. F3 — review and disposition | F3.a–F3.c | Requires behavior and evidence summaries for the candidate. | PR description states scope and remaining dispositions; human review is attributable; blocking findings are resolved or explicitly dispositioned on the reviewed SHA. |
+**Current local S1.c candidate:** branch `codex/offset3193-s1c-plan`, exact
+implementation head `90af4cee21523fdcfaf0e5edc8adb48035b5d131`. The source/test
+diff from characterization commit `e75b638fac6ced6e014903be2adbc69e78fa6a52`
+has SHA-256 `c73f4afc389bc0e99f851facabb8630cd76b3cfc4d0b447f953033a3eb7d8fa4`.
+The fetched PR packet-entry head remains
+`0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d`; the local commits form a linear
+fast-forward candidate from that point. Exact-SHA Release and sanitizer results
+are recorded below. This
+plan-bearing commit closes S1.c, moving current closeout to 9/63 (14.3%), §3
+6/9 (66.7%), and 3/21 closed gates (14.3%).
 
 S1.a/S1.b and S2.a/S2.b/S2.c are complete; S3 remains open. The mutation entry
 point is `RS_Spline::setKnot` in
@@ -385,9 +384,11 @@ point is `RS_Spline::setKnot` in
 `makeSplineFromDrw` and `RS_FilterDXFRW::writeSpline` in
 `librecad/src/lib/filters/rs_filterdxfrw.cpp`; the regression home is
 `librecad/src/lib/filters/tests/dxf_closed_spline_tests.cpp`. Existing tests
-cover untouched closed/periodic round trips. S1.c must prove an accepted knot
-edit survives export and production-reader reopen. Keep R12 polyline behavior
-under completed S2.c; test each DWG revision enabled in the configured build.
+cover untouched closed/periodic round trips. S1.c now proves accepted knot edits
+survive export and production-reader reopen across DXF and all six enabled DWG
+revisions, using exact raw fields and sampled locus comparisons. Keep R12
+polyline behavior under completed S2.c; its adjacent R12 selection was rerun
+because the writer path also canonicalizes the reserved marker.
 
 **S1.c observed behavior and current codec decision:** before the codec change,
 the edited noncanonical wrapped tail reopened as a different net: controls 8→11,
@@ -417,10 +418,12 @@ validation; it does not rewrite controls, knots, weights or the locus. If the
 marker is incomplete, duplicated, unknown or yields invalid data, use the
 existing import fallback. Do not infer the type from repeated controls alone.
 
-**S1.c sequence and sub-plans:** each PR-intended commit gets the complete
-progress line in its body. A following plan-bearing commit records the previous
-commit SHA, parent, state and evidence. Do not credit S1.c until its full exit
-matrix passes on one committed candidate SHA.
+**S1.c sequence and sub-plans (completed):** the characterization, code/test
+implementation and exact-SHA qualification are split below so each commit has
+an auditable boundary. Commits `e75b638` and `90af4cee` both carried unchanged
+progress; this plan-bearing commit records the exact code SHA, hashes and full
+acceptance matrix, then credits S1.c. Future PR commits continue the same
+progress-line and ledger rule.
 
 1. **Characterization — complete at local commit**
    `e75b638fac6ced6e014903be2adbc69e78fa6a52`. Capture rational weights;
@@ -431,78 +434,81 @@ matrix passes on one committed candidate SHA.
    progress at 8/63 (12.7%). Preserve the baseline DXF hash and log in that
    commit's ledger row.
 
-2. **Minimal reader/writer correction — working tree.** Keep the marker policy
-   above in the two codec paths; canonicalize only the reserved marker and
-   preserve foreign XDATA. Keep valid unmarked legacy inputs on their existing
-   path. Test malformed, duplicate, unknown-version and absent-marker controls
-   so only one valid marker enables raw-net interpretation. The current
-   Release patch passes the edited matrix for DXF and all enabled DWG revisions
-   (1 case / 5,819 assertions), the marker controls (1 / 52), the periodic
-   selection (2 / 8,104), the broader closed-spline round-trip selection
-   (11 / 14,302), `[RS_Spline]` (43 / 4,027), and R12 requalification
-   (7 / 2,919). Scoped ASan/UBSan passes the periodic matrix (2 / 8,104),
-   marker controls (1 / 52) and R12 selection (7 / 2,919). Exact logs and
-   hashes are in the checkpoint tables below. This implementation commit must report
-   unchanged progress: §3 5/9, overall 8/63, gates 2/21.
+2. **Minimal reader/writer correction — complete at `90af4cee`.** The
+   implementation keeps the versioned marker in the importer, writer and APPID
+   collection path; canonicalizes the reserved marker; preserves foreign XDATA;
+   and leaves valid unmarked legacy input on the existing path. Malformed,
+   duplicate, unknown-version and absent-marker controls prove that only one
+   complete supported marker enables raw-net interpretation. The exact-SHA
+   Release matrix passed the edited DXF and six-revision DWG matrix (1 case /
+   5,819 assertions), marker controls (1 / 52), periodic selection (2 / 8,104),
+   broader closed-spline round trips (11 / 14,302), `[RS_Spline]` (43 / 4,027),
+   and R12 requalification (7 / 2,919). Exact-SHA scoped ASan/UBSan passed the
+   periodic matrix (2 / 8,104), marker controls (1 / 52) and R12 selection
+   (7 / 2,919), with leak detection disabled. Commit `90af4cee` correctly
+   reports unchanged progress: §3 5/9, overall 8/63, gates 2/21. Exact logs and
+   hashes are in the qualification tables below.
 
-3. **Focused completion checks — working-tree Release and sanitizer pass;
-   exact commit pending.** The six Release and three sanitizer selections
-   below pass on one working-tree source/test patch. After committing the
-   implementation, rerun them on the exact commit. The sanitizer setup uses
-   ASan/UBSan with DWGSUPPORT enabled and leak detection disabled. Run
-   `git diff --check`. Re-run `[curve-offset][d1][persistence][r12]` because
-   `writeSpline` also strips the marker on the already-qualified R12 polyline
-   path; this is S2.c requalification and gives no new S1.c milestone.
-   Confirm the test case observes degree, flags, controls, knots, weights,
-   bounds, display children and independently sampled locus for each edit and
-   output format. Report file versions and hashes; do not claim subtype identity
-   where the format does not encode it.
+3. **Focused completion checks — complete on exact commit `90af4cee`.** The
+   Release build and all six selections, plus the three scoped ASan/UBSan
+   selections, passed on the committed source/test tree with DWGSUPPORT enabled.
+   Sanitizer leak detection was disabled. The edit matrix observes degree,
+   flags, controls, knots, weights, bounds, display children and independently
+   sampled locus for each edit and output format; it records DXF and DWG versions
+   plus 42 output hashes. Do not claim subtype identity where the file format
+   does not encode it. R12 was rerun because `writeSpline` strips the marker on
+   the qualified polyline path; that remains S2.c requalification, not new S1.c
+   credit.
 
-4. **S1.c acceptance and progress update — pending.** Require the canonical,
-   nonuniform rational and noncanonical-tail edits to round-trip without a
-   changed visible locus; retain untouched legacy, LibreCAD 2.2.0/2.2.1,
-   clamped-closed and open-meeting-ends controls. Any export refusal exercised
-   must leave an existing destination byte-identical. Once the checks pass on
-   the same committed SHA, record that SHA and all artifacts in the next
-   plan-bearing commit and credit S1.c there: §3 6/9 (66.7%), overall 9/63
-   (14.3%), closed gates 3/21 (14.3%). If any check fails or the patch changes,
-   keep S1.c open, record the failing case and reopen any invalidated milestone.
+4. **S1.c acceptance and progress update — complete in this plan-bearing
+   commit.** Canonical, nonuniform rational and noncanonical-tail edits round-trip
+   across DXF and supported DWG revisions with the raw representation, display
+   state and sampled visible locus preserved. Untouched legacy, LibreCAD
+   2.2.0/2.2.1, clamped-closed, open-meeting-ends and marker malformed/unknown/
+   duplicate/absent controls are retained. No S1.c export-refusal case exists:
+   marker-capable versions write the SPLINE, while R12 emits the already-qualified
+   ordinary polyline path; S2.c separately verifies byte-identical preservation
+   of an existing destination on refusal. The exact Release and sanitizer
+   results on `90af4cee` meet this milestone's exit conditions. This plan update
+   credits S1.c: §3 6/9 (66.7%), overall 9/63 (14.3%), closed gates 3/21
+   (14.3%). If later code invalidates this evidence, reopen S1.c in that
+   commit's progress snapshot.
 
-**S1.c qualification evidence.** The tested source/test tree is parent commit
-`e75b638fac6ced6e014903be2adbc69e78fa6a52` plus source/test patch SHA-256
-`c73f4afc389bc0e99f851facabb8630cd76b3cfc4d0b447f953033a3eb7d8fa4`. Plan
-edits are excluded from this identity. Release: CMake `CMAKE_BUILD_TYPE=Release`,
-`BUILD_TESTS=ON`, `DWGSUPPORT` enabled. The edited matrix covers DXF and DWG
-R2000, 2004, 2007, 2010, 2013 and 2018. Release target build:
+**S1.c qualification evidence.** The exact tested source/test tree is commit
+`90af4cee21523fdcfaf0e5edc8adb48035b5d131`, parent
+`e75b638fac6ced6e014903be2adbc69e78fa6a52`. Its code/test diff from that parent
+has SHA-256 `c73f4afc389bc0e99f851facabb8630cd76b3cfc4d0b447f953033a3eb7d8fa4`;
+plan edits are excluded from this code/test identity. Release: CMake
+`CMAKE_BUILD_TYPE=Release`, `BUILD_TESTS=ON`, `DWGSUPPORT` enabled. The edited
+matrix covers DXF and DWG R2000, 2004, 2007, 2010, 2013 and 2018. Release
+target build:
 `cmake --build /private/tmp/offset-3193-s1c-release --target librecad_tests -j4`.
 
 | Release selection | Result | Log artifact (SHA-256) |
 | --- | --- | --- |
 | Baseline on pre-fix source tree `ac902bcf59094e313444aadc9fbdf95f95a31fac`: `./librecad_tests '[knot-edit]' --reporter compact --durations yes` | Expected failure: 1 case / 815 assertions; 801 passed, 14 failed only for edited noncanonical tail. Export SHA-256 `cbe0d20b5a8a4d2aa0576060283d5f8634dd8bb57eff3f911442a93b55437fbb`; controls 8→11, knots 12→15, weights 8→11; bounds/children changed; maximum sampled bidirectional locus distance 1.10290643633691654. | `/private/tmp/offset-3193-s1c-baseline-2c473f282.log` — `820911e8f3f50b9e9397eb96f3c68d1eabfc8c0dd8814483513a74f7ee7e99d2` |
-| `./librecad_tests '[knot-edit]' --reporter compact --durations yes` | Pass: 1 case / 5,819 assertions; edited net across DXF and all six enabled DWG revisions. | `/private/tmp/offset-3193-s1c-marker-format-matrix-final2.log` — `093a66d5f680435b1529f2b1614c5010ca4f99e0e38730d5c2cbc978d30764d3` |
-| `./librecad_tests '[knot-edit]' --reporter compact --success --durations yes` | Pass: 1 case / 5,819 assertions. The per-export DXF/DWG hashes are in the log; 42 unique version/edit hashes are extracted in the manifest. | `/private/tmp/offset-3193-s1c-format-hashes-release.log` — `d089416844485e11b2a01b605b29cc2a974be51bf7a08299ce63efdd1ec4920e`; manifest `/private/tmp/offset-3193-s1c-output-hashes-release.txt` — `4bf62271619a093a07c94a1747d5155d8dc2ea9422b13262b617199a2cf586a5` |
-| `./librecad_tests 'Closed spline raw-net marker requires one supported complete group' --reporter compact --durations yes` | Pass: 1 case / 52 assertions; supported, unknown, malformed, duplicate and absent-marker behavior. | `/private/tmp/offset-3193-s1c-marker-controls-final2.log` — `029d6e0e26cde9c27ae4fe6e3a4f70d92149caff78f89fadb83f43e19be13dda` |
-| `./librecad_tests '[dxf][dwg][filter][spline][periodic][roundtrip]' --reporter compact --durations yes` | Pass: 2 cases / 8,104 assertions. | `/private/tmp/offset-3193-s1c-periodic-release-final2.log` — `fe632c2915c312133f10dfbf4f7d0f12ea000d2ea5b21baebcff056af23c4e84` |
-| `./librecad_tests '[dxf][dwg][filter][spline][roundtrip]' --reporter compact --durations yes` | Pass: 11 cases / 14,302 assertions. | `/private/tmp/offset-3193-s1c-spline-roundtrip-release-final2.log` — `e991897071f70aa394ae18f1e185c30ab26326cb3505a0a585b2d63bf98a73f5` |
-| `./librecad_tests '[RS_Spline]' --reporter compact --durations yes` | Pass: 43 cases / 4,027 assertions. | `/private/tmp/offset-3193-s1c-rs-spline-release-final2.log` — `64f13332db284074f78cb47fa85840ece831142333274d09bba3ce0b73f0dd25` |
-| `./librecad_tests '[curve-offset][d1][persistence][r12]' --reporter compact --durations yes` | Pass: 7 cases / 2,919 assertions. R12 behavior was requalified because `writeSpline` also strips the marker on the existing polyline path; no new S1.c credit. | `/private/tmp/offset-3193-s1c-r12-release-final2.log` — `c290eba4fb4ee095f876b9b3a38ad703569a48a1b917573603e2e01471a5987d` |
+| `./librecad_tests '[knot-edit]' --reporter compact --success --durations yes` | Pass: 1 case / 5,819 assertions; edited raw net across DXF and all six enabled DWG revisions. The log exposes the per-export hashes; 42 unique revision/edit hashes are listed in the manifest. | `/private/tmp/offset-3193-s1c-marker-format-90af.log` — `a739fcf4de4eb0e1954a9ef29d6b67cbb7e78d80404592d2069ab3a324bf6cf6`; manifest `/private/tmp/offset-3193-s1c-output-hashes-90af.txt` — `4bf62271619a093a07c94a1747d5155d8dc2ea9422b13262b617199a2cf586a5` |
+| `./librecad_tests 'Closed spline raw-net marker requires one supported complete group' --reporter compact --durations yes` | Pass: 1 case / 52 assertions; supported, unknown, malformed, duplicate and absent-marker behavior. | `/private/tmp/offset-3193-s1c-marker-controls-90af.log` — `41138d25b70dad907dc2e41912cd319abbf29a0ee7b5519ae4581f670ea30fb0` |
+| `./librecad_tests '[dxf][dwg][filter][spline][periodic][roundtrip]' --reporter compact --durations yes` | Pass: 2 cases / 8,104 assertions. | `/private/tmp/offset-3193-s1c-periodic-release-90af.log` — `81ecf68ec85ba5ba3104254364961b86a5b180d67bac797824067097020415ff` |
+| `./librecad_tests '[dxf][dwg][filter][spline][roundtrip]' --reporter compact --durations yes` | Pass: 11 cases / 14,302 assertions. | `/private/tmp/offset-3193-s1c-roundtrip-release-90af.log` — `a916308f708efd6f0c846a103ec3c9b6c97be7da202ff8c4192d6b654a41c2c6` |
+| `./librecad_tests '[RS_Spline]' --reporter compact --durations yes` | Pass: 43 cases / 4,027 assertions. | `/private/tmp/offset-3193-s1c-rs-spline-release-90af.log` — `38ca315cac535aeb4d8610341409ae3c022552414325013385c554f1d5ad495b` |
+| `./librecad_tests '[curve-offset][d1][persistence][r12]' --reporter compact --durations yes` | Pass: 7 cases / 2,919 assertions. R12 was requalified because the writer also strips the marker on the polyline path; this gives no new S1.c credit. | `/private/tmp/offset-3193-s1c-r12-release-90af.log` — `8429811dd6388c21d856febd07560071133e2c4f8030ece923ef6086e8fc50c4` |
 
-**S1.c ASan/UBSan evidence.** A Debug target was configured from the same
-worktree with `BUILD_TESTS=ON`, C and C++ flags
+**S1.c ASan/UBSan evidence.** A Debug target for exact source/test commit
+`90af4cee21523fdcfaf0e5edc8adb48035b5d131` was built with `BUILD_TESTS=ON`, C and C++ flags
 `-fsanitize=address,undefined -fno-omit-frame-pointer`, executable and shared
 linker flags `-fsanitize=address,undefined`, and `DWGSUPPORT` enabled.
 Build command:
 `cmake --build /private/tmp/offset-3193-s1c-asan --target librecad_tests -j4`.
-The build completed, then an incremental rebuild compiled the final marker
-eligibility guard and relinked the target. Test environment:
+The exact-commit target build completed before these selections. Test environment:
 `ASAN_OPTIONS=detect_leaks=0`,
 `UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1`.
 
 | Sanitizer selection | Result | Log artifact (SHA-256) |
 | --- | --- | --- |
-| `./librecad_tests '[dxf][dwg][filter][spline][periodic][roundtrip]' --reporter compact --durations yes` | Pass: 2 cases / 8,104 assertions; includes all six DWG output revisions. No ASan/UBSan report; leak detection disabled. | `/private/tmp/offset-3193-s1c-periodic-asan.log` — `e757d63a6206238f8ace47a1083ac588f99b965eee693be70f41c05e3994978c` |
-| `./librecad_tests 'Closed spline raw-net marker requires one supported complete group' --reporter compact --durations yes` | Pass: 1 case / 52 assertions. No ASan/UBSan report; leak detection disabled. | `/private/tmp/offset-3193-s1c-marker-controls-asan.log` — `36c00ff0d9e3522b96ba1a9cb70fd361bb9cfbaf1d045f8a9ce09e26ba01bc2b` |
-| `./librecad_tests '[curve-offset][d1][persistence][r12]' --reporter compact --durations yes` | Pass: 7 cases / 2,919 assertions. No ASan/UBSan report; leak detection disabled. This requalifies S2.c output behavior only. | `/private/tmp/offset-3193-s1c-r12-asan.log` — `94552210e9829452f058b29530a1113f326215fe83183aaede7dbf3c2d5b1d4e` |
+| `./librecad_tests '[dxf][dwg][filter][spline][periodic][roundtrip]' --reporter compact --durations yes` | Pass: 2 cases / 8,104 assertions; includes all six DWG output revisions. No ASan/UBSan report; leak detection disabled. | `/private/tmp/offset-3193-s1c-periodic-asan-90af.log` — `6bbb0eaacf44f50f9c71887edf97c26b6828f1b9ded9ad00ec9d185112665f22` |
+| `./librecad_tests 'Closed spline raw-net marker requires one supported complete group' --reporter compact --durations yes` | Pass: 1 case / 52 assertions. No ASan/UBSan report; leak detection disabled. | `/private/tmp/offset-3193-s1c-marker-controls-asan-90af.log` — `b6f513fd89758d1574bf51a01d434f525d6bb99058fad25a94080bc4ee54d1e3` |
+| `./librecad_tests '[curve-offset][d1][persistence][r12]' --reporter compact --durations yes` | Pass: 7 cases / 2,919 assertions. No ASan/UBSan report; leak detection disabled; this requalifies S2.c output behavior only. | `/private/tmp/offset-3193-s1c-r12-asan-90af.log` — `29dc368bf27da486bdb38396820907da4df48f297909f69494033e5ba75c2994` |
 
 
 **Historical S1.b baseline at `937da96cb`:** the closed setter mutated the live
@@ -524,26 +530,22 @@ mutate live state. A real accepted edit clears the fit definition; bit-identical
 no-ops retain their existing behavior. Release and scoped ASan/UBSan overlay
 runs each passed `[RS_Spline]` (4,027 assertions / 43 cases) and
 `[curve-offset][d1][persistence][r12]` (2,919 / 7); sanitizer leak detection
-was disabled. Full candidate-head CI and S1.c remain open.
+was disabled. S1.c is complete; full candidate-head CI remains open.
 
-**Current S1.c codec evidence:** the pre-fix behavior and selected versioned
-XDATA interpretation are recorded in the execution sub-plans above. The
-working-tree patch implements the reserved marker in the importer, writer and
-APPID collection path. Release acceptance has passed on the formats listed
-there. Scoped sanitizer qualification and exact committed-head reruns remain
-open; do not present the working-tree result as published evidence.
+**Current S1.c codec evidence:** the pre-fix behavior and versioned XDATA
+interpretation above are implemented in the importer, writer and APPID
+collection path at `90af4cee21523fdcfaf0e5edc8adb48035b5d131`. Exact-SHA Release
+and scoped ASan/UBSan results, artifact paths and hashes are recorded below.
+The source/test patch identity is pinned to its parent, and this plan-bearing
+commit records completion. Publish the branch as a fast-forward from the fetched
+packet-entry head.
 
-The S1.b implementation sequence is complete at `f3685807a`. S1.c has
-advanced through its failing characterization at local commit
-`e75b638fac6ced6e014903be2adbc69e78fa6a52`; the minimal marker-based codec
-correction and Release matrix currently exist as an uncommitted patch. The
-remaining sequence is: finish focused periodic and sanitizer qualification,
-commit the codec change with unchanged progress, rerun the acceptance suite on
-that exact committed tree, and record the implementation SHA/evidence in the
-next plan-bearing commit. Credit S1.c only if the full acceptance conditions
-pass on that one candidate SHA. Include full SHA, parent, local/pushed state,
-tested-tree identity, complete percentages, commands, build options, result
-counts, hashes and artifact paths in the ledger.
+The S1.b and S1.c implementation sequences are complete. The remaining §3
+implementation work is S3.a mirror behavior, S3.b implementation and S3.c
+qualification. Keep those as separate commits if behavior, implementation and
+platform evidence have independent review value. Every such commit continues
+to record a `Progress after this commit:` line and its full section/overall
+percentages, whether the counts change or remain the same.
 
 
 
@@ -731,7 +733,7 @@ record whether each input retains editability or reopens as ordinary geometry.
   unknown XRECORD in a retained witness; do not promise intent recovery through
   that path. See `/private/tmp/offset-old-root-carrier*.dxf`.
 
-## 3. Other spline correctness — 55.6% (5/9 milestones, 1/3 gates)
+## 3. Other spline correctness — 66.7% (6/9 milestones, 2/3 gates)
 
 **Entry:** each bullet can start independently after its own behavior is
 specified. **Targets:** `librecad/src/lib/engine/document/entities/rs_spline.cpp`,
@@ -755,9 +757,12 @@ bounds, length and save/reopen where applicable.
   cleared only for an accepted real edit. Release and scoped ASan/UBSan runs
   each passed `[RS_Spline]` (4,027 assertions / 43 cases) and
   `[curve-offset][d1][persistence][r12]` (2,919 / 7); sanitizer leak detection
-  was disabled. S1.c remains open: qualify the edited stored representation
-  through DXF and supported DWG, and settle the observable fallback where the
-  standard file fields cannot recover the in-memory subtype. See
+  was disabled. S1.c is complete in exact-tested commit
+  `90af4cee21523fdcfaf0e5edc8adb48035b5d131`: the versioned marker restores the
+  validated wrapped subtype for edited closed-file round trips where ordinary
+  closure/periodic recognition cannot recover it, while absent or invalid
+  markers retain the legacy import path. Release and scoped ASan/UBSan results
+  and geometry evidence are in the S1.c qualification tables. See
   `/private/tmp/offset-3193-setknot-noop-evidence/`,
   `/private/tmp/offset-3193-setknot-proof/README.md` and
   `/private/tmp/offset-3193-ambiguous-legacy-witness/README.md`.
@@ -803,19 +808,16 @@ bounds, length and save/reopen where applicable.
 
 ### Section 3 commit sub-plans
 
-S1.b, S2.a/S2.b and S2.c are complete and remain in the commit ledger, not
-this remaining-work table. Keep S1.c file qualification separate from the
-completed in-memory setter and from S3 mirror work. Each commit on this packet
-gets a `Progress after this commit:` body line and a ledger row, even when it
-adds only a regression, fixture or policy decision. At the current candidate,
-non-credit commits stay at 8/63 (12.7% overall), §3 5/9 (55.6%), and 2/21
-closed gates (9.5%). Credit S1.c only after its full format and geometry exit
-criteria pass on one candidate SHA.
+S1.a–S1.c and S2.a–S2.c are complete and remain in the commit ledger, not this
+remaining-work table. S3.a–S3.c are the remaining §3 packets. Each commit gets
+a `Progress after this commit:` body line and a ledger row, including commits
+that add only a regression, fixture or behavior decision. At the current
+candidate, non-credit commits stay at 9/63 (14.3% overall), §3 6/9 (66.7%),
+and 3/21 closed gates (14.3%). Credit S3 milestones only after their own full
+exit conditions and affected gate criteria pass.
 
 | Packet | Entry and implementation steps | Focused checks | Commit evidence |
 | --- | --- | --- | --- |
-| S1.c — closed-spline edited-file persistence | Start from local characterization commit `e75b638fac6ced6e014903be2adbc69e78fa6a52`; fetched PR entry head remains `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d`. | Characterization is committed; marker-based reader/writer correction and Release matrix are in the working tree. Follow the four numbered S1.c sub-plans above: finish periodic and sanitizer qualification, commit with unchanged progress, then rerun the complete matrix on the exact committed tree. | Keep S1.c open at 8/63 until exact-tree evidence meets every exit criterion. Record implementation SHA and all test/log/file hashes in the next plan-bearing commit; then credit §3 6/9, overall 9/63 and gates 3/21. R12 remains under completed S2.c. |
-
 | S3.a — mirror behavior contract | Pin fixed-axis no-op, signed-zero, rounded-away and nontrivial mirror expectations, including floating-point exception flags, aliasing, derived-state refresh and closed-fit behavior. Resolve shared-static state before adopting an implementation. | Existing mirror/transform entity cases with focused FP-flag and derived-type assertions in Release and sanitizer builds. | Attributable contract and baseline witness/result for each FP-sensitive case; do not credit implementation from an experiment alone. |
 | S3.b — mirror implementation | Implement the selected behavior with isolated state and staged updates where needed. Preserve derived-type updates and avoid changing FP exception ordering without an explicit accepted contract. | `librecad_tests '[RS_Spline]'`; alias, signed-zero, fixed-axis, rounded-away and nontrivial transform regressions. | Before/after state and geometry, FP flags, failure atomicity, and focused Release/sanitizer results on the tested SHA. |
 | S3.c — mirror qualification | Exercise closed-fit and other derived spline types on supported platforms/builds. Compare stored fit data and locus, and retain any accepted limitation in the result record. | Closed-fit and affected platform/floating-point selections listed in §5. | Platform, compiler/build mode, source/test hashes, nonzero assertions and explicit limitation or pass result. |
