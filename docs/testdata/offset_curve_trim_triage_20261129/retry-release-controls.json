@@ -1,0 +1,61 @@
+{
+  "results": [
+    {
+      "run": 1,
+      "ok": true,
+      "status": 0,
+      "load_before": [
+        7.2138671875,
+        9.19677734375,
+        9.42919921875
+      ],
+      "load_after": [
+        7.2138671875,
+        9.19677734375,
+        9.42919921875
+      ],
+      "trace": [
+        "Trim retry preview both= false elapsed= 121 ms; trace: 0ms worker=0 client=0 process=-1; 11ms worker=1 client=1 process=2; 121ms worker=0 client=0 process=-1",
+        "Trim retry preview both= true elapsed= 229 ms; trace: 0ms worker=0 client=0 process=-1; 10ms worker=1 client=1 process=2; 229ms worker=0 client=0 process=-1"
+      ]
+    },
+    {
+      "run": 2,
+      "ok": true,
+      "status": 0,
+      "load_before": [
+        7.2138671875,
+        9.19677734375,
+        9.42919921875
+      ],
+      "load_after": [
+        7.2138671875,
+        9.19677734375,
+        9.42919921875
+      ],
+      "trace": [
+        "Trim retry preview both= false elapsed= 120 ms; trace: 0ms worker=0 client=0 process=-1; 10ms worker=1 client=1 process=2; 120ms worker=0 client=0 process=-1",
+        "Trim retry preview both= true elapsed= 250 ms; trace: 0ms worker=0 client=0 process=-1; 10ms worker=1 client=1 process=2; 120ms worker=1 client=1 process=0; 130ms worker=1 client=1 process=2; 250ms worker=0 client=0 process=-1"
+      ]
+    },
+    {
+      "run": 3,
+      "ok": true,
+      "status": 0,
+      "load_before": [
+        7.2138671875,
+        9.19677734375,
+        9.42919921875
+      ],
+      "load_after": [
+        7.6767578125,
+        9.259765625,
+        9.44970703125
+      ],
+      "trace": [
+        "Trim retry preview both= false elapsed= 119 ms; trace: 0ms worker=0 client=0 process=-1; 10ms worker=1 client=1 process=2; 119ms worker=0 client=0 process=-1",
+        "Trim retry preview both= true elapsed= 244 ms; trace: 0ms worker=0 client=0 process=-1; 10ms worker=1 client=1 process=2; 120ms worker=1 client=1 process=0; 131ms worker=1 client=1 process=2; 240ms worker=1 client=1 process=0; 244ms worker=0 client=0 process=-1"
+      ]
+    }
+  ]
+}

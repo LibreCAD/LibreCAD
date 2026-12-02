@@ -1,0 +1,121 @@
+# Offset Trim observation inventory
+
+This index preserves the original Trim failures and intermittent misses for
+U1.a. It records each known miss, the conditions that the historical record
+retained, and a hash-pinned receipt reference. A later passing run is a new
+observation; it does not delete or explain an earlier failure. Disposition and
+product-cause decisions remain U1.b work.
+
+## Source and receipt identity
+
+- Historical source pin: commit
+  [`8e2b745712060af0a891372d4ac1385c729106a6`](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md).
+  The tracked plan blob is `b508b52735b35c142261c32da81685b271ecae84`.
+  Links below use line anchors into that immutable record.
+- The first merged-source 104-case sanitizer attempts used test binary
+  SHA-256 `13c5c1712ad8261f30247a0426a87c05b773efa2cb6879b798d404629a62525a`
+  and worker SHA-256
+  `4192299a53d323e322273e2889b38fd4608c5d7e026ba1de645f8f28edd9897d`.
+- The original source-equivalent macOS Debug ASan/UBSan 92/100 per-case
+  manifest was `/private/tmp/offset-3193-trim-asan-current.json`; its log
+  directory was `/private/tmp/offset-3193-trim-asan-current-logs`. Those raw
+  files are no longer present at these paths. The historical plan's summary,
+  exact failure classes and receipt paths are preserved by the source commit
+  and blob hash above. Its summary did not retain the individual Catch names,
+  test/worker hashes or per-log hashes, so this inventory does not invent them.
+- The later controlled replay manifest is tracked at
+  [`controlled-runs-manifest.json`](testdata/offset_curve_trim_triage_20261129/controlled-runs-manifest.json)
+  (SHA-256 `fac54f3b754cfecbf795e8cdbc790aac0c81092cc521ae0433535b259afb1957`).
+  It declares source commit `8e2b745712060af0a891372d4ac1385c729106a6`,
+  started `2026-11-29T14:28:53-0500`, and records the exact Release and
+  ASan/UBSan binary hashes. The tracked receipt directory contains the failure
+  reports and inventories that were available to copy; `SHA256SUMS` verifies
+  every tracked copy there. The report copies have their extra blank line at
+  EOF removed for clean diffs; `SOURCE-SHA256SUMS` verifies their original
+  scratch-file bytes and paths.
+
+## Original misses
+
+Rows M-01–M-08 belong to one source-equivalent macOS Debug ASan/UBSan
+per-case run: 92/100 passed, six cases reached the 300-second case timeout,
+two cases failed one assertion each, and four separately profiled cases were
+excluded. No sanitizer diagnostic was reported by completed cases. The raw
+run manifest did not survive at its recorded path; no product/test hash is
+available for that run in the preserved summary.
+
+| ID | Original miss and conditions | Associated durable receipt |
+| --- | --- | --- |
+| M-01 | Source-equivalent macOS Debug ASan/UBSan per-case run: a bounded hyperbola file lane timed out at the 300-second case bound. The preserved summary does not identify its exact Catch case name. | [Historical per-case summary, lines 820–829](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L820-L829); original manifest path and receipt limitations are listed above. |
+| M-02 | Same 92/100 run: typed parabola against conic cutters timed out at 300 seconds. Exact Catch case name and binary hashes were not retained in the summary. | [Historical per-case summary](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L820-L829). |
+| M-03 | Same 92/100 run: transformed beyond-cusp parabola timed out at 300 seconds. Exact Catch case name and binary hashes were not retained in the summary. | [Historical per-case summary](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L820-L829). |
+| M-04 | Same 92/100 run: high-origin closed-polyline seam timed out at 300 seconds. Exact Catch case name and binary hashes were not retained in the summary. | [Historical per-case summary](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L820-L829). |
+| M-05 | Same 92/100 run: rational high-degree spline file lane timed out at 300 seconds. Exact Catch case name and binary hashes were not retained in the summary. | [Historical per-case summary](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L820-L829). |
+| M-06 | Same 92/100 run: reconstructed parabola transformed frames timed out at 300 seconds. Exact Catch case name and binary hashes were not retained in the summary. | [Historical per-case summary](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L820-L829). |
+| M-07 | Same run: concave-polyline high-origin case failed an Update from Source assertion for R14, origin `1e9`, angle `0`, scenario `0`. A later scratch diagnostic reproduced `ProcessFailed`, exit 9, reaped after 123 ms. The retained PID 87124 report identified ASan allocator lock corruption in the child-side fork hook before exec; that locates the observed launch path but not its ultimate trigger. | [Historical case and diagnostic record, lines 830–860](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L830-L860); crash report SHA-256 `2e15ae5625d9227dd6b92ebfc8f2e6e5d3bdbb53d6c0d75e1a92db7ce50a5061`. The full generator later passed once and failed once; neither result explains the original assertion. |
+| M-08 | Same run: closed convex-polyline matrix failed Update for rounded profile `1`, format `8`. A later scratch diagnostic reproduced `ProcessFailed`, exit 9, reaped after 128 ms. PID 77890's crash report was not located; do not attribute M-07's stack to this event. | [Historical case and diagnostic record](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L830-L860). The pinned profile/format passed 228 assertions in isolation; that does not erase the original failure. |
+| M-09 | 2026-11-28 merged-source ASan/UBSan declaration-order run stopped on the first case, `T actions trim a native owner rather than its generated chord with one undo`: zero preview, 1 failed of 1 case, 8/9 assertions passed. Enclosing worker status was `TimedOut`, with no client outcome. It overlapped the Release worker matrix; production preview limit remained two seconds. Three later isolated runs passed 41 assertions each, and an idle full declaration run passed 594,788 assertions / 104 cases. | [Copied report](testdata/offset_curve_trim_triage_20261129/merged-asan-decl-report.txt) and [historical event plus isolated reruns](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L700-L738). Test/worker hashes are the first merged-source hashes above; the original output log remains in the external path recorded there and is hash-pinned in `SOURCE-SHA256SUMS`. |
+| M-10 | Seed-3193 two-case ASan/UBSan retry diagnostic failed on attempt 6 after five passes. The `Both=true` retry preview took 2,009 ms and timed out pending: first worker observed idle at 753 ms; second observed running at 772 ms; no later sample before cancellation. Starting one-minute load was 17.69. The recorded trace does not establish why the second exchange was slow. | [Tracked six-attempt manifest](testdata/offset_curve_trim_triage_20261129/retry-repeat-manifest.json), [attempt-six report](testdata/offset_curve_trim_triage_20261129/retry-repeat-asan-6-report.txt), and [historical context](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L529-L545). The original attempt-six output remains external and is hash-pinned in `SOURCE-SHA256SUMS`. |
+| M-11 | Seed-3193 order-preserved eight-case diagnostic: one case passed, then `T actual public mouse Trim admits only its own undo cycle and retries an empty refusal in both modes` failed its retry preview for `Both=true`; enclosing status `TimedOut`, last client status `Completed`; six cases not reached; 324/325 assertions passed. The earlier 71 cases were omitted. | [Copied report and verified identity inventory](testdata/offset_curve_trim_triage_20261129/trace-shared8-report.txt), [inventory](testdata/offset_curve_trim_triage_20261129/trace-shared8-inventory.json), and [historical event](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L557-L566). The test binary hash recorded there is `a08428718a233335b73eb368a54910b4752388067fe68e464d84d2bf1a6f2eb7`; original output hash/path is in `SOURCE-SHA256SUMS`; the event summary does not state its worker hash. |
+| M-12 | Seed-3193 13-case shared-process diagnostic: seven passed, then `T Trim Two trims worker-created high-origin typed source families` failed its nonempty-preview assertion at frame `1e12`, source family `0`, outward side, cutter first. Update succeeded; direct preparation returned one root and one fragment; no worker failure warning was captured. The preceding 71 cases were omitted. | [Copied report and verified identity inventory](testdata/offset_curve_trim_triage_20261129/trace-shared13-report.txt), [inventory](testdata/offset_curve_trim_triage_20261129/trace-shared13-inventory.json), and [historical event](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L594-L600). Original output hash/path is in `SOURCE-SHA256SUMS`; the preserved event summary does not state test/worker hashes. |
+| M-13 | 2026-11-28 merged-source ASan/UBSan seed-3193 full random lane: 83 cases passed, ellipse profile 12 cutter-first row `24` failed a nonempty-preview assertion, 20/104 cases not reached, 583,465/583,466 assertions passed. Enclosing status was `TimedOut`; last client status was `Completed`. Three isolated row-24 samples passed 154 assertions each but do not explain this event. | [Copied 232 KB failure report](testdata/offset_curve_trim_triage_20261129/merged-asan-rand-idle-report.txt); the 1.0 GB output log remains at `/private/tmp/offset-3193-merged-asan-rand-idle-output.log`, is not vendored, and has SHA-256 `cfc7cdebd28947255e7cd8f0e9eeaf830987c4b55dc8aae6cb780318e2593207`. [Historical event and hashes](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L656-L680). Test/worker hashes are the first merged-source hashes above. |
+
+M-01–M-08 are the eight case-level misses in the 92/100 run. M-09–M-13 are
+separate shared-process or repeated-run events; overlaps in case identity are
+intentional and do not merge distinct observations. The historic record
+includes later passing replays and their limits at the linked locations. U1.b
+must still disposition each row and distinguish a reproduced defect from an
+unexplained timeout, assertion failure or process-launch error.
+
+## Controlled Release and sanitizer replays
+
+The tracked 2026-11-29 manifest records 12 isolated runs against the same
+source commit. Every run returned status `0`; these passes preserve comparison
+data but do not erase M-10, M-12 or M-13 and do not close the 104-case shared
+lane. Test hashes were Release
+`d5a40d738e1de304bc9016c57fd10ce77454f2a10dd16fab7fbe8fb72b2ef4ef` and
+ASan/UBSan
+`f97fdd5f134bd7ddd225f602d1f20c29b8f4d2aa840b2a57548cf57d2d455f35`;
+worker hashes were Release
+`beff532fb4c1dbaefc7cd229ee7d465443b1164d0199ffcb53db5c3bc42fb694` and
+ASan/UBSan
+`c8857b16a892dd0dcf135c1154349d520be4790366d794940dc9f935e6921fd3`.
+
+| Case | Build | Diagnostics | Result | Elapsed | Original log SHA-256 |
+| --- | --- | --- | --- | ---: | --- |
+| Retry | Release | on | 593 assertions / 2 cases | 1.974 s | `45eb73e1b0eca9599a660cb681954fc4aebf5ac268b49a94806c34e7f1eef448` |
+| Retry | ASan/UBSan | on | 593 assertions / 2 cases | 7.566 s | `368c4a580d98debd5a32515fe6334d4bd99bfb9f4ba220249ad368e210cdf45` |
+| Retry | Release | off | 593 assertions / 2 cases | 1.300 s | `cdf10665a2ce0af0a47c1afcf907036b8d6ab3c54bf02eafc59b29ec7926c3d7` |
+| Retry | ASan/UBSan | off | 593 assertions / 2 cases | 7.407 s | `cdf10665a2ce0af0a47c1afcf907036b8d6ab3c54bf02eafc59b29ec7926c3d7` |
+| High-origin | Release | on | 92 assertions / 1 case | 0.878 s | `eb4df838bdb00fc11069812b7449aeecd1c082f2c671b90652e9f4a47f3377e4` |
+| High-origin | ASan/UBSan | on | 92 assertions / 1 case | 3.631 s | `2241deadb489c79fe0987284974f9b3cf04cf82f13932d52bfe9eb9e2c953791` |
+| High-origin | Release | off | 92 assertions / 1 case | 0.947 s | `f453e069906df0b61dc01081532fac4444fee01310cf82fc668af2062ff34362` |
+| High-origin | ASan/UBSan | off | 92 assertions / 1 case | 3.602 s | `641343bf0cf7f41a10bdaafc70e8003962c094d2510b53f68d44eab72bc61c5a` |
+| Ellipse | Release | on | 154 assertions / 1 case | 1.223 s | `c31210a90a93c597342a45e8f02d152ba300bf38965f9b417e608e9866668a1a` |
+| Ellipse | ASan/UBSan | on | 154 assertions / 1 case | 10.831 s | `e2e7a01133c3553cae39d8b330beb4b888a40e4d8baa2941750f7fce236c547c` |
+| Ellipse | Release | off | 154 assertions / 1 case | 1.228 s | `c263bd2093d6c33113f45ecda071a3a94ee1e5f0196eef5f20d47d060982bf5f` |
+| Ellipse | ASan/UBSan | off | 154 assertions / 1 case | 10.869 s | `e301346292344360c78edbb6f5ae4c2b2fb4ba42328bb4768244c4cfa796293c` |
+
+All 12 original log paths are under
+`/private/tmp/offset-3193-triage-20261129/`; the log files are not vendored.
+The log hashes above and exact command/environment details in the tracked
+manifest identify those receipts. The historical attempt-six retry logs and
+the shared eight-/13-case reports and inventories have been copied into the
+tracked receipt directory. The 92/100 raw manifest/log set and the 1.0 GB
+full-random output remain external or unavailable as stated above.
+
+## Receipt checklist
+
+- [x] One row per recorded original case-level miss and shared-process failure.
+- [x] Exact conditions and outcomes copied from an immutable historical
+  source; missing source hashes or case names are called out explicitly.
+- [x] Stable commit/blob identity and line-level links for every historical
+  observation.
+- [x] Controlled replay manifest, binary hashes, all 12 log hashes, checksums
+  for copied reports/inventories, and source hashes for external output logs.
+- [ ] U1.b disposition for every observation; passing controls alone are not
+  a cause or a disposition.
+
+[Receipt checksums](testdata/offset_curve_trim_triage_20261129/SHA256SUMS) cover
+the tracked copies; [source checksums](testdata/offset_curve_trim_triage_20261129/SOURCE-SHA256SUMS)
+identify their original scratch-file bytes. Original controlled-run log
+checksums are preserved in the replay table.

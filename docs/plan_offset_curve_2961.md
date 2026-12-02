@@ -132,7 +132,7 @@ calls for it.
 
 ## Completion by commit
 
-**Current closeout completion: 23.8% (15/63 milestones; 4/21 gates).** This
+**Current closeout completion: 25.4% (16/63 milestones; 4/21 gates).** This
 measures the remaining closeout scope, not completed feature work or time
 remaining. The milestone checklist below subdivides each of the 21 existing
 gates into three equally weighted binary outcomes. Count
@@ -162,9 +162,9 @@ remain under their original measure. Do not infer historical milestone counts.
 | 2.2 Edits and provenance | 0/9 | 0.0% | Gates E1–E3 in §2.2. |
 | 2.3 Persistence and cross-platform | 0/6 | 0.0% | Gates P1–P2 in §2.3. |
 | 3. Other spline correctness | 9/9 | 100.0% | Gates S1–S3 in §3. |
-| 4. Acceptance and disposition | 0/12 | 0.0% | Gates U1–U4 in §4. |
+| 4. Acceptance and disposition | 1/12 | 8.3% | Gates U1–U4 in §4. |
 | 5. Final candidate and review | 3/9 | 33.3% | Gates F1–F3 in §5. |
-| **Overall closeout** | **15/63** | **23.8%** | Sum of §1, §§2.1–2.3 and §§3–5. |
+| **Overall closeout** | **16/63** | **25.4%** | Sum of §1, §§2.1–2.3 and §§3–5. |
 
 S1.c packet-entry head `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d` and its
 implementation chain are historical snapshots now published as ancestors of
@@ -233,6 +233,7 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `bf942592be1d327e58360cee2e3b0152c86db4df` / `da0fde9d007bbe2724ca8b624d30b1ec208e218a` — pushed test | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **15/63 (23.8%)** | No milestone change. Exact-SHA Release focused target and `librecad_tests` builds passed; focused mixed-fit characterization passed 2 cases / 2,364 assertions; bounded CTest passed 1/1 in 0.12 s; adjacent `[RS_Spline],[dxf][fit-points],[dxf][filter][spline][xdata][roundtrip]` passed 61 cases / 57,639 assertions. Added current fit-binding checks for rotate, scale, shear, mirror and direction reversal, plus stale clone and subsequent-move checks. Packet 6 sub-plan remains 1/6 (16.7%). Pushed to `origin/codex/offset-2961-native-worker`. |
 
 | `8160c61604ccdaa6da56a07e53127d0be30bab10` / `bf942592be1d327e58360cee2e3b0152c86db4df` — pushed plan update | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **15/63 (23.8%)** | No milestone change. Recorded the transform/clone exact-SHA receipts and retained A2.c at 0/1; removed completed packet 6 step 6.1 from the active steps while preserving its 1/6 subplan credit. Documentation-only; `git diff --check` passed; no tests rerun. Immutable body snapshot: packets 1–20 all 0.0%; only then-defined subplan counter packet 6=1/6 (16.7%). |
+| `409a248cc21146778ac1cf1b51c62ee2f74d3ca0` / `8160c61604ccdaa6da56a07e53127d0be30bab10` — pushed plan update | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **15/63 (23.8%)** | No milestone change. Added commit-sized subplans for packets 1–20 and reconciled packet 9 substeps 9.1–9.2 against the exact-SHA Release binding tests; E2.a remains open. Documentation-only; `git diff --check` passed; no tests rerun. Immutable body snapshot: all packet milestones 0.0%; subplans 6=1/6 (16.7%), 9=2/3 (66.7%), all others 0.0%. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -317,7 +318,7 @@ Copy this complete progress line into every commit body, replacing every
 placeholder even when it is unchanged:
 
 ```text
-Progress after this commit: changed IDs = {completed/reopened/none}; §1 {n}/9 ({p}%); §2.1 {n}/9 ({p}%); §2.2 {n}/9 ({p}%); §2.3 {n}/6 ({p}%); §2 total {n}/24 ({p}%); §3 {n}/9 ({p}%); §4 {n}/12 ({p}%); §5 {n}/9 ({p}%); overall {n}/63 ({p}%); closed gates {n}/21 ({p}%); packets {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/1 ({p}%), 5={n}/3 ({p}%), 6={n}/1 ({p}%), 7={n}/2 ({p}%), 8={n}/3 ({p}%), 9={n}/1 ({p}%), 10={n}/2 ({p}%), 11={n}/1 ({p}%), 12={n}/2 ({p}%), 13={n}/3 ({p}%), 14={n}/3 ({p}%), 15={n}/3 ({p}%), 16={n}/3 ({p}%), 17={n}/3 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; subplans {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/3 ({p}%), 5={n}/3 ({p}%), 6={n}/6 ({p}%), 7={n}/3 ({p}%), 8={n}/3 ({p}%), 9={n}/3 ({p}%), 10={n}/4 ({p}%), 11={n}/4 ({p}%), 12={n}/3 ({p}%), 13={n}/3 ({p}%), 14={n}/4 ({p}%), 15={n}/3 ({p}%), 16={n}/4 ({p}%), 17={n}/4 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; evidence: {tested SHA, command, result or unchanged}.
+Progress after this commit: changed IDs = {completed/reopened/none}; §1 {n}/9 ({p}%); §2.1 {n}/9 ({p}%); §2.2 {n}/9 ({p}%); §2.3 {n}/6 ({p}%); §2 total {n}/24 ({p}%); §3 {n}/9 ({p}%); §4 {n}/12 ({p}%); §5 {n}/9 ({p}%); overall {n}/63 ({p}%); closed gates {n}/21 ({p}%); packets {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/1 ({p}%), 5={n}/3 ({p}%), 6={n}/1 ({p}%), 7={n}/2 ({p}%), 8={n}/3 ({p}%), 9={n}/1 ({p}%), 10={n}/2 ({p}%), 11={n}/1 ({p}%), 12={n}/2 ({p}%), 13={n}/3 ({p}%), 14={n}/3 ({p}%), 15={n}/2 ({p}%), 16={n}/3 ({p}%), 17={n}/3 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; subplans {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/3 ({p}%), 5={n}/3 ({p}%), 6={n}/6 ({p}%), 7={n}/3 ({p}%), 8={n}/3 ({p}%), 9={n}/3 ({p}%), 10={n}/4 ({p}%), 11={n}/4 ({p}%), 12={n}/3 ({p}%), 13={n}/3 ({p}%), 14={n}/4 ({p}%), 15={n}/3 ({p}%), 16={n}/4 ({p}%), 17={n}/4 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; evidence: {tested SHA, command, result or unchanged}.
 ```
 
 For a commit that changes no completion status, set `changed IDs = none` and
@@ -391,7 +392,7 @@ if that SHA or its qualifying inputs change.
 | S1 — knot and closed files (§3 bullet 1) | ☑ **S1.a** Specify changed-open knot semantics and pass no-op, invalid-input and atomic changed-open setter cases in `librecad_tests '[RS_Spline]'`. <br> ☑ **S1.b** Define stored-vector indexing, preserve valid noncanonical wrapped layouts, propagate periodic aliases, and publish accepted closed edits atomically; evidence is commit `f3685807a6c1a0bf8128185311f7556a41f081f5`. <br> ☑ **S1.c** Pass edited first/interior/tail save/reopen checks across DXF and enabled DWG revisions, preserve the sampled locus and raw fields, and qualify marker fallback controls on exact code SHA `90af4cee21523fdcfaf0e5edc8adb48035b5d131`. |
 | S2 — display and export (§3 bullet 2) | ☑ **S2.a** Specify break, seam and capacity behavior and preserve a gap witness plus continuous and genuine-seam controls. <br> ☑ **S2.b** Pass displayed-child and hit-test cases without false chords, including bounded 4,096/4,097-component behavior. <br> ☑ **S2.c** Pass R12 export or explicit failure tests, including the vertex cap, existing-output preservation and continuous/closed controls. |
 | S3 — mirror (§3 bullet 3) | ☑ **S3.a** Record fixed-axis, derived-state and floating-point behavior, including no-op and exception expectations; baseline witness is pinned below. <br> ☑ **S3.b** Pass the chosen mirror implementation with alias, signed-zero, rounded-away and nontrivial transformation tests on exact code SHA `2199a1ecc3585121be9855e4bf7a924307aa3644`; Release and scoped ASan/UBSan results are recorded below. <br> ☑ **S3.c** Pass the wrapped closed-fit/derived-state regression in Release and scoped ASan/UBSan, then pass the registered mirror CTest on Ubuntu x64, Windows x64 and Windows ARM64. Exact-SHA evidence is in the S3.c closeout record and ledger. |
-| U1 — Trim disposition (§4 bullet 1) | ☐ **U1.a** Preserve a durable inventory of each original miss, diagnostic conditions and associated receipts. <br> ☐ **U1.b** Record an attributable disposition for every observation, with a regression and fix for any reproduced defect. <br> ☐ **U1.c** Run and record affected Release and sanitizer selections and unpinned inventories when a relevant path changes, or document why existing evidence applies. |
+| U1 — Trim disposition (§4 bullet 1) | ☑ **U1.a** Preserve a durable inventory of each original miss, diagnostic conditions and associated receipts in [the Trim observation inventory](offset_curve_trim_observation_inventory.md) and hash-pinned artifacts. <br> ☐ **U1.b** Record an attributable disposition for every observation, with a regression and fix for any reproduced defect. <br> ☐ **U1.c** Run and record affected Release and sanitizer selections and unpinned inventories when a relevant path changes, or document why existing evidence applies. |
 | U2 — D0 and interactive (§4 bullet 2) | ☐ **U2.a** Record the maintainer's D0 grip and snap decision. <br> ☐ **U2.b** Complete the final-candidate creation, repeat, source selection, property, grip, Restore and Trim action matrix with outcomes. <br> ☐ **U2.c** Preserve screenshots, app/worker hashes, DPR, undo/redo and native DXF/DWG and R12 reopen receipts for the walkthrough. |
 | U3 — independent CAD (§4 bullet 3) | ☐ **U3.a** Prepare fresh candidate files and controls with corpus, input/output and helper hashes. <br> ☐ **U3.b** Record independent viewport and ODA Audit observations with reader versions and warnings. <br> ☐ **U3.c** Record AutoCAD open/AUDIT, geometry/attributes, Save As/reopen and LibreCAD readback results. |
 | U4 — macOS package (§4 bullet 4) | ☐ **U4.a** Build the final-candidate package and record its source, OS, architecture and package/helper hashes. <br> ☐ **U4.b** Record the mounted-app runtime check and installed application launch on macOS 14.4. <br> ☐ **U4.c** Record an installed worker-backed edit and native save/reopen on macOS 14.4, including helper launch path and results. |
@@ -488,7 +489,7 @@ qualifying outcome repeats its packet percentage unchanged.
 | 12. Failure, limits and fit authoring | E3.b, E3.c | 0/2 | 0.0% |
 | 13. Persistence and helper compatibility | P1.a–P1.c | 0/3 | 0.0% |
 | 14. Cross-platform fit files | P2.a–P2.c | 0/3 | 0.0% |
-| 15. Trim disposition | U1.a–U1.c | 0/3 | 0.0% |
+| 15. Trim disposition | U1.b, U1.c | 0/2 | 0.0% |
 | 16. Interactive acceptance | U2.a–U2.c | 0/3 | 0.0% |
 | 17. Independent CAD acceptance | U3.a–U3.c | 0/3 | 0.0% |
 | 18. macOS package acceptance | U4.a–U4.c | 0/3 | 0.0% |
@@ -522,7 +523,7 @@ every commit, including unchanged fractions, using one decimal place.
 | 12 — Failure, limits and fit authoring | **12.1** Inject refused edit, allocation/transaction failure and resource exhaustion; verify complete pre-edit and destination-file state. **12.2** Exercise open fit authoring through point edits, commit, document undo/redo and reopen. **12.3** Exercise closed fit authoring and all retained 4,096/16,384/65,536 bounds; document any compatibility change explicitly. |
 | 13 — Persistence and helper compatibility | **13.1** P1.a: settle representation, request/carrier versions, helper mismatch and legacy tuple/schema behavior. **13.2** P1.b: pass request/result round trips and affected file cases for supported schemas and tuple shapes. **13.3** P1.c: pass malformed, unknown, stale, mismatched-helper and size-bound cases with geometry-preserving fallback. |
 | 14 — Cross-platform fit files | **14.1** P2.a: create and hash fresh macOS fractional/high-origin inputs with source app and helper receipts. **14.2** Linux completes read, edit, undo/redo, source capture, generation and save/reopen. **14.3** Windows completes the same workflow on identical input hashes. **14.4** Compare independent loci and attributes across outputs; record reader/helper versions, tolerances and compatibility limitations. |
-| 15 — Trim disposition | **15.1** U1.a: reconcile every original observation to a durable inventory row, exact conditions and receipt hashes. **15.2** U1.b: assign an attributable disposition to every row and add a regression for each reproduced defect. **15.3** U1.c: for each relevant shared-path change, run affected Release/sanitizer selections and unpinned inventories, or cite why existing exact-input evidence applies. |
+| 15 — Trim disposition | **15.1 — complete:** reconcile every original observation to a durable inventory row, exact retained conditions and hash-pinned receipt references in [the Trim observation inventory](offset_curve_trim_observation_inventory.md). The historical source commit and file blob are pinned; unavailable raw artifacts are identified rather than inferred. **15.2** U1.b: assign an attributable disposition to every row and add a regression for each reproduced defect. **15.3** U1.c: for each relevant shared-path change, run affected Release/sanitizer selections and unpinned inventories, or cite why existing exact-input evidence applies. |
 | 16 — Interactive acceptance | **16.1** U2.a: record the maintainer D0 grip/snap decision. **16.2** U2.b: complete create/repeat, source choice, properties, grips, restore and Trim action rows on the packaged candidate. **16.3** Record OS/DPR, app/worker/input hashes, screenshots and compact-control observations. **16.4** U2.c: attach native DXF/DWG and R12 reopen plus undo/redo, cancellation and unchanged-repeat receipts to the final SHA. |
 | 17 — Independent CAD acceptance | **17.1** U3.a: generate fresh final-candidate outputs and hash the corpus, input, output and helper. **17.2** U3.b: record ODA version, viewport and Audit outcome for applicable native and fallback cases. **17.3** U3.c: record AutoCAD open/AUDIT, Save As/reopen, attributes and LibreCAD readback. **17.4** Reconcile reader warnings, exits and independent geometry across formats in one candidate-indexed receipt. |
 | 18 — macOS package acceptance | **18.1** U4.a: build and hash the final DMG, app and helper with source, OS and architecture. **18.2** U4.b: mount and run the packaged runtime check, then record installed launch on macOS 14.4. **18.3** U4.c: perform an installed worker-backed edit and native save/reopen; record helper launch path and output results. |
@@ -560,7 +561,7 @@ unchanged.
 | 12 | 0/3 | 0.0% |
 | 13 | 0/3 | 0.0% |
 | 14 | 0/4 | 0.0% |
-| 15 | 0/3 | 0.0% |
+| 15 | 1/3 | 33.3% |
 | 16 | 0/4 | 0.0% |
 | 17 | 0/4 | 0.0% |
 | 18 | 0/3 | 0.0% |
@@ -633,21 +634,21 @@ commits.
 
 **Current progress calculation for the next commits:** code evidence remains
 anchored to `bf942592be1d327e58360cee2e3b0152c86db4df`; the previous plan head is
-`8160c61604ccdaa6da56a07e53127d0be30bab10`. The plan-only update changes no
-milestone, gate or packet-milestone status. The snapshot remains §1 0/9,
-§§2.1–2.3 3/9, 0/9 and 0/6, §2 total 3/24 (12.5%), §3 9/9, §4 0/12, §5 3/9,
-overall 15/63 (23.8%), and 4/21 gates (19.0%). If one additional §2.1 milestone closes by itself,
+`409a248cc21146778ac1cf1b51c62ee2f74d3ca0`. The Trim inventory artifact closes
+U1.a; the snapshot is §1 0/9, §§2.1–2.3 3/9, 0/9 and 0/6, §2 total 3/24
+(12.5%), §3 9/9, §4 1/12 (8.3%), §5 3/9, overall 16/63 (25.4%), and 4/21
+gates (19.0%). If one additional §2.1 milestone closes by itself,
 record §2.1 4/9 (44.4%), §2 total 4/24 (16.7%), overall 16/63 (25.4%), with
 gates still 4/21 (19.0%). If a commit closes a complete 3-milestone gate,
 increase closed gates by one (4.8 percentage points) in addition to counting
 each of its three milestone increments. If a commit changes no qualifying
-outcome, record the unchanged 15/63 (23.8%) state and unchanged packet-milestone
-fractions (all 20 are 0.0%). The subplan vector is packet 1=0/4, 2=0/2,
-3=0/2, 4=0/3, 5=0/3, 6=1/6 (16.7%), 7=0/3, 8=0/3, 9=2/3 (66.7%), 10=0/4,
-11=0/4, 12=0/3, 13=0/3, 14=0/4, 15=0/3, 16=0/4, 17=0/4, 18=0/3,
-19=0/3 and 20=0/3. Calculate from accepted IDs and substeps after assessing
-each diff; never copy a previous percentage without checking for invalidated
-evidence.
+outcome, record the unchanged 16/63 (25.4%) state and unchanged packet-
+milestone fractions: packet 15=0/2 (0.0%), all other packet milestones 0.0%.
+The subplan vector is packet 1=0/4, 2=0/2, 3=0/2, 4=0/3, 5=0/3,
+6=1/6 (16.7%), 7=0/3, 8=0/3, 9=2/3 (66.7%), 10=0/4, 11=0/4, 12=0/3,
+13=0/3, 14=0/4, 15=1/3 (33.3%), 16=0/4, 17=0/4, 18=0/3, 19=0/3 and
+20=0/3. Calculate from accepted IDs and substeps after assessing each diff;
+never copy a previous percentage without checking for invalidated evidence.
 
 **First focused commands:** for cache policy, build
 `librecad_offset_worker_kernel_tests` and run each named op-8 selection with
@@ -1312,7 +1313,7 @@ Code and platform evidence recorded for this completed sub-plan:
 | S3.c.2 — focused target and CI wiring | **Implemented**, commits `ad9ec0b749b8710261a7057e6f481c50f6eb0363` and `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32`; immutable progress at those commits remained 11/63 (17.5%), §3 8/9 (88.9%), 3/21 gates (14.3%). | The one-source micro-runner, integration CTest selector, Linux/shared-Windows build-list entries and corrected Windows target are committed. No source/test change was made after the local exact-SHA Release and ASan/UBSan runs. | Local CTest discovery finds one matching case; focused Release and ASan/UBSan each pass 1,208 assertions/1 case; full `[RS_Spline]` Release and ASan/UBSan each pass 5,240/45. PR run 46825689576 passed Ubuntu job 143270074907; its Windows jobs were superseded before CTest completed, and are not credited. The subsequent current-head results are recorded in S3.c.3. The failed pre-fix run `46824869155` is excluded. |
 | S3.c.3 — exact-SHA qualification and plan closeout | **Complete**, credited in this plan update at 12/63 (19.0%); §3 9/9 (100.0%), 4/21 gates (19.0%). | Candidate code/workflow is source-equivalent to corrected SHA `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32`; exact PR-head workflow ran on `e57cd4ea947fbcf0da830d26ea7f7877911b236b`. | Local focused/full Release and scoped ASan/UBSan receipts are in the candidate ledger row. Run `46835705029` passed Ubuntu test 51/60 (0.02 s), ARM64 test 51/59 (0.06 s), and the Windows x64 bounded CTest step. This closes S3.c and the §3 gate. The x64 job had not finished its separate relocation verification when this evidence was captured; that broader result remains open under F2. |
 
-## 4. Acceptance and disposition — 0.0% (0/12 milestones, 0/4 gates)
+## 4. Acceptance and disposition — 8.3% (1/12 milestones, 0/4 gates)
 
 | Gate | Owner / environment | Prerequisite | Record for exit |
 | --- | --- | --- | --- |
@@ -1321,8 +1322,11 @@ Code and platform evidence recorded for this completed sub-plan:
 | Independent CAD | CAD operator on fresh final-candidate files | Hash-identified all-family corpus | Reader/version, Audit outcome, geometry and attributes, Save As/reopen, warnings and LibreCAD readback. |
 | macOS release | Release owner and macOS 14.4 operator | Final packaged candidate | Install and worker-backed edit, OS/architecture and package/helper hashes. |
 
-- **Trim:** maintainers disposition the original intermittent misses using
-  `/private/tmp/offset-3193-triage-20261129/manifest.json` and the
+- **Trim:** U1.a's durable inventory is
+  [docs/offset_curve_trim_observation_inventory.md](offset_curve_trim_observation_inventory.md),
+  with copied, hash-checked receipts under
+  `docs/testdata/offset_curve_trim_triage_20261129/`. Maintainers still
+  disposition each original intermittent miss using that inventory and the
   [historical ledger][prior-roadmap]. The typed-source Trim Two modes and their
   existing profile receipts cover the rational degree-6 spline and hyperbola
   variants. The older intermittent observations require their own disposition.

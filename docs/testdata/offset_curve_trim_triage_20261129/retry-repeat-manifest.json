@@ -1,0 +1,171 @@
+{
+  "seed": 3193,
+  "names": [
+    "Native Trim commit rejects source changes from option callbacks before publication",
+    "T actual public mouse Trim admits only its own undo cycle and retries an empty refusal in both modes"
+  ],
+  "results": [
+    {
+      "kind": "asan",
+      "index": 1,
+      "status": {
+        "code": 0,
+        "signal": null,
+        "timed": false
+      },
+      "passed": true,
+      "elapsed_ms": 11096,
+      "load_before": [
+        13.63720703125,
+        9.9443359375,
+        8.74951171875
+      ],
+      "load_after": [
+        14.4912109375,
+        10.30712890625,
+        8.89892578125
+      ],
+      "trace": [
+        "Trim retry preview both= false elapsed= 752 ms; trace: 0ms worker=0 client=0 process=-1; 15ms worker=1 client=1 process=1; 21ms worker=1 client=1 process=2; 744ms worker=1 client=0 process=-1; 752ms worker=0 client=0 process=-1",
+        "Trim retry preview both= true elapsed= 1363 ms; trace: 0ms worker=0 client=0 process=-1; 12ms worker=1 client=1 process=1; 21ms worker=1 client=1 process=2; 734ms worker=1 client=1 process=1; 750ms worker=1 client=1 process=2; 1352ms worker=1 client=0 process=-1; 1362ms worker=0 client=0 process=-1"
+      ],
+      "report": "/private/tmp/offset-3193-retry-repeat-asan-1-report.txt",
+      "output": "/private/tmp/offset-3193-retry-repeat-asan-1-output.log"
+    },
+    {
+      "kind": "asan",
+      "index": 2,
+      "status": {
+        "code": 0,
+        "signal": null,
+        "timed": false
+      },
+      "passed": true,
+      "elapsed_ms": 11283,
+      "load_before": [
+        14.4912109375,
+        10.30712890625,
+        8.89892578125
+      ],
+      "load_after": [
+        14.857421875,
+        10.5263671875,
+        8.9931640625
+      ],
+      "trace": [
+        "Trim retry preview both= false elapsed= 642 ms; trace: 0ms worker=0 client=0 process=-1; 17ms worker=1 client=1 process=1; 30ms worker=1 client=1 process=2; 640ms worker=0 client=0 process=-1",
+        "Trim retry preview both= true elapsed= 1302 ms; trace: 0ms worker=0 client=0 process=-1; 14ms worker=1 client=1 process=1; 21ms worker=1 client=1 process=2; 654ms worker=1 client=1 process=1; 661ms worker=1 client=1 process=2; 1291ms worker=1 client=0 process=-1; 1302ms worker=0 client=0 process=-1"
+      ],
+      "report": "/private/tmp/offset-3193-retry-repeat-asan-2-report.txt",
+      "output": "/private/tmp/offset-3193-retry-repeat-asan-2-output.log"
+    },
+    {
+      "kind": "asan",
+      "index": 3,
+      "status": {
+        "code": 0,
+        "signal": null,
+        "timed": false
+      },
+      "passed": true,
+      "elapsed_ms": 11000,
+      "load_before": [
+        14.857421875,
+        10.5263671875,
+        8.9931640625
+      ],
+      "load_after": [
+        16.51220703125,
+        11.033203125,
+        9.19140625
+      ],
+      "trace": [
+        "Trim retry preview both= false elapsed= 702 ms; trace: 0ms worker=0 client=0 process=-1; 11ms worker=1 client=1 process=1; 21ms worker=1 client=1 process=2; 700ms worker=0 client=0 process=-1",
+        "Trim retry preview both= true elapsed= 1362 ms; trace: 0ms worker=0 client=0 process=-1; 15ms worker=1 client=1 process=1; 31ms worker=1 client=1 process=2; 670ms worker=1 client=0 process=-1; 680ms worker=1 client=1 process=1; 693ms worker=1 client=1 process=2; 1360ms worker=0 client=0 process=-1"
+      ],
+      "report": "/private/tmp/offset-3193-retry-repeat-asan-3-report.txt",
+      "output": "/private/tmp/offset-3193-retry-repeat-asan-3-output.log"
+    },
+    {
+      "kind": "asan",
+      "index": 4,
+      "status": {
+        "code": 0,
+        "signal": null,
+        "timed": false
+      },
+      "passed": true,
+      "elapsed_ms": 11293,
+      "load_before": [
+        16.51220703125,
+        11.033203125,
+        9.19140625
+      ],
+      "load_after": [
+        17.81005859375,
+        11.4921875,
+        9.37548828125
+      ],
+      "trace": [
+        "Trim retry preview both= false elapsed= 663 ms; trace: 0ms worker=0 client=0 process=-1; 16ms worker=1 client=1 process=1; 31ms worker=1 client=1 process=2; 650ms worker=1 client=1 process=0; 662ms worker=0 client=0 process=-1",
+        "Trim retry preview both= true elapsed= 1369 ms; trace: 0ms worker=0 client=0 process=-1; 13ms worker=1 client=1 process=1; 30ms worker=1 client=1 process=2; 671ms worker=1 client=1 process=0; 685ms worker=1 client=1 process=1; 691ms worker=1 client=1 process=2; 1350ms worker=1 client=1 process=0; 1367ms worker=0 client=0 process=-1"
+      ],
+      "report": "/private/tmp/offset-3193-retry-repeat-asan-4-report.txt",
+      "output": "/private/tmp/offset-3193-retry-repeat-asan-4-output.log"
+    },
+    {
+      "kind": "asan",
+      "index": 5,
+      "status": {
+        "code": 0,
+        "signal": null,
+        "timed": false
+      },
+      "passed": true,
+      "elapsed_ms": 10777,
+      "load_before": [
+        17.81005859375,
+        11.4921875,
+        9.37548828125
+      ],
+      "load_after": [
+        17.68505859375,
+        11.67333984375,
+        9.4638671875
+      ],
+      "trace": [
+        "Trim retry preview both= false elapsed= 623 ms; trace: 0ms worker=0 client=0 process=-1; 10ms worker=1 client=1 process=1; 20ms worker=1 client=1 process=2; 610ms worker=1 client=1 process=0; 623ms worker=0 client=0 process=-1",
+        "Trim retry preview both= true elapsed= 1388 ms; trace: 0ms worker=0 client=0 process=-1; 10ms worker=1 client=1 process=1; 20ms worker=1 client=1 process=2; 661ms worker=1 client=0 process=-1; 671ms worker=1 client=1 process=1; 681ms worker=1 client=1 process=2; 1388ms worker=0 client=0 process=-1"
+      ],
+      "report": "/private/tmp/offset-3193-retry-repeat-asan-5-report.txt",
+      "output": "/private/tmp/offset-3193-retry-repeat-asan-5-output.log"
+    },
+    {
+      "kind": "asan",
+      "index": 6,
+      "status": {
+        "code": 42,
+        "signal": null,
+        "timed": false
+      },
+      "passed": false,
+      "elapsed_ms": 10017,
+      "load_before": [
+        17.68505859375,
+        11.67333984375,
+        9.4638671875
+      ],
+      "load_after": [
+        17.26513671875,
+        11.7822265625,
+        9.52783203125
+      ],
+      "trace": [
+        "Trim retry preview both= false elapsed= 657 ms; trace: 0ms worker=0 client=0 process=-1; 14ms worker=1 client=1 process=1; 31ms worker=1 client=1 process=2; 656ms worker=0 client=0 process=-1",
+        "Trim retry preview both= true elapsed= 2009 ms; trace: 0ms worker=0 client=0 process=-1; 19ms worker=1 client=1 process=1; 30ms worker=1 client=1 process=2; 753ms worker=1 client=0 process=-1; 767ms worker=1 client=1 process=1; 772ms worker=1 client=1 process=2"
+      ],
+      "report": "/private/tmp/offset-3193-retry-repeat-asan-6-report.txt",
+      "output": "/private/tmp/offset-3193-retry-repeat-asan-6-output.log"
+    }
+  ]
+}
