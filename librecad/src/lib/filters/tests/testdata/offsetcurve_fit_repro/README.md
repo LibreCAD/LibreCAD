@@ -54,11 +54,15 @@ For the current implementation, edit methods that change the spline's control
 geometry clear stored fit definition data. DXF preserves bounded finite
 degree-2 fit samples alongside the control net. Direct mutation through public
 `RS_SplineData` remains a separate provenance/staleness case for A2.c/A3.
+This behavior is in exact code SHA `80d101c30763112fb7462d0f96d38addef0e2a63`.
+Its Release characterization passed 1 case / 2,071 assertions, bounded CTest
+passed 1/1, and the adjacent `[dxf][fit-points]` selection passed 14 cases /
+52,054 assertions.
 
 Run the focused characterization from a configured build with:
 
 ```sh
-./librecad_offset_fit_source_characterization_tests \
+./librecad_fit_source_characterization_tests \
   "[dxf][filter][spline][fit-points][mixed-control-fit][characterization]" \
   --reporter compact
 ```
