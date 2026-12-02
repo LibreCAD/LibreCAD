@@ -59,6 +59,8 @@ the product as implemented. The numbered gates track the remaining work.
 | Mixed-fit preservation implementation | `80d101c30763112fb7462d0f96d38addef0e2a63` (parent `ff9f59970464301eb9c325ed029b4e6ec6c21bfc`) | The pinned mixed quadratic now imports on its serialized control net and retains its fit samples on unchanged DXF save/reopen. Exact-SHA focused, CTest and adjacent fit-point results are recorded in the ledger; the next plan snapshot credits A1.a and A2.b. |
 | A2.c stale-source implementation head | `da0fde9d007bbe2724ca8b624d30b1ec208e218a` (parent `92533b084d391b929eb2c880abea0db5595f53b7`) | Pushed direct-mutation detection, full fit-source field fingerprinting, control-edit invalidation and raw-net DXF reopen coverage. Exact-SHA Release focused, CTest and adjacent spline/fit/XData results pass; A2.c remains open for genuine edits, topology, tangent and supported DWG coverage. |
 | A2.c transform/clone characterization head | `bf942592be1d327e58360cee2e3b0152c86db4df` (parent `da0fde9d007bbe2724ca8b624d30b1ec208e218a`) | Added exact regressions for both rotate paths, nonuniform scale, shear, mirror, direction reversal, and stale-binding preservation across clone plus move. Exact-SHA Release focused, CTest and adjacent spline/fit/XData results pass; packet 6 remains 1/6 and A2.c remains open. |
+| Packet subplan expansion | `409a248cc21146778ac1cf1b51c62ee2f74d3ca0` (parent `8160c61604ccdaa6da56a07e53127d0be30bab10`) | Added commit-sized subplans for packets 1–20, reconciled packet 9's exact-SHA binding evidence, and preserved the 63-milestone baseline. No tests rerun. |
+| Trim inventory and receipts | `450699677690ca885363f5d2670d85ac298f4f13` (parent `409a248cc21146778ac1cf1b51c62ee2f74d3ca0`) | Added a durable 13-observation inventory and hash-pinned receipts; credited U1.a. Verification was limited to diff and receipt checksums; no tests rerun. Current closeout is 16/63 (25.4%), 4/21 gates (19.0%). |
 | Pre-rebase backup ref | `00a316a7b40cc11627798c28fbb931d72c5a12fd` | Preserved locally as `codex/offset-2961-pre-rebase-00a316a7` for SHA mapping and rollback. |
 | Desktop worktree | `5741be24282fcb47ea920fad24f45653fa75dea1` | Ancestor of the PR head. Its local remote-tracking branch is at the intermediate `8e2b74571`; do not use it as the implementation checkout. |
 | GitHub master | `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` | Freshly fetched from GitHub on 2026-12-01 for this rebase. |
@@ -234,6 +236,7 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 
 | `8160c61604ccdaa6da56a07e53127d0be30bab10` / `bf942592be1d327e58360cee2e3b0152c86db4df` — pushed plan update | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **15/63 (23.8%)** | No milestone change. Recorded the transform/clone exact-SHA receipts and retained A2.c at 0/1; removed completed packet 6 step 6.1 from the active steps while preserving its 1/6 subplan credit. Documentation-only; `git diff --check` passed; no tests rerun. Immutable body snapshot: packets 1–20 all 0.0%; only then-defined subplan counter packet 6=1/6 (16.7%). |
 | `409a248cc21146778ac1cf1b51c62ee2f74d3ca0` / `8160c61604ccdaa6da56a07e53127d0be30bab10` — pushed plan update | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **15/63 (23.8%)** | No milestone change. Added commit-sized subplans for packets 1–20 and reconciled packet 9 substeps 9.1–9.2 against the exact-SHA Release binding tests; E2.a remains open. Documentation-only; `git diff --check` passed; no tests rerun. Immutable body snapshot: all packet milestones 0.0%; subplans 6=1/6 (16.7%), 9=2/3 (66.7%), all others 0.0%. |
+| `450699677690ca885363f5d2670d85ac298f4f13` / `409a248cc21146778ac1cf1b51c62ee2f74d3ca0` — pushed plan/artifact update | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **16/63 (25.4%)** | Completed U1.a only. Preserved 13 separate observations, the historical source pin, available copied receipts and hash manifests. Source/copy checksum verification passed; no tests run. Immutable body snapshot: packet milestones all 0.0%; subplans 6=1/6 (16.7%), 9=2/3 (66.7%), 15=1/3 (33.3%), all others 0.0%. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -457,7 +460,7 @@ useful, give that commit its own progress line and ledger row.
 | 12. E3.b/c — failure, limits and authoring | E3.b, E3.c | Requires E3.a and a settled representation. Test allocation/transaction failure, resource caps and `LC_ActionDrawSplinePoints` where fit-authoring behavior changes. | Failure leaves complete input state unchanged; 4,096, 16,384 and 65,536 limits are retained or changed with explicit compatibility evidence; open/closed authoring commits and reopens correctly. |
 | 13. P1 — persistence and helper compatibility | P1.a–P1.c | Requires A1/E1 representation. Choose versioning before changing protocol fields; retain ordinary tuple shapes and schema compatibility. | Request/result, malformed/unknown/stale data, helper mismatch and size bounds pass in affected worker and file targets with geometry-preserving fallback. |
 | 14. P2 — cross-platform source files | P2.a–P2.c | Requires P1 representation. Generate fresh macOS-authored fractional/high-origin fixtures, then schedule Linux/Windows operators against those hashes. | Read/edit/undo/redo/source-capture/generation/save/reopen is recorded with reader/helper versions, hashes, independent locus and attributes. |
-| 15. U1 — Trim disposition | U1.a–U1.c | Start with the existing inventory and diagnostic receipts. Disposition each observation separately; rerun only paths invalidated by a reproduced defect or shared code change. | Every original observation has an attributable disposition. Reproduced defects include a regression and affected Release/sanitizer plus unpinned-inventory results. |
+| 15. U1 — Trim disposition | U1.a–U1.c | Inventory is complete. Work M-01–M-13 one observation per disposition unit; preserve unknown causes and distinct process failures. Rerun only affected paths after a reproduced defect or shared code change. | Every original observation has an attributable row disposition. A reproduced product defect includes its regression; affected Release, sanitizer and unpinned-inventory evidence is updated or exact-SHA applicability is documented. |
 | 16. U2 — interactive acceptance | U2.a–U2.c | Obtain the D0 policy before final walkthrough. Run against the packaged final candidate, not a development binary. | Complete action matrix, screenshots, DPR, hashes, native/R12 reopen and undo/redo receipts are attached to the final SHA. |
 | 17. U3 — independent CAD | U3.a–U3.c | Requires fresh outputs from the final candidate and selected independent readers. | ODA and AutoCAD observations include versions, warnings, open/Audit, geometry/attributes, Save As/reopen and LibreCAD readback. |
 | 18. U4 — macOS package | U4.a–U4.c | Requires final source SHA and release owner/macOS 14.4 operator. | Package/helper hashes, mounted runtime, installed launch and worker-backed edit/save/reopen are recorded. |
@@ -523,7 +526,7 @@ every commit, including unchanged fractions, using one decimal place.
 | 12 — Failure, limits and fit authoring | **12.1** Inject refused edit, allocation/transaction failure and resource exhaustion; verify complete pre-edit and destination-file state. **12.2** Exercise open fit authoring through point edits, commit, document undo/redo and reopen. **12.3** Exercise closed fit authoring and all retained 4,096/16,384/65,536 bounds; document any compatibility change explicitly. |
 | 13 — Persistence and helper compatibility | **13.1** P1.a: settle representation, request/carrier versions, helper mismatch and legacy tuple/schema behavior. **13.2** P1.b: pass request/result round trips and affected file cases for supported schemas and tuple shapes. **13.3** P1.c: pass malformed, unknown, stale, mismatched-helper and size-bound cases with geometry-preserving fallback. |
 | 14 — Cross-platform fit files | **14.1** P2.a: create and hash fresh macOS fractional/high-origin inputs with source app and helper receipts. **14.2** Linux completes read, edit, undo/redo, source capture, generation and save/reopen. **14.3** Windows completes the same workflow on identical input hashes. **14.4** Compare independent loci and attributes across outputs; record reader/helper versions, tolerances and compatibility limitations. |
-| 15 — Trim disposition | **15.1 — complete:** reconcile every original observation to a durable inventory row, exact retained conditions and hash-pinned receipt references in [the Trim observation inventory](offset_curve_trim_observation_inventory.md). The historical source commit and file blob are pinned; unavailable raw artifacts are identified rather than inferred. **15.2** U1.b: assign an attributable disposition to every row and add a regression for each reproduced defect. **15.3** U1.c: for each relevant shared-path change, run affected Release/sanitizer selections and unpinned inventories, or cite why existing exact-input evidence applies. |
+| 15 — Trim disposition | **15.1 — complete:** reconcile every original observation to a durable inventory row, exact retained conditions and hash-pinned receipt references in [the Trim observation inventory](offset_curve_trim_observation_inventory.md). **15.2–15.14:** complete one attributable disposition per observation M-01–M-13 using the matrix below; reproduced product defects require a fix and regression before that row is credited. **15.15:** qualify the affected Release selection or document why existing exact-SHA evidence applies. **15.16:** do the same for the scoped sanitizer selection. **15.17:** rerun affected unpinned inventories or document input/SHA applicability for each inventory. |
 | 16 — Interactive acceptance | **16.1** U2.a: record the maintainer D0 grip/snap decision. **16.2** U2.b: complete create/repeat, source choice, properties, grips, restore and Trim action rows on the packaged candidate. **16.3** Record OS/DPR, app/worker/input hashes, screenshots and compact-control observations. **16.4** U2.c: attach native DXF/DWG and R12 reopen plus undo/redo, cancellation and unchanged-repeat receipts to the final SHA. |
 | 17 — Independent CAD acceptance | **17.1** U3.a: generate fresh final-candidate outputs and hash the corpus, input, output and helper. **17.2** U3.b: record ODA version, viewport and Audit outcome for applicable native and fallback cases. **17.3** U3.c: record AutoCAD open/AUDIT, Save As/reopen, attributes and LibreCAD readback. **17.4** Reconcile reader warnings, exits and independent geometry across formats in one candidate-indexed receipt. |
 | 18 — macOS package acceptance | **18.1** U4.a: build and hash the final DMG, app and helper with source, OS and architecture. **18.2** U4.b: mount and run the packaged runtime check, then record installed launch on macOS 14.4. **18.3** U4.c: perform an installed worker-backed edit and native save/reopen; record helper launch path and output results. |
@@ -531,10 +534,14 @@ every commit, including unchanged fractions, using one decimal place.
 | 20 — Review and disposition | **20.1** F3.a: publish final behavior, scope and remaining dispositions in the PR description. **20.2** F3.b: record attributable human review against the candidate SHA. **20.3** F3.c: resolve or explicitly disposition every blocking finding and record the reviewed final SHA. |
 
 This subplan breakdown takes effect on 2026-12-02 and does not change the
-21-gate or 63-milestone denominator. Initial counters credit only already
-reconciled exact-SHA work: packet 6 step 6.1 and packet 9 steps 9.1–9.2. A zero
-counter means none of that packet's newly enumerated work units has yet been
-qualified; it does not claim that no related code exists.
+21-gate or 63-milestone denominator. The packet 15 subplan denominator is
+refined here from 3 to 17 work units: the earlier 1/3 snapshot at
+`450699677690ca885363f5d2670d85ac298f4f13` is preserved as assessed, and the
+same completed inventory work is 1/17 under the more detailed current plan.
+Initial counters credit only already reconciled exact-SHA work: packet 6 step
+6.1, packet 9 steps 9.1–9.2, and packet 15 step 15.1. A zero counter means
+none of that packet's newly enumerated work units has yet been qualified; it
+does not claim that no related code exists.
 
 The subplan counter is a completed-work-unit ratio, not an estimate of elapsed
 time. Do not advance it for an item that is merely planned, an unreviewed test
@@ -561,12 +568,46 @@ unchanged.
 | 12 | 0/3 | 0.0% |
 | 13 | 0/3 | 0.0% |
 | 14 | 0/4 | 0.0% |
-| 15 | 1/3 | 33.3% |
+| 15 | 1/17 | 5.9% |
 | 16 | 0/4 | 0.0% |
 | 17 | 0/4 | 0.0% |
 | 18 | 0/3 | 0.0% |
 | 19 | 0/3 | 0.0% |
 | 20 | 0/3 | 0.0% |
+
+#### Packet 15 observation-by-observation disposition plan
+
+Packet 15 has 17 work units: 15.1 is the completed inventory; 15.2–15.14
+disposition the 13 original observations individually; 15.15–15.17 qualify
+affected evidence and reconcile applicability. An observation is credited
+only when its record names the reviewer/decision owner, exact row and source
+receipt, classification, disposition, tested candidate SHA and any follow-up
+command/result. Valid classifications are reproduced product defect,
+reproduced test/launch interaction, non-reproduced with cause still unknown,
+or insufficient historical evidence. A passing isolated replay is comparison
+evidence; it does not erase or explain a previous failure. If a product defect
+is reproduced, the disposition stays open until the fix and regression pass.
+Unresolved or insufficient evidence may be closed only with an attributable
+accepted-risk disposition that states the remaining unknown.
+
+| Work unit | Observation and current evidence | Smallest useful next action and exit evidence |
+| --- | --- | --- |
+| 15.2 | M-01: bounded hyperbola file lane, 300 s timeout; exact case name and binary hashes were not retained. | Inspect the retained historical profile and current selector mapping; attempt the same bounded row on the candidate only if it remains reproducible. Record timeout/no-timeout and cause only if direct evidence identifies one; otherwise record the missing identifiers and accepted unresolved disposition. |
+| 15.3 | M-02: typed parabola against conic cutters, 300 s timeout; exact case name and hashes absent. | Map the closest current named row to the historical description without claiming exact identity unless inputs match. Replay exact retained inputs if available; otherwise record the evidence gap and owner disposition. |
+| 15.4 | M-03: transformed beyond-cusp parabola, 300 s timeout; exact case name and hashes absent. | Preserve transform, cusp-side and cutter order when reconstructing the row. Compare candidate Release and sanitizer outcomes only on identical inputs; retain unknown cause if the historical input cannot be recovered. |
+| 15.5 | M-04: high-origin closed-polyline seam, 300 s timeout; exact case name and hashes absent. | Identify origin, seam and region fixture from the historical profile; keep high-origin behavior distinct from general polyline results. Record exact candidate and output geometry if replayed. |
+| 15.6 | M-05: rational high-degree spline file lane, 300 s timeout; exact case name and hashes absent. | Map against the rational degree-6 profile only when source/cutter files and lane match. Record reader/input hashes and avoid treating a different profile's pass as disposition. |
+| 15.7 | M-06: reconstructed parabola transformed frames, 300 s timeout; exact case name and hashes absent. | Reconstruct the source frame and transform sequence; separate construction, transform and worker time. If inputs are unavailable, record that limit rather than infer an environment cause. |
+| 15.8 | M-07: Update assertion miss for concave high-origin polyline, R14, origin `1e9`, angle 0, scenario 0; later diagnostic saw exit 9 and an ASan fork-hook allocator-lock report. | Keep original assertion and later launch failure as linked but distinct observations. Check whether the pinned report identifies a test/launch interaction; do not infer the ultimate trigger from the stack alone. Add a product regression only if the geometric/update defect reproduces. |
+| 15.9 | M-08: Update miss for closed convex-polyline rounded profile 1, format 8; later exit 9, crash report unavailable; isolated profile passed. | Retain the initial Update failure, later process failure and isolated pass separately. Do not transfer M-07's stack attribution. Record accepted unresolved disposition unless the exact row reproduces with identifiable cause. |
+| 15.10 | M-09: first declaration-order case timed out during overlapping worker load; three later isolated runs and an idle full declaration run passed. | Compare only the same case/input and distinguish idle from overlap. Record whether candidate behavior reproduces; passing reruns do not establish why the original worker status was `TimedOut`. |
+| 15.11 | M-10: retry diagnostic failed on attempt 6; `Both=true` preview took 2,009 ms under recorded load 17.69, with no later sample before cancellation. | Preserve the two-second production bound and diagnostic timing. Replay only with equivalent source/order and report scheduling/cancellation evidence; leave cause unknown unless directly observed. |
+| 15.12 | M-11: shared eight-case run failed retry preview in `Both=true`; last client status `Completed`; six cases not reached. | Replay the named case in original order and alone with the same inputs. Record client/worker status separately; do not generalize the result to all retry modes. |
+| 15.13 | M-12: high-origin typed-source Trim Two row at origin `1e12`, family 0, outward, cutter first produced an empty preview; Update and direct preparation succeeded. | Recreate the exact source-family/side/order row. Compare preview and direct preparation geometry; file a regression/fix only if the current candidate reproduces a product-level empty result. |
+| 15.14 | M-13: seed-3193 ellipse profile 12, cutter-first row 24 failed nonempty preview after 83 cases; three isolated samples passed. | Replay row 24 with the retained input and compare shared-run versus isolated outcomes. Keep source order and worker status; classify the cause as unknown if the passes do not explain the shared failure. |
+| 15.15 | Release applicability: the 12 controlled Release replays are pinned to the historical source and inputs. | For each reproduced product defect or shared-path code change, run the mapped affected Release selection and record exact candidate SHA, binary/input hashes, command, counts and result. If none applies, document the path-level reason and exact evidence that remains valid. |
+| 15.16 | Sanitizer applicability: historical sanitizer replays include source-specific and shared-process runs. | Run the mapped affected scoped sanitizer selection after relevant fixes/shared-path changes, record sanitizer/build settings and exact hashes, or document why existing evidence applies. Keep diagnostic overhead separate from production timing. |
+| 15.17 | Unpinned inventory applicability: declaration-order and seed-3193 inventories were affected by shared-process failures. | After relevant shared-path changes, run the affected unpinned inventories and record seed/order, omitted or reached cases, binary hashes and result. If no path changed, state why each retained inventory remains applicable; close U1.c only when all applicable rows reconcile. |
 
 #### Packet 6 commit-sized sub-plan progress
 
@@ -602,7 +643,7 @@ advances it.
 
 The code-bearing baseline is `bf942592be1d327e58360cee2e3b0152c86db4df`; the
 plan-bearing PR head before this update is
-`8160c61604ccdaa6da56a07e53127d0be30bab10`. The tree includes the tracked cache
+`450699677690ca885363f5d2670d85ac298f4f13`. The tree includes the tracked cache
 and mixed-fit witnesses, qualified unchanged-file mixed-fit persistence, and
 exact-SHA stale-source binding and raw-net DXF reopen coverage. Cache-fixture
 preparation, A2.a, A1.a's mixed-source geometry authority choice and A2.b are
@@ -634,7 +675,7 @@ commits.
 
 **Current progress calculation for the next commits:** code evidence remains
 anchored to `bf942592be1d327e58360cee2e3b0152c86db4df`; the previous plan head is
-`409a248cc21146778ac1cf1b51c62ee2f74d3ca0`. The Trim inventory artifact closes
+`450699677690ca885363f5d2670d85ac298f4f13`. The Trim inventory artifact closes
 U1.a; the snapshot is §1 0/9, §§2.1–2.3 3/9, 0/9 and 0/6, §2 total 3/24
 (12.5%), §3 9/9, §4 1/12 (8.3%), §5 3/9, overall 16/63 (25.4%), and 4/21
 gates (19.0%). If one additional §2.1 milestone closes by itself,
@@ -646,7 +687,7 @@ outcome, record the unchanged 16/63 (25.4%) state and unchanged packet-
 milestone fractions: packet 15=0/2 (0.0%), all other packet milestones 0.0%.
 The subplan vector is packet 1=0/4, 2=0/2, 3=0/2, 4=0/3, 5=0/3,
 6=1/6 (16.7%), 7=0/3, 8=0/3, 9=2/3 (66.7%), 10=0/4, 11=0/4, 12=0/3,
-13=0/3, 14=0/4, 15=1/3 (33.3%), 16=0/4, 17=0/4, 18=0/3, 19=0/3 and
+13=0/3, 14=0/4, 15=1/17 (5.9%), 16=0/4, 17=0/4, 18=0/3, 19=0/3 and
 20=0/3. Calculate from accepted IDs and substeps after assessing each diff;
 never copy a previous percentage without checking for invalidated evidence.
 
