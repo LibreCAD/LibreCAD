@@ -56,7 +56,7 @@ available for that run in the preserved summary.
 | M-09 | 2026-11-28 merged-source ASan/UBSan declaration-order run stopped on the first case, `T actions trim a native owner rather than its generated chord with one undo`: zero preview, 1 failed of 1 case, 8/9 assertions passed. Enclosing worker status was `TimedOut`, with no client outcome. It overlapped the Release worker matrix; production preview limit remained two seconds. Three later isolated runs passed 41 assertions each, and an idle full declaration run passed 594,788 assertions / 104 cases. | [Copied report](testdata/offset_curve_trim_triage_20261129/merged-asan-decl-report.txt) and [historical event plus isolated reruns](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L700-L738). Test/worker hashes are the first merged-source hashes above; the original output log remains in the external path recorded there and is hash-pinned in `SOURCE-SHA256SUMS`. |
 | M-10 | Seed-3193 two-case ASan/UBSan retry diagnostic failed on attempt 6 after five passes. The `Both=true` retry preview took 2,009 ms and timed out pending: first worker observed idle at 753 ms; second observed running at 772 ms; no later sample before cancellation. Starting one-minute load was 17.69. The recorded trace does not establish why the second exchange was slow. | [Tracked six-attempt manifest](testdata/offset_curve_trim_triage_20261129/retry-repeat-manifest.json), [attempt-six report](testdata/offset_curve_trim_triage_20261129/retry-repeat-asan-6-report.txt), and [historical context](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L529-L545). The original attempt-six output remains external and is hash-pinned in `SOURCE-SHA256SUMS`. |
 | M-11 | Seed-3193 order-preserved eight-case diagnostic: one case passed, then `T actual public mouse Trim admits only its own undo cycle and retries an empty refusal in both modes` failed its retry preview for `Both=true`; enclosing status `TimedOut`, last client status `Completed`; six cases not reached; 324/325 assertions passed. The earlier 71 cases were omitted. | [Copied report and verified identity inventory](testdata/offset_curve_trim_triage_20261129/trace-shared8-report.txt), [inventory](testdata/offset_curve_trim_triage_20261129/trace-shared8-inventory.json), and [historical event](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L557-L566). The test binary hash recorded there is `a08428718a233335b73eb368a54910b4752388067fe68e464d84d2bf1a6f2eb7`; original output hash/path is in `SOURCE-SHA256SUMS`; the event summary does not state its worker hash. |
-| M-12 | Seed-3193 13-case shared-process diagnostic: seven passed, then `T Trim Two trims worker-created high-origin typed source families` failed its nonempty-preview assertion at frame `1e12`, source family `0`, outward side, cutter first. Update succeeded; direct preparation returned one root and one fragment; no worker failure warning was captured. The preceding 71 cases were omitted. | [Historical copied report and verified identity inventory](testdata/offset_curve_trim_triage_20261129/trace-shared13-report.txt), [inventory](testdata/offset_curve_trim_triage_20261129/trace-shared13-inventory.json), and [historical event](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L594-L600). Original output hash/path is in `SOURCE-SHA256SUMS`; the historical summary does not state test/worker hashes. A later isolated Release profile on the current code candidate passed; see the candidate receipt below. |
+| M-12 | Seed-3193 13-case shared-process diagnostic: seven passed, then `T Trim Two trims worker-created high-origin typed source families` failed its nonempty-preview assertion at frame `1e12`, source family `0`, outward side, cutter first. Update succeeded; direct preparation returned one root and one fragment; no worker failure warning was captured. The preceding 71 cases were omitted. | [Historical copied report and verified identity inventory](testdata/offset_curve_trim_triage_20261129/trace-shared13-report.txt), [inventory](testdata/offset_curve_trim_triage_20261129/trace-shared13-inventory.json), and [historical event](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L594-L600). Original output hash/path is in `SOURCE-SHA256SUMS`; the historical summary does not state test/worker hashes. Current candidate isolated and ordered shared Release replays pass; see the candidate receipts below. |
 | M-13 | 2026-11-28 merged-source ASan/UBSan seed-3193 full random lane: 83 cases passed, ellipse profile 12 cutter-first row `24` failed a nonempty-preview assertion, 20/104 cases not reached, 583,465/583,466 assertions passed. Enclosing status was `TimedOut`; last client status was `Completed`. Three historical isolated row-24 samples passed 154 assertions each but do not explain this event. | [Copied 232 KB failure report](testdata/offset_curve_trim_triage_20261129/merged-asan-rand-idle-report.txt); the 1.0 GB output log remains at `/private/tmp/offset-3193-merged-asan-rand-idle-output.log`, is not vendored, and has SHA-256 `cfc7cdebd28947255e7cd8f0e9eeaf830987c4b55dc8aae6cb780318e2593207`. [Historical event and hashes](https://github.com/LibreCAD/LibreCAD/blob/8e2b745712060af0a891372d4ac1385c729106a6/docs/plan_offset_curve_2961.md#L656-L680). Test/worker hashes are the first merged-source hashes above. A later isolated Release profile on the current code candidate passed; see the candidate receipt below. |
 
 M-01–M-08 are the eight case-level misses in the 92/100 run. M-09–M-13 are
@@ -103,10 +103,10 @@ the shared eight-/13-case reports and inventories have been copied into the
 tracked receipt directory. The 92/100 raw manifest/log set and the 1.0 GB
 full-random output remain external or unavailable as stated above.
 
-## Current PR-candidate isolated profile replays
+## Current PR-candidate Release replays
 
-These Release runs pin the current row/profile for comparison against the
-historical shared-process observations. The tested code SHA is
+These Release runs pin the current row/profile and the ordered shared selector
+for comparison against the historical shared-process observations. The tested code SHA is
 `bf942592be1d327e58360cee2e3b0152c86db4df`; subsequent PR commits through
 `ce4dce797563d2ac85d2c1f67938de2fbb247c58` changed documentation only. The
 Release `librecad_tests` binary SHA-256 is
@@ -119,15 +119,17 @@ Both profile manifests report `binary_unchanged: true` and no failed profiles.
 | --- | --- | --- | --- |
 | M-12 high-origin typed row 0 | `python3 scripts/run_offset_trim_profile_matrix.py <build>/librecad_tests high-origin-typed --profile 0 --timeout-seconds 120 --log-dir <receipt-dir> --summary-json <receipt.json>` | Release; 1 case / 92 assertions; 1.012 s test time; profile 0 passed. The row maps to frame `1e12`, family 0, outward, cutter first. | [JSON manifest](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m12-high-origin-profile-0.json), [log](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m12-high-origin-profile-0.log). |
 | M-13 ellipse profile 24 | `python3 scripts/run_offset_trim_profile_matrix.py <build>/librecad_tests ellipse --profile 24 --timeout-seconds 120 --log-dir <receipt-dir> --summary-json <receipt.json>` | Release; 1 case / 154 assertions; 1.112 s test time; profile 24 passed. | [JSON manifest](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m13-ellipse-profile-24.json), [log](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m13-ellipse-profile-24.log). |
+| M-12 ordered shared-process replay | Test names are the exact ordered list in `trace-shared13-inventory.json`; the manifest stores the expanded Catch2 selector and full argv. It uses `--reporter compact --rng-seed 3193`. | Release; exit 0; 13/13 cases and 32,761 assertions passed in 188.701 s. M-12 row 0 was pinned with `LC_OFFSET_TRIM_HIGH_ORIGIN_TYPED_ROW=0`; offscreen and diagnostic tracing were enabled. Test and worker binaries were unchanged. | [JSON manifest](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m12-shared13.json), [normalized, lossless gzip log](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m12-shared13.log.gz). |
 
-These isolated passes are durable current-candidate comparison receipts. They
+These current-candidate passes are durable comparison receipts. They
 do not reproduce or explain the historical failures, do not replace the
 original shared-run evidence, do not qualify sanitizer or unpinned inventory
-lanes, and do not by themselves disposition M-12 or M-13. The later current
-candidate 13-case shared-process pass was observed but its command, log and
-manifest were not retained; it is intentionally not entered as a receipt or
-used to close either row. Trailing whitespace and excess final blank lines
-were removed from the copied logs for review; `SOURCE-SHA256SUMS` records each
+lanes, and do not by themselves disposition M-12 or M-13. The current
+candidate also passes the ordered 13-case Release selection that failed
+historically, but one later pass does not explain the earlier empty preview.
+Trailing whitespace and excess final blank lines were removed from copied logs
+for review. The ordered shared-process log is stored as a lossless gzip stream
+to keep the repository receipt compact; `SOURCE-SHA256SUMS` records each
 original scratch path and raw-file hash.
 
 ## Receipt checklist
@@ -141,6 +143,8 @@ original scratch path and raw-file hash.
   for copied reports/inventories, and source hashes for external output logs.
 - [x] Current-code Release profile manifests and logs for M-12 row 0 and M-13
   profile 24, with test/worker hashes and copied-source checksums.
+- [x] Current-code ordered 13-case shared Release replay, exact selector and
+  seed, test/worker hashes, manifest and copied-log checksum.
 - [ ] U1.b disposition for every observation; passing controls alone are not
   a cause or a disposition.
 
