@@ -2,10 +2,10 @@
 
 `mixed-quadratic-control-fit.dxf` is a compact degree-2 SPLINE whose raw
 control net and ordered fit points describe the same file curve. It pins the
-current mixed-input import behavior: `RS_FilterDXFRW` receives the four
-controls, seven knots and five fit points, then the application imports the
-entity as fit-driven `LC_SplinePoints` with five generated controls. The
-application curve does not match the control-net curve.
+mixed-input import, geometry and unchanged-file round trip. With both source
+representations present, the control net, weights and knots define the active
+curve; ordered fit points and their tolerance remain available as source
+metadata.
 
 ## Fixture identity
 
@@ -22,19 +22,22 @@ application curve does not match the control-net curve.
 The five fit points were evaluated independently from the raw net using the
 de Boor algorithm; they agree with the raw curve to binary64 rounding.
 `lc_offset_fit_source_characterization_tests.cpp` verifies the input hash and
-raw fields, recomputes those fit points with a test-local homogeneous de Boor
-evaluator, and measures the imported entity against that independently
-evaluated file curve. Its lower bound is deliberately coarse so normal
-platform-level floating-point variation does not change the characterization.
+raw fields, recomputes the fit points with a test-local homogeneous de Boor
+evaluator, compares the imported curve against that evaluator at 1,001 common
+parameter values, and imports an unchanged DXF export to compare the original
+control points, knots, fit points and tolerance. An omitted weight list and an
+explicit all-unit list are treated as the same non-rational geometry because
+the internal spline model stores unit weights for every control point.
 
-## Recorded current behavior
+## Historical pre-fix behavior
 
-The exact-head Linux ARM64 Release probe used code SHA
+The exact-head Linux ARM64 Release characterization used code SHA
 `66005d601821f9a84289508d8ffbf0550f10d39f` and library archive SHA-256
 `fe2fac12be900291d940c9b8bc001d962547694304936a9bd40f8eb31365eab7`.
-The imported fit-driven curve had five fit points and five regenerated controls.
-An independent 20,001-point de Boor sample and 4,001 imported-curve jet samples
-produced directed sampled nearest-polyline distances of:
+The old importer produced a fit-driven curve with five fit points and five
+regenerated controls. An independent 20,001-point de Boor sample and 4,001
+imported-curve jet samples produced directed sampled nearest-polyline
+distances of:
 
 | Direction | Maximum sampled distance | Witness point |
 | --- | ---: | --- |
@@ -44,8 +47,13 @@ produced directed sampled nearest-polyline distances of:
 These are sampled distances, not a continuous Hausdorff bound. The probe's
 unchanged DXF export SHA-256 was
 `9989696a9eb4baa6bd683c4831759eca678b4da736060a55324449a0e301b4f3`; it wrote
-zero controls, five fit points and zero knots. The end-to-end export regression
-belongs to the following A2.b packet.
+zero controls, five fit points and zero knots. This receipt documents the
+pre-fix behavior only; the tracked round-trip test now covers this failure.
+
+For the current implementation, edit methods that change the spline's control
+geometry clear stored fit definition data. DXF preserves bounded finite
+degree-2 fit samples alongside the control net. Direct mutation through public
+`RS_SplineData` remains a separate provenance/staleness case for A2.c/A3.
 
 Run the focused characterization from a configured build with:
 

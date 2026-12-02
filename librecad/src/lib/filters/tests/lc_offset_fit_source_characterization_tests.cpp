@@ -12,9 +12,11 @@
 
 #include "drw_entities.h"
 #include "lc_filtertestsupport.h"
-#include "lc_splinepoints.h"
 #include "rs_filterdxfrw.h"
 #include "rs_graphic.h"
+#include "rs_layer.h"
+#include "rs_pen.h"
+#include "rs_spline.h"
 
 namespace {
 struct RawSpline {
@@ -95,35 +97,10 @@ RS_Vector evaluateDeBoor(const RawSpline& spline, const double parameter) {
     return {result.x / result.weight, result.y / result.weight};
 }
 
-std::vector<RS_Vector> deBoorSamples(const RawSpline& spline, const int intervals) {
-    const double start = spline.knots[static_cast<std::size_t>(spline.degree)];
-    const double end = spline.knots[spline.controls.size()];
-    std::vector<RS_Vector> samples;
-    samples.reserve(static_cast<std::size_t>(intervals + 1));
-    for (int i = 0; i <= intervals; ++i) {
-        const double fraction = static_cast<double>(i) / intervals;
-        samples.push_back(evaluateDeBoor(spline, start + (end - start) * fraction));
-    }
-    return samples;
-}
-
-double distanceToPolyline(const RS_Vector& point,
-                          const std::vector<RS_Vector>& polyline) {
-    double best = RS_MAXDOUBLE;
-    for (std::size_t i = 0; i + 1 < polyline.size(); ++i) {
-        const RS_Vector start = polyline[i];
-        const RS_Vector delta = polyline[i + 1] - start;
-        const double denominator = std::max(delta.squared(), RS_TOLERANCE2);
-        const double fraction = std::clamp(
-            RS_Vector::dotP(point - start, delta) / denominator, 0.0, 1.0);
-        best = std::min(best, (start + delta * fraction).distanceTo(point));
-    }
-    return best;
-}
 } // namespace
 
-TEST_CASE("Mixed quadratic control-fit SPLINE import exposes the refit baseline",
-          "[dxf][filter][spline][fit-points][mixed-control-fit][characterization]") {
+TEST_CASE("Mixed quadratic control-fit SPLINE preserves its control net and fit data",
+          "[dxf][filter][spline][fit-points][mixed-control-fit][characterization][roundtrip]") {
     lc::test::ensureSettings();
     lc::test::QuietLog quiet;
     const auto inputPath = std::filesystem::path(LIBRECAD_TEST_DIR) /
@@ -159,43 +136,79 @@ TEST_CASE("Mixed quadratic control-fit SPLINE import exposes the refit baseline"
         CHECK(source.fitPoints[i].distanceTo(
             evaluateDeBoor(source, fitParameters[i])) < 1e-12);
 
-    LC_SplinePoints* imported = nullptr;
+    RS_Spline* imported = nullptr;
     for (RS_Entity* entity : graphic)
-        if (auto* points = dynamic_cast<LC_SplinePoints*>(entity)) imported = points;
+        if (auto* spline = dynamic_cast<RS_Spline*>(entity)) imported = spline;
     REQUIRE(imported);
     REQUIRE(graphic.count() == 1);
-    const auto& importedData = imported->getData();
-    CHECK_FALSE(importedData.useControlPoints);
-    CHECK(importedData.splinePoints.size() == 5);
-    CHECK(importedData.controlPoints.size() == 5);
+    REQUIRE(imported->getLayer() != nullptr);
+    CHECK(imported->getLayer()->getName() == "0");
+    const RS_Pen importedPen = imported->getPen(false);
+    const RS_SplineData& importedData = imported->getData();
+    CHECK(importedData.degree == source.degree);
+    CHECK(importedData.controlPoints.size() == source.controls.size());
+    for (std::size_t i = 0; i < source.controls.size(); ++i)
+        CHECK(importedData.controlPoints[i].distanceTo(source.controls[i]) < 1e-12);
+    CHECK(importedData.knotslist == source.knots);
+    if (source.weights.empty()) {
+        CHECK(std::all_of(importedData.weights.begin(), importedData.weights.end(),
+                          [](double weight) { return weight == 1.0; }));
+    } else {
+        CHECK(importedData.weights == source.weights);
+    }
+    CHECK(importedData.fitPoints.size() == source.fitPoints.size());
+    for (std::size_t i = 0; i < source.fitPoints.size(); ++i)
+        CHECK(importedData.fitPoints[i].distanceTo(source.fitPoints[i]) < 1e-12);
+    CHECK(std::abs(importedData.fitTolerance - source.fitTolerance) < 1e-20);
+    REQUIRE(imported->validate());
 
-    const auto fileCurve = deBoorSamples(source, 2500);
-    const double importedEnd = static_cast<double>(imported->getSegmentCount());
-    REQUIRE(importedEnd > 0.0);
-    std::vector<RS_Vector> importedCurve;
-    importedCurve.reserve(1001);
+    double start = 0.0;
+    double end = 0.0;
+    REQUIRE(imported->getParameterDomain(start, end));
     for (int i = 0; i <= 1000; ++i) {
-        const double parameter = importedEnd * static_cast<double>(i) / 1000.0;
+        const double fraction = static_cast<double>(i) / 1000.0;
+        const double parameter = start + (end - start) * fraction;
+        LC_CurveJet jet;
         const auto side = i == 1000 ? LC_CurveEvaluationSide::Left
                                     : LC_CurveEvaluationSide::Right;
-        LC_CurveJet jet;
         REQUIRE(imported->tryEvaluateJet(parameter, side, jet));
-        importedCurve.push_back(jet.point);
+        CHECK(jet.point.distanceTo(evaluateDeBoor(source, fraction)) < 1e-10);
     }
 
-    double importedToFile = 0.0;
-    for (const RS_Vector& point : importedCurve)
-        importedToFile = std::max(importedToFile,
-                                  distanceToPolyline(point, fileCurve));
-    double fileToImported = 0.0;
-    for (const RS_Vector& point : fileCurve)
-        fileToImported = std::max(fileToImported,
-                                  distanceToPolyline(point, importedCurve));
-    INFO("sampled directed nearest-polyline distances: imported-to-file "
-         << importedToFile << ", file-to-imported " << fileToImported
-         << " (not a continuous Hausdorff bound)");
-    CHECK(importedToFile > 0.60);
-    CHECK(importedToFile < 0.63);
-    CHECK(fileToImported > 0.60);
-    CHECK(fileToImported < 0.63);
+    lc::test::OutputDirectory output("mixed-control-fit-dxf-roundtrip");
+    const auto outputPath = output.file("unchanged-mixed-quadratic.dxf");
+    REQUIRE(lc::test::exportDrawing(graphic, outputPath, RS2::FormatDXFRW));
+
+    RS_Graphic reopened;
+    reopened.initForNewDocument();
+    CaptureFilter reopenedFilter;
+    REQUIRE(reopenedFilter.fileImport(reopened, lc::test::toQString(outputPath),
+                                      RS2::FormatDXFRW));
+    REQUIRE(reopenedFilter.splines.size() == 1);
+    REQUIRE(reopened.count() == 1);
+    RS_Spline* reopenedSpline = nullptr;
+    for (RS_Entity* entity : reopened)
+        if (auto* spline = dynamic_cast<RS_Spline*>(entity))
+            reopenedSpline = spline;
+    REQUIRE(reopenedSpline);
+    REQUIRE(reopenedSpline->getLayer() != nullptr);
+    CHECK(reopenedSpline->getLayer()->getName() == imported->getLayer()->getName());
+    const RS_Pen reopenedPen = reopenedSpline->getPen(false);
+    CHECK(reopenedPen.getColor().toQColor() == importedPen.getColor().toQColor());
+    CHECK(reopenedPen.getColor().getFlags() == importedPen.getColor().getFlags());
+    CHECK(reopenedPen.getWidth() == importedPen.getWidth());
+    CHECK(reopenedPen.getLineType() == importedPen.getLineType());
+    const RawSpline& written = reopenedFilter.splines.front();
+    CHECK(written.degree == source.degree);
+    CHECK(written.controls.size() == source.controls.size());
+    for (std::size_t i = 0; i < source.controls.size(); ++i)
+        CHECK(written.controls[i].distanceTo(source.controls[i]) < 1e-12);
+    CHECK(written.knots == source.knots);
+    CHECK((written.weights.empty() ||
+           std::all_of(written.weights.begin(), written.weights.end(),
+                       [](double weight) { return weight == 1.0; })));
+    REQUIRE(written.fitPoints.size() == source.fitPoints.size());
+    for (std::size_t i = 0; i < source.fitPoints.size(); ++i)
+        CHECK(written.fitPoints[i].distanceTo(source.fitPoints[i]) < 1e-12);
+    CHECK(std::abs(written.fitTolerance - source.fitTolerance) < 1e-20);
 }
