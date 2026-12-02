@@ -2648,6 +2648,70 @@ TEST_CASE("offset worker op8 admits only canonical caches with bounded control-p
     CHECK_FALSE(highOriginRejected.changed);
 }
 
+TEST_CASE("offset worker op8 refuses reordered and malformed caches atomically",
+          "[lc-offsetcurve][worker-kernel][source-cache][refusal][malformed]") {
+    const LC_OffsetSourceDefinition definition{
+        LC_OffsetSourceGeometry{RS_LineData{{0, 0}, {4, 0}}}, .5, 1e-4, false};
+    const auto generatedReply = LC_OffsetWorkerKernel::run(
+        req::Request{token, req::GenerateSource{definition, {}}});
+    const auto& generated = native(generatedReply, 7);
+    REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
+    REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
+    REQUIRE(generated.ordinary.size() == 1);
+
+    RS_SplineData canonical;
+    if (const auto* spline = std::get_if<RS_SplineData>(&generated.ordinary.front())) {
+        canonical = *spline;
+    } else {
+        const auto& line = std::get<req::Segment>(generated.ordinary.front());
+        canonical.degree = 1;
+        canonical.controlPoints = {line.start, line.end};
+        canonical.knotslist = {0, 0, 1, 1};
+        canonical.weights = {1, 1};
+    }
+    REQUIRE(canonical.controlPoints.size() == 2);
+
+    const auto expectRefusal = [&](const RS_SplineData& candidate, const char* mutation,
+                                   bool invalidRequest = false) {
+        INFO(mutation);
+        const auto before = RS_Spline::geometryFingerprint(candidate);
+        const req::Request request{token, req::ValidateSourceCache{candidate, definition, {}}};
+        LC_OffsetWorkerKernel::Trace trace;
+        const auto reply = LC_OffsetWorkerKernel::run(request, &trace);
+        if (invalidRequest) {
+            CHECK(reply.failure == result::Failure::InternalFailure);
+            CHECK(std::holds_alternative<std::monostate>(reply.result));
+            CHECK_FALSE(trace.computationCompleted);
+        } else {
+            const auto& refused = native(reply, 8);
+            CHECK(refused.refusal == LC_OffsetCurveRefusal::NotCacheRepresentable);
+            CHECK_FALSE(refused.changed);
+            CHECK_FALSE(refused.curve);
+            CHECK(refused.engineRuns == 1);
+            const auto wire = result::encode(reply, request);
+            REQUIRE(wire);
+            CHECK(result::decode(*wire, request));
+        }
+        CHECK(RS_Spline::geometryFingerprint(candidate) == before);
+    };
+
+    auto reordered = canonical;
+    std::swap(reordered.controlPoints[0], reordered.controlPoints[1]);
+    expectRefusal(reordered, "reordered control points");
+
+    auto nonfinite = canonical;
+    nonfinite.controlPoints.front().x = std::numeric_limits<double>::quiet_NaN();
+    expectRefusal(nonfinite, "non-finite control coordinate", true);
+
+    auto invalidWeight = canonical;
+    invalidWeight.weights.front() = 0.0;
+    expectRefusal(invalidWeight, "invalid weight");
+
+    auto malformedKnots = canonical;
+    malformedKnots.knotslist.pop_back();
+    expectRefusal(malformedKnots, "truncated knot vector");
+}
+
 TEST_CASE("offset worker op8 admits bounded drift for transformed fractional sources",
           "[lc-offsetcurve][worker-kernel][source-cache][transform][fractional]") {
     const RS_Vector fractionalStart{0.125, -2.75};
@@ -2723,6 +2787,18 @@ TEST_CASE("offset worker op8 promotes a wrapped periodic spline source when its 
     CHECK(validated.changed);
     CHECK(validated.engineRuns == 1);
     CHECK(trace.computationCompleted);
+
+    auto oneUlpAtSeam = cache;
+    oneUlpAtSeam.controlPoints.front().x = std::nextafter(
+        oneUlpAtSeam.controlPoints.front().x, std::numeric_limits<double>::infinity());
+    const req::Request seamDriftRequest{token,
+        req::ValidateSourceCache{oneUlpAtSeam, definition, {}}};
+    const auto seamDriftReply = LC_OffsetWorkerKernel::run(seamDriftRequest);
+    const auto& seamDriftAccepted = native(seamDriftReply, 8);
+    CHECK(seamDriftAccepted.refusal == LC_OffsetCurveRefusal::None);
+    CHECK(seamDriftAccepted.changed);
+    CHECK_FALSE(seamDriftAccepted.curve);
+
     const auto encoded = result::encode(validationReply, validationRequest);
     REQUIRE(encoded);
     CHECK(result::decode(*encoded, validationRequest));

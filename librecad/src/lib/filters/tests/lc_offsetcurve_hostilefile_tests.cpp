@@ -1002,6 +1002,17 @@ TEST_CASE("Staged offset import keeps ordinary fallback when cache validation re
     auto* entity = f::sole(*outcome.graphic); REQUIRE(entity);
     CHECK(entity->rtti() == RS2::EntitySpline); CHECK(dynamic_cast<LC_OffsetCurve*>(entity) == nullptr);
     CHECK(dynamic_cast<LC_OffsetImportPlaceholder*>(entity) == nullptr); f::foreign(*entity);
+    const auto* fallback = dynamic_cast<const RS_Spline*>(entity); REQUIRE(fallback);
+    const auto& saved = fallback->getData();
+    CHECK(saved.degree == static_cast<std::size_t>(raw.degree));
+    CHECK(saved.knotslist == raw.knotslist);
+    REQUIRE(saved.controlPoints.size() == raw.controllist.size());
+    for (std::size_t i = 0; i < raw.controllist.size(); ++i) {
+        REQUIRE(raw.controllist[i]);
+        CHECK(saved.controlPoints[i].x == raw.controllist[i]->x);
+        CHECK(saved.controlPoints[i].y == raw.controllist[i]->y);
+        CHECK(saved.controlPoints[i].z == raw.controllist[i]->z);
+    }
 }
 
 TEST_CASE("Staged offset import reports malformed schema and raw carrier refusals",
@@ -1022,6 +1033,17 @@ TEST_CASE("Staged offset import reports malformed schema and raw carrier refusal
             [&](const LC_OffsetImportDiagnostic& diagnostic) { return diagnostic.kind == wanted; }));
         auto* entity = f::sole(*outcome.graphic); REQUIRE(entity);
         CHECK(dynamic_cast<LC_OffsetImportPlaceholder*>(entity) == nullptr);
+        const auto* fallback = dynamic_cast<const RS_Spline*>(entity); REQUIRE(fallback);
+        const auto& saved = fallback->getData();
+        CHECK(saved.degree == static_cast<std::size_t>(raw.degree));
+        CHECK(saved.knotslist == raw.knotslist);
+        REQUIRE(saved.controlPoints.size() == raw.controllist.size());
+        for (std::size_t i = 0; i < raw.controllist.size(); ++i) {
+            REQUIRE(raw.controllist[i]);
+            CHECK(saved.controlPoints[i].x == raw.controllist[i]->x);
+            CHECK(saved.controlPoints[i].y == raw.controllist[i]->y);
+            CHECK(saved.controlPoints[i].z == raw.controllist[i]->z);
+        }
     }
 }
 
