@@ -241,6 +241,30 @@ TEST_CASE("Mixed quadratic SPLINE does not export stale fit source after direct 
     REQUIRE(transformed.hasCurrentFitDefinition());
     transformed.move({3.0, -4.0});
     CHECK(transformed.hasCurrentFitDefinition());
+    const auto checkTransformRetainsFitBinding = [&](const auto& transform) {
+        RS_Spline candidate(nullptr, originalData);
+        REQUIRE(candidate.hasCurrentFitDefinition());
+        transform(candidate);
+        CHECK(candidate.hasCurrentFitDefinition());
+    };
+    checkTransformRetainsFitBinding([](RS_Spline& candidate) {
+        candidate.rotate({0.0, 0.0}, 0.25);
+    });
+    checkTransformRetainsFitBinding([](RS_Spline& candidate) {
+        candidate.rotate({0.0, 0.0}, {0.0, 0.0, 0.25});
+    });
+    checkTransformRetainsFitBinding([](RS_Spline& candidate) {
+        candidate.scale({0.0, 0.0}, {2.0, 0.5});
+    });
+    checkTransformRetainsFitBinding([](RS_Spline& candidate) {
+        candidate.shear(0.25);
+    });
+    checkTransformRetainsFitBinding([](RS_Spline& candidate) {
+        candidate.mirror({0.0, 0.0}, {1.0, 0.0});
+    });
+    checkTransformRetainsFitBinding([](RS_Spline& candidate) {
+        candidate.revertDirection();
+    });
 
     const auto checkDirectMutationMakesFitSourceStale =
         [&](const auto& mutate) {
@@ -291,6 +315,14 @@ TEST_CASE("Mixed quadratic SPLINE does not export stale fit source after direct 
     checkDirectMutationMakesFitSourceStale([](RS_SplineData& data) {
         data.m_periodicFlag = true;
     });
+    RS_Spline staleCloneSource(nullptr, originalData);
+    staleCloneSource.getData().controlPoints[1].y += 0.125;
+    std::unique_ptr<RS_Entity> staleClone(staleCloneSource.clone());
+    auto* staleCloneSpline = dynamic_cast<RS_Spline*>(staleClone.get());
+    REQUIRE(staleCloneSpline);
+    CHECK_FALSE(staleCloneSpline->hasCurrentFitDefinition());
+    staleCloneSpline->move({3.0, -4.0});
+    CHECK_FALSE(staleCloneSpline->hasCurrentFitDefinition());
 
     const auto checkEditDropsFitDefinition = [&](const auto& edit) {
         RS_Spline edited(nullptr, originalData);
