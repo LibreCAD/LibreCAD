@@ -232,6 +232,8 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `da0fde9d007bbe2724ca8b624d30b1ec208e218a` / `92533b084d391b929eb2c880abea0db5595f53b7` — pushed implementation | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **15/63 (23.8%)** | No milestone change. Exact-SHA Release build of `librecad_fit_source_characterization_tests` and `librecad_tests` passed. Focused mixed-fit characterization passed 2 cases / 2,349 assertions; bounded CTest passed 1/1 in 0.13 s; adjacent `[RS_Spline],[dxf][fit-points],[dxf][filter][spline][xdata][roundtrip]` passed 61 cases / 57,624 assertions. This adds complete-field source binding, supported edit invalidation, stale fit-list suppression and raw-net reopen coverage; A2.c remains open. Pushed to `origin/codex/offset-2961-native-worker`. |
 | `bf942592be1d327e58360cee2e3b0152c86db4df` / `da0fde9d007bbe2724ca8b624d30b1ec208e218a` — pushed test | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **15/63 (23.8%)** | No milestone change. Exact-SHA Release focused target and `librecad_tests` builds passed; focused mixed-fit characterization passed 2 cases / 2,364 assertions; bounded CTest passed 1/1 in 0.12 s; adjacent `[RS_Spline],[dxf][fit-points],[dxf][filter][spline][xdata][roundtrip]` passed 61 cases / 57,639 assertions. Added current fit-binding checks for rotate, scale, shear, mirror and direction reversal, plus stale clone and subsequent-move checks. Packet 6 sub-plan remains 1/6 (16.7%). Pushed to `origin/codex/offset-2961-native-worker`. |
 
+| `8160c61604ccdaa6da56a07e53127d0be30bab10` / `bf942592be1d327e58360cee2e3b0152c86db4df` — pushed plan update | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **15/63 (23.8%)** | No milestone change. Recorded the transform/clone exact-SHA receipts and retained A2.c at 0/1; removed completed packet 6 step 6.1 from the active steps while preserving its 1/6 subplan credit. Documentation-only; `git diff --check` passed; no tests rerun. Immutable body snapshot: packets 1–20 all 0.0%; only then-defined subplan counter packet 6=1/6 (16.7%). |
+
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
 results subsequently qualified S3.b. The S3.c regression commit
@@ -250,9 +252,9 @@ validation in §5.
 **After every commit intended for the PR branch:** include a `Progress after this commit:` line
 in the commit body naming completed, reopened or unchanged milestone IDs and
 the updated numerator, denominator and percentage for every section, §2 total,
-overall milestones, closed gates and each active packet in the packet-progress
-table. Also update the active commit-sized sub-plan counter below, even when the
-63-milestone and packet-milestone percentages are unchanged. Use the same
+overall milestones, closed gates, all 20 packet-milestone fractions and all 20
+packet subplan fractions. Update both complete vectors after every commit,
+even when the 63-milestone and packet-milestone percentages are unchanged. Use the same
 denominators and one-decimal rounding as the summary table;
 report `x/21 (y%)` for closed gates, where
 `y = 100 × x / 21`. If the commit only records planning, fixtures or other
@@ -315,7 +317,7 @@ Copy this complete progress line into every commit body, replacing every
 placeholder even when it is unchanged:
 
 ```text
-Progress after this commit: changed IDs = {completed/reopened/none}; §1 {n}/9 ({p}%); §2.1 {n}/9 ({p}%); §2.2 {n}/9 ({p}%); §2.3 {n}/6 ({p}%); §2 total {n}/24 ({p}%); §3 {n}/9 ({p}%); §4 {n}/12 ({p}%); §5 {n}/9 ({p}%); overall {n}/63 ({p}%); closed gates {n}/21 ({p}%); packets {packet ID=x/y (p%) for each active packet 1–20}; subplans {active subplan ID=x/y (p%)}; evidence: {tested SHA, command, result or unchanged}.
+Progress after this commit: changed IDs = {completed/reopened/none}; §1 {n}/9 ({p}%); §2.1 {n}/9 ({p}%); §2.2 {n}/9 ({p}%); §2.3 {n}/6 ({p}%); §2 total {n}/24 ({p}%); §3 {n}/9 ({p}%); §4 {n}/12 ({p}%); §5 {n}/9 ({p}%); overall {n}/63 ({p}%); closed gates {n}/21 ({p}%); packets {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/1 ({p}%), 5={n}/3 ({p}%), 6={n}/1 ({p}%), 7={n}/2 ({p}%), 8={n}/3 ({p}%), 9={n}/1 ({p}%), 10={n}/2 ({p}%), 11={n}/1 ({p}%), 12={n}/2 ({p}%), 13={n}/3 ({p}%), 14={n}/3 ({p}%), 15={n}/3 ({p}%), 16={n}/3 ({p}%), 17={n}/3 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; subplans {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/3 ({p}%), 5={n}/3 ({p}%), 6={n}/6 ({p}%), 7={n}/3 ({p}%), 8={n}/3 ({p}%), 9={n}/3 ({p}%), 10={n}/4 ({p}%), 11={n}/4 ({p}%), 12={n}/3 ({p}%), 13={n}/3 ({p}%), 14={n}/4 ({p}%), 15={n}/3 ({p}%), 16={n}/4 ({p}%), 17={n}/4 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; evidence: {tested SHA, command, result or unchanged}.
 ```
 
 For a commit that changes no completion status, set `changed IDs = none` and
@@ -324,8 +326,8 @@ be reopened by a later commit; record the resulting lower counts for that
 commit instead of preserving a stale percentage.
 
 The packet-progress table measures open milestone IDs assigned to each active
-packet. At every commit recalculate the affected packet numerator and include
-all packet fractions in the progress line. Packet progress is a planning view
+packet. At every commit recalculate all 20 packet fractions in the progress
+line, even when only one packet is affected. Packet progress is a planning view
 of the same 63 binary milestones, not an additional contribution to the
 overall denominator. Do not count one milestone in two packets.
 
@@ -348,10 +350,10 @@ Use this short procedure for each commit:
    adds code without its required passing evidence leaves that milestone
    unchanged; a no-op or documentation commit still repeats the same counts.
 3. Recompute section percentages, §2 total, overall percentage, closed-gate
-   percentage, every active packet percentage and each active sub-plan
-   percentage using their stated denominators. Never round intermediate
+   percentage, all 20 packet percentages and all 20 packet sub-plan
+   percentages using their stated denominators. Never round intermediate
    ratios; round the displayed result to one decimal place.
-4. Put the complete progress line, including packet sub-plan counters, in the
+4. Put the complete progress line, including both full 20-packet vectors, in the
    commit body. Name the tested SHA, exact command and result whenever evidence
    changes; for plan-only commits write `documentation-only; no tests rerun`
    and identify which previously tested SHA remains applicable.
@@ -493,6 +495,78 @@ qualifying outcome repeats its packet percentage unchanged.
 | 19. Exact-head qualification | F2.a–F2.c | 0/3 | 0.0% |
 | 20. Review and disposition | F3.a–F3.c | 0/3 | 0.0% |
 
+#### Commit-sized subplans for packets 1–20
+
+The packet vector above measures binary milestone acceptance. The subplan
+vector below measures completed, reviewable work units inside each packet so a
+commit can show progress before a whole gate closes. A work unit counts only
+when its listed decision, test, implementation or external receipt is durable
+and applies to the named SHA and inputs. A code-only commit whose required
+evidence is pending does not close a milestone. Subplan percentages are not
+additional weight in the 63-milestone total. Recompute all 20 fractions after
+every commit, including unchanged fractions, using one decimal place.
+
+| Packet | Commit-sized substeps and exit evidence |
+| --- | --- |
+| 1 — Cache decision and C2.a outcomes | **1.1** C1.a: owner-attributed saved-versus-regenerated authority and fallback decision. **1.2** C1.b: error metric, coordinate scale and bound (or explicit exact equality) recorded. **1.3** C1.c: seam, topology, derivative, stale one-ULP and malformed-data decisions recorded. **1.4** C2.a: per-carrier expected outcomes written and tracked witness plus signed-side cases pass with nonzero counts. |
+| 2 — Cache admission tests | **2.1** C2.b: transformed, fractional and high-origin kernel cases pass with expected cache fields and fallback named. **2.2** C2.c: stale, altered, malformed, reordered, near-material, seam and degeneracy cases pass with expected admit/refuse result. |
+| 3 — Cache implementation and format qualification | **3.1** C3.a: approved rule (including an explicit decision to retain exact comparison) is implemented or qualified and focused kernel cases pass on exact SHA. **3.2** C3.b: affected request/result/client and supported DXF/DWG schema/version cases pass; fallback and existing-output behavior are recorded. |
+| 4 — Cache cross-platform qualification | **4.1** Identify a fresh macOS-authored carrier and preserve source app/build/helper versions, input hash and expected native/fallback result. **4.2** Linux completes read, edit, undo/redo, save and reopen against that exact input and candidate, with output hashes and geometry/attribute results. **4.3** Windows completes the same workflow and records the same fields; C3.c remains open until both platform legs are complete. |
+| 5 — Fit-source decisions and verifier bounds | **5.1** A1.b: record ambiguous/stale intent, unavailable-edit presentation and refusal behavior. **5.2** A1.c: record open/closed/periodic behavior and distinguish field binding from geometric validity. **5.3** A3.a: record input, point, per-span work, recursion/memory limits and atomic refusal before verifier behavior expands. |
+| 6 — Fit compatibility | See the detailed packet 6 table below. Its 6.1 receipt is already complete; active steps are 6.2–6.6. |
+| 7 — Verifier implementation and qualification | **7.1** Add independent-oracle cases with expected outcomes for degeneracy, overflow, fractional/high-origin, tiny-at-`1e16`, stale and ambiguous inputs. **7.2** Implement the bounded verifier and prove refusal preserves source fields, display, bounds, undo state and output file. **7.3** Run focused Release and scoped sanitizer selections on the same exact source/test SHA; record counts, commands and limits. |
+| 8 — Fit-edit contract | **8.1** E1.a: list advertised operations and parameter/branch provenance; mark unsupported operations unavailable. **8.2** E1.b: record geometry/derivative tolerances, topology and conditioning limits with representative input classes. **8.3** E1.c: specify unsatisfiable-edit feedback, atomicity and the chosen implementation approach; keep decisions separate from implementation credit. |
+| 9 — Authority binding | **9.1 — complete on `bf942592be1d327e58360cee2e3b0152c86db4df`:** mixed-source import and construction from copied data retain fit binding; the mutation matrix covers controls, knots, weights, fit points/tolerance, constrained tangents, degree/type, saved-open fields and closed/periodic flags. **9.2 — complete on the same exact-SHA Release run:** direct mutation of each listed field makes intent stale; supported control edits clear it; stale clone state stays stale after move; DXF export/reopen omits the old fit payload while preserving raw geometry and attributes. **9.3 — pending:** reconcile those results against approved A1/E1 contracts, then close any uncovered callback or source-capture path; keep E2.a open until the full gate exit conditions pass. |
+| 10 — Transforms, callbacks and worker localization | **10.1** Qualify move and both rotation paths with independent locus/source checks. **10.2** Qualify nonuniform scale, shear, mirror, reversal and high-origin-to-small-frame transforms. **10.3** Exercise callback mutation and prove staged state is rejected or invalidated atomically. **10.4** Exercise worker localization and undo/redo; source authority and evaluated geometry must remain consistent after every transition. |
+| 11 — Supported edit transactions | **11.1** For each advertised mode, pass preview, commit and no-op checks against the agreed geometry oracle. **11.2** Pass one-step undo/redo and save/reopen with complete source, attributes, display and bounds comparisons. **11.3** Cover each exposed add/move/remove operation; omit operations the UI does not offer. **11.4** Run the integrated mode matrix and record unsupported modes as unavailable rather than passing. |
+| 12 — Failure, limits and fit authoring | **12.1** Inject refused edit, allocation/transaction failure and resource exhaustion; verify complete pre-edit and destination-file state. **12.2** Exercise open fit authoring through point edits, commit, document undo/redo and reopen. **12.3** Exercise closed fit authoring and all retained 4,096/16,384/65,536 bounds; document any compatibility change explicitly. |
+| 13 — Persistence and helper compatibility | **13.1** P1.a: settle representation, request/carrier versions, helper mismatch and legacy tuple/schema behavior. **13.2** P1.b: pass request/result round trips and affected file cases for supported schemas and tuple shapes. **13.3** P1.c: pass malformed, unknown, stale, mismatched-helper and size-bound cases with geometry-preserving fallback. |
+| 14 — Cross-platform fit files | **14.1** P2.a: create and hash fresh macOS fractional/high-origin inputs with source app and helper receipts. **14.2** Linux completes read, edit, undo/redo, source capture, generation and save/reopen. **14.3** Windows completes the same workflow on identical input hashes. **14.4** Compare independent loci and attributes across outputs; record reader/helper versions, tolerances and compatibility limitations. |
+| 15 — Trim disposition | **15.1** U1.a: reconcile every original observation to a durable inventory row, exact conditions and receipt hashes. **15.2** U1.b: assign an attributable disposition to every row and add a regression for each reproduced defect. **15.3** U1.c: for each relevant shared-path change, run affected Release/sanitizer selections and unpinned inventories, or cite why existing exact-input evidence applies. |
+| 16 — Interactive acceptance | **16.1** U2.a: record the maintainer D0 grip/snap decision. **16.2** U2.b: complete create/repeat, source choice, properties, grips, restore and Trim action rows on the packaged candidate. **16.3** Record OS/DPR, app/worker/input hashes, screenshots and compact-control observations. **16.4** U2.c: attach native DXF/DWG and R12 reopen plus undo/redo, cancellation and unchanged-repeat receipts to the final SHA. |
+| 17 — Independent CAD acceptance | **17.1** U3.a: generate fresh final-candidate outputs and hash the corpus, input, output and helper. **17.2** U3.b: record ODA version, viewport and Audit outcome for applicable native and fallback cases. **17.3** U3.c: record AutoCAD open/AUDIT, Save As/reopen, attributes and LibreCAD readback. **17.4** Reconcile reader warnings, exits and independent geometry across formats in one candidate-indexed receipt. |
+| 18 — macOS package acceptance | **18.1** U4.a: build and hash the final DMG, app and helper with source, OS and architecture. **18.2** U4.b: mount and run the packaged runtime check, then record installed launch on macOS 14.4. **18.3** U4.c: perform an installed worker-backed edit and native save/reopen; record helper launch path and output results. |
+| 19 — Exact-head qualification | **19.1** F2.a: enumerate required final-SHA CI jobs, triggers, skips and completed outcomes. **19.2** F2.b: audit final-SHA artifacts, profiles, assertions and worker relocation against the matrix. **19.3** F2.c: run applicable focused spline, sanitizer, file-version, build and packaging checks on the final candidate and record limitations. |
+| 20 — Review and disposition | **20.1** F3.a: publish final behavior, scope and remaining dispositions in the PR description. **20.2** F3.b: record attributable human review against the candidate SHA. **20.3** F3.c: resolve or explicitly disposition every blocking finding and record the reviewed final SHA. |
+
+This subplan breakdown takes effect on 2026-12-02 and does not change the
+21-gate or 63-milestone denominator. Initial counters credit only already
+reconciled exact-SHA work: packet 6 step 6.1 and packet 9 steps 9.1–9.2. A zero
+counter means none of that packet's newly enumerated work units has yet been
+qualified; it does not claim that no related code exists.
+
+The subplan counter is a completed-work-unit ratio, not an estimate of elapsed
+time. Do not advance it for an item that is merely planned, an unreviewed test
+that has not passed, or evidence whose source/input applicability is unclear.
+If a later commit invalidates a completed substep, decrement the counter for
+that commit and name the invalidated substep in its progress line. Where one
+commit completes multiple listed units, credit each only when its own exit
+evidence is present. A planning-only commit repeats the current subplan vector
+unchanged.
+
+| Packet subplan | Complete / total | Completion |
+| --- | ---: | ---: |
+| 1 | 0/4 | 0.0% |
+| 2 | 0/2 | 0.0% |
+| 3 | 0/2 | 0.0% |
+| 4 | 0/3 | 0.0% |
+| 5 | 0/3 | 0.0% |
+| 6 | 1/6 | 16.7% |
+| 7 | 0/3 | 0.0% |
+| 8 | 0/3 | 0.0% |
+| 9 | 2/3 | 66.7% |
+| 10 | 0/4 | 0.0% |
+| 11 | 0/4 | 0.0% |
+| 12 | 0/3 | 0.0% |
+| 13 | 0/3 | 0.0% |
+| 14 | 0/4 | 0.0% |
+| 15 | 0/3 | 0.0% |
+| 16 | 0/4 | 0.0% |
+| 17 | 0/4 | 0.0% |
+| 18 | 0/3 | 0.0% |
+| 19 | 0/3 | 0.0% |
+| 20 | 0/3 | 0.0% |
+
 #### Packet 6 commit-sized sub-plan progress
 
 Packet 6 remains **0/1 (0.0%)** until the complete A2.c acceptance matrix
@@ -527,7 +601,7 @@ advances it.
 
 The code-bearing baseline is `bf942592be1d327e58360cee2e3b0152c86db4df`; the
 plan-bearing PR head before this update is
-`03236e610fa92b941e490e2b66fb7743168fe8f4`. The tree includes the tracked cache
+`8160c61604ccdaa6da56a07e53127d0be30bab10`. The tree includes the tracked cache
 and mixed-fit witnesses, qualified unchanged-file mixed-fit persistence, and
 exact-SHA stale-source binding and raw-net DXF reopen coverage. Cache-fixture
 preparation, A2.a, A1.a's mixed-source geometry authority choice and A2.b are
@@ -557,18 +631,23 @@ credited independently. Every commit still carries the full progress line,
 including a no-change line for fixture-only, planning, workflow or evidence
 commits.
 
-**Current progress calculation for the next commits:** after this plan commit
-credits A1.a and A2.b, the current snapshot is §1 0/9, §§2.1–2.3 3/9, 0/9 and
-0/6, §2 total 3/24 (12.5%), §3 9/9, §4 0/12, §5 3/9, overall 15/63 (23.8%),
-and 4/21 gates (19.0%). If one additional §2.1 milestone closes by itself,
+**Current progress calculation for the next commits:** code evidence remains
+anchored to `bf942592be1d327e58360cee2e3b0152c86db4df`; the previous plan head is
+`8160c61604ccdaa6da56a07e53127d0be30bab10`. The plan-only update changes no
+milestone, gate or packet-milestone status. The snapshot remains §1 0/9,
+§§2.1–2.3 3/9, 0/9 and 0/6, §2 total 3/24 (12.5%), §3 9/9, §4 0/12, §5 3/9,
+overall 15/63 (23.8%), and 4/21 gates (19.0%). If one additional §2.1 milestone closes by itself,
 record §2.1 4/9 (44.4%), §2 total 4/24 (16.7%), overall 16/63 (25.4%), with
 gates still 4/21 (19.0%). If a commit closes a complete 3-milestone gate,
 increase closed gates by one (4.8 percentage points) in addition to counting
 each of its three milestone increments. If a commit changes no qualifying
-outcome, record the unchanged 15/63 (23.8%) state and unchanged active packet
-fractions. The active packets are each 0.0% at this snapshot. Calculate from
-accepted IDs after assessing the diff; never copy the previous percentage
-without checking for invalidated evidence.
+outcome, record the unchanged 15/63 (23.8%) state and unchanged packet-milestone
+fractions (all 20 are 0.0%). The subplan vector is packet 1=0/4, 2=0/2,
+3=0/2, 4=0/3, 5=0/3, 6=1/6 (16.7%), 7=0/3, 8=0/3, 9=2/3 (66.7%), 10=0/4,
+11=0/4, 12=0/3, 13=0/3, 14=0/4, 15=0/3, 16=0/4, 17=0/4, 18=0/3,
+19=0/3 and 20=0/3. Calculate from accepted IDs and substeps after assessing
+each diff; never copy a previous percentage without checking for invalidated
+evidence.
 
 **First focused commands:** for cache policy, build
 `librecad_offset_worker_kernel_tests` and run each named op-8 selection with
@@ -768,8 +847,9 @@ The S1.b and S1.c implementation sequences and all S3 mirror work are
 complete. S3.c's wrapped/derived regression, focused target and three-platform
 CTest qualification are recorded above. Section 3 has no active implementation
 packet. Every commit continues to record a `Progress after this commit:` line
-with full section, overall, packet and active sub-plan percentages, whether
-counts change or remain the same.
+with full section, overall and gate percentages, all 20 packet-milestone
+percentages, and all 20 packet subplan percentages, whether counts change or
+remain the same.
 
 
 
