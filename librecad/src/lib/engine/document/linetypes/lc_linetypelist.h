@@ -25,6 +25,7 @@
 
 #include <QList>
 #include <QSet>
+#include <QStringList>
 
 #include "lc_linetype.h"
 
@@ -61,6 +62,8 @@ public:
     /// renames the entry; refuses a missing or built-in name, an invalid or
     /// held new name, and a change of spelling only
     bool rename(const QString& oldName, const QString& newName);
+    /// names, in table order, that an R12 symbol table cannot hold
+    QStringList namesOutsideR12() const;
     /// whether the program removed this name and holds none of it now
     bool isRemoved(const QString& name) const;
     /// copies the entries of another list whose key this one lacks, but no
