@@ -46,6 +46,10 @@ the product as implemented. The numbered gates track the remaining work.
 | S1.c completion plan head | `8dc43d53c16ffd8b96b3b18f930127d27ddba490` (parent `90af4cee21523fdcfaf0e5edc8adb48035b5d131`) | Plan-only commit recorded S1.c completion and 9/63 progress. GitHub confirmed PR #3193 open/draft, mergeable, base `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`. |
 | S3 mirror packet entry | `cf5595604a383064891c494ff8fa817b51d3b82d` (parent `921f8fe482356b4f59a88ba0405a6b1005c058f6`) | Published plan-only head used to reproduce the mirror baseline and start S3. Before S3.a evidence, closeout was 9/63 (14.3%), §3 6/9 (66.7%), and 3/21 gates (14.3%). |
 | S3 mirror implementation | `2199a1ecc3585121be9855e4bf7a924307aa3644` (parent `cf5595604a383064891c494ff8fa817b51d3b82d`) | Published implementation and regressions. Its commit-body snapshot was 10/63 (15.9%) with exact-SHA S3.b qualification pending; Release and scoped ASan/UBSan selections subsequently passed on this SHA. Current evidence therefore credits S3.b. |
+| S3.c wrapped regression | `65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e` (parent `8b313d7e1ed0113c2351b9767461921bf8fcd07b`) | Added the canonical and noncanonical wrapped-mirror fixtures. Local exact-SHA Release and scoped sanitizer evidence passed; the original CI did not build this runner. |
+| S3.c CI plan | `e5ccdff5b23a1ab4f97d016f9ac0ff884df389fd` (parent `65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e`) | Split remaining work into CI wiring and exact-SHA qualification/closeout, keeping the progress snapshot at 11/63 (17.5%). |
+| S3.c focused CI runner | `ad9ec0b749b8710261a7057e6f481c50f6eb0363` (parent `e5ccdff5b23a1ab4f97d016f9ac0ff884df389fd`) | Added the one-translation-unit runner, selector and bounded Linux/Windows workflow wiring. The first workflow attempt exposed a pre-existing Windows target-name typo before CTest. |
+| S3.c corrected CI candidate | `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32` (parent `ad9ec0b749b8710261a7057e6f481c50f6eb0363`) | Corrected the Windows target name. Exact-SHA Linux bounded CI passed; Windows x64 and ARM64 CTest steps are still running at this snapshot. S3.c remains uncredited at 11/63 (17.5%). |
 | Pre-rebase backup ref | `00a316a7b40cc11627798c28fbb931d72c5a12fd` | Preserved locally as `codex/offset-2961-pre-rebase-00a316a7` for SHA mapping and rollback. |
 | Desktop worktree | `5741be24282fcb47ea920fad24f45653fa75dea1` | Ancestor of the PR head. Its local remote-tracking branch is at the intermediate `8e2b74571`; do not use it as the implementation checkout. |
 | GitHub master | `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` | Freshly fetched from GitHub on 2026-12-01 for this rebase. |
@@ -207,16 +211,23 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `921f8fe482356b4f59a88ba0405a6b1005c058f6` / `8dc43d53c16ffd8b96b3b18f930127d27ddba490` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 6/9 (66.7%) | 0/12 (0.0%) | 3/9 (33.3%) | **9/63 (14.3%)** | No milestone change. Recorded the full SHA and pushed state for the S1.c closeout snapshot, reconciled the prior local commits as published ancestors, and recorded PR base/head status. `git diff --check` passed; documentation-only, no tests rerun. Commit body reports all percentages unchanged. |
 | `cf5595604a383064891c494ff8fa817b51d3b82d` / `921f8fe482356b4f59a88ba0405a6b1005c058f6` — pushed S3 packet entry | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 6/9 (66.7%) | 0/12 (0.0%) | 3/9 (33.3%) | **9/63 (14.3%)** | No milestone change. Refreshed the S3 packet entry and per-commit progress procedure; `git diff --check` passed, documentation-only, no tests rerun. This is the pre-mirror implementation source SHA for the S3.a baseline below. |
 | `2199a1ecc3585121be9855e4bf7a924307aa3644` / `cf5595604a383064891c494ff8fa817b51d3b82d` — pushed implementation | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 7/9 (77.8%) | 0/12 (0.0%) | 3/9 (33.3%) | **10/63 (15.9%)** | Commit-body snapshot credited S3.a and left S3.b pending exact-SHA qualification. The later Release and scoped ASan/UBSan runs recorded below pass on this exact SHA; a later plan update credited S3.b, raising cumulative evidence to 11/63 (17.5%). |
-| `65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e` / `8b313d7e1ed0113c2351b9767461921bf8fcd07b` — pushed test | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 8/9 (88.9%) | 0/12 (0.0%) | 3/9 (33.3%) | **11/63 (17.5%)** | No milestone change: added `[RS_Spline][mirror][wrapped]` for canonical wrapped and retained-source-flag spline reflection. Exact-commit Release and scoped ASan/UBSan `[RS_Spline]` each passed 5,240 assertions in 45 cases; the focused Release selection passed 1,208 assertions in one case. Logs: `/private/tmp/offset3193-s3c-rs-spline-release-65e78bd.log` (SHA-256 `548a31ffe7ca00ce7c85b2e4beff16bda8b1b2a486da54b03433fb48bb8bd971`) and `/private/tmp/offset3193-s3c-rs-spline-asan-65e78bd.log` (SHA-256 `a16040531051ff8c128c1d6c06ce21f28dcf2c25ad7c3685e09926dfd32e08fe`). Existing PR CI does not compile or select this mirror case; keep S3.c open until the focused target is wired into platform CI and passes on the resulting exact SHA. |
+| `65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e` / `8b313d7e1ed0113c2351b9767461921bf8fcd07b` — pushed test | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 8/9 (88.9%) | 0/12 (0.0%) | 3/9 (33.3%) | **11/63 (17.5%)** | No milestone change: added `[RS_Spline][mirror][wrapped]` for canonical wrapped and retained-source-flag spline reflection. Exact-commit Release and scoped ASan/UBSan `[RS_Spline]` each passed 5,240 assertions in 45 cases; the focused Release selection passed 1,208 assertions in one case. Logs: `/private/tmp/offset3193-s3c-rs-spline-release-65e78bd.log` (SHA-256 `548a31ffe7ca00ce7c85b2e4beff16bda8b1b2a486da54b03433fb48bb8bd971`) and `/private/tmp/offset3193-s3c-rs-spline-asan-65e78bd.log` (SHA-256 `a16040531051ff8c128c1d6c06ce21f28dcf2c25ad7c3685e09926dfd32e08fe`). The original bounded CI did not compile or select this mirror case; subsequent commits wire the focused target and qualify it on the current candidate. |
+| `e5ccdff5b23a1ab4f97d016f9ac0ff884df389fd` / `65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 8/9 (88.9%) | 0/12 (0.0%) | 3/9 (33.3%) | **11/63 (17.5%)** | No milestone change. Split S3.c into the focused runner/CI wiring commit and exact-SHA qualification/closeout commit; identified current CMake and CI gaps, supported platform matrix and Pixi scope. `git diff --check` passed; documentation-only; no tests rerun. Immutable body: changed/reopened IDs none; §1 0/9, §2.1 0/9, §2.2 0/9, §2.3 0/6, §2 total 0/24, §3 8/9, §4 0/12, §5 3/9, overall 11/63 (17.5%), gates 3/21 (14.3%). |
+| `ad9ec0b749b8710261a7057e6f481c50f6eb0363` / `e5ccdff5b23a1ab4f97d016f9ac0ff884df389fd` — pushed CI wiring | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 8/9 (88.9%) | 0/12 (0.0%) | 3/9 (33.3%) | **11/63 (17.5%)** | No milestone change. Added `librecad_spline_mirror_tests` from `rs_spline_tests.cpp`, registered `[RS_Spline][mirror][wrapped]` with CTest, and added the target to the Ubuntu and shared Windows target lists. Pre-commit Release configure/build succeeded; `ctest -N` found one matching test and `ctest --output-on-failure -R '^librecad_spline_mirror_tests$'` passed 1/1. Workflow run `46824869155` failed on Windows ARM64 before CTest because the target list named nonexistent `librecad_offset_geometry_timeout_tests`; the follow-up fix is `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32`. Immutable body snapshot: changed/reopened IDs none; §1 0/9, §2.1 0/9, §2.2 0/9, §2.3 0/6, §2 total 0/24, §3 8/9, §4 0/12, §5 3/9, overall 11/63 (17.5%), gates 3/21. |
+| `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32` / `ad9ec0b749b8710261a7057e6f481c50f6eb0363` — pushed CI correction | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 8/9 (88.9%) | 0/12 (0.0%) | 3/9 (33.3%) | **11/63 (17.5%)** | No milestone change. Corrected the Windows target to `librecad_offset_worker_geometry_timeout_tests`. Immutable commit body records no tests rerun for the workflow-only correction and the prior Windows ARM64 failure. Subsequent exact-SHA local qualification on `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32`: focused Release 1,208 assertions/1 case, full Release `[RS_Spline]` 5,240/45, focused ASan/UBSan 1,208/1 and full ASan/UBSan `[RS_Spline]` 5,240/45. Log SHA-256 values: focused Release `02c353c5a6d0a41ff2e668177697fcde7f3e4a695ff5ef7b69183fa420442fa8`; full Release `34cfe1f2ff493f15978d23a24ed992d06ffb80195792d8c9ad203869e9ed1811`; focused sanitizer `9b327a7669c790e0a5e11da3c0ecaaf805ff8a5beee665fced0343f4d3b56d40`; full sanitizer `381fefd55924bfc9d32abb95ae8ee334b92c010af4ccbc11be125fc9a26dc29a`. PR workflow run `46825689576`: Ubuntu job `143270074907` succeeded, including bounded CTest; Windows x64 job `143270075236` and ARM64 job `143270075264` have completed the build step and remain in the bounded CTest step as of this plan snapshot. Immutable body snapshot: changed/reopened IDs none; §1 0/9, §2.1 0/9, §2.2 0/9, §2.3 0/6, §2 total 0/24, §3 8/9, §4 0/12, §5 3/9, overall 11/63 (17.5%), gates 3/21 (14.3%). |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
-with S3.a complete and S3.b pending. Exact-SHA Release and scoped ASan/UBSan
-results subsequently qualified S3.b. The later test commit
-`65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e` added the S3.c regression but
-correctly kept progress at 11/63 (17.5%) because its required platform CI was
-not yet running that test. The ledger preserves both commit-body snapshots;
-the active S3.c sub-plan below now names the missing CI work and the exact
-commit boundaries needed to finish qualification.
+with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
+results subsequently qualified S3.b. The S3.c regression commit
+`65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e` correctly retained 11/63 (17.5%)
+while platform execution was absent. The target and CTest registration landed
+in `ad9ec0b749b8710261a7057e6f481c50f6eb0363`; `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32`
+fixed a Windows target-name typo exposed by its first workflow run. Local
+Release and scoped ASan/UBSan qualification now passes on that exact candidate,
+and Ubuntu bounded CI is green. Windows x64 and ARM64 are still executing the
+bounded CTest step. Keep 11/63 until both complete successfully; this preserves
+the original commit-body snapshots while letting the next plan-bearing commit
+credit S3.c against the actual exact-SHA receipts.
 
 **After every commit intended for the PR branch:** include a `Progress after this commit:` line
 in the commit body naming completed, reopened or unchanged milestone IDs and
@@ -399,8 +410,7 @@ useful, give that commit its own progress line and ledger row.
 
 | Order / packet | Milestones | Entry condition and smallest useful commit | Exit evidence and boundary |
 | --- | --- | --- | --- |
-| 1a. S3.c.2 — focused mirror target and platform CI | S3.c | The regression is complete in `65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e`; add a one-TU `librecad_spline_mirror_tests` target from `rs_spline_tests.cpp`, register its `[RS_Spline][mirror][wrapped]` CTest selector, and add it to the Linux and shared Windows target lists in `dwg-dxf-verify.yml`. | Locally configure/build the target, run the selector and confirm CTest discovery. On the pushed exact SHA, require focused pass outcomes on Ubuntu 24.04 x64, Windows 2022 x64 and Windows 11 ARM64. Record compiler, configuration, assertions, run/job identities and explicit macOS scope; Pixi install checks do not execute this regression. Keep S3.c open until all exact-SHA conditions pass. |
-| 1b. S3.c.3 — exact-SHA qualification and closeout | S3.c | Requires S3.c.2's pushed workflow candidate and passing applicable platform CI. Rebuild the same committed inputs for local Release and scoped ASan/UBSan evidence, then make one plan-bearing commit recording the test, CI and commit snapshots. | Record full SHA and parent, local commands/configurations, case and assertion counts, log hashes, exact workflow jobs and any platform limits. Credit S3.c only after all evidence passes; then update §3 to 9/9, overall to 12/63 and closed gates to 4/21. If CI fails or skips a platform, preserve 11/63 and specify the follow-up. |
+| 1a. S3.c.3 — exact-SHA qualification and closeout | S3.c | Runner and CTest registration are complete at `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32`. Local focused/full Release and scoped ASan/UBSan checks pass; Ubuntu bounded CI passes. Windows x64 and ARM64 CTest steps are the only open S3.c evidence. | Check jobs `143270075236` and `143270075264` in run `46825689576`. If both CTest steps pass, append their exact outcomes, update the summary/checklist from 11/63 to 12/63, close S3.c and remove this packet. If either fails, preserve 11/63 and record a minimal correction/rerun with its own unchanged progress line. Record all three platform job IDs and retain Pixi's macOS package-only scope. |
 | 2. C1 / C2.a — cache decision and witness | C1.a–C1.c, C2.a | Maintainers choose authority, error/scale, topology/derivative and stale-cache behavior. In parallel, make the six-file witness reproducible and add policy-specific expected outcomes. | Attributable decision and field/hash-identified input set are recorded. A documentation/fixture commit can update progress, but does not claim implementation milestones. |
 | 3. C2 / C3.a — cache rule implementation | C2.b, C2.c, C3.a | Requires C1 decision and policy tests. Implement the chosen admission rule in `validateSourceCache`; keep fallback atomic and preserve unrelated schemas. | Signed-side, transform, fractional, high-origin, stale, reordered, malformed, near-material and degenerate cases match the decision. Run kernel and adjacent request/result/client tests. |
 | 4. C3.b/c — cache format and platform qualification | C3.b, C3.c | Requires the selected implementation and fresh cross-platform inputs. | Affected format/version selections pass; macOS-authored inputs are read, edited, undone/redone, saved and reopened on Linux and Windows with hashes, geometry and native/fallback outcomes. |
@@ -937,14 +947,17 @@ bounds, length and save/reopen where applicable.
 ### Section 3 commit sub-plans
 
 S1.a–S1.c, S2.a–S2.c, S3.a and S3.b are complete. Their decisions,
-implementation and exact-SHA evidence are recorded above. S3.c is split into
-three small commits: the focused regression is already pushed as
-`65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e`; the next commit adds a dedicated
-CTest target to the existing Linux/Windows bounded verification lane; the
-following planned commit records exact-SHA local and CI receipts and credits
-S3.c only if all exit conditions pass. This sequence keeps the test easy to
-review and uses the repository's existing micro-test and CTest mechanisms
-instead of compiling the full application test runner in every CI job.
+implementation and exact-SHA evidence are recorded above. S3.c has three
+reviewable steps: the regression landed in
+`65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e`; the focused CTest target and
+Linux/Windows workflow wiring landed in `ad9ec0b749b8710261a7057e6f481c50f6eb0363`;
+and `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32` corrected a Windows target-name
+error exposed by the first run. The corrected candidate passes local Release
+and scoped ASan/UBSan checks, and Ubuntu's bounded CI job is green. Windows
+x64 and ARM64 have built the lane and are running CTest. The next plan commit
+will close S3.c only if both exact-SHA CTest lanes pass. The focused runner
+uses the repository's existing micro-test and CTest mechanisms without
+building the full application test runner in every CI job.
 
 Current code facts used by this sub-plan:
 
@@ -954,21 +967,28 @@ Current code facts used by this sub-plan:
   aliases, constrained tangents, bounds, display endpoints, same-parameter
   reflected locus and first-derivative reflection at each nonzero knot span.
 - `add_librecad_filter_micro_test(target, source)` in `CMakeLists.txt` builds
-  one LibreCAD-linked Catch2 translation unit. The existing bounded DWG/DXF
-  workflow configures `BUILD_TESTS=ON` and
-  `LIBRECAD_REGISTER_INTEGRATION_TESTS=ON`, but does not currently build
-  `rs_spline_tests.cpp`. Its CTest run therefore cannot qualify S3.c yet.
+  one LibreCAD-linked Catch2 translation unit. The landed target
+  `librecad_spline_mirror_tests` compiles only `rs_spline_tests.cpp`; its
+  integration CTest selector runs `[RS_Spline][mirror][wrapped] --reporter
+  compact` from the source directory with `QT_QPA_PLATFORM=offscreen` and a
+  120-second timeout. Local `ctest -N` discovers one match and the focused
+  CTest command passes on the corrected candidate. The target is included in
+  both the Linux and shared Windows build lists.
 - The DWG/DXF workflow's applicable native test matrix is Ubuntu 24.04 x64,
   Windows 2022 x64 and Windows 11 ARM64. The five-platform Pixi workflow builds
   and checks installation, but does not run Catch2 tests; treat its macOS lanes
-  as package-build evidence, not S3.c mirror-test coverage. Record that scope
-  explicitly when assessing the platform exit condition.
+  as package-build evidence, not S3.c mirror-test coverage. On exact SHA
+  `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32`, PR run `46825689576` has Linux
+  job `143270074907` green; Windows x64 job `143270075236` and ARM64 job
+  `143270075264` are in the bounded CTest step as of this snapshot. The earlier
+  run `46824869155` stopped Windows ARM64 before tests because of the target
+  typo, so it provides no S3.c test evidence.
 
 | Commit step | Status / progress snapshot | Exact implementation and smallest useful diff | Required checks and exit evidence |
 | --- | --- | --- | --- |
 | S3.c.1 — geometry regression | **Complete**, commit `65e78bd2dae0a316b8da88b68c1e129e4b0e1f4e`; unchanged at 11/63 (17.5%), §3 8/9 (88.9%), 3/21 gates (14.3%). | Add `[RS_Spline][mirror][wrapped]` beside existing mirror tests. The canonical fixture must retain a continuous wrapped seam; the accepted noncanonical repeated-knot input must preserve its pre-existing seam gap. Keep the asymmetric x-axis reflection oracle independent from production mirroring. | Exact-commit Release and scoped ASan/UBSan `[RS_Spline]` passed 5,240 assertions in 45 cases; focused Release selection passed 1,208 assertions in one case. Log hashes are in the 65e ledger row. This proves local behavior only; no platform CI credit. |
-| S3.c.2 — focused target and CI wiring | **Next**; expected progress remains 11/63 (17.5%), §3 8/9 (88.9%), 3/21 gates (14.3%). | Register `librecad_spline_mirror_tests` with `add_librecad_filter_micro_test` using only `rs_spline_tests.cpp`. Under `LIBRECAD_REGISTER_INTEGRATION_TESTS`, add a CTest case invoking `[RS_Spline][mirror][wrapped] --reporter compact`, with source working directory, `QT_QPA_PLATFORM=offscreen` and a 120-second timeout. Add the target to the Linux and shared Windows target lists in `.github/workflows/dwg-dxf-verify.yml`; rely on the existing `ctest --output-on-failure` step so the selector is exercised on Ubuntu x64, Windows x64 and Windows ARM64. | Reconfigure and build only the new target locally, run its focused selector and CTest registration, then record `ctest -N` confirmation. After push, inspect all three exact-SHA jobs and verify the named test ran with nonzero assertions in each. Existing Pixi install/build does not substitute for this test. Keep all S3.c milestones open until exact-SHA local and platform outcomes are recorded. |
-| S3.c.3 — exact-SHA qualification and plan closeout | **Pending S3.c.2 CI**; progress changes only after required evidence passes. | Use the pushed S3.c.2 code/workflow SHA as the candidate; a documentation-only plan commit follows it and does not change test inputs. Record the full SHA and immediate parent, current PR head, applicable workflow runs/jobs, commands and limitations. | Rebuild and run the focused case and full `[RS_Spline]` selection in Release and scoped ASan/UBSan from the exact code SHA. Require successful Linux x64, Windows x64 and Windows ARM64 focused CI jobs. Record assertion/case counts, compiler/build modes and log hashes. Then credit S3.c, update §3 to 9/9 (100.0%), overall to 12/63 (19.0%) and gates to 4/21 (19.0%); append the commit rows and update the remaining-work register. If any platform result is skipped or fails, keep S3.c open and state the required follow-up instead of claiming qualification. |
+| S3.c.2 — focused target and CI wiring | **Implemented**, commits `ad9ec0b749b8710261a7057e6f481c50f6eb0363` and `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32`; progress remains 11/63 (17.5%), §3 8/9 (88.9%), 3/21 gates (14.3%). | The one-source micro-runner, integration CTest selector, Linux/shared-Windows build-list entries and corrected Windows target are committed. No source/test change was made after the local exact-SHA Release and ASan/UBSan runs. | Local CTest discovery finds one matching case; focused Release and ASan/UBSan each pass 1,208 assertions/1 case; full `[RS_Spline]` Release and ASan/UBSan each pass 5,240/45. PR run `46825689576` passed Ubuntu job `143270074907`. Windows x64 `143270075236` and ARM64 `143270075264` are currently in `Run bounded DWG/DXF test lanes`; check each step conclusion before closeout. The failed pre-fix run `46824869155` is excluded. |
+| S3.c.3 — exact-SHA qualification and plan closeout | **In progress** at 11/63 (17.5%); §3 8/9 (88.9%), 3/21 gates (14.3%). | Candidate is exact source/workflow SHA `1de9992f8f49cd7cfb49bbbeb02d0c16499a9a32` (parent `ad9ec0b749b8710261a7057e6f481c50f6eb0363`). Require local focused/full Release and scoped ASan/UBSan receipts plus all three native CI CTest outcomes. | Local commands, configurations, counts and SHA-256 log receipts are recorded in the candidate ledger row. Linux job `143270074907` passed in run `46825689576`; inspect Windows x64 job `143270075236` and ARM64 job `143270075264` until the bounded CTest step finishes. If both pass, the next plan commit may close S3.c: update §3 to 9/9 (100.0%), overall to 12/63 (19.0%) and closed gates to 4/21 (19.0%), update headings/checklists and remove the packet from active work. If either fails or skips, keep 11/63, record the failure and create the smallest fix/rerun packet. |
 
 ## 4. Acceptance and disposition — 0.0% (0/12 milestones, 0/4 gates)
 
