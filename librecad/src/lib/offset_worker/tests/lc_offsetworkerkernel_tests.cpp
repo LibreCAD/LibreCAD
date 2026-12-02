@@ -2648,6 +2648,52 @@ TEST_CASE("offset worker op8 admits only canonical caches with bounded control-p
     CHECK_FALSE(highOriginRejected.changed);
 }
 
+TEST_CASE("offset worker op8 admits bounded drift for transformed fractional sources",
+          "[lc-offsetcurve][worker-kernel][source-cache][transform][fractional]") {
+    const RS_Vector fractionalStart{0.125, -2.75};
+    const RS_Vector fractionalEnd{4.375, 1.625};
+    constexpr double angle = 37.0 * M_PI / 180.0;
+    const auto transform = [&](RS_Vector point) {
+        point.rotate(angle);
+        point.move({13.125, -25.75});
+        return point;
+    };
+    const std::array<LC_OffsetSourceDefinition, 2> definitions{{
+        {LC_OffsetSourceGeometry{RS_LineData{fractionalStart, fractionalEnd}}, .375, 1e-4, false},
+        {LC_OffsetSourceGeometry{RS_LineData{transform(fractionalStart), transform(fractionalEnd)}},
+         .375, 1e-4, false}
+    }};
+
+    for (const auto& sourceDefinition : definitions) {
+        const auto generatedReply = LC_OffsetWorkerKernel::run(
+            req::Request{token, req::GenerateSource{sourceDefinition, {}}});
+        const auto& generated = native(generatedReply, 7);
+        REQUIRE(generated.engineStatus == LC_CurveOffsetStatus::Ok);
+        REQUIRE(generated.ordinaryStatus == result::OrdinaryStatus::Complete);
+        REQUIRE(generated.ordinary.size() == 1);
+
+        RS_SplineData cache;
+        if (const auto* spline = std::get_if<RS_SplineData>(&generated.ordinary.front())) {
+            cache = *spline;
+        } else {
+            const auto& line = std::get<req::Segment>(generated.ordinary.front());
+            cache.degree = 1;
+            cache.controlPoints = {line.start, line.end};
+            cache.knotslist = {0, 0, 1, 1};
+            cache.weights = {1, 1};
+        }
+        cache.controlPoints.front().x = std::nextafter(
+            cache.controlPoints.front().x, std::numeric_limits<double>::infinity());
+
+        const auto validatedReply = LC_OffsetWorkerKernel::run(
+            req::Request{token, req::ValidateSourceCache{cache, sourceDefinition, {}}});
+        const auto& validated = native(validatedReply, 8);
+        CHECK(validated.refusal == LC_OffsetCurveRefusal::None);
+        CHECK(validated.changed);
+        CHECK_FALSE(validated.curve);
+    }
+}
+
 TEST_CASE("offset worker op8 promotes a wrapped periodic spline source when its cache is canonical",
           "[lc-offsetcurve][worker-kernel][source-cache][spline-variant]") {
     RS_Spline periodic{nullptr, RS_SplineData{3, false}};
