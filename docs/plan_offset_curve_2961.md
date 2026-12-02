@@ -57,6 +57,7 @@ the product as implemented. The numbered gates track the remaining work.
 | Mixed-fit characterization | `a633902a3aa4256c1528f70d025f3e6cda366c6b` (parent `041f9953b1df2bdbceb21c07eefe1f239a0ce6af`) | Added the tracked mixed-quadratic DXF, independent de Boor evaluator, focused test target and CTest registration. Its commit body keeps 12/63 pending exact-SHA qualification; the exact-SHA test and CTest pass, allowing the next plan snapshot to credit A2.a. |
 | Fit-source plan and A2.a credit | `ae610506ed1c64364d7f107086503b78bb78309e` (parent `a633902a3aa4256c1528f70d025f3e6cda366c6b`) | Exact-SHA Release build, focused characterization and CTest passed for A2.a; the plan now records 13/63 (20.6%), §2.1 1/9, and the implementation-ready A2.b sequence. The immutable progress line is in the ledger. |
 | Mixed-fit preservation implementation | `80d101c30763112fb7462d0f96d38addef0e2a63` (parent `ff9f59970464301eb9c325ed029b4e6ec6c21bfc`) | The pinned mixed quadratic now imports on its serialized control net and retains its fit samples on unchanged DXF save/reopen. Exact-SHA focused, CTest and adjacent fit-point results are recorded in the ledger; the next plan snapshot credits A1.a and A2.b. |
+| A2.c stale-source implementation head | `da0fde9d007bbe2724ca8b624d30b1ec208e218a` (parent `92533b084d391b929eb2c880abea0db5595f53b7`) | Pushed direct-mutation detection, full fit-source field fingerprinting, control-edit invalidation and raw-net DXF reopen coverage. Exact-SHA Release focused, CTest and adjacent spline/fit/XData results pass; A2.c remains open for genuine edits, topology, tangent and supported DWG coverage. |
 | Pre-rebase backup ref | `00a316a7b40cc11627798c28fbb931d72c5a12fd` | Preserved locally as `codex/offset-2961-pre-rebase-00a316a7` for SHA mapping and rollback. |
 | Desktop worktree | `5741be24282fcb47ea920fad24f45653fa75dea1` | Ancestor of the PR head. Its local remote-tracking branch is at the intermediate `8e2b74571`; do not use it as the implementation checkout. |
 | GitHub master | `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` | Freshly fetched from GitHub on 2026-12-01 for this rebase. |
@@ -227,6 +228,7 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `a633902a3aa4256c1528f70d025f3e6cda366c6b` / `041f9953b1df2bdbceb21c07eefe1f239a0ce6af` — pushed implementation | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **12/63 (19.0%)** | Immutable commit-body snapshot: no milestone change pending exact-SHA checks. Added the tracked mixed quadratic input, independent homogeneous de Boor evaluator, focused Release target, full-suite source registration and bounded CTest registration. On exact SHA `a633902a3aa4256c1528f70d025f3e6cda366c6b`, `cmake --build /private/tmp/offset-3193-s1c-release --target librecad_fit_source_characterization_tests -j 4` succeeded; `QT_QPA_PLATFORM=offscreen ./librecad_fit_source_characterization_tests "[dxf][filter][spline][fit-points][mixed-control-fit][characterization]" --reporter compact` passed 1 case / 1,032 assertions; `ctest --test-dir /private/tmp/offset-3193-s1c-release --output-on-failure -R '^librecad_fit_source_characterization_tests$'` passed 1/1 in 0.20 s. The following plan snapshot credits A2.a after these results. |
 | `ae610506ed1c64364d7f107086503b78bb78309e` / `a633902a3aa4256c1528f70d025f3e6cda366c6b` — pushed plan update | 0/9 (0.0%) | 1/9 (11.1%) | 0/9 (0.0%) | 0/6 (0.0%) | 1/24 (4.2%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **13/63 (20.6%)** | Completed A2.a after exact-SHA evidence on `a633902a3aa4256c1528f70d025f3e6cda366c6b`: Release target build passed; focused Catch2 selection passed 1 case / 1,032 assertions; bounded CTest passed 1/1 in 0.20 s. Updated the tracked-fixture details, field and sample baseline, current-code anchors, next A2.b regression and implementation sequence, checklist and progress arithmetic; removed completed A2.a preparation from active work. Documentation commit `ae610506ed1c64364d7f107086503b78bb78309e` (parent `a633902a3aa4256c1528f70d025f3e6cda366c6b`) was published to `origin/codex/offset-2961-native-worker`; no tests rerun. Immutable commit-body snapshot: completed `{A2.a}`, reopened `{}`, unchanged all others; §1 0/9, §2.1 1/9, §2.2 0/9, §2.3 0/6, §2 total 1/24, §3 9/9, §4 0/12, §5 3/9, overall 13/63 (20.6%), closed gates 4/21 (19.0%). |
 | `80d101c30763112fb7462d0f96d38addef0e2a63` / `ff9f59970464301eb9c325ed029b4e6ec6c21bfc` — pushed implementation | 0/9 (0.0%) | 1/9 (11.1%) | 0/9 (0.0%) | 0/6 (0.0%) | 1/24 (4.2%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **13/63 (20.6%)** | Immutable commit-body snapshot: A2.a remains credited; A1.a and A2.b are implemented but pending exact-SHA qualification, so no milestone credit yet. On exact SHA `80d101c30763112fb7462d0f96d38addef0e2a63`, the Release target `librecad_fit_source_characterization_tests` built; the focused selection `[dxf][filter][spline][fit-points][mixed-control-fit][characterization]` passed 1 case / 2,071 assertions; `ctest --test-dir /private/tmp/offset-3193-s1c-release --output-on-failure -R '^librecad_fit_source_characterization_tests$'` passed 1/1 in 0.12 s. `librecad_tests` built and `[dxf][fit-points]` passed 14 cases / 52,054 assertions. Added raw control-net authority for mixed control/fit input, bounded fit-list preservation on unchanged DXF, and checks for net, knots, effective weights, fit points/tolerance, layer, pen and 1,001 independent parameter samples before/after production-reader reopen. `80d101c30763112fb7462d0f96d38addef0e2a63` (parent `ff9f59970464301eb9c325ed029b4e6ec6c21bfc`) was pushed to `origin/codex/offset-2961-native-worker`. The following plan snapshot credits A1.a and A2.b after these results. |
+| `da0fde9d007bbe2724ca8b624d30b1ec208e218a` / `92533b084d391b929eb2c880abea0db5595f53b7` — pushed implementation | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 0/12 (0.0%) | 3/9 (33.3%) | **15/63 (23.8%)** | No milestone change. Exact-SHA Release build of `librecad_fit_source_characterization_tests` and `librecad_tests` passed. Focused mixed-fit characterization passed 2 cases / 2,349 assertions; bounded CTest passed 1/1 in 0.13 s; adjacent `[RS_Spline],[dxf][fit-points],[dxf][filter][spline][xdata][roundtrip]` passed 61 cases / 57,624 assertions. This adds complete-field source binding, supported edit invalidation, stale fit-list suppression and raw-net reopen coverage; A2.c remains open. Pushed to `origin/codex/offset-2961-native-worker`. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -247,7 +249,9 @@ validation in §5.
 in the commit body naming completed, reopened or unchanged milestone IDs and
 the updated numerator, denominator and percentage for every section, §2 total,
 overall milestones, closed gates and each active packet in the packet-progress
-table. Use the same denominators and one-decimal rounding as the summary table;
+table. Also update the active commit-sized sub-plan counter below, even when the
+63-milestone and packet-milestone percentages are unchanged. Use the same
+denominators and one-decimal rounding as the summary table;
 report `x/21 (y%)` for closed gates, where
 `y = 100 × x / 21`. If the commit only records planning, fixtures or other
 non-qualifying work, report unchanged counts explicitly. Do not award a
@@ -309,7 +313,7 @@ Copy this complete progress line into every commit body, replacing every
 placeholder even when it is unchanged:
 
 ```text
-Progress after this commit: changed IDs = {completed/reopened/none}; §1 {n}/9 ({p}%); §2.1 {n}/9 ({p}%); §2.2 {n}/9 ({p}%); §2.3 {n}/6 ({p}%); §2 total {n}/24 ({p}%); §3 {n}/9 ({p}%); §4 {n}/12 ({p}%); §5 {n}/9 ({p}%); overall {n}/63 ({p}%); closed gates {n}/21 ({p}%); packets {packet ID=x/y (p%) for each active packet 1–20}; evidence: {tested SHA, command, result or unchanged}.
+Progress after this commit: changed IDs = {completed/reopened/none}; §1 {n}/9 ({p}%); §2.1 {n}/9 ({p}%); §2.2 {n}/9 ({p}%); §2.3 {n}/6 ({p}%); §2 total {n}/24 ({p}%); §3 {n}/9 ({p}%); §4 {n}/12 ({p}%); §5 {n}/9 ({p}%); overall {n}/63 ({p}%); closed gates {n}/21 ({p}%); packets {packet ID=x/y (p%) for each active packet 1–20}; subplans {active subplan ID=x/y (p%)}; evidence: {tested SHA, command, result or unchanged}.
 ```
 
 For a commit that changes no completion status, set `changed IDs = none` and
@@ -342,13 +346,13 @@ Use this short procedure for each commit:
    adds code without its required passing evidence leaves that milestone
    unchanged; a no-op or documentation commit still repeats the same counts.
 3. Recompute section percentages, §2 total, overall percentage, closed-gate
-   percentage and every active packet percentage using the denominators below.
-   Never round intermediate ratios; round the displayed result to one decimal
-   place.
-4. Put the complete progress line in the commit body. Name the tested SHA,
-   exact command and result whenever evidence changes; for plan-only commits
-   write `documentation-only; no tests rerun` and identify which previously
-   tested SHA remains applicable.
+   percentage, every active packet percentage and each active sub-plan
+   percentage using their stated denominators. Never round intermediate
+   ratios; round the displayed result to one decimal place.
+4. Put the complete progress line, including packet sub-plan counters, in the
+   commit body. Name the tested SHA, exact command and result whenever evidence
+   changes; for plan-only commits write `documentation-only; no tests rerun`
+   and identify which previously tested SHA remains applicable.
 5. At the next plan edit, append this commit's full SHA, parent, local/pushed
    state, counts and evidence to the ledger, refresh the summary/checklist, and
    preserve every earlier snapshot. Progress can rise or fall on each commit.
@@ -487,17 +491,42 @@ qualifying outcome repeats its packet percentage unchanged.
 | 19. Exact-head qualification | F2.a–F2.c | 0/3 | 0.0% |
 | 20. Review and disposition | F3.a–F3.c | 0/3 | 0.0% |
 
+#### Packet 6 commit-sized sub-plan progress
+
+Packet 6 remains **0/1 (0.0%)** until the complete A2.c acceptance matrix
+passes. Its sub-plan percentage tracks implementation and qualification work
+between those binary gate outcomes; it does not add milestones to the 63-item
+overall denominator. Count a sub-step only after its listed Release evidence
+passes on the exact commit intended for the PR. Recalculate this vector after
+every commit, including documentation and workflow commits.
+
+| Sub-step | Smallest useful commit and exit evidence | State |
+| --- | --- | --- |
+| 6.1 Bind source freshness and preserve edited raw nets | Bind imported/constructed fit intent to controls, knots, weights, fit samples, tolerance, tangents, degree, spline modes, saved knots and topology flags. Exercise direct edits, supported control-edit invalidation, a current transform, stale-list omission, raw-net reopen as `RS_Spline`, attributes and an independent de Boor locus. Exact-SHA Release evidence: `da0fde9d007bbe2724ca8b624d30b1ec208e218a`; focused 2 cases / 2,349 assertions, CTest 1/1, adjacent 61 cases / 57,624 assertions. | Complete; 1/6 |
+| 6.2 Genuine fit edits and refusal transaction | After A1.b/c and A3.a are recorded, exercise each advertised fit edit from the preserved raw net. Check branch/parameter choice, independent geometry, preview/commit parity, no-op, undo/redo, refusal and unchanged source/display/bounds on failure. Keep unsupported edits explicitly unavailable. | Pending contract; 0/1 |
+| 6.3 Closed and periodic source rows | Add paired closed and periodic mixed-source fixtures. Verify serialized flags, seam, one-sided geometry, edit behavior, attributes and reopen. Keep closed and periodic expectations separate and compare the reopened curve with an independent evaluator. | Pending A1.c; 0/1 |
+| 6.4 Tangent-constrained DXF | Preserve endpoint tangent vectors and constrained state through import, unchanged save/reopen and the chosen edit/refusal path. Check endpoint derivatives and the full locus independently; assert destination-file atomicity on refusal. | Pending A1.b/c and A3.a; 0/1 |
+| 6.5 Supported DWG file path | Identify the supported DWG writer/reader versions and source shapes. Add an independently authored fixture, then check net, fit fields where representable, tangents, attributes and locus after reopen. If a format cannot encode the chosen source intent, record and test the explicit geometry-preserving refusal/fallback. | Pending format contract; 0/1 |
+| 6.6 Integrated A2.c acceptance and close | Run the unchanged mixed-DXF control plus stale mutation, genuine edit, closed/periodic, tangent and supported-DWG rows on one exact source SHA. Record command, result, file versions, fixture/output hashes, attributes, refusal atomicity and independent geometry. Close A2.c only if every required row passes. | Pending all rows; 0/1 |
+
+Packet 6 sub-plan progress after `da0fde9d007bbe2724ca8b624d30b1ec208e218a`:
+**1/6 (16.7%)**. The code commit itself kept its milestone-only packet vector
+at `6=0/1 (0.0%)`; this plan commit adds the separately measured sub-plan
+counter for future commit bodies. The active vector is `packet 6 subplan=1/6
+(16.7%)` until a later exact-SHA acceptance result advances it.
+
 ### Current-codebase micro-plan for the first implementation wave
 
-The current code-bearing baseline is `80d101c30763112fb7462d0f96d38addef0e2a63`;
-the current plan-bearing PR head before this update is
-`ff9f59970464301eb9c325ed029b4e6ec6c21bfc`. The tree includes tracked cache
-and mixed-fit witnesses, staged cache import characterization, and the
-qualified mixed-fit import/export/reopen behavior. Cache-fixture preparation,
-A2.a, A1.a's mixed-source geometry authority choice and A2.b are complete.
-The next fit-source outcomes are A1.b/c and A3.a; cache policy work remains
-independently open. Do not change cache admission tolerance or enable fit-edit
-semantics until their respective decision and verifier contracts are recorded.
+The code-bearing baseline is `da0fde9d007bbe2724ca8b624d30b1ec208e218a`; the
+plan-bearing PR head before this update is
+`92533b084d391b929eb2c880abea0db5595f53b7`. The tree includes the tracked cache
+and mixed-fit witnesses, qualified unchanged-file mixed-fit persistence, and
+exact-SHA stale-source binding and raw-net DXF reopen coverage. Cache-fixture
+preparation, A2.a, A1.a's mixed-source geometry authority choice and A2.b are
+complete. Packet 6 sub-step 6.1 is complete; 6.2–6.6 remain as separate
+acceptance slices above. Resolve A1.b/c and A3.a before enabling genuine fit
+edits. Cache policy work remains independent. Do not change cache admission
+tolerance until its decision is recorded.
 
 | Commit slice | Current code and test anchors | Smallest useful commit and acceptance check | Completion credit |
 | --- | --- | --- | --- |
@@ -730,8 +759,8 @@ The S1.b and S1.c implementation sequences and all S3 mirror work are
 complete. S3.c's wrapped/derived regression, focused target and three-platform
 CTest qualification are recorded above. Section 3 has no active implementation
 packet. Every commit continues to record a `Progress after this commit:` line
-with full section and overall percentages, whether counts change or remain the
-same.
+with full section, overall, packet and active sub-plan percentages, whether
+counts change or remain the same.
 
 
 
@@ -871,9 +900,12 @@ state both sampling domains and must not be described as a continuous bound.
   through fit interpolation, and control-only quadratic inputs keep their
   existing path. The production writer retains a bounded finite degree-2 fit
   list alongside the net on unchanged DXF export. Existing geometry-edit APIs
-  clear fit definition data. A1.b still needs explicit ambiguity, stale-data
-  and unavailable-edit presentation; A1.c still needs closed/periodic and
-  field-binding versus geometric-validity behavior.
+  clear fit definition data. Since `da0fde9d007bbe2724ca8b624d30b1ec208e218a`,
+  constructors and DXF import bind fit intent to the full source state; direct
+  field mutation makes the binding stale and fit metadata is omitted from DXF
+  output. A1.b still needs explicit ambiguity, stale-data presentation and
+  unavailable-edit behavior; A1.c still needs closed/periodic and
+  field-binding versus geometric-validity decisions.
 - **A2.a/A2.b complete:** the hash-pinned fixture, independent evaluator and
   current-code checks live under `librecad/src/lib/filters/tests/`. On the
   exact implementation SHA above, `librecad_fit_source_characterization_tests`
@@ -886,8 +918,24 @@ state both sampling domains and must not be described as a continuous bound.
   internal model materializes omitted non-rational weights as unit values.
   The adjacent existing `librecad_tests '[dxf][fit-points]'` selection passed
   14 cases / 52,054 assertions on this SHA. These are local Release checks;
-  supported DWG, closed/periodic, stale direct-mutation and genuine fit-edit
-  outcomes remain open under A2.c/A3/E.
+  supported DWG, closed/periodic and genuine fit-edit outcomes remain open.
+- **A2.c stale-source slice, exact SHA
+  `da0fde9d007bbe2724ca8b624d30b1ec208e218a`:** Release builds of
+  `librecad_fit_source_characterization_tests` and `librecad_tests` passed.
+  The focused
+  `[dxf][filter][spline][fit-points][mixed-control-fit][characterization]`
+  selection passed 2 cases / 2,349 assertions; bounded CTest passed 1/1 in
+  0.13 s. The adjacent
+  `librecad_tests '[RS_Spline],[dxf][fit-points],[dxf][filter][spline][xdata][roundtrip]'`
+  selection passed 61 cases / 57,624 assertions, including the raw-net marker
+  control. The test mutates every serialized source field used by the binding
+  fingerprint, checks supported control-edit invalidation and current-transform
+  binding, then directly edits the mixed quadratic net and verifies stale fit
+  samples are omitted. The edited controls reopen as `RS_Spline` with layer and
+  pen attributes intact and agree with independent de Boor evaluation at 101
+  parameter values. This covers stale-source persistence only; it does not
+  close A2.c or E2.a because genuine fit edits, closed/periodic, tangent,
+  supported DWG and broader mutation paths remain open.
 - Next, extend the same matrix only after A1.b/c and A3.a are recorded:
   fit-only, control-only, rational, tangent-constrained, closed and periodic
   source rows; then genuine edit, stale/modified payload and supported DWG
@@ -1252,8 +1300,10 @@ published with a lease against the verified old head. GitHub confirmed PR head
 `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`, open/draft and mergeable. The
 subsequent plan-only commits `3f701e5fe`, `b4a87807c` and `04fe0a79e` updated
 the published ledger without changing code. Commit
-`50574a31fbfa8d6f298a70d32bc2d5f3f6042e0e` is the latest pushed PR head and
-completes S2.a/S2.b/S2.c. Exact-head CI and final-candidate validation remain open.
+At the time this historical receipt was recorded,
+`50574a31fbfa8d6f298a70d32bc2d5f3f6042e0e` was the latest pushed PR head and
+completed S2.a/S2.b/S2.c. Exact-head CI and final-candidate validation remain open
+for the candidate described by this receipt.
 
 At `f5c11e8a1`, all five push-triggered Pixi jobs and Linux, Windows x64 and
 Windows ARM64 DWG/DXF jobs passed, including worker relocation. The retained
