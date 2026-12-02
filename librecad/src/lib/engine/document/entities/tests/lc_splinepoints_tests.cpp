@@ -24,6 +24,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <algorithm>
+#include <cfenv>
 #include <cmath>
 #include <cstring>
 #include <limits>
@@ -1074,4 +1075,182 @@ TEST_CASE("Rounded-transform guard keeps incomplete duplicate fits on the update
             CHECK(sameBits(actual.getData().controlPoints[i].z, before[i].z));
         }
     }
+}
+
+TEST_CASE("LC_SplinePoints mirror preserves an exact no-op fit and refreshes derived state",
+          "[spline][LC_SplinePoints][mirror]") {
+    class CountingSpline final : public LC_SplinePoints {
+    public:
+        explicit CountingSpline(LC_SplinePointsData data)
+            : LC_SplinePoints(nullptr, std::move(data)) {}
+        void update() override { ++updates; LC_SplinePoints::update(); }
+        int updates = 0;
+    };
+    const auto sameBits = [](double a, double b) {
+        return std::memcmp(&a, &b, sizeof(double)) == 0;
+    };
+    const auto samePoint = [&](const RS_Vector& a, const RS_Vector& b) {
+        return a.valid == b.valid && sameBits(a.x, b.x) && sameBits(a.y, b.y) &&
+               sameBits(a.z, b.z);
+    };
+    const auto horizontalFit = [] {
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{1., 0.}, {2., 0.}, {4., 0.}, {5., 0.}};
+        data.fitTangentsConstrained = true;
+        data.fitStartTangent = {1., 0.};
+        data.fitEndTangent = {1., 0.};
+        return data;
+    };
+
+    SECTION("fixed axis preserves fit/control/tangent bits and refreshes bounds/length") {
+        CountingSpline spline(horizontalFit());
+        REQUIRE(spline.getData().controlPoints.size() >= 3);
+        for (size_t i = 0; i < spline.getData().controlPoints.size(); ++i) {
+            spline.getData().controlPoints[i] = {static_cast<double>(i + 1), 0.};
+        }
+        spline.getData().controlPoints[1].x += 0.125;
+        const LC_SplinePointsData before = spline.getData();
+
+        spline.mirror({0., 0.}, {1., 0.});
+
+        CHECK(spline.updates == 0);
+        REQUIRE(spline.getData().splinePoints.size() == before.splinePoints.size());
+        REQUIRE(spline.getData().controlPoints.size() == before.controlPoints.size());
+        for (size_t i = 0; i < before.splinePoints.size(); ++i) {
+            CHECK(samePoint(spline.getData().splinePoints[i], before.splinePoints[i]));
+        }
+        for (size_t i = 0; i < before.controlPoints.size(); ++i) {
+            CHECK(samePoint(spline.getData().controlPoints[i], before.controlPoints[i]));
+        }
+        CHECK(samePoint(spline.getData().fitStartTangent, before.fitStartTangent));
+        CHECK(samePoint(spline.getData().fitEndTangent, before.fitEndTangent));
+    }
+
+    SECTION("no-op refreshes bounds and length for cut control geometry") {
+        LC_SplinePointsData data{false, true};
+        data.useControlPoints = true;
+        data.controlPoints = {{0., 0.}, {1., 0.}, {4., 0.}};
+        CountingSpline spline(std::move(data));
+        const double staleMaximum = spline.getMax().x;
+        const double staleLength = spline.getLength();
+        spline.getData().controlPoints.back().x = 100.;
+
+        spline.mirror({0., 0.}, {1., 0.});
+
+        CHECK(spline.updates == 0);
+        CHECK(spline.getMax().x > staleMaximum);
+        CHECK(spline.getMax().x >= 100.);
+        CHECK(spline.getLength() > staleLength);
+    }
+
+    SECTION("closed fixed-axis fit also preserves its wrapped stored net") {
+        LC_SplinePointsData data{true, false};
+        data.splinePoints = {{1., 0.}, {2., 0.}, {4., 0.}, {5., 0.}};
+        CountingSpline spline(std::move(data));
+        REQUIRE_FALSE(spline.getData().controlPoints.empty());
+        for (size_t i = 0; i < spline.getData().controlPoints.size(); ++i) {
+            spline.getData().controlPoints[i] = {static_cast<double>(i + 1), 0.};
+        }
+        const LC_SplinePointsData before = spline.getData();
+
+        spline.mirror({0., 0.}, {1., 0.});
+
+        CHECK(spline.updates == 0);
+        REQUIRE(spline.getData().controlPoints.size() == before.controlPoints.size());
+        for (size_t i = 0; i < before.controlPoints.size(); ++i) {
+            CHECK(samePoint(spline.getData().controlPoints[i], before.controlPoints[i]));
+        }
+    }
+
+    SECTION("nonzero mirror rounded away at every stored point is a no-op") {
+        const RS_Vector axis{4.727776836727315, 9.234225161033518};
+        const RS_Vector point{14.607403864929505, 28.53096941019812};
+        RS_Vector reflected = point;
+        reflected.mirror({0., 0.}, axis);
+        REQUIRE(samePoint(reflected, point));
+        REQUIRE(point.x * axis.y != point.y * axis.x);
+
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {point, point * 2., point * 4., point * 8.};
+        data.fitStartTangent = point;
+        data.fitEndTangent = point * 2.;
+        CountingSpline spline(std::move(data));
+        spline.getData().controlPoints = {point * 2., point * 4., point * 8., point * 16.};
+        const LC_SplinePointsData before = spline.getData();
+
+        spline.mirror({0., 0.}, axis);
+
+        CHECK(spline.updates == 0);
+        REQUIRE(spline.getData().splinePoints.size() == before.splinePoints.size());
+        REQUIRE(spline.getData().controlPoints.size() == before.controlPoints.size());
+        for (size_t i = 0; i < before.splinePoints.size(); ++i) {
+            CHECK(samePoint(spline.getData().splinePoints[i], before.splinePoints[i]));
+        }
+        for (size_t i = 0; i < before.controlPoints.size(); ++i) {
+            CHECK(samePoint(spline.getData().controlPoints[i], before.controlPoints[i]));
+        }
+        CHECK(samePoint(spline.getData().fitStartTangent, before.fitStartTangent));
+        CHECK(samePoint(spline.getData().fitEndTangent, before.fitEndTangent));
+    }
+
+    SECTION("real and degenerate mirrors keep the existing update path") {
+        CountingSpline changed(horizontalFit());
+        changed.getData().splinePoints[1].y = 2.;
+        changed.mirror({0., 0.}, {1., 0.});
+        CHECK(changed.updates == 1);
+        CHECK(changed.getData().splinePoints[1].y == -2.);
+
+        CountingSpline degenerate(horizontalFit());
+        degenerate.mirror({0., 0.}, {0., 0.});
+        CHECK(degenerate.updates == 1);
+    }
+
+    SECTION("invalid, incomplete and signed-zero cases keep the existing update path") {
+        CountingSpline invalid(horizontalFit());
+        invalid.getData().controlPoints[1].valid = false;
+        invalid.mirror({0., 0.}, {1., 0.});
+        CHECK(invalid.updates == 1);
+
+        LC_SplinePointsData incompleteData = horizontalFit();
+        incompleteData.splinePoints = {{1., 0.}, {1., 0.}};
+        CountingSpline incomplete(std::move(incompleteData));
+        incomplete.mirror({0., 0.}, {1., 0.});
+        CHECK(incomplete.updates == 1);
+
+        CountingSpline signedZero(horizontalFit());
+        signedZero.getData().controlPoints[1].y = -0.;
+        signedZero.mirror({0., 0.}, {1., 0.});
+        CHECK(signedZero.updates == 1);
+
+        CountingSpline nonfiniteAxis(horizontalFit());
+        nonfiniteAxis.mirror({0., 0.},
+            {std::numeric_limits<double>::infinity(), 0.});
+        CHECK(nonfiniteAxis.updates == 1);
+    }
+}
+
+TEST_CASE("LC_SplinePoints mirror preserves ambient rounding mode and raised flags",
+          "[spline][LC_SplinePoints][mirror][fenv]") {
+    std::fenv_t originalEnvironment;
+    REQUIRE(std::fegetenv(&originalEnvironment) == 0);
+    struct RestoreEnvironment {
+        std::fenv_t environment;
+        ~RestoreEnvironment() { std::fesetenv(&environment); }
+    } restore{originalEnvironment};
+
+    const int originalRounding = std::fegetround();
+    REQUIRE(originalRounding != -1);
+    REQUIRE(std::feclearexcept(FE_ALL_EXCEPT) == 0);
+    REQUIRE(std::feraiseexcept(FE_DIVBYZERO) == 0);
+    const int beforeFlags = std::fetestexcept(FE_ALL_EXCEPT);
+    REQUIRE((beforeFlags & FE_DIVBYZERO) != 0);
+
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{1., 0.}, {2., 0.}, {4., 0.}, {5., 0.}};
+    LC_SplinePoints spline(nullptr, data);
+    spline.mirror({0., 0.}, {1., 0.});
+
+    const int afterFlags = std::fetestexcept(FE_ALL_EXCEPT);
+    CHECK((afterFlags & beforeFlags) == beforeFlags);
+    CHECK(std::fegetround() == originalRounding);
 }

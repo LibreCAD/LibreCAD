@@ -26,10 +26,13 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <algorithm>
+#include <condition_variable>
 #include <cmath>
 #include <cstring>
 #include <limits>
 #include <memory>
+#include <mutex>
+#include <thread>
 #include <vector>
 
 #include "lc_splinehelper.h"
@@ -2086,4 +2089,45 @@ TEST_CASE("RS_Spline keeps its type when the data cannot be converted", "[RS_Spl
     CHECK(spline.getData().type == RS_SplineData::SplineType::Standard);
     CHECK_FALSE(spline.isClosed());
     CHECK(spline.getData().controlPoints.size() == data.controlPoints.size());
+}
+
+TEST_CASE("RS_Vector mirror degenerate sentinels are isolated per thread",
+          "[RS_Spline][mirror]") {
+    std::mutex callMutex;
+    std::mutex stateMutex;
+    std::condition_variable stateChanged;
+    const RS_Vector* results[2] = {nullptr, nullptr};
+    int ready = 0;
+    bool release = false;
+
+    const auto mirrorDegenerateAxis = [&](const size_t index) {
+        RS_Vector point{3.0, 4.0};
+        {
+            // Serialize the calls so the pre-fix shared static is not raced;
+            // the returned objects remain alive while the main thread checks
+            // whether each thread received its own sentinel.
+            std::lock_guard<std::mutex> callLock(callMutex);
+            results[index] = &point.mirror({0.0, 0.0}, {0.0, 0.0});
+        }
+        std::unique_lock<std::mutex> stateLock(stateMutex);
+        ++ready;
+        stateChanged.notify_all();
+        stateChanged.wait(stateLock, [&] { return release; });
+    };
+
+    std::thread first(mirrorDegenerateAxis, 0);
+    std::thread second(mirrorDegenerateAxis, 1);
+    {
+        std::unique_lock<std::mutex> stateLock(stateMutex);
+        stateChanged.wait(stateLock, [&] { return ready == 2; });
+        CHECK(results[0] != nullptr);
+        CHECK(results[1] != nullptr);
+        CHECK(results[0] != results[1]);
+        if (results[0] != nullptr) CHECK_FALSE(results[0]->valid);
+        if (results[1] != nullptr) CHECK_FALSE(results[1]->valid);
+        release = true;
+        stateChanged.notify_all();
+    }
+    first.join();
+    second.join();
 }

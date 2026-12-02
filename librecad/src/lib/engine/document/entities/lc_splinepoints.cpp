@@ -25,6 +25,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <cstring>
 #include <limits>
 
@@ -57,6 +58,61 @@ namespace {
     bool samePointBits(const RS_Vector& a, const RS_Vector& b) {
         return a.valid == b.valid && sameDoubleBits(a.x, b.x) &&
                sameDoubleBits(a.y, b.y) && sameDoubleBits(a.z, b.z);
+    }
+
+    bool finiteBinary64(double value) {
+        if constexpr (sizeof(double) == sizeof(std::uint64_t) && std::numeric_limits<double>::is_iec559) {
+            std::uint64_t bits = 0;
+            std::memcpy(&bits, &value, sizeof(bits));
+            return (bits & UINT64_C(0x7ff0000000000000)) != UINT64_C(0x7ff0000000000000);
+        }
+        return false;
+    }
+
+    bool sameFiniteBinary64Value(double a, double b) {
+        if constexpr (sizeof(double) == sizeof(std::uint64_t) && std::numeric_limits<double>::is_iec559) {
+            std::uint64_t aBits = 0;
+            std::uint64_t bBits = 0;
+            std::memcpy(&aBits, &a, sizeof(aBits));
+            std::memcpy(&bBits, &b, sizeof(bBits));
+            const std::uint64_t magnitudeMask = UINT64_C(0x7fffffffffffffff);
+            if ((aBits & magnitudeMask) == 0 && (bBits & magnitudeMask) == 0) return true;
+            return aBits == bBits;
+        }
+        return false;
+    }
+
+    bool finiteValidPointForMirrorGuard(const RS_Vector& point) {
+        return point.valid && finiteBinary64(point.x) && finiteBinary64(point.y) &&
+               finiteBinary64(point.z);
+    }
+
+    bool finiteValidGeometryForMirrorGuard(const LC_SplinePointsData& data) {
+        return std::all_of(data.splinePoints.begin(), data.splinePoints.end(), finiteValidPointForMirrorGuard) &&
+               std::all_of(data.controlPoints.begin(), data.controlPoints.end(), finiteValidPointForMirrorGuard) &&
+               finiteValidPointForMirrorGuard(data.fitStartTangent) &&
+               finiteValidPointForMirrorGuard(data.fitEndTangent);
+    }
+
+    // Match the update path's duplicate-position rule without floating-point
+    // comparisons. Mirror's no-op guard must not reorder signaling-NaN or
+    // subnormal exceptions before the existing transform operations.
+    bool hasEnoughFitPointsForMirrorGuard(const LC_SplinePointsData& data) {
+        const auto sameXYZ = [](const RS_Vector& a, const RS_Vector& b) {
+            return sameFiniteBinary64Value(a.x, b.x) && sameFiniteBinary64Value(a.y, b.y) &&
+                   sameFiniteBinary64Value(a.z, b.z);
+        };
+        const RS_Vector* first = nullptr;
+        const RS_Vector* secondDistinct = nullptr;
+        for (const auto& point : data.splinePoints) {
+            if (!first) first = &point;
+            else if (!sameXYZ(*first, point)) {
+                if (!data.closed) return true;
+                if (!secondDistinct) secondDistinct = &point;
+                else if (!sameXYZ(*secondDistinct, point)) return true;
+            }
+        }
+        return false;
     }
 
     // Consecutive deduplication and the closed repeated-endpoint removal in
@@ -102,13 +158,14 @@ namespace {
         return tangentUnchanged(data.fitStartTangent) && tangentUnchanged(data.fitEndTangent);
     }
 
-    void transformTangentByMirror(RS_Vector& tangent, const RS_Vector& axisStart,
+    bool transformTangentByMirror(RS_Vector& tangent, const RS_Vector& axisStart,
                                   const RS_Vector& axisEnd) {
         RS_Vector origin{0.0, 0.0, 0.0};
         RS_Vector mirroredOrigin = origin;
-        mirroredOrigin.mirror(axisStart, axisEnd);
-        tangent.mirror(axisStart, axisEnd);
+        RS_Vector& originResult = mirroredOrigin.mirror(axisStart, axisEnd);
+        RS_Vector& tangentResult = tangent.mirror(axisStart, axisEnd);
         tangent -= mirroredOrigin;
+        return &originResult == &mirroredOrigin && &tangentResult == &tangent;
     }
 
     void transformTangentByScale(RS_Vector& tangent, const RS_Vector& factor) {
@@ -1508,15 +1565,30 @@ void LC_SplinePoints::scale(const RS_Vector& center, const RS_Vector& factor) {
 void LC_SplinePoints::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
     const RS_Vector first = axisPoint1;
     const RS_Vector second = axisPoint2;
+    bool unchanged = finiteValidPointForMirrorGuard(first) &&
+        finiteValidPointForMirrorGuard(second) && !m_data.controlPoints.empty() &&
+        finiteValidGeometryForMirrorGuard(m_data) &&
+        (m_data.cut || m_data.useControlPoints || hasEnoughFitPointsForMirrorGuard(m_data));
+    const auto mirrorPoint = [&](RS_Vector& point) {
+        const RS_Vector before = point;
+        RS_Vector& result = point.mirror(first, second);
+        if (&result != &point || !samePointBits(before, point)) unchanged = false;
+    };
     for (auto& v : m_data.splinePoints) {
-        v.mirror(first, second);
+        mirrorPoint(v);
     }
     for (auto& v : m_data.controlPoints) {
-        v.mirror(first, second);
+        mirrorPoint(v);
     }
-    transformTangentByMirror(m_data.fitStartTangent, first, second);
-    transformTangentByMirror(m_data.fitEndTangent, first, second);
-    update();
+    const RS_Vector startBefore = m_data.fitStartTangent;
+    const RS_Vector endBefore = m_data.fitEndTangent;
+    const bool startAxisValid = transformTangentByMirror(m_data.fitStartTangent, first, second);
+    const bool endAxisValid = transformTangentByMirror(m_data.fitEndTangent, first, second);
+    unchanged = unchanged && startAxisValid && endAxisValid &&
+        samePointBits(startBefore, m_data.fitStartTangent) &&
+        samePointBits(endBefore, m_data.fitEndTangent);
+    if (unchanged) calculateBorders();
+    else update();
 }
 
 RS_Entity& LC_SplinePoints::shear(const double k) {
