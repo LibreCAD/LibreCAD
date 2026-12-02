@@ -67,6 +67,7 @@ the product as implemented. The numbered gates track the remaining work.
 | Current M-12/M-13 receipts | `29ae5ad562fe50fd4b6d694092f6da2e126054bb` (parent `ce4dce797563d2ac85d2c1f67938de2fbb247c58`) | Added hash-pinned current-candidate Release profile logs/manifests. Progress remained unchanged because the passes do not attribute or disposition the historical misses. |
 | Commit-progress plan and M-12 shared replay | `8bec3422d5fff15b55a11ae57dc97fe35d66a90b` (parent `29ae5ad562fe50fd4b6d694092f6da2e126054bb`) | Added the per-commit closeout checklist/work card and prioritized queue; preserved the ordered current M-12 Release replay receipt. Progress remained 16/63 (25.4%), 4/21 gates (19.0%), packet 15 subplan 1/17 (5.9%), packet 15 milestones 0/2. |
 | M-12 historical/current comparison | `8d85b5c5d0f6671f641e943434dbd3c5034003f8` (parent `8bec3422d5fff15b55a11ae57dc97fe35d66a90b`) | Matched historical/current selector order, seed and row values; recorded the outcome difference and missing historical identities without cause attribution. Progress remained unchanged; M-12 stays open. |
+| Bounded-drift cache admission | `06681eab23281f367d619c2f475f972b2dfcf61e` (parent `7dc40a3e1588c10fb6267c8b39c88f123b3eaee6`) | Pushed to PR #3193. Recorded C1's maintainer decision and implemented op-8 admission with exact metadata plus four-ULP and scale-aware XY bounds. Exact-SHA Release on macOS passed the boundary (115 assertions), signed-side (150), and tracked nine-carrier staged-import (863) selections. Current closeout evidence is now 21/63; C2.b/C2.c and C3.b/C3.c remain open. Exact-head Actions run `46921803878` had three jobs queued at this snapshot. |
 | Pre-rebase backup ref | `00a316a7b40cc11627798c28fbb931d72c5a12fd` | Preserved locally as `codex/offset-2961-pre-rebase-00a316a7` for SHA mapping and rollback. |
 | Desktop worktree | `5741be24282fcb47ea920fad24f45653fa75dea1` | Ancestor of the PR head. Its local remote-tracking branch is at the intermediate `8e2b74571`; do not use it as the implementation checkout. |
 | GitHub master | `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` | Freshly fetched from GitHub on 2026-12-01 for this rebase. |
@@ -140,7 +141,7 @@ calls for it.
 
 ## Completion by commit
 
-**Current closeout completion: 30.2% (19/63 milestones; 5/21 gates).** This
+**Current closeout completion: 33.3% (21/63 milestones; 5/21 gates).** This
 measures the remaining closeout scope, not completed feature work or time
 remaining. The milestone checklist below subdivides each of the 21 existing
 gates into three equally weighted binary outcomes. Count
@@ -164,7 +165,7 @@ remain under their original measure. Do not infer historical milestone counts.
 
 | Plan / sub-plan | Completed / total | Completion | Gate definition |
 | --- | ---: | ---: | --- |
-| 1. Cache admission | 3/9 | 33.3% | Gate C1 is complete; gates C2–C3 remain open. |
+| 1. Cache admission | 5/9 | 55.6% | C1 is complete; C2.a and C3.a are complete; other C2–C3 outcomes remain open. |
 | 2. Fit-source preservation and editing | 3/24 | 12.5% | Sum of §§2.1–2.3; do not count again in the overall total. |
 | 2.1 Authority and unchanged files | 3/9 | 33.3% | Gates A1–A3 in §2.1. |
 | 2.2 Edits and provenance | 0/9 | 0.0% | Gates E1–E3 in §2.2. |
@@ -172,7 +173,7 @@ remain under their original measure. Do not infer historical milestone counts.
 | 3. Other spline correctness | 9/9 | 100.0% | Gates S1–S3 in §3. |
 | 4. Acceptance and disposition | 1/12 | 8.3% | Gates U1–U4 in §4. |
 | 5. Final candidate and review | 3/9 | 33.3% | Gates F1–F3 in §5. |
-| **Overall closeout** | **19/63** | **30.2%** | Sum of §1, §§2.1–2.3 and §§3–5. |
+| **Overall closeout** | **21/63** | **33.3%** | Sum of §1, §§2.1–2.3 and §§3–5. |
 
 S1.c packet-entry head `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d` and its
 implementation chain are historical snapshots now published as ancestors of
@@ -249,6 +250,7 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `29ae5ad562fe50fd4b6d694092f6da2e126054bb` / `ce4dce797563d2ac85d2c1f67938de2fbb247c58` — pushed evidence/plan update | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **16/63 (25.4%)** | No milestone or subplan change. Added exact-SHA isolated M-12/M-13 Release receipts and refreshed the packet 15 checkpoint. Source/copy and tracked-artifact checksums passed; `git diff --check` passed; no tests rerun in the commit. Commit-body snapshot vectors stayed unchanged: packet 15 subplan 1/17 and milestone 0/2. |
 | `8bec3422d5fff15b55a11ae57dc97fe35d66a90b` / `29ae5ad562fe50fd4b6d694092f6da2e126054bb` — pushed plan/evidence update | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **16/63 (25.4%)** | No milestone or subplan change. Added the progress closeout procedure/work card and retained the exact ordered M-12 current-candidate Release replay: 13/13 cases, 32,761 assertions, 188.701 s, exact test/worker hashes and lossless gzip log. Checksum and diff checks passed; the replay itself passed before this commit, so no tests rerun in the commit. Packet 15 remains 1/17 and 0/2. |
 | `8d85b5c5d0f6671f641e943434dbd3c5034003f8` / `8bec3422d5fff15b55a11ae57dc97fe35d66a90b` — pushed comparison/evidence update | 0/9 (0.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **16/63 (25.4%)** | No milestone or subplan change. Recorded the exact historical/current M-12 selector, seed and row match, differing outcomes, and unavailable historical binary/build/platform/environment identities. This comparison does not attribute or disposition M-12. Checksum and `git diff --check` passed; documentation/evidence-only, no tests rerun; packet 15 remains 1/17 and 0/2. |
+| `06681eab23281f367d619c2f475f972b2dfcf61e` / `7dc40a3e1588c10fb6267c8b39c88f123b3eaee6` — pushed implementation | 3/9 (33.3%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **19/63 (30.2%)** | Immutable body credited only C1.a–C1.c and packet subplans 1.1–1.3; C2.a/C3.a were pending exact-SHA verification. Post-commit Release on this exact SHA passed `./librecad_offset_worker_kernel_tests "offset worker op8 admits only canonical caches with bounded control-point drift" --reporter compact` (115 assertions), `./librecad_offset_worker_kernel_tests "spline and fit-point caches promote on both signed offset sides" --reporter compact` (150), and `QT_QPA_PLATFORM=offscreen ./librecad_offset_hostilefile_tests "[lc-offsetcurve][import-session][typed-source][cache-witness]" --reporter compact` (863; all nine native). This later evidence completes C2.a and C3.a; cumulative closeout is 21/63 (33.3%), 5/21 gates (23.8%), packet milestones 1=4/4 and 3=1/2, subplans 1=4/4 and 3=1/2. Exact-head Actions run `46921803878` had three jobs queued at this plan snapshot. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -493,8 +495,8 @@ if that SHA or its qualifying inputs change.
 | Gate and parent condition | Three binary milestones |
 | --- | --- |
 | C1 — cache policy (§1 item 1) | ☑ **C1.a** Maintainer decision: regenerated output is the admission oracle; an admitted serialized net remains the opened geometry. Any failed check follows the existing ordinary-spline fallback and preserves the visible saved curve. <br> ☑ **C1.b** XY controls must be within four ULPs per coordinate and each control-point displacement must be at most `8 × DBL_EPSILON × regenerated XY bounding-box diagonal`; no drift is accepted for a zero-size scale. <br> ☑ **C1.c** Degree, type, flags, point count/order/validity/Z, knots, weights, fit data, tolerance, tangents and saved-open metadata remain bit-exact. Thus knot multiplicities, seam locations and branch ordering remain fixed; endpoint/control displacement is bounded by the same XY rule. For unit-weight degree-1/3 splines, derivative-control displacement is bounded by `2 × degree × pointBound / positive knot interval`; existing one-sided seam derivatives and discontinuities are retained. A one-ULP XY-only stale cache is accepted when both bounds pass because it is indistinguishable from cross-platform rounding; even a one-ULP metadata change is rejected. Nonfinite, reordered, malformed or materially different input falls back. Schema-1/2/3 payload shapes are unchanged. |
-| C2 — admission tests (§1 item 2) | ☐ **C2.a** Use the tracked nine-carrier witness at `testdata/offsetcurve_cache_repro/`, record policy-specific outcomes, and pass the existing signed-side cases under the chosen policy. <br> ☐ **C2.b** Pass transformed, fractional and high-origin cases in `librecad_offset_worker_kernel_tests`. <br> ☐ **C2.c** Pass policy-specific stale, altered, reordered and degenerate cases with their admission or fallback outcomes recorded. |
-| C3 — implementation and platforms (§1 item 3) | ☐ **C3.a** Implement the selected bounded-drift rule, with focused kernel results on the exact code SHA. <br> ☐ **C3.b** Pass affected worker and format tests, including applicable schema compatibility and fallback cases. <br> ☐ **C3.c** Record macOS-authored input read, edit, undo/redo, save and reopen on Linux and Windows, with hashes, geometry and native/fallback outcomes. |
+| C2 — admission tests (§1 item 2) | ☑ **C2.a** On exact code SHA `06681eab23281f367d619c2f475f972b2dfcf61e`, the tracked nine-carrier witness passes with all nine native, serialized nets preserved; the signed-side spline/fit-point case passes. <br> ☐ **C2.b** Pass transformed, fractional and high-origin cases in `librecad_offset_worker_kernel_tests`. <br> ☐ **C2.c** Pass policy-specific stale, altered, reordered and degenerate cases with their admission or fallback outcomes recorded. |
+| C3 — implementation and platforms (§1 item 3) | ☑ **C3.a** The selected bounded-drift rule and focused boundary regression pass on exact code SHA `06681eab23281f367d619c2f475f972b2dfcf61e`. <br> ☐ **C3.b** Pass affected worker and format tests, including applicable schema compatibility and fallback cases. <br> ☐ **C3.c** Record macOS-authored input read, edit, undo/redo, save and reopen on Linux and Windows, with hashes, geometry and native/fallback outcomes. |
 | A1 — authority contract (§2.1 bullet 1) | ☑ **A1.a** Record the mixed-source default: when controls and fit points coexist, the serialized net, knots and weights define curve geometry and parameterization; fit points/tolerance remain source intent with no inferred edit parameters. Implemented on `80d101c30763112fb7462d0f96d38addef0e2a63`. <br> ☐ **A1.b** Specify how ambiguity, stale data and unavailable fit edits are presented while retaining the file curve. <br> ☐ **A1.c** Record the accepted behavior for open, closed and periodic inputs and the distinction between field binding and geometric validity. |
 | A2 — unchanged fit files (§2.1 bullet 2) | ☑ **A2.a** Preserve the hash-pinned mixed-quadratic witness and independent evaluator, record the import result and pass the focused characterization on exact SHA `80d101c30763112fb7462d0f96d38addef0e2a63`. <br> ☑ **A2.b** Pass the unchanged mixed DXF import/export/reopen regression for controls, knots, weights, fit points, tolerance, attributes and independent locus under the A1.a behavior on exact SHA `80d101c30763112fb7462d0f96d38addef0e2a63`. <br> ☐ **A2.c** Pass genuine-edit and stale-payload behavior plus supported DWG, closed/periodic, attributes and tangent-constrained round trips. |
 | A3 — verifier (§2.1 bullet 3) | ☐ **A3.a** Specify verifier resource bounds, accepted inputs and atomic refusal. <br> ☐ **A3.b** Pass degeneracy, overflow, fractional, high-origin, tiny-curve and ambiguous-branch tests against independent expectations. <br> ☐ **A3.c** Qualify the selected verifier or equivalent policy with stale-data, resource-limit and unchanged-state refusal evidence. |
@@ -589,9 +591,9 @@ qualifying outcome repeats its packet percentage unchanged.
 
 | Packet | Open milestone IDs in scope | Complete / total | Completion |
 | --- | --- | ---: | ---: |
-| 1. Cache decision and C2.a outcomes | C1.a–C1.c, C2.a | 3/4 | 75.0% |
+| 1. Cache decision and C2.a outcomes | C1.a–C1.c, C2.a | 4/4 | 100.0% |
 | 2. Cache admission tests | C2.b, C2.c | 0/2 | 0.0% |
-| 3. Cache implementation and format qualification | C3.a, C3.b | 0/2 | 0.0% |
+| 3. Cache implementation and format qualification | C3.a, C3.b | 1/2 | 50.0% |
 | 4. Cache cross-platform qualification | C3.c | 0/1 | 0.0% |
 | 5. Fit-source decisions and verifier bounds | A1.b, A1.c, A3.a | 0/3 | 0.0% |
 | 6. Fit compatibility | A2.c | 0/1 | 0.0% |
@@ -623,9 +625,9 @@ every commit, including unchanged fractions, using one decimal place.
 
 | Packet | Commit-sized substeps and exit evidence |
 | --- | --- |
-| 1 — Cache decision and C2.a outcomes | **1.1 — complete:** C1.a records regenerated admission oracle, saved-net opened geometry and ordinary-spline fallback. **1.2 — complete:** C1.b records four-ULP coordinate and `8 × epsilon × XY bbox diagonal` per-control bounds. **1.3 — complete:** C1.c records exact metadata/topology, bounded derivative change, one-ULP XY admission, metadata rejection, malformed-data fallback and schema compatibility. **1.4** C2.a records expected per-carrier outcomes and passes the tracked witness plus signed-side cases with nonzero counts. |
+| 1 — Cache decision and C2.a outcomes | **1.1 — complete:** C1.a records regenerated admission oracle, saved-net opened geometry and ordinary-spline fallback. **1.2 — complete:** C1.b records four-ULP coordinate and `8 × epsilon × XY bbox diagonal` per-control bounds. **1.3 — complete:** C1.c records exact metadata/topology, bounded derivative change, one-ULP XY admission, metadata rejection, malformed-data fallback and schema compatibility. **1.4 — complete on `06681eab23281f367d619c2f475f972b2dfcf61e`:** all nine tracked carriers are native and preserve their serialized nets; the signed-side case passes. |
 | 2 — Cache admission tests | **2.1** C2.b: transformed, fractional and high-origin kernel cases pass with expected cache fields and fallback named. **2.2** C2.c: stale, altered, malformed, reordered, near-material, seam and degeneracy cases pass with expected admit/refuse result. |
-| 3 — Cache implementation and format qualification | **3.1** C3.a: implement the selected bounded-drift rule and pass its focused kernel cases on exact SHA. **3.2** C3.b: affected request/result/client and supported DXF/DWG schema/version cases pass; fallback and existing-output behavior are recorded. |
+| 3 — Cache implementation and format qualification | **3.1 — complete on `06681eab23281f367d619c2f475f972b2dfcf61e`:** bounded-drift implementation and op-8 boundary selection pass. **3.2** C3.b: affected request/result/client and supported DXF/DWG schema/version cases pass; fallback and existing-output behavior are recorded. |
 | 4 — Cache cross-platform qualification | **4.1** Identify a fresh macOS-authored carrier and preserve source app/build/helper versions, input hash and expected native/fallback result. **4.2** Linux completes read, edit, undo/redo, save and reopen against that exact input and candidate, with output hashes and geometry/attribute results. **4.3** Windows completes the same workflow and records the same fields; C3.c remains open until both platform legs are complete. |
 | 5 — Fit-source decisions and verifier bounds | **5.1** A1.b: record ambiguous/stale intent, unavailable-edit presentation and refusal behavior. **5.2** A1.c: record open/closed/periodic behavior and distinguish field binding from geometric validity. **5.3** A3.a: record input, point, per-span work, recursion/memory limits and atomic refusal before verifier behavior expands. |
 | 6 — Fit compatibility | See the detailed packet 6 table below. Its 6.1 receipt is already complete; active steps are 6.2–6.6. |
@@ -859,10 +861,10 @@ formats on the exact code SHA.
 
 | Commit slice | Current code and test anchors | Smallest useful commit and acceptance check | Completion credit |
 | --- | --- | --- | --- |
-| C2.a policy acceptance — fixture preparation complete | `librecad/src/lib/filters/tests/testdata/offsetcurve_cache_repro/README.md` pins the nine-carrier R2018 DXF, hash, macOS arm64 regeneration and Linux field-delta measurements. `lc_offsetcurve_hostilefile_tests.cpp` adds the real staged-import witness; kernel anchors are `offset worker op8 admits only canonical caches with bounded control-point drift` and `spline and fit-point caches promote on both signed offset sides`. | Expected result is native admission for all nine carriers: three exact matches and six bounded-drift matches. Run the tracked `cache-witness` import case plus both existing signed-side kernel cases with nonzero counts; retain the input hash and selected geometry for every carrier. | Fixture preparation is complete in `6233727c63647635a803cd638f2208709d5c66f3` and is not repeated. C2.a remains open until the policy-specific outcomes and both signed-side cases pass. |
+| C2.a policy acceptance — complete | The tracked R2018 fixture remains pinned by SHA `dc8908f98abe325b415ede46efbf76989473a36623cbd7253f04e1ff8ac1c12d`; `lc_offsetcurve_hostilefile_tests.cpp` asserts all nine native admissions and serialized-cache preservation. Kernel anchors are `offset worker op8 admits only canonical caches with bounded control-point drift` and `spline and fit-point caches promote on both signed offset sides`. | Exact-SHA Release on `06681eab23281f367d619c2f475f972b2dfcf61e`: the import witness passed 863 assertions; the signed-side case passed 150. All nine carriers admitted, with the six measured drift cases and three exact matches. | C2.a is complete on `06681eab23281f367d619c2f475f972b2dfcf61e`. The separate transform/fractional/high-origin matrix remains under C2.b; no cross-platform file workflow is claimed. |
 | C1 decision record — complete | Same kernel entry point and tests as above. | Maintainer selected regenerated output as the validator oracle while preserving the admitted serialized net as opened geometry. Record exact non-control metadata; four-ULP XY limit; per-control Euclidean limit of `8 × epsilon × regenerated XY bbox diagonal`; seam/topology/derivative implications; one-ULP XY acceptance; metadata rejection; malformed-data fallback; ordinary-spline preservation; and schema compatibility. | C1.a–C1.c are complete from the attributable decision and this written contract. Implementation and fixture outcome evidence remain separate C2/C3 work. |
 | C2.b/c policy regressions — tests before admission change | Kernel test file above; adjacent request, result and client tests are `lc_offsetworkerrequest_tests.cpp`, `lc_offsetworkerresult_tests.cpp`, and `lc_offsetworkerclient_tests.cpp`. Existing signed-side case already exercises spline and fit-point caches at `-.25` and `.25`. | Add separate named cases for transform, fractional and high-origin inputs, then stale one-ULP, altered, malformed, reordered, near-material, seam and degeneracy negatives. Include exact expected refusal/admission and unchanged ordinary fallback. For each edit, build and run only `librecad_offset_worker_kernel_tests` first; run adjacent worker targets after the policy matrix passes. | C2.b and C2.c are separate credits. Do not count the existing signed-side case twice or claim coverage for a dimension it does not exercise. |
-| C3.a/b admission implementation — smallest behavior change | `LC_OffsetWorkerKernel::validateSourceCache` regenerates and combines the expected ordinary result, permits only the approved bounded XY control drift with exact metadata, validates the original saved spline, and leaves that serialized net as the opened curve. Schema import branches remain in `RS_FilterDXFRW::addSpline` in `librecad/src/lib/filters/rs_filterdxfrw.cpp`. | Land the narrowly scoped validator and boundary regressions. Run the op-8 and signed-side kernel selections first, then request/result/client, source-persistence and affected DWG/DXF writer tests. Preserve source generation, representability, canonicality, resource checks, atomic fallback and schema-1/2/3 compatibility. | C3.a requires decision-specific tests on the exact code SHA. C3.b requires affected worker and format selections, including malformed/stale fallback and supported schemas. |
+| C3.a/b admission implementation — C3.a complete | `LC_OffsetWorkerKernel::validateSourceCache` regenerates and combines the expected ordinary result, permits only the approved bounded XY control drift with exact metadata, validates the original saved spline, and leaves that serialized net as the opened curve. Schema import branches remain in `RS_FilterDXFRW::addSpline` in `librecad/src/lib/filters/rs_filterdxfrw.cpp`. | Exact-SHA Release on `06681eab23281f367d619c2f475f972b2dfcf61e`: the op-8 boundary selection passed 115 assertions, covering one/four ULP admission, five ULP rejection, one-ULP knot rejection and high-origin scale rejection. Next, run request/result/client, source-persistence and affected DWG/DXF schema/version selections for C3.b. | C3.a is complete on the named SHA. C3.b still requires affected worker/format selections and malformed/stale fallback compatibility. |
 | C3.c platform packet — files, not synthetic unit inputs | `librecad/src/lib/filters/tests/lc_offsetcurve_source_actions_persistence_tests.cpp`, the independent corpus README and the import/worker paths above. | Generate a fresh macOS-authored fractional/high-origin native carrier with its source app/helper/build versions and hashes. On Linux and Windows: read, edit, undo/redo, capture source, generate, save, close, reopen, and compare raw fields, independently evaluated geometry and attributes. Retain logs and output hashes per OS. | Credit only completed platform legs whose inputs are proven identical and whose exact candidate code is identified. A local synthetic test is not cross-platform file evidence. |
 | A1.b/c + A3.a remaining decisions | `RS_FilterDXFRW::addSpline`, `RS_SplineData::clearFitDefinition`, and `RS_Spline::setFitPoints` / `setFitPointsWithTangents`; current import/export witness remains `librecad/src/lib/filters/tests/lc_offset_fit_source_characterization_tests.cpp`. | The implemented A1.a default selects serialized controls/knots/effective weights as mixed-source curve authority and preserves fit points as source intent. Decide stale/ambiguous fit presentation, unavailable edits, open/closed/periodic semantics, and field binding versus geometric validity. Specify verifier input limits, per-span work, recursion/memory caps and atomic refusal. | A1.b/c and A3.a remain open until those behaviors and bounds are attributable. Do not enable fit grips or silent refitting before the contract is settled. |
 | A2.c/A3.b/c compatibility and verifier | `RS_Spline::setFitPoints` / `setFitPointsWithTangents`, `LC_SplinePoints::fitControlPoints` and fit-data validation, plus the source codec and file tests above. | Extend the same independent oracle through genuine edit, stale payload/direct mutation, closed/periodic, tangent-constrained, supported DWG and high-origin cases. Bound point count, per-span work, recursion and memory before geometry work; test overflow, coincident chords, tiny local geometry at large origin and ambiguous parameter branches. Require failure to leave source fields, display, bounds, undo state and output file unchanged. | A2.c requires the file-compatibility variants. A3.b requires independent geometry expectations. A3.c requires the bounded implementation and refusal/resource evidence in Release and scoped sanitizer runs. |
@@ -1142,7 +1144,7 @@ actual target (for example:
 then run the relevant adjacent suite and required platform/format matrix. Confirm the binary and worker configuration and report
 zero-test selections as failures, not passes.
 
-## 1. Cache admission — 33.3% (3/9 milestones, 1/3 gates)
+## 1. Cache admission — 55.6% (5/9 milestones, 1/3 gates)
 
 **Entry:** policy decision is recorded; C2 admission acceptance and C3
 implementation/platform gates remain open.
@@ -1158,8 +1160,35 @@ net remains the opened geometry. **Tests:**
 and `spline and fit-point caches promote on both signed offset sides`. The new
 boundary coverage exercises one and four ULPs accepted, five ULPs and a
 one-ULP knot change rejected, and a high-origin coordinate perturbation
-rejected by the local-scale limit. Build `librecad_offset_worker_kernel_tests`
-and run those named Catch2 selections from that build.
+rejected by the local-scale limit. Exact-SHA Release validation on
+`06681eab23281f367d619c2f475f972b2dfcf61e` passed the boundary selection
+(115 assertions), the signed-side selection (150 assertions), and the
+staged-import fixture (863 assertions; all nine carriers admitted with saved
+nets preserved). Build and test commands, platform and results are recorded in
+the current commit ledger below.
+
+**Exact-SHA build and test receipt:** SHA
+`06681eab23281f367d619c2f475f972b2dfcf61e`, macOS arm64, AppleClang 21.0.0,
+Release, `BUILD_TESTS=ON`, full/integration/format/cross-read test registration
+disabled for this focused build. Configure with:
+
+```sh
+cmake -S . -B /private/tmp/offset-3193-cache-drift-release \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON \
+  -DLIBRECAD_REGISTER_FULL_TESTS=OFF \
+  -DLIBRECAD_REGISTER_INTEGRATION_TESTS=OFF \
+  -DLIBRECAD_REGISTER_FORMAT_TESTS=OFF \
+  -DLIBRECAD_REGISTER_CROSS_READ_SMOKE=OFF
+cmake --build /private/tmp/offset-3193-cache-drift-release \
+  --target librecad_offset_worker_kernel_tests -j 4
+cmake --build /private/tmp/offset-3193-cache-drift-release \
+  --target librecad_offset_hostilefile_tests -j 4
+```
+
+The exact selectors and counts are: op-8 bounded-drift boundary, 115
+assertions; signed-side spline/fit-point cache, 150 assertions; staged-import
+cache witness with `QT_QPA_PLATFORM=offscreen`, 863 assertions. All three
+passed; the witness admitted all nine carriers.
 
 The durable witness is
 `librecad/src/lib/filters/tests/testdata/offsetcurve_cache_repro/offset-source-picker-all-families-r2018.dxf`
@@ -1174,12 +1203,15 @@ the original scratch artifact's authoring platform is unknown. A stale
 one-ULP cache cannot be distinguished from roundoff by the present metadata,
 which is why this policy explicitly treats one-ULP XY-only staleness as
 indistinguishable from benign regeneration drift. All six observed carriers
-are expected to pass the selected four-ULP and local-scale limits; the three
-exact carriers continue to pass. The real staged-import regression at
+pass the selected four-ULP and local-scale limits; the three exact carriers
+continue to pass. The real staged-import regression at
 `[lc-offsetcurve][import-session][typed-source][cache-witness]` verifies the
-file hash, every source kind and preservation of the chosen native geometry.
-Policy-specific outcome evidence for each carrier and the signed-side cases is
-still required to close C2.a.
+file hash, each source kind, all-nine native admission, and preservation of the
+serialized net. Exact-SHA Release on `06681eab23281f367d619c2f475f972b2dfcf61e`
+passes this fixture with 863 assertions and the signed-side case with 150
+assertions, completing C2.a. The separate transform/fractional/high-origin
+matrix remains open under C2.b; the focused high-origin rejection in the
+boundary case is one input, not the complete matrix.
 
 1. **Complete (C1.a–C1.c):** regenerated output is the admission oracle; the
    serialized spline is the opened geometry after admission. Require exact
@@ -1194,19 +1226,19 @@ still required to close C2.a.
    topology. A one-ULP XY-only stale cache is accepted only if both bounds pass;
    a metadata ULP, malformed value, reordered net or material difference falls
    back to the ordinary representation. Schema-1/2/3 shapes remain unchanged.
-2. Add policy-specific tests at `validateSourceCache` and its adjacent kernel
-   cases. First reuse the existing signed-side case (which already covers
-   spline and fit-point caches at distances `-.25` and `.25`); add only missing
-   inputs. Cover the pinned cross-platform fixture, transformed, fractional and
-   high-origin inputs, and stale one-ULP, altered, malformed, reordered,
-   near-but-materially-different and seam/degeneracy negatives. State expected
-   admission or fallback for every case.
-3. Implement only the approved rule. Preserve regeneration, branch and
-   representability checks, resource limits, atomic fallback and schema-1/2/3
-   compatibility. Run affected kernel and worker/format suites, then reopen,
-   edit, undo/redo, save and reopen macOS-authored carriers on Linux and
-   Windows. Record hashes, selected cache, geometry and fallback outcome.
-   Refusal must retain the saved visible net.
+2. **Partially complete:** the pinned witness passes all-nine native admission
+   and exact serialized-net preservation (863 assertions); the signed-side
+   spline/fit-point case passes (150 assertions). The op-8 boundary case covers
+   one/four-ULP admission, five-ULP and one-ULP-knot refusal, and a high-origin
+   local-scale refusal (115 assertions). Still add the distinct
+   transformed/fractional matrix and malformed, reordered, near-material, seam
+   and degeneracy outcomes. Keep C2.b and C2.c open until those selections pass.
+3. **C3.a complete:** only the selected rule changes admission. Source
+   regeneration, branch/representability checks, resource limits, atomic
+   fallback and schema-1/2/3 shapes remain intact. Still run affected worker
+   and format selections for C3.b, then perform Linux and Windows read, edit,
+   undo/redo, save and reopen of hash-pinned macOS-authored carriers for C3.c.
+   A refusal retains the saved visible net.
 
 ## 2. Fit-source preservation and editing — 12.5% (3/24 milestones, 0/8 gates)
 

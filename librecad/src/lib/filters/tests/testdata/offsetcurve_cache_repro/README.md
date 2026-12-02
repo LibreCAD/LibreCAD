@@ -65,15 +65,18 @@ staleness is accepted when both bounds pass; a metadata mismatch is rejected.
 On this witness, the expected result is native admission for all nine carriers:
 handles `74`, `75`, `76`, `78`, `7A` and `7B` are the six measured bounded-drift
 cases, and `77`, `79` and `7C` are exact matches. This is the expected policy
-outcome; the import and signed-side regressions must pass on the implementation
-SHA before it is treated as qualified evidence.
+outcome. Exact-SHA Release on `06681eab23281f367d619c2f475f972b2dfcf61e`
+passed the import witness with 863 assertions, promoting all nine carriers
+while preserving their serialized nets; the signed-side kernel selection
+passed 150 assertions. The exact commands and build configuration are in
+§1's exact-SHA receipt in `docs/plan_offset_curve_2961.md`.
 
 The hostile-file test `all-family cache witness preserves every admitted or
 downgraded carrier` imports the tracked fixture through the staged import
 session and real worker helper. It asserts the file identity, one captured
-carrier per supported kind, a resolved native result for every carrier under
-the selected policy, and bit-for-bit preservation of each selected serialized
-cache. Run it from a configured build with:
+carrier per supported kind, native results for all nine carriers under the
+selected policy, and bit-for-bit preservation of each serialized cache. Run
+it from a configured build with:
 
 ```sh
 QT_QPA_PLATFORM=offscreen ./librecad_offset_hostilefile_tests \
