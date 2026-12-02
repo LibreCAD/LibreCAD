@@ -156,6 +156,75 @@ bool isLibreCadApp(const std::shared_ptr<DRW_Variant> &tag) {
          tag->content.s && *tag->content.s == "LibreCad";
 }
 
+constexpr char kSplineRawNetAppId[] = "LIBRECAD_SPLINE_RAW_NET";
+constexpr std::int32_t kSplineRawNetVersion = 1;
+
+bool isSplineRawNetAppId(const DRW_Variant *tag) {
+  if (tag == nullptr || tag->code() != 1001 ||
+      tag->type() != DRW_Variant::STRING || tag->content.s == nullptr ||
+      tag->content.s->size() != sizeof(kSplineRawNetAppId) - 1)
+    return false;
+  return std::equal(tag->content.s->begin(), tag->content.s->end(),
+                    kSplineRawNetAppId,
+                    [](unsigned char lhs, unsigned char rhs) {
+                      return std::toupper(lhs) == std::toupper(rhs);
+                    });
+}
+
+// The marker only restores WrappedClosed interpretation when exactly one
+// complete, supported application group is present. Unknown, malformed and
+// duplicate groups keep the legacy import path.
+bool hasSupportedSplineRawNetMarker(
+    const std::vector<std::shared_ptr<DRW_Variant>> &extData) {
+  std::size_t groups = 0;
+  bool valid = true;
+  for (std::size_t start = 0; start < extData.size();) {
+    const DRW_Variant *appId = extData[start].get();
+    std::size_t end = start + 1;
+    while (end < extData.size() &&
+           (!extData[end] || extData[end]->code() != 1001))
+      ++end;
+    if (isSplineRawNetAppId(appId)) {
+      ++groups;
+      valid = valid && end == start + 2 && extData[start + 1] &&
+              extData[start + 1]->code() == 1070 &&
+              extData[start + 1]->type() == DRW_Variant::INTEGER &&
+              extData[start + 1]->content.i == kSplineRawNetVersion;
+    }
+    start = end;
+  }
+  return groups == 1 && valid;
+}
+
+bool replaceSplineRawNetMarker(
+    std::vector<std::shared_ptr<DRW_Variant>> &extData, bool includeMarker) {
+  try {
+    std::vector<std::shared_ptr<DRW_Variant>> filtered;
+    filtered.reserve(extData.size() + (includeMarker ? 2 : 0));
+    for (std::size_t start = 0; start < extData.size();) {
+      const DRW_Variant *appId = extData[start].get();
+      if (isSplineRawNetAppId(appId)) {
+        ++start;
+        while (start < extData.size() &&
+               (!extData[start] || extData[start]->code() != 1001))
+          ++start;
+        continue;
+      }
+      filtered.push_back(extData[start++]);
+    }
+    if (includeMarker) {
+      filtered.push_back(std::make_shared<DRW_Variant>(
+          1001, std::string{kSplineRawNetAppId}));
+      filtered.push_back(std::make_shared<DRW_Variant>(
+          1070, kSplineRawNetVersion));
+    }
+    extData.swap(filtered);
+    return true;
+  } catch (...) {
+    return false;
+  }
+}
+
 std::int32_t mtextRtlLayout(const DRW_Entity &entity) {
   std::int32_t layout = 0;
   bool inLibreCad = false;
@@ -1340,6 +1409,8 @@ bool splineCurveCloses(const RS_SplineData &data) {
 // repeated at the end, which makes its curve a periodic one.
 bool hasPeriodicKnots(const RS_SplineData &data, double tolerance) {
   const std::vector<double> &knots = data.knotslist;
+  if (data.controlPoints.size() <= data.degree)
+    return false;
   const size_t period = data.controlPoints.size() - data.degree;
   for (size_t i = 0; i + period + 1 < knots.size(); ++i) {
     const double spacing = knots[i + 1] - knots[i];
@@ -1348,6 +1419,22 @@ bool hasPeriodicKnots(const RS_SplineData &data, double tolerance) {
       return false;
   }
   return true;
+}
+
+bool splineNeedsRawNetMarker(const RS_Spline &spline) {
+  if (!spline.isClosed())
+    return false;
+  const RS_SplineData &data = spline.getData();
+  const std::size_t count = data.controlPoints.size();
+  if (data.degree == 0 || data.degree >= count ||
+      data.degree >= count - data.degree ||
+      !spline.validate())
+    return false;
+  // This is the same tolerance the reader uses when no explicit knot
+  // tolerance is serialized by the writer. The marker only helps the reader
+  // recover a valid wrapped net that the legacy closure checks would reject.
+  constexpr double knotTolerance = 2.0e-7;
+  return !splineCurveCloses(data) || !hasPeriodicKnots(data, knotTolerance);
 }
 
 // The RS_Spline of a SPLINE entity, or of a spline edge of a hatch boundary:
@@ -1426,6 +1513,10 @@ std::unique_ptr<RS_Spline> makeSplineFromDrw(RS_EntityContainer *parent,
     return std::move(spline);
   };
 
+  if ((closedFlag || periodicFlag) &&
+      hasSupportedSplineRawNetMarker(source.extData) && wrapped &&
+      count > 2 * data.degree && keepAs(SplineType::WrappedClosed))
+    return finish();
   if ((closedFlag || periodicFlag) && closes && wrapped &&
       count > 2 * data.degree && hasPeriodicKnots(data, 2 * knotTolerance) &&
       keepAs(SplineType::WrappedClosed))
@@ -29031,7 +29122,8 @@ std::vector<std::string> RS_FilterDXFRW::dxfXDataApplications() {
     if (!name.empty() && seen.insert(normalizeDwgTableName(name)).second)
       names.push_back(name);
   };
-  const auto addFrom = [&addName](const auto &extData, bool ofText = false) {
+  const auto addFrom = [&addName](const auto &extData, bool ofText = false,
+                                  bool ofSpline = false) {
     for (const auto &value : extData) {
       const DRW_Variant *tag = nullptr;
       if constexpr (std::is_pointer_v<std::decay_t<decltype(value)>>)
@@ -29047,6 +29139,8 @@ std::vector<std::string> RS_FilterDXFRW::dxfXDataApplications() {
       // What a text keeps of its block attribute is never written with it
       // (removeInsertAttribSidecar()).
       if (ofText && isInsertAttribSidecarMarker(name))
+        continue;
+      if (ofSpline && isSplineRawNetAppId(tag))
         continue;
       addName(name);
     }
@@ -29089,7 +29183,7 @@ std::vector<std::string> RS_FilterDXFRW::dxfXDataApplications() {
   // draws, and in R12 a hatch, is written as an anonymous block
   // (prepareBlocks()).
   const bool hatchBlocks = m_version == 1009;
-  const auto addFromEntities = [&addFrom, hatchBlocks](
+  const auto addFromEntities = [&addFrom, &addName, hatchBlocks](
                                    const auto &self,
                                    const RS_EntityContainer &container,
                                    bool nested) -> void {
@@ -29097,8 +29191,13 @@ std::vector<std::string> RS_FilterDXFRW::dxfXDataApplications() {
          lc::LC_ContainerTraverser{container, RS2::ResolveNone}.entities()) {
       if (entity == nullptr || entity->getFlag(RS2::FlagDeleted))
         continue;
+      const auto *spline = dynamic_cast<const RS_Spline *>(entity);
       if (entity->hasDrwExtData())
-        addFrom(entity->getDrwExtData(), RS2::isTextEntity(entity->rtti()));
+        addFrom(entity->getDrwExtData(), RS2::isTextEntity(entity->rtti()),
+                spline != nullptr);
+      if (!hatchBlocks && spline != nullptr &&
+          splineNeedsRawNetMarker(*spline))
+        addName(kSplineRawNetAppId);
       if (RS2::isTextEntity(entity->rtti())) {
         if (const auto attribute = extractInsertAttribSidecar(entity))
           addFrom(attribute->mtext.xdata);
@@ -32834,6 +32933,12 @@ void RS_FilterDXFRW::writeSpline(RS_Spline *s) {
   }
   auto merged = mergedOffsetSplineXData(*s, m_offsetOutputVersion != DRW::AC1009);
   if (!merged) return;
+  const bool emitRawNetMarker = m_version != 1009 &&
+                                splineNeedsRawNetMarker(*s);
+  if (!replaceSplineRawNetMarker(*merged, emitRawNetMarker)) {
+    m_writeFailed = true;
+    return;
+  }
 
   // R12 has no SPLINE. Failure to bound its approximation is not permission
   // to publish unrelated display segments or drop this entity.

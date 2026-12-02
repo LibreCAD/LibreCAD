@@ -31,11 +31,13 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <cstdlib>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
+#include <memory>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -167,6 +169,7 @@ struct SplineRecord {
   RS_Vector m_tangentStart;
   RS_Vector m_tangentEnd;
   std::vector<double> m_weights;
+  std::vector<std::shared_ptr<DRW_Variant>> m_extData;
 };
 
 /** A DXF holding one SPLINE; no HEADER, so no $ACADVER. */
@@ -199,6 +202,17 @@ std::string splineDxf(const SplineRecord &spline) {
         << spline.m_tangentEnd.x << "\n23\n"
         << spline.m_tangentEnd.y << "\n33\n"
         << spline.m_tangentEnd.z << "\n";
+  for (const auto &tag : spline.m_extData) {
+    if (!tag)
+      continue;
+    if (tag->type() == DRW_Variant::STRING && tag->content.s &&
+        (tag->code() == 1000 || tag->code() == 1001 ||
+         tag->code() == 1002 || tag->code() == 1003))
+      out << tag->code() << "\n" << *tag->content.s << "\n";
+    else if (tag->code() == 1070 &&
+             tag->type() == DRW_Variant::INTEGER)
+      out << "1070\n" << tag->content.i << "\n";
+  }
   out << "0\nENDSEC\n0\nEOF\n";
   return out.str();
 }
@@ -222,6 +236,7 @@ public:
       record.m_fitPoints.emplace_back(p->x, p->y);
     record.m_knots = data->knotslist;
     record.m_weights = data->weightlist;
+    record.m_extData = data->extData;
     m_records.push_back(record);
     RS_FilterDXFRW::addSpline(data);
   }
@@ -401,6 +416,33 @@ std::string sha256File(const std::string &path) {
   return QCryptographicHash::hash(content, QCryptographicHash::Sha256)
       .toHex()
       .toStdString();
+}
+
+bool isSplineRawNetAppId(const DRW_Variant *tag) {
+  constexpr char appId[] = "LIBRECAD_SPLINE_RAW_NET";
+  return tag && tag->code() == 1001 &&
+         tag->type() == DRW_Variant::STRING && tag->content.s &&
+         tag->content.s->size() == sizeof(appId) - 1 &&
+         std::equal(tag->content.s->begin(), tag->content.s->end(), appId,
+                    [](unsigned char lhs, unsigned char rhs) {
+                      return std::toupper(lhs) == std::toupper(rhs);
+                    });
+}
+
+std::vector<std::int32_t>
+splineRawNetMarkerVersions(const SplineRecord &record) {
+  std::vector<std::int32_t> versions;
+  for (std::size_t i = 0; i < record.m_extData.size(); ++i) {
+    if (!isSplineRawNetAppId(record.m_extData[i].get()))
+      continue;
+    if (i + 1 < record.m_extData.size() && record.m_extData[i + 1] &&
+        record.m_extData[i + 1]->code() == 1070 &&
+        record.m_extData[i + 1]->type() == DRW_Variant::INTEGER)
+      versions.push_back(record.m_extData[i + 1]->content.i);
+    else
+      versions.push_back(-1);
+  }
+  return versions;
 }
 
 /** A closed loop of 8 control points, the last on the first. */
@@ -962,8 +1004,8 @@ TEST_CASE(
   }
 }
 
-TEST_CASE("Edited closed wrapped splines survive DXF save and reopen",
-          "[dxf][filter][spline][periodic][roundtrip][knot-edit]") {
+TEST_CASE("Edited closed wrapped splines survive file save and reopen",
+          "[dxf][dwg][filter][spline][periodic][roundtrip][knot-edit]") {
   ensureSettings();
 
   struct EditCase {
@@ -990,6 +1032,17 @@ TEST_CASE("Edited closed wrapped splines survive DXF save and reopen",
        nonuniform.knotslist[12] + 0.5},
       {"noncanonical-tail", noncanonical, 10, 15.25},
   };
+  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
+      {RS2::FormatDXFRW, "dxf"},
+#ifdef DWGSUPPORT
+      {RS2::FormatDWG, "dwg-r2000"},
+      {RS2::FormatDWG2004, "dwg-r2004"},
+      {RS2::FormatDWG2007, "dwg-r2007"},
+      {RS2::FormatDWG2010, "dwg-r2010"},
+      {RS2::FormatDWG2013, "dwg-r2013"},
+      {RS2::FormatDWG2018, "dwg-r2018"},
+#endif
+  };
 
   for (const EditCase &edit : cases) {
     INFO(edit.name << " stored knot " << edit.index);
@@ -1001,6 +1054,16 @@ TEST_CASE("Edited closed wrapped splines survive DXF save and reopen",
     source->setKnot(edit.index, edit.replacement);
     REQUIRE(source->validate());
     REQUIRE(source->count() > 0);
+    source->setDrwExtData({
+        std::make_shared<DRW_Variant>(1001, std::string{"FOREIGN_SPLINE_APP"}),
+        std::make_shared<DRW_Variant>(1000, std::string{"preserve-this"}),
+        std::make_shared<DRW_Variant>(1001,
+                                      std::string{"librecad_spline_raw_net"}),
+        std::make_shared<DRW_Variant>(1070, std::int32_t{1}),
+        std::make_shared<DRW_Variant>(1001,
+                                      std::string{"LIBRECAD_SPLINE_RAW_NET"}),
+        std::make_shared<DRW_Variant>(1070, std::int32_t{9}),
+    });
     const RS_SplineData sourceData = source->getData();
     SplineRecord expectedRecord;
     expectedRecord.m_flags = 0x3;
@@ -1010,63 +1073,219 @@ TEST_CASE("Edited closed wrapped splines survive DXF save and reopen",
     expectedRecord.m_weights = sourceData.weights;
     const std::vector<RS_Vector> expectedCurve = exactCurve(expectedRecord, 4000);
 
-    const std::string path = tempPath("knot-edit-" + edit.name + ".dxf");
-    std::remove(path.c_str());
-    {
-      RS_FilterDXFRW writer;
-      REQUIRE(writer.fileExport(sourceGraphic, QString::fromStdString(path),
-                                RS2::FormatDXFRW));
-    }
-    const std::string outputHash = sha256File(path);
-    RS_Graphic reopened;
-    std::vector<SplineRecord> written;
-    importFile(reopened, path, RS2::FormatDXFRW, &written);
-    REQUIRE(written.size() == 1);
-    INFO("DXF SHA-256 " << outputHash);
-    CHECK((written.front().m_flags & 0x3) == 0x3);
-    CHECK(written.front().m_degree == expectedRecord.m_degree);
-    CHECK(written.front().m_controlPoints.size() ==
-          expectedRecord.m_controlPoints.size());
-    if (written.front().m_controlPoints.size() ==
-        expectedRecord.m_controlPoints.size())
-      checkSameVectors(written.front().m_controlPoints,
-                       expectedRecord.m_controlPoints);
-    CHECK(written.front().m_knots.size() == expectedRecord.m_knots.size());
-    if (written.front().m_knots.size() == expectedRecord.m_knots.size())
-      checkSameKnots(written.front().m_knots, expectedRecord.m_knots);
-    CHECK(written.front().m_weights.size() == expectedRecord.m_weights.size());
-    if (written.front().m_weights.size() == expectedRecord.m_weights.size())
-      CHECK(written.front().m_weights == expectedRecord.m_weights);
+    for (const auto &[format, suffix] : formats) {
+      INFO(suffix);
+      const std::string path =
+          tempPath("knot-edit-" + edit.name + "-" + suffix);
+      std::remove(path.c_str());
+      {
+        RS_FilterDXFRW writer;
+        REQUIRE(writer.fileExport(sourceGraphic, QString::fromStdString(path),
+                                  format));
+      }
+      const std::string outputHash = sha256File(path);
+      RS_Graphic reopened;
+      std::vector<SplineRecord> written;
+      importFile(reopened, path,
+                 format == RS2::FormatDXFRW ? RS2::FormatDXFRW
+                                             : RS2::FormatDWG,
+                 &written);
+      REQUIRE(written.size() == 1);
+      INFO(suffix << " SHA-256 " << outputHash);
+      const bool rawNetMarkerExpected = edit.name == "noncanonical-tail";
+      const auto markerVersions = splineRawNetMarkerVersions(written.front());
+      if (rawNetMarkerExpected)
+        CHECK(markerVersions == std::vector<std::int32_t>{1});
+      else
+        CHECK(markerVersions.empty());
+      CHECK(std::any_of(written.front().m_extData.begin(),
+                        written.front().m_extData.end(),
+                        [](const auto &tag) {
+                          return tag && tag->code() == 1001 &&
+                                 tag->type() == DRW_Variant::STRING &&
+                                 tag->content.s &&
+                                 *tag->content.s == "FOREIGN_SPLINE_APP";
+                        }));
+      if (rawNetMarkerExpected && format == RS2::FormatDXFRW) {
+        std::ifstream saved(path, std::ios::binary);
+        const std::string savedBytes{std::istreambuf_iterator<char>{saved},
+                                     std::istreambuf_iterator<char>{}};
+        std::string normalizedSavedBytes = savedBytes;
+        normalizedSavedBytes.erase(
+            std::remove(normalizedSavedBytes.begin(), normalizedSavedBytes.end(),
+                        '\r'),
+            normalizedSavedBytes.end());
+        const auto trim = [](std::string value) {
+          const auto first = std::find_if_not(
+              value.begin(), value.end(), [](unsigned char ch) {
+                return std::isspace(ch) != 0;
+              });
+          const auto last = std::find_if_not(
+              value.rbegin(), value.rend(), [](unsigned char ch) {
+                return std::isspace(ch) != 0;
+              }).base();
+          return first < last ? std::string(first, last) : std::string{};
+        };
+        std::istringstream lines(normalizedSavedBytes);
+        std::vector<std::pair<int, std::string>> groups;
+        std::string codeLine;
+        std::string valueLine;
+        while (std::getline(lines, codeLine) &&
+               std::getline(lines, valueLine)) {
+          try {
+            groups.emplace_back(std::stoi(trim(codeLine)), trim(valueLine));
+          } catch (const std::exception &) {
+            groups.emplace_back(-1, trim(valueLine));
+          }
+        }
+        bool registeredAppId = false;
+        for (std::size_t i = 0; i + 1 < groups.size(); ++i) {
+          if (groups[i] != std::pair<int, std::string>{0, "TABLE"} ||
+              groups[i + 1] != std::pair<int, std::string>{2, "APPID"})
+            continue;
+          for (std::size_t j = i + 2;
+               j < groups.size() &&
+               groups[j] != std::pair<int, std::string>{0, "ENDTAB"};
+               ++j) {
+            registeredAppId = registeredAppId ||
+                groups[j] == std::pair<int, std::string>{
+                                 2, "LIBRECAD_SPLINE_RAW_NET"};
+          }
+        }
+        bool serializedMarker = false;
+        for (std::size_t i = 0; i + 1 < groups.size(); ++i) {
+          serializedMarker = serializedMarker ||
+              (groups[i] == std::pair<int, std::string>{
+                                1001, "LIBRECAD_SPLINE_RAW_NET"} &&
+               groups[i + 1] == std::pair<int, std::string>{1070, "1"});
+        }
+        CHECK(registeredAppId);
+        CHECK(serializedMarker);
+      }
+      CHECK((written.front().m_flags & 0x3) == 0x3);
+      CHECK(written.front().m_degree == expectedRecord.m_degree);
+      CHECK(written.front().m_controlPoints.size() ==
+            expectedRecord.m_controlPoints.size());
+      if (written.front().m_controlPoints.size() ==
+          expectedRecord.m_controlPoints.size())
+        checkSameVectors(written.front().m_controlPoints,
+                         expectedRecord.m_controlPoints);
+      CHECK(written.front().m_knots.size() == expectedRecord.m_knots.size());
+      if (written.front().m_knots.size() == expectedRecord.m_knots.size())
+        checkSameKnots(written.front().m_knots, expectedRecord.m_knots);
+      CHECK(written.front().m_weights.size() == expectedRecord.m_weights.size());
+      if (written.front().m_weights.size() == expectedRecord.m_weights.size())
+        CHECK(written.front().m_weights == expectedRecord.m_weights);
 
-    RS_Spline *received = onlySpline(reopened);
-    CHECK(received->validate());
-    CHECK(received->count() > 0);
-    CHECK(received->getData().type == sourceData.type);
-    CHECK(received->getData().m_closedFlag == sourceData.m_closedFlag);
-    CHECK(received->getData().m_periodicFlag == sourceData.m_periodicFlag);
-    CHECK(received->getData().controlPoints.size() ==
-          sourceData.controlPoints.size());
-    if (received->getData().controlPoints.size() ==
-        sourceData.controlPoints.size())
-      checkSameVectors(received->getData().controlPoints,
-                       sourceData.controlPoints);
-    CHECK(received->getData().knotslist.size() == sourceData.knotslist.size());
-    if (received->getData().knotslist.size() == sourceData.knotslist.size())
-      checkSameKnots(received->getData().knotslist, sourceData.knotslist);
-    CHECK(received->getData().weights == sourceData.weights);
-    CHECK(received->count() == source->count());
-    CHECK(received->getMin().distanceTo(source->getMin()) < 1e-9);
-    CHECK(received->getMax().distanceTo(source->getMax()) < 1e-9);
-    CHECK(curveDistance(expectedCurve, splineCurve(*received, 4000)) < 1e-9);
-    for (const double parameter : splineProbeParameters(sourceData)) {
-      const RS_Vector expected =
-          RS_Spline::evaluateNURBS(sourceData, parameter);
-      const RS_Vector actual = received->getPointAt(parameter);
-      REQUIRE(expected.valid);
-      REQUIRE(actual.valid);
-      CHECK(actual.distanceTo(expected) < 1e-9);
+      RS_Spline *received = onlySpline(reopened);
+      CHECK(received->validate());
+      CHECK(received->count() > 0);
+      CHECK(received->getData().type == sourceData.type);
+      CHECK(received->getData().m_closedFlag == sourceData.m_closedFlag);
+      CHECK(received->getData().m_periodicFlag == sourceData.m_periodicFlag);
+      CHECK(received->getData().controlPoints.size() ==
+            sourceData.controlPoints.size());
+      if (received->getData().controlPoints.size() ==
+          sourceData.controlPoints.size())
+        checkSameVectors(received->getData().controlPoints,
+                         sourceData.controlPoints);
+      CHECK(received->getData().knotslist.size() == sourceData.knotslist.size());
+      if (received->getData().knotslist.size() == sourceData.knotslist.size())
+        checkSameKnots(received->getData().knotslist, sourceData.knotslist);
+      CHECK(received->getData().weights == sourceData.weights);
+      CHECK(received->count() == source->count());
+      CHECK(received->getMin().distanceTo(source->getMin()) < 1e-9);
+      CHECK(received->getMax().distanceTo(source->getMax()) < 1e-9);
+      CHECK(curveDistance(expectedCurve, splineCurve(*received, 4000)) < 1e-9);
+      for (const double parameter : splineProbeParameters(sourceData)) {
+        const RS_Vector expected =
+            RS_Spline::evaluateNURBS(sourceData, parameter);
+        const RS_Vector actual = received->getPointAt(parameter);
+        REQUIRE(expected.valid);
+        REQUIRE(actual.valid);
+        CHECK(actual.distanceTo(expected) < 1e-9);
+      }
+      std::filesystem::remove(path);
     }
-    std::filesystem::remove(path);
+  }
+}
+
+TEST_CASE("Closed spline raw-net marker requires one supported complete group",
+          "[dxf][filter][spline][xdata][roundtrip]") {
+  ensureSettings();
+  const RS_SplineData data = noncanonicalWrappedRationalData();
+  SplineRecord raw;
+  raw.m_flags = 0x3;
+  raw.m_degree = static_cast<int>(data.degree);
+  raw.m_controlPoints = data.controlPoints;
+  raw.m_knots = data.knotslist;
+  raw.m_weights = data.weights;
+  const std::vector<DRW_Variant> foreign{
+      DRW_Variant(1001, std::string{"FOREIGN_SPLINE_APP"}),
+      DRW_Variant(1000, std::string{"preserve-this"})};
+  struct MarkerCase {
+    std::string name;
+    std::vector<DRW_Variant> marker;
+    bool supported;
+  };
+  const std::vector<MarkerCase> cases{
+      {"unmarked", {}, false},
+      {"supported", {DRW_Variant(1001, std::string{"LIBRECAD_SPLINE_RAW_NET"}),
+                      DRW_Variant(1070, std::int32_t{1})},
+       true},
+      {"unknown-version",
+       {DRW_Variant(1001, std::string{"LIBRECAD_SPLINE_RAW_NET"}),
+        DRW_Variant(1070, std::int32_t{2})},
+       false},
+      {"malformed-payload",
+       {DRW_Variant(1001, std::string{"LIBRECAD_SPLINE_RAW_NET"}),
+        DRW_Variant(1000, std::string{"1"})},
+       false},
+      {"duplicate",
+       {DRW_Variant(1001, std::string{"LIBRECAD_SPLINE_RAW_NET"}),
+        DRW_Variant(1070, std::int32_t{1}),
+        DRW_Variant(1001, std::string{"LIBRECAD_SPLINE_RAW_NET"}),
+        DRW_Variant(1070, std::int32_t{1})},
+       false},
+  };
+  for (const MarkerCase &marker : cases) {
+    INFO(marker.name);
+    SplineRecord source = raw;
+    for (const DRW_Variant &tag : foreign)
+      source.m_extData.push_back(std::make_shared<DRW_Variant>(tag));
+    for (const DRW_Variant &tag : marker.marker)
+      source.m_extData.push_back(std::make_shared<DRW_Variant>(tag));
+    RS_Graphic graphic;
+    std::vector<SplineRecord> captured;
+    importDxf(graphic, source, "raw-net-marker-" + marker.name, &captured);
+    REQUIRE(captured.size() == 1);
+    RS_Spline *received = onlySpline(graphic);
+    REQUIRE(received->validate());
+    CHECK(received->count() > 0);
+    CHECK(received->getData().type == RS_SplineData::SplineType::WrappedClosed);
+    if (marker.supported) {
+      CHECK(received->getData().controlPoints.size() ==
+            data.controlPoints.size());
+      CHECK(received->getData().knotslist == data.knotslist);
+      CHECK(received->getData().weights == data.weights);
+      CHECK(curveDistance(exactCurve(raw, 2000), splineCurve(*received, 2000)) <
+            1e-9);
+    } else {
+      // The unsupported marker leaves the established legacy import policy
+      // in force, including its periodic rewrap of this ambiguous record.
+      CHECK(received->getData().controlPoints.size() ==
+            data.controlPoints.size() + data.degree);
+      CHECK(received->getData().knotslist.size() ==
+            data.knotslist.size() + data.degree);
+    }
+    CHECK(std::any_of(received->getDrwExtData().begin(),
+                      received->getDrwExtData().end(),
+                      [](const auto &tag) {
+                        return tag && tag->code() == 1001 &&
+                               tag->type() == DRW_Variant::STRING &&
+                               tag->content.s &&
+                               *tag->content.s == "FOREIGN_SPLINE_APP";
+                      }));
   }
 }
 
