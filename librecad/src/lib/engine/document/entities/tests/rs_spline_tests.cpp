@@ -268,6 +268,189 @@ TEST_CASE("Spline transforms snapshot arguments that alias their own geometry",
     CHECK(actual.getData().fitEndTangent.y == expected->getData().fitEndTangent.y);
 }
 
+TEST_CASE("RS_Spline mirror preserves wrapped fit data and reflects its locus",
+          "[RS_Spline][mirror][wrapped]") {
+    const auto reflectAcrossXAxis = [](const RS_Vector& point) {
+        return RS_Vector{point.x, -point.y, point.z};
+    };
+    const auto checkMirror = [&](const RS_SplineData& data, const bool closed,
+                                 const bool requireContinuousSeam) {
+        RS_Spline source{nullptr, data};
+        RS_Spline mirrored{nullptr, data};
+        REQUIRE(source.validate());
+        REQUIRE(source.count() > 0);
+        REQUIRE(source.isClosed() == closed);
+
+        const RS_SplineData before = source.getData();
+        const RS_Vector beforeMin = source.getMin();
+        const RS_Vector beforeMax = source.getMax();
+        double start = 0.0;
+        double end = 0.0;
+        REQUIRE(source.getParameterDomain(start, end));
+        REQUIRE(start < end);
+
+        mirrored.mirror({0.0, 0.0}, {1.0, 0.0});
+
+        REQUIRE(mirrored.validate());
+        CHECK(mirrored.isClosed() == source.isClosed());
+        CHECK(mirrored.getData().degree == before.degree);
+        CHECK(mirrored.getData().type == before.type);
+        CHECK(mirrored.getData().savedOpenType == before.savedOpenType);
+        CHECK(mirrored.getData().m_closedFlag == before.m_closedFlag);
+        CHECK(mirrored.getData().m_periodicFlag == before.m_periodicFlag);
+        CHECK(sameDoublesBits(mirrored.getData().knotslist, before.knotslist));
+        CHECK(sameDoublesBits(mirrored.getData().savedOpenKnots,
+                              before.savedOpenKnots));
+        CHECK(sameDoublesBits(mirrored.getData().weights, before.weights));
+        CHECK(mirrored.getData().fitTangentsConstrained ==
+              before.fitTangentsConstrained);
+        CHECK(sameDoubleBits(mirrored.getData().fitTolerance,
+                             before.fitTolerance));
+        CHECK(compareVector(mirrored.getMin(),
+                            {beforeMin.x, -beforeMax.y, beforeMin.z}, 1e-9));
+        CHECK(compareVector(mirrored.getMax(),
+                            {beforeMax.x, -beforeMin.y, beforeMax.z}, 1e-9));
+
+        REQUIRE(mirrored.getData().controlPoints.size() ==
+                before.controlPoints.size());
+        for (size_t i = 0; i < before.controlPoints.size(); ++i) {
+            CHECK(compareVector(mirrored.getData().controlPoints[i],
+                                reflectAcrossXAxis(before.controlPoints[i]),
+                                1e-12));
+        }
+        REQUIRE(mirrored.getData().fitPoints.size() == before.fitPoints.size());
+        for (size_t i = 0; i < before.fitPoints.size(); ++i) {
+            CHECK(compareVector(mirrored.getData().fitPoints[i],
+                                reflectAcrossXAxis(before.fitPoints[i]), 1e-12));
+        }
+        CHECK(compareVector(mirrored.getData().fitStartTangent,
+                            reflectAcrossXAxis(before.fitStartTangent), 1e-12));
+        CHECK(compareVector(mirrored.getData().fitEndTangent,
+                            reflectAcrossXAxis(before.fitEndTangent), 1e-12));
+
+        if (closed) {
+            const size_t degree = before.degree;
+            REQUIRE(before.controlPoints.size() > 2 * degree);
+            for (size_t i = 0; i < degree; ++i) {
+                CHECK(samePointBits(mirrored.getData().controlPoints[i],
+                                    mirrored.getData().controlPoints[
+                                        mirrored.getData().controlPoints.size() -
+                                        degree + i]));
+            }
+        }
+
+        double mirroredStart = 0.0;
+        double mirroredEnd = 0.0;
+        REQUIRE(mirrored.getParameterDomain(mirroredStart, mirroredEnd));
+        CHECK(sameDoubleBits(mirroredStart, start));
+        CHECK(sameDoubleBits(mirroredEnd, end));
+
+        std::vector<double> samples{start, end};
+        for (size_t i = 0; i + 1 < before.knotslist.size(); ++i) {
+            const double left = std::max(start, before.knotslist[i]);
+            const double right = std::min(end, before.knotslist[i + 1]);
+            if (right <= left) {
+                continue;
+            }
+            samples.push_back(std::nextafter(left, right));
+            samples.push_back((left + right) * 0.5);
+            samples.push_back(std::nextafter(right, left));
+
+            LC_CurveJet sourceJet;
+            LC_CurveJet mirroredJet;
+            const double middle = (left + right) * 0.5;
+            REQUIRE(source.tryEvaluateJet(middle,
+                                          LC_CurveEvaluationSide::Interior,
+                                          sourceJet));
+            REQUIRE(mirrored.tryEvaluateJet(middle,
+                                            LC_CurveEvaluationSide::Interior,
+                                            mirroredJet));
+            CHECK(compareVector(mirroredJet.first,
+                                reflectAcrossXAxis(sourceJet.first),
+                                1e-8 * std::max(1.0, sourceJet.first.magnitude())));
+        }
+        for (size_t i = 1; i < before.knotslist.size(); ++i) {
+            const double knot = before.knotslist[i];
+            if (knot == before.knotslist[i - 1] && knot > start && knot < end) {
+                samples.push_back(std::nextafter(knot, start));
+                samples.push_back(std::nextafter(knot, end));
+            }
+        }
+
+        for (const double parameter : samples) {
+            const RS_Vector originalPoint = source.getPointAt(parameter);
+            const RS_Vector mirroredPoint = mirrored.getPointAt(parameter);
+            INFO("parameter " << parameter);
+            REQUIRE(originalPoint.valid);
+            REQUIRE(mirroredPoint.valid);
+            CHECK(compareVector(mirroredPoint,
+                                reflectAcrossXAxis(originalPoint), 1e-9));
+        }
+
+        if (closed) {
+            const RS_Vector sourceSeamStart = source.getPointAt(start);
+            const RS_Vector sourceSeamEnd = source.getPointAt(end);
+            const RS_Vector mirrorSeamStart = mirrored.getPointAt(start);
+            const RS_Vector mirrorSeamEnd = mirrored.getPointAt(end);
+            REQUIRE(sourceSeamStart.valid);
+            REQUIRE(sourceSeamEnd.valid);
+            REQUIRE(mirrorSeamStart.valid);
+            REQUIRE(mirrorSeamEnd.valid);
+            const double sourceGap =
+                sourceSeamStart.distanceTo(sourceSeamEnd);
+            const double mirroredGap =
+                mirrorSeamStart.distanceTo(mirrorSeamEnd);
+            INFO("closed seam interval [" << start << ", " << end
+                 << "]: source gap=" << sourceGap
+                 << ", mirrored gap=" << mirroredGap);
+            if (requireContinuousSeam) {
+                CHECK(sourceGap <= 1e-9);
+                CHECK(mirroredGap <= 1e-9);
+            } else {
+                CHECK(mirroredGap == Approx(sourceGap).margin(1e-9));
+            }
+        }
+
+        requireRebuilt(mirrored);
+        REQUIRE(mirrored.count() == source.count());
+        for (unsigned i = 0; i < source.count(); ++i) {
+            CHECK(compareVector(mirrored.entityAt(i)->getStartpoint(),
+                                reflectAcrossXAxis(
+                                    source.entityAt(i)->getStartpoint()),
+                                1e-9));
+            CHECK(compareVector(mirrored.entityAt(i)->getEndpoint(),
+                                reflectAcrossXAxis(
+                                    source.entityAt(i)->getEndpoint()),
+                                1e-9));
+        }
+    };
+
+    SECTION("wrapped rational fit retains aliases and constrained tangents") {
+        const RS_SplineData data = makeCanonicalWrappedData();
+        REQUIRE(data.fitTangentsConstrained);
+        REQUIRE_FALSE(data.weights.empty());
+        checkMirror(data, true, true);
+    }
+
+    SECTION("wrapped repeated-knot fit preserves both one-sided loci") {
+        const RS_SplineData data = makeNoncanonicalWrappedData();
+        REQUIRE(data.fitTangentsConstrained);
+        REQUIRE_FALSE(data.weights.empty());
+        checkMirror(data, true, false);
+    }
+
+    SECTION("open spline retains source closed and periodic flags") {
+        const std::unique_ptr<RS_Spline> open = makeCubic(false);
+        RS_SplineData data = open->getData();
+        data.savedOpenType = data.type;
+        data.savedOpenKnots = data.knotslist;
+        data.m_closedFlag = true;
+        data.m_periodicFlag = true;
+        CHECK(data.type == RS_SplineData::SplineType::ClampedOpen);
+        checkMirror(data, false, false);
+    }
+}
+
 TEST_CASE("Unchanged controls and transforms preserve spline fit definitions", "[RS_Spline][fit-points]")
 {
     RS_Spline spline(nullptr, RS_SplineData(3, false));
