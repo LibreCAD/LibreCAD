@@ -36,7 +36,8 @@ the product as implemented. The numbered gates track the remaining work.
 | Draft PR #3193, before rebase | `00a316a7b` (parent `e9f34e45b`) | Head confirmed through GitHub immediately before rebase; base was `b7bd6b692804bb657b050c6a5652a231d3b566b6`. |
 | Rebased code candidate, local | `52825ab20` (parent `acbc4167f`) | Rebased with `--rebase-merges` onto the freshly fetched master `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`. Local verification is complete; force-with-lease publication is pending. |
 | Draft PR #3193, rebased code published | `474a6124d` (parent `52825ab20`) | First published code head after the rebase; the following plan-only commits update its ledger. |
-| Latest recorded plan/PR head before S2.a/S2.b | `04fe0a79e9f46c88454afac441010d109eeeeed3` (parent `b4a87807c96921d98f432b6d79c38b34f1d40d81`) | Plan-only update added the per-commit ledger rule. This is the implementation packet's entry head; its progress row is recorded below. Exact-head CI and final-candidate validation remain pending. |
+| S2.a/S2.b packet entry PR head | `04fe0a79e9f46c88454afac441010d109eeeeed3` (parent `b4a87807c96921d98f432b6d79c38b34f1d40d81`) | Plan-only update added the per-commit ledger rule. This is the implementation packet's entry head. |
+| Latest PR #3193 head | `9c57e4383d0b63e44d49cca897e78b8597cb554a` (parent `04fe0a79e9f46c88454afac441010d109eeeeed3`) | Pushed S2.a/S2.b display component fix and regressions. Scoped sanitizer evidence is recorded below; exact-head CI and final-candidate validation remain pending. |
 | Pre-rebase backup ref | `00a316a7b40cc11627798c28fbb931d72c5a12fd` | Preserved locally as `codex/offset-2961-pre-rebase-00a316a7` for SHA mapping and rollback. |
 | Desktop worktree | `5741be24282fcb47ea920fad24f45653fa75dea1` | Ancestor of the PR head. Its local remote-tracking branch is at the intermediate `8e2b74571`; do not use it as the implementation checkout. |
 | GitHub master | `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` | Freshly fetched from GitHub on 2026-12-01 for this rebase. |
@@ -179,7 +180,8 @@ candidate validation remain pending.
 | `3f701e5fe` / `474a6124d` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 3/9 (33.3%) | **4/63 (6.3%)** | No milestone change. Recorded publication of the rebased candidate and closed F1.c. Exact-head CI and final-candidate validation remain open. |
 | `b4a87807c` / `3f701e5fe` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 3/9 (33.3%) | **4/63 (6.3%)** | No milestone change. Added 28 ordered implementation packets, S2 display break contract and witnesses, and a complete per-commit progress template. `git diff --check` passed; no tests run for this plan-only change. |
 | `04fe0a79e9f46c88454afac441010d109eeeeed3` / `b4a87807c96921d98f432b6d79c38b34f1d40d81` — pushed plan update | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 1/9 (11.1%) | 0/12 (0.0%) | 3/9 (33.3%) | **4/63 (6.3%)** | No milestone change. Added the full progress-after-every-commit rule and template. This is the S2.a/S2.b entry head. |
-| `{S2.a/S2.b implementation SHA; added in next plan edit}` / `04fe0a79e9f46c88454afac441010d109eeeeed3` — pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 3/9 (33.3%) | 0/12 (0.0%) | 3/9 (33.3%) | **6/63 (9.5%)** | Completed S2.a and S2.b. Scoped e447 ASan/UBSan overlay: `[display-break]` 178 assertions/2 cases and `[RS_Spline]` 1,371/37 passed; `[lc-offsetcurve][types]` 49,675 assertions/49 cases/1 existing skip; `[curve-offset][entity]` 2,028/9; focused worker cache case 150/1. Leak detection disabled; exact-head CI pending. |
+| `9c57e4383d0b63e44d49cca897e78b8597cb554a` / `04fe0a79e9f46c88454afac441010d109eeeeed3` — pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 3/9 (33.3%) | 0/12 (0.0%) | 3/9 (33.3%) | **6/63 (9.5%)** | Completed S2.a and S2.b. Scoped e447 ASan/UBSan overlay: `[display-break]` 178 assertions/2 cases and `[RS_Spline]` 1,371/37 passed; `[lc-offsetcurve][types]` 49,675 assertions/49 cases/1 existing skip; `[curve-offset][entity]` 2,028/9; focused worker cache case 150/1. Leak detection disabled; exact-head CI pending. |
+| `{plan-only ledger update SHA; added in next plan edit}` / `9c57e4383d0b63e44d49cca897e78b8597cb554a` — local then pushed | 0/9 (0.0%) | 0/9 (0.0%) | 0/9 (0.0%) | 0/6 (0.0%) | 0/24 (0.0%) | 3/9 (33.3%) | 0/12 (0.0%) | 3/9 (33.3%) | **6/63 (9.5%)** | No milestone change. Recorded the full S2 implementation SHA and made the remaining-packet register current; no tests run for this documentation-only commit. Reuses the S2 sanitizer evidence above. |
 
 **After every accepted commit:** include a `Progress after this commit:` line
 in the commit body naming completed, reopened or unchanged milestone IDs and
@@ -725,9 +727,9 @@ published with a lease against the verified old head. GitHub confirmed PR head
 `474a6124dd80ff5ce75a6849ef56abe902743598`, base
 `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`, open/draft and mergeable. The
 subsequent plan-only commits `3f701e5fe`, `b4a87807c` and `04fe0a79e` updated
-the published ledger without changing code. The S2 implementation commit is
-recorded in the milestone ledger with its full SHA added by the next plan edit;
-exact-head CI and final-candidate validation remain open.
+the published ledger without changing code. Commit
+`9c57e4383d0b63e44d49cca897e78b8597cb554a` is the latest pushed PR head and
+completes S2.a/S2.b. Exact-head CI and final-candidate validation remain open.
 
 At `f5c11e8a1`, all five push-triggered Pixi jobs and Linux, Windows x64 and
 Windows ARM64 DWG/DXF jobs passed, including worker relocation. The retained
