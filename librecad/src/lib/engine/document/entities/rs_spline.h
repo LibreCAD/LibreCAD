@@ -405,14 +405,17 @@ public:
                           double signedDistance) const;
 
   /**
-   * The vertices of a polyline within @p tolerance of the curve, independent
-   * of the segments it is drawn with. Each chord lies in one knot span, and a
-   * chord over a parameter interval of length h strays at most h^2 / 8 times
-   * the largest |C''| there, which tryBoundJet() bounds.
-   * @return false, with @p vertices empty, if the curve cannot be bounded or
+   * The vertices of component polylines within @p tolerance of the curve,
+   * independent of the segments it is drawn with. Components split at every
+   * knot whose one-sided points differ. Each chord lies in one knot span, and
+   * a chord over a parameter interval of length h strays at most h^2 / 8 times
+   * the largest |C''| there, which tryBoundJet() bounds. The vertex limit
+   * counts all component vertices, including both sides of a discontinuity.
+   * @return false, with @p components empty, if the curve cannot be bounded or
    *         needs more than @p maxVertices vertices.
    */
-  bool tryStroke(double tolerance, size_t maxVertices, std::vector<RS_Vector> &vertices) const;
+  bool tryStroke(double tolerance, size_t maxVertices,
+                 std::vector<std::vector<RS_Vector>> &components) const;
 
   friend class RS_FilterDXFRW;
   friend class LC_OffsetCreationSources;

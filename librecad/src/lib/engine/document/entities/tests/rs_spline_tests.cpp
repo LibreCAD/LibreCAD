@@ -1606,8 +1606,10 @@ TEST_CASE("RS_Spline::tryStroke bounds each chord by the second derivative", "[s
     polygon.controlPoints = {{0, 0}, {3, 1}, {5, -2}, {9, 4}};
     polygon.knotslist = {0, 0, 1, 2, 3, 3};
     polygon.weights.assign(4, 1.0);
-    std::vector<RS_Vector> vertices;
-    REQUIRE(RS_Spline(nullptr, polygon).tryStroke(1e-3, 100, vertices));
+    std::vector<std::vector<RS_Vector>> components;
+    REQUIRE(RS_Spline(nullptr, polygon).tryStroke(1e-3, 100, components));
+    REQUIRE(components.size() == 1);
+    const auto& vertices = components.front();
     REQUIRE(vertices.size() == 4);
     for (size_t i = 0; i < 4; ++i) {
         CHECK(vertices[i].distanceTo(polygon.controlPoints[i]) < 1e-12);
@@ -1622,19 +1624,21 @@ TEST_CASE("RS_Spline::tryStroke bounds each chord by the second derivative", "[s
     parabola.weights.assign(3, 1.0);
     const RS_Spline arc(nullptr, parabola);
     const double tolerance = 1e-3;
-    REQUIRE(arc.tryStroke(tolerance, 1000, vertices));
-    CHECK(vertices.size() > 2);
-    for (size_t i = 1; i < vertices.size(); ++i) {
-        CHECK(std::abs(vertices[i].y - vertices[i].x * vertices[i].x) < 1e-12);
-        const double h = (vertices[i].x - vertices[i - 1].x) / 2.0; // in parameter
+    REQUIRE(arc.tryStroke(tolerance, 1000, components));
+    REQUIRE(components.size() == 1);
+    CHECK(components.front().size() > 2);
+    const auto& arcVertices = components.front();
+    for (size_t i = 1; i < arcVertices.size(); ++i) {
+        CHECK(std::abs(arcVertices[i].y - arcVertices[i].x * arcVertices[i].x) < 1e-12);
+        const double h = (arcVertices[i].x - arcVertices[i - 1].x) / 2.0; // in parameter
         CHECK(h * h <= tolerance);
     }
 
     // past the vertex limit, or with no usable tolerance: nothing
-    CHECK_FALSE(arc.tryStroke(tolerance, 3, vertices));
-    CHECK(vertices.empty());
-    CHECK_FALSE(arc.tryStroke(0.0, 1000, vertices));
-    CHECK_FALSE(arc.tryStroke(std::nan(""), 1000, vertices));
+    CHECK_FALSE(arc.tryStroke(tolerance, 3, components));
+    CHECK(components.empty());
+    CHECK_FALSE(arc.tryStroke(0.0, 1000, components));
+    CHECK_FALSE(arc.tryStroke(std::nan(""), 1000, components));
 }
 
 TEST_CASE("RS_Spline::tryStroke starts a span after a break at its own point", "[spline][jet][RS_Spline]") {
@@ -1645,11 +1649,13 @@ TEST_CASE("RS_Spline::tryStroke starts a span after a break at its own point", "
     broken.weights.assign(4, 1.0);
     const RS_Spline spline(nullptr, broken);
     REQUIRE(spline.validate());
-    std::vector<RS_Vector> vertices;
-    REQUIRE(spline.tryStroke(1e-3, 100, vertices));
-    REQUIRE(vertices.size() == 4);
-    CHECK(vertices[1].distanceTo(RS_Vector{4, 0}) < 1e-12);
-    CHECK(vertices[2].distanceTo(RS_Vector{4, 3}) < 1e-12);
+    std::vector<std::vector<RS_Vector>> components;
+    REQUIRE(spline.tryStroke(1e-3, 100, components));
+    REQUIRE(components.size() == 2);
+    REQUIRE(components[0].size() == 2);
+    REQUIRE(components[1].size() == 2);
+    CHECK(components[0].back().distanceTo(RS_Vector{4, 0}) < 1e-12);
+    CHECK(components[1].front().distanceTo(RS_Vector{4, 3}) < 1e-12);
 }
 
 TEST_CASE("RS_Spline display and hit testing preserve discontinuities",

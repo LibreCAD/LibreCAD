@@ -710,6 +710,24 @@ RS_SplineData wavyData() {
     return d;
 }
 
+/** A degree-one open spline whose exact stroke has this many vertices. */
+RS_SplineData linearSplineWithVertexCount(const size_t vertexCount) {
+    RS_SplineData data(1, false);
+    data.controlPoints.reserve(vertexCount);
+    for (size_t i = 0; i < vertexCount; ++i) {
+        data.controlPoints.emplace_back(static_cast<double>(i), 0.0);
+    }
+    data.knotslist = {0.0, 0.0};
+    for (size_t i = 1; i + 1 < vertexCount; ++i) {
+        data.knotslist.push_back(static_cast<double>(i));
+    }
+    const double last = static_cast<double>(vertexCount - 1);
+    data.knotslist.push_back(last);
+    data.knotslist.push_back(last);
+    data.weights.assign(vertexCount, 1.0);
+    return data;
+}
+
 } // namespace
 
 TEST_CASE("The offset engine's spline comes back from DXF and DWG as the curve it validated",
@@ -1037,32 +1055,71 @@ TEST_CASE("R12 writes a closed or rational spline within the export tolerance", 
     }
 }
 
-TEST_CASE("A spline R12 cannot hold within its vertex limit refuses publication",
+TEST_CASE("R12 accepts a spline at its exact vertex limit",
           "[curve-offset][d1][persistence][r12]") {
-    RS_SplineData zigzag(3, false);
-    const int count = 1000;
-    for (int i = 0; i < count; ++i) {
-        zigzag.controlPoints.emplace_back(i / static_cast<double>(count), (i % 2 == 0) ? 0.0 : 1.0);
-    }
-    zigzag.knotslist = {0, 0, 0, 0};
-    for (int k = 1; k <= count - 4; ++k) {
-        zigzag.knotslist.push_back(k);
-    }
-    zigzag.knotslist.insert(zigzag.knotslist.end(), 4, count - 3.0);
-    zigzag.weights.assign(count, 1.0);
-    REQUIRE(RS_Spline(nullptr, zigzag).validate());
+    constexpr size_t limit = 32767;
+    const RS_SplineData data = linearSplineWithVertexCount(limit);
+    REQUIRE(RS_Spline(nullptr, data).validate());
 
     ensureSettings();
-    // An unbounded display substitute is not the requested approximation.
-    // Refusal must preserve both an existing file and an absent destination.
+    RS_Graphic reloaded;
+    bool exported = false;
+    const std::vector<RS_Polyline*> polylines =
+        r12RoundTrip(reloaded, {data}, "r12_exact_vertex_limit.dxf", exported);
+    REQUIRE(exported);
+    REQUIRE(polylines.size() == 1);
+    CHECK(polylineVertices(*polylines.front()).size() == limit);
+}
+
+TEST_CASE("R12 refuses a discontinuous spline without publishing a partial file",
+          "[curve-offset][d1][persistence][r12]") {
+    RS_SplineData broken(1, false);
+    broken.controlPoints = {{0, 0}, {4, 0}, {4, 3}, {8, 3}};
+    broken.knotslist = {0, 0, 1, 1, 2, 2};
+    broken.weights.assign(4, 1.0);
+    REQUIRE(RS_Spline(nullptr, broken).validate());
+
+    ensureSettings();
+    lc::test::OutputDirectory directory("spline_r12_discontinuity_refusal");
+    const auto file = directory.file("existing.dxf");
+    const std::string original = "existing drawing bytes\n";
+    {
+        std::ofstream stream(file, std::ios::binary);
+        stream << original;
+        stream.close();
+        REQUIRE(stream.good());
+    }
+    RS_Graphic graphic;
+    auto* prior = new RS_Line(&graphic, RS_Vector{-10, -10}, RS_Vector{10, -10});
+    graphic.addEntity(prior);
+    auto* spline = new RS_Spline(&graphic, broken);
+    graphic.addEntity(spline);
+    RS_FilterDXFRW filter;
+    CHECK_FALSE(filter.fileExport(graphic, QString::fromStdString(file.string()), RS2::FormatDXFRW12));
+    CHECK(lc::test::fileBytes(file) == original);
+    CHECK(graphic.entityAt(0) == prior);
+    CHECK(graphic.entityAt(1) == spline);
+}
+
+TEST_CASE("R12 refuses a spline above its vertex limit without partial publication",
+          "[curve-offset][d1][persistence][r12]") {
+    constexpr size_t limit = 32767;
+    const RS_SplineData tooMany = linearSplineWithVertexCount(limit + 1);
+    REQUIRE(RS_Spline(nullptr, tooMany).validate());
+
+    ensureSettings();
+    // Even after an ordinary entity has entered the staged file, a refusal
+    // must preserve both an existing destination and an absent one.
     lc::test::OutputDirectory directory("spline_r12_limit_refusal");
     RS_Graphic graphic;
-    auto* spline = new RS_Spline(&graphic, zigzag);
+    auto* prior = new RS_Line(&graphic, RS_Vector{-10, -10}, RS_Vector{10, -10});
+    graphic.addEntity(prior);
+    auto* spline = new RS_Spline(&graphic, tooMany);
     graphic.addEntity(spline);
     const auto fingerprint = RS_Spline::geometryFingerprint(spline->getData());
     const auto id = spline->getId();
     const auto children = spline->count();
-    REQUIRE(children > 1);
+    CHECK(children == 0);
     for (const bool existing : {false, true}) {
         CAPTURE(existing);
         const auto file = directory.file(existing ? "existing.dxf" : "absent.dxf");
@@ -1081,7 +1138,8 @@ TEST_CASE("A spline R12 cannot hold within its vertex limit refuses publication"
         CHECK(spline->getId() == id);
         CHECK(spline->getParent() == &graphic);
         CHECK(spline->count() == children);
-        CHECK(graphic.entityAt(0) == spline);
+        CHECK(graphic.entityAt(0) == prior);
+        CHECK(graphic.entityAt(1) == spline);
     }
 }
 

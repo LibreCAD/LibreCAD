@@ -1232,13 +1232,40 @@ bool r12SplineVertices(const RS_Spline &s, bool closed,
   const double floor = 64.0 * std::numeric_limits<double>::epsilon() *
                        std::max(coordinate, std::numeric_limits<double>::min());
   const double tolerance = std::max(kR12SplineRelativeTolerance * size, floor);
+  std::vector<std::vector<RS_Vector>> components;
   if (!std::isfinite(tolerance) ||
-      !s.tryStroke(tolerance, kMaxR12SplineVertices, vertices)) {
+      !s.tryStroke(tolerance, kMaxR12SplineVertices, components) ||
+      components.size() != 1) {
     return false;
   }
-  // a closed POLYLINE repeats no vertex
-  if (closed && vertices.size() > 2 &&
-      vertices.back().distanceTo(vertices.front()) <= tolerance) {
+  vertices = std::move(components.front());
+  // A closed POLYLINE implies a final chord. Allow that only when the spline
+  // seam closes to evaluation precision; the approximation tolerance is not
+  // permission to close a geometrically open curve.
+  if (closed) {
+    if (vertices.size() <= 2) {
+      vertices.clear();
+      return false;
+    }
+    const double seamGap = vertices.back().distanceTo(vertices.front());
+    const auto ulp = [](const double value) {
+      const double above = std::nextafter(value, std::numeric_limits<double>::infinity());
+      const double below = std::nextafter(value, -std::numeric_limits<double>::infinity());
+      double step = 0.0;
+      if (std::isfinite(above)) step = std::max(step, std::abs(above - value));
+      if (std::isfinite(below)) step = std::max(step, std::abs(value - below));
+      return step;
+    };
+    const double coordinateUlp = std::max(
+        {ulp(vertices.front().x), ulp(vertices.front().y),
+         ulp(vertices.back().x), ulp(vertices.back().y)});
+    const double seamTolerance =
+        2.0 * std::max(std::numeric_limits<double>::epsilon() * size, coordinateUlp);
+    if (!std::isfinite(seamGap) || seamGap > seamTolerance) {
+      vertices.clear();
+      return false;
+    }
+    // A closed POLYLINE repeats no vertex.
     vertices.pop_back();
   }
   return true;

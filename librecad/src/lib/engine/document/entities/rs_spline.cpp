@@ -2598,31 +2598,35 @@ bool RS_Spline::tryBoundJetImpl(const double a, const double b, LC_CurveJetBound
 }
 
 bool RS_Spline::tryStroke(const double tolerance, const size_t maxVertices,
-                          std::vector<RS_Vector> &vertices) const {
-  vertices.clear();
+                          std::vector<std::vector<RS_Vector>> &components) const {
+  components.clear();
   const std::vector<double> breaks = getBreakParameters();
   if (breaks.size() < 2 || !std::isfinite(tolerance) || tolerance <= 0.0 || maxVertices < 2) {
     return false;
   }
-  const auto fail = [&vertices] {
-    vertices.clear();
+  const auto fail = [&components] {
+    components.clear();
     return false;
   };
+  size_t vertexCount = 0;
   const auto append = [&](const double t, const LC_CurveEvaluationSide side) {
     LC_CurveJet jet;
-    if (vertices.size() >= maxVertices || !tryEvaluateJet(t, side, jet)) {
+    if (vertexCount >= maxVertices || !tryEvaluateJet(t, side, jet)) {
       return false;
     }
-    vertices.push_back(jet.point);
+    if (components.empty()) {
+      components.emplace_back();
+    }
+    components.back().push_back(jet.point);
+    ++vertexCount;
     return true;
   };
   if (!append(breaks.front(), LC_CurveEvaluationSide::Right)) {
     return fail();
   }
-  // A knot of full multiplicity may break the curve: a span starts at its own
-  // right limit when that is more than jumpSlack away. Chords get the rest.
-  const double jumpSlack = tolerance / 8.0;
-  const double chordTolerance = tolerance - jumpSlack;
+  // A knot may break the curve: put its right limit in a new component when
+  // it differs from the previous span's left limit. Never spend approximation
+  // tolerance by connecting the two sides with a synthetic chord.
   std::vector<std::pair<double, double>> pending;
   for (size_t i = 1; i < breaks.size(); ++i) {
     if (i > 1) {
@@ -2630,9 +2634,11 @@ bool RS_Spline::tryStroke(const double tolerance, const size_t maxVertices,
       if (!tryEvaluateJet(breaks[i - 1], LC_CurveEvaluationSide::Right, start)) {
         return fail();
       }
-      if (start.point.distanceTo(vertices.back()) > jumpSlack &&
-          !append(breaks[i - 1], LC_CurveEvaluationSide::Right)) {
-        return fail();
+      if (start.point != components.back().back()) {
+        components.emplace_back();
+        if (!append(breaks[i - 1], LC_CurveEvaluationSide::Right)) {
+          return fail();
+        }
       }
     }
     pending.assign(1, {breaks[i - 1], breaks[i]});
@@ -2646,7 +2652,7 @@ bool RS_Spline::tryStroke(const double tolerance, const size_t maxVertices,
       const double ddx = std::max(std::abs(bounds.ddx.lo()), std::abs(bounds.ddx.hi()));
       const double ddy = std::max(std::abs(bounds.ddy.lo()), std::abs(bounds.ddy.hi()));
       const double h = b - a;
-      if (h * h / 8.0 * std::hypot(ddx, ddy) > chordTolerance) {
+      if (h * h / 8.0 * std::hypot(ddx, ddy) > tolerance) {
         const double mid = a + 0.5 * h;
         if (!(mid > a && mid < b)) {
           return fail(); // no parameter left to split
