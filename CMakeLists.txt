@@ -4610,6 +4610,20 @@ if (BUILD_TESTS)
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS spline-fit-budget TIMEOUT 120)
+        add_test(NAME librecad_splinepoints_high_origin_tests
+            COMMAND $<TARGET_FILE:librecad_hatch_tests>
+                "[LC_SplinePoints][nearest-parameter][high-origin]" --reporter compact)
+        set_tests_properties(librecad_splinepoints_high_origin_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS spline-fit-budget TIMEOUT 120)
+        add_test(NAME librecad_offset_fit_binding_snapshot_tests
+            COMMAND $<TARGET_FILE:librecad_offset_creation_publication_tests>
+                "[lc-offsetcurve][creation-sources][fit-seal],[lc-offsetcurve][creation-sources][fit-binding]" --reporter compact)
+        set_tests_properties(librecad_offset_fit_binding_snapshot_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS offset-native TIMEOUT 120)
         add_test(NAME librecad_offset_transform_staging_tests
             COMMAND $<TARGET_FILE:librecad_offset_native_tests>
                 "[lc-offsetcurve][transform-tool]" --reporter compact)
