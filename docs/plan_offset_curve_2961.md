@@ -1206,6 +1206,20 @@ and injected allocation/work refusal where the seam permits. A benchmark pass
 alone does not select or validate a cap; record the chosen numbers, rationale,
 platform and exact test command as A3.a evidence before extending the verifier.
 
+**Current implementation slice (not yet A3.a credit):** `RS_Spline::setFitPoints`
+now builds the degree, knots, control net, fit binding and display children on
+a temporary spline. It publishes only after both coordinate solves succeed
+with finite results; a non-finite parameter range or singular system leaves
+the existing data, bounds and children intact. The focused Release build
+(`librecad_lib` plus `librecad_spline_mirror_tests`, AppleClang 21.0.0.21000334)
+passed the named singular-transaction selector (43 assertions) and the full
+`[RS_Spline][fitpoints]` selection (263 assertions). Runner SHA-256:
+`9d4fb91f3586ef07d19d880097c4211ddc781dfae3f5a369570769b5c16bddfe`.
+This closes the partial-mutation failure mode, but does not set the shared
+point/work/memory ceilings, make fit-only import report refusal, or bound
+write-time verification. Keep A3.a open until those remaining conditions are
+measured and enforced on the exact candidate.
+
 **Reproducible handoff:** before a slice is considered implemented, promote its
 minimal fixtures or deterministic generators, expected raw fields and hashes to
 tracked test data or a durable reviewed artifact. The cache witness is now

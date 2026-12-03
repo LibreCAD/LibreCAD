@@ -1867,18 +1867,30 @@ std::vector<double> RS_Spline::rbasis(const int c, const double t, const int npt
 // Updated setFitPoints (now uses the file-local solveSystem)
 
 void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool useCentripetal /*= true*/) {
-  m_data.clearFitTangents();
-  m_data.fitPoints = fitPoints;
-  if (m_data.fitPoints.size() < 2) {
-    bindFitDefinitionToCurrentData();
-    update();
+  // Build the replacement off to the side. In particular, do not publish the
+  // fit list, degree, knots or partial control net until interpolation has
+  // produced a complete candidate.
+  RS_Spline prepared(nullptr, m_data);
+  RS_SplineData &candidate = prepared.m_data;
+  const auto publish = [&]() {
+    auto notification = replacePreparedSpline(prepared);
+    notification.notify();
+  };
+
+  candidate.clearFitTangents();
+  candidate.fitPoints = fitPoints;
+  if (candidate.fitPoints.size() < 2) {
+    prepared.calculateBorders();
+    prepared.bindFitDefinitionToCurrentData();
+    prepared.update();
+    publish();
     return;
   }
 
-  const bool closed = (m_data.fitPoints.front().distanceTo(m_data.fitPoints.back()) <
+  const bool closed = (candidate.fitPoints.front().distanceTo(candidate.fitPoints.back()) <
                  RS_TOLERANCE) &&
-                m_data.fitPoints.size() > 2;
-  std::vector<RS_Vector> fp = m_data.fitPoints;
+                candidate.fitPoints.size() > 2;
+  std::vector<RS_Vector> fp = candidate.fitPoints;
   if (closed) {
       fp.pop_back();
   }
@@ -1892,11 +1904,11 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
   // Bezier patch of the highest degree the data supports).  Without this
   // clamp, the basis-function loop below indexes A[row][idx-1] past sys=num-2
   // and corrupts memory.
-  int p = std::clamp(static_cast<int>(m_data.degree), 1, 3);
+  int p = std::clamp(static_cast<int>(candidate.degree), 1, 3);
   if (p > static_cast<int>(num) - 1) {
       p = static_cast<int>(num) - 1;
   }
-  m_data.degree = static_cast<size_t>(p);
+  candidate.degree = static_cast<size_t>(p);
   assert(p >= 1 && p <= 3);
   const size_t n = num - 1;
 
@@ -1918,12 +1930,20 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
     u[i] = total;
   }
 
+  if (!std::isfinite(total)) {
+    RS_DEBUG->print(RS_Debug::D_WARNING,
+                    "RS_Spline::setFitPoints: non-finite parameter range");
+    return;
+  }
+
   if (total < RS_TOLERANCE) { // all points coincide
-    m_data.controlPoints = {fp[0]};
-    m_data.weights = {1.0};
-    m_data.knotslist = {0, 0, 1, 1};
-    bindFitDefinitionToCurrentData();
-    update();
+    candidate.controlPoints = {fp[0]};
+    candidate.weights = {1.0};
+    candidate.knotslist = {0, 0, 1, 1};
+    prepared.calculateBorders();
+    prepared.bindFitDefinitionToCurrentData();
+    prepared.update();
+    publish();
     return;
   }
   for (size_t i = 1; i < num; ++i) {
@@ -1942,13 +1962,13 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
     }
     U[p + j] = s / p;
   }
-  m_data.knotslist = std::move(U);
+  candidate.knotslist = std::move(U);
 
   // Fixed end control points
-  m_data.controlPoints.assign(num, RS_Vector(false));
-  m_data.weights.assign(num, 1.0);
-  m_data.controlPoints[0] = fp.front();
-  m_data.controlPoints[n] = fp.back();
+  candidate.controlPoints.assign(num, RS_Vector(false));
+  candidate.weights.assign(num, 1.0);
+  candidate.controlPoints[0] = fp.front();
+  candidate.controlPoints[n] = fp.back();
 
   // Only short-circuit when there is no interior system to solve (sys == 0).
   // The previous cutoff `num <= p+1` skipped the solve for cases like num=4,
@@ -1957,11 +1977,12 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
   // and produced a collapsed spline.
   if (num <= 2) {
     if (closed) {
-        setClosed(true);
+        prepared.setClosed(true);
     }
-    calculateBorders();
-    bindFitDefinitionToCurrentData();
-    update();
+    prepared.calculateBorders();
+    prepared.bindFitDefinitionToCurrentData();
+    prepared.update();
+    publish();
     return;
   }
 
@@ -1971,8 +1992,8 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
   std::vector<double> bx(sys), by(sys);
 
   for (size_t i = 1; i < num - 1; ++i) {
-    const int span = findSpan(static_cast<int>(n), p, u[i], m_data.knotslist);
-    auto bf = basisFunctions(span, u[i], p, m_data.knotslist);
+    const int span = findSpan(static_cast<int>(n), p, u[i], candidate.knotslist);
+    auto bf = basisFunctions(span, u[i], p, candidate.knotslist);
 
     const size_t row = i - 1;
     bx[row] = fp[i].x;
@@ -2002,23 +2023,35 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
   std::vector<double> px(sys), py(sys);
   const bool ok = solveSystem(A, bx, px) && solveSystem(A, by, py);
 
-  if (ok) {
-    for (size_t i = 0; i < sys; ++i) {
-        m_data.controlPoints[i + 1] = RS_Vector(px[i], py[i]);
-    }
-  } else {
+  if (!ok ||
+      !std::all_of(px.begin(), px.end(),
+                   [](const double value) { return std::isfinite(value); }) ||
+      !std::all_of(py.begin(), py.end(),
+                   [](const double value) { return std::isfinite(value); })) {
     RS_DEBUG->print(RS_Debug::D_WARNING,
                     "RS_Spline::setFitPoints: singular interpolation system");
+    return;
   }
 
-  m_data.type = RS_SplineData::SplineType::ClampedOpen;
+  for (size_t i = 0; i < sys; ++i) {
+      candidate.controlPoints[i + 1] = RS_Vector(px[i], py[i]);
+  }
+
+  candidate.type = RS_SplineData::SplineType::ClampedOpen;
   if (closed) {
-      setClosed(true);
+      prepared.setClosed(true);
   }
 
-  calculateBorders();
-  bindFitDefinitionToCurrentData();
-  update();
+  if (!hasFiniteSplineData(candidate)) {
+    RS_DEBUG->print(RS_Debug::D_WARNING,
+                    "RS_Spline::setFitPoints: non-finite interpolation result");
+    return;
+  }
+
+  prepared.calculateBorders();
+  prepared.bindFitDefinitionToCurrentData();
+  prepared.update();
+  publish();
 }
 
 bool RS_Spline::setFitPointsWithTangents(

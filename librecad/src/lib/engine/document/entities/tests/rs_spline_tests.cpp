@@ -1393,6 +1393,35 @@ TEST_CASE("RS_Spline::setFitPoints fills interior CPs for num == p+1",
   }
 }
 
+TEST_CASE("RS_Spline::setFitPoints refuses singular interpolation atomically",
+          "[RS_Spline][fitpoints][transaction]") {
+  RS_Spline spline{nullptr, RS_SplineData{3, false}};
+  spline.setFitPoints({{0.0, 0.0}, {2.0, 4.0}, {5.0, 3.0}, {8.0, 0.0}});
+  const RS_SplineData before = spline.getData();
+  const RS_Vector minBefore = spline.getMin();
+  const RS_Vector maxBefore = spline.getMax();
+  std::vector<const RS_Entity*> childrenBefore;
+  for (int i = 0; i < spline.count(); ++i) {
+    childrenBefore.push_back(spline.entityAt(i));
+  }
+  REQUIRE(spline.hasCurrentFitDefinition());
+
+  // The second-order centripetal term still assigns identical parameters to
+  // the two repeated interior points, making the cubic interpolation matrix
+  // singular. No part of this candidate may replace the live spline.
+  spline.setFitPoints({{0.0, 0.0}, {1.0, 0.0}, {1.0, 0.0},
+                       {1.0, 0.0}, {2.0, 0.0}});
+
+  CHECK(sameSplineDataBits(spline.getData(), before));
+  CHECK(spline.hasCurrentFitDefinition());
+  CHECK(samePointBits(spline.getMin(), minBefore));
+  CHECK(samePointBits(spline.getMax(), maxBefore));
+  REQUIRE(spline.count() == static_cast<int>(childrenBefore.size()));
+  for (int i = 0; i < spline.count(); ++i) {
+    CHECK(spline.entityAt(i) == childrenBefore[static_cast<size_t>(i)]);
+  }
+}
+
 TEST_CASE("RS_Spline fit-point interpolation honors endpoint tangents",
           "[RS_Spline][fitpoints][tangents]") {
   const std::vector<RS_Vector> fitPoints = {
