@@ -482,10 +482,13 @@ namespace {
     struct CandidateDistance {
         double mantissa = 0.0;
         int exponent = 0;
+        RS_Vector first{false}, second{false};
 
         static CandidateDistance between(const RS_Vector& a, const RS_Vector& b) {
             const double norm = (a - b).magnitude();
             CandidateDistance result;
+            result.first = a;
+            result.second = b;
             if (std::isfinite(norm)) {
                 result.mantissa = std::frexp(norm, &result.exponent);
                 return result;
@@ -507,10 +510,31 @@ namespace {
         }
 
         bool operator<(const CandidateDistance& other) const {
-            if (mantissa == 0.0 || other.mantissa == 0.0)
-                return mantissa == 0.0 && other.mantissa != 0.0;
+            if ((mantissa == 0.0) != (other.mantissa == 0.0))
+                return mantissa == 0.0;
             if (exponent != other.exponent) return exponent < other.exponent;
-            return mantissa < other.mantissa;
+            if (mantissa != other.mantissa) return mantissa < other.mantissa;
+
+            // A large common query offset can round distinct distances to the
+            // same hypot value. Resolve only these rare ties from the original
+            // binary64 coordinates, without rounding the component subtraction.
+            const auto finite = [](const RS_Vector& p) {
+                return p.valid && std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z);
+            };
+            if (!finite(first) || !finite(second) || !finite(other.first) || !finite(other.second))
+                return false;
+            const auto same = [](const RS_Vector& a, const RS_Vector& b) {
+                return a.x == b.x && a.y == b.y && a.z == b.z;
+            };
+            if (same(first, other.first) && same(second, other.second)) return false;
+            using Exact = boost::multiprecision::cpp_rational;
+            const auto squared = [](const RS_Vector& a, const RS_Vector& b) -> Exact {
+                const Exact x = Exact{a.x} - Exact{b.x};
+                const Exact y = Exact{a.y} - Exact{b.y};
+                const Exact z = Exact{a.z} - Exact{b.z};
+                return x*x + y*y + z*z;
+            };
+            return squared(first, second) < squared(other.first, other.second);
         }
 
         double value() const {
@@ -527,7 +551,7 @@ namespace {
         return CandidateDistance::between(coord, getQuadAtPoint(x1, c1, x2, dt));
     }
 
-    // Keep the first candidate on a rounded-distance tie.
+    // Retain the first candidate only when the exact sampled distances tie.
     bool setNewDist(const bool bResSet, const CandidateDistance& dNewDist, const double dNewT,
                     CandidateDistance* pdDist, double* pdt) {
         if (!bResSet || dNewDist < *pdDist) {

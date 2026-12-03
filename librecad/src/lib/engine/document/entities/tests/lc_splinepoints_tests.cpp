@@ -758,6 +758,44 @@ TEST_CASE("Quadratic nearest orders distances above the double range",
 
 }
 
+TEST_CASE("Quadratic nearest resolves rounded distance ties at large offsets",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-tie]") {
+    using Exact = boost::multiprecision::cpp_rational;
+    const auto squaredDistance = [](const RS_Vector& a, const RS_Vector& b) -> Exact {
+        const Exact dx = Exact{a.x} - Exact{b.x};
+        const Exact dy = Exact{a.y} - Exact{b.y};
+        const Exact dz = Exact{a.z} - Exact{b.z};
+        return dx * dx + dy * dy + dz * dz;
+    };
+    for (const double sign : {1., -1.}) {
+        const RS_Vector query{0., sign * 1e16};
+        const RS_Vector start{0., 0.}, control{.5, 0.}, end{1., sign};
+        // Both floating-point norms round to the same number, while exact
+        // binary64 differences show that the end is strictly closer.
+        REQUIRE((query - start).magnitude() == (query - end).magnitude());
+        REQUIRE(squaredDistance(query, end) < squaredDistance(query, start));
+        const auto spline = fromControlPoints({start, control, end});
+        double distance = 0.;
+        const RS_Vector nearest = spline.getNearestPointOnEntity(query, true, &distance);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == end.x);
+        CHECK(nearest.y == end.y);
+        CHECK(distance == 1e16);
+
+        // A decreasing span exposes the opposite candidate order: the old
+        // rounded comparison selected the end although the start is closer.
+        const RS_Vector start2{0., sign * .25}, control2{.5, 0.}, end2{1., 0.};
+        REQUIRE((query - start2).magnitude() == (query - end2).magnitude());
+        REQUIRE(squaredDistance(query, start2) < squaredDistance(query, end2));
+        const auto descending = fromControlPoints({start2, control2, end2});
+        const RS_Vector nearest2 = descending.getNearestPointOnEntity(query, true, &distance);
+        REQUIRE(nearest2.valid);
+        CHECK(nearest2.x == start2.x);
+        CHECK(nearest2.y == start2.y);
+        CHECK(distance == 1e16);
+    }
+}
+
 TEST_CASE("Quadratic nearest retains the first segment on an extreme distance tie",
           "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-order]") {
     using Exact = boost::multiprecision::cpp_rational;
