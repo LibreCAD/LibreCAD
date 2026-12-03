@@ -23,6 +23,8 @@
 
 #include "lc_arrow_circle.h"
 
+#include <cmath>
+
 #include "rs_painter.h"
 
 LC_ArrowCircle::LC_ArrowCircle(RS_EntityContainer* container, const RS_Vector& point, const double dirAngle, const double size,
@@ -60,6 +62,14 @@ void LC_ArrowCircle::draw(RS_Painter* painter) {
             break;
         }
     }
+}
+
+void LC_ArrowCircle::doCalculateBorders() {
+    LC_DimArrowPoly::doCalculateBorders();
+    const RS_Vector center = vertexAt(2);
+    const double radius = std::abs(getArrowSize()) * 0.5;
+    m_minV = RS_Vector::minimum(m_minV, {center.x - radius, center.y - radius, center.z});
+    m_maxV = RS_Vector::maximum(m_maxV, {center.x + radius, center.y + radius, center.z});
 }
 
 void LC_ArrowCircle::createVertexes(const double size) {

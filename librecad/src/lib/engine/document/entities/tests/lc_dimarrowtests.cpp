@@ -98,6 +98,45 @@ TEST_CASE("Circular dimension arrows retain their radius through uniform scaling
     }
 }
 
+TEST_CASE("Circular dimension arrow bounds enclose the drawn circle after transforms",
+          "[dimension][arrow][circle-bounds]") {
+    const auto checkBounds = [](const LC_DimArrow& arrow, double fraction) {
+        const RS_Vector center = arrow.getPosition();
+        const double radius = std::abs(arrow.getArrowSize()) * fraction;
+        CHECK(arrow.getMin().x <= center.x - radius);
+        CHECK(arrow.getMin().y <= center.y - radius);
+        CHECK(arrow.getMax().x >= center.x + radius);
+        CHECK(arrow.getMax().y >= center.y + radius);
+    };
+    for (const auto subtype : {LC_ArrowCircle::DOT, LC_ArrowCircle::DOT_BLANK,
+                               LC_ArrowCircle::ORIGIN_INDICATOR, LC_ArrowCircle::ORIGIN_INDICATOR2}) {
+        LC_ArrowCircle arrow(nullptr, {3., 4.}, M_PI / 4., 2., subtype);
+        checkBounds(arrow, 0.5);
+        arrow.rotate({2., -1.}, 0.37);
+        checkBounds(arrow, 0.5);
+        arrow.scale({-1., 2.}, {-2., 2.});
+        checkBounds(arrow, 0.5);
+        arrow.mirror({0., 0.}, {1., 1.});
+        checkBounds(arrow, 0.5);
+        const std::unique_ptr<RS_Entity> clone{arrow.clone()};
+        checkBounds(static_cast<const LC_DimArrow&>(*clone), 0.5);
+    }
+    for (const auto subtype : {LC_ArrowDot::BLANK, LC_ArrowDot::SMALL}) {
+        LC_ArrowDot arrow(nullptr, {3., 4.}, M_PI / 4., 2., subtype);
+        const double fraction = subtype == LC_ArrowDot::BLANK ? 0.25 : 0.1;
+        checkBounds(arrow, fraction);
+        arrow.move({-2., 3.});
+        arrow.rotate({2., -1.}, 0.37);
+        checkBounds(arrow, fraction);
+        arrow.scale({-1., 2.}, {-2., 2.});
+        checkBounds(arrow, fraction);
+        arrow.mirror({0., 0.}, {1., 1.});
+        checkBounds(arrow, fraction);
+        const std::unique_ptr<RS_Entity> clone{arrow.clone()};
+        checkBounds(static_cast<const LC_DimArrow&>(*clone), fraction);
+    }
+}
+
 TEST_CASE("LC_ArrowHeadClosed exports the same shape it draws",
           "[dimension][arrow]") {
     const RS_Vector position(10., 5.);

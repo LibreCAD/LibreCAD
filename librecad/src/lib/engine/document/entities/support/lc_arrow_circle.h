@@ -37,6 +37,7 @@ public:
     CircleArrowSubtype getSubType() const {return m_subType;}
 protected:
     void createVertexes(double size);
+    void doCalculateBorders() override;
 private:
     CircleArrowSubtype m_subType;
 };
