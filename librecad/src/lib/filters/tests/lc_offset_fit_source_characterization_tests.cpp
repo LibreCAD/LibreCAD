@@ -15,6 +15,7 @@
 #include "rs_filterdxfrw.h"
 #include "rs_graphic.h"
 #include "rs_layer.h"
+#include "rs_line.h"
 #include "rs_pen.h"
 #include "rs_spline.h"
 
@@ -401,7 +402,7 @@ TEST_CASE("Mixed quadratic SPLINE does not export stale fit source after direct 
 }
 
 TEST_CASE("Mixed quadratic transforms preserve fit source and independently evaluated locus",
-          "[dxf][filter][spline][fit-points][mixed-control-fit][transform]") {
+          "[dxf][filter][spline][fit-points][mixed-control-fit][characterization][transform]") {
     lc::test::ensureSettings();
     lc::test::QuietLog quiet;
     const auto inputPath = std::filesystem::path(LIBRECAD_TEST_DIR) /
@@ -466,4 +467,115 @@ TEST_CASE("Mixed quadratic transforms preserve fit source and independently eval
           [](const RS_Vector& p) { return RS_Vector{p.x, -p.y}; });
     check([](RS_Spline& s) { s.revertDirection(); },
           [](const RS_Vector& p) { return p; }, true);
+}
+
+TEST_CASE("Mixed quadratic fit binding survives high-origin localization without rebinding stale data",
+          "[dxf][filter][spline][fit-points][mixed-control-fit][characterization][transform][high-origin]") {
+    lc::test::ensureSettings();
+    lc::test::QuietLog quiet;
+    const auto inputPath = std::filesystem::path(LIBRECAD_TEST_DIR) /
+        "offsetcurve_fit_repro" / "mixed-quadratic-control-fit.dxf";
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    CaptureFilter filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(inputPath.string()),
+                              RS2::FormatDXFRW));
+    REQUIRE(filter.splines.size() == 1);
+    RS_Spline* imported = nullptr;
+    for (RS_Entity* entity : graphic)
+        if (auto* spline = dynamic_cast<RS_Spline*>(entity)) imported = spline;
+    REQUIRE(imported);
+
+    // The fit samples are fractional. Capture their rounded world coordinates
+    // before subtracting the origin so the oracle does not assume the addition
+    // preserved every low bit at this scale.
+    constexpr double originX = 1099511627776.0;  // 2^40
+    constexpr double originY = -1099511627776.0;
+    RS_SplineData world = imported->getData();
+    for (auto& point : world.controlPoints) {
+        point.x += originX;
+        point.y += originY;
+    }
+    for (auto& point : world.fitPoints) {
+        point.x += originX;
+        point.y += originY;
+    }
+
+    for (const bool stale : {false, true}) {
+        INFO("stale=" << stale);
+        RS_Spline candidate(nullptr, world);
+        REQUIRE(candidate.hasCurrentFitDefinition());
+        if (stale) {
+            candidate.getData().controlPoints[1].y += 0.25;
+            candidate.update();
+            REQUIRE_FALSE(candidate.hasCurrentFitDefinition());
+        }
+        const RS_SplineData before = candidate.getData();
+        RawSpline localOracle;
+        localOracle.degree = static_cast<int>(before.degree);
+        localOracle.knots = before.knotslist;
+        localOracle.weights = before.weights;
+        for (const auto& point : before.controlPoints)
+            localOracle.controls.emplace_back(point.x - originX, point.y - originY, point.z);
+
+        candidate.move({-originX, -originY});
+        REQUIRE(candidate.validate());
+        CHECK(candidate.hasCurrentFitDefinition() == !stale);
+        const auto& actual = candidate.getData();
+        CHECK(actual.degree == before.degree);
+        CHECK(actual.type == before.type);
+        CHECK(actual.savedOpenType == before.savedOpenType);
+        CHECK(actual.savedOpenKnots == before.savedOpenKnots);
+        CHECK(actual.m_closedFlag == before.m_closedFlag);
+        CHECK(actual.m_periodicFlag == before.m_periodicFlag);
+        CHECK(actual.knotslist == before.knotslist);
+        CHECK(actual.weights == before.weights);
+        CHECK(actual.fitTolerance == before.fitTolerance);
+        CHECK(actual.fitTangentsConstrained == before.fitTangentsConstrained);
+        CHECK(actual.fitStartTangent.x == before.fitStartTangent.x);
+        CHECK(actual.fitStartTangent.y == before.fitStartTangent.y);
+        CHECK(actual.fitStartTangent.z == before.fitStartTangent.z);
+        CHECK(actual.fitEndTangent.x == before.fitEndTangent.x);
+        CHECK(actual.fitEndTangent.y == before.fitEndTangent.y);
+        CHECK(actual.fitEndTangent.z == before.fitEndTangent.z);
+        REQUIRE(actual.controlPoints.size() == before.controlPoints.size());
+        REQUIRE(actual.fitPoints.size() == before.fitPoints.size());
+        for (std::size_t i = 0; i < before.controlPoints.size(); ++i) {
+            CHECK(actual.controlPoints[i].x == before.controlPoints[i].x - originX);
+            CHECK(actual.controlPoints[i].y == before.controlPoints[i].y - originY);
+            CHECK(actual.controlPoints[i].z == before.controlPoints[i].z);
+        }
+        for (std::size_t i = 0; i < before.fitPoints.size(); ++i) {
+            CHECK(actual.fitPoints[i].x == before.fitPoints[i].x - originX);
+            CHECK(actual.fitPoints[i].y == before.fitPoints[i].y - originY);
+            CHECK(actual.fitPoints[i].z == before.fitPoints[i].z);
+        }
+
+        double start = 0.0, end = 0.0;
+        REQUIRE(candidate.getParameterDomain(start, end));
+        REQUIRE(candidate.count() > 0);
+        REQUIRE(candidate.getMin().valid);
+        REQUIRE(candidate.getMax().valid);
+        for (int i = 0; i <= 100; ++i) {
+            const double fraction = static_cast<double>(i) / 100.0;
+            LC_CurveJet jet;
+            const auto side = i == 100 ? LC_CurveEvaluationSide::Left
+                                       : LC_CurveEvaluationSide::Right;
+            REQUIRE(candidate.tryEvaluateJet(start + (end - start) * fraction, side, jet));
+            const RS_Vector expected = evaluateDeBoor(localOracle, fraction);
+            CHECK(jet.point.distanceTo(expected) < 1e-10);
+            // Display bounds are based on a polyline approximation, so allow
+            // its documented relative tessellation error around sampled points.
+            CHECK(expected.x >= candidate.getMin().x - 0.02);
+            CHECK(expected.x <= candidate.getMax().x + 0.02);
+            CHECK(expected.y >= candidate.getMin().y - 0.02);
+            CHECK(expected.y <= candidate.getMax().y + 0.02);
+        }
+        const auto* firstLine = dynamic_cast<const RS_Line*>(candidate.entityAt(0));
+        const auto* lastLine = dynamic_cast<const RS_Line*>(candidate.entityAt(candidate.count() - 1));
+        REQUIRE(firstLine);
+        REQUIRE(lastLine);
+        CHECK(firstLine->getStartpoint().distanceTo(evaluateDeBoor(localOracle, 0.0)) < 1e-10);
+        CHECK(lastLine->getEndpoint().distanceTo(evaluateDeBoor(localOracle, 1.0)) < 1e-10);
+    }
 }

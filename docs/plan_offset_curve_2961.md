@@ -943,6 +943,34 @@ transform `5e61a917285d75b693d884fd530edb5586c22ce350d847b416acb5962016559c`.
 These results do not complete packet 7.5.2, packet 10.1/10.2 or their milestones;
 the full refusal, topology, worker and source-authority matrix remains open.
 
+**Source-capture defect witness:** a scratch test on PR tree
+`734f3879b20e721bf82cc71ce615a3f745927fb2` imports the mixed quadratic,
+mutates a control through `getData()` and verifies the source binding is stale.
+`LC_OffsetSourceGeometry::captureForGeneration` copies the data and
+`makeGenerationEntity` constructs a new spline which binds the old fit samples
+as current. The modified locus matches at 101 sampled parameters, but DXF
+export of the materialized spline writes the five old fit points while export of
+the original omits them. The scratch proof passed 326 assertions; source,
+binary and log SHA-256 values are
+`cc8c78f84de2209ff7c6c7d64eb5bfc0e3da95dab292f19c39cb5d6609526094`,
+`acf963be0b3026c509c9f70016718a82485f75999790e979c70f9c089aeb60dd` and
+`189800d0ad14b18560a5ecf2a9fc2c62ddbdb6701c3621f1331350076bf97143`;
+artifacts are in `/private/tmp/offset-stale-rebind-proof/`. Packet 9.3 must
+prevent stale intent from silently acquiring current authority across capture,
+codec, materialization and worker localization, preserving the authoritative
+curve and following the A1.b persistence/refusal decision. Promote a minimal
+reproduction into tracked tests with current and stale controls and validate the
+chosen failure or preservation behavior, export, undo and reopen; scratch
+observation alone closes no milestone.
+
+**Next qualification slice:** the mixed-source characterization now includes
+high-origin-to-local translation at `2^40` for both current and stale binding,
+with quantized world controls as the independent oracle. The existing CTest
+selector includes both transform cases, and a bounded tangent-budget CTest is
+registered in the platform lane. Treat this as partial packet 10.2 evidence;
+worker localization, callback and complete source modes remain open. Exact
+commit qualification is recorded in the following plan receipt.
+
 ### Readiness map for remaining work
 
 | Work | Entry and implementation handoff | Evidence and credit |

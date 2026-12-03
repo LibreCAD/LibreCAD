@@ -4473,6 +4473,13 @@ if (BUILD_TESTS)
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS spline-mirror TIMEOUT 120)
+        add_test(NAME librecad_spline_fit_tangent_budget_tests
+            COMMAND $<TARGET_FILE:librecad_spline_mirror_tests>
+                "[RS_Spline][fitpoints][tangents][budget]" --reporter compact)
+        set_tests_properties(librecad_spline_fit_tangent_budget_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS spline-fit-budget TIMEOUT 120)
         add_test(NAME librecad_dxf_closed_spline_budget_tests
             COMMAND $<TARGET_FILE:librecad_dxf_closed_spline_tests>
                 "[dxf][filter][spline][fit-points][budget]" --reporter compact)
