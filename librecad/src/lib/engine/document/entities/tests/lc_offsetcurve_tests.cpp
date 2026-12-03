@@ -409,6 +409,47 @@ TEST_CASE("undefined offset reversal retains stale saved-open knot intent",
     CHECK(curve->validate());
 }
 
+TEST_CASE("undefined wrapped offset staging refuses mismatched weights atomically",
+          "[lc-offsetcurve][native][fit-binding]") {
+    RS_SplineData wrapped{3, true};
+    wrapped.controlPoints = {{0, 0}, {2, 1}, {3, 4}, {1, 5}, {-1, 3},
+                             {0, 0}, {2, 1}, {3, 4}};
+    wrapped.weights = {1, 2, 1.5, .75, 1.25, 1, 2, 1.5};
+    wrapped.knotslist = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
+    wrapped.fitPoints = {{0, 0}, {2, 1}, {3, 4}};
+    for (const int operation : {0, 1, 2}) for (const int weightCase : {0, 1, 2}) {
+        CAPTURE(operation, weightCase);
+        auto curve = nativeRing();
+        curve->getData() = wrapped;
+        if (weightCase == 0) curve->getData().weights.clear();
+        if (weightCase == 1) curve->getData().weights.resize(2);
+        if (weightCase == 2) curve->getData().weights.push_back(1.0);
+        const auto before = RS_Spline::geometryFingerprint(curve->getData());
+        const auto minBefore = curve->getMin(), maxBefore = curve->getMax();
+        const auto countBefore = curve->count();
+        const auto* firstBefore = curve->entityAt(0);
+        if (operation == 0) curve->update();
+        if (operation == 1) curve->move({4, 8});
+        if (operation == 2) curve->revertDirection();
+        CHECK(RS_Spline::geometryFingerprint(curve->getData()) == before);
+        CHECK(curve->getMin() == minBefore);
+        CHECK(curve->getMax() == maxBefore);
+        CHECK(curve->count() == countBefore);
+        CHECK(curve->entityAt(0) == firstBefore);
+    }
+    auto valid = nativeRing();
+    valid->getData() = wrapped;
+    REQUIRE(valid->validate());
+    valid->update();
+    REQUIRE(valid->count() > 0);
+    const auto before = valid->getData();
+    valid->revertDirection();
+    REQUIRE(valid->validate());
+    CHECK(valid->getData().controlPoints.front() == before.controlPoints.back());
+    CHECK(valid->getData().fitPoints.front() == before.fitPoints.back());
+    CHECK_FALSE(valid->hasCurrentFitDefinition());
+}
+
 TEST_CASE("native offset rejects stale degree overflow and oversized representations before use", "[lc-offsetcurve][native]") {
     auto result = nativeRing();
     result->getData() = RS_SplineData{};

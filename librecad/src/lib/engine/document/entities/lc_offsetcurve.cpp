@@ -171,6 +171,13 @@ bool boundedRepresentation(const RS_SplineData &data) noexcept {
         data.knotslist.size() <= 4*limits.maxVertices && data.savedOpenKnots.size() <= 4*limits.maxVertices;
 }
 
+// The RS_Spline constructor inspects wrapped weights before validate(). A
+// directly edited fallback must have matching arrays before staging it.
+bool canStageSpline(const RS_SplineData &data) noexcept {
+    return data.type != RS_SplineData::SplineType::WrappedClosed ||
+        data.weights.size() == data.controlPoints.size();
+}
+
 bool isSignedPermutation(const Matrix &m, const double scale) {
     if (!(scale > 0) || !std::isfinite(scale)) return false;
     const auto entry = [scale](const double x) { return x == 0 || std::abs(x) == scale; };
@@ -718,7 +725,7 @@ void LC_OffsetCurve::publishSource(RS_Spline &prepared, LC_OffsetSourceDefinitio
 }
 
 void LC_OffsetCurve::update() {
-    if (!boundedRepresentation(getData())) return;
+    if (!boundedRepresentation(getData()) || !canStageSpline(getData())) return;
     RS_Spline prepared{nullptr, getData()};
     preserveFitDefinitionFreshness(prepared);
     auto notification = replacePreparedSpline(prepared);
@@ -737,7 +744,7 @@ bool LC_OffsetCurve::transform(const Matrix &matrix, const double scale, const b
         (!typed && reflected && !sourceIsWhole()))) return false;
     // Bound even a stale, externally replaced payload before copying it.
     const auto &current = getData();
-    if (!boundedRepresentation(current)) return false;
+    if (!boundedRepresentation(current) || !canStageSpline(current)) return false;
     auto data = current;
     const bool preserve = defined && similarity;
     if (similarity && (!data.fitPoints.empty() || data.fitTangentsConstrained) &&
@@ -836,7 +843,8 @@ void LC_OffsetCurve::revertDirection() {
     // A defined native cache must retain its certified layout. An already
     // undefined entity may instead contain ordinary spline data (including
     // fit samples); bound it and validate the staged reversal below.
-    if (defined ? !boundedCache(current, limits) : !boundedRepresentation(current)) return;
+    if (defined ? !boundedCache(current, limits) :
+                  (!boundedRepresentation(current) || !canStageSpline(current) || !validate())) return;
     if (current.knotslist.empty()) return;
     if (!std::all_of(current.knotslist.begin(), current.knotslist.end(),
         [](double knot) { return std::isfinite(knot); })) return;

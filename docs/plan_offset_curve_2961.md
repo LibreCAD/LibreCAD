@@ -1255,6 +1255,29 @@ The new platform CTest registration awaits CI, and source capture/persistence
 and the remaining callback matrix are not qualified by this receipt. Packet
 9.3 and packet 10 remain open.
 
+**Wrapped staging follow-up:** native offset update and transforms check wrapped
+control/weight shape before constructing a staged spline. Undefined fallback
+reversal also validates the bounded original before staging. A scratch ASan/UBSan
+baseline reproduced a crash for wrapped controls with missing weights (log
+SHA-256 `6615106678a12a591ab4f0d08e5759cf92be840f020d720ef069f49da62ad157`).
+The tracked regression covers empty, short and excess weight lists through
+update, move and reversal with full-state preservation, plus a valid wrapped
+control. This corrects the regression introduced by the prior fallback reversal;
+source-capture and wider authority work remain open. Exact-commit receipts follow.
+
+**High-origin budget planning:** a scratch arithmetic proof checks exact source
+subtraction and compares `local budget + max control L1 reconstruction error`
+against a world budget with exact rationals for positive-weight spline and line
+outputs. It is not integrated output proof. Native cache combination may elevate
+lines to cubic in world coordinates, adding another rounding term; admission's
+bounded drift also consumes error budget. Worker replies do not carry pre-rounded
+local controls or the reconstruction bound, and host completion independently
+recomputes world options. A shared worker/host policy must account for generation,
+world reconstruction, combination and admission before enabling this case.
+Scratch proof SHA-256
+`a59a09ba5d6591819c624569c52198009ec45e8f82ebd1720bc083ff13b55756`;
+no milestone or subplan is credited.
+
 ### Readiness map for remaining work
 
 | Work | Entry and implementation handoff | Evidence and credit |
