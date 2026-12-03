@@ -636,6 +636,7 @@ std::ostream &operator<<(std::ostream &os, const RS_SplineData &ld) {
 RS_Spline::RS_Spline(RS_EntityContainer *parent, const RS_SplineData &d)
     : RS_EntityContainer(parent), m_data(d) {
   if (m_data.type == RS_SplineData::SplineType::WrappedClosed &&
+      m_data.weights.size() == m_data.controlPoints.size() &&
       !hasWrappedControlPoints()) {
     addWrapping();
   }
@@ -719,6 +720,7 @@ std::vector<RS_Vector> RS_Spline::getUnwrappedControlPoints() const {
 
 std::vector<double> RS_Spline::getUnwrappedWeights() const {
   const size_t s = getUnwrappedSize();
+  if (m_data.weights.size() != m_data.controlPoints.size()) return {};
   return (s != 0u) ? std::vector<double>(m_data.weights.begin(), m_data.weights.begin() + s)
            : std::vector<double>{};
 }
@@ -1727,7 +1729,7 @@ void RS_Spline::rbsplinu(const size_t npts, const size_t k, const size_t numPoin
 bool RS_Spline::hasWrappedControlPoints() const {
   const size_t s = m_data.controlPoints.size();
   const size_t deg = m_data.degree;
-  if (s <= deg) {
+  if (s <= deg || m_data.weights.size() != s) {
       return false;
   }
   for (size_t i = 0; i < deg; ++i) {

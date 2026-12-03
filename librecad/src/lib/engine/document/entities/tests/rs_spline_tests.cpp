@@ -2750,3 +2750,55 @@ TEST_CASE("RS_Vector mirror degenerate sentinels are isolated per thread",
     first.join();
     second.join();
 }
+
+TEST_CASE("Wrapped spline construction preserves mismatched weight data without wrapping",
+          "[RS_Spline][wrapped][malformed-weights]") {
+    const RS_SplineData wrapped = makeCanonicalWrappedData();
+    RS_SplineData unwrapped = wrapped;
+    unwrapped.controlPoints.resize(unwrapped.controlPoints.size() - unwrapped.degree);
+    unwrapped.weights.resize(unwrapped.weights.size() - unwrapped.degree);
+    unwrapped.knotslist.resize(unwrapped.controlPoints.size() + unwrapped.degree + 1);
+
+    for (const RS_SplineData& base : {wrapped, unwrapped}) {
+        for (int variant = 0; variant != 3; ++variant) {
+            RS_SplineData malformed = base;
+            if (variant == 0) malformed.weights.clear();
+            if (variant == 1) malformed.weights.pop_back();
+            if (variant == 2) malformed.weights.push_back(1.0);
+
+            RS_Spline spline(nullptr, malformed);
+            CHECK(sameSplineDataBits(spline.getData(), malformed));
+            CHECK_FALSE(spline.validate());
+            CHECK_FALSE(spline.hasWrappedControlPoints());
+            CHECK(spline.getUnwrappedWeights().empty());
+            CHECK(spline.getWeights().empty());
+            CHECK(spline.count() == 0);
+            spline.addWrapping();
+            CHECK(sameSplineDataBits(spline.getData(), malformed));
+            spline.removeWrapping();
+            CHECK(sameSplineDataBits(spline.getData(), malformed));
+            spline.updateControlAndWeightWrapping();
+            CHECK(sameSplineDataBits(spline.getData(), malformed));
+            RS_SplineData direct = malformed;
+            LC_SplineHelper::addWrapping(direct);
+            CHECK(sameSplineDataBits(direct, malformed));
+        }
+    }
+
+    RS_Spline alreadyWrapped(nullptr, wrapped);
+    REQUIRE(alreadyWrapped.validate());
+    CHECK(sameSplineDataBits(alreadyWrapped.getData(), wrapped));
+    RS_Spline newlyWrapped(nullptr, unwrapped);
+    REQUIRE(newlyWrapped.validate());
+    CHECK(newlyWrapped.hasWrappedControlPoints());
+    CHECK(newlyWrapped.getUnwrappedWeights() == unwrapped.weights);
+
+    RS_SplineData extreme = unwrapped;
+    extreme.degree = std::numeric_limits<decltype(extreme.degree)>::max();
+    const RS_SplineData before = extreme;
+    LC_SplineHelper::addWrapping(extreme);
+    CHECK(sameSplineDataBits(extreme, before));
+    RS_Spline extremeSpline(nullptr, extreme);
+    CHECK(sameSplineDataBits(extremeSpline.getData(), before));
+    CHECK_FALSE(extremeSpline.validate());
+}

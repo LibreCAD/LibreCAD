@@ -4479,6 +4479,13 @@ if (BUILD_TESTS)
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS spline-mirror TIMEOUT 120)
+        add_test(NAME librecad_spline_wrapped_weights_tests
+            COMMAND $<TARGET_FILE:librecad_spline_mirror_tests>
+                "[RS_Spline][wrapped][malformed-weights]" --reporter compact)
+        set_tests_properties(librecad_spline_wrapped_weights_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS spline-wrapped TIMEOUT 120)
         add_test(NAME librecad_offset_native_tests
             COMMAND $<TARGET_FILE:librecad_offset_native_tests>
                 "[lc-offsetcurve][native]" --reporter compact)

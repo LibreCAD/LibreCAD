@@ -1294,6 +1294,18 @@ Native Release/sanitizer runner hashes:
 Native platform CI and the broader source-authority and transform matrices
 remain open. No milestone or subplan is credited.
 
+**General wrapped-spline follow-up:** the general `RS_Spline` constructor
+checks control/weight shape before testing or adding wrapping, and the wrapping
+helpers refuse mismatched arrays before indexing or changing them. Unwrapped
+weight access also refuses mismatched arrays. The tracked
+`[RS_Spline][wrapped][malformed-weights]` case covers wrapped and unwrapped
+control layouts, empty, short and excess weights, unchanged invalid data and
+valid controls; a dedicated CTest selection uses the existing spline runner.
+This extends the earlier native staging guard to these general construction and
+wrapping paths. Other mutable-data operations and the authority matrix are not
+qualified by this slice. Exact-commit evidence follows; no milestone or
+subplan is credited.
+
 **High-origin budget planning:** a scratch arithmetic proof checks exact source
 subtraction and compares `local budget + max control L1 reconstruction error`
 against a world budget with exact rationals for positive-weight spline and line
