@@ -613,6 +613,51 @@ TEST_CASE("LC_SplinePoints nearest quadratic stays on the finite segment",
     }
 }
 
+TEST_CASE("Spline-points line nearest uses finite local XYZ geometry",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][line]") {
+    SECTION("short nonzero segment is not collapsed") {
+        const auto spline = fromControlPoints({{0,0}, {1e-8,0}});
+        double distance = -1;
+        const auto point = spline.getNearestPointOnEntity({5e-9,1e-9}, true, &distance);
+        REQUIRE(point.valid);
+        CHECK(point.x == Approx(5e-9).margin(1e-22));
+        CHECK(distance == Approx(1e-9).margin(1e-22));
+    }
+    SECTION("all three coordinates contribute") {
+        const auto spline = fromControlPoints({{0,0,0}, {2,0,2}});
+        double distance = -1;
+        const auto point = spline.getNearestPointOnEntity({0,0,2}, true, &distance);
+        REQUIRE(point.valid);
+        CHECK(point.x == Approx(1)); CHECK(point.z == Approx(1));
+        CHECK(distance == Approx(std::sqrt(2.)));
+    }
+    SECTION("opposite finite extremes have an interior nearest point") {
+        const double m = std::numeric_limits<double>::max();
+        const auto spline = fromControlPoints({{-m,0}, {m,0}});
+        double distance = -1;
+        const auto point = spline.getNearestPointOnEntity({0,1}, true, &distance);
+        REQUIRE(point.valid);
+        CHECK(point.x == 0.); CHECK(point.y == 0.); CHECK(distance == Approx(1.));
+    }
+    SECTION("high origin preserves the represented local midpoint") {
+        const double origin = std::ldexp(1., 1020), step = std::ldexp(1., 970);
+        for (const double sign : {1., -1.}) {
+            const auto spline = fromControlPoints({{sign*origin,0}, {sign*origin + 4*step,0}});
+            double distance = -1;
+            const auto point = spline.getNearestPointOnEntity({sign*origin + 2*step,step}, true, &distance);
+            REQUIRE(point.valid);
+            CHECK(point.x == sign*origin + 2*step);
+            CHECK(distance / step == Approx(1.));
+        }
+    }
+    SECTION("coincident endpoints return their point") {
+        const auto spline = fromControlPoints({{2,3,4}, {2,3,4}});
+        double distance = -1;
+        const auto point = spline.getNearestPointOnEntity({2,3,6}, true, &distance);
+        REQUIRE(point.valid); CHECK(point == RS_Vector(2,3,4)); CHECK(distance == Approx(2.));
+    }
+}
+
 TEST_CASE("Quadratic nearest points retain local geometry at large origins",
           "[spline][LC_SplinePoints][nearest-parameter][high-origin]") {
     // The middle open segment is (2+s, .5+2s^2), s in [-.5,.5].

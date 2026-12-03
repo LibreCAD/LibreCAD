@@ -429,28 +429,43 @@ namespace {
         return vRes;
     }
 
+    // Convex interpolation in a local frame when the coordinate difference
+    // is representable; opposite signs use weighted endpoints to avoid overflow.
+    RS_Vector interpolateLine(const RS_Vector& start, const RS_Vector& end, double t) {
+        if (t == 0.0) return start;
+        if (t == 1.0) return end;
+        const auto component = [t](double a, double b) {
+            return (a < 0.0) != (b < 0.0) ? a * (1.0 - t) + b * t : a + (b - a) * t;
+        };
+        return {component(start.x, end.x), component(start.y, end.y), component(start.z, end.z)};
+    }
+
     double getDistToLine(const RS_Vector& coord, const RS_Vector& x1, const RS_Vector& x2, double* dist) {
-        const double ddet = (x2 - x1).squared();
-        if (ddet < RS_TOLERANCE) {
-            *dist = (coord - x1).magnitude();
+        const auto finite = [](const RS_Vector& p) {
+            return p.valid && std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z);
+        };
+        if (!finite(coord) || !finite(x1) || !finite(x2)) {
+            *dist = std::numeric_limits<double>::infinity();
             return 0.0;
         }
-
-        const double dt = ((coord.x - x1.x) * (x2.x - x1.x) + (coord.y - x1.y) * (x2.y - x1.y)) / ddet;
-
-        if (dt < RS_TOLERANCE) {
-            *dist = (coord - x1).magnitude();
-            return 0.0;
+        // There is only one line segment. Use represented coordinates as
+        // exact rationals so subtraction, dot products and clamping cannot
+        // overflow or erase a tiny segment at a large origin.
+        using Exact = boost::multiprecision::cpp_rational;
+        const Exact dx = Exact{x2.x} - Exact{x1.x};
+        const Exact dy = Exact{x2.y} - Exact{x1.y};
+        const Exact dz = Exact{x2.z} - Exact{x1.z};
+        const Exact denominator = dx*dx + dy*dy + dz*dz;
+        double t = 0.0;
+        if (denominator != 0) {
+            const Exact numerator = (Exact{coord.x} - Exact{x1.x}) * dx +
+                                    (Exact{coord.y} - Exact{x1.y}) * dy +
+                                    (Exact{coord.z} - Exact{x1.z}) * dz;
+            if (numerator >= denominator) t = 1.0;
+            else if (numerator > 0) t = (numerator / denominator).convert_to<double>();
         }
-
-        if (dt > 1.0 - RS_TOLERANCE) {
-            *dist = (coord - x2).magnitude();
-            return 1.0;
-        }
-
-        const RS_Vector vRes = x1 * (1.0 - dt) + x2 * dt;
-        *dist = (coord - vRes).magnitude();
-        return dt;
+        *dist = (coord - interpolateLine(x1, x2, t)).magnitude();
+        return t;
     }
 
     RS_Vector getQuadAtPoint(const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2, const double dt) {
@@ -1489,7 +1504,7 @@ RS_Vector LC_SplinePoints::doGetNearestPointOnEntity(const RS_Vector& coord, [[m
         vRes = vStart;
     }
     else if (n < 3) {
-        vRes = vStart * (1.0 - dt) + vEnd * dt;
+        vRes = interpolateLine(vStart, vEnd, dt);
     }
     else {
         vRes = getQuadAtPoint(vStart, vControl, vEnd, dt);
