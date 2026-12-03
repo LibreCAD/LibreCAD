@@ -135,12 +135,14 @@ public:
      * a dialog to edit the layers attributes. The method must
      * not actually edit the layer. This is up to the caller.
      *
+     * @param layer The layer to edit.
      * @param graphic Drawing whose line types the dialog offers; null keeps the built-in rows.
      * @return The implementation is expected to return a pointer
      *         to the modified layer or NULL if the user
      *         cancels the dialog.
      */
-    virtual RS_Layer* requestEditLayerDialog([[maybe_unused]] RS_LayerList* layerList = nullptr,
+    virtual RS_Layer* requestEditLayerDialog([[maybe_unused]] const RS_Layer* layer,
+                                             [[maybe_unused]] RS_LayerList* layerList = nullptr,
                                              [[maybe_unused]] const RS_Graphic* graphic = nullptr) {
         return nullptr;
     }

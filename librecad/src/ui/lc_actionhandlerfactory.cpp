@@ -863,7 +863,11 @@ namespace InnerFactory{
                 return new RS_ActionLayersRemove(ctx);
             }
             case RS2::ActionLayersEdit: {
-                return new RS_ActionLayersEdit(ctx);
+                const auto a_layer = obtainLayer(ctx, data);
+                if (a_layer != nullptr) {
+                    return new RS_ActionLayersEdit(ctx, a_layer);
+                }
+                break;
             }
             case RS2::ActionLayersToggleView: {
                 const auto a_layer = obtainLayer(ctx, data);
