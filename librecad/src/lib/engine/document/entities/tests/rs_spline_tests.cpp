@@ -3460,3 +3460,38 @@ TEST_CASE("RS_Spline fit verification handles extreme rational curvature without
     CHECK(spline.entityAt(0) == oldChild);
   }
 }
+TEST_CASE("RS_Spline uniform weight scaling preserves analytic jet and product bounds",
+          "[RS_Spline][bounds][weight-products]") {
+  // This Bezier curve is exactly C(t) = (3t, 3t^2). Its first three
+  // derivatives and both offset-product quantities below are independent of
+  // the spline evaluator and of a common positive scaling of all weights.
+  for (const double weight : {1e-100, 0.5, 1.0, 2.0, 1e100}) {
+    INFO("uniform weight=" << weight);
+    RS_SplineData data{3, false};
+    data.controlPoints = {{0,0}, {1,0}, {2,1}, {3,3}};
+    data.knotslist = {0,0,0,0,1,1,1,1};
+    data.weights = {weight, weight, weight, weight};
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.validate());
+    LC_CurveJetBounds bounds;
+    REQUIRE(spline.tryBoundJet(0.25, 0.75, bounds, true));
+    REQUIRE(bounds.speedSquaredProduct.isPositive());
+    REQUIRE(bounds.crossProduct.isPositive());
+    for (const double t : {0.25, 0.5, 0.75}) {
+      INFO("t=" << t);
+      CHECK(bounds.x.contains(3.0 * t));
+      CHECK(bounds.y.contains(3.0 * t * t));
+      CHECK(bounds.dx.contains(3.0));
+      CHECK(bounds.dy.contains(6.0 * t));
+      CHECK(bounds.ddx.contains(0.0));
+      CHECK(bounds.ddy.contains(6.0));
+      CHECK(bounds.dddx.contains(0.0));
+      CHECK(bounds.dddy.contains(0.0));
+      const double speedSquared = 9.0 + 36.0 * t * t;
+      CHECK(bounds.speedSquaredProduct.contains(speedSquared));
+      CHECK(bounds.crossProduct.contains(18.0));
+      CHECK(bounds.speedSquared().contains(speedSquared));
+      CHECK(bounds.cross().contains(18.0));
+    }
+  }
+}
