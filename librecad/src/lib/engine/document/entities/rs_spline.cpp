@@ -1904,6 +1904,15 @@ bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
                     "RS_Spline::setFitPoints: fit-point count exceeds limit");
     return false;
   }
+  const auto finitePoint = [](const RS_Vector& point) {
+    return point.valid && std::isfinite(point.x) && std::isfinite(point.y) &&
+           std::isfinite(point.z);
+  };
+  if (!std::all_of(fitPoints.begin(), fitPoints.end(), finitePoint)) {
+    RS_DEBUG->print(RS_Debug::D_WARNING,
+                    "RS_Spline::setFitPoints: fit points must be finite");
+    return false;
+  }
 
   // Build the replacement off to the side. In particular, do not publish the
   // fit list, degree, knots or partial control net until interpolation has
@@ -1933,6 +1942,22 @@ bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
       fp.pop_back();
   }
 
+  // Keep the interpolation system near zero. Solving directly with drawing
+  // coordinates near 1e16 loses local geometry when the endpoint terms are
+  // subtracted from each fit-point equation.
+  const RS_Vector origin = fp.front();
+  std::vector<RS_Vector> localFp;
+  localFp.reserve(fp.size());
+  for (const RS_Vector& point : fp) {
+    const RS_Vector local = point - origin;
+    if (!finitePoint(local)) {
+      RS_DEBUG->print(RS_Debug::D_WARNING,
+                      "RS_Spline::setFitPoints: local fit coordinates overflow");
+      return false;
+    }
+    localFp.push_back(local);
+  }
+
   // interpolate as open, close afterwards
 
   size_t num = fp.size();
@@ -1954,11 +1979,12 @@ bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
   std::vector<double> u(num, 0.0);
   double total = 0.0;
   for (size_t i = 1; i < num; ++i) {
-    const double d = fp[i].distanceTo(fp[i - 1]);
+    const double d = localFp[i].distanceTo(localFp[i - 1]);
     double term = useCentripetal ? std::sqrt(d) : d;
 
     if (useCentripetal && i >= 2) {
-      const double sd = ((fp[i] - fp[i - 1]) - (fp[i - 1] - fp[i - 2])).magnitude();
+      const double sd = ((localFp[i] - localFp[i - 1]) -
+                          (localFp[i - 1] - localFp[i - 2])).magnitude();
       if (sd > RS_TOLERANCE) {
           term += 2.9 * std::sqrt(sd);
       }
@@ -2039,8 +2065,8 @@ bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
     auto bf = basisFunctions(span, u[i], p, candidate.knotslist);
 
     const size_t row = i - 1;
-    bx[row] = fp[i].x;
-    by[row] = fp[i].y;
+    bx[row] = localFp[i].x;
+    by[row] = localFp[i].y;
 
     const int first = span - p;
     for (int j = 0; j <= p; ++j) {
@@ -2051,11 +2077,11 @@ bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
       }
 
       if (idx == 0) {
-        bx[row] -= v * fp[0].x;
-        by[row] -= v * fp[0].y;
+        bx[row] -= v * localFp[0].x;
+        by[row] -= v * localFp[0].y;
       } else if (idx == static_cast<int>(n)) {
-        bx[row] -= v * fp.back().x;
-        by[row] -= v * fp.back().y;
+        bx[row] -= v * localFp.back().x;
+        by[row] -= v * localFp.back().y;
       } else {
           A[row][idx - 1] = v;
       }
@@ -2077,7 +2103,8 @@ bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
   }
 
   for (size_t i = 0; i < sys; ++i) {
-      candidate.controlPoints[i + 1] = RS_Vector(px[i], py[i]);
+      candidate.controlPoints[i + 1] =
+          RS_Vector(px[i] + origin.x, py[i] + origin.y);
   }
 
   candidate.type = RS_SplineData::SplineType::ClampedOpen;

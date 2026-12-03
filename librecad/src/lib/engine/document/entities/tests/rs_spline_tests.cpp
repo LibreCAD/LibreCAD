@@ -1783,6 +1783,87 @@ TEST_CASE("RS_Spline tangent interpolation is stable at large coordinates and sh
   }
 }
 
+TEST_CASE("RS_Spline ordinary fit interpolation preserves a tiny local curve at a high origin",
+          "[RS_Spline][fitpoints][conditioning]") {
+  const std::vector<RS_Vector> localFitPoints{{0.0, 0.0}, {-36.0, -124.0},
+                                               {2.0, 132.0}};
+  const RS_Vector origin{1.0e16, -1.0e16};
+  std::vector<RS_Vector> translatedFitPoints;
+  for (const RS_Vector& point : localFitPoints) {
+    translatedFitPoints.push_back(point + origin);
+  }
+
+  RS_Spline local{nullptr, RS_SplineData{3, false}};
+  RS_Spline translated{nullptr, RS_SplineData{3, false}};
+  REQUIRE(local.trySetFitPoints(localFitPoints, false));
+  REQUIRE(translated.trySetFitPoints(translatedFitPoints, false));
+  REQUIRE(local.getDegree() == 2);
+  REQUIRE(translated.getDegree() == 2);
+  REQUIRE(local.getData().controlPoints.size() == 3);
+  REQUIRE(translated.getData().controlPoints.size() == 3);
+
+  // Three fit points produce one quadratic Bezier span. With chord-length
+  // parameters, the middle fit point must lie on that span at t = d0 / (d0+d1).
+  const double firstChord = localFitPoints[0].distanceTo(localFitPoints[1]);
+  const double secondChord = localFitPoints[1].distanceTo(localFitPoints[2]);
+  const double parameter = firstChord / (firstChord + secondChord);
+  const auto quadraticBezierAt = [parameter](const RS_SplineData& data,
+                                              const RS_Vector& localOrigin) {
+    const double remaining = 1.0 - parameter;
+    return (data.controlPoints[0] - localOrigin) * (remaining * remaining) +
+           (data.controlPoints[1] - localOrigin) *
+               (2.0 * remaining * parameter) +
+           (data.controlPoints[2] - localOrigin) *
+               (parameter * parameter) +
+           localOrigin;
+  };
+
+  const RS_Vector localCurvePoint =
+      quadraticBezierAt(local.getData(), RS_Vector{0.0, 0.0});
+  const RS_Vector translatedCurvePoint =
+      quadraticBezierAt(translated.getData(), origin);
+  CAPTURE(parameter, localCurvePoint.x, localCurvePoint.y,
+          translatedCurvePoint.x, translatedCurvePoint.y,
+          translatedFitPoints[1].x, translatedFitPoints[1].y);
+  CHECK(localCurvePoint.distanceTo(localFitPoints[1]) < 1e-12);
+  CHECK(translatedCurvePoint.distanceTo(translatedFitPoints[1]) < 1.5);
+  for (std::size_t i = 0; i < local.getData().controlPoints.size(); ++i) {
+    CHECK((translated.getData().controlPoints[i] - origin)
+              .distanceTo(local.getData().controlPoints[i]) < 2.0);
+  }
+}
+
+TEST_CASE("RS_Spline ordinary fit interpolation refuses nonfinite and overflowing inputs atomically",
+          "[RS_Spline][fitpoints][conditioning][transaction]") {
+  RS_Spline spline{nullptr, RS_SplineData{3, false}};
+  REQUIRE(spline.trySetFitPoints(
+      {{0.0, 0.0}, {2.0, 4.0}, {5.0, 3.0}, {8.0, 0.0}}));
+  const RS_SplineData before = spline.getData();
+  const RS_Vector minBefore = spline.getMin();
+  const RS_Vector maxBefore = spline.getMax();
+  std::vector<const RS_Entity*> childrenBefore;
+  for (int i = 0; i < spline.count(); ++i) {
+    childrenBefore.push_back(spline.entityAt(i));
+  }
+  REQUIRE(spline.hasCurrentFitDefinition());
+
+  CHECK_FALSE(spline.trySetFitPoints(
+      {{0.0, 0.0},
+       {std::numeric_limits<double>::infinity(), 1.0}}));
+  CHECK_FALSE(spline.trySetFitPoints(
+      {{std::numeric_limits<double>::max(), 0.0},
+       {-std::numeric_limits<double>::max(), 1.0}}));
+
+  CHECK(sameSplineDataBits(spline.getData(), before));
+  CHECK(spline.hasCurrentFitDefinition());
+  CHECK(samePointBits(spline.getMin(), minBefore));
+  CHECK(samePointBits(spline.getMax(), maxBefore));
+  REQUIRE(spline.count() == static_cast<int>(childrenBefore.size()));
+  for (int i = 0; i < spline.count(); ++i) {
+    CHECK(spline.entityAt(i) == childrenBefore[static_cast<size_t>(i)]);
+  }
+}
+
 TEST_CASE("RS_Spline tangent interpolation covers representable short-span grid",
           "[RS_Spline][fitpoints][tangents][conditioning][matrix]") {
   for (const double firstSpan : {1.0e-4, 1.0e-6, 1.0e-8}) {
