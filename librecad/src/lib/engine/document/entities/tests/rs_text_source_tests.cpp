@@ -11,6 +11,9 @@
 #ifndef LC_TEXT_STATE_ONLY
 #include "rs_text.h"
 #include "rs_mtext.h"
+#include "rs_insert.h"
+#include "lc_filtertestsupport.h"
+#include "lc_sourcefonts.h"
 #endif
 
 namespace {
@@ -608,5 +611,130 @@ TEST_CASE("Entity accessors distinguish unavailable transport profiles and expli
     };
     check(text, Syntax::Plain);
     check(mtext, Syntax::MText);
+}
+
+TEST_CASE("MText clones preserve retained glyph parent relationships",
+          "[text-source][mtext][clone][retained-display]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::SourceFonts fonts;
+    std::unique_ptr<RS_Entity> ownedCopy;
+    RS_Vector originalBoundsMin, originalBoundsMax;
+    RS_Vector firstGlyphPosition;
+    {
+        RS_MTextData data{RS_Vector{2, 3}, 9., 100., RS_MTextData::VATop,
+            RS_MTextData::HALeft, RS_MTextData::LeftToRight, RS_MTextData::AtLeast,
+            1., QStringLiteral("AB\\P\\S1^2;C"), QStringLiteral("standard"), 0., RS2::Update};
+        RS_MText original{nullptr, data};
+        REQUIRE(original.count() >= 2);
+        const auto* originalLine = dynamic_cast<const RS_EntityContainer*>(original.entityAt(0));
+        REQUIRE(originalLine);
+        REQUIRE(originalLine->count() >= 2);
+        const auto* originalGlyph = dynamic_cast<const RS_Insert*>(originalLine->entityAt(0));
+        REQUIRE(originalGlyph);
+        REQUIRE(originalGlyph->getParent() == &original);
+        REQUIRE(originalGlyph->getData().blockSource);
+        firstGlyphPosition = originalGlyph->getInsertionPoint();
+        originalBoundsMin = original.getMin();
+        originalBoundsMax = original.getMax();
+        // Intentionally leave the display at the old location while changing
+        // the text definition; cloning must not regenerate its children.
+        original.setInsertionPoint({200, 300});
+        ownedCopy.reset(original.clone());
+        auto* copy = dynamic_cast<RS_MText*>(ownedCopy.get());
+        REQUIRE(copy);
+        REQUIRE(copy->count() == original.count());
+        CHECK(copy->getInsertionPoint() == RS_Vector(200, 300));
+        CHECK(copy->getMin() == originalBoundsMin);
+        CHECK(copy->getMax() == originalBoundsMax);
+        std::size_t glyphCount = 0, nestedCount = 0;
+        const auto compare = [&](const auto& self, const RS_MText& before, const RS_MText& after) -> void {
+            REQUIRE(before.count() == after.count());
+            for (int i = 0; i < before.count(); ++i) {
+                const auto* oldLine = dynamic_cast<const RS_EntityContainer*>(before.entityAt(i));
+                const auto* newLine = dynamic_cast<const RS_EntityContainer*>(after.entityAt(i));
+                REQUIRE(oldLine); REQUIRE(newLine);
+                CHECK(oldLine != newLine);
+                CHECK(newLine->getParent() == &after);
+                REQUIRE(oldLine->count() == newLine->count());
+                for (int j = 0; j < oldLine->count(); ++j) {
+                    const auto* oldChild = oldLine->entityAt(j);
+                    const auto* newChild = newLine->entityAt(j);
+                    REQUIRE(oldChild); REQUIRE(newChild);
+                    CHECK(oldChild != newChild);
+                    if (oldChild->getParent() == &before) CHECK(newChild->getParent() == &after);
+                    else if (oldChild->getParent() == oldLine) CHECK(newChild->getParent() == newLine);
+                    if (const auto* oldGlyph = dynamic_cast<const RS_Insert*>(oldChild)) {
+                        const auto* newGlyph = dynamic_cast<const RS_Insert*>(newChild);
+                        REQUIRE(newGlyph);
+                        CHECK(newGlyph->getName() == oldGlyph->getName());
+                        CHECK(newGlyph->getInsertionPoint() == oldGlyph->getInsertionPoint());
+                        CHECK(newGlyph->getData().blockSource == oldGlyph->getData().blockSource);
+                        CHECK(newGlyph->count() == oldGlyph->count());
+                        ++glyphCount;
+                    }
+                    if (const auto* oldNested = dynamic_cast<const RS_MText*>(oldChild)) {
+                        const auto* newNested = dynamic_cast<const RS_MText*>(newChild);
+                        REQUIRE(newNested);
+                        ++nestedCount;
+                        self(self, *oldNested, *newNested);
+                    }
+                }
+            }
+        };
+        compare(compare, original, *copy);
+        CHECK(glyphCount >= 5);
+        CHECK(nestedCount >= 2);
+        RS_MText directCopy{original};
+        compare(compare, original, directCopy);
+        CHECK(directCopy.getInsertionPoint() == RS_Vector(200, 300));
+    }
+    auto* copy = dynamic_cast<RS_MText*>(ownedCopy.get());
+    REQUIRE(copy);
+    const auto* line = dynamic_cast<const RS_EntityContainer*>(copy->entityAt(0));
+    REQUIRE(line);
+    const auto* glyph = dynamic_cast<const RS_Insert*>(line->entityAt(0));
+    REQUIRE(glyph);
+    CHECK(glyph->getParent() == copy);
+    CHECK(glyph->getInsertionPoint() == firstGlyphPosition);
+    CHECK(glyph->count() > 0);
+    copy->update(); // A later reflow uses the retained text definition.
+    CHECK(copy->getInsertionPoint() == RS_Vector(200, 300));
+    const auto* reflowedLine = dynamic_cast<const RS_EntityContainer*>(copy->entityAt(0));
+    REQUIRE(reflowedLine);
+    const auto* reflowedGlyph = dynamic_cast<const RS_Insert*>(reflowedLine->entityAt(0));
+    REQUIRE(reflowedGlyph);
+    CHECK(reflowedGlyph->getParent() == copy);
+}
+
+TEST_CASE("MText copying does not reparent borrowed display children",
+          "[text-source][mtext][clone][retained-display]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::SourceFonts fonts;
+    RS_MTextData data{RS_Vector{0, 0}, 9., 100., RS_MTextData::VATop,
+        RS_MTextData::HALeft, RS_MTextData::LeftToRight, RS_MTextData::AtLeast,
+        1., QStringLiteral("A"), QStringLiteral("standard"), 0., RS2::Update};
+    RS_MText original{nullptr, data};
+    REQUIRE(original.count() == 1);
+    auto* originalLine = dynamic_cast<RS_EntityContainer*>(original.entityAt(0));
+    REQUIRE(originalLine);
+    auto* glyph = dynamic_cast<RS_Insert*>(originalLine->entityAt(0));
+    REQUIRE(glyph);
+    REQUIRE(glyph->getParent() == &original);
+    original.setOwner(false);
+    {
+        RS_MText copy{original};
+        CHECK_FALSE(copy.isOwner());
+        CHECK(copy.entityAt(0) == originalLine);
+        CHECK(glyph->getParent() == &original);
+        std::unique_ptr<RS_Entity> cloned{original.clone()};
+        const auto* borrowed = dynamic_cast<const RS_MText*>(cloned.get());
+        REQUIRE(borrowed);
+        CHECK_FALSE(borrowed->isOwner());
+        CHECK(borrowed->entityAt(0) == originalLine);
+        CHECK(glyph->getParent() == &original);
+    }
+    original.setOwner(true);
 }
 #endif

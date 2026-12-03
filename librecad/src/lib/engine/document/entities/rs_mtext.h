@@ -147,6 +147,7 @@ std::ostream& operator<<(std::ostream& os, const RS_MTextData& td);
 class RS_MText : public RS_EntityContainer {
 public:
     RS_MText(RS_EntityContainer* parent, const RS_MTextData& d);
+    RS_MText(const RS_MText& other);
     ~RS_MText() override = default;
 
     RS_Entity* clone() const override;

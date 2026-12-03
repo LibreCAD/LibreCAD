@@ -405,6 +405,32 @@ RS_MText::RS_MText(RS_EntityContainer* parent, const RS_MTextData& d)
     applyText(m_data.text, true);
 }
 
+RS_MText::RS_MText(const RS_MText& other)
+    : RS_EntityContainer(other), m_data(other.m_data), m_textStateError(other.m_textStateError),
+      m_usedTextWidth(other.m_usedTextWidth), m_usedTextHeight(other.m_usedTextHeight),
+      m_hasParagraphCommands(other.m_hasParagraphCommands) {
+    if (other.isOwner()) {
+        // Text lines own glyph INSERTs, but their logical parent is the MText
+        // so inherited text properties resolve through it. Generic container
+        // copying reparents every cloned child to its owning line. Restore the
+        // original relationship only for independently cloned children; borrowed
+        // children must never be reparented through a copy.
+        for (int i = 0; i < other.count(); ++i) {
+            const auto* originalLine = dynamic_cast<const LC_TextLine*>(other.entityAt(i));
+            auto* copiedLine = dynamic_cast<LC_TextLine*>(entityAt(i));
+            if (!originalLine || !copiedLine || originalLine == copiedLine ||
+                !originalLine->isOwner() || originalLine->count() != copiedLine->count()) continue;
+            for (int j = 0; j < originalLine->count(); ++j) {
+                const auto* originalChild = originalLine->entityAt(j);
+                auto* copiedChild = copiedLine->entityAt(j);
+                if (originalChild && copiedChild && originalChild != copiedChild &&
+                    originalChild->getParent() == &other)
+                    copiedChild->setParent(this);
+            }
+        }
+    }
+}
+
 RS_Entity* RS_MText::clone() const {
     return new RS_MText(*this);
 }
