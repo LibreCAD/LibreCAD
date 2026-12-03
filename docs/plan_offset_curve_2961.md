@@ -271,6 +271,7 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `d7153f6f9052f488504f08f7051d195fc4d76268` / `e42a71d2064ac535a82028d5e61aa83a1bcb72cc` — rebased onto current master | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **25/63 (39.7%)** | 7/21 (33.3%) | Rebase replay retained the prior commit body and its 25/63 C3.c-complete snapshot, but moved the candidate onto current master `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`; exact-head C3.c evidence from `83602ce0ff7b302721476cc10aaa348286b4a0e1` is historical and the following plan snapshot reopens C3.c plus subplans 4.2/4.3. Range-diff matched all 4,822 non-merge patches: 72 SHAs rewritten patch-identically, 4,750 SHAs unchanged, no patch changes/additions/drops; all 15 merges retained, 14 unchanged and one recreated. Conflicts in two workflows and document storage were resolved to preserve both feature and master behavior. GitHub confirms open/draft/mergeable; exact-head workflows 47012859554, 47012859623, 47012859630, 47012859714 and 47012859724 are queued or in progress. No tests run during the rebase; `git diff --check` passed. |
 | `c7298aa72ed09d2f2e9f647b9728f2400977c362` / `d7153f6f9052f488504f08f7051d195fc4d76268` — pushed post-rebase plan snapshot | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **24/63 (38.1%)** | 6/21 (28.6%) | Immutable commit-body snapshot: C3.c remained reopened after rebase; all packet and subplan vectors were recorded in the commit body. The exact-head DWG/DXF run `47016297775` subsequently passed the Linux and Windows x64 C3.c selectors and retained receipts; this follow-up plan update reconciles those outcomes. Plan-only; `git diff --check` passed; no tests rerun in the commit. |
 | `5dcfbf782b9fe3782925b06a04ed805f2a5644e5` / `c7298aa72ed09d2f2e9f647b9728f2400977c362` — pushed plan update | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **25/63 (39.7%)** | 7/21 (33.3%) | Immutable commit-body snapshot completed C3.c and subplans 4.2/4.3 on the reported Linux and Windows x64 C3.c receipts; packet 4 is 1/1 and subplan 4 is 3/3. Recorded exact artifacts and hashes, refreshed current closeout state; `git diff --check` passed; no tests rerun in the documentation-only commit. All packet and subplan vectors are recorded in that commit's `Progress after this commit:` body. |
+| `1123971c55257b96776589e37104361f16415e62` / `5dcfbf782b9fe3782925b06a04ed805f2a5644e5` — pushed replay evidence and plan update | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **25/63 (39.7%)** | 7/21 (33.3%) | Immutable commit-body snapshot changed no milestone or subplan. Added exact rebased-tree Release receipts for M-12 isolated row 0, M-12 ordered 13-case replay and M-13 profile 24; pinned test/worker hashes and normalized logs, updated both observation cards and progress ledger, and verified tracked/raw checksums. All replay evidence predates this docs/evidence commit; no progress credit without accepted disposition. Exact-head workflows at the snapshot: DWG/DXF run `47037322282` pending, Text Foundations `47037322211` active, Continuous build `47037322192` pending and Pixi `47037322315` pending. `git diff --cached --check` passed; plan mirror matched. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -913,27 +914,26 @@ including a no-change line for fixture-only, planning, workflow or evidence
 commits.
 
 **Current progress calculation for the next commits:** PR branch head
-`5dcfbf782b9fe3782925b06a04ed805f2a5644e5` contains rebased product source
-`d7153f6f9052f488504f08f7051d195fc4d76268` plus the plan snapshot; base is
+`1123971c55257b96776589e37104361f16415e62` contains rebased product source
+`d7153f6f9052f488504f08f7051d195fc4d76268` plus docs/evidence commits; base is
 `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`. GitHub reports the PR open, draft
-and mergeable. For head `5dcfbf7`, Text Foundations run `47033271906` passed;
-DWG/DXF run `47033271908` is building Linux, Windows ARM64 and Windows x64 test
-lanes; Pixi run `47033271964` is building its five platform lanes; Continuous
-build run `47033271938` is building macOS and Windows x64/ARM64 packages.
-Record active jobs as pending until their final job conclusions and required
-artifacts are inspected. The preceding exact-head C3.c receipt on merge
-candidate `427750c3c92699d9746ed6d4762a1c20c57bcd23` passed Linux and Windows
-x64 selectors with 163 assertions each, pinned input SHA
+and mergeable. For head `1123971`, DWG/DXF run `47037322282` is pending, Text
+Foundations run `47037322211` is active, Continuous build run `47037322192` is
+pending and Pixi run `47037322315` is pending. Record these as pending until
+final job conclusions and required artifacts are inspected. The preceding
+exact-head C3.c receipt on merge candidate
+`427750c3c92699d9746ed6d4762a1c20c57bcd23` passed Linux and Windows x64
+selectors with 163 assertions each, pinned input SHA
 `435d451cb2006b5584bee9df157cf90fe41553b2b9b9a36f7c3dbd3f68834d22`, cache
 fingerprint `7a35cffa0c8578d7`, metadata, native-editable states and retained
-artifacts; the new current-head DWG/DXF workflow is the follow-up qualification.
+artifacts; the current-head DWG/DXF workflow is the follow-up qualification.
 Current progress is §1 9/9 (100.0%), §2.1 3/9 (33.3%), §2.2 0/9 (0.0%),
 §2.3 0/6 (0.0%), §2 total 3/24 (12.5%), §3 9/9 (100.0%), §4 1/12 (8.3%),
-§5 3/9 (33.3%), overall 25/63 (39.7%), and 7/21 gates (33.3%). M-12 has
-complete comparison receipts and awaits owner disposition; do not rerun it
-without a materially better identity-controlled setup. Next work: M-13
-attribution, then A1.b/c plus A3.a fit-source decisions and resource bounds;
-A2.c remains blocked until those decisions are attributable.
+§5 3/9 (33.3%), overall 25/63 (39.7%), and 7/21 gates (33.3%). M-12 and M-13
+have complete comparison receipts and await owner disposition; do not rerun
+either without a materially better identity-controlled setup. Next work: record
+the two dispositions, then complete A1.b/c plus A3.a fit-source decisions and
+resource bounds; A2.c remains blocked until those decisions are attributable.
 
 Current packet milestones: 1=4/4 (100.0%), 2=2/2 (100.0%), 3=2/2 (100.0%),
 4=1/1 (100.0%), 5=0/3, 6=0/1, 7=0/2, 8=0/3, 9=0/1, 10=0/2, 11=0/1,
