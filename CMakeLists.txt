@@ -4556,6 +4556,20 @@ if (BUILD_TESTS)
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS offset-native TIMEOUT 180)
+        add_test(NAME librecad_property_storage_lifetime_tests
+            COMMAND $<TARGET_FILE:librecad_offset_properties_sheet_tests>
+                "[property-storage]" --reporter compact)
+        set_tests_properties(librecad_property_storage_lifetime_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS offset-native TIMEOUT 120)
+        add_test(NAME librecad_offset_properties_linetype_tests
+            COMMAND $<TARGET_FILE:librecad_offset_properties_sheet_tests>
+                "[gui][properties][offsetcurve][linetype]" --reporter compact)
+        set_tests_properties(librecad_offset_properties_linetype_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS offset-native TIMEOUT 120)
         add_test(NAME librecad_spline_current_net_tangent_tests
             COMMAND $<TARGET_FILE:librecad_spline_mirror_tests>
                 "[RS_Spline][fitpoints][tangents][stale-display]" --reporter compact)

@@ -55,6 +55,18 @@ public:
     }
 };
 
+class NativeLineType final : public LC_PropertyLineType {
+public:
+    explicit NativeLineType(QObject* parent) : LC_PropertyLineType(parent, false) {}
+    std::function<bool(const LC_PenLineTypeValue&)> allRawValuesEqual;
+protected:
+    bool doCheckValueEqualToCurrent(LC_PenLineTypeValue value) override {
+        // The first row can match even while a folded-equivalent peer has a
+        // different spelling. An explicit choice must still update that peer.
+        return allRawValuesEqual && allRawValuesEqual(value);
+    }
+};
+
 class NativeNumberView final : public LC_PropertyDoubleInteractivePickView {
 public:
     explicit NativeNumberView(LC_PropertyDouble* property)
@@ -306,13 +318,36 @@ void LC_PropertiesProviderOffsetCurve::fillGenericAttributes(
         });
     section->addChildProperty(color);
 
-    auto* lineType = new LC_PropertyLineType(section, false);
+    auto* lineType = new NativeLineType(section);
     lineType->setNames({"linetype", tr("Line Type"), tr("Type of entity pen line")});
-    bind(lineType, session, false, [](const LC_OffsetCurve& curve) { return curve.getPen(false).getLineType(); },
-        [](LC_OffsetCurve& curve, RS2::LineType value, const LC_OffsetRunLimits&) {
+    lineType->setLineTypeList(&document->getGraphic()->getLineTypeList());
+    lineType->allRawValuesEqual = [weak](const LC_PenLineTypeValue& value) {
+        const auto session = weak.lock();
+        if (!session) return false;
+        bool any = false;
+        for (auto* target : session->targets) {
+            const auto* curve = session->value(target);
+            if (!curve) return false;
+            const auto pen = curve->getPen(false);
+            if (pen.getLineType() != value.lineType() ||
+                pen.getLineTypeId() != value.pen().getLineTypeId()) return false;
+            any = true;
+        }
+        return any;
+    };
+    bind(lineType, session, false, [](const LC_OffsetCurve& curve) {
+            return LC_PenLineTypeValue(curve.getPen(false));
+        },
+        [](LC_OffsetCurve& curve, const LC_PenLineTypeValue& value, const LC_OffsetRunLimits&) {
             auto pen = curve.getPen(false);
-            const bool changed = pen.getLineType() != value;
-            pen.setLineType(value); curve.setPen(pen);
+            // The property groups equivalent folded names, but an explicit
+            // choice of a different spelling must still reach each pen.
+            const bool changed = pen.getLineType() != value.lineType() ||
+                                 pen.getLineTypeId() != value.pen().getLineTypeId();
+            if (changed) {
+                value.applyTo(pen);
+                curve.setPen(pen);
+            }
             return attributeResult(changed);
         });
     section->addChildProperty(lineType);

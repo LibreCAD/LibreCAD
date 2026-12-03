@@ -208,6 +208,12 @@ validation remain open. This plan-bearing commit records S1.c as
 complete because its Release format matrix, geometry round trips, marker
 controls, and scoped ASan/UBSan selections all pass on that committed tree.
 
+Earlier ledger entries and exact-SHA receipts retain their original historical
+SHAs; entries labeled rebased identify rewritten commits. A receipt remains
+exact only for its cited SHA. The rebase mapping and current candidate are
+recorded under §5. Source-equivalent prior results are supporting evidence,
+not a substitute for testing the rebased SHA.
+
 | Historical commit snapshot, 21-gate measure | 1 | 2.1 | 2.2 | 2.3 | 2 total | 3 | 4 | 5 | Overall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `f5c11e8a1` — pushed PR head | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | **0% (0/21)** |
@@ -317,6 +323,9 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `dfc564b0d2cf94ed89bdf10161c2fe5745d93dbe` / `4080beb1849481921e717b20e2b5feb34514f0c1` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Bounds fit verification and stages supported INSERT transfer/cache paths; qualification and remaining limits are below. No milestone or subplan changed. |
 | `b7f11cf2dc5cc902e5b2c69d71875e4bad05b221` / `dfc564b0d2cf94ed89bdf10161c2fe5745d93dbe` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Recorded fit and INSERT transfer qualification; no milestone or subplan changed. |
 | `98d6388276b9211ea5b61dce6fdb490da06035a7` / `b7f11cf2dc5cc902e5b2c69d71875e4bad05b221` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Checks constrained fit against the current net approximation and stages selected-root nested caches; exact qualification and remaining limits are below. No milestone or subplan changed. |
+| `b853280e765e81d45466886b9f1e4912b52782a9` / `98d6388276b9211ea5b61dce6fdb490da06035a7` — historical evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Recorded current-net and selected-root cache qualification; no milestone or subplan changed. |
+| `6d8a20b1ff95bb5b44f78231596b9bfeb8f6c8e5` / `e97262050466995bd88248102fd40fa7b0c1aa0e` — rebased implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Rewritten `98d638827` on `47ab82f`; focused rebased-SHA qualification remains pending. |
+| `b1a12c0e151cce1e711b5f6e998b4dbf445ea16e` / `6d8a20b1ff95bb5b44f78231596b9bfeb8f6c8e5` — rebased evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Rewritten `b853280e`; prior exact-SHA receipt remains historical and rebased-SHA qualification is pending. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -604,7 +613,7 @@ are documented.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the code/test baseline for this update is `98d6388276b9211ea5b61dce6fdb490da06035a7`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the rebased code/test baseline for this update is `6d8a20b1ff95bb5b44f78231596b9bfeb8f6c8e5`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
 | B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b baseline is qualified; A1.b/c and A3.a are recorded before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
@@ -1616,7 +1625,7 @@ remaining items below receive no completion credit from this partial slice.
 
 | Remaining implementation slice | Concrete work | Acceptance and progress |
 | --- | --- | --- |
-| Disabled cache with nested INSERTs | Extend cache staging to follow owned nested INSERT trees, each node's explicit or implicit block source, update-enabled state, independently stale expansion, layer owner and full transform. Cover both INSERTs inside the selected INSERT's cached expansion and disabled INSERTs stored inside copied block definitions: the latter retain their cached children when `updateInserts()` encounters them, so rebind their layer, block and linetype lifetimes before source closure. Resolve dependencies from the source before rebinding; never refresh a disabled cache merely to simplify transfer. Until these cases are supported, preflight must refuse a populated disabled INSERT in a copied definition before publishing tables while still permitting safe independent siblings and empty disabled caches. The implementation bounds the combined original/staged cache walk to one million visits. | Cover mixed enabled/disabled nesting, stale and empty caches, arrays, nonzero copy reference, reflected/rotated/scaled paste, undo/redo and source/clipboard destruction. Verify every raw and resolved pen, live layer and block reference, cached-only linetype definition, geometry and update flag; assert refusal before table mutation for unsupported populated nested caches. No aggregate credit until the full compatibility contract is met. |
+| Disabled cache with nested INSERTs | Keep the tested selected-root nested-cache path as a control: it stages owned nested INSERTs with mixed update flags and stale expansions, handles arrays and nonzero-reference copy/rotated-scaled paste, and checks source/clipboard closure and undo/redo. Extend the remaining multi-level and full compatibility matrix, and implement populated disabled INSERTs stored inside copied block definitions: those retain their cached children when `updateInserts()` encounters them, so rebind their layer, block and linetype lifetimes before source closure. Resolve dependencies from the source before rebinding; never refresh a disabled cache merely to simplify transfer. Until these cases are supported, preflight must refuse a populated disabled INSERT in a copied definition before publishing tables while still permitting safe independent siblings and empty disabled caches. The implementation bounds the combined original/staged cache walk to one million visits. | Cover mixed enabled/disabled nesting, stale and empty caches, arrays, nonzero copy reference, reflected/rotated/scaled paste, undo/redo and source/clipboard destruction. Verify every raw and resolved pen, live layer and block reference, cached-only linetype definition, geometry and update flag; assert refusal before table mutation for unsupported populated nested caches. No aggregate credit until the full compatibility contract is met. |
 | Cached dimensions and specialized display containers | A disabled INSERT can retain a dimension or another specialized container whose visible children are regenerated from metadata during a transform. Specify and implement a faithful staged transform that preserves the intended cached display, dimension definition and style without silently rebuilding or dropping annotations. The current candidate must refuse cached dimensions before source or table mutation until this is implemented; inventory hatch, text, leaders, native offsets and other regenerating container types separately rather than assuming generic child traversal is sufficient. | Add aligned, angular and other supported dimension cases with overrides, cached-only linetypes, nonzero copy reference, scale/rotation/reflection, source and clipboard closure, paste, bounds and undo/redo. Compare definition fields, annotation text and visible geometry independently before and after; show atomic refusal with independent sibling success for every unsupported type. Record each specialized type's transform and regeneration contract before lifting its refusal. |
 | Clipboard and destination table atomicity | Prepare complete block/layer/line-type graphs and insertion state without publishing to observable tables, then publish through a contract that preserves existing definitions and observer-held references. A retained record from a failed copy or paste must not poison a later operation, including a separate paste. Define post-publication callback and exception behavior before removing the batch guard. | Fault-inject every staging, allocation, transfer and publication boundary; exercise existing-name collisions, an initially missing nested dependency followed by repair and a second paste, and mixed accepted/refused siblings. Assert unchanged prior entities and table state on refusal, or an explicit documented outcome if a listener has already observed publication. |
 | Listener lifetime and reentry | Review the table and entity APIs as one transaction: listeners can remove or replace source/destination records, create references or destroy documents while callbacks execute. Use checked lifetime tokens and revalidation or an equivalent observer contract before dereferencing saved pointers. | Test listener mutation at each block/layer add, refresh, entity publication and refusal boundary. Show no stale access, leaked partial geometry, invalid observer reference or incorrect undo/selection state; distinguish precommit failure from callbacks after commit. |
@@ -1674,9 +1683,10 @@ rebinds explicit block sources and remaps verified live layers. Populated
 disabled INSERTs inside copied block definitions remain refused; extend their
 cache staging separately, including source and clipboard closure, line types,
 arrays and mixed update flags. The candidate retains the existing conservative
-exact-type policy and table/listener limitations. Qualify on the committed SHA
-with focused copy/paste, independent-sibling, source-lifetime, transform and
-sanitizer checks before recording implementation evidence or credit.
+exact-type policy and table/listener limitations. The following exact-commit
+receipt records focused copy/paste, independent-sibling, source-lifetime,
+transform and sanitizer checks for the original code SHA. Requalify the rebased
+SHA and complete the remaining compatibility and platform matrix before credit.
 
 The cubic `RS_Spline` implementation no longer checks fit points against mutable or
 stale display children: it recomputes a bounded display approximation from the
@@ -1807,10 +1817,14 @@ evidence invalidated by the changed code, workflow, input or environment.
 
 ### Current-codebase micro-plan for the first implementation wave
 
-The code/test baseline for this update is
-`98d6388276b9211ea5b61dce6fdb490da06035a7`, following plan head
-`b7f11cf2dc5cc902e5b2c69d71875e4bad05b221`. Later commits must update this
-anchor when their evidence changes the handoff.
+The rebased code/test baseline for this update is
+`6d8a20b1ff95bb5b44f78231596b9bfeb8f6c8e5`, following plan head
+`e97262050466995bd88248102fd40fa7b0c1aa0e`. It maps from the previously
+qualified code SHA `98d6388276b9211ea5b61dce6fdb490da06035a7`; those earlier
+exact-SHA receipts remain historical evidence and do not qualify the rewritten
+SHA by themselves. Rebased-candidate focused tests and platform CI remain
+separate qualification. Later commits must update this anchor when their
+evidence changes the handoff.
 The tracked cache and mixed-fit witnesses, unchanged-file mixed-fit persistence,
 stale-binding DXF coverage, and cache cross-platform qualification are in the
 current ancestry. A2.a, A1.a, A2.b, A3.a and packet 6.1 are complete. Keep the
@@ -2988,7 +3002,60 @@ Code and platform evidence recorded for this completed sub-plan:
 
 ## 5. Final candidate and review — 33.3% (3/9 milestones, 1/3 gates)
 
-### Rebase receipt
+### Latest rebase receipt — qualification pending
+
+The local PR candidate was rebased from old tip
+`b853280e765e81d45466886b9f1e4912b52782a9` onto fetched `origin/master`
+`47ab82f7d15573d74052ac9869cffdfb720c4303`. The rewritten tip before this
+plan update is `b1a12c0e151cce1e711b5f6e998b4dbf445ea16e`; its code-bearing
+parent is `6d8a20b1ff95bb5b44f78231596b9bfeb8f6c8e5`. The old-to-new mapping
+for the latest implementation is `98d6388276b9211ea5b61dce6fdb490da06035a7`
+→ `6d8a20b1ff95bb5b44f78231596b9bfeb8f6c8e5`; the old plan tip maps to
+`b1a12c0e151cce1e711b5f6e998b4dbf445ea16e`. `origin/master` is an ancestor
+of the candidate and `git diff --check origin/master...HEAD` passed.
+
+The range-diff pairs 127 commits: 122 patch pairs match and 5 differ after
+rebase. Review the differing workflow and implementation patches in the log;
+do not infer that every rewritten patch is identical. The independent body audit
+compared all 127 mapped commit authors and messages exactly, with zero
+mismatches; 115 bodies carry a progress line and the 12 earlier bodies predate
+that rule. Range-diff log `/private/tmp/offset3193-rebase-rangediff.log`
+SHA-256 `d851b9efe3bfdb8d689e6e53c767295678f500218592dd2c1ca87a53d6034e4c`;
+body-audit log `/private/tmp/offset3193-rebase-body-audit.txt` SHA-256
+`d12ccb519adb44f3f258e201228538ab41514a3c38e9bfa6110bc883cd67d31f`.
+The audit preserves progress at **26/63 (41.3%)** and **7/21 gates (33.3%)**.
+Rebased-code focused Release and scoped sanitizer runs, the pushed PR head,
+and its platform CI outcomes remain pending; do not reuse original-SHA
+receipts as exact evidence for the rewritten commits.
+
+**Rebase integration — property-sheet qualification pending:** upstream's
+linetype property now carries `LC_PenLineTypeValue` rather than only the
+linetype enum. The offset-curve provider must supply the document's linetype
+list, read and apply the complete pen linetype value, and preserve the raw
+name spelling and inherited `ByLayer`/`ByBlock` values. In a multi-selection,
+folded-equivalent names may appear equal in the row while the stored raw names
+differ: an explicit choice must reach every differing target, even when it
+matches the first target. A canonical named value and the corresponding
+enum-only value also need distinct no-op behavior. The current worktree adapts
+the provider and adds focused property tests, but is not yet qualified on a
+committed rebased SHA.
+
+Scoped sanitizer execution also exposed that `LC_PropertySingle` could read
+its storage-ownership flag before initialization. The current worktree
+initializes that flag and adds owned/borrowed storage lifetime coverage; retain
+this as unqualified integration work until the final candidate is tested.
+
+Before closing this handoff, run the affected property target in Release and
+scoped ASan/UBSan, including actual combo activation and programmatic edits,
+mixed raw spellings and enum-only values, inherited values, no-op and explicit
+change behavior, peer selection, storage replacement/destruction, and undo/
+redo. Check raw names, resolved appearance and unchanged geometry as well as
+property presentation. Run the affected integration and platform CI lanes on
+the final pushed SHA, record the exact commands, counts and outcomes, and keep
+the full interactive/reopen matrix open until its own evidence exists. These
+changes alone close no milestone, packet or subplan.
+
+### Earlier rebase receipt
 
 The PR was fetched at `00a316a7b40cc11627798c28fbb931d72c5a12fd` on base
 `b7bd6b692804bb657b050c6a5652a231d3b566b6`. GitHub master was fetched at

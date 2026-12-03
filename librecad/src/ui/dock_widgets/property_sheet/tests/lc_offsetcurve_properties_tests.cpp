@@ -25,6 +25,7 @@
 #include <algorithm>
 #include <cmath>
 #include <memory>
+#include <new>
 #include <optional>
 #include <vector>
 #include "lc_actioncontext.h"
@@ -42,8 +43,11 @@
 #include "lc_property_container.h"
 #include "lc_property_double.h"
 #include "lc_property_layer.h"
+#include "lc_property_linetype.h"
+#include "lc_property_linetype_combobox.h"
 #include "lc_property_linewidth.h"
 #include "lc_propertysheetwidget.h"
+#include "lc_linetype.h"
 #include "rs_ellipse.h"
 #include "rs_graphic.h"
 #include "rs_line.h"
@@ -395,6 +399,256 @@ TEST_CASE("Native sheet population has definition rows and no spline control net
     waitForCommit(f.queue());
     CHECK(f.queue()->lastAttempts().empty());
     CHECK(f.graphic.countUndoCycles() == 0);
+}
+
+TEST_CASE("Property storage initializes and respects owned and borrowed lifetimes",
+          "[gui][properties][offsetcurve][property-storage]") {
+    (void)lc::test::application();
+    struct TrackedHolder final : LC_PropertyLineType::ValueHolder {
+        explicit TrackedHolder(int& destructions) : destructions(destructions) {}
+        ~TrackedHolder() override { ++destructions; }
+        int& destructions;
+    };
+    for (const bool holdValue : {true, false}) {
+        int ownedDestructions = 0;
+        int borrowedDestructions = 0;
+        {
+            TrackedHolder borrowed(borrowedDestructions);
+            alignas(LC_PropertyLineType) unsigned char bytes[sizeof(LC_PropertyLineType)];
+            // Expose an uninitialized bool to UBSan even if fresh stack memory is zeroed.
+            std::memset(bytes, 0xff, sizeof(bytes));
+            auto* property = new (bytes) LC_PropertyLineType(nullptr, holdValue);
+            REQUIRE(property->getValueStorage() != nullptr);
+            CHECK(property->getValueStorage()->isDelegated() == !holdValue);
+            property->setValueStorage(new TrackedHolder(ownedDestructions), true);
+            REQUIRE(property->setValue(LC_PenLineTypeValue(RS2::DashLine)));
+            CHECK(property->value().lineType() == RS2::DashLine);
+            property->setValueStorage(&borrowed, false);
+            CHECK(ownedDestructions == 1);
+            REQUIRE(property->setValue(LC_PenLineTypeValue(RS2::DotLine)));
+            CHECK(property->value().lineType() == RS2::DotLine);
+            property->~LC_PropertyLineType();
+            CHECK(borrowedDestructions == 0);
+        }
+        CHECK(ownedDestructions == 1);
+        CHECK(borrowedDestructions == 1);
+    }
+}
+
+TEST_CASE("Native line type property preserves named values across multi-edit and undo",
+          "[gui][properties][offsetcurve][linetype]") {
+    Fixture f;
+    for (const QString& name : {QStringLiteral("Native_A"), QStringLiteral("Native_B"),
+                                QStringLiteral("Native_C")}) {
+        auto* definition = new LC_LineType(name);
+        definition->pattern = {3.0, -1.0};
+        REQUIRE(f.graphic.addLineType(definition));
+    }
+    auto* first = addArc(f.graphic, {0, 0});
+    auto* second = addArc(f.graphic, {3, 0});
+    RS_Pen firstPen(RS_Color(23, 67, 101), RS2::Width07, RS2::SolidLine);
+    RS_Pen secondPen(RS_Color(41, 73, 109), RS2::Width13, RS2::SolidLine);
+    firstPen.setLineTypeName("Native_A");
+    secondPen.setLineTypeName("Native_B");
+    first->setPen(firstPen);
+    second->setPen(secondPen);
+    f.show({first, second});
+    auto* type = static_cast<LC_PropertyLineType*>(f.property("linetype"));
+    REQUIRE(type->lineTypeList() == &f.graphic.getLineTypeList());
+    CHECK(type->isMultiValue());
+    RS_Pen requested;
+    requested.setLineTypeName("Native_C");
+    REQUIRE(type->setValue(LC_PenLineTypeValue(requested), PropertyChangeReasonEdit));
+    REQUIRE(f.queue()->lastAttempts().size() == 2);
+    for (const auto& attempt : f.queue()->lastAttempts()) {
+        CHECK(attempt.result);
+        CHECK(attempt.result.changed);
+        CHECK(attempt.result.engineRuns == 0);
+    }
+    waitForCommit(f.queue());
+    REQUIRE(live(f.graphic).size() == 2);
+    for (const auto* curve : live(f.graphic)) {
+        const auto pen = curve->getPen(false);
+        CHECK(pen.getLineTypeName() == "Native_C");
+        if (curve->definition().basis.center.x == 0.0) {
+            CHECK(pen.getColor() == firstPen.getColor());
+            CHECK(pen.getWidth() == firstPen.getWidth());
+        } else {
+            CHECK(pen.getColor() == secondPen.getColor());
+            CHECK(pen.getWidth() == secondPen.getWidth());
+        }
+    }
+    REQUIRE(f.graphic.countUndoCycles() == 1);
+    REQUIRE(f.graphic.undo());
+    CHECK(first->getPen(false).getLineTypeName() == "Native_A");
+    CHECK(second->getPen(false).getLineTypeName() == "Native_B");
+    REQUIRE(f.graphic.redo());
+    REQUIRE(live(f.graphic).size() == 2);
+    for (const auto* curve : live(f.graphic))
+        CHECK(curve->getPen(false).getLineTypeName() == "Native_C");
+}
+
+TEST_CASE("Native line type property respects folded names and inherited values",
+          "[gui][properties][offsetcurve][linetype]") {
+    Fixture f;
+    auto* first = addArc(f.graphic, {0, 0});
+    auto* second = addArc(f.graphic, {3, 0});
+    RS_Pen firstPen(RS_Color(23, 67, 101), RS2::Width07, RS2::SolidLine);
+    RS_Pen secondPen(RS_Color(41, 73, 109), RS2::Width13, RS2::SolidLine);
+    firstPen.setLineTypeName("Native_Dash");
+    secondPen.setLineTypeName("native_dash");
+    first->setPen(firstPen);
+    second->setPen(secondPen);
+    auto* lineTypeEntry = new LC_LineType("Native_Dash");
+    lineTypeEntry->pattern = {2.0, -1.0};
+    lineTypeEntry->origin = LC_LineType::Origin::Imported;
+    f.graphic.addLineType(lineTypeEntry);
+    f.show({first, second});
+    auto* type = static_cast<LC_PropertyLineType*>(f.property("linetype"));
+    CHECK_FALSE(type->isMultiValue());
+    CHECK(type->value() == LC_PenLineTypeValue(firstPen));
+    SECTION("choosing the first spelling also updates folded-equivalent peers") {
+        REQUIRE(type->setValue(LC_PenLineTypeValue(firstPen), PropertyChangeReasonEdit));
+        REQUIRE(f.queue()->lastAttempts().size() == 2);
+        CHECK_FALSE(f.queue()->lastAttempts()[0].result.changed);
+        CHECK(f.queue()->lastAttempts()[1].result.changed);
+        waitForCommit(f.queue());
+        REQUIRE(live(f.graphic).size() == 2);
+        for (const auto* curve : live(f.graphic))
+            CHECK(curve->getPen(false).getLineTypeName() == "Native_Dash");
+        REQUIRE(f.graphic.undo());
+        CHECK(first->getPen(false).getLineTypeName() == "Native_Dash");
+        CHECK(second->getPen(false).getLineTypeName() == "native_dash");
+        REQUIRE(f.graphic.redo());
+        for (const auto* curve : live(f.graphic))
+            CHECK(curve->getPen(false).getLineTypeName() == "Native_Dash");
+    }
+    SECTION("combo activation applies the first spelling to folded-equivalent peers") {
+        auto* props = f.properties();
+        REQUIRE(props->setActiveProperty(type, true));
+        (void)props->grab();
+        key(*props, Qt::Key_Return);
+        QCoreApplication::processEvents();
+        LC_PropertyLineTypeCombobox* combo = nullptr;
+        for (auto* candidate : props->findChildren<QComboBox*>()) {
+            if (auto* lineTypeCombo = dynamic_cast<LC_PropertyLineTypeCombobox*>(candidate)) {
+                combo = lineTypeCombo;
+                break;
+            }
+        }
+        REQUIRE(combo != nullptr);
+        const int row = combo->findText("Native_Dash");
+        REQUIRE(row >= 0);
+        combo->setCurrentIndex(row);
+        emit combo->activated(row);
+        waitForCommit(f.queue());
+        REQUIRE(live(f.graphic).size() == 2);
+        for (const auto* curve : live(f.graphic))
+            CHECK(curve->getPen(false).getLineTypeName() == "Native_Dash");
+        CHECK(f.graphic.countUndoCycles() == 1);
+        REQUIRE(f.graphic.undo());
+        CHECK(first->getPen(false).getLineTypeName() == "Native_Dash");
+        CHECK(second->getPen(false).getLineTypeName() == "native_dash");
+        REQUIRE(f.graphic.redo());
+        for (const auto* curve : live(f.graphic))
+            CHECK(curve->getPen(false).getLineTypeName() == "Native_Dash");
+    }
+    SECTION("explicit folded-equivalent spelling is retained") {
+        RS_Pen same;
+        same.setLineTypeName("NATIVE_DASH");
+        REQUIRE(type->setValue(LC_PenLineTypeValue(same), PropertyChangeReasonEdit));
+        waitForCommit(f.queue());
+        REQUIRE(live(f.graphic).size() == 2);
+        for (const auto* curve : live(f.graphic))
+            CHECK(curve->getPen(false).getLineTypeName() == "NATIVE_DASH");
+        CHECK(f.graphic.countUndoCycles() == 1);
+        REQUIRE(f.graphic.undo());
+        CHECK(first->getPen(false).getLineTypeName() == "Native_Dash");
+        CHECK(second->getPen(false).getLineTypeName() == "native_dash");
+        REQUIRE(f.graphic.redo());
+        for (const auto* curve : live(f.graphic))
+            CHECK(curve->getPen(false).getLineTypeName() == "NATIVE_DASH");
+    }
+    for (const auto inherited : {RS2::LineByLayer, RS2::LineByBlock}) {
+        DYNAMIC_SECTION("inherited line type " << static_cast<int>(inherited)) {
+            REQUIRE(type->setValue(LC_PenLineTypeValue(inherited), PropertyChangeReasonEdit));
+            waitForCommit(f.queue());
+            REQUIRE(live(f.graphic).size() == 2);
+            for (const auto* curve : live(f.graphic)) {
+                const auto pen = curve->getPen(false);
+                CHECK(pen.getLineType() == inherited);
+                CHECK_FALSE(pen.hasLineTypeName());
+                if (curve->definition().basis.center.x == 0.0) {
+                    CHECK(pen.getColor() == firstPen.getColor());
+                    CHECK(pen.getWidth() == firstPen.getWidth());
+                } else {
+                    CHECK(pen.getColor() == secondPen.getColor());
+                    CHECK(pen.getWidth() == secondPen.getWidth());
+                }
+            }
+            REQUIRE(f.graphic.undo());
+            CHECK(first->getPen(false).getLineTypeName() == "Native_Dash");
+            CHECK(second->getPen(false).getLineTypeName() == "native_dash");
+            REQUIRE(f.graphic.redo());
+            for (const auto* curve : live(f.graphic))
+                CHECK(curve->getPen(false).getLineType() == inherited);
+        }
+    }
+}
+
+TEST_CASE("Native line type property distinguishes a canonical name from its enum",
+          "[gui][properties][offsetcurve][linetype]") {
+    Fixture f;
+    auto* first = addArc(f.graphic, {0, 0});
+    auto* second = addArc(f.graphic, {3, 0});
+    RS_Pen named(RS_Color(23, 67, 101), RS2::Width07, RS2::SolidLine);
+    named.setLineTypeName("DASHED");
+    RS_Pen enumOnly(RS_Color(41, 73, 109), RS2::Width13, RS2::DashLine);
+    REQUIRE(named.getLineType() == enumOnly.getLineType());
+    REQUIRE(named.hasLineTypeName());
+    REQUIRE_FALSE(enumOnly.hasLineTypeName());
+    SECTION("choose first named value") {
+        first->setPen(named);
+        second->setPen(enumOnly);
+        f.show({first, second});
+        auto* type = static_cast<LC_PropertyLineType*>(f.property("linetype"));
+        CHECK_FALSE(type->isMultiValue());
+        REQUIRE(type->setValue(LC_PenLineTypeValue(named), PropertyChangeReasonEdit));
+        REQUIRE(f.queue()->lastAttempts().size() == 2);
+        CHECK_FALSE(f.queue()->lastAttempts()[0].result.changed);
+        CHECK(f.queue()->lastAttempts()[1].result.changed);
+        waitForCommit(f.queue());
+        REQUIRE(live(f.graphic).size() == 2);
+        for (const auto* curve : live(f.graphic))
+            CHECK(curve->getPen(false).getLineTypeName() == "DASHED");
+        REQUIRE(f.graphic.undo());
+        CHECK(first->getPen(false).hasLineTypeName());
+        CHECK_FALSE(second->getPen(false).hasLineTypeName());
+        REQUIRE(f.graphic.redo());
+        for (const auto* curve : live(f.graphic)) CHECK(curve->getPen(false).hasLineTypeName());
+    }
+    SECTION("choose first enum-only value") {
+        first->setPen(enumOnly);
+        second->setPen(named);
+        f.show({first, second});
+        auto* type = static_cast<LC_PropertyLineType*>(f.property("linetype"));
+        CHECK_FALSE(type->isMultiValue());
+        REQUIRE(type->setValue(LC_PenLineTypeValue(RS2::DashLine), PropertyChangeReasonEdit));
+        REQUIRE(f.queue()->lastAttempts().size() == 2);
+        CHECK_FALSE(f.queue()->lastAttempts()[0].result.changed);
+        CHECK(f.queue()->lastAttempts()[1].result.changed);
+        waitForCommit(f.queue());
+        REQUIRE(live(f.graphic).size() == 2);
+        for (const auto* curve : live(f.graphic)) {
+            CHECK(curve->getPen(false).getLineType() == RS2::DashLine);
+            CHECK_FALSE(curve->getPen(false).hasLineTypeName());
+        }
+        REQUIRE(f.graphic.undo());
+        CHECK_FALSE(first->getPen(false).hasLineTypeName());
+        CHECK(second->getPen(false).hasLineTypeName());
+        REQUIRE(f.graphic.redo());
+        for (const auto* curve : live(f.graphic)) CHECK_FALSE(curve->getPen(false).hasLineTypeName());
+    }
 }
 
 TEST_CASE("Real native distance editor stages once and commits one replacement with undo redo", "[gui][properties][offsetcurve]") {

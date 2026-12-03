@@ -19,6 +19,7 @@ workflows:
         - 'jurplel/install-qt-action@v4.5.0'
     '.github/workflows/dwg-dxf-verify.yml':
         - 'actions/checkout@v7.0.1'
+        - 'actions/upload-artifact@v4.6.2'
         - 'jurplel/install-qt-action@v4.5.0'
         - 'microsoft/setup-msbuild@v2.0.0'
     '.github/workflows/msix-store-submit.yml':
