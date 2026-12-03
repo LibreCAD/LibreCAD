@@ -909,6 +909,7 @@ set (SHARED_SOURCES
      librecad/src/lib/engine/document/entities/lc_offsetcurve.cpp
      librecad/src/lib/engine/document/entities/lc_offsetcurve.h
      librecad/src/lib/engine/document/entities/lc_offsetcurve_internal.h
+     librecad/src/lib/engine/document/entities/lc_scaledtolerance.h
      librecad/src/lib/engine/document/entities/lc_offsetsource.cpp
      librecad/src/lib/engine/document/entities/lc_offsetsource.h
      librecad/src/lib/engine/document/entities/lc_offsetworkerwire.cpp
@@ -4486,6 +4487,13 @@ if (BUILD_TESTS)
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS spline-wrapped TIMEOUT 120)
+        add_test(NAME librecad_spline_scale_tolerance_tests
+            COMMAND $<TARGET_FILE:librecad_spline_mirror_tests>
+                "[RS_Spline][fitpoints][scale-tolerance]" --reporter compact)
+        set_tests_properties(librecad_spline_scale_tolerance_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS spline-fit-tolerance TIMEOUT 120)
         add_test(NAME librecad_offset_native_tests
             COMMAND $<TARGET_FILE:librecad_offset_native_tests>
                 "[lc-offsetcurve][native]" --reporter compact)

@@ -5,28 +5,11 @@
  */
 #pragma once
 
-#include <boost/multiprecision/cpp_int.hpp>
-#include <cmath>
-#include <limits>
+#include "lc_scaledtolerance.h"
 
 namespace LC_OffsetCurveDetail {
 
-// A tolerance is a distance. Round its positive scaled value outward so
-// rounding alone cannot exclude an error admitted before the similarity.
-// Refuse overflow and underflow to zero without changing the input.
-inline bool scaleToleranceOutward(double& tolerance, double scale) {
-    if (scale == 1.0) return true;
-    if (!std::isfinite(tolerance) || !(tolerance > 0.0) ||
-        !std::isfinite(scale) || !(scale > 0.0)) return false;
-    using Exact = boost::multiprecision::cpp_rational;
-    const Exact product = Exact(tolerance) * Exact(scale);
-    double scaled = product.convert_to<double>();
-    if (!std::isfinite(scaled) || !(scaled > 0.0)) return false;
-    if (Exact(scaled) < product)
-        scaled = std::nextafter(scaled, std::numeric_limits<double>::infinity());
-    if (!std::isfinite(scaled)) return false;
-    tolerance = scaled;
-    return true;
-}
+// Kept for existing offset callers; the arithmetic is shared with splines.
+using LC_ScaledTolerance::scaleToleranceOutward;
 
 } // namespace LC_OffsetCurveDetail

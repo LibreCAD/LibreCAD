@@ -33,11 +33,14 @@
 #include <cmath>
 #include <iostream>
 #include <limits>
+#include <new>
+#include <stdexcept>
 #include <optional>
 #include <type_traits>
 #include <utility>
 
 #include "lc_curveoffset.h"
+#include "lc_scaledtolerance.h"
 #include "lc_splinehelper.h"
 #include "rs_debug.h"
 #include "rs_line.h"
@@ -1295,6 +1298,24 @@ void RS_Spline::rotate(const RS_Vector &center, const RS_Vector &angleVector) {
 void RS_Spline::scale(const RS_Vector &center, const RS_Vector &factor) {
   const bool preserveFitDefinition = hasCurrentFitDefinition();
   const RS_Vector pivot = center, scaling = factor;
+  double fitTolerance = m_data.fitTolerance;
+  // For a nonzero XY similarity, a distance tolerance scales by its absolute
+  // factor. Stage that arithmetic before touching the live geometry: this
+  // void API cannot report an unrepresentable positive result to its caller.
+  const double magnitude = std::abs(scaling.x);
+  if ((!m_data.fitPoints.empty() || m_data.fitTangentsConstrained) &&
+      std::isfinite(fitTolerance) && fitTolerance > 0.0 &&
+      std::isfinite(magnitude) && magnitude > 0.0 &&
+      magnitude == std::abs(scaling.y)) {
+    try {
+      if (!LC_ScaledTolerance::scaleToleranceOutward(fitTolerance, magnitude))
+        return;
+    } catch (const std::bad_alloc &) {
+      return;
+    } catch (const std::length_error &) {
+      return;
+    }
+  }
   for (auto &cp : m_data.controlPoints) {
       cp.scale(pivot, scaling);
   }
@@ -1303,7 +1324,14 @@ void RS_Spline::scale(const RS_Vector &center, const RS_Vector &factor) {
   }
   transformTangentByScale(m_data.fitStartTangent, scaling);
   transformTangentByScale(m_data.fitEndTangent, scaling);
+  m_data.fitTolerance = fitTolerance;
   if (preserveFitDefinition) bindFitDefinitionToCurrentData();
+  else {
+    // A stale fingerprint can match again after an inverse transform. Once
+    // known stale, it must not silently become current by coincidence.
+    m_fitDefinitionBound = false;
+    m_fitDefinitionFingerprint = 0;
+  }
   update();
 }
 

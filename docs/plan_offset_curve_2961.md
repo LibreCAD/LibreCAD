@@ -1328,6 +1328,26 @@ Spline runner Release/sanitizer hashes:
 `480c4ebe5a3755ad6a8810d929fd305e996cf82b8f340c4e87a972c6a7308d63`.
 The new CTest's Linux and Windows CI outcomes remain pending.
 
+**Spline similarity fit-tolerance slice:** ordinary `RS_Spline::scale`
+now stages outward-rounded positive fit tolerance for nonzero uniform XY
+similarities before mutation. If the positive result cannot be represented it
+leaves geometry, bounds, children and binding unchanged. A stale binding is
+explicitly invalidated after a successful scale so inverse scaling cannot
+coincidentally restore the old fingerprint. The arithmetic is shared with the
+native offset tolerance path. The tracked off-locus regression covers signed
+similarities, current and stale bindings, inverse fingerprint restoration,
+representable and unrepresentable results, identity and inert metadata. A
+scratch witness on `9ac0a1e8e7f76601f195418b63d74078b0d4bdb2` had a fit point
+0.05 from a line at tolerance 0.1: after 10× scaling, unchanged tolerance
+caused tangent verification to fail although the original passed. Scratch
+source/log SHA-256:
+`a0e67d3ea9ddb4223a50f7de342712400465a74bfe56b904883187c7f4e868a5`,
+`665d11cba0779236da473bee3b5ae78b723dc33a894fc192ce46c1341bca5536`.
+Nonuniform scale, shear, non-unit rotation-vector transforms, floating-point
+coordinate error and the remaining callback/source-authority matrix remain
+open; this partial slice does not close packet 10 or an aggregate milestone.
+Exact-commit evidence follows.
+
 **High-origin budget planning:** a scratch arithmetic proof checks exact source
 subtraction and compares `local budget + max control L1 reconstruction error`
 against a world budget with exact rationals for positive-weight spline and line

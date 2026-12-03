@@ -465,6 +465,7 @@ HEADERS += \
     lib/engine/document/entities/lc_ellipseoffsetgeometry.h \
     lib/engine/document/entities/lc_offsetcurve.h \
     lib/engine/document/entities/lc_offsetcurve_internal.h \
+    lib/engine/document/entities/lc_scaledtolerance.h \
     lib/engine/document/entities/lc_offsetsource.h \
     lib/engine/document/entities/lc_offsetworkerwire.h \
     lib/offset_worker/lc_offsetworkerrequest.h \
