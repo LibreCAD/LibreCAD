@@ -57,6 +57,11 @@
 #include "rs_point.h"
 #include "rs_pen.h"
 
+namespace {
+bool transformedConicFinite(const RS_Entity& entity, const LC_InsertTransform& transform,
+                            const LC_InsertTransformParts& parts);
+}
+
 bool lcInsertPrimitiveTransformFinite(const RS_Entity& entity,
     const LC_InsertTransform& transform, const LC_InsertTransformParts& parts) {
     const auto finite = [](const RS_Vector& p) {
@@ -82,6 +87,9 @@ bool lcInsertPrimitiveTransformFinite(const RS_Entity& entity,
     }
     if (typeid(entity) == typeid(RS_Point))
         return transformPoint(static_cast<const RS_Point&>(entity).getPos());
+    if (typeid(entity) == typeid(RS_Circle) || typeid(entity) == typeid(RS_Arc) ||
+        typeid(entity) == typeid(RS_Ellipse))
+        return transformedConicFinite(entity, transform, parts);
     return true;
 }
 
@@ -465,6 +473,90 @@ bool applyTransform(RS_Entity& entity, const LC_InsertTransform& transform,
     if (!rotateExpansionLeaf(entity, parts.angle, visits)) return false;
     entity.move(RS_Vector(transform.tx, transform.ty));
     return true;
+}
+
+// Validate the geometry actually produced by the same conversion and staged
+// transform path used for expansion. This is intentionally limited to exact
+// built-in conics; arbitrary derived virtual transforms are not assumed safe.
+bool finiteConicState(const RS_Entity& entity) {
+    const auto finite = [](const RS_Vector& p) {
+        return p.valid && std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z);
+    };
+    if (!finite(entity.getMin()) || !finite(entity.getMax())) return false;
+    if (typeid(entity) == typeid(RS_Circle)) {
+        const auto& d = static_cast<const RS_Circle&>(entity).getData();
+        return finite(d.center) && std::isfinite(d.radius);
+    }
+    if (typeid(entity) == typeid(RS_Arc)) {
+        const auto& arc = static_cast<const RS_Arc&>(entity);
+        const auto& d = arc.getData();
+        return finite(d.center) && std::isfinite(d.radius) && std::isfinite(d.angle1) &&
+               std::isfinite(d.angle2) && std::isfinite(d.startAngleDegrees) &&
+               std::isfinite(d.otherAngleDegrees) && std::isfinite(d.angularLength) &&
+               finite(arc.getStartpoint()) && finite(arc.getEndpoint());
+    }
+    if (typeid(entity) == typeid(RS_Ellipse)) {
+        const auto& ellipse = static_cast<const RS_Ellipse&>(entity);
+        const auto& d = ellipse.getData();
+        if (!finite(d.center) || !finite(d.majorP) || !std::isfinite(d.ratio) ||
+            !std::isfinite(d.angle1) || !std::isfinite(d.angle2) ||
+            !std::isfinite(d.angleDegrees) || !std::isfinite(d.startAngleDegrees) ||
+            !std::isfinite(d.otherAngleDegrees) || !std::isfinite(d.angularLength)) return false;
+        const double minorX = -d.majorP.y * d.ratio, minorY = d.majorP.x * d.ratio;
+        if (!std::isfinite(minorX) || !std::isfinite(minorY)) return false;
+        if (d.isArc) return finite(ellipse.getStartpoint()) && finite(ellipse.getEndpoint());
+        // For a full ellipse, check actual coordinate extrema independently of
+        // potentially stale or numerically incomplete cached bounding boxes.
+        const double extentX = std::hypot(d.majorP.x, minorX);
+        const double extentY = std::hypot(d.majorP.y, minorY);
+        return std::isfinite(extentX) && std::isfinite(extentY) &&
+               std::isfinite(d.center.x - extentX) && std::isfinite(d.center.x + extentX) &&
+               std::isfinite(d.center.y - extentY) && std::isfinite(d.center.y + extentY);
+    }
+    return false;
+}
+
+bool transformedConicFinite(const RS_Entity& entity, const LC_InsertTransform& transform,
+                            const LC_InsertTransformParts& parts) {
+    if (!finiteConicState(entity)) return false;
+    const bool wasNondegenerate = [&] {
+        if (typeid(entity) == typeid(RS_Circle)) return static_cast<const RS_Circle&>(entity).getRadius() > 0.0;
+        if (typeid(entity) == typeid(RS_Arc)) return static_cast<const RS_Arc&>(entity).getRadius() > 0.0;
+        const auto& d = static_cast<const RS_Ellipse&>(entity).getData();
+        return (d.majorP.x != 0.0 || d.majorP.y != 0.0) && d.ratio > 0.0;
+    }();
+    bool offsetFallback = false;
+    auto clone = cloneForTransform(entity, parts, offsetFallback);
+    if (!clone || offsetFallback) return false;
+    const auto finiteStage = [&] {
+        if (!finiteConicState(*clone)) return false;
+        if (wasNondegenerate) {
+            if (typeid(*clone) == typeid(RS_Circle) &&
+                !(static_cast<const RS_Circle&>(*clone).getRadius() > 0.0)) return false;
+            if (typeid(*clone) == typeid(RS_Arc) &&
+                !(static_cast<const RS_Arc&>(*clone).getRadius() > 0.0)) return false;
+            if (typeid(*clone) == typeid(RS_Ellipse)) {
+                const auto& d = static_cast<const RS_Ellipse&>(*clone).getData();
+                // Ellipse reflection reconstructs the major axis by adding and
+                // subtracting the center; rounding can otherwise collapse it.
+                if ((d.majorP.x == 0.0 && d.majorP.y == 0.0) || !(d.ratio > 0.0)) return false;
+            }
+        }
+        return true;
+    };
+    if (!finiteStage()) return false;
+    ScopedEntityUpdateState updateState(*clone);
+    std::size_t visits = 0;
+    if (!scaleExpansionLeaf(*clone, {parts.scaleX, std::abs(parts.scaleY)}, visits) ||
+        !finiteStage()) return false;
+    if (parts.reversesOrientation) {
+        clone->mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
+        if (!finiteStage()) return false;
+    }
+    visits = 0;
+    if (!rotateExpansionLeaf(*clone, parts.angle, visits) || !finiteStage()) return false;
+    clone->move({transform.tx, transform.ty});
+    return finiteStage();
 }
 
 void swapInsertData(RS_InsertData& a, RS_InsertData& b) noexcept {

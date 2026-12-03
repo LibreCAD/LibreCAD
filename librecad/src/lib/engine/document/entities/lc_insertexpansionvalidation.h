@@ -10,9 +10,9 @@ class RS_Entity;
 struct LC_InsertTransform;
 struct LC_InsertTransformParts;
 
-// Check the exact built-in line/point coordinates through INSERT expansion's
-// decomposed transform sequence. Other entity types are not yet validated by
-// this partial check and retain their existing behavior.
+// Check exact built-in lines, points, arcs, circles and ellipses through
+// INSERT expansion's decomposed transform sequence, including conic
+// conversion. Other types retain their existing behavior.
 [[nodiscard]] bool lcInsertPrimitiveTransformFinite(const RS_Entity& entity,
     const LC_InsertTransform& transform, const LC_InsertTransformParts& parts);
 

@@ -2701,3 +2701,186 @@ TEST_CASE("INSERT refresh retains its old expansion when primitive coordinates o
     CHECK(insert->entityAt(0) == oldChild);
     CHECK(insert->entityAt(0)->getStartpoint() == start);
 }
+
+TEST_CASE("Paste validates destination-winning conic geometry before publication",
+          "[copy][paste][insert][staging][destination-graph][leaf-conics]") {
+    const auto addConic = [](RS_Block& block, int kind, double x) {
+        if (kind == 0) block.addEntity(new RS_Circle(&block, RS_CircleData{{x, 0}, 2}));
+        else if (kind == 1) block.addEntity(new RS_Arc(&block, RS_ArcData{{x, 0}, 2, 0, 1.5, false}));
+        else block.addEntity(new RS_Ellipse(&block, RS_EllipseData{{x, 0}, {2, 0}, .5, 0, 0, false}));
+    };
+    for (int kind = 0; kind != 3; ++kind) {
+        for (int mode = 0; mode != 3; ++mode) {
+            for (int scenario = 0; scenario != 4; ++scenario) {
+                if (scenario == 2 && mode != 2) continue;
+                if (scenario == 3 && (kind != 2 || mode != 2)) continue;
+                const bool overflow = scenario != 0;
+                CAPTURE(kind, mode, scenario);
+                const RS_Vector scale = mode == 0 ? RS_Vector{2, 2} :
+                                        mode == 1 ? RS_Vector{2, 1} : RS_Vector{-2, 2};
+                // RS_Vector::mirror doubles the projection before subtracting;
+                // .4*M would itself overflow during reflection after scaling.
+                const double x = scenario == 0 && kind == 2 && mode == 2 ? 4.0 :
+                    std::numeric_limits<double>::max() * (scenario == 3 ? .2 :
+                        scenario == 2 ? .4 : overflow ? .6 : mode == 2 ? .2 : .4);
+                Drawing destination;
+                auto* winner = new RS_Block(&destination.m_graphic,
+                    RS_BlockData("ConicWinner", {0, 0}, false));
+                destination.m_graphic.addBlock(winner);
+                addConic(*winner, kind, x);
+                {
+                    Drawing source;
+                    source.addBlock("ConicWinner", [&](RS_Block& block) { addConic(block, kind, 1); });
+                    source.addBlock("ConicContainer", [&](RS_Block& block) {
+                        block.addEntity(new RS_Insert(&block,
+                            RS_InsertData("ConicWinner", {0, 0}, scale, 0, 1, 1, {0, 0})));
+                    });
+                    auto* selected = source.addInsert("ConicContainer", {0, 0}, 0);
+                    REQUIRE(selected->count() == 1);
+                    auto* sibling = new RS_Line(&source.m_graphic, {10, 0}, {11, 0});
+                    source.m_graphic.addEntity(sibling);
+                    source.copy({selected, sibling});
+                    REQUIRE(RS_Clipboard::instance()->getGraphic()->count() == 2);
+                }
+                const auto blocks = destination.m_graphic.countBlocks();
+                const auto layers = destination.m_graphic.countLayers();
+                destination.paste(LC_CopyUtils::RS_PasteData({0, 0}, 1, 0));
+                REQUIRE(destination.live(RS2::EntityLine).size() == 1);
+                CHECK(destination.m_graphic.findBlock("ConicWinner") == winner);
+                CHECK(destination.m_graphic.countLayers() == layers);
+                if (overflow) {
+                    CHECK(destination.live(RS2::EntityInsert).isEmpty());
+                    CHECK(destination.m_graphic.findBlock("ConicContainer") == nullptr);
+                    CHECK(destination.m_graphic.countBlocks() == blocks);
+                } else {
+                    const auto inserts = destination.live(RS2::EntityInsert);
+                    REQUIRE(inserts.size() == 1);
+                    const auto* result = dynamic_cast<const RS_Insert*>(inserts.front());
+                    REQUIRE(result);
+                    REQUIRE(result->count() == 1);
+                    const auto* conic = result->entityAt(0);
+                    REQUIRE(conic);
+                    CHECK(std::isfinite(conic->getMin().x));
+                    CHECK(std::isfinite(conic->getMax().x));
+                    RS_Vector center;
+                    if (const auto* circle = dynamic_cast<const RS_Circle*>(conic)) {
+                        center = circle->getCenter();
+                        CHECK(std::abs(circle->getRadius() - 4.0) < 1e-12);
+                    } else if (const auto* arc = dynamic_cast<const RS_Arc*>(conic)) {
+                        center = arc->getCenter();
+                        CHECK(std::abs(arc->getRadius() - 4.0) < 1e-12);
+                    } else {
+                        const auto* ellipse = dynamic_cast<const RS_Ellipse*>(conic);
+                        REQUIRE(ellipse);
+                        center = ellipse->getCenter();
+                        CHECK(std::abs(ellipse->getMajorP().magnitude() - 4.0) < 1e-12);
+                        const double expectedRatio = mode == 1 ? (kind == 2 ? .25 : .5) : .5;
+                        CHECK(std::abs(ellipse->getRatio() - expectedRatio) < 1e-12);
+                    }
+                    const double expectedX = (mode == 2 ? -2.0 : 2.0) * x;
+                    CHECK(std::abs((center.x - expectedX) / expectedX) < 1e-12);
+                    CHECK(std::abs(center.y / expectedX) < 1e-12);
+                    CHECK(destination.m_graphic.countBlocks() == blocks + 1);
+                }
+            }
+        }
+    }
+}
+
+TEST_CASE("INSERT refresh retains cached conics when transformed radii overflow",
+          "[copy][insert][staging][leaf-conics]") {
+    for (int kind = 0; kind != 3; ++kind) {
+        CAPTURE(kind);
+        Drawing drawing;
+        RS_Circle* circle = nullptr;
+        RS_Arc* arc = nullptr;
+        RS_Ellipse* ellipse = nullptr;
+        drawing.addBlock("RefreshConic", [&](RS_Block& block) {
+            if (kind == 0) {
+                circle = new RS_Circle(&block, RS_CircleData{{0, 0}, 2});
+                block.addEntity(circle);
+            } else if (kind == 1) {
+                arc = new RS_Arc(&block, RS_ArcData{{0, 0}, 2, 0, 1.5, false});
+                block.addEntity(arc);
+            } else {
+                ellipse = new RS_Ellipse(&block, RS_EllipseData{{0, 0}, {2, 0}, .5, 0, 0, false});
+                block.addEntity(ellipse);
+            }
+        });
+        auto* insert = drawing.addInsert("RefreshConic", {0, 0}, 0, {2, 2});
+        REQUIRE(insert->count() == 1);
+        auto* oldChild = insert->entityAt(0);
+        const auto beforeMin = oldChild->getMin(), beforeMax = oldChild->getMax();
+        const double large = std::numeric_limits<double>::max() * .6;
+        if (circle) circle->setRadius(large);
+        if (arc) arc->setRadius(large);
+        if (ellipse) ellipse->setMajorP({large, 0});
+        CHECK_FALSE(insert->tryRefresh());
+        REQUIRE(insert->count() == 1);
+        CHECK(insert->entityAt(0) == oldChild);
+        CHECK(insert->entityAt(0)->getMin() == beforeMin);
+        CHECK(insert->entityAt(0)->getMax() == beforeMax);
+    }
+}
+
+TEST_CASE("Paste rejects nondegenerate conic radii lost to scale underflow",
+          "[copy][paste][insert][staging][destination-graph][leaf-conics][underflow]") {
+    const double tiny = std::numeric_limits<double>::denorm_min();
+    REQUIRE(tiny > 0.0);
+    for (const bool arc : {false, true}) {
+        for (const bool underflows : {false, true}) {
+            CAPTURE(arc, underflows);
+            const double radius = underflows ? tiny : 2.0 * tiny;
+            Drawing destination;
+            auto* winner = new RS_Block(&destination.m_graphic,
+                RS_BlockData("TinyConicWinner", {0, 0}, false));
+            destination.m_graphic.addBlock(winner);
+            if (arc) winner->addEntity(new RS_Arc(winner, RS_ArcData{{0, 0}, radius, 0, 1.5, false}));
+            else winner->addEntity(new RS_Circle(winner, RS_CircleData{{0, 0}, radius}));
+            {
+                Drawing source;
+                source.addBlock("TinyConicWinner", [&](RS_Block& block) {
+                    if (arc) block.addEntity(new RS_Arc(&block, RS_ArcData{{0, 0}, 2, 0, 1.5, false}));
+                    else block.addEntity(new RS_Circle(&block, RS_CircleData{{0, 0}, 2}));
+                });
+                source.addBlock("TinyConicContainer", [](RS_Block& block) {
+                    block.addEntity(new RS_Insert(&block, RS_InsertData(
+                        "TinyConicWinner", {0, 0}, {.5, .5}, 0, 1, 1, {0, 0})));
+                });
+                auto* selected = source.addInsert("TinyConicContainer", {0, 0}, 0);
+                REQUIRE(selected->count() == 1);
+                auto* sibling = new RS_Line(&source.m_graphic, {10, 0}, {11, 0});
+                source.m_graphic.addEntity(sibling);
+                source.copy({selected, sibling});
+                REQUIRE(RS_Clipboard::instance()->getGraphic()->count() == 2);
+            }
+            const auto beforeBlocks = destination.m_graphic.countBlocks();
+            const auto beforeLayers = destination.m_graphic.countLayers();
+            destination.paste(LC_CopyUtils::RS_PasteData({0, 0}, 1, 0));
+            REQUIRE(destination.live(RS2::EntityLine).size() == 1);
+            CHECK(destination.m_graphic.findBlock("TinyConicWinner") == winner);
+            CHECK(destination.m_graphic.countLayers() == beforeLayers);
+            if (underflows) {
+                CHECK(destination.live(RS2::EntityInsert).isEmpty());
+                CHECK(destination.m_graphic.findBlock("TinyConicContainer") == nullptr);
+                CHECK(destination.m_graphic.countBlocks() == beforeBlocks);
+            } else {
+                const auto inserts = destination.live(RS2::EntityInsert);
+                REQUIRE(inserts.size() == 1);
+                const auto* result = dynamic_cast<const RS_Insert*>(inserts.front());
+                REQUIRE(result);
+                REQUIRE(result->count() == 1);
+                if (arc) {
+                    const auto* child = dynamic_cast<const RS_Arc*>(result->entityAt(0));
+                    REQUIRE(child);
+                    CHECK(child->getRadius() == tiny);
+                } else {
+                    const auto* child = dynamic_cast<const RS_Circle*>(result->entityAt(0));
+                    REQUIRE(child);
+                    CHECK(child->getRadius() == tiny);
+                }
+                CHECK(destination.m_graphic.countBlocks() == beforeBlocks + 1);
+            }
+        }
+    }
+}
