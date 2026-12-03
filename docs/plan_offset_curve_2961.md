@@ -349,6 +349,12 @@ not a substitute for testing the rebased SHA.
 | `18f2f88715d804f4b70c218750e0ca999da3cfdc` — extreme-distance ordering | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
 | `95a90a46ef9dda68542b312e69d0c629180af823` — fit-binding characterization | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); characterization only; no aggregate milestone changed. |
 | `fc7192abfab686661187dffa86ca14c445d00ef0` — focused CI registration | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); no aggregate milestone changed. |
+| `291593295c9efb2dfe46ab7ad6249a8d2e6f7966` — fit and geometry receipt | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `27ddd8b181a5cfdc5d4b92a0f36f03bf28b11637` — quadratic tie resolution | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `c1755afec15c6720343ddcf0c9c2e2717790f016` — circular arrow bounds | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `b99ed53aeb0075b2cfbc6090dcbaa9ca5f8dcff3` — dimension cache characterization | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `05d5ca3ebe2df309a21b53b947a697237adbac78` — INSERT conic validation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `0503536f5250cbc20c4dded7ec15d40bc7f7f33e` — interval tie filter | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -1698,8 +1704,9 @@ destination-winning graph check: it composes array-cell transforms using the
 winning block base points and checks decomposition and array/leaf counts before
 table publication. At `821c795564c7f7a84f4e78012f056464f58f9353` the shared preflight and actual
 expansion also validate transformed coordinates of exact built-in line and point
-leaves. Other leaf families, subclasses, clone capability and update results
-remain unqualified. The destination-base, composed-scale, later-array-cell and
+leaves. `05d5ca3ebe2df309a21b53b947a697237adbac78` extends staged validation
+to built-in conics, including nonfinite and collapse refusal. Other leaf
+families, subclasses, full shape fidelity and update results remain unqualified. The destination-base, composed-scale, later-array-cell and
 line/point overflow witnesses are covered by the Release tests recorded below. `RS_Insert::prepareExpansion()`
 also performs subtype-specific cloning, conversion, transformation and update;
 preflight and publication must agree with that behavior. Do not count this
@@ -1953,6 +1960,54 @@ The following are commit-sized handoffs, not completion credit. Keep the fit-sou
 | H.3 — fit-sample verifier and edit semantics | Preserve the current bounded proof as a proximity predicate, and integrate it into an edit only after fit authority, parameter order, ambiguity, topology and stale persistence policy are decided. Define input-scan, point–segment-pair and actual proof-work limits separately, including exhaustion and no-publication behavior. | Decision-linked source, display, bounds, undo and saved-file checks; crossing and reversed-order witnesses, exact limits and one-over cases, tiny geometry at large origin, and independent XYZ geometric expectations. |
 | H.4 — transform tolerance and staging | Transport nominal fit tolerance by an outward bound for the represented transform while checking finite coordinates and propagating status through disposable clone, group, INSERT and hatch paths. Keep nominal tolerance distinct from transformed-coordinate rounding and do not infer support for custom or regenerating containers. Audit nonuniform scale, reflection, rotation, shear, identity, and direct legacy void callers as separate paths. | Independent rational operator-norm and predecessor tests; alias, invalid coordinate, zero, overflow, atomic refusal and unchanged sibling cases. Exercise nested owned/borrowed, disabled/enabled and specialized containers, preview/commit and undo; document precise refusal classes. |
 | H.5 — final integration | After the above and the destination/dimension contracts are implemented, run the affected fit, offset worker, modification, copy/paste, rendering, export/reopen and platform matrix on the same committed source and test inputs. Reconcile all failures and explicitly document skipped configurations. | Record command, platform, artifact and source hashes, counts and logs; no final gate or broader feature percentage advances from a partial selector or a source-equivalent run where exact-head evidence is required. |
+
+### Nearest-distance filter and current checks
+
+`0503536f5250cbc20c4dded7ec15d40bc7f7f33e` first bounds the factored
+squared-distance difference using outward intervals when candidates share a
+query. It uses the exact rational comparison whenever the bound overlaps zero,
+overflows or cannot prove a sign. A 250-case analytic grid covers both signs and
+endpoint/interior extrema; a maximum-finite query exercises fallback. This is
+not a proof of root conditioning or ordering for unequal rounded estimates.
+
+On the same host-specific 4,096-control tie-heavy benchmark, the filter measured
+3.06 ms/query and 22,517 allocations versus 26.0 ms and 165,084 for the
+unfiltered exact fallback; the selected-point checksum agreed. The filter
+benchmark log SHA-256 is
+`ba310f5f154d1fc904e5913ccca89b1bb820dee92fbda71e8f26774a44f1e7a8`; the
+runs were not platform qualification. Three subsequent sequential alternating
+runs gave medians 25.921 ms unfiltered and 2.931 ms filtered, with 165,084 and
+22,517 allocations respectively; the pre-fix baseline was 1.898 ms but chose
+incorrectly. Ordinary-query medians were 2.036 and 2.026 ms. Exact equality or
+ambiguous intervals still reach the rational fallback. Combined Release passed eight CTests,
+copy 5,763 / 74 and spline-points plus arrows 4,909 / 53. Logs under
+`/private/tmp/offset3193-filter-release-` have SHA-256: CTest
+`685d1b39b369abee025e8f7634383b2382670d964582f3d21797848d6dbf1224`, geometry
+`306ce08ba97c49f8877b1981ae6baf5b0e179bda2a49fe75e18611191ccde24c`, copy
+`51d5b74032f18e87a98531d1c15aa309a9a86f5d52663fdf3b4b300cef1fab1b`.
+Scoped ASan/UBSan rebuilt the exact changed source/test inputs against the
+preceding qualified overlay, with leak detection disabled and halt-on-error;
+distance-tie passed 530 / 2 and full spline-points 4,451 / 47. Log hashes under
+`/private/tmp/offset3193-distance-filter-asan/` are
+`55a8073777a0fb196adf0b958fe712c42cce4de8ef71115ce6e5cf3462fd2f9c` and
+`f5806771e922f27a29c00a36fc1c7a569f15a35f6185d1f59765560ce482dae9`.
+This is source-equivalent scoped evidence; current-head platform CI and H.2
+remain open. Progress remains 26/63 (41.3%), gates 7/21 (33.3%), D 0/8 (0.0%).
+
+### Current implementation slice and verification (2026-12-03)
+
+Code/test candidate `05d5ca3ebe2df309a21b53b947a697237adbac78` contains four partial changes:
+
+- `27ddd8b181a5cfdc5d4b92a0f36f03bf28b11637` resolves equal rounded quadratic nearest distances by exact rational comparison of sampled binary64 points. The final witness failed 4/24 assertions before the fix and passes after it. Unequal rounded estimates, root conditioning and other high-origin paths remain open. A 4,096-control tie-heavy benchmark measured 26.0 ms/query and 165,084 allocations versus 2.10 ms and 22,517 before. The later interval filter below addresses that measured case; the baseline chose incorrectly.
+- `c1755afec15c6720343ddcf0c9c2e2717790f016` includes the drawn circle in circular and dot dimension-arrow bounds after supported transforms. It does not add anisotropic ellipse representation or complete D.2.
+- `b99ed53aeb0075b2cfbc6090dcbaa9ca5f8dcff3` characterizes a stale aligned dimension's real font-owned glyphs, arrows and style override, and checks refusal for seven built-in subtypes. Full transform, regeneration and style contracts remain open under D.1.
+- `05d5ca3ebe2df309a21b53b947a697237adbac78` stages built-in circle, arc and ellipse conversion and transform checks before publication. It checks finite fields, bounds, full ellipse extrema and nondegenerate axis/radius collapse; reflected intermediate overflow, scale underflow and rollback are tested. Full conic fidelity, derived and container types remain unqualified.
+
+Combined macOS Release passed eight focused CTests, copy 5,763 assertions / 74 cases, conics 306 / 3, spline-points plus arrows 4,403 / 52, dimension characterization 149 / 2, distance ties 24 / 1 and circular bounds 120 / 1. CTest log `/private/tmp/offset3193-wave3-final2-ctest.log` SHA-256 `14a68661e3459f9e06396895751835157c29122730e0c8bcf86287f4da128712`; geometry log `/private/tmp/offset3193-wave3-final-geometry.log` SHA-256 `b0eb4f94df0be26d4f52db7d5f24013c3240665685dafb92a624056a9a429839`. Conic and copy logs `/private/tmp/offset3193-conics-underflow-focused.log` and `/private/tmp/offset3193-conics-underflow-copy.log` hashes are `49845bcd76051eea0100aa8982c5125eca77666b120b7e6a2c9e693fc9aeb72f` and `4c7817f6b029345c2c64f44905a839492332de34c81d88e9f3d87567147a77bd`. Dimension log hash `727da21ee206baea6b633cf073b2de09c4aa62cb0c2e791aa36d00df6cfdce5c`; quadratic pre-fix witness hash `a8dbc3f923931f999fcf286365236ff20face290f9c945261785445148ca21ff`.
+
+Scoped ASan/UBSan on pinned `b99ed53aeb0075b2cfbc6090dcbaa9ca5f8dcff3` passed dimension 149 / 2, circle bounds 120 / 1, arrows plus tie 482 / 7, spline-points 3,945 / 46 and copy 5,457 / 71. Changed objects were rebuilt against an immutable source snapshot and linked to the preceding qualified overlay/archive; leak detection was disabled and halt-on-error enabled. This is source-equivalent scoped evidence, not a clean full build and excludes conics. Under `/private/tmp/offset3193-b99e-asan-scoped/`, dimension, circle bounds, arrow/tie, points and copy log hashes are `60611241e4e8731b6d249a8daf0139d6399b2b1b0eb1c62c3358a6377b063732`, `86b87a8da2a14e563f06effb0319cd0fc990bd2d3eef3f22c4ead0c05436119e`, `4acadd0d4cdae646f7cfc7f7edef277691a471d354459476860a0ac6b80c7ed7`, `b9c07ca9be69924ad63bbd5fc85e200ee4ad7bd2e40026f52c1a585bb40db974`, `12477a4e0c61d51caa6715ef27da36ae3407db2705f13304c61c4ea327cdf491`.
+
+Scoped ASan/UBSan for pinned `05d5ca3ebe2df309a21b53b947a697237adbac78` passed conics 306 / 3 and copy 5,763 / 74. It rebuilt the changed INSERT and copy test objects against the same overlays and prior archive, with the same options. Conic and copy logs under `/private/tmp/offset3193-05d5-asan-scoped/` have SHA-256 `ffb95d1d3abdc0fe2c2d6010966dfa772455edaa6c6b18f2f65f9c776b6b22dd` and `441de5994a47c121a3ce6d324f8c37222860ffd3ed0704945fd9ddb643a3e397`. Current-head platform results remain open. The full vector stays 26/63 (41.3%), gates 7/21 (33.3%) and D 0/8 (0.0%).
 
 ### Current code, evidence and next work (2026-12-03)
 
