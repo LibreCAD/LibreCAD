@@ -1609,6 +1609,42 @@ TEST_CASE("RS_Spline validates constrained tangent metadata against its curve",
   CHECK_FALSE(invalidWeight.fitTangentsMatchCurve());
 }
 
+TEST_CASE("RS_Spline tangent metadata verification respects the fit-point budget",
+          "[RS_Spline][fitpoints][tangents][budget]") {
+  using Budget = RS_SplineFitBudget;
+  RS_SplineData boundary{1, false};
+  boundary.controlPoints = {{0.0, 0.0}, {4.0, 0.0}};
+  boundary.knotslist = {0.0, 0.0, 1.0, 1.0};
+  boundary.weights = {1.0, 1.0};
+  boundary.fitPoints.reserve(Budget::MaxPointCount);
+  for (std::size_t index = 0; index < Budget::MaxPointCount; ++index) {
+    boundary.fitPoints.emplace_back(
+        4.0 * static_cast<double>(index) /
+            static_cast<double>(Budget::MaxPointCount - 1),
+        0.0);
+  }
+  boundary.fitTangentsConstrained = true;
+  boundary.fitTolerance = 1e-12;
+  boundary.fitStartTangent = {1.0, 0.0};
+  boundary.fitEndTangent = {1.0, 0.0};
+
+  RS_Spline accepted{nullptr, boundary};
+  REQUIRE(accepted.validate());
+  CHECK(accepted.fitTangentsMatchCurve());
+
+  RS_SplineData oversized = boundary;
+  oversized.fitPoints.emplace_back(2.0, 0.0);
+  REQUIRE(oversized.fitPoints.size() == Budget::MaxPointCount + 1);
+  RS_Spline refused{nullptr, oversized};
+  REQUIRE(refused.validate());
+  const auto geometryBefore = RS_Spline::geometryFingerprint(refused.getData());
+  const auto countBefore = refused.count();
+  CHECK_FALSE(refused.fitTangentsMatchCurve());
+  CHECK(RS_Spline::geometryFingerprint(refused.getData()) == geometryBefore);
+  CHECK(refused.count() == countBefore);
+  CHECK(sameSplineDataBits(refused.getData(), oversized));
+}
+
 TEST_CASE("RS_Spline validates rational quadratic tangent metadata",
           "[RS_Spline][fitpoints][tangents][rational][quadratic]") {
   RS_SplineData data{2, false};

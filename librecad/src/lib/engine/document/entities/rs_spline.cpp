@@ -3086,6 +3086,7 @@ bool RS_Spline::fitTangentsMatchCurve() const {
       data.type != RS_SplineData::SplineType::ClampedOpen ||
       data.savedOpenType != RS_SplineData::SplineType::ClampedOpen ||
       data.m_closedFlag || data.m_periodicFlag || data.fitPoints.size() < 2 ||
+      !RS_SplineFitBudget::allows(data.fitPoints.size(), 0) ||
       !std::isfinite(data.fitTolerance) || data.fitTolerance <= 0.0 ||
       data.controlPoints.size() < data.degree + 1 ||
       !finitePlanar(data.fitStartTangent) ||
