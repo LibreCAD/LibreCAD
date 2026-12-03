@@ -555,6 +555,28 @@ void RS_Insert::update() {
     update(RS_InsertExpansionBudget{});
 }
 
+bool RS_Insert::tryRefresh() {
+    if (!m_updateEnabled) return true;
+    std::optional<OwnedReplacement> notification;
+    try {
+        RS_Block* block = getBlockForInsert();
+        if (!block || isDeleted() || !isOwner()) return false;
+        std::vector<std::unique_ptr<RS_Entity>> expanded;
+        RS_Vector minimum(false), maximum(false);
+        if (!prepareExpansion(m_data, *block, RS_InsertExpansionBudget{}, expanded,
+                              &minimum, &maximum)) return false;
+        notification.emplace(replaceOwnedEntities(std::move(expanded), RetiredDocumentPolicy::Retire));
+        m_minV = minimum;
+        m_maxV = maximum;
+    } catch (const std::bad_alloc&) {
+        return false;
+    } catch (const std::length_error&) {
+        return false;
+    }
+    notification->notify();
+    return true;
+}
+
 void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
     RS_DEBUG->print("RS_Insert::update");
     RS_DEBUG->print("RS_Insert::update: name: %s", m_data.name.toLatin1().data());

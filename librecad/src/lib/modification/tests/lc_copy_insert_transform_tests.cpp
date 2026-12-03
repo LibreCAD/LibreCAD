@@ -931,3 +931,301 @@ TEST_CASE("An entirely refused paste leaves destination tables and inserts uncha
         qDeleteAll(batch.entitiesToAdd);
     }
 }
+
+TEST_CASE("INSERT copy refresh is staged without changing the source",
+          "[copy][paste][insert][staging][staged-refresh]") {
+    for (const bool disabled : {false, true}) {
+        INFO("disabled=" << disabled);
+        Drawing source;
+        auto* block = source.addBlock("Refresh", [](RS_Block& value) {
+            value.addEntity(new RS_Line(&value, {0, 0}, {2, 0}));
+        });
+        auto* insert = source.addInsert("Refresh", {5, 4}, 0);
+        REQUIRE(insert->count() == 1);
+        auto* oldChild = insert->entityAt(0);
+        const auto low = insert->getMin(), high = insert->getMax();
+        block->addEntity(new RS_Line(block, {0, 1}, {2, 1}));
+        if (disabled) insert->setUpdateEnabled(false);
+        source.m_graphic.select(QList<RS_Entity*>{insert}, true);
+        QList<RS_Entity*> selection{insert};
+        const auto copied = LC_CopyUtils::copy({0, 0}, selection, &source.m_graphic);
+        REQUIRE(copied.size() == 1); CHECK(copied.front() == insert);
+        CHECK(insert->count() == 1); CHECK(insert->entityAt(0) == oldChild);
+        CHECK(insert->getMin() == low); CHECK(insert->getMax() == high);
+        CHECK(insert->getFlag(RS2::FlagSelected));
+        auto* clipboard = RS_Clipboard::instance()->getGraphic(); REQUIRE(clipboard);
+        REQUIRE(clipboard->count() == 1);
+        const auto* result = dynamic_cast<const RS_Insert*>(clipboard->entityAt(0)); REQUIRE(result);
+        CHECK(result->count() == (disabled ? 1 : 2));
+        CHECK(clipboard->getMin() == result->getMin());
+        CHECK(clipboard->getMax() == result->getMax());
+    }
+}
+
+TEST_CASE("INSERT copy rejects an unsafe block without changing cached source",
+          "[copy][paste][insert][staging][staged-refresh]") {
+    for (const bool borrowedHatch : {false, true}) {
+        INFO("borrowed hatch=" << borrowedHatch);
+        Drawing source;
+        auto* block = source.addBlock("Unsafe", [](RS_Block& value) {
+            value.addEntity(new RS_Line(&value, {0, 0}, {2, 0}));
+        });
+        auto* insert = source.addInsert("Unsafe", {5, 4}, 0, {2, 2});
+        REQUIRE(insert->count() == 1);
+        auto* child = insert->entityAt(0);
+        const auto low = insert->getMin(), high = insert->getMax();
+        RS_Hatch* hatch = nullptr;
+        std::unique_ptr<RS_EntityContainer> borrowedLoop;
+        if (borrowedHatch) {
+            hatch = new RS_Hatch(block, RS_HatchData{true, 1, 0, "SOLID"});
+            hatch->setOwner(false);
+            borrowedLoop = std::make_unique<RS_EntityContainer>(hatch);
+            borrowedLoop->addEntity(new RS_Line(borrowedLoop.get(), {0, 0}, {1, 0}));
+            hatch->addEntity(borrowedLoop.get());
+            block->addEntity(hatch);
+        } else {
+            RS_SplineData data{1, false};
+            data.controlPoints = {{0, 0}, {2, 0}}; data.weights = {1, 1};
+            data.knotslist = {0, 0, 1, 1}; data.fitPoints = {{0, 0}, {2, 0}};
+            data.fitTolerance = std::numeric_limits<double>::max();
+            block->addEntity(new RS_Spline(block, data));
+        }
+        auto* sibling = new RS_Line(&source.m_graphic, {9, 1}, {10, 1});
+        source.m_graphic.addEntity(sibling);
+        source.m_graphic.select(QList<RS_Entity*>{insert, sibling}, true);
+        QList<RS_Entity*> selection{insert, sibling};
+        const auto copied = LC_CopyUtils::copy({0, 0}, selection, &source.m_graphic);
+        REQUIRE(copied.size() == 1); CHECK(copied.front() == sibling);
+        CHECK(insert->count() == 1); CHECK(insert->entityAt(0) == child);
+        CHECK(insert->getMin() == low); CHECK(insert->getMax() == high);
+        CHECK(insert->getFlag(RS2::FlagSelected)); CHECK_FALSE(insert->isDeleted());
+        auto* clipboard = RS_Clipboard::instance()->getGraphic(); REQUIRE(clipboard);
+        CHECK(clipboard->findBlock("Unsafe") == nullptr);
+        REQUIRE(clipboard->count() == 1); CHECK(clipboard->entityAt(0)->rtti() == RS2::EntityLine);
+        if (hatch) { CHECK(hatch->entityAt(0) == borrowedLoop.get()); hatch->clear(); }
+    }
+}
+
+TEST_CASE("INSERT copy handles repeated nested block references and deferred expansion",
+          "[copy][insert][staging]") {
+    Drawing source;
+    source.addBlock("Leaf", [](RS_Block& block) {
+        block.addEntity(new RS_Line(&block, {0, 0}, {2, 0}));
+    });
+    source.addBlock("Parent", [](RS_Block& block) {
+        for (int i = 0; i < 2; ++i) {
+            auto* nested = new RS_Insert(&block, RS_InsertData("Leaf", {double(i), 0}, {1, 1}, 0, 1, 1, {0, 0}));
+            block.addEntity(nested);
+        }
+    });
+    auto* insert = new RS_Insert(&source.m_graphic,
+        RS_InsertData("Parent", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}, nullptr, RS2::NoUpdate));
+    source.m_graphic.addEntity(insert);
+    REQUIRE(insert->count() == 0);
+    source.m_graphic.select(QList<RS_Entity*>{insert}, true);
+    QList<RS_Entity*> selection{insert};
+    const auto copied = LC_CopyUtils::copy({0, 0}, selection, &source.m_graphic);
+    REQUIRE(copied.size() == 1);
+    CHECK(insert->count() == 0);
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    REQUIRE(clipboard->count() == 1);
+    const auto* result = dynamic_cast<const RS_Insert*>(clipboard->entityAt(0));
+    REQUIRE(result);
+    CHECK(result->count() == 2);
+    CHECK(clipboard->findBlock("Parent") != nullptr);
+    CHECK(clipboard->findBlock("Leaf") != nullptr);
+}
+
+TEST_CASE("INSERT copy rejects a borrowed deleted nested hatch without affecting siblings",
+          "[copy][insert][staging]") {
+    Drawing source;
+    auto* block = source.addBlock("Parent", [](RS_Block& value) {
+        value.addEntity(new RS_Line(&value, {0, 0}, {2, 0}));
+    });
+    auto* insert = source.addInsert("Parent", {0, 0}, 0);
+    auto* original = insert->entityAt(0);
+    auto* group = new RS_EntityContainer(block);
+    auto* hatch = new RS_Hatch(group, RS_HatchData{true, 1, 0, "SOLID"});
+    hatch->setOwner(false);
+    auto loop = std::make_unique<RS_EntityContainer>(hatch);
+    loop->addEntity(new RS_Line(loop.get(), {0, 0}, {1, 0}));
+    hatch->addEntity(loop.get());
+    hatch->setFlag(RS2::FlagDeleted);
+    group->addEntity(hatch);
+    block->addEntity(group);
+    auto* sibling = new RS_Line(&source.m_graphic, {5, 0}, {6, 0});
+    source.m_graphic.addEntity(sibling);
+    source.m_graphic.select(QList<RS_Entity*>{insert, sibling}, true);
+    QList<RS_Entity*> selection{insert, sibling};
+    const auto copied = LC_CopyUtils::copy({0, 0}, selection, &source.m_graphic);
+    REQUIRE(copied.size() == 1);
+    CHECK(copied.front() == sibling);
+    CHECK(insert->entityAt(0) == original);
+    CHECK(hatch->entityAt(0) == loop.get());
+    CHECK(RS_Clipboard::instance()->getGraphic()->findBlock("Parent") == nullptr);
+    hatch->clear();
+}
+
+TEST_CASE("INSERT copy refuses a failed name collision after adding a layer",
+          "[copy][insert][staging]") {
+    Drawing firstSource;
+    firstSource.addBlock("Collision", [](RS_Block& block) {
+        RS_SplineData data{1, false};
+        data.controlPoints = {{0, 0}, {2, 0}}; data.weights = {1, 1};
+        data.knotslist = {0, 0, 1, 1}; data.fitPoints = {{0, 0}, {2, 0}};
+        data.fitTolerance = std::numeric_limits<double>::max();
+        block.addEntity(new RS_Spline(&block, data));
+    });
+    auto* accepted = firstSource.addInsert("Collision", {0, 0}, 0);
+    Drawing secondSource;
+    secondSource.addBlock("Collision", [](RS_Block& block) {
+        block.addEntity(new RS_Line(&block, {0, 0}, {2, 0}));
+    });
+    auto* refused = secondSource.addInsert("Collision", {4, 0}, 0, {2, 2});
+    auto* oldChild = refused->entityAt(0);
+    auto* uniqueLayer = new RS_Layer("OnlySecond");
+    secondSource.m_graphic.addLayer(uniqueLayer);
+    refused->setLayer(uniqueLayer);
+    auto* later = new RS_Line(&secondSource.m_graphic, {9, 0}, {10, 0});
+    later->setLayer(uniqueLayer);
+    secondSource.m_graphic.addEntity(later);
+    firstSource.m_graphic.select(QList<RS_Entity*>{accepted}, true);
+    secondSource.m_graphic.select(QList<RS_Entity*>{refused, later}, true);
+    QList<RS_Entity*> selection{accepted, refused, later};
+    const auto copied = LC_CopyUtils::copy({0, 0}, selection, &firstSource.m_graphic);
+    REQUIRE(copied.size() == 1);
+    CHECK(copied.front() == accepted);
+    CHECK(refused->entityAt(0) == oldChild);
+    CHECK_FALSE(refused->isDeleted());
+    CHECK_FALSE(later->isDeleted());
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    REQUIRE(clipboard->count() == 1);
+    CHECK(clipboard->findBlock("Collision") != nullptr);
+    // Transfer listeners may have observed this layer; refusal retains it.
+    CHECK(clipboard->findLayer("OnlySecond") != nullptr);
+    const auto* result = dynamic_cast<const RS_Insert*>(clipboard->entityAt(0));
+    REQUIRE(result);
+    CHECK(result->count() == 1);
+    CHECK(result->entityAt(0)->rtti() == RS2::EntitySpline);
+}
+
+TEST_CASE("INSERT copy rejects a borrowed non-hatch block container",
+          "[copy][insert][staging]") {
+    Drawing source;
+    auto* block = source.addBlock("Borrowed", [](RS_Block& value) {
+        value.addEntity(new RS_Line(&value, {0, 0}, {2, 0}));
+    });
+    auto* insert = source.addInsert("Borrowed", {0, 0}, 0);
+    auto* original = insert->entityAt(0);
+    auto* group = new RS_EntityContainer(block);
+    group->setOwner(false);
+    auto borrowedLine = std::make_unique<RS_Line>(group, RS_Vector{0, 1}, RS_Vector{1, 1});
+    group->addEntity(borrowedLine.get());
+    block->addEntity(group);
+    auto* sibling = new RS_Line(&source.m_graphic, {5, 0}, {6, 0});
+    source.m_graphic.addEntity(sibling);
+    source.m_graphic.select(QList<RS_Entity*>{insert, sibling}, true);
+    QList<RS_Entity*> selection{insert, sibling};
+    const auto copied = LC_CopyUtils::copy({0, 0}, selection, &source.m_graphic);
+    REQUIRE(copied.size() == 1);
+    CHECK(copied.front() == sibling);
+    CHECK(insert->entityAt(0) == original);
+    CHECK(group->entityAt(0) == borrowedLine.get());
+    CHECK(RS_Clipboard::instance()->getGraphic()->findBlock("Borrowed") == nullptr);
+    group->clear();
+}
+
+TEST_CASE("INSERT copy uses the first clipboard definition for a name collision",
+          "[copy][insert][staging]") {
+    Drawing firstSource;
+    firstSource.addBlock("Collision", [](RS_Block& block) {
+        block.addEntity(new RS_Line(&block, {0, 0}, {2, 0}));
+    });
+    auto* first = firstSource.addInsert("Collision", {0, 0}, 0);
+    Drawing secondSource;
+    secondSource.addBlock("Collision", [](RS_Block& block) {
+        block.addEntity(new RS_Line(&block, {0, 0}, {5, 0}));
+    });
+    auto* second = secondSource.addInsert("Collision", {10, 0}, 0);
+    firstSource.m_graphic.select(QList<RS_Entity*>{first}, true);
+    secondSource.m_graphic.select(QList<RS_Entity*>{second}, true);
+    QList<RS_Entity*> selection{first, second};
+    const auto copied = LC_CopyUtils::copy({0, 0}, selection, &firstSource.m_graphic);
+    REQUIRE(copied.size() == 2);
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    REQUIRE(clipboard->count() == 2);
+    auto* result = dynamic_cast<const RS_Insert*>(clipboard->entityAt(1));
+    REQUIRE(result);
+    const auto segments = linesOf(result);
+    REQUIRE(segments.size() == 1);
+    CHECK(near(segments.front().first.x, 10));
+    CHECK(near(segments.front().second.x, 12));
+}
+
+TEST_CASE("INSERT copy accepts a wide shallow block graph",
+          "[copy][insert][staging]") {
+    Drawing source;
+    constexpr int width = 257;
+    for (int i = 0; i < width; ++i) {
+        source.addBlock(QString("Leaf%1").arg(i), [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+        });
+    }
+    source.addBlock("Wide", [](RS_Block& block) {
+        for (int i = 0; i < width; ++i) {
+            block.addEntity(new RS_Insert(&block,
+                RS_InsertData(QString("Leaf%1").arg(i), {0, 0}, {1, 1}, 0, 1, 1, {0, 0})));
+        }
+    });
+    auto* insert = new RS_Insert(&source.m_graphic,
+        RS_InsertData("Wide", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}, nullptr, RS2::NoUpdate));
+    source.m_graphic.addEntity(insert);
+    insert->setUpdateEnabled(false);
+    source.m_graphic.select(QList<RS_Entity*>{insert}, true);
+    QList<RS_Entity*> selection{insert};
+    CHECK(LC_CopyUtils::copy({0, 0}, selection, &source.m_graphic).size() == 1);
+    CHECK(RS_Clipboard::instance()->getGraphic()->countBlocks() == width + 1);
+    CHECK(insert->count() == 0);
+}
+
+TEST_CASE("INSERT copy refuses later entities after a failed table transfer",
+          "[copy][insert][staging]") {
+    Drawing first;
+    first.addBlock("Shared", [](RS_Block& block) {
+        RS_SplineData data{1, false};
+        data.controlPoints = {{0, 0}, {2, 0}}; data.weights = {1, 1};
+        data.knotslist = {0, 0, 1, 1}; data.fitPoints = {{0, 0}, {2, 0}};
+        data.fitTolerance = std::numeric_limits<double>::max();
+        block.addEntity(new RS_Spline(&block, data));
+    });
+    auto* accepted = first.addInsert("Shared", {0, 0}, 0);
+    Drawing second;
+    second.addBlock("Shared", [](RS_Block& block) {
+        block.addEntity(new RS_Line(&block, {0, 0}, {2, 0}));
+    });
+    second.addBlock("Rejected", [](RS_Block& block) {
+        block.addEntity(new RS_Insert(&block,
+            RS_InsertData("Shared", {0, 0}, {1, 1}, 0, 1, 1, {0, 0})));
+    });
+    auto* refused = second.addInsert("Rejected", {0, 0}, 0, {2, 2});
+    Drawing third;
+    third.addBlock("Rejected", [](RS_Block& block) {
+        block.addEntity(new RS_Line(&block, {0, 0}, {9, 0}));
+    });
+    auto* later = third.addInsert("Rejected", {0, 0}, 0);
+    auto* independent = new RS_Line(&third.m_graphic, {10, 0}, {11, 0});
+    third.m_graphic.addEntity(independent);
+    first.m_graphic.select(QList<RS_Entity*>{accepted}, true);
+    second.m_graphic.select(QList<RS_Entity*>{refused}, true);
+    third.m_graphic.select(QList<RS_Entity*>{later, independent}, true);
+    QList<RS_Entity*> selection{accepted, refused, later, independent};
+    const auto copied = LC_CopyUtils::copy({0, 0}, selection, &first.m_graphic);
+    REQUIRE(copied.size() == 1);
+    CHECK(copied.front() == accepted);
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    REQUIRE(clipboard->count() == 1);
+    CHECK(clipboard->findBlock("Rejected") != nullptr);
+    CHECK_FALSE(refused->isDeleted());
+    CHECK_FALSE(later->isDeleted());
+    CHECK_FALSE(independent->isDeleted());
+}

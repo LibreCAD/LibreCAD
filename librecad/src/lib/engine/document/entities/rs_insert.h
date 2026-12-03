@@ -246,6 +246,10 @@ public:
         return m_lastSourceEditStatus == LC_InsertSourceEditStatus::Ok;
     }
 
+    /** Refresh a staged INSERT without discarding its existing expansion on failure.
+     * Like update(), this leaves an update-disabled INSERT unchanged. */
+    [[nodiscard]] bool tryRefresh();
+
     bool isVisible() const override;
 
     RS_VectorSolutions getRefPoints() const override;

@@ -27,6 +27,7 @@
 #include "lc_offsetcurve.h"
 #include "lc_offsetcurvetransform.h"
 #include "rs_block.h"
+#include "rs_clipboard.h"
 #include "rs_insert.h"
 #include "rs_hatch.h"
 #include "rs_layer.h"
@@ -593,6 +594,47 @@ TEST_CASE("Cut only deletes sources whose staged clipboard copies were actually 
     CHECK(pending.ctx.entitiesToDelete == QList<RS_Entity*>{sibling}); CHECK(pending.ctx.entitiesToAdd.empty());
     CHECK_FALSE(borrowed->isDeleted()); CHECK(borrowed->isSelected()); before.check(); borrowedBefore.check();
     borrowed->clear();
+}
+
+TEST_CASE("Cut preserves a refused INSERT and copies an independent sibling",
+          "[modification][offsetcurve][clipboard][copy][insert][staging]") {
+    Drawing drawing;
+    auto* block = new RS_Block(&drawing.graphic, RS_BlockData("cut-refused-fit", {0, 0}, false));
+    drawing.graphic.addBlock(block);
+    auto* blockLine = new RS_Line(block, {0, 1}, {2, 1}); block->addEntity(blockLine);
+    auto* insert = new RS_Insert(&drawing.graphic,
+        RS_InsertData("cut-refused-fit", {0, 0}, {2, 2}, 0, 1, 1, {0, 0}));
+    drawing.graphic.addEntity(insert); insert->update(); REQUIRE(insert->count() == 1);
+
+    // A later block edit makes refreshing the existing expansion unrepresentable.
+    RS_SplineData data{1, false}; data.controlPoints = {{0, 0}, {2, 0}};
+    data.weights = {1, 1}; data.knotslist = {0, 0, 1, 1};
+    data.fitPoints = {{0, 0}, {1, .05}, {2, 0}};
+    data.fitTolerance = std::numeric_limits<double>::max();
+    auto* blockSpline = new RS_Spline(block, data); block->addEntity(blockSpline);
+    REQUIRE(blockSpline->hasCurrentFitDefinition());
+    auto* sibling = new RS_Line(&drawing.graphic, {20, 0}, {30, 0}); drawing.graphic.addEntity(sibling);
+    RS_Selection::selectEntitiesList(&drawing.graphic, drawing.view.getViewPort(), {insert, sibling}, true);
+    const SourceState insertBefore{*insert}, blockLineBefore{*blockLine}, splineBefore{*blockSpline};
+
+    CutProbe action{&drawing.context}; QList<RS_Entity*> deletions;
+    REQUIRE(drawing.modify([&](LC_DocumentModificationBatch& ctx) {
+        const bool result = action.run({0, 0}, ctx);
+        deletions = ctx.entitiesToDelete;
+        return result;
+    }));
+    CHECK(deletions == QList<RS_Entity*>{sibling});
+    CHECK_FALSE(insert->isDeleted()); CHECK(insert->isSelected()); CHECK(sibling->isDeleted());
+    insertBefore.check(); blockLineBefore.check(); splineBefore.check();
+    const auto* clipboard = RS_CLIPBOARD->getGraphic(); REQUIRE(clipboard);
+    REQUIRE(clipboard->count() == 1); REQUIRE(dynamic_cast<const RS_Line*>(clipboard->entityAt(0)));
+    CHECK(identical(clipboard->getMin(), RS_Vector{20, 0}));
+    CHECK(identical(clipboard->getMax(), RS_Vector{30, 0}));
+
+    REQUIRE(drawing.graphic.undo()); CHECK_FALSE(sibling->isDeleted());
+    insertBefore.check(); blockLineBefore.check(); splineBefore.check();
+    REQUIRE(drawing.graphic.redo()); CHECK(sibling->isDeleted());
+    insertBefore.check(); blockLineBefore.check(); splineBefore.check();
 }
 
 TEST_CASE("Scale rejects unrepresentable spline tolerance without publishing a partial source",

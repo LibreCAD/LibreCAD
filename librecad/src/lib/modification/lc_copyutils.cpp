@@ -23,6 +23,11 @@
 
 #include "lc_copyutils.h"
 
+#include <algorithm>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+
 #include "lc_linemath.h"
 #include "lc_offsetcurvetransform.h"
 #include "rs_block.h"
@@ -35,12 +40,96 @@
 #include "rs_units.h"
 
 namespace LC_CopyUtils {
-    bool doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* clipboardGraphic);
+    bool doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* clipboardGraphic,
+                      bool& tablesContaminated);
     void doCopyInsert(const RS_Insert* insert, RS_Graphic* graphic, unsigned provenance);
 
     RS_PasteData::RS_PasteData(const RS_Vector& insertionPoint, const double factor, const double angle) : insertionPoint{insertionPoint},
         factor{factor}, angle{angle} {
     }
+}
+
+namespace {
+// A block clone recursively copies every child of live top-level entities,
+// including deleted descendants inside a live container.  Its later INSERT
+// refresh must not visit borrowed children from the source tree.
+bool canCopyInsertBlocks(const RS_Insert& insert) {
+    constexpr std::size_t limit = std::size_t{1} << 20;
+    std::vector<const RS_Block*> blocks;
+    std::unordered_set<const RS_Block*> seenBlocks;
+    std::unordered_set<const RS_Entity*> seenEntities;
+    std::unordered_map<const RS_Block*, std::vector<const RS_Block*>> edges;
+    const auto* initial = insert.getBlockForInsert();
+    if (!initial) return false;
+    blocks.push_back(initial);
+    std::size_t visits = 0;
+    while (!blocks.empty()) {
+        const RS_Block* block = blocks.back();
+        blocks.pop_back();
+        if (!seenBlocks.insert(block).second) continue;
+        if (block->count() > limit - visits ||
+            blocks.size() > limit - visits - block->count()) return false;
+        std::vector<const RS_Entity*> pending;
+        for (const RS_Entity* child : *block) {
+            if (!child || child->getFlag(RS2::FlagDeleted)) continue;
+            if (!LC_OffsetCurveTransform::canCloneOwnedHatches(*child)) return false;
+            pending.push_back(child);
+        }
+        while (!pending.empty()) {
+            const RS_Entity* entity = pending.back();
+            pending.pop_back();
+            if (++visits > limit || !seenEntities.insert(entity).second) return false;
+            if (const auto* nested = dynamic_cast<const RS_Insert*>(entity)) {
+                const auto* nestedBlock = nested->getBlockForInsert();
+                if (!nestedBlock) return false;
+                if (blocks.size() >= limit - visits ||
+                    pending.size() > limit - visits - blocks.size() - 1) return false;
+                edges[block].push_back(nestedBlock);
+                blocks.push_back(nestedBlock);
+            }
+            if (const auto* container = dynamic_cast<const RS_EntityContainer*>(entity)) {
+                if (!container->isOwner() || container->size() > limit - visits ||
+                    blocks.size() > limit - visits - container->size() ||
+                    pending.size() > limit - visits - container->size() - blocks.size()) return false;
+                for (const RS_Entity* child : *container)
+                    if (child) pending.push_back(child);
+            }
+        }
+    }
+    // Transfer recurses through block definitions. Compute the longest path
+    // with an iterative DFS: repeated references and wide graphs remain valid,
+    // while cycles are refused conservatively and depth stays stack-safe.
+    struct Frame { const RS_Block* block; std::size_t next; };
+    std::unordered_map<const RS_Block*, unsigned> state;
+    std::unordered_map<const RS_Block*, std::size_t> height;
+    std::vector<Frame> stack{{initial, 0}};
+    state[initial] = 1;
+    height[initial] = 1;
+    while (!stack.empty()) {
+        auto& frame = stack.back();
+        auto& children = edges[frame.block];
+        if (frame.next == children.size()) {
+            state[frame.block] = 2;
+            stack.pop_back();
+            continue;
+        }
+        const RS_Block* child = children[frame.next];
+        if (state[child] == 1) return false;
+        if (state[child] == 0) {
+            if (stack.size() >= RS_InsertExpansionBudget::DefaultMaxNestingDepth) return false;
+            state[child] = 1;
+            height[child] = 1;
+            stack.push_back({child, 0});
+        } else {
+            height[frame.block] = std::max(height[frame.block], height[child] + 1);
+            if (height[frame.block] > RS_InsertExpansionBudget::DefaultMaxNestingDepth) return false;
+            ++frame.next;
+        }
+    }
+    return true;
+}
+
+
 }
 
 /**
@@ -106,8 +195,9 @@ QList<RS_Entity*> LC_CopyUtils::copy(const RS_Vector& ref, QList<RS_Entity*>& en
 
     clipboard->setSourceId(graphic != nullptr ? graphic->getId() : 0);
     clipboard->startCopy();
+    bool tablesContaminated = false;
     for (const auto e : std::as_const(entities)) {
-        if (e != nullptr && doCopyEntity(e, refPoint, clipboardGraphic)) copied.append(e);
+        if (e != nullptr && doCopyEntity(e, refPoint, clipboardGraphic, tablesContaminated)) copied.append(e);
     }
     clipboard->endCopy();
     if (graphic != nullptr) {
@@ -126,8 +216,9 @@ QList<RS_Entity*> LC_CopyUtils::copy(const RS_Vector& ref, QList<RS_Entity*>& en
  * @param ref Reference point. The entities will be moved by -ref.
  * @param clipboardGraphic
  */
-bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* clipboardGraphic) {
-    if (!e->isSelected()) {
+bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* clipboardGraphic,
+                                bool& tablesContaminated) {
+    if (!e->isSelected() || tablesContaminated) {
         // fixme - redundant check...
         return false;
     }
@@ -141,11 +232,14 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
 
     const bool isInsert = e->rtti() == RS2::EntityInsert;
     RS_Insert* insert = nullptr;
-    // Ensure the insert is updated before copying to populate the container with transformed entities
+    std::unique_ptr<RS_Insert> refreshed;
+    // Refresh a disposable clone, not the live INSERT: an unsupported block
+    // expansion must not erase its existing children or selection on copy.
     if (isInsert) {
-        // fixme - what about dimensions??
         insert = static_cast<RS_Insert*>(e);
-        insert->update();
+        if (!canCopyInsertBlocks(*insert)) return false;
+        refreshed.reset(static_cast<RS_Insert*>(insert->clone()));
+        if (!refreshed || !refreshed->tryRefresh()) return false;
     }
 
     // add entity to clipboard. An insert keeps its whole transform (angle, scale, mirror, array):
@@ -153,18 +247,68 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
     // edit the insert's data for, and update() rebuilds from that data and the block, so nothing
     // is applied twice (issues #1616 and #2957).
     std::unique_ptr<RS_Entity> staged;
-    if (LC_OffsetCurveTransform::needsStaging(*e)) {
-        auto prepared = LC_OffsetCurveTransform::prepare(*e, {LC_OffsetCurveTransform::Step::move(-ref)});
+    const RS_Entity& source = refreshed ? static_cast<const RS_Entity&>(*refreshed) : *e;
+    if (LC_OffsetCurveTransform::needsStaging(source)) {
+        auto prepared = LC_OffsetCurveTransform::prepare(source, {LC_OffsetCurveTransform::Step::move(-ref)});
         if (!prepared) {
             RS_DEBUG->print(RS_Debug::D_WARNING, "LC_CopyUtils::copy: native/INSERT transform refused");
             return false;
         }
         staged = std::move(prepared.entity);
     } else {
-        staged.reset(e->clone());
+        staged.reset(source.clone());
         staged->move(-ref);
     }
     RS_Entity* clone = staged.get();
+
+    if (isInsert) {
+        const bool autoBorders = clipboardGraphic->getAutoUpdateBorders();
+        std::unordered_set<const RS_Block*> priorBlocks;
+        for (unsigned i = 0; i < clipboardGraphic->countBlocks(); ++i)
+            priorBlocks.insert(clipboardGraphic->blockAt(i));
+        std::unordered_set<const RS_Layer*> priorLayers;
+        for (unsigned i = 0; i < clipboardGraphic->countLayers(); ++i)
+            priorLayers.insert(clipboardGraphic->layerAt(i));
+        bool ready = false;
+        try {
+            doCopyInsert(insert, clipboardGraphic, 0);
+            clone->reparent(clipboardGraphic);
+            doCopyEntityLayer(clone, clipboardGraphic, e->getGraphic());
+            ready = static_cast<RS_Insert*>(clone)->tryRefresh();
+            if (ready) {
+                // QList insertion is the final potentially allocating operation.
+                // Keep border callbacks disabled until ownership has transferred.
+                clipboardGraphic->setAutoUpdateBorders(false);
+                clipboardGraphic->addEntity(clone);
+                staged.release();
+            }
+        } catch (...) {
+            clipboardGraphic->setAutoUpdateBorders(autoBorders);
+            staged.reset();
+            throw;
+        }
+        clipboardGraphic->setAutoUpdateBorders(autoBorders);
+        if (!ready) {
+            // Table additions may already have been observed. Retain them on
+            // refusal rather than invalidate pointers held by listeners. Do
+            // not accept later entities that could reuse these table records.
+            for (unsigned i = 0; i < clipboardGraphic->countBlocks(); ++i) {
+                const auto* block = clipboardGraphic->blockAt(i);
+                if (block && priorBlocks.count(block) == 0)
+                    tablesContaminated = true;
+            }
+            for (unsigned i = 0; i < clipboardGraphic->countLayers(); ++i) {
+                const auto* layer = clipboardGraphic->layerAt(i);
+                if (layer && priorLayers.count(layer) == 0) tablesContaminated = true;
+            }
+            staged.reset();
+            return false;
+        }
+        // This is postcommit: observer failures must not roll back an entity
+        // already owned by the clipboard.
+        if (autoBorders) clipboardGraphic->calculateBorders();
+        return true;
+    }
 
     clipboardGraphic->addEntity(clone);
     staged.release();
@@ -175,12 +319,6 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
     // needs to check against, not the source the copied layer pointers
     // still name.
     doCopyEntityLayer(clone, clipboardGraphic, e->getGraphic());
-    if (isInsert) {
-        doCopyInsert(insert, clipboardGraphic, 0);
-        // The clone's children are still the source's, on its layers: rebuild
-        // them from the clipboard's own block. The paste preview draws them.
-        clone->update();
-    }
     return true;
 }
 
