@@ -24,25 +24,41 @@
 #include "lc_copyutils.h"
 
 #include <algorithm>
+#include <type_traits>
+#include <typeinfo>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
+#include <QSet>
+
 #include "lc_linemath.h"
 #include "lc_offsetcurvetransform.h"
+#include "rs_arc.h"
 #include "rs_block.h"
+#include "rs_circle.h"
 #include "rs_clipboard.h"
 #include "rs_debug.h"
+#include "rs_ellipse.h"
 #include "rs_graphic.h"
 #include "rs_insert.h"
 #include "rs_layer.h"
+#include "rs_line.h"
 #include "rs_modification.h"
+#include "rs_point.h"
 #include "rs_units.h"
 
 namespace LC_CopyUtils {
     bool doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* clipboardGraphic,
-                      bool& tablesContaminated);
-    void doCopyInsert(const RS_Insert* insert, RS_Graphic* graphic, unsigned provenance);
+                      bool& tablesContaminated, std::vector<RS_Graphic*>& acceptedGraphics,
+                      std::unordered_set<RS_Graphic*>& acceptedGraphicSet,
+                      std::vector<QString>& acceptedCacheNames);
+    struct CopyBlockBudget {
+        std::size_t remaining = std::size_t{4} << 20;
+        unsigned depth = 0;
+    };
+    bool doCopyInsert(const RS_Insert* insert, RS_Graphic* graphic, unsigned provenance,
+                      CopyBlockBudget& budget);
 
     RS_PasteData::RS_PasteData(const RS_Vector& insertionPoint, const double factor, const double angle) : insertionPoint{insertionPoint},
         factor{factor}, angle{angle} {
@@ -53,7 +69,8 @@ namespace {
 // A block clone recursively copies every child of live top-level entities,
 // including deleted descendants inside a live container.  Its later INSERT
 // refresh must not visit borrowed children from the source tree.
-bool canCopyInsertBlocks(const RS_Insert& insert) {
+bool canCopyInsertBlocks(const RS_Insert& insert, std::unordered_set<RS_Graphic*>* graphics = nullptr,
+                         std::vector<RS_Graphic*>* orderedGraphics = nullptr) {
     constexpr std::size_t limit = std::size_t{1} << 20;
     std::vector<const RS_Block*> blocks;
     std::unordered_set<const RS_Block*> seenBlocks;
@@ -61,12 +78,18 @@ bool canCopyInsertBlocks(const RS_Insert& insert) {
     std::unordered_map<const RS_Block*, std::vector<const RS_Block*>> edges;
     const auto* initial = insert.getBlockForInsert();
     if (!initial) return false;
+    const auto rememberGraphic = [&](RS_Graphic* graphic) {
+        if (graphics && graphic && graphics->insert(graphic).second && orderedGraphics)
+            orderedGraphics->push_back(graphic);
+    };
+    rememberGraphic(insert.getGraphic());
     blocks.push_back(initial);
     std::size_t visits = 0;
     while (!blocks.empty()) {
         const RS_Block* block = blocks.back();
         blocks.pop_back();
         if (!seenBlocks.insert(block).second) continue;
+        rememberGraphic(block->getGraphic());
         if (block->count() > limit - visits ||
             blocks.size() > limit - visits - block->count()) return false;
         std::vector<const RS_Entity*> pending;
@@ -80,6 +103,9 @@ bool canCopyInsertBlocks(const RS_Insert& insert) {
             pending.pop_back();
             if (++visits > limit || !seenEntities.insert(entity).second) return false;
             if (const auto* nested = dynamic_cast<const RS_Insert*>(entity)) {
+                // A disabled INSERT stored in a block carries a stale cached
+                // expansion that updateInserts() cannot remap or rebuild.
+                if (!nested->isUpdateEnabled() && nested->count() != 0) return false;
                 const auto* nestedBlock = nested->getBlockForInsert();
                 if (!nestedBlock) return false;
                 if (blocks.size() >= limit - visits ||
@@ -125,6 +151,119 @@ bool canCopyInsertBlocks(const RS_Insert& insert) {
             if (height[frame.block] > RS_InsertExpansionBudget::DefaultMaxNestingDepth) return false;
             ++frame.next;
         }
+    }
+    return true;
+}
+
+// A disabled INSERT deliberately keeps its cached geometry. Stage that cache
+// independently: refreshing it would discard stale but visible geometry, while
+// translating only the INSERT's source data would leave its display unmoved.
+struct DisabledCachePlan {
+    std::unordered_map<const RS_Layer*, RS_Graphic*> layerOwners;
+    std::vector<std::unique_ptr<RS_Entity>> children;
+    std::vector<QString> lineTypeNames;
+    QSet<QString> seenLineTypes;
+};
+
+bool inspectDisabledCache(const RS_Entity& root,
+                          const std::unordered_map<const RS_Layer*, RS_Graphic*>& owners,
+                          std::size_t& remaining, DisabledCachePlan* captureNames = nullptr) {
+    std::vector<const RS_Entity*> pending{&root};
+    std::unordered_set<const RS_Entity*> seen;
+    while (!pending.empty()) {
+        const auto* entity = pending.back();
+        pending.pop_back();
+        if (!entity || !seen.insert(entity).second || remaining == 0) return false;
+        --remaining;
+        // Only transparent groups and primitive leaves have a checked cache
+        // transform here. Dimensions, hatches, text, splines and nested
+        // INSERTs may regenerate derived data or require additional metadata
+        // handling; refuse until their stale-cache transforms are qualified.
+        switch (entity->rtti()) {
+        case RS2::EntityContainer:
+            if (typeid(*entity) != typeid(RS_EntityContainer)) return false;
+            break;
+        case RS2::EntityLine:
+            if (typeid(*entity) != typeid(RS_Line)) return false;
+            break;
+        case RS2::EntityPoint:
+            if (typeid(*entity) != typeid(RS_Point)) return false;
+            break;
+        case RS2::EntityCircle:
+            if (typeid(*entity) != typeid(RS_Circle)) return false;
+            break;
+        case RS2::EntityArc:
+            if (typeid(*entity) != typeid(RS_Arc)) return false;
+            break;
+        case RS2::EntityEllipse:
+            if (typeid(*entity) != typeid(RS_Ellipse)) return false;
+            break;
+        default:
+            return false;
+        }
+        if (const auto* layer = entity->getLayer(false); layer && owners.count(layer) == 0) return false;
+        if (captureNames) {
+            const auto remember = [&](const QString& name) {
+                if (!name.trimmed().isEmpty() && !captureNames->seenLineTypes.contains(name)) {
+                    captureNames->seenLineTypes.insert(name);
+                    captureNames->lineTypeNames.push_back(name);
+                }
+            };
+            const auto pen = entity->getPen(false);
+            if (pen.getLineTypeFoldId() != 0) remember(pen.getLineTypeName());
+        }
+        if (const auto* container = dynamic_cast<const RS_EntityContainer*>(entity)) {
+            if (!container->isOwner() || pending.size() > remaining ||
+                container->size() > remaining - pending.size()) return false;
+            for (const auto* child : *container) pending.push_back(child);
+        }
+    }
+    return true;
+}
+
+bool prepareDisabledCache(const RS_Insert& source, const LC_OffsetCurveTransform::Steps& steps,
+                          const std::unordered_set<RS_Graphic*>& graphics,
+                          DisabledCachePlan& plan) {
+    constexpr std::size_t limit = std::size_t{1} << 20;
+    std::size_t layers = 0;
+    for (auto* graphic : graphics) {
+        if (!graphic || graphic->countLayers() > limit - layers) return false;
+        layers += graphic->countLayers();
+        for (unsigned i = 0; i < graphic->countLayers(); ++i)
+            if (auto* layer = graphic->layerAt(i)) plan.layerOwners.emplace(layer, graphic);
+    }
+    if (!source.isOwner() || source.size() > limit) return false;
+    plan.children.reserve(source.size());
+    std::size_t remaining = limit;
+    for (const auto* child : source) {
+        if (!child || !inspectDisabledCache(*child, plan.layerOwners, remaining, &plan)) return false;
+        auto prepared = LC_OffsetCurveTransform::prepare(*child, steps);
+        // Copy must not silently discard editable native-offset metadata.
+        if (!prepared || prepared.keptPlain || !inspectDisabledCache(*prepared.entity, plan.layerOwners, remaining)) return false;
+        prepared.entity->setParent(nullptr);
+        plan.children.push_back(std::move(prepared.entity));
+    }
+    return true;
+}
+
+bool remapDisabledCache(DisabledCachePlan& plan, RS_Graphic& destination) {
+    std::vector<RS_Entity*> pending;
+    for (const auto& child : plan.children) pending.push_back(child.get());
+    while (!pending.empty()) {
+        auto* entity = pending.back();
+        pending.pop_back();
+        if (auto* layer = entity->getLayer(false)) {
+            const auto owner = plan.layerOwners.find(layer);
+            if (owner == plan.layerOwners.end() || !owner->second->getLayerList()->contains(layer)) return false;
+            auto* replacement = destination.findLayer(layer->getName());
+            if (!replacement) {
+                replacement = layer->clone();
+                destination.addLayer(replacement);
+            }
+            entity->setLayer(replacement);
+        }
+        if (auto* container = dynamic_cast<RS_EntityContainer*>(entity))
+            for (auto* child : *container) pending.push_back(child);
     }
     return true;
 }
@@ -196,13 +335,44 @@ QList<RS_Entity*> LC_CopyUtils::copy(const RS_Vector& ref, QList<RS_Entity*>& en
     clipboard->setSourceId(graphic != nullptr ? graphic->getId() : 0);
     clipboard->startCopy();
     bool tablesContaminated = false;
+    std::vector<RS_Graphic*> acceptedGraphics;
+    std::unordered_set<RS_Graphic*> acceptedGraphicSet;
+    std::vector<QString> acceptedCacheNames;
     for (const auto e : std::as_const(entities)) {
-        if (e != nullptr && doCopyEntity(e, refPoint, clipboardGraphic, tablesContaminated)) copied.append(e);
+        if (e != nullptr && doCopyEntity(e, refPoint, clipboardGraphic, tablesContaminated,
+                                         acceptedGraphics, acceptedGraphicSet, acceptedCacheNames)) copied.append(e);
     }
     clipboard->endCopy();
+    QSet<QString> seenCacheNames;
+    std::vector<QString> uniqueCacheNames;
+    for (const auto& name : acceptedCacheNames)
+        if (!seenCacheNames.contains(name)) {
+            seenCacheNames.insert(name);
+            uniqueCacheNames.push_back(name);
+        }
     if (graphic != nullptr) {
         // the line types the copy names come along, as its layers and blocks did
         clipboardGraphic->importReferencedLineTypes(*graphic);
+        for (const auto& name : uniqueCacheNames)
+            if (const auto* definition = graphic->findLineType(name))
+                clipboardGraphic->adoptLineType(*definition);
+    }
+    if (!acceptedGraphics.empty()) {
+        // External sources share the same names; traverse the clipboard once.
+        auto referencedNames = clipboardGraphic->referencedLineTypeNames();
+        QSet<QString> seenNames;
+        for (const auto& name : referencedNames) seenNames.insert(name);
+        for (const auto& name : uniqueCacheNames)
+            if (!seenNames.contains(name)) {
+                seenNames.insert(name);
+                referencedNames.push_back(name);
+            }
+        for (const auto* source : acceptedGraphics) {
+            if (source == graphic) continue;
+            for (const auto& name : referencedNames)
+                if (const auto* definition = source->findLineType(name))
+                    clipboardGraphic->adoptLineType(*definition);
+        }
     }
     return copied;
 }
@@ -217,7 +387,9 @@ QList<RS_Entity*> LC_CopyUtils::copy(const RS_Vector& ref, QList<RS_Entity*>& en
  * @param clipboardGraphic
  */
 bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* clipboardGraphic,
-                                bool& tablesContaminated) {
+                                bool& tablesContaminated, std::vector<RS_Graphic*>& acceptedGraphics,
+                                std::unordered_set<RS_Graphic*>& acceptedGraphicSet,
+                                std::vector<QString>& acceptedCacheNames) {
     if (!e->isSelected() || tablesContaminated) {
         // fixme - redundant check...
         return false;
@@ -233,11 +405,18 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
     const bool isInsert = e->rtti() == RS2::EntityInsert;
     RS_Insert* insert = nullptr;
     std::unique_ptr<RS_Insert> refreshed;
+    DisabledCachePlan disabledCache;
+    bool hasDisabledCache = false;
+    std::vector<RS_Graphic*> insertGraphics;
     // Refresh a disposable clone, not the live INSERT: an unsupported block
     // expansion must not erase its existing children or selection on copy.
     if (isInsert) {
         insert = static_cast<RS_Insert*>(e);
-        if (!canCopyInsertBlocks(*insert)) return false;
+        std::unordered_set<RS_Graphic*> graphics;
+        if (!canCopyInsertBlocks(*insert, &graphics, &insertGraphics)) return false;
+        hasDisabledCache = !insert->isUpdateEnabled() && insert->count() != 0;
+        if (hasDisabledCache && !prepareDisabledCache(*insert,
+                {LC_OffsetCurveTransform::Step::move(-ref)}, graphics, disabledCache)) return false;
         refreshed.reset(static_cast<RS_Insert*>(insert->clone()));
         if (!refreshed || !refreshed->tryRefresh()) return false;
     }
@@ -271,16 +450,29 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
             priorLayers.insert(clipboardGraphic->layerAt(i));
         bool ready = false;
         try {
-            doCopyInsert(insert, clipboardGraphic, 0);
-            clone->reparent(clipboardGraphic);
-            doCopyEntityLayer(clone, clipboardGraphic, e->getGraphic());
-            ready = static_cast<RS_Insert*>(clone)->tryRefresh();
-            if (ready) {
-                // QList insertion is the final potentially allocating operation.
-                // Keep border callbacks disabled until ownership has transferred.
-                clipboardGraphic->setAutoUpdateBorders(false);
-                clipboardGraphic->addEntity(clone);
-                staged.release();
+            CopyBlockBudget budget;
+            if (doCopyInsert(insert, clipboardGraphic, 0, budget)) {
+                clone->reparent(clipboardGraphic);
+                static_cast<RS_Insert*>(clone)->rebindExplicitBlockSource(*clipboardGraphic->getBlockList());
+                doCopyEntityLayer(clone, clipboardGraphic, e->getGraphic());
+                bool cacheReady = true;
+                if (hasDisabledCache) {
+                    cacheReady = remapDisabledCache(disabledCache, *clipboardGraphic);
+                    if (cacheReady) {
+                        auto* copiedInsert = static_cast<RS_Insert*>(clone);
+                        copiedInsert->reparent(nullptr);
+                        cacheReady = copiedInsert->replaceDetachedDisabledCache(std::move(disabledCache.children));
+                        copiedInsert->reparent(clipboardGraphic);
+                        if (cacheReady) copiedInsert->calculateBorders();
+                    }
+                }
+                ready = cacheReady && static_cast<RS_Insert*>(clone)->tryRefresh();
+                if (ready) {
+                    // Keep border callbacks disabled until ownership transfers.
+                    clipboardGraphic->setAutoUpdateBorders(false);
+                    clipboardGraphic->addEntity(clone);
+                    staged.release();
+                }
             }
         } catch (...) {
             clipboardGraphic->setAutoUpdateBorders(autoBorders);
@@ -307,6 +499,14 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
         // This is postcommit: observer failures must not roll back an entity
         // already owned by the clipboard.
         if (autoBorders) clipboardGraphic->calculateBorders();
+        // Prefer the selected drawing, then external graphics in the bounded
+        // preflight's deterministic traversal order (which can differ from
+        // the recursive block-transfer order).
+        for (auto* graphic : insertGraphics)
+            if (acceptedGraphicSet.insert(graphic).second) acceptedGraphics.push_back(graphic);
+        if (hasDisabledCache)
+            acceptedCacheNames.insert(acceptedCacheNames.end(), disabledCache.lineTypeNames.begin(),
+                                      disabledCache.lineTypeNames.end());
         return true;
     }
 
@@ -362,41 +562,103 @@ void LC_CopyUtils::doCopyEntityLayer(RS_Entity* entity, RS_Graphic* graphic, RS_
     }
 }
 
-void LC_CopyUtils::doCopyBlock(const RS_Block* block, RS_Graphic* graphic, const unsigned provenance) {
-    if (graphic->findBlock(block->getName()) != nullptr) {
-        return; // the graphic's own definition wins
+// Enumerate only definitions stored in owned containers. An INSERT's cached
+// expansion is derived data, not another source of block dependencies.
+template <typename Container, typename Callback>
+bool visitOwnedDefinitionInserts(Container& root, LC_CopyUtils::CopyBlockBudget& budget, Callback callback) {
+    constexpr std::size_t limit = std::size_t{1} << 20;
+    if (root.size() > limit) return false;
+    using Entity = std::conditional_t<std::is_const_v<Container>, const RS_Entity, RS_Entity>;
+    std::vector<Entity*> pending;
+    std::unordered_set<const RS_Entity*> seen;
+    for (auto* child : root) {
+        if (child && !child->getFlag(RS2::FlagDeleted)) pending.push_back(child);
     }
+    while (!pending.empty()) {
+        auto* entity = pending.back();
+        pending.pop_back();
+        if (!seen.insert(entity).second) continue;
+        if (seen.size() > limit || budget.remaining == 0) return false;
+        --budget.remaining;
+        if (entity->rtti() == RS2::EntityInsert) {
+            if (!callback(static_cast<std::conditional_t<std::is_const_v<Container>, const RS_Insert*, RS_Insert*>>(entity))) return false;
+        } else if (auto* container = dynamic_cast<std::conditional_t<std::is_const_v<Container>, const RS_EntityContainer*, RS_EntityContainer*>>(entity)) {
+            if (container->isOwner()) {
+                if (container->size() > limit - seen.size() ||
+                    pending.size() > limit - seen.size() - container->size()) return false;
+                for (auto* child : *container) if (child) pending.push_back(child);
+            }
+        }
+    }
+    return true;
+}
+
+namespace {
+bool copyBlockWithBudget(const RS_Block* block, RS_Graphic* graphic, const unsigned provenance,
+                         LC_CopyUtils::CopyBlockBudget& budget) {
+    if (graphic->findBlock(block->getName()) != nullptr) {
+        return true; // the graphic's own definition wins
+    }
+    if (budget.remaining == 0 || budget.depth >= RS_InsertExpansionBudget::DefaultMaxNestingDepth)
+        return false;
+    --budget.remaining;
+    ++budget.depth;
+    struct DepthGuard { unsigned& depth; ~DepthGuard() { --depth; } } depthGuard{budget.depth};
     RS_Graphic* source = block->getGraphic();
     auto* blockClone = static_cast<RS_Block*>(block->clone());
     blockClone->reparent(graphic); // not the source's: that graphic may close first
     blockClone->clearDwgProvenance(provenance);
     graphic->addBlock(blockClone);
     for (RS_Entity* e : *blockClone) {
-        doCopyEntityLayer(e, graphic, source);
+        LC_CopyUtils::doCopyEntityLayer(e, graphic, source);
     }
-    for (const RS_Entity* e : *block) {
-        // The block editor edits `block` as its own document, so a deleted
-        // insert stays in its entity list as undo history (see
-        // RS_Block::clone()); skip it, or its own block gets copied in too.
-        if (e != nullptr && e->rtti() == RS2::EntityInsert && !e->getFlag(RS2::FlagDeleted)) {
-            doCopyInsert(static_cast<const RS_Insert*>(e), graphic, provenance);
-        }
-    }
+    // Discover definitions from the original tree: copied INSERTs may still
+    // resolve via their former explicit block source or the new parent.
+    if (!visitOwnedDefinitionInserts(*block, budget, [&](const RS_Insert* nested) {
+        return LC_CopyUtils::doCopyInsert(nested, graphic, provenance, budget);
+    })) return false;
+    // The clone must resolve against the destination's definitions, including
+    // INSERTs nested inside an owned block or group.
+    if (!visitOwnedDefinitionInserts(*blockClone, budget, [&](RS_Insert* nested) {
+        nested->rebindExplicitBlockSource(*graphic->getBlockList());
+        return true;
+    })) return false;
     // The inserts in the copy came with their expansions, built from the
     // source's blocks and on its layers, and nothing rebuilds those of a
     // block definition later: do it now that the blocks they insert are here.
     blockClone->updateInserts();
+    return true;
+}
+} // namespace
+
+void LC_CopyUtils::doCopyBlock(const RS_Block* block, RS_Graphic* graphic, const unsigned provenance) {
+    // Legacy library/plugin transfer API retains its existing semantics. The
+    // clipboard paths use the separately bounded, status-bearing transfer.
+    if (graphic->findBlock(block->getName()) != nullptr) return;
+    RS_Graphic* source = block->getGraphic();
+    auto* blockClone = static_cast<RS_Block*>(block->clone());
+    blockClone->reparent(graphic);
+    blockClone->clearDwgProvenance(provenance);
+    graphic->addBlock(blockClone);
+    for (RS_Entity* e : *blockClone) doCopyEntityLayer(e, graphic, source);
+    for (const RS_Entity* e : *block) {
+        if (e && e->rtti() == RS2::EntityInsert && !e->getFlag(RS2::FlagDeleted)) {
+            if (const auto* nested = static_cast<const RS_Insert*>(e)->getBlockForInsert())
+                doCopyBlock(nested, graphic, provenance);
+        }
+    }
+    blockClone->updateInserts();
 }
 
-void LC_CopyUtils::doCopyInsert(const RS_Insert* insert, RS_Graphic* graphic, const unsigned provenance) {
+bool LC_CopyUtils::doCopyInsert(const RS_Insert* insert, RS_Graphic* graphic, const unsigned provenance,
+                                CopyBlockBudget& budget) {
     const RS_Block* block = insert->getBlockForInsert();
     if (block == nullptr) {
         RS_DEBUG->print(RS_Debug::D_ERROR, "LC_CopyUtils::doCopyInsert: could not find block '%s'",
                         insert->getName().toLatin1().data());
+        return false;
     }
-    else {
-        doCopyBlock(block, graphic, provenance);
-    }
+    return copyBlockWithBudget(block, graphic, provenance, budget);
 }
 
 /**
@@ -428,12 +690,22 @@ void LC_CopyUtils::paste(const RS_PasteData& data, RS_Graphic* graphic, LC_Docum
             RS_DEBUG->print(RS_Debug::D_WARNING, "LC_CopyUtils::paste: hatch clone refused");
             continue;
         }
+        using Step = LC_OffsetCurveTransform::Step;
+        const LC_OffsetCurveTransform::Steps steps{
+            Step::scale(zero, scaleV), Step::rotate(zero, data.angle), Step::move(data.insertionPoint)};
+        DisabledCachePlan disabledCache;
+        bool hasDisabledCache = false;
+        if (e->rtti() == RS2::EntityInsert) {
+            const auto& insert = static_cast<const RS_Insert&>(*e);
+            std::unordered_set<RS_Graphic*> graphics;
+            if (!canCopyInsertBlocks(insert, &graphics)) continue;
+            hasDisabledCache = !insert.isUpdateEnabled() && insert.count() != 0;
+            if (hasDisabledCache && !prepareDisabledCache(insert, steps, graphics, disabledCache)) continue;
+        }
         // **Symmetric**: scale/rot **around center** → move
         std::unique_ptr<RS_Entity> clone;
         if (LC_OffsetCurveTransform::needsStaging(*e)) {
-            using Step = LC_OffsetCurveTransform::Step;
-            auto prepared = LC_OffsetCurveTransform::prepare(*e,
-                {Step::scale(zero, scaleV), Step::rotate(zero, data.angle), Step::move(data.insertionPoint)});
+            auto prepared = LC_OffsetCurveTransform::prepare(*e, steps);
             if (!prepared) {
                 RS_DEBUG->print(RS_Debug::D_WARNING, "LC_CopyUtils::paste: native/INSERT transform refused");
                 continue;
@@ -454,7 +726,21 @@ void LC_CopyUtils::paste(const RS_PasteData& data, RS_Graphic* graphic, LC_Docum
             graphic->mergeLineTypes(*src);
         }
         if (e->rtti() == RS2::EntityInsert) {
-            doCopyInsert(static_cast<const RS_Insert*>(e), graphic, RS_Entity::Identity | foreignTables);
+            CopyBlockBudget budget;
+            if (!doCopyInsert(static_cast<const RS_Insert*>(e), graphic, RS_Entity::Identity | foreignTables, budget)) break;
+            clone->reparent(graphic);
+            static_cast<RS_Insert*>(clone.get())->rebindExplicitBlockSource(*graphic->getBlockList());
+            if (hasDisabledCache) {
+                if (!remapDisabledCache(disabledCache, *graphic)) break;
+                auto* pastedInsert = static_cast<RS_Insert*>(clone.get());
+                pastedInsert->reparent(nullptr);
+                if (!pastedInsert->replaceDetachedDisabledCache(std::move(disabledCache.children))) break;
+                pastedInsert->reparent(graphic);
+                pastedInsert->calculateBorders();
+                for (const auto& name : disabledCache.lineTypeNames)
+                    if (const auto* definition = src->findLineType(name))
+                        graphic->adoptLineType(*definition);
+            }
         }
         doCopyEntityLayer(clone.get(), graphic, src);
         // A pasted entity never replaces what it was copied from, so it never

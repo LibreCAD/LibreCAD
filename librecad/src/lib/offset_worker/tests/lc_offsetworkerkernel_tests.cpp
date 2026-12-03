@@ -14687,3 +14687,31 @@ TEST_CASE("polyline worker generation and cache admission survive scale and tran
     CHECK(centeredAdmitted > 0);
     CHECK(translatedAdmitted > 0);
 }
+
+TEST_CASE("offset worker reports quadratic fit tangent verification work limit",
+          "[lc-offsetcurve][worker-kernel][fit-tangent-budget]") {
+    LC_SplinePointsData data{false, false};
+    for (std::size_t i = 0; i < 515; ++i)
+        data.splinePoints.emplace_back(static_cast<double>(i), 0.0);
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = data.fitEndTangent = RS_Vector{1.0, 0.0};
+    data.fitTolerance = 1e-8;
+    const LC_OffsetSourceDefinition definition{
+        LC_OffsetSourceGeometry{data}, 0.25, 1e-4, false};
+    const req::Request generate{token, req::GenerateSource{definition, {}}};
+    LC_OffsetWorkerKernel::Trace trace;
+    const auto reply = LC_OffsetWorkerKernel::run(generate, &trace);
+    const auto& generated = native(reply, 7);
+    CHECK(generated.refusal == LC_OffsetCurveRefusal::Engine);
+    CHECK(generated.engineRuns == 1);
+    CHECK(generated.engineStatus == LC_CurveOffsetStatus::LimitExceeded);
+    CHECK(generated.ordinaryStatus == result::OrdinaryStatus::None);
+    CHECK(generated.ordinary.empty());
+    CHECK_FALSE(generated.changed);
+    CHECK_FALSE(generated.curve);
+    CHECK(trace.nativePrepareEntered);
+    CHECK(trace.computationCompleted);
+    const auto& retained = std::get<LC_SplinePointsData>(definition.source.value);
+    CHECK(retained.splinePoints == data.splinePoints);
+    CHECK(retained.controlPoints == data.controlPoints);
+}

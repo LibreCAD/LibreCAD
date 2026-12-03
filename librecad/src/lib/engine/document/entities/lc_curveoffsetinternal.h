@@ -24,6 +24,10 @@ namespace LC_CurveOffsetInternal {
 
 using BezierBranches = std::vector<std::vector<std::array<RS_Vector, 4>>>;
 
+// Each interior fit point is compared against every quadratic segment.
+// Bound this verifier independently of the subsequent offset work budget.
+inline constexpr std::size_t MaxQuadraticFitPointSegmentChecks = 512u * 512u;
+
 /** Internal adapter for the topology check on fitted Bezier pieces. */
 std::unique_ptr<LC_ParametricCurves> makePieceCurves(const BezierBranches& branches,
                                                      std::vector<std::ptrdiff_t> next);

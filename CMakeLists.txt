@@ -4556,6 +4556,20 @@ if (BUILD_TESTS)
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS offset-native TIMEOUT 180)
+        add_test(NAME librecad_quadratic_fit_tangent_budget_tests
+            COMMAND $<TARGET_FILE:librecad_offset_native_tests>
+                "[curve-offset][fit-tangent-budget]" --reporter compact)
+        set_tests_properties(librecad_quadratic_fit_tangent_budget_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS spline-fit-budget TIMEOUT 120)
+        add_test(NAME librecad_insert_block_source_copy_tests
+            COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
+                "[copy][insert][block-source]" --reporter compact)
+        set_tests_properties(librecad_insert_block_source_copy_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS spline-scale-action TIMEOUT 120)
         add_test(NAME librecad_spline_fit_tangent_budget_tests
             COMMAND $<TARGET_FILE:librecad_spline_mirror_tests>
                 "[RS_Spline][fitpoints][tangents][budget]" --reporter compact)

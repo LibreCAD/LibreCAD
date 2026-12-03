@@ -3453,6 +3453,24 @@ const LC_SplinePointsData& LC_SplinePoints::getData() const {
 }
 
 bool LC_SplinePoints::fitTangentsMatchCurve() const {
+    return fitTangentsMatchCurveImpl(nullptr, nullptr);
+}
+
+bool LC_SplinePoints::fitTangentsMatchCurve(std::size_t maxPointSegmentChecks,
+                                           bool& limitExceeded) const {
+    limitExceeded = false;
+    return fitTangentsMatchCurveImpl(&maxPointSegmentChecks, &limitExceeded);
+}
+
+bool LC_SplinePoints::fitTangentChecksWithinBudget(std::size_t fitPoints,
+                                                   std::size_t segments,
+                                                   std::size_t budget) noexcept {
+    const std::size_t interior = fitPoints > 2 ? fitPoints - 2 : 0;
+    return segments == 0 || interior <= budget / segments;
+}
+
+bool LC_SplinePoints::fitTangentsMatchCurveImpl(const std::size_t* budget,
+                                                bool* limitExceeded) const {
     const auto finitePlanar = [](const RS_Vector& point) {
         return point.valid && std::isfinite(point.x) && std::isfinite(point.y) &&
                std::isfinite(point.z) && std::abs(point.z) <= RS_TOLERANCE;
@@ -3490,15 +3508,8 @@ bool LC_SplinePoints::fitTangentsMatchCurve() const {
     const double pointTolerance = std::max(
         m_data.fitTolerance, 128.0 * std::numeric_limits<double>::epsilon() *
                                  coordinateScale);
-    for (std::size_t index = 0; index < m_data.splinePoints.size(); ++index) {
-        const auto& point = m_data.splinePoints[index];
-        if (point.distanceTo(index == 0 ? startJet.point :
-                             index + 1 == m_data.splinePoints.size()
-                                 ? endJet.point
-                                 : getNearestPointOnEntity(point, true)) >
-            pointTolerance) return false;
-    }
-
+    if (m_data.splinePoints.front().distanceTo(startJet.point) > pointTolerance ||
+        m_data.splinePoints.back().distanceTo(endJet.point) > pointTolerance) return false;
     const auto matchesDirection = [coordinateScale](const RS_Vector& actual,
                                                      const RS_Vector& expected) {
         if (expected.magnitude() == 0.0) return true;
@@ -3512,8 +3523,19 @@ bool LC_SplinePoints::fitTangentsMatchCurve() const {
         return (actual / actualLength - expected / expected.magnitude()).magnitude() <=
                std::max(1e-8, representationalError);
     };
-    return matchesDirection(startJet.first, m_data.fitStartTangent) &&
-           matchesDirection(endJet.first, m_data.fitEndTangent);
+    if (!matchesDirection(startJet.first, m_data.fitStartTangent) ||
+        !matchesDirection(endJet.first, m_data.fitEndTangent)) return false;
+    if (budget && !fitTangentChecksWithinBudget(m_data.splinePoints.size(),
+                                                getSegmentCount(), *budget)) {
+        *limitExceeded = true;
+        return false;
+    }
+    for (std::size_t index = 1; index + 1 < m_data.splinePoints.size(); ++index) {
+        const auto& point = m_data.splinePoints[index];
+        if (point.distanceTo(getNearestPointOnEntity(point, true)) > pointTolerance) return false;
+    }
+
+    return true;
 }
 
 /** @return Copy of m_data that defines the spline. */

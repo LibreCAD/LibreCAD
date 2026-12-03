@@ -15,7 +15,9 @@
 #include <vector>
 
 #include "lc_curveoffset.h"
+#include "lc_curveoffsetinternal.h"
 #include "lc_offsetcurve.h"
+#include "lc_splinepoints.h"
 #include "rs_line.h"
 
 namespace geo = LC_EllipseOffsetGeometry;
@@ -791,4 +793,79 @@ TEST_CASE("native offset extension text owns fromRawData values beyond caller mu
     CHECK(copy->unknownOwnedFlags() == 0x20);
     REQUIRE(copy->unknownOwnedTail().size() == 1);
     CHECK(std::get<QString>(copy->unknownOwnedTail().front().value) == QStringLiteral("kept"));
+}
+
+TEST_CASE("Quadratic fit tangent verification has a checked generation work budget",
+          "[curve-offset][fit-tangent-budget]") {
+    using Spline = LC_SplinePoints;
+    constexpr auto cap = LC_CurveOffsetInternal::MaxQuadraticFitPointSegmentChecks;
+    constexpr auto largest = std::numeric_limits<std::size_t>::max();
+    CHECK(Spline::fitTangentChecksWithinBudget(0, largest, cap));
+    CHECK(Spline::fitTangentChecksWithinBudget(2, largest, cap));
+    CHECK(Spline::fitTangentChecksWithinBudget(largest, 0, cap));
+    CHECK(Spline::fitTangentChecksWithinBudget(514, 512, cap));
+    CHECK_FALSE(Spline::fitTangentChecksWithinBudget(515, 512, cap));
+    CHECK_FALSE(Spline::fitTangentChecksWithinBudget(largest, largest, cap));
+    CHECK_FALSE(Spline::fitTangentChecksWithinBudget(largest, 2, largest));
+
+    const auto makeLine = [](std::size_t count) {
+        LC_SplinePointsData data{false, false};
+        for (std::size_t i = 0; i < count; ++i)
+            data.splinePoints.emplace_back(static_cast<double>(i), 0.0);
+        data.fitTangentsConstrained = true;
+        data.fitStartTangent = data.fitEndTangent = RS_Vector{1.0, 0.0};
+        data.fitTolerance = 1e-8;
+        return LC_SplinePoints{nullptr, data};
+    };
+    const auto generate = [](const LC_SplinePoints& source) {
+        return LC_CurveOffset::buildDirectBranches(source,
+            LC_CurveOffset::makeSideRequest(LC_CurveOffsetSide::Left, 0.25),
+            LC_CurveOffset::makeDirectOptions(source, 0.25),
+            LC_CurveOffset::makeDirectSourceBudget());
+    };
+
+    auto ordinary = makeLine(4);
+    REQUIRE(ordinary.getSegmentCount() == 2);
+    bool exceeded = true;
+    REQUIRE(ordinary.fitTangentsMatchCurve(4, exceeded));
+    CHECK_FALSE(exceeded);
+    CHECK_FALSE(ordinary.fitTangentsMatchCurve(3, exceeded));
+    CHECK(exceeded);
+    CHECK(ordinary.fitTangentsMatchCurve());
+    const auto accepted = generate(ordinary);
+    CHECK(accepted.status == LC_CurveOffsetStatus::Ok);
+    CHECK_FALSE(accepted.branches.empty());
+    ordinary.getData().fitStartTangent = {-1.0, 0.0};
+    CHECK(generate(ordinary).status == LC_CurveOffsetStatus::InvalidSource);
+
+    auto oversized = makeLine(515);
+    REQUIRE(oversized.fitTangentsMatchCurve());
+    oversized.setFlag(RS2::FlagSelected);
+    const auto before = oversized.getData();
+    const auto min = oversized.getMin();
+    const auto max = oversized.getMax();
+    const auto rejected = generate(oversized);
+    CHECK(rejected.status == LC_CurveOffsetStatus::LimitExceeded);
+    CHECK(rejected.branches.empty());
+    CHECK(oversized.getData().splinePoints == before.splinePoints);
+    CHECK(oversized.getData().controlPoints == before.controlPoints);
+    CHECK(oversized.getMin() == min);
+    CHECK(oversized.getMax() == max);
+    CHECK(oversized.isSelected());
+
+    // Structural invalidity is decided before an otherwise excessive scan.
+    oversized.getData().closed = true;
+    CHECK(generate(oversized).status == LC_CurveOffsetStatus::InvalidSource);
+    oversized.getData().closed = false;
+    oversized.getData().fitTolerance = 0.0;
+    CHECK(generate(oversized).status == LC_CurveOffsetStatus::InvalidSource);
+    oversized.getData().fitTolerance = 1e-8;
+    oversized.getData().splinePoints.front().y = 1.0;
+    CHECK(generate(oversized).status == LC_CurveOffsetStatus::InvalidSource);
+    oversized.getData().splinePoints.front().y = 0.0;
+    oversized.getData().fitStartTangent = {-1.0, 0.0};
+    CHECK(generate(oversized).status == LC_CurveOffsetStatus::InvalidSource);
+    oversized.getData().fitStartTangent = {1.0, 0.0};
+    oversized.getData().splinePoints[2].x = oversized.getData().splinePoints[1].x + 1e-13;
+    CHECK(generate(oversized).status == LC_CurveOffsetStatus::InvalidSource);
 }

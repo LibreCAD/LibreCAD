@@ -24,6 +24,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #ifndef LC_SPLINEPOINTS_H
 #define LC_SPLINEPOINTS_H
 
+#include <cstddef>
 #include <vector>
 
 #include "lc_cachedlengthentity.h"
@@ -119,6 +120,11 @@ public:
 
     /** True only when retained fit points and endpoint tangents match this curve. */
     bool fitTangentsMatchCurve() const;
+    // Limit the interior fit-point/segment comparisons. Reports exhaustion
+    // separately from a mismatch; existing unbounded callers are unchanged.
+    bool fitTangentsMatchCurve(std::size_t maxPointSegmentChecks, bool& limitExceeded) const;
+    static bool fitTangentChecksWithinBudget(std::size_t fitPoints, std::size_t segments,
+                                             std::size_t budget) noexcept;
 
     /** @return Number of control points. */
     size_t getNumberOfControlPoints() const;
@@ -317,6 +323,7 @@ protected:
     RS_Vector doGetNearestMiddle(const RS_Vector& coord, double* dist, int middlePoints) const override;
     RS_Vector doGetNearestDist(double distance, const RS_Vector& coord, double* dist) const override;
 private:
+    bool fitTangentsMatchCurveImpl(const std::size_t* budget, bool* limitExceeded) const;
     void updateControlPointsUI();
     void updateQuadExtentUI(const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2);
     int getNearestQuad(const RS_Vector& coord, double* dist, double* dt) const;

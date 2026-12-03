@@ -1592,6 +1592,39 @@ spline `84fd75178479349b7a317a0321983ba6712d478f44bafa131f363b5070da25e4`,
 `ffb4b263d0c8b12795b9b29789061978c52349388aaef4caa66c7474aec9ceee`.
 Cross-platform CI, table atomicity and listener reentry remain open.
 
+**INSERT transfer and disabled-cache slice:** this change adds source-rooted traversal of INSERT definitions
+inside owned block containers, rebinds explicit block sources to the receiving
+graphic's block list while retaining their pen-resolution mode, and preflights
+the source graph before paste table publication. A disabled INSERT candidate
+stages its cached children separately, maps known live layers to the receiving
+graphic, applies copy/paste transforms to the cached geometry, and replaces the
+cache while detached. This partial path admits only owning, exact generic
+containers and exact line, point, circle, arc and ellipse leaves with layer pointers
+that can be matched to a reachable live source graphic. It refuses nonempty
+disabled INSERTs in definitions and cached INSERTs, dimensions, hatches, leaders,
+text, splines/native offsets and other specialized or unverified entities before
+table transfer; empty disabled caches remain eligible. Cached-only named pens
+are collected for linetype import, but dimension override collection remains open
+because cached dimensions refuse. The combined source and staged cache walks share
+a one-million-visit cap; layer ownership collection has its own one-million-entry
+cap. Exact-commit qualification is recorded in the follow-up receipt; the
+remaining items below receive no completion credit from this partial slice.
+
+| Remaining implementation slice | Concrete work | Acceptance and progress |
+| --- | --- | --- |
+| Disabled cache with nested INSERTs | Extend cache staging to follow owned nested INSERT trees, each node's explicit or implicit block source, update-enabled state, independently stale expansion, layer owner and full transform. Cover both INSERTs inside the selected INSERT's cached expansion and disabled INSERTs stored inside copied block definitions: the latter retain their cached children when `updateInserts()` encounters them, so rebind their layer, block and linetype lifetimes before source closure. Resolve dependencies from the source before rebinding; never refresh a disabled cache merely to simplify transfer. Until these cases are supported, preflight must refuse a populated disabled INSERT in a copied definition before publishing tables while still permitting safe independent siblings and empty disabled caches. The implementation bounds the combined original/staged cache walk to one million visits. | Cover mixed enabled/disabled nesting, stale and empty caches, arrays, nonzero copy reference, reflected/rotated/scaled paste, undo/redo and source/clipboard destruction. Verify every raw and resolved pen, live layer and block reference, cached-only linetype definition, geometry and update flag; assert refusal before table mutation for unsupported populated nested caches. No aggregate credit until the full compatibility contract is met. |
+| Cached dimensions and specialized display containers | A disabled INSERT can retain a dimension or another specialized container whose visible children are regenerated from metadata during a transform. Specify and implement a faithful staged transform that preserves the intended cached display, dimension definition and style without silently rebuilding or dropping annotations. The current candidate must refuse cached dimensions before source or table mutation until this is implemented; inventory hatch, text, leaders, native offsets and other regenerating container types separately rather than assuming generic child traversal is sufficient. | Add aligned, angular and other supported dimension cases with overrides, cached-only linetypes, nonzero copy reference, scale/rotation/reflection, source and clipboard closure, paste, bounds and undo/redo. Compare definition fields, annotation text and visible geometry independently before and after; show atomic refusal with independent sibling success for every unsupported type. Record each specialized type's transform and regeneration contract before lifting its refusal. |
+| Clipboard and destination table atomicity | Prepare complete block/layer/line-type graphs and insertion state without publishing to observable tables, then publish through a contract that preserves existing definitions and observer-held references. A retained record from a failed copy or paste must not poison a later operation, including a separate paste. Define post-publication callback and exception behavior before removing the batch guard. | Fault-inject every staging, allocation, transfer and publication boundary; exercise existing-name collisions, an initially missing nested dependency followed by repair and a second paste, and mixed accepted/refused siblings. Assert unchanged prior entities and table state on refusal, or an explicit documented outcome if a listener has already observed publication. |
+| Listener lifetime and reentry | Review the table and entity APIs as one transaction: listeners can remove or replace source/destination records, create references or destroy documents while callbacks execute. Use checked lifetime tokens and revalidation or an equivalent observer contract before dereferencing saved pointers. | Test listener mutation at each block/layer add, refresh, entity publication and refusal boundary. Show no stale access, leaked partial geometry, invalid observer reference or incorrect undo/selection state; distinguish precommit failure from callbacks after commit. |
+| Standalone groups and other entry points | Inventory selected generic groups containing INSERTs through copy, cut and paste, including block definitions and explicit external sources nested below the group. Extend dependency discovery and destination rebinding only after ownership and transform-staging rules are specified. Separately upgrade public `LC_CopyUtils::doCopyBlock` and its library/plugin callers with a status-bearing contract that prevents publication after partial transfer; retain the current legacy behavior until callers handle refusal. | Test owned and borrowed groups, deleted descendants, nested INSERTs, source closure, name collisions, layer/line-type propagation and independent siblings. For library/plugin paths, verify existing destination content and undo state on refusal, plus subsequent successful use after a failed transfer. |
+| External source linetypes and pen fidelity | Include referenced linetype definitions from every source graphic that contributes a copied block or cached layer; specify existing-name collision precedence. Reusing a single referenced-name snapshot avoids rescanning the clipboard for every external graphic, but **does not bound** the remaining `source count × referenced name count` lookup work. Choose checked arithmetic, an explicit shared work cap and a status-bearing pre-publication refusal or a bounded index/merge strategy; preserve deterministic collision precedence and independent siblings. Preserve ByLayer and ByBlock flags as well as their resolved result when an explicit source is rebound. | Compare raw and resolved colors, widths and linetypes after source closure, clipboard closure and paste into drawings with matching and conflicting table names. Cover top-level and nested explicit sources, many distinct source graphics and referenced names, exact cap and overflow boundaries, refusal without partial publication, and a later successful copy. Benchmark the many-source case and record the chosen work contract. |
+
+Qualify each slice on its actual committed code SHA with focused Release and
+scoped sanitizer runs, then run the relevant clipboard, INSERT, modification,
+file/reopen and platform CI matrix. Record baseline failure, commands, counts,
+log hashes and any explicit refusals. Update the complete percentage vector in
+every commit; none of these partial slices alone closes an aggregate milestone.
+
 **Affine nominal-tolerance arithmetic — scratch only:** an independent local
 prototype evaluates vector-rotation and shear norms with exact rational
 inequalities and searches positive finite binary64 candidates outward. For
@@ -2139,11 +2172,13 @@ open under 7.5.2, 7.6 and A3.c.
 `LC_SplinePoints::fitTangentsMatchCurve` in `lc_splinepoints.cpp` searches
 every quadratic segment for each interior fit point, and
 `buildDirectBranches` in `lc_curveoffset.cpp` calls it before source
-adaptation. Benchmark representative Release cases, choose and document a
-work budget, and assess its effect on previously accepted sources. Before the
-generation call, check `(fit point count - 2) * getSegmentCount()` with
-overflow-safe arithmetic; return `LimitExceeded` on exhaustion while retaining
-the existing invalid-source outcome for a tangent mismatch. Test the boundary
+adaptation. The implementation uses a `512 * 512` point-segment
+check budget and overflow-safe division before that search; endpoint structure
+and tangent direction are checked first, so a detectable mismatch remains
+`InvalidSource`, while an otherwise eligible over-budget input returns
+`LimitExceeded`. Qualify the threshold with representative straight and curved
+Release benchmarks and assess the compatibility impact on previously accepted
+sources before treating it as an established contract. Test the boundary
 and overflow arithmetic without requiring a full worst-case search, an ordinary
 constrained source, and direct and worker refusal with no published geometry
 or applicable source, cache and undo changes. Run the focused Release and

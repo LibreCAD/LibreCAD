@@ -35,12 +35,17 @@
 #include "lc_documentinvariants.h"
 #include "lc_linetype.h"
 #include "lc_offsetcurvetransform.h"
+#include "rs_arc.h"
 #include "rs_block.h"
+#include "rs_circle.h"
+#include "rs_ellipse.h"
 #include "rs_clipboard.h"
 #include "rs_hatch.h"
 #include "rs_insert.h"
+#include "rs_layer.h"
 #include "rs_line.h"
 #include "rs_math.h"
+#include "rs_point.h"
 #include "rs_spline.h"
 
 namespace {
@@ -1228,4 +1233,257 @@ TEST_CASE("INSERT copy refuses later entities after a failed table transfer",
     CHECK_FALSE(refused->isDeleted());
     CHECK_FALSE(later->isDeleted());
     CHECK_FALSE(independent->isDeleted());
+}
+
+TEST_CASE("INSERT copy transfers definitions nested inside owned blocks",
+          "[copy][insert][staging][nested-owned-block]") {
+    std::vector<Segment> expected;
+    {
+        Drawing source;
+        source.addBlock("GroupLeaf", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {2, 1}));
+        });
+        source.addBlock("GroupParent", [](RS_Block& block) {
+            auto* group = new RS_Block(&block, RS_BlockData("EmbeddedBlock", {0, 0}, false));
+            auto* nested = new RS_Insert(group,
+                RS_InsertData("GroupLeaf", {3, 4}, {1, 1}, 0, 1, 1, {0, 0}));
+            group->addEntity(nested);
+            block.addEntity(group);
+        });
+        auto* insert = source.addInsert("GroupParent", {7, 9}, 0);
+        expected = linesOf(insert);
+        REQUIRE(expected.size() == 1);
+        source.m_graphic.select(QList<RS_Entity*>{insert}, true);
+        QList<RS_Entity*> selection{insert};
+        const auto copied = LC_CopyUtils::copy({0, 0}, selection, &source.m_graphic);
+        REQUIRE(copied.size() == 1);
+        auto* clipboard = RS_Clipboard::instance()->getGraphic();
+        REQUIRE(clipboard);
+        REQUIRE(clipboard->findBlock("GroupLeaf") != nullptr);
+        REQUIRE(clipboard->count() == 1);
+        checkTranslated(expected, linesOf(clipboard->entityAt(0)), {0, 0});
+    }
+    // The clipboard and destination definitions must outlive the source drawing.
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    REQUIRE(clipboard);
+    clipboard->updateInserts();
+    REQUIRE(clipboard->count() == 1);
+    checkTranslated(expected, linesOf(clipboard->entityAt(0)), {0, 0});
+    Drawing destination;
+    destination.paste(LC_CopyUtils::RS_PasteData({0, 0}, 1.0, 0.0));
+    const auto pasted = destination.live(RS2::EntityInsert);
+    REQUIRE(pasted.size() == 1);
+    checkTranslated(expected, linesOf(pasted.front()), {0, 0});
+}
+
+TEST_CASE("Copying INSERTs with explicit block sources preserves pen inheritance",
+          "[copy][insert][block-source][pen-inheritance]") {
+    for (const RS_Pen sourcePen : {
+            RS_Pen(RS2::FlagByLayer, RS2::WidthByLayer, RS2::LineByLayer),
+            RS_Pen(RS2::FlagByBlock, RS2::WidthByBlock, RS2::LineByBlock)}) {
+        RS_Pen expected;
+        {
+            Drawing library;
+            auto* block = library.addBlock("PenSource", [](RS_Block& value) {
+                auto* line = new RS_Line(&value, {0, 0}, {2, 0});
+                line->setPen(RS_Pen(RS2::FlagByBlock, RS2::WidthByBlock, RS2::LineByBlock));
+                value.addEntity(line);
+            });
+            REQUIRE(block);
+            Drawing source;
+            auto* insert = new RS_Insert(&source.m_graphic,
+                RS_InsertData("PenSource", {2, 0}, {1, 1}, 0, 1, 1, {0, 0}, library.m_graphic.getBlockList()));
+            insert->setPen(sourcePen);
+            source.m_graphic.addEntity(insert);
+            insert->update();
+            REQUIRE(insert->count() == 1);
+            expected = insert->entityAt(0)->getPen(false);
+            source.copy({insert});
+            auto* clipboard = RS_Clipboard::instance()->getGraphic();
+            REQUIRE(clipboard);
+            REQUIRE(clipboard->count() == 1);
+            const auto* copied = dynamic_cast<const RS_Insert*>(clipboard->entityAt(0));
+            REQUIRE(copied);
+            REQUIRE(copied->count() == 1);
+            const auto actual = copied->entityAt(0)->getPen(false);
+            CHECK(actual.getColor().getFlags() == expected.getColor().getFlags());
+            CHECK(actual.getWidth() == expected.getWidth());
+            CHECK(actual.getLineType() == expected.getLineType());
+        }
+        auto* clipboard = RS_Clipboard::instance()->getGraphic();
+        auto* copied = dynamic_cast<RS_Insert*>(clipboard->entityAt(0));
+        REQUIRE(copied);
+        REQUIRE(copied->tryRefresh());
+        REQUIRE(copied->count() == 1);
+        const auto actual = copied->entityAt(0)->getPen(false);
+        CHECK(actual.getColor().getFlags() == expected.getColor().getFlags());
+        CHECK(actual.getWidth() == expected.getWidth());
+        CHECK(actual.getLineType() == expected.getLineType());
+        Drawing destination;
+        destination.paste(LC_CopyUtils::RS_PasteData({0, 0}, 1.0, 0.0));
+        const auto pasted = destination.live(RS2::EntityInsert);
+        REQUIRE(pasted.size() == 1);
+        const auto* pastedInsert = static_cast<const RS_Insert*>(pasted.front());
+        REQUIRE(pastedInsert->count() == 1);
+        const auto pastedPen = pastedInsert->entityAt(0)->getPen(false);
+        CHECK(pastedPen.getColor().getFlags() == expected.getColor().getFlags());
+        CHECK(pastedPen.getWidth() == expected.getWidth());
+        CHECK(pastedPen.getLineType() == expected.getLineType());
+    }
+}
+
+TEST_CASE("Paste preflights dependencies before publishing destination blocks",
+          "[copy][paste][insert][staging][second-paste]") {
+    Drawing source;
+    source.addBlock("PasteLeaf", [](RS_Block& block) {
+        block.addEntity(new RS_Line(&block, {0, 0}, {2, 1}));
+    });
+    source.addBlock("PasteParent", [](RS_Block& block) {
+        block.addEntity(new RS_Insert(&block,
+            RS_InsertData("PasteLeaf", {3, 4}, {1, 1}, 0, 1, 1, {0, 0})));
+    });
+    auto* sourceInsert = source.addInsert("PasteParent", {7, 9}, 0);
+    const auto expected = linesOf(sourceInsert);
+    REQUIRE(expected.size() == 1);
+    source.copy({sourceInsert});
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    REQUIRE(clipboard);
+    auto* leaf = clipboard->findBlock("PasteLeaf");
+    REQUIRE(leaf);
+    clipboard->removeBlock(leaf);
+    REQUIRE(clipboard->findBlock("PasteLeaf") == nullptr);
+
+    Drawing destination;
+    destination.paste(LC_CopyUtils::RS_PasteData({0, 0}, 1.0, 0.0));
+    CHECK(destination.live(RS2::EntityInsert).isEmpty());
+    CHECK(destination.m_graphic.findBlock("PasteParent") == nullptr);
+    CHECK(destination.m_graphic.findBlock("PasteLeaf") == nullptr);
+
+    auto* restored = new RS_Block(clipboard, RS_BlockData("PasteLeaf", {0, 0}, false));
+    restored->addEntity(new RS_Line(restored, {0, 0}, {2, 1}));
+    clipboard->addBlock(restored);
+    destination.paste(LC_CopyUtils::RS_PasteData({0, 0}, 1.0, 0.0));
+    const auto pasted = destination.live(RS2::EntityInsert);
+    REQUIRE(pasted.size() == 1);
+    REQUIRE(destination.m_graphic.findBlock("PasteLeaf") != nullptr);
+    checkTranslated(expected, linesOf(pasted.front()), {0, 0});
+}
+
+TEST_CASE("Disabled INSERT cache survives clipboard closure and transformed paste",
+          "[copy][paste][insert][disabled-cache][staging]") {
+    Drawing destination;
+    {
+        Drawing source;
+        auto* layer = new RS_Layer("CachedPasteLayer");
+        source.m_graphic.addLayer(layer);
+        auto* dash = new LC_LineType("CachedPasteDash");
+        dash->pattern = {2.5, -1.0};
+        REQUIRE(source.m_graphic.addLineType(dash));
+        RS_Line* definitionLine = nullptr;
+        source.addBlock("CachedPaste", [&](RS_Block& block) {
+            auto* line = new RS_Line(&block, {0, 0}, {4, 0});
+            line->setLayer(layer);
+            RS_Pen pen;
+            pen.setLineTypeName("CachedPasteDash");
+            line->setPen(pen);
+            block.addEntity(line);
+            definitionLine = line;
+        });
+        auto* insert = source.addInsert("CachedPaste", {2, 0}, 0);
+        REQUIRE(insert->count() == 1);
+        insert->setUpdateEnabled(false);
+        definitionLine->setPen(RS_Pen{}); // Name now exists only in the stale cache.
+        source.copy({insert}, {1, 0});
+        REQUIRE(RS_Clipboard::instance()->getGraphic()->count() == 1);
+    }
+    destination.paste(LC_CopyUtils::RS_PasteData({10, 20}, 2.0, M_PI / 2.0));
+    const auto pasted = destination.live(RS2::EntityInsert);
+    REQUIRE(pasted.size() == 1);
+    auto* insert = static_cast<RS_Insert*>(pasted.front());
+    REQUIRE_FALSE(insert->isUpdateEnabled());
+    REQUIRE(insert->count() == 1);
+    auto* line = dynamic_cast<RS_Line*>(insert->entityAt(0));
+    REQUIRE(line);
+    REQUIRE(destination.m_graphic.findLayer("CachedPasteLayer") != nullptr);
+    CHECK(line->getLayer(false) == destination.m_graphic.findLayer("CachedPasteLayer"));
+    RS_Clipboard::instance()->clear();
+    CHECK(line->getLayer(false) == destination.m_graphic.findLayer("CachedPasteLayer"));
+    REQUIRE(destination.m_graphic.findLineType("CachedPasteDash") != nullptr);
+    CHECK(destination.m_graphic.findLineType("CachedPasteDash")->pattern == std::vector<double>{2.5, -1.0});
+    CHECK(line->getPen(false).getLineTypeName() == "CachedPasteDash");
+    CHECK(line->isVisible());
+    CHECK(near(line->getStartpoint().x, 10.0));
+    CHECK(near(line->getStartpoint().y, 22.0));
+    CHECK(near(line->getEndpoint().x, 10.0));
+    CHECK(near(line->getEndpoint().y, 30.0));
+}
+
+TEST_CASE("Disabled INSERT transforms supported cached primitives in an owned group",
+          "[copy][paste][insert][disabled-cache][staging][primitive-matrix]") {
+    Drawing destination;
+    {
+        Drawing source;
+        source.addBlock("PrimitiveCache", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+        });
+        auto* insert = source.addInsert("PrimitiveCache", {0, 0}, 0);
+        insert->setUpdateEnabled(false);
+        insert->clear();
+        auto* group = new RS_EntityContainer(insert);
+        group->addEntity(new RS_Point(group, RS_Vector{1, 2}));
+        group->addEntity(new RS_Circle(group, RS_CircleData({3, 1}, 2.0)));
+        group->addEntity(new RS_Arc(group, RS_ArcData({2, 3}, 2.0, 0.0, M_PI / 2.0, false)));
+        group->addEntity(new RS_Ellipse(group, RS_EllipseData{{4, 2}, {2, 0}, 0.5, 0.0, 0.0, false}));
+        group->calculateBorders();
+        insert->addEntity(group);
+        auto* oldPoint = group->entityAt(0);
+        source.copy({insert}, {1, 0});
+        REQUIRE(insert->count() == 1);
+        CHECK(insert->entityAt(0) == group);
+        CHECK(group->entityAt(0) == oldPoint);
+        auto* clipboard = RS_Clipboard::instance()->getGraphic();
+        REQUIRE(clipboard->count() == 1);
+        const auto* copied = dynamic_cast<const RS_Insert*>(clipboard->entityAt(0));
+        REQUIRE(copied);
+        REQUIRE(copied->count() == 1);
+        const auto* copiedGroup = dynamic_cast<const RS_EntityContainer*>(copied->entityAt(0));
+        REQUIRE(copiedGroup);
+        REQUIRE(copiedGroup->count() == 4);
+        const auto* copiedPoint = dynamic_cast<const RS_Point*>(copiedGroup->entityAt(0));
+        REQUIRE(copiedPoint);
+        CHECK(near(copiedPoint->getCenter().x, 0.0));
+        CHECK(near(copiedPoint->getCenter().y, 2.0));
+    }
+    destination.paste(LC_CopyUtils::RS_PasteData({10, 20}, 2.0, M_PI / 2.0));
+    const auto pasted = destination.live(RS2::EntityInsert);
+    REQUIRE(pasted.size() == 1);
+    auto* insert = static_cast<RS_Insert*>(pasted.front());
+    REQUIRE_FALSE(insert->isUpdateEnabled());
+    REQUIRE(insert->count() == 1);
+    auto* group = dynamic_cast<RS_EntityContainer*>(insert->entityAt(0));
+    REQUIRE(group);
+    REQUIRE(group->count() == 4);
+    const auto* point = dynamic_cast<const RS_Point*>(group->entityAt(0));
+    const auto* circle = dynamic_cast<const RS_Circle*>(group->entityAt(1));
+    const auto* arc = dynamic_cast<const RS_Arc*>(group->entityAt(2));
+    const auto* ellipse = dynamic_cast<const RS_Ellipse*>(group->entityAt(3));
+    REQUIRE(point); REQUIRE(circle); REQUIRE(arc); REQUIRE(ellipse);
+    RS_Clipboard::instance()->clear();
+    CHECK(near(point->getCenter().x, 6.0));
+    CHECK(near(point->getCenter().y, 20.0));
+    CHECK(near(circle->getCenter().x, 8.0));
+    CHECK(near(circle->getCenter().y, 24.0));
+    CHECK(near(circle->getRadius(), 4.0));
+    CHECK(near(arc->getCenter().x, 4.0));
+    CHECK(near(arc->getCenter().y, 22.0));
+    CHECK(near(arc->getRadius(), 4.0));
+    CHECK(near(arc->getStartpoint().x, 4.0));
+    CHECK(near(arc->getStartpoint().y, 26.0));
+    CHECK(near(arc->getEndpoint().x, 0.0));
+    CHECK(near(arc->getEndpoint().y, 22.0));
+    CHECK(near(ellipse->getCenter().x, 6.0));
+    CHECK(near(ellipse->getCenter().y, 26.0));
+    CHECK(near(ellipse->getMajorP().x, 0.0));
+    CHECK(near(ellipse->getMajorP().y, 4.0));
+    CHECK(near(ellipse->getRatio(), 0.5));
 }

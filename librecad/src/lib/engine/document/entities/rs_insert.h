@@ -175,6 +175,21 @@ public:
 
     RS_Block* getBlockForInsert() const;
 
+    /** Rebind an explicit block source to the destination's owned block list.
+     *  Keep implicit lookup implicit and retain explicit-source pen semantics.
+     *  The caller must transfer the definition and refresh when appropriate.
+     */
+    void rebindExplicitBlockSource(RS_BlockList& destination) noexcept {
+        if (m_data.blockSource != nullptr) m_data.blockSource = &destination;
+        invalidateBlockCache();
+    }
+
+    /** Replace the cache of a detached, unpublished disabled INSERT candidate.
+     *  Ownership transfers only on success; no external selection notifications
+     *  are emitted for its private retired children.
+     */
+    bool replaceDetachedDisabledCache(std::vector<std::unique_ptr<RS_Entity>>&& children);
+
     void update() override;
     void update(const RS_InsertExpansionBudget& budget);
     void calculateBorders() override;

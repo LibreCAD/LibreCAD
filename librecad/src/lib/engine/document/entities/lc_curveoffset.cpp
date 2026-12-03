@@ -8029,15 +8029,19 @@ LC_CurveOffsetGeometryResult buildDirectBranches(const RS_Entity& source, const 
         return result;
     }
     if (const auto* points = dynamic_cast<const LC_SplinePoints*>(&source);
-        points && points->getData().fitTangentsConstrained &&
-        !points->fitTangentsMatchCurve()) {
+        points && !LC_OffsetSourceDetail::fitPointChordsWellConditioned(points->getData())) {
         result.status = LC_CurveOffsetStatus::InvalidSource;
         return result;
     }
     if (const auto* points = dynamic_cast<const LC_SplinePoints*>(&source);
-        points && !LC_OffsetSourceDetail::fitPointChordsWellConditioned(points->getData())) {
-        result.status = LC_CurveOffsetStatus::InvalidSource;
-        return result;
+        points && points->getData().fitTangentsConstrained) {
+        bool limitExceeded = false;
+        if (!points->fitTangentsMatchCurve(
+                LC_CurveOffsetInternal::MaxQuadraticFitPointSegmentChecks, limitExceeded)) {
+            result.status = limitExceeded ? LC_CurveOffsetStatus::LimitExceeded
+                                          : LC_CurveOffsetStatus::InvalidSource;
+            return result;
+        }
     }
     if (const auto* spline = dynamic_cast<const RS_Spline*>(&source);
         spline && spline->getData().fitTangentsConstrained &&

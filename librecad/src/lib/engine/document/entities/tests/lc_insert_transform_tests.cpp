@@ -34,18 +34,420 @@
 
 #include "lc_actiontestsupport.h"
 #include "lc_insert_transform.h"
+#include "lc_copyutils.h"
+#include "lc_dimstyle.h"
+#include "lc_linetype.h"
 #include "lc_selectedset.h"
 #include "lc_selectedsetlistener.h"
 #include "rs_arc.h"
 #include "rs_block.h"
 #include "rs_circle.h"
+#include "rs_clipboard.h"
+#include "rs_dimaligned.h"
 #include "rs_ellipse.h"
 #include "rs_graphic.h"
 #include "rs_hatch.h"
 #include "rs_spline.h"
 #include "rs_insert.h"
+#include "rs_layer.h"
 #include "rs_line.h"
 #include "rs_math.h"
+
+TEST_CASE("Clipboard INSERT binds copied external block to clipboard lifetime",
+          "[copy][insert][block-source]") {
+    REQUIRE(lc::test::application() != nullptr);
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    RS_Insert* result = nullptr;
+    {
+        RS_Graphic library;
+        library.initForNewDocument();
+        auto* dash = new LC_LineType("ExternalPattern");
+        dash->pattern = {1.5, -0.5};
+        REQUIRE(library.addLineType(dash));
+        auto* definition = new RS_Block(&library, RS_BlockData("External", {0, 0}, false));
+        library.addBlock(definition);
+        auto* member = new RS_Line(definition, {0, 0}, {4, 0});
+        RS_Pen pen;
+        pen.setLineTypeName("ExternalPattern");
+        member->setPen(pen);
+        definition->addEntity(member);
+
+        RS_Graphic drawing;
+        drawing.initForNewDocument();
+        RS_InsertData data("External", {2, 0}, {1, 1}, 0, 1, 1, {0, 0}, library.getBlockList());
+        auto* source = new RS_Insert(&drawing, data);
+        drawing.addEntity(source);
+        drawing.select(QList<RS_Entity*>{source}, true);
+        QList<RS_Entity*> selected{source};
+        const auto copied = LC_CopyUtils::copy({0, 0}, selected, &drawing);
+        REQUIRE(copied.size() == 1);
+        result = dynamic_cast<RS_Insert*>(clipboard->entityAt(0));
+        REQUIRE(result);
+        REQUIRE(clipboard->findBlock("External") != nullptr);
+        REQUIRE(clipboard->findLineType("ExternalPattern") != nullptr);
+        CHECK(clipboard->findLineType("ExternalPattern")->pattern == std::vector<double>{1.5, -0.5});
+        CHECK(result->getData().blockSource == clipboard->getBlockList());
+        CHECK(result->getBlockForInsert() == clipboard->findBlock("External"));
+    }
+    // Both source documents have gone away; the clipboard remains usable.
+    REQUIRE(result->tryRefresh());
+    REQUIRE(result->count() == 1);
+    const auto* line = dynamic_cast<const RS_Line*>(result->entityAt(0));
+    REQUIRE(line);
+    CHECK(line->getStartpoint().x == Catch::Approx(2.0));
+    CHECK(line->getEndpoint().x == Catch::Approx(6.0));
+}
+
+TEST_CASE("Nested external block INSERT binds to clipboard definitions",
+          "[copy][insert][block-source]") {
+    REQUIRE(lc::test::application() != nullptr);
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    RS_Insert* result = nullptr;
+    {
+        RS_Graphic library;
+        library.initForNewDocument();
+        auto* leaf = new RS_Block(&library, RS_BlockData("ExternalLeaf", {0, 0}, false));
+        library.addBlock(leaf);
+        leaf->addEntity(new RS_Line(leaf, {0, 0}, {4, 0}));
+
+        RS_Graphic drawing;
+        drawing.initForNewDocument();
+        auto* outer = new RS_Block(&drawing, RS_BlockData("OuterGroup", {0, 0}, false));
+        drawing.addBlock(outer);
+        auto* group = new RS_Block(outer, RS_BlockData("Embedded", {0, 0}, false));
+        outer->addEntity(group);
+        group->addEntity(new RS_Insert(group,
+            RS_InsertData("ExternalLeaf", {1, 0}, {1, 1}, 0, 1, 1, {0, 0}, library.getBlockList())));
+        auto* source = new RS_Insert(&drawing,
+            RS_InsertData("OuterGroup", {2, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+        drawing.addEntity(source);
+        drawing.select(QList<RS_Entity*>{source}, true);
+        QList<RS_Entity*> selected{source};
+        REQUIRE(LC_CopyUtils::copy({0, 0}, selected, &drawing).size() == 1);
+        result = dynamic_cast<RS_Insert*>(clipboard->entityAt(0));
+        REQUIRE(result);
+        const auto* copiedOuter = clipboard->findBlock("OuterGroup");
+        REQUIRE(copiedOuter);
+        auto* copiedGroup = dynamic_cast<RS_EntityContainer*>(copiedOuter->entityAt(0));
+        REQUIRE(copiedGroup);
+        auto* copiedNested = dynamic_cast<RS_Insert*>(copiedGroup->entityAt(0));
+        REQUIRE(copiedNested);
+        CHECK(copiedNested->getData().blockSource == clipboard->getBlockList());
+        CHECK(copiedNested->getBlockForInsert() == clipboard->findBlock("ExternalLeaf"));
+    }
+    REQUIRE(result->tryRefresh());
+    REQUIRE(result->count() == 1);
+    auto* group = dynamic_cast<RS_EntityContainer*>(result->entityAt(0));
+    REQUIRE(group);
+    auto* nested = dynamic_cast<RS_Insert*>(group->entityAt(0));
+    REQUIRE(nested);
+    CHECK(nested->getData().blockSource == clipboard->getBlockList());
+    CHECK(nested->getBlockForInsert() == clipboard->findBlock("ExternalLeaf"));
+    REQUIRE(nested->tryRefresh());
+    CHECK(nested->count() == 1);
+}
+
+TEST_CASE("INSERT copy prefers the selected drawing's named linetype",
+          "[copy][insert][block-source]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic library;
+    library.initForNewDocument();
+    auto* libraryDash = new LC_LineType("SharedPattern");
+    libraryDash->pattern = {1, -1};
+    REQUIRE(library.addLineType(libraryDash));
+    auto* definition = new RS_Block(&library, RS_BlockData("External", {0, 0}, false));
+    library.addBlock(definition);
+    auto* member = new RS_Line(definition, {0, 0}, {4, 0});
+    RS_Pen pen;
+    pen.setLineTypeName("SharedPattern");
+    member->setPen(pen);
+    definition->addEntity(member);
+
+    RS_Graphic drawing;
+    drawing.initForNewDocument();
+    auto* drawingDash = new LC_LineType("SharedPattern");
+    drawingDash->pattern = {3, -2};
+    REQUIRE(drawing.addLineType(drawingDash));
+    auto* source = new RS_Insert(&drawing,
+        RS_InsertData("External", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}, library.getBlockList()));
+    drawing.addEntity(source);
+    drawing.select(QList<RS_Entity*>{source}, true);
+    QList<RS_Entity*> selected{source};
+    REQUIRE(LC_CopyUtils::copy({0, 0}, selected, &drawing).size() == 1);
+    const auto* result = RS_Clipboard::instance()->getGraphic()->findLineType("SharedPattern");
+    REQUIRE(result);
+    CHECK(result->pattern == std::vector<double>{3, -2});
+}
+
+TEST_CASE("Disabled INSERT copy keeps cached geometry on clipboard-owned layers",
+          "[copy][insert][block-source][disabled-cache]") {
+    REQUIRE(lc::test::application() != nullptr);
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    RS_Insert* result = nullptr;
+    {
+        RS_Graphic drawing;
+        drawing.initForNewDocument();
+        auto* layer = new RS_Layer("CachedLayer");
+        drawing.addLayer(layer);
+        auto* dash = new LC_LineType("StaleCacheDash");
+        dash->pattern = {2.5, -1};
+        REQUIRE(drawing.addLineType(dash));
+        auto* block = new RS_Block(&drawing, RS_BlockData("Cached", {0, 0}, false));
+        drawing.addBlock(block);
+        auto* line = new RS_Line(block, {0, 0}, {4, 0});
+        line->setLayer(layer);
+        RS_Pen cachedPen;
+        cachedPen.setLineTypeName("StaleCacheDash");
+        line->setPen(cachedPen);
+        block->addEntity(line);
+        auto* source = new RS_Insert(&drawing,
+            RS_InsertData("Cached", {2, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+        drawing.addEntity(source);
+        REQUIRE(source->count() == 1);
+        REQUIRE(source->entityAt(0)->getLayer(false) == layer);
+        source->setUpdateEnabled(false);
+        line->setEndpoint({9, 0}); // Cached geometry intentionally remains at 4.
+        line->setPen(RS_Pen{}); // Only the disabled cache still names StaleCacheDash.
+        auto* sibling = new RS_Line(&drawing, {10, 0}, {11, 0});
+        drawing.addEntity(sibling);
+        drawing.select(QList<RS_Entity*>{source, sibling}, true);
+        QList<RS_Entity*> selected{source, sibling};
+        REQUIRE(LC_CopyUtils::copy({1, 0}, selected, &drawing).size() == 2);
+        result = dynamic_cast<RS_Insert*>(clipboard->entityAt(0));
+        REQUIRE(result);
+        REQUIRE(result->count() == 1);
+        REQUIRE(clipboard->findLayer("CachedLayer") != nullptr);
+        REQUIRE(clipboard->findLineType("StaleCacheDash") != nullptr);
+        CHECK(clipboard->findLineType("StaleCacheDash")->pattern == std::vector<double>{2.5, -1});
+        CHECK(result->entityAt(0)->getLayer(false) == clipboard->findLayer("CachedLayer"));
+        CHECK_FALSE(result->isUpdateEnabled());
+        CHECK(source->entityAt(0)->getLayer(false) == layer);
+    }
+    REQUIRE(result->entityAt(0)->getLayer(false) == clipboard->findLayer("CachedLayer"));
+    CHECK(result->entityAt(0)->isVisible());
+    const auto* line = dynamic_cast<const RS_Line*>(result->entityAt(0));
+    REQUIRE(line);
+    CHECK(line->getStartpoint().x == Catch::Approx(1.0));
+    CHECK(line->getEndpoint().x == Catch::Approx(5.0));
+}
+
+TEST_CASE("INSERT copy uses deterministic external linetype precedence",
+          "[copy][insert][block-source]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic first;
+    first.initForNewDocument();
+    auto* firstType = new LC_LineType("SharedExternal");
+    firstType->pattern = {2, -1};
+    REQUIRE(first.addLineType(firstType));
+    auto* firstBlock = new RS_Block(&first, RS_BlockData("First", {0, 0}, false));
+    first.addBlock(firstBlock);
+    auto* firstLine = new RS_Line(firstBlock, {0, 0}, {1, 0});
+    RS_Pen pen;
+    pen.setLineTypeName("SharedExternal");
+    firstLine->setPen(pen);
+    firstBlock->addEntity(firstLine);
+
+    RS_Graphic second;
+    second.initForNewDocument();
+    auto* secondType = new LC_LineType("SharedExternal");
+    secondType->pattern = {5, -1};
+    REQUIRE(second.addLineType(secondType));
+    auto* secondBlock = new RS_Block(&second, RS_BlockData("Second", {0, 0}, false));
+    second.addBlock(secondBlock);
+    auto* secondLine = new RS_Line(secondBlock, {0, 0}, {1, 0});
+    secondLine->setPen(pen);
+    secondBlock->addEntity(secondLine);
+
+    RS_Graphic drawing;
+    drawing.initForNewDocument();
+    auto* outer = new RS_Block(&drawing, RS_BlockData("Outer", {0, 0}, false));
+    drawing.addBlock(outer);
+    outer->addEntity(new RS_Insert(outer,
+        RS_InsertData("First", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}, first.getBlockList())));
+    outer->addEntity(new RS_Insert(outer,
+        RS_InsertData("Second", {0, 2}, {1, 1}, 0, 1, 1, {0, 0}, second.getBlockList())));
+    auto* source = new RS_Insert(&drawing,
+        RS_InsertData("Outer", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+    drawing.addEntity(source);
+    drawing.select(QList<RS_Entity*>{source}, true);
+    QList<RS_Entity*> selected{source};
+    REQUIRE(LC_CopyUtils::copy({0, 0}, selected, &drawing).size() == 1);
+    const auto* copied = RS_Clipboard::instance()->getGraphic()->findLineType("SharedExternal");
+    REQUIRE(copied);
+    CHECK(copied->pattern == std::vector<double>{2, -1});
+}
+
+TEST_CASE("Disabled INSERT copy refuses an unresolvable cached layer before transfer",
+          "[copy][insert][block-source][disabled-cache]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic foreign;
+    foreign.initForNewDocument();
+    auto* foreignLayer = new RS_Layer("UnreachableLayer");
+    foreign.addLayer(foreignLayer);
+    RS_Graphic drawing;
+    drawing.initForNewDocument();
+    auto* block = new RS_Block(&drawing, RS_BlockData("UnreachableCache", {0, 0}, false));
+    drawing.addBlock(block);
+    block->addEntity(new RS_Line(block, {0, 0}, {2, 0}));
+    auto* source = new RS_Insert(&drawing,
+        RS_InsertData("UnreachableCache", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+    drawing.addEntity(source);
+    REQUIRE(source->count() == 1);
+    source->setUpdateEnabled(false);
+    auto* cached = source->entityAt(0);
+    cached->setLayer(foreignLayer);
+    auto* sibling = new RS_Line(&drawing, {4, 0}, {5, 0});
+    drawing.addEntity(sibling);
+    drawing.select(QList<RS_Entity*>{source, sibling}, true);
+    QList<RS_Entity*> selected{source, sibling};
+    const auto copied = LC_CopyUtils::copy({0, 0}, selected, &drawing);
+    REQUIRE(copied.size() == 1);
+    CHECK(copied.front() == sibling);
+    CHECK(source->entityAt(0) == cached);
+    CHECK(cached->getLayer(false) == foreignLayer);
+    CHECK_FALSE(source->isUpdateEnabled());
+    CHECK(RS_Clipboard::instance()->getGraphic()->findBlock("UnreachableCache") == nullptr);
+}
+
+TEST_CASE("Disabled INSERT copy refuses cached dimensions without changing siblings",
+          "[copy][insert][block-source][disabled-cache]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic drawing;
+    drawing.initForNewDocument();
+    auto* block = new RS_Block(&drawing, RS_BlockData("DimensionCache", {0, 0}, false));
+    drawing.addBlock(block);
+    block->addEntity(new RS_Line(block, {0, 0}, {2, 0}));
+    auto* source = new RS_Insert(&drawing,
+        RS_InsertData("DimensionCache", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+    drawing.addEntity(source);
+    source->setUpdateEnabled(false);
+    source->clear();
+    RS_DimensionData data;
+    data.definitionPoint = {2, 2};
+    data.middleOfText = {1, 2};
+    auto* dimension = new RS_DimAligned(source, data, RS_DimAlignedData({0, 0}, {2, 0}));
+    LC_DimStyle style;
+    style.dimensionLine()->setLineType("StaleDimensionDash");
+    dimension->setDimStyleOverride(&style);
+    source->addEntity(dimension);
+    auto* sibling = new RS_Line(&drawing, {4, 0}, {5, 0});
+    drawing.addEntity(sibling);
+    drawing.select(QList<RS_Entity*>{source, sibling}, true);
+    QList<RS_Entity*> selected{source, sibling};
+    const auto copied = LC_CopyUtils::copy({1, 0}, selected, &drawing);
+    REQUIRE(copied.size() == 1);
+    CHECK(copied.front() == sibling);
+    CHECK(source->entityAt(0) == dimension);
+    REQUIRE(dimension->getDimStyleOverride());
+    CHECK(dimension->getDimStyleOverride()->dimensionLine()->lineTypeName() == "StaleDimensionDash");
+    CHECK(RS_Clipboard::instance()->getGraphic()->findBlock("DimensionCache") == nullptr);
+}
+
+TEST_CASE("INSERT copy refuses disabled cached INSERTs in block definitions",
+          "[copy][insert][block-source][disabled-cache]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic drawing;
+    drawing.initForNewDocument();
+    auto* layer = new RS_Layer("NestedCacheLayer");
+    drawing.addLayer(layer);
+    auto* leaf = new RS_Block(&drawing, RS_BlockData("NestedLeaf", {0, 0}, false));
+    drawing.addBlock(leaf);
+    auto* line = new RS_Line(leaf, {0, 0}, {2, 0});
+    line->setLayer(layer);
+    leaf->addEntity(line);
+    auto* outer = new RS_Block(&drawing, RS_BlockData("NestedOuter", {0, 0}, false));
+    drawing.addBlock(outer);
+    auto* nested = new RS_Insert(outer,
+        RS_InsertData("NestedLeaf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+    REQUIRE(nested->count() == 1);
+    nested->setUpdateEnabled(false);
+    outer->addEntity(nested);
+    auto* source = new RS_Insert(&drawing,
+        RS_InsertData("NestedOuter", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+    drawing.addEntity(source);
+    auto* oldCache = nested->entityAt(0);
+    auto* sibling = new RS_Line(&drawing, {4, 0}, {5, 0});
+    drawing.addEntity(sibling);
+    drawing.select(QList<RS_Entity*>{source, sibling}, true);
+    QList<RS_Entity*> selected{source, sibling};
+    const auto copied = LC_CopyUtils::copy({0, 0}, selected, &drawing);
+    REQUIRE(copied.size() == 1);
+    CHECK(copied.front() == sibling);
+    CHECK(nested->entityAt(0) == oldCache);
+    CHECK(oldCache->getLayer(false) == layer);
+    CHECK(RS_Clipboard::instance()->getGraphic()->findBlock("NestedOuter") == nullptr);
+}
+
+TEST_CASE("Disabled INSERT copy refuses unverified derived primitives",
+          "[copy][insert][block-source][disabled-cache]") {
+    class CustomLine final : public RS_Line {
+    public:
+        CustomLine(RS_EntityContainer* parent, int& moves)
+            : RS_Line(parent, {0, 0}, {2, 0}), m_moves(&moves) {}
+        RS_Entity* clone() const override { return new CustomLine(*this); }
+        void move(const RS_Vector& offset) override {
+            ++*m_moves;
+            RS_Line::move(offset);
+        }
+    private:
+        int* m_moves;
+    };
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic drawing;
+    drawing.initForNewDocument();
+    auto* block = new RS_Block(&drawing, RS_BlockData("DerivedCache", {0, 0}, false));
+    drawing.addBlock(block);
+    block->addEntity(new RS_Line(block, {0, 0}, {2, 0}));
+    auto* source = new RS_Insert(&drawing,
+        RS_InsertData("DerivedCache", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+    drawing.addEntity(source);
+    source->setUpdateEnabled(false);
+    source->clear();
+    int moves = 0;
+    auto* cached = new CustomLine(source, moves);
+    source->addEntity(cached);
+    auto* sibling = new RS_Line(&drawing, {4, 0}, {5, 0});
+    drawing.addEntity(sibling);
+    drawing.select(QList<RS_Entity*>{source, sibling}, true);
+    QList<RS_Entity*> selected{source, sibling};
+    const auto copied = LC_CopyUtils::copy({1, 0}, selected, &drawing);
+    REQUIRE(copied.size() == 1);
+    CHECK(copied.front() == sibling);
+    CHECK(source->entityAt(0) == cached);
+    CHECK(moves == 0);
+    CHECK(RS_Clipboard::instance()->getGraphic()->findBlock("DerivedCache") == nullptr);
+}
+
+TEST_CASE("INSERT copy accepts an empty disabled nested INSERT",
+          "[copy][insert][block-source][disabled-cache]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic drawing;
+    drawing.initForNewDocument();
+    auto* leaf = new RS_Block(&drawing, RS_BlockData("EmptyNestedLeaf", {0, 0}, false));
+    drawing.addBlock(leaf);
+    leaf->addEntity(new RS_Line(leaf, {0, 0}, {2, 0}));
+    auto* outer = new RS_Block(&drawing, RS_BlockData("EmptyNestedOuter", {0, 0}, false));
+    drawing.addBlock(outer);
+    auto* nested = new RS_Insert(outer,
+        RS_InsertData("EmptyNestedLeaf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+    nested->setUpdateEnabled(false);
+    nested->clear();
+    outer->addEntity(nested);
+    auto* source = new RS_Insert(&drawing,
+        RS_InsertData("EmptyNestedOuter", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+    drawing.addEntity(source);
+    drawing.select(QList<RS_Entity*>{source}, true);
+    QList<RS_Entity*> selected{source};
+    REQUIRE(LC_CopyUtils::copy({0, 0}, selected, &drawing).size() == 1);
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    const auto* copiedOuter = clipboard->findBlock("EmptyNestedOuter");
+    REQUIRE(copiedOuter);
+    const auto* copiedNested = dynamic_cast<const RS_Insert*>(copiedOuter->entityAt(0));
+    REQUIRE(copiedNested);
+    CHECK_FALSE(copiedNested->isUpdateEnabled());
+    CHECK(copiedNested->count() == 0);
+    CHECK(clipboard->findBlock("EmptyNestedLeaf") != nullptr);
+}
 
 namespace {
 

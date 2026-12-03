@@ -555,6 +555,15 @@ void RS_Insert::update() {
     update(RS_InsertExpansionBudget{});
 }
 
+bool RS_Insert::replaceDetachedDisabledCache(std::vector<std::unique_ptr<RS_Entity>>&& children) {
+    if (getParent() != nullptr || m_updateEnabled || !isOwner()) return false;
+    // No ancestor selection domain can observe an unpublished detached
+    // candidate. Keep retired nested domains alive until bounds are complete.
+    auto retired = replaceOwnedEntities(std::move(children), RetiredDocumentPolicy::Retire);
+    calculateBorders();
+    return true;
+}
+
 bool RS_Insert::tryRefresh() {
     if (!m_updateEnabled) return true;
     std::optional<OwnedReplacement> notification;
