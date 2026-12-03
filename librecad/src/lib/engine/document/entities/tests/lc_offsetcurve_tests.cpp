@@ -321,6 +321,94 @@ TEST_CASE("native offset external mutation cannot be laundered by update clone o
     CHECK(result->count() > 0);
 }
 
+TEST_CASE("native offset prepared publication preserves fit binding freshness",
+          "[lc-offsetcurve][native][fit-binding]") {
+    for (const bool stale : {false, true}) for (const int operation : {0, 1, 2}) {
+        CAPTURE(stale, operation);
+        auto curve = nativeRing();
+        REQUIRE(curve->setFitPointsWithTangents(
+            {{0.0, 0.0}, {2.0, 3.0}, {6.0, 4.0}, {9.0, 0.0}},
+            {2.0, 1.0}, {1.0, -3.0}));
+        REQUIRE(curve->hasCurrentFitDefinition());
+        if (stale) {
+            curve->getData().fitPoints[1].x += 0.25;
+            REQUIRE_FALSE(curve->hasCurrentFitDefinition());
+        }
+        const RS_SplineData before = curve->getData();
+        RS_Spline reference{nullptr, before};
+        if (operation == 0) curve->update();
+        if (operation == 1) curve->move({4.0, 8.0});
+        if (operation == 2) curve->revertDirection();
+        REQUIRE(curve->validate());
+        CHECK(curve->hasCurrentFitDefinition() == !stale);
+        const auto& after = curve->getData();
+        REQUIRE(after.fitPoints.size() == before.fitPoints.size());
+        for (std::size_t i = 0; i < before.fitPoints.size(); ++i) {
+            const auto sourceIndex = operation == 2 ? before.fitPoints.size() - 1 - i : i;
+            const RS_Vector expected = before.fitPoints[sourceIndex] +
+                (operation == 1 ? RS_Vector{4.0, 8.0} : RS_Vector{0.0, 0.0});
+            CHECK(after.fitPoints[i].distanceTo(expected) < 1e-12);
+        }
+        RS_Vector expectedStart = operation == 2 ? before.fitEndTangent : before.fitStartTangent;
+        RS_Vector expectedEnd = operation == 2 ? before.fitStartTangent : before.fitEndTangent;
+        if (operation == 2) { expectedStart *= -1.0; expectedEnd *= -1.0; }
+        CHECK(after.fitStartTangent == expectedStart);
+        CHECK(after.fitEndTangent == expectedEnd);
+        CHECK(after.fitTolerance == before.fitTolerance);
+        REQUIRE(curve->count() > 0);
+        for (int i = 0; i <= 10; ++i) {
+            const double t = static_cast<double>(i) / 10.0;
+            const auto side = i == 10 ? LC_CurveEvaluationSide::Left : LC_CurveEvaluationSide::Right;
+            LC_CurveJet actual;
+            LC_CurveJet expected;
+            REQUIRE(curve->tryEvaluateJet(t, side, actual));
+            const double originalT = operation == 2 ? 1.0 - t : t;
+            const auto originalSide = originalT == 1.0 ? LC_CurveEvaluationSide::Left : LC_CurveEvaluationSide::Right;
+            REQUIRE(reference.tryEvaluateJet(originalT, originalSide, expected));
+            if (operation == 1) expected.point += RS_Vector{4.0, 8.0};
+            CHECK(actual.point.distanceTo(expected.point) < 1e-9);
+        }
+        std::unique_ptr<RS_Entity> clone{curve->clone()};
+        const auto* clonedCurve = dynamic_cast<const LC_OffsetCurve*>(clone.get());
+        REQUIRE(clonedCurve);
+        CHECK(clonedCurve->hasCurrentFitDefinition() == !stale);
+    }
+}
+
+TEST_CASE("undefined offset reversal refuses malformed spline data atomically",
+          "[lc-offsetcurve][native][fit-binding]") {
+    auto curve = nativeRing();
+    REQUIRE(curve->trySetFitPoints({{0.0, 0.0}, {2.0, 1.0}, {4.0, 0.0}}, false));
+    REQUIRE(curve->hasCurrentFitDefinition());
+    curve->getData().knotslist.clear();
+    REQUIRE_FALSE(curve->hasCurrentFitDefinition());
+    const auto fingerprint = RS_Spline::geometryFingerprint(curve->getData());
+    const auto minBefore = curve->getMin();
+    const auto maxBefore = curve->getMax();
+    const auto countBefore = curve->count();
+    const auto* firstBefore = curve->entityAt(0);
+    curve->revertDirection();
+    CHECK(RS_Spline::geometryFingerprint(curve->getData()) == fingerprint);
+    CHECK_FALSE(curve->hasCurrentFitDefinition());
+    CHECK(curve->getMin() == minBefore);
+    CHECK(curve->getMax() == maxBefore);
+    CHECK(curve->count() == countBefore);
+    CHECK(curve->entityAt(0) == firstBefore);
+}
+
+TEST_CASE("undefined offset reversal retains stale saved-open knot intent",
+          "[lc-offsetcurve][native][fit-binding]") {
+    auto curve = nativeRing();
+    REQUIRE(curve->trySetFitPoints({{0.0, 0.0}, {2.0, 1.0}, {4.0, 0.0}}, false));
+    curve->getData().savedOpenKnots = {0.0, 0.0, 0.0, 0.25, 1.0, 1.0, 1.0};
+    REQUIRE_FALSE(curve->hasCurrentFitDefinition());
+    curve->revertDirection();
+    const std::vector<double> expected{0.0, 0.0, 0.0, 0.75, 1.0, 1.0, 1.0};
+    CHECK(curve->getData().savedOpenKnots == expected);
+    CHECK_FALSE(curve->hasCurrentFitDefinition());
+    CHECK(curve->validate());
+}
+
 TEST_CASE("native offset rejects stale degree overflow and oversized representations before use", "[lc-offsetcurve][native]") {
     auto result = nativeRing();
     result->getData() = RS_SplineData{};

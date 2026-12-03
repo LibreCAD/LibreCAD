@@ -720,6 +720,7 @@ void LC_OffsetCurve::publishSource(RS_Spline &prepared, LC_OffsetSourceDefinitio
 void LC_OffsetCurve::update() {
     if (!boundedRepresentation(getData())) return;
     RS_Spline prepared{nullptr, getData()};
+    preserveFitDefinitionFreshness(prepared);
     auto notification = replacePreparedSpline(prepared);
     // In particular, do not restamp an externally edited getData() payload.
     notification.notify();
@@ -768,6 +769,7 @@ bool LC_OffsetCurve::transform(const Matrix &matrix, const double scale, const b
         for (auto &point : grips) if (!mapPoint(matrix, point, point, true)) return false;
     } else grips.clear();
     RS_Spline prepared{nullptr, data};
+    preserveFitDefinitionFreshness(prepared);
     RS_Vector midpoint{false};
     if (preserve) {
         if (typed) {
@@ -831,7 +833,11 @@ void LC_OffsetCurve::revertDirection() {
     const bool defined = hasEditableDefinition() || typed;
     const LC_OffsetCheckLimits limits;
     const auto &current = getData();
-    if (!boundedCache(current, limits)) return;
+    // A defined native cache must retain its certified layout. An already
+    // undefined entity may instead contain ordinary spline data (including
+    // fit samples); bound it and validate the staged reversal below.
+    if (defined ? !boundedCache(current, limits) : !boundedRepresentation(current)) return;
+    if (current.knotslist.empty()) return;
     if (!std::all_of(current.knotslist.begin(), current.knotslist.end(),
         [](double knot) { return std::isfinite(knot); })) return;
     auto data = current;
@@ -842,12 +848,27 @@ void LC_OffsetCurve::revertDirection() {
     std::reverse(data.knotslist.begin(), data.knotslist.end());
     std::reverse(data.controlPoints.begin(), data.controlPoints.end());
     std::reverse(data.weights.begin(), data.weights.end());
+    if (!data.fitPoints.empty() || data.fitTangentsConstrained) {
+        std::reverse(data.fitPoints.begin(), data.fitPoints.end());
+        std::swap(data.fitStartTangent, data.fitEndTangent);
+        data.fitStartTangent *= -1.0;
+        data.fitEndTangent *= -1.0;
+    }
+    if (!data.savedOpenKnots.empty()) {
+        if (!std::all_of(data.savedOpenKnots.begin(), data.savedOpenKnots.end(),
+                         [](double knot) { return std::isfinite(knot); })) return;
+        const Exact savedSum = Exact(data.savedOpenKnots.front()) + Exact(data.savedOpenKnots.back());
+        for (auto &knot : data.savedOpenKnots)
+            if (!exactValue(savedSum - Exact(knot), knot, preserveExactParameters)) return;
+        std::reverse(data.savedOpenKnots.begin(), data.savedOpenKnots.end());
+    }
     auto definition = m_definition;
     auto sourceDefinition = m_sourceDefinition;
     if (typed) sourceDefinition->cacheReversed = !sourceDefinition->cacheReversed;
     else if (defined) definition.cacheReversed = !definition.cacheReversed;
     auto grips = m_grips; std::reverse(grips.begin(), grips.end());
     RS_Spline prepared{nullptr, data};
+    preserveFitDefinitionFreshness(prepared);
     if (!prepared.validate()) return;
     const auto midpoint = defined && !typed ?
         LC_OffsetCurveGrips::prepareMiddle(prepared.getData(), m_worldTolerance, m_closed) :

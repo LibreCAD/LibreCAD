@@ -676,6 +676,13 @@ void RS_Spline::bindFitDefinitionToCurrentData() noexcept {
       : 0;
 }
 
+void RS_Spline::preserveFitDefinitionFreshness(RS_Spline &prepared) const noexcept {
+  if (!hasCurrentFitDefinition()) {
+    prepared.m_fitDefinitionBound = false;
+    prepared.m_fitDefinitionFingerprint = 0;
+  }
+}
+
 RS_EntityContainer::OwnedReplacement RS_Spline::replacePreparedSpline(RS_Spline &prepared) {
   static_assert(std::is_nothrow_swappable_v<RS_SplineData>);
   const auto minimum = prepared.getMin(), maximum = prepared.getMax();

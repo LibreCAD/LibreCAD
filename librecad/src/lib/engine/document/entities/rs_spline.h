@@ -445,6 +445,8 @@ public:
 protected:
     /** Publish staged data/display children without invoking update() or listeners midcommit. */
     OwnedReplacement replacePreparedSpline(RS_Spline &prepared);
+    /** Keep a stale fit definition stale when staging a known representation transform. */
+    void preserveFitDefinitionFreshness(RS_Spline &prepared) const noexcept;
     /** Nearest endpoint or control point */
     RS_Vector doGetNearestEndpoint(const RS_Vector &coord, double *dist, RS_Entity** entity) const override;
     /** Nearest reference point (overrides container method) */

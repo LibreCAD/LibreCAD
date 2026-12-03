@@ -3934,6 +3934,11 @@ if (BUILD_TESTS)
         librecad_spline_mirror_tests
         librecad/src/lib/engine/document/entities/tests/rs_spline_tests.cpp)
 
+    # Exercise native offset invariants without building the full test suite.
+    add_librecad_filter_micro_test(
+        librecad_offset_native_tests
+        librecad/src/lib/engine/document/entities/tests/lc_offsetcurve_tests.cpp)
+
     add_librecad_filter_micro_test(
         librecad_dxf_closed_spline_tests
         librecad/src/lib/filters/tests/dxf_closed_spline_tests.cpp)
@@ -4474,6 +4479,13 @@ if (BUILD_TESTS)
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS spline-mirror TIMEOUT 120)
+        add_test(NAME librecad_offset_native_tests
+            COMMAND $<TARGET_FILE:librecad_offset_native_tests>
+                "[lc-offsetcurve][native]" --reporter compact)
+        set_tests_properties(librecad_offset_native_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS offset-native TIMEOUT 180)
         add_test(NAME librecad_spline_fit_tangent_budget_tests
             COMMAND $<TARGET_FILE:librecad_spline_mirror_tests>
                 "[RS_Spline][fitpoints][tangents][budget]" --reporter compact)

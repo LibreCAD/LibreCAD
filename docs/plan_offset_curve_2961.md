@@ -1203,6 +1203,30 @@ The micro-runner build log is `/private/tmp/offset-native-review/build.log`.
 These focused results do not close the wider transform, provenance or final
 candidate gates.
 
+**Native prepared-publication binding slice:** `LC_OffsetCurve::update`,
+similarity transform and reversal preserve a stale fit binding as stale while
+retaining its fields; a current binding remains current after a known full
+representation transform. Reversal also reverses fit samples, endpoint tangent
+directions and saved-open knots. An already undefined offset uses bounded
+ordinary-spline reversal, refusing malformed input before publication. The
+native CTest target is included in Linux and Windows DWG/DXF builds. These
+changes cover in-memory prepared publication only; source capture, codecs,
+worker localization, callbacks and the full 9.3/10.3 matrix remain open.
+
+**High-origin diagnostic refinement:** a scratch local-generation experiment
+reserved part of a local target for exact-rational bounds on world-coordinate
+reconstruction and passed kernel generation and cache validation for both
+`±0.125` sides of the `±2^40` mixed quadratic. At 1,001 sampled parameters,
+maximum observed errors were approximately 0.000174 and 0.000111 against a
+0.000412 target; sampling is not a continuous proof. Host native materialization
+still refuses its world-frame tolerance calculation. Shared worker/host budget,
+positive-weight and exact localization checks, all output forms, and persistence
+remain unqualified; no product behavior is credited from this experiment.
+Scratch kernel, probe and log SHA-256 values:
+`6954a5ffdc5a01c7a14abae1af717e9141e9b07c7a5c5616e4e59d5bb932fbbe`,
+`54ecc89d8d2c1bcc95f8573d62889162a07543c8b0dfae8a0acd9bc58e22d150`,
+`2e90e9916ad2b2c32eeb3709c7f9e209b756f33233f6555394c16d75e00bbba7`.
+
 ### Readiness map for remaining work
 
 | Work | Entry and implementation handoff | Evidence and credit |
