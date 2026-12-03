@@ -40,3 +40,96 @@ Created after `git rebase --rebase-merges gh/master`.
 | Old SHA | New SHA | Subject |
 | --- | --- | --- |
 | `9807d1db9b44af72234fa709351cdc72b8e7b9b3` | `58784da9e12f2e3c473a4c81009e16fd0c411186` | Merge commit 'b7bd6b692804bb657b050c6a5652a231d3b566b6' into HEAD |
+
+## Second rebase onto current master (2026-12-03)
+
+- Prior base: `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`.
+- Prior published head: `64cc35057cf7094a4d2a42002672e03092e804d2`.
+- Current base: `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`; intervening master commits were `0b548e05e` and `fde79cbfb`.
+- Current published head: `d7153f6f9052f488504f08f7051d195fc4d76268`; GitHub reports the draft open, mergeable and based on the current master SHA. `git merge-base HEAD origin/master` equals the current base and the worktree is clean.
+- Non-merge range-diff compared `47c51369c0aa9debbb0e3ebed14825c8395fd8fd...64cc35057cf7094a4d2a42002672e03092e804d2` with `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975...d7153f6f9052f488504f08f7051d195fc4d76268`: 4,822 patch-equivalent pairs, 4,750 same SHA and 72 rewritten SHA; zero patch changes, additions or drops. All 15 merge commits remain in order; 14 retain their SHA and one was recreated.
+- The recreated merge is `58784da9e12f2e3c473a4c81009e16fd0c411186` -> `55c07ff4412dd0c30f7d74f78d4a1de699e96345`. Conflict resolutions combined the macOS Intel runner with master conditional gating, preserved expanded push filters and unconditional PR DWG/DXF qualification, and retained source identity plus master R12 warning behavior. The tree delta from the prior head is the two current master commits: 24 files, 341 insertions, 16 deletions. `git diff --check` passed; no tests were run during rebase.
+- Full range-diff text is preserved at `/private/tmp/offset3193-range-diff-20261203.txt`.
+
+### Rewritten non-merge commits
+
+| Old SHA | New SHA |
+| --- | --- |
+| `da8bb38b4` | `72fc0087c` |
+| `ba7dae7cd` | `a724eba95` |
+| `8bf326531` | `cd1146efd` |
+| `af20e4362` | `593c779fa` |
+| `2792a2ca3` | `a60cc9887` |
+| `bd9595653` | `08791eab8` |
+| `621a12305` | `de9f023e7` |
+| `e30fd87a4` | `654f5692a` |
+| `35225df12` | `b41c28773` |
+| `b8603416e` | `a840dd84e` |
+| `f38c622d8` | `0b8844188` |
+| `5263f7a7b` | `ba1705b32` |
+| `acbc4167f` | `869801d7e` |
+| `52825ab20` | `ae19a0696` |
+| `474a6124d` | `7634ff04f` |
+| `3f701e5fe` | `4caa85d3c` |
+| `b4a87807c` | `f7cf4565b` |
+| `04fe0a79e` | `df7f43447` |
+| `9c57e4383` | `c9c47cd92` |
+| `3a048f888` | `a6681f365` |
+| `50574a31f` | `44948f7b8` |
+| `937da96cb` | `ecf5cca9b` |
+| `b6b88402b` | `17c98fc04` |
+| `f3685807a` | `2f9cfd3f9` |
+| `0459bcbbe` | `6d82afa18` |
+| `2c473f282` | `7d6c17ef0` |
+| `e75b638fa` | `d8a09ff35` |
+| `90af4cee2` | `99a92a825` |
+| `8dc43d53c` | `45bead65f` |
+| `921f8fe48` | `1e42fedf9` |
+| `cf5595604` | `680a00d7d` |
+| `2199a1ecc` | `adb2330e3` |
+| `8b313d7e1` | `39859a01b` |
+| `65e78bd2d` | `8b28428ae` |
+| `e5ccdff5b` | `2e3a8c620` |
+| `ad9ec0b74` | `16e81ca73` |
+| `1de9992f8` | `7c828406b` |
+| `e57cd4ea9` | `9be99c7d7` |
+| `0349d82ac` | `0342e5cf8` |
+| `0d01c4c4a` | `f501384e9` |
+| `6233727c6` | `b52f99dc1` |
+| `041f9953b` | `e4d813941` |
+| `a633902a3` | `5b0a6f4c6` |
+| `ae610506e` | `98d7a7f04` |
+| `ff9f59970` | `7782901dc` |
+| `80d101c30` | `4a10f8cfb` |
+| `92533b084` | `582d7c6a5` |
+| `da0fde9d0` | `a6885c314` |
+| `03236e610` | `c5a56dda4` |
+| `bf942592b` | `5efe24337` |
+| `8160c6160` | `f2d0c2a3c` |
+| `409a248cc` | `7699e8c4a` |
+| `450699677` | `2ac002a4a` |
+| `4429aafb5` | `96392d278` |
+| `f6060a44b` | `94f613a5f` |
+| `ce4dce797` | `ab94cc107` |
+| `29ae5ad56` | `58192f71f` |
+| `8bec3422d` | `224fe5592` |
+| `8d85b5c5d` | `829cd4ce7` |
+| `7dc40a3e1` | `28246a3cc` |
+| `06681eab2` | `b52547b51` |
+| `bd83489c6` | `43b96f56f` |
+| `bc59dd3fa` | `07eafa058` |
+| `78fcf7782` | `2ee0dd5a2` |
+| `7bde1c581` | `5d12c6609` |
+| `c3848c0cc` | `02b6c21da` |
+| `6e4fb13b2` | `289662730` |
+| `72b1ef6cd` | `863b0b650` |
+| `08e759ebf` | `53611a0fc` |
+| `46db3fe19` | `4f6f6eed3` |
+| `83602ce0f` | `e42a71d20` |
+| `64cc35057` | `d7153f6f9` |
+
+### Recreated merge commits
+
+| Old SHA | New SHA | Subject |
+| --- | --- | --- |
+| `58784da9e12f2e3c473a4c81009e16fd0c411186` | `55c07ff4412dd0c30f7d74f78d4a1de699e96345` | Merge commit 'b7bd6b692804bb657b050c6a5652a231d3b566b6' into HEAD |
