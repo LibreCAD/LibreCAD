@@ -77,7 +77,7 @@ the product as implemented. The numbered gates track the remaining work.
 | Previous code-bearing PR candidate | `2d8259fdc1836744cd40361cce8c5b63d9509620` (parent `46d7bbf12ec7ed83cd7b94040f64b4079c70dd13`) | Rebased with merge topology onto current master `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`, then extended with transactional `RS_Spline::setFitPoints` publication and its singular-system regression. Exact-head workflows at this snapshot: Text Foundations run `47041452502` in progress, DWG/DXF run `47041452579` pending, Pixi run `47041452631` pending, and Continuous build run `47041452694` pending. |
 | Fit-budget implementation commit before API tests | `a30152f98a3870f3ca6e04d535ea62fb177cd324` (parent `2d8259fdc1836744cd40361cce8c5b63d9509620`) | Pushed shared point, matrix, modeled-workspace and solve-work limits for fit-only interpolation; added caller-visible `trySetFitPoints` refusal and bounded DXF/DWG import/write paths. Release `librecad_lib` build passed. GitHub reported the PR open/draft/mergeable at this SHA on base `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`; the listed workflow runs are historical to that snapshot. API boundary tests are now qualified on `1aaa21dbc9d4fcecdc6293e635e2d52b2c09422f`; file-path qualification remains pending. |
 | Previous PR branch head, plan-only | `486d9dda55e38c854285971dad3d5e8666023631` (parent `a30152f98a3870f3ca6e04d535ea62fb177cd324`) | Published plan snapshot; product code then remained `a30152f98`. GitHub confirmed PR #3193 open/draft/mergeable on base `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`. Pull-request and push workflow queries returned no runs for that plan-only SHA at the snapshot. |
-| Current PR code/test head | `1aaa21dbc9d4fcecdc6293e635e2d52b2c09422f` (parent `0cbb2264fdbe9eea40b83f8afa0a8463c6856b86`) | Added ordinary and tangent-constrained fit-point budget boundary and atomic-refusal regressions. Exact-SHA Release test target passed; focused budget selection passed 1,044 assertions and the full fit-point selection passed 1,308 assertions in 12 cases. GitHub confirms PR #3193 open/draft/mergeable on base `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`; no Actions runs or combined status checks were returned for this SHA at the snapshot. |
+| Current PR code/test head | `13d1cb79656e6739573f4aba7d35351891359167` (parent `9b7aab074ed2465bd862a75fae3b53f7d1fa6dc8`) | Added bounded spline DXF/DWG file-path tests, a focused CTest entry and the microtarget to Linux and Windows x64 DWG/DXF build lanes. Exact-SHA Release selector passed 74 assertions / 2 cases and CTest passed 1/1. Scoped ASan/UBSan selector on the same source/test SHA passed 74 assertions / 2 cases; leak detection disabled. GitHub confirms PR #3193 open/draft/mergeable on base `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`. At the snapshot, Continuous build, Text foundations and DWG/DXF verification were in progress; Pixi was pending; the combined status returned no records. |
 
 The first rebase onto `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` is historical.
 After master advanced by two commits, the requested second rebase onto current
@@ -151,7 +151,7 @@ calls for it.
 
 ## Completion by commit
 
-**Current closeout completion: 39.7% (25/63 milestones; 7/21 gates).** This
+**Current closeout completion: 41.3% (26/63 milestones; 7/21 gates).** This
 measures the remaining closeout scope, not completed feature work or time
 remaining. The milestone checklist below subdivides each of the 21 existing
 gates into three equally weighted binary outcomes. Count
@@ -176,14 +176,14 @@ remain under their original measure. Do not infer historical milestone counts.
 | Plan / sub-plan | Completed / total | Completion | Gate definition |
 | --- | ---: | ---: | --- |
 | 1. Cache admission | 9/9 | 100.0% | C1, C2.a–C2.c and C3.a–C3.c are complete on the current PR candidate. |
-| 2. Fit-source preservation and editing | 3/24 | 12.5% | Sum of §§2.1–2.3; do not count again in the overall total. |
-| 2.1 Authority and unchanged files | 3/9 | 33.3% | Gates A1–A3 in §2.1. |
+| 2. Fit-source preservation and editing | 4/24 | 16.7% | Sum of §§2.1–2.3; do not count again in the overall total. |
+| 2.1 Authority and unchanged files | 4/9 | 44.4% | Gates A1–A3 in §2.1. |
 | 2.2 Edits and provenance | 0/9 | 0.0% | Gates E1–E3 in §2.2. |
 | 2.3 Persistence and cross-platform | 0/6 | 0.0% | Gates P1–P2 in §2.3. |
 | 3. Other spline correctness | 9/9 | 100.0% | Gates S1–S3 in §3. |
 | 4. Acceptance and disposition | 1/12 | 8.3% | Gates U1–U4 in §4. |
 | 5. Final candidate and review | 3/9 | 33.3% | Gates F1–F3 in §5. |
-| **Overall closeout** | **25/63** | **39.7%** | Sum of §1, §§2.1–2.3 and §§3–5. |
+| **Overall closeout** | **26/63** | **41.3%** | Sum of §1, §§2.1–2.3 and §§3–5. |
 
 S1.c packet-entry head `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d`, its
 implementation chain, the S3 entry head `cf5595604a383064891c494ff8fa817b51d3b82d`,
@@ -280,6 +280,7 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `a30152f98a3870f3ca6e04d535ea62fb177cd324` / `2d8259fdc1836744cd40361cce8c5b63d9509620` — pushed implementation | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **25/63 (39.7%)** | 7/21 (33.3%) | Immutable body snapshot changed no milestones or subplans; at commit time packet 5 subplans were 0/3. Added the shared 512-point, 512-row, 262,144-cell, 8 MiB modeled-workspace and 268,435,456-work-unit budget, a status-returning fit API, pre-publication fit-only import refusal and bounded cubic write reconstruction. Release `librecad_lib` build and `git diff --cached --check` passed; no tests ran, so boundary/overflow/file-refusal qualification remains open. GitHub reports PR #3193 open/draft/mergeable at this head against `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`; pull-request workflow query returned no runs at the snapshot. |
 | `486d9dda55e38c854285971dad3d5e8666023631` / `a30152f98a3870f3ca6e04d535ea62fb177cd324` — pushed plan update | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **25/63 (39.7%)** | 7/21 (33.3%) | Immutable body changed no milestone, credited subplans `{5.3.1, 5.3.2, 5.3.3}`, expanded packet 5 subplan denominator from 3 to 7, and recorded 3/7 (42.9%); all other subplan counters were unchanged. Reconciled the `a30152f98` implementation, benchmark and PR workflow snapshot, refreshed the code map and remaining acceptance cards. `git diff --check`, mirror comparison and the plan topic scan passed; no tests rerun. GitHub confirms PR #3193 open/draft/mergeable at this SHA; pull-request and push workflow queries returned no runs at the snapshot. |
 | `1aaa21dbc9d4fcecdc6293e635e2d52b2c09422f` / `0cbb2264fdbe9eea40b83f8afa0a8463c6856b86` — pushed test | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **25/63 (39.7%)** | 7/21 (33.3%) | Immutable commit-body snapshot changed no milestones or subplans; packet 5 remained 3/7 (42.9%). Added exact-cap and over-cap atomic-refusal regressions for ordinary and tangent-constrained fit interpolation. Exact-SHA Release target build passed; budget selection passed 1,044 assertions and the full fit-point selection passed 1,308 assertions in 12 cases. Logs and hashes are recorded in the current progress section. GitHub confirms PR #3193 open/draft/mergeable on the current master base; no Actions runs or combined status records were returned for this SHA. |
+| `13d1cb79656e6739573f4aba7d35351891359167` / `9b7aab074ed2465bd862a75fae3b53f7d1fa6dc8` — pushed test | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **25/63 (39.7%)** | 7/21 (33.3%) | Immutable commit-body snapshot changed no milestones or subplans; packet 5 remained 4/7 (57.1%). Added the focused DXF/DWG filter microtarget, a bounded CTest entry and Linux/Windows x64 CI build wiring. The commit body records pre-commit Release results with exact-SHA qualification pending. This plan snapshot adds post-commit qualification: Release file selector 74 assertions / 2 cases, CTest 1/1, and the same selector in scoped ASan/UBSan 74 assertions / 2 cases (leak detection disabled). The plan-bearing follow-up credits A3.a and subplan 5.3.5. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -528,7 +529,7 @@ if that SHA or its qualifying inputs change.
 | C3 — implementation and platforms (§1 item 3) | ☑ **C3.a** The bounded-drift rule and focused boundary regression pass on exact code SHA `06681eab23281f367d619c2f475f972b2dfcf61e`. <br> ☑ **C3.b** On exact SHA `6e4fb13b22948c5a3e56c85a7956a43fd548b01c`, the Release request/result/client, typed-source, DXF/DWG, schema and fallback matrix passes (561,483 assertions); binary and helper hashes are under §1. <br> ☑ **C3.c** On current PR branch head `c7298aa72ed09d2f2e9f647b9728f2400977c362` (product source `d7153f6f9052f488504f08f7051d195fc4d76268`), DWG/DXF run `47016297775` passed Linux job `143946621241` and Windows x64 job `143946620767` (163 assertions each) and retained receipts/artifacts that identify PR merge candidate `427750c3c92699d9746ed6d4762a1c20c57bcd23`. Both match the pinned input, cache fingerprint, attributes and native-editable restore/undo/redo/save-state outcomes. Receipt/artifact digests are in the current payload section. Windows ARM64 does not run C3.c. |
 | A1 — authority contract (§2.1 bullet 1) | ☑ **A1.a** Record the mixed-source default: when controls and fit points coexist, the serialized net, knots and weights define curve geometry and parameterization; fit points/tolerance remain source intent with no inferred edit parameters. Implemented on `80d101c30763112fb7462d0f96d38addef0e2a63`. <br> ☐ **A1.b** Specify how ambiguity, stale data and unavailable fit edits are presented while retaining the file curve. <br> ☐ **A1.c** Record the accepted behavior for open, closed and periodic inputs and the distinction between field binding and geometric validity. |
 | A2 — unchanged fit files (§2.1 bullet 2) | ☑ **A2.a** Preserve the hash-pinned mixed-quadratic witness and independent evaluator, record the import result and pass the focused characterization on exact SHA `80d101c30763112fb7462d0f96d38addef0e2a63`. <br> ☑ **A2.b** Pass the unchanged mixed DXF import/export/reopen regression for controls, knots, weights, fit points, tolerance, attributes and independent locus under the A1.a behavior on exact SHA `80d101c30763112fb7462d0f96d38addef0e2a63`. <br> ☐ **A2.c** Pass genuine-edit and stale-payload behavior plus supported DWG, closed/periodic, attributes and tangent-constrained round trips. |
-| A3 — verifier (§2.1 bullet 3) | ☐ **A3.a** Specify verifier resource bounds, accepted inputs and atomic refusal. <br> ☐ **A3.b** Pass degeneracy, overflow, fractional, high-origin, tiny-curve and ambiguous-branch tests against independent expectations. <br> ☐ **A3.c** Qualify the selected verifier or equivalent policy with stale-data, resource-limit and unchanged-state refusal evidence. |
+| A3 — verifier (§2.1 bullet 3) | ☑ **A3.a** Specify verifier resource bounds, accepted inputs and atomic refusal; completed on exact code/test SHA `13d1cb79656e6739573f4aba7d35351891359167` with the 512-point API boundary, DXF/DWG file-path and no-publication refusal matrix, and same-SHA Release plus scoped ASan/UBSan qualification. <br> ☐ **A3.b** Pass degeneracy, overflow, fractional, high-origin, tiny-curve and ambiguous-branch tests against independent expectations. <br> ☐ **A3.c** Qualify the selected verifier or equivalent policy with stale-data, resource-limit and unchanged-state refusal evidence. |
 | E1 — fit-edit contract (§2.2 bullet 1) | ☐ **E1.a** Record supported editing operations and branch or explicit conversion behavior. <br> ☐ **E1.b** Record approved geometry and derivative tolerances, topology and conditioning limits. <br> ☐ **E1.c** Record unsatisfiable-edit feedback, atomicity and the selected implementation approach. |
 | E2 — provenance and transforms (§2.2 bullet 2) | ☐ **E2.a** Implement or qualify authority binding across all fields, construction and direct mutation, with stale-data tests. <br> ☐ **E2.b** Pass move, rotation, nonuniform scale, shear and high-origin-to-small-frame transform cases with independent geometry checks. <br> ☐ **E2.c** Pass callback mutation, worker localization and undo/redo state checks without retaining stale authority. |
 | E3 — edit transactions (§2.2 bullet 3) | ☐ **E3.a** Pass preview, commit, no-op, undo/redo and reopen for advertised edit modes, including add/move/remove where offered. <br> ☐ **E3.b** Pass refused and failed transaction/allocation cases with complete pre-edit state preserved. <br> ☐ **E3.c** Pass applicable resource-bound and fit-authoring cases, preserving the existing 4,096, 16,384 and 65,536 limits. |
@@ -620,7 +621,7 @@ qualifying outcome repeats its packet percentage unchanged.
 | 2. Cache admission tests | C2.b, C2.c | 2/2 | 100.0% |
 | 3. Cache implementation and format qualification | C3.a, C3.b | 2/2 | 100.0% |
 | 4. Cache cross-platform qualification | C3.c | 1/1 | 100.0% |
-| 5. Fit-source decisions and verifier bounds | A1.b, A1.c, A3.a | 0/3 | 0.0% |
+| 5. Fit-source decisions and verifier bounds | A1.b, A1.c, A3.a | 1/3 | 33.3% |
 | 6. Fit compatibility | A2.c | 0/1 | 0.0% |
 | 7. Verifier implementation and qualification | A3.b, A3.c | 0/2 | 0.0% |
 | 8. Fit-edit contract | E1.a–E1.c | 0/3 | 0.0% |
@@ -654,7 +655,7 @@ every commit, including unchanged fractions, using one decimal place.
 | 2 — Cache admission tests | **2.1 — complete on `bc59dd3fabda248a410ae78e1b2efbfd08f534cd`:** transformed/fractional case (50 assertions) and boundary/high-origin case (115) pass. **2.2 — complete on `c3848c0cc3536e65d581266b980952df4964b96b`:** exact-SHA Release matrix passes bounded boundary (115), transformed/fractional (50), reordered/malformed/non-finite (72), zero-scale exact-only (286), repeated-knot refusal with unchanged net (33), periodic seam drift (158), staged fallback preservation (179), malformed schema/raw carrier fallback (146); 1,039 assertions total. |
 | 3 — Cache implementation and format qualification | **3.1 — complete on `06681eab23281f367d619c2f475f972b2dfcf61e`:** bounded-drift implementation and op-8 boundary selection pass. **3.2 — complete on `6e4fb13b22948c5a3e56c85a7956a43fd548b01c`:** request/result/client (186; 470,956/35; 546), fit-source clients (43,074 + 9,477), typed-source file persistence (4,968; 7,980), supported binary DXF/DWG and no-edit/schema lanes (20,336; 616; 1,376; 512; 241), and staged/malformed/hostile fallback (192; 146; 163; 562; 152). Exact selectors, Release configuration, runner hashes and log checksums appear in §1. |
 | 4 — Cache cross-platform qualification | **4.1 — complete on `72b1ef6cd6a9c121fac7a8cf1dc0c3f84b7a5fbe`:** macOS arm64 Release writer emits the tracked R2018 input byte-for-byte (19,781 bytes, SHA-256 `435d451cb2006b5584bee9df157cf90fe41553b2b9b9a36f7c3dbd3f68834d22`); cache fingerprint `7a35cffa0c8578d7`; local selector passes 163 assertions. **4.2 — complete:** Linux job `143946621241` in DWG/DXF run `47016297775` passed the C3.c selector (163 assertions), artifact retention and relocated-worker installation. Its receipt validates PR merge candidate `427750c3c92699d9746ed6d4762a1c20c57bcd23`, pinned input/hash, cache fingerprint, shared attributes and four native-editable states; artifact `15678739933` digest `sha256:f777c7c7b96875b741d21ca1d2787dee8ff6c7af2f21ef38dd81d7469fcffe65`. **4.3 — complete:** Windows x64 job `143946620767` in the same run passed the selector (163 assertions), profile step and artifact retention; its separate relocation step was still active at this snapshot. Receipt validates the same candidate, input/hash, cache fingerprint, attributes and four states; artifact `15683948346` digest `sha256:99092456901267a1560bac6d44626302e2db4197fe6f0cb930b4d01372fbdabd`. Full receipt and output hashes follow below. ARM64 job `143946621140` passed bounded tests and profiles but does not run C3.c; its relocation step was still active. |
-| 5 — Fit-source decisions and verifier bounds | **5.1 — pending:** A1.b: record ambiguous/stale intent, unavailable-edit presentation and refusal behavior. **5.2 — pending:** A1.c: record open/closed/periodic behavior and distinguish field binding from geometric validity. **5.3.1 — complete:** benchmark existing interpolation at increasing point counts and select a measured ceiling, with host-specific limits stated. **5.3.2 — complete on `a30152f98a3870f3ca6e04d535ea62fb177cd324`:** add checked shared point/system/cell/work/workspace limits to ordinary and tangent `RS_Spline` interpolation; preserve the legacy void API and add a result-returning entry point. Release library build passed. **5.3.3 — complete on the same SHA:** apply the budget to fit-only import and cubic write verification; refuse invalid/over-limit input before publishing entities, preserve serialized control nets when fit metadata is declined. Release library build passed. **5.3.4 — complete on `1aaa21dbc9d4fcecdc6293e635e2d52b2c09422f`:** exact-SHA Release regressions accept the 512-point ordinary and tangent solves, reject 513 points, test maximum and maximum-plus-one system dimensions plus a `SIZE_MAX` pair, and verify full spline/binding/bounds/display preservation after refusal. Focused budget selection passed 1,044 assertions; the full fit-point selection passed 1,308 assertions in 12 cases. **5.3.5 — pending:** qualify DXF/DWG import/write bounds, incomplete inputs, metadata-only refusal and output preservation in focused Release and sanitizer runs. |
+| 5 — Fit-source decisions and verifier bounds | **5.1 — pending:** A1.b: record ambiguous/stale intent, unavailable-edit presentation and refusal behavior. **5.2 — pending:** A1.c: record open/closed/periodic behavior and distinguish field binding from geometric validity. **5.3.1 — complete:** benchmark existing interpolation at increasing point counts and select a measured ceiling, with host-specific limits stated. **5.3.2 — complete on `a30152f98a3870f3ca6e04d535ea62fb177cd324`:** add checked shared point/system/cell/work/workspace limits to ordinary and tangent `RS_Spline` interpolation; preserve the legacy void API and add a result-returning entry point. Release library build passed. **5.3.3 — complete on the same SHA:** apply the budget to fit-only import and cubic write verification; refuse invalid/over-limit input before publishing entities, preserve serialized control nets when fit metadata is declined. Release library build passed. **5.3.4 — complete on `1aaa21dbc9d4fcecdc6293e635e2d52b2c09422f`:** exact-SHA Release regressions accept the 512-point ordinary and tangent solves, reject 513 points, test maximum and maximum-plus-one system dimensions plus a `SIZE_MAX` pair, and verify full spline/binding/bounds/display preservation after refusal. Focused budget selection passed 1,044 assertions; the full fit-point selection passed 1,308 assertions in 12 cases. **5.3.5 — complete on `13d1cb79656e6739573f4aba7d35351891359167`:** exact-SHA Release selector passed 74 assertions / 2 cases and registered CTest passed 1/1; the same focused selector passed 74 assertions / 2 cases in scoped ASan/UBSan with leak detection disabled. Fit-only DXF imports accept 512 points and refuse 513, insufficient, incomplete and singular input without publishing a spline; oversized mixed metadata preserves the serialized control net and drops only fit intent; over-budget fit metadata writes through DXF and DWG R2018 as the retained raw net and reopens with unchanged geometry. Test runner and Release/sanitizer logs and SHA-256 values are recorded in the current progress section. |
 | 6 — Fit compatibility | See the detailed packet 6 table below. Its 6.1 receipt is already complete; active steps are 6.2–6.6. |
 | 7 — Verifier implementation and qualification | **7.1** Add independent-oracle cases with expected outcomes for degeneracy, overflow, fractional/high-origin, tiny-at-`1e16`, stale and ambiguous inputs. **7.2** Implement the bounded verifier and prove refusal preserves source fields, display, bounds, undo state and output file. **7.3** Run focused Release and scoped sanitizer selections on the same exact source/test SHA; record counts, commands and limits. |
 | 8 — Fit-edit contract | **8.1** E1.a: list advertised operations and parameter/branch provenance; mark unsupported operations unavailable. **8.2** E1.b: record geometry/derivative tolerances, topology and conditioning limits with representative input classes. **8.3** E1.c: specify unsatisfiable-edit feedback, atomicity and the chosen implementation approach; keep decisions separate from implementation credit. |
@@ -701,9 +702,11 @@ gate-level decisions to seven commit-sized work units: retain pending 5.1/5.2,
 and split 5.3 into benchmark/cap selection, shared API limits, file-path
 enforcement, API boundary regressions and file-path qualification. Immutable
 progress lines through `1aaa21dbc9d4fcecdc6293e635e2d52b2c09422f` retain their
-3/7 (42.9%) snapshot; this exact-SHA plan snapshot records 4/7 (57.1%) after
-5.3.4 passed. The 21-gate and 63-milestone denominators do not change. A3.a
-stays open until 5.3.5's file-path and resource qualification passes.
+3/7 (42.9%) snapshot; the `9b7aab074` plan recorded 4/7 (57.1%) after 5.3.4.
+The exact-SHA `13d1cb79656e6739573f4aba7d35351891359167` file-path tests and
+Release/CTest/ASan/UBSan receipts now complete 5.3.5 and raise this subplan to
+5/7 (71.4%); A3.a is closed. The 21-gate and 63-milestone denominators do not
+change.
 
 The subplan counter is a completed-work-unit ratio, not an estimate of elapsed
 time. Do not advance it for an item that is merely planned, an unreviewed test
@@ -930,42 +933,55 @@ credited independently. Every commit still carries the full progress line,
 including a no-change line for fixture-only, planning, workflow or evidence
 commits.
 
-**Current progress calculation for the next commits:** PR branch head
-`1aaa21dbc9d4fcecdc6293e635e2d52b2c09422f` is published on base
-`fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`; GitHub reports PR #3193 open,
-draft and mergeable. The pull-request workflow query and combined status query
-returned no records for this SHA. Exact-SHA Release build of
-`librecad_spline_mirror_tests` passed; runner SHA-256
-`b246044f30b726606a0f8bbe1f3602e003d56313bee19700048020ca1c5c0502`.
-Commands were
-`QT_QPA_PLATFORM=offscreen /private/tmp/offset-3193-cache-drift-release/librecad_spline_mirror_tests '[RS_Spline][fitpoints][budget]' --reporter compact`
-and the same command with selector `[RS_Spline][fitpoints]`. Selector
-`[RS_Spline][fitpoints][budget]` passed 1,044 assertions in one case and
-`[RS_Spline][fitpoints]` passed 1,308 assertions in 12 cases. Logs:
-`/private/tmp/offset3193-fitpoint-budget-1aaa21d.log` (SHA-256
-`910b90acb6f7ec350c387642686dd956ce996ab1e4409c69d7277409bf87c0b5`) and
-`/private/tmp/offset3193-fitpoints-1aaa21d.log` (SHA-256
-`a917f46cabdcf1f590f770d643da40f78fa0807d26bb0c79a43790eaacf056c0`). This
-qualifies 5.3.4 only; A3.a stays open pending 5.3.5 file-path and resource
-qualification. Immediate work is the focused DXF/DWG import/write boundary,
-missing/failed input, metadata-only refusal and output-preservation matrix,
-then the attributable A1.b/c source-authority decisions. M-12 and M-13 still
-await owner disposition; retain their identity-controlled receipts and do not
-rerun without a materially better setup.
-Current progress is §1 9/9 (100.0%), §2.1 3/9 (33.3%), §2.2 0/9 (0.0%),
-§2.3 0/6 (0.0%), §2 total 3/24 (12.5%), §3 9/9 (100.0%), §4 1/12 (8.3%),
-§5 3/9 (33.3%), overall 25/63 (39.7%), and 7/21 gates (33.3%). M-12 and M-13
-have complete comparison receipts and await owner disposition; do not rerun
-either without a materially better identity-controlled setup. Next technical
-work is 5.3.5's file-path and resource qualification, followed by attributable
-A1.b/c fit-source decisions; A2.c remains blocked until those decisions are
-settled. Record the M-12/M-13 dispositions when their owner responses arrive.
+**Current progress calculation for the next commits:** code/test head
+`13d1cb79656e6739573f4aba7d35351891359167` is published on PR #3193 against
+base `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`; GitHub reports the PR open,
+draft and mergeable. Exact-head Actions at this snapshot: Continuous build
+`47050512573` in progress, Pixi `47050511067` pending, Text foundations
+`47050511071` in progress, and DWG/DXF verification `47050511343` in progress.
+The combined commit status returned no records.
+
+The exact-SHA Release build of `librecad_dxf_closed_spline_tests` passed; test
+binary SHA-256 `96c932615ed4ecf14f1e0200a9677851a52e1cf06b8ea421b92656bb6cc9e1e1`.
+Command:
+`QT_QPA_PLATFORM=offscreen /private/tmp/offset-3193-cache-drift-release/librecad_dxf_closed_spline_tests '[dxf][filter][spline][fit-points][budget]' --reporter compact`.
+The selector passed 74 assertions in 2 cases. Log
+`/private/tmp/offset3193-fitpoint-files-13d1cb7.log` has SHA-256
+`fdab6904c729388da57e88a60f8f3589f14d55b3a105a8f60ce6435aa6a4764b`. The
+registered `librecad_dxf_closed_spline_budget_tests` CTest passed 1/1; log
+`/private/tmp/offset3193-fitpoint-files-ctest-13d1cb7.log` has SHA-256
+`85f9e1d9bb953fdd3a6f02e18445fff28b95820e02aec19565f95092c4159916`.
+
+The scoped ASan/UBSan build used Release with
+`-fsanitize=address,undefined -fno-omit-frame-pointer`,
+`BUILD_TESTS=ON`, and leak detection disabled. Configure log
+`/private/tmp/offset3193-fitpoint-asan-configure-13d1cb7.log` has SHA-256
+`69113b2136f98ba416e0014cf1bbc835533977e5ed768a042471b4d9dd67ad9f`. Build log
+`/private/tmp/offset3193-fitpoint-asan-build-13d1cb7.log` has SHA-256
+`6e52d1c7a25c6f6498f889a7d21cfef41fc2548d965a91f1d36d422bd066e70c`;
+runner SHA-256 is
+`0dc16741fa9004095edd1af189bfdc580f721916f6281337610cdd8512653992`. The
+same focused selector passed 74 assertions in 2 cases with no ASan/UBSan
+findings. Command:
+`ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 QT_QPA_PLATFORM=offscreen /private/tmp/offset-3193-fit-budget-asan/librecad_dxf_closed_spline_tests '[dxf][filter][spline][fit-points][budget]' --reporter compact`.
+Its log `/private/tmp/offset3193-fitpoint-files-asan-13d1cb7.log` has SHA-256
+`ce7cd4650490be651fad2af3495adfd38aa8b6caad0d54eb0eef4b1071c66f66`.
+
+These receipts close 5.3.5 and A3.a. The separate high-origin/tiny-curve and
+independent-locus cases remain in A3.b; stale-data and integrated verifier
+qualification remain in A3.c. Next work is attributable A1.b/c source-authority
+decisions, which precede A2.c compatibility and packet 7 geometry checks. M-12
+and M-13 retain their complete comparison receipts and await owner disposition;
+do not rerun either without a materially better identity-controlled setup.
+Current progress is §1 9/9 (100.0%), §2.1 4/9 (44.4%), §2.2 0/9 (0.0%),
+§2.3 0/6 (0.0%), §2 total 4/24 (16.7%), §3 9/9 (100.0%), §4 1/12 (8.3%),
+§5 3/9 (33.3%), overall 26/63 (41.3%), and 7/21 gates (33.3%).
 
 Current packet milestones: 1=4/4 (100.0%), 2=2/2 (100.0%), 3=2/2 (100.0%),
-4=1/1 (100.0%), 5=0/3, 6=0/1, 7=0/2, 8=0/3, 9=0/1, 10=0/2, 11=0/1,
+4=1/1 (100.0%), 5=1/3 (33.3%), 6=0/1, 7=0/2, 8=0/3, 9=0/1, 10=0/2, 11=0/1,
 12=0/2, 13=0/3, 14=0/3, 15=0/2, 16=0/3, 17=0/3, 18=0/3, 19=0/3,
 20=0/3. Current commit-sized subplans: 1=4/4, 2=2/2, 3=2/2, 4=3/3
-(100.0%), 5=4/7 (57.1%), 6=1/6 (16.7%), 7=0/3, 8=0/3, 9=2/3 (66.7%), 10=0/4,
+(100.0%), 5=5/7 (71.4%), 6=1/6 (16.7%), 7=0/3, 8=0/3, 9=2/3 (66.7%), 10=0/4,
 11=0/4, 12=0/3, 13=0/3, 14=0/4, 15=1/17 (5.9%), 16=0/4, 17=0/4,
 18=0/3, 19=0/3, 20=0/3. Use these accepted IDs as the starting point for
 each next commit; recompute invalidated evidence before crediting progress.
@@ -1215,7 +1231,7 @@ fit-point fields do not imply the same authority or edit contract.
 | Representation | Current import/solver path | Current edit/write path | Implementation implication |
 | --- | --- | --- | --- |
 | Mixed control net plus fit points (`RS_Spline`) | `RS_FilterDXFRW::addSpline` constructs from the serialized control list when present, then `preserveFitMetadata` retains and binds the fit list/tolerance to the complete active state. The control net, knots and weights define the displayed curve. | `LC_PropertiesEditingWidgetSpline` edits control points; there is no fit-point editor for this mixed `RS_Spline` representation. Supported geometry mutators invalidate fit intent; direct `getData()` mutation is caught by the binding check at output. `writeSpline` retains eligible fit samples only after reconstructing the source definition and checking the regenerated geometry fields. | Decide whether a separate fit-edit surface is offered, and how its unavailable/stale state is displayed. Never infer the edited locus from a matching point alone: the exact branch witness has identical source fields but different edited loci. |
-| Fit-only file `RS_Spline` | With no serialized controls, `addSpline` uses `trySetFitPoints` or `setFitPointsWithTangents` to generate the active control net. At code SHA `a30152f98a3870f3ca6e04d535ea62fb177cd324`, the shared policy accepts at most 512 fit points, 512 system rows, 262,144 matrix cells, 8 MiB modeled dense-solver workspace, and `2 × 512³` work units. The checked dimensions and work estimate run before matrix allocation. | The legacy void setter delegates to the status-returning API and leaves the entity unchanged on refusal. Fit-only DXF/DWG import rejects fewer than two or over-limit points, a missing point record, and failed interpolation before adding an entity. Control-net imports keep their serialized geometry and drop only oversized fit metadata. Cubic write-time fit verification uses the same budget; refusal selects control-net serialization. | A3.a's cap and refusal contract are now implemented, with exact-boundary, overflow, unchanged-state and file-path cases still to qualify. The 8 MiB number models coefficient/augmented/elimination-copy matrices, solver vectors and row metadata; the independent 512-point input cap bounds point-driven allocations. |
+| Fit-only file `RS_Spline` | With no serialized controls, `addSpline` uses `trySetFitPoints` or `setFitPointsWithTangents` to generate the active control net. At code SHA `a30152f98a3870f3ca6e04d535ea62fb177cd324`, the shared policy accepts at most 512 fit points, 512 system rows, 262,144 matrix cells, 8 MiB modeled dense-solver workspace, and `2 × 512³` work units. The checked dimensions and work estimate run before matrix allocation. | The legacy void setter delegates to the status-returning API and leaves the entity unchanged on refusal. Fit-only DXF/DWG import rejects fewer than two or over-limit points, a missing point record, and failed interpolation before adding an entity. Control-net imports keep their serialized geometry and drop only oversized fit metadata. Cubic write-time fit verification uses the same budget; refusal selects control-net serialization. | A3.a's cap and atomic-refusal contract is complete on exact code/test SHA `13d1cb79656e6739573f4aba7d35351891359167`; Release, CTest and scoped ASan/UBSan qualify the API and DXF/DWG file paths. The 8 MiB number models coefficient/augmented/elimination-copy matrices, solver vectors and row metadata; the independent 512-point input cap bounds point-driven allocations. Geometry and high-origin/tiny-input expectations remain in A3.b; stale and integrated verifier qualification remain in A3.c. |
 | `LC_SplinePoints` quadratic/fit-point entity | Separate native entity used by spline-point actions and some import/hatch paths; `updateControlPointsUI` runs its quadratic fit-control solver over `splinePoints`. | `LC_PropertiesEditingWidgetSplinePoints` switches between its fit-point and control-point lists and calls `update()` after edits. This is not the mixed `RS_Spline` source-authority path above. | Keep its edit/round-trip rows separate. Do not count its existing point editor as mixed-source fit-edit support or reuse its quadratic solver as the cubic mixed-source branch rule. |
 
 **A3.a implementation-ready sequence:**
@@ -1260,14 +1276,18 @@ fit-point fields do not imply the same authority or edit contract.
    interpolation transaction remains a separate control. High-origin/tiny
    geometry is still an independent qualification case and is not credited by
    this boundary run.
-5. **5.3.5 — file-path and resource qualification (pending).** Add fit-only
-   DXF/DWG cases at and over the bound, missing/insufficient fit data, failed
-   solve with no entity publication, oversized metadata with unchanged
-   serialized control net, and over-budget write fallback that writes the
-   retained net without the fit list. Run focused file selections and a
-   scoped sanitizer selection on the same source/test SHA; record exact
-   commands, nonzero assertion totals, artifacts and hashes. A benchmark does
-   not replace these acceptance tests.
+5. **5.3.5 — file-path and resource qualification (complete on
+   `13d1cb79656e6739573f4aba7d35351891359167`).** The focused Release selector
+   passed 74 assertions / 2 cases, registered CTest passed 1/1, and the same
+   selector passed 74 assertions / 2 cases in scoped ASan/UBSan with leak
+   detection disabled. Cases accept a 512-point fit-only DXF import; refuse
+   513 points, insufficient or incomplete records and singular interpolation
+   without publishing an entity; preserve the serialized control net while
+   dropping oversized mixed metadata; and write 513-point fit metadata as the
+   retained control net without fit intent through DXF and DWG R2018, with
+   unchanged reopened geometry. Commands, binary hashes and log checksums are
+   in the current progress section. This completes A3.a's resource/input and
+   atomic-refusal contract; high-origin/tiny independent geometry remains A3.b.
 
 **Current implementation slice:** code SHA
 `a30152f98a3870f3ca6e04d535ea62fb177cd324` adds shared fit interpolation limits,
@@ -1275,10 +1295,12 @@ the status-returning API and guarded import/export paths. Test SHA
 `1aaa21dbc9d4fcecdc6293e635e2d52b2c09422f` adds exact-boundary and atomic
 refusal coverage for ordinary and tangent-constrained APIs. The exact-SHA
 Release `librecad_spline_mirror_tests` target build and both fit-point selectors
-passed; log hashes are recorded above. 5.3.4 is complete. A3.a remains open
-because 5.3.5 still needs file-level import/write boundary, incomplete-input,
-metadata-only refusal, output-preservation and scoped sanitizer qualification.
-Keep verifier expansion gated until that file-path matrix passes.
+passed; log hashes are recorded above. On `13d1cb79656e6739573f4aba7d35351891359167`,
+5.3.5 adds file-level import/write, incomplete-input, metadata-only refusal and
+output-preservation coverage; exact-SHA Release, registered CTest and scoped
+ASan/UBSan selections all pass. A3.a is complete. Keep the separate A3.b
+independent geometry cases and A3.c stale-data qualification gated on their
+own acceptance criteria.
 
 **Reproducible handoff:** before a slice is considered implemented, promote its
 minimal fixtures or deterministic generators, expected raw fields and hashes to
@@ -1517,7 +1539,7 @@ The exact-head Linux and Windows x64 selectors in run `47016297775` each passed
 for hashes and artifact identities. Refused cache inputs continue to retain the
 saved visible net under the C2.c fallback tests.
 
-## 2. Fit-source preservation and editing — 12.5% (3/24 milestones, 0/8 gates)
+## 2. Fit-source preservation and editing — 16.7% (4/24 milestones, 0/8 gates)
 
 The tracked mixed-quadratic witness
 `librecad/src/lib/filters/tests/testdata/offsetcurve_fit_repro/mixed-quadratic-control-fit.dxf`
@@ -1536,12 +1558,14 @@ separate fit-only reader disagreement and measurements remain in the
 historical investigation record at
 `/private/tmp/offset-3193-visual-comparison/spline_analysis.json`.
 
-### 2.1 Establish authority and preserve unchanged files — 33.3% (3/9 milestones, 0/3 gates)
+### 2.1 Establish authority and preserve unchanged files — 44.4% (4/9 milestones, 0/3 gates)
 
 **Entry:** A2.a and A2.b are complete. A1.a now records raw control-net
 authority for mixed inputs, with fit points retained as intent and no inferred
-fit parameterization. Before enabling fit edits, finish A1.b/c and the bounded
-verification limits/refusal semantics in A3.a. **Targets:**
+fit parameterization. A3.a's bounded input, resource and atomic-refusal
+contract is complete. Finish A1.b/c before enabling fit edits; then qualify
+independent geometry in A3.b and stale-data/refusal integration in A3.c.
+**Targets:**
 `RS_FilterDXFRW::addSpline`, `writeSpline` / `writeSplinePoints` in
 `librecad/src/lib/filters/rs_filterdxfrw.cpp`, the focused
 `librecad_fit_source_characterization_tests` target, and production file cases
