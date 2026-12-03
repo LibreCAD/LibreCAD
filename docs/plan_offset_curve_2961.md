@@ -301,6 +301,9 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `fcd7392047fbf43de9079a59d4d86e4cac626c70` / `12dc3dc930183293f6b4eedeab4ea78961467d24` — project metadata | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Listed the internal header in project sources and recorded the original 3× refusal witness. |
 | `bf4345e1f3632b0876bd60288b46dde24a508a45` / `fcd7392047fbf43de9079a59d4d86e4cac626c70` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Outward-rounds the certificate tolerance under exact similarities; exact-commit focused worker and native results are below. Broader transform and provenance gates remain open. |
 
+| `7c8d8633653c28fdb0537c7119d723ecaa919c39` / `bf4345e1f3632b0876bd60288b46dde24a508a45` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded exact-commit certificate-tolerance checks; no milestone or subplan changed. |
+| `d842a9737498a083c52f86abe064188176e0f9f7` / `7c8d8633653c28fdb0537c7119d723ecaa919c39` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Preserves stale binding in native staged publication and fit metadata during reversal; added bounded native CI target. Exact-commit checks are below; source capture and broader gates remain open. |
+
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
 results subsequently qualified S3.b. The S3.c regression commit
@@ -1226,6 +1229,31 @@ Scratch kernel, probe and log SHA-256 values:
 `6954a5ffdc5a01c7a14abae1af717e9141e9b07c7a5c5616e4e59d5bb932fbbe`,
 `54ecc89d8d2c1bcc95f8573d62889162a07543c8b0dfae8a0acd9bc58e22d150`,
 `2e90e9916ad2b2c32eeb3709c7f9e209b756f33233f6555394c16d75e00bbba7`.
+
+**Native binding exact-commit receipt:** code/test SHA
+`d842a9737498a083c52f86abe064188176e0f9f7`, parent
+`7c8d8633653c28fdb0537c7119d723ecaa919c39`. The
+`[lc-offsetcurve][native]` selection passed 5,048 assertions / 32 cases in
+Release and scoped ASan/UBSan; registered Release native CTest passed 1/1.
+The worker `[lc-offsetcurve][worker-client][typed-source][tangents][transform]`
+selection passed 4,309 and 6,267 assertions / 2 cases respectively; asynchronous
+wait-loop assertion counts vary. Sanitizer used leak detection disabled and
+halt-on-error. Release/sanitizer native logs:
+`346df140ee944cba6000409285d302d8d68dbd4ae167a2f8e18a021f5167bc9a`,
+`91b670ef42309aa32ea0f38d5a38343378ffee0ef1613dcf08ef9a40aa0f7fe9`;
+Release/sanitizer worker logs:
+`812600d256f9984b8dd39be0b56a0deafd3ce85b007527ea7af7398873611b9a`,
+`da6b3033f8d5faeb7050109aef3ccbfeda5a1c46239ab993ee626e04a82a64d5`;
+Release CTest log `ce4e4a06ccf60f12fb7c2b4cf74fba29b29640d5d2213edd181760a4192963da`.
+Release/sanitizer native runner hashes:
+`6783bbd219187df6cecdac18c33df1cc56612c65ac0faed28610a2f0f748ce87`,
+`9e5247b6d7b2185f3cb48834ae09c13c51fe31930358ec3df9cfaa764501c109`;
+worker runner hashes:
+`3f022d863a196f0e3f833cbbbac6266908680e81d2dfe49be2479e6339acd743`,
+`9ed97a2de12d46404a16ee212616b4861d23ed325c7ad5052f061269755c0a78`.
+The new platform CTest registration awaits CI, and source capture/persistence
+and the remaining callback matrix are not qualified by this receipt. Packet
+9.3 and packet 10 remain open.
 
 ### Readiness map for remaining work
 
