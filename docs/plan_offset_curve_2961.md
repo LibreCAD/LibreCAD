@@ -320,6 +320,10 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `9145c4b49207b9edc5f13e4a09f56c492445e12c` / `21b33386381f5a93b65f75a98f77b8dde4895162` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded spline similarity qualification; no milestone or subplan changed. |
 | `0cda23086ac5bc1808551a12d3f54b11b83edf02` / `9145c4b49207b9edc5f13e4a09f56c492445e12c` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Keeps stale binding invalid through transforms and propagates scale refusal through covered staging and action paths; exact-commit checks below. No milestone or subplan changed. |
 
+
+| `47d2b9f2cc1bee0ec7ef5cfd9c3448850045d2ff` / `0cda23086ac5bc1808551a12d3f54b11b83edf02` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded transform refusal qualification; no milestone or subplan changed. |
+| `b037e0a882dfb30297a3810e4895a28697829356` / `47d2b9f2cc1bee0ec7ef5cfd9c3448850045d2ff` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Transports anisotropic fit tolerance and propagates staged scale refusal through covered hatch and paste paths. Exact-commit checks below; no milestone or subplan changed. |
+
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
 results subsequently qualified S3.b. The S3.c regression commit
@@ -606,7 +610,7 @@ are documented.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the code/test baseline for this update is `0cda23086ac5bc1808551a12d3f54b11b83edf02`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the code/test baseline for this update is `b037e0a882dfb30297a3810e4895a28697829356`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
 | B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b baseline is qualified; A1.b/c and A3.a are recorded before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
@@ -1434,6 +1438,35 @@ accepted/refused solid and patterned hatches, nested and borrowed groups,
 clipboard preservation, independent siblings and undo/redo. Exact-commit evidence follows. Packet 10 and the aggregate milestones
 remain open.
 
+**Hatch/paste exact-commit receipt:** code/test SHA
+`b037e0a882dfb30297a3810e4895a28697829356`, parent
+`47d2b9f2cc1bee0ec7ef5cfd9c3448850045d2ff`. Release and scoped ASan/UBSan
+each passed spline 7,298 assertions / 56 cases, modification 5,684 / 4,
+clipboard 183 / 6, paste action 71 / 5, native offset 5,139 / 33 and mixed-fit
+transform characterization 2,845 / 2. Release focused CTest passed 4/4.
+Sanitizer leak detection was disabled and halt-on-error enabled. Log SHA-256
+pairs (Release, sanitizer): spline
+`1c366c8fc7054305fd2a6d41dde1edb5a3588e138819299c941eb5451300748a`,
+`ea9f11a580933f6e8bba4c3aa39b983de3c74574867f0987c1ce1f38b3bd2b07`;
+modification `b84c9a20a5ad4a80546b312ed1d2088a5139b11c493ae5d80ca7d2f975dbc21c`,
+`c12429b0de030653b3eea54b6a4b309c1d636820671714c77f6275f2e1ff0411`;
+clipboard `1e999a06fbc8fae8924abe71291d4e01f1f778e162812a536831bafbbd508a7a`,
+`a3884bb3bb1bb5adc9635b89b998fd20e7e7ccf84b72336221621c4e413a4138`;
+paste action `c059c3c01a03e5ba05f602977446bd6a6a5f404175a7d55dc25ba336acdf1485`,
+`a1429220ba18cb86e8121d098f6a53e936e8b87f659446ee458c0498c00f7ab1`;
+native `bafbe009820ec6dd3f51d95aba832bb05d6e92ef606051782acdf3ca1b32486f`,
+`49c27c1cd38af7175dcca69d19176e773f683a383b7fb9f9cfbe66aa6352f936`;
+characterization `8ba09d071823111ebfe7804392a8f0bcb0c713898099dec40b37e9e6dd4d2ae3`,
+`bad05603820b48788600a2c179c66fecd1b7edcc462592e889f0fd5f7cf8a312`.
+CTest log `dca76f142857d7884f7abdc7f60b16a54dd26e42edc7295ec843c36d731b2061`.
+Code-equivalent pre-commit Release and scoped sanitizer adjacent selections
+passed native modification 16,608 / 20, native actions 11,870 / 26 and
+clipboard 3,512 / 20. The pre-commit Release hatch suite passed 89,326 / 130;
+its log SHA-256 is
+`0995094f4f49e24707d7951590f7d8c7f05f2d90f9b609311d612f7fea7526cf`.
+The broader scoped sanitizer hatch run remains in progress; only its focused
+hatch cases are credited as passed above. Platform CI, INSERT expansion and the broader transform matrix remain open.
+
 **INSERT expansion remains open:** `RS_Insert` expands block leaves through a
 void scale call before rotation and translation, so a spline tolerance refusal
 can be hidden while the INSERT source edit reports success. Design and test a
@@ -1474,8 +1507,8 @@ evidence invalidated by the changed code, workflow, input or environment.
 ### Current-codebase micro-plan for the first implementation wave
 
 The code/test baseline for this update is
-`0cda23086ac5bc1808551a12d3f54b11b83edf02`, following plan head
-`9145c4b49207b9edc5f13e4a09f56c492445e12c`. Later commits must update this
+`b037e0a882dfb30297a3810e4895a28697829356`, following plan head
+`47d2b9f2cc1bee0ec7ef5cfd9c3448850045d2ff`. Later commits must update this
 anchor when their evidence changes the handoff.
 The tracked cache and mixed-fit witnesses, unchanged-file mixed-fit persistence,
 stale-binding DXF coverage, and cache cross-platform qualification are in the
