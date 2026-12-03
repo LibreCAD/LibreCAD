@@ -40,6 +40,7 @@
 #include "lc_splinepoints.h"
 #include "rs_debug.h"
 #include "rs_math.h"
+#include "rs_line.h"
 #include "rs_spline.h"
 #include "rs_vector.h"
 
@@ -1643,6 +1644,57 @@ TEST_CASE("RS_Spline tangent metadata verification respects the fit-point budget
   CHECK(RS_Spline::geometryFingerprint(refused.getData()) == geometryBefore);
   CHECK(refused.count() == countBefore);
   CHECK(sameSplineDataBits(refused.getData(), oversized));
+}
+
+TEST_CASE("RS_Spline tangent verification bounds display child work",
+          "[RS_Spline][fitpoints][tangents][budget][display]") {
+  struct RestoreDebugLevel {
+    RS_Debug::RS_DebugLevel level;
+    ~RestoreDebugLevel() { RS_DEBUG->setLevel(level); }
+  } restoreDebugLevel{RS_DEBUG->getLevel()};
+  RS_DEBUG->setLevel(RS_Debug::D_WARNING);
+  RS_SplineData data{1, false};
+  data.controlPoints = {{0.0, 0.0}, {4.0, 0.0}};
+  data.knotslist = {0.0, 0.0, 1.0, 1.0};
+  data.weights = {1.0, 1.0};
+  data.fitPoints.assign(RS_SplineFitBudget::MaxPointCount, {2.0, 0.0});
+  data.fitTangentsConstrained = true;
+  data.fitTolerance = 1e-12;
+  data.fitStartTangent = {1.0, 0.0};
+  data.fitEndTangent = {1.0, 0.0};
+
+  RS_Spline spline{nullptr, data};
+  spline.setAutoUpdateBorders(false);
+  spline.clear();
+  constexpr std::size_t displayLimit = 4096;
+  for (std::size_t i = 0; i < displayLimit; ++i) {
+    spline.addEntity(new RS_Line(&spline, {0.0, 0.0}, {4.0, 0.0}));
+  }
+  REQUIRE(spline.count() == displayLimit);
+  REQUIRE(spline.validate());
+  CHECK(spline.fitTangentsMatchCurve());
+
+  spline.addEntity(new RS_Line(&spline, {0.0, 0.0}, {4.0, 0.0}));
+  REQUIRE(spline.count() == displayLimit + 1);
+  const auto before = spline.getData();
+  const auto minBefore = spline.getMin();
+  const auto maxBefore = spline.getMax();
+  const auto* firstBefore = spline.entityAt(0);
+  CHECK_FALSE(spline.fitTangentsMatchCurve());
+  CHECK(spline.count() == displayLimit + 1);
+  CHECK(spline.entityAt(0) == firstBefore);
+  CHECK(sameSplineDataBits(spline.getData(), before));
+  CHECK(samePointBits(spline.getMin(), minBefore));
+  CHECK(samePointBits(spline.getMax(), maxBefore));
+
+  spline.clear();
+  spline.addEntity(new RS_Spline(&spline, data));
+  REQUIRE(spline.count() == 1);
+  const auto* nestedBefore = spline.entityAt(0);
+  CHECK_FALSE(spline.fitTangentsMatchCurve());
+  CHECK(spline.count() == 1);
+  CHECK(spline.entityAt(0) == nestedBefore);
+  CHECK(sameSplineDataBits(spline.getData(), before));
 }
 
 TEST_CASE("RS_Spline validates rational quadratic tangent metadata",

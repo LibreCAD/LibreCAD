@@ -904,6 +904,17 @@ Packet 6 sub-plan progress after `bf942592be1d327e58360cee2e3b0152c86db4df`:
 `packet 6 subplan=1/6 (16.7%)` until a later exact-SHA acceptance result
 advances it.
 
+**Current implementation slice:** this code slice adds a preflight for
+`RS_Spline::fitTangentsMatchCurve` over its actual display-line search: at most
+4,096 line children and 512 fit points, with a checked product bound; nested or
+non-line children refuse before nearest-point work. This does not prove exact
+curve proximity, unique branch choice, stale binding or a bound for all
+control/knot validation. A separate mixed-source regression independently checks
+transformed fit points and sampled loci for move, both rotations, scale, shear,
+mirror and reversal. Both are partial evidence for packets 7 and 10; no
+milestone or subplan closes until its complete acceptance criteria pass. Record
+exact-commit Release and sanitizer results in a following ledger update.
+
 ### Readiness map for remaining work
 
 | Work | Entry and implementation handoff | Evidence and credit |

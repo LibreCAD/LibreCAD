@@ -401,9 +401,10 @@ public:
   bool tryEvaluateJet(double t, LC_CurveEvaluationSide side, LC_CurveJet &jet) const;
 
   /**
-   * Whether retained constrained fit metadata agrees with this exact curve.
-   * Only open, unweighted cubic splines with finite fit points and at least one
-   * verifiable endpoint direction are admitted.
+   * Whether constrained fit points are near the displayed approximation and
+   * endpoint tangent directions agree with the evaluated curve.
+   * Open degree 1–3 splines with positive finite weights, finite fit points and
+   * at least one verifiable endpoint direction may be admitted.
    */
   bool fitTangentsMatchCurve() const;
 

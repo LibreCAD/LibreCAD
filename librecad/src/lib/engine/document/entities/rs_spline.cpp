@@ -3091,6 +3091,18 @@ bool RS_Spline::fitTangentsMatchCurve() const {
       data.controlPoints.size() < data.degree + 1 ||
       !finitePlanar(data.fitStartTangent) ||
       !finitePlanar(data.fitEndTangent)) return false;
+  // Nearest-point queries below walk the displayed child entities for every
+  // fit point. Normal spline updates create at most this many line segments;
+  // reject externally modified or nested children before starting that work.
+  const std::size_t displayCount = count();
+  constexpr std::size_t maxNearestLineChecks =
+      RS_SplineFitBudget::MaxPointCount * g_maximumDisplaySegments;
+  if (displayCount > g_maximumDisplaySegments ||
+      displayCount > maxNearestLineChecks / data.fitPoints.size()) return false;
+  for (const auto* child : *this) {
+    if (child == nullptr || child->rtti() != RS2::EntityLine ||
+        child->isContainer()) return false;
+  }
   if (std::any_of(data.weights.begin(), data.weights.end(),
                   [](double weight) {
                     return !std::isfinite(weight) || !(weight > 0.0);

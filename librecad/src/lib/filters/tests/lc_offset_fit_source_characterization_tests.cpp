@@ -399,3 +399,71 @@ TEST_CASE("Mixed quadratic SPLINE does not export stale fit source after direct 
         CHECK(jet.point.distanceTo(evaluateDeBoor(written, fraction)) < 1e-10);
     }
 }
+
+TEST_CASE("Mixed quadratic transforms preserve fit source and independently evaluated locus",
+          "[dxf][filter][spline][fit-points][mixed-control-fit][transform]") {
+    lc::test::ensureSettings();
+    lc::test::QuietLog quiet;
+    const auto inputPath = std::filesystem::path(LIBRECAD_TEST_DIR) /
+        "offsetcurve_fit_repro" / "mixed-quadratic-control-fit.dxf";
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    CaptureFilter filter;
+    REQUIRE(filter.fileImport(graphic, QString::fromStdString(inputPath.string()),
+                              RS2::FormatDXFRW));
+    REQUIRE(filter.splines.size() == 1);
+    const RawSpline& source = filter.splines.front();
+    RS_Spline* imported = nullptr;
+    for (RS_Entity* entity : graphic)
+        if (auto* spline = dynamic_cast<RS_Spline*>(entity)) imported = spline;
+    REQUIRE(imported);
+    const RS_SplineData original = imported->getData();
+
+    const auto check = [&](const auto& transform, const auto& expected,
+                           const bool reversed = false) {
+        RS_Spline candidate(nullptr, original);
+        REQUIRE(candidate.hasCurrentFitDefinition());
+        transform(candidate);
+        REQUIRE(candidate.hasCurrentFitDefinition());
+        REQUIRE(candidate.validate());
+        const auto& result = candidate.getData();
+        CHECK(result.degree == original.degree);
+        CHECK(result.knotslist == original.knotslist);
+        CHECK(result.weights == original.weights);
+        CHECK(result.fitTolerance == original.fitTolerance);
+        REQUIRE(result.fitPoints.size() == source.fitPoints.size());
+        for (std::size_t i = 0; i < source.fitPoints.size(); ++i) {
+            const auto sourceIndex = reversed ? source.fitPoints.size() - 1 - i : i;
+            CHECK(result.fitPoints[i].distanceTo(expected(source.fitPoints[sourceIndex])) < 1e-10);
+        }
+        double start = 0.0, end = 0.0;
+        REQUIRE(candidate.getParameterDomain(start, end));
+        for (int i = 0; i <= 100; ++i) {
+            const double fraction = static_cast<double>(i) / 100.0;
+            LC_CurveJet jet;
+            const auto side = i == 100 ? LC_CurveEvaluationSide::Left
+                                       : LC_CurveEvaluationSide::Right;
+            REQUIRE(candidate.tryEvaluateJet(start + (end - start) * fraction, side, jet));
+            const double sourceParameter = reversed ? 1.0 - fraction : fraction;
+            CHECK(jet.point.distanceTo(expected(evaluateDeBoor(source, sourceParameter))) < 1e-9);
+        }
+    };
+
+    check([](RS_Spline& s) { s.move({3.0, -4.0}); },
+          [](const RS_Vector& p) { return RS_Vector{p.x + 3.0, p.y - 4.0}; });
+    const double angle = 0.25;
+    const double c = std::cos(angle), sn = std::sin(angle);
+    const auto rotated = [=](const RS_Vector& p) {
+        return RS_Vector{c * p.x - sn * p.y, sn * p.x + c * p.y};
+    };
+    check([=](RS_Spline& s) { s.rotate({0.0, 0.0}, angle); }, rotated);
+    check([=](RS_Spline& s) { s.rotate({0.0, 0.0}, RS_Vector{c, sn}); }, rotated);
+    check([](RS_Spline& s) { s.scale({0.0, 0.0}, {2.0, 0.5}); },
+          [](const RS_Vector& p) { return RS_Vector{2.0 * p.x, 0.5 * p.y}; });
+    check([](RS_Spline& s) { s.shear(0.25); },
+          [](const RS_Vector& p) { return RS_Vector{p.x + 0.25 * p.y, p.y}; });
+    check([](RS_Spline& s) { s.mirror({0.0, 0.0}, {1.0, 0.0}); },
+          [](const RS_Vector& p) { return RS_Vector{p.x, -p.y}; });
+    check([](RS_Spline& s) { s.revertDirection(); },
+          [](const RS_Vector& p) { return p; }, true);
+}
