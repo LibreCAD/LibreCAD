@@ -48,7 +48,11 @@ bool sameCache(const RS_SplineData& a, const RS_SplineData& b) {
         a.m_closedFlag == b.m_closedFlag && a.m_periodicFlag == b.m_periodicFlag &&
         points(a.controlPoints, b.controlPoints) && points(a.fitPoints, b.fitPoints) &&
         sameNumbers(a.knotslist, b.knotslist) && sameNumbers(a.weights, b.weights) &&
-        sameNumbers(a.savedOpenKnots, b.savedOpenKnots);
+        sameNumbers(a.savedOpenKnots, b.savedOpenKnots) &&
+        sameDouble(a.fitTolerance, b.fitTolerance) &&
+        a.fitTangentsConstrained == b.fitTangentsConstrained &&
+        samePoint(a.fitStartTangent, b.fitStartTangent) &&
+        samePoint(a.fitEndTangent, b.fitEndTangent);
 }
 bool sameDefinition(const LC_EllipseOffsetDefinition& a, const LC_EllipseOffsetDefinition& b) {
     return samePoint(a.basis.center, b.basis.center) && samePoint(a.basis.majorP, b.basis.majorP) &&
@@ -203,7 +207,7 @@ struct LC_OffsetCurveEditSnapshot::Data {
     unsigned long long id;
     RS_SplineData cache;
     LC_EllipseOffsetDefinition definition;
-    bool defined, consistent;
+    bool defined, consistent, fitCurrent;
     double tolerance;
     RS_EntityContainer* parent;
     bool owner;
@@ -246,6 +250,7 @@ struct LC_OffsetCurveEditSnapshot::Data {
     Data(const LC_OffsetCurve& curve, const std::vector<QString>& keys)
         : id(curve.getId()), cache(curve.getData()),
           definition(curve.definition()), defined(curve.isDefined()), consistent(curve.isConsistent()),
+          fitCurrent(curve.hasCurrentFitDefinition()),
           tolerance(curve.checkedWorldTolerance()), parent(curve.getParent()), owner(curve.isOwner()),
           layer(curve.getLayer(false)), pen(curve.getPen(false)),
           flags(stableFlags(curve)), ownedFlags(curve.unknownOwnedFlags()),
@@ -260,7 +265,7 @@ struct LC_OffsetCurveEditSnapshot::Data {
     }
     bool matchesStoredState(const LC_OffsetCurve& curve) const {
         if (curve.getId() != id || !boundedStoredSource(curve) || !boundedExtData(curve.getDrwExtData()) ||
-            !sameCache(curve.getData(), cache) ||
+            !sameCache(curve.getData(), cache) || curve.hasCurrentFitDefinition() != fitCurrent ||
             !sameDefinition(curve.definition(), definition) || curve.isDefined() != defined ||
             curve.isConsistent() != consistent || !sameDouble(curve.checkedWorldTolerance(), tolerance) ||
             curve.getParent() != parent || curve.isOwner() != owner ||
@@ -335,12 +340,17 @@ std::optional<std::vector<std::uint64_t>> creationGeometry(const RS_Entity& enti
         if (values.size() > 4*LC_OffsetCreationSources::MaximumNodes) return false;
         key.push_back(values.size()); for (const auto value : values) number(value); return true;
     };
+    const auto fit = [&](const auto& d) {
+        number(d.fitTolerance); key.push_back(d.fitTangentsConstrained);
+        point(d.fitStartTangent); point(d.fitEndTangent);
+    };
     if (const auto* native = dynamic_cast<const LC_OffsetCurve*>(&entity)) {
         key.push_back(0); const auto& d = native->getData();
         if (!points(d.controlPoints) || !points(d.fitPoints) || !numbers(d.knotslist) ||
             !numbers(d.weights) || !numbers(d.savedOpenKnots)) return {};
         key.insert(key.end(), {std::uint64_t(d.degree), std::uint64_t(d.type), std::uint64_t(d.savedOpenType),
-            d.m_closedFlag, d.m_periodicFlag});
+            d.m_closedFlag, d.m_periodicFlag, native->hasCurrentFitDefinition()});
+        fit(d);
         const auto& def = native->definition(); point(def.basis.center); point(def.basis.majorP);
         for (auto value : {def.basis.ratio, def.basis.angle1, def.basis.angle2, def.basis.angleDegrees,
             def.basis.startAngleDegrees, def.basis.otherAngleDegrees, def.basis.angularLength,
@@ -354,7 +364,8 @@ std::optional<std::vector<std::uint64_t>> creationGeometry(const RS_Entity& enti
         if (!points(d.controlPoints) || !points(d.fitPoints) || !numbers(d.knotslist) ||
             !numbers(d.weights) || !numbers(d.savedOpenKnots)) return {};
         key.insert(key.end(), {std::uint64_t(d.degree), std::uint64_t(d.type), std::uint64_t(d.savedOpenType),
-            d.m_closedFlag, d.m_periodicFlag});
+            d.m_closedFlag, d.m_periodicFlag, spline->hasCurrentFitDefinition()});
+        fit(d);
     } else if (const auto* parabola = dynamic_cast<const LC_Parabola*>(&entity)) {
         key.push_back(2); const auto& d = parabola->LC_Parabola::getData();
         for (const auto& p : d.m_controlPoints) point(p);
@@ -362,10 +373,12 @@ std::optional<std::vector<std::uint64_t>> creationGeometry(const RS_Entity& enti
         const auto& base = parabola->LC_SplinePoints::getData();
         if (!points(base.controlPoints) || !points(base.splinePoints)) return {};
         key.insert(key.end(), {base.closed, base.cut, base.useControlPoints});
+        fit(base);
     } else if (const auto* spline = dynamic_cast<const LC_SplinePoints*>(&entity)) {
         key.push_back(3); const auto& d = spline->LC_SplinePoints::getData();
         if (!points(d.controlPoints) || !points(d.splinePoints)) return {};
         key.insert(key.end(), {d.closed, d.cut, d.useControlPoints});
+        fit(d);
     } else if (const auto* ellipse = dynamic_cast<const RS_Ellipse*>(&entity)) {
         key.push_back(4); const auto& d = ellipse->RS_Ellipse::getData();
         point(d.center); point(d.majorP);

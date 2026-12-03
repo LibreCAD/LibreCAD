@@ -7,6 +7,9 @@
 #include "lc_offsetcurvepublication.h"
 #include "lc_offsetcurveeditsnapshot.h"
 #include "lc_offsetbatchpreparation.h"
+#include "lc_splinepoints.h"
+#include "lc_parabola.h"
+#include "rs_spline.h"
 #include "drw_base.h"
 #include "rs_block.h"
 #include "rs_ellipse.h"
@@ -215,6 +218,69 @@ TEST_CASE("Offset creation source ownership preserves polyline grouping and loca
     CHECK(clone->getLayer(false) == first->getLayer(false)); CHECK(inputs->matches(f.graphic));
     REQUIRE(polyline->removeEntity(second)); CHECK_FALSE(inputs->matches(f.graphic));
     CHECK(inputs->sources()[2]->isVisible()); // Its private children still exist.
+}
+
+TEST_CASE("Offset source snapshots seal every fit constraint field",
+          "[lc-offsetcurve][creation-sources][fit-seal]") {
+    // A callback may change these fields without changing the visible net.
+    // A prepared source must not be committed against the old snapshot.
+    for (int kind = 0; kind != 4; ++kind) {
+        for (int field = 0; field != 6; ++field) {
+            CAPTURE(kind, field);
+            Fixture f;
+            RS_Entity* source = nullptr;
+            LC_OffsetCurve* native = nullptr;
+            if (kind == 0) {
+                RS_SplineData data{2, false};
+                data.controlPoints = {{0,0}, {1,2}, {2,0}};
+                data.knotslist = {0,0,0,1,1,1};
+                data.weights = {1,1,1};
+                data.fitPoints = {{0,0}, {2,0}};
+                source = new RS_Spline(&f.graphic, data);
+            } else if (kind == 1) {
+                LC_SplinePointsData data{false, false};
+                data.useControlPoints = true;
+                data.controlPoints = {{0,0}, {1,2}, {2,0}};
+                source = new LC_SplinePoints(&f.graphic, data);
+            } else if (kind == 2) {
+                source = new LC_Parabola(&f.graphic,
+                    LC_ParabolaData{{RS_Vector{0,1}, RS_Vector{1,0}, RS_Vector{2,1}}});
+            } else {
+                RS_Ellipse ellipse{nullptr, RS_EllipseData{{0,0}, {4,0}, .5, 0, 0, false}};
+                auto created = LC_OffsetCurve::create(ellipse, .25, false);
+                REQUIRE(created);
+                native = created.entity.release();
+                native->setParent(&f.graphic);
+                source = native;
+            }
+            source->setLayer(f.graphic.getActiveLayer());
+            f.graphic.addEntity(source);
+            auto snapshot = LC_OffsetCreationSources::capture(f.graphic, {source});
+            REQUIRE(snapshot);
+            REQUIRE(snapshot->matches(f.graphic));
+            auto nativeSnapshot = native ? LC_OffsetCurveEditSnapshot::capture(*native) : nullptr;
+            if (native) REQUIRE(nativeSnapshot);
+            const auto change = [field](auto& data) {
+                switch (field) {
+                case 0: data.fitTolerance *= 2.; break;
+                case 1: data.fitTangentsConstrained = !data.fitTangentsConstrained; break;
+                case 2: data.fitStartTangent.x = -0.; break;
+                case 3: data.fitStartTangent.valid = !data.fitStartTangent.valid; break;
+                case 4: data.fitEndTangent.y = 1.; break;
+                case 5: data.fitEndTangent.z = 1.; break;
+                }
+            };
+            if (auto* spline = dynamic_cast<RS_Spline*>(source)) change(spline->getData());
+            else change(static_cast<LC_SplinePoints*>(source)->getData());
+            CHECK_FALSE(snapshot->matches(f.graphic));
+            if (native) {
+                CHECK_FALSE(nativeSnapshot->matchesStoredState(*native));
+                CHECK_FALSE(nativeSnapshot->matches(*native));
+            }
+            CHECK(f.graphic.countUndoCycles() == 0);
+            CHECK(f.graphic.count() == 1);
+        }
+    }
 }
 
 TEST_CASE("Offset creation source capture rejects stale addresses and oversized dormant spline arrays",
