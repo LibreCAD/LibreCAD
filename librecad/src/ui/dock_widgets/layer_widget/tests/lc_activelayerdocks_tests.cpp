@@ -520,6 +520,9 @@ TEST_CASE("The layer context menu edits the clicked layer in the real dialog", "
     LC_ActionGroupManager::associateQActionWithActionType(&editAction, RS2::ActionLayersEdit);
     actions.getActionsMap().insert(QStringLiteral("LayersEdit"), &editAction);
     actions.completeInit();
+    QObject::connect(&editAction, &QAction::triggered, &handler, [&handler] {
+        handler.setCurrentAction(RS2::ActionLayersEdit);
+    });
     QG_LayerWidget widget(&actions, &handler, nullptr);
     widget.setGraphicView(&d.m_view);
     widget.resize(500, 400);
