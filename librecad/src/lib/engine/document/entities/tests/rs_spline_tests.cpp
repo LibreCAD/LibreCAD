@@ -39,7 +39,10 @@
 
 #include "lc_splinehelper.h"
 #include "lc_splinepoints.h"
+#include "lc_filtertestsupport.h"
 #include "rs_debug.h"
+#include "rs_graphic.h"
+#include "rs_layer.h"
 #include "rs_math.h"
 #include "rs_line.h"
 #include "rs_spline.h"
@@ -3338,15 +3341,13 @@ TEST_CASE("RS_Spline certificate handles rational spans, breaks and high origins
   }
 }
 
-TEST_CASE("RS_Spline interval search refuses unresolved tolerance boundaries",
-          "[RS_Spline][fitpoints][tangents][certificate][exhaustion]") {
-  // The entire first span sits exactly one tolerance away. Outward rounding
-  // cannot prove either strict exclusion or whole-box inclusion, so the
-  // search must stop at its global budget and leave the source untouched.
+TEST_CASE("RS_Spline verifies constant spans at exact tolerance boundaries",
+          "[RS_Spline][fitpoints][tangents][certificate][constant-span]") {
   RS_SplineData data{1, false};
   data.controlPoints = {{0,0}, {0,0}, {0,0}, {1,0}};
   data.knotslist = {0,0,1,1,2,2};
-  data.weights = {1,1,1,1};
+  // Unequal positive weights still describe the same constant first span.
+  data.weights = {0.5,2,1,1};
   data.fitPoints = {{0,1e-8}, {1,0}};
   data.fitTangentsConstrained = true;
   data.fitStartTangent = {0,0};
@@ -3354,11 +3355,51 @@ TEST_CASE("RS_Spline interval search refuses unresolved tolerance boundaries",
   data.fitTolerance = 1e-8;
   RS_Spline spline{nullptr, data};
   REQUIRE(spline.validate());
-  const auto before = spline.getData();
   const auto* child = spline.entityAt(0);
+  SECTION("exact and adjacent XY distances") {
+    const auto original = spline.getData();
+    CHECK(spline.fitTangentsMatchCurve());
+    CHECK(sameSplineDataBits(spline.getData(), original));
+    CHECK(spline.entityAt(0) == child);
+    spline.getData().fitPoints[0].y = std::nextafter(data.fitTolerance, 0.0);
+    CHECK(spline.fitTangentsMatchCurve());
+    spline.getData().fitPoints[0].y = std::nextafter(data.fitTolerance,
+        std::numeric_limits<double>::infinity());
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+    CHECK(spline.entityAt(0) == child);
+  }
+  SECTION("exact and adjacent Z distances") {
+    spline.getData().fitTolerance = 1e-11;
+    spline.getData().fitPoints[0] = {0,0,1e-11};
+    CHECK(spline.fitTangentsMatchCurve());
+    spline.getData().fitPoints[0].z = std::nextafter(1e-11,
+        std::numeric_limits<double>::infinity());
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+    CHECK(spline.entityAt(0) == child);
+  }
+}
+
+TEST_CASE("RS_Spline compares tiny tangent directions as unit vectors",
+          "[RS_Spline][fitpoints][tangents][certificate][tiny-direction]") {
+  RS_SplineData data{1, false};
+  data.controlPoints = {{0,0}, {1e-11,0}};
+  data.knotslist = {0,0,1,1};
+  data.weights = {1,1};
+  data.fitPoints = data.controlPoints;
+  data.fitTangentsConstrained = true;
+  data.fitStartTangent = data.fitEndTangent = {1e-11,0};
+  data.fitTolerance = 1e-13;
+  RS_Spline spline{nullptr, data};
+  REQUIRE(spline.validate());
+  CHECK(spline.fitTangentsMatchCurve());
+  spline.getData().fitStartTangent = {-1e-11,0};
   CHECK_FALSE(spline.fitTangentsMatchCurve());
-  CHECK(sameSplineDataBits(spline.getData(), before));
-  CHECK(spline.entityAt(0) == child);
+  spline.getData().fitStartTangent = {1,0};
+  CHECK(spline.fitTangentsMatchCurve());
+  spline.getData().fitEndTangent = {-1e-11,0};
+  CHECK_FALSE(spline.fitTangentsMatchCurve());
+  spline.getData().fitEndTangent = {1,0};
+  CHECK(spline.fitTangentsMatchCurve());
 }
 
 TEST_CASE("RS_Spline data-only fit verification bounds current-net work",
@@ -3493,5 +3534,76 @@ TEST_CASE("RS_Spline uniform weight scaling preserves analytic jet and product b
       CHECK(bounds.speedSquared().contains(speedSquared));
       CHECK(bounds.cross().contains(18.0));
     }
+  }
+}
+
+TEST_CASE("RS_Spline bounds include retained visible display and control net",
+          "[RS_Spline][bounds][cached-display]") {
+  RS_SplineData data{2, false};
+  data.controlPoints = {{1, 2}, {2, 4}, {4, 2}};
+  data.knotslist = {0, 0, 0, 1, 1, 1};
+  data.weights = {1, 1, 1};
+  RS_EntityContainer parent(nullptr);
+  auto* spline = new RS_Spline(&parent, data);
+  parent.addEntity(spline);
+  spline->clear();
+  auto* visible = new RS_Line(spline, {40, 50}, {42, 51});
+  spline->addEntity(visible);
+  auto* hidden = new RS_Line(spline, {-500, -500}, {-400, -400});
+  hidden->setVisible(false);
+  spline->addEntity(hidden);
+  parent.calculateBorders();
+  CHECK(spline->getMin().distanceTo({1, 2}) < 1e-12);
+  CHECK(spline->getMax().distanceTo({42, 51}) < 1e-12);
+  CHECK(parent.getMin().distanceTo({1, 2}) < 1e-12);
+  CHECK(parent.getMax().distanceTo({42, 51}) < 1e-12);
+  CHECK(spline->entityAt(0) == visible);
+  CHECK(spline->entityAt(1) == hidden);
+
+  // A temporarily empty net can still retain visible drawing children.
+  spline->getData().controlPoints.clear();
+  parent.calculateBorders();
+  CHECK(spline->getMin().distanceTo({40, 50}) < 1e-12);
+  CHECK(spline->getMax().distanceTo({42, 51}) < 1e-12);
+  CHECK(parent.getMin().distanceTo({40, 50}) < 1e-12);
+  CHECK(parent.getMax().distanceTo({42, 51}) < 1e-12);
+}
+
+TEST_CASE("Spline bounds avoid stale detached layers and respect attached frozen layers",
+          "[RS_Spline][bounds][cached-display][layer]") {
+  RS_SplineData data{2, false};
+  data.controlPoints = {{1, 2}, {2, 4}, {4, 2}};
+  data.knotslist = {0, 0, 0, 1, 1, 1};
+  data.weights = {1, 1, 1};
+  SECTION("a detached retained line may hold a stale layer pointer") {
+    RS_Spline spline(nullptr, data);
+    spline.clear();
+    auto* line = new RS_Line(&spline, {40, 50}, {42, 51});
+    auto layer = std::make_unique<RS_Layer>("temporary");
+    line->setLayer(layer.get());
+    spline.addEntity(line);
+    layer.reset();
+    spline.calculateBorders();
+    CHECK(spline.getMin().distanceTo({1, 2}) < 1e-12);
+    CHECK(spline.getMax().distanceTo({42, 51}) < 1e-12);
+    // Do not leave a dangling pointer for unrelated destructor behavior.
+    line->setLayer(nullptr);
+  }
+  SECTION("a line on a frozen layer in a graphic is excluded") {
+    REQUIRE(lc::test::ensureSettings());
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto* layer = new RS_Layer("frozen");
+    graphic.addLayer(layer);
+    layer->freeze(true);
+    auto* spline = new RS_Spline(&graphic, data);
+    graphic.addEntity(spline);
+    spline->clear();
+    auto* line = new RS_Line(spline, {40, 50}, {42, 51});
+    line->setLayer(layer);
+    spline->addEntity(line);
+    spline->calculateBorders();
+    CHECK(spline->getMin().distanceTo({1, 2}) < 1e-12);
+    CHECK(spline->getMax().distanceTo({4, 4}) < 1e-12);
   }
 }

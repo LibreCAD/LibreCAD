@@ -521,6 +521,94 @@ TEST_CASE("LC_SplinePoints admits only tangent metadata matching its represented
     CHECK_FALSE(spline.fitTangentsMatchCurve());
 }
 
+TEST_CASE("LC_SplinePoints compares tiny tangent directions independently of magnitude",
+          "[spline][LC_SplinePoints][fit-tangents][tiny-direction]") {
+    for (const double lineLength : {1e-11, 1.0}) {
+        for (const double tangentLength : {1e-11, 1.0}) {
+            INFO("line=" << lineLength << ", tangent=" << tangentLength);
+            LC_SplinePointsData data{false, false};
+            data.splinePoints = {{0, 0}, {lineLength, 0}};
+            data.fitTolerance = 1e-13;
+            LC_SplinePoints spline{nullptr, data};
+            auto& fit = spline.getData();
+            REQUIRE(fit.controlPoints.size() == 2);
+            fit.fitTangentsConstrained = true;
+            fit.fitStartTangent = {tangentLength, 0};
+            fit.fitEndTangent = {tangentLength, 0};
+            LC_CurveJet jet;
+            REQUIRE(spline.tryEvaluateJet(0, LC_CurveEvaluationSide::Right, jet));
+            REQUIRE(jet.first.x > 0);
+            bool exceeded = true;
+            CHECK(spline.fitTangentsMatchCurve());
+            CHECK(spline.fitTangentsMatchCurve(0, exceeded));
+            CHECK_FALSE(exceeded);
+
+            fit.fitStartTangent = {-tangentLength, 0};
+            CHECK_FALSE(spline.fitTangentsMatchCurve());
+            fit.fitStartTangent = {tangentLength, 0};
+            fit.fitEndTangent = {-tangentLength, 0};
+            CHECK_FALSE(spline.fitTangentsMatchCurve());
+            fit.fitStartTangent = {0, 0};
+            fit.fitEndTangent = {tangentLength, 0};
+            CHECK(spline.fitTangentsMatchCurve());
+        }
+    }
+}
+
+TEST_CASE("LC_SplinePoints nearest quadratic stays on the finite segment",
+          "[spline][LC_SplinePoints][fit-tangents][nearest-parameter]") {
+    // These controls represent (t, t^2) for t in [0,1]. The two off-curve
+    // samples lie exactly on its polynomial extension but outside its segment.
+    for (const double parameter : {-0.5, 0.5, 1.5}) {
+        INFO("parameter=" << parameter);
+        const RS_Vector sample{parameter, parameter * parameter};
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0, 0}, sample, {1, 1}};
+        data.fitTolerance = 1e-10;
+        LC_SplinePoints spline{nullptr, data};
+        auto& fit = spline.getData();
+        // Simulate stale fit metadata on a still-authoritative control net.
+        fit.controlPoints = {{0, 0}, {0.5, 0}, {1, 1}};
+        fit.fitTangentsConstrained = true;
+        fit.fitStartTangent = {1, 0};
+        fit.fitEndTangent = {1, 2};
+        const RS_Vector nearest = spline.getNearestPointOnEntity(sample, true);
+        REQUIRE(nearest.valid);
+        if (parameter < 0.0) {
+            CHECK(nearest.distanceTo({0, 0}) < 1e-12);
+            CHECK_FALSE(spline.fitTangentsMatchCurve());
+        } else if (parameter > 1.0) {
+            CHECK(nearest.distanceTo({1, 1}) < 1e-12);
+            CHECK_FALSE(spline.fitTangentsMatchCurve());
+        } else {
+            CHECK(nearest.distanceTo(sample) < 1e-10);
+            CHECK(spline.fitTangentsMatchCurve());
+        }
+    }
+
+    SECTION("constant segment returns its endpoint, not an extrapolation") {
+        const auto constant = fromControlPoints({{2, 3}, {2, 3}, {2, 3}});
+        const RS_Vector nearest = constant.getNearestPointOnEntity({5, 6}, true);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.distanceTo({2, 3}) < 1e-12);
+    }
+    SECTION("small nonconstant quadratic retains an interior nearest point") {
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0, 0}, {5e-7, 2.5e-7}, {1e-6, 1e-6}};
+        data.fitTolerance = 1e-13;
+        LC_SplinePoints spline{nullptr, data};
+        auto& fit = spline.getData();
+        fit.controlPoints = {{0, 0}, {0.5e-6, 0}, {1e-6, 1e-6}};
+        fit.fitTangentsConstrained = true;
+        fit.fitStartTangent = {1e-6, 0};
+        fit.fitEndTangent = {1e-6, 2e-6};
+        const RS_Vector nearest = spline.getNearestPointOnEntity(fit.splinePoints[1], true);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.distanceTo(fit.splinePoints[1]) < 1e-13);
+        CHECK(spline.fitTangentsMatchCurve());
+    }
+}
+
 TEST_CASE("LC_SplinePoints transforms keep constrained fit tangents consistent",
           "[spline][LC_SplinePoints][fit-tangents][transform]") {
     LC_SplinePointsData data{false, false};

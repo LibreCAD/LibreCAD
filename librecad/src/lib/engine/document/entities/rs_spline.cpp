@@ -40,6 +40,8 @@
 #include <type_traits>
 #include <utility>
 
+#include <boost/multiprecision/cpp_int.hpp>
+
 #include "lc_curveoffset.h"
 #include "lc_scaledtolerance.h"
 #include "lc_splinehelper.h"
@@ -769,12 +771,25 @@ void RS_Spline::updateKnotWrapping() {
 void RS_Spline::calculateBorders() {
   resetBorders();
   const size_t s = getUnwrappedSize();
-  if (s == 0) {
-      return;
-  }
   for (size_t i = 0; i < s; ++i) {
     m_minV = RS_Vector::minimum(m_data.controlPoints[i], m_minV);
     m_maxV = RS_Vector::maximum(m_data.controlPoints[i], m_maxV);
+  }
+  // Cached display lines can intentionally outlive the source net (for
+  // example in a disabled INSERT). Parent bounds recalculation must include
+  // that visible geometry as well as the control hull. Use each child's
+  // existing bounds without recursively rebuilding its cache.
+  for (const auto *child : *this) {
+    if (!child || child == this || !child->getFlag(RS2::FlagVisible) || child->isDeleted()) continue;
+    // Without a graphic there is no layer table against which to validate a
+    // copied layer pointer; include the flagged-visible child conservatively.
+    if (child->getGraphic() && !child->isVisible()) continue;
+    const RS_Vector low = child->getMin();
+    const RS_Vector high = child->getMax();
+    if (!low.valid || !high.valid || !std::isfinite(low.x) || !std::isfinite(low.y) ||
+        !std::isfinite(high.x) || !std::isfinite(high.y) || low.x > high.x || low.y > high.y)
+      continue;
+    adjustBorders(child);
   }
 }
 
@@ -3199,8 +3214,14 @@ bool RS_Spline::fitTangentsMatchCurve() const {
         handleLength;
     if (!std::isfinite(representationalError) || representationalError > 1e-3)
       return false;
-    const RS_Vector actualDirection = actual / actualLength;
-    const RS_Vector expectedDirection = expected / expected.magnitude();
+    // RS_Vector's scalar division deliberately skips small divisors, which
+    // would leave tiny, opposite tangents looking almost equal. Divide each
+    // component directly; hypot gives finite nonzero magnitudes here.
+    const double expectedLength = expected.magnitude();
+    const RS_Vector actualDirection{actual.x / actualLength, actual.y / actualLength,
+                                    actual.z / actualLength};
+    const RS_Vector expectedDirection{expected.x / expectedLength, expected.y / expectedLength,
+                                      expected.z / expectedLength};
     return actualDirection.distanceTo(expectedDirection) <=
            std::max(1e-8, representationalError);
   };
@@ -3227,6 +3248,45 @@ bool RS_Spline::fitTangentsMatchCurve() const {
     const LC_Interval toleranceSquared = sqr(LC_Interval::point(pointTolerance));
     if (!toleranceSquared.isValid() || !std::isfinite(toleranceSquared.lo()) ||
         !std::isfinite(toleranceSquared.hi())) return false;
+    // A span whose active controls are identical is exactly constant for any
+    // positive weights. Detect it once; subdividing it cannot tighten a
+    // boundary-distance interval, and can otherwise consume the entire budget.
+    std::vector<std::optional<RS_Vector>> constantSpans;
+    constantSpans.reserve(breaks.size() - 1);
+    const auto domainBegin = data.knotslist.begin() + static_cast<std::ptrdiff_t>(data.degree);
+    const auto domainEnd = data.knotslist.begin() + static_cast<std::ptrdiff_t>(data.controlPoints.size() + 1);
+    for (std::size_t i = 0; i + 1 < breaks.size(); ++i) {
+      const auto index = std::distance(data.knotslist.begin(),
+          std::upper_bound(domainBegin, domainEnd, breaks[i])) - 1;
+      if (index < static_cast<std::ptrdiff_t>(data.degree) ||
+          index >= static_cast<std::ptrdiff_t>(data.controlPoints.size())) return false;
+      const auto span = static_cast<std::size_t>(index);
+      const auto& first = data.controlPoints[span - data.degree];
+      bool constant = true;
+      for (std::size_t j = span - data.degree + 1; j <= span; ++j) {
+        const auto& control = data.controlPoints[j];
+        constant = constant && control.x == first.x && control.y == first.y &&
+                   control.z == first.z;
+      }
+      constantSpans.emplace_back(constant ? std::optional<RS_Vector>{first} : std::nullopt);
+    }
+    // The interval fast path handles ordinary cases. Resolve only an
+    // ambiguous rounded boundary with exact rational arithmetic on the input
+    // doubles, including z and the effective tolerance.
+    const auto constantMatches = [&](const RS_Vector& control, const RS_Vector& point) {
+      const auto dx = LC_Interval::point(control.x) - LC_Interval::point(point.x);
+      const auto dy = LC_Interval::point(control.y) - LC_Interval::point(point.y);
+      const auto dz = LC_Interval::point(control.z) - LC_Interval::point(point.z);
+      const auto squared = sqr(dx) + sqr(dy) + sqr(dz);
+      if (squared.isValid() && squared.hi() <= toleranceSquared.lo()) return true;
+      if (squared.isValid() && squared.lo() > toleranceSquared.hi()) return false;
+      using Exact = boost::multiprecision::cpp_rational;
+      const Exact x = Exact(control.x) - Exact(point.x);
+      const Exact y = Exact(control.y) - Exact(point.y);
+      const Exact z = Exact(control.z) - Exact(point.z);
+      const Exact tolerance{pointTolerance};
+      return x * x + y * y + z * z <= tolerance * tolerance;
+    };
     const bool constantZ = std::all_of(
         data.controlPoints.begin(), data.controlPoints.end(),
         [&](const RS_Vector& control) { return control.z == data.controlPoints.front().z; });
@@ -3276,13 +3336,20 @@ bool RS_Spline::fitTangentsMatchCurve() const {
     };
     for (const auto& point : data.fitPoints) {
       bool matched = false;
-      std::vector<std::pair<double, double>> pending;
+      struct Pending { double a; double b; std::size_t span; };
+      std::vector<Pending> pending;
       pending.reserve(breaks.size());
       for (std::size_t i = breaks.size() - 1; i > 0; --i)
-        pending.emplace_back(breaks[i - 1], breaks[i]);
+        pending.push_back({breaks[i - 1], breaks[i], i - 1});
       while (!pending.empty() && !matched) {
-        const auto [a, b] = pending.back();
+        const auto [a, b, span] = pending.back();
         pending.pop_back();
+        if (constantSpans[span]) {
+          if (checks == maxIntervalChecks) return false;
+          ++checks;
+          matched = constantMatches(*constantSpans[span], point);
+          continue;
+        }
         LC_CurveJetBounds bounds;
         if (!bound(a, b, bounds)) {
           if (checks == maxIntervalChecks) return false;
@@ -3290,8 +3357,8 @@ bool RS_Spline::fitTangentsMatchCurve() const {
           // denominator even though narrower intervals succeed.
           const double middle = a + (b - a) * 0.5;
           if (middle > a && middle < b) {
-            pending.emplace_back(middle, b);
-            pending.emplace_back(a, middle);
+            pending.push_back({middle, b, span});
+            pending.push_back({a, middle, span});
           }
           continue;
         }
@@ -3299,8 +3366,8 @@ bool RS_Spline::fitTangentsMatchCurve() const {
         if (!distance.isValid()) {
           const double middle = a + (b - a) * 0.5;
           if (middle > a && middle < b) {
-            pending.emplace_back(middle, b);
-            pending.emplace_back(a, middle);
+            pending.push_back({middle, b, span});
+            pending.push_back({a, middle, span});
           }
           continue;
         }
@@ -3352,8 +3419,8 @@ bool RS_Spline::fitTangentsMatchCurve() const {
           parameter = next;
         }
         if (!matched) {
-          pending.emplace_back(midpoint, b);
-          pending.emplace_back(a, midpoint);
+          pending.push_back({midpoint, b, span});
+          pending.push_back({a, midpoint, span});
         }
       }
       if (!matched) return false;

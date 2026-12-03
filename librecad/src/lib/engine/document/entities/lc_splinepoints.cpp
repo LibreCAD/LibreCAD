@@ -488,12 +488,21 @@ namespace {
     }
 
     double getDistToQuadSquared(const RS_Vector& coord, const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2, double* dist) {
-        const double a1 = (x2.x - 2.0 * c1.x + x1.x) * (x2.x - 2.0 * c1.x + x1.x) + (x2.y - 2.0 * c1.y + x1.y) * (x2.y - 2.0 * c1.y + x1.y);
-        const double a2 = 3.0 * ((c1.x - x1.x) * (x2.x - 2.0 * c1.x + x1.x) + (c1.y - x1.y) * (x2.y - 2.0 * c1.y + x1.y));
-        const double a3 = 2.0 * (c1.x - x1.x) * (c1.x - x1.x) + (x1.x - coord.x) * (x2.x - 2.0 * c1.x + x1.x) + 2.0 * (c1.y - x1.y) * (c1.y
+        double a1 = (x2.x - 2.0 * c1.x + x1.x) * (x2.x - 2.0 * c1.x + x1.x) + (x2.y - 2.0 * c1.y + x1.y) * (x2.y - 2.0 * c1.y + x1.y);
+        double a2 = 3.0 * ((c1.x - x1.x) * (x2.x - 2.0 * c1.x + x1.x) + (c1.y - x1.y) * (x2.y - 2.0 * c1.y + x1.y));
+        double a3 = 2.0 * (c1.x - x1.x) * (c1.x - x1.x) + (x1.x - coord.x) * (x2.x - 2.0 * c1.x + x1.x) + 2.0 * (c1.y - x1.y) * (c1.y
             - x1.y) + (x1.y - coord.y) * (x2.y - 2.0 * c1.y + x1.y);
-        const double a4 = (x1.x - coord.x) * (c1.x - x1.x) + (x1.y - coord.y) * (c1.y - x1.y);
+        double a4 = (x1.x - coord.x) * (c1.x - x1.x) + (x1.y - coord.y) * (c1.y - x1.y);
 
+        // Small drawing coordinates produce small coefficients even when the
+        // quadratic has a distinct interior nearest point. Normalize only the
+        // formerly degenerate case; the roots do not depend on common scale.
+        if (std::max({std::abs(a1), std::abs(a2), std::abs(a3)}) <= RS_TOLERANCE) {
+            const double scale = std::max({std::abs(a1), std::abs(a2), std::abs(a3), std::abs(a4)});
+            if (scale > 0.0 && std::isfinite(scale)) {
+                a1 /= scale; a2 /= scale; a3 /= scale; a4 /= scale;
+            }
+        }
         std::vector<double> dCoefs(0, 0.);
         std::vector<double> dSol(0, 0.);
 
@@ -514,21 +523,27 @@ namespace {
         {
             dSol.push_back(-a4 / a3);
         }
-        else {
-            return -1.0;
-        }
+        // With no resolvable stationary root, compare the endpoints below.
+        // Never return an out-of-domain sentinel as a curve parameter.
 
         bool bResSet = false;
         double dDist = 0., dNewDist;
         double dRes = 0.;
-        for (const double& dSolValue : dSol) {
-            dNewDist = getDistToQuadAtPointSquared(coord, x1, c1, x2, dSolValue);
-            setNewDist(bResSet, dNewDist, dSolValue, &dDist, &dRes);
+        for (const double dSolValue : dSol) {
+            if (!std::isfinite(dSolValue)) continue;
+            // The distance helper snaps roots near or beyond the ends to the
+            // endpoints. Retain that same parameter, not the unsnapped root,
+            // so the reported nearest point agrees with the measured distance.
+            const double t = dSolValue < RS_TOLERANCE ? 0.0 :
+                             dSolValue > 1.0 - RS_TOLERANCE ? 1.0 : dSolValue;
+            dNewDist = getDistToQuadAtPointSquared(coord, x1, c1, x2, t);
+            setNewDist(bResSet, dNewDist, t, &dDist, &dRes);
             bResSet = true;
         }
 
         dNewDist = (coord - x1).squared();
         setNewDist(bResSet, dNewDist, 0.0, &dDist, &dRes);
+        bResSet = true;
 
         dNewDist = (coord - x2).squared();
         setNewDist(bResSet, dNewDist, 1.0, &dDist, &dRes);
@@ -3520,7 +3535,15 @@ bool LC_SplinePoints::fitTangentsMatchCurveImpl(const std::size_t* budget,
             actualLength;
         if (!std::isfinite(representationalError) ||
             representationalError > 1e-3) return false;
-        return (actual / actualLength - expected / expected.magnitude()).magnitude() <=
+        // RS_Vector scalar division intentionally skips small divisors, so
+        // dividing a tiny tangent that way would not produce a direction.
+        // Divide components directly after checking finite nonzero magnitudes.
+        const double expectedLength = expected.magnitude();
+        const RS_Vector actualDirection{actual.x / actualLength, actual.y / actualLength,
+                                        actual.z / actualLength};
+        const RS_Vector expectedDirection{expected.x / expectedLength, expected.y / expectedLength,
+                                          expected.z / expectedLength};
+        return (actualDirection - expectedDirection).magnitude() <=
                std::max(1e-8, representationalError);
     };
     if (!matchesDirection(startJet.first, m_data.fitStartTangent) ||
