@@ -1985,7 +1985,7 @@ bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
     if (useCentripetal && i >= 2) {
       const double sd = ((localFp[i] - localFp[i - 1]) -
                           (localFp[i - 1] - localFp[i - 2])).magnitude();
-      if (sd > RS_TOLERANCE) {
+      if (std::isfinite(sd) && sd > 0.0) {
           term += 2.9 * std::sqrt(sd);
       }
     }
@@ -2000,9 +2000,11 @@ bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
     return false;
   }
 
-  if (total < RS_TOLERANCE) { // all points coincide
-    candidate.controlPoints = {fp[0]};
-    candidate.weights = {1.0};
+  if (total == 0.0) { // all interpolated points coincide exactly
+    candidate.degree = 1;
+    candidate.type = RS_SplineData::SplineType::ClampedOpen;
+    candidate.controlPoints = {fp.front(), fp.front()};
+    candidate.weights = {1.0, 1.0};
     candidate.knotslist = {0, 0, 1, 1};
     prepared.calculateBorders();
     prepared.bindFitDefinitionToCurrentData();

@@ -33,6 +33,7 @@
 #include <memory>
 #include <mutex>
 #include <thread>
+#include <utility>
 #include <vector>
 
 #include "lc_splinehelper.h"
@@ -1349,13 +1350,15 @@ TEST_CASE("RS_Spline::setFitPoints fills interior CPs for num == p+1",
     RS_Spline spline(nullptr, d);
 
     std::vector<RS_Vector> fps = {{0.0, 0.0}, {5.0, 10.0}, {10.0, 0.0}};
-    spline.setFitPoints(fps);
+    REQUIRE(spline.trySetFitPoints(fps, false));
 
     const auto &cps = spline.getData().controlPoints;
     REQUIRE(cps.size() == 3);
     REQUIRE(cps[1].valid);
-    // Was the bug: interior CP left as RS_Vector(false) → (0,0).
-    REQUIRE(!compareVector(cps[1], RS_Vector(0, 0)));
+    // Equal chord lengths place the middle fit sample at t=0.5. Solve the
+    // quadratic Bezier equation independently for its only interior control.
+    CHECK(compareVector(cps[1], RS_Vector(5.0, 20.0), 1e-12));
+    CHECK(compareVector(spline.getPointAt(0.5), fps[1], 1e-12));
   }
 
   // Degenerate inputs: degree higher than num-1.  Without the
@@ -1366,7 +1369,7 @@ TEST_CASE("RS_Spline::setFitPoints fills interior CPs for num == p+1",
     RS_Spline spline(nullptr, d);
 
     std::vector<RS_Vector> fps = {{0.0, 0.0}, {5.0, 10.0}, {10.0, 0.0}};
-    spline.setFitPoints(fps);
+    REQUIRE(spline.trySetFitPoints(fps, false));
 
     // Degree must have been lowered so the spline is well-formed.
     REQUIRE(spline.getDegree() == 2);
@@ -1375,7 +1378,8 @@ TEST_CASE("RS_Spline::setFitPoints fills interior CPs for num == p+1",
     REQUIRE(compareVector(cps.front(), fps.front()));
     REQUIRE(compareVector(cps.back(), fps.back()));
     REQUIRE(cps[1].valid);
-    REQUIRE(!compareVector(cps[1], RS_Vector(0, 0)));
+    CHECK(compareVector(cps[1], RS_Vector(5.0, 20.0), 1e-12));
+    CHECK(compareVector(spline.getPointAt(0.5), fps[1], 1e-12));
   }
 
   SECTION("Cubic, 2 fit points (num < p) — degree clamped to 1") {
@@ -1390,6 +1394,19 @@ TEST_CASE("RS_Spline::setFitPoints fills interior CPs for num == p+1",
     REQUIRE(cps.size() == 2);
     REQUIRE(compareVector(cps.front(), fps.front()));
     REQUIRE(compareVector(cps.back(), fps.back()));
+  }
+
+  SECTION("Two identical fit points produce a valid constant curve") {
+    RS_Spline spline(nullptr, RS_SplineData{3, false});
+    const RS_Vector point{7.0, -3.0};
+    REQUIRE(spline.trySetFitPoints({point, point}, false));
+    REQUIRE(spline.getDegree() == 1);
+    REQUIRE(spline.validate());
+    REQUIRE(spline.getData().controlPoints.size() == 2);
+    CHECK(compareVector(spline.getData().controlPoints[0], point, 0.0));
+    CHECK(compareVector(spline.getData().controlPoints[1], point, 0.0));
+    CHECK(compareVector(spline.getPointAt(0.37), point, 1e-12));
+    CHECK(spline.hasCurrentFitDefinition());
   }
 }
 
@@ -1830,6 +1847,78 @@ TEST_CASE("RS_Spline ordinary fit interpolation preserves a tiny local curve at 
   for (std::size_t i = 0; i < local.getData().controlPoints.size(); ++i) {
     CHECK((translated.getData().controlPoints[i] - origin)
               .distanceTo(local.getData().controlPoints[i]) < 2.0);
+  }
+}
+
+TEST_CASE("RS_Spline ordinary fit interpolation matches fractional chord parameters across scales",
+          "[RS_Spline][fitpoints][conditioning][fractional]") {
+  const std::vector<RS_Vector> baseFitPoints{{0.0, 0.0}, {2.0, 0.0},
+                                              {4.0, 0.001}, {6.0, 0.003}};
+  std::vector<double> parameters{0.0};
+  for (size_t i = 1; i < baseFitPoints.size(); ++i) {
+    double step = std::sqrt(baseFitPoints[i].distanceTo(baseFitPoints[i - 1]));
+    if (i >= 2) {
+      const double secondDifference =
+          ((baseFitPoints[i] - baseFitPoints[i - 1]) -
+           (baseFitPoints[i - 1] - baseFitPoints[i - 2]))
+              .magnitude();
+      if (secondDifference > 0.0) {
+        step += 2.9 * std::sqrt(secondDifference);
+      }
+    }
+    parameters.push_back(parameters.back() + step);
+  }
+  const double parameterTotal = parameters.back();
+  for (double& parameter : parameters) {
+    parameter /= parameterTotal;
+  }
+  const double t1 = parameters[1];
+  const double t2 = parameters[2];
+
+  // Independent cubic Bezier inversion: the 4 fit points define one span,
+  // and the two internal control points follow from a 2x2 linear system.
+  const auto coefficients = [](const double t) {
+    const double s = 1.0 - t;
+    return std::pair{3.0 * s * s * t, 3.0 * s * t * t};
+  };
+  const auto [a1, b1] = coefficients(t1);
+  const auto [a2, b2] = coefficients(t2);
+  const auto residual = [&baseFitPoints](const double t,
+                                         const RS_Vector& fitPoint) {
+    const double s = 1.0 - t;
+    return fitPoint - baseFitPoints.front() * (s * s * s) -
+           baseFitPoints.back() * (t * t * t);
+  };
+  const RS_Vector r1 = residual(t1, baseFitPoints[1]);
+  const RS_Vector r2 = residual(t2, baseFitPoints[2]);
+  const double determinant = a1 * b2 - a2 * b1;
+  REQUIRE(std::abs(determinant) > 0.01);
+  const RS_Vector expectedC1 = (r1 * b2 - r2 * b1) / determinant;
+  const RS_Vector expectedC2 = (r2 * a1 - r1 * a2) / determinant;
+
+  for (const double scale : {1.0e-9, 1.0, 1.0e9}) {
+    CAPTURE(scale, t1, t2, expectedC1.x, expectedC1.y,
+            expectedC2.x, expectedC2.y);
+    std::vector<RS_Vector> fitPoints;
+    for (const RS_Vector& point : baseFitPoints) {
+      fitPoints.push_back(point * scale);
+    }
+
+    RS_Spline spline(nullptr, RS_SplineData{3, false});
+    REQUIRE(spline.trySetFitPoints(fitPoints, true));
+    REQUIRE(spline.getDegree() == 3);
+    REQUIRE(spline.getData().controlPoints.size() == 4);
+    const double tolerance =
+        128.0 * std::numeric_limits<double>::epsilon() * scale;
+    CHECK((spline.getData().controlPoints[1] - expectedC1 * scale)
+              .magnitude() <= tolerance);
+    CHECK((spline.getData().controlPoints[2] - expectedC2 * scale)
+              .magnitude() <= tolerance);
+    for (size_t i = 0; i < fitPoints.size(); ++i) {
+      const double parameter = i == 0 ? 0.0 : i == 1 ? t1 : i == 2 ? t2 : 1.0;
+      CHECK((spline.getPointAt(parameter) - fitPoints[i]).magnitude() <=
+            tolerance);
+    }
   }
 }
 
