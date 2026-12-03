@@ -31,7 +31,7 @@ LC_ArrowDatum::LC_ArrowDatum(RS_EntityContainer* container, const RS_Vector& pos
 }
 
 RS_Entity* LC_ArrowDatum::clone() const {
-    return new LC_ArrowDatum(getParent(), getPosition(), getAngle(), getArrowSize(), m_filled);
+    return new LC_ArrowDatum(*this);
 }
 
 void LC_ArrowDatum::draw(RS_Painter* painter) {

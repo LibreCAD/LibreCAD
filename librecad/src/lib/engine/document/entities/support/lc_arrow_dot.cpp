@@ -32,7 +32,7 @@ LC_ArrowDot::LC_ArrowDot(RS_EntityContainer* container, const RS_Vector& point, 
 }
 
 RS_Entity* LC_ArrowDot::clone() const {
-    return new LC_ArrowDot(getParent(), getPosition(), getAngle(), getArrowSize(), m_subType);
+    return new LC_ArrowDot(*this);
 }
 
 void LC_ArrowDot::draw(RS_Painter* painter) {

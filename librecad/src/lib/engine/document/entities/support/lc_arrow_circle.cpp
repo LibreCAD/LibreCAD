@@ -31,7 +31,7 @@ LC_ArrowCircle::LC_ArrowCircle(RS_EntityContainer* container, const RS_Vector& p
 }
 
 RS_Entity* LC_ArrowCircle::clone() const {
-    return new LC_ArrowCircle(getParent(), getPosition(), getAngle(), getArrowSize(), m_subType);
+    return new LC_ArrowCircle(*this);
 }
 
 void LC_ArrowCircle::draw(RS_Painter* painter) {

@@ -26,7 +26,18 @@
 #include <cmath>
 #include <memory>
 
+#include "lc_arrow_box.h"
+#include "lc_arrow_circle.h"
+#include "lc_arrow_datum.h"
+#include "lc_arrow_dot.h"
 #include "lc_arrow_headclosed.h"
+#include "lc_arrow_headclosed_blank.h"
+#include "lc_arrow_integral.h"
+#include "lc_arrow_none.h"
+#include "lc_arrow_tick.h"
+#include "rs_dimaligned.h"
+#include "rs_layer.h"
+#include "rs_pen.h"
 #include "lc_arrow_headopen.h"
 #include "rs_solid.h"
 
@@ -107,4 +118,135 @@ TEST_CASE("LC_ArrowHeadClosed exports the same shape it draws",
                                  /*filled=*/false);
         CHECK(arrow.exportPrimitives().empty());
     }
+}
+
+TEST_CASE("Dimension arrow clones retain transformed display and drawing properties",
+          "[dimension][arrow][clone][cached-display]") {
+    RS_Layer layer("arrow-cache-layer");
+    RS_Pen pen;
+    pen.setLineTypeName("ArrowCacheDash");
+    const RS_Vector origin{3.0, -2.0};
+    const double angle = 0.37, size = 2.0, ownAngle = M_PI / 12.;
+    std::vector<std::unique_ptr<LC_DimArrow>> arrows;
+    arrows.push_back(std::make_unique<LC_ArrowNone>(nullptr, origin, angle, size));
+    arrows.push_back(std::make_unique<LC_ArrowTick>(nullptr, origin, angle, size, true));
+    arrows.push_back(std::make_unique<LC_ArrowIntegral>(nullptr, origin, angle, size));
+    arrows.push_back(std::make_unique<LC_ArrowHeadOpen>(nullptr, origin, angle, size, ownAngle));
+    arrows.push_back(std::make_unique<LC_ArrowCircle>(nullptr, origin, angle, size, LC_ArrowCircle::DOT_BLANK));
+    arrows.push_back(std::make_unique<LC_ArrowBox>(nullptr, origin, angle, size, true));
+    arrows.push_back(std::make_unique<LC_ArrowDatum>(nullptr, origin, angle, size, false));
+    arrows.push_back(std::make_unique<LC_ArrowHeadClosed>(nullptr, origin, angle, size, ownAngle, true));
+    arrows.push_back(std::make_unique<LC_ArrowHeadClosedBlank>(nullptr, origin, angle, size, ownAngle));
+    arrows.push_back(std::make_unique<LC_ArrowDot>(nullptr, origin, angle, size, LC_ArrowDot::SMALL));
+    // Exercise every stored variant of the classes whose appearance depends
+    // on a subtype or fill flag, not just the most common default arrow.
+    arrows.push_back(std::make_unique<LC_ArrowTick>(nullptr, origin, angle, size, false));
+    arrows.push_back(std::make_unique<LC_ArrowCircle>(nullptr, origin, angle, size, LC_ArrowCircle::DOT));
+    arrows.push_back(std::make_unique<LC_ArrowCircle>(nullptr, origin, angle, size, LC_ArrowCircle::ORIGIN_INDICATOR));
+    arrows.push_back(std::make_unique<LC_ArrowCircle>(nullptr, origin, angle, size, LC_ArrowCircle::ORIGIN_INDICATOR2));
+    arrows.push_back(std::make_unique<LC_ArrowBox>(nullptr, origin, angle, size, false));
+    arrows.push_back(std::make_unique<LC_ArrowDatum>(nullptr, origin, angle, size, true));
+    arrows.push_back(std::make_unique<LC_ArrowHeadClosed>(nullptr, origin, angle, size, ownAngle, false));
+    arrows.push_back(std::make_unique<LC_ArrowDot>(nullptr, origin, angle, size, LC_ArrowDot::BLANK));
+    for (std::size_t i = 0; i < arrows.size(); ++i) {
+        INFO("arrow=" << i);
+        auto& source = *arrows[i];
+        source.setLayer(&layer);
+        source.setPen(pen);
+        source.scale({1.0, 2.0}, {2.0, 0.5});
+        source.mirror({-1.0, 3.0}, {2.0, 4.0});
+        source.move({4.0, -7.0});
+        source.setFlag(RS2::FlagSelected);
+        REQUIRE(source.getMin().valid);
+        REQUIRE(source.getMax().valid);
+        std::unique_ptr<RS_Entity> result{source.clone()};
+        auto* copy = dynamic_cast<LC_DimArrow*>(result.get());
+        REQUIRE(copy);
+        CHECK(typeid(*copy) == typeid(source));
+        if (const auto* circle = dynamic_cast<const LC_ArrowCircle*>(&source)) {
+            const auto* copiedCircle = dynamic_cast<const LC_ArrowCircle*>(copy);
+            REQUIRE(copiedCircle);
+            CHECK(copiedCircle->getSubType() == circle->getSubType());
+        }
+        if (const auto* dot = dynamic_cast<const LC_ArrowDot*>(&source)) {
+            const auto* copiedDot = dynamic_cast<const LC_ArrowDot*>(copy);
+            REQUIRE(copiedDot);
+            CHECK(copiedDot->getSubType() == dot->getSubType());
+        }
+        CHECK(copy->getId() != source.getId());
+        CHECK_FALSE(copy->getFlag(RS2::FlagSelected));
+        CHECK(source.getFlag(RS2::FlagSelected));
+        CHECK(copy->getLayer(false) == &layer);
+        CHECK(copy->getPen(false).getLineTypeName() == "ArrowCacheDash");
+        CHECK(copy->getPosition().distanceTo(source.getPosition()) < 1e-12);
+        CHECK(copy->getDimLinePoint().distanceTo(source.getDimLinePoint()) < 1e-12);
+        CHECK(copy->getMin().distanceTo(source.getMin()) < 1e-12);
+        CHECK(copy->getMax().distanceTo(source.getMax()) < 1e-12);
+        if (i == 7) {
+            // The filled closed arrow exports its actual vertices, giving an
+            // independent shape check beyond the cached bounding rectangle.
+            const auto originalPrimitives = source.exportPrimitives();
+            const auto copiedPrimitives = copy->exportPrimitives();
+            REQUIRE(originalPrimitives.size() == 1);
+            REQUIRE(copiedPrimitives.size() == 1);
+            const auto* originalSolid = dynamic_cast<const RS_Solid*>(originalPrimitives.front().get());
+            const auto* copiedSolid = dynamic_cast<const RS_Solid*>(copiedPrimitives.front().get());
+            REQUIRE(originalSolid);
+            REQUIRE(copiedSolid);
+            for (int corner = 0; corner < 3; ++corner)
+                CHECK(copiedSolid->getCorner(corner).distanceTo(originalSolid->getCorner(corner)) < 1e-12);
+        }
+        // A subsequent move must preserve the same independently retained shape.
+        source.move({-7.0, 5.0});
+        copy->move({-7.0, 5.0});
+        CHECK(copy->getMin().distanceTo(source.getMin()) < 1e-12);
+        CHECK(copy->getMax().distanceTo(source.getMax()) < 1e-12);
+    }
+}
+
+TEST_CASE("Cloning a dimension retains a transformed cached arrow",
+          "[dimension][arrow][clone][cached-display]") {
+    RS_DimensionData generic;
+    generic.definitionPoint = {0, 4};
+    generic.middleOfText = {3, 4};
+    generic.text = "retained dimension";
+    generic.style = "RetainedStyle";
+    generic.m_dimStyleOverride = std::make_unique<LC_DimStyle>();
+    generic.m_dimStyleOverride->extensionLine()->setLineTypeFirst("OverrideDash");
+    RS_DimAligned source(nullptr, generic, RS_DimAlignedData({0, 0}, {6, 0}));
+    auto* arrow = new LC_ArrowHeadClosed(&source, {1, 2}, 0.4, 2.0, M_PI / 12., true);
+    RS_Pen pen;
+    pen.setLineTypeName("ArrowCacheDash");
+    arrow->setPen(pen);
+    arrow->scale({0, 0}, {2, 0.5});
+    arrow->mirror({0, 0}, {1, 1});
+    source.addEntity(arrow);
+    const auto originalPrimitives = arrow->exportPrimitives();
+    REQUIRE(originalPrimitives.size() == 1);
+    std::unique_ptr<RS_Entity> result{source.clone()};
+    auto* copy = dynamic_cast<RS_DimAligned*>(result.get());
+    REQUIRE(copy);
+    CHECK(copy->getText() == "retained dimension");
+    CHECK(copy->getStyle() == "RetainedStyle");
+    REQUIRE(source.getDimStyleOverride());
+    REQUIRE(copy->getDimStyleOverride());
+    CHECK(copy->getDimStyleOverride() != source.getDimStyleOverride());
+    CHECK(copy->getDimStyleOverride()->extensionLine()->lineTypeFirstRaw() == "OverrideDash");
+    REQUIRE(copy->count() == 1);
+    auto* copiedArrow = dynamic_cast<LC_ArrowHeadClosed*>(copy->entityAt(0));
+    REQUIRE(copiedArrow);
+    CHECK(copiedArrow != arrow);
+    CHECK(copiedArrow->getParent() == copy);
+    CHECK(copiedArrow->getPen(false).getLineTypeName() == "ArrowCacheDash");
+    const auto copiedPrimitives = copiedArrow->exportPrimitives();
+    REQUIRE(copiedPrimitives.size() == 1);
+    const auto* originalSolid = dynamic_cast<const RS_Solid*>(originalPrimitives.front().get());
+    const auto* copiedSolid = dynamic_cast<const RS_Solid*>(copiedPrimitives.front().get());
+    REQUIRE(originalSolid);
+    REQUIRE(copiedSolid);
+    for (int corner = 0; corner < 3; ++corner)
+        CHECK(copiedSolid->getCorner(corner).distanceTo(originalSolid->getCorner(corner)) < 1e-12);
+    const auto before = copiedArrow->getMin();
+    arrow->move({7, 8});
+    CHECK(copiedArrow->getMin().distanceTo(before) < 1e-12);
 }
