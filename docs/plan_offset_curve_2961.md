@@ -1819,6 +1819,18 @@ evidence invalidated by the changed code, workflow, input or environment.
 
 ### Current-codebase micro-plan for the first implementation wave
 
+Test commit `aec7a9dd71f3d8fb81933f859af6d0d4e7c80f8b` adds a DXF
+save/reopen witness at origin `(2^40, -2^40)` for current and stale mixed
+quadratic fit data. It independently evaluates the localized pre-save control
+net, checks reopened locus and attributes, retains current fit data and confirms
+that the current writer omits stale fit data. A source-equivalent macOS Release
+run passed 461 assertions / 1 case (build log SHA-256
+`bec52e384ead37305638fbd5f52441ead74ac1c277aaf91e9d669802726d29b4`, test log
+`1a84f89cbb1addd00fa38d679c00a935975bbb9ebc86f2711caa6d1195bb86e2`;
+`/private/tmp/offset3193-high-origin-reopen-{build,test}.log`). The scoped
+sanitizer and full A2.c compatibility matrix remain open; this witness does not
+choose stale-intent persistence policy or close any milestone or subplan.
+
 The latest rebased candidate is `48cd5b309db6114161695824cea19b6249418c9e`
 on master `944eac07c0f0036cf716584d2242f8ca58018cce`. The preceding
 code/test baseline was `a72c71c5e55388cfe0d944d9683b975378096de7`. Its predecessor
