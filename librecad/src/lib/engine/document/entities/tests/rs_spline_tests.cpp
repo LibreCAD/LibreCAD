@@ -42,6 +42,8 @@
 #include "lc_offsetcurvetransform.h"
 #include "lc_splinepoints.h"
 #include "lc_filtertestsupport.h"
+#include "lc_selectedset.h"
+#include "lc_selectedsetlistener.h"
 #include "rs_debug.h"
 #include "rs_graphic.h"
 #include "rs_layer.h"
@@ -3795,6 +3797,48 @@ TEST_CASE("Spline move preflights overflow and preserves aliased offsets",
     CHECK(constant.tryMove({1e16,0}));
     CHECK(constant.getData().controlPoints[0].x == 1e16);
   }
+  SECTION("finite coordinates that lose display refuse without mutation") {
+    const double maximum = std::numeric_limits<double>::max();
+    RS_SplineData data{2, false};
+    for (int i = 0; i != 3; ++i) {
+      data.controlPoints.emplace_back(maximum * (-0.3 + 0.5 * i / 2), (i % 2) * maximum * .01);
+      data.weights.push_back(1.);
+    }
+    data.knotslist = {0,0,0,1,1,1};
+    data.fitPoints = {data.controlPoints.front(), data.controlPoints.back()};
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.validate());
+    REQUIRE(spline.count() > 0);
+    REQUIRE(spline.hasCurrentFitDefinition());
+    const auto before = spline.getData();
+    const auto minimum = spline.getMin(), maximumBounds = spline.getMax();
+    const auto first = spline.first();
+    const auto count = spline.count();
+    const RS_Vector shift{-0.4 * maximum, 0};
+    for (const auto &point : data.controlPoints) REQUIRE(std::isfinite(point.x + shift.x));
+    CHECK_FALSE(spline.tryMove(shift));
+    CHECK(sameSplineDataBits(spline.getData(), before));
+    CHECK(spline.hasCurrentFitDefinition());
+    CHECK(spline.count() == count);
+    CHECK(spline.first() == first);
+    CHECK(samePointBits(spline.getMin(), minimum));
+    CHECK(samePointBits(spline.getMax(), maximumBounds));
+  }
+  SECTION("borrowed display refuses without changing its owner or children") {
+    RS_SplineData data{1, false};
+    data.controlPoints = {{0,0}, {2,0}};
+    data.knotslist = {0,0,1,1}; data.weights = {1,1};
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.count() > 0);
+    const auto before = spline.getData();
+    const auto *child = spline.first();
+    spline.setOwner(false);
+    CHECK_FALSE(spline.tryMove({1,2}));
+    CHECK_FALSE(spline.isOwner());
+    CHECK(spline.first() == child);
+    CHECK(sameSplineDataBits(spline.getData(), before));
+    spline.setOwner(true); // Restore ownership for cleanup.
+  }
   SECTION("the displacement can alias the first stored control point") {
     RS_SplineData data{1, false};
     data.controlPoints = {{2,3}, {4,5}};
@@ -3811,6 +3855,50 @@ TEST_CASE("Spline move preflights overflow and preserves aliased offsets",
     CHECK(spline.getData().fitEndTangent == data.fitEndTangent);
     CHECK(spline.getData().fitTolerance == data.fitTolerance);
     CHECK(spline.hasCurrentFitDefinition());
+  }
+}
+
+TEST_CASE("Spline move publishes complete geometry before selection callbacks",
+          "[RS_Spline][move][staging][callback]") {
+  REQUIRE(lc::test::ensureSettings());
+  struct Observer final : LC_SelectedSetListener {
+    RS_Spline *spline = nullptr;
+    RS_Graphic *graphic = nullptr;
+    bool mutate = false;
+    bool complete = false;
+    int calls = 0;
+    void selectionChanged() override {
+      ++calls;
+      complete = spline->getData().controlPoints.front() == RS_Vector(2, 3) &&
+                 spline->count() > 0 && graphic->getSelection()->isEmpty();
+      if (mutate) spline->getData().fitPoints.back().x += 7.;
+    }
+  };
+  for (const bool mutate : {false, true}) {
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    RS_SplineData data{1, false};
+    data.controlPoints = {{1,1}, {3,1}};
+    data.fitPoints = data.controlPoints;
+    data.knotslist = {0,0,1,1}; data.weights = {1,1};
+    auto *spline = new RS_Spline(&graphic, data);
+    graphic.addEntity(spline);
+    REQUIRE(spline->count() > 0);
+    REQUIRE(spline->hasCurrentFitDefinition());
+    graphic.select(QList<RS_Entity *>{spline->first()}, true);
+    REQUIRE_FALSE(graphic.getSelection()->isEmpty());
+    Observer observer;
+    observer.spline = spline; observer.graphic = &graphic; observer.mutate = mutate;
+    graphic.getSelection()->addListener(&observer);
+    const bool moved = spline->tryMove({1,2});
+    graphic.getSelection()->removeListener(&observer);
+    REQUIRE(moved);
+    CHECK(observer.calls == 1);
+    CHECK(observer.complete);
+    CHECK(graphic.getSelection()->isEmpty());
+    CHECK(spline->hasCurrentFitDefinition() == !mutate);
+    CHECK(spline->getData().controlPoints.back() == RS_Vector(4,3));
+    CHECK(spline->getData().fitPoints.back() == RS_Vector(mutate ? 11 : 4, 3));
   }
 }
 

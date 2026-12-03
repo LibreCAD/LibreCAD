@@ -1313,11 +1313,46 @@ bool RS_Spline::tryMove(const RS_Vector &offset) {
     }
     if (distinct && !movedDistinct) return false;
   }
-  const bool preserveFitDefinition = hasCurrentFitDefinition();
-  for (auto &cp : m_data.controlPoints) cp += displacement;
-  for (auto &fp : m_data.fitPoints) fp += displacement;
-  updateFitDefinitionFreshnessAfterTransform(preserveFitDefinition);
-  update();
+  // Build the entire replacement before changing the source. A finite control
+  // net can still make display evaluation fail after translation; publishing
+  // the coordinates first would then silently erase the old displayed curve.
+  if (!isOwner()) return false;
+  std::optional<RS_EntityContainer::OwnedReplacement> notification;
+  try {
+    const bool preserveFitDefinition = hasCurrentFitDefinition();
+    RS_Spline prepared(nullptr, RS_SplineData{});
+    prepared.m_data = m_data;
+    for (auto &cp : prepared.m_data.controlPoints) cp += displacement;
+    for (auto &fp : prepared.m_data.fitPoints) fp += displacement;
+    if (preserveFitDefinition) prepared.bindFitDefinitionToCurrentData();
+    else {
+      prepared.m_fitDefinitionBound = false;
+      prepared.m_fitDefinitionFingerprint = 0;
+    }
+    prepared.update();
+    if (count() > 0 && prepared.count() == 0) return false;
+    const auto finitePoint = [](const RS_Vector &point) {
+      return point.valid && std::isfinite(point.x) && std::isfinite(point.y) &&
+             std::isfinite(point.z);
+    };
+    for (const RS_Entity *child : prepared) {
+      const auto *line = dynamic_cast<const RS_Line *>(child);
+      if (!line || line->getParent() != &prepared || !finitePoint(line->getStartpoint()) ||
+          !finitePoint(line->getEndpoint())) return false;
+    }
+    if (prepared.count() > 0 &&
+        (!finitePoint(prepared.getMin()) || !finitePoint(prepared.getMax()))) return false;
+    notification.emplace(replacePreparedSpline(prepared));
+  } catch (const std::bad_alloc &) {
+    return false;
+  } catch (const std::length_error &) {
+    return false;
+  } catch (const std::invalid_argument &) {
+    return false;
+  }
+  // Selection observers run only after the complete replacement is published.
+  // Do not access this object after the callback; it may destroy the source.
+  notification->notify();
   return true;
 }
 
