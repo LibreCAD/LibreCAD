@@ -3091,6 +3091,12 @@ bool RS_Spline::fitTangentsMatchCurve() const {
       data.controlPoints.size() < data.degree + 1 ||
       !finitePlanar(data.fitStartTangent) ||
       !finitePlanar(data.fitEndTangent)) return false;
+  // Check array shape before scanning knots or weights. Subtract the small
+  // order from the knot count to avoid overflow in control count + order.
+  const std::size_t order = data.degree + 1;
+  if (data.knotslist.size() < order ||
+      data.knotslist.size() - order != data.controlPoints.size() ||
+      data.weights.size() != data.controlPoints.size()) return false;
   // Nearest-point queries below walk the displayed child entities for every
   // fit point. Normal spline updates create at most this many line segments;
   // reject externally modified or nested children before starting that work.

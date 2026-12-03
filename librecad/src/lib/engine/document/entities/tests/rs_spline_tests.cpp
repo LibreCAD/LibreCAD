@@ -1737,6 +1737,42 @@ TEST_CASE("RS_Spline tangent verification rejects nonfinite interior knots",
   }
 }
 
+TEST_CASE("RS_Spline tangent verification refuses malformed knot and weight counts",
+          "[RS_Spline][fitpoints][tangents][budget][shape]") {
+  RS_SplineData data{1, false};
+  data.controlPoints = {{0.0, 0.0}, {4.0, 0.0}};
+  data.knotslist = {0.0, 0.0, 1.0, 1.0};
+  data.weights = {1.0, 1.0};
+  data.fitPoints = {{0.0, 0.0}, {4.0, 0.0}};
+  data.fitTangentsConstrained = true;
+  data.fitTolerance = 1e-10;
+  data.fitStartTangent = {1.0, 0.0};
+  data.fitEndTangent = {1.0, 0.0};
+
+  for (const int mutation : {0, 1, 2, 3}) {
+    INFO("mutation=" << mutation);
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.validate());
+    REQUIRE(spline.fitTangentsMatchCurve());
+    // Alter data directly so the original display lines and bounds remain.
+    if (mutation == 0) spline.getData().knotslist.clear();
+    if (mutation == 1) spline.getData().knotslist.resize(65536, 1.0);
+    if (mutation == 2) spline.getData().weights.clear();
+    if (mutation == 3) spline.getData().weights.resize(65536, 1.0);
+    const auto before = spline.getData();
+    const auto minBefore = spline.getMin();
+    const auto maxBefore = spline.getMax();
+    const auto childCount = spline.count();
+    const auto* firstChild = spline.entityAt(0);
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+    CHECK(sameSplineDataBits(spline.getData(), before));
+    CHECK(samePointBits(spline.getMin(), minBefore));
+    CHECK(samePointBits(spline.getMax(), maxBefore));
+    CHECK(spline.count() == childCount);
+    CHECK(spline.entityAt(0) == firstChild);
+  }
+}
+
 TEST_CASE("RS_Spline validates rational quadratic tangent metadata",
           "[RS_Spline][fitpoints][tangents][rational][quadratic]") {
   RS_SplineData data{2, false};

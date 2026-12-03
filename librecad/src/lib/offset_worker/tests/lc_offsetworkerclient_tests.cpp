@@ -38,6 +38,7 @@
 #include "lc_filtertestsupport.h"
 #include "lc_hyperbola.h"
 #include "lc_offsetbatchpreparation.h"
+#include "lc_offsetcurve_internal.h"
 #include "lc_offsetcurvexdata.h"
 #include "lc_parabola.h"
 #include "lc_splinepoints.h"
@@ -798,6 +799,135 @@ TEST_CASE("Worker client preserves a high-origin polynomial spline source throug
         CHECK(reopenedCurve->sourceDefinition()->signedDistance == 2500.0);
         CHECK(RS_Spline::geometryFingerprint(reopenedCurve->getData()) ==
               cacheFingerprint);
+    }
+}
+
+TEST_CASE("Worker preserves current mixed fit source across a high-origin frame",
+          "[lc-offsetcurve][worker-client][spline][mixed-fit][origin][cache]") {
+    auto& rt = runtime();
+    OwnedClient owned{rt};
+    RS_EntityContainer parent;
+    RS_Line attributes{&parent, RS_LineData{{0, 0}, {1, 0}}};
+    constexpr double origin = 1048576.0; // 2^20: sub-unit features remain representable
+    const RS_Vector shift{origin, -origin};
+
+    RS_SplineData worldData{2, false};
+    worldData.controlPoints = {shift, shift + RS_Vector{2, 1}, shift + RS_Vector{4, 0}};
+    worldData.knotslist = {0, 0, 0, 1, 1, 1};
+    worldData.weights = {1, 1, 1};
+    worldData.fitPoints = {shift, shift + RS_Vector{2, 0.5}, shift + RS_Vector{4, 0}};
+    worldData.fitTolerance = 1e-7;
+    worldData.fitTangentsConstrained = true;
+    worldData.fitStartTangent = {4, 2};
+    worldData.fitEndTangent = {4, -2};
+    RS_Spline world{nullptr, worldData};
+    REQUIRE(world.validate());
+    REQUIRE(world.hasCurrentFitDefinition());
+    REQUIRE(world.fitTangentsMatchCurve());
+
+    // Derive the local input from the stored world doubles so the comparison
+    // does not assume that adding a large origin preserved fractional bits.
+    RS_Spline local{nullptr, world.getData()};
+    local.move({-shift.x, -shift.y});
+    REQUIRE(local.hasCurrentFitDefinition());
+    REQUIRE(local.fitTangentsMatchCurve());
+    const auto worldSource = LC_OffsetSourceGeometry::captureForGeneration(world);
+    const auto localSource = LC_OffsetSourceGeometry::captureForGeneration(local);
+    REQUIRE(worldSource);
+    REQUIRE(localSource);
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::OutputDirectory directory("offset-high-origin-mixed-fit");
+    qint64 requestId = 98000;
+
+    for (const double distance : {0.125, -0.125}) {
+        CAPTURE(distance);
+        const LC_OffsetSourceDefinition worldDefinition{*worldSource, distance, 1e-4, false};
+        const LC_OffsetSourceDefinition localDefinition{*localSource, distance, 1e-4, false};
+        const auto generate = [&](const LC_OffsetSourceDefinition& definition) {
+            Receipts receipts;
+            const qint64 id = requestId++;
+            REQUIRE(owned.get().submit({token(id), Req::GenerateSource{definition, {}}},
+                                      Client::Mode::Commit, receipts.into(0)));
+            rt.until([&] { return receipts.calls[0] != 0; });
+            const auto& completion = completed(receipts.at(0), id, 7);
+            const auto& result = std::get<Reply::Native>(completion.reply().result);
+            REQUIRE(result.engineStatus == LC_CurveOffsetStatus::Ok);
+            REQUIRE(result.ordinaryStatus == Reply::OrdinaryStatus::Complete);
+            REQUIRE(result.ordinary.size() == 1);
+            auto native = completion.nativeSource(attributes);
+            REQUIRE(native);
+            REQUIRE(native->sourceDefinition());
+            CHECK(Req::Values::encodeSourceDefinition(*native->sourceDefinition()) ==
+                  Req::Values::encodeSourceDefinition(definition));
+            return native;
+        };
+        auto worldOffset = generate(worldDefinition);
+        auto localOffset = generate(localDefinition);
+        REQUIRE(worldOffset->isConsistent());
+        REQUIRE(localOffset->isConsistent());
+
+        // B(t) = (4t, 2t(1-t)); use its analytic normal independently of
+        // worker generation. Nearest searches use the display approximation,
+        // so the allowance also includes its tessellation error.
+        for (int i = 0; i <= 20; ++i) {
+            const double t = static_cast<double>(i) / 20.0;
+            const double dx = 4.0, dy = 2.0 - 4.0 * t;
+            const double norm = std::hypot(dx, dy);
+            const RS_Vector expected{4.0 * t - distance * dy / norm,
+                                     2.0 * t * (1.0 - t) + distance * dx / norm};
+            const auto localNearest = localOffset->getNearestPointOnEntity(expected, true);
+            const auto worldNearest = worldOffset->getNearestPointOnEntity(expected + shift, true);
+            REQUIRE(localNearest.valid);
+            REQUIRE(worldNearest.valid);
+            CHECK(localNearest.distanceTo(expected) < 0.01);
+            CHECK(worldNearest.distanceTo(expected + shift) < 0.01);
+            CHECK((worldNearest - shift).distanceTo(localNearest) < 0.01);
+        }
+
+        RS_Graphic graphic;
+        graphic.initForNewDocument();
+        RS_Layer* layer = graphic.findLayer("0");
+        REQUIRE(layer);
+        auto persisted = std::unique_ptr<RS_Entity>{worldOffset->clone()};
+        REQUIRE(persisted);
+        persisted->setParent(&graphic);
+        persisted->setLayer(layer);
+        graphic.addEntity(persisted.release());
+        const auto path = directory.file(distance > 0 ? "positive.dxf" : "negative.dxf");
+        REQUIRE(lc::test::exportDrawing(graphic, path, RS2::FormatDXFRW2018));
+        RS_Graphic reopened;
+        REQUIRE(lc::test::importDrawing(reopened, path, RS2::FormatDXFRW));
+        const LC_OffsetCurve* reopenedCurve = nullptr;
+        for (const RS_Entity* entity : reopened)
+            if (const auto* candidate = dynamic_cast<const LC_OffsetCurve*>(entity)) {
+                REQUIRE(reopenedCurve == nullptr);
+                reopenedCurve = candidate;
+            }
+        REQUIRE(reopenedCurve);
+        REQUIRE(reopenedCurve->isConsistent());
+        REQUIRE(reopenedCurve->sourceDefinition());
+        const auto* saved = std::get_if<RS_SplineData>(&reopenedCurve->sourceDefinition()->source.value);
+        REQUIRE(saved);
+        CHECK(saved->controlPoints == worldData.controlPoints);
+        CHECK(saved->fitPoints == worldData.fitPoints);
+        CHECK(saved->knotslist == worldData.knotslist);
+        CHECK(saved->weights == worldData.weights);
+        CHECK(saved->fitTolerance == worldData.fitTolerance);
+        CHECK(saved->fitTangentsConstrained);
+        CHECK(saved->fitStartTangent == worldData.fitStartTangent);
+        CHECK(saved->fitEndTangent == worldData.fitEndTangent);
+        CHECK(reopenedCurve->sourceDefinition()->signedDistance == distance);
+        for (int i = 0; i <= 20; ++i) {
+            const double t = static_cast<double>(i) / 20.0;
+            const double dy = 2.0 - 4.0 * t;
+            const double norm = std::hypot(4.0, dy);
+            const RS_Vector expected = shift + RS_Vector{
+                4.0 * t - distance * dy / norm,
+                2.0 * t * (1.0 - t) + distance * 4.0 / norm};
+            const auto nearest = reopenedCurve->getNearestPointOnEntity(expected, true);
+            REQUIRE(nearest.valid);
+            CHECK(nearest.distanceTo(expected) < 0.01);
+        }
     }
 }
 
@@ -2764,6 +2894,26 @@ TEST_CASE("Worker client completes a tiny offset of a high-origin thin reversed 
     qDeleteAll(batch.entitiesToAdd);
 }
 
+TEST_CASE("Fit tolerance similarity scaling rounds outward and refuses overflow",
+          "[lc-offsetcurve][worker-client][typed-source][tangents][transform][tolerance]") {
+    using LC_OffsetCurveDetail::scaleFitTolerance;
+    double down = 0x1.b7cdfd9d7bdbbp-34; // binary64 1e-10; exact product rounds down
+    REQUIRE(scaleFitTolerance(down, 3.0));
+    CHECK(down == 0x1.49da7e361ce4dp-32);
+    double up = 0x1.a36e2eb1c432dp-14; // binary64 1e-4; exact product rounds up
+    REQUIRE(scaleFitTolerance(up, 3.0));
+    CHECK(up == 0x1.3a92a30553262p-12);
+    double exact = 0.125;
+    REQUIRE(scaleFitTolerance(exact, 2.0));
+    CHECK(exact == 0.25);
+    double overflow = std::numeric_limits<double>::max();
+    CHECK_FALSE(scaleFitTolerance(overflow, 2.0));
+    CHECK(overflow == std::numeric_limits<double>::max());
+    double underflow = std::numeric_limits<double>::denorm_min();
+    CHECK_FALSE(scaleFitTolerance(underflow, 0.25));
+    CHECK(underflow == std::numeric_limits<double>::denorm_min());
+}
+
 TEST_CASE("Typed offset similarities transport constrained source tangents",
           "[lc-offsetcurve][worker-client][typed-source][tangents][transform]") {
     auto& rt = runtime();
@@ -2775,9 +2925,11 @@ TEST_CASE("Typed offset similarities transport constrained source tangents",
     splineData.controlPoints = {{0, 0}, {4, 0}};
     splineData.knotslist = {0, 0, 1, 1};
     splineData.weights = {1, 1};
-    splineData.fitPoints = {{0, 0}, {4, 0}};
+    // This sample is deliberately off the curve but within the retained fit
+    // tolerance; scaling must preserve that relationship.
+    splineData.fitPoints = {{0, 0}, {2, 0.75}, {4, 0}};
     splineData.fitTangentsConstrained = true;
-    splineData.fitTolerance = 1e-10;
+    splineData.fitTolerance = 1.0;
     splineData.fitStartTangent = {4, 0};
     splineData.fitEndTangent = {4, 0};
     RS_Spline spline{nullptr, splineData};
@@ -2817,7 +2969,7 @@ TEST_CASE("Typed offset similarities transport constrained source tangents",
         REQUIRE(native);
         REQUIRE(native->hasGeneralizedSourceDefinition());
 
-        for (int transform = 0; transform != 4; ++transform) {
+        for (int transform = 0; transform != 6; ++transform) {
             CAPTURE(transform);
             std::unique_ptr<RS_Entity> cloned{native->clone()};
             auto* curve = dynamic_cast<LC_OffsetCurve*>(cloned.get());
@@ -2829,6 +2981,8 @@ TEST_CASE("Typed offset similarities transport constrained source tangents",
                 if (transform == 1) entity.rotate({0, 0}, RS_Vector{0, 1});
                 if (transform == 2) entity.mirror({0, 0}, {0, 1});
                 if (transform == 3) entity.scale({0, 0}, {2, 2});
+                if (transform == 4) entity.scale({0, 0}, {0.5, 0.5});
+                if (transform == 5) entity.scale({0, 0}, {-2, -2});
             };
             apply(*expected);
             apply(*curve);
@@ -2840,6 +2994,8 @@ TEST_CASE("Typed offset similarities transport constrained source tangents",
                 REQUIRE(actualSpline);
                 CHECK(actualSpline->getData().fitStartTangent == expectedSpline->getData().fitStartTangent);
                 CHECK(actualSpline->getData().fitEndTangent == expectedSpline->getData().fitEndTangent);
+                const double scale = transform == 3 || transform == 5 ? 2.0 : transform == 4 ? 0.5 : 1.0;
+                CHECK(actualSpline->getData().fitTolerance == splineData.fitTolerance * scale);
                 CHECK(actualSpline->fitTangentsMatchCurve());
             } else {
                 const auto* expectedPoints = dynamic_cast<const LC_SplinePoints*>(expected.get());
@@ -2848,6 +3004,8 @@ TEST_CASE("Typed offset similarities transport constrained source tangents",
                 REQUIRE(actualPoints);
                 CHECK(actualPoints->getData().fitStartTangent == expectedPoints->getData().fitStartTangent);
                 CHECK(actualPoints->getData().fitEndTangent == expectedPoints->getData().fitEndTangent);
+                const double scale = transform == 3 || transform == 5 ? 2.0 : transform == 4 ? 0.5 : 1.0;
+                CHECK(actualPoints->getData().fitTolerance == pointsData.fitTolerance * scale);
                 CHECK(actualPoints->fitTangentsMatchCurve());
             }
 
@@ -2879,6 +3037,37 @@ TEST_CASE("Typed offset similarities transport constrained source tangents",
             CHECK(owned.get().healthyAndIdle());
         }
     }
+
+    // Overflow in the retained source tolerance must refuse the entire
+    // similarity without publishing a partially transformed cache or source.
+    auto largeToleranceData = splineData;
+    largeToleranceData.fitTolerance = std::numeric_limits<double>::max();
+    const LC_OffsetSourceDefinition largeToleranceDefinition{
+        LC_OffsetSourceGeometry{largeToleranceData}, 0.5, 1e-4, false};
+    Receipts largeReceipts;
+    REQUIRE(owned.get().submit({token(requestId), Req::GenerateSource{largeToleranceDefinition, {}}},
+                              Client::Mode::Commit, largeReceipts.into(0)));
+    rt.until([&] { return largeReceipts.calls[0] != 0; });
+    const auto& largeCompletion = completed(largeReceipts.at(0), requestId++, 7);
+    auto largeNative = largeCompletion.nativeSource(attributes);
+    REQUIRE(largeNative);
+    REQUIRE(largeNative->sourceDefinition());
+    const auto beforeSource = Req::Values::encodeSourceDefinition(*largeNative->sourceDefinition());
+    REQUIRE(beforeSource);
+    const auto beforeGeometry = RS_Spline::geometryFingerprint(largeNative->getData());
+    const auto beforeMin = largeNative->getMin();
+    const auto beforeMax = largeNative->getMax();
+    const auto beforeChildren = largeNative->count();
+    largeNative->scale({0, 0}, {2, 2});
+    REQUIRE(largeNative->sourceDefinition());
+    const auto afterSource = Req::Values::encodeSourceDefinition(*largeNative->sourceDefinition());
+    REQUIRE(afterSource);
+    CHECK(*afterSource == *beforeSource);
+    CHECK(RS_Spline::geometryFingerprint(largeNative->getData()) == beforeGeometry);
+    CHECK(largeNative->getMin() == beforeMin);
+    CHECK(largeNative->getMax() == beforeMax);
+    CHECK(largeNative->count() == beforeChildren);
+    CHECK(largeNative->isConsistent());
 }
 
 TEST_CASE("Worker client joins typed source generation for every modeled source family", Tags) {

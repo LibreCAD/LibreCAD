@@ -5,6 +5,7 @@
  */
 #include "lc_offsetcurve.h"
 #include "lc_offsetcurvegrips.h"
+#include "lc_offsetcurve_internal.h"
 
 #include <QStringView>
 
@@ -190,11 +191,15 @@ bool transformSourceDefinition(LC_OffsetSourceDefinition &definition, const Matr
             if (!transformPoint(data.center) || !transformPoint(data.majorP, true)) return false;
             if (reflected) data.reversed = !data.reversed;
         } else if constexpr (std::is_same_v<T, RS_SplineData>) {
+            if ((!data.fitPoints.empty() || data.fitTangentsConstrained) &&
+                !LC_OffsetCurveDetail::scaleFitTolerance(data.fitTolerance, scale)) return false;
             for (auto *points : {&data.controlPoints, &data.fitPoints})
                 for (auto &point : *points) if (!transformPoint(point)) return false;
             if (!transformPoint(data.fitStartTangent, true) ||
                 !transformPoint(data.fitEndTangent, true)) return false;
         } else if constexpr (std::is_same_v<T, LC_SplinePointsData>) {
+            if ((!data.splinePoints.empty() || data.fitTangentsConstrained) &&
+                !LC_OffsetCurveDetail::scaleFitTolerance(data.fitTolerance, scale)) return false;
             for (auto *points : {&data.splinePoints, &data.controlPoints})
                 for (auto &point : *points) if (!transformPoint(point)) return false;
             if (!transformPoint(data.fitStartTangent, true) ||
@@ -734,6 +739,8 @@ bool LC_OffsetCurve::transform(const Matrix &matrix, const double scale, const b
     if (!boundedRepresentation(current)) return false;
     auto data = current;
     const bool preserve = defined && similarity;
+    if (similarity && (!data.fitPoints.empty() || data.fitTangentsConstrained) &&
+        !LC_OffsetCurveDetail::scaleFitTolerance(data.fitTolerance, scale)) return false;
     for (auto *points : {&data.controlPoints, &data.fitPoints})
         for (auto &point : *points) if (!mapPoint(matrix, point, point, preserve)) return false;
     if (!mapPoint(matrix, data.fitStartTangent, data.fitStartTangent, preserve, true) ||

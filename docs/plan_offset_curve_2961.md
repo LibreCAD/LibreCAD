@@ -1087,6 +1087,19 @@ The first watchdog result remains recorded as a distinct failed attempt. These
 checks do not close the larger verifier, transform, provenance or
 final-candidate matrices.
 
+**Fit tolerance and localization slice:** typed offset similarities scale
+retained fit tolerance by the positive similarity magnitude, rounding the exact
+product outward by at most one binary64 step. A positive product that rounds to
+zero or a nonfinite result refuses atomically. This preserves a fit residual
+that was within tolerance before scaling; nonuniform affine semantics remain
+open. A worker regression uses an off-curve fit sample within tolerance, tests
+both spline source types under signed similarities and regenerates them through
+the helper; rounding direction, overflow and underflow are independently
+checked. A high-origin mixed-fit worker case compares both signed sides against
+an analytic local oracle and checks DXF reopen. Separately, tangent verification
+checks knot and weight array shape before scanning. These are partial packet 7
+and 10 results; exact-commit qualification is recorded in the following receipt.
+
 ### Readiness map for remaining work
 
 | Work | Entry and implementation handoff | Evidence and credit |
