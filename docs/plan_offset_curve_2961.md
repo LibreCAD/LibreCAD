@@ -325,6 +325,8 @@ not a substitute for testing the rebased SHA.
 | `98d6388276b9211ea5b61dce6fdb490da06035a7` / `b7f11cf2dc5cc902e5b2c69d71875e4bad05b221` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Checks constrained fit against the current net approximation and stages selected-root nested caches; exact qualification and remaining limits are below. No milestone or subplan changed. |
 | `b853280e765e81d45466886b9f1e4912b52782a9` / `98d6388276b9211ea5b61dce6fdb490da06035a7` — historical evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Recorded current-net and selected-root cache qualification; no milestone or subplan changed. |
 | `6d8a20b1ff95bb5b44f78231596b9bfeb8f6c8e5` / `e97262050466995bd88248102fd40fa7b0c1aa0e` — rebased implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Rewritten `98d638827` on `47ab82f`; focused rebased-SHA qualification remains pending. |
+| `b1a12c0e151cce1e711b5f6e998b4dbf445ea16e` — rebased evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Replayed prior qualification receipt; historical exact-SHA evidence remains distinct. |
+| `a72c71c5e55388cfe0d944d9683b975378096de7` / `b1a12c0e151cce1e711b5f6e998b4dbf445ea16e` — rebase integration | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Adapts native line-type property and initializes property storage ownership; exact qualification follows. No milestone or subplan changed. |
 | `b1a12c0e151cce1e711b5f6e998b4dbf445ea16e` / `6d8a20b1ff95bb5b44f78231596b9bfeb8f6c8e5` — rebased evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Rewritten `b853280e`; prior exact-SHA receipt remains historical and rebased-SHA qualification is pending. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
@@ -1818,11 +1820,11 @@ evidence invalidated by the changed code, workflow, input or environment.
 ### Current-codebase micro-plan for the first implementation wave
 
 The rebased code/test baseline for this update is
-`6d8a20b1ff95bb5b44f78231596b9bfeb8f6c8e5`, following plan head
-`e97262050466995bd88248102fd40fa7b0c1aa0e`. It maps from the previously
+`a72c71c5e55388cfe0d944d9683b975378096de7`. Its predecessor
+`6d8a20b1ff95bb5b44f78231596b9bfeb8f6c8e5` maps from the previously
 qualified code SHA `98d6388276b9211ea5b61dce6fdb490da06035a7`; those earlier
 exact-SHA receipts remain historical evidence and do not qualify the rewritten
-SHA by themselves. Rebased-candidate focused tests and platform CI remain
+SHA by themselves. Rebased-candidate focused tests are recorded below; platform CI remains
 separate qualification. Later commits must update this anchor when their
 evidence changes the handoff.
 The tracked cache and mixed-fit witnesses, unchanged-file mixed-fit persistence,
@@ -3024,11 +3026,11 @@ SHA-256 `d851b9efe3bfdb8d689e6e53c767295678f500218592dd2c1ca87a53d6034e4c`;
 body-audit log `/private/tmp/offset3193-rebase-body-audit.txt` SHA-256
 `d12ccb519adb44f3f258e201228538ab41514a3c38e9bfa6110bc883cd67d31f`.
 The audit preserves progress at **26/63 (41.3%)** and **7/21 gates (33.3%)**.
-Rebased-code focused Release and scoped sanitizer runs, the pushed PR head,
-and its platform CI outcomes remain pending; do not reuse original-SHA
+Rebased-code focused Release and scoped sanitizer runs are recorded below;
+the pushed PR head and its platform CI outcomes remain pending; do not reuse original-SHA
 receipts as exact evidence for the rewritten commits.
 
-**Rebase integration — property-sheet qualification pending:** upstream's
+**Rebase integration — property-sheet qualification:** upstream's
 linetype property now carries `LC_PenLineTypeValue` rather than only the
 linetype enum. The offset-curve provider must supply the document's linetype
 list, read and apply the complete pen linetype value, and preserve the raw
@@ -3036,17 +3038,15 @@ name spelling and inherited `ByLayer`/`ByBlock` values. In a multi-selection,
 folded-equivalent names may appear equal in the row while the stored raw names
 differ: an explicit choice must reach every differing target, even when it
 matches the first target. A canonical named value and the corresponding
-enum-only value also need distinct no-op behavior. The current worktree adapts
-the provider and adds focused property tests, but is not yet qualified on a
-committed rebased SHA.
+enum-only value also need distinct no-op behavior. The provider adaptation
+and focused property tests are qualified on the committed rebased SHA below.
 
 Scoped sanitizer execution also exposed that `LC_PropertySingle` could read
-its storage-ownership flag before initialization. The current worktree
-initializes that flag and adds owned/borrowed storage lifetime coverage; retain
-this as unqualified integration work until the final candidate is tested.
+its storage-ownership flag before initialization. The committed integration
+initializes that flag and adds owned/borrowed storage lifetime coverage.
 
-Before closing this handoff, run the affected property target in Release and
-scoped ASan/UBSan, including actual combo activation and programmatic edits,
+The focused Release and scoped ASan/UBSan checks below include actual combo
+activation and programmatic edits,
 mixed raw spellings and enum-only values, inherited values, no-op and explicit
 change behavior, peer selection, storage replacement/destruction, and undo/
 redo. Check raw names, resolved appearance and unchanged geometry as well as
@@ -3054,6 +3054,35 @@ property presentation. Run the affected integration and platform CI lanes on
 the final pushed SHA, record the exact commands, counts and outcomes, and keep
 the full interactive/reopen matrix open until its own evidence exists. These
 changes alone close no milestone, packet or subplan.
+
+**Rebased integration exact-commit receipt:** code/test SHA
+`a72c71c5e55388cfe0d944d9683b975378096de7`, parent
+`b1a12c0e151cce1e711b5f6e998b4dbf445ea16e`. Release and scoped ASan/UBSan
+each passed property linetype 248 assertions / 3 cases, property storage
+lifetime 20 / 1, current-net spline 67 / 6 and INSERT copy staging 844 / 17.
+Release registered CTest passed 6/6. Exact log SHA-256 pairs (Release, sanitizer):
+property `39629ed860c59b7425d330087ef665b91166025107d83a1e273b5f8ccaa14dbc`,
+`4e0d82646bd11556ea08bf8ca55c9190fcf6f04534d7e82d067f6d90290c8cd7`;
+storage `2f48930f145a7b701fd019ffdb927dbd75e26772577d3eeb2f4f2668bbdf475f`,
+`1a55b4235a64da115588cf330bb41b56e9b8b158ad3f0eb7821a61ff9d3a300f`;
+spline `cfd43c6ca73a509120a185d26eddad21c958fd97e9ada7504e248056224e09f6`,
+`9e84e45247902292116455feb81c4dc0b5623f03ab273a3c91781b137f70353e`;
+INSERT staging `ce8633392e3fd2cb2b5d6a58cd8a5de8eb6c0d00f235422c1b8bfa4cdd35eb19`,
+`ab82427ef17693cef98dfba2f4e78047815d6b5758b7006940f50c5e7a99ed02`.
+CTest log `a61f3576246337df448a627b38eb85e59ac61c54d2615fad99017ebecfd6876d`.
+Sanitizer leak detection was disabled and halt-on-error enabled.
+
+Code-equivalent pre-commit Release and scoped sanitizer each passed upstream
+layer UI 309 / 16, linetype UI 866 / 70, native offset 5,139 / 33 and worker
+fit-budget 18 / 1. Release full offset property-sheet selection passed 9,660 /
+46. The pre-fix sanitizer exposed an invalid ownership-flag read at
+`lc_property_single.h:174`; initialization and both storage modes are covered
+by the exact-commit tests. The five rebase range-diff differences were
+independently checked: each retains the upstream layer UI target and preserves
+the replayed PR targets; audit log SHA-256
+`72a66ab9ea859bdaabc123306a4763929419ccaae2dc30d21e50db8f082d90fb`.
+The pushed PR's platform CI and remaining final-candidate gates are still open.
+No aggregate milestone or subplan closes.
 
 ### Earlier rebase receipt
 
