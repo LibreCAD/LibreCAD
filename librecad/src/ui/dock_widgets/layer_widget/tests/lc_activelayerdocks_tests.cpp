@@ -52,6 +52,8 @@
 #include "lc_layertreewidget.h"
 #include "qg_actionhandler.h"
 #include "qg_activelayername.h"
+#include "qg_dialogfactory.h"
+#include "qg_layerdialog.h"
 #include "qg_layerwidget.h"
 #include "rs_dialogfactory.h"
 #include "rs_dialogfactoryinterface.h"
@@ -505,6 +507,83 @@ TEST_CASE("Edit Layer in the menu of the Layer List edits the layer that was rig
         CHECK(d.m_walls->isConstruction());
         CHECK_FALSE(d.m_construction->isConstruction());
     }
+}
+
+TEST_CASE("The layer context menu edits the clicked layer in the real dialog", "[gui][layers][edit][3331]") {
+    Drawing d;
+    QG_ActionHandler handler(nullptr);
+    LC_DefaultActionContext context(&handler);
+    handler.setActionContext(&context);
+    handler.setDocumentAndView(&d.m_graphic, &d.m_view);
+    LC_ActionGroupManager actions(nullptr);
+    QAction editAction(QStringLiteral("&Edit Layer"));
+    LC_ActionGroupManager::associateQActionWithActionType(&editAction, RS2::ActionLayersEdit);
+    actions.getActionsMap().insert(QStringLiteral("LayersEdit"), &editAction);
+    actions.completeInit();
+    QG_LayerWidget widget(&actions, &handler, nullptr);
+    widget.setGraphicView(&d.m_view);
+    widget.resize(500, 400);
+    widget.show();
+    auto* table = widget.findChild<QTableView*>();
+    REQUIRE(table != nullptr);
+    auto* model = dynamic_cast<QG_LayerModel*>(table->model());
+    REQUIRE(model != nullptr);
+
+    struct FactoryGuard {
+        RS_DialogFactoryInterface* previous{RS_DialogFactory::instance()->getFactoryObject()};
+        QG_DialogFactory factory{nullptr, nullptr, nullptr};
+        FactoryGuard() { RS_DialogFactory::instance()->setFactoryObject(&factory); }
+        ~FactoryGuard() { RS_DialogFactory::instance()->setFactoryObject(previous); }
+    } guard;
+
+    bool accept = false;
+    SECTION("accepting the edit") { accept = true; }
+    SECTION("cancelling the edit") {}
+    bool sawDialog = false;
+    QString originalName;
+    // The menu and layer dialog each have an event loop. Wait for the dialog
+    // without relying on the order of zero-delay timers in those loops.
+    QTimer answerDialog;
+    answerDialog.setInterval(10);
+    QObject::connect(&answerDialog, &QTimer::timeout, &answerDialog, [&] {
+        auto* dialog = qobject_cast<QG_LayerDialog*>(QApplication::activeModalWidget());
+        if (dialog == nullptr) {
+            return;
+        }
+        answerDialog.stop();
+        sawDialog = true;
+        originalName = dialog->getQLineEdit()->text();
+        dialog->getQLineEdit()->setText(QStringLiteral("Renamed construction"));
+        if (accept) {
+            dialog->validate();
+        }
+        else {
+            dialog->reject();
+        }
+    });
+    QTimer watchdog;
+    watchdog.setInterval(15000);
+    QObject::connect(&watchdog, &QTimer::timeout, &watchdog, [] {
+        if (auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget())) {
+            dialog->reject();
+        }
+        if (auto* popup = QApplication::activePopupWidget()) {
+            popup->close();
+        }
+    });
+    answerDialog.start();
+    watchdog.start();
+    const QModelIndex clicked = model->getIndex(d.m_construction).siblingAtColumn(QG_LayerModel::COLUMN_NAME);
+    const RightClick click = rightClick(table, clicked, QStringLiteral("Edit Layer"), false);
+    answerDialog.stop();
+    watchdog.stop();
+    CHECK(click.m_triggered);
+    REQUIRE(sawDialog);
+    CHECK(originalName == QStringLiteral("Construction"));
+    CHECK(d.m_construction->getName() == (accept ? QStringLiteral("Renamed construction")
+                                                 : QStringLiteral("Construction")));
+    CHECK(d.m_walls->getName() == QStringLiteral("Walls"));
+    CHECK(d.m_graphic.getActiveLayer() == d.m_walls);
 }
 
 TEST_CASE("Locking the current layer moves the current row of the Layer List", "[gui][layers][active][3229]") {
