@@ -1645,6 +1645,63 @@ remaining items below receive no completion credit from this partial slice.
 | Standalone groups and other entry points | Inventory selected generic groups containing INSERTs through copy, cut and paste, including block definitions and explicit external sources nested below the group. Extend dependency discovery and destination rebinding only after ownership and transform-staging rules are specified. Separately upgrade public `LC_CopyUtils::doCopyBlock` and its library/plugin callers with a status-bearing contract that prevents publication after partial transfer; retain the current legacy behavior until callers handle refusal. | Test owned and borrowed groups, deleted descendants, nested INSERTs, source closure, name collisions, layer/line-type propagation and independent siblings. For library/plugin paths, verify existing destination content and undo state on refusal, plus subsequent successful use after a failed transfer. |
 | External source linetypes and pen fidelity | Include referenced linetype definitions from every source graphic that contributes a copied block or cached layer; specify existing-name collision precedence. Reusing a single referenced-name snapshot avoids rescanning the clipboard for every external graphic, but **does not bound** the remaining `source count × referenced name count` lookup work. Choose checked arithmetic, an explicit shared work cap and a status-bearing pre-publication refusal or a bounded index/merge strategy; preserve deterministic collision precedence and independent siblings. Preserve ByLayer and ByBlock flags as well as their resolved result when an explicit source is rebound. | Compare raw and resolved colors, widths and linetypes after source closure, clipboard closure and paste into drawings with matching and conflicting table names. Cover top-level and nested explicit sources, many distinct source graphics and referenced names, exact cap and overflow boundaries, refusal without partial publication, and a later successful copy. Benchmark the many-source case and record the chosen work contract. |
 
+#### Cached-dimension implementation subplan
+
+**Progress: D 0/8 (0.0%).** This is an additional subplan counter, not a new
+aggregate milestone or gate. Include `D n/8 (p%)` in the full progress vector
+after every subsequent commit, including commits that leave it unchanged; retain
+earlier commit snapshots as written. Credit a row only after its stated exit
+evidence is tied to the relevant committed tree. Reopen and decrement a row if a
+later change invalidates that evidence. The arrow clone work already recorded
+above is a prerequisite and does not by itself complete a row below. Keep
+`inspectDisabledCache()` refusing dimensions and unsupported descendants until
+the relevant end-to-end path and dependencies are proven.
+
+Current implementation anchors: `RS_Dimension` copies the generic definition
+and its owned override, while concrete dimension transforms such as
+`RS_DimAligned::move/rotate/scale/mirror` call `update()` and regenerate their
+display. `RS_MText::scale/mirror` likewise regenerate text; its retained lines
+are protected `LC_TextLine` containers, and `RS_MText::addLetter` creates
+glyph `RS_Insert`s backed by a font letter list rather than a drawing's block
+list. Treating every INSERT in that tree as a drawing block dependency, or
+cloning and invoking the ordinary virtual transform, is therefore insufficient.
+`LC_DimStylesList::resolveByName` includes subtype-specific and fallback
+resolution; dimension overrides carry raw dimension- and extension-line
+linetype names. Current cache inspection collects raw child pen names but does
+not admit dimensions or collect their style dependencies.
+
+| Unit | Implementation and ordering | Exit evidence required for credit |
+| --- | --- | --- |
+| D.1 — characterize and specify | Build a stale displayed aligned dimension fixture with a real text label and arrows inside a disabled INSERT; inventory generic and subtype fields, owned children and every live pointer. Enumerate aligned, linear, angular, diametric, radial, ordinate and arc dimension classes and any other encountered subclasses; for each, record supported transforms, regeneration, style resolution and explicitly refused cases. Decide how visibility, flags, measured text and editable definition relate after each accepted transform. | A reproducible baseline demonstrates current pre-mutation refusal and identifies exact glyph, text-line, arrow and block ownership. Characterization checks definition and display separately, including intentionally stale geometry. No unsupported subclass is implicitly admitted. |
+| D.2 — arrow display transforms | Preserve arrow subtype, attributes, transformed vertices, position, dimension-line point and drawn shape. Qualify uniform positive/negative and reflected scaling of circular and dot radii; specify and implement an ellipse-capable representation for nonuniform transforms or explicitly refuse those cases before publication. Cover every built-in arrow variant, including clone and subsequent transforms. | Tests compare rendered or independently reconstructed geometry and bounds, not just clone equality, across move, rotation about a non-origin center, reflection and composed scale; include source destruction and malformed/nonfinite transform refusal. Existing clone and uniform-radius tests alone do not close this unit. |
+| D.3 — retained text tree | Add a bounded, status-bearing staging path for exact supported `RS_MText`, its `LC_TextLine` metadata and nested glyph/display tree. Transform insertion, line references, sizes, bounds and retained glyph geometry without calling a regeneration path that overwrites stale children. Handle nested stacked text and glyph INSERTs through an explicit durable font-letter ownership/snapshot contract; do not accidentally publish font glyph names as document block definitions. Reject unhandled types, transforms and unsafe ownership before cloning/publication. | Use actual glyphs, multiple lines and stacked text; compare text/style fields, baseline/corner references, child geometry and bounds after composed copy/paste transforms. Close the source and clipboard, then draw, select and re-edit/reflow; prove unsupported glyphs or transforms refuse without changing source, destination or clipboard tables. |
+| D.4 — dimension source and cache staging | For each admitted exact dimension subtype, stage detached definition metadata and independently stage original visible children; never use regenerated children as a substitute for the retained cache. Preserve subtype data, generic text/alignment, automatic/manual text placement, flips, override ownership, flags, pens, layers and bounds. Define similarity, reflection, singular, nonuniform and shear behavior per subtype; use explicit refusal whenever its editable representation or display cannot be transformed faithfully. | Compare every subtype-specific definition field and retained child before/after a known composed transform, including stale display, nonzero copy reference, array placement and separate source and destination units. Exercise repeated transformations, finite limits, missing/borrowed/shared children and subtype refusal; no source mutation or child aliasing. |
+| D.5 — style and resource closure | Stage named dimension styles, subtype-specific styles/fallbacks, override fields, text styles, font ownership, layers, arrow block references and all raw linetype names from both styles and retained children. Determine case/NFC collision precedence consistently with actual destination lookup and document the behavior when an existing same-name destination definition differs. Bound discovery across all contributing graphics and snapshot dependencies before source destruction or observable table publication. | Assert both raw and resolved styles/pens and subsequent dimension reflow after source and clipboard destruction. Test missing/fallback styles, subtype fallback, same-name and normalized collisions, override-only linetypes, custom arrow blocks, external graphics, duplicate references and work/depth limits. An unresolved dependency or unsupported collision must refuse without partial publication. |
+| D.6 — copy/paste integration | Extend `inspectDisabledCache`, dependency discovery, `stageCachedNode` and receiving-graphic rebinding only for the qualified matrix, integrating destination-winning graph/transform preflight and the existing shared budgets. Keep disabled/enabled update flags and distinguish cached glyph INSERTs from drawing INSERTs. Ensure selected roots and definition-owned caches use the same contract. | End-to-end tests copy and paste nested enabled/disabled and array cases with reference offset, rotation, reflection, scale and unit conversion; close source and clipboard independently, then verify metadata, visible children, live references, selection, bounds and undo/redo. Test each unsupported category and a later independent accepted sibling against the documented batch guard. |
+| D.7 — transaction and lifetime | Integrate complete staged dimension/style/text dependencies into the table-publication and listener-lifetime design above; do not weaken its existing conservative guard. Specify behavior for failures and callbacks before and after publication, including preserved destination definitions and observer-held references. | Fault-inject staging, allocation, style/block/layer/linetype publication, rebinding, refresh and notification; test listener mutation, document destruction, retry after refusal and mixed accepted/refused selections. Show the specified atomic or explicitly documented post-publication outcome with no stale references. |
+| D.8 — qualification and inventory | On the final code/test SHA, run focused dimension/arrow/text/copy tests, broader INSERT, modification and clipboard selections, scoped sanitizer and applicable platform CI; qualify save/reopen separately if the supported contract includes persistence. Reconcile every dimension class and unsupported transform with D.1, then update the compatibility matrix and close only the actually supported rows. | Record exact commands, platform, binary/source identities, counts, skips and log hashes. Require successful end-to-end closure tests and the corresponding explicit-refusal tests; do not infer complete cached-dimension support from arrow clone, isolated text, or a subset of subtype passes. |
+
+#### Destination-winning INSERT transform and publication subplan
+
+Code/test candidate `1a473d9b6c1b30523163ceb48819afac71385887` extends `canPublishInsertTo()` beyond its
+destination-winning graph check: it composes array-cell transforms using the
+winning block base points and checks decomposition and array/leaf counts before
+table publication. Its leaf walk currently checks transform decomposition, not
+the leaf's actual transformed coordinates, clone capability or update result.
+The destination-base, composed-scale and later-array-cell overflow witnesses are
+covered by the Release tests recorded below. `RS_Insert::prepareExpansion()`
+also performs subtype-specific cloning, conversion, transformation and update;
+preflight and publication must agree with that behavior. Do not count this
+subplan separately or alter the existing progress denominators.
+
+| Ordered slice | Implementation-ready work | Acceptance before advancing |
+| --- | --- | --- |
+| 1. Witness and contract | Add a destination winner with finite block/base/transform values but leaf coordinates that overflow only after transformation. Add a leaf whose clone, conversion, spline transform or update refuses. Capture source, clipboard, destination tables, entities, selection and undo state before paste. Define accepted leaf types and any explicit refusal, including hidden/deleted children, nested containers and array cells. | The pre-fix witness exposes the missing geometry check; corrected paths refuse before publication, retain the winning definition and permit the documented independent sibling. Include finite neighboring controls that succeed and an unrelated invalid destination root that remains unaffected. |
+| 2. One expansion contract | Extract or share a bounded status-bearing leaf staging/validation primitive with `RS_Insert::prepareExpansion()` so both paths apply the same winner resolution, cell order, decomposition, circle/arc conversion, offset fallback, checked transforms and update policy. Validate resulting entity fields and visible geometry, not just the affine matrix or cached bounds. Stage disposable results with owned dependencies; refuse unsupported specialized entities rather than claiming geometry validity from an unknown type. | Cover line/point, arc/circle-to-ellipse, ellipse, ordinary and native splines, groups/hatches and other admitted types, including large-coordinate overflow, nonfinite inputs, singular/nonuniform/reflected transforms, array offsets and late child failure. Compare preflight outcomes with actual expansion, and verify no source mutation or child aliasing. |
+| 3. Work and depth accounting | Give winner discovery, destination refresh roots, array-cell expansion, staged leaf descendants and resource snapshots a checked work budget spanning the whole copy/paste batch; account for repeated candidates and destination rescans as well as per-root `maxArrayInstances` and `maxDerivedEntities`. Use checked arithmetic, explicit depth limits and a status-bearing refusal before publication; preserve deterministic collision resolution and cache/expansion distinctions. | Test exact limit and one-over boundaries, shared-suffix and repeated roots, wide/deep arrays, many candidates and overflow-safe arithmetic. Measure a many-candidate workload and assert bounded work, no partial publication and a later successful operation. |
+| 4. Transaction and lifetime | Snapshot the selected source, winning destination definitions and dependency ownership; establish revalidation/lifetime rules across table additions, refresh and callbacks. Stage block/layer/linetype dependencies and entity replacement before observable publication, or retain the conservative guard where transactional publication is unavailable. Specify listener exceptions and reentry after the first notification without deleting observer-owned records. | Inject failures at staging, allocation, every table addition, leaf expansion, entity publication and notification. Exercise listeners that remove/replace records or destroy documents, pre-existing name collisions, retries, mixed siblings and undo/redo. Assert the promised precommit atomicity or explicitly specified post-publication outcome and no dangling references. |
+| 5. Exact qualification | Once the final code and tests are committed, run focused destination-graph/transform and `[copy][insert][staging]` cases, related INSERT transform and clipboard selections, Release CTest, scoped ASan/UBSan and applicable platform CI on that candidate. | Record source/test and worker identities, commands, counts, skips, log hashes and cross-platform results; reconcile the new tests with actual winner and leaf behavior. Credit only existing milestones or subplan units whose full acceptance criteria are met; report the unchanged complete percentage vector for all other commits. |
+
 Qualify each slice on its actual committed code SHA with focused Release and
 scoped sanitizer runs, then run the relevant clipboard, INSERT, modification,
 file/reopen and platform CI matrix. Record baseline failure, commands, counts,
@@ -1873,9 +1930,59 @@ accepted evidence. A fixture, decision, documentation or partial implementation
 commit carries the same full vector even when no milestone changes. Reopen only
 evidence invalidated by the changed code, workflow, input or environment.
 
+
+#### Next implementation slices: high-origin fit and transform readiness
+
+The following are commit-sized handoffs, not completion credit. Keep the fit-source authority decision separate from geometric proximity: a proximity proof alone does not establish sample order, a unique parameter branch, or which stale fields are authoritative. Preserve the existing control net and refuse an unqualified edit until A1.b/c and E1 establish those contracts.
+
+| Order | Implementation steps and dependencies | Evidence before advancing |
+| --- | --- | --- |
+| H.1 — shared quadratic joins and bounds | Use the same finite midpoint construction for spline-points segment extraction, bounds, renderer and quadratic SVG conversion. When the extrema calculation cannot represent an intermediate, enclose the control hull instead of publishing an understated bound. Keep this separate from the stronger claim that all high-origin curve operations work. | Positive/negative extreme and mixed-sign midpoint tests; open/closed joins agree with the actual segment representation; bounds enclose independently evaluated interior extrema; ordinary finite rounding and signed-zero behavior remain stable. Qualify drawing and exported paths with independent end-to-end fixtures as follow-up. |
+| H.2 — nearest and derivative arithmetic | Inventory `LC_SplinePoints` nearest-point, intersection, length, trim and evaluation paths that subtract or square world coordinates. Express local differences before products and use a common scaling/comparison contract across segments; reject or conservatively bound operations when a finite answer cannot be certified. Avoid per-segment distance scaling that changes nearest-segment ordering. | Independent local-frame oracle for nearby points at large positive and negative origins, both open and closed, across segments; exact/near ties, zero-length spans, overflow/underflow and source-state preservation. Include full path and bounds comparisons, not just helper tests. |
+| H.3 — fit-sample verifier and edit semantics | Preserve the current bounded proof as a proximity predicate, and integrate it into an edit only after fit authority, parameter order, ambiguity, topology and stale persistence policy are decided. Define input-scan, point–segment-pair and actual proof-work limits separately, including exhaustion and no-publication behavior. | Decision-linked source, display, bounds, undo and saved-file checks; crossing and reversed-order witnesses, exact limits and one-over cases, tiny geometry at large origin, and independent XYZ geometric expectations. |
+| H.4 — transform tolerance and staging | Transport nominal fit tolerance by an outward bound for the represented transform while checking finite coordinates and propagating status through disposable clone, group, INSERT and hatch paths. Keep nominal tolerance distinct from transformed-coordinate rounding and do not infer support for custom or regenerating containers. Audit nonuniform scale, reflection, rotation, shear, identity, and direct legacy void callers as separate paths. | Independent rational operator-norm and predecessor tests; alias, invalid coordinate, zero, overflow, atomic refusal and unchanged sibling cases. Exercise nested owned/borrowed, disabled/enabled and specialized containers, preview/commit and undo; document precise refusal classes. |
+| H.5 — final integration | After the above and the destination/dimension contracts are implemented, run the affected fit, offset worker, modification, copy/paste, rendering, export/reopen and platform matrix on the same committed source and test inputs. Reconcile all failures and explicitly document skipped configurations. | Record command, platform, artifact and source hashes, counts and logs; no final gate or broader feature percentage advances from a partial selector or a source-equivalent run where exact-head evidence is required. |
+
+### Current implementation and qualification receipt (2026-12-03)
+
+Code/test commit `1a473d9b6c1b30523163ceb48819afac71385887` adds a shared overflow-safe midpoint to spline-points
+segment, bounds, renderer and quadratic SVG join construction, with a
+control-hull bounds fallback when extrema intermediates overflow. It adds
+status-bearing ordinary-spline rotation with outward nominal fit-tolerance
+transport and staged refusal propagation, uniform reflected circular-arrow
+radius scaling, and destination-winning INSERT transform preflight for nested
+and array transforms before publication. It updates the old disabled-cache test
+to check the supported retained cache and resource mapping. H.2, dimension
+transfer, actual transformed-leaf validation, batch-wide accounting, callback
+lifetime and atomic table publication remain open; none of these partial changes
+closes an existing milestone, gate or D unit.
+
+On source and corresponding test inputs matching `1a473d9b6c1b30523163ceb48819afac71385887`, macOS Release explicitly
+rebuilt the affected test executables. Six focused CTests passed; the full
+ordinary-spline selector passed 7,797 assertions / 77 cases, spline-points
+excluding the opt-in slow case passed 3,835 / 40, midpoint plus dimension-arrow
+selection passed 451 / 8, and the broad copy selection passed 5,254 / 67. The
+latter includes destination graph 59 / 6 and rotation-copy 74 / 1. The earlier
+run with stale test executables is excluded; the initially failing high-origin
+verifier expectation was corrected after checking that its sample lies on the
+now-finite continuous segment, and all counts above are from reruns. The scoped
+ASan/UBSan rebuild and current PR platform jobs are pending; do not infer their
+status from these Release results.
+
+Release logs under `/private/tmp/offset3193-current-release-`: build SHA-256
+`6f00e1492d817056de58585f4e3e9d5ed94a30f23c56c1f7527954616b82545b`, CTest
+`efbe25d8a96004d1fe212d4029dcbb8044703e5e7d50ce4e87a70a8447239d8e`, spline
+`7d8bb5c9ebe9e5bca03acf6bb9a9c21fc5e152cf7a2b2b00b63ab4fc68aa4c05`,
+spline-points `fd229048150afa42f9b4f4f0bb274799b8639c5d83a5af02b2e64088ecc85f1b`,
+and midpoint/arrow `5252af6b73e5b2b914043fc5fb7fa94d22f9de8303a6c299e26b506aff045cd4`.
+Copy log `/private/tmp/offset3193-destination-transform-audit/integrated-copy.log`
+SHA-256 `ea7a09c96c71512ad0e3832966f63e9de0368007859c751cabfe3671afb0e703`.
+The progress snapshot remains **26/63 (41.3%)**, **7/21 gates (33.3%)**, and
+cached-dimension subplan **D 0/8 (0.0%)**; include D in each future commit vector.
+
 ### Current-codebase micro-plan for the first implementation wave
 
-**Current combined code/test candidate:** `ce85605ed14b07dfea9754d3c6f569ebae0a483c`.
+**Earlier combined code/test candidate:** `ce85605ed14b07dfea9754d3c6f569ebae0a483c` (superseded by `1a473d9b6c1b30523163ceb48819afac71385887`; this section preserves its historical evidence).
 The preceding commits implement four partial slices:
 
 1. `LC_SplinePoints` proves XYZ fit-sample proximity on its represented line
@@ -1884,8 +1991,9 @@ The preceding commits implement four partial slices:
    input vectors and generated-segment validation are separately bounded, and
    repeated heuristic/proof work has a 1,048,576-unit cap. Exhaustion refuses
    without publishing a match. Point order and unique branch provenance remain
-   undecided. Nonfinite generated joins refuse; consistent overflow-safe
-   high-origin midpoint construction across drawing and nearest paths is open.
+   undecided. At that earlier candidate nonfinite generated joins refused; the
+   subsequent midpoint and conservative-bounds work is recorded above. High-origin
+   nearest-point and other arithmetic still require H.2 qualification.
 2. Ordinary `RS_Spline` shear transports positive fit tolerance outward by the
    exact represented shear operator norm, validates transformed coordinates,
    and reports refusal before mutation. Supported owned staged paths propagate
