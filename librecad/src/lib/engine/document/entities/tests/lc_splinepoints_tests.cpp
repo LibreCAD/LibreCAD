@@ -613,6 +613,74 @@ TEST_CASE("LC_SplinePoints nearest quadratic stays on the finite segment",
     }
 }
 
+TEST_CASE("Quadratic spline length and arc midpoint include the third coordinate",
+          "[spline][LC_SplinePoints][length][xyz]") {
+    SECTION("collinear nonuniform speed") {
+        // B(t)=(2t+t^2,0,2t+t^2): its length is the chord length.
+        const auto spline = fromControlPoints({{0,0,0}, {1,0,1}, {3,0,3}});
+        CHECK(spline.getLength() == Approx(std::sqrt(18.)).margin(1e-12));
+        double distance = -1.;
+        const auto middle = spline.getNearestMiddle({1.5,0,1.5}, &distance, 1);
+        REQUIRE(middle.valid);
+        CHECK(middle.x == Approx(1.5).margin(1e-10));
+        CHECK(middle.y == Approx(0.).margin(1e-12));
+        CHECK(middle.z == Approx(1.5).margin(1e-10));
+        CHECK(distance == Approx(0.).margin(1e-10));
+    }
+    SECTION("collinear turnaround counts both legs") {
+        for (const bool in3d : {false, true}) {
+            const double z = in3d ? 1. : 0.;
+            const auto spline = fromControlPoints({{0,0,0}, {1,0,z}, {0,0,0}});
+            const double expectedLength = std::hypot(1., z);
+            CHECK(spline.getLength() == Approx(expectedLength).margin(1e-12));
+            double distance = -1.;
+            const auto middle = spline.getNearestMiddle({.5,0,.5*z}, &distance, 1);
+            REQUIRE(middle.valid);
+            CHECK(middle.x == Approx(.5).margin(1e-10));
+            CHECK(middle.z == Approx(.5*z).margin(1e-10));
+            CHECK(distance == Approx(0.).margin(1e-10));
+        }
+    }
+    SECTION("short intervals across multiple collinear quadratic segments") {
+        const auto spline = fromControlPoints({{0,0,0}, {1,0,0}, {4,0,0}, {8,0,0}});
+        constexpr int middlePoints = 9999;
+        const double expected = 8. * middlePoints / (middlePoints + 1.);
+        double distance = -1.;
+        const auto middle = spline.getNearestMiddle({expected,0,0}, &distance, middlePoints);
+        REQUIRE(middle.valid);
+        CHECK(middle.x == Approx(expected).epsilon(0.).margin(1e-12));
+        CHECK(distance == Approx(0.).margin(1e-12));
+    }
+    SECTION("curved XYZ speed and independent numerical midpoint") {
+        // Integrate B'(t)=(2+2t, 0, 4-6t) independently using composite
+        // Simpson quadrature, then bisect that integral to half its length.
+        const auto integral = [](double end) {
+            constexpr int n = 8192;
+            const double h = end / n;
+            const auto speed = [](double t) { return std::hypot(2. + 2.*t, 4. - 6.*t); };
+            double sum = speed(0.) + speed(end);
+            for (int i = 1; i < n; ++i) sum += (i % 2 ? 4. : 2.) * speed(i*h);
+            return sum*h/3.;
+        };
+        const double expectedLength = integral(1.);
+        double lo = 0., hi = 1.;
+        for (int i = 0; i < 48; ++i) {
+            const double mid = (lo + hi)*.5;
+            if (integral(mid) < expectedLength*.5) lo = mid; else hi = mid;
+        }
+        const double t = (lo + hi)*.5;
+        const RS_Vector expected{2.*t + t*t, 0., 4.*t - 3.*t*t};
+        const auto spline = fromControlPoints({{0,0,0}, {1,0,2}, {3,0,1}});
+        CHECK(spline.getLength() == Approx(expectedLength).margin(1e-10));
+        double distance = -1.;
+        const auto middle = spline.getNearestMiddle(expected, &distance, 1);
+        REQUIRE(middle.valid);
+        CHECK(middle.x == Approx(expected.x).margin(1e-8));
+        CHECK(middle.z == Approx(expected.z).margin(1e-8));
+        CHECK(distance == Approx(0.).margin(1e-8));
+    }
+}
+
 TEST_CASE("Spline-points line nearest uses finite local XYZ geometry",
           "[spline][LC_SplinePoints][nearest-parameter][high-origin][line]") {
     SECTION("short nonzero segment is not collapsed") {

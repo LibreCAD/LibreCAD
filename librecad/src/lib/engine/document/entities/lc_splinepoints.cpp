@@ -273,7 +273,7 @@ namespace {
 
         const double dx1 = xd1.squared();
         double dx2 = xd2.squared();
-        const double dx12 = xd1.x * xd2.x + xd1.y * xd2.y;
+        const double dx12 = xd1.x * xd2.x + xd1.y * xd2.y + xd1.z * xd2.z;
         const double dDet = dx1 * dx2 - dx12 * dx12; // always >= 0 from Schwarz inequality
 
         double dRes = 0.0;
@@ -290,7 +290,17 @@ namespace {
             }
             else {
                 dx2 = std::sqrt(dx1);
-                dRes = (t2 - t1) * (dx2 * (t2 + t1) / 2.0 + dx12 / dx2);
+                // The collinear speed is the absolute value of a linear
+                // function. Its sign may change at a turnaround.
+                const double u1 = dx2 * t1 + dx12 / dx2;
+                const double u2 = dx2 * t2 + dx12 / dx2;
+                if ((u1 >= 0.0 && u2 >= 0.0) || (u1 <= 0.0 && u2 <= 0.0)) {
+                    // On one side of the turnaround speed is linear; the
+                    // trapezoid avoids subtracting nearly equal squares.
+                    dRes = (t2 - t1) * (std::abs(u1) * 0.5 + std::abs(u2) * 0.5);
+                } else {
+                    dRes = (u2 * std::abs(u2) - u1 * std::abs(u1)) / (2.0 * dx2);
+                }
             }
         }
 
@@ -305,7 +315,7 @@ namespace {
 
         const double dx1 = xd1.squared();
         double dx2 = xd2.squared();
-        const double dx12 = xd1.x * xd2.x + xd1.y * xd2.y;
+        const double dx12 = xd1.x * xd2.x + xd1.y * xd2.y + xd1.z * xd2.z;
         const double dDet = dx1 * dx2 - dx12 * dx12; // always >= 0 from Schwarz inequality
 
         double dRes = 0.0;
@@ -324,7 +334,7 @@ namespace {
             }
             else {
                 dx2 = std::sqrt(dx1);
-                dRes = dx2 * t2 + dx12 / dx2;
+                dRes = std::abs(dx2 * t2 + dx12 / dx2);
             }
         }
 
@@ -339,7 +349,7 @@ namespace {
 
         const double dx1 = xd1.squared();
         double dx2 = xd2.squared();
-        const double dx12 = xd1.x * xd2.x + xd1.y * xd2.y;
+        const double dx12 = xd1.x * xd2.x + xd1.y * xd2.y + xd1.z * xd2.z;
         const double dDet = dx1 * dx2 - dx12 * dx12; // always >= 0 from Schwarz inequality
 
         double dRes = RS_MAXDOUBLE;
@@ -390,25 +400,22 @@ namespace {
             }
             else {
                 dx2 = std::sqrt(dx1);
-                //dRes = (t2 - t1)*(dx2*(t2 + t1)/2.0 + dx12/dx2);
-
-                const double a0 = dx2 / 2.0;
-                double a1 = dx12 / dx2;
-                double a2 = -dDist - a0 * t1 * t1 - a1 * t1;
-
-                dCoefs.push_back(a1 / a0);
-                dCoefs.push_back(a2 / a0);
-                dSol = RS_Math::quadraticSolver(dCoefs);
-
-                if (dSol.size() > 0) {
-                    dRes = dSol[0];
-                    if (dSol.size() > 1) {
-                        a1 = getQuadLength(x1, c1, x2, t1, dRes);
-                        a2 = getQuadLength(x1, c1, x2, t1, dSol[1]);
-                        if (std::abs(dDist - a2) < std::abs(dDist - a1)) {
-                            dRes = dSol[1];
-                        }
-                    }
+                // Invert the monotone primitive of |dx2*t + dx12/dx2|;
+                // unlike a single signed quadratic it crosses a turnaround.
+                const double base = dx12 / dx2;
+                const double u1 = dx2 * t1 + base;
+                const double target = u1 * std::abs(u1) + 2.0 * dx2 * dDist;
+                const double u2 = std::copysign(std::sqrt(std::abs(target)), target);
+                const double meanSpeed = std::abs(u1) * 0.5 + std::abs(u2) * 0.5;
+                if (dDist == 0.0) {
+                    dRes = t1;
+                } else if (((u1 >= 0.0 && u2 >= 0.0) || (u1 <= 0.0 && u2 <= 0.0)) &&
+                           meanSpeed > 0.0) {
+                    // Rationalize the difference of the two roots so short
+                    // distances are not lost by subtracting nearby values.
+                    dRes = t1 + dDist / meanSpeed;
+                } else {
+                    dRes = (u2 - base) / dx2;
                 }
             }
         }
