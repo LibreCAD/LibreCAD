@@ -328,6 +328,10 @@ not a substitute for testing the rebased SHA.
 | `b1a12c0e151cce1e711b5f6e998b4dbf445ea16e` — rebased evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Replayed prior qualification receipt; historical exact-SHA evidence remains distinct. |
 | `a72c71c5e55388cfe0d944d9683b975378096de7` / `b1a12c0e151cce1e711b5f6e998b4dbf445ea16e` — rebase integration | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Adapts native line-type property and initializes property storage ownership; exact qualification follows. No milestone or subplan changed. |
 | `b1a12c0e151cce1e711b5f6e998b4dbf445ea16e` / `6d8a20b1ff95bb5b44f78231596b9bfeb8f6c8e5` — rebased evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Rewritten `b853280e`; prior exact-SHA receipt remains historical and rebased-SHA qualification is pending. |
+| `aec7a9dd71f3d8fb81933f859af6d0d4e7c80f8b` — high-origin file test | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Added current/stale mixed-fit DXF save/reopen witness; no milestone or subplan changed. |
+| `65462499153dd1d4fc9915bb4c3f905a220505d0` — definition-cache transfer | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Stages supported disabled caches in copied definitions; no milestone or subplan changed. |
+| `82bbc3230e8da691144f0a3e7a18d2699f253e03` — bounded curve proximity | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Replaces chord acceptance with bounded XYZ curve proximity and corrects equal-weight bounds; no milestone or subplan changed. |
+| `3f57080fc1a5d6ae3aef124567d0941240cd7238` — bounds and CI tests | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Added analytic uniform-weight derivative/product oracle and registered focused certificate and definition-cache CTests; no milestone or subplan changed. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -1627,7 +1631,7 @@ remaining items below receive no completion credit from this partial slice.
 
 | Remaining implementation slice | Concrete work | Acceptance and progress |
 | --- | --- | --- |
-| Disabled cache with nested INSERTs | Keep the tested selected-root nested-cache path as a control: it stages owned nested INSERTs with mixed update flags and stale expansions, handles arrays and nonzero-reference copy/rotated-scaled paste, and checks source/clipboard closure and undo/redo. Extend the remaining multi-level and full compatibility matrix, and implement populated disabled INSERTs stored inside copied block definitions: those retain their cached children when `updateInserts()` encounters them, so rebind their layer, block and linetype lifetimes before source closure. Resolve dependencies from the source before rebinding; never refresh a disabled cache merely to simplify transfer. Until these cases are supported, preflight must refuse a populated disabled INSERT in a copied definition before publishing tables while still permitting safe independent siblings and empty disabled caches. The implementation bounds the combined original/staged cache walk to one million visits. | Cover mixed enabled/disabled nesting, stale and empty caches, arrays, nonzero copy reference, reflected/rotated/scaled paste, undo/redo and source/clipboard destruction. Verify every raw and resolved pen, live layer and block reference, cached-only linetype definition, geometry and update flag; assert refusal before table mutation for unsupported populated nested caches. No aggregate credit until the full compatibility contract is met. |
+| Disabled cache with nested INSERTs | `65462499153dd1d4fc9915bb4c3f905a220505d0` stages supported populated disabled INSERT caches stored in copied definitions, including transitive cached-only block dependencies, external layers and named linetypes, using shared bounded graph/cache walks and one layer-owner index. Preserve those controls while extending the full compatibility matrix. Finite cached self-references are conservatively refused as cycles; unsupported subclasses and cached entity types still refuse. An enabled enclosing INSERT continues to expand from source definitions rather than display the stored stale definition cache. | Cover mixed enabled/disabled nesting, stale and empty caches, arrays, nonzero copy reference, reflected/rotated/scaled paste, undo/redo and source/clipboard destruction. Verify every raw and resolved pen, live layer and block reference, cached-only linetype definition, geometry and update flag; assert refusal before table mutation for unsupported populated nested caches. No aggregate credit until the full compatibility contract is met. |
 | Cached dimensions and specialized display containers | A disabled INSERT can retain a dimension or another specialized container whose visible children are regenerated from metadata during a transform. Specify and implement a faithful staged transform that preserves the intended cached display, dimension definition and style without silently rebuilding or dropping annotations. The current candidate must refuse cached dimensions before source or table mutation until this is implemented; inventory hatch, text, leaders, native offsets and other regenerating container types separately rather than assuming generic child traversal is sufficient. | Add aligned, angular and other supported dimension cases with overrides, cached-only linetypes, nonzero copy reference, scale/rotation/reflection, source and clipboard closure, paste, bounds and undo/redo. Compare definition fields, annotation text and visible geometry independently before and after; show atomic refusal with independent sibling success for every unsupported type. Record each specialized type's transform and regeneration contract before lifting its refusal. |
 | Clipboard and destination table atomicity | Prepare complete block/layer/line-type graphs and insertion state without publishing to observable tables, then publish through a contract that preserves existing definitions and observer-held references. A retained record from a failed copy or paste must not poison a later operation, including a separate paste. Define post-publication callback and exception behavior before removing the batch guard. | Fault-inject every staging, allocation, transfer and publication boundary; exercise existing-name collisions, an initially missing nested dependency followed by repair and a second paste, and mixed accepted/refused siblings. Assert unchanged prior entities and table state on refusal, or an explicit documented outcome if a listener has already observed publication. |
 | Listener lifetime and reentry | Review the table and entity APIs as one transaction: listeners can remove or replace source/destination records, create references or destroy documents while callbacks execute. Use checked lifetime tokens and revalidation or an equivalent observer contract before dereferencing saved pointers. | Test listener mutation at each block/layer add, refresh, entity publication and refusal boundary. Show no stale access, leaked partial geometry, invalid observer reference or incorrect undo/selection state; distinguish precommit failure from callbacks after commit. |
@@ -1678,19 +1682,18 @@ with `LimitExceeded`. Scale/shear callers and the full A3.c gate remain open.
 Platform CI, reentrant listeners, table atomicity and the compatibility cases
 in the handoff above remain open; no aggregate milestone or subplan closes.
 
-**Selected-root nested cache and cubic verifier slice:** this change stages owned nested INSERT caches one node at a time, transforming source data
+**Historical selected-root nested cache and cubic verifier slice:** this change stages owned nested INSERT caches one node at a time, transforming source data
 and retained children separately while preserving update-enabled flags. It
 preflights cache-only referenced blocks and source graphics before transfer,
-rebinds explicit block sources and remaps verified live layers. Populated
-disabled INSERTs inside copied block definitions remain refused; extend their
-cache staging separately, including source and clipboard closure, line types,
-arrays and mixed update flags. The candidate retains the existing conservative
+rebinds explicit block sources and remaps verified live layers. At that historical SHA, populated disabled INSERTs inside copied block
+definitions were refused. The later definition-cache slice above supersedes that
+restriction for supported owned caches; extend its remaining matrix. The candidate retains the existing conservative
 exact-type policy and table/listener limitations. The following exact-commit
 receipt records focused copy/paste, independent-sibling, source-lifetime,
 transform and sanitizer checks for the original code SHA. Requalify the rebased
 SHA and complete the remaining compatibility and platform matrix before credit.
 
-The cubic `RS_Spline` implementation no longer checks fit points against mutable or
+At that historical SHA, the cubic `RS_Spline` implementation no longer checked fit points against mutable or
 stale display children: it recomputes a bounded display approximation from the
 current net without replacing the displayed children. It caps control/segment
 work and saturates finite tessellation counts before integer conversion. This
@@ -1726,12 +1729,13 @@ A supporting Darwin arm64 Release benchmark with 512 fit points and 256 /
 it is not exact-SHA evidence. The finite subdivision saturation probe source
 and log SHA-256 are `de335da93fd25570866abc77c9852ac84dfe39c3903d16c749e612d4858b9b03`
 and `7ca725828d10f88f7877ae84b6c94f6e9f0f11b6a17fd2511be46d0a5aaaa845`.
-Allocation-failure handling remains inspection-based. Definition-contained
-populated disabled caches, specialized cache types, source-authority policy,
-reentrant table publication, and the fit-distance certificate remain open.
+Allocation-failure handling remains inspection-based. At that snapshot, definition-contained
+populated disabled caches and the fit-distance certificate were open; the later
+implementation addresses supported cases. Specialized cache types, source-authority
+policy, reentrant table publication and broader fit acceptance remain open.
 No aggregate milestone or subplan closes.
 
-**Open cubic fit-distance witness:** on code SHA
+**Historical cubic fit-distance witness, now rejected by the bounded verifier:** on code SHA
 `98d6388276b9211ea5b61dce6fdb490da06035a7`,
 `/private/tmp/offset3193-cubic-chord-proof/chord.cpp` builds a cubic Bézier
 with controls `(0,0), (1/4,1/2), (3/4,1/2), (1,0)`, unit weights, endpoint
@@ -1741,10 +1745,9 @@ Independently, exact rational arithmetic gives `Cx'(t) >= 3/4` and
 `|Cy'(t)| <= 3/2` on `[0,1]`. At `t=1/64`, subtracting twice the horizontal
 misalignment from the vertical gap leaves `3/262144`; therefore the distance
 from the point to the whole curve is at least `(3/262144)/sqrt(5)`, approximately
-`5.12e-6`, which exceeds tolerance. This is a false-positive witness, not a
-certificate or an acceptance pass: replace or augment display-chord matching
-with a bounded curve-distance proof before closing A3.c or promising fit-point
-geometric validity. Source, run log, exact proof script and proof log SHA-256:
+`5.12e-6`, which exceeds tolerance. This was a false-positive witness on that historical SHA. The current bounded
+verifier rejects it; A3.c remains open for its broader source, parameter and
+acceptance requirements. Source, run log, exact proof script and proof log SHA-256:
 `c4d3eaad191ba54cf1aefc441f7365ced123286d5bfdf446a039aa7f4932c1a4`,
 `b94c864d9c648c9312d6bf3a55702edcc441d868277b10d1475af711d99171d4`,
 `127a0cfd38f9056bb8c48a6fa4261fee77dcaedbf95b536bc631ed3cedf95e35`,
@@ -1818,6 +1821,63 @@ commit carries the same full vector even when no milestone changes. Reopen only
 evidence invalidated by the changed code, workflow, input or environment.
 
 ### Current-codebase micro-plan for the first implementation wave
+
+**Current combined code/test candidate:** `82bbc3230e8da691144f0a3e7a18d2699f253e03`
+(parent `65462499153dd1d4fc9915bb4c3f905a220505d0`). The first commit stages
+supported stored disabled INSERT caches in copied block definitions; the second
+replaces display-chord fit acceptance with interval-enclosed curve proximity and
+fixes uniform non-unit-weight normalization in the shared spline bound. The
+point proof uses `max(fitTolerance, 128 × epsilon × absolute coordinate scale)`;
+it does not certify the serialized tolerance alone, floating-point tangent
+directions, sample ordering, or unique branch provenance. The search covers
+both sides of knot breaks and XYZ, caps interval checks at 262,144, and refuses
+when no proof is established within the budget. The historical chord witness
+now refuses; exact-boundary cases can conservatively refuse. In a local arm64
+Release exhaustion witness the cap took 0.174–0.177 s for a line, 1.134–1.172 s
+for a cubic and 1.845–1.849 s for a cubic with varying Z; platform latency and
+responsiveness remain open. Witness source
+`/private/tmp/offset3193-verifier-worstcase/measure.cpp` SHA-256
+`15eb452646cffde113582c5220ebe9bfadbf6cd36d386ff31d4d89ad7cd3d891`.
+
+Exact-candidate macOS Release selections passed INSERT staging 1,305 assertions /
+23 cases, complete spline excluding the dedicated exhaustion case 7,418 / 65,
+mixed-fit file characterization 6,956 / 6, native offset 5,139 / 33, affected
+fit-tangent and interval tests 14,474 / 10, spline bounds 11,291 / 8 and rational
+worker cusp oracles 14,614 / 3. Scoped ASan/UBSan tangent checks, including
+exhaustion, passed 397 / 23 with leak detection disabled; the same scoped
+sanitizers passed INSERT staging 1,305 / 23 and the high-origin file selection
+461 / 1. Platform CI remains pending. These partial slices do
+not close any aggregate milestone or subplan; continue A1.b/c, A2.c, A3.b/c,
+specialized caches, graph-cycle support and publication/listener work.
+
+The exact-candidate Release logs under `/private/tmp/offset3193-combined-*.log`
+have SHA-256: staging `c025badc00027a3cb3be7f9f46a0d09d8020bab75524c1b9f80eefb32bf1d23a`,
+geometry `7128abfd24af22a3650597bf3f879b8089f252c93581fcc08f348605ccdb3d01`,
+spline `ce346cf092d11a8cf4a95fdff58848dc7de297e28541e1c6ff1fd17655c8b78e`,
+file `d21c8de4dbb0aaed94feaa0dffca8d10082ee62c2099a358645831886e3609dd`,
+native `b2d4903b38e807751517f4b7c359018af365cc5e9b9cb8369cfbe246e57979dd`,
+bound `cbf31162f941217cb89e4709b6db560ea927fec4dde9801eec1033b78267c219`,
+worker `62985ce05ded87ce5170173c35ffd2ddf9ee77a1ecfa1e30e6a3cc987359ef92`.
+The scoped tangent sanitizer log `/private/tmp/offset3193-82bbc-asan-tangents.log`
+has SHA-256 `caccb17bcc3873e4895eb9767a63946116962f5c7b2317237aaec23ac2d27788`.
+The sanitizer INSERT staging log `/private/tmp/offset3193-82bbc-asan-staging.log`
+has SHA-256 `4dd76690f03dfd6a74df45f4a9a214f2260bba9e8107e84b4f19db854cf805d2`,
+and high-origin file log `/private/tmp/offset3193-82bbc-asan-file.log` has
+SHA-256 `621f8d3b08ae9cae86ed990e1b0e4356c908ba07e79cf165659579311681c6d0`.
+
+Follow-up test/CTest commit `3f57080fc1a5d6ae3aef124567d0941240cd7238`
+adds an independent analytic quadratic-curve oracle for position, first through
+third derivatives, speed and cross-product bounds with five uniform weight
+scales. It registers both certificate and definition-cache selections in the
+existing platform test targets. Release CTest passed 2/2 (log SHA-256
+`6464619599c70e2b824414f86c4ff17ec97cfa3bd5f83aafa1e266ae1cda2773`);
+scoped ASan/UBSan direct selections passed certificate 248 / 5 and definition
+cache 461 / 6, with logs SHA-256
+`9120021c37a723c9d26bb6f7ca619b237139cd679cf38240ec38581a4faef1a3` and
+`abf5fbbdf2f783e4cdbd6fbc3f84dc8d9d5a2f26dac86c7904b8288db76e9126`.
+The sanitizer tree has format, integration and full CTest registration disabled;
+its initial CTest invocation found no tests and is not a pass. The direct runs
+used leak detection disabled and halt-on-error enabled.
 
 Test commit `aec7a9dd71f3d8fb81933f859af6d0d4e7c80f8b` adds a DXF
 save/reopen witness at origin `(2^40, -2^40)` for current and stale mixed
