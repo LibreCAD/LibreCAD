@@ -680,6 +680,16 @@ void RS_Spline::bindFitDefinitionToCurrentData() noexcept {
       : 0;
 }
 
+void RS_Spline::updateFitDefinitionFreshnessAfterTransform(bool wasCurrent) noexcept {
+  if (wasCurrent) {
+    bindFitDefinitionToCurrentData();
+  } else {
+    // A stale fingerprint can match again after an inverse transform.
+    m_fitDefinitionBound = false;
+    m_fitDefinitionFingerprint = 0;
+  }
+}
+
 void RS_Spline::preserveFitDefinitionFreshness(RS_Spline &prepared) const noexcept {
   if (!hasCurrentFitDefinition()) {
     prepared.m_fitDefinitionBound = false;
@@ -1261,7 +1271,7 @@ void RS_Spline::move(const RS_Vector &offset) {
   for (auto &fp : m_data.fitPoints) {
       fp += displacement;
   }
-  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
+  updateFitDefinitionFreshnessAfterTransform(preserveFitDefinition);
   update();
 }
 
@@ -1276,7 +1286,7 @@ void RS_Spline::rotate(const RS_Vector &center, const double angle) {
   }
   m_data.fitStartTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, angle);
   m_data.fitEndTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, angle);
-  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
+  updateFitDefinitionFreshnessAfterTransform(preserveFitDefinition);
   update();
 }
 
@@ -1291,17 +1301,23 @@ void RS_Spline::rotate(const RS_Vector &center, const RS_Vector &angleVector) {
   }
   m_data.fitStartTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, rotation);
   m_data.fitEndTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, rotation);
-  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
+  updateFitDefinitionFreshnessAfterTransform(preserveFitDefinition);
   update();
 }
 
 void RS_Spline::scale(const RS_Vector &center, const RS_Vector &factor) {
+  (void)tryScale(center, factor);
+}
+
+bool RS_Spline::tryScale(const RS_Vector &center, const RS_Vector &factor) {
+  // A native offset has its own certificate-preserving transform path.
+  if (rtti() == RS2::EntityOffsetCurve) return false;
   const bool preserveFitDefinition = hasCurrentFitDefinition();
   const RS_Vector pivot = center, scaling = factor;
   double fitTolerance = m_data.fitTolerance;
   // For a nonzero XY similarity, a distance tolerance scales by its absolute
-  // factor. Stage that arithmetic before touching the live geometry: this
-  // void API cannot report an unrepresentable positive result to its caller.
+  // factor. Stage the arithmetic before touching the live geometry so callers
+  // can detect refusal without seeing a partial transform.
   const double magnitude = std::abs(scaling.x);
   if ((!m_data.fitPoints.empty() || m_data.fitTangentsConstrained) &&
       std::isfinite(fitTolerance) && fitTolerance > 0.0 &&
@@ -1309,11 +1325,11 @@ void RS_Spline::scale(const RS_Vector &center, const RS_Vector &factor) {
       magnitude == std::abs(scaling.y)) {
     try {
       if (!LC_ScaledTolerance::scaleToleranceOutward(fitTolerance, magnitude))
-        return;
+        return false;
     } catch (const std::bad_alloc &) {
-      return;
+      return false;
     } catch (const std::length_error &) {
-      return;
+      return false;
     }
   }
   for (auto &cp : m_data.controlPoints) {
@@ -1325,14 +1341,9 @@ void RS_Spline::scale(const RS_Vector &center, const RS_Vector &factor) {
   transformTangentByScale(m_data.fitStartTangent, scaling);
   transformTangentByScale(m_data.fitEndTangent, scaling);
   m_data.fitTolerance = fitTolerance;
-  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
-  else {
-    // A stale fingerprint can match again after an inverse transform. Once
-    // known stale, it must not silently become current by coincidence.
-    m_fitDefinitionBound = false;
-    m_fitDefinitionFingerprint = 0;
-  }
+  updateFitDefinitionFreshnessAfterTransform(preserveFitDefinition);
   update();
+  return true;
 }
 
 RS_Entity &RS_Spline::shear(const double k) {
@@ -1345,7 +1356,7 @@ RS_Entity &RS_Spline::shear(const double k) {
   }
   m_data.fitStartTangent.shear(k);
   m_data.fitEndTangent.shear(k);
-  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
+  updateFitDefinitionFreshnessAfterTransform(preserveFitDefinition);
   update();
   return *this;
 }
@@ -1361,7 +1372,7 @@ void RS_Spline::mirror(const RS_Vector &a1, const RS_Vector &a2) {
   }
   transformTangentByMirror(m_data.fitStartTangent, first, second);
   transformTangentByMirror(m_data.fitEndTangent, first, second);
-  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
+  updateFitDefinitionFreshnessAfterTransform(preserveFitDefinition);
   update();
 }
 
@@ -1422,7 +1433,7 @@ void RS_Spline::revertDirection() {
   m_data.fitEndTangent *= -1.0;
   mirror(m_data.knotslist);
   mirror(m_data.savedOpenKnots);
-  if (preserveFitDefinition) bindFitDefinitionToCurrentData();
+  updateFitDefinitionFreshnessAfterTransform(preserveFitDefinition);
   update();
 }
 

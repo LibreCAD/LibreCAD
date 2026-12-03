@@ -1374,6 +1374,21 @@ spline runner hashes `b0315c3b35e8ed3be89b000beaf7c54e8ab55f9621b6cf01d346a628d0
 and `99115fa9d17f74f0b4918c7bd6a0ae8a9707cdbf44f0f72abe45e2a2fe5a382a`.
 New CTest platform CI and broader E2 acceptance remain open.
 
+**Transform freshness and scale-refusal follow-up:** ordinary spline move,
+rotations, shear, mirror and reversal now keep stale fit binding invalid even
+when an inverse transform recreates its former fingerprint. A result-returning
+ordinary `tryScale` exposes the similarity tolerance preflight refusal; the
+void override remains for legacy callers. Modification staging propagates that
+status for ordinary splines, transparent owned groups and native-offset plain
+staging, and the scale action reports the batch result. All copies for each
+source are staged before publication; an unrepresentable later copy discards
+that source's earlier copies, while independent sources can still succeed.
+Focused tests cover current/stale transforms, mixed selection, nested groups,
+multiple copies, native routing and action refusal. This does not yet qualify
+specialized container transforms (notably hatch boundary loops), every direct
+void caller, fit-source capture or the complete E2 matrix. Exact-commit
+qualification follows; no milestone or subplan is credited.
+
 **High-origin budget planning:** a scratch arithmetic proof checks exact source
 subtraction and compares `local budget + max control L1 reconstruction error`
 against a world budget with exact rationals for positive-weight spline and line

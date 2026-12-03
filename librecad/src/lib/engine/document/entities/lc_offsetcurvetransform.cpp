@@ -262,15 +262,20 @@ bool prepareMirror(Step &step) {
     return std::isfinite(squared) && squared > RS_TOLERANCE2;
 }
 
-void apply(RS_Entity &entity, const Step &step) {
+bool apply(RS_Entity &entity, const Step &step) {
     switch (step.kind) {
     case Step::Kind::Move: entity.move(step.first); break;
     case Step::Kind::Rotate: entity.rotate(step.first, step.scalar); break;
-    case Step::Kind::Scale: entity.scale(step.first, step.second); break;
+    case Step::Kind::Scale:
+        if (auto *spline = dynamic_cast<RS_Spline *>(&entity);
+            spline && !dynamic_cast<LC_OffsetCurve *>(&entity))
+            return spline->tryScale(step.first, step.second);
+        entity.scale(step.first, step.second); break;
     case Step::Kind::Mirror: entity.mirror(step.first, step.second); break;
     case Step::Kind::Shear: entity.shear(step.scalar); break;
     case Step::Kind::Reverse: entity.revertDirection(); break;
     }
+    return true;
 }
 
 Refusal applyTree(RS_Entity &entity, const Step &step) {
@@ -285,7 +290,7 @@ Refusal applyTree(RS_Entity &entity, const Step &step) {
         }
         container.calculateBorders();
     } else {
-        apply(entity, step);
+        if (!apply(entity, step)) return Refusal::InvalidResult;
         if (const auto *insert = dynamic_cast<const RS_Insert *>(&entity); insert && !insert->lastSourceEditSucceeded())
             return Refusal::SourceEditRejected;
     }
@@ -349,7 +354,7 @@ LC_OffsetCurveTransform::Result LC_OffsetCurveTransform::prepare(const RS_Entity
             // may retain only the ordinary finite spline result.
             RS_SplineData before;
             if (transported) before = plain->getData();
-            apply(*plain, step);
+            if (!apply(*plain, step)) { result.failedStep = i; return result; }
             if (!finiteCache(*plain) || inspectTree(*plain, false, true).refusal != Refusal::None) {
                 result.failedStep = i; return result;
             }
@@ -357,7 +362,7 @@ LC_OffsetCurveTransform::Result LC_OffsetCurveTransform::prepare(const RS_Entity
                 (step.second.x == 0 || step.second.y == 0 || std::abs(step.second.x) != std::abs(step.second.y));
             if (transported && (losesDefinition || sameCache(before, plain->getData()))) transported.reset();
             if (transported) {
-                apply(*transported, step);
+                if (!apply(*transported, step)) { result.failedStep = i; return result; }
                 if (!transported->hasEditableDefinition() || !sameCache(transported->getData(), plain->getData()))
                     transported.reset();
             }

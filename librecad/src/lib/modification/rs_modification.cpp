@@ -93,6 +93,28 @@ namespace {
                || static_cast<const RS_Insert&>(entity).lastSourceEditSucceeded();
     }
 
+    // Work on the already cloned tree. A refused spline transform must reject
+    // the clone rather than publish a partial group or remove its source.
+    bool scaleClone(RS_Entity& entity, const RS_Vector& center,
+                    const RS_Vector& factor, unsigned depth = 0) {
+        if (depth > 256) return false;
+        if (auto* spline = dynamic_cast<RS_Spline*>(&entity);
+            spline && !dynamic_cast<LC_OffsetCurve*>(&entity))
+            return spline->tryScale(center, factor);
+        if (entity.rtti() == RS2::EntityContainer) {
+            auto& container = static_cast<RS_EntityContainer&>(entity);
+            if (!(std::abs(factor.x) > RS_TOLERANCE &&
+                  std::abs(factor.y) > RS_TOLERANCE)) return true;
+            if (!container.isOwner()) return false;
+            for (auto* child : container)
+                if (child && !scaleClone(*child, center, factor, depth + 1)) return false;
+            container.calculateBorders();
+            return true;
+        }
+        entity.scale(center, factor);
+        return acceptedInsertSourceEdit(entity);
+    }
+
     // RS_Modification::trim() replaces what it trims by a copy it adds to the document, which is right only for
     // an entity the document holds itself. A segment of a polyline would leave a gap in it, and a line of a block
     // reference, dimension or spline would be freed by its owner when that rebuilds its lines, while the undo
@@ -1076,7 +1098,9 @@ RS_Entity* RS_Modification::getTransformedClone(const bool preview, const RS_Ent
         switch (step.kind) {
         case Kind::Move: clone->move(step.first); break;
         case Kind::Rotate: clone->rotate(step.first, step.scalar); break;
-        case Kind::Scale: clone->scale(step.first, step.second); break;
+        case Kind::Scale:
+            if (!scaleClone(*clone, step.first, step.second)) return nullptr;
+            break;
         case Kind::Mirror: clone->mirror(step.first, step.second); break;
         case Kind::Shear: clone->shear(step.scalar); break;
         case Kind::Reverse: clone->revertDirection(); break;
@@ -2461,20 +2485,23 @@ bool RS_Modification::scale(const RS_ScaleData& data, const QList<RS_Entity*>& e
     QList<RS_Entity*> transformedOriginals = entitiesList;
 
     // Create new entities
-    for (const RS_Entity* e : entitiesToScale) {
-        if (e != nullptr) {
-            for (int num = 1; num <= numberOfCopies; num++) {
-                const auto factor = RS_Math::pow(data.factor, num);
-                RS_Entity* clone = getTransformedClone(forPreviewOnly, e,
-                    {offsetTx::Step::scale(data.referencePoint, factor)}, std::abs(factor.x) != std::abs(factor.y));
-                if (!clone || !acceptedInsertSourceEdit(*clone)) {
-                    transformedOriginals.removeAll(const_cast<RS_Entity*>(e));
-                    delete clone;
-                    continue;
-                }
-                ctx += clone;
-            }
+    for (decltype(entitiesToScale.size()) index = 0; index < entitiesToScale.size(); ++index) {
+        const RS_Entity* e = entitiesToScale.at(index);
+        std::vector<std::unique_ptr<RS_Entity>> copies;
+        bool accepted = e != nullptr;
+        for (int num = 1; accepted && num <= numberOfCopies; ++num) {
+            const auto factor = RS_Math::pow(data.factor, num);
+            std::unique_ptr<RS_Entity> clone{getTransformedClone(forPreviewOnly, e,
+                {offsetTx::Step::scale(data.referencePoint, factor)}, std::abs(factor.x) != std::abs(factor.y))};
+            if (!clone || !acceptedInsertSourceEdit(*clone)) accepted = false;
+            else copies.push_back(std::move(clone));
         }
+        if (!accepted) {
+            // Temporary image/ellipse sources are not the original selection.
+            transformedOriginals.removeAll(entitiesList.at(index));
+            continue;
+        }
+        for (auto& copy : copies) ctx += copy.release();
     }
 
     // delete temporary entities created for scale

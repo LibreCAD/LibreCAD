@@ -2839,7 +2839,7 @@ TEST_CASE("Spline similarity scales fit tolerance without rebinding stale intent
                 REQUIRE_FALSE(spline.hasCurrentFitDefinition());
             }
             const auto before = spline.getData();
-            spline.scale({0, 0}, {xFactor, 10});
+            REQUIRE(spline.tryScale({0, 0}, {xFactor, 10}));
             const auto& actual = spline.getData();
             CHECK(spline.hasCurrentFitDefinition() == !stale);
             checkOutward(before.fitTolerance, 10.0, actual.fitTolerance);
@@ -2870,6 +2870,7 @@ TEST_CASE("Spline similarity scales fit tolerance without rebinding stale intent
             const auto count = spline.count();
             std::vector<const RS_Entity*> children(spline.begin(), spline.end());
             const double factor = overflow ? 2.0 : .25;
+            CHECK_FALSE(spline.tryScale({0, 0}, {factor, factor}));
             spline.scale({0, 0}, {factor, factor});
             CHECK(sameSplineDataBits(spline.getData(), before));
             CHECK(spline.hasCurrentFitDefinition());
@@ -2924,5 +2925,106 @@ TEST_CASE("Spline similarity scales fit tolerance without rebinding stale intent
         spline.scale({0, 0}, {1, 1});
         CHECK(sameSplineDataBits(spline.getData(), before));
         CHECK(spline.hasCurrentFitDefinition());
+    }
+}
+
+TEST_CASE("Spline transforms cannot revive a stale fit binding",
+          "[RS_Spline][fitpoints][transform-freshness]") {
+    const auto makeOpenData = [] {
+        RS_SplineData data{2, false};
+        data.controlPoints = {{0, 1}, {2, 3}, {4, 5}};
+        data.weights = {1, 2, 1};
+        data.knotslist = {0, 0, 0, 1, 1, 1};
+        data.fitPoints = {{1, 1}, {3, 3}};
+        data.fitTolerance = 0.125;
+        data.fitTangentsConstrained = true;
+        data.fitStartTangent = {1, 2};
+        data.fitEndTangent = {3, 4};
+        data.savedOpenKnots = {0, 0, 0, 1, 1, 1};
+        return data;
+    };
+    const auto exercise = [](const RS_SplineData& data, const auto& inverse,
+                             const auto& transform) {
+        for (const bool stale : {false, true}) {
+            INFO("stale=" << stale);
+            RS_Spline spline(nullptr, data);
+            REQUIRE(spline.validate());
+            REQUIRE(spline.hasCurrentFitDefinition());
+            const RS_SplineData original = spline.getData();
+            if (stale) {
+                inverse(spline.getData());
+                REQUIRE_FALSE(spline.hasCurrentFitDefinition());
+            }
+            transform(spline);
+            if (stale) {
+                CHECK(sameSplineDataBits(spline.getData(), original));
+                CHECK_FALSE(spline.hasCurrentFitDefinition());
+            } else {
+                CHECK(spline.hasCurrentFitDefinition());
+            }
+        }
+    };
+    const auto points = [](RS_SplineData& data, const auto& operation) {
+        for (auto& point : data.controlPoints) operation(point);
+        for (auto& point : data.fitPoints) operation(point);
+    };
+    const auto vectors = [&](RS_SplineData& data, const auto& operation) {
+        points(data, operation);
+        operation(data.fitStartTangent);
+        operation(data.fitEndTangent);
+    };
+    const RS_SplineData open = makeOpenData();
+    SECTION("move") {
+        exercise(open, [&](RS_SplineData& data) {
+            points(data, [](RS_Vector& point) { point -= RS_Vector{8, 4}; });
+        }, [](RS_Spline& spline) { spline.move({8, 4}); });
+    }
+    SECTION("scalar rotation normalizes signed zero") {
+        exercise(open, [](RS_SplineData& data) {
+            data.controlPoints[0].x = -0.0;
+        }, [](RS_Spline& spline) { spline.rotate({0, 0}, 0.0); });
+    }
+    SECTION("vector rotation") {
+        exercise(open, [&](RS_SplineData& data) {
+            vectors(data, [](RS_Vector& point) { point.rotate(RS_Vector{0, -1}); });
+        }, [](RS_Spline& spline) { spline.rotate({0, 0}, RS_Vector{0, 1}); });
+    }
+    SECTION("shear") {
+        exercise(open, [&](RS_SplineData& data) {
+            vectors(data, [](RS_Vector& point) { point.shear(-0.5); });
+        }, [](RS_Spline& spline) { spline.shear(0.5); });
+    }
+    SECTION("mirror") {
+        exercise(open, [&](RS_SplineData& data) {
+            vectors(data, [](RS_Vector& point) { std::swap(point.x, point.y); });
+        }, [](RS_Spline& spline) { spline.mirror({0, 0}, {1, 1}); });
+    }
+    const auto reverseData = [](RS_SplineData& data) {
+        const auto reverseKnots = [](std::vector<double>& knots) {
+            if (knots.empty()) return;
+            const double sum = knots.front() + knots.back();
+            std::reverse(knots.begin(), knots.end());
+            for (double& knot : knots) knot = sum - knot;
+        };
+        std::reverse(data.controlPoints.begin(), data.controlPoints.end());
+        std::reverse(data.weights.begin(), data.weights.end());
+        std::reverse(data.fitPoints.begin(), data.fitPoints.end());
+        std::swap(data.fitStartTangent, data.fitEndTangent);
+        data.fitStartTangent *= -1.0;
+        data.fitEndTangent *= -1.0;
+        reverseKnots(data.knotslist);
+        reverseKnots(data.savedOpenKnots);
+    };
+    SECTION("reverse open") {
+        exercise(open, reverseData, [](RS_Spline& spline) { spline.revertDirection(); });
+    }
+    SECTION("reverse wrapped") {
+        RS_SplineData wrapped = makeCanonicalWrappedData();
+        wrapped.fitPoints = {{1, 1}, {2, 3}, {4, 5}};
+        wrapped.fitTangentsConstrained = true;
+        wrapped.fitStartTangent = {1, 2};
+        wrapped.fitEndTangent = {3, 4};
+        wrapped.savedOpenKnots = {0, 0, 0, 1, 1, 1};
+        exercise(wrapped, reverseData, [](RS_Spline& spline) { spline.revertDirection(); });
     }
 }

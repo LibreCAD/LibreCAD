@@ -18,6 +18,7 @@
 #include "lc_action_draw_line_parallel_through.h"
 #include "lc_action_modify_offset.h"
 #include "lc_action_modify_revert_direction.h"
+#include "lc_action_modify_scale.h"
 #include "lc_action_spline_add_point.h"
 #include "lc_action_spline_append_point.h"
 #include "lc_action_spline_modify_explode.h"
@@ -269,6 +270,19 @@ public:
     }
 };
 
+class ScaleProbe final : public LC_ActionModifyScale {
+public:
+    explicit ScaleProbe(LC_ActionContext* context) : LC_ActionModifyScale(context) {}
+    bool run(const QList<RS_Entity*>& entities, const double factor, LC_DocumentModificationBatch& batch) {
+        m_selectedEntities = entities;
+        setExplicitFactor(true); // Selecting the reference point does not trigger the action.
+        onCoordinateEvent(SetReferencePoint, false, {0, 0});
+        setIsotropicScaling(true);
+        setFactorX(factor);
+        return doTriggerModifications(batch);
+    }
+};
+
 class ExplodeProbe final : public LC_ActionSplineExplode {
 public:
     explicit ExplodeProbe(LC_ActionContext* context) : LC_ActionSplineExplode(context) {
@@ -507,6 +521,62 @@ TEST_CASE("F actions parallel callbacks report actual native refusal without cla
     CHECK_FALSE(through.doTriggerModifications(b.batch));
     CHECK(b.batch.entitiesToAdd.isEmpty());
     CHECK_FALSE(curve->isDeleted());
+}
+
+TEST_CASE("Scale action reports whether native transformation was staged",
+          "[lc-offsetcurve][f-actions][scale][refusal]") {
+    Drawing drawing;
+    auto* curve = native(drawing);
+    const Source before(*curve);
+    SECTION("Refused scale reports failure and leaves the source untouched") {
+        ScaleProbe action(&drawing.context);
+        Pending pending;
+        CHECK_FALSE(action.run({curve}, std::numeric_limits<double>::infinity(), pending.batch));
+        CHECK(pending.batch.entitiesToAdd.isEmpty());
+        CHECK(pending.batch.entitiesToDelete.isEmpty());
+        CHECK_FALSE(curve->isDeleted());
+        before.check();
+    }
+    SECTION("Accepted scale reports success and stages a replacement") {
+        ScaleProbe action(&drawing.context);
+        Pending pending;
+        REQUIRE(action.run({curve}, 2.0, pending.batch));
+        REQUIRE(pending.batch.entitiesToAdd.size() == 1);
+        CHECK(pending.batch.entitiesToDelete.contains(curve));
+        CHECK_FALSE(curve->isDeleted());
+        before.check();
+    }
+}
+
+TEST_CASE("Scale action reports unrepresentable spline fit tolerance",
+          "[lc-offsetcurve][f-actions][scale][refusal]") {
+    Drawing drawing;
+    for (const bool overflow : {false, true}) {
+        INFO("overflow=" << overflow);
+        RS_SplineData data{1, false};
+        data.controlPoints = {{0, 0}, {2, 0}};
+        data.knotslist = {0, 0, 1, 1};
+        data.weights = {1, 1};
+        data.fitPoints = {{0, 0}, {1, .05}, {2, 0}};
+        data.fitTolerance = overflow ? std::numeric_limits<double>::max()
+                                     : std::numeric_limits<double>::denorm_min();
+        auto* spline = new RS_Spline(&drawing.graphic, data);
+        drawing.graphic.addEntity(spline);
+        const auto fingerprint = RS_Spline::geometryFingerprint(spline->getData());
+        const auto low = spline->getMin(), high = spline->getMax();
+        const auto count = spline->count();
+        ScaleProbe action(&drawing.context);
+        Pending pending;
+        CHECK_FALSE(action.run({spline}, overflow ? 2.0 : .25, pending.batch));
+        CHECK(pending.batch.entitiesToAdd.isEmpty());
+        CHECK(pending.batch.entitiesToDelete.isEmpty());
+        CHECK_FALSE(spline->isDeleted());
+        CHECK(RS_Spline::geometryFingerprint(spline->getData()) == fingerprint);
+        CHECK(spline->hasCurrentFitDefinition());
+        point(spline->getMin(), low);
+        point(spline->getMax(), high);
+        CHECK(spline->count() == count);
+    }
 }
 
 TEST_CASE("F actions through mouse picking resolves the native owner", "[lc-offsetcurve][f-actions][parallel][actions]") {

@@ -591,3 +591,137 @@ TEST_CASE("Cut only deletes sources whose staged clipboard copies were actually 
     CHECK_FALSE(borrowed->isDeleted()); CHECK(borrowed->isSelected()); before.check(); borrowedBefore.check();
     borrowed->clear();
 }
+
+TEST_CASE("Scale rejects unrepresentable spline tolerance without publishing a partial source",
+          "[modification][spline][scale-tolerance]") {
+    const auto makeFit = [](RS_EntityContainer* parent, double tolerance) {
+        RS_SplineData data{1, false};
+        data.controlPoints = {{0, 0}, {2, 0}};
+        data.weights = {1, 1};
+        data.knotslist = {0, 0, 1, 1};
+        data.fitPoints = {{0, 0}, {1, .05}, {2, 0}};
+        data.fitTolerance = tolerance;
+        data.fitTangentsConstrained = true;
+        data.fitStartTangent = {1, 0}; data.fitEndTangent = {1, 0};
+        return std::make_unique<RS_Spline>(parent, data);
+    };
+    for (const bool preview : {false, true}) {
+        SECTION("a refused spline leaves an independent selected line transformable") {
+            Drawing drawing; auto splineOwner = makeFit(&drawing.graphic, std::numeric_limits<double>::max());
+            auto* spline = splineOwner.release(); drawing.graphic.addEntity(spline);
+            auto* line = new RS_Line(&drawing.graphic, {1, 1}, {2, 1}); drawing.graphic.addEntity(line);
+            const SourceState before{*spline}, lineBefore{*line}; Pending pending;
+            RS_ScaleData data; data.referencePoint = {0, 0}; data.factor = {2, 2};
+            REQUIRE(RS_Modification::scale(data, {spline, line}, preview, pending.ctx));
+            REQUIRE(pending.ctx.entitiesToAdd.size() == 1);
+            const auto* result = dynamic_cast<const RS_Line*>(pending.ctx.entitiesToAdd.front()); REQUIRE(result);
+            CHECK(identical(result->getStartpoint(), RS_Vector{2, 2}));
+            CHECK_FALSE(pending.ctx.entitiesToDelete.contains(spline));
+            CHECK(pending.ctx.entitiesToDelete.contains(line));
+            before.check(); lineBefore.check();
+        }
+        SECTION("later copy refusal discards earlier copies and retains the original") {
+            Drawing drawing; auto splineOwner = makeFit(&drawing.graphic, std::numeric_limits<double>::max()/3.0);
+            auto* spline = splineOwner.release(); drawing.graphic.addEntity(spline);
+            const SourceState before{*spline}; Pending pending;
+            RS_ScaleData data; data.referencePoint = {0, 0}; data.factor = {2, 2};
+            data.multipleCopies = true; data.number = 2;
+            CHECK_FALSE(RS_Modification::scale(data, {spline}, preview, pending.ctx));
+            CHECK(pending.ctx.entitiesToAdd.empty()); CHECK(pending.ctx.entitiesToDelete.empty());
+            before.check();
+        }
+        SECTION("ordinary nested groups reject the whole staged clone") {
+            Drawing drawing; auto* group = new RS_EntityContainer(&drawing.graphic); drawing.graphic.addEntity(group);
+            auto* nested = new RS_EntityContainer(group); group->addEntity(nested);
+            auto* line = new RS_Line(nested, {1, 1}, {2, 1}); nested->addEntity(line);
+            auto splineOwner = makeFit(nested, std::numeric_limits<double>::max());
+            auto* spline = splineOwner.release(); nested->addEntity(spline);
+            const SourceState groupBefore{*group}, nestedBefore{*nested}, lineBefore{*line}, splineBefore{*spline};
+            Pending pending; RS_ScaleData data; data.referencePoint = {0, 0}; data.factor = {2, 2};
+            CHECK_FALSE(RS_Modification::scale(data, {group}, preview, pending.ctx));
+            CHECK(pending.ctx.entitiesToAdd.empty()); CHECK(pending.ctx.entitiesToDelete.empty());
+            groupBefore.check(); nestedBefore.check(); lineBefore.check(); splineBefore.check();
+        }
+        SECTION("ordinary high-degree spline groups remain supported") {
+            Drawing drawing; auto* group = new RS_EntityContainer(&drawing.graphic); drawing.graphic.addEntity(group);
+            RS_SplineData data{6, false};
+            data.controlPoints = {{0, 0}, {1, 1}, {2, 1}, {3, 0}, {4, 1}, {5, 1}, {6, 0}};
+            data.weights.assign(7, 1.0); data.knotslist = {0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1};
+            auto* spline = new RS_Spline(group, data); group->addEntity(spline);
+            REQUIRE(spline->validate()); const SourceState before{*spline};
+            Pending pending; RS_ScaleData scale; scale.referencePoint = {0, 0}; scale.factor = {2, 2};
+            REQUIRE(RS_Modification::scale(scale, {group}, preview, pending.ctx));
+            REQUIRE(pending.ctx.entitiesToAdd.size() == 1);
+            const auto* actualGroup = dynamic_cast<const RS_EntityContainer*>(pending.ctx.entitiesToAdd.front()); REQUIRE(actualGroup);
+            const auto* actual = dynamic_cast<const RS_Spline*>(actualGroup->entityAt(0)); REQUIRE(actual);
+            CHECK(actual->getData().degree == 6);
+            CHECK(identical(actual->getData().controlPoints[1], RS_Vector{2, 2}));
+            before.check();
+        }
+        SECTION("native staging rejects a refused ordinary sibling without publishing") {
+            Drawing drawing; auto* group = new RS_EntityContainer(&drawing.graphic); drawing.graphic.addEntity(group);
+            auto nativeOwner = native(group); auto* nativeSpline = nativeOwner.release(); group->addEntity(nativeSpline);
+            auto splineOwner = makeFit(group, std::numeric_limits<double>::max());
+            auto* spline = splineOwner.release(); group->addEntity(spline);
+            const SourceState groupBefore{*group}, nativeBefore{*nativeSpline}, splineBefore{*spline};
+            Pending pending; RS_ScaleData data; data.referencePoint = {0, 0}; data.factor = {2, 2};
+            CHECK_FALSE(RS_Modification::scale(data, {group}, preview, pending.ctx));
+            CHECK(pending.ctx.entitiesToAdd.empty()); CHECK(pending.ctx.entitiesToDelete.empty());
+            groupBefore.check(); nativeBefore.check(); splineBefore.check();
+        }
+        SECTION("native scale remains routed through its own transform") {
+            Drawing drawing; auto nativeOwner = native(&drawing.graphic);
+            auto* nativeSpline = nativeOwner.release(); drawing.graphic.addEntity(nativeSpline);
+            const SourceState before{*nativeSpline};
+            CHECK_FALSE(static_cast<RS_Spline*>(nativeSpline)->tryScale({0, 0}, {2, 2}));
+            before.check(); Pending pending; RS_ScaleData data;
+            data.referencePoint = {0, 0}; data.factor = {2, 2};
+            REQUIRE(RS_Modification::scale(data, {nativeSpline}, preview, pending.ctx));
+            REQUIRE(pending.ctx.entitiesToAdd.size() == 1);
+            const auto* result = dynamic_cast<const RS_Spline*>(pending.ctx.entitiesToAdd.front()); REQUIRE(result);
+            CHECK(result->getData().controlPoints.front().distanceTo(
+                nativeSpline->getData().controlPoints.front()*2.0) < 1e-10);
+            before.check();
+        }
+    }
+}
+
+TEST_CASE("Mixed scale refusal preserves the source through document undo and redo",
+          "[modification][spline][scale-tolerance][undo]") {
+    Drawing drawing;
+    RS_SplineData fit{1, false};
+    fit.controlPoints = {{0, 0}, {2, 0}};
+    fit.weights = {1, 1}; fit.knotslist = {0, 0, 1, 1};
+    fit.fitPoints = {{0, 0}, {1, .05}, {2, 0}};
+    fit.fitTolerance = std::numeric_limits<double>::max();
+    fit.fitTangentsConstrained = true;
+    fit.fitStartTangent = {1, 0}; fit.fitEndTangent = {1, 0};
+    auto* spline = new RS_Spline(&drawing.graphic, fit); drawing.graphic.addEntity(spline);
+    auto* line = new RS_Line(&drawing.graphic, {1, 1}, {2, 1}); drawing.graphic.addEntity(line);
+    const SourceState splineBefore{*spline}, lineBefore{*line};
+    QList<RS_Entity*> additions, deletions;
+    RS_ScaleData scale; scale.referencePoint = {0, 0}; scale.factor = {2, 2};
+    REQUIRE(drawing.modify([&](LC_DocumentModificationBatch& ctx) {
+        const bool result = RS_Modification::scale(scale, {spline, line}, false, ctx);
+        additions = ctx.entitiesToAdd; deletions = ctx.entitiesToDelete;
+        return result;
+    }));
+    REQUIRE(additions.size() == 1); REQUIRE(deletions == QList<RS_Entity*>{line});
+    auto* scaled = dynamic_cast<RS_Line*>(additions.front()); REQUIRE(scaled);
+    CHECK(identical(scaled->getStartpoint(), RS_Vector{2, 2}));
+    CHECK(identical(scaled->getEndpoint(), RS_Vector{4, 2}));
+    CHECK_FALSE(spline->isDeleted()); CHECK(line->isDeleted()); CHECK_FALSE(scaled->isDeleted());
+    REQUIRE(drawing.live().size() == 2); CHECK(drawing.live().contains(spline)); CHECK(drawing.live().contains(scaled));
+    splineBefore.check();
+
+    REQUIRE(drawing.graphic.undo());
+    CHECK_FALSE(spline->isDeleted()); CHECK_FALSE(line->isDeleted()); CHECK(scaled->isDeleted());
+    REQUIRE(drawing.live().size() == 2); CHECK(drawing.live().contains(spline)); CHECK(drawing.live().contains(line));
+    splineBefore.check(); lineBefore.check();
+
+    REQUIRE(drawing.graphic.redo());
+    CHECK_FALSE(spline->isDeleted()); CHECK(line->isDeleted()); CHECK_FALSE(scaled->isDeleted());
+    REQUIRE(drawing.live().size() == 2); CHECK(drawing.live().contains(spline)); CHECK(drawing.live().contains(scaled));
+    CHECK(identical(scaled->getStartpoint(), RS_Vector{2, 2}));
+    CHECK(identical(scaled->getEndpoint(), RS_Vector{4, 2})); splineBefore.check();
+}

@@ -251,6 +251,8 @@ public:
 
   /** Scale by factor */
   void scale(const RS_Vector &center, const RS_Vector &factor) override;
+  /** Scale an ordinary spline, reporting refusal before a tolerance overflow/underflow. */
+  bool tryScale(const RS_Vector &center, const RS_Vector &factor);
 
   /** Shear by factor */
   RS_Entity &shear(double k) override;
@@ -499,6 +501,8 @@ private:
 
   /** Rebind fit metadata only after operations that knowingly transform both representations. */
   void bindFitDefinitionToCurrentData() noexcept;
+  /** Preserve the pre-transform freshness decision across a full data transform. */
+  void updateFitDefinitionFreshnessAfterTransform(bool wasCurrent) noexcept;
 
   /**
    * Container for position + exact analytical 1st + 2nd derivatives
