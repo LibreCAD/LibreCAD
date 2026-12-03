@@ -7,6 +7,7 @@
 #include "lc_offsetcurvepublication.h"
 #include "lc_offsetcurveeditsnapshot.h"
 #include "lc_offsetbatchpreparation.h"
+#include "../../../../offset_worker/lc_offsetworkerrequest.h"
 #include "lc_splinepoints.h"
 #include "lc_parabola.h"
 #include "rs_spline.h"
@@ -280,6 +281,118 @@ TEST_CASE("Offset source snapshots seal every fit constraint field",
             CHECK(f.graphic.countUndoCycles() == 0);
             CHECK(f.graphic.count() == 1);
         }
+    }
+}
+
+TEST_CASE("Offset source capture and worker requests characterize spline fit binding",
+          "[lc-offsetcurve][creation-sources][fit-binding][characterization]") {
+    namespace req = LC_OffsetWorkerRequest;
+    // Binding freshness is entity state, not present in RS_SplineData. These
+    // observations document today's boundaries, without choosing fit authority.
+    for (int mutation = 0; mutation != 3; ++mutation) {
+        CAPTURE(mutation);
+        Fixture f;
+        RS_SplineData data{2, false};
+        data.controlPoints = {{0,0}, {1,2}, {2,0}};
+        data.knotslist = {0,0,0,1,1,1};
+        data.weights = {1,1,1};
+        data.fitPoints = {{0,0}, {2,0}};
+        data.fitTolerance = 0.125;
+        data.fitTangentsConstrained = true;
+        data.fitStartTangent = {1,2};
+        data.fitEndTangent = {1,-2};
+        auto* original = new RS_Spline(&f.graphic, data);
+        original->setLayer(f.graphic.getActiveLayer());
+        f.graphic.addEntity(original);
+        REQUIRE(original->hasCurrentFitDefinition());
+        if (mutation == 1) original->getData().controlPoints[1].y += 0.5;
+        if (mutation == 2) original->getData().fitEndTangent.x += 0.25;
+        const bool current = mutation == 0;
+        REQUIRE(original->hasCurrentFitDefinition() == current);
+        const auto fingerprint = RS_Spline::geometryFingerprint(original->getData());
+        const auto minimum = original->getMin(), maximum = original->getMax();
+        const auto* originalChild = original->entityAt(0);
+        const auto baseline = req::Values::encodeSourceGeometry(LC_OffsetSourceGeometry{original->getData()});
+        REQUIRE(baseline);
+
+        auto snapshot = LC_OffsetCreationSources::capture(f.graphic, {original});
+        REQUIRE(snapshot); REQUIRE(snapshot->matches(f.graphic));
+        REQUIRE(snapshot->sources().size() == 1);
+        const auto* frozen = dynamic_cast<const RS_Spline*>(snapshot->sources().front());
+        REQUIRE(frozen); CHECK(frozen != original);
+        CHECK(frozen->hasCurrentFitDefinition() == current);
+        auto workerCopy = snapshot->cloneWorkerSource(0);
+        const auto* workerSpline = dynamic_cast<const RS_Spline*>(workerCopy.get());
+        REQUIRE(workerSpline); CHECK(workerSpline->hasCurrentFitDefinition() == current);
+        CHECK(RS_Spline::geometryFingerprint(workerSpline->getData()) == fingerprint);
+        CHECK(req::Values::encodeSourceGeometry(LC_OffsetSourceGeometry{workerSpline->getData()}) == baseline);
+
+        // A newly constructed spline with identical data is current even if
+        // the original and both clone paths are stale.
+        RS_Spline sameData{nullptr, original->getData()};
+        CHECK(sameData.hasCurrentFitDefinition());
+        CHECK(req::Values::encodeSourceGeometry(LC_OffsetSourceGeometry{sameData.getData()}) == baseline);
+        const auto typed = LC_OffsetSourceGeometry::captureForGeneration(*workerSpline);
+        REQUIRE(typed); CHECK(req::Values::encodeSourceGeometry(*typed) == baseline);
+        auto materialized = typed->makeGenerationEntity();
+        const auto* typedSpline = dynamic_cast<const RS_Spline*>(materialized.get());
+        REQUIRE(typedSpline); CHECK(typedSpline->hasCurrentFitDefinition());
+        CHECK(RS_Spline::geometryFingerprint(typedSpline->getData()) == fingerprint);
+
+        RS_OffsetData offset;
+        offset.coord = {1, 3}; offset.sideFallback = {1, 3};
+        offset.distance = 0.25; offset.number = 1;
+        offset.multipleCopies = true; offset.keepOriginals = true;
+        LC_OffsetBatchPreparation prepared{offset, snapshot->sources(), false, {}};
+        LC_DocumentModificationBatch batch;
+        REQUIRE_FALSE(prepared.advance(batch));
+        CHECK(prepared.pendingSource() == frozen);
+        auto request = prepared.request({71, 73, 79, 83});
+        REQUIRE(request);
+        const auto* produce = std::get_if<req::Produce>(&request->operation);
+        REQUIRE(produce);
+        const auto* raw = std::get_if<RS_SplineData>(&produce->source);
+        REQUIRE(raw);
+        CHECK(req::Values::encodeSourceGeometry(LC_OffsetSourceGeometry{*raw}) == baseline);
+        const auto wire = req::encode(*request); REQUIRE(wire);
+        const auto decoded = req::decode(*wire); REQUIRE(decoded);
+        const auto* decodedProduce = std::get_if<req::Produce>(&decoded->operation);
+        REQUIRE(decodedProduce);
+        const auto* decodedRaw = std::get_if<RS_SplineData>(&decodedProduce->source);
+        REQUIRE(decodedRaw);
+        CHECK(decodedRaw->controlPoints == original->getData().controlPoints);
+        CHECK(decodedRaw->fitPoints == original->getData().fitPoints);
+        CHECK(decodedRaw->fitTolerance == RS_SplineData{}.fitTolerance);
+        CHECK_FALSE(decodedRaw->fitTangentsConstrained);
+        CHECK(decodedRaw->fitStartTangent == RS_Vector(0,0));
+        CHECK(decodedRaw->fitEndTangent == RS_Vector(0,0));
+        // The raw worker path assigns this value to an initially unbound shell.
+        RS_Spline workerShell{nullptr, RS_SplineData{}};
+        workerShell.getData() = *decodedRaw;
+        CHECK_FALSE(workerShell.hasCurrentFitDefinition());
+
+        // Typed source requests retain the four fit fields but still cannot
+        // distinguish stale binding from a current object with the same data.
+        const req::Request typedRequest{{71,73,79,83},
+            req::GenerateSource{LC_OffsetSourceDefinition{*typed, .25, 1e-4, false}, {}}};
+        const auto typedWire = req::encode(typedRequest); REQUIRE(typedWire);
+        const auto typedDecoded = req::decode(*typedWire); REQUIRE(typedDecoded);
+        const auto* operation = std::get_if<req::GenerateSource>(&typedDecoded->operation);
+        REQUIRE(operation);
+        CHECK(req::Values::encodeSourceGeometry(operation->definition.source) == baseline);
+        auto typedRoundTrip = operation->definition.source.makeGenerationEntity();
+        const auto* roundTripSpline = dynamic_cast<const RS_Spline*>(typedRoundTrip.get());
+        REQUIRE(roundTripSpline); CHECK(roundTripSpline->hasCurrentFitDefinition());
+        CHECK(RS_Spline::geometryFingerprint(roundTripSpline->getData()) == fingerprint);
+
+        CHECK(original->hasCurrentFitDefinition() == current);
+        CHECK(original->entityAt(0) == originalChild);
+        CHECK(original->getMin() == minimum); CHECK(original->getMax() == maximum);
+        CHECK(f.graphic.countUndoCycles() == 0); CHECK(f.graphic.count() == 1);
+        CHECK(snapshot->matches(f.graphic));
+        original->getData().fitTolerance *= 2; // Simulate a callback edit.
+        CHECK_FALSE(snapshot->matches(f.graphic));
+        CHECK(req::Values::encodeSourceGeometry(LC_OffsetSourceGeometry{frozen->getData()}) == baseline);
     }
 }
 
