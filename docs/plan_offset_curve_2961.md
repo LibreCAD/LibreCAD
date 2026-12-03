@@ -3021,6 +3021,15 @@ The preceding exact-SHA receipts below remain historical; this replay and its
 upstream integration require their own candidate checks and platform CI.
 Progress remains 26/63 (41.3%) and 7/21 gates (33.3%).
 
+The incremental macOS Release build on published candidate
+`5cce5bca76da3701097c7cc98eb73b4846173d9b` passed the upstream Quick
+Selection line-type selection `[gui][linetype][dialog]` with 213 assertions
+across 6 cases. Build log `/private/tmp/offset3193-944-quickselection-build.log`
+SHA-256 `f0f79fc0b615414fec1e868adf6ef0d687486839386e4dca5e5f3b6a1edbde07`;
+test log `/private/tmp/offset3193-944-quickselection-test.log` SHA-256
+`a0dc179776f9916e7e6b7244165eb2f10de5429f8f046af225973e2910a583db`.
+This is a focused integration result, not final platform qualification.
+
 **Previous rebase:**
 
 The local PR candidate was rebased from old tip
