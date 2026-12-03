@@ -308,6 +308,10 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `096ad1b94b9dad6c54c5fe1290b826142ce42cd1` / `d842a9737498a083c52f86abe064188176e0f9f7` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded exact-commit native binding qualification; no milestone or subplan changed. |
 | `b3a655e2c4dffbaffc44fc9ad5baa5b60cfa76d1` / `096ad1b94b9dad6c54c5fe1290b826142ce42cd1` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Guards native wrapped spline staging and corrects the preceding reversal regression. Exact-commit Release and scoped sanitizer results are below; no milestone or subplan changed. |
 
+
+| `ccaaa4c6e3637fffb2856e6584f35ba7c8768431` / `b3a655e2c4dffbaffc44fc9ad5baa5b60cfa76d1` — evidence and readiness update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded native staging qualification and refreshed the implementation queue and release acceptance; no milestone or subplan changed. |
+| `75aeb929198fb9e7e977b1d5f6f2420ea2222f81` / `ccaaa4c6e3637fffb2856e6584f35ba7c8768431` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Guards general wrapped spline construction and helper calls for mismatched weight arrays; exact-commit checks are below. No milestone or subplan changed. |
+
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
 results subsequently qualified S3.b. The S3.c regression commit
@@ -594,7 +598,7 @@ are documented.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the code/test baseline for this update is `b3a655e2c4dffbaffc44fc9ad5baa5b60cfa76d1`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the code/test baseline for this update is `75aeb929198fb9e7e977b1d5f6f2420ea2222f81`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
 | B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b baseline is qualified; A1.b/c and A3.a are recorded before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
@@ -1306,6 +1310,24 @@ wrapping paths. Other mutable-data operations and the authority matrix are not
 qualified by this slice. Exact-commit evidence follows; no milestone or
 subplan is credited.
 
+**General wrapped-spline exact-commit receipt:** code/test SHA
+`75aeb929198fb9e7e977b1d5f6f2420ea2222f81`, parent
+`ccaaa4c6e3637fffb2856e6584f35ba7c8768431`. The `[RS_Spline]` selection
+passed 6,572 assertions / 54 cases in both Release and scoped ASan/UBSan;
+`[lc-offsetcurve][native]` passed 5,139 / 33 in both. Registered Release
+wrapped-weight CTest passed 1/1. Sanitizer leak detection was disabled and
+halt-on-error enabled. Release/sanitizer spline log SHA-256:
+`08624ed8f87ad01b1e0697191c5e511bce5eab8b15d09885e64f50aeb46caa2d`,
+`a61fa887ea2488bd39fa21323ab7fd139a1ab075dc38ce577d0841bec8dcdb7e`;
+native logs:
+`f3827579eb167862ba467ec2677cd749332ee8f98b3495809e1cc3dd974b5b0e`,
+`c65705467130396648a3c1ad9d5ebcab7ac9072f27d6209c4dda3f3802c6724f`;
+CTest log `f8a267d1fea42b857cd0dbfa519ef0c3aff82d3bea84e2d83a730197ba9dadb3`.
+Spline runner Release/sanitizer hashes:
+`dc74556ef59ac0cf03ccda5f5e7e3e97611c79db3eecbc2ee2376cae6ba7ed89`,
+`480c4ebe5a3755ad6a8810d929fd305e996cf82b8f340c4e87a972c6a7308d63`.
+The new CTest's Linux and Windows CI outcomes remain pending.
+
 **High-origin budget planning:** a scratch arithmetic proof checks exact source
 subtraction and compares `local budget + max control L1 reconstruction error`
 against a world budget with exact rationals for positive-weight spline and line
@@ -1337,8 +1359,8 @@ evidence invalidated by the changed code, workflow, input or environment.
 ### Current-codebase micro-plan for the first implementation wave
 
 The code/test baseline for this update is
-`b3a655e2c4dffbaffc44fc9ad5baa5b60cfa76d1`, following plan head
-`096ad1b94b9dad6c54c5fe1290b826142ce42cd1`. Later commits must update this
+`75aeb929198fb9e7e977b1d5f6f2420ea2222f81`, following plan head
+`ccaaa4c6e3637fffb2856e6584f35ba7c8768431`. Later commits must update this
 anchor when their evidence changes the handoff.
 The tracked cache and mixed-fit witnesses, unchanged-file mixed-fit persistence,
 stale-binding DXF coverage, and cache cross-platform qualification are in the
