@@ -1891,26 +1891,164 @@ TEST_CASE("Specialized definition INSERT cache is refused before publication",
     CHECK(clipboard->findBlock("SpecializedDefinitionLeaf") == nullptr);
 }
 
-TEST_CASE("Finite cached self-reference is refused without publishing its definition",
-          "[copy][paste][insert][staging][definition-disabled-cache]") {
+TEST_CASE("Finite cached self-reference survives copy paste and source closure",
+          "[copy][paste][insert][staging][definition-disabled-cache][finite-cycle]") {
+    Drawing destination;
+    {
+        Drawing source;
+        auto* layer = new RS_Layer("FiniteCacheLayer");
+        source.m_graphic.addLayer(layer);
+        auto* self = source.addBlock("FiniteCacheSelf", [](RS_Block&) {});
+        auto* definition = new RS_Insert(self,
+            RS_InsertData("FiniteCacheSelf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0},
+                          source.m_graphic.getBlockList(), RS2::NoUpdate));
+        definition->setUpdateEnabled(false);
+        auto* definitionLine = new RS_Line(definition, {1, 0}, {2, 0});
+        definitionLine->setLayer(layer);
+        definition->addEntity(definitionLine);
+        self->addEntity(definition);
+        source.addBlock("FiniteCacheRoot", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+        });
+        auto* root = source.addInsert("FiniteCacheRoot", {0, 0}, 0);
+        root->setUpdateEnabled(false);
+        root->clear();
+        auto* cache = new RS_Insert(root,
+            RS_InsertData("FiniteCacheSelf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0},
+                          source.m_graphic.getBlockList(), RS2::NoUpdate));
+        cache->setUpdateEnabled(false);
+        auto* cachedLine = new RS_Line(cache, {3, 0}, {4, 0});
+        cachedLine->setLayer(layer);
+        cache->addEntity(cachedLine);
+        root->addEntity(cache);
+        source.m_graphic.select(QList<RS_Entity*>{root}, true);
+        QList<RS_Entity*> selected{root};
+        REQUIRE(LC_CopyUtils::copy({1, 0}, selected, &source.m_graphic).size() == 1);
+        CHECK(root->entityAt(0) == cache);
+        CHECK(definition->entityAt(0) == definitionLine);
+        auto* clipboard = RS_Clipboard::instance()->getGraphic();
+        auto* copiedSelf = clipboard->findBlock("FiniteCacheSelf");
+        REQUIRE(copiedSelf);
+        auto* copiedDefinition = dynamic_cast<RS_Insert*>(copiedSelf->entityAt(0));
+        REQUIRE(copiedDefinition);
+        CHECK_FALSE(copiedDefinition->isUpdateEnabled());
+        CHECK(copiedDefinition->getData().blockSource == clipboard->getBlockList());
+        REQUIRE(copiedDefinition->count() == 1);
+        CHECK(copiedDefinition->entityAt(0)->getLayer(false) == clipboard->findLayer("FiniteCacheLayer"));
+    }
+    destination.paste(LC_CopyUtils::RS_PasteData({10, 20}, 2, M_PI / 2.0));
+    auto pasted = destination.live(RS2::EntityInsert);
+    REQUIRE(pasted.size() == 1);
+    auto* root = dynamic_cast<RS_Insert*>(pasted.front());
+    REQUIRE(root);
+    REQUIRE(root->count() == 1);
+    auto* cache = dynamic_cast<RS_Insert*>(root->entityAt(0));
+    REQUIRE(cache);
+    auto* copiedSelf = destination.m_graphic.findBlock("FiniteCacheSelf");
+    REQUIRE(copiedSelf);
+    auto* definition = dynamic_cast<RS_Insert*>(copiedSelf->entityAt(0));
+    REQUIRE(definition);
+    RS_Clipboard::instance()->clear();
+    CHECK_FALSE(root->isUpdateEnabled());
+    CHECK_FALSE(cache->isUpdateEnabled());
+    CHECK_FALSE(definition->isUpdateEnabled());
+    CHECK(cache->getData().blockSource == destination.m_graphic.getBlockList());
+    CHECK(definition->getData().blockSource == destination.m_graphic.getBlockList());
+    REQUIRE(definition->count() == 1);
+    CHECK(definition->entityAt(0)->getLayer(false) == destination.m_graphic.findLayer("FiniteCacheLayer"));
+    REQUIRE(cache->count() == 1);
+    CHECK(cache->entityAt(0)->getLayer(false) == destination.m_graphic.findLayer("FiniteCacheLayer"));
+    const auto segments = linesOf(cache);
+    REQUIRE(segments.size() == 1);
+    CHECK(near(segments[0].first.x, 10));
+    CHECK(near(segments[0].first.y, 24));
+    CHECK(near(segments[0].second.x, 10));
+    CHECK(near(segments[0].second.y, 26));
+    REQUIRE(destination.m_graphic.undo());
+    CHECK(root->isDeleted());
+    REQUIRE(destination.m_graphic.redo());
+    CHECK_FALSE(root->isDeleted());
+    REQUIRE(cache->count() == 1);
+    CHECK(cache->entityAt(0)->getLayer(false) == destination.m_graphic.findLayer("FiniteCacheLayer"));
+}
+
+TEST_CASE("Enabled cyclic INSERT expansion refuses before publishing definitions",
+          "[copy][paste][insert][staging][definition-disabled-cache][finite-cycle]") {
+    for (const bool enabledDefinition : {false, true}) {
+        INFO("enabledDefinition=" << enabledDefinition);
+        Drawing source;
+        auto* self = source.addBlock("UnsafeCycleSelf", [](RS_Block&) {});
+        auto* definition = new RS_Insert(self,
+            RS_InsertData("UnsafeCycleSelf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0},
+                          source.m_graphic.getBlockList(), RS2::NoUpdate));
+        definition->setUpdateEnabled(enabledDefinition);
+        definition->addEntity(new RS_Line(definition, {1, 0}, {2, 0}));
+        self->addEntity(definition);
+        source.addBlock("UnsafeCycleRoot", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+        });
+        RS_Insert* root = nullptr;
+        if (enabledDefinition) {
+            root = source.addInsert("UnsafeCycleRoot", {0, 0}, 0);
+            root->setUpdateEnabled(false);
+            root->clear();
+            auto* cache = new RS_Insert(root,
+                RS_InsertData("UnsafeCycleSelf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0},
+                              source.m_graphic.getBlockList(), RS2::NoUpdate));
+            cache->setUpdateEnabled(false);
+            cache->addEntity(new RS_Line(cache, {3, 0}, {4, 0}));
+            root->addEntity(cache);
+        } else {
+            root = new RS_Insert(&source.m_graphic,
+                RS_InsertData("UnsafeCycleSelf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0},
+                              source.m_graphic.getBlockList(), RS2::NoUpdate));
+            root->setUpdateEnabled(true);
+            source.m_graphic.addEntity(root);
+        }
+        auto* sibling = new RS_Line(&source.m_graphic, {10, 0}, {11, 0});
+        source.m_graphic.addEntity(sibling);
+        source.m_graphic.select(QList<RS_Entity*>{root, sibling}, true);
+        QList<RS_Entity*> selected{root, sibling};
+        const auto copied = LC_CopyUtils::copy({0, 0}, selected, &source.m_graphic);
+        REQUIRE(copied.size() == 1);
+        CHECK(copied.front() == sibling);
+        CHECK(definition->count() == 1);
+        auto* clipboard = RS_Clipboard::instance()->getGraphic();
+        CHECK(clipboard->findBlock("UnsafeCycleRoot") == nullptr);
+        CHECK(clipboard->findBlock("UnsafeCycleSelf") == nullptr);
+    }
+}
+
+TEST_CASE("Enabled shared-suffix expansion beyond depth budget refuses before publication",
+          "[copy][paste][insert][staging][definition-disabled-cache][finite-cycle][dag-depth]") {
     Drawing source;
-    auto* self = source.addBlock("FiniteCacheSelf", [](RS_Block&) {});
-    auto* definition = new RS_Insert(self,
-        RS_InsertData("FiniteCacheSelf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
-    definition->setUpdateEnabled(false);
-    definition->addEntity(new RS_Line(definition, {1, 0}, {2, 0}));
-    self->addEntity(definition);
-    source.addBlock("FiniteCacheRoot", [](RS_Block& block) {
-        block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+    constexpr int count = static_cast<int>(RS_InsertExpansionBudget::DefaultMaxNestingDepth) + 1;
+    std::vector<RS_Block*> blocks;
+    blocks.reserve(count);
+    for (int i = 0; i < count; ++i)
+        blocks.push_back(source.addBlock(QStringLiteral("CycleDepth%1").arg(i), [](RS_Block&) {}));
+    for (int i = 0; i + 1 < count; ++i) {
+        auto* child = new RS_Insert(blocks[i],
+            RS_InsertData(blocks[i + 1]->getName(), {0, 0}, {1, 1}, 0, 1, 1, {0, 0},
+                          source.m_graphic.getBlockList(), RS2::NoUpdate));
+        child->setUpdateEnabled(true);
+        blocks[i]->addEntity(child);
+    }
+    auto* outer = source.addBlock("CycleDepthOuter", [&](RS_Block& block) {
+        // The reverse-order traversal observes the shared shorter suffix first.
+        for (const int index : {0, 1}) {
+            auto* child = new RS_Insert(&block,
+                RS_InsertData(blocks[index]->getName(), {0, 0}, {1, 1}, 0, 1, 1, {0, 0},
+                              source.m_graphic.getBlockList(), RS2::NoUpdate));
+            child->setUpdateEnabled(true);
+            block.addEntity(child);
+        }
     });
-    auto* root = source.addInsert("FiniteCacheRoot", {0, 0}, 0);
+    auto* root = new RS_Insert(&source.m_graphic,
+        RS_InsertData(outer->getName(), {0, 0}, {1, 1}, 0, 1, 1, {0, 0},
+                      source.m_graphic.getBlockList(), RS2::NoUpdate));
     root->setUpdateEnabled(false);
-    root->clear();
-    auto* cache = new RS_Insert(root,
-        RS_InsertData("FiniteCacheSelf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}, nullptr, RS2::NoUpdate));
-    cache->setUpdateEnabled(false);
-    cache->addEntity(new RS_Line(cache, {3, 0}, {4, 0}));
-    root->addEntity(cache);
+    source.m_graphic.addEntity(root);
     auto* sibling = new RS_Line(&source.m_graphic, {10, 0}, {11, 0});
     source.m_graphic.addEntity(sibling);
     source.m_graphic.select(QList<RS_Entity*>{root, sibling}, true);
@@ -1918,11 +2056,10 @@ TEST_CASE("Finite cached self-reference is refused without publishing its defini
     const auto copied = LC_CopyUtils::copy({0, 0}, selected, &source.m_graphic);
     REQUIRE(copied.size() == 1);
     CHECK(copied.front() == sibling);
-    CHECK(root->entityAt(0) == cache);
-    CHECK(definition->count() == 1);
+    CHECK(outer->count() == 2);
     auto* clipboard = RS_Clipboard::instance()->getGraphic();
-    CHECK(clipboard->findBlock("FiniteCacheRoot") == nullptr);
-    CHECK(clipboard->findBlock("FiniteCacheSelf") == nullptr);
+    CHECK(clipboard->findBlock("CycleDepthOuter") == nullptr);
+    CHECK(clipboard->findBlock(blocks.front()->getName()) == nullptr);
 }
 
 TEST_CASE("Many definition caches retain distinct owned layers",
@@ -1969,4 +2106,296 @@ TEST_CASE("Many definition caches retain distinct owned layers",
         REQUIRE(nested->count() == 1);
         CHECK(nested->entityAt(0)->getLayer(false) == destination.m_graphic.findLayer(QString("CacheLayer%1").arg(i)));
     }
+}
+
+TEST_CASE("Disabled INSERT preserves ordinary spline net and stale displayed lines",
+          "[copy][paste][insert][staging][cached-spline]") {
+    for (const bool staleFit : {false, true}) {
+        INFO("stale fit binding=" << staleFit);
+        Drawing destination;
+        {
+            Drawing source;
+            auto* layer = new RS_Layer("CachedSplineLayer");
+            source.m_graphic.addLayer(layer);
+            auto* dash = new LC_LineType("CachedSplineDash");
+            dash->pattern = {3.0, -1.0};
+            REQUIRE(source.m_graphic.addLineType(dash));
+            source.addBlock("CachedSplineRoot", [](RS_Block& block) {
+                block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+            });
+            auto* root = source.addInsert("CachedSplineRoot", {0, 0}, 0);
+            root->setUpdateEnabled(false);
+            root->clear();
+            RS_SplineData data{2, false};
+            data.controlPoints = {{1, 2}, {2, 4}, {4, 2}};
+            data.knotslist = {0, 0, 0, 1, 1, 1};
+            data.weights = {1, 1, 1};
+            data.fitPoints = {{1, 2}, {4, 2}};
+            auto* spline = new RS_Spline(root, data);
+            REQUIRE(spline->validate());
+            REQUIRE(spline->hasCurrentFitDefinition());
+            if (staleFit) spline->getData().fitPoints[1].y += 0.25;
+            CHECK(spline->hasCurrentFitDefinition() == !staleFit);
+            spline->setLayer(layer);
+            spline->clear();
+            auto* first = new RS_Line(spline, {40, 50}, {42, 51});
+            first->setLayer(layer);
+            RS_Pen pen;
+            pen.setLineTypeName("CachedSplineDash");
+            first->setPen(pen);
+            spline->addEntity(first);
+            auto* second = new RS_Line(spline, {42, 51}, {44, 53});
+            second->setLayer(layer);
+            spline->addEntity(second);
+            root->addEntity(spline);
+            const auto originalControl = spline->getData().controlPoints;
+            const auto originalDisplay = linesOf(spline);
+            QList<RS_Entity*> selected{root};
+            source.m_graphic.select(selected, true);
+            REQUIRE(LC_CopyUtils::copy({1, 2}, selected, &source.m_graphic).size() == 1);
+            CHECK(spline->getData().controlPoints == originalControl);
+            CHECK(linesOf(spline) == originalDisplay);
+            CHECK(spline->hasCurrentFitDefinition() == !staleFit);
+            auto* clipboard = RS_Clipboard::instance()->getGraphic();
+            auto* copiedRoot = dynamic_cast<RS_Insert*>(clipboard->entityAt(0));
+            REQUIRE(copiedRoot);
+            auto* copiedSpline = dynamic_cast<RS_Spline*>(copiedRoot->entityAt(0));
+            REQUIRE(copiedSpline);
+            CHECK(copiedSpline->hasCurrentFitDefinition() == !staleFit);
+            REQUIRE(copiedSpline->count() == 2);
+            CHECK(copiedSpline->getLayer(false) == clipboard->findLayer("CachedSplineLayer"));
+            CHECK(copiedSpline->entityAt(0)->getLayer(false) == clipboard->findLayer("CachedSplineLayer"));
+            CHECK(copiedSpline->entityAt(0)->getPen(false).getLineTypeName() == "CachedSplineDash");
+            REQUIRE(clipboard->findLineType("CachedSplineDash"));
+            CHECK(copiedSpline->getData().controlPoints.front().distanceTo({0, 0}) < 1e-9);
+            const auto lines = linesOf(copiedSpline);
+            REQUIRE(lines.size() == 2);
+            CHECK(lines.front().first.distanceTo({39, 48}) < 1e-9);
+        }
+        destination.paste(LC_CopyUtils::RS_PasteData({10, 20}, 2.0, M_PI / 2.0));
+        const auto pasted = destination.live(RS2::EntityInsert);
+        REQUIRE(pasted.size() == 1);
+        auto* root = dynamic_cast<RS_Insert*>(pasted.front());
+        REQUIRE(root);
+        auto* spline = dynamic_cast<RS_Spline*>(root->entityAt(0));
+        REQUIRE(spline);
+        RS_Clipboard::instance()->clear();
+        CHECK(spline->hasCurrentFitDefinition() == !staleFit);
+        CHECK(spline->getLayer(false) == destination.m_graphic.findLayer("CachedSplineLayer"));
+        REQUIRE(spline->count() == 2);
+        CHECK(spline->entityAt(0)->getLayer(false) == destination.m_graphic.findLayer("CachedSplineLayer"));
+        CHECK(spline->entityAt(0)->getPen(false).getLineTypeName() == "CachedSplineDash");
+        REQUIRE(destination.m_graphic.findLineType("CachedSplineDash"));
+        CHECK(spline->getData().controlPoints.front().distanceTo({10, 20}) < 1e-9);
+        const auto lines = linesOf(spline);
+        REQUIRE(lines.size() == 2);
+        CHECK(lines.front().first.distanceTo({-86, 98}) < 1e-9);
+        CHECK(lines.front().second.distanceTo({-88, 102}) < 1e-9);
+        CHECK(lines.back().second.distanceTo({-92, 106}) < 1e-9);
+        CHECK(spline->getMin().distanceTo({-92, 20}) < 1e-9);
+        CHECK(spline->getMax().distanceTo({10, 106}) < 1e-9);
+        CHECK(root->getMin().x <= -92 + 1e-9);
+        CHECK(root->getMin().y <= 20 + 1e-9);
+        CHECK(root->getMax().x >= 10 - 1e-9);
+        CHECK(root->getMax().y >= 106 - 1e-9);
+        REQUIRE(destination.m_graphic.undo());
+        CHECK(root->isDeleted());
+        REQUIRE(destination.m_graphic.redo());
+        CHECK_FALSE(root->isDeleted());
+        CHECK(linesOf(spline).size() == 2);
+    }
+}
+
+TEST_CASE("Disabled cached splines refuse unsupported children and subclasses before copying",
+          "[copy][paste][insert][staging][cached-spline]") {
+    struct SpecializedSpline final : RS_Spline {
+        using RS_Spline::RS_Spline;
+        SpecializedSpline(const SpecializedSpline& other) : RS_Spline(other) {}
+        RS_Entity* clone() const override { return new SpecializedSpline(*this); }
+    };
+    for (const bool specialized : {false, true}) {
+        INFO("specialized spline=" << specialized);
+        Drawing source;
+        source.addBlock("RefusedCachedSplineRoot", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+        });
+        auto* root = source.addInsert("RefusedCachedSplineRoot", {0, 0}, 0);
+        root->setUpdateEnabled(false);
+        root->clear();
+        RS_SplineData data{2, false};
+        data.controlPoints = {{1, 2}, {2, 4}, {4, 2}};
+        data.knotslist = {0, 0, 0, 1, 1, 1};
+        data.weights = {1, 1, 1};
+        RS_Spline* spline = specialized ? static_cast<RS_Spline*>(new SpecializedSpline(root, data))
+                                        : new RS_Spline(root, data);
+        if (!specialized) {
+            spline->clear();
+            spline->addEntity(new RS_Point(spline, {10, 20}));
+        }
+        root->addEntity(spline);
+        auto* sibling = new RS_Line(&source.m_graphic, {10, 0}, {11, 0});
+        source.m_graphic.addEntity(sibling);
+        QList<RS_Entity*> selected{root, sibling};
+        source.m_graphic.select(selected, true);
+        const auto copied = LC_CopyUtils::copy({0, 0}, selected, &source.m_graphic);
+        REQUIRE(copied.size() == 1);
+        CHECK(copied.front() == sibling);
+        CHECK(root->entityAt(0) == spline);
+        CHECK_FALSE(root->isUpdateEnabled());
+        auto* clipboard = RS_Clipboard::instance()->getGraphic();
+        REQUIRE(clipboard);
+        CHECK(clipboard->findBlock("RefusedCachedSplineRoot") == nullptr);
+        REQUIRE(clipboard->count() == 1);
+        CHECK(clipboard->entityAt(0)->rtti() == RS2::EntityLine);
+    }
+}
+
+TEST_CASE("Definition-owned disabled INSERT preserves cached spline after paste",
+          "[copy][paste][insert][staging][cached-spline][definition-disabled-cache]") {
+    Drawing destination;
+    {
+        Drawing source;
+        auto* layer = new RS_Layer("DefinitionSplineLayer");
+        source.m_graphic.addLayer(layer);
+        auto* dash = new LC_LineType("DefinitionSplineDash");
+        dash->pattern = {3.0, -1.0};
+        REQUIRE(source.m_graphic.addLineType(dash));
+        source.addBlock("DefinitionSplineLeaf", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+        });
+        auto* outer = source.addBlock("DefinitionSplineOuter", [&](RS_Block& block) {
+            auto* nested = new RS_Insert(&block,
+                RS_InsertData("DefinitionSplineLeaf", {3, 4}, {1, 1}, 0, 1, 1, {0, 0}));
+            nested->setUpdateEnabled(false);
+            nested->clear();
+            RS_SplineData data{2, false};
+            data.controlPoints = {{1, 2}, {2, 4}, {4, 2}};
+            data.knotslist = {0, 0, 0, 1, 1, 1};
+            data.weights = {1, 1, 1};
+            data.fitPoints = {{1, 2}, {4, 2}};
+            auto* spline = new RS_Spline(nested, data);
+            spline->setLayer(layer);
+            spline->clear();
+            auto* line = new RS_Line(spline, {40, 50}, {42, 51});
+            line->setLayer(layer);
+            RS_Pen pen;
+            pen.setLineTypeName("DefinitionSplineDash");
+            line->setPen(pen);
+            spline->addEntity(line);
+            nested->addEntity(spline);
+            block.addEntity(nested);
+        });
+        auto* nested = dynamic_cast<RS_Insert*>(outer->entityAt(0));
+        REQUIRE(nested);
+        auto* original = dynamic_cast<RS_Spline*>(nested->entityAt(0));
+        REQUIRE(original);
+        REQUIRE(original->hasCurrentFitDefinition());
+        auto* selected = source.addInsert("DefinitionSplineOuter", {5, 6}, 0);
+        QList<RS_Entity*> entities{selected};
+        source.m_graphic.select(entities, true);
+        REQUIRE(LC_CopyUtils::copy({1, 2}, entities, &source.m_graphic).size() == 1);
+        CHECK(nested->entityAt(0) == original);
+        auto* clipboard = RS_Clipboard::instance()->getGraphic();
+        auto* copiedBlock = clipboard->findBlock("DefinitionSplineOuter");
+        REQUIRE(copiedBlock);
+        auto* copiedInsert = dynamic_cast<RS_Insert*>(copiedBlock->entityAt(0));
+        REQUIRE(copiedInsert);
+        auto* copied = dynamic_cast<RS_Spline*>(copiedInsert->entityAt(0));
+        REQUIRE(copied);
+        CHECK(copied->hasCurrentFitDefinition());
+        CHECK(copied->getLayer(false) == clipboard->findLayer("DefinitionSplineLayer"));
+        REQUIRE(copied->count() == 1);
+        CHECK(copied->entityAt(0)->getPen(false).getLineTypeName() == "DefinitionSplineDash");
+        REQUIRE(clipboard->findLineType("DefinitionSplineDash"));
+        const auto lines = linesOf(copied);
+        REQUIRE(lines.size() == 1);
+        CHECK(lines.front().first.distanceTo({40, 50}) < 1e-9);
+    }
+    destination.paste(LC_CopyUtils::RS_PasteData({10, 20}, 2.0, M_PI / 2.0));
+    auto* block = destination.m_graphic.findBlock("DefinitionSplineOuter");
+    REQUIRE(block);
+    auto* nested = dynamic_cast<RS_Insert*>(block->entityAt(0));
+    REQUIRE(nested);
+    auto* spline = dynamic_cast<RS_Spline*>(nested->entityAt(0));
+    REQUIRE(spline);
+    RS_Clipboard::instance()->clear();
+    CHECK_FALSE(nested->isUpdateEnabled());
+    CHECK(spline->hasCurrentFitDefinition());
+    CHECK(spline->getLayer(false) == destination.m_graphic.findLayer("DefinitionSplineLayer"));
+    REQUIRE(spline->count() == 1);
+    CHECK(spline->entityAt(0)->getLayer(false) == destination.m_graphic.findLayer("DefinitionSplineLayer"));
+    CHECK(spline->entityAt(0)->getPen(false).getLineTypeName() == "DefinitionSplineDash");
+    REQUIRE(destination.m_graphic.findLineType("DefinitionSplineDash"));
+    CHECK(spline->getData().controlPoints.front().distanceTo({1, 2}) < 1e-9);
+    const auto lines = linesOf(spline);
+    REQUIRE(lines.size() == 1);
+    CHECK(lines.front().first.distanceTo({40, 50}) < 1e-9);
+    CHECK(lines.front().second.distanceTo({42, 51}) < 1e-9);
+    const auto pasted = destination.live(RS2::EntityInsert);
+    REQUIRE(pasted.size() == 1);
+    REQUIRE(destination.m_graphic.undo());
+    CHECK(pasted.front()->isDeleted());
+    REQUIRE(destination.m_graphic.redo());
+    CHECK_FALSE(pasted.front()->isDeleted());
+    CHECK(spline->entityAt(0)->getLayer(false) == destination.m_graphic.findLayer("DefinitionSplineLayer"));
+}
+TEST_CASE("Cache-only back reference does not make a definition expansion cyclic",
+          "[copy][paste][insert][staging][definition-disabled-cache][finite-cycle]") {
+    Drawing destination;
+    {
+        Drawing source;
+        source.addBlock("CacheBackLeaf", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {2, 0}));
+        });
+        auto* outer = source.addBlock("CacheBackOuter", [&](RS_Block& block) {
+            auto* definition = new RS_Insert(&block,
+                RS_InsertData("CacheBackLeaf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+            definition->setUpdateEnabled(false);
+            definition->clear();
+            auto* cachedBackReference = new RS_Insert(definition,
+                RS_InsertData("CacheBackOuter", {0, 0}, {1, 1}, 0, 1, 1, {0, 0},
+                              source.m_graphic.getBlockList(), RS2::NoUpdate));
+            cachedBackReference->setUpdateEnabled(false);
+            auto* line = new RS_Line(cachedBackReference, {7, 8}, {9, 8});
+            cachedBackReference->addEntity(line);
+            definition->addEntity(cachedBackReference);
+            block.addEntity(definition);
+        });
+        auto* selected = source.addInsert("CacheBackOuter", {4, 0}, 0);
+        REQUIRE(selected->count() == 1); // expansion follows only outer -> leaf
+        source.m_graphic.select(QList<RS_Entity*>{selected}, true);
+        QList<RS_Entity*> entities{selected};
+        REQUIRE(LC_CopyUtils::copy({0, 0}, entities, &source.m_graphic).size() == 1);
+        auto* clipboard = RS_Clipboard::instance()->getGraphic();
+        auto* copiedOuter = clipboard->findBlock("CacheBackOuter");
+        REQUIRE(copiedOuter);
+        auto* copiedDef = dynamic_cast<RS_Insert*>(copiedOuter->entityAt(0));
+        REQUIRE(copiedDef);
+        REQUIRE(copiedDef->count() == 1);
+        auto* copiedBack = dynamic_cast<RS_Insert*>(copiedDef->entityAt(0));
+        REQUIRE(copiedBack);
+        CHECK(copiedBack->getData().blockSource == clipboard->getBlockList());
+        CHECK(outer->entityAt(0) != nullptr);
+    }
+    destination.paste(LC_CopyUtils::RS_PasteData({10, 20}, 1.0, 0.0));
+    auto* block = destination.m_graphic.findBlock("CacheBackOuter");
+    REQUIRE(block);
+    auto* definition = dynamic_cast<RS_Insert*>(block->entityAt(0));
+    REQUIRE(definition);
+    REQUIRE(definition->count() == 1);
+    auto* back = dynamic_cast<RS_Insert*>(definition->entityAt(0));
+    REQUIRE(back);
+    RS_Clipboard::instance()->clear();
+    CHECK_FALSE(back->isUpdateEnabled());
+    CHECK(back->getData().blockSource == destination.m_graphic.getBlockList());
+    const auto lines = linesOf(back);
+    REQUIRE(lines.size() == 1);
+    CHECK(near(lines[0].first.x, 7));
+    CHECK(near(lines[0].first.y, 8));
+    const auto pasted = destination.live(RS2::EntityInsert);
+    REQUIRE(pasted.size() == 1);
+    REQUIRE(destination.m_graphic.undo());
+    CHECK(pasted.front()->isDeleted());
+    REQUIRE(destination.m_graphic.redo());
+    CHECK_FALSE(pasted.front()->isDeleted());
 }

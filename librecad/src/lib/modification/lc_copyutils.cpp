@@ -46,6 +46,7 @@
 #include "rs_line.h"
 #include "rs_modification.h"
 #include "rs_point.h"
+#include "rs_spline.h"
 #include "rs_units.h"
 
 namespace { struct DefinitionCachePlans; }
@@ -75,14 +76,18 @@ namespace {
 bool canCopyInsertBlocks(const RS_Insert& insert, std::unordered_set<RS_Graphic*>* graphics = nullptr,
                          std::vector<RS_Graphic*>* orderedGraphics = nullptr,
                          std::size_t* sharedRemaining = nullptr,
-                         std::vector<const RS_Insert*>* definitionCaches = nullptr) {
+                         std::vector<const RS_Insert*>* definitionCaches = nullptr,
+                         bool refreshInitial = true) {
     constexpr std::size_t limit = std::size_t{1} << 20;
     std::vector<const RS_Block*> blocks;
     std::unordered_set<const RS_Block*> seenBlocks;
     std::unordered_set<const RS_Entity*> seenEntities;
     std::unordered_map<const RS_Block*, std::vector<const RS_Block*>> edges;
+    std::unordered_map<const RS_Block*, std::vector<const RS_Block*>> expansionEdges;
+    std::vector<const RS_Block*> refreshRoots;
     const auto* initial = insert.getBlockForInsert();
     if (!initial) return false;
+    if (refreshInitial && insert.isUpdateEnabled()) refreshRoots.push_back(initial);
     const auto rememberGraphic = [&](RS_Graphic* graphic) {
         if (graphics && graphic && graphics->insert(graphic).second && orderedGraphics)
             orderedGraphics->push_back(graphic);
@@ -127,6 +132,12 @@ bool canCopyInsertBlocks(const RS_Insert& insert, std::unordered_set<RS_Graphic*
                 if (blocks.size() >= limit - visits ||
                     pending.size() > limit - visits - blocks.size() - 1) return false;
                 edges[block].push_back(nestedBlock);
+                if (!item.inCache) {
+                    // Expansion follows definition INSERTs even when disabled;
+                    // an enabled definition child is also refreshed on its own.
+                    expansionEdges[block].push_back(nestedBlock);
+                    if (nested->isUpdateEnabled()) refreshRoots.push_back(nestedBlock);
+                }
                 blocks.push_back(nestedBlock);
             }
             if (const auto* container = dynamic_cast<const RS_EntityContainer*>(entity)) {
@@ -138,34 +149,79 @@ bool canCopyInsertBlocks(const RS_Insert& insert, std::unordered_set<RS_Graphic*
             }
         }
     }
-    // Transfer recurses through block definitions. Compute the longest path
-    // with an iterative DFS: repeated references and wide graphs remain valid,
-    // while cycles are refused conservatively and depth stays stack-safe.
+    // Only definition INSERTs are expanded. References found solely inside a
+    // retained cache must still be transferred, but they do not make the
+    // surrounding block's expansion graph cyclic. An enabled selected INSERT
+    // and every enabled INSERT in a transferred definition can be refreshed;
+    // refuse before publication if either would reach a definition cycle.
     struct Frame { const RS_Block* block; std::size_t next; };
     std::unordered_map<const RS_Block*, unsigned> state;
-    std::unordered_map<const RS_Block*, std::size_t> height;
-    std::vector<Frame> stack{{initial, 0}};
-    state[initial] = 1;
-    height[initial] = 1;
-    while (!stack.empty()) {
-        auto& frame = stack.back();
-        auto& children = edges[frame.block];
-        if (frame.next == children.size()) {
-            state[frame.block] = 2;
-            stack.pop_back();
-            continue;
+    std::unordered_map<const RS_Block*, std::size_t> expansionHeight;
+    std::vector<Frame> stack;
+    for (const auto* root : refreshRoots) {
+        if (state[root] == 2) continue;
+        state[root] = 1;
+        expansionHeight[root] = 1;
+        stack.push_back({root, 0});
+        while (!stack.empty()) {
+            auto& frame = stack.back();
+            auto& children = expansionEdges[frame.block];
+            if (frame.next == children.size()) {
+                state[frame.block] = 2;
+                stack.pop_back();
+                continue;
+            }
+            const auto* child = children[frame.next];
+            if (state[child] == 1) return false;
+            if (state[child] == 0) {
+                if (stack.size() >= RS_InsertExpansionBudget::DefaultMaxNestingDepth) return false;
+                state[child] = 1;
+                expansionHeight[child] = 1;
+                stack.push_back({child, 0});
+            } else {
+                expansionHeight[frame.block] = std::max(expansionHeight[frame.block],
+                                                        expansionHeight[child] + 1);
+                if (expansionHeight[frame.block] > RS_InsertExpansionBudget::DefaultMaxNestingDepth) return false;
+                ++frame.next;
+            }
         }
-        const RS_Block* child = children[frame.next];
-        if (state[child] == 1) return false;
-        if (state[child] == 0) {
-            if (stack.size() >= RS_InsertExpansionBudget::DefaultMaxNestingDepth) return false;
-            state[child] = 1;
-            height[child] = 1;
-            stack.push_back({child, 0});
-        } else {
-            height[frame.block] = std::max(height[frame.block], height[child] + 1);
-            if (height[frame.block] > RS_InsertExpansionBudget::DefaultMaxNestingDepth) return false;
-            ++frame.next;
+    }
+
+    // Transfer can revisit a definition via a finite cache. It publishes a
+    // block before visiting its dependencies, so a back edge terminates at the
+    // already-present block. A graph of at most the depth limit cannot exceed
+    // that limit: every recursive visit before a repeated block is distinct.
+    // For larger graphs retain the precise acyclic depth check and refuse
+    // cycles conservatively before publication.
+    if (seenBlocks.size() > RS_InsertExpansionBudget::DefaultMaxNestingDepth) {
+        state.clear();
+        std::unordered_map<const RS_Block*, std::size_t> height;
+        for (const auto* root : seenBlocks) {
+            if (state[root] == 2) continue;
+            state[root] = 1;
+            height[root] = 1;
+            stack.push_back({root, 0});
+            while (!stack.empty()) {
+                auto& frame = stack.back();
+                auto& children = edges[frame.block];
+                if (frame.next == children.size()) {
+                    state[frame.block] = 2;
+                    stack.pop_back();
+                    continue;
+                }
+                const RS_Block* child = children[frame.next];
+                if (state[child] == 1) return false;
+                if (state[child] == 0) {
+                    if (stack.size() >= RS_InsertExpansionBudget::DefaultMaxNestingDepth) return false;
+                    state[child] = 1;
+                    height[child] = 1;
+                    stack.push_back({child, 0});
+                } else {
+                    height[frame.block] = std::max(height[frame.block], height[child] + 1);
+                    if (height[frame.block] > RS_InsertExpansionBudget::DefaultMaxNestingDepth) return false;
+                    ++frame.next;
+                }
+            }
         }
     }
     return true;
@@ -211,7 +267,7 @@ bool discoverCachedInsertDependencies(const RS_Insert& source,
             !seen.insert(node.entity).second) return false;
         if (const auto* nested = dynamic_cast<const RS_Insert*>(node.entity)) {
             if (typeid(*nested) != typeid(RS_Insert) || !nested->isOwner() ||
-                !canCopyInsertBlocks(*nested, &graphics, orderedGraphics, &graphRemaining, definitionCaches)) return false;
+                !canCopyInsertBlocks(*nested, &graphics, orderedGraphics, &graphRemaining, definitionCaches, false)) return false;
             plan.dependencies.push_back(nested);
         }
         if (const auto* container = dynamic_cast<const RS_EntityContainer*>(node.entity)) {
@@ -258,6 +314,16 @@ bool inspectDisabledCache(const RS_Entity& root,
         case RS2::EntityEllipse:
             if (typeid(*entity) != typeid(RS_Ellipse)) return false;
             break;
+        case RS2::EntitySpline: {
+            // A spline's displayed lines can be stale independently of its
+            // source net. Admit only exact, owning ordinary splines whose
+            // display contains the line primitives we can stage faithfully.
+            const auto* spline = dynamic_cast<const RS_Spline*>(entity);
+            if (!spline || typeid(*spline) != typeid(RS_Spline) || !spline->isOwner()) return false;
+            for (const auto* child : *spline)
+                if (!child || typeid(*child) != typeid(RS_Line)) return false;
+            break;
+        }
         default:
             return false;
         }
@@ -287,6 +353,30 @@ bool inspectDisabledCache(const RS_Entity& root,
 std::unique_ptr<RS_Entity> stageCachedNode(const RS_Entity& source,
         const LC_OffsetCurveTransform::Steps& steps, unsigned depth) {
     if (depth > RS_InsertExpansionBudget::DefaultMaxNestingDepth) return {};
+    if (typeid(source) == typeid(RS_Spline)) {
+        const auto& original = static_cast<const RS_Spline&>(source);
+        // Existing spline transforms correctly transport its source net and
+        // fit binding, but regenerate display. Keep the original cached lines
+        // instead, transformed independently by exactly the same steps.
+        auto prepared = LC_OffsetCurveTransform::prepare(original, steps);
+        auto* staged = dynamic_cast<RS_Spline*>(prepared.entity.get());
+        if (!prepared || prepared.keptPlain || !staged || !staged->isOwner()) return {};
+        staged->reparent(nullptr);
+        const bool autoBorders = staged->getAutoUpdateBorders();
+        staged->setAutoUpdateBorders(false);
+        staged->clear();
+        for (const auto* child : original) {
+            if (!child || typeid(*child) != typeid(RS_Line)) return {};
+            auto result = stageCachedNode(*child, steps, depth + 1);
+            if (!result) return {};
+            result->setParent(staged);
+            staged->addEntity(result.get());
+            result.release();
+        }
+        staged->setAutoUpdateBorders(autoBorders);
+        staged->RS_EntityContainer::calculateBorders();
+        return std::move(prepared.entity);
+    }
     if (const auto* insert = dynamic_cast<const RS_Insert*>(&source)) {
         auto shell = insert->cloneWithoutCache();
         shell->reparent(nullptr);
