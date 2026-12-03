@@ -830,6 +830,61 @@ TEST_CASE("Quadratic nearest separates close distances without losing symmetry",
     }
 }
 
+TEST_CASE("Quadratic nearest corrects a reversed rounded-distance order",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-tie][filter]") {
+    using Exact = boost::multiprecision::cpp_rational;
+    for (const double sign : {1., -1.}) {
+        const RS_Vector query{sign * std::ldexp(1., 53), sign * std::ldexp(1., 53)};
+        const RS_Vector a{sign * 6.75, sign * 7.5}, b{sign * 7.25, sign * 7.25};
+        const auto squared = [&](const RS_Vector& p) -> Exact {
+            const Exact x = Exact{query.x} - Exact{p.x};
+            const Exact y = Exact{query.y} - Exact{p.y};
+            return x*x + y*y;
+        };
+        // Exact binary64 coordinates show that b is closer. On some libm
+        // implementations the rounded subtraction and hypot instead choose a.
+        // The entire spline lies on ab, so b is the unique nearest point.
+        REQUIRE(squared(b) < squared(a));
+        for (const bool reverse : {false, true}) {
+            const auto spline = reverse ? fromControlPoints({b,b,a,a}) : fromControlPoints({a,a,b,b});
+            const RS_Vector nearest = spline.getNearestPointOnEntity(query, true);
+            REQUIRE(nearest.valid);
+            CHECK(nearest.x == b.x);
+            CHECK(nearest.y == b.y);
+        }
+    }
+}
+
+TEST_CASE("Quadratic distance ordering handles scale and cancellation",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-tie][filter]") {
+    using Exact = boost::multiprecision::cpp_rational;
+    for (const double sign : {1., -1.}) {
+        const double origin = sign * std::ldexp(1., 650);
+        const double step = sign * std::ldexp(1., 600);
+        const RS_Vector query{origin, origin};
+        const RS_Vector a{0, 0}, b{4*step, -step};
+        const auto squared = [&](const RS_Vector& p) -> Exact {
+            const Exact x = Exact{query.x} - Exact{p.x};
+            const Exact y = Exact{query.y} - Exact{p.y};
+            return x*x + y*y;
+        };
+        REQUIRE(squared(b) < squared(a));
+        const auto spline = fromControlPoints({a,a,b,b});
+        const auto nearest = spline.getNearestPointOnEntity(query, true);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == b.x);
+        CHECK(nearest.y == b.y);
+    }
+    // Scaling a minimum subnormal by the large query's exponent loses it.
+    // Exact fallback must retain that last bit of ordering.
+    const double tiny = std::numeric_limits<double>::denorm_min();
+    const double m = std::numeric_limits<double>::max();
+    const auto tinySpline = fromControlPoints({{0,0}, {0,0}, {0,tiny}, {0,tiny}});
+    const auto tinyNearest = tinySpline.getNearestPointOnEntity({0,m}, true);
+    REQUIRE(tinyNearest.valid);
+    CHECK(tinyNearest.y == tiny);
+}
+
 TEST_CASE("Quadratic nearest retains the first segment on an extreme distance tie",
           "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-order]") {
     using Exact = boost::multiprecision::cpp_rational;

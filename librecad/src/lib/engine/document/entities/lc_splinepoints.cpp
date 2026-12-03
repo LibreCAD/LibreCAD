@@ -511,22 +511,20 @@ namespace {
         }
 
         bool operator<(const CandidateDistance& other) const {
-            if ((mantissa == 0.0) != (other.mantissa == 0.0))
-                return mantissa == 0.0;
-            if (exponent != other.exponent) return exponent < other.exponent;
-            if (mantissa != other.mantissa) return mantissa < other.mantissa;
-
-            // A large common query offset can round distinct distances to the
-            // same hypot value. Resolve only these rare ties from the original
-            // binary64 coordinates, without rounding the component subtraction.
             const auto finite = [](const RS_Vector& p) {
                 return p.valid && std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z);
             };
-            if (!finite(first) || !finite(second) || !finite(other.first) || !finite(other.second))
-                return false;
             const auto same = [](const RS_Vector& a, const RS_Vector& b) {
                 return a.x == b.x && a.y == b.y && a.z == b.z;
             };
+            const auto fastOrder = [&] {
+                if ((mantissa == 0.0) != (other.mantissa == 0.0))
+                    return mantissa == 0.0;
+                if (exponent != other.exponent) return exponent < other.exponent;
+                return mantissa < other.mantissa;
+            };
+            if (!finite(first) || !finite(second) || !finite(other.first) || !finite(other.second))
+                return fastOrder();
             if (same(first, other.first) && same(second, other.second)) return false;
             if (same(first, other.first)) {
                 // With the same query q, |q-a|^2 - |q-b|^2 equals
@@ -540,12 +538,42 @@ namespace {
                     return (I::point(b) - I::point(a)) *
                            ((I::point(q) - I::point(a)) + (I::point(q) - I::point(b)));
                 };
-                const auto difference = term(first.x, second.x, other.second.x) +
-                                        term(first.y, second.y, other.second.y) +
-                                        term(first.z, second.z, other.second.z);
+                const auto enclose = [&](const RS_Vector& q, const RS_Vector& a, const RS_Vector& b) {
+                    return term(q.x, a.x, b.x) + term(q.y, a.y, b.y) + term(q.z, a.z, b.z);
+                };
+                const auto difference = enclose(first, second, other.second);
                 if (difference.isNegative()) return true;
                 if (difference.isPositive()) return false;
+
+                // Retry extreme scales with one exact common power of two.
+                // A reversible scaling preserves every represented coordinate;
+                // otherwise retain the exact-rational fallback below.
+                const double largest = std::max({std::abs(first.x), std::abs(first.y), std::abs(first.z),
+                    std::abs(second.x), std::abs(second.y), std::abs(second.z),
+                    std::abs(other.second.x), std::abs(other.second.y), std::abs(other.second.z)});
+                if (largest > 0.0 && (largest > std::ldexp(1.0, 500) || largest < std::ldexp(1.0, -500))) {
+                    int exponent = 0;
+                    std::frexp(largest, &exponent);
+                    const auto scaled = [exponent](const RS_Vector& source, RS_Vector& output) {
+                        const auto component = [exponent](double value, double& result) {
+                            result = std::scalbn(value, -exponent);
+                            return std::isfinite(result) && std::scalbn(result, exponent) == value;
+                        };
+                        return component(source.x, output.x) && component(source.y, output.y) &&
+                               component(source.z, output.z);
+                    };
+                    RS_Vector q, a, b;
+                    if (scaled(first, q) && scaled(second, a) && scaled(other.second, b)) {
+                        const auto retry = enclose(q, a, b);
+                        if (retry.isNegative()) return true;
+                        if (retry.isPositive()) return false;
+                    }
+                }
             }
+            // Rounded component subtraction and hypot can reverse the order
+            // even when their results differ, so compare the original binary64
+            // values whenever the rigorous shared-query filter is inconclusive
+            // or the queries differ.
             using Exact = boost::multiprecision::cpp_rational;
             const auto squared = [](const RS_Vector& a, const RS_Vector& b) -> Exact {
                 const Exact x = Exact{a.x} - Exact{b.x};
