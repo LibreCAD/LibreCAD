@@ -1080,9 +1080,12 @@ spline runner hashes are
 The adjacent Release all-family worker case hit the default 150-second suite
 watchdog after 550,283 passing assertions; log SHA-256
 `47020f64f2cf96efdda1a931f50636283a53fd8d2f3503a8584b01dbaa7e8611`.
-A rerun with the CI-configured `LC_OFFSET_CLIENT_TEST_TIMEOUT_MS=900000` is
-in progress and is not credited here. These focused checks do not close the
-larger verifier, transform, provenance or final-candidate matrices.
+The rerun with CI-configured `LC_OFFSET_CLIENT_TEST_TIMEOUT_MS=900000` passed
+2,976,984 assertions / 1 case; its log SHA-256 is
+`0a5c474f12b995307e1867067f708a579e919650631f8df6eebc8fbfe99fe35e`.
+The first watchdog result remains recorded as a distinct failed attempt. These
+checks do not close the larger verifier, transform, provenance or
+final-candidate matrices.
 
 ### Readiness map for remaining work
 
