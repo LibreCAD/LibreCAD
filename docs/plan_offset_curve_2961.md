@@ -73,7 +73,7 @@ the product as implemented. The numbered gates track the remaining work.
 | First rebase base, historical | `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` | Freshly fetched from GitHub on 2026-12-01 for the prior rebase; superseded by the current base below. |
 | Local upstream merge | `e447e5fa5906408edbec680d0a699e158ffa757b` | Earlier unpushed merge against `b9ccc928d`. Scoped tests remain evidence for that snapshot. |
 | PR head before current-base rebase | `64cc35057cf7094a4d2a42002672e03092e804d2` (parent `83602ce0ff7b302721476cc10aaa348286b4a0e1`) | Published plan snapshot before rebasing onto the latest `origin/master`; its C3.c receipts remain tied to the old tree. |
-| Current GitHub master | `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975` | Fetched 2026-12-03; includes `0b548e05e` (layer line type selection) and `fde79cbfb` (R12 line-type-name warning). |
+| Earlier GitHub master | `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975` | Fetched 2026-12-03; includes `0b548e05e` (layer line type selection) and `fde79cbfb` (R12 line-type-name warning). |
 | Previous code-bearing PR candidate | `2d8259fdc1836744cd40361cce8c5b63d9509620` (parent `46d7bbf12ec7ed83cd7b94040f64b4079c70dd13`) | Rebased with merge topology onto current master `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`, then extended with transactional `RS_Spline::setFitPoints` publication and its singular-system regression. Exact-head workflows at this snapshot: Text Foundations run `47041452502` in progress, DWG/DXF run `47041452579` pending, Pixi run `47041452631` pending, and Continuous build run `47041452694` pending. |
 | Fit-budget implementation commit before API tests | `a30152f98a3870f3ca6e04d535ea62fb177cd324` (parent `2d8259fdc1836744cd40361cce8c5b63d9509620`) | Pushed shared point, matrix, modeled-workspace and solve-work limits for fit-only interpolation; added caller-visible `trySetFitPoints` refusal and bounded DXF/DWG import/write paths. Release `librecad_lib` build passed. GitHub reported the PR open/draft/mergeable at this SHA on base `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`; the listed workflow runs are historical to that snapshot. API boundary tests are now qualified on `1aaa21dbc9d4fcecdc6293e635e2d52b2c09422f`; file-path qualification remains pending. |
 | Previous PR branch head, plan-only | `486d9dda55e38c854285971dad3d5e8666023631` (parent `a30152f98a3870f3ca6e04d535ea62fb177cd324`) | Published plan snapshot; product code then remained `a30152f98`. GitHub confirmed PR #3193 open/draft/mergeable on base `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`. Pull-request and push workflow queries returned no runs for that plan-only SHA at the snapshot. |
@@ -1819,8 +1819,9 @@ evidence invalidated by the changed code, workflow, input or environment.
 
 ### Current-codebase micro-plan for the first implementation wave
 
-The rebased code/test baseline for this update is
-`a72c71c5e55388cfe0d944d9683b975378096de7`. Its predecessor
+The latest rebased candidate is `48cd5b309db6114161695824cea19b6249418c9e`
+on master `944eac07c0f0036cf716584d2242f8ca58018cce`. The preceding
+code/test baseline was `a72c71c5e55388cfe0d944d9683b975378096de7`. Its predecessor
 `6d8a20b1ff95bb5b44f78231596b9bfeb8f6c8e5` maps from the previously
 qualified code SHA `98d6388276b9211ea5b61dce6fdb490da06035a7`; those earlier
 exact-SHA receipts remain historical evidence and do not qualify the rewritten
@@ -3005,6 +3006,22 @@ Code and platform evidence recorded for this completed sub-plan:
 ## 5. Final candidate and review — 33.3% (3/9 milestones, 1/3 gates)
 
 ### Latest rebase receipt — qualification pending
+
+Master advanced again to `944eac07c0f0036cf716584d2242f8ca58018cce` with
+Quick Selection line-type support (#3335). The candidate was replayed onto that
+revision as `48cd5b309db6114161695824cea19b6249418c9e`; its synthetic merge
+`3892d72210893809fc20db95bdae3a547dcc1ec7` retains the original first parent
+and the new master as second parent. All 129 replayed author headers and commit
+messages match, and all 129 range-diff pairs are unchanged. The complete
+seven-file upstream delta is present, including both Quick Selection test
+source-list entries. Range-diff log
+`/private/tmp/offset3193-second-rebase-rangediff.log`, SHA-256
+`04effdf27eb145ec0774b32282c8ebf3143707e873c19fc7b3a87a53d6034e4c`.
+The preceding exact-SHA receipts below remain historical; this replay and its
+upstream integration require their own candidate checks and platform CI.
+Progress remains 26/63 (41.3%) and 7/21 gates (33.3%).
+
+**Previous rebase:**
 
 The local PR candidate was rebased from old tip
 `b853280e765e81d45466886b9f1e4912b52782a9` onto fetched `origin/master`
