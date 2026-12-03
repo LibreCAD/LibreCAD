@@ -339,6 +339,16 @@ not a substitute for testing the rebased SHA.
 | `4dbff92d1f81f0bbd4ee1fac7f5f71aaadf3f345` — dimension-arrow clones | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Retained arrow geometry and attributes across clone; cached dimensions remain open. |
 | `98f029d06f1b6a475d38bf4c453eee79028e17bb` — destination graph | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Preflighted destination-winning INSERT graphs; no milestone or subplan changed. |
 | `ce85605ed14b07dfea9754d3c6f569ebae0a483c` — focused CI | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Registered affected tests; no milestone or subplan changed. |
+| `3ab974db54007e3c4e15ce561328c2f234c53dbf` — fit, shear and copy readiness | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); partial work only; no aggregate milestone changed. |
+| `1a473d9b6c1b30523163ceb48819afac71385887` — rotation, midpoint, arrow and destination checks | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `2c92af6cd813476d48340fd08b4497537d63e7b7` — implementation readiness subplans | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `bc594338e6e5f2e755e526cfc3528f4c45315bf0` — sanitizer status receipt | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `264fb441c482759562d9f45356b6f2c925141500` — fit snapshot seals | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `3d9e564d9a759d8b9f40deac0d0a65a5f34958ff` — high-origin nearest queries | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `821c795564c7f7a84f4e78012f056464f58f9353` — INSERT line/point leaf checks | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `18f2f88715d804f4b70c218750e0ca999da3cfdc` — extreme-distance ordering | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `95a90a46ef9dda68542b312e69d0c629180af823` — fit-binding characterization | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); characterization only; no aggregate milestone changed. |
+| `fc7192abfab686661187dffa86ca14c445d00ef0` — focused CI registration | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); no aggregate milestone changed. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -812,7 +822,7 @@ commit.
 
 | Priority / slice | Entry and exact scope | Commit exit evidence | Expected counter effect |
 | --- | --- | --- | --- |
-| Ready: source-capture characterization | The current in-memory native staging preserves stale binding, but a scratch witness shows source capture can rebind stale fields. Trace the live capture and worker request paths without selecting a persistence policy. | Add a tracked regression that distinguishes current and stale binding through capture, callback and worker request, and records the observed outcome with complete source/cache/undo state. Run the focused native and typed-source worker selectors in Release and scoped sanitizers; do not silently promote stale intent. | Partial packet 9/10 evidence only until the full authority and callback criteria pass. |
+| Ready: source-capture authority design | `95a90a46ef9dda68542b312e69d0c629180af823` characterizes current and stale bindings through owned creation snapshots, worker clones, actual batch Produce requests and raw/typed codecs. Frozen clones preserve freshness; typed materialization rebinds stale data, and the raw Produce codec omits fit tolerance and tangent constraints. The wire data cannot distinguish equal current and stale definitions. | Decide stale intent and version compatibility before changing schemas or editing behavior. Extend the characterization through actual worker execution, callbacks and supported file round trips; then implement explicit authority provenance or a decided fallback without changing the authoritative locus. | The characterization is partial packet 9/10 evidence only; A1.b/c and the full callback, provenance and compatibility gates remain open. |
 | Ready: high-origin arithmetic integration design | The scratch rational bound is not an integrated proof; host options, worker localization, line-to-cubic combination and admission each affect the budget. | Specify shared inputs, units and outward-rounded error terms for localization, generation, reconstruction, combination and bounded admission. Add independent boundary/refusal tests before implementation; require positive effective weights and atomic refusal where the proof does not apply. | No progress credit until the applicable acceptance substep and exact-SHA evidence are complete. |
 | 1. M-12 disposition | The side-by-side comparison is recorded in the Trim inventory. Same 13 names/order, seed 3193 and row values; historical test/worker hashes, build type, platform and full environment are missing. The historical run failed on case 8 after seven passes. Two later Release candidates pass both the isolated row and ordered 13-case selection; the rebased replay uses product source `d7153f6f9052f488504f08f7051d195fc4d76268`, exact tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5`, and test/worker hashes pinned in the receipt. | Obtain and record the owner’s disposition of “not reproduced; cause unknown,” with the evidence limitation and owner identity. If that disposition is declined, write a controlled replay card before more runs: historical-compatible platform/build if recoverable, exact binaries, full environment, same selector/order/seed/row, then fix and regression-test any reproduced product defect. | Replays alone earn no credit. Keep M-12 and U1.b open pending accepted disposition or reproduced defect plus fix/regression. Packet 15 remains 1/17; U1.c remains separate applicability work. |
 | 2. M-13 disposition | The side-by-side comparison is recorded in the Trim inventory. Both observations identify profile 12, cutter first, row 24. The rebased PR tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5` passes the isolated row (1 case / 154 assertions, 1.126 s) and its ordered 13-case Release selection; product source and test/worker hashes are pinned. The historical ASan/UBSan run had 83 preceding cases and different binaries. | Obtain and record the owner’s disposition and its cause limits. If unresolved non-reproduction is declined, define a controlled sanitizer replay before running: recover historical platform/build where possible; reproduce seed 3193, declaration order and the 83-case prefix; pin source, test/worker/input hashes and full environment; capture reached/omitted cases and client/worker status. Fix and regression-test any reproduced defect. | Replays alone earn no credit. Packet 15 remains 1/17; only accepted disposition or reproduced defect plus passing fix/regression advances 15.14. |
@@ -1686,10 +1696,11 @@ not admit dimensions or collect their style dependencies.
 Code/test candidate `1a473d9b6c1b30523163ceb48819afac71385887` extends `canPublishInsertTo()` beyond its
 destination-winning graph check: it composes array-cell transforms using the
 winning block base points and checks decomposition and array/leaf counts before
-table publication. Its leaf walk currently checks transform decomposition, not
-the leaf's actual transformed coordinates, clone capability or update result.
-The destination-base, composed-scale and later-array-cell overflow witnesses are
-covered by the Release tests recorded below. `RS_Insert::prepareExpansion()`
+table publication. At `821c795564c7f7a84f4e78012f056464f58f9353` the shared preflight and actual
+expansion also validate transformed coordinates of exact built-in line and point
+leaves. Other leaf families, subclasses, clone capability and update results
+remain unqualified. The destination-base, composed-scale, later-array-cell and
+line/point overflow witnesses are covered by the Release tests recorded below. `RS_Insert::prepareExpansion()`
 also performs subtype-specific cloning, conversion, transformation and update;
 preflight and publication must agree with that behavior. Do not count this
 subplan separately or alter the existing progress denominators.
@@ -1943,6 +1954,150 @@ The following are commit-sized handoffs, not completion credit. Keep the fit-sou
 | H.4 — transform tolerance and staging | Transport nominal fit tolerance by an outward bound for the represented transform while checking finite coordinates and propagating status through disposable clone, group, INSERT and hatch paths. Keep nominal tolerance distinct from transformed-coordinate rounding and do not infer support for custom or regenerating containers. Audit nonuniform scale, reflection, rotation, shear, identity, and direct legacy void callers as separate paths. | Independent rational operator-norm and predecessor tests; alias, invalid coordinate, zero, overflow, atomic refusal and unchanged sibling cases. Exercise nested owned/borrowed, disabled/enabled and specialized containers, preview/commit and undo; document precise refusal classes. |
 | H.5 — final integration | After the above and the destination/dimension contracts are implemented, run the affected fit, offset worker, modification, copy/paste, rendering, export/reopen and platform matrix on the same committed source and test inputs. Reconcile all failures and explicitly document skipped configurations. | Record command, platform, artifact and source hashes, counts and logs; no final gate or broader feature percentage advances from a partial selector or a source-equivalent run where exact-head evidence is required. |
 
+### Current code, evidence and next work (2026-12-03)
+
+The combined code/test candidate for this receipt is `821c795564c7f7a84f4e78012f056464f58f9353`; it is superseded by `18f2f88715d804f4b70c218750e0ca999da3cfdc` for nearest-distance ordering.
+It adds three partial implementation slices, each with its own complete
+per-commit percentage vector:
+
+1. `264fb441c482759562d9f45356b6f2c925141500` seals fit tolerance, constrained
+   tangent state and XYZ/valid bits in creation and native-edit snapshots, and
+   seals ordinary/native fit freshness. A callback that mutates these fields now
+   invalidates a staged source even if its visible control net is unchanged.
+   The capture/materialization protocol still cannot represent stale authority;
+   this guard does not choose a persistence policy or close packet 9/10.
+2. `3d9e564d9a759d8b9f40deac0d0a65a5f34958ff` forms quadratic nearest-point
+   polynomials from local XYZ differences, normalizes extreme scales and
+   compares unsquared representable distances. Finite high-origin open/closed
+   and opposite-extreme fixtures now have independent nearest-point checks.
+   At that candidate all distances above `DBL_MAX` could tie at infinity; the
+   following commit addresses that ordering. H.2 remains open for disparate
+   scales and root conditioning, line spans, intersection, length, trim and
+   complete drawing/export paths.
+3. `821c795564c7f7a84f4e78012f056464f58f9353` shares the actual decomposed
+   transform sequence for exact built-in line and point checks between
+   destination-winner preflight and INSERT expansion. It refuses a reproduced
+   finite-matrix/overflowing-leaf case before publication, preserves the valid
+   sibling, and keeps prior cached geometry on failed refresh. Other types and
+   subclasses retain their prior behavior and are not credited as validated.
+
+The combined macOS Release build passed six focused CTests, the creation-source
+selection (435 assertions / 11 cases, including fit-seal 168 / 1), the
+spline-points selection excluding the slow case (3,868 / 43, including nearest
+33 / 3), and copy (5,308 / 69, including transformed leaves 54 / 2). The
+pre-fix leaf witness failed six assertions. Corresponding logs under
+`/private/tmp/offset3193-next-` have SHA-256: build
+`a8d67a5e9edec8432080f25d5489083b1bfa626ed60353f194a897199ecc07c2`, CTest
+`74c9e698c505aa4c6c60afb4f1316b9a14a12c70cd2bfcddb544c21557361721`, nearest
+`7201b96b36b38e9ca171b6f13abb8c3bcbbb4bbf1c581bf6ad07813ebe939ab2`,
+spline-points `7b7bedde08b4947332e71a9db43d47d2f4873e5aa170a271900d7e69364141de`,
+fit seal `8eeec6d527de0b0df64023ebe92a0707de6367257bc0d85e66a0d4749efcb171`,
+and sources `4e62a5bbc1fc2823c70a5386421a183f43c515aabebe18ebc3f50f3eb2ba853f`.
+Copy log `/private/tmp/offset3193-leaf-release-copy.log` SHA-256
+`787462edfb8b7f8b9eb718671146a8d14c1c0acb88491550410d01b0ee7defaa`;
+the pre-fix witness log SHA-256 is
+`98d826646b3cc1e43e8d0c30fbe6c1364da9697011a469e9665c333d645601c8`.
+Scoped ASan/UBSan on an immutable `821c795564c7f7a84f4e78012f056464f58f9353`
+snapshot passed creation-sources 435 / 11, fit-seal 168 / 1, high-origin nearest
+33 / 3, spline-points 3,868 / 43, leaf 54 / 2, copy 5,308 / 69, spline
+7,797 / 77 and native transform 1,128,427 / 26. Four newly changed production
+units and three test units were rebuilt and linked with the unchanged preceding
+overlay and archive; three common creation-runner objects were rebuilt. Leak
+detection was disabled and halt-on-error enabled. This is source-equivalent
+scoped evidence, not a clean full-library build or final-platform qualification.
+Logs under `/private/tmp/offset3193-821c-asan-scoped/` have SHA-256: creation
+`2c3cf1ad7c708519f2fb4e6f9fe59641fa7f450adae2f73014fbd09e67c461dd`, fit-seal
+`3adc5c90802cd3f7642a6a244af8245726ebd5c5b222d58b70a7bb16289b1348`, nearest
+`52522978f2a3c73cb42a0255146567bb22132c8decc2bc35d279b399c06720c2`, points
+`12e1324bc5a9cda5295402c9ee61176e1453812d2a3ab0b3592942c892d1e668`, leaf
+`a32f5b8eead0c2828d96c1230ecb8a6404b0b1d38bb94a49c63de41fe6dad3ad`, copy
+`ed6b628baf9e0e23b44acc5b8e73354d7b939e6101e70fb955b84380769e7228`, spline
+`e851aee79690079d9560804e0a0f54d72a301404246e322fdb72fb15647a1ed5`, and native
+`28c065e4e06447cc506792ee09dcc57a6ad83102915077a11afbc585695328d9`.
+Final platform jobs remain open.
+
+For the previous candidate `1a473d9b6c1b30523163ceb48819afac71385887`, scoped
+ASan/UBSan rebuilt all ten changed production and five changed test translation
+units against a pinned source snapshot, then linked against the previous
+qualified archive (SHA-256
+`9748e7ed2f83aa7632477ceb4ebd4646bb35fa8cfc763eaf3efd7a55256774fe`).
+With leak detection disabled and halt-on-error enabled, spline passed 7,797 / 77,
+spline-points 3,835 / 40, midpoint/arrow 451 / 8, copy 5,254 / 67 and offset
+transform 1,128,427 / 26. Logs under `/private/tmp/offset3193-bc594-asan-scoped/`
+have SHA-256: spline `a8555f6faa1cca6e07aae2ef82e8407ef444bc106a03cb3971214afa7ce7ffcb`,
+points `f1a45d3548a4000394a3dc3234bace05ede3b3b8b4ab2ea10dabe531708edefc`,
+midpoint/arrow `f1140929a16ea10f4c947d3797799e48a4e7ca5f6343d52c6c2d54dd0ff55e66`,
+copy `a3de91b6e4d6ed5bf80b312eb22aecdf8e198de884fc4740b7e93cfbfc022a07`,
+and native `db05db693a06c300ed167338385b5001838cbf2684b56b99bc7c19d1ab7fce38`.
+This is source-equivalent scoped evidence, not a clean full build or evidence
+for the later three commits. The overall vector remains 26/63 (41.3%), gates
+7/21 (33.3%), and D 0/8 (0.0%).
+
+Commit `18f2f88715d804f4b70c218750e0ca999da3cfdc` adds mantissa/exponent
+ordering for quadratic candidate distances exceeding `DBL_MAX`; the public
+distance remains infinity when unrepresentable and rounded ties retain the
+first candidate. Release tests pass 53 assertions / 2 cases against independent
+exact-rational ordering and tie checks, and 3,921 / 45 for the full
+spline-points selector excluding the slow case. Focused and full log SHA-256:
+`0089cc9dc9b7ad455087a17bfdfb33834fd0fdb4601e31cefa11c695a6b02b39` and
+`5ba5d48b08a039a55d756d1a18cbcb02074d4cbd5b4edaecddb93d31dd82c85f`.
+The comparator is rounded, not an exact-distance proof. H.2 remains open for
+near ties, disparate scales, root conditioning and other geometry operations.
+Scoped ASan/UBSan on the pinned `18f2f88715d804f4b70c218750e0ca999da3cfdc`
+snapshot passed high-origin 86 / 5, distance-order 53 / 2 and full spline-points
+3,921 / 45; it rebuilt the two changed translation units over the prior scoped
+overlay, with leak detection disabled and halt-on-error enabled. It is not a
+clean full-library build. Under `/private/tmp/offset3193-18f2-asan-scoped/` the
+high-origin, distance-order and full logs have SHA-256
+`4bbe34793d44e0c7f35584c49bb7a28e5a7227d957274c4f790e27e8ca637368`,
+`c5bc7594133ccd73f92d68f2f49c7b6f847f2281e42f352746ef0492dd6254c0` and
+`3edd579ddaa1b3fbc5030e7c287e0f099d5b96cba14830e82e8487a0d41d65a3`.
+
+Next, bound polynomial conditioning under disparate scales, qualify
+non-quadratic paths, extend leaf checks by independently specified entity
+families, and settle stale-fit authority before enabling those edits.
+
+### Fit-binding capture characterization
+
+`95a90a46ef9dda68542b312e69d0c629180af823` follows current, stale-control and
+stale-tangent spline sources through creation snapshots, worker clones, the
+actual staged batch request, both worker codecs and materialization. Owned
+clones preserve the original freshness. Typed source values preserve fit fields
+but contain no binding state; constructing a spline from either current or stale
+same-data input marks it current. The ordinary raw Produce codec omits fit
+tolerance and the constrained-tangent flag and vectors; its worker shell remains
+unbound. A callback mutation invalidates the sealed source. The test checks
+source data, display identity, bounds, undo and snapshot state; it characterizes
+current behavior and does not approve it as the future authority policy.
+
+Release passed 162 assertions / 1 focused case and 597 / 12 creation-source
+cases. Logs `/private/tmp/offset3193-fit-binding-focused.log` and
+`/private/tmp/offset3193-fit-binding-creation-sources.log` have SHA-256
+`32ab2cc06b228ba13db0a1561184460645ac19d0125b405f13318003aa6dffd9` and
+`a6133ec267f5279f203fe45c2d08c606f2dca60283cc15ca579d8a921446fa72`.
+Scoped ASan/UBSan on a pinned `95a90a46ef9dda68542b312e69d0c629180af823`
+snapshot passed the same 162 / 1 and 597 / 12. The changed test object was
+rebuilt over the unchanged preceding qualified overlay; leak detection was
+disabled and halt-on-error enabled. This is source-equivalent scoped evidence,
+not a clean full-library build. The two logs under
+`/private/tmp/offset3193-95a9-asan-scoped/` have SHA-256
+`993b056100983628b9bcae5ca0c865121fc761db88a8f023cb9dad49d9570cdf` and
+`4c6b87ebae9fd6cfc798b7da9e0c73b7b564c1d4238dba5c632a3cab7521241a`.
+Actual worker execution and the decision-linked codec, callback and file matrix
+remain open; do not credit A1/E1 or packet 9/10 from this characterization.
+
+### Regression registration
+
+`fc7192abfab686661187dffa86ca14c445d00ef0` registers focused high-origin
+spline-points and fit-binding snapshot CTests and adds the creation-publication
+runner to the bounded Linux and Windows build lists. Local Release CTest passed
+both new registrations and the existing INSERT staging case, 3/3. The test log
+`/private/tmp/offset3193-ci-registration.log` has SHA-256
+`4d255163d1bcb740f63ffd0afb8e01ebb4a8a453483dab0fa87c744a69ec0bcd`;
+the target-build log hash is
+`b2d314744d59d4a8ee62115a9d54fd138de2419ca36c3c87c52cd92510a868e7`.
+The updated platform workflow has not yet qualified on the new PR head.
+
 ### Current implementation and qualification receipt (2026-12-03)
 
 Code/test commit `1a473d9b6c1b30523163ceb48819afac71385887` adds a shared overflow-safe midpoint to spline-points
@@ -1965,11 +2120,10 @@ selection passed 451 / 8, and the broad copy selection passed 5,254 / 67. The
 latter includes destination graph 59 / 6 and rotation-copy 74 / 1. The earlier
 run with stale test executables is excluded; the initially failing high-origin
 verifier expectation was corrected after checking that its sample lies on the
-now-finite continuous segment, and all counts above are from reruns. The scoped
-ASan/UBSan rebuild was stopped at 5% of the full library rebuild and has no
-result; resume it or use a reviewed source-equivalent scoped build before
-crediting sanitizer qualification. Current PR platform jobs are pending; do not
-infer their status from these Release results.
+now-finite continuous segment, and all counts above are from reruns. The clean scoped
+ASan/UBSan rebuild was stopped at 5%; the later source-equivalent overlay
+qualification is recorded above. It does not qualify later code. Platform jobs
+must be read against their actual head and not inferred from Release results.
 
 Release logs under `/private/tmp/offset3193-current-release-`: build SHA-256
 `6f00e1492d817056de58585f4e3e9d5ed94a30f23c56c1f7527954616b82545b`, CTest
