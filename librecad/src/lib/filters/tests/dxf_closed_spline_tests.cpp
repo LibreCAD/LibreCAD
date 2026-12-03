@@ -172,6 +172,16 @@ struct SplineRecord {
   std::vector<std::shared_ptr<DRW_Variant>> m_extData;
 };
 
+std::vector<RS_Vector> generatedFitPoints(std::size_t count) {
+  std::vector<RS_Vector> points;
+  points.reserve(count);
+  for (std::size_t i = 0; i < count; ++i) {
+    const double x = static_cast<double>(i);
+    points.emplace_back(x, std::sin(x * 0.03));
+  }
+  return points;
+}
+
 /** A DXF holding one SPLINE; no HEADER, so no $ACADVER. */
 std::string splineDxf(const SplineRecord &spline) {
   std::ostringstream out;
@@ -2948,5 +2958,159 @@ TEST_CASE("Cubic fit SPLINE import honors one tangent and naturally bounds the o
     CHECK_FALSE(dwgWriter.fileExport(graphic, QString::fromStdString(dwgPath), RS2::FormatDWG2018));
     CHECK_FALSE(std::filesystem::exists(dwgPath));
 #endif
+  }
+}
+
+TEST_CASE("Fit-only cubic SPLINE import enforces fit-point bounds before publication",
+          "[dxf][filter][spline][fit-points][budget][import]") {
+  ensureSettings();
+  using Budget = RS_SplineFitBudget;
+
+  SplineRecord boundary;
+  boundary.m_flags = 8;
+  boundary.m_degree = 3;
+  boundary.m_fitPoints = generatedFitPoints(Budget::MaxPointCount);
+  RS_Graphic accepted;
+  std::vector<SplineRecord> parsed;
+  importDxf(accepted, boundary, "fit_budget_import_boundary", &parsed);
+  REQUIRE(parsed.size() == 1);
+  RS_Spline *spline = onlySpline(accepted);
+  REQUIRE(spline->validate());
+  CHECK(spline->getData().fitPoints.size() == Budget::MaxPointCount);
+  CHECK(spline->getData().controlPoints.size() == Budget::MaxPointCount);
+
+  SplineRecord oversized = boundary;
+  oversized.m_fitPoints = generatedFitPoints(Budget::MaxPointCount + 1);
+  RS_Graphic refused;
+  importDxf(refused, oversized, "fit_budget_import_over_limit");
+  CHECK(refused.count() == 0);
+
+  SplineRecord insufficient;
+  insufficient.m_flags = 8;
+  insufficient.m_degree = 3;
+  insufficient.m_fitPoints = {{0.0, 0.0}};
+  RS_Graphic tooFew;
+  const std::string insufficientPath =
+      tempPath("fit_budget_import_insufficient.dxf");
+  {
+    std::ofstream out(insufficientPath);
+    out << splineDxf(insufficient);
+  }
+  tooFew.initForNewDocument();
+  SplineCaptureFilter insufficientFilter;
+  CHECK_FALSE(insufficientFilter.fileImport(
+      tooFew, QString::fromStdString(insufficientPath), RS2::FormatDXFRW));
+  std::filesystem::remove(insufficientPath);
+  CHECK(tooFew.count() == 0);
+
+  SplineRecord singular;
+  singular.m_flags = 8;
+  singular.m_degree = 3;
+  singular.m_fitPoints = {{0.0, 0.0}, {1.0, 0.0}, {1.0, 0.0},
+                          {1.0, 0.0}, {2.0, 0.0}};
+  RS_Graphic unsolved;
+  importDxf(unsolved, singular, "fit_budget_import_unsolved");
+  CHECK(unsolved.count() == 0);
+
+  SplineRecord incomplete;
+  incomplete.m_flags = 8;
+  incomplete.m_degree = 3;
+  incomplete.m_fitPoints = {{0.0, 0.0}, {2.0, 3.0}, {5.0, 4.0}, {8.0, 0.0}};
+  std::string incompleteDxf = splineDxf(incomplete);
+  const std::size_t missingStart = incompleteDxf.rfind("11\n");
+  REQUIRE(missingStart != std::string::npos);
+  const std::size_t entityEnd = incompleteDxf.find("0\nENDSEC\n", missingStart);
+  REQUIRE(entityEnd != std::string::npos);
+  incompleteDxf.erase(missingStart, entityEnd - missingStart);
+  const std::string incompletePath = tempPath("fit_budget_import_missing_point.dxf");
+  {
+    std::ofstream out(incompletePath);
+    out << incompleteDxf;
+  }
+  RS_Graphic missing;
+  missing.initForNewDocument();
+  SplineCaptureFilter filter;
+  (void)filter.fileImport(missing, QString::fromStdString(incompletePath),
+                          RS2::FormatDXFRW);
+  std::filesystem::remove(incompletePath);
+  CHECK(missing.count() == 0);
+  CHECK(filter.m_records.empty());
+}
+
+TEST_CASE("Oversized fit metadata preserves the serialized control net on import and write",
+          "[dxf][dwg][filter][spline][fit-points][budget][roundtrip]") {
+  ensureSettings();
+  using Budget = RS_SplineFitBudget;
+  const std::vector<RS_Vector> controls{{0.0, 0.0}, {2.0, 4.0},
+                                        {5.0, 3.0}, {8.0, 0.0}};
+  const std::vector<double> knots{0.0, 0.0, 0.0, 0.0,
+                                  1.0, 1.0, 1.0, 1.0};
+  const std::vector<RS_Vector> oversizedFitPoints =
+      generatedFitPoints(Budget::MaxPointCount + 1);
+
+  SplineRecord mixed;
+  mixed.m_flags = 8;
+  mixed.m_degree = 3;
+  mixed.m_controlPoints = controls;
+  mixed.m_knots = knots;
+  mixed.m_fitPoints = oversizedFitPoints;
+  RS_Graphic imported;
+  importDxf(imported, mixed, "fit_budget_mixed_import_over_limit");
+  RS_Spline *importedSpline = onlySpline(imported);
+  REQUIRE(importedSpline->validate());
+  CHECK(importedSpline->getData().fitPoints.empty());
+  checkSameVectors(importedSpline->getData().controlPoints, controls);
+  CHECK(importedSpline->getData().knotslist == knots);
+  CHECK_FALSE(importedSpline->hasCurrentFitDefinition());
+  const auto expected = exactCurve(mixed, 512);
+  const auto importedCurve = splineCurve(*importedSpline, 512);
+  CHECK(curveDistance(expected, importedCurve) < 1.0e-12);
+
+  RS_SplineData oversizedData{3, false};
+  oversizedData.controlPoints = controls;
+  oversizedData.knotslist = knots;
+  oversizedData.weights.assign(controls.size(), 1.0);
+  oversizedData.fitPoints = oversizedFitPoints;
+  RS_Spline oversizedSource{nullptr, oversizedData};
+  REQUIRE(oversizedSource.validate());
+  REQUIRE(oversizedSource.hasCurrentFitDefinition());
+  const auto writeExpected = splineCurve(oversizedSource, 512);
+
+  RS_Graphic sourceGraphic;
+  sourceGraphic.initForNewDocument();
+  sourceGraphic.addEntity(new RS_Spline(&sourceGraphic, oversizedData));
+  const std::vector<std::pair<RS2::FormatType, std::string>> formats{
+      {RS2::FormatDXFRW, "dxf"},
+#ifdef DWGSUPPORT
+      {RS2::FormatDWG2018, "dwg-r2018"},
+#endif
+  };
+  for (const auto &[format, suffix] : formats) {
+    INFO(suffix);
+    const std::string path = tempPath("fit_budget_write_fallback_" + suffix);
+    std::remove(path.c_str());
+    {
+      RS_FilterDXFRW writer;
+      REQUIRE(writer.fileExport(sourceGraphic, QString::fromStdString(path),
+                                format));
+    }
+    CHECK(std::filesystem::file_size(path) > 0);
+
+    RS_Graphic reopened;
+    std::vector<SplineRecord> written;
+    const RS2::FormatType readFormat =
+        format == RS2::FormatDXFRW ? RS2::FormatDXFRW : RS2::FormatDWG;
+    importFile(reopened, path, readFormat, &written);
+    std::filesystem::remove(path);
+    REQUIRE(written.size() == 1);
+    checkSameVectors(written.front().m_controlPoints, controls);
+    CHECK(written.front().m_knots == knots);
+    CHECK(written.front().m_fitPoints.empty());
+    RS_Spline *reopenedSpline = onlySpline(reopened);
+    REQUIRE(reopenedSpline->validate());
+    CHECK(reopenedSpline->getData().fitPoints.empty());
+    checkSameVectors(reopenedSpline->getData().controlPoints, controls);
+    CHECK(curveDistance(writeExpected, splineCurve(*reopenedSpline, 512)) <
+          1.0e-12);
   }
 }
