@@ -114,12 +114,6 @@ QString RS_Pen::getLineTypeName() const {
     return LC_LineTypeNames::lineTypeToName(m_lineType);
 }
 
-QString RS_Pen::getEffectiveLineTypeName() const {
-    // Spellings that differ only in case or Unicode form are one line type,
-    // as the combo's row lookup already treats them.
-    return LC_LineTypeNames::foldName(getLineTypeName());
-}
-
 std::ostream& operator << (std::ostream& os, const RS_Pen& p) {
     //os << "style: " << p.style << std::endl;
     os << " pen color: " << p.getColor()

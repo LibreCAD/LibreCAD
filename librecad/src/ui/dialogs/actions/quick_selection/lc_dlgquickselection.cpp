@@ -282,11 +282,19 @@ LC_EntityMatcher* LC_DlgQuickSelection::obtainEntityMatcher() const {
         }
         case ENTITY_PROPERTY_LINETYPE:
         case ENTITY_PROPERTY_LINETYPE_RESOLVED: {
+            auto* typedMatcher = static_cast<LC_GenericEntityMatcher<RS2::LineType>*>(m_propertyDescriptor->createMatcher());
+            RS2::LineType valueToMatch = propertyType == ENTITY_PROPERTY_LINETYPE
+                ? ui->cbLineType->getLineType() : ui->cbLineTypeResolved->getLineType();
+            typedMatcher->update(valueToMatch, valueToMatch, operatorType);
+            return typedMatcher;
+        }
+        case ENTITY_PROPERTY_LINETYPE_PEN:
+        case ENTITY_PROPERTY_LINETYPE_RESOLVED_PEN: {
             auto* typedMatcher = static_cast<LC_GenericEntityMatcher<RS_Pen>*>(m_propertyDescriptor->createMatcher());
-            // The row writes a pen, so a drawing line type keeps its name and
-            // the matcher compares names rather than the derived enum.
+            // The row writes a pen, preserving a drawing-defined line type's
+            // identity for the matcher.
             RS_Pen valueToMatch;
-            if (propertyType == ENTITY_PROPERTY_LINETYPE) {
+            if (propertyType == ENTITY_PROPERTY_LINETYPE_PEN) {
                 ui->cbLineType->applyLineTypeTo(valueToMatch);
             }
             else {
@@ -531,11 +539,19 @@ void LC_DlgQuickSelection::setPropertyValueInput(LC_PropertyMatchDescriptor* pro
             ui->swValues->setCurrentIndex(PAGE_LINE_WIDTH_RESOLVED);
             break;
         }
-        case ENTITY_PROPERTY_LINETYPE: {
+        case ENTITY_PROPERTY_LINETYPE:
+        case ENTITY_PROPERTY_LINETYPE_PEN: {
+            const auto* list = propertyType == ENTITY_PROPERTY_LINETYPE_PEN
+                ? &m_document->getGraphic()->getLineTypeList() : nullptr;
+            ui->cbLineType->rebuild(list);
             ui->swValues->setCurrentIndex(PAGE_LINE_TYPE);
             break;
         }
-        case ENTITY_PROPERTY_LINETYPE_RESOLVED: {
+        case ENTITY_PROPERTY_LINETYPE_RESOLVED:
+        case ENTITY_PROPERTY_LINETYPE_RESOLVED_PEN: {
+            const auto* list = propertyType == ENTITY_PROPERTY_LINETYPE_RESOLVED_PEN
+                ? &m_document->getGraphic()->getLineTypeList() : nullptr;
+            ui->cbLineTypeResolved->rebuild(list);
             ui->swValues->setCurrentIndex(PAGE_LINE_TYPE_RESOLVED);
             break;
         }

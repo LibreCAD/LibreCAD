@@ -21,6 +21,7 @@
 // offer it beside the built-in rows.
 
 #include <array>
+#include <memory>
 #include <vector>
 
 #include <catch2/catch_test_macros.hpp>
@@ -32,10 +33,15 @@
 #include "lc_actioncontext.h"
 #include "lc_actiontestsupport.h"
 #include "lc_dlgquickselection.h"
+#include "lc_dimstyle.h"
+#include "lc_entitymatchdescriptorsregistry.h"
+#include "lc_entitymatcher.h"
 #include "lc_linetype.h"
 #include "lc_propertymatchtypedescriptor.h"
 #include "qg_linetypebox.h"
 #include "rs_color.h"
+#include "rs_dimlinear.h"
+#include "rs_dimradial.h"
 #include "rs_entity.h"
 #include "rs_graphic.h"
 #include "rs_layer.h"
@@ -170,16 +176,6 @@ std::array<bool, ENTITY_COUNT> selectedEntities(SelectionModel& model, const QSt
 
 } // namespace
 
-TEST_CASE("A pen's effective line type name folds its spelling",
-          "[gui][linetype][dialog]") {
-    (void)lc::test::application();
-    RS_Pen named = namedPen(QStringLiteral("vendor_tab"));
-    CHECK(named.getEffectiveLineTypeName() == QStringLiteral("VENDOR_TAB"));
-
-    const RS_Pen solid = solidPen();
-    CHECK(solid.getEffectiveLineTypeName() == QStringLiteral("CONTINUOUS"));
-}
-
 TEST_CASE("The dialog's line type combos list the drawing's line types",
           "[gui][linetype][dialog]") {
     SelectionModel model;
@@ -244,4 +240,148 @@ TEST_CASE("The resolved entity line type follows the layer's pen",
     CHECK_FALSE(vendorTab[2]);
     CHECK_FALSE(vendorTab[3]);
     CHECK(vendorTab[4]);
+}
+
+TEST_CASE("Dimension style line types use their enum matcher in Quick Selection",
+          "[gui][linetype][dialog]") {
+    SelectionModel model;
+    auto* style = model.m_graphic.getResolvedDimStyle(QStringLiteral("Standard"), RS2::EntityDimLinear);
+    REQUIRE(style != nullptr);
+    style->dimensionLine()->setLineType(RS2::DashLine);
+    style->extensionLine()->setLineTypeFirst(RS2::DotLine);
+    style->extensionLine()->setLineTypeSecond(RS2::SolidLine);
+
+    RS_DimensionData data;
+    data.style = QStringLiteral("Standard");
+    data.definitionPoint = RS_Vector(0, 3);
+    data.middleOfText = RS_Vector(5, 3);
+    auto* dimension = new RS_DimLinear(&model.m_graphic, data,
+                                       {RS_Vector(0, 0), RS_Vector(3, 4), 0.0, 0.0});
+    model.m_graphic.addEntity(dimension);
+
+    auto* radialStyle = model.m_graphic.getResolvedDimStyle(QStringLiteral("Standard"), RS2::EntityDimRadial);
+    REQUIRE(radialStyle != nullptr);
+    radialStyle->extensionLine()->setLineTypeFirst(RS2::DotLine);
+    auto* radial = new RS_DimRadial(&model.m_graphic, data, {RS_Vector(3, 4), 0.0});
+    model.m_graphic.addEntity(radial);
+
+    struct DimensionProperty {
+        RS2::EntityType entityType;
+        RS_Entity* entity;
+        QString propertyName;
+        QString rowText;
+    };
+    const std::array<DimensionProperty, 4> properties = {{
+        {RS2::EntityDimLinear, dimension, QStringLiteral("dimLineLineType"), QStringLiteral("Dash")},
+        {RS2::EntityDimLinear, dimension, QStringLiteral("dimExt1LineType"), QStringLiteral("Dot")},
+        {RS2::EntityDimLinear, dimension, QStringLiteral("dimExt2LineType"), QStringLiteral("Continuous")},
+        {RS2::EntityDimRadial, radial, QStringLiteral("dimExtLineType"), QStringLiteral("Dot")},
+    }};
+    auto* registry = LC_EntityMatchDescriptorsRegistry::instance(&model.m_context);
+    for (const auto& [entityType, entity, propertyName, rowText] : properties) {
+        INFO(propertyName.toStdString());
+        auto* descriptor = registry->findEntityMatchDescriptor(entityType);
+        REQUIRE(descriptor != nullptr);
+        auto* penProperty = descriptor->findPropertyDescriptor(QStringLiteral("lineType"));
+        REQUIRE(penProperty != nullptr);
+        std::unique_ptr<LC_EntityMatcher> penMatcher(penProperty->createMatcher());
+        REQUIRE(dynamic_cast<LC_GenericEntityMatcher<RS_Pen>*>(penMatcher.get()) != nullptr);
+        auto* property = descriptor->findPropertyDescriptor(propertyName);
+        REQUIRE(property != nullptr);
+        std::unique_ptr<LC_EntityMatcher> matcher(property->createMatcher());
+        REQUIRE(dynamic_cast<LC_GenericEntityMatcher<RS2::LineType>*>(matcher.get()) != nullptr);
+        // A shared type would make the dialog cast this matcher to the pen type.
+        REQUIRE(property->getPropertyType() != penProperty->getPropertyType());
+
+        LC_DlgQuickSelection dialog(nullptr, &model.m_context,
+                                    LC_ActionContext::InteractiveInputInfo::NOTNEEDED, nullptr, 0.0, 0.0);
+        auto* types = dialog.findChild<QComboBox*>(QStringLiteral("cbEntityType"));
+        REQUIRE(types != nullptr);
+        const int dimensionIndex = types->findData(static_cast<int>(entityType));
+        REQUIRE(dimensionIndex >= 0);
+        types->setCurrentIndex(dimensionIndex);
+        auto* propertyList = dialog.findChild<QListWidget*>(QStringLiteral("lvProperties"));
+        REQUIRE(propertyList != nullptr);
+        auto findRow = [propertyList](const QString& name) {
+            for (int row = 0; row < propertyList->count(); ++row) {
+                if (propertyList->item(row)->data(Qt::UserRole).toString() == name) {
+                    return row;
+                }
+            }
+            return -1;
+        };
+        const int propertyRow = findRow(propertyName);
+        const int penRow = findRow(QStringLiteral("lineType"));
+        REQUIRE(propertyRow >= 0);
+        REQUIRE(penRow >= 0);
+        auto* combo = dialog.findChild<QG_LineTypeBox*>(QStringLiteral("cbLineType"));
+        REQUIRE(combo != nullptr);
+        propertyList->setCurrentRow(propertyRow);
+        CHECK(combo->findText(QStringLiteral("VENDOR_TAB")) < 0);
+        propertyList->setCurrentRow(penRow);
+        CHECK(combo->findText(QStringLiteral("VENDOR_TAB")) >= 0);
+        propertyList->setCurrentRow(propertyRow);
+        CHECK(combo->findText(QStringLiteral("VENDOR_TAB")) < 0);
+        auto* operators = dialog.findChild<QComboBox*>(QStringLiteral("cbOperator"));
+        REQUIRE(operators != nullptr);
+        const int equals = operators->findData(static_cast<int>(MATCH_OPERATION_EQUALS));
+        REQUIRE(equals >= 0);
+        operators->setCurrentIndex(equals == 0 ? 1 : 0);
+        operators->setCurrentIndex(equals);
+        const int valueRow = combo->findText(rowText);
+        REQUIRE(valueRow >= 0);
+        combo->setCurrentIndex(valueRow);
+        emit combo->activated(valueRow);
+        RS_Selection::ConditionalSelectionOptions options;
+        dialog.getSelectionOptions(options);
+        REQUIRE(options.funEntityMatcher);
+        CHECK(options.funEntityMatcher(entity));
+        REQUIRE(options.funCleanup);
+        options.funCleanup();
+
+        const int notEquals = operators->findData(static_cast<int>(MATCH_OPERATION_NOT_EQUALS));
+        REQUIRE(notEquals >= 0);
+        operators->setCurrentIndex(notEquals);
+        dialog.getSelectionOptions(options);
+        CHECK_FALSE(options.funEntityMatcher(entity));
+        options.funCleanup();
+
+        const int all = operators->findData(static_cast<int>(MATCH_OPERATION_ALL));
+        REQUIRE(all >= 0);
+        operators->setCurrentIndex(all);
+        dialog.getSelectionOptions(options);
+        CHECK(options.funEntityMatcher(entity));
+        options.funCleanup();
+    }
+}
+
+TEST_CASE("Quick selection keeps non-drawable line types distinct from Continuous",
+          "[gui][linetype][dialog]") {
+    SelectionModel model;
+    RS_Pen noPen = solidPen();
+    noPen.setLineType(RS2::NoPen);
+    RS_Pen selectedPen = solidPen();
+    selectedPen.setLineType(RS2::LineSelected);
+    RS_Pen unknownPen = solidPen();
+    unknownPen.setLineType(static_cast<RS2::LineType>(999));
+    model.m_entities[0]->setPen(noPen);
+    model.m_entities[2]->setPen(selectedPen);
+    model.m_entities[3]->setPen(unknownPen);
+
+    // The second entity is Continuous. The other line type values have no
+    // canonical drawing name and must not compare equal to Continuous.
+    for (const QString& property : {QStringLiteral("lineType"), QStringLiteral("lineTypeR")}) {
+        INFO(property.toStdString());
+        const auto equals = selectedEntities(model, property, QStringLiteral("Continuous"), MATCH_OPERATION_EQUALS);
+        CHECK_FALSE(equals[0]);
+        CHECK(equals[1]);
+        CHECK_FALSE(equals[2]);
+        CHECK_FALSE(equals[3]);
+
+        const auto notEquals = selectedEntities(model, property, QStringLiteral("Continuous"), MATCH_OPERATION_NOT_EQUALS);
+        CHECK(notEquals[0]);
+        CHECK_FALSE(notEquals[1]);
+        CHECK(notEquals[2]);
+        CHECK(notEquals[3]);
+    }
 }
