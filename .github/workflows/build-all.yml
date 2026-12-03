@@ -519,7 +519,10 @@ jobs:
           # entry point without a certificate.  Developer Mode is already on for
           # every GitHub Windows image.
           $x64 = Get-ChildItem msix-x64 -File | Where-Object { $_.Extension -eq '.msix' } | Select-Object -First 1
-          $staged = Join-Path $env:RUNNER_TEMP 'msix-register'
+          # Windows cannot register unpacked packages from ReFS. RUNNER_TEMP
+          # can be on a ReFS runner volume, while the user profile is on the
+          # Windows system volume.
+          $staged = Join-Path $env:LOCALAPPDATA 'LibreCAD-msix-register'
           if (Test-Path $staged) { Remove-Item $staged -Recurse -Force }
           # Expand-Archive only accepts a .zip extension; the ZIP API does not care.
           Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -552,6 +555,7 @@ jobs:
           Write-Host "Converted $($sample.Name) to PNG"
 
           Remove-AppxPackage -Package $installed.PackageFullName
+          Remove-Item -LiteralPath $staged -Recurse -Force
         # Windows PowerShell, not pwsh: the Appx module is built on WinRT and
         # fails to load in PowerShell 7 with 0x80131539.
         shell: powershell
