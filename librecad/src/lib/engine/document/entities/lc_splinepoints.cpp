@@ -36,6 +36,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include <QPainterPath>
 
 #include "lc_curveoffset.h"
+#include "lc_interval.h"
 #include "lc_momentquadrature.h"
 #include "lc_quadratic.h"
 #include "rs_circle.h"
@@ -527,6 +528,24 @@ namespace {
                 return a.x == b.x && a.y == b.y && a.z == b.z;
             };
             if (same(first, other.first) && same(second, other.second)) return false;
+            if (same(first, other.first)) {
+                // With the same query q, |q-a|^2 - |q-b|^2 equals
+                // (b-a) dot ((q-a)+(q-b)). The factored form can separate
+                // very close distances without subtracting huge squared norms.
+                // Each operation encloses its exact result; overflow or an
+                // overlapping interval falls through to the exact comparison.
+                const auto term = [](double q, double a, double b) {
+                    if (a == b) return LC_Interval::point(0.0);
+                    using I = LC_Interval;
+                    return (I::point(b) - I::point(a)) *
+                           ((I::point(q) - I::point(a)) + (I::point(q) - I::point(b)));
+                };
+                const auto difference = term(first.x, second.x, other.second.x) +
+                                        term(first.y, second.y, other.second.y) +
+                                        term(first.z, second.z, other.second.z);
+                if (difference.isNegative()) return true;
+                if (difference.isPositive()) return false;
+            }
             using Exact = boost::multiprecision::cpp_rational;
             const auto squared = [](const RS_Vector& a, const RS_Vector& b) -> Exact {
                 const Exact x = Exact{a.x} - Exact{b.x};

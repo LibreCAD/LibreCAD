@@ -796,6 +796,40 @@ TEST_CASE("Quadratic nearest resolves rounded distance ties at large offsets",
     }
 }
 
+TEST_CASE("Quadratic nearest separates close distances without losing symmetry",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-tie][filter]") {
+    // For |query.y|=1e16, the ordinate of the nearest point is the maximum
+    // of this scalar quadratic to within less than 1e-8 in its parameter.
+    // Its maximum is independently given by the endpoints and derivative.
+    for (const double sign : {1., -1.}) {
+        for (const double a : {0., .25, .5, .75, 1.})
+        for (const double b : {0., .25, .5, .75, 1.})
+        for (const double c : {0., .25, .5, .75, 1.}) {
+            CAPTURE(sign, a, b, c);
+            const double curvature = a - 2*b + c;
+            double expected = c > a ? 1. : 0.;
+            if (curvature < 0.) {
+                const double vertex = (a - b) / curvature;
+                if (vertex > 0. && vertex < 1.) expected = vertex;
+            }
+            const auto spline = fromControlPoints({{0., sign*a}, {.5, sign*b}, {1., sign*c}});
+            const RS_Vector nearest = spline.getNearestPointOnEntity({0., sign*1e16}, true);
+            REQUIRE(nearest.valid);
+            CHECK(nearest.x == Approx(expected).margin(1e-8));
+        }
+    }
+    // The factored interval overflows at the largest finite query; the exact
+    // fallback must still choose the closer start point for both signs.
+    for (const double sign : {1., -1.}) {
+        const auto spline = fromControlPoints({{0., sign*.25}, {.5, 0.}, {1., 0.}});
+        const RS_Vector nearest = spline.getNearestPointOnEntity(
+            {0., sign*std::numeric_limits<double>::max()}, true);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == 0.);
+        CHECK(nearest.y == sign*.25);
+    }
+}
+
 TEST_CASE("Quadratic nearest retains the first segment on an extreme distance tie",
           "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-order]") {
     using Exact = boost::multiprecision::cpp_rational;
