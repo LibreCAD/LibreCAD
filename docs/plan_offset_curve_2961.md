@@ -315,6 +315,8 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `0944968d6dfdd648350de31a187e469aed278622` / `077ec3e3f877877af9eecb44d565748c7ef28e8f` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Stages INSERT copy refresh and guards partial table transfer; qualification and remaining limits are below. No milestone or subplan changed. |
 | `4080beb1849481921e717b20e2b5feb34514f0c1` / `0944968d6dfdd648350de31a187e469aed278622` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Recorded INSERT copy qualification; no milestone or subplan changed. |
 | `dfc564b0d2cf94ed89bdf10161c2fe5745d93dbe` / `4080beb1849481921e717b20e2b5feb34514f0c1` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Bounds fit verification and stages supported INSERT transfer/cache paths; qualification and remaining limits are below. No milestone or subplan changed. |
+| `b7f11cf2dc5cc902e5b2c69d71875e4bad05b221` / `dfc564b0d2cf94ed89bdf10161c2fe5745d93dbe` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Recorded fit and INSERT transfer qualification; no milestone or subplan changed. |
+| `98d6388276b9211ea5b61dce6fdb490da06035a7` / `b7f11cf2dc5cc902e5b2c69d71875e4bad05b221` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Checks constrained fit against the current net approximation and stages selected-root nested caches; exact qualification and remaining limits are below. No milestone or subplan changed. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -602,7 +604,7 @@ are documented.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the code/test baseline for this update is `dfc564b0d2cf94ed89bdf10161c2fe5745d93dbe`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the code/test baseline for this update is `98d6388276b9211ea5b61dce6fdb490da06035a7`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
 | B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b baseline is qualified; A1.b/c and A3.a are recorded before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
@@ -1685,7 +1687,40 @@ until independently bounded curve-distance, parameter/branch and geometric
 acceptance criteria pass. Keep invalid data, bounded exhaustion, source/cache
 immutability, supported import/export and worker outcomes as distinct cases.
 
-**Open cubic fit-distance witness:** on the pre-commit data-only verifier,
+**Selected-root cache and current-net exact-commit receipt:** code/test SHA
+`98d6388276b9211ea5b61dce6fdb490da06035a7`, parent
+`b7f11cf2dc5cc902e5b2c69d71875e4bad05b221`. Exact-commit Release and scoped
+ASan/UBSan each passed current-net tangent verification 67 assertions / 6 cases,
+nested disabled-cache support 105 / 3 and complete INSERT copy staging 844 / 17.
+Release registered CTest passed 2/2. Log SHA-256 pairs (Release, sanitizer):
+spline `3092e9b5121d47433c0492a9098487d6f28555635ba21580731181afc48776b0`,
+`799ae560695eb29a8820cdcb6aed7714a6c82f3d47c6566775b9febb58cfe73e`;
+nested cache `101ba71d18ebcbb89d82589dbb332ae3bc77e51a3596d1c0242b31627c93da40`,
+`f85fd84e719445f65c529982c530b377ce3b69645b908df6e75f751d47b94574`;
+INSERT staging `df2af63fc596f876c97495b4925bf24fd21f0acadf5260546d59b5ee9a236669`,
+`c02637be0ce2117eb73031f92671d2980bff82f03ba1a5ce824e358b4a0ec306`.
+CTest log `12734f280454ed11442337afc7ac0817739e1f40161c71487f930dedb8162f38`.
+Sanitizer leak detection was disabled and halt-on-error enabled.
+
+Code-equivalent pre-commit Release and scoped sanitizer each passed full spline
+7,362 assertions / 62 cases, tangent selection 337 / 19, clipboard 3,762 / 29
+and INSERT transforms 3,161,567 / 19. The pre-fix spline witnesses failed 2 of
+10 assertions (log SHA-256
+`c24f18f24283b446cd17ca2f4dd84a697160118c8ffaef080cbc1478a3d13ca8`);
+the two nested-cache witnesses failed before support (log SHA-256
+`f32dc4412b447146cdabf58d80d36d7ee7dbb8cacdaaa7d21514edf706e1ab24`).
+A supporting Darwin arm64 Release benchmark with 512 fit points and 256 /
+1,024 / 4,096 spans measured 5.787 / 19.123 / 77.805 ms under concurrent load;
+it is not exact-SHA evidence. The finite subdivision saturation probe source
+and log SHA-256 are `de335da93fd25570866abc77c9852ac84dfe39c3903d16c749e612d4858b9b03`
+and `7ca725828d10f88f7877ae84b6c94f6e9f0f11b6a17fd2511be46d0a5aaaa845`.
+Allocation-failure handling remains inspection-based. Definition-contained
+populated disabled caches, specialized cache types, source-authority policy,
+reentrant table publication, and the fit-distance certificate remain open.
+No aggregate milestone or subplan closes.
+
+**Open cubic fit-distance witness:** on code SHA
+`98d6388276b9211ea5b61dce6fdb490da06035a7`,
 `/private/tmp/offset3193-cubic-chord-proof/chord.cpp` builds a cubic Bézier
 with controls `(0,0), (1/4,1/2), (3/4,1/2), (1,0)`, unit weights, endpoint
 tangents `(1,2), (1,-2)` and tolerance `1e-10`. The verifier admits fit point
@@ -1702,8 +1737,9 @@ geometric validity. Source, run log, exact proof script and proof log SHA-256:
 `b94c864d9c648c9312d6bf3a55702edcc441d868277b10d1475af711d99171d4`,
 `127a0cfd38f9056bb8c48a6fa4261fee77dcaedbf95b536bc631ed3cedf95e35`,
 `617ba96691424c192f1e965c12929cc15be4ba10b06a5d86e96449db85b9132b`.
-The helper used a pre-commit Release library, not an exact PR SHA;
-its files and build recipe are in `/private/tmp/offset3193-cubic-chord-proof/`.
+The helper was rebuilt against that exact-commit Release library; binary SHA-256
+`2d32df900985792e9fde3f1603b7c1226ae9aa74eadf3eccf8a5ea5e0af2ea89`.
+Its files and build recipe are in `/private/tmp/offset3193-cubic-chord-proof/`.
 
 **Indexed linetype merge — scratch groundwork only:** prototype patch
 `/private/tmp/offset3193-indexed-linetype-groundwork.patch`, SHA-256
@@ -1772,8 +1808,8 @@ evidence invalidated by the changed code, workflow, input or environment.
 ### Current-codebase micro-plan for the first implementation wave
 
 The code/test baseline for this update is
-`dfc564b0d2cf94ed89bdf10161c2fe5745d93dbe`, following plan head
-`4080beb1849481921e717b20e2b5feb34514f0c1`. Later commits must update this
+`98d6388276b9211ea5b61dce6fdb490da06035a7`, following plan head
+`b7f11cf2dc5cc902e5b2c69d71875e4bad05b221`. Later commits must update this
 anchor when their evidence changes the handoff.
 The tracked cache and mixed-fit witnesses, unchanged-file mixed-fit persistence,
 stale-binding DXF coverage, and cache cross-platform qualification are in the
