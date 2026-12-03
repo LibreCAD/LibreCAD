@@ -102,12 +102,13 @@ bool RS_ActionEditCopyPaste::doTriggerModifications(LC_DocumentModificationBatch
         }
         case RS2::ActionEditPaste: {
             const LC_CopyUtils::RS_PasteData pasteData(*m_referencePoint);
+            const auto before = ctx.entitiesToAdd.size();
             LC_CopyUtils::paste(pasteData, m_graphic, ctx);
             ctx.dontSetActiveLayerAndPen();
             if (!m_invokedWithControl) {
                 finish();
             }
-            break;
+            return ctx.entitiesToAdd.size() > before;
         }
         default:
             break;

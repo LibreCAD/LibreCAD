@@ -2805,7 +2805,7 @@ TEST_CASE("Wrapped spline construction preserves mismatched weight data without 
 }
 
 
-TEST_CASE("Spline similarity scales fit tolerance without rebinding stale intent",
+TEST_CASE("Spline XY scaling transports fit tolerance without rebinding stale intent",
           "[RS_Spline][fitpoints][scale-tolerance]") {
     using Exact = boost::multiprecision::cpp_rational;
     const auto makeData = [] {
@@ -2910,14 +2910,58 @@ TEST_CASE("Spline similarity scales fit tolerance without rebinding stale intent
         CHECK(sameSplineDataBits(spline.getData(), original));
         CHECK_FALSE(spline.hasCurrentFitDefinition());
     }
-    SECTION("zero and nonuniform scale retain existing tolerance") {
-        for (const RS_Vector factor : {RS_Vector{0, 0}, RS_Vector{2, 0.5}}) {
-            RS_Spline spline(nullptr, makeData());
-            const auto tolerance = spline.getData().fitTolerance;
-            spline.scale({0, 0}, factor);
-            CHECK(sameDoubleBits(spline.getData().fitTolerance, tolerance));
-            CHECK(spline.getData().controlPoints[1].x == 2 * factor.x);
+    SECTION("nonuniform scale uses its largest absolute XY factor") {
+        for (const RS_Vector factor : {RS_Vector{2, 0.5}, RS_Vector{0.5, 10},
+                                       RS_Vector{-0.5, -10}, RS_Vector{0, 2},
+                                       RS_Vector{2, 0}, RS_Vector{0.5, 0}}) {
+            INFO("factor=" << factor.x << ", " << factor.y);
+            for (const bool stale : {false, true}) {
+                RS_Spline spline(nullptr, makeData());
+                if (stale) {
+                    spline.getData().fitPoints[1].y = .06;
+                    REQUIRE_FALSE(spline.hasCurrentFitDefinition());
+                }
+                const auto before = spline.getData();
+                REQUIRE(spline.tryScale({0, 0}, factor));
+                const auto& actual = spline.getData();
+                CHECK(spline.hasCurrentFitDefinition() == !stale);
+                checkOutward(before.fitTolerance,
+                             std::max(std::abs(factor.x), std::abs(factor.y)),
+                             actual.fitTolerance);
+                CHECK(actual.controlPoints[1].x == 2 * factor.x);
+                CHECK(actual.fitPoints[1].y == before.fitPoints[1].y * factor.y);
+                CHECK(actual.fitStartTangent.x == factor.x);
+                if (factor.x != 0 && factor.y != 0)
+                    CHECK(spline.fitTangentsMatchCurve());
+            }
         }
+    }
+    SECTION("nonuniform unrepresentable tolerance refuses without publication") {
+        for (const bool overflow : {false, true}) {
+            auto data = makeData();
+            data.fitTolerance = overflow ? std::numeric_limits<double>::max() / 3.0
+                                         : std::numeric_limits<double>::denorm_min();
+            RS_Spline spline(nullptr, data);
+            const auto before = spline.getData();
+            const auto low = spline.getMin(), high = spline.getMax();
+            const auto count = spline.count();
+            std::vector<const RS_Entity*> children(spline.begin(), spline.end());
+            const RS_Vector factor = overflow ? RS_Vector{2, 4} : RS_Vector{.25, .125};
+            CHECK_FALSE(spline.tryScale({0, 0}, factor));
+            CHECK(sameSplineDataBits(spline.getData(), before));
+            CHECK(spline.hasCurrentFitDefinition());
+            CHECK(samePointBits(spline.getMin(), low));
+            CHECK(samePointBits(spline.getMax(), high));
+            CHECK(spline.count() == count);
+            CHECK(std::vector<const RS_Entity*>(spline.begin(), spline.end()) == children);
+        }
+    }
+    SECTION("zero scale retains existing tolerance") {
+        RS_Spline spline(nullptr, makeData());
+        const auto tolerance = spline.getData().fitTolerance;
+        spline.scale({0, 0}, {0, 0});
+        CHECK(sameDoubleBits(spline.getData().fitTolerance, tolerance));
+        CHECK(spline.getData().controlPoints[1].x == 0.0);
     }
     SECTION("identity preserves exact metadata") {
         RS_Spline spline(nullptr, makeData());

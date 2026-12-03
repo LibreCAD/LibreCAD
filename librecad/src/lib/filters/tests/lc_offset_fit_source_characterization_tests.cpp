@@ -515,7 +515,7 @@ TEST_CASE("Mixed quadratic transforms preserve fit source and independently eval
     const RS_SplineData original = imported->getData();
 
     const auto check = [&](const auto& transform, const auto& expected,
-                           const bool reversed = false) {
+                           const bool reversed = false, const double toleranceFactor = 1.0) {
         RS_Spline candidate(nullptr, original);
         REQUIRE(candidate.hasCurrentFitDefinition());
         transform(candidate);
@@ -525,7 +525,7 @@ TEST_CASE("Mixed quadratic transforms preserve fit source and independently eval
         CHECK(result.degree == original.degree);
         CHECK(result.knotslist == original.knotslist);
         CHECK(result.weights == original.weights);
-        CHECK(result.fitTolerance == original.fitTolerance);
+        CHECK(result.fitTolerance == original.fitTolerance * toleranceFactor);
         REQUIRE(result.fitPoints.size() == source.fitPoints.size());
         for (std::size_t i = 0; i < source.fitPoints.size(); ++i) {
             const auto sourceIndex = reversed ? source.fitPoints.size() - 1 - i : i;
@@ -554,7 +554,7 @@ TEST_CASE("Mixed quadratic transforms preserve fit source and independently eval
     check([=](RS_Spline& s) { s.rotate({0.0, 0.0}, angle); }, rotated);
     check([=](RS_Spline& s) { s.rotate({0.0, 0.0}, RS_Vector{c, sn}); }, rotated);
     check([](RS_Spline& s) { s.scale({0.0, 0.0}, {2.0, 0.5}); },
-          [](const RS_Vector& p) { return RS_Vector{2.0 * p.x, 0.5 * p.y}; });
+          [](const RS_Vector& p) { return RS_Vector{2.0 * p.x, 0.5 * p.y}; }, false, 2.0);
     check([](RS_Spline& s) { s.shear(0.25); },
           [](const RS_Vector& p) { return RS_Vector{p.x + 0.25 * p.y, p.y}; });
     check([](RS_Spline& s) { s.mirror({0.0, 0.0}, {1.0, 0.0}); },

@@ -2878,6 +2878,7 @@ if (BUILD_TESTS)
         librecad/src/lib/printing/tests/lc_printingtests.cpp
         librecad/src/lib/modification/tests/lc_copy_identity_tests.cpp
         librecad/src/lib/modification/tests/lc_copy_insert_transform_tests.cpp
+        librecad/src/actions/drawing/edit/tests/lc_action_paste_refusal_tests.cpp
         librecad/src/lib/modification/tests/lc_division_tests.cpp
         librecad/src/lib/modification/tests/lc_offsetcachetrim_tests.cpp
         librecad/src/lib/modification/tests/rs_modification_trim_tests.cpp
@@ -3742,6 +3743,8 @@ if (BUILD_TESTS)
         librecad/src/actions/drawing/modify/tests/lc_offsetmatrixtests.cpp
         librecad/src/lib/creation/tests/lc_offsetcurve_action_dispatch_tests.cpp
         librecad/src/lib/modification/tests/rs_modification_offsetcurve_tests.cpp
+        librecad/src/lib/modification/tests/lc_copy_insert_transform_tests.cpp
+        librecad/src/actions/drawing/edit/tests/lc_action_paste_refusal_tests.cpp
         librecad/src/actions/dock_widgets/library/tests/lc_action_block_library_insert_import_tests.cpp
         librecad/src/ui/dock_widgets/library_widget/tests/qg_librarywidget_thumbnail_tests.cpp
         ${LIBRECAD_RES})
@@ -4510,6 +4513,20 @@ if (BUILD_TESTS)
             COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
                 "[lc-offsetcurve][f-actions][scale][refusal]" --reporter compact)
         set_tests_properties(librecad_spline_scale_modification_tests librecad_spline_scale_action_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS spline-scale-action TIMEOUT 120)
+        add_test(NAME librecad_spline_scale_paste_tests
+            COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
+                "[copy][paste][spline][scale-refusal]" --reporter compact)
+        set_tests_properties(librecad_spline_scale_paste_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS spline-scale-action TIMEOUT 120)
+        add_test(NAME librecad_spline_paste_action_refusal_tests
+            COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
+                "[paste-action][spline][scale-refusal]" --reporter compact)
+        set_tests_properties(librecad_spline_paste_action_refusal_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS spline-scale-action TIMEOUT 120)

@@ -25,17 +25,23 @@
 #include <algorithm>
 #include <cmath>
 #include <functional>
+#include <limits>
+#include <memory>
 #include <utility>
 #include <vector>
 
 #include "lc_actiontestsupport.h"
 #include "lc_copyutils.h"
 #include "lc_documentinvariants.h"
+#include "lc_linetype.h"
+#include "lc_offsetcurvetransform.h"
 #include "rs_block.h"
 #include "rs_clipboard.h"
+#include "rs_hatch.h"
 #include "rs_insert.h"
 #include "rs_line.h"
 #include "rs_math.h"
+#include "rs_spline.h"
 
 namespace {
 
@@ -549,5 +555,314 @@ TEST_CASE("A mirrored insert pasted with a scale and a rotation keeps its geomet
             INFO("scale " << scale.x << "," << scale.y << " at " << degrees << " degrees");
             checkTranslated(expected, linesOf(pasted), RS_Vector{0, 0});
         }
+    }
+}
+
+TEST_CASE("Pasting rejects spline scale refusal without affecting its sibling",
+          "[copy][paste][spline][scale-refusal]") {
+    struct Case { double tolerance; double factor; bool accepted; };
+    const Case cases[] = {
+        {std::numeric_limits<double>::max(), 2.0, false},
+        {std::numeric_limits<double>::denorm_min(), .25, false},
+        {.125, 2.0, true},
+        {.125, 1.0, true},
+    };
+    for (const auto& test : cases) {
+        INFO("tolerance=" << test.tolerance << ", factor=" << test.factor);
+        Drawing source;
+        RS_SplineData data{1, false};
+        data.controlPoints = {{0, 0}, {2, 0}};
+        data.weights = {1, 1}; data.knotslist = {0, 0, 1, 1};
+        data.fitPoints = {{0, 0}, {1, .05}, {2, 0}};
+        data.fitTolerance = test.tolerance;
+        data.fitTangentsConstrained = true;
+        data.fitStartTangent = {1, 0}; data.fitEndTangent = {1, 0};
+        auto* spline = new RS_Spline(&source.m_graphic, data);
+        auto* line = new RS_Line(&source.m_graphic, RS_Vector{1, 1}, RS_Vector{2, 1});
+        source.m_graphic.addEntity(spline); source.m_graphic.addEntity(line);
+        const auto fingerprint = RS_Spline::geometryFingerprint(spline->getData());
+        source.copy({spline, line});
+        auto* clipboard = RS_Clipboard::instance()->getGraphic(); REQUIRE(clipboard);
+        const RS_Spline* copied = nullptr;
+        for (const RS_Entity* entity : *clipboard)
+            if ((copied = dynamic_cast<const RS_Spline*>(entity))) break;
+        REQUIRE(copied);
+        const auto copiedFingerprint = RS_Spline::geometryFingerprint(copied->getData());
+        const auto copiedChildren = copied->count();
+        Drawing destination;
+        destination.paste(LC_CopyUtils::RS_PasteData({100, 20}, test.factor, M_PI / 2));
+        const auto pastedLines = destination.live(RS2::EntityLine);
+        const auto pastedSplines = destination.live(RS2::EntitySpline);
+        REQUIRE(pastedLines.size() == 1);
+        REQUIRE(pastedSplines.size() == (test.accepted ? 1 : 0));
+        const auto* pastedLine = static_cast<const RS_Line*>(pastedLines.front());
+        CHECK(near(pastedLine->getStartpoint().x, 100 - test.factor));
+        CHECK(near(pastedLine->getStartpoint().y, 20 + test.factor));
+        if (test.accepted) {
+            const auto* result = static_cast<const RS_Spline*>(pastedSplines.front());
+            REQUIRE(result->hasCurrentFitDefinition());
+            CHECK(near(result->getData().controlPoints.back().x, 100));
+            CHECK(near(result->getData().controlPoints.back().y, 20 + 2 * test.factor));
+            CHECK(result->getData().fitTolerance == .125 * test.factor);
+        }
+        CHECK(RS_Spline::geometryFingerprint(spline->getData()) == fingerprint);
+        CHECK(spline->hasCurrentFitDefinition());
+        CHECK(RS_Spline::geometryFingerprint(copied->getData()) == copiedFingerprint);
+        CHECK(copied->count() == copiedChildren);
+        CHECK(copied->hasCurrentFitDefinition());
+        REQUIRE(destination.m_graphic.undo());
+        CHECK(destination.live().empty());
+        REQUIRE(destination.m_graphic.redo());
+        CHECK(destination.live(RS2::EntityLine).size() == 1);
+        CHECK(destination.live(RS2::EntitySpline).size() == (test.accepted ? 1 : 0));
+    }
+}
+
+TEST_CASE("Pasting an owned group discards the complete clone if a spline refuses scale",
+          "[copy][paste][spline][scale-refusal]") {
+    for (const bool refuse : {false, true}) {
+        INFO("refuse=" << refuse);
+        Drawing source;
+        auto* group = new RS_EntityContainer(&source.m_graphic);
+        auto* nested = new RS_EntityContainer(group);
+        auto* childLine = new RS_Line(nested, RS_Vector{1, 0}, RS_Vector{2, 0});
+        RS_SplineData data{1, false};
+        data.controlPoints = {{0, 0}, {2, 0}};
+        data.weights = {1, 1}; data.knotslist = {0, 0, 1, 1};
+        data.fitPoints = {{0, 0}, {2, 0}};
+        data.fitTolerance = refuse ? std::numeric_limits<double>::max() : .125;
+        auto* spline = new RS_Spline(nested, data);
+        nested->addEntity(childLine); nested->addEntity(spline); group->addEntity(nested);
+        group->calculateBorders();
+        source.m_graphic.addEntity(group);
+        auto* sibling = new RS_Line(&source.m_graphic, RS_Vector{3, 1}, RS_Vector{4, 1});
+        source.m_graphic.addEntity(sibling);
+        const auto fingerprint = RS_Spline::geometryFingerprint(spline->getData());
+        source.copy({group, sibling});
+        Drawing destination;
+        destination.paste(LC_CopyUtils::RS_PasteData({100, 20}, 2.0, 0.0));
+        CHECK(destination.live(RS2::EntityLine).size() == 1);
+        const auto groups = destination.live(RS2::EntityContainer);
+        REQUIRE(groups.size() == (refuse ? 0 : 1));
+        if (!refuse) {
+            const auto* pastedGroup = static_cast<const RS_EntityContainer*>(groups.front());
+            REQUIRE(pastedGroup->count() == 1);
+            const auto* pastedNested = dynamic_cast<const RS_EntityContainer*>(pastedGroup->entityAt(0));
+            REQUIRE(pastedNested); REQUIRE(pastedNested->count() == 2);
+            const auto* result = dynamic_cast<const RS_Spline*>(pastedNested->entityAt(1));
+            REQUIRE(result);
+            CHECK(near(result->getData().controlPoints.back().x, 104));
+            CHECK(near(result->getData().controlPoints.back().y, 20));
+            CHECK(result->getData().fitTolerance == .25);
+        }
+        CHECK(RS_Spline::geometryFingerprint(spline->getData()) == fingerprint);
+        CHECK(near(childLine->getStartpoint().x, 1));
+        CHECK(group->count() == 1); CHECK(nested->count() == 2);
+    }
+}
+
+TEST_CASE("Pasting a hatch refuses the whole copy when a spline loop cannot scale",
+          "[copy][paste][spline][scale-refusal][hatch]") {
+    for (const bool refuse : {false, true}) {
+        INFO("refuse=" << refuse);
+        Drawing source;
+        auto* hatch = new RS_Hatch(&source.m_graphic, RS_HatchData{true, 1.0, 0.0, "SOLID"});
+        auto* loop = new RS_EntityContainer(hatch);
+        RS_SplineData data{1, false};
+        data.controlPoints = {{0, 0}, {2, 0}};
+        data.weights = {1, 1}; data.knotslist = {0, 0, 1, 1};
+        data.fitPoints = {{0, 0}, {1, 0}, {2, 0}};
+        data.fitTolerance = refuse ? std::numeric_limits<double>::max() : .125;
+        auto* spline = new RS_Spline(loop, data);
+        loop->addEntity(spline);
+        loop->addEntity(new RS_Line(loop, {2, 0}, {2, 2}));
+        loop->addEntity(new RS_Line(loop, {2, 2}, {0, 2}));
+        loop->addEntity(new RS_Line(loop, {0, 2}, {0, 0}));
+        hatch->addEntity(loop); hatch->update();
+        REQUIRE(hatch->getUpdateError() == RS_Hatch::HATCH_OK);
+        source.m_graphic.addEntity(hatch);
+        auto* line = new RS_Line(&source.m_graphic, RS_Vector{3, 1}, RS_Vector{4, 1});
+        source.m_graphic.addEntity(line);
+        const auto fingerprint = RS_Spline::geometryFingerprint(spline->getData());
+        const auto sourceScale = hatch->getData().scale;
+        source.copy({hatch, line});
+        Drawing destination;
+        destination.paste(LC_CopyUtils::RS_PasteData({100, 20}, 2.0, 0.0));
+        const auto lines = destination.live(RS2::EntityLine);
+        const auto hatches = destination.live(RS2::EntityHatch);
+        REQUIRE(lines.size() == 1);
+        REQUIRE(hatches.size() == (refuse ? 0 : 1));
+        CHECK(near(lines.front()->getStartpoint().x, 106));
+        if (!refuse) {
+            const auto* result = static_cast<const RS_Hatch*>(hatches.front());
+            CHECK(result->getUpdateError() == RS_Hatch::HATCH_OK);
+            CHECK(result->getData().scale == 2.0);
+            CHECK(near(result->getMin().x, 100)); CHECK(near(result->getMin().y, 20));
+            CHECK(near(result->getMax().x, 104)); CHECK(near(result->getMax().y, 24));
+        }
+        CHECK(RS_Spline::geometryFingerprint(spline->getData()) == fingerprint);
+        CHECK(spline->hasCurrentFitDefinition());
+        CHECK(hatch->getData().scale == sourceScale);
+        REQUIRE(destination.m_graphic.undo());
+        CHECK(destination.live().empty());
+        REQUIRE(destination.m_graphic.redo());
+        CHECK(destination.live(RS2::EntityHatch).size() == (refuse ? 0 : 1));
+        CHECK(destination.live(RS2::EntityLine).size() == 1);
+    }
+}
+
+TEST_CASE("Copy and paste refuse borrowed hatch subtrees before cloning",
+          "[copy][paste][spline][scale-refusal][hatch][borrowed]") {
+    struct BorrowedHatch {
+        RS_Hatch* hatch;
+        RS_EntityContainer* loop;
+        RS_Spline* spline;
+        bool hatchBorrowed;
+        std::vector<std::unique_ptr<RS_Entity>> borrowedChildren;
+
+        BorrowedHatch(RS_Graphic& graphic, const bool borrowHatch)
+            : hatch(new RS_Hatch(&graphic, RS_HatchData{true, 1.0, 0.0, "SOLID"})),
+              loop(new RS_EntityContainer(hatch)), spline(nullptr), hatchBorrowed(borrowHatch) {
+            RS_SplineData data{1, false};
+            data.controlPoints = {{0, 0}, {2, 0}};
+            data.weights = {1, 1}; data.knotslist = {0, 0, 1, 1};
+            data.fitPoints = {{0, 0}, {1, 0}, {2, 0}}; data.fitTolerance = .125;
+            spline = new RS_Spline(loop, data);
+            auto* a = new RS_Line(loop, {2, 0}, {2, 2});
+            auto* b = new RS_Line(loop, {2, 2}, {0, 2});
+            auto* c = new RS_Line(loop, {0, 2}, {0, 0});
+            loop->addEntity(spline); loop->addEntity(a); loop->addEntity(b); loop->addEntity(c);
+            hatch->addEntity(loop); hatch->update();
+            graphic.addEntity(hatch);
+            if (hatchBorrowed) {
+                hatch->setOwner(false);
+            } else {
+                loop->setOwner(false);
+                borrowedChildren.emplace_back(spline);
+                borrowedChildren.emplace_back(a); borrowedChildren.emplace_back(b); borrowedChildren.emplace_back(c);
+            }
+        }
+        ~BorrowedHatch() {
+            // Detach borrowed storage before its separate owner releases it.
+            if (hatchBorrowed) { hatch->clear(); delete loop; }
+            else loop->clear();
+        }
+    };
+
+    for (const bool borrowHatch : {false, true}) {
+        INFO("borrowHatch=" << borrowHatch);
+        Drawing source;
+        BorrowedHatch borrowed{source.m_graphic, borrowHatch};
+        auto* line = new RS_Line(&source.m_graphic, RS_Vector{3, 1}, RS_Vector{4, 1});
+        source.m_graphic.addEntity(line);
+        REQUIRE(borrowed.hatch->getUpdateError() == RS_Hatch::HATCH_OK);
+        const auto fingerprint = RS_Spline::geometryFingerprint(borrowed.spline->getData());
+        const auto low = borrowed.hatch->getMin(), high = borrowed.hatch->getMax();
+        source.m_graphic.select(QList<RS_Entity*>{borrowed.hatch, line}, true);
+        QList<RS_Entity*> selection{borrowed.hatch, line};
+        const auto copied = LC_CopyUtils::copy({0, 0}, selection, &source.m_graphic);
+        source.m_graphic.select(selection, false);
+        REQUIRE(copied.size() == 1); CHECK(copied.front() == line);
+        CHECK(RS_Spline::geometryFingerprint(borrowed.spline->getData()) == fingerprint);
+        CHECK(borrowed.hatch->getMin().distanceTo(low) == 0.0);
+        CHECK(borrowed.hatch->getMax().distanceTo(high) == 0.0);
+        CHECK(borrowed.hatch->entityAt(0) == borrowed.loop);
+        CHECK(borrowed.loop->entityAt(0) == borrowed.spline);
+
+        // Install a borrowed subtree directly into the clipboard to exercise
+        // paste independently of the copy guard above.
+        auto* clipboard = RS_Clipboard::instance(); clipboard->clear();
+        auto* graphic = clipboard->getGraphic(); REQUIRE(graphic);
+        {
+            BorrowedHatch clipboardHatch{*graphic, borrowHatch};
+            auto* clipboardLine = new RS_Line(graphic, RS_Vector{3, 1}, RS_Vector{4, 1});
+            graphic->addEntity(clipboardLine);
+            const auto before = RS_Spline::geometryFingerprint(clipboardHatch.spline->getData());
+            const auto clipboardLow = clipboardHatch.hatch->getMin();
+            const auto clipboardHigh = clipboardHatch.hatch->getMax();
+            Drawing destination;
+            destination.paste(LC_CopyUtils::RS_PasteData({100, 20}, 2.0, 0.0));
+            CHECK(destination.live(RS2::EntityHatch).empty());
+            REQUIRE(destination.live(RS2::EntityLine).size() == 1);
+            CHECK(near(destination.live(RS2::EntityLine).front()->getStartpoint().x, 106));
+            CHECK(RS_Spline::geometryFingerprint(clipboardHatch.spline->getData()) == before);
+            CHECK(clipboardHatch.hatch->getMin().distanceTo(clipboardLow) == 0.0);
+            CHECK(clipboardHatch.hatch->getMax().distanceTo(clipboardHigh) == 0.0);
+            CHECK(clipboardHatch.hatch->entityAt(0) == clipboardHatch.loop);
+            CHECK(clipboardHatch.loop->entityAt(0) == clipboardHatch.spline);
+        }
+        clipboard->clear();
+    }
+}
+
+TEST_CASE("Hatch clone guard permits non-hatch borrowed and shared children",
+          "[copy][paste][spline][scale-refusal][hatch][borrowed]") {
+    RS_Line borrowed(nullptr, RS_Vector{1, 2}, RS_Vector{3, 4});
+    RS_EntityContainer first(nullptr, false), second(nullptr, false);
+    RS_EntityContainer group(nullptr, false);
+    first.addEntity(&borrowed);
+    second.addEntity(&borrowed);
+    group.addEntity(&first);
+    group.addEntity(&second);
+    CHECK(LC_OffsetCurveTransform::canCloneOwnedHatches(group));
+    CHECK(group.count() == 2);
+    CHECK(first.entityAt(0) == &borrowed);
+    CHECK(second.entityAt(0) == &borrowed);
+    group.clear();
+}
+
+TEST_CASE("An entirely refused paste leaves destination tables and inserts unchanged",
+          "[copy][paste][spline][scale-refusal][atomic]") {
+    class CountingInsert final : public RS_Insert {
+    public:
+        CountingInsert(RS_EntityContainer* parent, const RS_InsertData& data) : RS_Insert(parent, data) {}
+        void update() override { ++updates; RS_Insert::update(); }
+        int updates = 0;
+    };
+    for (const bool addAcceptedSibling : {false, true}) {
+        INFO("accepted sibling=" << addAcceptedSibling);
+        Drawing source;
+        RS_SplineData data{1, false};
+        data.controlPoints = {{0, 0}, {2, 0}};
+        data.weights = {1, 1}; data.knotslist = {0, 0, 1, 1};
+        data.fitPoints = {{0, 0}, {2, 0}};
+        data.fitTolerance = std::numeric_limits<double>::max();
+        auto* spline = new RS_Spline(&source.m_graphic, data);
+        source.m_graphic.addEntity(spline);
+        QList<RS_Entity*> selected{spline};
+        if (addAcceptedSibling) {
+            auto* sibling = new RS_Line(&source.m_graphic, RS_Vector{1, 1}, RS_Vector{2, 1});
+            source.m_graphic.addEntity(sibling); selected.append(sibling);
+        }
+        const auto fingerprint = RS_Spline::geometryFingerprint(spline->getData());
+        source.copy(selected);
+        auto* clipboard = RS_Clipboard::instance()->getGraphic(); REQUIRE(clipboard);
+        const QString customName = QStringLiteral("PASTE_REFUSAL_CUSTOM_TYPE");
+        auto* custom = new LC_LineType(customName); custom->pattern = {1.0, -0.5};
+        REQUIRE(clipboard->addLineType(custom));
+        Drawing destination; destination.addLBlock("L");
+        auto* insert = new CountingInsert(&destination.m_graphic,
+            RS_InsertData("L", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+        destination.m_graphic.addEntity(insert); insert->update();
+        REQUIRE(insert->count() > 0);
+        RS_Entity* first = insert->entityAt(0);
+        const auto beforeCount = destination.m_graphic.countLineTypes();
+        REQUIRE_FALSE(destination.m_graphic.findLineType(customName));
+        destination.m_graphic.setModified(false);
+        insert->updates = 0;
+        LC_DocumentModificationBatch batch;
+        LC_CopyUtils::paste(LC_CopyUtils::RS_PasteData({100, 20}, 2.0, 0.0), &destination.m_graphic, batch);
+        CHECK(batch.entitiesToAdd.size() == (addAcceptedSibling ? 1 : 0));
+        CHECK(batch.entitiesToDelete.empty());
+        CHECK((destination.m_graphic.findLineType(customName) != nullptr) == addAcceptedSibling);
+        CHECK(destination.m_graphic.countLineTypes() == beforeCount + (addAcceptedSibling ? 1 : 0));
+        CHECK(insert->updates == (addAcceptedSibling ? 1 : 0));
+        if (!addAcceptedSibling) {
+            CHECK_FALSE(destination.m_graphic.isModified());
+            CHECK(insert->entityAt(0) == first);
+        }
+        CHECK(RS_Spline::geometryFingerprint(spline->getData()) == fingerprint);
+        CHECK(spline->hasCurrentFitDefinition());
+        qDeleteAll(batch.entitiesToAdd);
     }
 }

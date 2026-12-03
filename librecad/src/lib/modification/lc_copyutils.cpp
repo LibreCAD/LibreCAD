@@ -132,6 +132,13 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
         return false;
     }
 
+    // Hatch cloning rebuilds its loops immediately. Reject borrowed hatch
+    // subtrees before cloning so that rebuild cannot edit source geometry.
+    if (!LC_OffsetCurveTransform::canCloneOwnedHatches(*e)) {
+        RS_DEBUG->print(RS_Debug::D_WARNING, "LC_CopyUtils::copy: hatch clone refused");
+        return false;
+    }
+
     const bool isInsert = e->rtti() == RS2::EntityInsert;
     RS_Insert* insert = nullptr;
     // Ensure the insert is updated before copying to populate the container with transformed entities
@@ -271,15 +278,16 @@ void LC_CopyUtils::paste(const RS_PasteData& data, RS_Graphic* graphic, LC_Docum
     Q_ASSERT(src != nullptr);
 
     const unsigned foreignTables = clipboard->getSourceId() == graphic->getId() ? 0 : RS_Entity::TableRefs;
-    if (foreignTables != 0) {
-        // a line type the drawing defines wins, as its layer or block does below
-        graphic->mergeLineTypes(*src);
-    }
+    bool added = false;
     const RS_Vector scaleV = getInterGraphicsScaleFactor(data.factor, src, graphic);
     const RS_Vector zero(0, 0);
     // here we iterate over direct children only, to ensure that containers (like polyline) are not exploded.
     for (const RS_Entity* e : *src) {
         if (e == nullptr || e->isDeleted()) {
+            continue;
+        }
+        if (!LC_OffsetCurveTransform::canCloneOwnedHatches(*e)) {
+            RS_DEBUG->print(RS_Debug::D_WARNING, "LC_CopyUtils::paste: hatch clone refused");
             continue;
         }
         // **Symmetric**: scale/rot **around center** → move
@@ -295,9 +303,17 @@ void LC_CopyUtils::paste(const RS_PasteData& data, RS_Graphic* graphic, LC_Docum
             clone = std::move(prepared.entity);
         } else {
             clone.reset(e->clone());
-            clone->scale(zero, scaleV);
+            if (!clone || !LC_OffsetCurveTransform::scaleStagedEntity(*clone, zero, scaleV)) {
+                RS_DEBUG->print(RS_Debug::D_WARNING, "LC_CopyUtils::paste: scale transform refused");
+                continue;
+            }
             clone->rotate(zero, data.angle);
             clone->move(data.insertionPoint);
+        }
+        if (!added && foreignTables != 0) {
+            // Merge before copying a successful clone's layers and blocks; a
+            // fully refused paste must not change the destination's tables.
+            graphic->mergeLineTypes(*src);
         }
         if (e->rtti() == RS2::EntityInsert) {
             doCopyInsert(static_cast<const RS_Insert*>(e), graphic, RS_Entity::Identity | foreignTables);
@@ -312,6 +328,7 @@ void LC_CopyUtils::paste(const RS_PasteData& data, RS_Graphic* graphic, LC_Docum
         clone->clearDwgProvenance(RS_Entity::Identity | foreignTables);
         ctx += clone.get();
         clone.release();
+        added = true;
     }
-    graphic->updateInserts();
+    if (added) graphic->updateInserts();
 }

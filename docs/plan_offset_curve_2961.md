@@ -1418,6 +1418,31 @@ CTest log `697ed95f9285123d84a91c89a349ddd46b4066d0165b746a28491ea51d776309`.
 The registered platform CI and broader specialized-container, source-authority
 and transform matrix remain open.
 
+**Anisotropic scale and staged-container follow-up:** ordinary `RS_Spline`
+now transports positive fit tolerance by the outward-rounded diagonal XY
+operator norm `max(abs(x), abs(y))`, including one zero axis. Both-zero and
+nonfinite factors retain prior behavior. This is nominal tolerance transport,
+not a bound on rounding of transformed coordinates. Staged hatch scaling uses a
+status-aware boundary-loop transform on a disposable clone and only publishes
+the clone after all loops succeed; ordinary paste uses the same checked clone
+scaler before rotation and translation. Copy, paste and modification check
+borrowed hatch ownership before cloning. Paste actions report whether anything
+was staged, and paste-to-points removes only targets that received a staged
+entity. Fully refused pastes defer foreign line-type merging and INSERT refresh;
+ordinary paste reports no staged result as failure. Focused tests cover
+accepted/refused solid and patterned hatches, nested and borrowed groups,
+clipboard preservation, independent siblings and undo/redo. Exact-commit evidence follows. Packet 10 and the aggregate milestones
+remain open.
+
+**INSERT expansion remains open:** `RS_Insert` expands block leaves through a
+void scale call before rotation and translation, so a spline tolerance refusal
+can be hidden while the INSERT source edit reports success. Design and test a
+status-bearing staged expansion and rollback of source/children before claiming
+all container paths qualified. Audit copy's INSERT refresh against borrowed block hatch subtrees as well.
+Include existing INSERT read/reopen, nested and array behavior, accepted siblings, actual undo/redo and unchanged-source
+refusal. Ordinary direct void callers, other specialized containers, and
+high-origin floating-point error accounting also remain open.
+
 **High-origin budget planning:** a scratch arithmetic proof checks exact source
 subtraction and compares `local budget + max control L1 reconstruction error`
 against a world budget with exact rationals for positive-weight spline and line

@@ -27,6 +27,7 @@
 #ifndef RS_HATCH_H
 #define RS_HATCH_H
 
+#include <functional>
 #include <memory>
 #include <vector>
 
@@ -262,6 +263,10 @@ public:
     void rotate(const RS_Vector& center, double angle) override;
     void rotate(const RS_Vector& center, const RS_Vector& angleVector) override;
     void scale(const RS_Vector& center, const RS_Vector& factor) override;
+    /** Scale a disposable, owned hatch clone using a status-aware loop scaler.
+     * On failure the clone may be partially changed and must be discarded. */
+    bool scaleStaged(const RS_Vector& factor,
+                     const std::function<bool(RS_Entity&)>& scaleLoop);
     void mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) override;
     void stretch(const RS_Vector& firstCorner, const RS_Vector& secondCorner,
                  const RS_Vector& offset) override;

@@ -23,9 +23,12 @@
 #include "lc_actiontestsupport.h"
 #include "lc_action_edit_copy_cut.h"
 #include "lc_copyutils.h"
+#include "lc_hatchtestsupport.h"
 #include "lc_offsetcurve.h"
+#include "lc_offsetcurvetransform.h"
 #include "rs_block.h"
 #include "rs_insert.h"
+#include "rs_hatch.h"
 #include "rs_layer.h"
 #include "rs_line.h"
 #include "rs_modification.h"
@@ -724,4 +727,124 @@ TEST_CASE("Mixed scale refusal preserves the source through document undo and re
     REQUIRE(drawing.live().size() == 2); CHECK(drawing.live().contains(spline)); CHECK(drawing.live().contains(scaled));
     CHECK(identical(scaled->getStartpoint(), RS_Vector{2, 2}));
     CHECK(identical(scaled->getEndpoint(), RS_Vector{4, 2})); splineBefore.check();
+}
+
+TEST_CASE("Hatch loop scaling propagates spline tolerance refusal",
+          "[modification][spline][scale-tolerance][hatch]") {
+    lc::test::SourcePatterns patterns;
+    for (const bool solid : {true, false}) {
+        for (const bool nested : {false, true}) {
+            for (const bool preview : {false, true}) {
+                for (const bool refuse : {false, true}) {
+                    INFO("solid=" << solid << " nested=" << nested
+                         << " preview=" << preview << " refuse=" << refuse);
+                    Drawing drawing;
+                    auto* group = nested ? new RS_EntityContainer(&drawing.graphic) : nullptr;
+                    if (group) drawing.graphic.addEntity(group);
+                    auto* hatch = new RS_Hatch(group ? group : &drawing.graphic,
+                                               RS_HatchData{solid, 1.0, 0.0, solid ? "SOLID" : "ANSI31"});
+                    if (group) group->addEntity(hatch); else drawing.graphic.addEntity(hatch);
+                    auto* loop = new RS_EntityContainer(hatch);
+                    RS_SplineData data{1, false};
+                    data.controlPoints = {{0, 0}, {2, 0}};
+                    data.weights = {1, 1}; data.knotslist = {0, 0, 1, 1};
+                    data.fitPoints = {{0, 0}, {1, 0}, {2, 0}};
+                    data.fitTolerance = refuse ? std::numeric_limits<double>::max() : .125;
+                    auto* spline = new RS_Spline(loop, data);
+                    loop->addEntity(spline);
+                    loop->addEntity(new RS_Line(loop, {2, 0}, {2, 2}));
+                    loop->addEntity(new RS_Line(loop, {2, 2}, {0, 2}));
+                    loop->addEntity(new RS_Line(loop, {0, 2}, {0, 0}));
+                    hatch->addEntity(loop);
+                    hatch->update();
+                    REQUIRE(hatch->getUpdateError() == RS_Hatch::HATCH_OK);
+                    REQUIRE(spline->hasCurrentFitDefinition());
+                    const SourceState hatchBefore{*hatch}, loopBefore{*loop}, splineBefore{*spline};
+                    const auto sourceScale = hatch->getData().scale;
+                    const auto sourceFingerprint = RS_Spline::geometryFingerprint(spline->getData());
+                    const auto prepared = LC_OffsetCurveTransform::prepare(*hatch,
+                        {LC_OffsetCurveTransform::Step::scale({0, 0}, {2, 2})});
+                    CHECK(static_cast<bool>(prepared) == !refuse);
+                    if (!refuse) {
+                        const auto* stagedHatch = dynamic_cast<const RS_Hatch*>(prepared.entity.get());
+                        REQUIRE(stagedHatch);
+                        CHECK(stagedHatch->getData().scale == sourceScale * 2.0);
+                        CHECK(stagedHatch->getUpdateError() == RS_Hatch::HATCH_OK);
+                    }
+                    Pending pending; RS_ScaleData scale;
+                    scale.referencePoint = {0, 0}; scale.factor = {2, 2};
+                    RS_Entity* source = group ? static_cast<RS_Entity*>(group) : hatch;
+                    CHECK(RS_Modification::scale(scale, {source}, preview, pending.ctx) == !refuse);
+                    if (refuse) {
+                        CHECK(pending.ctx.entitiesToAdd.empty());
+                        CHECK(pending.ctx.entitiesToDelete.empty());
+                    } else {
+                        REQUIRE(pending.ctx.entitiesToAdd.size() == 1);
+                        CHECK(pending.ctx.entitiesToDelete.contains(source));
+                        RS_Entity* staged = pending.ctx.entitiesToAdd.front();
+                        auto* result = nested ? dynamic_cast<RS_Hatch*>(
+                            static_cast<RS_EntityContainer*>(staged)->entityAt(0)) : dynamic_cast<RS_Hatch*>(staged);
+                        REQUIRE(result);
+                        CHECK(result->getData().scale == sourceScale * 2.0);
+                        CHECK(result->getUpdateError() == RS_Hatch::HATCH_OK);
+                        CHECK(result->getMin().distanceTo(RS_Vector{0, 0}) < 1e-9);
+                        CHECK(result->getMax().distanceTo(RS_Vector{4, 4}) < 1e-9);
+                    }
+                    CHECK(hatch->getData().scale == sourceScale);
+                    CHECK(RS_Spline::geometryFingerprint(spline->getData()) == sourceFingerprint);
+                    hatchBefore.check(); loopBefore.check(); splineBefore.check();
+                }
+            }
+        }
+    }
+}
+
+TEST_CASE("Borrowed hatch loops refuse before cloning",
+          "[modification][spline][scale-tolerance][hatch][ownership]") {
+    RS_Line borrowedLine{nullptr, {0, 0}, {2, 0}};
+    const auto start = borrowedLine.getStartpoint(), end = borrowedLine.getEndpoint();
+    RS_ScaleData scale; scale.referencePoint = {0, 0}; scale.factor = {2, 2};
+
+    SECTION("hatch itself borrows its loop") {
+        RS_EntityContainer loop{nullptr, false};
+        loop.addEntity(&borrowedLine);
+        RS_Hatch hatch{nullptr, RS_HatchData{true, 1.0, 0.0, "SOLID"}};
+        hatch.setOwner(false); hatch.addEntity(&loop);
+        CHECK_FALSE(LC_OffsetCurveTransform::canCloneOwnedHatches(hatch));
+        Pending pending;
+        CHECK_FALSE(RS_Modification::scale(scale, {&hatch}, false, pending.ctx));
+        CHECK(pending.ctx.entitiesToAdd.empty()); CHECK(pending.ctx.entitiesToDelete.empty());
+        CHECK(hatch.size() == 1); CHECK(hatch.entityAt(0) == &loop);
+        CHECK(loop.size() == 1); CHECK(loop.entityAt(0) == &borrowedLine);
+        CHECK(identical(borrowedLine.getStartpoint(), start));
+        CHECK(identical(borrowedLine.getEndpoint(), end));
+        hatch.clear(); loop.clear();
+    }
+    SECTION("owned hatch contains a borrowed loop") {
+        RS_Hatch hatch{nullptr, RS_HatchData{true, 1.0, 0.0, "SOLID"}};
+        auto* loop = new RS_EntityContainer(&hatch, false);
+        loop->addEntity(&borrowedLine); hatch.addEntity(loop);
+        CHECK_FALSE(LC_OffsetCurveTransform::canCloneOwnedHatches(hatch));
+        Pending pending;
+        CHECK_FALSE(RS_Modification::scale(scale, {&hatch}, false, pending.ctx));
+        CHECK(pending.ctx.entitiesToAdd.empty()); CHECK(pending.ctx.entitiesToDelete.empty());
+        CHECK(hatch.size() == 1); CHECK(hatch.entityAt(0) == loop);
+        CHECK(loop->size() == 1); CHECK(loop->entityAt(0) == &borrowedLine);
+        CHECK(identical(borrowedLine.getStartpoint(), start));
+        CHECK(identical(borrowedLine.getEndpoint(), end));
+        loop->clear();
+    }
+    SECTION("shared non-hatch descendants remain admissible") {
+        RS_EntityContainer root{nullptr, false}, left{nullptr, false}, right{nullptr, false};
+        left.addEntity(&borrowedLine); right.addEntity(&borrowedLine);
+        root.addEntity(&left); root.addEntity(&right);
+        CHECK(LC_OffsetCurveTransform::canCloneOwnedHatches(root));
+        root.clear(); left.clear(); right.clear();
+    }
+    SECTION("cycles are rejected without cloning") {
+        RS_EntityContainer cyclic{nullptr, false};
+        cyclic.addEntity(&cyclic);
+        CHECK_FALSE(LC_OffsetCurveTransform::canCloneOwnedHatches(cyclic));
+        cyclic.clear();
+    }
 }

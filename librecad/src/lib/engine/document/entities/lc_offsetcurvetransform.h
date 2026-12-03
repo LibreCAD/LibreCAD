@@ -75,5 +75,9 @@ struct Result {
 Result prepare(const RS_Entity &source, const Steps &steps, bool forcePlain = false);
 /** Bounded read-only routing; ordinary text/image previews keep their existing path. */
 bool needsStaging(const RS_Entity &source);
+/** Reject unsafe hatch ownership before invoking a clone that rebuilds loops. */
+bool canCloneOwnedHatches(const RS_Entity &source);
+/** Scale an owned disposable clone; discard it if this returns false. */
+bool scaleStagedEntity(RS_Entity &entity, const RS_Vector &center, const RS_Vector &factor);
 }
 #endif

@@ -1062,6 +1062,18 @@ void RS_Hatch::scale(const RS_Vector& center, const RS_Vector& factor) {
     update();
 }
 
+bool RS_Hatch::scaleStaged(const RS_Vector& factor,
+                           const std::function<bool(RS_Entity&)>& scaleLoop) {
+    if (!isOwner() || !scaleLoop) return false;
+    for (RS_Entity* en : std::as_const(*this)) {
+        if (en && en->isContainer() && !scaleLoop(*en)) return false;
+    }
+    m_needOptimization = true;
+    m_data.scale *= factor.x;
+    update();
+    return true;
+}
+
 void RS_Hatch::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
     m_needOptimization = true;
     for(RS_Entity* en: std::as_const(*this)) {

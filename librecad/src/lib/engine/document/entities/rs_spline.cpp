@@ -1315,14 +1315,13 @@ bool RS_Spline::tryScale(const RS_Vector &center, const RS_Vector &factor) {
   const bool preserveFitDefinition = hasCurrentFitDefinition();
   const RS_Vector pivot = center, scaling = factor;
   double fitTolerance = m_data.fitTolerance;
-  // For a nonzero XY similarity, a distance tolerance scales by its absolute
-  // factor. Stage the arithmetic before touching the live geometry so callers
-  // can detect refusal without seeing a partial transform.
-  const double magnitude = std::abs(scaling.x);
+  // The XY operator norm of a diagonal scale is max(|x|, |y|). Stage the
+  // distance tolerance before touching geometry so callers can detect an
+  // unrepresentable result without seeing a partial transform.
+  const double magnitude = std::max(std::abs(scaling.x), std::abs(scaling.y));
   if ((!m_data.fitPoints.empty() || m_data.fitTangentsConstrained) &&
       std::isfinite(fitTolerance) && fitTolerance > 0.0 &&
-      std::isfinite(magnitude) && magnitude > 0.0 &&
-      magnitude == std::abs(scaling.y)) {
+      std::isfinite(scaling.x) && std::isfinite(scaling.y) && magnitude > 0.0) {
     try {
       if (!LC_ScaledTolerance::scaleToleranceOutward(fitTolerance, magnitude))
         return false;

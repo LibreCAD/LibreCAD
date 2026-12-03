@@ -16,6 +16,7 @@
 #include "rs_arc.h"
 #include "rs_circle.h"
 #include "rs_ellipse.h"
+#include "rs_hatch.h"
 #include "rs_insert.h"
 #include "rs_line.h"
 #include "rs_point.h"
@@ -289,6 +290,11 @@ Refusal applyTree(RS_Entity &entity, const Step &step) {
             if (refusal != Refusal::None) return refusal;
         }
         container.calculateBorders();
+    } else if (step.kind == Step::Kind::Scale && entity.rtti() == RS2::EntityHatch) {
+        auto &hatch = static_cast<RS_Hatch &>(entity);
+        if (!hatch.scaleStaged(step.second, [&](RS_Entity &loop) {
+                return applyTree(loop, step) == Refusal::None;
+            })) return Refusal::InvalidResult;
     } else {
         if (!apply(entity, step)) return Refusal::InvalidResult;
         if (const auto *insert = dynamic_cast<const RS_Insert *>(&entity); insert && !insert->lastSourceEditSucceeded())
@@ -296,6 +302,71 @@ Refusal applyTree(RS_Entity &entity, const Step &step) {
     }
     return Refusal::None;
 }
+}
+
+bool LC_OffsetCurveTransform::scaleStagedEntity(RS_Entity &entity,
+    const RS_Vector &center, const RS_Vector &factor) {
+    std::size_t visits = 0;
+    const auto scale = [&](auto &&self, RS_Entity &item, unsigned depth) -> bool {
+        if (++visits > MaximumEntities || depth > MaximumDepth) return false;
+        if (auto *spline = dynamic_cast<RS_Spline *>(&item)) {
+            // Native offsets require prepare() and their certificate-aware path.
+            return !dynamic_cast<LC_OffsetCurve *>(&item) && spline->tryScale(center, factor);
+        }
+        if (item.rtti() == RS2::EntityHatch) {
+            return static_cast<RS_Hatch &>(item).scaleStaged(factor, [&](RS_Entity &loop) {
+                return self(self, loop, depth + 1);
+            });
+        }
+        if (item.rtti() == RS2::EntityContainer) {
+            auto &container = static_cast<RS_EntityContainer &>(item);
+            // Match RS_EntityContainer::scale's existing small-factor no-op.
+            if (!(std::abs(factor.x) > RS_TOLERANCE &&
+                  std::abs(factor.y) > RS_TOLERANCE)) return true;
+            if (!container.isOwner()) return false;
+            for (auto *child : container)
+                if (child && !self(self, *child, depth + 1)) return false;
+            container.calculateBorders();
+            return true;
+        }
+        item.scale(center, factor);
+        const auto *insert = dynamic_cast<const RS_Insert *>(&item);
+        return !insert || insert->lastSourceEditSucceeded();
+    };
+    return scale(scale, entity, 0);
+}
+
+bool LC_OffsetCurveTransform::canCloneOwnedHatches(const RS_Entity &source) {
+    struct Pending { const RS_Entity *entity; unsigned depth; bool inHatch; bool exiting; };
+    std::vector<Pending> pending{{&source, 0, false, false}};
+    std::unordered_set<const RS_Entity *> active, outsideHatch, insideHatch;
+    std::size_t visits = 0;
+    while (!pending.empty()) {
+        const auto node = pending.back(); pending.pop_back();
+        if (node.exiting) { active.erase(node.entity); continue; }
+        if (++visits > MaximumEntities || node.depth > MaximumDepth) return false;
+        if (!node.entity) {
+            if (node.inHatch) return false;
+            continue;
+        }
+        const bool inHatch = node.inHatch || node.entity->rtti() == RS2::EntityHatch;
+        if (active.count(node.entity)) return false;
+        if (inHatch) {
+            if (!insideHatch.insert(node.entity).second) return false;
+        } else if (!outsideHatch.insert(node.entity).second) {
+            continue;
+        }
+        if (const auto *container = dynamic_cast<const RS_EntityContainer *>(node.entity)) {
+            if (inHatch && !container->isOwner()) return false;
+            if (container->size() > MaximumEntities - visits ||
+                pending.size() >= MaximumEntities - visits - container->size()) return false;
+            active.insert(node.entity);
+            pending.push_back({node.entity, node.depth, inHatch, true});
+            for (const auto *child : *container)
+                pending.push_back({child, node.depth + 1, inHatch, false});
+        }
+    }
+    return true;
 }
 
 bool LC_OffsetCurveTransform::needsStaging(const RS_Entity &source) {
@@ -319,6 +390,7 @@ bool LC_OffsetCurveTransform::needsStaging(const RS_Entity &source) {
 LC_OffsetCurveTransform::Result LC_OffsetCurveTransform::prepare(const RS_Entity &source,
     const Steps &steps, const bool forcePlain) {
     Result result;
+    if (!canCloneOwnedHatches(source)) { result.refusal = Refusal::UnsafeContainer; return result; }
     if (!steps.valid()) { result.refusal = Refusal::InvalidSteps; return result; }
     std::array<Step, MaximumSteps> admitted{};
     for (std::size_t i = 0; i < steps.size(); ++i) {
