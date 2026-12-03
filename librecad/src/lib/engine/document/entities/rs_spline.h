@@ -254,8 +254,10 @@ public:
   /** Scale an ordinary spline, reporting refusal before a tolerance overflow/underflow. */
   bool tryScale(const RS_Vector &center, const RS_Vector &factor);
 
-  /** Shear by factor */
+  /** Shear by factor. The legacy override leaves the source unchanged on refusal. */
   RS_Entity &shear(double k) override;
+  /** Shear an ordinary spline, reporting unrepresentable tolerance transport. */
+  bool tryShear(double k);
 
   /** Mirror across axis */
   void mirror(const RS_Vector &axisPoint1,

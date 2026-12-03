@@ -1080,7 +1080,9 @@ RS_Entity* RS_Modification::getTransformedClone(const bool preview, const RS_Ent
             if (!offsetTx::scaleStagedEntity(*clone, step.first, step.second)) return nullptr;
             break;
         case Kind::Mirror: clone->mirror(step.first, step.second); break;
-        case Kind::Shear: clone->shear(step.scalar); break;
+        case Kind::Shear:
+            if (!offsetTx::shearStagedEntity(*clone, step.scalar)) return nullptr;
+            break;
         case Kind::Reverse: clone->revertDirection(); break;
         }
     }

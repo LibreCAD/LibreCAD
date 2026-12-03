@@ -291,7 +291,8 @@ TEST_CASE("Offset typed staging uses actual transformed plain data when native r
         case 3: expected->shear(.25); break;
         case 4: expected->revertDirection(); break;
         }
-        auto made = tx::prepare(*source, {step}, operation >= 2);
+        // A nonzero shear must demote even without an explicit plain request.
+        auto made = tx::prepare(*source, {step}, operation == 2 || operation == 4);
         REQUIRE(made); CHECK(made.keptPlain); CHECK(made.entity->rtti() == RS2::EntitySpline);
         cache(asSpline(made).getData(), expected->getData()); before.check(*source);
     }
@@ -647,5 +648,49 @@ TEST_CASE("Offset typed staging refuses unknown native sibling carriers independ
         const auto made = tx::prepare(owned, {Step::move({4, 8})});
         CHECK_FALSE(made); CHECK_FALSE(made.entity); CHECK(made.refusal == tx::Refusal::UnsafeContainer);
         CHECK(made.failedStep == tx::MaximumSteps); before.check(owned);
+    }
+}
+TEST_CASE("Staged native shear never bypasses a custom container override",
+          "[lc-offsetcurve][transform-tool][shear][custom-container]") {
+    struct CustomGroup final : RS_EntityContainer {
+        using RS_EntityContainer::RS_EntityContainer;
+        CustomGroup(const CustomGroup& other) : RS_EntityContainer(other), calls(other.calls) {}
+        RS_Entity* clone() const override { return new CustomGroup(*this); }
+        RS_Entity& shear(double k) override {
+            ++calls;
+            return RS_EntityContainer::shear(2 * k);
+        }
+        int calls = 0;
+    };
+    for (const bool nested : {false, true}) {
+        INFO("custom group nested=" << nested);
+        RS_EntityContainer root;
+        CustomGroup custom;
+        CustomGroup* group = &custom;
+        if (nested) {
+            group = new CustomGroup(&root);
+            root.addEntity(group);
+        }
+        auto native = transformRing();
+        native->reparent(group);
+        group->addEntity(native.release());
+        const RS_Entity& source = nested ? static_cast<const RS_Entity&>(root)
+                                        : static_cast<const RS_Entity&>(custom);
+        REQUIRE(tx::needsStaging(source));
+        auto result = tx::prepare(source, {Step::shear(0.25)});
+        // A nontransparent custom group may be refused. If accepted, its
+        // override must run and govern the staged clone's transformation.
+        if (result) {
+            const auto* outer = dynamic_cast<const RS_EntityContainer*>(result.entity.get());
+            REQUIRE(outer);
+            const auto* stagedGroup = nested
+                ? dynamic_cast<const CustomGroup*>(outer->entityAt(0))
+                : dynamic_cast<const CustomGroup*>(outer);
+            REQUIRE(stagedGroup);
+            CHECK(stagedGroup->calls == 1);
+        }
+        CHECK(group->calls == 0);
+        REQUIRE(group->count() == 1);
+        CHECK(dynamic_cast<const LC_OffsetCurve*>(group->entityAt(0)) != nullptr);
     }
 }

@@ -207,7 +207,7 @@ bool demoteTransparentOffsets(RS_EntityContainer &root) {
         auto &container = *item.container;
         if (!container.isOwner() || container.size() > MaximumEntities - visits ||
             pending.size() > MaximumEntities - visits - container.size()) return false;
-        const bool transparent = item.transparent && container.rtti() == RS2::EntityContainer;
+        const bool transparent = item.transparent && typeid(container) == typeid(RS_EntityContainer);
         for (std::size_t i = 0; i < container.size(); ++i) {
             if (++visits > MaximumEntities) return false;
             auto *child = container.entityAt(static_cast<int>(i));
@@ -273,7 +273,7 @@ bool apply(RS_Entity &entity, const Step &step) {
             return spline->tryScale(step.first, step.second);
         entity.scale(step.first, step.second); break;
     case Step::Kind::Mirror: entity.mirror(step.first, step.second); break;
-    case Step::Kind::Shear: entity.shear(step.scalar); break;
+    case Step::Kind::Shear: return LC_OffsetCurveTransform::shearStagedEntity(entity, step.scalar);
     case Step::Kind::Reverse: entity.revertDirection(); break;
     }
     return true;
@@ -282,7 +282,7 @@ bool apply(RS_Entity &entity, const Step &step) {
 Refusal applyTree(RS_Entity &entity, const Step &step) {
     // Transparent generic containers can recurse without the old small-scale
     // early return, and can observe an INSERT refusal before visiting siblings.
-    if (entity.rtti() == RS2::EntityContainer) {
+    if (typeid(entity) == typeid(RS_EntityContainer)) {
         auto &container = static_cast<RS_EntityContainer &>(entity);
         if (step.kind == Step::Kind::Reverse) container.revertDirection();
         else for (auto *child : container) {
@@ -334,6 +334,51 @@ bool LC_OffsetCurveTransform::scaleStagedEntity(RS_Entity &entity,
         return !insert || insert->lastSourceEditSucceeded();
     };
     return scale(scale, entity, 0);
+}
+
+bool LC_OffsetCurveTransform::shearStagedEntity(RS_Entity &entity, double factor) {
+    if (!std::isfinite(factor)) return false;
+    if (factor == 0.0) return true;
+    std::size_t visits = 0;
+    std::unordered_set<const RS_Entity *> seen;
+    const auto shear = [&](auto &&self, RS_Entity &item, unsigned depth) -> bool {
+        if (++visits > MaximumEntities || depth > MaximumDepth || !seen.insert(&item).second) return false;
+        if (dynamic_cast<RS_Insert *>(&item) || dynamic_cast<LC_OffsetCurve *>(&item)) return false;
+        if (auto *spline = dynamic_cast<RS_Spline *>(&item)) {
+            // An unqualified subclass may override shear or own extra state.
+            if (typeid(item) != typeid(RS_Spline)) return false;
+            return spline->tryShear(factor);
+        }
+        if (auto *container = dynamic_cast<RS_EntityContainer *>(&item)) {
+            if (!container->isOwner()) return false;
+            if (typeid(item) == typeid(RS_EntityContainer) || typeid(item) == typeid(RS_Hatch)) {
+                for (auto *child : *container)
+                    if (child && !self(self, *child, depth + 1)) return false;
+                container->calculateBorders();
+                return true;
+            }
+            // Preserve specialized virtual shear semantics only if their owned
+            // descendants do not require a status-bearing spline/INSERT edit.
+            struct Pending { const RS_Entity *entity; unsigned depth; };
+            std::vector<Pending> pending;
+            if (container->size() > MaximumEntities - visits) return false;
+            for (const auto *child : *container) if (child) pending.push_back({child, depth + 1});
+            while (!pending.empty()) {
+                const auto node = pending.back(); pending.pop_back();
+                if (++visits > MaximumEntities || node.depth > MaximumDepth ||
+                    !seen.insert(node.entity).second || dynamic_cast<const RS_Spline *>(node.entity) ||
+                    dynamic_cast<const RS_Insert *>(node.entity)) return false;
+                if (const auto *nested = dynamic_cast<const RS_EntityContainer *>(node.entity)) {
+                    if (!nested->isOwner() || nested->size() > MaximumEntities - visits ||
+                        pending.size() > MaximumEntities - visits - nested->size()) return false;
+                    for (const auto *child : *nested) if (child) pending.push_back({child, node.depth + 1});
+                }
+            }
+        }
+        item.shear(factor);
+        return true;
+    };
+    return shear(shear, entity, 0);
 }
 
 bool LC_OffsetCurveTransform::canCloneOwnedHatches(const RS_Entity &source) {
@@ -406,7 +451,7 @@ LC_OffsetCurveTransform::Result LC_OffsetCurveTransform::prepare(const RS_Entity
     }
     const auto tree = inspectTree(source);
     if (tree.refusal != Refusal::None) { result.refusal = tree.refusal; return result; }
-    if (tree.offsetDescendants && source.rtti() != RS2::EntityContainer &&
+    if (tree.offsetDescendants && typeid(source) != typeid(RS_EntityContainer) &&
         !dynamic_cast<const RS_Insert *>(&source)) {
         result.refusal = Refusal::UnsafeContainer; return result;
     }
@@ -435,8 +480,9 @@ LC_OffsetCurveTransform::Result LC_OffsetCurveTransform::prepare(const RS_Entity
             if (!finiteCache(*plain) || inspectTree(*plain, false, true).refusal != Refusal::None) {
                 result.failedStep = i; return result;
             }
-            const bool losesDefinition = step.kind == Step::Kind::Scale &&
-                (step.second.x == 0 || step.second.y == 0 || std::abs(step.second.x) != std::abs(step.second.y));
+            const bool losesDefinition = step.kind == Step::Kind::Shear ||
+                (step.kind == Step::Kind::Scale && (step.second.x == 0 || step.second.y == 0 ||
+                                                  std::abs(step.second.x) != std::abs(step.second.y)));
             if (transported && (losesDefinition || sameCache(before, plain->getData()))) transported.reset();
             if (transported) {
                 if (!apply(*transported, step)) { result.failedStep = i; return result; }
@@ -451,7 +497,7 @@ LC_OffsetCurveTransform::Result LC_OffsetCurveTransform::prepare(const RS_Entity
         if (!staged) return result;
         bool changes = forcePlain;
         for (std::size_t i = 0; i < steps.size(); ++i) changes = changes || !identity(admitted[i]);
-        if (changes && tree.offsetDescendants && source.rtti() == RS2::EntityContainer) {
+        if (changes && tree.offsetDescendants && typeid(source) == typeid(RS_EntityContainer)) {
             if (!demoteTransparentOffsets(static_cast<RS_EntityContainer &>(*staged))) {
                 result.refusal = Refusal::UnsafeContainer; return result;
             }

@@ -1364,7 +1364,35 @@ bool RS_Spline::tryScale(const RS_Vector &center, const RS_Vector &factor) {
 }
 
 RS_Entity &RS_Spline::shear(const double k) {
+  if (!tryShear(k))
+    RS_DEBUG->print(RS_Debug::D_WARNING, "Spline shear refused: invalid geometry or unrepresentable fit tolerance");
+  return *this;
+}
+
+bool RS_Spline::tryShear(const double k) {
+  if (rtti() == RS2::EntityOffsetCurve || !std::isfinite(k)) return false;
+  if (k == 0.0) return true;
+  // Validate all transformed coordinates before changing the source. Shear
+  // uses x += k*y, including on fit tangents; finite inputs can still overflow.
+  const auto finiteAfterShear = [k](const RS_Vector &point) {
+    return std::isfinite(point.x) && std::isfinite(point.y) && std::isfinite(point.z) &&
+           std::isfinite(point.x + k * point.y);
+  };
+  if (!std::all_of(m_data.controlPoints.begin(), m_data.controlPoints.end(), finiteAfterShear) ||
+      !std::all_of(m_data.fitPoints.begin(), m_data.fitPoints.end(), finiteAfterShear) ||
+      !finiteAfterShear(m_data.fitStartTangent) || !finiteAfterShear(m_data.fitEndTangent)) return false;
   const bool preserveFitDefinition = hasCurrentFitDefinition();
+  double fitTolerance = m_data.fitTolerance;
+  if ((!m_data.fitPoints.empty() || m_data.fitTangentsConstrained) &&
+      std::isfinite(fitTolerance) && fitTolerance > 0.0 && std::isfinite(k)) {
+    try {
+      if (!LC_ScaledTolerance::shearToleranceOutward(fitTolerance, k)) return false;
+    } catch (const std::bad_alloc &) {
+      return false;
+    } catch (const std::length_error &) {
+      return false;
+    }
+  }
   for (auto &cp : m_data.controlPoints) {
       cp.shear(k);
   }
@@ -1373,9 +1401,10 @@ RS_Entity &RS_Spline::shear(const double k) {
   }
   m_data.fitStartTangent.shear(k);
   m_data.fitEndTangent.shear(k);
+  m_data.fitTolerance = fitTolerance;
   updateFitDefinitionFreshnessAfterTransform(preserveFitDefinition);
   update();
-  return *this;
+  return true;
 }
 
 void RS_Spline::mirror(const RS_Vector &a1, const RS_Vector &a2) {

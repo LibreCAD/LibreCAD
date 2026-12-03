@@ -38,12 +38,15 @@
 #include <vector>
 
 #include "lc_splinehelper.h"
+#include "lc_scaledtolerance.h"
+#include "lc_offsetcurvetransform.h"
 #include "lc_splinepoints.h"
 #include "lc_filtertestsupport.h"
 #include "rs_debug.h"
 #include "rs_graphic.h"
 #include "rs_layer.h"
 #include "rs_math.h"
+#include "rs_modification.h"
 #include "rs_line.h"
 #include "rs_spline.h"
 #include "rs_vector.h"
@@ -3004,7 +3007,7 @@ TEST_CASE("Spline transforms cannot revive a stale fit binding",
         return data;
     };
     const auto exercise = [](const RS_SplineData& data, const auto& inverse,
-                             const auto& transform) {
+                             const auto& transform, bool transportsTolerance = false) {
         for (const bool stale : {false, true}) {
             INFO("stale=" << stale);
             RS_Spline spline(nullptr, data);
@@ -3017,7 +3020,12 @@ TEST_CASE("Spline transforms cannot revive a stale fit binding",
             }
             transform(spline);
             if (stale) {
-                CHECK(sameSplineDataBits(spline.getData(), original));
+                RS_SplineData expected = original;
+                if (transportsTolerance) {
+                    CHECK(spline.getData().fitTolerance > original.fitTolerance);
+                    expected.fitTolerance = spline.getData().fitTolerance;
+                }
+                CHECK(sameSplineDataBits(spline.getData(), expected));
                 CHECK_FALSE(spline.hasCurrentFitDefinition());
             } else {
                 CHECK(spline.hasCurrentFitDefinition());
@@ -3052,7 +3060,7 @@ TEST_CASE("Spline transforms cannot revive a stale fit binding",
     SECTION("shear") {
         exercise(open, [&](RS_SplineData& data) {
             vectors(data, [](RS_Vector& point) { point.shear(-0.5); });
-        }, [](RS_Spline& spline) { spline.shear(0.5); });
+        }, [](RS_Spline& spline) { spline.shear(0.5); }, true);
     }
     SECTION("mirror") {
         exercise(open, [&](RS_SplineData& data) {
@@ -3605,5 +3613,188 @@ TEST_CASE("Spline bounds avoid stale detached layers and respect attached frozen
     spline->calculateBorders();
     CHECK(spline->getMin().distanceTo({1, 2}) < 1e-12);
     CHECK(spline->getMax().distanceTo({4, 4}) < 1e-12);
+  }
+}
+
+TEST_CASE("Spline shear transports fit tolerance by an outward operator norm",
+          "[RS_Spline][fitpoints][shear-tolerance]") {
+  using Exact = boost::multiprecision::cpp_rational;
+  const auto encloses = [](double q, double tolerance, double factor) {
+    const Exact x{q}, t{tolerance}, k{factor};
+    const Exact x2 = x*x, t2 = t*t, k2 = k*k;
+    return x2 >= t2*(1+k2) && (x2-t2)*(x2-t2*(1+k2)) >= t2*t2*k2;
+  };
+  for (const double tolerance : {0.5, 1e-200, std::numeric_limits<double>::denorm_min()}) {
+    for (const double factor : {0.0, 0.25, 1.0, -1.5, 1e150}) {
+      INFO("tolerance=" << tolerance << ", shear=" << factor);
+      double result = tolerance;
+      REQUIRE(LC_ScaledTolerance::shearToleranceOutward(result, factor));
+      CHECK(encloses(result, tolerance, factor));
+      CHECK_FALSE(encloses(std::nextafter(result, 0.0), tolerance, factor));
+    }
+  }
+  double overflow = std::numeric_limits<double>::max();
+  CHECK_FALSE(LC_ScaledTolerance::shearToleranceOutward(overflow, 1.0));
+  CHECK(overflow == std::numeric_limits<double>::max());
+  double invalid = 1.0;
+  CHECK_FALSE(LC_ScaledTolerance::shearToleranceOutward(invalid,
+      std::numeric_limits<double>::infinity()));
+  CHECK(invalid == 1.0);
+
+  RS_SplineData data{2, false};
+  data.controlPoints = {{0,0}, {1,2}, {3,0}};
+  data.knotslist = {0,0,0,1,1,1};
+  data.weights = {1,1,1};
+  data.fitPoints = {{0,0}, {3,0}};
+  data.fitTolerance = 0.5;
+  RS_Spline spline{nullptr, data};
+  REQUIRE(spline.hasCurrentFitDefinition());
+  const auto unchanged = spline.getData();
+  const auto* originalChild = spline.entityAt(0);
+  const auto originalMin = spline.getMin(), originalMax = spline.getMax();
+  REQUIRE(spline.tryShear(-0.0));
+  CHECK(sameSplineDataBits(spline.getData(), unchanged));
+  CHECK(spline.entityAt(0) == originalChild);
+  CHECK(samePointBits(spline.getMin(), originalMin));
+  CHECK(samePointBits(spline.getMax(), originalMax));
+  REQUIRE(spline.tryShear(1.5)); // ||[[1,1.5],[0,1]]|| = 2 exactly
+  CHECK(spline.getData().fitTolerance == 1.0);
+  CHECK(spline.getData().controlPoints[1].distanceTo({4,2}) < 1e-12);
+  CHECK(spline.hasCurrentFitDefinition());
+
+  spline.getData().fitTolerance = std::numeric_limits<double>::max();
+  const auto before = spline.getData();
+  const auto* child = spline.entityAt(0);
+  const auto minimum = spline.getMin(), maximum = spline.getMax();
+  CHECK_FALSE(spline.tryShear(1.0));
+  CHECK(sameSplineDataBits(spline.getData(), before));
+  CHECK(spline.entityAt(0) == child);
+  CHECK(samePointBits(spline.getMin(), minimum));
+  CHECK(samePointBits(spline.getMax(), maximum));
+  CHECK_FALSE(spline.tryShear(std::numeric_limits<double>::infinity()));
+  CHECK(sameSplineDataBits(spline.getData(), before));
+}
+
+TEST_CASE("Staged shear propagates spline tolerance refusal through owned groups",
+          "[RS_Spline][fitpoints][shear-tolerance][staging]") {
+  namespace tx = LC_OffsetCurveTransform;
+  RS_SplineData data{1, false};
+  data.controlPoints = {{0,0}, {1,1}};
+  data.knotslist = {0,0,1,1};
+  data.weights = {1,1};
+  data.fitPoints = data.controlPoints;
+  data.fitTolerance = std::numeric_limits<double>::max();
+  RS_EntityContainer source{nullptr};
+  auto* line = new RS_Line(&source, {0,0}, {1,2});
+  auto* spline = new RS_Spline(&source, data);
+  source.addEntity(line);
+  source.addEntity(spline);
+  const auto before = spline->getData();
+  const auto start = line->getStartpoint(), end = line->getEndpoint();
+  const auto result = tx::prepare(source, {tx::Step::shear(1.0)});
+  CHECK_FALSE(result);
+  CHECK(result.refusal == tx::Refusal::InvalidResult);
+  CHECK_FALSE(result.entity);
+  CHECK(sameSplineDataBits(spline->getData(), before));
+  CHECK(samePointBits(line->getStartpoint(), start));
+  CHECK(samePointBits(line->getEndpoint(), end));
+}
+
+TEST_CASE("Modification staging reports ordinary spline shear refusal",
+          "[RS_Spline][fitpoints][shear-tolerance][staging]") {
+  struct Access final : RS_Modification {
+    using RS_Modification::getTransformedClone;
+  };
+  namespace tx = LC_OffsetCurveTransform;
+  RS_SplineData data{1, false};
+  data.controlPoints = {{0,0}, {1,1}};
+  data.knotslist = {0,0,1,1};
+  data.weights = {1,1};
+  data.fitPoints = data.controlPoints;
+  data.fitTolerance = std::numeric_limits<double>::max();
+  RS_Spline source{nullptr, data};
+  const auto before = source.getData();
+  std::unique_ptr<RS_Entity> refused{Access::getTransformedClone(false, &source, {tx::Step::shear(1.0)})};
+  CHECK_FALSE(refused);
+  CHECK(sameSplineDataBits(source.getData(), before));
+  source.getData().fitTolerance = 0.5;
+  std::unique_ptr<RS_Entity> accepted{Access::getTransformedClone(false, &source, {tx::Step::shear(1.5)})};
+  auto* spline = dynamic_cast<RS_Spline*>(accepted.get());
+  REQUIRE(spline);
+  CHECK(spline->getData().fitTolerance == 1.0);
+  CHECK(spline->getData().controlPoints.back().distanceTo({2.5,1}) < 1e-12);
+}
+
+TEST_CASE("Staged shear respects specialized container overrides",
+          "[RS_Spline][fitpoints][shear-tolerance][staging]") {
+  struct CustomGroup final : RS_EntityContainer {
+    using RS_EntityContainer::RS_EntityContainer;
+    bool called = false;
+    RS_Entity& shear(double) override { called = true; return *this; }
+  };
+  CustomGroup empty{nullptr};
+  REQUIRE(LC_OffsetCurveTransform::shearStagedEntity(empty, 1.0));
+  CHECK(empty.called);
+
+  CustomGroup withSpline{nullptr};
+  RS_SplineData data{1, false};
+  data.controlPoints = {{0,0}, {1,1}};
+  data.knotslist = {0,0,1,1};
+  data.weights = {1,1};
+  data.fitPoints = data.controlPoints;
+  auto* spline = new RS_Spline(&withSpline, data);
+  withSpline.addEntity(spline);
+  const auto before = spline->getData();
+  CHECK_FALSE(LC_OffsetCurveTransform::shearStagedEntity(withSpline, 1.0));
+  CHECK_FALSE(withSpline.called);
+  CHECK(sameSplineDataBits(spline->getData(), before));
+}
+TEST_CASE("Staged shear never bypasses a custom spline override",
+          "[RS_Spline][fitpoints][shear-tolerance][custom-subclass]") {
+  struct CustomSpline final : RS_Spline {
+    using RS_Spline::RS_Spline;
+    CustomSpline(const CustomSpline& other) : RS_Spline(other), calls(other.calls) {}
+    RS_Entity* clone() const override { return new CustomSpline(*this); }
+    RS_Entity& shear(double k) override {
+      ++calls;
+      return RS_Spline::shear(2 * k);
+    }
+    int calls = 0;
+  };
+  struct Access final : RS_Modification {
+    using RS_Modification::getTransformedClone;
+  };
+  namespace tx = LC_OffsetCurveTransform;
+  RS_SplineData data{1, false};
+  data.controlPoints = {{0,0}, {1,1}};
+  data.knotslist = {0,0,1,1};
+  data.weights = {1,1};
+  for (const bool nested : {false, true}) {
+    INFO("custom spline nested=" << nested);
+    RS_EntityContainer root;
+    CustomSpline direct{nullptr, data};
+    CustomSpline* source = &direct;
+    if (nested) {
+      source = new CustomSpline(&root, data);
+      root.addEntity(source);
+    }
+    const auto original = source->getData();
+    const RS_Entity* entity = nested ? static_cast<const RS_Entity*>(&root)
+                                     : static_cast<const RS_Entity*>(source);
+    REQUIRE_FALSE(tx::needsStaging(*entity));
+    std::unique_ptr<RS_Entity> made{Access::getTransformedClone(false, entity,
+        {tx::Step::shear(0.5)})};
+    // Unknown subtype semantics may be refused. If accepted, the subtype's
+    // override must run on the clone and define its transformed geometry.
+    if (made) {
+      const auto* custom = nested
+          ? dynamic_cast<const CustomSpline*>(static_cast<const RS_EntityContainer*>(made.get())->entityAt(0))
+          : dynamic_cast<const CustomSpline*>(made.get());
+      REQUIRE(custom);
+      CHECK(custom->calls == 1);
+      CHECK(custom->getData().controlPoints.back().distanceTo({2,1}) < 1e-12);
+    }
+    CHECK(source->calls == 0);
+    CHECK(sameSplineDataBits(source->getData(), original));
   }
 }
