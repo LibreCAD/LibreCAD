@@ -290,6 +290,8 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `e72f39dd1f69104b9ff85b15bd6d25fe5dfe1296` / `1a9b73b5c2034e9b96d6124d4af03fb4af03724b` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Added display-search work preflight and mixed-source transform characterization. Exact-commit Release and scoped ASan/UBSan results are recorded below. These are partial packet 7 and 10 evidence; no milestone or subplan changed. |
 | `734f3879b20e721bf82cc71ce615a3f745927fb2` / `e72f39dd1f69104b9ff85b15bd6d25fe5dfe1296` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded exact-commit Release and scoped sanitizer evidence for partial packet 7 and 10 work; no progress credit. |
 | `0f4749bee120c090a87a55209ec466f851c599f4` / `734f3879b20e721bf82cc71ce615a3f745927fb2` — test and CI update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Added high-origin local transform characterization and CTest coverage; recorded a scratch witness of stale capture rebinding. Exact-commit Release and scoped sanitizer results are below; packet 10 and source-authority outcomes remain open. |
+| `b087ff2cff91140be75a9db3e89b837e14c904b5` / `0f4749bee120c090a87a55209ec466f851c599f4` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded Release and scoped sanitizer qualification of the high-origin and CTest slice; no milestone or subplan changed. |
+| `8f6259529fd35c19df2790338b34385e3ad5f62c` / `b087ff2cff91140be75a9db3e89b837e14c904b5` — callback characterization | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Added a real selection callback witness and documented provenance design constraints. Exact-commit Release and sanitizer results appear below; packet 10.3 remains open. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -1015,6 +1017,25 @@ only after a known semantically equivalent transform of a current source.
 Test public source mutation, transform, codec, worker mismatch, old schemas and
 DXF/DWG reopen without changing the authoritative curve. This design note does
 not grant a milestone or commit a policy choice.
+
+**Callback exact-commit receipt:** code/test SHA
+`8f6259529fd35c19df2790338b34385e3ad5f62c`, parent
+`b087ff2cff91140be75a9db3e89b837e14c904b5`. The
+`[dxf][filter][spline][fit-points][mixed-control-fit][characterization]`
+selector passed 6,495 assertions / 5 cases in Release and scoped ASan/UBSan,
+including 1,286 assertions in the callback case. Release registered CTest passed
+1/1. Both runs used `QT_QPA_PLATFORM=offscreen`; sanitizer used
+`ASAN_OPTIONS=detect_leaks=0:halt_on_error=1` and
+`UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`. Release, sanitizer and CTest
+log SHA-256 values respectively:
+`d21e1519d4a68a6c4412f7878400a0f8c2ea93ab497526af0c23a5dcc9e392a2`,
+`f35f85dabf4338f54692d374dcd3185d5edb2142337f800f2eb8d714929ea2b2`,
+`2d74701e7c843284370e164b4bdf8b2902aa930d2cf49ad79f5e7e43eb51dca6`.
+Release and sanitizer runner SHA-256 values:
+`00742b4eadf59c9e267af627e0ef4ada263afad851412857caec0634ce3d7259`,
+`077edc0e38a33f92f190b5c136f6eb0d6d4f011236eb71bc4a11bff31d07f290`.
+Packet 10.3 remains open for other callbacks, staged publication and source
+capture; these results qualify one move/selection-listener path.
 
 ### Readiness map for remaining work
 
