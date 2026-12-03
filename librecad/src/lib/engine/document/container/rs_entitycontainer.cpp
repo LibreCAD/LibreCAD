@@ -113,12 +113,17 @@ RS_EntityContainer::RS_EntityContainer(RS_EntityContainer* parent, const bool ow
 }
 
 void RS_EntityContainer::OwnedReplacement::notify() {
-    auto changed=std::move(m_changed); // Consume before any reentrant callback.
-    for (auto *selection:changed) selection->fireSelectionChanged();
+    // Consume both lists before any reentrant callback. Retired documents
+    // notify their own destruction now, after caller fields are published.
+    auto retired=std::move(m_retired);
+    auto changed=std::move(m_changed);
+    retired.clear();
+    for (const auto &entry:changed)
+        if (!entry.documentLifetime.expired()) entry.selection->fireSelectionChanged();
 }
 
 RS_EntityContainer::OwnedReplacement RS_EntityContainer::replaceOwnedEntities(
-        std::vector<std::unique_ptr<RS_Entity>> &&incoming) {
+        std::vector<std::unique_ptr<RS_Entity>> &&incoming, const RetiredDocumentPolicy policy) {
     if (!m_autoDelete) throw std::invalid_argument("Atomic owned replacement requires an owning container");
     if (incoming.size()>static_cast<std::size_t>(std::numeric_limits<qsizetype>::max()))
         throw std::length_error("Atomic owned replacement exceeds native list capacity");
@@ -143,30 +148,64 @@ RS_EntityContainer::OwnedReplacement RS_EntityContainer::replaceOwnedEntities(
     // Qt's QHash insertion allocates inside noexcept on supported Qt builds.
     // Use the standard container here so a precommit allocation failure can
     // propagate to the caller without terminating the process.
-    std::map<LC_SelectedSet*,std::unordered_set<RS_Entity*>> candidates;
+    struct SelectionCandidates {
+        RS_Document *document = nullptr;
+        std::unordered_set<RS_Entity*> entities;
+    };
+    std::map<LC_SelectedSet*,SelectionCandidates> candidates;
+    std::unordered_set<LC_SelectedSet*> retiredDomains;
     for (std::size_t i=0;i<oldNodes.size();++i) {
         auto *entity=oldNodes[i];
-        if (entity->isDocument())
-            throw std::invalid_argument("Atomic owned replacement cannot retire a document/selection domain");
-        if (auto *document=entity->getDocument()) candidates[document->getSelection()].insert(entity);
+        if (entity->isDocument()) {
+            if (policy == RetiredDocumentPolicy::Reject)
+                throw std::invalid_argument("Atomic owned replacement cannot retire a document/selection domain");
+            retiredDomains.insert(static_cast<RS_Document*>(entity)->getSelection());
+        }
+        // A descendant may be selected explicitly in an enclosing document,
+        // even across an intervening block/document selection domain. Remove
+        // it from every such ancestor selection before its storage is retired.
+        for (auto *ancestor=entity; ancestor; ancestor=ancestor->getParent()) {
+            if (ancestor->isDocument()) {
+                auto *document=static_cast<RS_Document*>(ancestor);
+                auto &candidate=candidates[document->getSelection()];
+                candidate.document=document;
+                candidate.entities.insert(entity);
+            }
+        }
         if (auto *container=dynamic_cast<RS_EntityContainer*>(entity);container&&container->isOwner())
             for (auto *child:*container) if (child) oldNodes.push_back(child);
     }
-    struct SelectionChange { LC_SelectedSet *selection;LC_SelectedSet::PreparedRemoval prepared; };
+    struct SelectionChange {
+        LC_SelectedSet *selection;
+        std::weak_ptr<void> documentLifetime;
+        LC_SelectedSet::PreparedRemoval prepared;
+    };
     std::vector<SelectionChange> selections;
     selections.reserve(candidates.size());
     OwnedReplacement notification;notification.m_changed.reserve(candidates.size());
+    if (policy == RetiredDocumentPolicy::Retire)
+        notification.m_retired.reserve(m_entities.size());
     for (const auto &entry:candidates)
-        selections.push_back({entry.first,entry.first->prepareRemoval(entry.second)});
+        selections.push_back({entry.first,entry.second.document->watchLifetime(),
+                              entry.first->prepareRemoval(entry.second.entities)});
 
     // No allocation, virtual callbacks or bounds calculation below this point.
     for (auto &entry:selections)
-        if (entry.selection->commitRemoval(std::move(entry.prepared))) notification.m_changed.push_back(entry.selection);
+        if (entry.selection->commitRemoval(std::move(entry.prepared)) &&
+            retiredDomains.find(entry.selection) == retiredDomains.end())
+            notification.m_changed.push_back({entry.selection,std::move(entry.documentLifetime)});
     for (auto *entity:oldNodes) entity->RS_Entity::setSelectionFlag(false);
     m_entities.swap(prepared);markEntityListChanged();m_entIdx=-1;m_subContainer=nullptr;
     for (auto &entity:incoming) { entity->setParent(this);entity.release(); }
     m_minV=minimum;m_maxV=maximum;
-    for (auto *entity:std::as_const(prepared)) delete entity;
+    for (auto *entity:std::as_const(prepared)) {
+        if (policy == RetiredDocumentPolicy::Retire && entity) {
+            entity->setParent(nullptr);
+            notification.m_retired.emplace_back(entity);
+        } else {
+            delete entity;
+        }
+    }
     return notification;
 }
 

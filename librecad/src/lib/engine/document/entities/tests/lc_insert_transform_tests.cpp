@@ -26,17 +26,23 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
+#include <new>
 #include <cstdint>
 #include <utility>
 #include <vector>
 
 #include "lc_actiontestsupport.h"
 #include "lc_insert_transform.h"
+#include "lc_selectedset.h"
+#include "lc_selectedsetlistener.h"
 #include "rs_arc.h"
 #include "rs_block.h"
 #include "rs_circle.h"
 #include "rs_ellipse.h"
 #include "rs_graphic.h"
+#include "rs_hatch.h"
+#include "rs_spline.h"
 #include "rs_insert.h"
 #include "rs_line.h"
 #include "rs_math.h"
@@ -499,4 +505,169 @@ TEST_CASE("A non-uniformly scaled insert still turns its circles and arcs into e
             CHECK(holdsEllipse(&insert));
         }
     }
+}
+
+TEST_CASE("INSERT source edits stage expansion before publishing",
+          "[insert-transform][spline][scale-refusal]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic graphic; graphic.initForNewDocument();
+    auto* block = new RS_Block(&graphic, RS_BlockData(QStringLiteral("B"), {0, 0}, false));
+    block->addEntity(new RS_Line(block, {0, 0}, {2, 0}));
+    RS_SplineData data{1, false};
+    data.controlPoints = {{0, 0}, {2, 0}}; data.weights = {1, 1};
+    data.knotslist = {0, 0, 1, 1}; data.fitPoints = {{0, 0}, {1, .05}, {2, 0}};
+    data.fitTolerance = std::numeric_limits<double>::max();
+    auto* source = new RS_Spline(block, data); block->addEntity(source); graphic.addBlock(block);
+    auto* insert = new RS_Insert(&graphic, insertData({0, 0}, {1, 1}, 0)); graphic.addEntity(insert);
+    REQUIRE(insert->count() == 2);
+    auto* oldLine = insert->entityAt(0); auto* oldSpline = insert->entityAt(1);
+    const auto before = insert->getData(); const auto low = insert->getMin(), high = insert->getMax();
+    graphic.select(QList<RS_Entity*>{oldLine});
+    struct Observer : LC_SelectedSetListener {
+        RS_Insert* insert = nullptr; int calls = 0; bool throwOnCall = false;
+        void selectionChanged() override {
+            ++calls;
+            CHECK(insert->lastSourceEditSucceeded());
+            CHECK(insert->getData().scaleFactor.x == 2.0);
+            REQUIRE(insert->count() == 2);
+            CHECK(insert->entityAt(0)->getParent() == insert);
+            CHECK(insert->getMax().x == 4.0);
+            if (throwOnCall) throw std::bad_alloc();
+        }
+    } observer;
+    observer.insert = insert; graphic.getSelection()->addListener(&observer);
+    insert->scale({0, 0}, {2, 2});
+    CHECK_FALSE(insert->lastSourceEditSucceeded());
+    CHECK(insert->getData().scaleFactor == before.scaleFactor);
+    CHECK(insert->entityAt(0) == oldLine); CHECK(insert->entityAt(1) == oldSpline);
+    CHECK(insert->getMin() == low); CHECK(insert->getMax() == high);
+    CHECK(observer.calls == 0); CHECK_FALSE(graphic.getSelection()->isEmpty());
+
+    source->getData().fitTolerance = .125;
+    SECTION("observer sees published source and expansion") {
+        insert->scale({0, 0}, {2, 2});
+        CHECK(insert->lastSourceEditSucceeded()); CHECK(observer.calls == 1);
+        CHECK(graphic.getSelection()->isEmpty());
+    }
+    SECTION("observer exception remains postcommit") {
+        observer.throwOnCall = true;
+        CHECK_THROWS_AS(insert->scale({0, 0}, {2, 2}), std::bad_alloc);
+        CHECK(insert->lastSourceEditSucceeded()); CHECK(observer.calls == 1);
+        CHECK(insert->getData().scaleFactor.x == 2.0);
+        CHECK(insert->getMax().x == 4.0); CHECK(graphic.getSelection()->isEmpty());
+    }
+    graphic.getSelection()->removeListener(&observer);
+}
+
+TEST_CASE("INSERT staged expansion retains update mode and missing block behavior",
+          "[insert-transform][spline][scale-refusal]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic graphic; graphic.initForNewDocument();
+    RS_Insert missing(&graphic, insertData({0, 0}, {1, 1}, 0));
+    REQUIRE(missing.count() == 0); missing.move({2, 3});
+    CHECK(missing.lastSourceEditSucceeded()); CHECK(missing.getInsertionPoint() == RS_Vector{2, 3});
+    CHECK(missing.count() == 0);
+    auto* block = new RS_Block(&graphic, RS_BlockData(QStringLiteral("B"), {0, 0}, false));
+    block->addEntity(new RS_Line(block, {0, 0}, {1, 0})); graphic.addBlock(block);
+    auto noUpdate = insertData({0, 0}, {1, 1}, 0); noUpdate.updateMode = RS2::NoUpdate;
+    RS_Insert delayed(&graphic, noUpdate); REQUIRE(delayed.count() == 0);
+    delayed.move({1, 0}); CHECK(delayed.lastSourceEditSucceeded()); CHECK(delayed.count() == 1);
+    auto* child = delayed.entityAt(0); delayed.setUpdateEnabled(false);
+    delayed.move({2, 0}); CHECK(delayed.lastSourceEditSucceeded());
+    CHECK(delayed.getInsertionPoint() == RS_Vector{3, 0}); CHECK(delayed.entityAt(0) == child);
+}
+
+TEST_CASE("INSERT expansion refuses unrepresentable fit scale without partial children",
+          "[insert-transform][spline][scale-refusal]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic graphic; graphic.initForNewDocument();
+    auto* block = new RS_Block(&graphic, RS_BlockData(QStringLiteral("B"), {0, 0}, false));
+    block->addEntity(new RS_Line(block, {0, 0}, {2, 0}));
+    RS_SplineData data{1, false}; data.controlPoints = {{0, 0}, {2, 0}};
+    data.weights = {1, 1}; data.knotslist = {0, 0, 1, 1};
+    data.fitPoints = {{0, 0}, {2, 0}}; data.fitTolerance = std::numeric_limits<double>::max();
+    auto* source = new RS_Spline(block, data); block->addEntity(source); graphic.addBlock(block);
+    const auto fingerprint = RS_Spline::geometryFingerprint(source->getData());
+    RS_Insert rejected(&graphic, insertData({0, 0}, {2, 2}, 0));
+    CHECK(rejected.count() == 0); CHECK_FALSE(rejected.hasValidBorders());
+    CHECK(RS_Spline::geometryFingerprint(source->getData()) == fingerprint);
+    rejected.update(); CHECK(rejected.count() == 0); CHECK_FALSE(rejected.hasValidBorders());
+}
+
+TEST_CASE("INSERT refuses borrowed hatch before cloning block leaves",
+          "[insert-transform][spline][scale-refusal][hatch]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic graphic; graphic.initForNewDocument();
+    auto* block = new RS_Block(&graphic, RS_BlockData(QStringLiteral("B"), {0, 0}, false));
+    auto* hatch = new RS_Hatch(block, RS_HatchData{true, 1.0, 0.0, "SOLID"});
+    auto* loop = new RS_EntityContainer(hatch);
+    auto* line = new RS_Line(loop, {0, 0}, {2, 0}); loop->addEntity(line);
+    loop->addEntity(new RS_Line(loop, {2, 0}, {2, 2}));
+    loop->addEntity(new RS_Line(loop, {2, 2}, {0, 2}));
+    loop->addEntity(new RS_Line(loop, {0, 2}, {0, 0}));
+    hatch->addEntity(loop); hatch->update();
+    REQUIRE(hatch->getUpdateError() == RS_Hatch::HATCH_OK);
+    hatch->setOwner(false); block->addEntity(hatch); graphic.addBlock(block);
+    const auto low = hatch->getMin(), high = hatch->getMax();
+    RS_Insert rejected(&graphic, insertData({0, 0}, {1, 1}, 0));
+    CHECK(rejected.count() == 0); CHECK(hatch->entityAt(0) == loop);
+    CHECK(loop->entityAt(0) == line); CHECK(hatch->getMin() == low); CHECK(hatch->getMax() == high);
+    hatch->clear(); delete loop;
+}
+
+TEST_CASE("INSERT staged edits publish bounds using visible refreshed children",
+          "[insert-transform][spline][scale-refusal][bounds]") {
+    REQUIRE(lc::test::application() != nullptr);
+    for (const int mode : {0, 1, 2, 3}) {
+        INFO("mode=" << mode);
+        RS_Graphic graphic; graphic.initForNewDocument();
+        auto* block = new RS_Block(&graphic, RS_BlockData(QStringLiteral("B"), {0, 0}, false));
+        if (mode != 3) {
+            auto* nearLine = new RS_Line(block, {0, 0}, {1, 0});
+            nearLine->setVisible(mode != 1); block->addEntity(nearLine);
+            auto* farLine = new RS_Line(block, {100, 0}, {101, 0});
+            farLine->setVisible(false); block->addEntity(farLine);
+            if (mode == 2) nearLine->setEndpoint({std::numeric_limits<double>::infinity(), 0});
+        }
+        graphic.addBlock(block);
+        RS_Insert insert(&graphic, insertData({0, 0}, {1, 1}, 0));
+        insert.move({3, 0}); REQUIRE(insert.lastSourceEditSucceeded());
+        // A fresh reference exercises ordinary update/calculateBorders and is
+        // independent of the staged publication path being checked.
+        RS_Insert expected(&graphic, insertData({3, 0}, {1, 1}, 0));
+        CHECK(insert.count() == expected.count());
+        CHECK(insert.hasValidBorders() == expected.hasValidBorders());
+        CHECK(insert.getMin().valid == expected.getMin().valid);
+        CHECK(insert.getMax().valid == expected.getMax().valid);
+        if (expected.hasValidBorders()) {
+            CHECK(insert.getMin() == expected.getMin());
+            CHECK(insert.getMax() == expected.getMax());
+        }
+        if (mode == 0) {
+            CHECK(insert.getMin() == RS_Vector{3, 0});
+            CHECK(insert.getMax() == RS_Vector{4, 0});
+        }
+        if (mode == 1 || mode == 3) CHECK_FALSE(insert.hasValidBorders());
+    }
+}
+
+TEST_CASE("INSERT source edits retain nested glyph block expansion",
+          "[insert-transform][spline][scale-refusal][glyph]") {
+    REQUIRE(lc::test::application() != nullptr);
+    RS_Graphic graphic; graphic.initForNewDocument();
+    auto* block = new RS_Block(&graphic, RS_BlockData(QStringLiteral("B"), {0, 0}, false));
+    auto* glyph = new RS_Block(block, RS_BlockData(QStringLiteral("glyph"), {0, 0}, false));
+    glyph->addEntity(new RS_Line(glyph, {1, 2}, {3, 4}));
+    block->addEntity(glyph); graphic.addBlock(block);
+    RS_Insert insert(&graphic, insertData({0, 0}, {1, 1}, 0));
+    REQUIRE(insert.count() == 1);
+    auto* oldGlyph = dynamic_cast<RS_Block*>(insert.entityAt(0)); REQUIRE(oldGlyph);
+    REQUIRE(oldGlyph->count() == 1);
+    insert.move({5, 7});
+    REQUIRE(insert.lastSourceEditSucceeded()); REQUIRE(insert.count() == 1);
+    const auto* result = dynamic_cast<const RS_Block*>(insert.entityAt(0)); REQUIRE(result);
+    REQUIRE(result->count() == 1);
+    CHECK(result->entityAt(0)->getStartpoint() == RS_Vector{6, 9});
+    CHECK(result->entityAt(0)->getEndpoint() == RS_Vector{8, 11});
+    CHECK(result->getParent() == &insert);
 }

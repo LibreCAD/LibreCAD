@@ -264,6 +264,10 @@ public:
 
 protected:
     void applySourceEdit(const LC_InsertTransform& edit, const char* operation);
+    bool prepareExpansion(const RS_InsertData& data, RS_Block& block,
+                          const RS_InsertExpansionBudget& budget,
+                          std::vector<std::unique_ptr<RS_Entity>>& expanded,
+                          RS_Vector* minimum = nullptr, RS_Vector* maximum = nullptr);
     void setLastSourceEditStatus(LC_InsertSourceEditStatus status) noexcept {
         m_lastSourceEditStatus = status;
     }

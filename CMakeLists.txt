@@ -2814,6 +2814,7 @@ if (BUILD_TESTS)
         librecad/src/lib/engine/document/entities/tests/rs_image_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_splinelayertests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_insert_transform_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/rs_entitycontainer_replace_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_entitytype_coverage_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_textbidi_tests.cpp
         librecad/src/lib/engine/document/entities/tests/rs_mtext_bidi_tests.cpp
@@ -3744,6 +3745,8 @@ if (BUILD_TESTS)
         librecad/src/lib/creation/tests/lc_offsetcurve_action_dispatch_tests.cpp
         librecad/src/lib/modification/tests/rs_modification_offsetcurve_tests.cpp
         librecad/src/lib/modification/tests/lc_copy_insert_transform_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_insert_transform_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/rs_entitycontainer_replace_tests.cpp
         librecad/src/actions/drawing/edit/tests/lc_action_paste_refusal_tests.cpp
         librecad/src/actions/dock_widgets/library/tests/lc_action_block_library_insert_import_tests.cpp
         librecad/src/ui/dock_widgets/library_widget/tests/qg_librarywidget_thumbnail_tests.cpp
@@ -4512,7 +4515,16 @@ if (BUILD_TESTS)
         add_test(NAME librecad_spline_scale_action_tests
             COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
                 "[lc-offsetcurve][f-actions][scale][refusal]" --reporter compact)
-        set_tests_properties(librecad_spline_scale_modification_tests librecad_spline_scale_action_tests PROPERTIES
+        add_test(NAME librecad_insert_scale_refusal_tests
+            COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
+                "[modification][insert][spline][scale-refusal]" --reporter compact)
+        add_test(NAME librecad_insert_expansion_refusal_tests
+            COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
+                "[insert-transform][spline][scale-refusal]" --reporter compact)
+        add_test(NAME librecad_insert_retired_document_tests
+            COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
+                "[entity-container][replace][retired-document]" --reporter compact)
+        set_tests_properties(librecad_spline_scale_modification_tests librecad_spline_scale_action_tests librecad_insert_scale_refusal_tests librecad_insert_expansion_refusal_tests librecad_insert_retired_document_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS spline-scale-action TIMEOUT 120)

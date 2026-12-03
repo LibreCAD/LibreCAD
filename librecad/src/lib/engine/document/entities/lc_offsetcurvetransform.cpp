@@ -337,9 +337,9 @@ bool LC_OffsetCurveTransform::scaleStagedEntity(RS_Entity &entity,
 }
 
 bool LC_OffsetCurveTransform::canCloneOwnedHatches(const RS_Entity &source) {
-    struct Pending { const RS_Entity *entity; unsigned depth; bool inHatch; bool exiting; };
-    std::vector<Pending> pending{{&source, 0, false, false}};
-    std::unordered_set<const RS_Entity *> active, outsideHatch, insideHatch;
+    struct Pending { const RS_Entity *entity; unsigned depth; bool inHatch; bool borrowed; bool exiting; };
+    std::vector<Pending> pending{{&source, 0, false, false, false}};
+    std::unordered_set<const RS_Entity *> active, outsideHatch, outsideBorrowed, insideHatch;
     std::size_t visits = 0;
     while (!pending.empty()) {
         const auto node = pending.back(); pending.pop_back();
@@ -350,20 +350,25 @@ bool LC_OffsetCurveTransform::canCloneOwnedHatches(const RS_Entity &source) {
             continue;
         }
         const bool inHatch = node.inHatch || node.entity->rtti() == RS2::EntityHatch;
+        const auto *container = dynamic_cast<const RS_EntityContainer *>(node.entity);
+        // A borrowed ancestor clones by sharing its children. Even if the
+        // hatch owns its loops, moving that shallow clone would edit the hatch
+        // in the source tree rather than an independent copy.
+        const bool borrowed = node.borrowed || (container && !container->isOwner());
+        if (inHatch && borrowed) return false;
         if (active.count(node.entity)) return false;
         if (inHatch) {
             if (!insideHatch.insert(node.entity).second) return false;
-        } else if (!outsideHatch.insert(node.entity).second) {
+        } else if (!(borrowed ? outsideBorrowed : outsideHatch).insert(node.entity).second) {
             continue;
         }
-        if (const auto *container = dynamic_cast<const RS_EntityContainer *>(node.entity)) {
-            if (inHatch && !container->isOwner()) return false;
+        if (container) {
             if (container->size() > MaximumEntities - visits ||
                 pending.size() >= MaximumEntities - visits - container->size()) return false;
             active.insert(node.entity);
-            pending.push_back({node.entity, node.depth, inHatch, true});
+            pending.push_back({node.entity, node.depth, inHatch, borrowed, true});
             for (const auto *child : *container)
-                pending.push_back({child, node.depth + 1, inHatch, false});
+                pending.push_back({child, node.depth + 1, inHatch, borrowed, false});
         }
     }
     return true;

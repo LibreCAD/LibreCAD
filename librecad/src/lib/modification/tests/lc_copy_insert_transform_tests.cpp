@@ -811,6 +811,71 @@ TEST_CASE("Hatch clone guard permits non-hatch borrowed and shared children",
     group.clear();
 }
 
+TEST_CASE("Copy and paste refuse an owned hatch through a borrowed ancestor",
+          "[copy][paste][spline][scale-refusal][hatch][borrowed]") {
+    struct Fixture {
+        RS_EntityContainer* group;
+        std::unique_ptr<RS_Hatch> hatch;
+        RS_EntityContainer* loop;
+        RS_Line* edge;
+        explicit Fixture(RS_Graphic& graphic)
+            : group(new RS_EntityContainer(&graphic, false)),
+              hatch(std::make_unique<RS_Hatch>(group, RS_HatchData{true, 1.0, 0.0, "SOLID"})),
+              loop(new RS_EntityContainer(hatch.get())),
+              edge(new RS_Line(loop, RS_Vector{0, 0}, RS_Vector{2, 0})) {
+            loop->addEntity(edge);
+            loop->addEntity(new RS_Line(loop, {2, 0}, {2, 2}));
+            loop->addEntity(new RS_Line(loop, {2, 2}, {0, 2}));
+            loop->addEntity(new RS_Line(loop, {0, 2}, {0, 0}));
+            hatch->addEntity(loop); hatch->update();
+            group->addEntity(hatch.get()); group->calculateBorders();
+            graphic.addEntity(group);
+        }
+        ~Fixture() { group->clear(); }
+    };
+    Drawing source;
+    Fixture borrowed{source.m_graphic};
+    REQUIRE(borrowed.hatch->getUpdateError() == RS_Hatch::HATCH_OK);
+    const auto start = borrowed.edge->getStartpoint(), end = borrowed.edge->getEndpoint();
+    const auto low = borrowed.hatch->getMin(), high = borrowed.hatch->getMax();
+    auto* sibling = new RS_Line(&source.m_graphic, RS_Vector{3, 1}, RS_Vector{4, 1});
+    source.m_graphic.addEntity(sibling);
+    CHECK_FALSE(LC_OffsetCurveTransform::canCloneOwnedHatches(*borrowed.group));
+    QList<RS_Entity*> selection{borrowed.group, sibling};
+    source.m_graphic.select(selection, true);
+    const auto copied = LC_CopyUtils::copy({10, 10}, selection, &source.m_graphic);
+    source.m_graphic.select(selection, false);
+    REQUIRE(copied.size() == 1); CHECK(copied.front() == sibling);
+    CHECK(borrowed.group->entityAt(0) == borrowed.hatch.get());
+    CHECK(borrowed.hatch->entityAt(0) == borrowed.loop); CHECK(borrowed.loop->entityAt(0) == borrowed.edge);
+    CHECK(borrowed.edge->getStartpoint().distanceTo(start) == 0.0);
+    CHECK(borrowed.edge->getEndpoint().distanceTo(end) == 0.0);
+    CHECK(borrowed.hatch->getMin().distanceTo(low) == 0.0);
+    CHECK(borrowed.hatch->getMax().distanceTo(high) == 0.0);
+
+    auto* clipboard = RS_Clipboard::instance(); clipboard->clear();
+    auto* graphic = clipboard->getGraphic(); REQUIRE(graphic);
+    {
+        Fixture held{*graphic};
+        auto* line = new RS_Line(graphic, RS_Vector{3, 1}, RS_Vector{4, 1}); graphic->addEntity(line);
+        const auto heldStart = held.edge->getStartpoint(), heldEnd = held.edge->getEndpoint();
+        const auto heldLow = held.hatch->getMin(), heldHigh = held.hatch->getMax();
+        Drawing destination;
+        // A zero factor is a legacy container no-op; without pre-clone
+        // rejection the subsequent rotation and move would edit the source.
+        destination.paste(LC_CopyUtils::RS_PasteData({100, 20}, 0.0, M_PI / 2));
+        CHECK(destination.live(RS2::EntityContainer).empty());
+        REQUIRE(destination.live(RS2::EntityLine).size() == 1);
+        CHECK(held.group->entityAt(0) == held.hatch.get());
+        CHECK(held.hatch->entityAt(0) == held.loop); CHECK(held.loop->entityAt(0) == held.edge);
+        CHECK(held.edge->getStartpoint().distanceTo(heldStart) == 0.0);
+        CHECK(held.edge->getEndpoint().distanceTo(heldEnd) == 0.0);
+        CHECK(held.hatch->getMin().distanceTo(heldLow) == 0.0);
+        CHECK(held.hatch->getMax().distanceTo(heldHigh) == 0.0);
+    }
+    clipboard->clear();
+}
+
 TEST_CASE("An entirely refused paste leaves destination tables and inserts unchanged",
           "[copy][paste][spline][scale-refusal][atomic]") {
     class CountingInsert final : public RS_Insert {

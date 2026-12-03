@@ -27,12 +27,17 @@
 #include "rs_insert.h"
 #include "lc_insert_transform.h"
 #include "lc_offsetcurve.h"
+#include "lc_offsetcurvetransform.h"
 
 #include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <limits>
 #include <memory>
+#include <new>
+#include <optional>
+#include <stdexcept>
+#include <type_traits>
 #include <unordered_map>
 #include <vector>
 
@@ -44,6 +49,7 @@
 #include "rs_debug.h"
 #include "rs_ellipse.h"
 #include "rs_graphic.h"
+#include "rs_hatch.h"
 #include "rs_layer.h"
 #include "rs_pen.h"
 
@@ -364,7 +370,31 @@ private:
     bool m_previous;
 };
 
-void applyTransform(RS_Entity& entity, const LC_InsertTransform& transform,
+bool scaleExpansionLeaf(RS_Entity& entity, const RS_Vector& factor,
+                        std::size_t& visits, unsigned depth = 0) {
+    if (++visits > 1000000U || depth > 256U) return false;
+    // Font glyphs may contain cloned RS_Block nodes. They inherit the generic
+    // container scale, so descend explicitly to observe a spline refusal.
+    if (entity.rtti() == RS2::EntityHatch) {
+        return static_cast<RS_Hatch&>(entity).scaleStaged(factor, [&](RS_Entity& loop) {
+            return scaleExpansionLeaf(loop, factor, visits, depth + 1);
+        });
+    }
+    if (entity.rtti() == RS2::EntityContainer || entity.rtti() == RS2::EntityBlock ||
+        entity.rtti() == RS2::EntityFontChar) {
+        auto& block = static_cast<RS_EntityContainer&>(entity);
+        if (!(std::abs(factor.x) > RS_TOLERANCE && std::abs(factor.y) > RS_TOLERANCE))
+            return true;
+        if (!block.isOwner()) return false;
+        for (auto* child : block)
+            if (child && !scaleExpansionLeaf(*child, factor, visits, depth + 1)) return false;
+        block.calculateBorders();
+        return true;
+    }
+    return LC_OffsetCurveTransform::scaleStagedEntity(entity, lcInsertTransformOrigin(), factor);
+}
+
+bool applyTransform(RS_Entity& entity, const LC_InsertTransform& transform,
                     const LC_InsertTransformParts& parts) {
     ScopedEntityUpdateState updateState(entity);
     // The decomposition carries the determinant sign in sy.  Route that
@@ -372,12 +402,31 @@ void applyTransform(RS_Entity& entity, const LC_InsertTransform& transform,
     // scale() implementation updates directional state (arc sweeps, hatch
     // angles, text alignment, image frames, and similar metadata) for a
     // negative component scale.
-    entity.scale(lcInsertTransformOrigin(),
-                 RS_Vector(parts.scaleX, std::abs(parts.scaleY)));
+    std::size_t visits = 0;
+    if (!scaleExpansionLeaf(entity, RS_Vector(parts.scaleX, std::abs(parts.scaleY)), visits))
+        return false;
     if (parts.reversesOrientation)
         entity.mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
     entity.rotate(lcInsertTransformOrigin(), parts.angle);
     entity.move(RS_Vector(transform.tx, transform.ty));
+    return true;
+}
+
+void swapInsertData(RS_InsertData& a, RS_InsertData& b) noexcept {
+    static_assert(std::is_nothrow_swappable_v<RS_Vector>);
+    static_assert(std::is_nothrow_copy_assignable_v<RS_Vector>);
+    static_assert(noexcept(a.name.swap(b.name)));
+    using std::swap;
+    a.name.swap(b.name);
+    swap(a.insertionPoint, b.insertionPoint);
+    swap(a.scaleFactor, b.scaleFactor);
+    swap(a.extrusion, b.extrusion);
+    swap(a.angle, b.angle);
+    swap(a.cols, b.cols);
+    swap(a.rows, b.rows);
+    swap(a.spacing, b.spacing);
+    swap(a.blockSource, b.blockSource);
+    swap(a.updateMode, b.updateMode);
 }
 
 // update the entity pen according to the blockPen
@@ -525,13 +574,37 @@ void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
         calculateBorders();
         return;
     }
-    const bool fontLetterInsert = blk->rtti() == RS2::EntityFontChar
-                                  || m_data.blockSource != nullptr;
+    std::vector<std::unique_ptr<RS_Entity>> expanded;
+    const bool success = prepareExpansion(m_data, *blk, budget, expanded);
+    // Ordinary refresh/import keeps its established empty-on-failure behavior.
+    clear();
+    if (!success) {
+        RS_DEBUG->print(RS_Debug::D_ERROR,
+                        "RS_Insert::update: expansion rejected without partial children");
+        calculateBorders();
+        return;
+    }
+    const bool oldAutoUpdateBorders = getAutoUpdateBorders();
+    setAutoUpdateBorders(false);
+    for (auto& entity : expanded) {
+        entity->setParent(this);
+        appendEntity(entity.release());
+    }
+    setAutoUpdateBorders(oldAutoUpdateBorders);
+    calculateBorders();
+    RS_DEBUG->print("RS_Insert::update: OK");
+}
+
+bool RS_Insert::prepareExpansion(const RS_InsertData& data, RS_Block& block,
+                                 const RS_InsertExpansionBudget& budget,
+                                 std::vector<std::unique_ptr<RS_Entity>>& expanded,
+                                 RS_Vector* minimum, RS_Vector* maximum) {
+    const bool fontLetterInsert = block.rtti() == RS2::EntityFontChar
+                                  || data.blockSource != nullptr;
     RS_Pen expansionPen = fontLetterInsert ? getPen(false) : getPen(true);
     if (fontLetterInsert && !expansionPen.isValid() && m_parent != nullptr)
         expansionPen = m_parent->getPen(false);
 
-    std::vector<std::unique_ptr<RS_Entity>> expanded;
     std::vector<const RS_Block*> activeBlocks;
     std::vector<LC_InsertExpansionWork> work;
     const auto arrayFitsBudget = [&budget](const RS_InsertData& data) {
@@ -559,6 +632,7 @@ void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
             return false;
         }
         bool offsetFallback = false;
+        if (!LC_OffsetCurveTransform::canCloneOwnedHatches(source)) return false;
         auto clone = cloneForTransform(source, parts, offsetFallback);
         if (clone)
             copyExpansionProperties(source, *clone);
@@ -574,7 +648,7 @@ void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
             RS_DEBUG->print(RS_Debug::D_ERROR, "RS_Insert::update: offset cache transform is not representable");
             return false;
         }
-        applyTransform(*clone, transform, parts);
+        if (!applyTransform(*clone, transform, parts)) return false;
         RS_Layer* layer = clone->getLayer();
         // Validate once and reuse -- layer can be a dangling pointer left
         // over from the block clone (see RS_Entity::validatedLayer), so this
@@ -587,7 +661,7 @@ void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
         clone->setParent(this);
         clone->setVisible(hasEffectiveInsertVisibility(source, inheritedVisibility));
         clone->setPen(updatePen(clone->getPen(false), blockPen));
-        if (m_data.updateMode != RS2::PreviewUpdate)
+        if (data.updateMode != RS2::PreviewUpdate)
             clone->update();
         // Set the flag after the update so regenerated children draw in the insert's pass (#3013).
         clone->setSelectionFlag(getFlag(RS2::FlagSelected));
@@ -617,9 +691,9 @@ void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
     };
 
     std::size_t arrayInstances = 0U;
-    bool success = budget.isValid() && arrayFitsBudget(m_data);
+    bool success = budget.isValid() && arrayFitsBudget(data);
     if (success) {
-        queueArrayCell(*blk, m_data, LC_InsertTransform{}, expansionPen, getLayer(),
+        queueArrayCell(block, data, LC_InsertTransform{}, expansionPen, getLayer(),
                        isVisible(), 0, 0);
     }
     // Shared hatch-piece budget: every pattern-hatch clone of this expansion
@@ -771,22 +845,34 @@ void RS_Insert::update(const RS_InsertExpansionBudget& budget) {
         }
     }
 
-    // Commit only a fully expanded tree.  Failed cycles, unsupported non-planar
-    // OCS, and nonrepresentable shear leave this INSERT empty, never partial.
-    clear();
-    if (!success) {
-        RS_DEBUG->print(RS_Debug::D_ERROR,
-                        "RS_Insert::update: expansion rejected without partial children");
-        calculateBorders();
-        return;
+    // Match calculateBorders() before publication: only visible children
+    // contribute, and visible child bounds are refreshed first. Keep this
+    // potentially virtual work in the staging phase.
+    if (success && minimum && maximum) {
+        RS_Vector low(false), high(false);
+        for (const auto& entity : expanded) {
+            if (!entity->isVisible()) continue;
+            entity->calculateBorders();
+            if (entity->isContainer() && entity->count() == 0) continue;
+            const RS_Vector childLow = entity->getMin(), childHigh = entity->getMax();
+            if (!childLow.valid || !childHigh.valid) continue;
+            low = RS_Vector::minimum(childLow, low);
+            high = RS_Vector::maximum(childHigh, high);
+        }
+        if (!low.valid || !high.valid || low.x > high.x || low.y > high.y ||
+            !std::isfinite(low.x) || !std::isfinite(low.y) ||
+            !std::isfinite(high.x) || !std::isfinite(high.y)) {
+            low = RS_Vector(false);
+            high = RS_Vector(false);
+        }
+        *minimum = low;
+        *maximum = high;
     }
-    const bool oldAutoUpdateBorders = getAutoUpdateBorders();
-    setAutoUpdateBorders(false);
-    for (auto& entity : expanded)
-        appendEntity(entity.release());
-    setAutoUpdateBorders(oldAutoUpdateBorders);
-    calculateBorders();
-    RS_DEBUG->print("RS_Insert::update: OK");
+    // The staged children used this insert as their layer/document context.
+    // Detach them for atomic ownership transfer; on failure the vector owns
+    // and destroys every partial result without publishing it.
+    if (success) for (auto& entity : expanded) entity->setParent(nullptr);
+    return success;
 }
 
 /**
@@ -910,9 +996,43 @@ void RS_Insert::applySourceEdit(const LC_InsertTransform& edit, const char* oper
                         operation, lcInsertSourceEditStatusName(status));
         return;
     }
-    m_data = std::move(transformed);
-    setLastSourceEditStatus(LC_InsertSourceEditStatus::Ok);
-    update();
+    // Disabled updates and missing/deleted block references retain their
+    // established source-edit/empty-expansion semantics.
+    RS_Block* block = m_updateEnabled ? getBlockForInsert() : nullptr;
+    if (!m_updateEnabled || !block || isDeleted()) {
+        swapInsertData(m_data, transformed);
+        setLastSourceEditStatus(LC_InsertSourceEditStatus::Ok);
+        update();
+        return;
+    }
+    if (!isOwner()) {
+        setLastSourceEditStatus(LC_InsertSourceEditStatus::Unrepresentable);
+        return;
+    }
+    std::optional<OwnedReplacement> notification;
+    try {
+        std::vector<std::unique_ptr<RS_Entity>> expanded;
+        RS_Vector minimum(false), maximum(false);
+        if (!prepareExpansion(transformed, *block, RS_InsertExpansionBudget{}, expanded,
+                              &minimum, &maximum)) {
+            setLastSourceEditStatus(LC_InsertSourceEditStatus::Unrepresentable);
+            return;
+        }
+        notification.emplace(replaceOwnedEntities(std::move(expanded), RetiredDocumentPolicy::Retire));
+        swapInsertData(m_data, transformed);
+        m_minV = minimum;
+        m_maxV = maximum;
+        setLastSourceEditStatus(LC_InsertSourceEditStatus::Ok);
+    } catch (const std::bad_alloc&) {
+        setLastSourceEditStatus(LC_InsertSourceEditStatus::Unrepresentable);
+        return;
+    } catch (const std::length_error&) {
+        setLastSourceEditStatus(LC_InsertSourceEditStatus::Unrepresentable);
+        return;
+    }
+    // Notifications are postcommit; exceptions from observers must not be
+    // mistaken for a refused, unchanged source edit.
+    notification->notify();
 }
 
 std::ostream& operator << (std::ostream& os, const RS_Insert& i) {

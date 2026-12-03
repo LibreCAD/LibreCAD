@@ -1464,17 +1464,25 @@ passed native modification 16,608 / 20, native actions 11,870 / 26 and
 clipboard 3,512 / 20. The pre-commit Release hatch suite passed 89,326 / 130;
 its log SHA-256 is
 `0995094f4f49e24707d7951590f7d8c7f05f2d90f9b609311d612f7fea7526cf`.
-The broader scoped sanitizer hatch run remains in progress; only its focused
-hatch cases are credited as passed above. Platform CI, INSERT expansion and the broader transform matrix remain open.
+The code-equivalent pre-commit scoped ASan/UBSan hatch suite also passed
+89,326 assertions / 130 cases with leak detection disabled; its log SHA-256 is
+`8a474beb859934ac652f9c4f8ba23cb754d512533f9dd01d92cae8059ba609e4`.
+Platform CI, INSERT expansion and the broader transform matrix remain open.
 
-**INSERT expansion remains open:** `RS_Insert` expands block leaves through a
-void scale call before rotation and translation, so a spline tolerance refusal
-can be hidden while the INSERT source edit reports success. Design and test a
-status-bearing staged expansion and rollback of source/children before claiming
-all container paths qualified. Audit copy's INSERT refresh against borrowed block hatch subtrees as well.
-Include existing INSERT read/reopen, nested and array behavior, accepted siblings, actual undo/redo and unchanged-source
-refusal. Ordinary direct void callers, other specialized containers, and
-high-origin floating-point error accounting also remain open.
+**INSERT staged-expansion slice:** `RS_Insert` now checks staged leaf scaling
+and prepares a candidate expansion before source-edit publication. Refusal
+preserves the prior source, children, bounds and selection; ordinary refresh
+keeps its existing empty-on-failure behavior. Successful source edits publish
+visible-child bounds and source data before notifying observers. The opt-in
+owned replacement path defers retirement of nested block selection domains.
+Focused tests cover direct/nested and array INSERTs, borrowed hatch leaves,
+callbacks, bounds, mixed selection and undo/redo. A standalone C++ allocation
+failure sweep covers both the replacement helper and direct INSERT preparation;
+Qt private allocation behavior and the no-allocation commit boundary remain
+inspection-based. Exact qualification follows. The full cross-platform INSERT read/reopen matrix,
+copy refresh of borrowed block sources, other specialized containers, direct
+void callers and high-origin error accounting remain open; no aggregate
+milestone or subplan is credited by this partial slice.
 
 **High-origin budget planning:** a scratch arithmetic proof checks exact source
 subtraction and compares `local budget + max control L1 reconstruction error`

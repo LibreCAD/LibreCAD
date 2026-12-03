@@ -834,6 +834,24 @@ TEST_CASE("Borrowed hatch loops refuse before cloning",
         CHECK(identical(borrowedLine.getEndpoint(), end));
         loop->clear();
     }
+    SECTION("borrowed ancestor contains an owned hatch") {
+        RS_Hatch hatch{nullptr, RS_HatchData{true, 1.0, 0.0, "SOLID"}};
+        auto* loop = new RS_EntityContainer(&hatch);
+        auto* edge = new RS_Line(loop, RS_Vector{0, 0}, RS_Vector{2, 0});
+        loop->addEntity(edge); hatch.addEntity(loop);
+        RS_EntityContainer borrowed{nullptr, false}; borrowed.addEntity(&hatch);
+        CHECK_FALSE(LC_OffsetCurveTransform::canCloneOwnedHatches(borrowed));
+        RS_Line sibling{nullptr, {1, 1}, {2, 1}};
+        Pending pending;
+        REQUIRE(RS_Modification::scale(scale, {&borrowed, &sibling}, false, pending.ctx));
+        REQUIRE(pending.ctx.entitiesToAdd.size() == 1);
+        CHECK(pending.ctx.entitiesToDelete == QList<RS_Entity*>{&sibling});
+        CHECK(borrowed.entityAt(0) == &hatch); CHECK(hatch.entityAt(0) == loop);
+        CHECK(loop->entityAt(0) == edge);
+        CHECK(identical(edge->getStartpoint(), RS_Vector{0, 0}));
+        CHECK(identical(edge->getEndpoint(), RS_Vector{2, 0}));
+        borrowed.clear();
+    }
     SECTION("shared non-hatch descendants remain admissible") {
         RS_EntityContainer root{nullptr, false}, left{nullptr, false}, right{nullptr, false};
         left.addEntity(&borrowedLine); right.addEntity(&borrowedLine);
@@ -846,5 +864,134 @@ TEST_CASE("Borrowed hatch loops refuse before cloning",
         cyclic.addEntity(&cyclic);
         CHECK_FALSE(LC_OffsetCurveTransform::canCloneOwnedHatches(cyclic));
         cyclic.clear();
+    }
+}
+
+TEST_CASE("INSERT scale refusal preserves source and independent selected entities",
+          "[modification][insert][spline][scale-refusal]") {
+    for (const bool nested : {false, true}) {
+        for (const bool array : {false, true}) {
+            for (const bool underflow : {false, true}) {
+                for (const bool preview : {false, true}) {
+                    INFO("nested=" << nested << " array=" << array
+                         << " underflow=" << underflow << " preview=" << preview);
+                    Drawing drawing;
+                    auto* leaf = new RS_Block(&drawing.graphic, RS_BlockData("fit-leaf", {0, 0}, false));
+                    drawing.graphic.addBlock(leaf);
+                    auto* blockLine = new RS_Line(leaf, {0, 2}, {2, 2});
+                    leaf->addEntity(blockLine);
+                    RS_SplineData data{1, false};
+                    data.controlPoints = {{0, 0}, {2, 0}};
+                    data.weights = {1, 1}; data.knotslist = {0, 0, 1, 1};
+                    data.fitPoints = {{0, 0}, {1, .05}, {2, 0}};
+                    data.fitTolerance = underflow ? std::numeric_limits<double>::denorm_min()
+                                                  : std::numeric_limits<double>::max();
+                    auto* blockSpline = new RS_Spline(leaf, data); leaf->addEntity(blockSpline);
+                    REQUIRE(blockSpline->validate()); REQUIRE(blockSpline->hasCurrentFitDefinition());
+                    const SourceState blockBefore{*blockSpline}, blockLineBefore{*blockLine};
+                    QString topName = "fit-leaf";
+                    if (nested) {
+                        auto* outer = new RS_Block(&drawing.graphic, RS_BlockData("fit-outer", {0, 0}, false));
+                        drawing.graphic.addBlock(outer);
+                        outer->addEntity(new RS_Insert(outer, RS_InsertData("fit-leaf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0})));
+                        topName = "fit-outer";
+                    }
+                    auto* insert = new RS_Insert(&drawing.graphic,
+                        RS_InsertData(topName, {0, 0}, {1, 1}, 0, array ? 2 : 1, array ? 2 : 1, {5, 5}));
+                    drawing.graphic.addEntity(insert); insert->update();
+                    REQUIRE(insert->count() == (array ? 8 : 2));
+                    REQUIRE(insert->lastSourceEditSucceeded());
+                    const SourceState insertBefore{*insert};
+                    const auto low = insert->getMin(), high = insert->getMax();
+                    auto* independent = new RS_Line(&drawing.graphic, {10, 1}, {11, 1});
+                    drawing.graphic.addEntity(independent); const SourceState independentBefore{*independent};
+                    Pending pending; RS_ScaleData scale; scale.referencePoint = {0, 0};
+                    const double factor = underflow ? .25 : 2.0;
+                    scale.factor = {factor, factor};
+                    REQUIRE(RS_Modification::scale(scale, {insert, independent}, preview, pending.ctx));
+                    REQUIRE(pending.ctx.entitiesToAdd.size() == 1);
+                    const auto* result = dynamic_cast<const RS_Line*>(pending.ctx.entitiesToAdd.front()); REQUIRE(result);
+                    CHECK(identical(result->getStartpoint(), RS_Vector{10 * factor, factor}));
+                    CHECK_FALSE(pending.ctx.entitiesToDelete.contains(insert));
+                    CHECK(pending.ctx.entitiesToDelete.contains(independent));
+                    CHECK(identical(insert->getMin(), low)); CHECK(identical(insert->getMax(), high));
+                    insertBefore.check(); blockBefore.check(); blockLineBefore.check(); independentBefore.check();
+                }
+            }
+        }
+    }
+}
+
+TEST_CASE("Refused INSERT scale and accepted sibling survive undo and redo",
+          "[modification][insert][spline][scale-refusal][undo]") {
+    Drawing drawing;
+    auto* block = new RS_Block(&drawing.graphic, RS_BlockData("fit-undo", {0, 0}, false));
+    drawing.graphic.addBlock(block);
+    block->addEntity(new RS_Line(block, {0, 1}, {2, 1}));
+    RS_SplineData data{1, false}; data.controlPoints = {{0, 0}, {2, 0}};
+    data.weights = {1, 1}; data.knotslist = {0, 0, 1, 1};
+    data.fitPoints = {{0, 0}, {1, .05}, {2, 0}};
+    data.fitTolerance = std::numeric_limits<double>::max();
+    auto* sourceSpline = new RS_Spline(block, data); block->addEntity(sourceSpline);
+    auto* insert = new RS_Insert(&drawing.graphic, RS_InsertData("fit-undo", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+    drawing.graphic.addEntity(insert); insert->update(); REQUIRE(insert->count() == 2);
+    auto* line = new RS_Line(&drawing.graphic, {4, 1}, {5, 1}); drawing.graphic.addEntity(line);
+    const SourceState before{*insert}, lineBefore{*line}, splineBefore{*sourceSpline};
+    QList<RS_Entity*> additions, deletions;
+    RS_ScaleData scale; scale.referencePoint = {0, 0}; scale.factor = {2, 2};
+    REQUIRE(drawing.modify([&](LC_DocumentModificationBatch& ctx) {
+        const bool result = RS_Modification::scale(scale, {insert, line}, false, ctx);
+        additions = ctx.entitiesToAdd; deletions = ctx.entitiesToDelete; return result;
+    }));
+    REQUIRE(additions.size() == 1); REQUIRE(deletions == QList<RS_Entity*>{line});
+    auto* scaled = dynamic_cast<RS_Line*>(additions.front()); REQUIRE(scaled);
+    CHECK(identical(scaled->getStartpoint(), RS_Vector{8, 2}));
+    CHECK_FALSE(insert->isDeleted()); CHECK(line->isDeleted()); CHECK_FALSE(scaled->isDeleted());
+    before.check(); splineBefore.check();
+    REQUIRE(drawing.graphic.undo());
+    CHECK_FALSE(insert->isDeleted()); CHECK_FALSE(line->isDeleted()); CHECK(scaled->isDeleted());
+    before.check(); lineBefore.check(); splineBefore.check();
+    REQUIRE(drawing.graphic.redo());
+    CHECK_FALSE(insert->isDeleted()); CHECK(line->isDeleted()); CHECK_FALSE(scaled->isDeleted());
+    CHECK(identical(scaled->getStartpoint(), RS_Vector{8, 2})); before.check(); splineBefore.check();
+}
+
+TEST_CASE("INSERT scale accepts representable fit tolerance and discards incomplete copy sets",
+          "[modification][insert][spline][scale-refusal]") {
+    for (const bool laterRefusal : {false, true}) {
+        for (const bool preview : {false, true}) {
+            INFO("laterRefusal=" << laterRefusal << " preview=" << preview);
+            Drawing drawing;
+            auto* block = new RS_Block(&drawing.graphic, RS_BlockData("fit-copies", {0, 0}, false));
+            drawing.graphic.addBlock(block);
+            RS_SplineData data{1, false}; data.controlPoints = {{0, 0}, {2, 0}};
+            data.weights = {1, 1}; data.knotslist = {0, 0, 1, 1};
+            data.fitPoints = {{0, 0}, {1, .05}, {2, 0}};
+            data.fitTolerance = laterRefusal ? std::numeric_limits<double>::max() / 3.0 : .125;
+            auto* sourceSpline = new RS_Spline(block, data); block->addEntity(sourceSpline);
+            const SourceState blockBefore{*sourceSpline};
+            auto* insert = new RS_Insert(&drawing.graphic,
+                RS_InsertData("fit-copies", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+            drawing.graphic.addEntity(insert); insert->update(); REQUIRE(insert->count() == 1);
+            const SourceState insertBefore{*insert};
+            Pending pending; RS_ScaleData scale; scale.referencePoint = {0, 0}; scale.factor = {2, 2};
+            scale.multipleCopies = true; scale.number = 2;
+            CHECK(RS_Modification::scale(scale, {insert}, preview, pending.ctx) == !laterRefusal);
+            if (laterRefusal) {
+                CHECK(pending.ctx.entitiesToAdd.empty()); CHECK(pending.ctx.entitiesToDelete.empty());
+            } else {
+                REQUIRE(pending.ctx.entitiesToAdd.size() == 2);
+                CHECK(pending.ctx.entitiesToDelete.contains(insert));
+                for (int i = 0; i != 2; ++i) {
+                    const auto* copy = dynamic_cast<const RS_Insert*>(pending.ctx.entitiesToAdd.at(i)); REQUIRE(copy);
+                    REQUIRE(copy->count() == 1);
+                    const auto* spline = dynamic_cast<const RS_Spline*>(copy->entityAt(0)); REQUIRE(spline);
+                    const double factor = i == 0 ? 2.0 : 4.0;
+                    CHECK(identical(spline->getData().controlPoints.back(), RS_Vector{2 * factor, 0}));
+                    CHECK(spline->getData().fitTolerance == .125 * factor);
+                }
+            }
+            insertBefore.check(); blockBefore.check();
+        }
     }
 }
