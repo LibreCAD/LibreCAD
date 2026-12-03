@@ -272,6 +272,7 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `c7298aa72ed09d2f2e9f647b9728f2400977c362` / `d7153f6f9052f488504f08f7051d195fc4d76268` — pushed post-rebase plan snapshot | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **24/63 (38.1%)** | 6/21 (28.6%) | Immutable commit-body snapshot: C3.c remained reopened after rebase; all packet and subplan vectors were recorded in the commit body. The exact-head DWG/DXF run `47016297775` subsequently passed the Linux and Windows x64 C3.c selectors and retained receipts; this follow-up plan update reconciles those outcomes. Plan-only; `git diff --check` passed; no tests rerun in the commit. |
 | `5dcfbf782b9fe3782925b06a04ed805f2a5644e5` / `c7298aa72ed09d2f2e9f647b9728f2400977c362` — pushed plan update | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **25/63 (39.7%)** | 7/21 (33.3%) | Immutable commit-body snapshot completed C3.c and subplans 4.2/4.3 on the reported Linux and Windows x64 C3.c receipts; packet 4 is 1/1 and subplan 4 is 3/3. Recorded exact artifacts and hashes, refreshed current closeout state; `git diff --check` passed; no tests rerun in the documentation-only commit. All packet and subplan vectors are recorded in that commit's `Progress after this commit:` body. |
 | `1123971c55257b96776589e37104361f16415e62` / `5dcfbf782b9fe3782925b06a04ed805f2a5644e5` — pushed replay evidence and plan update | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **25/63 (39.7%)** | 7/21 (33.3%) | Immutable commit-body snapshot changed no milestone or subplan. Added exact rebased-tree Release receipts for M-12 isolated row 0, M-12 ordered 13-case replay and M-13 profile 24; pinned test/worker hashes and normalized logs, updated both observation cards and progress ledger, and verified tracked/raw checksums. All replay evidence predates this docs/evidence commit; no progress credit without accepted disposition. Exact-head workflows at the snapshot: DWG/DXF run `47037322282` pending, Text Foundations `47037322211` active, Continuous build `47037322192` pending and Pixi `47037322315` pending. `git diff --cached --check` passed; plan mirror matched. |
+| `61743b9a9bcf0101ae8b65ef939b89a68dfee642` / `1123971c55257b96776589e37104361f16415e62` — pushed plan ledger | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **25/63 (39.7%)** | 7/21 (33.3%) | Immutable commit-body snapshot changed no milestone or subplan. Logged the preceding receipt commit and refreshed current PR-head status. On this head, Text Foundations run `47037520739` passed; DWG/DXF run `47037521230`, Pixi run `47037520613` and Continuous build run `47037520709` remained active. No tests rerun in this plan-only commit; mirror matched and `git diff --check` passed. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -914,12 +915,12 @@ including a no-change line for fixture-only, planning, workflow or evidence
 commits.
 
 **Current progress calculation for the next commits:** PR branch head
-`1123971c55257b96776589e37104361f16415e62` contains rebased product source
+`61743b9a9bcf0101ae8b65ef939b89a68dfee642` contains rebased product source
 `d7153f6f9052f488504f08f7051d195fc4d76268` plus docs/evidence commits; base is
 `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`. GitHub reports the PR open, draft
-and mergeable. For head `1123971`, DWG/DXF run `47037322282` is pending, Text
-Foundations run `47037322211` is active, Continuous build run `47037322192` is
-pending and Pixi run `47037322315` is pending. Record these as pending until
+and mergeable. For head `61743b9`, Text Foundations run `47037520739` passed;
+DWG/DXF run `47037521230`, Pixi run `47037520613` and Continuous build run
+`47037520709` remained active at this snapshot. Record these as pending until
 final job conclusions and required artifacts are inspected. The preceding
 exact-head C3.c receipt on merge candidate
 `427750c3c92699d9746ed6d4762a1c20c57bcd23` passed Linux and Windows x64
@@ -1180,6 +1181,30 @@ parameter provenance or agree on an explicit branch/conversion interaction and
 its geometry fidelity contract before claiming native fit edits. A silent
 first-edit refit is not sufficient. The exact branch witness is in
 `/private/tmp/offset-3193-fit-branch-ambiguity/README.md`.
+
+#### Current fit-source code map on the rebased candidate
+
+Keep these three paths separate in tests and work cards; similarly named
+fit-point fields do not imply the same authority or edit contract.
+
+| Representation | Current import/solver path | Current edit/write path | Implementation implication |
+| --- | --- | --- | --- |
+| Mixed control net plus fit points (`RS_Spline`) | `RS_FilterDXFRW::addSpline` constructs from the serialized control list when present, then `preserveFitMetadata` retains and binds the fit list/tolerance to the complete active state. The control net, knots and weights define the displayed curve. | `LC_PropertiesEditingWidgetSpline` edits control points; there is no fit-point editor for this mixed `RS_Spline` representation. Supported geometry mutators invalidate fit intent; direct `getData()` mutation is caught by the binding check at output. `writeSpline` retains eligible fit samples only after reconstructing the source definition and checking the regenerated geometry fields. | Decide whether a separate fit-edit surface is offered, and how its unavailable/stale state is displayed. Never infer the edited locus from a matching point alone: the exact branch witness has identical source fields but different edited loci. |
+| Fit-only file `RS_Spline` | With no serialized controls, `addSpline` calls `setFitPoints` or `setFitPointsWithTangents` to generate the active control net. The fit-only constructor path therefore chooses the implementation's parameterization. | `setFitPoints` and `setFitPointsWithTangents` allocate a dense `systemSize × systemSize` matrix; their callers do not currently pass a caller-visible work or memory budget. Cubic write-time fit verification reconstructs a spline from retained fit points. The explicit 4,096-sample cap in `writeSpline` applies to mixed degree-2 DXF metadata only; it does not bound these cubic paths. | A3.a must choose and enforce a finite input/work/memory budget before allocation, or replace the dense solve with a bounded sparse/banded method. Validate checked cell/byte multiplication and keep rejection atomic. |
+| `LC_SplinePoints` quadratic/fit-point entity | Separate native entity used by spline-point actions and some import/hatch paths; `updateControlPointsUI` runs its quadratic fit-control solver over `splinePoints`. | `LC_PropertiesEditingWidgetSplinePoints` switches between its fit-point and control-point lists and calls `update()` after edits. This is not the mixed `RS_Spline` source-authority path above. | Keep its edit/round-trip rows separate. Do not count its existing point editor as mixed-source fit-edit support or reuse its quadratic solver as the cubic mixed-source branch rule. |
+
+**A3.a implementation-ready sequence:** first benchmark the current fit-only solve
+at increasing point counts and record elapsed time plus peak auxiliary memory;
+then set one shared maximum point count, matrix-cell/work ceiling and byte
+ceiling for import, API calls and write-time verification. Reject over-budget
+input before constructing large vectors or matrices. Preserve a valid source
+control net and its attributes when declining fit metadata; for fit-only input,
+return an explicit failure that leaves the pre-edit entity and destination file
+unchanged. Add boundary cases at the accepted limit and one above it, checked
+multiplication overflow, singular/duplicate chords, high-origin small geometry,
+and injected allocation/work refusal where the seam permits. A benchmark pass
+alone does not select or validate a cap; record the chosen numbers, rationale,
+platform and exact test command as A3.a evidence before extending the verifier.
 
 **Reproducible handoff:** before a slice is considered implemented, promote its
 minimal fixtures or deterministic generators, expected raw fields and hashes to
