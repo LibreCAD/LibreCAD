@@ -12,6 +12,8 @@
 
 #include "drw_entities.h"
 #include "lc_filtertestsupport.h"
+#include "lc_selectedset.h"
+#include "lc_selectedsetlistener.h"
 #include "rs_filterdxfrw.h"
 #include "rs_graphic.h"
 #include "rs_layer.h"
@@ -99,6 +101,98 @@ RS_Vector evaluateDeBoor(const RawSpline& spline, const double parameter) {
 }
 
 } // namespace
+
+TEST_CASE("Mixed fit source is not rebound after a selection callback mutates it",
+          "[dxf][filter][spline][fit-points][mixed-control-fit][characterization][callback]") {
+    lc::test::ensureSettings();
+    lc::test::QuietLog quiet;
+    const auto inputPath = std::filesystem::path(LIBRECAD_TEST_DIR) /
+        "offsetcurve_fit_repro" / "mixed-quadratic-control-fit.dxf";
+
+    struct Observer final : LC_SelectedSetListener {
+        RS_Spline* spline = nullptr;
+        bool mutate = false;
+        int calls = 0;
+        void selectionChanged() override {
+            ++calls;
+            if (mutate) spline->getData().fitPoints[1].x += 7.0;
+        }
+    };
+
+    for (const bool mutate : {false, true}) {
+        INFO("mutating callback=" << mutate);
+        RS_Graphic graphic;
+        graphic.initForNewDocument();
+        CaptureFilter filter;
+        REQUIRE(filter.fileImport(graphic, QString::fromStdString(inputPath.string()),
+                                  RS2::FormatDXFRW));
+        REQUIRE(filter.splines.size() == 1);
+        const RawSpline source = filter.splines.front();
+        RS_Spline* spline = nullptr;
+        for (RS_Entity* entity : graphic)
+            if (auto* candidate = dynamic_cast<RS_Spline*>(entity)) spline = candidate;
+        REQUIRE(spline);
+        REQUIRE(spline->hasCurrentFitDefinition());
+        REQUIRE(spline->count() > 0);
+        const RS_SplineData before = spline->getData();
+        REQUIRE(before.fitPoints.size() > 1);
+        graphic.select(QList<RS_Entity*>{spline->first()});
+        REQUIRE_FALSE(graphic.getSelection()->isEmpty());
+        Observer observer;
+        observer.spline = spline;
+        observer.mutate = mutate;
+        graphic.getSelection()->addListener(&observer);
+
+        const RS_Vector delta{0.1, 0.2};
+        spline->move(delta);
+        graphic.getSelection()->removeListener(&observer);
+        CHECK(observer.calls == 1);
+        CHECK(graphic.getSelection()->isEmpty());
+        REQUIRE(spline->validate());
+        CHECK(spline->hasCurrentFitDefinition() == !mutate);
+        const auto& after = spline->getData();
+        CHECK(after.degree == before.degree);
+        CHECK(after.knotslist == before.knotslist);
+        CHECK(after.weights == before.weights);
+        CHECK(after.fitTolerance == before.fitTolerance);
+        REQUIRE(after.controlPoints.size() == before.controlPoints.size());
+        REQUIRE(after.fitPoints.size() == before.fitPoints.size());
+        for (std::size_t i = 0; i < before.controlPoints.size(); ++i)
+            CHECK(after.controlPoints[i].distanceTo(before.controlPoints[i] + delta) < 1e-12);
+        for (std::size_t i = 0; i < before.fitPoints.size(); ++i) {
+            RS_Vector expected = before.fitPoints[i] + delta;
+            if (mutate && i == 1) expected.x += 7.0;
+            CHECK(after.fitPoints[i].distanceTo(expected) < 1e-12);
+        }
+        REQUIRE(spline->count() > 0);
+        REQUIRE(spline->getMin().valid);
+        REQUIRE(spline->getMax().valid);
+        const auto* firstLine = dynamic_cast<const RS_Line*>(spline->first());
+        const auto* lastLine = dynamic_cast<const RS_Line*>(spline->entityAt(spline->count() - 1));
+        REQUIRE(firstLine);
+        REQUIRE(lastLine);
+        CHECK(firstLine->getParent() == spline);
+        CHECK(lastLine->getParent() == spline);
+        CHECK(firstLine->getStartpoint().distanceTo(evaluateDeBoor(source, 0.0) + delta) < 1e-10);
+        CHECK(lastLine->getEndpoint().distanceTo(evaluateDeBoor(source, 1.0) + delta) < 1e-10);
+        double start = 0.0, end = 0.0;
+        REQUIRE(spline->getParameterDomain(start, end));
+        for (int i = 0; i <= 100; ++i) {
+            const double fraction = static_cast<double>(i) / 100.0;
+            LC_CurveJet jet;
+            const auto side = i == 100 ? LC_CurveEvaluationSide::Left
+                                       : LC_CurveEvaluationSide::Right;
+            REQUIRE(spline->tryEvaluateJet(start + (end - start) * fraction, side, jet));
+            const RS_Vector expected = evaluateDeBoor(source, fraction) + delta;
+            CHECK(jet.point.distanceTo(expected) < 1e-10);
+            // The bounds are derived from the displayed approximation.
+            CHECK(expected.x >= spline->getMin().x - 0.02);
+            CHECK(expected.x <= spline->getMax().x + 0.02);
+            CHECK(expected.y >= spline->getMin().y - 0.02);
+            CHECK(expected.y <= spline->getMax().y + 0.02);
+        }
+    }
+}
 
 TEST_CASE("Mixed quadratic control-fit SPLINE preserves its control net and fit data",
           "[dxf][filter][spline][fit-points][mixed-control-fit][characterization][roundtrip]") {

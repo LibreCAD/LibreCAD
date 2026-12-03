@@ -997,6 +997,25 @@ worker localization, callback, topology and full packet 10 acceptance remain
 open. The new CTest entries require successful platform CI on the candidate;
 no milestone or subplan changes from this receipt.
 
+**Callback and provenance follow-up:** the mixed-source characterization now
+selects a display child, moves the spline with a real selection listener, and
+checks both an unchanged callback and one that mutates fit data. It checks
+selection cleanup, source fields, binding, sampled independent locus, display
+endpoints and bounds. This covers one callback path only; packet 10.3 remains
+open for the full transaction and source-capture matrix.
+
+Preserving stale fit intent through capture requires source-level authority
+state tied to the complete spline fingerprint and a materialization path that
+can restore stale state without binding it as current. The existing worker
+protocol is version 10 and its spline tuple and typed carrier schemas have fixed
+shapes. The A1.b decision must specify stale intent persistence and legacy
+interpretation before selecting a compatible versioned representation or
+fallback. Verify freshness before implicit-unit-weight normalization; rebind
+only after a known semantically equivalent transform of a current source.
+Test public source mutation, transform, codec, worker mismatch, old schemas and
+DXF/DWG reopen without changing the authoritative curve. This design note does
+not grant a milestone or commit a policy choice.
+
 ### Readiness map for remaining work
 
 | Work | Entry and implementation handoff | Evidence and credit |
