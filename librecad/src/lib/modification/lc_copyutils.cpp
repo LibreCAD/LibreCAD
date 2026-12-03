@@ -512,7 +512,7 @@ bool remapDisabledLayer(RS_Entity& entity, const LayerOwners& owners, RS_Graphic
 bool canPublishInsertTo(const RS_Insert& selected, RS_Graphic& destination,
                         const DisabledCachePlan& selectedCache,
                         const DefinitionCachePlans& definitionCaches,
-                        bool refreshExisting) {
+                        bool refreshExisting, const RS_InsertData& selectedData) {
   try {
     constexpr std::size_t limit = std::size_t{4} << 20;
     constexpr auto depthLimit = RS_InsertExpansionBudget::DefaultMaxNestingDepth;
@@ -634,27 +634,27 @@ bool canPublishInsertTo(const RS_Insert& selected, RS_Graphic& destination,
         work.push_back(id);
         return id;
     };
-    struct Root { std::size_t id; bool strict; };
+    struct Root { std::size_t id; bool strict; RS_InsertData data; };
     std::vector<Root> roots;
-    const auto addRoot = [&](Node node, bool strict) {
+    const auto addRoot = [&](Node node, bool strict, const RS_InsertData& data) {
         if (!node.block) return !strict;
         if (!charge()) return false;
-        roots.push_back({addNode(node), strict});
+        roots.push_back({addNode(node), strict, data});
         return true;
     };
-    if (selected.isUpdateEnabled() && !addRoot(resolveName(selected.getName()), true)) return false;
+    if (selected.isUpdateEnabled() && !addRoot(resolveName(selected.getName()), true, selectedData)) return false;
     // Newly copied block definitions refresh their enabled INSERTs even when
     // the selected root itself retains a disabled cache.
     for (const auto* block : plannedOrder) {
         if (!collectInserts(*block, Walk::Refresh, [&](const RS_Insert& nested) {
-                return !nested.isUpdateEnabled() || addRoot(resolve(nested, true), true);
+                return !nested.isUpdateEnabled() || addRoot(resolve(nested, true), true, nested.getData());
             })) return false;
     }
     // Paste's final updateInserts() also refreshes existing document entities.
     // Unrelated pre-existing missing/cyclic graphs must not block the paste;
     // validate them only when they can reach one of the planned definitions.
     if (refreshExisting && !collectInserts(destination, Walk::Refresh, [&](const RS_Insert& existing) {
-            return !existing.isUpdateEnabled() || addRoot(resolve(existing, false), false);
+            return !existing.isUpdateEnabled() || addRoot(resolve(existing, false), false, existing.getData());
         })) return false;
 
     while (!work.empty()) {
@@ -722,6 +722,69 @@ bool canPublishInsertTo(const RS_Insert& selected, RS_Graphic& destination,
                 height[frame.id] = std::max(height[frame.id], height[child] + 1);
                 if (height[frame.id] > depthLimit) return false;
                 ++frame.next;
+            }
+        }
+    }
+    // Check the transforms against the blocks that will actually win in the
+    // destination. A valid source expansion can overflow when a same-named
+    // destination block has a different base point, or when nested transforms
+    // compose. Mirror the expansion's cell and leaf checks before publishing
+    // any definitions, tables or entities.
+    struct ExpansionWork {
+        Node node;
+        RS_InsertData data;
+        LC_InsertTransform transform;
+        int column = 0;
+        int row = 0;
+        std::size_t index = 0;
+        bool cell = true;
+    };
+    const RS_InsertExpansionBudget budget;
+    for (const auto& root : roots) {
+        if (!root.strict && !vertices[root.id].reachesPlanned) continue;
+        std::vector<ExpansionWork> expansion{{vertices[root.id].node, root.data, {}}};
+        std::size_t instances = 0, leaves = 0;
+        while (!expansion.empty()) {
+            if (!charge()) return false;
+            auto item = std::move(expansion.back());
+            expansion.pop_back();
+            if (item.cell) {
+                if (item.data.cols <= 0 || item.data.rows <= 0 ||
+                    static_cast<std::size_t>(item.data.cols) > budget.maxArrayInstances /
+                        static_cast<std::size_t>(item.data.rows) ||
+                    instances++ >= budget.maxArrayInstances) return false;
+                LC_InsertTransform child, composed;
+                if (LC_InsertTransform::fromInsert(item.data, item.node.block->getBasePoint(),
+                        item.column, item.row, child) != LC_InsertTransformStatus::Ok ||
+                    !LC_InsertTransform::compose(item.transform, child, composed)) return false;
+                int nextColumn = item.column, nextRow = item.row + 1;
+                if (nextRow >= item.data.rows) { nextRow = 0; ++nextColumn; }
+                if (nextColumn < item.data.cols) {
+                    auto next = item;
+                    next.column = nextColumn;
+                    next.row = nextRow;
+                    expansion.push_back(std::move(next));
+                }
+                item.cell = false;
+                item.transform = composed;
+                expansion.push_back(std::move(item));
+            } else if (item.index < item.node.block->count()) {
+                const auto* entity = item.node.block->entityAt(static_cast<int>(item.index));
+                auto next = item;
+                ++next.index;
+                expansion.push_back(std::move(next));
+                if (!entity || entity->isDeleted()) continue;
+                if (entity->rtti() == RS2::EntityInsert) {
+                    const auto& nested = static_cast<const RS_Insert&>(*entity);
+                    const auto child = resolve(nested, item.node.planned);
+                    if (!child.block) return false;
+                    expansion.push_back({child, nested.getData(), item.transform});
+                } else {
+                    LC_InsertTransformParts parts;
+                    if (leaves++ >= budget.maxDerivedEntities ||
+                        item.transform.decompose(parts) != LC_InsertTransformDecompositionStatus::Ok)
+                        return false;
+                }
             }
         }
     }
@@ -905,7 +968,6 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
         if (hasDisabledCache && !layerOwners) layerOwners = collectLayerOwners(graphics);
         if (hasDisabledCache && !prepareDisabledCache(*insert,
                 {LC_OffsetCurveTransform::Step::move(-ref)}, layerOwners, disabledCache)) return false;
-        if (!canPublishInsertTo(*insert, *clipboardGraphic, disabledCache, definitionCaches, false)) return false;
         if (hasDisabledCache) refreshed = insert->cloneWithoutCache();
         else refreshed.reset(static_cast<RS_Insert*>(insert->clone()));
         if (!refreshed || !refreshed->tryRefresh()) return false;
@@ -931,6 +993,8 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
     RS_Entity* clone = staged.get();
 
     if (isInsert) {
+        if (!canPublishInsertTo(*insert, *clipboardGraphic, disabledCache, definitionCaches,
+                                false, static_cast<const RS_Insert*>(clone)->getData())) return false;
         const bool autoBorders = clipboardGraphic->getAutoUpdateBorders();
         std::unordered_set<const RS_Block*> priorBlocks;
         for (unsigned i = 0; i < clipboardGraphic->countBlocks(); ++i)
@@ -1231,7 +1295,6 @@ void LC_CopyUtils::paste(const RS_PasteData& data, RS_Graphic* graphic, LC_Docum
             if (!prepareDefinitionCaches(definitionCacheRoots, graphics, nullptr, graphRemaining, definitionCaches, layerOwners)) continue;
             if (hasDisabledCache && !layerOwners) layerOwners = collectLayerOwners(graphics);
             if (hasDisabledCache && !prepareDisabledCache(insert, steps, layerOwners, disabledCache)) continue;
-            if (!canPublishInsertTo(insert, *graphic, disabledCache, definitionCaches, true)) continue;
             if (hasDisabledCache) disabledShell = insert.cloneWithoutCache();
         }
         // **Symmetric**: scale/rot **around center** → move
@@ -1250,9 +1313,16 @@ void LC_CopyUtils::paste(const RS_PasteData& data, RS_Graphic* graphic, LC_Docum
                 RS_DEBUG->print(RS_Debug::D_WARNING, "LC_CopyUtils::paste: scale transform refused");
                 continue;
             }
-            clone->rotate(zero, data.angle);
+            if (!LC_OffsetCurveTransform::rotateStagedEntity(*clone, zero, data.angle)) {
+                RS_DEBUG->print(RS_Debug::D_WARNING, "LC_CopyUtils::paste: rotation transform refused");
+                continue;
+            }
             clone->move(data.insertionPoint);
         }
+        if (e->rtti() == RS2::EntityInsert &&
+            !canPublishInsertTo(static_cast<const RS_Insert&>(*e), *graphic, disabledCache,
+                                definitionCaches, true,
+                                static_cast<const RS_Insert&>(*clone).getData())) continue;
         if (!added && foreignTables != 0) {
             // Merge before copying a successful clone's layers and blocks; a
             // fully refused paste must not change the destination's tables.

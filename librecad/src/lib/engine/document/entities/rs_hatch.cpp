@@ -1051,6 +1051,18 @@ void RS_Hatch::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
     update();
 }
 
+bool RS_Hatch::rotateStaged(const RS_Vector& angleVector,
+                            const std::function<bool(RS_Entity&)>& rotateLoop) {
+    if (!isOwner() || !rotateLoop) return false;
+    for (RS_Entity* en : std::as_const(*this)) {
+        if (en && en->isContainer() && !rotateLoop(*en)) return false;
+    }
+    m_needOptimization = true;
+    m_data.angle = RS_Math::correctAngle(m_data.angle + angleVector.angle());
+    update();
+    return true;
+}
+
 void RS_Hatch::scale(const RS_Vector& center, const RS_Vector& factor) {
     m_needOptimization = true;
     for(RS_Entity* en: std::as_const(*this)) {

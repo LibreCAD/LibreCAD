@@ -82,6 +82,22 @@ TEST_CASE("LC_DimArrow transforms keep the arrow consistent", "[dimension][arrow
     }
 }
 
+TEST_CASE("Circular dimension arrows retain their radius through uniform scaling",
+          "[dimension][arrow][scale]") {
+    LC_ArrowCircle circle(nullptr, {3., -2.}, 0.3, 2., LC_ArrowCircle::DOT_BLANK);
+    LC_ArrowDot dot(nullptr, {3., -2.}, 0.3, 2., LC_ArrowDot::SMALL);
+    for (auto* arrow : {static_cast<LC_DimArrow*>(&circle), static_cast<LC_DimArrow*>(&dot)}) {
+        arrow->scale({1., 4.}, {2.5, 2.5});
+        CHECK(arrow->getArrowSize() == Catch::Approx(5.));
+        arrow->scale({-1., 1.}, {-2., 2.});
+        CHECK(arrow->getArrowSize() == Catch::Approx(10.));
+        const std::unique_ptr<RS_Entity> clone{arrow->clone()};
+        const auto* copied = dynamic_cast<const LC_DimArrow*>(clone.get());
+        REQUIRE(copied);
+        CHECK(copied->getArrowSize() == Catch::Approx(10.));
+    }
+}
+
 TEST_CASE("LC_ArrowHeadClosed exports the same shape it draws",
           "[dimension][arrow]") {
     const RS_Vector position(10., 5.);

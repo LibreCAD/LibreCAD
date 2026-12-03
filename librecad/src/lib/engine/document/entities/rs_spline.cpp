@@ -1294,33 +1294,64 @@ void RS_Spline::move(const RS_Vector &offset) {
 }
 
 void RS_Spline::rotate(const RS_Vector &center, const double angle) {
-  const bool preserveFitDefinition = hasCurrentFitDefinition();
-  const RS_Vector pivot = center;
-  for (auto &cp : m_data.controlPoints) {
-      cp.rotate(pivot, angle);
-  }
-  for (auto &fp : m_data.fitPoints) {
-      fp.rotate(pivot, angle);
-  }
-  m_data.fitStartTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, angle);
-  m_data.fitEndTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, angle);
-  updateFitDefinitionFreshnessAfterTransform(preserveFitDefinition);
-  update();
+  if (!tryRotate(center, angle))
+    RS_DEBUG->print(RS_Debug::D_WARNING, "Spline rotation refused: invalid geometry or unrepresentable fit tolerance");
 }
 
 void RS_Spline::rotate(const RS_Vector &center, const RS_Vector &angleVector) {
-  const bool preserveFitDefinition = hasCurrentFitDefinition();
+  if (!tryRotate(center, angleVector))
+    RS_DEBUG->print(RS_Debug::D_WARNING, "Spline rotation refused: invalid geometry or unrepresentable fit tolerance");
+}
+
+bool RS_Spline::tryRotate(const RS_Vector &center, const double angle) {
+  if (rtti() == RS2::EntityOffsetCurve || !std::isfinite(angle)) return false;
+  if (angle == 0.0) return true;
+  return tryRotate(center, RS_Vector{angle});
+}
+
+bool RS_Spline::tryRotate(const RS_Vector &center, const RS_Vector &angleVector) {
+  if (rtti() == RS2::EntityOffsetCurve || !center.valid || !angleVector.valid ||
+      !std::isfinite(center.x) || !std::isfinite(center.y) || !std::isfinite(center.z) ||
+      !std::isfinite(angleVector.x) || !std::isfinite(angleVector.y)) return false;
+  if (angleVector.x == 1.0 && angleVector.y == 0.0) return true;
+  // Copy the arguments because either can alias source geometry. Preflight
+  // the same represented transform before any source field is changed.
   const RS_Vector pivot = center, rotation = angleVector;
-  for (auto &cp : m_data.controlPoints) {
-      cp.rotate(pivot, rotation);
+  const auto finite = [](const RS_Vector &point) {
+    return std::isfinite(point.x) && std::isfinite(point.y) && std::isfinite(point.z);
+  };
+  const auto finiteRotated = [&](const RS_Vector &point, const RS_Vector &origin) {
+    if (!finite(point)) return false;
+    RS_Vector transformed = point;
+    transformed.rotate(origin, rotation);
+    return finite(transformed);
+  };
+  if (!std::all_of(m_data.controlPoints.begin(), m_data.controlPoints.end(),
+                   [&](const RS_Vector &p) { return finiteRotated(p, pivot); }) ||
+      !std::all_of(m_data.fitPoints.begin(), m_data.fitPoints.end(),
+                   [&](const RS_Vector &p) { return finiteRotated(p, pivot); }) ||
+      !finiteRotated(m_data.fitStartTangent, RS_Vector{0.0, 0.0, 0.0}) ||
+      !finiteRotated(m_data.fitEndTangent, RS_Vector{0.0, 0.0, 0.0})) return false;
+  const bool preserveFitDefinition = hasCurrentFitDefinition();
+  double fitTolerance = m_data.fitTolerance;
+  if ((!m_data.fitPoints.empty() || m_data.fitTangentsConstrained) &&
+      std::isfinite(fitTolerance) && fitTolerance > 0.0) {
+    try {
+      if (!LC_ScaledTolerance::rotationToleranceOutward(fitTolerance, rotation.x, rotation.y)) return false;
+    } catch (const std::bad_alloc &) {
+      return false;
+    } catch (const std::length_error &) {
+      return false;
+    }
   }
-  for (auto &fp : m_data.fitPoints) {
-      fp.rotate(pivot, rotation);
-  }
+  for (auto &cp : m_data.controlPoints) cp.rotate(pivot, rotation);
+  for (auto &fp : m_data.fitPoints) fp.rotate(pivot, rotation);
   m_data.fitStartTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, rotation);
   m_data.fitEndTangent.rotate(RS_Vector{0.0, 0.0, 0.0}, rotation);
+  m_data.fitTolerance = fitTolerance;
   updateFitDefinitionFreshnessAfterTransform(preserveFitDefinition);
   update();
+  return true;
 }
 
 void RS_Spline::scale(const RS_Vector &center, const RS_Vector &factor) {

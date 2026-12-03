@@ -43,8 +43,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "rs_line.h"
 #include "rs_math.h"
 #include "rs_painter.h"
+#include "lc_splinemidpoint.h"
 
 namespace {
+    using LC_SplineMidpoint::midpoint;
+
     bool finiteValidPoint(const RS_Vector& point) {
         return point.valid && std::isfinite(point.x) && std::isfinite(point.y) && std::isfinite(point.z);
     }
@@ -703,25 +706,34 @@ void LC_SplinePoints::updateQuadExtentUI(const RS_Vector& x1, const RS_Vector& c
     RS_Vector locMinV = RS_Vector::minimum(x1, x2);
     RS_Vector locMaxV = RS_Vector::maximum(x1, x2);
 
-    const RS_Vector vDer = x2 - c1 * 2.0 + x1;
-
-    if (std::abs(vDer.x) > RS_TOLERANCE) {
-        const double dt = (x1.x - c1.x) / vDer.x;
-        if (dt > RS_TOLERANCE && dt < 1.0 - RS_TOLERANCE) {
-            const double dx = x1.x * (1.0 - dt) * (1.0 - dt) + 2.0 * c1.x * dt * (1.0 - dt) + x2.x * dt * dt;
-            locMinV.x = std::min(locMinV.x, dx);
-            locMaxV.x = std::max(locMaxV.x, dx);
+    // The control hull is a conservative fallback when the usual derivative
+    // or quadratic evaluation overflows, even though all controls are finite.
+    const auto extent = [](double start, double control, double end, double& minimum, double& maximum) {
+        const double derivative = end - control * 2.0 + start;
+        const double numerator = start - control;
+        const auto useControlHull = [&] {
+            minimum = std::min(minimum, control);
+            maximum = std::max(maximum, control);
+        };
+        if (!std::isfinite(derivative) || !std::isfinite(numerator)) {
+            useControlHull();
+            return;
         }
-    }
-
-    if (std::abs(vDer.y) > RS_TOLERANCE) {
-        const double dt = (x1.y - c1.y) / vDer.y;
-        if (dt > RS_TOLERANCE && dt < 1.0 - RS_TOLERANCE) {
-            const double dy = x1.y * (1.0 - dt) * (1.0 - dt) + 2.0 * c1.y * dt * (1.0 - dt) + x2.y * dt * dt;
-            locMinV.y = std::min(locMinV.y, dy);
-            locMaxV.y = std::max(locMaxV.y, dy);
+        if (std::abs(derivative) > RS_TOLERANCE) {
+            const double t = numerator / derivative;
+            if (t > RS_TOLERANCE && t < 1.0 - RS_TOLERANCE) {
+                const double value = start * (1.0 - t) * (1.0 - t) +
+                                     2.0 * control * t * (1.0 - t) + end * t * t;
+                if (!std::isfinite(value)) useControlHull();
+                else {
+                    minimum = std::min(minimum, value);
+                    maximum = std::max(maximum, value);
+                }
+            }
         }
-    }
+    };
+    extent(x1.x, c1.x, x2.x, locMinV.x, locMaxV.x);
+    extent(x1.y, c1.y, x2.y, locMinV.y, locMaxV.y);
 
     m_minV = RS_Vector::minimum(locMinV, m_minV);
     m_maxV = RS_Vector::maximum(locMaxV, m_maxV);
@@ -747,21 +759,21 @@ void LC_SplinePoints::calculateBorders() {
             return;
         }
 
-        vStart = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vStart = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
         vControl = m_data.controlPoints.at(0);
-        vEnd = (m_data.controlPoints.at(0) + m_data.controlPoints.at(1)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(0), m_data.controlPoints.at(1));
         updateQuadExtentUI(vStart, vControl, vEnd);
 
         for (size_t i = 1; i < n - 1; ++i) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
             updateQuadExtentUI(vStart, vControl, vEnd);
         }
 
         vStart = vEnd;
         vControl = m_data.controlPoints.at(n - 1);
-        vEnd = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
         updateQuadExtentUI(vStart, vControl, vEnd);
     }
     else {
@@ -789,13 +801,13 @@ void LC_SplinePoints::calculateBorders() {
             return;
         }
 
-        vEnd = (m_data.controlPoints.at(1) + m_data.controlPoints.at(2)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
         updateQuadExtentUI(vStart, vControl, vEnd);
 
         for (size_t i = 2; i < n - 2; ++i) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
             updateQuadExtentUI(vStart, vControl, vEnd);
         }
 
@@ -895,9 +907,9 @@ int LC_SplinePoints::getQuadPoints(const int iSeg, RS_Vector* pvStart, RS_Vector
         i2--;
         i3 = (i3 + n - 1) % n;
 
-        *pvStart = (m_data.controlPoints.at(i1) + m_data.controlPoints.at(i2)) / 2.0;
+        *pvStart = midpoint(m_data.controlPoints.at(i1), m_data.controlPoints.at(i2));
         *pvControl = m_data.controlPoints.at(i2);
-        *pvEnd = (m_data.controlPoints.at(i2) + m_data.controlPoints.at(i3)) / 2.0;
+        *pvEnd = midpoint(m_data.controlPoints.at(i2), m_data.controlPoints.at(i3));
     }
     else {
         if (iSeg < 1) {
@@ -930,14 +942,14 @@ int LC_SplinePoints::getQuadPoints(const int iSeg, RS_Vector* pvStart, RS_Vector
             *pvStart = m_data.controlPoints.at(0);
         }
         else {
-            *pvStart = (m_data.controlPoints.at(i1) + m_data.controlPoints.at(i2)) / 2.0;
+            *pvStart = midpoint(m_data.controlPoints.at(i1), m_data.controlPoints.at(i2));
         }
         *pvControl = m_data.controlPoints.at(i2);
         if (i3 > n - 2) {
             *pvEnd = m_data.controlPoints.at(n - 1);
         }
         else {
-            *pvEnd = (m_data.controlPoints.at(i2) + m_data.controlPoints.at(i3)) / 2.0;
+            *pvEnd = midpoint(m_data.controlPoints.at(i2), m_data.controlPoints.at(i3));
         }
     }
 
@@ -975,9 +987,9 @@ bool LC_SplinePoints::tryGetSegment(const size_t index, LC_SplinePointsSegment& 
             return false;
         }
         result.kind = LC_SplinePointsSegment::Kind::Quadratic;
-        result.start = (previous + current) * 0.5;
+        result.start = midpoint(previous, current);
         result.control = current;
-        result.end = (current + next) * 0.5;
+        result.end = midpoint(current, next);
     }
     else if (n == 1) {
         if (!finite(cp[0])) {
@@ -1004,13 +1016,11 @@ bool LC_SplinePoints::tryGetSegment(const size_t index, LC_SplinePointsSegment& 
             return false;
         }
         result.kind = LC_SplinePointsSegment::Kind::Quadratic;
-        result.start = (index == 0) ? a : (a + b) * 0.5;
+        result.start = (index == 0) ? a : midpoint(a, b);
         result.control = b;
-        result.end = (index + 3 == n) ? c : (b + c) * 0.5;
+        result.end = (index + 3 == n) ? c : midpoint(b, c);
     }
-    // Joining two finite controls can still overflow before multiplication
-    // by one half. Do not expose a nonfinite generated segment to evaluators
-    // or exact-arithmetic consumers.
+    // Do not expose malformed generated segments to evaluators or exact-arithmetic consumers.
     if (!finite(result.start) ||
         (result.kind != LC_SplinePointsSegment::Kind::Point && !finite(result.end)) ||
         (result.kind == LC_SplinePointsSegment::Kind::Quadratic && !finite(result.control))) return false;
@@ -1219,9 +1229,9 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
             return -1;
         }
 
-        vStart = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vStart = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
         vControl = m_data.controlPoints.at(0);
-        vEnd = (m_data.controlPoints.at(0) + m_data.controlPoints.at(1)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(0), m_data.controlPoints.at(1));
 
         dRes = getDistToQuadSquared(coord, vStart, vControl, vEnd, &dDist);
         iRes = 1;
@@ -1229,7 +1239,7 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
         for (size_t i = 1; i < n - 1; ++i) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             dNewRes = getDistToQuadSquared(coord, vStart, vControl, vEnd, &dNewDist);
             if (setNewDist(true, dNewDist, dNewRes, &dDist, &dRes)) {
@@ -1239,7 +1249,7 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
 
         vStart = vEnd;
         vControl = m_data.controlPoints.at(n - 1);
-        vEnd = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
 
         dNewRes = getDistToQuadSquared(coord, vStart, vControl, vEnd, &dNewDist);
         if (setNewDist(true, dNewDist, dNewRes, &dDist, &dRes)) {
@@ -1282,7 +1292,7 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
             return 1;
         }
 
-        vEnd = (m_data.controlPoints.at(1) + m_data.controlPoints.at(2)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
 
         dRes = getDistToQuadSquared(coord, vStart, vControl, vEnd, &dDist);
         iRes = 1;
@@ -1290,7 +1300,7 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
         for (size_t i = 2; i < n - 2; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             dNewRes = getDistToQuadSquared(coord, vStart, vControl, vEnd, &dNewDist);
             if (setNewDist(true, dNewDist, dNewRes, &dDist, &dRes)) {
@@ -1385,7 +1395,7 @@ RS_Vector LC_SplinePoints::getSplinePointAtDist(double dDist, const int iStartSe
         dDist -= dQuadDist;
         vStart = vEnd;
         vControl = m_data.controlPoints.at(i);
-        vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
         dQuadDist = getQuadLength(vStart, vControl, vEnd, 0.0, 1.0);
         i++;
     }
@@ -2300,23 +2310,23 @@ void LC_SplinePoints::updateLength() {
             return;
         }
 
-        vStart = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vStart = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
         vControl = m_data.controlPoints.at(0);
-        vEnd = (m_data.controlPoints.at(0) + m_data.controlPoints.at(1)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(0), m_data.controlPoints.at(1));
 
         dRes = getQuadLength(vStart, vControl, vEnd, 0.0, 1.0);
 
         for (size_t i = 1; i < n - 1; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             dRes += getQuadLength(vStart, vControl, vEnd, 0.0, 1.0);
         }
 
         vStart = vEnd;
         vControl = m_data.controlPoints.at(n - 1);
-        vEnd = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
 
         dRes += getQuadLength(vStart, vControl, vEnd, 0.0, 1.0);
     }
@@ -2335,14 +2345,14 @@ void LC_SplinePoints::updateLength() {
             return;
         }
 
-        vEnd = (m_data.controlPoints.at(1) + m_data.controlPoints.at(2)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
 
         dRes = getQuadLength(vStart, vControl, vEnd, 0.0, 1.0);
 
         for (size_t i = 2; i < n - 2; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             dRes += getQuadLength(vStart, vControl, vEnd, 0.0, 1.0);
         }
@@ -2370,7 +2380,7 @@ double LC_SplinePoints::getDirection1() const {
         if (n < 3) {
             return 0.0;
         }
-        vStart = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vStart = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
         vEnd = m_data.controlPoints.at(0);
     }
     else {
@@ -2395,7 +2405,7 @@ double LC_SplinePoints::getDirection2() const {
             return 0.0;
         }
         vStart = m_data.controlPoints.at(n - 1);
-        vEnd = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
     }
     else {
         vStart = m_data.controlPoints.at(n - 2);
@@ -2416,23 +2426,23 @@ RS_VectorSolutions LC_SplinePoints::getTangentPoint(const RS_Vector& point) cons
     RS_Vector vStart(false), vControl(false), vEnd(false);
 
     if (m_data.closed) {
-        vStart = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vStart = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
         vControl = m_data.controlPoints.at(0);
-        vEnd = (m_data.controlPoints.at(0) + m_data.controlPoints.at(1)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(0), m_data.controlPoints.at(1));
 
         addQuadTangentPoints(&ret, point, vStart, vControl, vEnd);
 
         for (size_t i = 1; i < n - 1; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             addQuadTangentPoints(&ret, point, vStart, vControl, vEnd);
         }
 
         vStart = vEnd;
         vControl = m_data.controlPoints.at(n - 1);
-        vEnd = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
 
         addQuadTangentPoints(&ret, point, vStart, vControl, vEnd);
     }
@@ -2445,14 +2455,14 @@ RS_VectorSolutions LC_SplinePoints::getTangentPoint(const RS_Vector& point) cons
             return ret;
         }
 
-        vEnd = (m_data.controlPoints.at(1) + m_data.controlPoints.at(2)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
 
         addQuadTangentPoints(&ret, point, vStart, vControl, vEnd);
 
         for (size_t i = 2; i < n - 2; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             addQuadTangentPoints(&ret, point, vStart, vControl, vEnd);
         }
@@ -2555,9 +2565,9 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance) 
             return false;
         }
 
-        vStart = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vStart = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
         vControl = m_data.controlPoints.at(0);
-        vEnd = (m_data.controlPoints.at(0) + m_data.controlPoints.at(1)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(0), m_data.controlPoints.at(1));
 
         vPoint = getQuadAtPoint(vStart, vControl, vEnd, 0.5);
         vTan = getQuadDir(vStart, vControl, vEnd, 0.5);
@@ -2567,9 +2577,9 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance) 
         spd.splinePoints.emplace_back(vPoint.x - dDist * vTan.y, vPoint.y + dDist * vTan.x);
 
         for (size_t i = 1; i < n - 1; i++) {
-            vStart = (m_data.controlPoints.at(i - 1) + m_data.controlPoints.at(i)) / 2.0;
+            vStart = midpoint(m_data.controlPoints.at(i - 1), m_data.controlPoints.at(i));
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             vPoint = getQuadAtPoint(vStart, vControl, vEnd, 0.5);
             vTan = getQuadDir(vStart, vControl, vEnd, 0.5);
@@ -2629,7 +2639,7 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance) 
             return true;
         }
 
-        vEnd = (m_data.controlPoints.at(1) + m_data.controlPoints.at(2)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
 
         vTan = getQuadDir(vStart, vControl, vEnd, 0.0);
         if (!vTan.valid) {
@@ -2647,7 +2657,7 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance) 
         for (size_t i = 2; i < n - 2; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             vPoint = getQuadAtPoint(vStart, vControl, vEnd, 0.5);
             vTan = getQuadDir(vStart, vControl, vEnd, 0.5);
@@ -2735,9 +2745,9 @@ bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distanc
         dl2 = (m_data.splinePoints.at(1) - vPoint).magnitude();
         dt = dl1 / (dl1 + dl2);
 
-        vStart = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vStart = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
         vControl = m_data.controlPoints.at(0);
-        vEnd = (m_data.controlPoints.at(0) + m_data.controlPoints.at(1)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(0), m_data.controlPoints.at(1));
 
         vTan = getQuadDir(vStart, vControl, vEnd, dt);
         if (!vTan.valid) {
@@ -2752,9 +2762,9 @@ bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distanc
             dl2 = (m_data.splinePoints.at(i + 1) - vPoint).magnitude();
             dt = dl1 / (dl1 + dl2);
 
-            vStart = (m_data.controlPoints.at(i - 1) + m_data.controlPoints.at(i)) / 2.0;
+            vStart = midpoint(m_data.controlPoints.at(i - 1), m_data.controlPoints.at(i));
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             vTan = getQuadDir(vStart, vControl, vEnd, dt);
 
@@ -2819,7 +2829,7 @@ bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distanc
             return true;
         }
 
-        vEnd = (m_data.controlPoints.at(1) + m_data.controlPoints.at(2)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
 
         vTan = getQuadDir(vStart, vControl, vEnd, 0.0);
         if (!vTan.valid) {
@@ -2846,7 +2856,7 @@ bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distanc
 
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             vTan = getQuadDir(vStart, vControl, vEnd, dt);
             if (!vTan.valid) {
@@ -2994,23 +3004,23 @@ RS_VectorSolutions LC_SplinePoints::getLineIntersect(const RS_Vector& x1, const 
             return ret;
         }
 
-        vStart = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vStart = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
         vControl = m_data.controlPoints.at(0);
-        vEnd = (m_data.controlPoints.at(0) + m_data.controlPoints.at(1)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(0), m_data.controlPoints.at(1));
 
         addLineQuadIntersect(&ret, x1, x2, vStart, vControl, vEnd);
 
         for (size_t i = 1; i < n - 1; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             addLineQuadIntersect(&ret, x1, x2, vStart, vControl, vEnd);
         }
 
         vStart = vEnd;
         vControl = m_data.controlPoints.at(n - 1);
-        vEnd = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
 
         addLineQuadIntersect(&ret, x1, x2, vStart, vControl, vEnd);
     }
@@ -3028,13 +3038,13 @@ RS_VectorSolutions LC_SplinePoints::getLineIntersect(const RS_Vector& x1, const 
             return ret;
         }
 
-        vEnd = (m_data.controlPoints.at(1) + m_data.controlPoints.at(2)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
         addLineQuadIntersect(&ret, x1, x2, vStart, vControl, vEnd);
 
         for (size_t i = 2; i < n - 2; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             addLineQuadIntersect(&ret, x1, x2, vStart, vControl, vEnd);
         }
@@ -3131,23 +3141,23 @@ void LC_SplinePoints::addQuadIntersect(RS_VectorSolutions* sol, const RS_Vector&
             return;
         }
 
-        vStart = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vStart = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
         vControl = m_data.controlPoints.at(0);
-        vEnd = (m_data.controlPoints.at(0) + m_data.controlPoints.at(1)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(0), m_data.controlPoints.at(1));
 
         addQuadQuadIntersect(sol, vStart, vControl, vEnd, x1, c1, x2);
 
         for (size_t i = 1; i < n - 1; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             addQuadQuadIntersect(sol, vStart, vControl, vEnd, x1, c1, x2);
         }
 
         vStart = vEnd;
         vControl = m_data.controlPoints.at(n - 1);
-        vEnd = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
 
         addQuadQuadIntersect(sol, vStart, vControl, vEnd, x1, c1, x2);
     }
@@ -3166,13 +3176,13 @@ void LC_SplinePoints::addQuadIntersect(RS_VectorSolutions* sol, const RS_Vector&
             return;
         }
 
-        vEnd = (m_data.controlPoints.at(1) + m_data.controlPoints.at(2)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
         addQuadQuadIntersect(sol, vStart, vControl, vEnd, x1, c1, x2);
 
         for (size_t i = 2; i < n - 2; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             addQuadQuadIntersect(sol, vStart, vControl, vEnd, x1, c1, x2);
         }
@@ -3200,23 +3210,23 @@ RS_VectorSolutions LC_SplinePoints::getSplinePointsIntersect(LC_SplinePoints* l1
             return ret;
         }
 
-        vStart = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vStart = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
         vControl = m_data.controlPoints.at(0);
-        vEnd = (m_data.controlPoints.at(0) + m_data.controlPoints.at(1)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(0), m_data.controlPoints.at(1));
 
         l1->addQuadIntersect(&ret, vStart, vControl, vEnd);
 
         for (size_t i = 1; i < n - 1; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             l1->addQuadIntersect(&ret, vStart, vControl, vEnd);
         }
 
         vStart = vEnd;
         vControl = m_data.controlPoints.at(n - 1);
-        vEnd = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
 
         l1->addQuadIntersect(&ret, vStart, vControl, vEnd);
     }
@@ -3234,13 +3244,13 @@ RS_VectorSolutions LC_SplinePoints::getSplinePointsIntersect(LC_SplinePoints* l1
             return ret;
         }
 
-        vEnd = (m_data.controlPoints.at(1) + m_data.controlPoints.at(2)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
         l1->addQuadIntersect(&ret, vStart, vControl, vEnd);
 
         for (size_t i = 2; i < n - 2; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             l1->addQuadIntersect(&ret, vStart, vControl, vEnd);
         }
@@ -3388,23 +3398,23 @@ RS_VectorSolutions LC_SplinePoints::getQuadraticIntersect(const RS_Entity* e1) c
             return ret;
         }
 
-        vStart = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vStart = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
         vControl = m_data.controlPoints.at(0);
-        vEnd = (m_data.controlPoints.at(0) + m_data.controlPoints.at(1)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(0), m_data.controlPoints.at(1));
 
         addQuadraticQuadIntersect(&ret, dQuadCoefs, vStart, vControl, vEnd);
 
         for (size_t i = 1; i < n - 1; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             addQuadraticQuadIntersect(&ret, dQuadCoefs, vStart, vControl, vEnd);
         }
 
         vStart = vEnd;
         vControl = m_data.controlPoints.at(n - 1);
-        vEnd = (m_data.controlPoints.at(n - 1) + m_data.controlPoints.at(0)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
 
         addQuadraticQuadIntersect(&ret, dQuadCoefs, vStart, vControl, vEnd);
     }
@@ -3422,13 +3432,13 @@ RS_VectorSolutions LC_SplinePoints::getQuadraticIntersect(const RS_Entity* e1) c
             return ret;
         }
 
-        vEnd = (m_data.controlPoints.at(1) + m_data.controlPoints.at(2)) / 2.0;
+        vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
         addQuadraticQuadIntersect(&ret, dQuadCoefs, vStart, vControl, vEnd);
 
         for (size_t i = 2; i < n - 2; i++) {
             vStart = vEnd;
             vControl = m_data.controlPoints.at(i);
-            vEnd = (m_data.controlPoints.at(i) + m_data.controlPoints.at(i + 1)) / 2.0;
+            vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
             addQuadraticQuadIntersect(&ret, dQuadCoefs, vStart, vControl, vEnd);
         }
@@ -3955,13 +3965,13 @@ double LC_SplinePoints::areaLineIntegral() const {
             return quadAreaIntegral(vStart, vControl, vEnd);
         }
 
-        vEnd = (m_data.controlPoints[1] + m_data.controlPoints[2]) / 2.0;
+        vEnd = midpoint(m_data.controlPoints[1], m_data.controlPoints[2]);
         res += quadAreaIntegral(vStart, vControl, vEnd);
 
         for (size_t i = 2; i < n - 2; ++i) {
             vStart = vEnd;
             vControl = m_data.controlPoints[i];
-            vEnd = (m_data.controlPoints[i] + m_data.controlPoints[i + 1]) / 2.0;
+            vEnd = midpoint(m_data.controlPoints[i], m_data.controlPoints[i + 1]);
             res += quadAreaIntegral(vStart, vControl, vEnd);
         }
 
@@ -3976,21 +3986,21 @@ double LC_SplinePoints::areaLineIntegral() const {
             return 0.0;
         }
 
-        vStart = (m_data.controlPoints[n - 1] + m_data.controlPoints[0]) / 2.0;
+        vStart = midpoint(m_data.controlPoints[n - 1], m_data.controlPoints[0]);
         vControl = m_data.controlPoints[0];
-        vEnd = (m_data.controlPoints[0] + m_data.controlPoints[1]) / 2.0;
+        vEnd = midpoint(m_data.controlPoints[0], m_data.controlPoints[1]);
         res += quadAreaIntegral(vStart, vControl, vEnd);
 
         for (size_t i = 1; i < n - 1; ++i) {
             vStart = vEnd;
             vControl = m_data.controlPoints[i];
-            vEnd = (m_data.controlPoints[i] + m_data.controlPoints[i + 1]) / 2.0;
+            vEnd = midpoint(m_data.controlPoints[i], m_data.controlPoints[i + 1]);
             res += quadAreaIntegral(vStart, vControl, vEnd);
         }
 
         vStart = vEnd;
         vControl = m_data.controlPoints[n - 1];
-        vEnd = (m_data.controlPoints[n - 1] + m_data.controlPoints[0]) / 2.0;
+        vEnd = midpoint(m_data.controlPoints[n - 1], m_data.controlPoints[0]);
         res += quadAreaIntegral(vStart, vControl, vEnd);
     }
 

@@ -484,6 +484,7 @@ HEADERS += \
     lib/engine/document/entities/lc_offsetoutputbudget.h \
     lib/engine/document/entities/lc_offsetresultcheck.h \
     lib/engine/document/entities/lc_splinehelper.h \
+    lib/engine/document/entities/lc_splinemidpoint.h \
     lib/engine/document/entities/lc_tolerance.h \
     lib/engine/document/entities/support/lc_arrow_box.h \
     lib/engine/document/entities/support/lc_arrow_circle.h \

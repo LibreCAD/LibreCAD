@@ -248,6 +248,9 @@ public:
 
   /** Rotate by angle vector */
   void rotate(const RS_Vector &center, const RS_Vector &angleVector) override;
+  /** Rotate an ordinary spline, reporting nonfinite geometry or tolerance refusal. */
+  bool tryRotate(const RS_Vector &center, double angle);
+  bool tryRotate(const RS_Vector &center, const RS_Vector &angleVector);
 
   /** Scale by factor */
   void scale(const RS_Vector &center, const RS_Vector &factor) override;

@@ -21,6 +21,7 @@
 // only (or by the paste's own rotation and scale, when the paste is asked for them).
 
 #include <catch2/catch_test_macros.hpp>
+#include <boost/multiprecision/cpp_int.hpp>
 
 #include <algorithm>
 #include <cmath>
@@ -608,7 +609,19 @@ TEST_CASE("Pasting rejects spline scale refusal without affecting its sibling",
             REQUIRE(result->hasCurrentFitDefinition());
             CHECK(near(result->getData().controlPoints.back().x, 100));
             CHECK(near(result->getData().controlPoints.back().y, 20 + 2 * test.factor));
-            CHECK(result->getData().fitTolerance == .125 * test.factor);
+            // Compare with the exact norm of the represented rotation
+            // coefficients, including platforms whose libm rounds them
+            // differently. The predecessor must no longer enclose it.
+            using Exact = boost::multiprecision::cpp_rational;
+            const Exact c{std::cos(M_PI / 2)}, s{std::sin(M_PI / 2)};
+            const Exact base{.125 * test.factor};
+            const Exact norm2 = c*c + s*s;
+            const Exact required2 = base*base*(norm2 > 1 ? norm2 : Exact{1});
+            const double resultTolerance = result->getData().fitTolerance;
+            const Exact bound{resultTolerance};
+            const Exact predecessor{std::nextafter(resultTolerance, 0.0)};
+            CHECK(bound*bound >= required2);
+            CHECK(predecessor*predecessor < required2);
         }
         CHECK(RS_Spline::geometryFingerprint(spline->getData()) == fingerprint);
         CHECK(spline->hasCurrentFitDefinition());
@@ -2552,4 +2565,52 @@ TEST_CASE("Unrelated unresolved destination INSERT does not block paste",
     const auto lines = linesOf(inserts.back());
     REQUIRE(lines.size() == 1);
     CHECK(lines.front().second.distanceTo({3,0}) < 1e-9);
+}
+
+TEST_CASE("Paste rejects an overflowing destination block winner before publication",
+          "[copy][paste][insert][staging][destination-graph]") {
+    double nestedScale = 2.0, pasteScale = 1.0;
+    double winnerBase = 1e308, arraySpacing = 0.0;
+    int columns = 1;
+    SECTION("winner base point overflows the nested transform") {}
+    SECTION("paste scale overflows composed destination transforms") {
+        nestedScale = 1.0;
+        pasteScale = 2.0;
+    }
+    SECTION("a later array cell overflows only with the destination winner") {
+        nestedScale = 1.0;
+        winnerBase = -1e308;
+        columns = 2;
+        arraySpacing = 1e308;
+    }
+    Drawing destination;
+    auto* winner = new RS_Block(&destination.m_graphic,
+        RS_BlockData("OverflowB", {winnerBase, 0}, false));
+    destination.m_graphic.addBlock(winner);
+    winner->addEntity(new RS_Line(winner, {0,0}, {1,0}));
+    {
+        Drawing source;
+        source.addBlock("OverflowB", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0,0}, {1,0}));
+        });
+        source.addBlock("OverflowA", [nestedScale, columns, arraySpacing](RS_Block& block) {
+            block.addEntity(new RS_Insert(&block,
+                RS_InsertData("OverflowB", {0,0}, {nestedScale,nestedScale}, 0, columns, 1, {arraySpacing,0})));
+        });
+        auto* selected = source.addInsert("OverflowA", {0,0}, 0);
+        REQUIRE(linesOf(selected).size() == static_cast<std::size_t>(columns));
+        auto* sibling = new RS_Line(&source.m_graphic, {10,0}, {11,0});
+        source.m_graphic.addEntity(sibling);
+        source.copy({selected, sibling});
+        REQUIRE(RS_Clipboard::instance()->getGraphic()->count() == 2);
+    }
+    const auto beforeBlocks = destination.m_graphic.countBlocks();
+    const auto beforeLayers = destination.m_graphic.countLayers();
+    destination.paste(LC_CopyUtils::RS_PasteData({0,0}, pasteScale, 0));
+    CHECK(destination.live(RS2::EntityInsert).isEmpty());
+    REQUIRE(destination.live(RS2::EntityLine).size() == 1);
+    CHECK(destination.m_graphic.findBlock("OverflowA") == nullptr);
+    CHECK(destination.m_graphic.findBlock("OverflowB") == winner);
+    CHECK(destination.m_graphic.countBlocks() == beforeBlocks);
+    CHECK(destination.m_graphic.countLayers() == beforeLayers);
 }

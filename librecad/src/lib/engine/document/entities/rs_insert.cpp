@@ -394,6 +394,28 @@ bool scaleExpansionLeaf(RS_Entity& entity, const RS_Vector& factor,
     return LC_OffsetCurveTransform::scaleStagedEntity(entity, lcInsertTransformOrigin(), factor);
 }
 
+bool rotateExpansionLeaf(RS_Entity& entity, double angle,
+                         std::size_t& visits, unsigned depth = 0) {
+    if (++visits > 1000000U || depth > 256U) return false;
+    // Font glyph expansion may contain block nodes with inherited container
+    // rotation; descend to observe status from any ordinary splines.
+    if (entity.rtti() == RS2::EntityHatch) {
+        return static_cast<RS_Hatch&>(entity).rotateStaged(RS_Vector{angle}, [&](RS_Entity& loop) {
+            return rotateExpansionLeaf(loop, angle, visits, depth + 1);
+        });
+    }
+    if (entity.rtti() == RS2::EntityContainer || entity.rtti() == RS2::EntityBlock ||
+        entity.rtti() == RS2::EntityFontChar) {
+        auto& block = static_cast<RS_EntityContainer&>(entity);
+        if (!block.isOwner()) return false;
+        for (auto* child : block)
+            if (child && !rotateExpansionLeaf(*child, angle, visits, depth + 1)) return false;
+        block.calculateBorders();
+        return true;
+    }
+    return LC_OffsetCurveTransform::rotateStagedEntity(entity, lcInsertTransformOrigin(), angle);
+}
+
 bool applyTransform(RS_Entity& entity, const LC_InsertTransform& transform,
                     const LC_InsertTransformParts& parts) {
     ScopedEntityUpdateState updateState(entity);
@@ -407,7 +429,8 @@ bool applyTransform(RS_Entity& entity, const LC_InsertTransform& transform,
         return false;
     if (parts.reversesOrientation)
         entity.mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
-    entity.rotate(lcInsertTransformOrigin(), parts.angle);
+    visits = 0;
+    if (!rotateExpansionLeaf(entity, parts.angle, visits)) return false;
     entity.move(RS_Vector(transform.tx, transform.ty));
     return true;
 }

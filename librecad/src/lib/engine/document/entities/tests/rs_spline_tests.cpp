@@ -3047,11 +3047,6 @@ TEST_CASE("Spline transforms cannot revive a stale fit binding",
             points(data, [](RS_Vector& point) { point -= RS_Vector{8, 4}; });
         }, [](RS_Spline& spline) { spline.move({8, 4}); });
     }
-    SECTION("scalar rotation normalizes signed zero") {
-        exercise(open, [](RS_SplineData& data) {
-            data.controlPoints[0].x = -0.0;
-        }, [](RS_Spline& spline) { spline.rotate({0, 0}, 0.0); });
-    }
     SECTION("vector rotation") {
         exercise(open, [&](RS_SplineData& data) {
             vectors(data, [](RS_Vector& point) { point.rotate(RS_Vector{0, -1}); });
@@ -3616,6 +3611,59 @@ TEST_CASE("Spline bounds avoid stale detached layers and respect attached frozen
   }
 }
 
+TEST_CASE("Spline rotation transports fit tolerance outward and refuses atomically",
+          "[RS_Spline][fitpoints][rotation-tolerance]") {
+  using Exact = boost::multiprecision::cpp_rational;
+  const auto encloses = [](double q, double tolerance, double a, double b) {
+    const Exact x{q}, t{tolerance}, aa{a}, bb{b};
+    const Exact norm2 = aa*aa + bb*bb;
+    return x*x >= t*t*(norm2 > 1 ? norm2 : Exact{1});
+  };
+  for (const double tolerance : {0.5, 1e-200, std::numeric_limits<double>::denorm_min()}) {
+    for (const auto v : {RS_Vector{3,4}, RS_Vector{0.5,0}, RS_Vector{0,0},
+                         RS_Vector{-3,-4}, RS_Vector{std::nextafter(1.0, 2.0),0}}) {
+      double result = tolerance;
+      REQUIRE(LC_ScaledTolerance::rotationToleranceOutward(result, v.x, v.y));
+      CHECK(encloses(result, tolerance, v.x, v.y));
+      CHECK_FALSE(encloses(std::nextafter(result, 0.0), tolerance, v.x, v.y));
+    }
+  }
+  double overflow = std::numeric_limits<double>::max();
+  CHECK_FALSE(LC_ScaledTolerance::rotationToleranceOutward(overflow, 3, 4));
+  CHECK(overflow == std::numeric_limits<double>::max());
+
+  RS_SplineData data{2, false};
+  data.controlPoints = {{0,0}, {1,2}, {3,0}};
+  data.knotslist = {0,0,0,1,1,1};
+  data.weights = {1,1,1};
+  data.fitPoints = {{0,0}, {3,0}};
+  data.fitTolerance = 0.5;
+  RS_Spline spline{nullptr, data};
+  REQUIRE(spline.hasCurrentFitDefinition());
+  spline.getData().controlPoints[0].x = -0.0;
+  const auto identity = spline.getData();
+  const auto* child = spline.entityAt(0);
+  REQUIRE(spline.tryRotate({0,0}, -0.0));
+  CHECK(sameSplineDataBits(spline.getData(), identity));
+  CHECK(spline.entityAt(0) == child);
+  CHECK_FALSE(spline.hasCurrentFitDefinition());
+  spline.getData().controlPoints[0].x = 0.0;
+  REQUIRE(spline.tryRotate({0,0}, RS_Vector{3,4}));
+  CHECK(spline.getData().fitTolerance == 2.5);
+  CHECK(spline.getData().controlPoints[1].distanceTo({-5,10}) < 1e-12);
+
+  spline.getData().fitTolerance = std::numeric_limits<double>::max();
+  const auto before = spline.getData();
+  child = spline.entityAt(0);
+  const auto minimum = spline.getMin(), maximum = spline.getMax();
+  CHECK_FALSE(spline.tryRotate({0,0}, RS_Vector{3,4}));
+  CHECK(sameSplineDataBits(spline.getData(), before));
+  CHECK(spline.entityAt(0) == child);
+  CHECK(samePointBits(spline.getMin(), minimum));
+  CHECK(samePointBits(spline.getMax(), maximum));
+  CHECK_FALSE(spline.tryRotate({0,0}, std::numeric_limits<double>::infinity()));
+}
+
 TEST_CASE("Spline shear transports fit tolerance by an outward operator norm",
           "[RS_Spline][fitpoints][shear-tolerance]") {
   using Exact = boost::multiprecision::cpp_rational;
@@ -3694,6 +3742,31 @@ TEST_CASE("Staged shear propagates spline tolerance refusal through owned groups
   const auto result = tx::prepare(source, {tx::Step::shear(1.0)});
   CHECK_FALSE(result);
   CHECK(result.refusal == tx::Refusal::InvalidResult);
+  CHECK_FALSE(result.entity);
+  CHECK(sameSplineDataBits(spline->getData(), before));
+  CHECK(samePointBits(line->getStartpoint(), start));
+  CHECK(samePointBits(line->getEndpoint(), end));
+}
+
+TEST_CASE("Staged rotation propagates spline refusal through owned groups",
+          "[RS_Spline][fitpoints][rotation-tolerance][staging]") {
+  namespace tx = LC_OffsetCurveTransform;
+  RS_SplineData data{1, false};
+  data.controlPoints = {{0,0}, {1,1}};
+  data.knotslist = {0,0,1,1};
+  data.weights = {1,1};
+  data.fitPoints = data.controlPoints;
+  data.fitTolerance = 0.5;
+  RS_EntityContainer source{nullptr};
+  auto* line = new RS_Line(&source, {0,0}, {1,2});
+  auto* spline = new RS_Spline(&source, data);
+  source.addEntity(line);
+  source.addEntity(spline);
+  const auto before = spline->getData();
+  const auto start = line->getStartpoint(), end = line->getEndpoint();
+  const auto result = tx::prepare(source, {tx::Step::rotate(
+      {std::numeric_limits<double>::max(), 0}, 3.141592653589793)});
+  CHECK_FALSE(result);
   CHECK_FALSE(result.entity);
   CHECK(sameSplineDataBits(spline->getData(), before));
   CHECK(samePointBits(line->getStartpoint(), start));

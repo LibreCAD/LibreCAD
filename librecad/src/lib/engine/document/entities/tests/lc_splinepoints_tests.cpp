@@ -28,9 +28,11 @@
 #include <cmath>
 #include <cstring>
 #include <limits>
+#include <utility>
 #include <vector>
 
 #include "lc_splinepoints.h"
+#include "lc_splinemidpoint.h"
 #include "lc_parabola.h"
 #include "rs_vector.h"
 
@@ -1521,7 +1523,72 @@ TEST_CASE("LC_SplinePoints bounds a nearly constant span at a 3D tolerance bound
     CHECK_FALSE(exhausted);
 }
 
-TEST_CASE("LC_SplinePoints fit verification refuses overflowing interior joins safely",
+TEST_CASE("Spline-points midpoint avoids overflow while preserving ordinary rounding",
+          "[spline][LC_SplinePoints][midpoint]") {
+    const double m = std::numeric_limits<double>::max();
+    const double tiny = std::numeric_limits<double>::denorm_min();
+    for (const auto& pair : std::vector<std::pair<double, double>>{
+             {m, m}, {-m, -m}, {m, m * 0.6}, {-m, -m * 0.6}}) {
+        const double actual = LC_SplineMidpoint::coordinate(pair.first, pair.second);
+        CHECK(std::isfinite(actual));
+        CHECK(actual == pair.first * 0.5 + pair.second * 0.5);
+    }
+    for (const auto& pair : std::vector<std::pair<double, double>>{
+             {m, -m}, {1., 3.}, {-3., 1.}, {tiny, tiny}, {-0., -0.}}) {
+        const double expected = (pair.first + pair.second) * 0.5;
+        const double actual = LC_SplineMidpoint::coordinate(pair.first, pair.second);
+        CHECK(std::memcmp(&actual, &expected, sizeof(double)) == 0);
+    }
+}
+
+TEST_CASE("Spline-points segment joins remain finite at large origins",
+          "[spline][LC_SplinePoints][midpoint]") {
+    const double origin = std::ldexp(1., 1023);
+    const double step = std::ldexp(1., 985);
+    for (const double sign : {1., -1.}) {
+        const std::vector<RS_Vector> controls = {{sign * origin, 0},
+            {sign * (origin + step), step}, {sign * (origin + 2 * step), 0},
+            {sign * (origin + 3 * step), step}};
+        for (const bool closed : {false, true}) {
+            const auto spline = fromControlPoints(controls, closed);
+            LC_SplinePointsSegment previous;
+            for (size_t i = 0; i < spline.getSegmentCount(); ++i) {
+                LC_SplinePointsSegment segment;
+                REQUIRE(spline.tryGetSegment(i, segment));
+                CHECK(std::isfinite(segment.start.x));
+                CHECK(std::isfinite(segment.end.x));
+                RS_Vector start, control, end;
+                REQUIRE(spline.getQuadPoints(static_cast<int>(i + 1), &start, &control, &end) == 3);
+                CHECK(start == segment.start);
+                CHECK(control == segment.control);
+                CHECK(end == segment.end);
+                if (i != 0) CHECK(previous.end == segment.start);
+                previous = segment;
+            }
+            if (closed) {
+                LC_SplinePointsSegment first;
+                REQUIRE(spline.tryGetSegment(0, first));
+                CHECK(previous.end == first.start);
+            }
+        }
+    }
+}
+
+TEST_CASE("Spline-points bounds enclose high-origin quadratic extrema",
+          "[spline][LC_SplinePoints][midpoint][bounds]") {
+    const double m = std::numeric_limits<double>::max();
+    for (const double sign : {1., -1.}) {
+        const auto spline = fromControlPoints({{sign * m * 0.6, 0}, {sign * m * 0.9, 0},
+                                                {sign * m * 0.6, 0}, {sign * m * 0.6, 0}});
+        // First segment's interior at t=1/2, evaluated with weights before
+        // adding so the independent witness itself cannot overflow.
+        const double sample = sign * (m * 0.6 * 0.25 + m * 0.9 * 0.5 + m * 0.75 * 0.25);
+        CHECK(spline.getMin().x <= sample);
+        CHECK(spline.getMax().x >= sample);
+    }
+}
+
+TEST_CASE("LC_SplinePoints fit verification handles large interior joins safely",
           "[spline][LC_SplinePoints][fit-tangents][certificate][overflow]") {
     LC_SplinePointsData data{false, false};
     data.splinePoints = {{0, 0}, {1, 0}, {0, 0}};
@@ -1537,11 +1604,15 @@ TEST_CASE("LC_SplinePoints fit verification refuses overflowing interior joins s
     const auto beforeControl = fit.controlPoints;
     const auto beforeFit = fit.splinePoints;
     LC_SplinePointsSegment segment;
-    CHECK_FALSE(spline.tryGetSegment(2, segment));
+    REQUIRE(spline.tryGetSegment(2, segment));
+    CHECK(std::isfinite(segment.start.x));
+    CHECK(std::isfinite(segment.end.x));
     bool exhausted = true;
     bool matched = true;
     CHECK_NOTHROW(matched = spline.fitTangentsMatchCurve(5, exhausted));
-    CHECK_FALSE(matched);
+    // The first continuous segment runs from x=0 past x=1, so the
+    // interior fit sample lies on it; the final sample returns to x=0.
+    CHECK(matched);
     CHECK_FALSE(exhausted);
     CHECK(fit.controlPoints == beforeControl);
     CHECK(fit.splinePoints == beforeFit);

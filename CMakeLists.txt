@@ -947,6 +947,7 @@ set (SHARED_SOURCES
      librecad/src/lib/engine/document/entities/lc_offsetresultcheck.h
      librecad/src/lib/engine/document/entities/lc_splinehelper.cpp
      librecad/src/lib/engine/document/entities/lc_splinehelper.h
+     librecad/src/lib/engine/document/entities/lc_splinemidpoint.h
      librecad/src/lib/engine/document/entities/lc_splinepoints.cpp
      librecad/src/lib/engine/document/entities/lc_splinepoints.h
      librecad/src/lib/engine/document/entities/lc_tolerance.cpp
@@ -4582,7 +4583,7 @@ if (BUILD_TESTS)
             LABELS spline-fit-budget TIMEOUT 120)
         add_test(NAME librecad_spline_curve_certificate_tests
             COMMAND $<TARGET_FILE:librecad_spline_mirror_tests>
-                "[RS_Spline][fitpoints][tangents][certificate],[RS_Spline][bounds][weight-products],[RS_Spline][bounds][cached-display],[RS_Spline][fitpoints][shear-tolerance]" --reporter compact)
+                "[RS_Spline][fitpoints][tangents][certificate],[RS_Spline][bounds][weight-products],[RS_Spline][bounds][cached-display],[RS_Spline][fitpoints][shear-tolerance],[RS_Spline][fitpoints][rotation-tolerance]" --reporter compact)
         set_tests_properties(librecad_spline_curve_certificate_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"

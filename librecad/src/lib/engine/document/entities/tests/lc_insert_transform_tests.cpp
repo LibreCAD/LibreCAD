@@ -343,7 +343,7 @@ TEST_CASE("Disabled INSERT copy refuses cached dimensions without changing sibli
     CHECK(RS_Clipboard::instance()->getGraphic()->findBlock("DimensionCache") == nullptr);
 }
 
-TEST_CASE("INSERT copy refuses disabled cached INSERTs in block definitions",
+TEST_CASE("INSERT copy retains disabled cached INSERTs in block definitions",
           "[copy][insert][block-source][disabled-cache]") {
     REQUIRE(lc::test::application() != nullptr);
     RS_Graphic drawing;
@@ -371,11 +371,30 @@ TEST_CASE("INSERT copy refuses disabled cached INSERTs in block definitions",
     drawing.select(QList<RS_Entity*>{source, sibling}, true);
     QList<RS_Entity*> selected{source, sibling};
     const auto copied = LC_CopyUtils::copy({0, 0}, selected, &drawing);
-    REQUIRE(copied.size() == 1);
-    CHECK(copied.front() == sibling);
+    REQUIRE(copied.size() == 2);
+    CHECK(copied.contains(source));
+    CHECK(copied.contains(sibling));
     CHECK(nested->entityAt(0) == oldCache);
     CHECK(oldCache->getLayer(false) == layer);
-    CHECK(RS_Clipboard::instance()->getGraphic()->findBlock("NestedOuter") == nullptr);
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    REQUIRE(clipboard);
+    auto* copiedOuter = clipboard->findBlock("NestedOuter");
+    auto* copiedLeaf = clipboard->findBlock("NestedLeaf");
+    REQUIRE(copiedOuter);
+    REQUIRE(copiedLeaf);
+    REQUIRE(copiedOuter->count() == 1);
+    const auto* copiedNested = dynamic_cast<const RS_Insert*>(copiedOuter->entityAt(0));
+    REQUIRE(copiedNested);
+    CHECK_FALSE(copiedNested->isUpdateEnabled());
+    CHECK(copiedNested->getBlockForInsert() == copiedLeaf);
+    REQUIRE(copiedNested->count() == 1);
+    const auto* cachedLine = dynamic_cast<const RS_Line*>(copiedNested->entityAt(0));
+    REQUIRE(cachedLine);
+    CHECK(cachedLine != oldCache);
+    CHECK(cachedLine->getLayer(false) == clipboard->findLayer("NestedCacheLayer"));
+    CHECK(cachedLine->getLayer(false) != layer);
+    CHECK(cachedLine->getStartpoint().distanceTo({0, 0}) < 1e-9);
+    CHECK(cachedLine->getEndpoint().distanceTo({2, 0}) < 1e-9);
 }
 
 TEST_CASE("Disabled INSERT copy refuses unverified derived primitives",

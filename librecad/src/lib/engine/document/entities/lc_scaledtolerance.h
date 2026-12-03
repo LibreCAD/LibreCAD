@@ -31,6 +31,50 @@ inline bool scaleToleranceOutward(double& tolerance, double scale) {
     return true;
 }
 
+// Bound the represented XY rotation-vector matrix [[a,-b],[b,a]],
+// with unchanged Z. This is nominal tolerance transport, not a bound on
+// independently rounded transformed coordinates.
+inline bool rotationToleranceOutward(double& tolerance, double a, double b) {
+    if (!std::isfinite(tolerance) || !(tolerance > 0.0) ||
+        !std::isfinite(a) || !std::isfinite(b)) return false;
+    using Exact = boost::multiprecision::cpp_rational;
+    const Exact x{a}, y{b};
+    const Exact normSquared = x*x + y*y;
+    // XY contraction still leaves Z unchanged.
+    if (normSquared <= 1) return true;
+    if constexpr (sizeof(double) != sizeof(std::uint64_t) ||
+                  !std::numeric_limits<double>::is_iec559 ||
+                  std::numeric_limits<double>::radix != 2) {
+        return false;
+    } else {
+        const double one = 1.0;
+        std::uint64_t oneBits = 0;
+        std::memcpy(&oneBits, &one, sizeof one);
+        if (oneBits != UINT64_C(0x3ff0000000000000)) return false;
+        constexpr std::uint64_t lastFinite = UINT64_C(0x7fefffffffffffff);
+        const auto asDouble = [](std::uint64_t bits) {
+            double value;
+            std::memcpy(&value, &bits, sizeof value);
+            return value;
+        };
+        const Exact t{tolerance};
+        const Exact targetSquared = t*t*normSquared;
+        const auto encloses = [&](double value) {
+            const Exact q{value};
+            return q*q >= targetSquared;
+        };
+        if (!encloses(asDouble(lastFinite))) return false;
+        std::uint64_t low = 1, high = lastFinite;
+        while (low < high) {
+            const auto middle = low + (high - low) / 2;
+            if (encloses(asDouble(middle))) high = middle;
+            else low = middle + 1;
+        }
+        tolerance = asDouble(low);
+        return true;
+    }
+}
+
 // Enclose the represented XY shear matrix [[1,k],[0,1]]. Its largest
 // singular value is used only for nominal tolerance transport; this does not
 // cover coordinate-rounding error in transformed geometry.

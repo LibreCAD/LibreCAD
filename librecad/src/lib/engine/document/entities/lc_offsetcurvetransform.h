@@ -79,6 +79,8 @@ bool needsStaging(const RS_Entity &source);
 bool canCloneOwnedHatches(const RS_Entity &source);
 /** Scale an owned disposable clone; discard it if this returns false. */
 bool scaleStagedEntity(RS_Entity &entity, const RS_Vector &center, const RS_Vector &factor);
+/** Rotate an owned disposable clone; discard it if this returns false. */
+bool rotateStagedEntity(RS_Entity &entity, const RS_Vector &center, double angle);
 /** Shear an owned disposable clone; discard it if this returns false. */
 bool shearStagedEntity(RS_Entity &entity, double factor);
 }

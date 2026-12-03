@@ -266,7 +266,14 @@ bool prepareMirror(Step &step) {
 bool apply(RS_Entity &entity, const Step &step) {
     switch (step.kind) {
     case Step::Kind::Move: entity.move(step.first); break;
-    case Step::Kind::Rotate: entity.rotate(step.first, step.scalar); break;
+    case Step::Kind::Rotate:
+        // The native path is compared with its independently transformed plain
+        // cache by prepare(); all ordinary clones require explicit status.
+        if (dynamic_cast<LC_OffsetCurve *>(&entity)) {
+            entity.rotate(step.first, step.scalar);
+            break;
+        }
+        return LC_OffsetCurveTransform::rotateStagedEntity(entity, step.first, step.scalar);
     case Step::Kind::Scale:
         if (auto *spline = dynamic_cast<RS_Spline *>(&entity);
             spline && !dynamic_cast<LC_OffsetCurve *>(&entity))
@@ -334,6 +341,61 @@ bool LC_OffsetCurveTransform::scaleStagedEntity(RS_Entity &entity,
         return !insert || insert->lastSourceEditSucceeded();
     };
     return scale(scale, entity, 0);
+}
+
+bool LC_OffsetCurveTransform::rotateStagedEntity(RS_Entity &entity,
+    const RS_Vector &center, double angle) {
+    if (!std::isfinite(angle)) return false;
+    const RS_Vector angleVector{angle};
+    std::size_t visits = 0;
+    std::unordered_set<const RS_Entity *> seen;
+    const auto rotate = [&](auto &&self, RS_Entity &item, unsigned depth, bool vectorMode) -> bool {
+        if (++visits > MaximumEntities || depth > MaximumDepth || !seen.insert(&item).second) return false;
+        if (dynamic_cast<LC_OffsetCurve *>(&item)) return false;
+        if (auto *spline = dynamic_cast<RS_Spline *>(&item)) {
+            if (typeid(item) != typeid(RS_Spline)) return false;
+            return vectorMode ? spline->tryRotate(center, angleVector) : spline->tryRotate(center, angle);
+        }
+        if (typeid(item) == typeid(RS_Hatch)) {
+            return static_cast<RS_Hatch &>(item).rotateStaged(angleVector, [&](RS_Entity &loop) {
+                return self(self, loop, depth + 1, true);
+            });
+        }
+        if (auto *container = dynamic_cast<RS_EntityContainer *>(&item)) {
+            if (typeid(item) == typeid(RS_EntityContainer)) {
+                if (!container->isOwner()) return false;
+                for (auto *child : *container)
+                    if (child && !self(self, *child, depth + 1, true)) return false;
+                container->calculateBorders();
+                return true;
+            }
+            if (auto *insert = dynamic_cast<RS_Insert *>(&item)) {
+                if (vectorMode) insert->rotate(center, angleVector); else insert->rotate(center, angle);
+                return insert->lastSourceEditSucceeded();
+            }
+            // Preserve specialized virtual behavior only when descendants do
+            // not need their own status-bearing rotation.
+            if (!container->isOwner()) return false;
+            struct Pending { const RS_Entity *entity; unsigned depth; };
+            std::vector<Pending> pending;
+            if (container->size() > MaximumEntities - visits) return false;
+            for (const auto *child : *container) if (child) pending.push_back({child, depth + 1});
+            while (!pending.empty()) {
+                const auto node = pending.back(); pending.pop_back();
+                if (++visits > MaximumEntities || node.depth > MaximumDepth ||
+                    !seen.insert(node.entity).second || dynamic_cast<const RS_Spline *>(node.entity) ||
+                    dynamic_cast<const RS_Insert *>(node.entity)) return false;
+                if (const auto *nested = dynamic_cast<const RS_EntityContainer *>(node.entity)) {
+                    if (!nested->isOwner() || nested->size() > MaximumEntities - visits ||
+                        pending.size() > MaximumEntities - visits - nested->size()) return false;
+                    for (const auto *child : *nested) if (child) pending.push_back({child, node.depth + 1});
+                }
+            }
+        }
+        if (vectorMode) item.rotate(center, angleVector); else item.rotate(center, angle);
+        return true;
+    };
+    return rotate(rotate, entity, 0, false);
 }
 
 bool LC_OffsetCurveTransform::shearStagedEntity(RS_Entity &entity, double factor) {

@@ -262,6 +262,9 @@ public:
     void move(const RS_Vector& offset) override;
     void rotate(const RS_Vector& center, double angle) override;
     void rotate(const RS_Vector& center, const RS_Vector& angleVector) override;
+    /** Rotate a disposable owned clone; discard it when a loop refuses. */
+    bool rotateStaged(const RS_Vector& angleVector,
+                      const std::function<bool(RS_Entity&)>& rotateLoop);
     void scale(const RS_Vector& center, const RS_Vector& factor) override;
     /** Scale a disposable, owned hatch clone using a status-aware loop scaler.
      * On failure the clone may be partially changed and must be discarded. */
