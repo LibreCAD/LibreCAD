@@ -60,6 +60,8 @@
 namespace {
 bool transformedConicFinite(const RS_Entity& entity, const LC_InsertTransform& transform,
                             const LC_InsertTransformParts& parts);
+bool transformedSplineFinite(const RS_Spline& spline, const LC_InsertTransform& transform,
+                             const LC_InsertTransformParts& parts);
 }
 
 bool lcInsertPrimitiveTransformFinite(const RS_Entity& entity,
@@ -90,6 +92,8 @@ bool lcInsertPrimitiveTransformFinite(const RS_Entity& entity,
     if (typeid(entity) == typeid(RS_Circle) || typeid(entity) == typeid(RS_Arc) ||
         typeid(entity) == typeid(RS_Ellipse))
         return transformedConicFinite(entity, transform, parts);
+    if (typeid(entity) == typeid(RS_Spline))
+        return transformedSplineFinite(static_cast<const RS_Spline&>(entity), transform, parts);
     return true;
 }
 
@@ -471,8 +475,80 @@ bool applyTransform(RS_Entity& entity, const LC_InsertTransform& transform,
         entity.mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
     visits = 0;
     if (!rotateExpansionLeaf(entity, parts.angle, visits)) return false;
-    entity.move(RS_Vector(transform.tx, transform.ty));
+    const RS_Vector offset(transform.tx, transform.ty);
+    if (typeid(entity) == typeid(RS_Spline))
+        return static_cast<RS_Spline&>(entity).tryMove(offset);
+    entity.move(offset);
     return true;
+}
+
+// Ordinary splines regenerate their display during each transform. Check the
+// owned value data and every generated display line, including dormant fit and
+// saved-open fields, before allowing a candidate to reach observable tables.
+bool finiteSplineState(const RS_Spline& spline) {
+    constexpr std::size_t limit = 1000000;
+    std::size_t remaining = limit;
+    const auto charge = [&](std::size_t n) {
+        if (n > remaining) return false;
+        remaining -= n;
+        return true;
+    };
+    const auto finitePoint = [](const RS_Vector& p) {
+        return p.valid && std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z);
+    };
+    const auto finiteNumber = [](double x) { return std::isfinite(x); };
+    const auto& d = spline.getData();
+    if (!spline.isOwner() || !charge(d.controlPoints.size()) || !charge(d.fitPoints.size()) ||
+        !charge(d.knotslist.size()) || !charge(d.weights.size()) || !charge(d.savedOpenKnots.size()) ||
+        !charge(spline.size()) || !finiteNumber(d.fitTolerance) ||
+        !finitePoint(d.fitStartTangent) || !finitePoint(d.fitEndTangent) ||
+        !std::all_of(d.controlPoints.begin(), d.controlPoints.end(), finitePoint) ||
+        !std::all_of(d.fitPoints.begin(), d.fitPoints.end(), finitePoint) ||
+        !std::all_of(d.knotslist.begin(), d.knotslist.end(), finiteNumber) ||
+        !std::all_of(d.savedOpenKnots.begin(), d.savedOpenKnots.end(), finiteNumber) ||
+        !std::all_of(d.weights.begin(), d.weights.end(),
+                     [&](double value) { return finiteNumber(value) && value > 0.0; }) ||
+        !spline.validate()) return false;
+    for (const RS_Entity* child : spline) {
+        if (!child || child->getParent() != &spline || typeid(*child) != typeid(RS_Line)) return false;
+        const auto& line = static_cast<const RS_Line&>(*child);
+        if (!finitePoint(line.getStartpoint()) || !finitePoint(line.getEndpoint())) return false;
+    }
+    return spline.count() == 0 || (finitePoint(spline.getMin()) && finitePoint(spline.getMax()));
+}
+
+bool transformedSplineFinite(const RS_Spline& source, const LC_InsertTransform& transform,
+                             const LC_InsertTransformParts& parts) {
+    if (!finiteSplineState(source)) return false;
+    bool offsetFallback = false;
+    auto clone = cloneForTransform(source, parts, offsetFallback);
+    if (!clone || offsetFallback || typeid(*clone) != typeid(RS_Spline)) return false;
+    auto& spline = static_cast<RS_Spline&>(*clone);
+    const bool hadDisplay = source.count() != 0;
+    const auto hasDistinctControls = [](const RS_Spline& value) {
+        const auto& points = value.getData().controlPoints;
+        if (points.empty()) return false;
+        const auto& first = points.front();
+        return std::any_of(points.begin() + 1, points.end(), [&](const RS_Vector& p) {
+            return p.x != first.x || p.y != first.y || p.z != first.z;
+        });
+    };
+    const bool hadDistinctControls = hasDistinctControls(source);
+    const auto finiteStage = [&] {
+        return finiteSplineState(spline) && (!hadDisplay || spline.count() != 0) &&
+               (!hadDistinctControls || hasDistinctControls(spline));
+    };
+    if (!finiteStage()) return false;
+    ScopedEntityUpdateState updateState(spline);
+    std::size_t visits = 0;
+    if (!scaleExpansionLeaf(spline, {parts.scaleX, std::abs(parts.scaleY)}, visits) || !finiteStage()) return false;
+    if (parts.reversesOrientation) {
+        spline.mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
+        if (!finiteStage()) return false;
+    }
+    visits = 0;
+    if (!rotateExpansionLeaf(spline, parts.angle, visits) || !finiteStage()) return false;
+    return spline.tryMove({transform.tx, transform.ty}) && finiteStage();
 }
 
 // Validate the geometry actually produced by the same conversion and staged

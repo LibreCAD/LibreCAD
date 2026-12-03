@@ -260,6 +260,8 @@ public:
 
     void draw(RS_Painter* painter) override;
     void move(const RS_Vector& offset) override;
+    /** Move a disposable owned clone; discard it when a loop refuses. */
+    bool moveStaged(const std::function<bool(RS_Entity&)>& moveLoop);
     void rotate(const RS_Vector& center, double angle) override;
     void rotate(const RS_Vector& center, const RS_Vector& angleVector) override;
     /** Rotate a disposable owned clone; discard it when a loop refuses. */

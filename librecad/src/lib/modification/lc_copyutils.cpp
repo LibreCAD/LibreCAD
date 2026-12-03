@@ -990,7 +990,10 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
         staged = std::move(prepared.entity);
     } else {
         staged.reset(source.clone());
-        staged->move(-ref);
+        if (!staged || !LC_OffsetCurveTransform::moveStagedEntity(*staged, -ref)) {
+            RS_DEBUG->print(RS_Debug::D_WARNING, "LC_CopyUtils::copy: move transform refused");
+            return false;
+        }
     }
     RS_Entity* clone = staged.get();
 
@@ -1319,7 +1322,10 @@ void LC_CopyUtils::paste(const RS_PasteData& data, RS_Graphic* graphic, LC_Docum
                 RS_DEBUG->print(RS_Debug::D_WARNING, "LC_CopyUtils::paste: rotation transform refused");
                 continue;
             }
-            clone->move(data.insertionPoint);
+            if (!LC_OffsetCurveTransform::moveStagedEntity(*clone, data.insertionPoint)) {
+                RS_DEBUG->print(RS_Debug::D_WARNING, "LC_CopyUtils::paste: move transform refused");
+                continue;
+            }
         }
         if (e->rtti() == RS2::EntityInsert &&
             !canPublishInsertTo(static_cast<const RS_Insert&>(*e), *graphic, disabledCache,

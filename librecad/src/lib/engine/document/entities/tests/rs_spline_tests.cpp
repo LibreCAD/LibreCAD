@@ -3748,6 +3748,110 @@ TEST_CASE("Staged shear propagates spline tolerance refusal through owned groups
   CHECK(samePointBits(line->getEndpoint(), end));
 }
 
+TEST_CASE("Spline move preflights overflow and preserves aliased offsets",
+          "[RS_Spline][move][staging]") {
+  SECTION("overflow and invalid offset leave source and display unchanged") {
+    RS_SplineData data{1, false};
+    data.controlPoints = {{0,0}, {1e308,1}};
+    data.knotslist = {0,0,1,1}; data.weights = {1,1};
+    data.fitPoints = {{0,0}, {1e308,1}};
+    data.fitStartTangent = {1,2}; data.fitEndTangent = {2,3};
+    data.fitTangentsConstrained = true; data.fitTolerance = .25;
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.hasCurrentFitDefinition());
+    const auto before = spline.getData();
+    const auto* child = spline.entityAt(0);
+    const auto minimum = spline.getMin(), maximum = spline.getMax();
+    CHECK_FALSE(spline.tryMove({1e308,0}));
+    CHECK(sameSplineDataBits(spline.getData(), before));
+    CHECK(spline.hasCurrentFitDefinition());
+    CHECK(spline.entityAt(0) == child);
+    CHECK(samePointBits(spline.getMin(), minimum));
+    CHECK(samePointBits(spline.getMax(), maximum));
+    CHECK_FALSE(spline.tryMove({NAN,0}));
+    spline.move({1e308,0});
+    CHECK(sameSplineDataBits(spline.getData(), before));
+    CHECK(spline.entityAt(0) == child);
+  }
+  SECTION("a finite translation cannot collapse a nonconstant net") {
+    RS_SplineData data{1, false};
+    data.controlPoints = {{0,0}, {1,0}};
+    data.knotslist = {0,0,1,1}; data.weights = {1,1};
+    data.fitPoints = data.controlPoints;
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.hasCurrentFitDefinition());
+    const auto before = spline.getData();
+    const auto* child = spline.entityAt(0);
+    CHECK_FALSE(spline.tryMove({1e16,0}));
+    CHECK(sameSplineDataBits(spline.getData(), before));
+    CHECK(spline.hasCurrentFitDefinition());
+    CHECK(spline.entityAt(0) == child);
+    spline.move({1e16,0});
+    CHECK(sameSplineDataBits(spline.getData(), before));
+    // A genuinely constant input remains a valid move.
+    data.controlPoints = {{0,0}, {0,0}};
+    data.fitPoints = data.controlPoints;
+    RS_Spline constant{nullptr, data};
+    CHECK(constant.tryMove({1e16,0}));
+    CHECK(constant.getData().controlPoints[0].x == 1e16);
+  }
+  SECTION("the displacement can alias the first stored control point") {
+    RS_SplineData data{1, false};
+    data.controlPoints = {{2,3}, {4,5}};
+    data.knotslist = {0,0,1,1}; data.weights = {1,1};
+    data.fitPoints = {{2,3}, {4,5}}; data.fitTolerance = .25;
+    data.fitTangentsConstrained = true; data.fitStartTangent = {1,2}; data.fitEndTangent = {3,4};
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.tryMove(spline.getData().controlPoints.front()));
+    CHECK(spline.getData().controlPoints[0] == RS_Vector(4,6));
+    CHECK(spline.getData().controlPoints[1] == RS_Vector(6,8));
+    CHECK(spline.getData().fitPoints[0] == RS_Vector(4,6));
+    CHECK(spline.getData().fitPoints[1] == RS_Vector(6,8));
+    CHECK(spline.getData().fitStartTangent == data.fitStartTangent);
+    CHECK(spline.getData().fitEndTangent == data.fitEndTangent);
+    CHECK(spline.getData().fitTolerance == data.fitTolerance);
+    CHECK(spline.hasCurrentFitDefinition());
+  }
+}
+
+TEST_CASE("Staged spline move refusal preserves the source and sibling",
+          "[RS_Spline][move][staging]") {
+  namespace tx = LC_OffsetCurveTransform;
+  RS_SplineData data{1, false};
+  data.controlPoints = {{0,0}, {1e308,1}};
+  data.knotslist = {0,0,1,1}; data.weights = {1,1};
+  RS_EntityContainer source{nullptr};
+  auto* line = new RS_Line(&source, {0,0}, {1,2});
+  auto* spline = new RS_Spline(&source, data);
+  source.addEntity(line); source.addEntity(spline);
+  const auto before = spline->getData();
+  const auto start = line->getStartpoint(), end = line->getEndpoint();
+  auto rejected = tx::prepare(source, {tx::Step::move({1e308,0})});
+  CHECK_FALSE(rejected); CHECK_FALSE(rejected.entity);
+  CHECK(sameSplineDataBits(spline->getData(), before));
+  CHECK(samePointBits(line->getStartpoint(), start));
+  CHECK(samePointBits(line->getEndpoint(), end));
+  struct Access final : RS_Modification { using RS_Modification::getTransformedClone; };
+  const std::unique_ptr<RS_Entity> modified{Access::getTransformedClone(
+      false, spline, {tx::Step::move({1e308,0})}, false)};
+  CHECK_FALSE(modified);
+  CHECK(sameSplineDataBits(spline->getData(), before));
+
+  RS_SplineData shortData{1, false};
+  shortData.controlPoints = {{0,0}, {1,0}};
+  shortData.knotslist = {0,0,1,1}; shortData.weights = {1,1};
+  RS_EntityContainer shortGroup{nullptr};
+  auto* shortLine = new RS_Line(&shortGroup, {0,1}, {1,1});
+  auto* shortSpline = new RS_Spline(&shortGroup, shortData);
+  shortGroup.addEntity(shortLine); shortGroup.addEntity(shortSpline);
+  const auto shortBefore = shortSpline->getData();
+  const auto lineBefore = shortLine->getStartpoint();
+  auto collapsed = tx::prepare(shortGroup, {tx::Step::move({1e16,0})});
+  CHECK_FALSE(collapsed); CHECK_FALSE(collapsed.entity);
+  CHECK(sameSplineDataBits(shortSpline->getData(), shortBefore));
+  CHECK(samePointBits(shortLine->getStartpoint(), lineBefore));
+}
+
 TEST_CASE("Staged rotation propagates spline refusal through owned groups",
           "[RS_Spline][fitpoints][rotation-tolerance][staging]") {
   namespace tx = LC_OffsetCurveTransform;

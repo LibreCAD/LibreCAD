@@ -47,6 +47,7 @@
 #include "rs_mtext.h"
 #include "lc_insert_transform.h"
 #include "lc_copyutils.h"
+#include "lc_documentinvariants.h"
 #include "lc_dimstyle.h"
 #include "lc_linetype.h"
 #include "lc_selectedset.h"
@@ -1257,4 +1258,46 @@ TEST_CASE("INSERT source edits retain nested glyph block expansion",
     CHECK(result->entityAt(0)->getStartpoint() == RS_Vector{6, 9});
     CHECK(result->entityAt(0)->getEndpoint() == RS_Vector{8, 11});
     CHECK(result->getParent() == &insert);
+}
+
+TEST_CASE("Clipboard spline moves refuse overflow while accepting an independent sibling",
+          "[copy][paste][spline][move-refusal]") {
+    REQUIRE(lc::test::application());
+    RS_Graphic source; source.initForNewDocument();
+    RS_SplineData data{1, false};
+    data.controlPoints = {{1e308, 0}, {1e308 + 1e293, 1}};
+    data.knotslist = {0,0,1,1}; data.weights = {1,1};
+    data.fitPoints = data.controlPoints; data.fitTolerance = .25;
+    auto* spline = new RS_Spline(&source, data); source.addEntity(spline);
+    const auto fingerprint = RS_Spline::geometryFingerprint(spline->getData());
+    SECTION("copy reference translation") {
+        auto* sibling = new RS_Line(&source, {-1e308, 0}, {-1e308 + 1e293, 1});
+        source.addEntity(sibling); source.select(QList<RS_Entity*>{spline, sibling}, true);
+        QList<RS_Entity*> selection{spline, sibling};
+        const auto copied = LC_CopyUtils::copy({-1e308,0}, selection, &source);
+        REQUIRE(copied.size() == 1); CHECK(copied.front() == sibling);
+        auto* clipboard = RS_Clipboard::instance()->getGraphic(); REQUIRE(clipboard);
+        REQUIRE(clipboard->count() == 1);
+        CHECK(clipboard->entityAt(0)->rtti() == RS2::EntityLine);
+    }
+    SECTION("paste insertion translation") {
+        auto* sibling = new RS_Line(&source, {0,0}, {1,1});
+        source.addEntity(sibling); source.select(QList<RS_Entity*>{spline, sibling}, true);
+        QList<RS_Entity*> selection{spline, sibling};
+        REQUIRE(LC_CopyUtils::copy({0,0}, selection, &source).size() == 2);
+        auto* clipboard = RS_Clipboard::instance()->getGraphic(); REQUIRE(clipboard);
+        REQUIRE(clipboard->count() == 2);
+        RS_Graphic destination; destination.initForNewDocument();
+        lc::test::TestGraphicView view;
+        destination.undoableModify(view.getViewPort(), [&](LC_DocumentModificationBatch& ctx) {
+            LC_CopyUtils::paste(LC_CopyUtils::RS_PasteData{{1e308,0}}, &destination, ctx);
+            ctx.dontSetActiveLayerAndPen();
+            return true;
+        });
+        REQUIRE(destination.count() == 1);
+        CHECK(destination.entityAt(0)->rtti() == RS2::EntityLine);
+        CHECK(clipboard->count() == 2);
+    }
+    CHECK(RS_Spline::geometryFingerprint(spline->getData()) == fingerprint);
+    CHECK(spline->hasCurrentFitDefinition());
 }

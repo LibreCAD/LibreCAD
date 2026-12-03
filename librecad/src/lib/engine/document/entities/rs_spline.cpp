@@ -1281,16 +1281,44 @@ RS_Vector RS_Spline::doGetNearestDist(const double distance, const RS_Vector &co
  * Copy vector arguments because they may alias points that change in the loops below.
  */
 void RS_Spline::move(const RS_Vector &offset) {
-  const bool preserveFitDefinition = hasCurrentFitDefinition();
+  if (!tryMove(offset))
+    RS_DEBUG->print(RS_Debug::D_WARNING, "Spline move refused: invalid or unrepresentable geometry");
+}
+
+bool RS_Spline::tryMove(const RS_Vector &offset) {
+  if (rtti() == RS2::EntityOffsetCurve || !offset.valid ||
+      !std::isfinite(offset.x) || !std::isfinite(offset.y) || !std::isfinite(offset.z)) return false;
+  // The argument can alias a control or fit point: retain the exact value
+  // while preflighting and applying the same additions to every stored point.
   const RS_Vector displacement = offset;
-  for (auto &cp : m_data.controlPoints) {
-      cp += displacement;
+  const auto finiteMoved = [&](const RS_Vector &point) {
+    return std::isfinite(point.x) && std::isfinite(point.y) && std::isfinite(point.z) &&
+           std::isfinite(point.x + displacement.x) &&
+           std::isfinite(point.y + displacement.y) &&
+           std::isfinite(point.z + displacement.z);
+  };
+  if (!std::all_of(m_data.controlPoints.begin(), m_data.controlPoints.end(), finiteMoved) ||
+      !std::all_of(m_data.fitPoints.begin(), m_data.fitPoints.end(), finiteMoved)) return false;
+  // A finite translation can still erase the entire control net when small
+  // differences round away at a large origin. Preserve existing constant
+  // splines, but refuse to collapse an originally nonconstant net to a point.
+  if (!m_data.controlPoints.empty()) {
+    const RS_Vector first = m_data.controlPoints.front();
+    const RS_Vector moved = first + displacement;
+    bool distinct = false, movedDistinct = false;
+    for (const auto &point : m_data.controlPoints) {
+      distinct = distinct || point.x != first.x || point.y != first.y || point.z != first.z;
+      movedDistinct = movedDistinct || point.x + displacement.x != moved.x ||
+                      point.y + displacement.y != moved.y || point.z + displacement.z != moved.z;
+    }
+    if (distinct && !movedDistinct) return false;
   }
-  for (auto &fp : m_data.fitPoints) {
-      fp += displacement;
-  }
+  const bool preserveFitDefinition = hasCurrentFitDefinition();
+  for (auto &cp : m_data.controlPoints) cp += displacement;
+  for (auto &fp : m_data.fitPoints) fp += displacement;
   updateFitDefinitionFreshnessAfterTransform(preserveFitDefinition);
   update();
+  return true;
 }
 
 void RS_Spline::rotate(const RS_Vector &center, const double angle) {

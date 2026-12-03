@@ -10,7 +10,7 @@ class RS_Entity;
 struct LC_InsertTransform;
 struct LC_InsertTransformParts;
 
-// Check exact built-in lines, points, arcs, circles and ellipses through
+// Check exact built-in lines, points, arcs, circles, ellipses and ordinary splines through
 // INSERT expansion's decomposed transform sequence, including conic
 // conversion. Other types retain their existing behavior.
 [[nodiscard]] bool lcInsertPrimitiveTransformFinite(const RS_Entity& entity,

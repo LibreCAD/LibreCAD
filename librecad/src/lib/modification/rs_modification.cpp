@@ -1074,7 +1074,9 @@ RS_Entity* RS_Modification::getTransformedClone(const bool preview, const RS_Ent
     for (std::size_t i = 0; i < steps.size(); ++i) {
         const auto& step = steps[i];
         switch (step.kind) {
-        case Kind::Move: clone->move(step.first); break;
+        case Kind::Move:
+            if (!offsetTx::moveStagedEntity(*clone, step.first)) return nullptr;
+            break;
         case Kind::Rotate:
             if (!offsetTx::rotateStagedEntity(*clone, step.first, step.scalar)) return nullptr;
             break;

@@ -77,6 +77,8 @@ Result prepare(const RS_Entity &source, const Steps &steps, bool forcePlain = fa
 bool needsStaging(const RS_Entity &source);
 /** Reject unsafe hatch ownership before invoking a clone that rebuilds loops. */
 bool canCloneOwnedHatches(const RS_Entity &source);
+/** Move an owned disposable clone; discard it if this returns false. */
+bool moveStagedEntity(RS_Entity &entity, const RS_Vector &offset);
 /** Scale an owned disposable clone; discard it if this returns false. */
 bool scaleStagedEntity(RS_Entity &entity, const RS_Vector &center, const RS_Vector &factor);
 /** Rotate an owned disposable clone; discard it if this returns false. */

@@ -240,8 +240,10 @@ public:
 
 
 
-  /** Move by offset */
+  /** Move by offset; leave the spline unchanged if transformed coordinates overflow. */
   void move(const RS_Vector &offset) override;
+  /** Move an ordinary spline, reporting invalid or unrepresentable geometry. */
+  bool tryMove(const RS_Vector &offset);
 
   /** Rotate by angle */
   void rotate(const RS_Vector &center, double angle) override;

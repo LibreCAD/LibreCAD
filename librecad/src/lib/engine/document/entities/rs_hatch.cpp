@@ -1036,6 +1036,16 @@ void RS_Hatch::move(const RS_Vector& offset) {
     update();
 }
 
+bool RS_Hatch::moveStaged(const std::function<bool(RS_Entity&)>& moveLoop) {
+    if (!isOwner() || !moveLoop) return false;
+    for (RS_Entity* en : std::as_const(*this)) {
+        if (en && en->isContainer() && !moveLoop(*en)) return false;
+    }
+    m_needOptimization = true;
+    update();
+    return true;
+}
+
 void RS_Hatch::rotate(const RS_Vector& center, const double angle) {
     rotate(center, RS_Vector{angle});
 }

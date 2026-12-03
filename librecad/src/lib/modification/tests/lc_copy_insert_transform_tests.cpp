@@ -1084,7 +1084,7 @@ TEST_CASE("INSERT copy rejects a borrowed deleted nested hatch without affecting
     hatch->clear();
 }
 
-TEST_CASE("INSERT copy refuses a failed name collision after adding a layer",
+TEST_CASE("INSERT copy preflights a colliding spline before importing its layer",
           "[copy][insert][staging]") {
     Drawing firstSource;
     firstSource.addBlock("Collision", [](RS_Block& block) {
@@ -1109,17 +1109,28 @@ TEST_CASE("INSERT copy refuses a failed name collision after adding a layer",
     secondSource.m_graphic.addEntity(later);
     firstSource.m_graphic.select(QList<RS_Entity*>{accepted}, true);
     secondSource.m_graphic.select(QList<RS_Entity*>{refused, later}, true);
+    QList<RS_Entity*> refusedSelection{accepted, refused};
+    const auto firstCopy = LC_CopyUtils::copy({0, 0}, refusedSelection, &firstSource.m_graphic);
+    REQUIRE(firstCopy.size() == 1);
+    CHECK(firstCopy.front() == accepted);
+    auto* firstClipboard = RS_Clipboard::instance()->getGraphic();
+    REQUIRE(firstClipboard);
+    CHECK(firstClipboard->count() == 1);
+    CHECK(firstClipboard->findLayer("OnlySecond") == nullptr);
+
     QList<RS_Entity*> selection{accepted, refused, later};
     const auto copied = LC_CopyUtils::copy({0, 0}, selection, &firstSource.m_graphic);
-    REQUIRE(copied.size() == 1);
-    CHECK(copied.front() == accepted);
+    REQUIRE(copied.size() == 2);
+    CHECK(copied.contains(accepted));
+    CHECK_FALSE(copied.contains(refused));
+    CHECK(copied.contains(later));
     CHECK(refused->entityAt(0) == oldChild);
     CHECK_FALSE(refused->isDeleted());
     CHECK_FALSE(later->isDeleted());
     auto* clipboard = RS_Clipboard::instance()->getGraphic();
-    REQUIRE(clipboard->count() == 1);
+    REQUIRE(clipboard->count() == 2);
     CHECK(clipboard->findBlock("Collision") != nullptr);
-    // Transfer listeners may have observed this layer; refusal retains it.
+    // The independent accepted sibling imports its own layer afterward.
     CHECK(clipboard->findLayer("OnlySecond") != nullptr);
     const auto* result = dynamic_cast<const RS_Insert*>(clipboard->entityAt(0));
     REQUIRE(result);
@@ -1206,7 +1217,7 @@ TEST_CASE("INSERT copy accepts a wide shallow block graph",
     CHECK(insert->count() == 0);
 }
 
-TEST_CASE("INSERT copy refuses later entities after a failed table transfer",
+TEST_CASE("INSERT copy preflight permits later valid definitions and siblings",
           "[copy][insert][staging]") {
     Drawing first;
     first.addBlock("Shared", [](RS_Block& block) {
@@ -1236,13 +1247,28 @@ TEST_CASE("INSERT copy refuses later entities after a failed table transfer",
     first.m_graphic.select(QList<RS_Entity*>{accepted}, true);
     second.m_graphic.select(QList<RS_Entity*>{refused}, true);
     third.m_graphic.select(QList<RS_Entity*>{later, independent}, true);
+    QList<RS_Entity*> refusedSelection{accepted, refused};
+    const auto firstCopy = LC_CopyUtils::copy({0, 0}, refusedSelection, &first.m_graphic);
+    REQUIRE(firstCopy.size() == 1);
+    CHECK(firstCopy.front() == accepted);
+    auto* firstClipboard = RS_Clipboard::instance()->getGraphic();
+    REQUIRE(firstClipboard);
+    CHECK(firstClipboard->count() == 1);
+    CHECK(firstClipboard->findBlock("Rejected") == nullptr);
+
     QList<RS_Entity*> selection{accepted, refused, later, independent};
     const auto copied = LC_CopyUtils::copy({0, 0}, selection, &first.m_graphic);
-    REQUIRE(copied.size() == 1);
-    CHECK(copied.front() == accepted);
+    REQUIRE(copied.size() == 3);
+    CHECK(copied.contains(accepted)); CHECK_FALSE(copied.contains(refused));
+    CHECK(copied.contains(later)); CHECK(copied.contains(independent));
     auto* clipboard = RS_Clipboard::instance()->getGraphic();
-    REQUIRE(clipboard->count() == 1);
-    CHECK(clipboard->findBlock("Rejected") != nullptr);
+    REQUIRE(clipboard->count() == 3);
+    auto* copiedBlock = clipboard->findBlock("Rejected");
+    REQUIRE(copiedBlock);
+    REQUIRE(copiedBlock->count() == 1);
+    const auto* copiedLine = dynamic_cast<const RS_Line*>(copiedBlock->entityAt(0));
+    REQUIRE(copiedLine);
+    CHECK(copiedLine->getEndpoint() == RS_Vector(9, 0));
     CHECK_FALSE(refused->isDeleted());
     CHECK_FALSE(later->isDeleted());
     CHECK_FALSE(independent->isDeleted());
@@ -2883,4 +2909,111 @@ TEST_CASE("Paste rejects nondegenerate conic radii lost to scale underflow",
             }
         }
     }
+}
+
+TEST_CASE("Paste preflights destination-winning ordinary spline leaf transforms",
+          "[copy][paste][insert][staging][destination-graph][leaf-spline]") {
+    for (int scenario = 0; scenario != 6; ++scenario) {
+        CAPTURE(scenario);
+        const bool accepted = scenario == 2;
+        RS_SplineData winnerData{1, false};
+        const double x = scenario == 1 || scenario == 4 ? std::numeric_limits<double>::max() * 0.6 :
+                         scenario == 3 ? std::numeric_limits<double>::max() * 0.4 : 1.0;
+        winnerData.controlPoints = scenario == 5
+            ? std::vector<RS_Vector>{{1e16, 0}, {1e16 + 2, 0}}
+            : std::vector<RS_Vector>{{x, 0}, {x, 2}};
+        winnerData.knotslist = {0, 0, 1, 1};
+        winnerData.weights = {1, 1};
+        winnerData.fitPoints = winnerData.controlPoints;
+        winnerData.fitTolerance = scenario == 0 ? std::numeric_limits<double>::max() : 0.125;
+        Drawing destination;
+        auto* winner = new RS_Block(&destination.m_graphic,
+            RS_BlockData("SplineLeafWinner", {0, 0}, false));
+        destination.m_graphic.addBlock(winner);
+        auto* winningSpline = new RS_Spline(winner, winnerData);
+        winner->addEntity(winningSpline);
+        REQUIRE(winningSpline->validate());
+        const auto beforeFingerprint = RS_Spline::geometryFingerprint(winningSpline->getData());
+        const auto beforeChildren = winningSpline->count();
+        {
+            Drawing source;
+            source.addBlock("SplineLeafWinner", [](RS_Block& block) {
+                RS_SplineData d{1, false};
+                d.controlPoints = {{1, 0}, {1, 2}};
+                d.knotslist = {0, 0, 1, 1}; d.weights = {1, 1};
+                d.fitPoints = d.controlPoints; d.fitTolerance = 0.125;
+                block.addEntity(new RS_Spline(&block, d));
+            });
+            source.addBlock("SplineLeafContainer", [scenario](RS_Block& block) {
+                block.addEntity(new RS_Insert(&block,
+                    RS_InsertData("SplineLeafWinner", {0, 0},
+                        scenario == 3 ? RS_Vector{-2, 2} : scenario >= 4 ? RS_Vector{1, 1} : RS_Vector{2, 2},
+                        0, 1, 1, {0, 0})));
+            });
+            auto* selected = source.addInsert("SplineLeafContainer", {0, 0}, 0);
+            REQUIRE(selected->count() == 1);
+            auto* sibling = new RS_Line(&source.m_graphic, {10, 0}, {11, 0});
+            source.m_graphic.addEntity(sibling);
+            source.copy({selected, sibling});
+            REQUIRE(RS_Clipboard::instance()->getGraphic()->count() == 2);
+        }
+        const auto blocks = destination.m_graphic.countBlocks();
+        const auto layers = destination.m_graphic.countLayers();
+        destination.paste(LC_CopyUtils::RS_PasteData(
+            scenario == 4 ? RS_Vector{std::numeric_limits<double>::max() * 0.6, 0} :
+            scenario == 5 ? RS_Vector{1e17, 0} : RS_Vector{0, 0}, 1, 0));
+        REQUIRE(destination.live(RS2::EntityLine).size() == 1);
+        CHECK(destination.m_graphic.findBlock("SplineLeafWinner") == winner);
+        CHECK(destination.m_graphic.countLayers() == layers);
+        CHECK(RS_Spline::geometryFingerprint(winningSpline->getData()) == beforeFingerprint);
+        CHECK(winningSpline->count() == beforeChildren);
+        if (!accepted) {
+            CHECK(destination.live(RS2::EntityInsert).isEmpty());
+            CHECK(destination.m_graphic.findBlock("SplineLeafContainer") == nullptr);
+            CHECK(destination.m_graphic.countBlocks() == blocks);
+        } else {
+            const auto inserts = destination.live(RS2::EntityInsert);
+            REQUIRE(inserts.size() == 1);
+            auto* inserted = dynamic_cast<RS_Insert*>(inserts.front()); REQUIRE(inserted);
+            REQUIRE(inserted->count() == 1);
+            auto* leaf = dynamic_cast<RS_Spline*>(inserted->entityAt(0)); REQUIRE(leaf);
+            REQUIRE(leaf->getData().controlPoints.size() == 2);
+            CHECK(leaf->getData().controlPoints.front().x == 2.0);
+            CHECK(leaf->getData().controlPoints.back().y == 4.0);
+            CHECK(leaf->getData().fitTolerance == 0.25);
+            CHECK(destination.m_graphic.countBlocks() == blocks + 1);
+        }
+        REQUIRE(destination.m_graphic.undo());
+        CHECK(destination.live(RS2::EntityLine).isEmpty());
+        CHECK(destination.live(RS2::EntityInsert).isEmpty());
+        REQUIRE(destination.m_graphic.redo());
+        CHECK(destination.live(RS2::EntityLine).size() == 1);
+        CHECK(destination.live(RS2::EntityInsert).size() == (accepted ? 1 : 0));
+        CHECK(RS_Spline::geometryFingerprint(winningSpline->getData()) == beforeFingerprint);
+    }
+}
+
+TEST_CASE("INSERT refresh preserves its spline cache when leaf tolerance transport refuses",
+          "[copy][insert][staging][leaf-spline]") {
+    Drawing drawing;
+    RS_Spline* original = nullptr;
+    drawing.addBlock("RefreshSplineLeaf", [&](RS_Block& block) {
+        RS_SplineData d{1, false};
+        d.controlPoints = {{1, 0}, {1, 2}};
+        d.knotslist = {0, 0, 1, 1}; d.weights = {1, 1};
+        d.fitPoints = d.controlPoints; d.fitTolerance = 0.125;
+        original = new RS_Spline(&block, d);
+        block.addEntity(original);
+    });
+    auto* insert = drawing.addInsert("RefreshSplineLeaf", {0, 0}, 0, {2, 2});
+    REQUIRE(insert->count() == 1);
+    auto* oldChild = insert->entityAt(0);
+    const auto oldMin = insert->getMin(), oldMax = insert->getMax();
+    const auto oldFingerprint = RS_Spline::geometryFingerprint(static_cast<RS_Spline*>(oldChild)->getData());
+    original->getData().fitTolerance = std::numeric_limits<double>::max();
+    CHECK_FALSE(insert->tryRefresh());
+    REQUIRE(insert->count() == 1);
+    CHECK(insert->entityAt(0) == oldChild);
+    CHECK(RS_Spline::geometryFingerprint(static_cast<RS_Spline*>(oldChild)->getData()) == oldFingerprint);
+    CHECK(insert->getMin() == oldMin); CHECK(insert->getMax() == oldMax);
 }

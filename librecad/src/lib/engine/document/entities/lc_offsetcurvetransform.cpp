@@ -265,7 +265,12 @@ bool prepareMirror(Step &step) {
 
 bool apply(RS_Entity &entity, const Step &step) {
     switch (step.kind) {
-    case Step::Kind::Move: entity.move(step.first); break;
+    case Step::Kind::Move:
+        if (dynamic_cast<LC_OffsetCurve *>(&entity)) {
+            entity.move(step.first);
+            break;
+        }
+        return LC_OffsetCurveTransform::moveStagedEntity(entity, step.first);
     case Step::Kind::Rotate:
         // The native path is compared with its independently transformed plain
         // cache by prepare(); all ordinary clones require explicit status.
@@ -309,6 +314,65 @@ Refusal applyTree(RS_Entity &entity, const Step &step) {
     }
     return Refusal::None;
 }
+}
+
+bool LC_OffsetCurveTransform::moveStagedEntity(RS_Entity &entity, const RS_Vector &offset) {
+    if (!offset.valid || !std::isfinite(offset.x) || !std::isfinite(offset.y) || !std::isfinite(offset.z)) return false;
+    const RS_Vector displacement = offset;
+    std::size_t visits = 0;
+    std::unordered_set<const RS_Entity *> seen;
+    const auto move = [&](auto &&self, RS_Entity &item, unsigned depth) -> bool {
+        if (++visits > MaximumEntities || depth > MaximumDepth || !seen.insert(&item).second) return false;
+        if (dynamic_cast<LC_OffsetCurve *>(&item)) return false;
+        if (auto *spline = dynamic_cast<RS_Spline *>(&item)) {
+            if (typeid(item) != typeid(RS_Spline)) return false;
+            return spline->tryMove(displacement);
+        }
+        if (typeid(item) == typeid(RS_Hatch)) {
+            return static_cast<RS_Hatch &>(item).moveStaged([&](RS_Entity &loop) {
+                return self(self, loop, depth + 1);
+            });
+        }
+        if (auto *container = dynamic_cast<RS_EntityContainer *>(&item)) {
+            if (typeid(item) == typeid(RS_EntityContainer)) {
+                if (!container->isOwner()) return false;
+                for (auto *child : *container)
+                    if (child && !self(self, *child, depth + 1)) return false;
+                container->calculateBorders();
+                return true;
+            }
+            if (auto *insert = dynamic_cast<RS_Insert *>(&item)) {
+                insert->move(displacement);
+                return insert->lastSourceEditSucceeded();
+            }
+            // Specialized containers may have metadata or regeneration
+            // behavior of their own; only use their virtual move when none of
+            // their directly moved descendants needs a status-bearing spline move.
+            if (!container->isOwner()) return false;
+            struct Pending { const RS_Entity *entity; unsigned depth; };
+            std::vector<Pending> pending;
+            if (container->size() > MaximumEntities - visits) return false;
+            for (const auto *child : *container) if (child) pending.push_back({child, depth + 1});
+            while (!pending.empty()) {
+                const auto node = pending.back(); pending.pop_back();
+                if (++visits > MaximumEntities || node.depth > MaximumDepth ||
+                    !seen.insert(node.entity).second) return false;
+                // An INSERT performs its own source edit instead of directly
+                // moving descendants; preserve legacy specialized-container
+                // behavior such as font-owned glyph INSERTs.
+                if (dynamic_cast<const RS_Insert *>(node.entity)) continue;
+                if (dynamic_cast<const RS_Spline *>(node.entity)) return false;
+                if (const auto *nested = dynamic_cast<const RS_EntityContainer *>(node.entity)) {
+                    if (!nested->isOwner() || nested->size() > MaximumEntities - visits ||
+                        pending.size() > MaximumEntities - visits - nested->size()) return false;
+                    for (const auto *child : *nested) if (child) pending.push_back({child, node.depth + 1});
+                }
+            }
+        }
+        item.move(displacement);
+        return true;
+    };
+    return move(move, entity, 0);
 }
 
 bool LC_OffsetCurveTransform::scaleStagedEntity(RS_Entity &entity,
