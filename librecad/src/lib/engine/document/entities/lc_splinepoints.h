@@ -120,8 +120,11 @@ public:
 
     /** True only when retained fit points and endpoint tangents match this curve. */
     bool fitTangentsMatchCurve() const;
-    // Limit the interior fit-point/segment comparisons. Reports exhaustion
-    // separately from a mismatch; existing unbounded callers are unchanged.
+    // Preflight distinct interior fit-point/segment pairs against the
+    // caller's limit; report exhaustion separately from mismatch. Both
+    // overloads also cap each input vector, the derived segment scan, and
+    // repeated certification work separately at 1,048,576 units. An
+    // unproved match is refused without changing the source.
     bool fitTangentsMatchCurve(std::size_t maxPointSegmentChecks, bool& limitExceeded) const;
     static bool fitTangentChecksWithinBudget(std::size_t fitPoints, std::size_t segments,
                                              std::size_t budget) noexcept;

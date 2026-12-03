@@ -1342,3 +1342,255 @@ TEST_CASE("LC_SplinePoints mirror preserves ambient rounding mode and raised fla
     CHECK((afterFlags & beforeFlags) == beforeFlags);
     CHECK(std::fegetround() == originalRounding);
 }
+
+TEST_CASE("LC_SplinePoints certifies XYZ distance at fit tolerance boundaries",
+          "[spline][LC_SplinePoints][fit-tangents][certificate]") {
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{0, 0}, {0.5, 0}, {1, 0}};
+    data.fitTolerance = 1e-8;
+    LC_SplinePoints spline{nullptr, data};
+    auto& fit = spline.getData();
+    fit.controlPoints = {{0, 0}, {1, 0}};
+    fit.fitTangentsConstrained = true;
+    fit.fitStartTangent = fit.fitEndTangent = {1, 0};
+    const auto tiny = std::numeric_limits<double>::denorm_min();
+    const auto tolerance = fit.fitTolerance;
+    SECTION("an endpoint at tolerance is accepted but extra Z is outside") {
+        fit.splinePoints.front() = {0, tolerance, 0};
+        CHECK(spline.fitTangentsMatchCurve());
+        fit.splinePoints.front().z = tiny;
+        const auto before = fit.splinePoints;
+        CHECK_FALSE(spline.fitTangentsMatchCurve());
+        CHECK(fit.splinePoints == before);
+    }
+    SECTION("an interior point is certified on the represented segment") {
+        fit.splinePoints[1] = {0.5, tolerance, 0};
+        bool exhausted = true;
+        CHECK(spline.fitTangentsMatchCurve(1, exhausted));
+        CHECK_FALSE(exhausted);
+        fit.splinePoints[1].z = tiny;
+        const auto before = fit.splinePoints;
+        CHECK_FALSE(spline.fitTangentsMatchCurve(1, exhausted));
+        CHECK_FALSE(exhausted);
+        CHECK(fit.splinePoints == before);
+        CHECK_FALSE(spline.fitTangentsMatchCurve(0, exhausted));
+        CHECK(exhausted);
+    }
+}
+
+TEST_CASE("LC_SplinePoints certifies fit samples across multiple quadratic segments",
+          "[spline][LC_SplinePoints][fit-tangents][certificate][multi-segment]") {
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{0, 0}, {0.75, 0.875}, {2.25, -0.25}, {3, 0}};
+    data.fitTolerance = 1e-8;
+    LC_SplinePoints spline{nullptr, data};
+    auto& fit = spline.getData();
+    fit.controlPoints = {{0, 0}, {1, 2}, {2, -1}, {3, 0}};
+    fit.fitTangentsConstrained = true;
+    fit.fitStartTangent = {1, 2};
+    fit.fitEndTangent = {1, 1};
+    // Quadratic midpoint values are computed independently from Bernstein
+    // coefficients; they lie on the two represented segments.
+    fit.splinePoints[1] = {0.875, 1.125};
+    fit.splinePoints[2] = {2.125, -0.375};
+    REQUIRE(spline.getSegmentCount() == 2);
+    bool exhausted = true;
+    CHECK(spline.fitTangentsMatchCurve(4, exhausted));
+    CHECK_FALSE(exhausted);
+    fit.splinePoints[1].y += 0.1;
+    CHECK_FALSE(spline.fitTangentsMatchCurve(4, exhausted));
+    CHECK_FALSE(exhausted);
+}
+
+TEST_CASE("LC_SplinePoints fit certification handles high origins and global work limits",
+          "[spline][LC_SplinePoints][fit-tangents][certificate][budget]") {
+    SECTION("large origin keeps an independently known quadratic sample") {
+        constexpr double origin = 1e16;
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{origin, origin}, {origin + 8192, origin + 8192},
+                             {origin + 16384, origin}};
+        data.fitTolerance = 1e-8;
+        LC_SplinePoints spline{nullptr, data};
+        auto& fit = spline.getData();
+        fit.controlPoints = {{origin, origin}, {origin + 8192, origin + 16384},
+                             {origin + 16384, origin}};
+        fit.fitTangentsConstrained = true;
+        fit.fitStartTangent = {1, 2};
+        fit.fitEndTangent = {1, -2};
+        bool exhausted = true;
+        CHECK(spline.fitTangentsMatchCurve(1, exhausted));
+        CHECK_FALSE(exhausted);
+        fit.splinePoints[1].y += 1024;
+        CHECK_FALSE(spline.fitTangentsMatchCurve(1, exhausted));
+        CHECK_FALSE(exhausted);
+    }
+    SECTION("endpoint-only input is capped before control-net scanning") {
+        constexpr std::size_t limit = std::size_t{1} << 20;
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0, 0}, {1, 0}};
+        data.fitTolerance = 1e-8;
+        LC_SplinePoints spline{nullptr, data};
+        auto& fit = spline.getData();
+        fit.controlPoints.assign(limit, {0, 0});
+        fit.controlPoints[1] = {1, 0};
+        fit.controlPoints[limit - 2] = {static_cast<double>(limit - 2), 0};
+        fit.controlPoints[limit - 1] = {static_cast<double>(limit - 1), 0};
+        fit.splinePoints.back() = fit.controlPoints.back();
+        fit.fitTangentsConstrained = true;
+        fit.fitStartTangent = fit.fitEndTangent = {1, 0};
+        bool exhausted = true;
+        CHECK(spline.fitTangentsMatchCurve(0, exhausted));
+        CHECK_FALSE(exhausted);
+        fit.controlPoints.emplace_back(static_cast<double>(limit), 0);
+        fit.splinePoints.back() = fit.controlPoints.back();
+        const auto* originalStorage = fit.controlPoints.data();
+        CHECK_FALSE(spline.fitTangentsMatchCurve(0, exhausted));
+        CHECK(exhausted);
+        CHECK(fit.controlPoints.size() == limit + 1);
+        CHECK(fit.controlPoints.data() == originalStorage);
+        CHECK((fit.controlPoints.front() == RS_Vector{0, 0}));
+        CHECK((fit.controlPoints.back() == RS_Vector{static_cast<double>(limit), 0}));
+    }
+    SECTION("fit-vector length is capped even when the point-span product fits") {
+        constexpr std::size_t limit = std::size_t{1} << 20;
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0, 0}, {1, 0}};
+        data.fitTolerance = 1e-8;
+        LC_SplinePoints spline{nullptr, data};
+        auto& fit = spline.getData();
+        fit.controlPoints = {{0, 0}, {1, 0}};
+        fit.splinePoints.assign(limit + 1, {0, 0});
+        fit.splinePoints.back() = {1, 0};
+        fit.fitTangentsConstrained = true;
+        fit.fitStartTangent = fit.fitEndTangent = {1, 0};
+        REQUIRE(LC_SplinePoints::fitTangentChecksWithinBudget(
+            fit.splinePoints.size(), spline.getSegmentCount(), limit));
+        const auto* originalStorage = fit.splinePoints.data();
+        bool exhausted = false;
+        CHECK_FALSE(spline.fitTangentsMatchCurve(std::numeric_limits<std::size_t>::max(), exhausted));
+        CHECK(exhausted);
+        CHECK(fit.splinePoints.size() == limit + 1);
+        CHECK(fit.splinePoints.data() == originalStorage);
+        CHECK((fit.splinePoints.back() == RS_Vector{1, 0}));
+    }
+    SECTION("the global operation preflight refuses before point-by-span work") {
+        LC_SplinePointsData data{false, false};
+        data.splinePoints = {{0, 0}, {1, 0}};
+        data.fitTolerance = 1e-8;
+        LC_SplinePoints spline{nullptr, data};
+        auto& fit = spline.getData();
+        fit.controlPoints.clear();
+        for (int i = 0; i < 1027; ++i) fit.controlPoints.emplace_back(i, 0);
+        fit.splinePoints.assign(1027, {0, 0});
+        fit.splinePoints.back() = {1026, 0};
+        fit.fitTangentsConstrained = true;
+        fit.fitStartTangent = fit.fitEndTangent = {1, 0};
+        REQUIRE(spline.getSegmentCount() == 1025);
+        const auto beforeControl = fit.controlPoints;
+        const auto beforeFit = fit.splinePoints;
+        bool exhausted = false;
+        CHECK_FALSE(spline.fitTangentsMatchCurve(std::numeric_limits<std::size_t>::max(), exhausted));
+        CHECK(exhausted);
+        CHECK_FALSE(spline.fitTangentsMatchCurve());
+        CHECK(fit.controlPoints == beforeControl);
+        CHECK(fit.splinePoints == beforeFit);
+    }
+}
+
+TEST_CASE("LC_SplinePoints bounds a nearly constant span at a 3D tolerance boundary",
+          "[spline][LC_SplinePoints][fit-tangents][certificate][boundary-hull]") {
+    const double tiny = std::numeric_limits<double>::denorm_min();
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{0, 0}, {0, 1e-8}, {1, 0}};
+    data.fitTolerance = 1e-8;
+    LC_SplinePoints spline{nullptr, data};
+    auto& fit = spline.getData();
+    // The first quadratic varies by one subnormal unit in x; it is not a
+    // constant segment. Both segments have z = 0 and y = 0 throughout.
+    fit.controlPoints = {{0, 0}, {tiny, 0}, {tiny, 0}, {1, 0}};
+    fit.fitTangentsConstrained = true;
+    fit.fitStartTangent = {0, 0};
+    fit.fitEndTangent = {1, 0};
+    bool exhausted = true;
+    CHECK(spline.fitTangentsMatchCurve(2, exhausted));
+    CHECK_FALSE(exhausted);
+    // The extra positive z makes every point farther than tolerance even
+    // though a rounded floating-point norm cannot distinguish that distance.
+    fit.splinePoints[1].z = tiny;
+    CHECK_FALSE(spline.fitTangentsMatchCurve(2, exhausted));
+    CHECK_FALSE(exhausted);
+}
+
+TEST_CASE("LC_SplinePoints fit verification refuses overflowing interior joins safely",
+          "[spline][LC_SplinePoints][fit-tangents][certificate][overflow]") {
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{0, 0}, {1, 0}, {0, 0}};
+    data.fitTolerance = 1e-8;
+    LC_SplinePoints spline{nullptr, data};
+    auto& fit = spline.getData();
+    const double m = std::numeric_limits<double>::max();
+    fit.controlPoints = {{0, 0}, {m * 0.25, 0}, {m * 0.6, 0}, {m * 0.75, 0},
+                         {m * 0.75, 0}, {m * 0.2, 0}, {0, 0}};
+    fit.fitTangentsConstrained = true;
+    fit.fitStartTangent = {1, 0};
+    fit.fitEndTangent = {-1, 0};
+    const auto beforeControl = fit.controlPoints;
+    const auto beforeFit = fit.splinePoints;
+    LC_SplinePointsSegment segment;
+    CHECK_FALSE(spline.tryGetSegment(2, segment));
+    bool exhausted = true;
+    bool matched = true;
+    CHECK_NOTHROW(matched = spline.fitTangentsMatchCurve(5, exhausted));
+    CHECK_FALSE(matched);
+    CHECK_FALSE(exhausted);
+    CHECK(fit.controlPoints == beforeControl);
+    CHECK(fit.splinePoints == beforeFit);
+}
+
+TEST_CASE("LC_SplinePoints certifies samples at a self-intersection",
+          "[spline][LC_SplinePoints][fit-tangents][certificate][loop]") {
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{0,0}, {1.25,1.5}, {1,10.0/9.0}, {0.75,1.5}, {2,0}};
+    data.fitTolerance = 1e-10;
+    LC_SplinePoints spline{nullptr, data};
+    auto& fit = spline.getData();
+    fit.controlPoints = {{0,0}, {2,2}, {0,2}, {2,0}};
+    fit.fitTangentsConstrained = true;
+    fit.fitStartTangent = {1,1};
+    fit.fitEndTangent = {1,-1};
+    REQUIRE(spline.getSegmentCount() == 2);
+    // The two independently derived quadratic pieces cross at (1, 10/9),
+    // with local parameters 1/3 and 2/3. This checks point proximity, not
+    // fit-sample ordering or which branch the author intended.
+    bool exhausted = true;
+    CHECK(spline.fitTangentsMatchCurve(6, exhausted));
+    CHECK_FALSE(exhausted);
+    fit.splinePoints[2].y += 0.2;
+    CHECK_FALSE(spline.fitTangentsMatchCurve(6, exhausted));
+    CHECK_FALSE(exhausted);
+}
+
+TEST_CASE("LC_SplinePoints reports actual interval-work exhaustion",
+          "[spline][LC_SplinePoints][fit-tangents][certificate][exhaustion][.slow]") {
+    constexpr double h = 1.0 / 16.0;
+    const double tiny = std::numeric_limits<double>::denorm_min();
+    LC_SplinePointsData data{false, false};
+    data.splinePoints = {{0,0}, {0.375 - 3*h, 0.140625 + 4*h, tiny}, {1,1}};
+    data.fitTolerance = 5*h;
+    LC_SplinePoints spline{nullptr, data};
+    auto& fit = spline.getData();
+    fit.controlPoints = {{0,0}, {0.5,0}, {1,1}};
+    fit.fitTangentsConstrained = true;
+    fit.fitStartTangent = {1,0};
+    fit.fitEndTangent = {1,2};
+    // Q(t)=(t,t^2). The xy distance is minimized uniquely at t=3/8
+    // (its derivative is 2t^3 + 7t/32 - 3/16, strictly increasing).
+    // There the xy distance equals 5/16; any positive z lies outside.
+    const auto beforeFit = fit.splinePoints;
+    const auto beforeControls = fit.controlPoints;
+    bool exhausted = false;
+    CHECK_FALSE(spline.fitTangentsMatchCurve(1, exhausted));
+    CHECK(exhausted);
+    CHECK(fit.splinePoints == beforeFit);
+    CHECK(fit.controlPoints == beforeControls);
+}
