@@ -297,6 +297,10 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `8e4a07affce31fdf1aae0939fd464775fde69943` / `51e1b9822dc06171c28ad33d9cc7b17dd82fa19f` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded the all-family worker rerun after the default watchdog failure; no milestone or subplan changed. |
 | `70e0e0e57f254c87b914f2febbb8dd92faee6917` / `8e4a07affce31fdf1aae0939fd464775fde69943` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Scaled retained fit tolerance under typed similarities, preflighted array shape and characterized high-origin worker localization. Exact-commit Release and sanitizer receipts are below; broader packets remain open. |
 
+| `12dc3dc930183293f6b4eedeab4ea78961467d24` / `70e0e0e57f254c87b914f2febbb8dd92faee6917` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded exact-commit fit tolerance, shape and high-origin checks; no milestone or subplan changed. |
+| `fcd7392047fbf43de9079a59d4d86e4cac626c70` / `12dc3dc930183293f6b4eedeab4ea78961467d24` — project metadata | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Listed the internal header in project sources and recorded the original 3× refusal witness. |
+| `bf4345e1f3632b0876bd60288b46dde24a508a45` / `fcd7392047fbf43de9079a59d4d86e4cac626c70` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Outward-rounds the certificate tolerance under exact similarities; exact-commit focused worker and native results are below. Broader transform and provenance gates remain open. |
+
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
 results subsequently qualified S3.b. The S3.c regression commit
@@ -1175,6 +1179,29 @@ SHA-256 are
 the intentionally failing probe reported 704/705 assertions. Packet 10.4 must
 isolate the refusal, then compare source/cache fidelity and worker results before
 and after any localization change.
+
+**Certificate-tolerance exact-commit receipt:** code/test SHA
+`bf4345e1f3632b0876bd60288b46dde24a508a45`, parent
+`fcd7392047fbf43de9079a59d4d86e4cac626c70`. The worker-client
+`[lc-offsetcurve][worker-client][typed-source][tangents][transform]` selection
+passed in Release (4,355 assertions / 2 cases) and scoped ASan/UBSan (6,385 / 2;
+leak detection disabled). Wait-loop assertion counts vary. This includes 3×
+source/cache transport, an exact-rational outward-bound oracle, worker
+regeneration and cache validation, and DXF/DWG reopen. A Release scratch micro
+runner built from `lc_offsetcurve_tests.cpp` against the current Release
+library passed `[lc-offsetcurve][native]`, 4,711 assertions / 29 cases,
+including rounded-geometry refusal. It is local evidence, not platform CI.
+Release worker, sanitizer worker and native logs SHA-256 respectively:
+`c68cd01def8ffdb2093b7d50ac63b24ee7ca0d7f696909aef6000cf5a62287c3`,
+`79b076daae2c54eb59f35a8c88f001b15a0254dd76549888c0fb5c514efeb5b7`,
+`80c1b77d09a4aee3f10ad1c7f567ed3a91b12ae88bdfaaf3929311b10eef1781`.
+Release worker, sanitizer worker and native runner SHA-256 respectively:
+`7e779598f2c5355bcfc87deffc25a8f968ee7aa32fe1a171569687529ba9f790`,
+`84f458cea745c302854597dce82832a860e6702d4efcccf6b1bc42518982cb62`,
+`2a82f99d4aa4891fbfb8f759690890edeb7574590fb8ab5d1dd4f3a31d2471aa`.
+The micro-runner build log is `/private/tmp/offset-native-review/build.log`.
+These focused results do not close the wider transform, provenance or final
+candidate gates.
 
 ### Readiness map for remaining work
 
