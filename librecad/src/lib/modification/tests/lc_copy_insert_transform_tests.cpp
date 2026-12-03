@@ -2399,3 +2399,157 @@ TEST_CASE("Cache-only back reference does not make a definition expansion cyclic
     REQUIRE(destination.m_graphic.redo());
     CHECK_FALSE(pasted.front()->isDeleted());
 }
+
+TEST_CASE("Paste preflights cycles created by destination block-name winners",
+          "[copy][paste][insert][staging][destination-graph]") {
+    Drawing destination;
+    auto* existing = destination.addBlock("CollisionB", [](RS_Block& block) {
+        block.addEntity(new RS_Insert(&block,
+            RS_InsertData("CollisionA", {0,0}, {1,1}, 0, 1, 1, {0,0})));
+    });
+    REQUIRE(destination.m_graphic.findBlock("CollisionA") == nullptr);
+    {
+        Drawing source;
+        source.addBlock("CollisionB", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0,0}, {3,0}));
+        });
+        source.addBlock("CollisionA", [](RS_Block& block) {
+            block.addEntity(new RS_Insert(&block,
+                RS_InsertData("CollisionB", {0,0}, {1,1}, 0, 1, 1, {0,0})));
+        });
+        auto* selected = source.addInsert("CollisionA", {0,0}, 0);
+        REQUIRE(linesOf(selected).size() == 1);
+        auto* sibling = new RS_Line(&source.m_graphic, {10,0}, {11,0});
+        source.m_graphic.addEntity(sibling);
+        source.copy({selected, sibling});
+        REQUIRE(RS_Clipboard::instance()->getGraphic()->count() == 2);
+    }
+    const auto beforeBlocks = destination.m_graphic.countBlocks();
+    const auto beforeLayers = destination.m_graphic.countLayers();
+    destination.paste(LC_CopyUtils::RS_PasteData({0,0}, 1, 0));
+    CHECK(destination.live(RS2::EntityInsert).isEmpty());
+    REQUIRE(destination.live(RS2::EntityLine).size() == 1);
+    CHECK(destination.m_graphic.findBlock("CollisionA") == nullptr);
+    CHECK(destination.m_graphic.findBlock("CollisionB") == existing);
+    CHECK(destination.m_graphic.countBlocks() == beforeBlocks);
+    CHECK(destination.m_graphic.countLayers() == beforeLayers);
+}
+
+TEST_CASE("Paste retains a valid destination block-name winner",
+          "[copy][paste][insert][staging][destination-graph]") {
+    Drawing destination;
+    auto* existing = destination.addBlock("WinnerB", [](RS_Block& block) {
+        block.addEntity(new RS_Line(&block, {0,0}, {7,0}));
+    });
+    {
+        Drawing source;
+        source.addBlock("WinnerB", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0,0}, {3,0}));
+        });
+        source.addBlock("WinnerA", [](RS_Block& block) {
+            block.addEntity(new RS_Insert(&block,
+                RS_InsertData("WinnerB", {0,0}, {1,1}, 0, 1, 1, {0,0})));
+        });
+        auto* selected = source.addInsert("WinnerA", {0,0}, 0);
+        REQUIRE(linesOf(selected).size() == 1);
+        source.copy({selected});
+    }
+    destination.paste(LC_CopyUtils::RS_PasteData({0,0}, 1, 0));
+    REQUIRE(destination.live(RS2::EntityInsert).size() == 1);
+    CHECK(destination.m_graphic.findBlock("WinnerB") == existing);
+    const auto lines = linesOf(destination.live(RS2::EntityInsert).front());
+    REQUIRE(lines.size() == 1);
+    CHECK(lines.front().second.distanceTo({7,0}) < 1e-9);
+}
+
+TEST_CASE("Paste protects an existing INSERT from a newly resolved cycle",
+          "[copy][paste][insert][staging][destination-graph]") {
+    Drawing destination;
+    auto* existing = destination.addBlock("ExistingB", [](RS_Block& block) {
+        block.addEntity(new RS_Insert(&block,
+            RS_InsertData("NewA", {0,0}, {1,1}, 0, 1, 1, {0,0})));
+    });
+    auto* instance = destination.addInsert("ExistingB", {0,0}, 0);
+    REQUIRE(instance->count() == 0);
+    {
+        Drawing source;
+        source.addBlock("ExistingB", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0,0}, {3,0}));
+        });
+        source.addBlock("NewA", [](RS_Block& block) {
+            auto* nested = new RS_Insert(&block,
+                RS_InsertData("ExistingB", {0,0}, {1,1}, 0, 1, 1, {0,0}));
+            nested->setUpdateEnabled(false);
+            block.addEntity(nested);
+        });
+        auto* selected = source.addInsert("NewA", {0,0}, 0);
+        selected->setUpdateEnabled(false);
+        selected->clear();
+        selected->addEntity(new RS_Line(selected, {4,0}, {5,0}));
+        source.copy({selected});
+        REQUIRE(RS_Clipboard::instance()->getGraphic()->count() == 1);
+    }
+    const auto beforeBlocks = destination.m_graphic.countBlocks();
+    destination.paste(LC_CopyUtils::RS_PasteData({0,0}, 1, 0));
+    CHECK(destination.live(RS2::EntityInsert).size() == 1);
+    CHECK(destination.live(RS2::EntityInsert).front() == instance);
+    CHECK(instance->count() == 0);
+    CHECK(destination.m_graphic.findBlock("NewA") == nullptr);
+    CHECK(destination.m_graphic.findBlock("ExistingB") == existing);
+    CHECK(destination.m_graphic.countBlocks() == beforeBlocks);
+}
+
+TEST_CASE("Paste checks canonically equivalent destination block names",
+          "[copy][paste][insert][staging][destination-graph]") {
+    const QString composed = QString::fromUtf8("Caf\xC3\xA9");
+    const QString decomposed = QString::fromUtf8("Cafe\xCC\x81");
+    REQUIRE(composed != decomposed);
+    Drawing destination;
+    auto* existing = destination.addBlock(decomposed, [](RS_Block& block) {
+        block.addEntity(new RS_Insert(&block,
+            RS_InsertData("UnicodeA", {0,0}, {1,1}, 0, 1, 1, {0,0})));
+    });
+    {
+        Drawing source;
+        source.addBlock(composed, [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0,0}, {3,0}));
+        });
+        source.addBlock("UnicodeA", [&](RS_Block& block) {
+            block.addEntity(new RS_Insert(&block,
+                RS_InsertData(composed, {0,0}, {1,1}, 0, 1, 1, {0,0})));
+        });
+        auto* selected = source.addInsert("UnicodeA", {0,0}, 0);
+        REQUIRE(linesOf(selected).size() == 1);
+        source.copy({selected});
+        REQUIRE(RS_Clipboard::instance()->getGraphic()->count() == 1);
+    }
+    const auto beforeBlocks = destination.m_graphic.countBlocks();
+    destination.paste(LC_CopyUtils::RS_PasteData({0,0}, 1, 0));
+    CHECK(destination.live(RS2::EntityInsert).isEmpty());
+    CHECK(destination.m_graphic.findBlock("UnicodeA") == nullptr);
+    CHECK(destination.m_graphic.findBlock(composed) == existing);
+    CHECK(destination.m_graphic.countBlocks() == beforeBlocks);
+}
+
+TEST_CASE("Unrelated unresolved destination INSERT does not block paste",
+          "[copy][paste][insert][staging][destination-graph]") {
+    Drawing destination;
+    auto* unrelated = destination.addInsert("UnrelatedMissing", {0,0}, 0);
+    REQUIRE(unrelated->count() == 0);
+    {
+        Drawing source;
+        source.addBlock("Independent", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0,0}, {3,0}));
+        });
+        auto* selected = source.addInsert("Independent", {0,0}, 0);
+        source.copy({selected});
+        REQUIRE(RS_Clipboard::instance()->getGraphic()->count() == 1);
+    }
+    destination.paste(LC_CopyUtils::RS_PasteData({0,0}, 1, 0));
+    const auto inserts = destination.live(RS2::EntityInsert);
+    REQUIRE(inserts.size() == 2);
+    CHECK(inserts.front() == unrelated);
+    const auto lines = linesOf(inserts.back());
+    REQUIRE(lines.size() == 1);
+    CHECK(lines.front().second.distanceTo({3,0}) < 1e-9);
+}

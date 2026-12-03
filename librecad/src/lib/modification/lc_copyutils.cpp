@@ -24,12 +24,15 @@
 #include "lc_copyutils.h"
 
 #include <algorithm>
+#include <new>
+#include <stdexcept>
 #include <type_traits>
 #include <typeinfo>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
+#include <QHash>
 #include <QSet>
 
 #include "lc_linemath.h"
@@ -503,6 +506,233 @@ bool remapDisabledLayer(RS_Entity& entity, const LayerOwners& owners, RS_Graphic
     return true;
 }
 
+// Preflight the definitions that will actually win by name in the destination.
+// Source-only graph checks cannot see a cycle introduced by an existing block
+// that is reused instead of the source's same-named block.
+bool canPublishInsertTo(const RS_Insert& selected, RS_Graphic& destination,
+                        const DisabledCachePlan& selectedCache,
+                        const DefinitionCachePlans& definitionCaches,
+                        bool refreshExisting) {
+  try {
+    constexpr std::size_t limit = std::size_t{4} << 20;
+    constexpr auto depthLimit = RS_InsertExpansionBudget::DefaultMaxNestingDepth;
+    std::size_t remaining = limit;
+    const auto charge = [&]() {
+        if (remaining == 0) return false;
+        --remaining;
+        return true;
+    };
+    const auto key = [](const QString& name) { return name.normalized(QString::NormalizationForm_C); };
+    QHash<QString, const RS_Block*> destinationBlocks;
+    if (destination.countBlocks() > remaining) return false;
+    for (unsigned i = 0; i < destination.countBlocks(); ++i) {
+        if (!charge()) return false;
+        const auto* block = destination.blockAt(i);
+        if (!block || block->isDeleted()) continue;
+        const auto name = key(block->getName());
+        if (!destinationBlocks.contains(name)) destinationBlocks.insert(name, block);
+    }
+
+    // Follow the same definition/retained-cache dependency order as transfer.
+    // The first copied source definition of a name wins unless destination
+    // already owns that name. No destination tables are changed here.
+    struct Task { const RS_Insert* insert; unsigned depth; };
+    std::vector<Task> pending;
+    for (auto it = selectedCache.dependencies.rbegin(); it != selectedCache.dependencies.rend(); ++it)
+        pending.push_back({*it, 0});
+    pending.push_back({&selected, 0});
+    QHash<QString, const RS_Block*> planned;
+    std::vector<const RS_Block*> plannedOrder;
+    enum class Walk { Transfer, Expansion, Refresh };
+    const auto collectInserts = [&](const RS_EntityContainer& root, Walk mode, auto&& callback) {
+        std::vector<const RS_Entity*> entities;
+        std::unordered_set<const RS_Entity*> seen;
+        if (root.size() > remaining) return false;
+        for (const auto* entity : root)
+            if (entity && (mode == Walk::Refresh || !entity->isDeleted())) entities.push_back(entity);
+        while (!entities.empty()) {
+            const auto* entity = entities.back();
+            entities.pop_back();
+            if (!charge() || !seen.insert(entity).second) return false;
+            if (entity->rtti() == RS2::EntityInsert) {
+                // updateInserts() clears deleted INSERTs without expanding them.
+                if (mode != Walk::Refresh || !entity->isDeleted())
+                    if (!callback(*static_cast<const RS_Insert*>(entity))) return false;
+            } else if (mode == Walk::Transfer || entity->rtti() != RS2::EntityHatch) {
+                if (const auto* container = dynamic_cast<const RS_EntityContainer*>(entity)) {
+                    if (container->size() > remaining || entities.size() > remaining - container->size())
+                        return false;
+                    // updateInserts() descends through deleted containers, while
+                    // expansion skips deleted children. Transfer also visits
+                    // deleted descendants of live containers.
+                    for (const auto* child : *container)
+                        if (child && (mode != Walk::Expansion || !child->isDeleted())) entities.push_back(child);
+                }
+            }
+        }
+        return true;
+    };
+    while (!pending.empty()) {
+        if (!charge()) return false;
+        const auto task = pending.back();
+        pending.pop_back();
+        const auto* block = task.insert ? task.insert->getBlockForInsert() : nullptr;
+        if (!block) return false;
+        const auto name = key(block->getName());
+        if (destinationBlocks.contains(name) || planned.contains(name)) continue;
+        if (task.depth >= depthLimit) return false;
+        planned.insert(name, block);
+        plannedOrder.push_back(block);
+        std::vector<const RS_Insert*> dependencies;
+        if (!collectInserts(*block, Walk::Transfer, [&](const RS_Insert& nested) {
+                dependencies.push_back(&nested);
+                const auto found = definitionCaches.plans.find(&nested);
+                if (found != definitionCaches.plans.end())
+                    dependencies.insert(dependencies.end(), found->second.dependencies.begin(),
+                                        found->second.dependencies.end());
+                return dependencies.size() <= remaining;
+            })) return false;
+        if (dependencies.size() > remaining || pending.size() > remaining - dependencies.size()) return false;
+        for (auto it = dependencies.rbegin(); it != dependencies.rend(); ++it)
+            pending.push_back({*it, task.depth + 1});
+    }
+
+    struct Node { const RS_Block* block; bool planned; };
+    const auto resolveName = [&](const QString& name) -> Node {
+        const auto normalized = key(name);
+        const auto existing = destinationBlocks.constFind(normalized);
+        if (existing != destinationBlocks.cend()) return {*existing, false};
+        const auto copied = planned.constFind(normalized);
+        if (copied != planned.cend()) return {*copied, true};
+        return {nullptr, false};
+    };
+    const auto resolve = [&](const RS_Insert& insert, bool inPlannedBlock) -> Node {
+        const auto* explicitSource = insert.getData().blockSource;
+        if (inPlannedBlock || explicitSource == destination.getBlockList() ||
+            (!explicitSource && insert.getGraphic() == &destination))
+            return resolveName(insert.getName());
+        return {insert.getBlockForInsert(), false};
+    };
+
+    struct Vertex {
+        Node node;
+        std::vector<std::size_t> children;
+        std::vector<std::size_t> parents;
+        bool missing = false;
+        bool reachesPlanned = false;
+    };
+    std::vector<Vertex> vertices;
+    std::unordered_map<const RS_Block*, std::size_t> existingIds, plannedIds;
+    std::vector<std::size_t> work;
+    const auto addNode = [&](Node node) -> std::size_t {
+        auto& ids = node.planned ? plannedIds : existingIds;
+        const auto found = ids.find(node.block);
+        if (found != ids.end()) return found->second;
+        const auto id = vertices.size();
+        ids.emplace(node.block, id);
+        vertices.push_back({node});
+        work.push_back(id);
+        return id;
+    };
+    struct Root { std::size_t id; bool strict; };
+    std::vector<Root> roots;
+    const auto addRoot = [&](Node node, bool strict) {
+        if (!node.block) return !strict;
+        if (!charge()) return false;
+        roots.push_back({addNode(node), strict});
+        return true;
+    };
+    if (selected.isUpdateEnabled() && !addRoot(resolveName(selected.getName()), true)) return false;
+    // Newly copied block definitions refresh their enabled INSERTs even when
+    // the selected root itself retains a disabled cache.
+    for (const auto* block : plannedOrder) {
+        if (!collectInserts(*block, Walk::Refresh, [&](const RS_Insert& nested) {
+                return !nested.isUpdateEnabled() || addRoot(resolve(nested, true), true);
+            })) return false;
+    }
+    // Paste's final updateInserts() also refreshes existing document entities.
+    // Unrelated pre-existing missing/cyclic graphs must not block the paste;
+    // validate them only when they can reach one of the planned definitions.
+    if (refreshExisting && !collectInserts(destination, Walk::Refresh, [&](const RS_Insert& existing) {
+            return !existing.isUpdateEnabled() || addRoot(resolve(existing, false), false);
+        })) return false;
+
+    while (!work.empty()) {
+        const auto id = work.back();
+        work.pop_back();
+        const auto node = vertices[id].node;
+        if (!node.block || !charge()) return false;
+        if (!collectInserts(*node.block, Walk::Expansion, [&](const RS_Insert& nested) {
+                const auto child = resolve(nested, node.planned);
+                if (!child.block) {
+                    vertices[id].missing = true;
+                    return true;
+                }
+                if (!charge()) return false;
+                const auto childId = addNode(child);
+                vertices[id].children.push_back(childId);
+                vertices[childId].parents.push_back(id);
+                return true;
+            })) return false;
+    }
+    std::vector<std::size_t> propagation;
+    for (std::size_t i = 0; i < vertices.size(); ++i) {
+        if (vertices[i].node.planned) {
+            vertices[i].reachesPlanned = true;
+            propagation.push_back(i);
+        }
+    }
+    while (!propagation.empty()) {
+        const auto id = propagation.back();
+        propagation.pop_back();
+        for (const auto parent : vertices[id].parents) {
+            if (!charge()) return false;
+            if (!vertices[parent].reachesPlanned) {
+                vertices[parent].reachesPlanned = true;
+                propagation.push_back(parent);
+            }
+        }
+    }
+    struct Frame { std::size_t id; std::size_t next; };
+    std::vector<unsigned char> state(vertices.size(), 0);
+    std::vector<std::size_t> height(vertices.size(), 1);
+    std::vector<Frame> stack;
+    for (const auto root : roots) {
+        if (!root.strict && !vertices[root.id].reachesPlanned) continue;
+        if (state[root.id] == 2) continue;
+        state[root.id] = 1;
+        stack.push_back({root.id, 0});
+        while (!stack.empty()) {
+            if (!charge()) return false;
+            auto& frame = stack.back();
+            const auto& vertex = vertices[frame.id];
+            if (vertex.missing) return false;
+            if (frame.next == vertex.children.size()) {
+                state[frame.id] = 2;
+                stack.pop_back();
+                continue;
+            }
+            const auto child = vertex.children[frame.next];
+            if (state[child] == 1) return false;
+            if (state[child] == 0) {
+                if (stack.size() >= depthLimit) return false;
+                state[child] = 1;
+                stack.push_back({child, 0});
+            } else {
+                height[frame.id] = std::max(height[frame.id], height[child] + 1);
+                if (height[frame.id] > depthLimit) return false;
+                ++frame.next;
+            }
+        }
+    }
+    return true;
+  } catch (const std::bad_alloc&) {
+    return false;
+  } catch (const std::length_error&) {
+    return false;
+  }
+}
+
 bool remapDisabledCache(DisabledCachePlan& plan, RS_Graphic& destination) {
     std::vector<RS_Entity*> pending;
     for (const auto& child : plan.children) pending.push_back(child.get());
@@ -675,6 +905,7 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
         if (hasDisabledCache && !layerOwners) layerOwners = collectLayerOwners(graphics);
         if (hasDisabledCache && !prepareDisabledCache(*insert,
                 {LC_OffsetCurveTransform::Step::move(-ref)}, layerOwners, disabledCache)) return false;
+        if (!canPublishInsertTo(*insert, *clipboardGraphic, disabledCache, definitionCaches, false)) return false;
         if (hasDisabledCache) refreshed = insert->cloneWithoutCache();
         else refreshed.reset(static_cast<RS_Insert*>(insert->clone()));
         if (!refreshed || !refreshed->tryRefresh()) return false;
@@ -1000,6 +1231,7 @@ void LC_CopyUtils::paste(const RS_PasteData& data, RS_Graphic* graphic, LC_Docum
             if (!prepareDefinitionCaches(definitionCacheRoots, graphics, nullptr, graphRemaining, definitionCaches, layerOwners)) continue;
             if (hasDisabledCache && !layerOwners) layerOwners = collectLayerOwners(graphics);
             if (hasDisabledCache && !prepareDisabledCache(insert, steps, layerOwners, disabledCache)) continue;
+            if (!canPublishInsertTo(insert, *graphic, disabledCache, definitionCaches, true)) continue;
             if (hasDisabledCache) disabledShell = insert.cloneWithoutCache();
         }
         // **Symmetric**: scale/rot **around center** → move
