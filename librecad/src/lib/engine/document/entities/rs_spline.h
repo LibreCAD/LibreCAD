@@ -30,8 +30,9 @@
 #ifndef RS_SPLINE_H
 #define RS_SPLINE_H
 
-#include <iosfwd>
+#include <cstddef>
 #include <cstdint>
+#include <iosfwd>
 #include <vector>
 #include <optional>
 
@@ -121,6 +122,20 @@ struct RS_SplineData {
    */
   bool m_closedFlag = false;
   bool m_periodicFlag = false;
+};
+
+/** Shared limits for the dense fit-point interpolation paths. */
+struct RS_SplineFitBudget {
+  static constexpr std::size_t MaxPointCount = 512;
+  static constexpr std::size_t MaxSystemSize = 512;
+  static constexpr std::size_t MaxMatrixCells = MaxSystemSize * MaxSystemSize;
+  static constexpr std::size_t MaxWorkspaceBytes = 8 * 1024 * 1024;
+  static constexpr std::size_t MaxWorkUnits =
+      2 * MaxSystemSize * MaxSystemSize * MaxSystemSize;
+
+  /** Account for dense matrices, solver vectors and row-vector metadata. */
+  static bool allows(std::size_t pointCount,
+                     std::size_t systemSize) noexcept;
 };
 
 /**
@@ -327,6 +342,10 @@ public:
   /** Set fit points and generate spline via interpolation */
   void setFitPoints(const std::vector<RS_Vector> &fitPoints,
                     bool useCentripetal = true);
+
+  /** Return false without changing this entity when interpolation is refused. */
+  bool trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
+                       bool useCentripetal = true);
 
   /** Interpolate cubic fit points with exact non-zero endpoint derivatives. */
   bool setFitPointsWithTangents(const std::vector<RS_Vector> &fitPoints,

@@ -9515,6 +9515,15 @@ void RS_FilterDXFRW::addSpline(const DRW_Spline *data) {
       spline->bindFitDefinitionToCurrentData();
       return;
     }
+    if (data->fitlist.size() > RS_SplineFitBudget::MaxPointCount) {
+      RS_DEBUG->print(
+          RS_Debug::D_WARNING,
+          "RS_FilterDXFRW::addSpline: dropping over-limit fit metadata; "
+          "keeping serialized control net");
+      target.clearFitDefinition();
+      spline->bindFitDefinitionToCurrentData();
+      return;
+    }
     std::vector<RS_Vector> fitPoints;
     fitPoints.reserve(data->fitlist.size());
     for (const auto &coord : data->fitlist) {
@@ -9543,17 +9552,30 @@ void RS_FilterDXFRW::addSpline(const DRW_Spline *data) {
   d.type = isClosed ? RS_SplineData::SplineType::Standard
                     : RS_SplineData::SplineType::ClampedOpen;
 
-  const auto spline = new RS_Spline(m_currentContainer, d);
-  applyImportedSplineAttributes(spline, data, remaining);
-  m_currentContainer->addEntity(spline);
+  auto spline = std::make_unique<RS_Spline>(m_currentContainer, d);
+  applyImportedSplineAttributes(spline.get(), data, remaining);
 
   if (data->degree != 2) {
+    if (data->fitlist.size() < 2 ||
+        data->fitlist.size() > RS_SplineFitBudget::MaxPointCount) {
+      RS_DEBUG->print(
+          RS_Debug::D_WARNING,
+          "RS_FilterDXFRW::addSpline: refusing fit-only spline outside "
+          "supported point-count bounds");
+      return;
+    }
     std::vector<RS_Vector> fitPoints;
-    std::transform(data->fitlist.begin(), data->fitlist.end(),
-                   std::back_inserter(fitPoints),
-                   [](const std::shared_ptr<DRW_Coord> &coord) {
-                     return RS_Vector{coord->x, coord->y};
-                   });
+    fitPoints.reserve(data->fitlist.size());
+    for (const auto &coord : data->fitlist) {
+      if (!coord) {
+        RS_DEBUG->print(
+            RS_Debug::D_WARNING,
+            "RS_FilterDXFRW::addSpline: refusing fit-only spline with a "
+            "missing fit point");
+        return;
+      }
+      fitPoints.emplace_back(coord->x, coord->y);
+    }
     const RS_Vector startTangent{data->tgStart.x, data->tgStart.y,
                                  data->tgStart.z};
     const RS_Vector endTangent{data->tgEnd.x, data->tgEnd.y,
@@ -9566,8 +9588,14 @@ void RS_FilterDXFRW::addSpline(const DRW_Spline *data) {
       if (std::isfinite(data->tolfit) && data->tolfit > 0.0)
         spline->getData().fitTolerance = data->tolfit;
     } else {
-      spline->setFitPoints(fitPoints);
-      preserveFitMetadata(spline);
+      if (!spline->trySetFitPoints(fitPoints)) {
+        RS_DEBUG->print(
+            RS_Debug::D_WARNING,
+            "RS_FilterDXFRW::addSpline: refusing fit-only interpolation "
+            "that exceeds limits or is not solvable");
+        return;
+      }
+      preserveFitMetadata(spline.get());
     }
   }
 
@@ -9577,6 +9605,7 @@ void RS_FilterDXFRW::addSpline(const DRW_Spline *data) {
 
   spline->bindFitDefinitionToCurrentData();
   spline->update();
+  m_currentContainer->addEntity(spline.release());
 }
 
 /**
@@ -33036,6 +33065,8 @@ void RS_FilterDXFRW::writeSpline(RS_Spline *s) {
       !splineData.m_periodicFlag && !splineData.fitTangentsConstrained &&
       splineData.fitPoints.size() >= 4 &&
       splineData.fitPoints.size() <= maximum &&
+      RS_SplineFitBudget::allows(splineData.fitPoints.size(),
+                                 splineData.fitPoints.size() - 2) &&
       std::all_of(splineData.fitPoints.begin(), splineData.fitPoints.end(),
                   [](const RS_Vector &point) {
                     return point.valid && std::isfinite(point.x) &&
@@ -33044,37 +33075,38 @@ void RS_FilterDXFRW::writeSpline(RS_Spline *s) {
                   })) {
     RS_SplineData reconstructedData(3, false);
     RS_Spline reconstructed(nullptr, reconstructedData);
-    reconstructed.setFitPoints(splineData.fitPoints);
-    const RS_SplineData &fitData = reconstructed.getData();
-    const auto samePoints = [](const std::vector<RS_Vector> &left,
-                               const std::vector<RS_Vector> &right) {
-      if (left.size() != right.size())
-        return false;
-      for (std::size_t i = 0; i < left.size(); ++i) {
-        if (!left[i].valid || !right[i].valid ||
-            left[i].distanceTo(right[i]) > 1.0e-9)
+    if (reconstructed.trySetFitPoints(splineData.fitPoints)) {
+      const RS_SplineData &fitData = reconstructed.getData();
+      const auto samePoints = [](const std::vector<RS_Vector> &left,
+                                 const std::vector<RS_Vector> &right) {
+        if (left.size() != right.size())
           return false;
-      }
-      return true;
-    };
-    const auto sameNumbers = [](const std::vector<double> &left,
-                                const std::vector<double> &right) {
-      if (left.size() != right.size())
-        return false;
-      for (std::size_t i = 0; i < left.size(); ++i) {
-        if (!std::isfinite(left[i]) || !std::isfinite(right[i]) ||
-            std::abs(left[i] - right[i]) > 1.0e-12)
+        for (std::size_t i = 0; i < left.size(); ++i) {
+          if (!left[i].valid || !right[i].valid ||
+              left[i].distanceTo(right[i]) > 1.0e-9)
+            return false;
+        }
+        return true;
+      };
+      const auto sameNumbers = [](const std::vector<double> &left,
+                                  const std::vector<double> &right) {
+        if (left.size() != right.size())
           return false;
-      }
-      return true;
-    };
-    writeFitPoints =
-        reconstructed.validate() && fitData.degree == degree &&
-        splineData.degree == fitData.degree &&
-        splineData.type == fitData.type &&
-        samePoints(splineData.controlPoints, fitData.controlPoints) &&
-        sameNumbers(splineData.knotslist, fitData.knotslist) &&
-        sameNumbers(splineData.weights, fitData.weights);
+        for (std::size_t i = 0; i < left.size(); ++i) {
+          if (!std::isfinite(left[i]) || !std::isfinite(right[i]) ||
+              std::abs(left[i] - right[i]) > 1.0e-12)
+            return false;
+        }
+        return true;
+      };
+      writeFitPoints =
+          reconstructed.validate() && fitData.degree == degree &&
+          splineData.degree == fitData.degree &&
+          splineData.type == fitData.type &&
+          samePoints(splineData.controlPoints, fitData.controlPoints) &&
+          sameNumbers(splineData.knotslist, fitData.knotslist) &&
+          sameNumbers(splineData.weights, fitData.weights);
+    }
   }
 
   if (writeTangentFitPoints) {

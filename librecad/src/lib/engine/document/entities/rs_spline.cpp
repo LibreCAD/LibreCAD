@@ -581,6 +581,32 @@ LC_Interval productHull(const size_t n, const size_t m, const Product &product) 
 }
 } // namespace
 
+bool RS_SplineFitBudget::allows(const std::size_t pointCount,
+                                const std::size_t systemSize) noexcept {
+  if (pointCount > MaxPointCount || systemSize > MaxSystemSize) return false;
+  if (systemSize == 0) return true;
+  if (systemSize > MaxMatrixCells / systemSize) return false;
+
+  const std::size_t matrixCells = systemSize * systemSize;
+  if (matrixCells > MaxMatrixCells ||
+      systemSize > MaxWorkUnits / systemSize / systemSize / 2)
+    return false;
+
+  const std::size_t workspaceValues = MaxWorkspaceBytes / sizeof(double);
+  const std::size_t augmentedColumns = 2 * systemSize;
+  const std::size_t solverVectors = 4 * systemSize;
+  if (augmentedColumns > workspaceValues ||
+      solverVectors > workspaceValues - augmentedColumns ||
+      matrixCells >
+          (workspaceValues - augmentedColumns - solverVectors) / 3)
+    return false;
+  const std::size_t matrixBytes =
+      (3 * matrixCells + augmentedColumns + solverVectors) * sizeof(double);
+  const std::size_t rowMetadataBytes =
+      3 * systemSize * sizeof(std::vector<double>);
+  return rowMetadataBytes <= MaxWorkspaceBytes - matrixBytes;
+}
+
 /** Constructor for RS_SplineData */
 RS_SplineData::RS_SplineData(const int degree, const bool closed) : degree(degree) {
   type = closed ? SplineType::WrappedClosed : SplineType::ClampedOpen;
@@ -1866,7 +1892,19 @@ std::vector<double> RS_Spline::rbasis(const int c, const double t, const int npt
 /** Fit points interpolation */
 // Updated setFitPoints (now uses the file-local solveSystem)
 
-void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool useCentripetal /*= true*/) {
+void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints,
+                             const bool useCentripetal /*= true*/) {
+  (void)trySetFitPoints(fitPoints, useCentripetal);
+}
+
+bool RS_Spline::trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
+                                const bool useCentripetal) {
+  if (!RS_SplineFitBudget::allows(fitPoints.size(), 0)) {
+    RS_DEBUG->print(RS_Debug::D_WARNING,
+                    "RS_Spline::setFitPoints: fit-point count exceeds limit");
+    return false;
+  }
+
   // Build the replacement off to the side. In particular, do not publish the
   // fit list, degree, knots or partial control net until interpolation has
   // produced a complete candidate.
@@ -1884,7 +1922,7 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
     prepared.bindFitDefinitionToCurrentData();
     prepared.update();
     publish();
-    return;
+    return true;
   }
 
   const bool closed = (candidate.fitPoints.front().distanceTo(candidate.fitPoints.back()) <
@@ -1933,7 +1971,7 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
   if (!std::isfinite(total)) {
     RS_DEBUG->print(RS_Debug::D_WARNING,
                     "RS_Spline::setFitPoints: non-finite parameter range");
-    return;
+    return false;
   }
 
   if (total < RS_TOLERANCE) { // all points coincide
@@ -1944,7 +1982,7 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
     prepared.bindFitDefinitionToCurrentData();
     prepared.update();
     publish();
-    return;
+    return true;
   }
   for (size_t i = 1; i < num; ++i) {
       u[i] /= total;
@@ -1983,11 +2021,16 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
     prepared.bindFitDefinitionToCurrentData();
     prepared.update();
     publish();
-    return;
+    return true;
   }
 
   // Build system for internal control points
   const size_t sys = num - 2;
+  if (!RS_SplineFitBudget::allows(fitPoints.size(), sys)) {
+    RS_DEBUG->print(RS_Debug::D_WARNING,
+                    "RS_Spline::setFitPoints: interpolation exceeds limits");
+    return false;
+  }
   std::vector<std::vector<double>> A(sys, std::vector<double>(sys, 0.0));
   std::vector<double> bx(sys), by(sys);
 
@@ -2030,7 +2073,7 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
                    [](const double value) { return std::isfinite(value); })) {
     RS_DEBUG->print(RS_Debug::D_WARNING,
                     "RS_Spline::setFitPoints: singular interpolation system");
-    return;
+    return false;
   }
 
   for (size_t i = 0; i < sys; ++i) {
@@ -2045,18 +2088,22 @@ void RS_Spline::setFitPoints(const std::vector<RS_Vector> &fitPoints, const bool
   if (!hasFiniteSplineData(candidate)) {
     RS_DEBUG->print(RS_Debug::D_WARNING,
                     "RS_Spline::setFitPoints: non-finite interpolation result");
-    return;
+    return false;
   }
 
   prepared.calculateBorders();
   prepared.bindFitDefinitionToCurrentData();
   prepared.update();
   publish();
+  return true;
 }
 
 bool RS_Spline::setFitPointsWithTangents(
     const std::vector<RS_Vector> &fitPoints, const RS_Vector &startTangent,
     const RS_Vector &endTangent, const bool useCentripetal) {
+  if (!RS_SplineFitBudget::allows(fitPoints.size(), 0)) {
+    return false;
+  }
   const auto finitePlanar = [](const RS_Vector &v) {
     return v.valid && std::isfinite(v.x) && std::isfinite(v.y) &&
            std::isfinite(v.z) && std::abs(v.z) <= RS_TOLERANCE;
@@ -2144,7 +2191,9 @@ bool RS_Spline::setFitPointsWithTangents(
   const bool hasNaturalStart = !hasStartTangent;
   const bool hasNaturalEnd = !hasEndTangent;
   const size_t systemSize = count - 2 + hasNaturalStart + hasNaturalEnd;
-  if (freeControlCount != systemSize) return false;
+  if (freeControlCount != systemSize ||
+      !RS_SplineFitBudget::allows(count, systemSize))
+    return false;
   std::vector<std::vector<double>> matrix(
       systemSize, std::vector<double>(systemSize, 0.0));
   std::vector<double> rhsX(systemSize), rhsY(systemSize);
