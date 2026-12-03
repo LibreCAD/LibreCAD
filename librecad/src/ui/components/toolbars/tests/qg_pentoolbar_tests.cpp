@@ -30,6 +30,7 @@
 #include "lc_actiontestsupport.h"
 #include "lc_linetype.h"
 #include "lc_linetypelist.h"
+#include "qg_colorbox.h"
 #include "qg_linetypebox.h"
 #include "qg_pentoolbar.h"
 #include "rs_color.h"
@@ -648,4 +649,36 @@ TEST_CASE("The By Layer row of the toolbar previews the layer's line type",
 
     REQUIRE(graphic.activateLayer(namedLayer, true));
     CHECK(rowImage(*combo, 0) == rowImage(*combo, tabRow));
+}
+
+TEST_CASE("The By Layer row stays that of the active layer when another layer is edited",
+          "[gui][pen][layers][toolbar][3331]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto* walls = new RS_Layer(QStringLiteral("Walls"));
+    auto* doors = new RS_Layer(QStringLiteral("Doors"));
+    graphic.addLayer(walls);
+    graphic.addLayer(doors);
+    graphic.activateLayer(walls);
+    lc::test::TestGraphicView view;
+    view.setDocument(&graphic);
+    QG_PenToolBar toolbar(QStringLiteral("pen"));
+    toolbar.setGraphicView(&view);
+    const auto* colors = toolbar.findChild<QG_ColorBox*>();
+    REQUIRE(colors != nullptr);
+    const auto byLayerColor = [colors] {
+        return colors->itemIcon(0).pixmap(colors->iconSize()).toImage().convertToFormat(QImage::Format_ARGB32);
+    };
+    const QImage before = byLayerColor();
+
+    RS_Layer red(*doors);
+    red.setPen(RS_Pen(RS_Color(255, 0, 0), RS2::Width11, RS2::SolidLine));
+    graphic.editLayer(doors, red);
+    CHECK(byLayerColor() == before);
+
+    RS_Layer redWalls(*walls);
+    redWalls.setPen(red.getPen());
+    graphic.editLayer(walls, redWalls);
+    CHECK_FALSE(byLayerColor() == before);
 }

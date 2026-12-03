@@ -196,6 +196,8 @@ protected:
     void updateFiltering();
     void addToolbarButton(LC_FlexLayout* layButtons, RS2::ActionType actionType);
     void addMenuItem(QMenu* contextMenu, RS2::ActionType actionType) const;
+    void addEditMenuItem(QMenu* contextMenu, RS_Layer* layer) const;
+    RS_Layer* layerOfContextMenu(const QContextMenuEvent* e) const;
     QLayout* getTopLevelLayout() const override;
 private:
     RS_Graphic* m_graphic{nullptr};

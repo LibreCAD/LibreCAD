@@ -72,7 +72,7 @@ public:
     QStringList requestSelectedLayersRemovalDialog(
         RS_LayerList* layerList = nullptr) override;
     RS_Layer* requestEditLayerDialog(
-        RS_LayerList* layerList = nullptr, const RS_Graphic* graphic = nullptr) override;
+        const RS_Layer* layer, RS_LayerList* layerList = nullptr, const RS_Graphic* graphic = nullptr) override;
 
     RS_BlockData requestNewBlockDialog(RS_BlockList* blockList, const QString& title = {}) override;
     RS_Block* requestBlockRemovalDialog(

@@ -34,15 +34,16 @@
 
 class RS_Layer;
 
-RS_ActionLayersEdit::RS_ActionLayersEdit(LC_ActionContext *actionContext)
-        :RS_ActionInterface("Edit Layer", actionContext, RS2::ActionLayersEdit) {}
+RS_ActionLayersEdit::RS_ActionLayersEdit(LC_ActionContext *actionContext, RS_Layer* layer)
+        :RS_ActionInterface("Edit Layer", actionContext, RS2::ActionLayersEdit)
+        , m_layer(layer) {}
 
 void RS_ActionLayersEdit::trigger() {
     RS_DEBUG->print("RS_ActionLayersEdit::trigger");
     if (m_graphic != nullptr) {
-        const RS_Layer* layer = RS_DIALOGFACTORY->requestEditLayerDialog(m_graphic->getLayerList(), m_graphic);
+        const RS_Layer* layer = RS_DIALOGFACTORY->requestEditLayerDialog(m_layer, m_graphic->getLayerList(), m_graphic);
         if (layer != nullptr) {
-            m_graphic->editLayer(m_graphic->getActiveLayer(), *layer);
+            m_graphic->editLayer(m_layer, *layer);
             // update updateable entities on the layer that has changed
             for(const auto e: *m_graphic){
                 const RS_Layer* l = e->getLayer();
