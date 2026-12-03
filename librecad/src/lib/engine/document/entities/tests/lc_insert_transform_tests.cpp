@@ -33,6 +33,18 @@
 #include <vector>
 
 #include "lc_actiontestsupport.h"
+#include "lc_filtertestsupport.h"
+#include "lc_sourcefonts.h"
+#include "lc_dimarrowblock.h"
+#include "lc_dimarc.h"
+#include "lc_dimordinate.h"
+#include "rs_dimangular.h"
+#include "rs_dimdiametric.h"
+#include "rs_dimlinear.h"
+#include "rs_dimradial.h"
+#include "rs_font.h"
+#include "rs_fontlist.h"
+#include "rs_mtext.h"
 #include "lc_insert_transform.h"
 #include "lc_copyutils.h"
 #include "lc_dimstyle.h"
@@ -341,6 +353,160 @@ TEST_CASE("Disabled INSERT copy refuses cached dimensions without changing sibli
     REQUIRE(dimension->getDimStyleOverride());
     CHECK(dimension->getDimStyleOverride()->dimensionLine()->lineTypeName() == "StaleDimensionDash");
     CHECK(RS_Clipboard::instance()->getGraphic()->findBlock("DimensionCache") == nullptr);
+}
+
+TEST_CASE("Disabled INSERT retains stale rendered dimension when copy refuses it",
+          "[copy][insert][block-source][disabled-cache][dimension][characterization]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::SourceFonts sourceFonts;
+    RS_Graphic drawing;
+    drawing.initForNewDocument();
+    auto* block = new RS_Block(&drawing, RS_BlockData("RenderedDimCache", {0, 0}, false));
+    drawing.addBlock(block);
+    block->addEntity(new RS_Line(block, {0, 0}, {2, 0}));
+    auto* insert = new RS_Insert(&drawing,
+        RS_InsertData("RenderedDimCache", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+    drawing.addEntity(insert);
+    insert->setUpdateEnabled(false);
+    insert->clear();
+
+    RS_DimensionData data;
+    data.definitionPoint = {10, 3};
+    data.middleOfText = {5, 3};
+    data.text = "<>";
+    data.style = "Standard";
+    auto* dimension = new RS_DimAligned(insert, data, RS_DimAlignedData({0, 0}, {10, 0}));
+    LC_DimStyle style;
+    style.dimensionLine()->setLineType("CachedOnlyDash");
+    dimension->setDimStyleOverride(&style);
+    insert->addEntity(dimension);
+    dimension->update();
+
+    RS_MText* text = nullptr;
+    std::vector<RS_Entity*> children;
+    std::vector<LC_DimArrow*> arrows;
+    for (auto* child : *dimension) {
+        REQUIRE(child);
+        children.push_back(child);
+        if (auto* candidate = dynamic_cast<RS_MText*>(child)) {
+            REQUIRE(text == nullptr);
+            text = candidate;
+        }
+        if (auto* arrow = dynamic_cast<LC_DimArrow*>(child)) arrows.push_back(arrow);
+    }
+    REQUIRE(text);
+    REQUIRE(arrows.size() >= 2);
+    CHECK(text->getParent() == dimension);
+    const QString rendered = text->getText();
+    CHECK(RS_MText::toPlainLine(rendered).contains("10"));
+    REQUIRE(text->count() > 0);
+    auto* line = dynamic_cast<RS_EntityContainer*>(text->entityAt(0));
+    REQUIRE(line);
+    CHECK(line->isOwner());
+    CHECK(line->getParent() == text);
+    REQUIRE(line->count() > 0);
+    auto* glyph = dynamic_cast<RS_Insert*>(line->entityAt(0));
+    REQUIRE(glyph);
+    // Text lines own these glyph nodes, while their parent remains the MText.
+    CHECK(glyph->getParent() == text);
+    REQUIRE(glyph->getData().blockSource);
+    CHECK(glyph->getData().blockSource != drawing.getBlockList());
+    auto* font = RS_FONTLIST->requestFont(text->getData().style);
+    REQUIRE(font);
+    auto glyphName = glyph->getName();
+    auto* glyphFont = RS_FONTLIST->fontForLetter(*font, glyphName);
+    REQUIRE(glyphFont);
+    CHECK(glyph->getData().blockSource == glyphFont->getLetterList());
+    REQUIRE(glyph->getBlockForInsert());
+    const RS_Vector arrowPosition = arrows.front()->getPosition();
+    const RS_Vector glyphMin = glyph->getMin(), glyphMax = glyph->getMax();
+
+    // Change only the definition. The owned rendered children still show the
+    // earlier ten-unit dimension, exposing the stale display independently.
+    dimension->setExtensionPoint2({20, 0});
+    REQUIRE(dimension->getMeasuredValue());
+    CHECK(*dimension->getMeasuredValue() == Catch::Approx(20.));
+    CHECK(text->getText() == rendered);
+    CHECK(arrows.front()->getPosition() == arrowPosition);
+    const auto oldBoundsMin = dimension->getMin(), oldBoundsMax = dimension->getMax();
+    const auto oldBlockCount = drawing.countBlocks();
+    const auto oldLayerCount = drawing.countLayers();
+    auto* sibling = new RS_Line(&drawing, {40, 0}, {41, 0});
+    drawing.addEntity(sibling);
+    drawing.select(QList<RS_Entity*>{insert, sibling}, true);
+    QList<RS_Entity*> selection{insert, sibling};
+    const auto copied = LC_CopyUtils::copy({1, 0}, selection, &drawing);
+    REQUIRE(copied.size() == 1);
+    CHECK(copied.front() == sibling);
+    CHECK_FALSE(insert->isUpdateEnabled());
+    REQUIRE(insert->count() == 1);
+    CHECK(insert->entityAt(0) == dimension);
+    REQUIRE(dimension->count() == children.size());
+    for (std::size_t i = 0; i < children.size(); ++i)
+        CHECK(dimension->entityAt(static_cast<int>(i)) == children[i]);
+    CHECK(text->getText() == rendered);
+    CHECK(line->entityAt(0) == glyph);
+    CHECK(glyph->getData().blockSource == glyphFont->getLetterList());
+    CHECK(glyph->getMin() == glyphMin); CHECK(glyph->getMax() == glyphMax);
+    CHECK(arrows.front()->getPosition() == arrowPosition);
+    CHECK(dimension->getExtensionPoint2() == RS_Vector(20, 0));
+    CHECK(dimension->getMin() == oldBoundsMin); CHECK(dimension->getMax() == oldBoundsMax);
+    REQUIRE(dimension->getDimStyleOverride());
+    CHECK(dimension->getDimStyleOverride()->dimensionLine()->lineTypeName() == "CachedOnlyDash");
+    CHECK(drawing.countBlocks() == oldBlockCount); CHECK(drawing.countLayers() == oldLayerCount);
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    REQUIRE(clipboard);
+    CHECK(clipboard->findBlock("RenderedDimCache") == nullptr);
+    CHECK(clipboard->count() == 1);
+    CHECK(clipboard->entityAt(0)->rtti() == RS2::EntityLine);
+}
+
+TEST_CASE("Disabled INSERT refuses every built-in cached dimension subtype",
+          "[copy][insert][block-source][disabled-cache][dimension][characterization]") {
+    REQUIRE(lc::test::application());
+    const std::vector<RS2::EntityType> expected{RS2::EntityDimAligned, RS2::EntityDimLinear,
+        RS2::EntityDimAngular, RS2::EntityDimDiametric, RS2::EntityDimRadial,
+        RS2::EntityDimOrdinate, RS2::EntityDimArc};
+    for (std::size_t kind = 0; kind < expected.size(); ++kind) {
+        CAPTURE(kind);
+        RS_Graphic drawing; drawing.initForNewDocument();
+        auto* block = new RS_Block(&drawing, RS_BlockData("SubtypeCache", {0,0}, false));
+        drawing.addBlock(block);
+        block->addEntity(new RS_Line(block, {0,0}, {2,0}));
+        auto* source = new RS_Insert(&drawing,
+            RS_InsertData("SubtypeCache", {0,0}, {1,1}, 0, 1, 1, {0,0}));
+        drawing.addEntity(source); source->setUpdateEnabled(false); source->clear();
+        RS_DimensionData data; data.definitionPoint = {0,3}; data.middleOfText = {2,3};
+        data.text = "cached"; data.style = "Standard";
+        RS_Dimension* dimension = nullptr;
+        switch (kind) {
+        case 0: dimension = new RS_DimAligned(source, data, {{0,0}, {4,0}}); break;
+        case 1: dimension = new RS_DimLinear(source, data, {{0,0}, {4,0}, 0, 0}); break;
+        case 2: dimension = new RS_DimAngular(source, data, {{1,0}, {0,0}, {0,0}, {1,-1}}); break;
+        case 3: dimension = new RS_DimDiametric(source, data, {{4,0}, 0}); break;
+        case 4: dimension = new RS_DimRadial(source, data, {{4,0}, 0}); break;
+        case 5: dimension = new LC_DimOrdinate(source, data, {{4,0}, {4,3}, true}); break;
+        case 6: dimension = new LC_DimArc(source, data, {4, 6, {0,0}, {0,1}, {1,0}}); break;
+        }
+        REQUIRE(dimension);
+        CHECK(dimension->rtti() == expected[kind]);
+        // Some constructors eagerly build their display; use the same known
+        // retained child for each subtype in this refusal inventory.
+        dimension->clear();
+        auto* cachedLine = new RS_Line(dimension, {1,2}, {3,4});
+        dimension->addEntity(cachedLine); source->addEntity(dimension);
+        auto* sibling = new RS_Line(&drawing, {8,0}, {9,0}); drawing.addEntity(sibling);
+        drawing.select(QList<RS_Entity*>{source, sibling}, true);
+        QList<RS_Entity*> selected{source, sibling};
+        const auto copied = LC_CopyUtils::copy({0,0}, selected, &drawing);
+        REQUIRE(copied.size() == 1); CHECK(copied.front() == sibling);
+        REQUIRE(source->count() == 1); CHECK(source->entityAt(0) == dimension);
+        REQUIRE(dimension->count() == 1); CHECK(dimension->entityAt(0) == cachedLine);
+        CHECK(cachedLine->getStartpoint() == RS_Vector(1,2));
+        CHECK(cachedLine->getEndpoint() == RS_Vector(3,4));
+        CHECK(dimension->getGenericData().text == "cached");
+        CHECK(RS_Clipboard::instance()->getGraphic()->findBlock("SubtypeCache") == nullptr);
+    }
 }
 
 TEST_CASE("INSERT copy retains disabled cached INSERTs in block definitions",
