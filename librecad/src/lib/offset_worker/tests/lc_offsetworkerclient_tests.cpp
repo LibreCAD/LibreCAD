@@ -2764,6 +2764,123 @@ TEST_CASE("Worker client completes a tiny offset of a high-origin thin reversed 
     qDeleteAll(batch.entitiesToAdd);
 }
 
+TEST_CASE("Typed offset similarities transport constrained source tangents",
+          "[lc-offsetcurve][worker-client][typed-source][tangents][transform]") {
+    auto& rt = runtime();
+    OwnedClient owned{rt};
+    RS_EntityContainer owner;
+    RS_Line attributes{&owner, RS_LineData{{0, 0}, {4, 0}}};
+
+    RS_SplineData splineData{1, false};
+    splineData.controlPoints = {{0, 0}, {4, 0}};
+    splineData.knotslist = {0, 0, 1, 1};
+    splineData.weights = {1, 1};
+    splineData.fitPoints = {{0, 0}, {4, 0}};
+    splineData.fitTangentsConstrained = true;
+    splineData.fitTolerance = 1e-10;
+    splineData.fitStartTangent = {4, 0};
+    splineData.fitEndTangent = {4, 0};
+    RS_Spline spline{nullptr, splineData};
+    REQUIRE(spline.validate());
+    REQUIRE(spline.fitTangentsMatchCurve());
+
+    LC_SplinePointsData pointsData{false, false};
+    pointsData.splinePoints = {{0, 0}, {2, 0}, {4, 0}};
+    pointsData.fitTangentsConstrained = true;
+    pointsData.fitTolerance = 1e-10;
+    pointsData.fitStartTangent = {1, 0};
+    pointsData.fitEndTangent = {1, 0};
+    LC_SplinePoints points{nullptr, pointsData};
+    LC_CurveJet startJet;
+    LC_CurveJet endJet;
+    REQUIRE(points.tryEvaluateJet(0.0, LC_CurveEvaluationSide::Right, startJet));
+    REQUIRE(points.tryEvaluateJet(static_cast<double>(points.getSegmentCount()),
+                                  LC_CurveEvaluationSide::Left, endJet));
+    points.getData().fitStartTangent = startJet.first;
+    points.getData().fitEndTangent = endJet.first;
+    REQUIRE(points.fitTangentsMatchCurve());
+
+    const std::array<LC_OffsetSourceGeometry, 2> sources{{
+        LC_OffsetSourceGeometry{spline.getData()},
+        LC_OffsetSourceGeometry{points.getData()}
+    }};
+    qint64 requestId = 1;
+    for (const auto& source : sources) {
+        CAPTURE(source.kind());
+        const LC_OffsetSourceDefinition definition{source, 0.5, 1e-4, false};
+        Receipts receipts;
+        REQUIRE(owned.get().submit({token(requestId), Req::GenerateSource{definition, {}}},
+                                  Client::Mode::Commit, receipts.into(0)));
+        rt.until([&] { return receipts.calls[0] != 0; });
+        const auto& completion = completed(receipts.at(0), requestId++, 7);
+        auto native = completion.nativeSource(attributes);
+        REQUIRE(native);
+        REQUIRE(native->hasGeneralizedSourceDefinition());
+
+        for (int transform = 0; transform != 4; ++transform) {
+            CAPTURE(transform);
+            std::unique_ptr<RS_Entity> cloned{native->clone()};
+            auto* curve = dynamic_cast<LC_OffsetCurve*>(cloned.get());
+            REQUIRE(curve);
+            auto expected = source.makeEntity();
+            REQUIRE(expected);
+            const auto apply = [transform](RS_Entity& entity) {
+                if (transform == 0) entity.move({2, 3});
+                if (transform == 1) entity.rotate({0, 0}, RS_Vector{0, 1});
+                if (transform == 2) entity.mirror({0, 0}, {0, 1});
+                if (transform == 3) entity.scale({0, 0}, {2, 2});
+            };
+            apply(*expected);
+            apply(*curve);
+            REQUIRE(curve->hasGeneralizedSourceDefinition());
+            auto actual = curve->sourceDefinition()->source.makeEntity();
+            REQUIRE(actual);
+            if (const auto* expectedSpline = dynamic_cast<const RS_Spline*>(expected.get())) {
+                const auto* actualSpline = dynamic_cast<const RS_Spline*>(actual.get());
+                REQUIRE(actualSpline);
+                CHECK(actualSpline->getData().fitStartTangent == expectedSpline->getData().fitStartTangent);
+                CHECK(actualSpline->getData().fitEndTangent == expectedSpline->getData().fitEndTangent);
+                CHECK(actualSpline->fitTangentsMatchCurve());
+            } else {
+                const auto* expectedPoints = dynamic_cast<const LC_SplinePoints*>(expected.get());
+                const auto* actualPoints = dynamic_cast<const LC_SplinePoints*>(actual.get());
+                REQUIRE(expectedPoints);
+                REQUIRE(actualPoints);
+                CHECK(actualPoints->getData().fitStartTangent == expectedPoints->getData().fitStartTangent);
+                CHECK(actualPoints->getData().fitEndTangent == expectedPoints->getData().fitEndTangent);
+                CHECK(actualPoints->fitTangentsMatchCurve());
+            }
+
+            // Exercise the transported definition through the actual helper,
+            // where inconsistent source tangents reject regeneration.
+            const LC_OffsetSourceDefinition transported = *curve->sourceDefinition();
+            Receipts regeneratedReceipts;
+            REQUIRE(owned.get().submit(
+                {token(requestId), Req::GenerateSource{transported, {}}},
+                Client::Mode::Commit, regeneratedReceipts.into(0)));
+            rt.until([&] { return regeneratedReceipts.calls[0] != 0; });
+            const auto& regeneratedCompletion =
+                completed(regeneratedReceipts.at(0), requestId++, 7);
+            const auto& regeneratedReply =
+                std::get<Reply::Native>(regeneratedCompletion.reply().result);
+            REQUIRE(regeneratedReply.engineStatus);
+            CHECK(*regeneratedReply.engineStatus == LC_CurveOffsetStatus::Ok);
+            REQUIRE(regeneratedReply.ordinaryStatus == Reply::OrdinaryStatus::Complete);
+            auto regenerated = regeneratedCompletion.nativeSource(attributes);
+            REQUIRE(regenerated);
+            REQUIRE(regenerated->hasGeneralizedSourceDefinition());
+            REQUIRE(regenerated->sourceDefinition());
+            const auto transportedEncoding = Req::Values::encodeSourceDefinition(transported);
+            const auto regeneratedEncoding =
+                Req::Values::encodeSourceDefinition(*regenerated->sourceDefinition());
+            REQUIRE(transportedEncoding);
+            REQUIRE(regeneratedEncoding);
+            CHECK(*regeneratedEncoding == *transportedEncoding);
+            CHECK(owned.get().healthyAndIdle());
+        }
+    }
+}
+
 TEST_CASE("Worker client joins typed source generation for every modeled source family", Tags) {
     auto& rt = runtime();
     OwnedClient owned{rt};

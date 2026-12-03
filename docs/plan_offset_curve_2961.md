@@ -1037,6 +1037,19 @@ Release and sanitizer runner SHA-256 values:
 Packet 10.3 remains open for other callbacks, staged publication and source
 capture; these results qualify one move/selection-listener path.
 
+**Tangent integrity implementation slice:** a typed `LC_OffsetCurve`
+similarity now transforms retained spline source and output tangent vectors as
+displacements. The worker-client regression covers translation, quarter turn,
+reflection and uniform scale for `RS_Spline` and `LC_SplinePoints`, and
+regenerates each transformed definition through the worker. Separately,
+`RS_Spline::fitTangentsMatchCurve` rejects nonfinite knots before endpoint and
+cached-display checks; a 16-control witness previously accepted an interior
+NaN. The finite control and NaN/±infinity refusal cases compare stored state,
+bounds and display children. These are partial packet 7.5.2 and 10.2/10.4
+work, not completion of their full source, callback, topology and persistence
+matrices. Exact-commit Release and scoped sanitizer results are recorded in the
+following receipt.
+
 ### Readiness map for remaining work
 
 | Work | Entry and implementation handoff | Evidence and credit |

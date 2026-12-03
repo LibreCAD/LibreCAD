@@ -192,9 +192,13 @@ bool transformSourceDefinition(LC_OffsetSourceDefinition &definition, const Matr
         } else if constexpr (std::is_same_v<T, RS_SplineData>) {
             for (auto *points : {&data.controlPoints, &data.fitPoints})
                 for (auto &point : *points) if (!transformPoint(point)) return false;
+            if (!transformPoint(data.fitStartTangent, true) ||
+                !transformPoint(data.fitEndTangent, true)) return false;
         } else if constexpr (std::is_same_v<T, LC_SplinePointsData>) {
             for (auto *points : {&data.splinePoints, &data.controlPoints})
                 for (auto &point : *points) if (!transformPoint(point)) return false;
+            if (!transformPoint(data.fitStartTangent, true) ||
+                !transformPoint(data.fitEndTangent, true)) return false;
         } else if constexpr (std::is_same_v<T, LC_ParabolaData>) {
             auto controls = data.m_controlPoints;
             for (auto &point : controls) if (!transformPoint(point)) return false;
@@ -732,6 +736,8 @@ bool LC_OffsetCurve::transform(const Matrix &matrix, const double scale, const b
     const bool preserve = defined && similarity;
     for (auto *points : {&data.controlPoints, &data.fitPoints})
         for (auto &point : *points) if (!mapPoint(matrix, point, point, preserve)) return false;
+    if (!mapPoint(matrix, data.fitStartTangent, data.fitStartTangent, preserve, true) ||
+        !mapPoint(matrix, data.fitEndTangent, data.fitEndTangent, preserve, true)) return false;
     auto definition = m_definition;
     auto sourceDefinition = m_sourceDefinition;
     double tolerance = m_worldTolerance;

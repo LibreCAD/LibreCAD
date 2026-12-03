@@ -3103,6 +3103,10 @@ bool RS_Spline::fitTangentsMatchCurve() const {
     if (child == nullptr || child->rtti() != RS2::EntityLine ||
         child->isContainer()) return false;
   }
+  // validate() checks knot ordering with comparisons that cannot reject NaN.
+  // Refuse it before endpoint binary searches or cached display-line checks.
+  if (std::any_of(data.knotslist.begin(), data.knotslist.end(),
+                  [](double knot) { return !std::isfinite(knot); })) return false;
   if (std::any_of(data.weights.begin(), data.weights.end(),
                   [](double weight) {
                     return !std::isfinite(weight) || !(weight > 0.0);

@@ -1697,6 +1697,46 @@ TEST_CASE("RS_Spline tangent verification bounds display child work",
   CHECK(sameSplineDataBits(spline.getData(), before));
 }
 
+TEST_CASE("RS_Spline tangent verification rejects nonfinite interior knots",
+          "[RS_Spline][fitpoints][tangents][budget][knots]") {
+  RS_SplineData data{1, false};
+  data.knotslist.push_back(0.0);
+  for (int i = 0; i < 16; ++i) {
+    data.controlPoints.emplace_back(i, 0.0);
+    data.knotslist.push_back(i);
+  }
+  data.knotslist.push_back(15.0);
+  data.weights.assign(data.controlPoints.size(), 1.0);
+  data.fitPoints = {{0.0, 0.0}, {15.0, 0.0}};
+  data.fitTangentsConstrained = true;
+  data.fitTolerance = 1e-10;
+  data.fitStartTangent = {1.0, 0.0};
+  data.fitEndTangent = {1.0, 0.0};
+
+  const double invalidValues[] = {std::numeric_limits<double>::quiet_NaN(),
+                                  std::numeric_limits<double>::infinity(),
+                                  -std::numeric_limits<double>::infinity()};
+  for (const double invalid : invalidValues) {
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.validate());
+    REQUIRE(spline.fitTangentsMatchCurve());
+    // The cached display remains from the finite spline. Neither it nor the
+    // endpoint jets can certify a mutated interior knot vector.
+    spline.getData().knotslist[7] = invalid;
+    const auto before = spline.getData();
+    const auto minBefore = spline.getMin();
+    const auto maxBefore = spline.getMax();
+    const auto childCount = spline.count();
+    const auto* firstChild = spline.entityAt(0);
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+    CHECK(sameSplineDataBits(spline.getData(), before));
+    CHECK(samePointBits(spline.getMin(), minBefore));
+    CHECK(samePointBits(spline.getMax(), maxBefore));
+    CHECK(spline.count() == childCount);
+    CHECK(spline.entityAt(0) == firstChild);
+  }
+}
+
 TEST_CASE("RS_Spline validates rational quadratic tangent metadata",
           "[RS_Spline][fitpoints][tangents][rational][quadratic]") {
   RS_SplineData data{2, false};
