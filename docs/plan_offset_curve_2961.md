@@ -284,6 +284,7 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `fca96c7359f9e08336fd680f4f94f6216249dcc1` / `1a9b116c606dd938b6954b9b3d3d533a103ceb6b` — pushed implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Immutable commit-body snapshot changed no milestones or subplans; packet 7 remained 0/3. Solves ordinary fit interpolation in the first-point local frame and atomically rejects non-finite or overflowing input. Exact-SHA Release and scoped ASan/UBSan each pass the 1e16 high-origin oracle (11 assertions), conditioning selection (134 assertions / 4 cases) and full fit-point selection (1,365 assertions / 14 cases); sanitizer leak detection disabled. The plan-bearing follow-up expands packet 7 into smaller units and credits exact-SHA work. GitHub reports PR #3193 open/draft/mergeable; push Pixi run `47053652126` pending, DWG/DXF run `47053651928` cancelled, no pull-request runs and no combined status records at the snapshot. |
 | `43fb561d729ba169732bd1b8c63461e11c75e0b3` / `9f9e5d597964589eed60fbcb3c0536cf5fec012d` — pushed implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Immutable commit-body snapshot changed no milestones or subplans; packet 7 subplan progress remained 2/6 (33.3%) pending exact-SHA qualification. Removes the drawing-unit collapse threshold, emits a valid constant spline for exactly coincident two-point input, and adds independent degree-clamp and fractional cubic Bezier oracles. Exact-SHA Release and scoped ASan/UBSan both pass 1,405 assertions / 15 fit-point cases and 38 assertions / 1 degree-clamp/degenerate case. Source/test diff SHA-256: `2c27422d826518bc3633353a522c4d80833509222ce21ece6e0ba43b05d0098b`; runner and log hashes are recorded below. The plan-bearing follow-up credits subplan 7.3. GitHub reports exact-head Text Foundations, Pixi, DWG/DXF and Continuous build runs in progress; push Pixi is in progress and push DWG/DXF is cancelled. |
 | `00b8719e73c8dc60a724044b744a803da34d2bf5` / `6d0fadbff1a548bbe8c10a252ad12cdfb5748aa2` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Immutable body snapshot changed no milestones or subplans because exact-SHA evidence was pending; packet 7 remained 3/6 (50.0%). Added the selected 512-point refusal before per-sample tangent checks and exact-boundary/oversized atomicity coverage. Exact-SHA Release build passed; focused boundary selection passed 8 assertions / 1 case, tangent selection 202 / 10, and full `[RS_Spline]` selection 6,433 / 50. Scoped ASan/UBSan boundary selection passed 8 / 1 with leak detection disabled. Source/test diff SHA-256: `a257479a3764b7307eaae71a574fa39a72296acba1a98eaf0fcb1f706fb94c05`. Logs and runner hashes appear in the current verifier receipt. |
+| `e163fbe4937e381696b1f672b4236b12857f8969` / `00b8719e73c8dc60a724044b744a803da34d2bf5` — plan update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Credited packet 7.5.1 after exact-SHA Release and scoped ASan/UBSan qualification; no milestone changed. Full section, packet and subplan vectors are in the commit body. Interim CI outcomes are recorded in the current candidate snapshot; final-candidate qualification remains open. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -563,7 +564,7 @@ are documented.
 | Order | Deliverable | Entry / decision | Done when |
 | --- | --- | --- | --- |
 | 1 | Cache admission | Fidelity decision below | Chosen rule and cross-platform native round trips pass, or exact fallback remains explicitly accepted. |
-| 2 | Fit-source semantics and edits | A1.a and A2.a/A2.b are complete; remaining A1.b/c, A3.a and E1 decisions define edit behavior | Preserve the serialized mixed-source net on unchanged files; supported edits satisfy the recorded authority, bounds and transaction contract, and unsupported edits refuse atomically. |
+| 2 | Fit-source semantics and edits | A1.a and A2.a/A2.b are complete; remaining A1.b/c and E1 decisions define edit behavior; A3.a bounds are complete | Preserve the serialized mixed-source net on unchanged files; supported edits satisfy the recorded authority, bounds and transaction contract, and unsupported edits refuse atomically. |
 | 3 | Acceptance | Run independent operator work in parallel | Open observations are dispositioned and the required candidate walkthroughs are recorded. |
 | 4 | Final PR | All required code and decisions available | Exact-head checks, artifacts and review are reconciled. |
 
@@ -571,8 +572,8 @@ are documented.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from `80d101c30763112fb7462d0f96d38addef0e2a63`; cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Finish cache authority/error/fallback policy, A1.b/c fit-intent and topology behavior, A3.a verifier bounds, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
-| B. Cache admission | Cache decision recorded; implementer. | Add decision-specific kernel cases before changing `validateSourceCache`; implement the selected rule and run the focused worker/format selections in §1. | Case-by-case admission and fallback outcomes plus cross-platform reopen/edit/save receipts satisfy all three §1 items. |
+| A. Remaining fixtures and decisions | Start from current PR head `e163fbe4937e381696b1f672b4236b12857f8969`; cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b baseline is qualified; A1.b/c and A3.a are recorded before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
 | E. Persistence and readers | Slice D's representation and protocol needs are settled; implementer plus platform operators. | Version only needed request/source fields; preserve legacy tuple shapes and schema compatibility. Exercise supported DWG/DXF versions with fresh platform-authored inputs and independently compare reopened output. | §2.3 receipts identify exact candidate, schema/reader/helper versions, input/output hashes, source fields, attributes and independent geometry. |
@@ -592,7 +593,7 @@ useful, give that commit its own progress line and ledger row.
 
 | Order / packet | Milestones | Entry condition and smallest useful commit | Exit evidence and boundary |
 | --- | --- | --- | --- |
-| 5. A1.b/c + A3.a — remaining fit decisions and bounds | A1.b, A1.c, A3.a | A1.a's raw-net authority default and A2.b's unchanged-file regression are complete. Resolve stale/ambiguous fit intent, unavailable edits, open/closed/periodic cases, geometric validity and bounded refusal. | Record attributable behavior for unsupported edits and topology, plus count/work/memory limits and atomic refusal before fit-edit implementation. |
+| 5. A1.b/c — remaining fit decisions | A1.b, A1.c | A1.a, A2.b and A3.a are complete. Resolve stale/ambiguous fit intent, unavailable edits, open/closed/periodic cases and field binding versus geometric validity. | Record attributable behavior for unsupported edits and topology; apply the established A3.a limits and atomic refusal contract. |
 | 6. A2.c — fit compatibility | A2.c | Requires A1.b/c and A3.a. Extend the contract tests to genuine edits, stale payload, supported DWG, closed/periodic and tangent-constrained inputs; retain the passing mixed-DXF baseline as a control. | Each source variant either meets the selected contract or has a named, geometry-preserving refusal/fallback; record affected file versions and preserve A1.a/A2.b unchanged-file behavior. |
 | 7. A3.b/c — verifier implementation and qualification | A3.b, A3.c | Requires A3.a limits and A1 authority. Implement bounded checks in isolated commits if the verifier is larger than one change. | Degenerate, overflow, fractional, high-origin, tiny-at-`1e16`, ambiguous and stale cases meet expected outcomes; refusals preserve full state. Record Release and sanitizer runs. |
 | 8. E1 — fit-edit contract | E1.a–E1.c | Requires A1 representation decision. Define advertised operations, parameter/branch provenance, geometry and derivative tolerances, topology/conditioning limits and refusal feedback. | Decision is sufficient to implement without silently refitting or exposing inert grips. Defer incompatible edit operations explicitly; do not count a decision as an implemented edit. |
@@ -749,7 +750,7 @@ Use this queue to select the next smallest reviewable slice. Cache policy, admis
 candidate; current Linux and Windows x64 receipts are recorded under subplan 4.
 Prioritize attributable Trim dispositions and fit-source decisions; keep genuine
 fit edits blocked until
-A1.b/c and A3.a define authority, topology, refusal and resource bounds. A
+A1.b/c define authority and topology and E1 defines the edit contract; A3.a already defines resource bounds and atomic refusal. A
 passing replay alone does not explain a historical failure. Each row becomes
 its own work card and gets a separate progress snapshot if it lands in a separate
 commit.
@@ -758,7 +759,7 @@ commit.
 | --- | --- | --- | --- |
 | 1. M-12 disposition | The side-by-side comparison is recorded in the Trim inventory. Same 13 names/order, seed 3193 and row values; historical test/worker hashes, build type, platform and full environment are missing. The historical run failed on case 8 after seven passes. Two later Release candidates pass both the isolated row and ordered 13-case selection; the rebased replay uses product source `d7153f6f9052f488504f08f7051d195fc4d76268`, exact tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5`, and test/worker hashes pinned in the receipt. | Obtain and record the owner’s disposition of “not reproduced; cause unknown,” with the evidence limitation and owner identity. If that disposition is declined, write a controlled replay card before more runs: historical-compatible platform/build if recoverable, exact binaries, full environment, same selector/order/seed/row, then fix and regression-test any reproduced product defect. | Replays alone earn no credit. Keep M-12 and U1.b open pending accepted disposition or reproduced defect plus fix/regression. Packet 15 remains 1/17; U1.c remains separate applicability work. |
 | 2. M-13 disposition | The side-by-side comparison is recorded in the Trim inventory. Both observations identify profile 12, cutter first, row 24. The rebased PR tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5` passes the isolated row (1 case / 154 assertions, 1.126 s) and its ordered 13-case Release selection; product source and test/worker hashes are pinned. The historical ASan/UBSan run had 83 preceding cases and different binaries. | Obtain and record the owner’s disposition and its cause limits. If unresolved non-reproduction is declined, define a controlled sanitizer replay before running: recover historical platform/build where possible; reproduce seed 3193, declaration order and the 83-case prefix; pin source, test/worker/input hashes and full environment; capture reached/omitted cases and client/worker status. Fix and regression-test any reproduced defect. | Replays alone earn no credit. Packet 15 remains 1/17; only accepted disposition or reproduced defect plus passing fix/regression advances 15.14. |
-| 3. A1.b/c + A3.a fit decisions and bounds | A1.a, A2.a and A2.b are complete. Decide stale/ambiguous fit intent, unavailable-edit presentation, open/closed/periodic behavior and field binding versus geometric validity; specify verifier point/work/memory bounds and atomic refusal. | Record selected behavior, rejected alternatives, source variants, UI consequence, resource caps, failure state and exact tests before enabling fit edits. Keep decisions separate when their outcomes can be attributed independently. | Each accepted decision advances subplan 5.1–5.3. A1.b/c and A3.a milestones close only when their complete acceptance criteria pass; A2.c stays blocked until then. |
+| 3. A1.b/c fit decisions | A1.a, A2.a, A2.b and A3.a are complete. Decide stale/ambiguous intent, unavailable-edit presentation, open/closed/periodic behavior and field binding versus geometric validity. | Record selected behavior, source variants, UI consequence, persistence and exact tests before enabling fit edits; retain A3.a bounds. | Decisions advance 5.1 and 5.2 when their acceptance criteria are met; A2.c remains open until its own matrix passes. |
 | 4. A2.c fit compatibility | Start only after A1.b, A1.c and A3.a are recorded. Keep the passing unchanged mixed-DXF round trip as the control. Cover one advertised edit, its parameter/branch provenance, independent geometry, refusal and undo/redo first. | Decision-linked regression demonstrates preview/commit parity, no-op, accepted edit, save/reopen and complete rollback. Track closed/periodic, tangent and supported DWG variants as separate cards unless they share the same path and oracle. | A code commit without exact-SHA evidence leaves A2.c open. Each passing packet-6 substep advances 6.1–6.6; close only when all six are reconciled. |
 | 5. Final-head qualification | Start only after accepted code and required external outcomes are in the candidate. | Run and index exact-head CI, artifact/profile audit, scoped sanitizer, file/version and packaging checks; name pass, fail, skip and cancellation separately. | Do not credit F2.a–F2.c or packet 19 from a prior head unless its exact acceptance rule permits source-equivalent evidence. Changes to code or inputs reopen only invalidated rows. |
 
@@ -842,8 +843,8 @@ close either observation. Packet 15 remains 1/17 (5.9%), its milestones 0/2,
 and U1.b open until the owner records an accepted disposition or a reproduced
 defect receives a fix and regression. No further M-12 replay is currently
 planned; preserve its receipts and wait for owner disposition. Continue M-13
-with the same attribution rule, then proceed to A1.b/c and A3.a fit-source
-decisions and resource bounds.
+with the same attribution rule, then proceed to A1.b/c fit-source decisions.
+A3.a resource bounds are complete.
 
 For speed, finish the independent M-12 and M-13 receipt/disposition slices
 before reopening a shared Trim path. If a slice reproduces a product defect,
@@ -903,27 +904,34 @@ Packet 6 sub-plan progress after `bf942592be1d327e58360cee2e3b0152c86db4df`:
 `packet 6 subplan=1/6 (16.7%)` until a later exact-SHA acceptance result
 advances it.
 
+### Readiness map for remaining work
+
+| Work | Entry and implementation handoff | Evidence and credit |
+| --- | --- | --- |
+| A1.b/c decisions | Specify stale and ambiguous fit intent in memory, save/reopen persistence, UI feedback and unavailable operations. State separate open, closed and periodic semantics and whether conversion is explicit. Choose branch/parameter provenance before enabling an edit. | An attributable decision identifies behavior for each input class and unsupported operation. Credit 5.1 or 5.2 only when its full decision is recorded. |
+| A2.c and A3.b/c | Preserve the serialized net and existing unchanged-file control. Add decision-linked stale, ambiguous, tangent, closed/periodic and supported DWG cases. `hasCurrentFitDefinition()` checks a field fingerprint, not geometric agreement; import binds mixed metadata without proving a unique fit branch. Current DXF export omits stale fit metadata: retaining it across reopen requires a representation and compatibility decision. | Independently check locus, fields, attributes and reopen; demonstrate failure leaves source, display, bounds, undo and destination unchanged. The 512-point cap alone does not bound point-by-span nearest-point work: specify a checked total work bound, span limits, parameter/branch outcomes and exhaustion refusal in 7.5.2. Run the scoped Release and sanitizer matrix on the same source/test SHA. |
+| E1–E3 editing | Define supported add/move/remove operations, provenance, tolerances and feedback; stage edits before publication. Follow with transform/callback/localization coverage and authoring paths only for advertised modes. | Each operation demonstrates preview, commit, no-op, rollback, undo/redo and reopen; record unsupported cases and source modes explicitly. |
+| P1/P2 persistence | Choose representation and version compatibility after authority and edit contracts. Exercise current and older helpers and supported file versions with fresh fractional and high-origin platform fixtures. | Pin candidate, fixtures, reader/helper versions, outputs and independent geometry/attribute comparisons; record fallback and stale payload outcomes. |
+| U1–U4 and F2/F3 | Obtain Trim dispositions, grip policy and independent operator/release work; assemble a final candidate after accepted changes. | Preserve unknown causes, retain artifact and interaction receipts, audit all applicable checks and skips on the final candidate, and record human review. Interim CI does not close F2. |
+
+After every commit, recompute the milestone and subplan vectors below from
+accepted evidence. A fixture, decision, documentation or partial implementation
+commit carries the same full vector even when no milestone changes. Reopen only
+evidence invalidated by the changed code, workflow, input or environment.
+
 ### Current-codebase micro-plan for the first implementation wave
 
-The fit-source work baseline remains `7dc40a3e1588c10fb6267c8b39c88f123b3eaee6`;
-its current implementation anchors are the mixed-fit and stale-source changes
-through `c3848c0cc3536e65d581266b980952df4964b96b`. The tree includes the tracked
-cache and mixed-fit witnesses, qualified unchanged-file mixed-fit persistence,
-and exact-SHA stale-source binding and raw-net DXF reopen coverage. C3.c passed
-on `83602ce0ff7b302721476cc10aaa348286b4a0e1`, but the latest rebase onto
-`fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975` changes the exact candidate. The
-Linux/Windows x64 selectors and receipts must be reacquired on
-`d7153f6f9052f488504f08f7051d195fc4d76268`; see the first work card below.
-A2.a, A1.a, A2.b and packet 6 sub-step 6.1 are complete. After cache
-requalification, fit work starts with attributable A1.b/c and A3.a decisions
-and resource bounds; genuine fit edits remain gated on those contracts. The
-next code slice should preserve the exact unchanged-DXF regression as its
-control.
-
+The published plan head is `e163fbe4937e381696b1f672b4236b12857f8969`,
+with code/test head `00b8719e73c8dc60a724044b744a803da34d2bf5`.
+The tracked cache and mixed-fit witnesses, unchanged-file mixed-fit persistence,
+stale-binding DXF coverage, and cache cross-platform qualification are in the
+current ancestry. A2.a, A1.a, A2.b, A3.a and packet 6.1 are complete. Keep the
+unchanged mixed-DXF regression as a control while deciding A1.b/c and E1.
+Final-candidate qualification remains separate from interim CI receipts.
 
 | Commit slice | Current code and test anchors | Smallest useful commit and acceptance check | Completion credit |
 | --- | --- | --- | --- |
-| A1.b/c + A3.a remaining decisions | `RS_FilterDXFRW::addSpline`, `RS_SplineData::clearFitDefinition`, and `RS_Spline::setFitPoints` / `setFitPointsWithTangents`; current import/export witness is `librecad/src/lib/filters/tests/lc_offset_fit_source_characterization_tests.cpp`. | A1.a selects serialized controls/knots/effective weights as mixed-source curve authority and preserves fit points as source intent. Decide stale/ambiguous fit presentation, unavailable edits, open/closed/periodic semantics, and field binding versus geometric validity. Specify verifier input limits, per-span work, recursion/memory caps and atomic refusal. | A1.b/c and A3.a remain open until those behaviors and bounds are attributable. Do not enable fit grips or silent refitting before the contract is settled. |
+| A1.b/c remaining decisions | `RS_FilterDXFRW::addSpline`, `RS_SplineData::clearFitDefinition`, and `RS_Spline::setFitPoints` / `setFitPointsWithTangents`; current import/export witness is `librecad/src/lib/filters/tests/lc_offset_fit_source_characterization_tests.cpp`. | A1.a selects serialized controls/knots/effective weights as mixed-source curve authority and preserves fit points as source intent. Decide stale/ambiguous fit presentation, unavailable edits, open/closed/periodic semantics, and field binding versus geometric validity. Use the completed A3.a limits; specify integrated per-span work and refusal separately in A3.c. | A1.b/c remain open until those behaviors are attributable; A3.a is complete. Do not enable fit grips or silent refitting before the contract is settled. |
 | A2.c/A3.b/c compatibility and verifier | `RS_Spline::setFitPoints` / `setFitPointsWithTangents`, `LC_SplinePoints::fitControlPoints` and fit-data validation, plus the source codec and file tests above. | Extend the same independent oracle through genuine edit, stale payload/direct mutation, closed/periodic, tangent-constrained, supported DWG and high-origin cases. Bound point count, per-span work, recursion and memory before geometry work; test overflow, coincident chords, tiny local geometry at large origin and ambiguous parameter branches. Require failure to leave source fields, display, bounds, undo state and output file unchanged. | A2.c requires the file-compatibility variants. A3.b requires independent geometry expectations. A3.c requires the bounded implementation and refusal/resource evidence in Release and scoped sanitizer runs. |
 | E/P follow-on — source editing and persistence | `LC_SplinePointsData` and fit provenance in `lc_splinepoints.h/.cpp`; `LC_SplinePoints::fitTangentsMatchCurve` and `fitControlPoints`; transactional typed source replacement in the worker client; request/result codecs and source persistence tests. | Follow packets 8–14 above in order: contract; authority binding; transforms/callbacks/localization; edit transactions; refusal/limits/authoring; versioned protocol and helper compatibility; then cross-platform inputs. For each enabled operation run preview, commit, no-op, undo/redo, save/reopen and stale-input refusal. Keep control-only, fit-only and mixed data as distinct test rows; include add/move/remove only where the UI exposes them. | E/P credits are atomic by the exact .a/.b/.c acceptance outcomes, not by code landing. Unsupported modes remain explicitly unavailable until their fidelity and atomic-failure tests pass. |
 | U/F closeout — candidate-only actions | §§4–5 acceptance matrices and existing inventory/test receipts. | Resolve Trim observations without rerunning unaffected matrices; run packaged-app interaction, independent CAD and macOS release against hash-pinned final outputs; run affected CI/platform/version/sanitizer checks; update PR summary and record human review. | These milestones name the final candidate SHA. Any code/workflow change after qualification reopens the invalidated F2 and affected product evidence. |
@@ -936,12 +944,17 @@ credited independently. Every commit still carries the full progress line,
 including a no-change line for fixture-only, planning, workflow or evidence
 commits.
 
-**Current candidate snapshot:** code/test head
-`fca96c7359f9e08336fd680f4f94f6216249dcc1` is published on PR #3193 against
-base `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`; GitHub reports the PR open,
-draft and mergeable. The push-triggered Pixi run `47053652126` is pending and
-DWG/DXF run `47053651928` was cancelled. No pull-request runs or combined
-commit statuses were returned at this snapshot.
+**Interim PR candidate and CI snapshot:** PR head
+`e163fbe4937e381696b1f672b4236b12857f8969`, parent
+`00b8719e73c8dc60a724044b744a803da34d2bf5`, is a plan-only commit.
+Text Foundations `47061593913` passed both configurations. DWG/DXF
+`47061593808` passed Linux, Windows x64 and ARM64 bounded tests, applicable
+persistence profiles and relocated-worker checks. Pixi PR run `47061593858`
+and push run `47061584624` passed all five platforms. Continuous build
+`47061593880` passed macOS, Windows x64 and ARM64 builds and MSIX packaging;
+Linux, Snap, Linux AArch64 and asset update jobs were skipped. These are interim
+results for this SHA, not final-candidate F2 credit; audit retained artifacts,
+profiles and final-candidate applicability after all remaining changes.
 
 **A3.a file-path qualification on preceding code/test SHA
 `13d1cb79656e6739573f4aba7d35351891359167`:** the exact-SHA Release build
@@ -1257,7 +1270,7 @@ remain the same.
 
 | Decision | Owner | Record before implementation |
 | --- | --- | --- |
-| Cache fidelity | Maintainer decision recorded 2026-12-02 | Bounded XY drift and exact metadata contract is recorded under C1; implementation and fixture receipts remain open. |
+| Cache fidelity | Maintainer decision recorded 2026-12-02 | Bounded XY drift and exact metadata contract, implementation and fixture receipts are complete under C1–C3; final-candidate applicability remains under F2. |
 | Fit authority and edits | Maintainers and geometry implementer | First record authoritative fields and how unavailable edits are presented. Then record parameter provenance, branch choice or explicit conversion, permitted edit error and atomic refusal behavior. |
 | D0 grips | Maintainers | Distance-grip locations, snap behavior and acceptance examples. |
 
