@@ -294,6 +294,8 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `8f6259529fd35c19df2790338b34385e3ad5f62c` / `b087ff2cff91140be75a9db3e89b837e14c904b5` — callback characterization | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Added a real selection callback witness and documented provenance design constraints. Exact-commit Release and sanitizer results appear below; packet 10.3 remains open. |
 | `6114eab63b726db0ecbe31fda84e1a9947a0b467` / `8f6259529fd35c19df2790338b34385e3ad5f62c` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded the selection-callback qualification; no milestone or subplan changed. |
 | `7d71f42143bb6c5a92db56440cba5bcbbb03dce9` / `6114eab63b726db0ecbe31fda84e1a9947a0b467` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Corrected typed source/output tangent transport and rejected nonfinite verifier knots. Exact-commit focused checks and the separate all-family watchdog outcome are below; broader packet 7 and 10 acceptance remains open. |
+| `8e4a07affce31fdf1aae0939fd464775fde69943` / `51e1b9822dc06171c28ad33d9cc7b17dd82fa19f` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded the all-family worker rerun after the default watchdog failure; no milestone or subplan changed. |
+| `70e0e0e57f254c87b914f2febbb8dd92faee6917` / `8e4a07affce31fdf1aae0939fd464775fde69943` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Scaled retained fit tolerance under typed similarities, preflighted array shape and characterized high-origin worker localization. Exact-commit Release and sanitizer receipts are below; broader packets remain open. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -1099,6 +1101,36 @@ checked. A high-origin mixed-fit worker case compares both signed sides against
 an analytic local oracle and checks DXF reopen. Separately, tangent verification
 checks knot and weight array shape before scanning. These are partial packet 7
 and 10 results; exact-commit qualification is recorded in the following receipt.
+
+**Fit tolerance and localization exact-commit receipt:** code/test SHA
+`70e0e0e57f254c87b914f2febbb8dd92faee6917`, parent
+`8e4a07affce31fdf1aae0939fd464775fde69943`. Release and scoped ASan/UBSan
+worker `[lc-offsetcurve][worker-client][typed-source][tangents][transform]`
+passed 3,326 and 4,800 assertions / 2 cases respectively; the high-origin
+`[lc-offsetcurve][worker-client][spline][mixed-fit][origin][cache]` selector
+passed 1,228 and 1,600 assertions / 1 case; the
+`[RS_Spline][fitpoints][tangents][budget]` selector passed 79 assertions / 4
+cases in each build. Worker counts vary with asynchronous wait-loop assertions.
+Sanitizer used leak detection disabled and halt-on-error. The localization case
+covers both signed sides, an independent analytic oracle and DXF save/reopen;
+it does not qualify stale capture or undo. Release/sanitizer log hashes, in
+transform, origin and budget order:
+`7307d058ca65b0273a3a86a8e314c2603e981afb13f14fa74e05f72fa3671e32`,
+`3da04b77094c22ebae6aec33b3878e6ee88dab294dbe020df27d5830e84f5a4f`,
+`042755654c8524f5ca0a6d75ca97a7be3d1f68502e2ee2c4fb28a91eb3cdb1ab`,
+`0f5e2567a66e0cf75e3bfb7004e8e992ad306d4e1d2e90fa5639b3594df4f128`,
+`44ac58571b323c9fd58227b2463ab83f70b5063b138780c926494bdc5671e8d0`,
+`9557399e49682a8e55601a1ff01fed8b8e409fed92e00259e036a73f17da2a84`.
+Release/sanitizer worker runner hashes:
+`56efded045ce5ef77cb7ebdb82df362950e66dc6b8d6ddda43ff5ed28668ea85`,
+`fbc7e22ef06efbeff52ff72065c9fd193cc2168f4b5afb7755dc2fc60b3689f0`;
+spline runner hashes:
+`8a8722e9e0565c0b139256b408bb088a5da744a37a6bebd26fce125309a5b804`,
+`70fadc002325f9f5c269a11b74026fdcc932150a05b0e867d6364c9a774f1113`.
+A factor-three full native transform was refused; the exact refusal point was
+not isolated, so outward tolerance rounding is tested separately against exact
+binary64 constants. Neither that refusal nor this receipt closes
+packet 7.5.2, packet 10, or final-candidate qualification.
 
 ### Readiness map for remaining work
 
