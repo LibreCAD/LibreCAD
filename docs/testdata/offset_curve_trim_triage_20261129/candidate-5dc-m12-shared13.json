@@ -1,0 +1,60 @@
+{
+  "tested_tree_sha": "5dcfbf782b9fe3782925b06a04ed805f2a5644e5",
+  "product_source_sha": "d7153f6f9052f488504f08f7051d195fc4d76268",
+  "build_type": "Release",
+  "build_dir": "/private/tmp/offset3193-rebased-m12-build",
+  "binary": "/private/tmp/offset3193-rebased-m12-build/librecad_tests",
+  "binary_sha256": "b3779eccc284f3e29c165707157776dc0380b5f89568fb698bc7406c772e3475",
+  "worker_binary": "/private/tmp/offset3193-rebased-m12-build/LibreCADOffsetWorker",
+  "worker_sha256": "93d765a52bdd9c02ca53a3acae02410d7e7fccbebed0bb79d89c9f3b5217e31f",
+  "case_inventory": "docs/testdata/offset_curve_trim_triage_20261129/trace-shared13-inventory.json",
+  "case_inventory_sha256": "a359793427ac670ff1facec8fc5651ab3a8f2e5e7f297f12780297f6e68b4f73",
+  "case_count_requested": 13,
+  "case_names_in_order": [
+    "Native Trim commit rejects source changes from option callbacks before publication",
+    "T actual public mouse Trim admits only its own undo cycle and retries an empty refusal in both modes",
+    "I trimmed every typed source family to plain fragments",
+    "T native Trim action previews commits and undoes a worker-created typed hyperbola offset",
+    "Stored cache Trim output admission has one bounded caller-lowerable limit",
+    "Dense sinusoidal cache maps component roots and enforces the Trim Two output cap",
+    "Native Trim action commits asynchronously with a responsive event loop",
+    "T Trim Two trims worker-created high-origin typed source families",
+    "bounded hyperbola source trims through document actions and file lanes",
+    "Native Trim action reaps a stopped helper after its deadline and retries",
+    "Prepared trim consumes original ordinary spline and double native operands in either order",
+    "Native Trim action refuses changed inputs while a worker is pending",
+    "T Trim Two action trims a worker-created typed ellipse offset against a line in both pick orders"
+  ],
+  "command_argv": [
+    "/private/tmp/offset3193-rebased-m12-build/librecad_tests",
+    "Native Trim commit rejects source changes from option callbacks before publication,T actual public mouse Trim admits only its own undo cycle and retries an empty refusal in both modes,I trimmed every typed source family to plain fragments,T native Trim action previews commits and undoes a worker-created typed hyperbola offset,Stored cache Trim output admission has one bounded caller-lowerable limit,Dense sinusoidal cache maps component roots and enforces the Trim Two output cap,Native Trim action commits asynchronously with a responsive event loop,T Trim Two trims worker-created high-origin typed source families,bounded hyperbola source trims through document actions and file lanes,Native Trim action reaps a stopped helper after its deadline and retries,Prepared trim consumes original ordinary spline and double native operands in either order,Native Trim action refuses changed inputs while a worker is pending,T Trim Two action trims a worker-created typed ellipse offset against a line in both pick orders",
+    "--reporter",
+    "compact",
+    "--rng-seed",
+    "3193"
+  ],
+  "environment_overrides": {
+    "QT_QPA_PLATFORM": "offscreen",
+    "LC_OFFSET_TRIM_DIAGNOSTICS": "1",
+    "LC_OFFSET_TRIM_HIGH_ORIGIN_TYPED_ROW": "0"
+  },
+  "timeout_seconds": 900,
+  "return_code": 0,
+  "elapsed_seconds": 161.93,
+  "log": "candidate-5dc-m12-shared13.log.gz",
+  "log_sha256": "d6fbe4a4a6e17e034155fd48f20529cfe371f6dd3a4e8ec82b2e48b25fe4b938",
+  "summary": {
+    "test_cases": 13,
+    "passed": 13,
+    "failed": 0,
+    "assertions": 32761,
+    "assertions_passed": 32761,
+    "assertions_failed": 0
+  },
+  "all_tests_passed": true,
+  "raw_log_sha256": "d6fbe4a4a6e17e034155fd48f20529cfe371f6dd3a4e8ec82b2e48b25fe4b938",
+  "raw_log_bytes": 28259095,
+  "tracked_log": "candidate-5dc-m12-shared13.log.gz",
+  "tracked_log_sha256": "259ab0df26ddb1d598145565958a37e6949814fd7497d5e4c5054c7cee662604",
+  "tracked_log_bytes": 2741170
+}

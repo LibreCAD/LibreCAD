@@ -270,6 +270,7 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `83602ce0ff7b302721476cc10aaa348286b4a0e1` / `46db3fe19d96276b9474eed9abade60f4014c35e` — pushed fixture portability fix | 8/9 (88.9%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **24/63 (38.1%)** | 6/21 (28.6%) | Immutable commit-body snapshot: changed milestones none; subplan 4.2 reopened at 1/3; all other vectors unchanged. Added `-text` to the actual C3.c fixture path. Post-commit exact-head workflow `46987634920`: Linux job `143845617342` completed successfully; the Windows x64 C3.c selector and artifact-retention steps in job `143845617308` passed 163 assertions and retained a validated artifact/receipt for the same pinned input, fingerprint, attributes, native-editable states and output hashes. The x64 job's separate relocated-worker matrix is still in progress. Linux artifact `15666023234`, digest `sha256:4a6a05add70aaaf86ed7fe7af14e653e1c2ba104010fd99ecb988a4f748d836b`; x64 artifact `15672291434`, digest `sha256:feba5a36a02c0234aeaa155b88f1989fbaf1d5777881ed85f5108619e72f8ec7`. Pixi run `46987634932` passes all five platforms. The following plan snapshot credits C3.c, restores subplan 4.2 and completes 4.3; plan-only, no tests rerun. |
 | `d7153f6f9052f488504f08f7051d195fc4d76268` / `e42a71d2064ac535a82028d5e61aa83a1bcb72cc` — rebased onto current master | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **25/63 (39.7%)** | 7/21 (33.3%) | Rebase replay retained the prior commit body and its 25/63 C3.c-complete snapshot, but moved the candidate onto current master `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`; exact-head C3.c evidence from `83602ce0ff7b302721476cc10aaa348286b4a0e1` is historical and the following plan snapshot reopens C3.c plus subplans 4.2/4.3. Range-diff matched all 4,822 non-merge patches: 72 SHAs rewritten patch-identically, 4,750 SHAs unchanged, no patch changes/additions/drops; all 15 merges retained, 14 unchanged and one recreated. Conflicts in two workflows and document storage were resolved to preserve both feature and master behavior. GitHub confirms open/draft/mergeable; exact-head workflows 47012859554, 47012859623, 47012859630, 47012859714 and 47012859724 are queued or in progress. No tests run during the rebase; `git diff --check` passed. |
 | `c7298aa72ed09d2f2e9f647b9728f2400977c362` / `d7153f6f9052f488504f08f7051d195fc4d76268` — pushed post-rebase plan snapshot | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **24/63 (38.1%)** | 6/21 (28.6%) | Immutable commit-body snapshot: C3.c remained reopened after rebase; all packet and subplan vectors were recorded in the commit body. The exact-head DWG/DXF run `47016297775` subsequently passed the Linux and Windows x64 C3.c selectors and retained receipts; this follow-up plan update reconciles those outcomes. Plan-only; `git diff --check` passed; no tests rerun in the commit. |
+| `5dcfbf782b9fe3782925b06a04ed805f2a5644e5` / `c7298aa72ed09d2f2e9f647b9728f2400977c362` — pushed plan update | 9/9 (100.0%) | 3/9 (33.3%) | 0/9 (0.0%) | 0/6 (0.0%) | 3/24 (12.5%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **25/63 (39.7%)** | 7/21 (33.3%) | Immutable commit-body snapshot completed C3.c and subplans 4.2/4.3 on the reported Linux and Windows x64 C3.c receipts; packet 4 is 1/1 and subplan 4 is 3/3. Recorded exact artifacts and hashes, refreshed current closeout state; `git diff --check` passed; no tests rerun in the documentation-only commit. All packet and subplan vectors are recorded in that commit's `Progress after this commit:` body. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -731,8 +732,8 @@ commit.
 
 | Priority / slice | Entry and exact scope | Commit exit evidence | Expected counter effect |
 | --- | --- | --- | --- |
-| 1. M-12 disposition | The side-by-side comparison is recorded in the Trim inventory. Same 13 names/order, seed 3193 and row values; historical test/worker hashes, build type, platform and full environment are missing. The historical run failed on case 8 after seven passes; the current Release run passed all 13. | Record an attributable owner disposition. If unresolved non-reproduction is not accepted, create a controlled replay card with platform, build type, exact binaries and full environment; fix and regression-test any reproduced product defect. | Comparison alone earns no credit. Packet 15 remains 1/17; U1.b/U1.c remain open until disposition and affected evidence are accepted. |
-| 2. M-13 disposition | The side-by-side comparison is recorded in the Trim inventory. Both observations identify profile 12, cutter first, row 24. Current Release passes the row alone and within the ordered 13-case run; the historical ASan/UBSan run had 83 preceding cases and different binaries. | Record an attributable owner disposition. If unresolved non-reproduction is not accepted, create an exact-seed sanitizer replay card with case order and binary/environment receipts; fix and regression-test any reproduced defect. | Comparison alone earns no credit. Packet 15 remains 1/17; only accepted disposition or reproduced defect plus passing fix/regression advances 15.14. |
+| 1. M-12 disposition | The side-by-side comparison is recorded in the Trim inventory. Same 13 names/order, seed 3193 and row values; historical test/worker hashes, build type, platform and full environment are missing. The historical run failed on case 8 after seven passes. Two later Release candidates pass both the isolated row and ordered 13-case selection; the rebased replay uses product source `d7153f6f9052f488504f08f7051d195fc4d76268`, exact tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5`, and test/worker hashes pinned in the receipt. | Obtain and record the owner’s disposition of “not reproduced; cause unknown,” with the evidence limitation and owner identity. If that disposition is declined, write a controlled replay card before more runs: historical-compatible platform/build if recoverable, exact binaries, full environment, same selector/order/seed/row, then fix and regression-test any reproduced product defect. | Replays alone earn no credit. Keep M-12 and U1.b open pending accepted disposition or reproduced defect plus fix/regression. Packet 15 remains 1/17; U1.c remains separate applicability work. |
+| 2. M-13 disposition | The side-by-side comparison is recorded in the Trim inventory. Both observations identify profile 12, cutter first, row 24. The rebased PR tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5` passes the isolated row (1 case / 154 assertions, 1.126 s) and its ordered 13-case Release selection; product source and test/worker hashes are pinned. The historical ASan/UBSan run had 83 preceding cases and different binaries. | Obtain and record the owner’s disposition and its cause limits. If unresolved non-reproduction is declined, define a controlled sanitizer replay before running: recover historical platform/build where possible; reproduce seed 3193, declaration order and the 83-case prefix; pin source, test/worker/input hashes and full environment; capture reached/omitted cases and client/worker status. Fix and regression-test any reproduced defect. | Replays alone earn no credit. Packet 15 remains 1/17; only accepted disposition or reproduced defect plus passing fix/regression advances 15.14. |
 | 3. A1.b/c + A3.a fit decisions and bounds | A1.a, A2.a and A2.b are complete. Decide stale/ambiguous fit intent, unavailable-edit presentation, open/closed/periodic behavior and field binding versus geometric validity; specify verifier point/work/memory bounds and atomic refusal. | Record selected behavior, rejected alternatives, source variants, UI consequence, resource caps, failure state and exact tests before enabling fit edits. Keep decisions separate when their outcomes can be attributed independently. | Each accepted decision advances subplan 5.1–5.3. A1.b/c and A3.a milestones close only when their complete acceptance criteria pass; A2.c stays blocked until then. |
 | 4. A2.c fit compatibility | Start only after A1.b, A1.c and A3.a are recorded. Keep the passing unchanged mixed-DXF round trip as the control. Cover one advertised edit, its parameter/branch provenance, independent geometry, refusal and undo/redo first. | Decision-linked regression demonstrates preview/commit parity, no-op, accepted edit, save/reopen and complete rollback. Track closed/periodic, tangent and supported DWG variants as separate cards unless they share the same path and oracle. | A code commit without exact-SHA evidence leaves A2.c open. Each passing packet-6 substep advances 6.1–6.6; close only when all six are reconciled. |
 | 5. Final-head qualification | Start only after accepted code and required external outcomes are in the candidate. | Run and index exact-head CI, artifact/profile audit, scoped sanitizer, file/version and packaging checks; name pass, fail, skip and cancellation separately. | Do not credit F2.a–F2.c or packet 19 from a prior head unless its exact acceptance rule permits source-equivalent evidence. Changes to code or inputs reopen only invalidated rows. |
@@ -772,8 +773,8 @@ accepted-risk disposition that states the remaining unknown.
 | 15.10 | M-09: first declaration-order case timed out during overlapping worker load; three later isolated runs and an idle full declaration run passed. | Compare only the same case/input and distinguish idle from overlap. Record whether candidate behavior reproduces; passing reruns do not establish why the original worker status was `TimedOut`. |
 | 15.11 | M-10: retry diagnostic failed on attempt 6; `Both=true` preview took 2,009 ms under recorded load 17.69, with no later sample before cancellation. | Preserve the two-second production bound and diagnostic timing. Replay only with equivalent source/order and report scheduling/cancellation evidence; leave cause unknown unless directly observed. |
 | 15.12 | M-11: shared eight-case run failed retry preview in `Both=true`; last client status `Completed`; six cases not reached. | Replay the named case in original order and alone with the same inputs. Record client/worker status separately; do not generalize the result to all retry modes. |
-| 15.13 | M-12: high-origin typed-source Trim Two row at origin `1e12`, family 0, outward, cutter first produced an empty preview; Update and direct preparation succeeded. | Recreate the exact source-family/side/order row. Compare preview and direct preparation geometry; file a regression/fix only if the current candidate reproduces a product-level empty result. |
-| 15.14 | M-13: seed-3193 ellipse profile 12, cutter-first row 24 failed nonempty preview after 83 cases; three isolated samples passed. | Replay row 24 with the retained input and compare shared-run versus isolated outcomes. Keep source order and worker status; classify the cause as unknown if the passes do not explain the shared failure. |
+| 15.13 | M-12: high-origin typed-source Trim Two row at origin `1e12`, family 0, outward, cutter first produced an empty preview; Update and direct preparation succeeded. The isolated row and exact ordered 13-case replay have now both passed on pre-rebase and rebased Release candidates; the rebased tree, binary hashes, commands, environment and logs are pinned in the inventory. | Do not spend another replay on the same Release configuration. Obtain an owner disposition stating “not reproduced; cause unknown” and preserve the missing historical binary/build/platform/environment identities. If the owner declines that disposition, first specify a materially better controlled replay that can recover those identity gaps; only a reproduced product-level failure creates a fix/regression task. |
+| 15.14 | M-13: seed-3193 ellipse profile 12, cutter-first row 24 failed nonempty preview after 83 cases; three historical isolated samples passed. The row now passes in Release on pre-rebase and rebased candidates, including exact rebased tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5` (1 case / 154 assertions, 1.126 s); the 13-case replay also passes, but lacks the historical randomized prefix and sanitizer configuration. | Preserve the exact current receipts and obtain owner disposition. If declined, first create an exact-seed sanitizer replay card that restores/captures the 83-case prefix, source/binaries, environment, client/worker status and reached cases. Only a reproduced product defect creates a fix/regression task. |
 | 15.15 | Release applicability: the 12 controlled Release replays are pinned to the historical source and inputs. | For each reproduced product defect or shared-path code change, run the mapped affected Release selection and record exact candidate SHA, binary/input hashes, command, counts and result. If none applies, document the path-level reason and exact evidence that remains valid. |
 | 15.16 | Sanitizer applicability: historical sanitizer replays include source-specific and shared-process runs. | Run the mapped affected scoped sanitizer selection after relevant fixes/shared-path changes, record sanitizer/build settings and exact hashes, or document why existing evidence applies. Keep diagnostic overhead separate from production timing. |
 | 15.17 | Unpinned inventory applicability: declaration-order and seed-3193 inventories were affected by shared-process failures. | After relevant shared-path changes, run the affected unpinned inventories and record seed/order, omitted or reached cases, binary hashes and result. If no path changed, state why each retained inventory remains applicable; close U1.c only when all applicable rows reconcile. |
@@ -790,35 +791,35 @@ open until all M-01–M-13 rows have accepted dispositions. U1.c stays open unti
 all three evidence-applicability units are reconciled. The packet milestone
 vector therefore remains 0/2 through partial row work.
 
-**Current replay checkpoint:** the latest code-bearing candidate is
-`bf942592be1d327e58360cee2e3b0152c86db4df`; following PR commits through
-`8bec3422d5fff15b55a11ae57dc97fe35d66a90b` changed documentation/evidence
-only. On the
-Release test binary with SHA-256
-`706552f8078051318dde9d14ad3f36f1da3ea2637ca3f87895bb2402fbd08919` and worker
-binary SHA-256
-`492e602c521ab71d6b2673b67ea0528af30c195db913f2d8acdfc191085c7b03`, pinned
-M-12 row 0 passed 1/1 case and 92 assertions; M-13 ellipse profile 24 passed
-1/1 case and 154 assertions. The exact ordered 13-case Release selector with
-M-12 row 0 also passed 13/13 cases and 32,761 assertions in 188.701 seconds.
-The isolated profile manifests/logs and ordered shared-process manifest/log
-are copied into the
-tracked [Trim observation inventory](offset_curve_trim_observation_inventory.md)
-and hash-pinned under `docs/testdata/offset_curve_trim_triage_20261129/`.
-The ordered current Release pass does not reproduce the historical empty
-M-12 preview. The M-12 and M-13 side-by-side comparisons are now recorded in
-the inventory. M-12 matches on the 13 case names/order, seed and row values;
-historical test/worker hashes, build type, platform and full environment are
-unavailable, while the current run is a later Release build with a 900-second
-process bound. For M-13, the current pinned row and the unpinned ellipse action
-case inside the 13-case selection pass, but that selection does not include the
-historical 83-case randomized prefix and uses different Release binaries.
-Neither comparison identifies a cause or proves a fix. Treat all current
-passes as comparison evidence only: neither M-12 nor M-13 has an attributable
-cause or accepted unresolved disposition. Progress remains packet 15 = 1/17
-(5.9%), packet 15 milestones = 0/2, U1.b open. Next, seek attributable
-dispositions for both rows; continue with a controlled sanitizer replay only
-if the unknown-cause dispositions are not accepted.
+**Current replay checkpoint:** the rebased product source is
+`d7153f6f9052f488504f08f7051d195fc4d76268`; a fresh Release build on exact PR
+tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5` used AppleClang 21.0.0.21000334
+on macOS arm64. Its `librecad_tests` SHA-256 is
+`b3779eccc284f3e29c165707157776dc0380b5f89568fb698bc7406c772e3475`; the
+`LibreCADOffsetWorker` SHA-256 is
+`93d765a52bdd9c02ca53a3acae02410d7e7fccbebed0bb79d89c9f3b5217e31f`. The
+isolated high-origin typed M-12 row 0 passed 1/1 case and 92 assertions in
+1.945 seconds. The exact historical ordered 13-case selector, seed 3193 and
+row-0 pin passed 13/13 cases and 32,761 assertions in 161.930 seconds. Both
+receipts and lossless logs are tracked in the
+[Trim observation inventory](offset_curve_trim_observation_inventory.md),
+with binary, command, environment and log hashes recorded in their manifests.
+The earlier pre-rebase Release candidate also passed the same row and ordered
+selection; neither later pass reproduces the historical empty preview.
+
+M-12 therefore has two later Release non-reproductions, including one on the
+rebased PR tree, but no attributable cause. The historical test/worker hashes,
+build type, platform and full environment remain unavailable. M-13's pinned row also passes on the rebased tree (1 case / 154 assertions in
+1.126 seconds on the same hashed Release test/worker binaries); its unpinned
+ellipse action case passes in the ordered 13-case replay. Neither selection
+includes the historical 83-case randomized prefix or sanitizer configuration.
+These results are comparison evidence only; they do not establish a fix or
+close either observation. Packet 15 remains 1/17 (5.9%), its milestones 0/2,
+and U1.b open until the owner records an accepted disposition or a reproduced
+defect receives a fix and regression. No further M-12 replay is currently
+planned; preserve its receipts and wait for owner disposition. Continue M-13
+with the same attribution rule, then proceed to A1.b/c and A3.a fit-source
+decisions and resource bounds.
 
 For speed, finish the independent M-12 and M-13 receipt/disposition slices
 before reopening a shared Trim path. If a slice reproduces a product defect,
@@ -833,8 +834,8 @@ ledger row at the next plan-bearing commit.
 | T1. Historical case-level timeouts | 15.2–15.7 (M-01–M-06) | Batch rows only when one owner can review the shared missing-identity limitation. Check retained profiles and current runner mapping; do not substitute a similar profile for the absent historical input. | For each row, record exact receipt, recoverable identifiers, current mapping, classification, owner decision and any matching candidate result. An accepted unresolved-evidence disposition closes only the corresponding row. A grouped commit may advance several of 15.2–15.7, one per complete record. |
 | T2. Historical Update and launch failures | 15.8–15.9 (M-07, M-08) | Keep the initial Update assertion separate from later process failures. Review the M-07 report only for M-07; preserve M-08's unavailable report and isolated pass as separate evidence. | Each row records whether a product failure, launch interaction, non-reproduction or evidence gap is supported. Product classification requires a current regression and fix before credit. Each completed row advances its own subplan unit. |
 | T3. Overlap, retry and shared-run failures | 15.10–15.12 (M-09–M-11) | Preserve declaration order and load/cancellation conditions. Compare Release and sanitizer outcomes only when source, worker, inputs and ordering match; isolated passes do not explain shared failures. | Record each row's exact run receipt, reached/omitted tests, client/worker result and cause limits, then obtain accepted disposition. Keep M-09, M-10 and M-11 separately creditable. |
-| T4. High-origin typed Trim Two row | 15.13 (M-12) | The current anchor is `T Trim Two trims worker-created high-origin typed source families` in `librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_tests.cpp`; `highOriginTypedRow(false, 0, false, false)` maps to row 0. The historical row is frame `1e12`, unweighted cubic `RS_Spline`, outward, cutter first. `LC_OffsetCacheTrim::prepare` succeeded with no refusal and at least one root before the action's empty-preview assertion. The current isolated Release replay passed 1 case / 92 assertions; a current-candidate replay using the exact historical 13-case selector passed 13 cases / 32,761 assertions on code SHA `bf942592be1d327e58360cee2e3b0152c86db4df`. The inventory now records that the same selector/order, seed and row differ in outcome, while historical binary hashes and the full environment are unavailable. | The isolated and ordered shared Release manifests/logs are hash-pinned in the inventory; the shared log is losslessly gzip-compressed. The comparison is evidence of non-reproduction on the later current Release candidate, not attribution or a proven fix. If the owner accepts the remaining unknown, record the exact limitation and owner. If not, create a controlled replay work card that captures platform, build type, environment and binary identities; if a product failure reproduces, add/fix a minimal regression and rerun the pinned row plus adjacent action preview/commit/fault selection. M-12 closes only with that fix/regression or an attributable accepted unknown-cause disposition. |
-| T5. Seeded-random ellipse row | 15.14 (M-13) | Use the existing `ellipse` profile runner for profile 24. Preserve cutter-first order and compare against the seed-3193 shared-run observation. The current Release replay on code SHA `bf942592be1d327e58360cee2e3b0152c86db4df` passed 1 case / 154 assertions. The same unpinned ellipse action Catch case runs in the ordered 13-case Release selection and includes row 24, but does not include the historical 83-case randomized prefix. The side-by-side comparison is recorded in the observation inventory. | The isolated command `python3 scripts/run_offset_trim_profile_matrix.py <build>/librecad_tests ellipse --profile 24 --timeout-seconds 120 --log-dir <receipt-dir> --summary-json <receipt.json>` and both current manifests/logs are preserved in the inventory with test/worker hashes. Compare row and prelude/order to the historical ASan/UBSan run; do not use a Release pass as an explanation. If a product failure reproduces, add/fix a minimal regression and rerun the pinned row plus affected adjacent cases. M-13 closes only with an attributable accepted disposition or a reproduced defect's fix and regression. |
+| T4. High-origin typed Trim Two row | 15.13 (M-12) | The current anchor is `T Trim Two trims worker-created high-origin typed source families` in `librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_tests.cpp`; `highOriginTypedRow(false, 0, false, false)` maps to row 0. The historical row is frame `1e12`, unweighted cubic `RS_Spline`, outward, cutter first. `LC_OffsetCacheTrim::prepare` succeeded with no refusal and at least one root before the action's empty-preview assertion. The pre-rebase Release candidate passed the isolated row (1 case / 92 assertions) and ordered selector (13 cases / 32,761 assertions). A fresh Release build of rebased PR tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5` (product source `d7153f6f9052f488504f08f7051d195fc4d76268`, macOS arm64, AppleClang 21.0.0.21000334) also passed the isolated row (1 / 92, 1.945 s) and ordered selector (13 / 32,761, 161.930 s). Test binary SHA-256 `b3779eccc284f3e29c165707157776dc0380b5f89568fb698bc7406c772e3475`; worker SHA-256 `93d765a52bdd9c02ca53a3acae02410d7e7fccbebed0bb79d89c9f3b5217e31f`. Inventory manifests pin full command, row/order, environment, raw and tracked log hashes. The same selector/order, seed and row still differ in outcome from history; historical binary hashes and full environment remain unavailable. | The isolated and ordered shared Release manifests/logs are hash-pinned in the inventory; the shared log is losslessly gzip-compressed. The comparison is evidence of non-reproduction on the later current Release candidate, not attribution or a proven fix. If the owner accepts the remaining unknown, record the exact limitation and owner. If not, create a controlled replay work card that captures platform, build type, environment and binary identities; if a product failure reproduces, add/fix a minimal regression and rerun the pinned row plus adjacent action preview/commit/fault selection. M-12 closes only with that fix/regression or an attributable accepted unknown-cause disposition. |
+| T5. Seeded-random ellipse row | 15.14 (M-13) | Use the existing `ellipse` profile runner for cutter-first profile 12, row 24. Rebased PR tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5` passed 1 case / 154 assertions in 1.126 s on Release test SHA `b3779eccc284f3e29c165707157776dc0380b5f89568fb698bc7406c772e3475` and worker SHA `93d765a52bdd9c02ca53a3acae02410d7e7fccbebed0bb79d89c9f3b5217e31f`. The unpinned ellipse action case also passed in the ordered 13-case M-12 replay, but the selection does not include the historical 83-case randomized prefix. | Isolated command, environment, binary and log hashes are preserved in the inventory; use the same row result as comparison evidence only. Obtain owner disposition. If declined, prepare a seed-3193 ASan/UBSan replay with historical order/prefix, exact test/worker/input hashes, full environment, reached-case list and client/worker result before running. Fix/regression-test a product defect only if that replay reproduces it. M-13 closes only with accepted attributable disposition or a reproduced defect's fix and regression. |
 | T6. Release applicability | 15.15 | Map each dispositioned or fixed row to the controlled Release replays and shared paths that changed. | Record exact candidate/test/worker SHA, applicable inputs, command, row count and result; if no rerun applies, state the path-level reason and the retained receipt it qualifies. Advances only 15.15. |
 | T7. Sanitizer applicability | 15.16 | Apply the same mapping to scoped sanitizer evidence; separate sanitizer overhead from production timing. | Record sanitizer/build options, exact SHA and applicable receipts, or run the affected scoped selection. Advances only 15.16; an unrelated prior pass is not evidence. |
 | T8. Unpinned inventory applicability | 15.17 | Check the declaration-order and seed-3193 inventories against changed worker/action paths, inputs and binaries. Rerun only inventories invalidated by those changes. | Record seed/order, selected and reached cases, omissions, test/worker hashes, commands and results, or document the exact evidence path that remains applicable. Advances only 15.17. |
@@ -912,28 +913,27 @@ including a no-change line for fixture-only, planning, workflow or evidence
 commits.
 
 **Current progress calculation for the next commits:** PR branch head
-`c7298aa72ed09d2f2e9f647b9728f2400977c362` contains the rebased product source
-from `d7153f6f9052f488504f08f7051d195fc4d76268` plus a plan-only snapshot; base is
+`5dcfbf782b9fe3782925b06a04ed805f2a5644e5` contains rebased product source
+`d7153f6f9052f488504f08f7051d195fc4d76268` plus the plan snapshot; base is
 `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`. GitHub reports the PR open, draft
-and mergeable. Exact-head DWG/DXF run `47016297775` remains active only because
-unrelated worker-relocation steps are running: Linux job `143946621241`
-completed successfully including C3.c, artifact retention and relocation;
-Windows x64 job `143946620767` passed C3.c, profile and artifact-retention
-steps, with relocation still active; Windows ARM64 job `143946621140` passed
-bounded tests and profiles, with relocation still active and no C3.c selector.
-The Linux and Windows x64 receipts both identify PR merge candidate
-`427750c3c92699d9746ed6d4762a1c20c57bcd23`, match the pinned 19,781-byte input
-SHA `435d451cb2006b5584bee9df157cf90fe41553b2b9b9a36f7c3dbd3f68834d22`, cache
-fingerprint `7a35cffa0c8578d7`, shared metadata and four native-editable states;
-the payload section records hashes and artifact digests. Text Foundations run
-`47016297738` and Pixi run `47016297669` passed. Continuous build run
-`47016297772` remains active. Do not infer outcomes for active relocation or
-continuous-build jobs. Current progress is §1 9/9 (100.0%), §2.1 3/9 (33.3%),
-§2.2 0/9 (0.0%), §2.3 0/6 (0.0%), §2 total 3/24 (12.5%), §3 9/9 (100.0%),
-§4 1/12 (8.3%), §5 3/9 (33.3%), overall 25/63 (39.7%), and 7/21 gates
-(33.3%). Next work cards are M-12 and M-13 dispositions, then A1.b/c plus A3.a
-fit-source decisions and resource bounds; A2.c remains blocked until those
-decisions are attributable.
+and mergeable. For head `5dcfbf7`, Text Foundations run `47033271906` passed;
+DWG/DXF run `47033271908` is building Linux, Windows ARM64 and Windows x64 test
+lanes; Pixi run `47033271964` is building its five platform lanes; Continuous
+build run `47033271938` is building macOS and Windows x64/ARM64 packages.
+Record active jobs as pending until their final job conclusions and required
+artifacts are inspected. The preceding exact-head C3.c receipt on merge
+candidate `427750c3c92699d9746ed6d4762a1c20c57bcd23` passed Linux and Windows
+x64 selectors with 163 assertions each, pinned input SHA
+`435d451cb2006b5584bee9df157cf90fe41553b2b9b9a36f7c3dbd3f68834d22`, cache
+fingerprint `7a35cffa0c8578d7`, metadata, native-editable states and retained
+artifacts; the new current-head DWG/DXF workflow is the follow-up qualification.
+Current progress is §1 9/9 (100.0%), §2.1 3/9 (33.3%), §2.2 0/9 (0.0%),
+§2.3 0/6 (0.0%), §2 total 3/24 (12.5%), §3 9/9 (100.0%), §4 1/12 (8.3%),
+§5 3/9 (33.3%), overall 25/63 (39.7%), and 7/21 gates (33.3%). M-12 has
+complete comparison receipts and awaits owner disposition; do not rerun it
+without a materially better identity-controlled setup. Next work: M-13
+attribution, then A1.b/c plus A3.a fit-source decisions and resource bounds;
+A2.c remains blocked until those decisions are attributable.
 
 Current packet milestones: 1=4/4 (100.0%), 2=2/2 (100.0%), 3=2/2 (100.0%),
 4=1/1 (100.0%), 5=0/3, 6=0/1, 7=0/2, 8=0/3, 9=0/1, 10=0/2, 11=0/1,

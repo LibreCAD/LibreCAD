@@ -106,11 +106,9 @@ full-random output remain external or unavailable as stated above.
 ## Current PR-candidate Release replays
 
 These Release runs pin the current row/profile and the ordered shared selector
-for comparison against the historical shared-process observations. The tested
-code SHA is `bf942592be1d327e58360cee2e3b0152c86db4df`; subsequent PR commits
-through `8bec3422d5fff15b55a11ae57dc97fe35d66a90b` changed documentation and
-receipts only. The
-Release `librecad_tests` binary SHA-256 is
+for comparison against the historical shared-process observations. The first
+candidate is pre-rebase code SHA `bf942592be1d327e58360cee2e3b0152c86db4df`;
+its Release `librecad_tests` binary SHA-256 is
 `706552f8078051318dde9d14ad3f36f1da3ea2637ca3f87895bb2402fbd08919`; the
 `LibreCADOffsetWorker` SHA-256 is
 `492e602c521ab71d6b2673b67ea0528af30c195db913f2d8acdfc191085c7b03`.
@@ -122,30 +120,49 @@ Both profile manifests report `binary_unchanged: true` and no failed profiles.
 | M-13 ellipse profile 24 | `python3 scripts/run_offset_trim_profile_matrix.py <build>/librecad_tests ellipse --profile 24 --timeout-seconds 120 --log-dir <receipt-dir> --summary-json <receipt.json>` | Release; 1 case / 154 assertions; 1.112 s test time; profile 24 passed. | [JSON manifest](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m13-ellipse-profile-24.json), [log](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m13-ellipse-profile-24.log). |
 | M-12 ordered shared-process replay | Test names are the exact ordered list in `trace-shared13-inventory.json`; the manifest stores the expanded Catch2 selector and full argv. It uses `--reporter compact --rng-seed 3193`. | Release; exit 0; 13/13 cases and 32,761 assertions passed in 188.701 s. M-12 row 0 was pinned with `LC_OFFSET_TRIM_HIGH_ORIGIN_TYPED_ROW=0`; offscreen and diagnostic tracing were enabled. Test and worker binaries were unchanged. | [JSON manifest](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m12-shared13.json), [normalized, lossless gzip log](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m12-shared13.log.gz). |
 
+### Rebased PR tree receipt (product source `d7153f6f9052f488504f08f7051d195fc4d76268`)
+
+The exact rebased PR tree used for this replay is plan-only descendant
+`5dcfbf782b9fe3782925b06a04ed805f2a5644e5`; its product source is the rebased
+code commit above. A fresh macOS arm64 Release build used AppleClang
+21.0.0.21000334 with `BUILD_TESTS=ON`. The test binary SHA-256 is
+`b3779eccc284f3e29c165707157776dc0380b5f89568fb698bc7406c772e3475`; the worker
+SHA-256 is `93d765a52bdd9c02ca53a3acae02410d7e7fccbebed0bb79d89c9f3b5217e31f`.
+The build tree and raw logs are also pinned in the manifests and
+`SOURCE-SHA256SUMS`.
+
+| Observation | Command | Result | Tracked receipts |
+| --- | --- | --- | --- |
+| M-12 high-origin typed row 0 | `python3 scripts/run_offset_trim_profile_matrix.py <build>/librecad_tests high-origin-typed --profile 0 --timeout-seconds 120 --log-dir <receipt-dir> --summary-json <receipt.json>` | Release; 1 case / 92 assertions; 1.945 s test time; profile 0 passed. `QT_QPA_PLATFORM=offscreen`; test binary unchanged. | [JSON manifest](testdata/offset_curve_trim_triage_20261129/candidate-5dc-m12-high-origin-profile-0.json), [log](testdata/offset_curve_trim_triage_20261129/candidate-5dc-m12-high-origin-profile-0.log). |
+| M-12 ordered shared-process replay | Same 13 case names/order from `trace-shared13-inventory.json`; Catch2 filter stored in the manifest; `--reporter compact --rng-seed 3193`; row 0 and diagnostics enabled. | Release; exit 0; 13/13 cases and 32,761 assertions passed in 161.930 s. All test and worker binary hashes were unchanged. | [JSON manifest](testdata/offset_curve_trim_triage_20261129/candidate-5dc-m12-shared13.json), [lossless gzip log](testdata/offset_curve_trim_triage_20261129/candidate-5dc-m12-shared13.log.gz). |
+| M-13 ellipse profile 24 | `python3 scripts/run_offset_trim_profile_matrix.py <build>/librecad_tests ellipse --profile 24 --timeout-seconds 120 --log-dir <receipt-dir> --summary-json <receipt.json>` | Release; 1 case / 154 assertions; 1.126 s test time; profile 24 passed. `QT_QPA_PLATFORM=offscreen`; test binary unchanged. | [JSON manifest](testdata/offset_curve_trim_triage_20261129/candidate-5dc-m13-ellipse-profile-24.json), [log](testdata/offset_curve_trim_triage_20261129/candidate-5dc-m13-ellipse-profile-24.log). |
+
 ### M-12 historical/current comparison
 
-The two runs use the same 13 case names in the same order, seed 3193, and
-M-12 row values: frame `1e12`, source family 0, outward, cutter first. Their
-observed outcomes differ, but they are not a fully controlled binary/config
-comparison.
+The historical event and both later Release replays use the same 13 case
+names in the same order, seed 3193, and M-12 row values: frame `1e12`, source
+family 0, outward, cutter first. Both later replays pass; neither recreates the
+historical empty preview. The missing historical binary and environment
+identities still prevent attribution.
 
-| Field | Historical shared-process failure | Current PR-candidate replay |
+| Field | Historical shared-process failure | Pre-rebase Release replay | Rebased PR-tree Release replay |
 | --- | --- | --- |
-| Source identity | Historical source context points to plan commit `8e2b745712060af0a891372d4ac1385c729106a6`; the copied observation report does not identify the test/worker binaries, build type or platform. | Code SHA `bf942592be1d327e58360cee2e3b0152c86db4df`; Release `librecad_tests` SHA-256 `706552f8078051318dde9d14ad3f36f1da3ea2637ca3f87895bb2402fbd08919`; worker SHA-256 `492e602c521ab71d6b2673b67ea0528af30c195db913f2d8acdfc191085c7b03`, unchanged before and after. |
-| Selection and order | The tracked inventory retains all 13 names; the report shows the same ordered filter and seed 3193. The preceding 71 full-inventory cases were omitted. | Exact same 13 names/order from the tracked inventory; seed 3193; `--reporter compact`; the manifest retains full argv and selector. |
-| Row and environment | Failure message records frame `1e12`, family 0, outward, cutter first. Diagnostics were enabled and the test-only process bound was one hour. The exact environment override list is not retained. | `LC_OFFSET_TRIM_HIGH_ORIGIN_TYPED_ROW=0`, `LC_OFFSET_TRIM_DIAGNOSTICS=1`, `QT_QPA_PLATFORM=offscreen`; test-only process bound 900 seconds. |
-| Result | Seven cases passed; the eighth reached case failed its nonempty-preview assertion: 8,021/8,022 assertions passed, with five selected cases not reached. Update succeeded; direct preparation returned one root and one fragment; no worker-failure warning was captured. | All 13 selected cases passed: 32,761 assertions, exit 0, 188.701 seconds. No selected case failed and the test/worker binaries remained unchanged. |
+| Source identity | Historical source context points to plan commit `8e2b745712060af0a891372d4ac1385c729106a6`; the copied observation report does not identify the test/worker binaries, build type or platform. | Product code SHA `bf942592be1d327e58360cee2e3b0152c86db4df`; test SHA-256 `706552f8078051318dde9d14ad3f36f1da3ea2637ca3f87895bb2402fbd08919`; worker SHA-256 `492e602c521ab71d6b2673b67ea0528af30c195db913f2d8acdfc191085c7b03`. | Rebased product code SHA `d7153f6f9052f488504f08f7051d195fc4d76268`, tested tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5`; test SHA-256 `b3779eccc284f3e29c165707157776dc0380b5f89568fb698bc7406c772e3475`; worker SHA-256 `93d765a52bdd9c02ca53a3acae02410d7e7fccbebed0bb79d89c9f3b5217e31f`. |
+| Selection and order | The tracked inventory retains all 13 names; the report shows the same ordered filter and seed 3193. The preceding 71 full-inventory cases were omitted. | Exact same 13 names/order from the tracked inventory; seed 3193; `--reporter compact`; row 0 pinned; full argv is recorded in the manifest. | Same exact 13 names/order, seed 3193 and row 0 pin; `--reporter compact`; current binary and inventory hashes recorded in the receipt. |
+| Row and environment | Failure message records frame `1e12`, family 0, outward, cutter first. Diagnostics were enabled and the test-only process bound was one hour. The exact environment override list is not retained. | `LC_OFFSET_TRIM_HIGH_ORIGIN_TYPED_ROW=0`, `LC_OFFSET_TRIM_DIAGNOSTICS=1`, `QT_QPA_PLATFORM=offscreen`; test-only process bound 900 seconds. | Same three overrides and 900-second process bound; fresh Release build on macOS arm64 using AppleClang 21.0.0.21000334. |
+| Result | Seven cases passed; the eighth reached case failed its nonempty-preview assertion: 8,021/8,022 assertions passed, with five selected cases not reached. Update succeeded; direct preparation returned one root and one fragment; no worker-failure warning was captured. | All 13 selected cases passed: 32,761 assertions, exit 0, 188.701 seconds. No selected case failed. | Isolated M-12 row 0 passed 92 assertions; ordered selection passed 13/13 cases and 32,761 assertions in 161.930 seconds, exit 0. The preview was nonempty and the test/worker binaries remained unchanged. |
 
-This is a non-reproduction on the current Release candidate, not evidence that
+These are non-reproductions on two later Release candidates, not evidence that
 the historical result was fixed or that its cause was environmental. Exact
-historical binary hashes and the full environment are unavailable, and the
-current run uses a later code SHA and a different recorded process bound.
-Preserve the historical event as unexplained until a maintainer accepts an
-attributable disposition or a controlled replay reproduces a product failure
-that can be fixed and regression-tested. The durable receipts are the
+historical binary hashes and the full environment are unavailable; the rebased
+replay adds a clean exact-tree Release comparison. Preserve the historical
+event as unexplained until a maintainer accepts an attributable disposition or
+a controlled replay reproduces a product failure that can be fixed and
+regression-tested. The durable receipts are the
 [historical report](testdata/offset_curve_trim_triage_20261129/trace-shared13-report.txt),
 [historical selector inventory](testdata/offset_curve_trim_triage_20261129/trace-shared13-inventory.json),
-and [current manifest/log](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m12-shared13.json).
+[pre-rebase manifest](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m12-shared13.json),
+and [rebased-tree manifest](testdata/offset_curve_trim_triage_20261129/candidate-5dc-m12-shared13.json).
 
 ### M-13 historical/current comparison
 
@@ -156,28 +173,29 @@ the pinned row alone and includes that row in the ellipse action case of the
 ordered 13-case replay, but that replay does not preserve the historical 83-
 case prefix.
 
-| Field | Historical shared-process failure | Current PR-candidate replays |
+| Field | Historical shared-process failure | Pre-rebase Release replay | Rebased PR-tree Release replay |
 | --- | --- | --- |
-| Source and binaries | Merged-source ASan/UBSan test SHA-256 `13c5c1712ad8261f30247a0426a87c05b773efa2cb6879b798d404629a62525a`; worker SHA-256 `4192299a53d323e322273e2889b38fd4608c5d7e026ba1de645f8f28edd9897d`. The copied report does not identify the exact built source SHA. | Code SHA `bf942592be1d327e58360cee2e3b0152c86db4df`; Release test SHA-256 `706552f8078051318dde9d14ad3f36f1da3ea2637ca3f87895bb2402fbd08919`; worker SHA-256 `492e602c521ab71d6b2673b67ea0528af30c195db913f2d8acdfc191085c7b03`. |
-| Selection/order | `Filters: [lc-offsetcurve] [trim-action]`, seed 3193; 83 cases passed before the 84th reached case failed. Twenty of the 104 cases were not reached. | The isolated `ellipse --profile 24` run passed 1 case / 154 assertions. The ordered shared Release run also selected the same ellipse action Catch case unpinned; its current source loops all 76 profile/order rows, including row 24, and the 13-case selection passed. Its preceding 12 cases are not the historical randomized 83-case prefix. |
-| Row and outcome | `profile = 12`, `ellipseFirst = false`, `row = 24`; Update reported one updated and zero refused, then the preview was empty. The enclosing result was `TimedOut`, last client status `Completed`; 583,465/583,466 assertions passed. | `LC_OFFSET_TRIM_TYPED_ELLIPSE_ROW` was unset in the shared replay, so the case exercised the full profile/order loop. The pinned row-24 Release profile passed 154 assertions; the ordered shared run passed 13 cases / 32,761 assertions in 188.701 s. |
+| Source and binaries | Merged-source ASan/UBSan test SHA-256 `13c5c1712ad8261f30247a0426a87c05b773efa2cb6879b798d404629a62525a`; worker SHA-256 `4192299a53d323e322273e2889b38fd4608c5d7e026ba1de645f8f28edd9897d`. The copied report does not identify the exact built source SHA. | Product code SHA `bf942592be1d327e58360cee2e3b0152c86db4df`; Release test SHA-256 `706552f8078051318dde9d14ad3f36f1da3ea2637ca3f87895bb2402fbd08919`; worker SHA-256 `492e602c521ab71d6b2673b67ea0528af30c195db913f2d8acdfc191085c7b03`. | Product code SHA `d7153f6f9052f488504f08f7051d195fc4d76268`, tested tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5`; Release test SHA-256 `b3779eccc284f3e29c165707157776dc0380b5f89568fb698bc7406c772e3475`; worker SHA-256 `93d765a52bdd9c02ca53a3acae02410d7e7fccbebed0bb79d89c9f3b5217e31f`. |
+| Selection/order | `Filters: [lc-offsetcurve] [trim-action]`, seed 3193; 83 cases passed before the 84th reached case failed. Twenty of the 104 cases were not reached. | The isolated `ellipse --profile 24` run passed 1 case / 154 assertions. The ordered shared Release run also selected the same ellipse action Catch case unpinned; its source loops all 76 profile/order rows, including row 24, and the 13-case selection passed. Its preceding 12 cases are not the historical randomized 83-case prefix. | The isolated `ellipse --profile 24` run passed 1 case / 154 assertions. The ordered M-12 shared replay also passed the ellipse action case unpinned and selected the exact same 13 names/order, but does not include the historical randomized prefix. |
+| Row and outcome | `profile = 12`, `ellipseFirst = false`, `row = 24`; Update reported one updated and zero refused, then the preview was empty. The enclosing result was `TimedOut`, last client status `Completed`; 583,465/583,466 assertions passed. | `LC_OFFSET_TRIM_TYPED_ELLIPSE_ROW` was unset in the shared replay, so the case exercised the full profile/order loop. The pinned row-24 Release profile passed 154 assertions; the ordered shared run passed 13 cases / 32,761 assertions in 188.701 s. | `LC_OFFSET_TRIM_TYPED_ELLIPSE_ROW` was unset in the shared replay; the pinned row-24 profile passed 154 assertions in 1.126 s; the ordered shared run passed 13 cases / 32,761 assertions in 161.930 s. |
 
-The current receipts establish non-reproduction for the pinned row and within a
-different shared selection. They do not match the historical sanitizer build
-or its 83-case prefix, so they do not identify why the old run failed. Keep
-M-13 open until an attributable accepted disposition or a reproduced defect
-with a passing fix and regression is recorded. The historical report and
-known sanitizer binary hashes are linked above; the current profile receipt is
-[here](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m13-ellipse-profile-24.json)
-and the ordered shared receipt is
-[here](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m12-shared13.json).
+The pre-rebase and rebased Release receipts establish non-reproduction for the
+pinned row and within different shared selections. They do not match the
+historical sanitizer build or its 83-case prefix, so they do not identify why
+the old run failed. Keep M-13 open until an attributable accepted disposition
+or a reproduced defect with a passing fix and regression is recorded. The
+historical report and known sanitizer binary hashes are linked above; the
+[pre-rebase profile receipt](testdata/offset_curve_trim_triage_20261129/candidate-bf942-m13-ellipse-profile-24.json),
+[rebased profile receipt](testdata/offset_curve_trim_triage_20261129/candidate-5dc-m13-ellipse-profile-24.json),
+and [rebased ordered shared receipt](testdata/offset_curve_trim_triage_20261129/candidate-5dc-m12-shared13.json)
+are available here.
 
 These current-candidate passes are durable comparison receipts. They
 do not reproduce or explain the historical failures, do not replace the
 original shared-run evidence, do not qualify sanitizer or unpinned inventory
 lanes, and do not by themselves disposition M-12 or M-13. The current
 candidate also passes the ordered 13-case Release selection that failed
-historically, but one later pass does not explain the earlier empty preview.
+historically, but later passes do not explain the earlier empty preview.
 Trailing whitespace and excess final blank lines were removed from copied logs
 for review. The ordered shared-process log is stored as a lossless gzip stream
 to keep the repository receipt compact; `SOURCE-SHA256SUMS` records each
@@ -192,8 +210,8 @@ original scratch path and raw-file hash.
   observation.
 - [x] Controlled replay manifest, binary hashes, all 12 log hashes, checksums
   for copied reports/inventories, and source hashes for external output logs.
-- [x] Current-code Release profile manifests and logs for M-12 row 0 and M-13
-  profile 24, with test/worker hashes and copied-source checksums.
+- [x] Pre-rebase and rebased-code Release profile manifests and logs for M-12
+  row 0 and M-13 profile 24, with test/worker hashes and copied-source checksums.
 - [x] Current-code ordered 13-case shared Release replay, exact selector and
   seed, test/worker hashes, manifest and copied-log checksum.
 - [ ] U1.b disposition for every observation; passing controls alone are not
