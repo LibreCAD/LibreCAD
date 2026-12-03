@@ -313,6 +313,8 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `63437be57d190f3f07a2d89d8f81f8677e97e25f` / `3008758050384489102d0d0dc1af0b64433af080` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Stages INSERT expansion/source edits, defers retired selection domains, and rejects borrowed hatch ancestors before cloning. Exact-commit evidence is below; no milestone or subplan changed. |
 | `077ec3e3f877877af9eecb44d565748c7ef28e8f` / `63437be57d190f3f07a2d89d8f81f8677e97e25f` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Recorded INSERT staging qualification; no milestone or subplan changed. |
 | `0944968d6dfdd648350de31a187e469aed278622` / `077ec3e3f877877af9eecb44d565748c7ef28e8f` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Stages INSERT copy refresh and guards partial table transfer; qualification and remaining limits are below. No milestone or subplan changed. |
+| `4080beb1849481921e717b20e2b5feb34514f0c1` / `0944968d6dfdd648350de31a187e469aed278622` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Recorded INSERT copy qualification; no milestone or subplan changed. |
+| `dfc564b0d2cf94ed89bdf10161c2fe5745d93dbe` / `4080beb1849481921e717b20e2b5feb34514f0c1` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Bounds fit verification and stages supported INSERT transfer/cache paths; qualification and remaining limits are below. No milestone or subplan changed. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -600,7 +602,7 @@ are documented.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the code/test baseline for this update is `0944968d6dfdd648350de31a187e469aed278622`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the code/test baseline for this update is `dfc564b0d2cf94ed89bdf10161c2fe5745d93dbe`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
 | B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b baseline is qualified; A1.b/c and A3.a are recorded before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
@@ -1625,6 +1627,44 @@ file/reopen and platform CI matrix. Record baseline failure, commands, counts,
 log hashes and any explicit refusals. Update the complete percentage vector in
 every commit; none of these partial slices alone closes an aggregate milestone.
 
+**INSERT transfer and fit-verifier qualification:** code/test SHA
+`dfc564b0d2cf94ed89bdf10161c2fe5745d93dbe`, parent
+`4080beb1849481921e717b20e2b5feb34514f0c1`. Exact-commit Release and scoped
+ASan/UBSan each passed quadratic fit budget 29 assertions / 1 case, worker
+budget 18 / 1, INSERT block-source copy 135 / 11 and INSERT copy staging
+739 / 14. Release CTest passed all three registered focused tests. Exact log
+SHA-256 pairs (Release, sanitizer): fit direct
+`d81c1ff321901936344d2f943f7b34c44e825e0ac201f9d15c465b952243027c`,
+`70fce378cbf3aa402bcb59f532120f0ef1f9ccb7e3a2107e784d65ee7bb2d8e0`;
+fit worker `ecce581adf37f44caf194ebb37c715788e2a707a37931e11ce81f9ce405be2f3`,
+`eb6b85c2b0524231b3428d2ebc2e072b71ab870e560c96712b0028b261fa93eb`;
+block-source `52dce65c737712b1f043d12731857422f6e9074db52348db1f5f3524ad3c91b6`,
+`e14ded6ddd7ef617c2ee014dbf9e918de0e7c110013ff574e75de3358bb79a74`;
+copy staging `e39790ab9273379b56438eb62f9c550f15da96371eace1fd98cd9f5683c89c87`,
+`5c727e663623f6cfe5aa272adc97e4213f2b0243bafc4d3002ae2cb620b24a59`.
+CTest log `6df9d3ff34ff61639733a5dca80b5e3aefe6bc2a8cbb257f6bb9efa7e4bf9bb8`.
+Sanitizer leak detection was disabled and halt-on-error enabled.
+
+Code-equivalent pre-commit Release and scoped sanitizer each passed adjacent
+worker fit sources 257 / 6, clipboard 3,657 / 26, INSERT transforms 3,161,567 /
+19, modification 17,155 / 21 and native offset 5,139 / 33. Their individual
+log hashes are in `/private/tmp/offset3193-matrix-checksums.txt`, SHA-256
+`a4d0ab31850b751e94e64f1de3fb8e78a3e869687eb7d772e09029d61cc94a4c`.
+The pre-fix explicit-block-source witness failed 2 of 6 assertions; its log
+SHA-256 is `906ced095a8e8c868564350160448a7e5a6753435e6c6a4397a5298d5a8255da`.
+
+For the fit budget, a supporting Darwin arm64 Release `-O3` benchmark based
+on `4080beb` measured 128 / 256 / 512 fit points against 126 / 254 / 510
+segments. Straight cases took 0.56 / 1.93 / 7.48 ms; curved cases took 4.61 /
+18.72 / 74.86 ms. Its scratch receipt
+`/private/tmp/offset3193-fit-tangent-benchmark.md` has SHA-256
+`b536902e20726734804b87033f447415f16b3f4d36adf4c0ee94c4bb6c666abc`;
+it is supporting rationale, not exact-SHA acceptance. The 262,144-check
+cap admits the measured 512-point case; eligible larger products are refused
+with `LimitExceeded`. Scale/shear callers and the full A3.c gate remain open.
+Platform CI, reentrant listeners, table atomicity and the compatibility cases
+in the handoff above remain open; no aggregate milestone or subplan closes.
+
 **Affine nominal-tolerance arithmetic — scratch only:** an independent local
 prototype evaluates vector-rotation and shear norms with exact rational
 inequalities and searches positive finite binary64 candidates outward. For
@@ -1678,8 +1718,8 @@ evidence invalidated by the changed code, workflow, input or environment.
 ### Current-codebase micro-plan for the first implementation wave
 
 The code/test baseline for this update is
-`0944968d6dfdd648350de31a187e469aed278622`, following plan head
-`077ec3e3f877877af9eecb44d565748c7ef28e8f`. Later commits must update this
+`dfc564b0d2cf94ed89bdf10161c2fe5745d93dbe`, following plan head
+`4080beb1849481921e717b20e2b5feb34514f0c1`. Later commits must update this
 anchor when their evidence changes the handoff.
 The tracked cache and mixed-fit witnesses, unchanged-file mixed-fit persistence,
 stale-binding DXF coverage, and cache cross-platform qualification are in the
