@@ -24,11 +24,14 @@
 
 #include "lc_peninforegistry.h"
 #include "lc_property_linetype_combobox_view.h"
+#include "lc_property_multi.h"
 
 LC_PropertyLineTypeCombobox::LC_PropertyLineTypeCombobox(LC_PropertyLineTypeComboboxView* view, QWidget* parent, const bool showByLayer,
                                                          const bool showUnchanged)
     : QG_LineTypeBox(showByLayer, showUnchanged, parent), m_view(view), m_property(static_cast<LC_PropertyLineType*>(view->getProperty())) {
     setLineEdit(nullptr);
+    // The drawing's rows come first: the value may name one of them.
+    rebuild(m_property->lineTypeList());
     updateByProperty();
 
     connect(m_property, &LC_Property::afterPropertyChange, this, &LC_PropertyLineTypeCombobox::onPropertyDidChange);
@@ -44,8 +47,8 @@ void LC_PropertyLineTypeCombobox::updateByProperty() {
     m_updating++;
     const auto stateProperty = m_view->getStateProperty();
     setEnabled(stateProperty->isEditableByUser());
-    const RS2::LineType linetype = m_property->value();
-    setLineType(linetype);
+    // The pen view selects a drawing row by its name, a stock row by its enum.
+    setLineTypeOf(m_property->value().pen());
     m_updating--;
 }
 
@@ -55,9 +58,29 @@ void LC_PropertyLineTypeCombobox::onPropertyDidChange(const LC_PropertyChangeRea
     }
 }
 
-void LC_PropertyLineTypeCombobox::onLinetypeChanged(const RS2::LineType& linetype) {
+void LC_PropertyLineTypeCombobox::onLinetypeChanged([[maybe_unused]] const RS2::LineType& linetype) {
     if (m_updating) {
         return;
     }
-    m_property->setValue(linetype, m_view->changeReasonDueToEdit());
+    // The row holds the whole line type: the name a drawing row writes and the
+    // enum of a stock row.
+    RS_Pen pen = m_property->value().pen();
+    applyLineTypeTo(pen);
+    auto reason = m_view->changeReasonDueToEdit();
+    // Semantically equal pens may have different stored names. Propagate an
+    // explicit choice even when the first selected pen already has that name.
+    const auto* multi = qobject_cast<const LC_PropertyMulti*>(m_view->getStateProperty());
+    if (multi != nullptr) {
+        for (const auto* property : multi->getProperties()) {
+            const auto* lineTypeProperty = static_cast<const LC_PropertyLineType*>(property);
+            const RS_Pen current = lineTypeProperty->value().pen();
+            if (property->isEditableByUser() &&
+                (current.getLineType() != pen.getLineType() ||
+                 current.getLineTypeId() != pen.getLineTypeId())) {
+                reason |= PropertyChangeReasonMultiEdit;
+                break;
+            }
+        }
+    }
+    m_property->setValue(LC_PenLineTypeValue(pen), reason);
 }
