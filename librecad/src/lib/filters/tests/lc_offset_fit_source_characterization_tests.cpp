@@ -673,3 +673,86 @@ TEST_CASE("Mixed quadratic fit binding survives high-origin localization without
         CHECK(lastLine->getEndpoint().distanceTo(evaluateDeBoor(localOracle, 1.0)) < 1e-10);
     }
 }
+
+TEST_CASE("Mixed quadratic high-origin DXF retains the control locus and current fit intent",
+          "[dxf][filter][spline][fit-points][mixed-control-fit][characterization][high-origin][roundtrip]") {
+    lc::test::ensureSettings();
+    lc::test::QuietLog quiet;
+    const auto inputPath = std::filesystem::path(LIBRECAD_TEST_DIR) /
+        "offsetcurve_fit_repro" / "mixed-quadratic-control-fit.dxf";
+    constexpr double originX = 1099511627776.0;  // 2^40
+    constexpr double originY = -1099511627776.0;
+    const RS_Vector offset{originX, originY};
+    lc::test::OutputDirectory output("mixed-control-fit-high-origin-roundtrip");
+
+    for (const bool stale : {false, true}) {
+        INFO("stale=" << stale);
+        RS_Graphic graphic;
+        graphic.initForNewDocument();
+        CaptureFilter input;
+        REQUIRE(input.fileImport(graphic, QString::fromStdString(inputPath.string()),
+                                 RS2::FormatDXFRW));
+        RS_Spline* spline = nullptr;
+        for (RS_Entity* entity : graphic)
+            if (auto* candidate = dynamic_cast<RS_Spline*>(entity)) spline = candidate;
+        REQUIRE(spline);
+        REQUIRE(spline->hasCurrentFitDefinition());
+        spline->move(offset);
+        REQUIRE(spline->hasCurrentFitDefinition());
+        if (stale) {
+            spline->getData().controlPoints[1].y += 0.25;
+            spline->update();
+            REQUIRE_FALSE(spline->hasCurrentFitDefinition());
+        }
+        const RS_SplineData before = spline->getData();
+        RawSpline oracle;
+        oracle.degree = static_cast<int>(before.degree);
+        oracle.knots = before.knotslist;
+        oracle.weights = before.weights;
+        for (const auto& point : before.controlPoints)
+            oracle.controls.emplace_back(point.x - originX, point.y - originY, point.z);
+        const auto path = output.file(stale ? "stale.dxf" : "current.dxf");
+        REQUIRE(lc::test::exportDrawing(graphic, path, RS2::FormatDXFRW));
+
+        RS_Graphic reopened;
+        reopened.initForNewDocument();
+        CaptureFilter read;
+        REQUIRE(read.fileImport(reopened, lc::test::toQString(path), RS2::FormatDXFRW));
+        REQUIRE(read.splines.size() == 1);
+        REQUIRE(reopened.count() == 1);
+        RS_Spline* result = nullptr;
+        for (RS_Entity* entity : reopened)
+            if (auto* candidate = dynamic_cast<RS_Spline*>(entity)) result = candidate;
+        REQUIRE(result);
+        REQUIRE(result->validate());
+        REQUIRE(result->getLayer());
+        REQUIRE(spline->getLayer());
+        CHECK(result->getLayer()->getName() == spline->getLayer()->getName());
+        CHECK(result->getPen(false).getLineType() == spline->getPen(false).getLineType());
+        const auto& written = read.splines.front();
+        CHECK(written.degree == oracle.degree);
+        CHECK(written.knots == oracle.knots);
+        REQUIRE(written.controls.size() == before.controlPoints.size());
+        for (std::size_t i = 0; i < written.controls.size(); ++i)
+            CHECK(written.controls[i].distanceTo(before.controlPoints[i]) < 0.001);
+        if (stale) {
+            CHECK(written.fitPoints.empty());
+        } else {
+            REQUIRE(written.fitPoints.size() == before.fitPoints.size());
+            for (std::size_t i = 0; i < written.fitPoints.size(); ++i)
+                CHECK(written.fitPoints[i].distanceTo(before.fitPoints[i]) < 0.001);
+            CHECK(written.fitTolerance == before.fitTolerance);
+        }
+        double start = 0.0, end = 0.0;
+        REQUIRE(result->getParameterDomain(start, end));
+        for (int i = 0; i <= 100; ++i) {
+            const double fraction = static_cast<double>(i) / 100.0;
+            const auto side = i == 100 ? LC_CurveEvaluationSide::Left
+                                       : LC_CurveEvaluationSide::Right;
+            LC_CurveJet jet;
+            REQUIRE(result->tryEvaluateJet(start + (end - start) * fraction, side, jet));
+            const RS_Vector local{jet.point.x - originX, jet.point.y - originY};
+            CHECK(local.distanceTo(evaluateDeBoor(oracle, fraction)) < 0.002);
+        }
+    }
+}
