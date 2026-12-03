@@ -2896,21 +2896,21 @@ TEST_CASE("Worker client completes a tiny offset of a high-origin thin reversed 
 
 TEST_CASE("Fit tolerance similarity scaling rounds outward and refuses overflow",
           "[lc-offsetcurve][worker-client][typed-source][tangents][transform][tolerance]") {
-    using LC_OffsetCurveDetail::scaleFitTolerance;
+    using LC_OffsetCurveDetail::scaleToleranceOutward;
     double down = 0x1.b7cdfd9d7bdbbp-34; // binary64 1e-10; exact product rounds down
-    REQUIRE(scaleFitTolerance(down, 3.0));
+    REQUIRE(scaleToleranceOutward(down, 3.0));
     CHECK(down == 0x1.49da7e361ce4dp-32);
     double up = 0x1.a36e2eb1c432dp-14; // binary64 1e-4; exact product rounds up
-    REQUIRE(scaleFitTolerance(up, 3.0));
+    REQUIRE(scaleToleranceOutward(up, 3.0));
     CHECK(up == 0x1.3a92a30553262p-12);
     double exact = 0.125;
-    REQUIRE(scaleFitTolerance(exact, 2.0));
+    REQUIRE(scaleToleranceOutward(exact, 2.0));
     CHECK(exact == 0.25);
     double overflow = std::numeric_limits<double>::max();
-    CHECK_FALSE(scaleFitTolerance(overflow, 2.0));
+    CHECK_FALSE(scaleToleranceOutward(overflow, 2.0));
     CHECK(overflow == std::numeric_limits<double>::max());
     double underflow = std::numeric_limits<double>::denorm_min();
-    CHECK_FALSE(scaleFitTolerance(underflow, 0.25));
+    CHECK_FALSE(scaleToleranceOutward(underflow, 0.25));
     CHECK(underflow == std::numeric_limits<double>::denorm_min());
 }
 
@@ -2969,7 +2969,7 @@ TEST_CASE("Typed offset similarities transport constrained source tangents",
         REQUIRE(native);
         REQUIRE(native->hasGeneralizedSourceDefinition());
 
-        for (int transform = 0; transform != 6; ++transform) {
+        for (int transform = 0; transform != 7; ++transform) {
             CAPTURE(transform);
             std::unique_ptr<RS_Entity> cloned{native->clone()};
             auto* curve = dynamic_cast<LC_OffsetCurve*>(cloned.get());
@@ -2983,6 +2983,7 @@ TEST_CASE("Typed offset similarities transport constrained source tangents",
                 if (transform == 3) entity.scale({0, 0}, {2, 2});
                 if (transform == 4) entity.scale({0, 0}, {0.5, 0.5});
                 if (transform == 5) entity.scale({0, 0}, {-2, -2});
+                if (transform == 6) entity.scale({0, 0}, {3, 3});
             };
             apply(*expected);
             apply(*curve);
@@ -2994,7 +2995,7 @@ TEST_CASE("Typed offset similarities transport constrained source tangents",
                 REQUIRE(actualSpline);
                 CHECK(actualSpline->getData().fitStartTangent == expectedSpline->getData().fitStartTangent);
                 CHECK(actualSpline->getData().fitEndTangent == expectedSpline->getData().fitEndTangent);
-                const double scale = transform == 3 || transform == 5 ? 2.0 : transform == 4 ? 0.5 : 1.0;
+                const double scale = transform == 3 || transform == 5 ? 2.0 : transform == 4 ? 0.5 : transform == 6 ? 3.0 : 1.0;
                 CHECK(actualSpline->getData().fitTolerance == splineData.fitTolerance * scale);
                 CHECK(actualSpline->fitTangentsMatchCurve());
             } else {
@@ -3004,8 +3005,11 @@ TEST_CASE("Typed offset similarities transport constrained source tangents",
                 REQUIRE(actualPoints);
                 CHECK(actualPoints->getData().fitStartTangent == expectedPoints->getData().fitStartTangent);
                 CHECK(actualPoints->getData().fitEndTangent == expectedPoints->getData().fitEndTangent);
-                const double scale = transform == 3 || transform == 5 ? 2.0 : transform == 4 ? 0.5 : 1.0;
-                CHECK(actualPoints->getData().fitTolerance == pointsData.fitTolerance * scale);
+                const double scale = transform == 3 || transform == 5 ? 2.0 : transform == 4 ? 0.5 : transform == 6 ? 3.0 : 1.0;
+                const double expectedTolerance = transform == 6
+                    ? std::nextafter(pointsData.fitTolerance * scale, std::numeric_limits<double>::infinity())
+                    : pointsData.fitTolerance * scale;
+                CHECK(actualPoints->getData().fitTolerance == expectedTolerance);
                 CHECK(actualPoints->fitTangentsMatchCurve());
             }
 
@@ -3035,6 +3039,69 @@ TEST_CASE("Typed offset similarities transport constrained source tangents",
             REQUIRE(regeneratedEncoding);
             CHECK(*regeneratedEncoding == *transportedEncoding);
             CHECK(owned.get().healthyAndIdle());
+            if (transform == 6) {
+                const auto& originalCache = native->getData();
+                const auto& scaledCache = curve->getData();
+                REQUIRE(scaledCache.controlPoints.size() == originalCache.controlPoints.size());
+                CHECK(scaledCache.knotslist == originalCache.knotslist);
+                CHECK(scaledCache.weights == originalCache.weights);
+                for (std::size_t i = 0; i < originalCache.controlPoints.size(); ++i) {
+                    CHECK(scaledCache.controlPoints[i].x == originalCache.controlPoints[i].x * 3.0);
+                    CHECK(scaledCache.controlPoints[i].y == originalCache.controlPoints[i].y * 3.0);
+                }
+                // The stored bound must be the least binary64 value that is
+                // no smaller than the exact scaled bound on this platform.
+                using Exact = boost::multiprecision::cpp_rational;
+                const Exact scaledBound = Exact(native->checkedWorldTolerance()) * 3;
+                const double transportedBound = curve->checkedWorldTolerance();
+                CHECK(Exact(transportedBound) >= scaledBound);
+                CHECK(Exact(std::nextafter(transportedBound, 0.0)) < scaledBound);
+
+                Receipts validationReceipts;
+                const qint64 validationId = requestId++;
+                REQUIRE(owned.get().submit(
+                    {token(validationId), Req::ValidateSourceCache{curve->getData(), transported, {}}},
+                    Client::Mode::Commit, validationReceipts.into(0)));
+                rt.until([&] { return validationReceipts.calls[0] != 0; });
+                auto& validationCompletion = completed(validationReceipts.at(0), validationId, 8);
+                const auto& validationReply = std::get<Reply::Native>(validationCompletion.reply().result);
+                CHECK(validationReply.refusal == LC_OffsetCurveRefusal::None);
+                CHECK(validationReply.changed);
+                auto revalidated = validationCompletion.nativeValidatedSource(attributes);
+                REQUIRE(revalidated);
+                CHECK(revalidated->isConsistent());
+
+                REQUIRE(lc::test::ensureSettings());
+                lc::test::OutputDirectory outDir("offset-scaled-tolerance");
+                for (const auto format : {RS2::FormatDXFRW2018, RS2::FormatDWG2018}) {
+                    RS_Graphic graphic;
+                    graphic.initForNewDocument();
+                    auto persisted = std::unique_ptr<RS_Entity>{curve->clone()};
+                    REQUIRE(persisted);
+                    RS_Layer* layer = graphic.findLayer("0");
+                    REQUIRE(layer);
+                    persisted->setParent(&graphic);
+                    persisted->setLayer(layer);
+                    graphic.addEntity(persisted.release());
+                    const auto path = outDir.file(format == RS2::FormatDXFRW2018 ? "scaled.dxf" : "scaled.dwg");
+                    REQUIRE(lc::test::exportDrawing(graphic, path, format));
+                    RS_Graphic reopened;
+                    REQUIRE(lc::test::importDrawing(reopened, path, format));
+                    const LC_OffsetCurve* readback = nullptr;
+                    for (const auto* item : reopened) {
+                        if (const auto* candidate = dynamic_cast<const LC_OffsetCurve*>(item)) {
+                            REQUIRE(readback == nullptr);
+                            readback = candidate;
+                        }
+                    }
+                    REQUIRE(readback);
+                    REQUIRE(readback->sourceDefinition());
+                    CHECK(readback->isConsistent());
+                    CHECK(RS_Spline::geometryFingerprint(readback->getData()) ==
+                          RS_Spline::geometryFingerprint(curve->getData()));
+                    CHECK(Req::Values::encodeSourceDefinition(*readback->sourceDefinition()) == transportedEncoding);
+                }
+            }
         }
     }
 

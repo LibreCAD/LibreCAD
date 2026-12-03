@@ -1151,6 +1151,31 @@ A separate minimal qmake reproduction established that a header omitted from
 `HEADERS` can be omitted from the source distribution. No feature milestone
 or subplan changes.
 
+**Certificate tolerance similarity slice:** when source and cache transport is
+exact, scaling the prior Euclidean error bound by the similarity magnitude and
+rounding it outward by at most one binary64 step retains a valid bound. Native
+transform now applies that rule to the world certificate tolerance while keeping
+the existing exact source, cache, tangent, distance and grip transport checks.
+Overflow and underflow to zero refuse before publication. The new 3× worker
+case checks both spline families, exact scaled cache controls, least outward
+bound, worker regeneration, cache revalidation and DXF/DWG reopen. This addresses
+the previously recorded certificate-tolerance refusal; rounded source or cache
+geometry remains refused. Exact-commit qualification follows; broader packet 10
+and final-candidate gates stay open.
+
+**High-origin source limitation:** a scratch probe of the mixed quadratic at
+`±2^40` found the same stored coordinates, translated to a local frame, pass
+fit-tangent validation and worker generation, while the world-frame input is
+refused before the engine and returns no engine status. The exact pre-engine
+refusal point and a fidelity-preserving fix remain unproven; this is not a
+qualification of high-origin worker localization. Scratch source and log
+SHA-256 are
+`c5f880d8e6f88bea83ced687c0ea4b1c808aa67806bc7a8cab3090fe1082dfc8` and
+`76f5665464149724ee444ab2da5bbdc7405e528447920112879ad0a6a46e6273`;
+the intentionally failing probe reported 704/705 assertions. Packet 10.4 must
+isolate the refusal, then compare source/cache fidelity and worker results before
+and after any localization change.
+
 ### Readiness map for remaining work
 
 | Work | Entry and implementation handoff | Evidence and credit |
