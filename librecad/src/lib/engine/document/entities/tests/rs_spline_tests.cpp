@@ -1409,8 +1409,8 @@ TEST_CASE("RS_Spline::setFitPoints refuses singular interpolation atomically",
   // The second-order centripetal term still assigns identical parameters to
   // the two repeated interior points, making the cubic interpolation matrix
   // singular. No part of this candidate may replace the live spline.
-  spline.setFitPoints({{0.0, 0.0}, {1.0, 0.0}, {1.0, 0.0},
-                       {1.0, 0.0}, {2.0, 0.0}});
+  CHECK_FALSE(spline.trySetFitPoints({{0.0, 0.0}, {1.0, 0.0}, {1.0, 0.0},
+                                      {1.0, 0.0}, {2.0, 0.0}}));
 
   CHECK(sameSplineDataBits(spline.getData(), before));
   CHECK(spline.hasCurrentFitDefinition());
@@ -1419,6 +1419,79 @@ TEST_CASE("RS_Spline::setFitPoints refuses singular interpolation atomically",
   REQUIRE(spline.count() == static_cast<int>(childrenBefore.size()));
   for (int i = 0; i < spline.count(); ++i) {
     CHECK(spline.entityAt(i) == childrenBefore[static_cast<size_t>(i)]);
+  }
+
+}
+
+TEST_CASE("RS_Spline fit-point budget accepts its boundary and refuses atomically",
+          "[RS_Spline][fitpoints][budget]") {
+  using Budget = RS_SplineFitBudget;
+  CHECK(Budget::allows(Budget::MaxPointCount, Budget::MaxSystemSize));
+  CHECK_FALSE(Budget::allows(Budget::MaxPointCount + 1, 1));
+  CHECK_FALSE(Budget::allows(Budget::MaxPointCount,
+                             Budget::MaxSystemSize + 1));
+  CHECK_FALSE(Budget::allows(std::numeric_limits<size_t>::max(),
+                             std::numeric_limits<size_t>::max()));
+
+  std::vector<RS_Vector> boundaryPoints;
+  boundaryPoints.reserve(Budget::MaxPointCount);
+  for (size_t i = 0; i < Budget::MaxPointCount; ++i) {
+    const double x = static_cast<double>(i);
+    boundaryPoints.emplace_back(x, std::sin(x * 0.03));
+  }
+
+  RS_Spline spline{nullptr, RS_SplineData{3, false}};
+  REQUIRE(spline.trySetFitPoints(boundaryPoints));
+  REQUIRE(spline.validate());
+  CHECK(spline.getData().fitPoints.size() == Budget::MaxPointCount);
+  CHECK(spline.getData().controlPoints.size() == Budget::MaxPointCount);
+  REQUIRE(spline.count() > 0);
+
+  const RS_SplineData before = spline.getData();
+  const RS_Vector minBefore = spline.getMin();
+  const RS_Vector maxBefore = spline.getMax();
+  std::vector<const RS_Entity*> childrenBefore;
+  for (int i = 0; i < spline.count(); ++i) {
+    childrenBefore.push_back(spline.entityAt(i));
+  }
+  REQUIRE(spline.hasCurrentFitDefinition());
+
+  auto oversizedPoints = boundaryPoints;
+  oversizedPoints.emplace_back(static_cast<double>(Budget::MaxPointCount),
+                               std::sin(Budget::MaxPointCount * 0.03));
+  CHECK_FALSE(spline.trySetFitPoints(oversizedPoints));
+  CHECK(sameSplineDataBits(spline.getData(), before));
+  CHECK(spline.hasCurrentFitDefinition());
+  CHECK(samePointBits(spline.getMin(), minBefore));
+  CHECK(samePointBits(spline.getMax(), maxBefore));
+  REQUIRE(spline.count() == static_cast<int>(childrenBefore.size()));
+  for (int i = 0; i < spline.count(); ++i) {
+    CHECK(spline.entityAt(i) == childrenBefore[static_cast<size_t>(i)]);
+  }
+
+  RS_Spline tangentSpline{nullptr, RS_SplineData{3, false}};
+  REQUIRE(tangentSpline.setFitPointsWithTangents(
+      boundaryPoints, {1.0, 0.0}, {1.0, 0.0}));
+  REQUIRE(tangentSpline.validate());
+  CHECK(tangentSpline.getData().fitPoints.size() == Budget::MaxPointCount);
+  const RS_SplineData tangentBefore = tangentSpline.getData();
+  const RS_Vector tangentMinBefore = tangentSpline.getMin();
+  const RS_Vector tangentMaxBefore = tangentSpline.getMax();
+  std::vector<const RS_Entity*> tangentChildrenBefore;
+  for (int i = 0; i < tangentSpline.count(); ++i) {
+    tangentChildrenBefore.push_back(tangentSpline.entityAt(i));
+  }
+
+  CHECK_FALSE(tangentSpline.setFitPointsWithTangents(
+      oversizedPoints, {1.0, 0.0}, {1.0, 0.0}));
+  CHECK(sameSplineDataBits(tangentSpline.getData(), tangentBefore));
+  CHECK(samePointBits(tangentSpline.getMin(), tangentMinBefore));
+  CHECK(samePointBits(tangentSpline.getMax(), tangentMaxBefore));
+  REQUIRE(tangentSpline.count() ==
+          static_cast<int>(tangentChildrenBefore.size()));
+  for (int i = 0; i < tangentSpline.count(); ++i) {
+    CHECK(tangentSpline.entityAt(i) ==
+          tangentChildrenBefore[static_cast<size_t>(i)]);
   }
 }
 
