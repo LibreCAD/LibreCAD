@@ -293,7 +293,8 @@ QStringList QG_DialogFactory::requestSelectedLayersRemovalDialog(RS_LayerList* l
  * @return A pointer to a new layer with the changed attributes
  *         or nullptr if the dialog was cancelled.
  */
-RS_Layer* QG_DialogFactory::requestEditLayerDialog(RS_LayerList* layerList, const RS_Graphic* graphic) {
+RS_Layer* QG_DialogFactory::requestEditLayerDialog(const RS_Layer* editedLayer, RS_LayerList* layerList,
+                                                   const RS_Graphic* graphic) {
     RS_DEBUG->print("QG_DialogFactory::requestEditLayerDialog");
 
     RS_Layer* layer = nullptr;
@@ -313,8 +314,8 @@ RS_Layer* QG_DialogFactory::requestEditLayerDialog(RS_LayerList* layerList, cons
     }
 
     // Layer for parameter livery
-    if (layerList->getActive() != nullptr) {
-        layer = new RS_Layer(*layerList->getActive());
+    if (editedLayer != nullptr) {
+        layer = new RS_Layer(*editedLayer);
 
         QG_LayerDialog dlg(parent, QMessageBox::tr("Layer Dialog"));
         dlg.setLineTypesOf(graphic);

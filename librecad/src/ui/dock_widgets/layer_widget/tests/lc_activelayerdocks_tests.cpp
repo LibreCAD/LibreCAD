@@ -46,6 +46,7 @@
 
 #include "lc_actiongroupmanager.h"
 #include "lc_actiontestsupport.h"
+#include "lc_defaultactioncontext.h"
 #include "lc_layertreeitem.h"
 #include "lc_layertreemodel.h"
 #include "lc_layertreewidget.h"
@@ -76,6 +77,31 @@ public:
 
     void commandMessage(const QString& message) override {
         m_messages << message;
+    }
+
+private:
+    RS_DialogFactoryInterface* m_previous;
+};
+
+/// answers the layer dialog with the layer it is asked to edit, made a construction layer, while it lives
+class LayerEdits final : public RS_DialogFactoryInterface {
+public:
+    QStringList m_layers;
+
+    LayerEdits() : m_previous{RS_DialogFactory::instance()->getFactoryObject()} {
+        RS_DialogFactory::instance()->setFactoryObject(this);
+    }
+    ~LayerEdits() override {
+        RS_DialogFactory::instance()->setFactoryObject(m_previous);
+    }
+    LayerEdits(const LayerEdits&) = delete;
+    LayerEdits& operator=(const LayerEdits&) = delete;
+
+    RS_Layer* requestEditLayerDialog(const RS_Layer* layer, RS_LayerList*, const RS_Graphic*) override {
+        m_layers << layer->getName();
+        auto* edited = new RS_Layer(*layer);
+        edited->setConstruction(true);
+        return edited;
     }
 
 private:
@@ -175,18 +201,12 @@ struct RightClick {
     bool m_triggered{false};
 };
 
-RightClick rightClick(QAbstractItemView* view, const QModelIndex& index, const QString& choose) {
+/// the context menu that is asked for at that position of the widget
+RightClick contextMenu(QWidget* widget, const QPoint& pos, const QString& choose, const bool answerBox,
+                       const QContextMenuEvent::Reason reason = QContextMenuEvent::Mouse) {
     // shared with the timer, which runs after the call when the menu has no entries and is not shown
     const auto result = std::make_shared<RightClick>();
-    const QPoint pos = view->visualRect(index).center();
-    QWidget* viewport = view->viewport();
-    QMouseEvent press(QEvent::MouseButtonPress, pos, viewport->mapToGlobal(pos), Qt::RightButton, Qt::RightButton,
-                      Qt::NoModifier);
-    QApplication::sendEvent(viewport, &press);
-    QMouseEvent release(QEvent::MouseButtonRelease, pos, viewport->mapToGlobal(pos), Qt::RightButton, Qt::NoButton,
-                        Qt::NoModifier);
-    QApplication::sendEvent(viewport, &release);
-    QTimer::singleShot(0, [result, choose] {
+    QTimer::singleShot(0, [result, choose, answerBox] {
         QMenu* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget());
         if (menu == nullptr) {
             return; // a menu with no entries is not shown
@@ -198,21 +218,38 @@ RightClick rightClick(QAbstractItemView* view, const QModelIndex& index, const Q
         }
         for (QAction* action : menu->actions()) {
             if (!choose.isEmpty() && action->text().remove('&') == choose) {
-                QTimer::singleShot(0, [] {
-                    auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
-                    REQUIRE(box != nullptr);
-                    box->button(QMessageBox::Ok)->click();
-                });
+                if (answerBox) {
+                    QTimer::singleShot(0, [] {
+                        auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
+                        REQUIRE(box != nullptr);
+                        box->button(QMessageBox::Ok)->click();
+                    });
+                }
                 result->m_triggered = true;
                 action->trigger();
             }
         }
         menu->close();
     });
-    QContextMenuEvent menuEvent(QContextMenuEvent::Mouse, pos, viewport->mapToGlobal(pos));
-    QApplication::sendEvent(viewport, &menuEvent);
+    QContextMenuEvent menuEvent(reason, pos, widget->mapToGlobal(pos));
+    QApplication::sendEvent(widget, &menuEvent);
     QCoreApplication::processEvents();
     return *result;
+}
+
+RightClick rightClick(QAbstractItemView* view, const QPoint& pos, const QString& choose, const bool answerBox = true) {
+    QWidget* viewport = view->viewport();
+    QMouseEvent press(QEvent::MouseButtonPress, pos, viewport->mapToGlobal(pos), Qt::RightButton, Qt::RightButton,
+                      Qt::NoModifier);
+    QApplication::sendEvent(viewport, &press);
+    QMouseEvent release(QEvent::MouseButtonRelease, pos, viewport->mapToGlobal(pos), Qt::RightButton, Qt::NoButton,
+                        Qt::NoModifier);
+    QApplication::sendEvent(viewport, &release);
+    return contextMenu(viewport, pos, choose, answerBox);
+}
+
+RightClick rightClick(QAbstractItemView* view, const QModelIndex& index, const QString& choose, const bool answerBox = true) {
+    return rightClick(view, view->visualRect(index).center(), choose, answerBox);
 }
 
 } // namespace
@@ -382,6 +419,91 @@ TEST_CASE("Right-clicking a layer of the Layer List offers Remove Layer, except 
     SECTION("another layer has one") {
         const RightClick click = rightClick(table, model->getIndex(d.m_construction).siblingAtColumn(QG_LayerModel::COLUMN_NAME), QString());
         CHECK(click.m_entries.contains(remove));
+    }
+}
+
+TEST_CASE("Edit Layer in the menu of the Layer List edits the layer that was right-clicked", "[gui][layers][edit][3331]") {
+    Drawing d;
+    QG_ActionHandler handler(nullptr);
+    LC_DefaultActionContext context(&handler);
+    handler.setActionContext(&context);
+    handler.setDocumentAndView(&d.m_graphic, &d.m_view);
+    LC_ActionGroupManager actions(nullptr);
+    QAction editAction(QStringLiteral("&Edit Layer"));
+    LC_ActionGroupManager::associateQActionWithActionType(&editAction, RS2::ActionLayersEdit);
+    actions.getActionsMap().insert(QStringLiteral("LayersEdit"), &editAction);
+    actions.completeInit();
+    // what the application does with this action, of the toolbar, the menus and this widget's button
+    QObject::connect(&editAction, &QAction::triggered, &handler, [&handler] {
+        handler.setCurrentAction(RS2::ActionLayersEdit);
+    });
+    QG_LayerWidget widget(&actions, &handler, nullptr);
+    widget.setGraphicView(&d.m_view);
+    widget.resize(500, 400);
+    widget.show();
+    auto* table = widget.findChild<QTableView*>();
+    REQUIRE(table != nullptr);
+    auto* model = dynamic_cast<QG_LayerModel*>(table->model());
+    REQUIRE(model != nullptr);
+    LayerEdits edits;
+    const QString edit = QStringLiteral("Edit Layer");
+    const QModelIndex construction = model->getIndex(d.m_construction).siblingAtColumn(QG_LayerModel::COLUMN_NAME);
+
+    SECTION("a layer that is not the current one") {
+        const RightClick click = rightClick(table, construction, edit, false);
+        CHECK(click.m_triggered);
+        CHECK(click.m_entries.count(edit) == 1);
+        CHECK(edits.m_layers == QStringList{QStringLiteral("Construction")});
+        CHECK(d.m_construction->isConstruction());
+        CHECK_FALSE(d.m_walls->isConstruction());
+        CHECK(d.m_graphic.getActiveLayer() == d.m_walls);
+    }
+    SECTION("the one under the mouse, of several selected layers") {
+        table->selectAll();
+        rightClick(table, construction, edit, false);
+        CHECK(edits.m_layers == QStringList{QStringLiteral("Construction")});
+    }
+    SECTION("the current layer, below the rows") {
+        const QPoint below(20, table->viewport()->height() - 5);
+        REQUIRE_FALSE(table->indexAt(below).isValid());
+        const RightClick click = rightClick(table, below, edit, false);
+        CHECK(click.m_triggered);
+        CHECK(edits.m_layers == QStringList{QStringLiteral("Walls")});
+    }
+    SECTION("the highlighted one, of a menu opened with the keyboard") {
+        table->setCurrentIndex(construction);
+        contextMenu(table->viewport(), QPoint(0, 0), edit, false, QContextMenuEvent::Keyboard);
+        CHECK(edits.m_layers == QStringList{QStringLiteral("Construction")});
+    }
+    SECTION("the current layer, when the filter hides the highlighted one") {
+        table->setCurrentIndex(construction);
+        table->hideRow(construction.row());
+        contextMenu(table->viewport(), QPoint(0, 0), edit, false, QContextMenuEvent::Keyboard);
+        CHECK(edits.m_layers == QStringList{QStringLiteral("Walls")});
+    }
+    SECTION("the current layer, over the buttons above a scrolled list") {
+        for (int i = 0; i < 100; ++i) {
+            d.m_graphic.addLayer(new RS_Layer(QStringLiteral("Layer %1").arg(i)));
+        }
+        d.m_graphic.activateLayer(d.m_walls);
+        table->scrollToBottom();
+        const QPoint above = table->viewport()->mapTo(&widget, QPoint(20, -10));
+        REQUIRE(table->indexAt(QPoint(20, -10)).isValid());
+        contextMenu(&widget, above, edit, false);
+        CHECK(edits.m_layers == QStringList{QStringLiteral("Walls")});
+    }
+    SECTION("none, when the action is disabled, as it is in the print preview") {
+        editAction.setEnabled(false);
+        const RightClick click = rightClick(table, construction, edit, false);
+        CHECK(click.m_entries.contains(edit));
+        CHECK(edits.m_layers.isEmpty());
+    }
+    SECTION("the current layer, with the button and the main menu, whatever was right-clicked before") {
+        rightClick(table, construction, QString());
+        editAction.trigger();
+        CHECK(edits.m_layers == QStringList{QStringLiteral("Walls")});
+        CHECK(d.m_walls->isConstruction());
+        CHECK_FALSE(d.m_construction->isConstruction());
     }
 }
 
