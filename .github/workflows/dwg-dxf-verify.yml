@@ -82,10 +82,13 @@ on:
       - 'librecad/src/ui/dialogs/actions/**'
       - 'librecad/src/ui/dialogs/tests/**'
       - 'librecad/src/ui/dialogs/qg_dialogfactory.*'
+      - 'librecad/src/ui/lc_actionhandlerfactory.cpp'
+      - 'librecad/src/ui/dock_widgets/layer_widget/**'
       - 'librecad/src/ui/dock_widgets/layers_tree/**'
       - 'librecad/src/lib/gui/rs_dialogfactoryinterface.h'
       - 'librecad/src/actions/dock_widgets/layer/**'
       - 'librecad/src/actions/drawing/modify/lc_action_modify_attributes.cpp'
+      - 'librecad/src/lib/engine/document/layers/**'
       - 'librecad/src/lib/engine/document/linetypes/**'
       - 'librecad/src/lib/engine/document/rs_graphic.*'
       - 'scripts/dwg-fast-check.sh'
@@ -147,10 +150,13 @@ on:
       - 'librecad/src/ui/dialogs/actions/**'
       - 'librecad/src/ui/dialogs/tests/**'
       - 'librecad/src/ui/dialogs/qg_dialogfactory.*'
+      - 'librecad/src/ui/lc_actionhandlerfactory.cpp'
+      - 'librecad/src/ui/dock_widgets/layer_widget/**'
       - 'librecad/src/ui/dock_widgets/layers_tree/**'
       - 'librecad/src/lib/gui/rs_dialogfactoryinterface.h'
       - 'librecad/src/actions/dock_widgets/layer/**'
       - 'librecad/src/actions/drawing/modify/lc_action_modify_attributes.cpp'
+      - 'librecad/src/lib/engine/document/layers/**'
       - 'librecad/src/lib/engine/document/linetypes/**'
       - 'librecad/src/lib/engine/document/rs_graphic.*'
       - 'scripts/dwg-fast-check.sh'
@@ -195,7 +201,7 @@ jobs:
           cmake --build format-tests \
             --target librecad_dwg_fast_tests librecad_dxf_fast_tests librecad_lc_consolesvgexporttests librecad_painter_tests \
               libdxfrw_dxf_embedded_scope_tests libdxfrw_verified_write_tests librecad_text_native_tests \
-              librecad_dimension_clipboard_tests librecad_hatch_tests librecad_linetype_ui_tests librecad_colorbox_ui_tests \
+              librecad_dimension_clipboard_tests librecad_hatch_tests librecad_linetype_ui_tests librecad_layer_ui_tests librecad_colorbox_ui_tests \
             -j"$(nproc)"
 
       - name: Run bounded DWG/DXF test lanes
@@ -272,7 +278,7 @@ jobs:
           set "PATH=%VSPATH%\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;%PATH%"
           ninja --version || exit /b 1
           cmake.exe -S . -B generated-tests -G Ninja -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT="%CD%\boost" -DCMAKE_CXX_FLAGS="/EHsc" -DBUILD_TESTS=ON -DLIBRECAD_ENABLE_OPENTYPE=OFF -DLIBRECAD_REGISTER_INTEGRATION_TESTS=ON -DLIBRECAD_REGISTER_FULL_TESTS=OFF -DLIBRECAD_REGISTER_FORMAT_TESTS=OFF -DLIBRECAD_REGISTER_CROSS_READ_SMOKE=OFF || exit /b 1
-          cmake --build generated-tests --parallel --target librecad_dwg_fast_tests librecad_dxf_fast_tests librecad_lc_consolesvgexporttests librecad_painter_tests libdxfrw_dxf_embedded_scope_tests libdxfrw_verified_write_tests librecad_text_native_tests librecad_dimension_clipboard_tests librecad_hatch_tests librecad_linetype_ui_tests librecad_colorbox_ui_tests || exit /b 1
+          cmake --build generated-tests --parallel --target librecad_dwg_fast_tests librecad_dxf_fast_tests librecad_lc_consolesvgexporttests librecad_painter_tests libdxfrw_dxf_embedded_scope_tests libdxfrw_verified_write_tests librecad_text_native_tests librecad_dimension_clipboard_tests librecad_hatch_tests librecad_linetype_ui_tests librecad_layer_ui_tests librecad_colorbox_ui_tests || exit /b 1
         shell: cmd
 
       - name: Run bounded DWG/DXF test lanes

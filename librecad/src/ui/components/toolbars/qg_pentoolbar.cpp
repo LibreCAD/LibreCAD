@@ -225,8 +225,11 @@ RS_Pen QG_PenToolBar::getPen() const {
  * Called by the layer list (if this object was previously
  * added as a listener to a layer list).
  */
-void QG_PenToolBar::layerEdited(RS_Layer* l) {
-    updateByLayer(l);
+void QG_PenToolBar::layerEdited([[maybe_unused]] RS_Layer* l) {
+    // the edited layer may be another one than the active layer, which the By Layer rows show
+    if (m_layerList != nullptr) {
+        updateByLayer(m_layerList->getActive());
+    }
 }
 
 /**

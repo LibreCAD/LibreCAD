@@ -3594,6 +3594,13 @@ if (BUILD_TESTS)
     target_include_directories(librecad_linetype_ui_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")
     add_librecad_filter_micro_test(
+        librecad_layer_ui_tests
+        librecad/src/ui/dock_widgets/layer_widget/tests/lc_activelayerdocks_tests.cpp)
+    target_sources(librecad_layer_ui_tests PRIVATE ${LIBRECAD_RES})
+    set_target_properties(librecad_layer_ui_tests PROPERTIES AUTORCC ON)
+    target_include_directories(librecad_layer_ui_tests PRIVATE
+        "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")
+    add_librecad_filter_micro_test(
         librecad_colorbox_ui_tests
         librecad/src/ui/components/comboboxes/tests/lc_colorbox_tests.cpp)
     target_sources(librecad_colorbox_ui_tests PRIVATE ${LIBRECAD_RES})
@@ -3929,6 +3936,10 @@ if (BUILD_TESTS)
         add_test(NAME librecad_linetype_ui_tests
             COMMAND $<TARGET_FILE:librecad_linetype_ui_tests> --reporter compact)
         set_tests_properties(librecad_linetype_ui_tests PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+        add_test(NAME librecad_layer_ui_tests
+            COMMAND $<TARGET_FILE:librecad_layer_ui_tests> --reporter compact)
+        set_tests_properties(librecad_layer_ui_tests PROPERTIES
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
         add_test(NAME librecad_colorbox_ui_tests
             COMMAND $<TARGET_FILE:librecad_colorbox_ui_tests> --reporter compact)
