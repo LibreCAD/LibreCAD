@@ -3947,6 +3947,8 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_offset_native_tests
         librecad/src/lib/engine/document/entities/tests/lc_offsetcurve_tests.cpp)
+    target_sources(librecad_offset_native_tests PRIVATE
+        librecad/src/lib/engine/document/entities/tests/lc_offsetcurvetransform_tests.cpp)
 
     add_librecad_filter_micro_test(
         librecad_dxf_closed_spline_tests
@@ -3968,6 +3970,7 @@ if (BUILD_TESTS)
         librecad/src/lib/engine/document/entities/tests/lc_hyperbola_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_secondmoment_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_splinepoints_tests.cpp
+        librecad/src/lib/engine/document/entities/tests/lc_dimarrowtests.cpp
         librecad/src/lib/information/tests/lc_insidecontour_tests.cpp)
 
     # This standalone main interposes C++ allocation only in its own process.
@@ -4579,7 +4582,7 @@ if (BUILD_TESTS)
             LABELS spline-fit-budget TIMEOUT 120)
         add_test(NAME librecad_spline_curve_certificate_tests
             COMMAND $<TARGET_FILE:librecad_spline_mirror_tests>
-                "[RS_Spline][fitpoints][tangents][certificate],[RS_Spline][bounds][weight-products],[RS_Spline][bounds][cached-display]" --reporter compact)
+                "[RS_Spline][fitpoints][tangents][certificate],[RS_Spline][bounds][weight-products],[RS_Spline][bounds][cached-display],[RS_Spline][fitpoints][shear-tolerance]" --reporter compact)
         set_tests_properties(librecad_spline_curve_certificate_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
@@ -4591,13 +4594,27 @@ if (BUILD_TESTS)
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS insert-copy TIMEOUT 120)
+        add_test(NAME librecad_dimension_arrow_clone_tests
+            COMMAND $<TARGET_FILE:librecad_hatch_tests>
+                "[dimension][arrow][clone][cached-display]" --reporter compact)
+        set_tests_properties(librecad_dimension_arrow_clone_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS dimension-copy TIMEOUT 120)
         add_test(NAME librecad_splinepoints_fit_verifier_tests
             COMMAND $<TARGET_FILE:librecad_hatch_tests>
-                "[LC_SplinePoints][fit-tangents][tiny-direction],[LC_SplinePoints][fit-tangents][nearest-parameter]" --reporter compact)
+                "[LC_SplinePoints][fit-tangents][tiny-direction],[LC_SplinePoints][fit-tangents][nearest-parameter],[LC_SplinePoints][fit-tangents][certificate]~[.slow]" --reporter compact)
         set_tests_properties(librecad_splinepoints_fit_verifier_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS spline-fit-budget TIMEOUT 120)
+        add_test(NAME librecad_offset_transform_staging_tests
+            COMMAND $<TARGET_FILE:librecad_offset_native_tests>
+                "[lc-offsetcurve][transform-tool]" --reporter compact)
+        set_tests_properties(librecad_offset_transform_staging_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS offset-native TIMEOUT 120)
         add_test(NAME librecad_quadratic_fit_tangent_budget_tests
             COMMAND $<TARGET_FILE:librecad_offset_native_tests>
                 "[curve-offset][fit-tangent-budget]" --reporter compact)
