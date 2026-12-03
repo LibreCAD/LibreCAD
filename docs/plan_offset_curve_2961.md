@@ -77,7 +77,7 @@ the product as implemented. The numbered gates track the remaining work.
 | Previous code-bearing PR candidate | `2d8259fdc1836744cd40361cce8c5b63d9509620` (parent `46d7bbf12ec7ed83cd7b94040f64b4079c70dd13`) | Rebased with merge topology onto current master `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`, then extended with transactional `RS_Spline::setFitPoints` publication and its singular-system regression. Exact-head workflows at this snapshot: Text Foundations run `47041452502` in progress, DWG/DXF run `47041452579` pending, Pixi run `47041452631` pending, and Continuous build run `47041452694` pending. |
 | Fit-budget implementation commit before API tests | `a30152f98a3870f3ca6e04d535ea62fb177cd324` (parent `2d8259fdc1836744cd40361cce8c5b63d9509620`) | Pushed shared point, matrix, modeled-workspace and solve-work limits for fit-only interpolation; added caller-visible `trySetFitPoints` refusal and bounded DXF/DWG import/write paths. Release `librecad_lib` build passed. GitHub reported the PR open/draft/mergeable at this SHA on base `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`; the listed workflow runs are historical to that snapshot. API boundary tests are now qualified on `1aaa21dbc9d4fcecdc6293e635e2d52b2c09422f`; file-path qualification remains pending. |
 | Previous PR branch head, plan-only | `486d9dda55e38c854285971dad3d5e8666023631` (parent `a30152f98a3870f3ca6e04d535ea62fb177cd324`) | Published plan snapshot; product code then remained `a30152f98`. GitHub confirmed PR #3193 open/draft/mergeable on base `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`. Pull-request and push workflow queries returned no runs for that plan-only SHA at the snapshot. |
-| Current PR code/test head | `00b8719e73c8dc60a724044b744a803da34d2bf5` (parent `6d0fadbff1a548bbe8c10a252ad12cdfb5748aa2`) | `RS_Spline::fitTangentsMatchCurve` now applies the shared 512-point budget before nearest-point checks. The exact-boundary and oversized-refusal selection passes 8 assertions / 1 case in Release and scoped ASan/UBSan; the tangent selection passes 202 assertions / 10 cases and the full `[RS_Spline]` Release selection passes 6,433 assertions / 50 cases. Code/test diff SHA-256 from `6d0fadb`: `a257479a3764b7307eaae71a574fa39a72296acba1a98eaf0fcb1f706fb94c05`. This snapshot credits the resource-bound verifier unit; A3.c and packet 7 remain open for stale-source integration and the complete affected matrix. PR #3193 remains open/draft/mergeable on base `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`. |
+| Earlier verifier code/test candidate | `00b8719e73c8dc60a724044b744a803da34d2bf5` (parent `6d0fadbff1a548bbe8c10a252ad12cdfb5748aa2`) | `RS_Spline::fitTangentsMatchCurve` now applies the shared 512-point budget before nearest-point checks. The exact-boundary and oversized-refusal selection passes 8 assertions / 1 case in Release and scoped ASan/UBSan; the tangent selection passes 202 assertions / 10 cases and the full `[RS_Spline]` Release selection passes 6,433 assertions / 50 cases. Code/test diff SHA-256 from `6d0fadb`: `a257479a3764b7307eaae71a574fa39a72296acba1a98eaf0fcb1f706fb94c05`. This snapshot credits the resource-bound verifier unit; A3.c and packet 7 remain open for stale-source integration and the complete affected matrix. PR #3193 remains open/draft/mergeable on base `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`. |
 
 The first rebase onto `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` is historical.
 After master advanced by two commits, the requested second rebase onto current
@@ -303,6 +303,10 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 
 | `7c8d8633653c28fdb0537c7119d723ecaa919c39` / `bf4345e1f3632b0876bd60288b46dde24a508a45` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded exact-commit certificate-tolerance checks; no milestone or subplan changed. |
 | `d842a9737498a083c52f86abe064188176e0f9f7` / `7c8d8633653c28fdb0537c7119d723ecaa919c39` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Preserves stale binding in native staged publication and fit metadata during reversal; added bounded native CI target. Exact-commit checks are below; source capture and broader gates remain open. |
+
+
+| `096ad1b94b9dad6c54c5fe1290b826142ce42cd1` / `d842a9737498a083c52f86abe064188176e0f9f7` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded exact-commit native binding qualification; no milestone or subplan changed. |
+| `b3a655e2c4dffbaffc44fc9ad5baa5b60cfa76d1` / `096ad1b94b9dad6c54c5fe1290b826142ce42cd1` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Guards native wrapped spline staging and corrects the preceding reversal regression. Exact-commit Release and scoped sanitizer results are below; no milestone or subplan changed. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -590,7 +594,7 @@ are documented.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from current PR head `e163fbe4937e381696b1f672b4236b12857f8969`; cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the code/test baseline for this update is `b3a655e2c4dffbaffc44fc9ad5baa5b60cfa76d1`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
 | B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b baseline is qualified; A1.b/c and A3.a are recorded before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
@@ -766,7 +770,8 @@ unchanged.
 
 Use this queue to select the next smallest reviewable slice. Cache policy, admission tests and C3.a–C3.c are complete on the current PR
 candidate; current Linux and Windows x64 receipts are recorded under subplan 4.
-Prioritize attributable Trim dispositions and fit-source decisions; keep genuine
+Work in parallel on attributable Trim dispositions, fit-source decisions and
+the independent characterization and arithmetic slices below; keep genuine
 fit edits blocked until
 A1.b/c define authority and topology and E1 defines the edit contract; A3.a already defines resource bounds and atomic refusal. A
 passing replay alone does not explain a historical failure. Each row becomes
@@ -775,6 +780,8 @@ commit.
 
 | Priority / slice | Entry and exact scope | Commit exit evidence | Expected counter effect |
 | --- | --- | --- | --- |
+| Ready: source-capture characterization | The current in-memory native staging preserves stale binding, but a scratch witness shows source capture can rebind stale fields. Trace the live capture and worker request paths without selecting a persistence policy. | Add a tracked regression that distinguishes current and stale binding through capture, callback and worker request, and records the observed outcome with complete source/cache/undo state. Run the focused native and typed-source worker selectors in Release and scoped sanitizers; do not silently promote stale intent. | Partial packet 9/10 evidence only until the full authority and callback criteria pass. |
+| Ready: high-origin arithmetic integration design | The scratch rational bound is not an integrated proof; host options, worker localization, line-to-cubic combination and admission each affect the budget. | Specify shared inputs, units and outward-rounded error terms for localization, generation, reconstruction, combination and bounded admission. Add independent boundary/refusal tests before implementation; require positive effective weights and atomic refusal where the proof does not apply. | No progress credit until the applicable acceptance substep and exact-SHA evidence are complete. |
 | 1. M-12 disposition | The side-by-side comparison is recorded in the Trim inventory. Same 13 names/order, seed 3193 and row values; historical test/worker hashes, build type, platform and full environment are missing. The historical run failed on case 8 after seven passes. Two later Release candidates pass both the isolated row and ordered 13-case selection; the rebased replay uses product source `d7153f6f9052f488504f08f7051d195fc4d76268`, exact tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5`, and test/worker hashes pinned in the receipt. | Obtain and record the owner’s disposition of “not reproduced; cause unknown,” with the evidence limitation and owner identity. If that disposition is declined, write a controlled replay card before more runs: historical-compatible platform/build if recoverable, exact binaries, full environment, same selector/order/seed/row, then fix and regression-test any reproduced product defect. | Replays alone earn no credit. Keep M-12 and U1.b open pending accepted disposition or reproduced defect plus fix/regression. Packet 15 remains 1/17; U1.c remains separate applicability work. |
 | 2. M-13 disposition | The side-by-side comparison is recorded in the Trim inventory. Both observations identify profile 12, cutter first, row 24. The rebased PR tree `5dcfbf782b9fe3782925b06a04ed805f2a5644e5` passes the isolated row (1 case / 154 assertions, 1.126 s) and its ordered 13-case Release selection; product source and test/worker hashes are pinned. The historical ASan/UBSan run had 83 preceding cases and different binaries. | Obtain and record the owner’s disposition and its cause limits. If unresolved non-reproduction is declined, define a controlled sanitizer replay before running: recover historical platform/build where possible; reproduce seed 3193, declaration order and the 83-case prefix; pin source, test/worker/input hashes and full environment; capture reached/omitted cases and client/worker status. Fix and regression-test any reproduced defect. | Replays alone earn no credit. Packet 15 remains 1/17; only accepted disposition or reproduced defect plus passing fix/regression advances 15.14. |
 | 3. A1.b/c fit decisions | A1.a, A2.a, A2.b and A3.a are complete. Decide stale/ambiguous intent, unavailable-edit presentation, open/closed/periodic behavior and field binding versus geometric validity. | Record selected behavior, source variants, UI consequence, persistence and exact tests before enabling fit edits; retain A3.a bounds. | Decisions advance 5.1 and 5.2 when their acceptance criteria are met; A2.c remains open until its own matrix passes. |
@@ -1263,7 +1270,29 @@ SHA-256 `6615106678a12a591ab4f0d08e5759cf92be840f020d720ef069f49da62ad157`).
 The tracked regression covers empty, short and excess weight lists through
 update, move and reversal with full-state preservation, plus a valid wrapped
 control. This corrects the regression introduced by the prior fallback reversal;
-source-capture and wider authority work remain open. Exact-commit receipts follow.
+source-capture and wider authority work remain open. This guard covers native
+offset staging, not every possible `RS_Spline` constructor call.
+
+**Wrapped staging exact-commit receipt:** code/test SHA
+`b3a655e2c4dffbaffc44fc9ad5baa5b60cfa76d1`, parent
+`096ad1b94b9dad6c54c5fe1290b826142ce42cd1`. The
+`[lc-offsetcurve][native]` selection passed 5,139 assertions / 33 cases in
+both Release and scoped ASan/UBSan; Release native CTest passed 1/1. The
+worker `[lc-offsetcurve][worker-client][typed-source][tangents][transform]`
+selection passed 4,819 and 7,733 assertions / 2 cases, respectively; its
+asynchronous wait-loop counts vary. Sanitizer leak detection was disabled and
+halt-on-error enabled. Release/sanitizer native log SHA-256 values:
+`abd770ff90a67fb56fd35415e4af6a987faae9aec683aaa0a72152e0dd6160ab`,
+`0dbe733c26576c87b4dd7ca420be4dad7688a23bdf17ac15da157edcec351f79`;
+worker logs:
+`97b704c6b2ae67dcc0580a927293f4aee73a9d64af32b280594f29f66e36390e`,
+`dd1df45d0b605a4e80482a6256031cb68fcf3ab4e1d8aac8ef3bba2fd6444f34`;
+CTest log `75cb49bfb7e62fa8d3b6bd2b5508f68cdf4c8f38c4fb429909c026f5342bc3ca`.
+Native Release/sanitizer runner hashes:
+`441af3f6742f79d1ac0b593b2829bef02f0999b25f082bafd347c72cb8982181`,
+`e11c8fe85ff40644ce659558fe2edea530cc2414a5b7bf7b27626b94f66632a4`.
+Native platform CI and the broader source-authority and transform matrices
+remain open. No milestone or subplan is credited.
 
 **High-origin budget planning:** a scratch arithmetic proof checks exact source
 subtraction and compares `local budget + max control L1 reconstruction error`
@@ -1295,8 +1324,10 @@ evidence invalidated by the changed code, workflow, input or environment.
 
 ### Current-codebase micro-plan for the first implementation wave
 
-The published plan head is `e163fbe4937e381696b1f672b4236b12857f8969`,
-with code/test head `00b8719e73c8dc60a724044b744a803da34d2bf5`.
+The code/test baseline for this update is
+`b3a655e2c4dffbaffc44fc9ad5baa5b60cfa76d1`, following plan head
+`096ad1b94b9dad6c54c5fe1290b826142ce42cd1`. Later commits must update this
+anchor when their evidence changes the handoff.
 The tracked cache and mixed-fit witnesses, unchanged-file mixed-fit persistence,
 stale-binding DXF coverage, and cache cross-platform qualification are in the
 current ancestry. A2.a, A1.a, A2.b, A3.a and packet 6.1 are complete. Keep the
@@ -2427,7 +2458,8 @@ Code and platform evidence recorded for this completed sub-plan:
   inward/outward direction, multi-copy and mixed-source selection. Check
   default and saved option values, visible output and source attributes,
   compact controls and dialog layout at the recorded DPR. Cover distance and
-  snap grips, Escape, stale peers, Properties family changes, Restore Original
+  snap grips, Escape, stale peers, Properties family changes, Update from Source
+  with family change and locked-source refusal, Restore Original
   for shared definitions, Trim/Trim Two and native DXF/DWG plus R12
   geometry-only output. For each accepted sequence record native or ordinary
   entity type, one-step undo/redo where applicable and save/reopen. For
@@ -2447,7 +2479,10 @@ Code and platform evidence recorded for this completed sub-plan:
   [build-osx.sh][mac-build]. The [runtime check][mac-runtime] mounts the DMG
   and runs the app with `--help`. On macOS 14.4 install the candidate, perform a
   worker-backed edit and native save/reopen, and record OS build, architecture,
-  package and installed helper hashes, and helper launch path.
+  package and installed helper hashes, and helper launch path. Build the final
+  signed and notarized universal DMG; run
+  `scripts/verify-osx-package.sh --mode notarized --architectures arm64,x86_64`
+  on that artifact and record signature, notarization and stapling results.
 
 ## 5. Final candidate and review — 33.3% (3/9 milestones, 1/3 gates)
 
