@@ -3149,7 +3149,7 @@ TEST_CASE("RS_Spline validates a current fit with a stale display",
   CHECK(spline.entityAt(0) == child);
 }
 
-TEST_CASE("RS_Spline data-only fit verification retains segment snap semantics",
+TEST_CASE("RS_Spline fit verification uses the curve rather than display snap semantics",
           "[RS_Spline][fitpoints][tangents][stale-display][segment-semantics]") {
   const auto makeData = [](double length, double tolerance) {
     RS_SplineData data{1, false};
@@ -3163,7 +3163,7 @@ TEST_CASE("RS_Spline data-only fit verification retains segment snap semantics",
     data.fitEndTangent = {1,0};
     return data;
   };
-  SECTION("near-endpoint projection retains the line tolerance") {
+  SECTION("projection beyond the endpoint cannot establish a curve match") {
     RS_Spline spline{nullptr, makeData(5.0, 1e-14)};
     REQUIRE(spline.count() > 0);
     const auto* line = dynamic_cast<const RS_Line*>(spline.entityAt(0));
@@ -3174,17 +3174,191 @@ TEST_CASE("RS_Spline data-only fit verification retains segment snap semantics",
     const RS_Vector probe{-offset, 0};
     CHECK(line->getNearestPointOnEntity(probe, true).distanceTo(probe) < offset * 0.01);
     spline.getData().fitPoints.front() = probe;
-    CHECK(spline.fitTangentsMatchCurve());
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
   }
-  SECTION("very short segments retain the midpoint fallback") {
+  SECTION("very short curves do not inherit the display midpoint fallback") {
     RS_Spline spline{nullptr, makeData(1e-9, 1e-13)};
     REQUIRE(spline.count() > 0);
     const auto* line = dynamic_cast<const RS_Line*>(spline.entityAt(0));
     REQUIRE(line);
     REQUIRE(line->getStartpoint().distanceTo(line->getEndpoint()) < std::sqrt(RS_TOLERANCE2));
     CHECK(line->getNearestPointOnEntity({0,0}, true).x == Approx(line->getMiddlePoint().x));
+    CHECK(spline.fitTangentsMatchCurve());
+  }
+}
+
+
+TEST_CASE("RS_Spline fit verification rejects a chord-only hit and accepts curve points",
+          "[RS_Spline][fitpoints][tangents][certificate]") {
+  RS_SplineData data{3, false};
+  data.controlPoints = {{0,0}, {0.25,0.5}, {0.75,0.5}, {1,0}};
+  data.knotslist = {0,0,0,0,1,1,1,1};
+  data.weights = {1,1,1,1};
+  data.fitPoints = {{0,0}, {1583.0/131072.0, 93.0/4096.0}, {1,0}};
+  data.fitTangentsConstrained = true;
+  data.fitStartTangent = {1,2};
+  data.fitEndTangent = {1,-2};
+  data.fitTolerance = 1e-10;
+  RS_Spline spline{nullptr, data};
+  REQUIRE(spline.validate());
+  const auto before = spline.getData();
+  const auto* child = spline.entityAt(0);
+  // The middle point lies on a display chord, but independently has distance
+  // at least (3/262144)/sqrt(5) from this whole cubic.
+  CHECK_FALSE(spline.fitTangentsMatchCurve());
+  CHECK(sameSplineDataBits(spline.getData(), before));
+  CHECK(spline.entityAt(0) == child);
+
+  LC_CurveJet jet;
+  REQUIRE(spline.tryEvaluateJet(0.2718281828459045,
+                                LC_CurveEvaluationSide::Interior, jet));
+  spline.getData().fitPoints[1] = jet.point;
+  CHECK(spline.fitTangentsMatchCurve());
+  spline.getData().fitPoints[1].y += 1e-4;
+  CHECK_FALSE(spline.fitTangentsMatchCurve());
+}
+
+TEST_CASE("RS_Spline interval bounds preserve weight-scale invariance",
+          "[RS_Spline][fitpoints][tangents][certificate][weights]") {
+  for (const double weight : {0.5, 1.0, 2.0}) {
+    INFO("uniform weight=" << weight);
+    RS_SplineData data{1, false};
+    data.controlPoints = {{0,0}, {2,0}};
+    data.knotslist = {0,0,1,1};
+    data.weights = {weight, weight};
+    data.fitPoints = {{0,0}, {1,0}, {2,0}};
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = data.fitEndTangent = RS_Vector{1,0};
+    data.fitTolerance = 1e-10;
+    RS_Spline spline{nullptr, data};
+    LC_CurveJetBounds bounds;
+    REQUIRE(spline.tryBoundJet(0.4, 0.6, bounds));
+    CHECK(bounds.x.contains(1.0));
+    CHECK(bounds.y.contains(0.0));
+    CHECK(spline.fitTangentsMatchCurve());
+    spline.getData().fitPoints[1] = {3,0};
     CHECK_FALSE(spline.fitTangentsMatchCurve());
   }
+  RS_SplineData rational{1, false};
+  rational.controlPoints = {{0,0}, {2,0}};
+  rational.knotslist = {0,0,1,1};
+  rational.weights = {0.5, 2};
+  RS_Spline spline{nullptr, rational};
+  LC_CurveJetBounds bounds;
+  REQUIRE(spline.tryBoundJet(0.4, 0.6, bounds));
+  CHECK(bounds.x.contains(1.6)); // C(0.5) = 2 * 2 / (0.5 + 2)
+  CHECK(bounds.y.contains(0.0));
+}
+
+TEST_CASE("RS_Spline certificate handles rational spans, breaks and high origins",
+          "[RS_Spline][fitpoints][tangents][certificate][coverage]") {
+  SECTION("unequal rational weights and non-knot fit points") {
+    RS_SplineData data{3, false};
+    data.controlPoints = {{0,0}, {1,2}, {3,2}, {4,0}};
+    data.knotslist = {0,0,0,0,1,1,1,1};
+    data.weights = {0.01,1,4,0.5};
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = {1,2};
+    data.fitEndTangent = {1,-2};
+    data.fitTolerance = 1e-8;
+    RS_Spline spline{nullptr, data};
+    for (const double t : {0.0, 0.17, 0.6, 1.0}) {
+      LC_CurveJet jet;
+      REQUIRE(spline.tryEvaluateJet(t, t == 1.0 ? LC_CurveEvaluationSide::Left :
+                                                  LC_CurveEvaluationSide::Right, jet));
+      spline.getData().fitPoints.push_back(jet.point);
+    }
+    CHECK(spline.fitTangentsMatchCurve());
+    spline.getData().fitPoints[1].y += 0.1;
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+  }
+  SECTION("a full-multiplicity knot does not connect the gap") {
+    RS_SplineData data{1, false};
+    data.controlPoints = {{0,0}, {1,0}, {10,0}, {11,0}};
+    data.knotslist = {0,0,1,1,2,2};
+    data.weights = {1,1,1,1};
+    data.fitPoints = {{0,0}, {10.5,0}, {11,0}};
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = data.fitEndTangent = RS_Vector{1,0};
+    data.fitTolerance = 1e-8;
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.validate());
+    CHECK(spline.fitTangentsMatchCurve());
+    spline.getData().fitPoints[1] = {5,0};
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+  }
+  SECTION("small accepted z coordinates participate in curve distance") {
+    RS_SplineData data{1, false};
+    data.controlPoints = {{0,0,0}, {4,0,1e-11}};
+    data.knotslist = {0,0,1,1};
+    data.weights = {1,1};
+    data.fitPoints = {{0,0,0}, {2,0,5e-12}, {4,0,1e-11}};
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = data.fitEndTangent = RS_Vector{1,0};
+    data.fitTolerance = 1e-13;
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.validate());
+    CHECK(spline.fitTangentsMatchCurve());
+    spline.getData().fitPoints[1].z = 3e-11;
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+    spline.getData().controlPoints[1].z = 0;
+    spline.getData().fitPoints = {{0,0,0}, {2,0,1e-11}, {4,0,0}};
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+
+    spline.getData().controlPoints[1].z = 8e-11;
+    spline.getData().weights = {1,4};
+    spline.getData().fitPoints = {{0,0,0}, {3.2,0,6.4e-11}, {4,0,8e-11}};
+    CHECK(spline.fitTangentsMatchCurve());
+    spline.getData().fitPoints[1].z = 2e-11;
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+
+    spline.getData().controlPoints[1].z = 0;
+    spline.getData().weights = {1,1};
+    spline.getData().fitTolerance = 1e-12;
+    spline.getData().fitPoints = {{0,0,0}, {2,8e-13,8e-13}, {4,0,0}};
+    // Each individual deviation is below tolerance, but their 3D norm is not.
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+  }
+  SECTION("large drawing coordinates use the documented effective tolerance") {
+    const double origin = 1e12;
+    RS_SplineData data{1, false};
+    data.controlPoints = {{origin,origin}, {origin+4,origin}};
+    data.knotslist = {0,0,1,1};
+    data.weights = {1,1};
+    data.fitPoints = {{origin,origin}, {origin+2,origin+0.01}, {origin+4,origin}};
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = data.fitEndTangent = RS_Vector{1,0};
+    data.fitTolerance = 1e-5;
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.validate());
+    // The representation floor is about 0.0284 here, above fitTolerance.
+    CHECK(spline.fitTangentsMatchCurve());
+    spline.getData().fitPoints[1].y = origin + 1.0;
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+  }
+}
+
+TEST_CASE("RS_Spline interval search refuses unresolved tolerance boundaries",
+          "[RS_Spline][fitpoints][tangents][certificate][exhaustion]") {
+  // The entire first span sits exactly one tolerance away. Outward rounding
+  // cannot prove either strict exclusion or whole-box inclusion, so the
+  // search must stop at its global budget and leave the source untouched.
+  RS_SplineData data{1, false};
+  data.controlPoints = {{0,0}, {0,0}, {0,0}, {1,0}};
+  data.knotslist = {0,0,1,1,2,2};
+  data.weights = {1,1,1,1};
+  data.fitPoints = {{0,1e-8}, {1,0}};
+  data.fitTangentsConstrained = true;
+  data.fitStartTangent = {0,0};
+  data.fitEndTangent = {1,0};
+  data.fitTolerance = 1e-8;
+  RS_Spline spline{nullptr, data};
+  REQUIRE(spline.validate());
+  const auto before = spline.getData();
+  const auto* child = spline.entityAt(0);
+  CHECK_FALSE(spline.fitTangentsMatchCurve());
+  CHECK(sameSplineDataBits(spline.getData(), before));
+  CHECK(spline.entityAt(0) == child);
 }
 
 TEST_CASE("RS_Spline data-only fit verification bounds current-net work",
@@ -3237,6 +3411,15 @@ TEST_CASE("RS_Spline data-only fit verification bounds current-net work",
     REQUIRE(spline.getData().controlPoints.size() < 8192);
     REQUIRE(spline.validate());
     CHECK_FALSE(spline.fitTangentsMatchCurve());
+    CHECK(spline.entityAt(0) == oldChild);
+  }
+  SECTION("point and span product exceeds interval work budget") {
+    spline.getData() = dataFor(513, 1);
+    spline.getData().fitPoints.assign(RS_SplineFitBudget::MaxPointCount, {0,0});
+    const auto before = spline.getData();
+    REQUIRE(spline.validate());
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+    CHECK(sameSplineDataBits(spline.getData(), before));
     CHECK(spline.entityAt(0) == oldChild);
   }
   SECTION("nonfinite controls preserve display") {

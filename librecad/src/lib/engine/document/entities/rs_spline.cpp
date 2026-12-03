@@ -2678,7 +2678,10 @@ bool RS_Spline::tryBoundJetImpl(const double a, const double b, LC_CurveJetBound
   LC_CurveJetBounds result;
   if (equalWeights) {
     // a polynomial curve: C = A / w with constant w
-    const LC_Interval w = LC_Interval::point(m_data.weights[span - p]);
+    const LC_Interval inputWeight = LC_Interval::point(m_data.weights[span - p]);
+    const LC_Interval w = normalizeWeights
+                              ? inputWeight / LC_Interval::point(weightScale)
+                              : inputWeight;
     result = {ax / w, ay / w, ax1 / w, ay1 / w, ax2 / w, ay2 / w, {}, {}};
     result.dddx = ax3 / w;
     result.dddy = ay3 / w;
@@ -3147,12 +3150,8 @@ bool RS_Spline::fitTangentsMatchCurve() const {
   if (data.knotslist.size() < order ||
       data.knotslist.size() - order != data.controlPoints.size() ||
       data.weights.size() != data.controlPoints.size()) return false;
-  // The verifier regenerates its own bounded display approximation from the
-  // current net. Each knot value may occur at most order times, so a valid
-  // clamped spline with at most g_maximumDisplaySegments spans cannot require
-  // more than this many controls. Check before allocating or scanning knots.
-  constexpr std::size_t maxNearestLineChecks =
-      RS_SplineFitBudget::MaxPointCount * g_maximumDisplaySegments;
+  // Bound knot scanning and all subsequent interval work before allocation.
+  // Each knot value may occur at most order times.
   if (data.controlPoints.size() > g_maximumDisplaySegments * order) return false;
   // validate() checks knot ordering with comparisons that cannot reject NaN.
   // Refuse it before endpoint binary searches or display regeneration.
@@ -3211,33 +3210,150 @@ bool RS_Spline::fitTangentsMatchCurve() const {
                         data.controlPoints.back().distanceTo(
                             data.controlPoints[data.controlPoints.size() - 2]))) return false;
 
-  // Display children are mutable and can be stale, hidden or externally
-  // replaced. Rebuild from the validated net without touching them. This is
-  // still a tessellated approximation, not a curve-distance certificate.
+  // A displayed chord may pass close to a point while the spline itself does
+  // not. Use outward-rounded spline bounds as a certificate: accepting a box
+  // whose entire image lies within tolerance proves the existence of an
+  // actual curve point there. The point search, including its Newton shortcut,
+  // is only a way to find such a box and cannot itself establish a match.
+  // Exhaustion or a numerically unbounded box refuses the fit rather than
+  // accepting an unproved result. Children and source data are never changed.
   try {
-    std::vector<std::vector<RS_Vector>> components;
-    fillDisplayComponents(components);
-    std::size_t segmentCount = 0;
-    for (const auto& component : components) {
-      const std::size_t segments = component.empty() ? 0 : component.size() - 1;
-      if (segments > g_maximumDisplaySegments - segmentCount) return false;
-      segmentCount += segments;
-    }
-    if (segmentCount == 0 || segmentCount > maxNearestLineChecks / data.fitPoints.size())
-      return false;
-    std::vector<std::unique_ptr<RS_Line>> segments;
-    segments.reserve(segmentCount);
-    for (const auto& component : components) {
-      for (std::size_t i = 1; i < component.size(); ++i)
-        segments.push_back(std::make_unique<RS_Line>(nullptr, component[i-1], component[i]));
-    }
+    constexpr std::size_t maxIntervalChecks = 262144;
+    constexpr unsigned maxNewtonIterations = 8;
+    const auto breaks = getBreakParameters();
+    if (breaks.size() < 2 || breaks.size() - 1 > g_maximumDisplaySegments ||
+        breaks.size() - 1 > maxIntervalChecks / data.fitPoints.size()) return false;
+    std::size_t checks = 0;
+    const LC_Interval toleranceSquared = sqr(LC_Interval::point(pointTolerance));
+    if (!toleranceSquared.isValid() || !std::isfinite(toleranceSquared.lo()) ||
+        !std::isfinite(toleranceSquared.hi())) return false;
+    const bool constantZ = std::all_of(
+        data.controlPoints.begin(), data.controlPoints.end(),
+        [&](const RS_Vector& control) { return control.z == data.controlPoints.front().z; });
+    const auto distanceSquared = [&](const LC_CurveJetBounds& bounds,
+                                     const RS_Vector& point, double a, double b) {
+      LC_Interval zDifference;
+      if (constantZ) {
+        zDifference = LC_Interval::point(data.controlPoints.front().z) -
+                      LC_Interval::point(point.z);
+      } else {
+        // The curve bounds expose x/y only, but RS_Vector distance is 3D.
+        // Bound the rational z difference on this same span with its
+        // homogeneous Bezier net, relative to the target point.
+        const auto& knots = data.knotslist;
+        const auto begin = knots.begin() + static_cast<std::ptrdiff_t>(data.degree);
+        const auto end = knots.begin() + static_cast<std::ptrdiff_t>(data.controlPoints.size() + 1);
+        const auto index = std::distance(knots.begin(), std::upper_bound(begin, end, a)) - 1;
+        if (index < static_cast<std::ptrdiff_t>(data.degree) ||
+            index >= static_cast<std::ptrdiff_t>(data.controlPoints.size())) return LC_Interval{};
+        const auto span = static_cast<std::size_t>(index);
+        double weightScale = 0.0;
+        for (std::size_t j = 0; j <= data.degree; ++j)
+          weightScale = std::max(weightScale, data.weights[span - data.degree + j]);
+        HomogeneousBox controls[g_maxDegree + 1];
+        for (std::size_t j = 0; j <= data.degree; ++j) {
+          const auto i = span - data.degree + j;
+          const auto weight = LC_Interval::point(data.weights[i]) /
+                              LC_Interval::point(weightScale);
+          controls[j] = {(LC_Interval::point(data.controlPoints[i].z) -
+                          LC_Interval::point(point.z)) * weight,
+                         LC_Interval::point(0.0), weight};
+        }
+        HomogeneousBox net[g_maxDegree + 1];
+        segmentNet(controls, data.degree, span, a, b,
+                   [&knots](std::size_t k) { return knots[k]; }, net);
+        const HomogeneousBox box = hullOfNet(net, data.degree);
+        if (!box.w.isPositive()) return LC_Interval{};
+        zDifference = box.x / box.w;
+      }
+      return sqr(bounds.x - LC_Interval::point(point.x)) +
+             sqr(bounds.y - LC_Interval::point(point.y)) + sqr(zDifference);
+    };
+    const auto bound = [&](double a, double b, LC_CurveJetBounds& result) {
+      if (checks == maxIntervalChecks) return false;
+      ++checks;
+      return tryBoundJet(a, b, result);
+    };
     for (const auto& point : data.fitPoints) {
       bool matched = false;
-      for (const auto& segment : segments) {
-        const RS_Vector nearest = segment->getNearestPointOnEntity(point, true);
-        if (finitePlanar(nearest) && nearest.distanceTo(point) <= pointTolerance) {
+      std::vector<std::pair<double, double>> pending;
+      pending.reserve(breaks.size());
+      for (std::size_t i = breaks.size() - 1; i > 0; --i)
+        pending.emplace_back(breaks[i - 1], breaks[i]);
+      while (!pending.empty() && !matched) {
+        const auto [a, b] = pending.back();
+        pending.pop_back();
+        LC_CurveJetBounds bounds;
+        if (!bound(a, b, bounds)) {
+          if (checks == maxIntervalChecks) return false;
+          // A wide rational interval can fail to enclose a positive
+          // denominator even though narrower intervals succeed.
+          const double middle = a + (b - a) * 0.5;
+          if (middle > a && middle < b) {
+            pending.emplace_back(middle, b);
+            pending.emplace_back(a, middle);
+          }
+          continue;
+        }
+        const LC_Interval distance = distanceSquared(bounds, point, a, b);
+        if (!distance.isValid()) {
+          const double middle = a + (b - a) * 0.5;
+          if (middle > a && middle < b) {
+            pending.emplace_back(middle, b);
+            pending.emplace_back(a, middle);
+          }
+          continue;
+        }
+        if (distance.lo() > toleranceSquared.hi()) continue;
+        if (distance.hi() <= toleranceSquared.lo()) {
           matched = true;
           break;
+        }
+        const double midpoint = a + (b - a) * 0.5;
+        if (!(midpoint > a && midpoint < b)) continue;
+
+        // Newton iteration proposes a parameter in this box. To account for
+        // rounding and nearby knots, enclose a nonempty one-ulp interval on
+        // one side of the proposed parameter and certify its whole image.
+        double parameter = midpoint;
+        for (unsigned iteration = 0; iteration < maxNewtonIterations; ++iteration) {
+          LC_CurveJet jet;
+          if (!tryEvaluateJet(parameter, LC_CurveEvaluationSide::Interior, jet)) break;
+          if (jet.point.distanceTo(point) <= 2.0 * pointTolerance) {
+            double lo = parameter;
+            double hi = std::nextafter(parameter, b);
+            if (!(hi > lo) || hi > b) {
+              hi = parameter;
+              lo = std::nextafter(parameter, a);
+            }
+            if (lo >= a && hi <= b && hi > lo) {
+              LC_CurveJetBounds candidate;
+              if (bound(lo, hi, candidate)) {
+                const LC_Interval candidateDistance = distanceSquared(candidate, point, lo, hi);
+                if (candidateDistance.isValid() &&
+                    candidateDistance.hi() <= toleranceSquared.lo()) {
+                  matched = true;
+                  break;
+                }
+              } else if (checks == maxIntervalChecks) {
+                return false;
+              }
+            }
+          }
+          const double dx = jet.point.x - point.x;
+          const double dy = jet.point.y - point.y;
+          const double numerator = dx * jet.first.x + dy * jet.first.y;
+          const double denominator = jet.first.x * jet.first.x +
+              jet.first.y * jet.first.y + dx * jet.second.x + dy * jet.second.y;
+          if (!std::isfinite(numerator) || !std::isfinite(denominator) ||
+              denominator == 0.0) break;
+          const double next = std::clamp(parameter - numerator / denominator, a, b);
+          if (!std::isfinite(next) || next == parameter) break;
+          parameter = next;
+        }
+        if (!matched) {
+          pending.emplace_back(midpoint, b);
+          pending.emplace_back(a, midpoint);
         }
       }
       if (!matched) return false;
