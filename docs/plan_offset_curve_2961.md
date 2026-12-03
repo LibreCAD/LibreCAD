@@ -357,6 +357,10 @@ not a substitute for testing the rebased SHA.
 | `0503536f5250cbc20c4dded7ec15d40bc7f7f33e` — interval tie filter | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
 | `082d3425c2a33a06ebe1e8cb166a84a40606217b` — conic and dimension receipt | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); no aggregate milestone changed. |
 | `667e0d3fa801357e17ddff3fa464b7055d8607b3` — sampled distance ordering | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); no aggregate milestone changed. |
+| `f9407e69f67fd951e0a9f7c0ea40a21a2998c446` — sampled-distance receipt | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `80213246ea07f930db7a422d3ebf5a94d723c8ee` — spline-points line projection | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `d742490c2fcd1f5c17fab107cdfe03f95c7b9a40` — retained MText parentage | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `2c17c73fa2ef5630c3c648168051c03902844764` — spline moves and INSERT leaves | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -1708,7 +1712,9 @@ table publication. At `821c795564c7f7a84f4e78012f056464f58f9353` the shared pref
 expansion also validate transformed coordinates of exact built-in line and point
 leaves. `05d5ca3ebe2df309a21b53b947a697237adbac78` extends staged validation
 to built-in conics, including nonfinite and collapse refusal. Other leaf
-families, subclasses, full shape fidelity and update results remain unqualified. The destination-base, composed-scale, later-array-cell and
+families, subclasses, full shape fidelity and update results remain unqualified.
+`2c17c73fa2ef5630c3c648168051c03902844764` adds staged checks for exact
+ordinary spline leaves; it does not close those remaining contracts. The destination-base, composed-scale, later-array-cell and
 line/point overflow witnesses are covered by the Release tests recorded below. `RS_Insert::prepareExpansion()`
 also performs subtype-specific cloning, conversion, transformation and update;
 preflight and publication must agree with that behavior. Do not count this
@@ -1962,6 +1968,81 @@ The following are commit-sized handoffs, not completion credit. Keep the fit-sou
 | H.3 — fit-sample verifier and edit semantics | Preserve the current bounded proof as a proximity predicate, and integrate it into an edit only after fit authority, parameter order, ambiguity, topology and stale persistence policy are decided. Define input-scan, point–segment-pair and actual proof-work limits separately, including exhaustion and no-publication behavior. | Decision-linked source, display, bounds, undo and saved-file checks; crossing and reversed-order witnesses, exact limits and one-over cases, tiny geometry at large origin, and independent XYZ geometric expectations. |
 | H.4 — transform tolerance and staging | Transport nominal fit tolerance by an outward bound for the represented transform while checking finite coordinates and propagating status through disposable clone, group, INSERT and hatch paths. Keep nominal tolerance distinct from transformed-coordinate rounding and do not infer support for custom or regenerating containers. Audit nonuniform scale, reflection, rotation, shear, identity, and direct legacy void callers as separate paths. | Independent rational operator-norm and predecessor tests; alias, invalid coordinate, zero, overflow, atomic refusal and unchanged sibling cases. Exercise nested owned/borrowed, disabled/enabled and specialized containers, preview/commit and undo; document precise refusal classes. |
 | H.5 — final integration | After the above and the destination/dimension contracts are implemented, run the affected fit, offset worker, modification, copy/paste, rendering, export/reopen and platform matrix on the same committed source and test inputs. Reconcile all failures and explicitly document skipped configurations. | Record command, platform, artifact and source hashes, counts and logs; no final gate or broader feature percentage advances from a partial selector or a source-equivalent run where exact-head evidence is required. |
+
+### Current combined implementation and qualification
+
+Code/test candidate `2c17c73fa2ef5630c3c648168051c03902844764` adds
+status-bearing ordinary spline moves and checks exact ordinary spline leaves
+through the actual INSERT transform sequence. The move refuses nonfinite
+coordinate additions and complete collapse of an initially nonconstant control
+net before mutation, and staged copy, paste, hatch and owned-group paths
+propagate supported refusals. The INSERT preflight checks bounded stored data,
+owned line display, transform results, lost display and total control-net
+collapse before publication. Independent sibling and undo/redo cases pass.
+Previously post-publication spline-collision fixtures now refuse before tables
+are changed and permit later valid siblings; separate post-publication failure
+coverage remains necessary. Nested INSERTs in specialized containers retain
+legacy virtual-move behavior, and specialized descendants, partial rounding
+loss, direct-move regenerated-display fidelity, batch-wide work and full E2
+remain open. The tests are registered in existing bounded CTest selectors.
+
+On the combined code and corresponding test inputs, macOS Release rebuilt the
+affected targets and passed nine CTests, full spline-points plus arrow selection
+4,953 assertions / 56 cases, text-source 1,258 / 16, spline 7,835 / 79 and copy
+5,919 / 77. Logs under `/private/tmp/offset3193-wave4-final-release-` have
+SHA-256: CTest `edef9e444fcf2056f3abacaa0fa0b6e2627dd2d416501e166951258d1cded23d`,
+geometry `da516049cc5c4d09b3b12b51bb2cd86121f19772d8d5d039164eaa2c35e75e52`,
+text `d872ad7176169c944f1408979f1f5ca48d4309d6561cf03071b66a1c0c168bcc`,
+spline `4fbcb518ed44482a2f74b60a5fb11873dd229ccb59c98e63c4f8efa314f2a0e1`,
+copy `a10d919602bb3b06b35782ce47b10d8d111b9253742e2ced4d0bbf8f5b78badb`.
+The full rebuild and final incremental build log hashes are
+`02d99452e368a2576cef9a0ac4a29e4d2cacf560d124415d4eb866c95b6cab90` and
+`3c40abada968011bab5bfd38884f14023c57d1c3e9de4a1cf848d8f8d792e2c5`.
+
+Scoped ASan/UBSan with matching final input hashes, prior qualified overlays,
+leak detection disabled and halt-on-error passed spline-leaf plus clipboard
+move 138 / 3, copy 5,919 / 77, move 38 / 2 and full spline 7,835 / 79.
+The first two logs under `/private/tmp/offset3193-splineleaf-asan/` have SHA-256
+`9d8d8be369fc0ce0eb43439c1a1f6253e8c8854e80e34986baa4967e357b2cae` and
+`809f3c5093800838296a761534bbe50050b3e62b5281bf7a3f5ecad394affc10`;
+move and full-spline logs under `/private/tmp/offset3193-move-asan/` have
+`b0db817d5caf849e9a1bed358edd6713f034f65e5d238cd288c9a74bd654e785` and
+`c3f817e16f6ac269405a56c65093ef00c330ebf32c4a51d2aa271072f49e8f18`.
+The pinned input manifest hash is
+`8dc5f33e6415692aac33ae8e63ca1989a51387e7d57a1f91f4f7a1b0febcb14c`.
+These are source-equivalent scoped overlays, not a clean sanitizer build; the
+new PR head still needs platform qualification. No aggregate milestone or D
+unit closes; progress is 26/63 (41.3%), gates 7/21 (33.3%), D 0/8 (0.0%).
+
+### Current line and retained-text work
+
+`80213246ea07f930db7a422d3ebf5a94d723c8ee` replaces the two-control-point
+spline nearest projection with exact represented-coordinate XYZ projection and
+stable convex interpolation. It covers short nonzero segments, Z, opposite
+finite extremes, high origins and coincident endpoints. Scoped ASan/UBSan on
+matching source/test inputs over the previous qualified overlay passed the
+focused selector 20 / 1 and full spline-points excluding the slow case 4,495 /
+50, with leak detection disabled and halt-on-error enabled. Logs under
+`/private/tmp/offset3193-line-asan/` have SHA-256
+`1598ee066488facbfb4c6e10186e97cb097a0eb69497ab3b041bb28d30a3d96a` and
+`b447cc9f323a3a4bf91ec0d241e4911cdb7836dd234af7540dce6305c8196f49`.
+A host-specific 10,000-query benchmark measured an ordinary line at 1.197 µs
+per query versus 0.047 µs before; the old method returned incorrect results for
+the tiny and extreme cases. Bound interactive costs on representative drawings
+and consider a proven fast path; this result does not close H.2.
+
+`d742490c2fcd1f5c17fab107cdfe03f95c7b9a40` repairs logical glyph parents when
+owned MText display trees are copied or cloned, including nested stacked text,
+while leaving borrowed children untouched. The scoped ASan/UBSan overlay passed
+retained-display 193 / 2 and full text-source 1,258 / 16; its logs under
+`/private/tmp/offset3193-mtext-asan/` have SHA-256
+`fa253e80d7b6d5268308112b42fa8825914fd4efda3ad471fa81e322cf1c95cd` and
+`249fb0452a8ec09de17b39598c50e0dc64b444a39521fc7b5312d18b2d4e6ef1`.
+This preserves current font-letter-list references; font removal/reload,
+retained transforms, dependency closure and end-to-end cached dimensions are
+not yet qualified. D.3 and the cached-dimension refusal remain open. These are
+source-equivalent scoped overlays, not clean full-library builds; combined
+Release and platform runs must be recorded separately.
 
 ### Sampled nearest-distance ordering follow-up
 
