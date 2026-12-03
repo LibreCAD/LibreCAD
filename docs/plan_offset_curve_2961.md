@@ -334,6 +334,11 @@ not a substitute for testing the rebased SHA.
 | `3f57080fc1a5d6ae3aef124567d0941240cd7238` — bounds and CI tests | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Added analytic uniform-weight derivative/product oracle and registered focused certificate and definition-cache CTests; no milestone or subplan changed. |
 | `c054eadb55725f7f48071a461938747f7353e537` — spline checks and bounds | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Fixed tiny tangent normalization, quadratic endpoint parameters, constant-span checks and retained display bounds; no milestone or subplan changed. |
 | `ccca337d33aaebe0d32e5642ea185e8f6276c407` — cache transfer and CI | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Added bounded finite cache references, supported cached splines and registered focused regressions; no milestone or subplan changed. |
+| `d9c98bd5bda9e5f09cd1fd8f0221dcdbd5df11d8` — spline-points proximity | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Added bounded XYZ fit certification; no milestone or subplan changed. |
+| `9f34753635c6c65311366e9ee75f77dadebd49bf` — ordinary-spline shear | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Added outward nominal shear tolerance and supported staged refusal; no milestone or subplan changed. |
+| `4dbff92d1f81f0bbd4ee1fac7f5f71aaadf3f345` — dimension-arrow clones | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Retained arrow geometry and attributes across clone; cached dimensions remain open. |
+| `98f029d06f1b6a475d38bf4c453eee79028e17bb` — destination graph | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Preflighted destination-winning INSERT graphs; no milestone or subplan changed. |
+| `ce85605ed14b07dfea9754d3c6f569ebae0a483c` — focused CI | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); Registered affected tests; no milestone or subplan changed. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -1634,8 +1639,8 @@ remaining items below receive no completion credit from this partial slice.
 | Remaining implementation slice | Concrete work | Acceptance and progress |
 | --- | --- | --- |
 | Disabled cache with nested INSERTs | `65462499153dd1d4fc9915bb4c3f905a220505d0` stages supported populated disabled INSERT caches stored in copied definitions, including transitive cached-only block dependencies, external layers and named linetypes, using shared bounded graph/cache walks and one layer-owner index. Preserve those controls while extending the full compatibility matrix. At `ccca337d33aaebe0d32e5642ea185e8f6276c407`, finite cache-only back-references are admitted when the separately checked expansion graph is safe; true enabled expansion cycles and over-depth paths refuse before publication. Cyclic transfer graphs with more than 256 distinct blocks remain conservatively refused. Unsupported subclasses and cached entity types still refuse. An enabled enclosing INSERT continues to expand from source definitions rather than display the stored stale definition cache. | Cover mixed enabled/disabled nesting, stale and empty caches, arrays, nonzero copy reference, reflected/rotated/scaled paste, undo/redo and source/clipboard destruction. Verify every raw and resolved pen, live layer and block reference, cached-only linetype definition, geometry and update flag; assert refusal before table mutation for unsupported populated nested caches. No aggregate credit until the full compatibility contract is met. |
-| Cached dimensions and specialized display containers | Supported ordinary planar degree 1–3 `RS_Spline` caches with exact line children now retain both source data and separately transformed stale display, including source/clipboard closure; higher-degree, nonplanar and other spline caches remain refused. A disabled INSERT can retain a dimension or another specialized container whose visible children are regenerated from metadata during a transform. Specify and implement a faithful staged transform that preserves the intended cached display, dimension definition and style without silently rebuilding or dropping annotations. The current candidate must refuse cached dimensions before source or table mutation until this is implemented; inventory hatch, text, leaders, native offsets and other regenerating container types separately rather than assuming generic child traversal is sufficient. | Add aligned, angular and other supported dimension cases with overrides, cached-only linetypes, nonzero copy reference, scale/rotation/reflection, source and clipboard closure, paste, bounds and undo/redo. Compare definition fields, annotation text and visible geometry independently before and after; show atomic refusal with independent sibling success for every unsupported type. Record each specialized type's transform and regeneration contract before lifting its refusal. |
-| Clipboard and destination table atomicity | Prepare complete block/layer/line-type graphs and insertion state without publishing to observable tables, then publish through a contract that preserves existing definitions and observer-held references. A retained record from a failed copy or paste must not poison a later operation, including a separate paste. Define post-publication callback and exception behavior before removing the batch guard. | Fault-inject every staging, allocation, transfer and publication boundary; exercise existing-name collisions, an initially missing nested dependency followed by repair and a second paste, and mixed accepted/refused siblings. Assert unchanged prior entities and table state on refusal, or an explicit documented outcome if a listener has already observed publication. |
+| Cached dimensions and specialized display containers | Supported ordinary planar degree 1–3 `RS_Spline` caches with exact line children now retain both source data and separately transformed stale display, including source/clipboard closure; higher-degree, nonplanar and other spline caches remain refused. All ten built-in dimension-arrow clone classes now retain transformed vertices and pen/layer state across 18 tested variants; this is a prerequisite, not cached-dimension support. A disabled INSERT can retain a dimension or another specialized container whose visible children are regenerated from metadata during a transform. Specify and implement a faithful staged transform that preserves the intended cached display, dimension definition and style without silently rebuilding or dropping annotations. The current candidate must refuse cached dimensions before source or table mutation until this is implemented; inventory hatch, text, leaders, native offsets and other regenerating container types separately rather than assuming generic child traversal is sufficient. | Add aligned, angular and other supported dimension cases with overrides, cached-only linetypes, nonzero copy reference, scale/rotation/reflection, source and clipboard closure, paste, bounds and undo/redo. Compare definition fields, annotation text and visible geometry independently before and after; show atomic refusal with independent sibling success for every unsupported type. Record each specialized type's transform and regeneration contract before lifting its refusal. |
+| Clipboard and destination table atomicity | Destination-winning INSERT expansion graphs are now preflighted before copy/paste table publication, including normalized name collisions and affected existing roots; a 4,194,304-unit bound applies per candidate, while repeated candidates can rescan the destination. General transform failures and table/listener reentry still need a transaction. Prepare complete block/layer/line-type graphs and insertion state without publishing to observable tables, then publish through a contract that preserves existing definitions and observer-held references. A retained record from a failed copy or paste must not poison a later operation, including a separate paste. Define post-publication callback and exception behavior before removing the batch guard. | Fault-inject every staging, allocation, transfer and publication boundary; exercise existing-name collisions, an initially missing nested dependency followed by repair and a second paste, and mixed accepted/refused siblings. Assert unchanged prior entities and table state on refusal, or an explicit documented outcome if a listener has already observed publication. |
 | Listener lifetime and reentry | Review the table and entity APIs as one transaction: listeners can remove or replace source/destination records, create references or destroy documents while callbacks execute. Use checked lifetime tokens and revalidation or an equivalent observer contract before dereferencing saved pointers. | Test listener mutation at each block/layer add, refresh, entity publication and refusal boundary. Show no stale access, leaked partial geometry, invalid observer reference or incorrect undo/selection state; distinguish precommit failure from callbacks after commit. |
 | Standalone groups and other entry points | Inventory selected generic groups containing INSERTs through copy, cut and paste, including block definitions and explicit external sources nested below the group. Extend dependency discovery and destination rebinding only after ownership and transform-staging rules are specified. Separately upgrade public `LC_CopyUtils::doCopyBlock` and its library/plugin callers with a status-bearing contract that prevents publication after partial transfer; retain the current legacy behavior until callers handle refusal. | Test owned and borrowed groups, deleted descendants, nested INSERTs, source closure, name collisions, layer/line-type propagation and independent siblings. For library/plugin paths, verify existing destination content and undo state on refusal, plus subsequent successful use after a failed transfer. |
 | External source linetypes and pen fidelity | Include referenced linetype definitions from every source graphic that contributes a copied block or cached layer; specify existing-name collision precedence. Reusing a single referenced-name snapshot avoids rescanning the clipboard for every external graphic, but **does not bound** the remaining `source count × referenced name count` lookup work. Choose checked arithmetic, an explicit shared work cap and a status-bearing pre-publication refusal or a bounded index/merge strategy; preserve deterministic collision precedence and independent siblings. Preserve ByLayer and ByBlock flags as well as their resolved result when an explicit source is rebound. | Compare raw and resolved colors, widths and linetypes after source closure, clipboard closure and paste into drawings with matching and conflicting table names. Cover top-level and nested explicit sources, many distinct source graphics and referenced names, exact cap and overflow boundaries, refusal without partial publication, and a later successful copy. Benchmark the many-source case and record the chosen work contract. |
@@ -1772,16 +1777,62 @@ source order, allocations and failure statuses before publishing entities and
 tables. Allocation exceptions and listener reentry require their own proof.
 No progress credit follows from this scratch artifact.
 
-**Affine nominal-tolerance arithmetic — scratch only:** an independent local
+**Open affine-transform witness — `LC_SplinePoints` fit mode.** A local
+scratch test constructs fit points `(0,0), (1,2), (3,1), (4,0)` and applies
+`LC_SplinePoints::shear(1)`. At parameter `0.5`, the expected affine image of
+the original curve point is approximately `(2.46103, 1.80074)`; the resulting
+curve evaluates near `(2.00695, 1.82370)`, a distance of about `0.454664`.
+Two regenerated controls differ from the affine-transformed original controls
+by about `0.772514` and `0.237575`. The witness is local Release evidence, not
+an exact-commit qualification: scratch source
+`/private/tmp/offset3193-splinepoints-shear-audit/witness.cpp` SHA-256
+`8097ada0dabd2f140fe97cc13d184e56c35bcbae473bd06d7458ed2e8a33dc4a`, log
+`/private/tmp/offset3193-splinepoints-shear-audit/test.log` SHA-256
+`9d0e53d714b83ecdb358a3f336144097a70bb1ed1cc8d2574909dc5642be3290`, and
+linked archive SHA-256
+`c1a1b873734f0f31d3a686d894915b90f1b40cc9092e7cb4fb36097d80556766`.
+
+`LC_SplinePoints::shear` transforms both stored point lists, then calls
+`update()` → `updateControlPointsUI()`, which refits the control net in fit
+mode using the changed chord geometry. `LC_OffsetCurveTransform::shearStagedEntity`
+currently invokes that legacy void method, and `RS_Modification::getTransformedClone`
+therefore cannot distinguish an unsuitable transformed net from success. Do not
+claim that the new `RS_Spline::tryShear` qualification covers this family.
+
+Implementation sequence, after A1.b/c and E1 owner decisions:
+
+1. Specify whether the pre-transform represented control net remains the
+   authoritative locus in fit-only, mixed, stale, closed/periodic and cut modes;
+   specify whether transformed fit intent remains editable, is marked stale,
+   or requires explicit conversion. Define fit tolerance and tangent transport,
+   including nonuniform scale, shear and unsupported transformations.
+2. Add a status-bearing, staged affine path for the approved modes. Transform
+   the accepted control net and metadata on a private clone, use bounds updates
+   that do not silently refit it, and propagate refusal through nested groups,
+   modification preview/commit and worker source capture. Validate finite
+   transformed values, representable outward tolerance and atomic failure;
+   do not infer consistent fit binding merely because fields were transformed.
+3. Promote the witness to a durable test with independent parameter samples of
+   the original locus transformed analytically; include control/fit fields,
+   endpoints, tangents and tolerance, direct and staged operations, no-op,
+   preview/commit, failure, undo/redo and save/reopen where the chosen persistence
+   contract supports it. Characterize nonuniform scale separately before
+   asserting the same defect there. Run affected Release, scoped sanitizer and
+   worker/file matrices on the final candidate. The witness is partial evidence
+   and closes no milestone or subplan.
+
+
+**Affine nominal-tolerance arithmetic — historical prototype and remaining work:** an independent local
 prototype evaluates vector-rotation and shear norms with exact rational
 inequalities and searches positive finite binary64 candidates outward. For
 rotation it compares squared candidates against `t²(a²+b²)`; for shear it checks
 the positive-semidefinite conditions for `q²I - t²AᵀA`. The scratch file is
-`/private/tmp/offset-affine-bound-proof/proof.cpp`. It is not integrated into
-product code and does not establish a continuous geometry certificate, cover
-coordinate-rounding error, or qualify a milestone.
+`/private/tmp/offset-affine-bound-proof/proof.cpp`. The rotation half remains
+scratch; ordinary-spline shear now uses the corresponding bounded outward norm.
+Neither establishes a continuous geometry certificate or covers coordinate
+rounding, and this slice does not qualify a milestone.
 
-Before using it, choose and implement a bounded, portable arithmetic contract
+For rotation and the remaining shear paths, choose and implement a bounded, portable arithmetic contract
 (including binary64 representation, allocation failure, underflow, overflow,
 zero and nonfinite factors). Provide a status-bearing route for ordinary spline
 transforms and propagate refusal through owned generic containers, hatch
@@ -1824,7 +1875,55 @@ evidence invalidated by the changed code, workflow, input or environment.
 
 ### Current-codebase micro-plan for the first implementation wave
 
-**Current implementation candidate:** `ccca337d33aaebe0d32e5642ea185e8f6276c407`
+**Current combined code/test candidate:** `ce85605ed14b07dfea9754d3c6f569ebae0a483c`.
+The preceding commits implement four partial slices:
+
+1. `LC_SplinePoints` proves XYZ fit-sample proximity on its represented line
+   and quadratic segments with exact candidates and outward interval bounds.
+   The caller limit preflights distinct possible interior point–segment pairs;
+   input vectors and generated-segment validation are separately bounded, and
+   repeated heuristic/proof work has a 1,048,576-unit cap. Exhaustion refuses
+   without publishing a match. Point order and unique branch provenance remain
+   undecided. Nonfinite generated joins refuse; consistent overflow-safe
+   high-origin midpoint construction across drawing and nearest paths is open.
+2. Ordinary `RS_Spline` shear transports positive fit tolerance outward by the
+   exact represented shear operator norm, validates transformed coordinates,
+   and reports refusal before mutation. Supported owned staged paths propagate
+   refusal; nonzero native shear demotes to a plain spline, while unqualified
+   custom containers/spline subclasses refuse. This is nominal tolerance
+   transport, not a bound on coordinate rounding. Direct callers, other spline
+   families, nested special containers, callback/reentry and full E2 remain open.
+3. All ten built-in dimension-arrow clone classes retain transformed geometry,
+   pen/layer and subtype state. Full cached-dimension transfer still requires
+   faithful text-tree staging, dimension styles and override linetypes.
+4. Copy/paste preflights the destination-winning INSERT expansion graph before
+   table publication, including normalized name collisions and affected
+   existing roots. It rejects the reproduced cycle while allowing valid winners
+   and independent siblings. The 4,194,304-unit cap is per candidate, not per
+   batch; repeated destination scans, general staged-transform failure,
+   observer reentry and table-publication atomicity remain open.
+
+The combined macOS Release run passed 5/5 registered CTests. Scoped ASan/UBSan
+passed ordinary-spline shear 88 assertions / 5 cases, spline-points certificate
+54 / 6, INSERT staging 1,546 / 34, dimension-arrow clone 309 / 2 and offset
+transform staging 1,128,427 / 26; the opt-in actual-work exhaustion case passed
+4 / 1. Leak detection was disabled and halt-on-error enabled. Full source-
+equivalent selections also passed RS_Spline 7,739 / 75 and LC_SplinePoints
+3,720 / 37 under the scoped sanitizers. The binaries were built from the same
+code as this candidate; the final header edit only clarified comments about
+separate pair, input-scan and proof-work bounds. Platform CI is still required.
+Logs under `/private/tmp/offset3193-ce856-*.log` have SHA-256: CTest
+`b29755a7b0497ed9903f81db6634560ead27a27cf1febe52470ec06ccecfdad0`,
+shear `d0b62eda87e651b73b8d5c007eeb22958a0c2858022d987933d8122f501814a5`,
+points `1042ae86c8aea903b2e08ab51578407da3bfe76abee741699e2bb78ff539455b`,
+copy `bd9506874a704ad8aa2c1a95b58f2dac8488329c488a1efa1764a1a63d1f44a1`,
+arrow `b427d054a1ceb338c3ff66814d67f301c032b3ffa8cc3e572eca71c5dc7c1d9b`,
+transform `be1a6311193e2ff9f1957dab50bd527f80b3d63c187d31aec666e87bf2408650`.
+The opt-in exhaustion log `/private/tmp/offset3193-final3-asan-exhaustion.log`
+has SHA-256 `40a041a03dc4153c5b62d22ce4e539fdb44b31424c3746d2acc586f50edfb601`.
+These partial slices do not close an aggregate milestone or subplan.
+
+**Earlier implementation candidate:** `ccca337d33aaebe0d32e5642ea185e8f6276c407`
 (parent `c054eadb55725f7f48071a461938747f7353e537`). Both spline families now
 normalize tiny constrained tangent vectors by component, so opposite vectors
 cannot pass because scalar division skipped a small divisor. `LC_SplinePoints`
