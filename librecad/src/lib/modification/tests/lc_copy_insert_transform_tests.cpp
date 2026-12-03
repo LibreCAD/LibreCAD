@@ -1680,3 +1680,293 @@ TEST_CASE("Nested cached INSERT refusal preserves source and copies independent 
         CHECK(clipboard->entityAt(0)->rtti() == RS2::EntityLine);
     }
 }
+
+TEST_CASE("Definition-owned disabled INSERT retains cache after copy and paste",
+          "[copy][paste][insert][staging][definition-disabled-cache]") {
+    Drawing destination;
+    {
+        Drawing library;
+        auto* layer = new RS_Layer("DefinitionCacheLayer");
+        library.m_graphic.addLayer(layer);
+        auto* pattern = new LC_LineType("DefinitionCacheDash");
+        pattern->pattern = {3.0, -1.0};
+        REQUIRE(library.m_graphic.addLineType(pattern));
+        library.addBlock("DefinitionCacheLeaf", [&](RS_Block& block) {
+            auto* line = new RS_Line(&block, {0, 0}, {2, 0});
+            line->setLayer(layer);
+            block.addEntity(line);
+        });
+        Drawing source;
+        auto* outer = source.addBlock("DefinitionCacheOuter", [&](RS_Block& block) {
+            auto* nested = new RS_Insert(&block,
+                RS_InsertData("DefinitionCacheLeaf", {3, 4}, {1, 1}, 0, 1, 1, {0, 0},
+                              library.m_graphic.getBlockList()));
+            REQUIRE(nested->count() == 1);
+            nested->setLayer(layer);
+            nested->setUpdateEnabled(false);
+            nested->clear();
+            auto* cached = new RS_Line(nested, {7, 8}, {9, 8});
+            cached->setLayer(layer);
+            RS_Pen pen;
+            pen.setLineTypeName("DefinitionCacheDash");
+            cached->setPen(pen);
+            nested->addEntity(cached);
+            block.addEntity(nested);
+        });
+        auto* original = dynamic_cast<RS_Insert*>(outer->entityAt(0));
+        REQUIRE(original);
+        auto* originalChild = original->entityAt(0);
+        auto* selected = source.addInsert("DefinitionCacheOuter", {5, 6}, 0);
+        source.m_graphic.select(QList<RS_Entity*>{selected}, true);
+        QList<RS_Entity*> entities{selected};
+        REQUIRE(LC_CopyUtils::copy({1, 2}, entities, &source.m_graphic).size() == 1);
+        CHECK(original->entityAt(0) == originalChild);
+        CHECK_FALSE(original->isUpdateEnabled());
+        auto* clipboard = RS_Clipboard::instance()->getGraphic();
+        auto* copiedBlock = clipboard->findBlock("DefinitionCacheOuter");
+        REQUIRE(copiedBlock);
+        auto* copied = dynamic_cast<RS_Insert*>(copiedBlock->entityAt(0));
+        REQUIRE(copied);
+        CHECK_FALSE(copied->isUpdateEnabled());
+        CHECK(copied->getData().blockSource == clipboard->getBlockList());
+        CHECK(copied->getLayer(false) == clipboard->findLayer("DefinitionCacheLayer"));
+        REQUIRE(copied->count() == 1);
+        CHECK(copied->entityAt(0)->getLayer(false) == clipboard->findLayer("DefinitionCacheLayer"));
+        REQUIRE(clipboard->findLineType("DefinitionCacheDash"));
+        CHECK(clipboard->findLineType("DefinitionCacheDash")->pattern == pattern->pattern);
+        const auto lines = linesOf(copied);
+        REQUIRE(lines.size() == 1);
+        CHECK(near(lines[0].first.x, 7));
+        CHECK(near(lines[0].first.y, 8));
+    }
+    destination.paste(LC_CopyUtils::RS_PasteData({10, 20}, 2.0, M_PI / 2.0));
+    auto* block = destination.m_graphic.findBlock("DefinitionCacheOuter");
+    REQUIRE(block);
+    auto* nested = dynamic_cast<RS_Insert*>(block->entityAt(0));
+    REQUIRE(nested);
+    RS_Clipboard::instance()->clear();
+    CHECK_FALSE(nested->isUpdateEnabled());
+    CHECK(nested->getData().blockSource == destination.m_graphic.getBlockList());
+    CHECK(nested->getLayer(false) == destination.m_graphic.findLayer("DefinitionCacheLayer"));
+    REQUIRE(nested->count() == 1);
+    CHECK(nested->entityAt(0)->getLayer(false) == destination.m_graphic.findLayer("DefinitionCacheLayer"));
+    REQUIRE(destination.m_graphic.findLineType("DefinitionCacheDash"));
+    CHECK(destination.m_graphic.findLineType("DefinitionCacheDash")->pattern == (std::vector<double>{3.0, -1.0}));
+    const auto lines = linesOf(nested);
+    REQUIRE(lines.size() == 1);
+    CHECK(near(lines[0].first.x, 7));
+    CHECK(near(lines[0].first.y, 8));
+    CHECK(near(lines[0].second.x, 9));
+    CHECK(near(lines[0].second.y, 8));
+    const auto pasted = destination.live(RS2::EntityInsert);
+    REQUIRE(pasted.size() == 1);
+    REQUIRE(destination.m_graphic.undo());
+    CHECK(pasted.front()->isDeleted());
+    REQUIRE(destination.m_graphic.redo());
+    CHECK_FALSE(pasted.front()->isDeleted());
+    CHECK(nested->entityAt(0)->getLayer(false) == destination.m_graphic.findLayer("DefinitionCacheLayer"));
+}
+
+TEST_CASE("Cached-only block dependency transfers its definition's disabled cache",
+          "[copy][paste][insert][staging][definition-disabled-cache]") {
+    Drawing destination;
+    {
+        Drawing source;
+        source.addBlock("CachedDependencyLeaf", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+        });
+        source.addBlock("CachedDependencyBlock", [&](RS_Block& block) {
+            auto* child = new RS_Insert(&block,
+                RS_InsertData("CachedDependencyLeaf", {2, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+            child->setUpdateEnabled(false);
+            child->clear();
+            child->addEntity(new RS_Line(child, {17, 18}, {19, 18}));
+            block.addEntity(child);
+        });
+        source.addBlock("CachedDependencyRoot", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+        });
+        auto* root = source.addInsert("CachedDependencyRoot", {0, 0}, 0);
+        root->setUpdateEnabled(false);
+        root->clear();
+        auto* cached = new RS_Insert(root,
+            RS_InsertData("CachedDependencyBlock", {1, 2}, {1, 1}, 0, 1, 1, {0, 0}));
+        cached->setUpdateEnabled(false);
+        root->addEntity(cached);
+        source.m_graphic.select(QList<RS_Entity*>{root}, true);
+        QList<RS_Entity*> selected{root};
+        REQUIRE(LC_CopyUtils::copy({0, 0}, selected, &source.m_graphic).size() == 1);
+        auto* clipboard = RS_Clipboard::instance()->getGraphic();
+        auto* copiedBlock = clipboard->findBlock("CachedDependencyBlock");
+        REQUIRE(copiedBlock);
+        auto* copied = dynamic_cast<RS_Insert*>(copiedBlock->entityAt(0));
+        REQUIRE(copied);
+        CHECK_FALSE(copied->isUpdateEnabled());
+        const auto lines = linesOf(copied);
+        REQUIRE(lines.size() == 1);
+        CHECK(near(lines[0].first.x, 17));
+        CHECK(near(lines[0].first.y, 18));
+    }
+    destination.paste(LC_CopyUtils::RS_PasteData({10, 0}, 1, 0));
+    auto* block = destination.m_graphic.findBlock("CachedDependencyBlock");
+    REQUIRE(block);
+    auto* nested = dynamic_cast<RS_Insert*>(block->entityAt(0));
+    REQUIRE(nested);
+    RS_Clipboard::instance()->clear();
+    CHECK_FALSE(nested->isUpdateEnabled());
+    const auto lines = linesOf(nested);
+    REQUIRE(lines.size() == 1);
+    CHECK(near(lines[0].first.x, 17));
+    CHECK(near(lines[0].first.y, 18));
+}
+
+TEST_CASE("Unsupported definition cache refuses before publishing tables",
+          "[copy][paste][insert][staging][definition-disabled-cache]") {
+    Drawing source;
+    source.addBlock("UnsupportedDefinitionLeaf", [](RS_Block& block) {
+        block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+    });
+    auto* outer = source.addBlock("UnsupportedDefinitionOuter", [&](RS_Block& block) {
+        auto* child = new RS_Insert(&block,
+            RS_InsertData("UnsupportedDefinitionLeaf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+        child->setUpdateEnabled(false);
+        child->clear();
+        RS_SplineData data;
+        child->addEntity(new RS_Spline(child, data));
+        block.addEntity(child);
+    });
+    auto* child = dynamic_cast<RS_Insert*>(outer->entityAt(0));
+    REQUIRE(child);
+    auto* cached = child->entityAt(0);
+    auto* root = source.addInsert("UnsupportedDefinitionOuter", {0, 0}, 0);
+    auto* sibling = new RS_Line(&source.m_graphic, {10, 0}, {11, 0});
+    source.m_graphic.addEntity(sibling);
+    source.m_graphic.select(QList<RS_Entity*>{root, sibling}, true);
+    QList<RS_Entity*> selected{root, sibling};
+    const auto copied = LC_CopyUtils::copy({0, 0}, selected, &source.m_graphic);
+    REQUIRE(copied.size() == 1);
+    CHECK(copied.front() == sibling);
+    CHECK(child->entityAt(0) == cached);
+    CHECK_FALSE(child->isUpdateEnabled());
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    CHECK(clipboard->findBlock("UnsupportedDefinitionOuter") == nullptr);
+    CHECK(clipboard->findBlock("UnsupportedDefinitionLeaf") == nullptr);
+    REQUIRE(clipboard->count() == 1);
+    CHECK(clipboard->entityAt(0)->rtti() == RS2::EntityLine);
+}
+
+TEST_CASE("Specialized definition INSERT cache is refused before publication",
+          "[copy][paste][insert][staging][definition-disabled-cache]") {
+    struct SpecializedInsert final : RS_Insert {
+        using RS_Insert::RS_Insert;
+        SpecializedInsert(const SpecializedInsert& other) : RS_Insert(other, true) {}
+        RS_Entity* clone() const override { return new SpecializedInsert(*this); }
+    };
+    Drawing source;
+    source.addBlock("SpecializedDefinitionLeaf", [](RS_Block& block) {
+        block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+    });
+    auto* outer = source.addBlock("SpecializedDefinitionOuter", [&](RS_Block& block) {
+        auto* nested = new SpecializedInsert(&block,
+            RS_InsertData("SpecializedDefinitionLeaf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+        nested->setUpdateEnabled(false);
+        block.addEntity(nested);
+    });
+    auto* nested = dynamic_cast<SpecializedInsert*>(outer->entityAt(0));
+    REQUIRE(nested);
+    REQUIRE(nested->count() == 1);
+    auto* original = nested->entityAt(0);
+    auto* root = source.addInsert("SpecializedDefinitionOuter", {0, 0}, 0);
+    auto* sibling = new RS_Line(&source.m_graphic, {10, 0}, {11, 0});
+    source.m_graphic.addEntity(sibling);
+    source.m_graphic.select(QList<RS_Entity*>{root, sibling}, true);
+    QList<RS_Entity*> selected{root, sibling};
+    const auto copied = LC_CopyUtils::copy({0, 0}, selected, &source.m_graphic);
+    REQUIRE(copied.size() == 1);
+    CHECK(copied.front() == sibling);
+    CHECK(nested->entityAt(0) == original);
+    CHECK_FALSE(nested->isUpdateEnabled());
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    CHECK(clipboard->findBlock("SpecializedDefinitionOuter") == nullptr);
+    CHECK(clipboard->findBlock("SpecializedDefinitionLeaf") == nullptr);
+}
+
+TEST_CASE("Finite cached self-reference is refused without publishing its definition",
+          "[copy][paste][insert][staging][definition-disabled-cache]") {
+    Drawing source;
+    auto* self = source.addBlock("FiniteCacheSelf", [](RS_Block&) {});
+    auto* definition = new RS_Insert(self,
+        RS_InsertData("FiniteCacheSelf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}));
+    definition->setUpdateEnabled(false);
+    definition->addEntity(new RS_Line(definition, {1, 0}, {2, 0}));
+    self->addEntity(definition);
+    source.addBlock("FiniteCacheRoot", [](RS_Block& block) {
+        block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+    });
+    auto* root = source.addInsert("FiniteCacheRoot", {0, 0}, 0);
+    root->setUpdateEnabled(false);
+    root->clear();
+    auto* cache = new RS_Insert(root,
+        RS_InsertData("FiniteCacheSelf", {0, 0}, {1, 1}, 0, 1, 1, {0, 0}, nullptr, RS2::NoUpdate));
+    cache->setUpdateEnabled(false);
+    cache->addEntity(new RS_Line(cache, {3, 0}, {4, 0}));
+    root->addEntity(cache);
+    auto* sibling = new RS_Line(&source.m_graphic, {10, 0}, {11, 0});
+    source.m_graphic.addEntity(sibling);
+    source.m_graphic.select(QList<RS_Entity*>{root, sibling}, true);
+    QList<RS_Entity*> selected{root, sibling};
+    const auto copied = LC_CopyUtils::copy({0, 0}, selected, &source.m_graphic);
+    REQUIRE(copied.size() == 1);
+    CHECK(copied.front() == sibling);
+    CHECK(root->entityAt(0) == cache);
+    CHECK(definition->count() == 1);
+    auto* clipboard = RS_Clipboard::instance()->getGraphic();
+    CHECK(clipboard->findBlock("FiniteCacheRoot") == nullptr);
+    CHECK(clipboard->findBlock("FiniteCacheSelf") == nullptr);
+}
+
+TEST_CASE("Many definition caches retain distinct owned layers",
+          "[copy][paste][insert][staging][definition-disabled-cache]") {
+    constexpr int count = 96;
+    Drawing destination;
+    {
+        Drawing source;
+        std::vector<RS_Layer*> layers;
+        for (int i = 0; i < count; ++i) {
+            auto* layer = new RS_Layer(QString("CacheLayer%1").arg(i));
+            source.m_graphic.addLayer(layer);
+            layers.push_back(layer);
+        }
+        source.addBlock("ManyDefinitionCacheLeaf", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+        });
+        source.addBlock("ManyDefinitionCacheRoot", [&](RS_Block& block) {
+            for (int i = 0; i < count; ++i) {
+                auto* nested = new RS_Insert(&block,
+                    RS_InsertData("ManyDefinitionCacheLeaf", {double(i), 0}, {1, 1}, 0, 1, 1, {0, 0}));
+                nested->setUpdateEnabled(false);
+                nested->clear();
+                auto* line = new RS_Line(nested, {double(i), 1}, {double(i + 1), 1});
+                line->setLayer(layers[static_cast<std::size_t>(i)]);
+                nested->addEntity(line);
+                block.addEntity(nested);
+            }
+        });
+        auto* selected = source.addInsert("ManyDefinitionCacheRoot", {0, 0}, 0);
+        source.m_graphic.select(QList<RS_Entity*>{selected}, true);
+        QList<RS_Entity*> entities{selected};
+        REQUIRE(LC_CopyUtils::copy({0, 0}, entities, &source.m_graphic).size() == 1);
+    }
+    destination.paste(LC_CopyUtils::RS_PasteData({0, 0}, 1, 0));
+    RS_Clipboard::instance()->clear();
+    auto* root = destination.m_graphic.findBlock("ManyDefinitionCacheRoot");
+    REQUIRE(root);
+    REQUIRE(root->count() == count);
+    for (int i = 0; i < count; ++i) {
+        auto* nested = dynamic_cast<RS_Insert*>(root->entityAt(i));
+        REQUIRE(nested);
+        CHECK_FALSE(nested->isUpdateEnabled());
+        REQUIRE(nested->count() == 1);
+        CHECK(nested->entityAt(0)->getLayer(false) == destination.m_graphic.findLayer(QString("CacheLayer%1").arg(i)));
+    }
+}

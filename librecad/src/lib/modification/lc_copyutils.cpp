@@ -48,6 +48,8 @@
 #include "rs_point.h"
 #include "rs_units.h"
 
+namespace { struct DefinitionCachePlans; }
+
 namespace LC_CopyUtils {
     bool doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* clipboardGraphic,
                       bool& tablesContaminated, std::vector<RS_Graphic*>& acceptedGraphics,
@@ -56,6 +58,7 @@ namespace LC_CopyUtils {
     struct CopyBlockBudget {
         std::size_t remaining = std::size_t{4} << 20;
         unsigned depth = 0;
+        DefinitionCachePlans* definitionCaches = nullptr;
     };
     bool doCopyInsert(const RS_Insert* insert, RS_Graphic* graphic, unsigned provenance,
                       CopyBlockBudget& budget);
@@ -71,7 +74,8 @@ namespace {
 // refresh must not visit borrowed children from the source tree.
 bool canCopyInsertBlocks(const RS_Insert& insert, std::unordered_set<RS_Graphic*>* graphics = nullptr,
                          std::vector<RS_Graphic*>* orderedGraphics = nullptr,
-                         std::size_t* sharedRemaining = nullptr) {
+                         std::size_t* sharedRemaining = nullptr,
+                         std::vector<const RS_Insert*>* definitionCaches = nullptr) {
     constexpr std::size_t limit = std::size_t{1} << 20;
     std::vector<const RS_Block*> blocks;
     std::unordered_set<const RS_Block*> seenBlocks;
@@ -95,14 +99,16 @@ bool canCopyInsertBlocks(const RS_Insert& insert, std::unordered_set<RS_Graphic*
         rememberGraphic(block->getGraphic());
         if (block->count() > limit - visits ||
             blocks.size() > limit - visits - block->count()) return false;
-        std::vector<const RS_Entity*> pending;
+        struct PendingEntity { const RS_Entity* entity; bool inCache; };
+        std::vector<PendingEntity> pending;
         for (const RS_Entity* child : *block) {
             if (!child || child->getFlag(RS2::FlagDeleted)) continue;
             if (!LC_OffsetCurveTransform::canCloneOwnedHatches(*child)) return false;
-            pending.push_back(child);
+            pending.push_back({child, false});
         }
         while (!pending.empty()) {
-            const RS_Entity* entity = pending.back();
+            const auto item = pending.back();
+            const RS_Entity* entity = item.entity;
             pending.pop_back();
             if (++visits > limit || !seenEntities.insert(entity).second) return false;
             // Transfer visits each definition entity in both the source and
@@ -110,9 +116,12 @@ bool canCopyInsertBlocks(const RS_Insert& insert, std::unordered_set<RS_Graphic*
             if (sharedRemaining && *sharedRemaining < 2) return false;
             if (sharedRemaining) *sharedRemaining -= 2;
             if (const auto* nested = dynamic_cast<const RS_Insert*>(entity)) {
-                // A disabled INSERT stored in a block carries a stale cached
-                // expansion that updateInserts() cannot remap or rebuild.
-                if (!nested->isUpdateEnabled() && nested->count() != 0) return false;
+                // A definition-owned disabled cache survives updateInserts();
+                // stage it for destination-owned remapping before publishing.
+                if (!item.inCache && !nested->isUpdateEnabled() && nested->count() != 0) {
+                    if (typeid(*nested) != typeid(RS_Insert) || !definitionCaches) return false;
+                    definitionCaches->push_back(nested);
+                }
                 const auto* nestedBlock = nested->getBlockForInsert();
                 if (!nestedBlock) return false;
                 if (blocks.size() >= limit - visits ||
@@ -125,7 +134,7 @@ bool canCopyInsertBlocks(const RS_Insert& insert, std::unordered_set<RS_Graphic*
                     blocks.size() > limit - visits - container->size() ||
                     pending.size() > limit - visits - container->size() - blocks.size()) return false;
                 for (const RS_Entity* child : *container)
-                    if (child) pending.push_back(child);
+                    if (child) pending.push_back({child, item.inCache || entity->rtti() == RS2::EntityInsert});
             }
         }
     }
@@ -165,12 +174,20 @@ bool canCopyInsertBlocks(const RS_Insert& insert, std::unordered_set<RS_Graphic*
 // A disabled INSERT deliberately keeps its cached geometry. Stage that cache
 // independently: refreshing it would discard stale but visible geometry, while
 // translating only the INSERT's source data would leave its display unmoved.
+using LayerOwners = std::unordered_map<const RS_Layer*, RS_Graphic*>;
+
 struct DisabledCachePlan {
-    std::unordered_map<const RS_Layer*, RS_Graphic*> layerOwners;
+    std::shared_ptr<const LayerOwners> layerOwners;
+    RS_Layer* originalLayer = nullptr;
     std::vector<std::unique_ptr<RS_Entity>> children;
     std::vector<const RS_Insert*> dependencies;
     std::vector<QString> lineTypeNames;
     QSet<QString> seenLineTypes;
+};
+
+struct DefinitionCachePlans {
+    std::unordered_map<const RS_Insert*, DisabledCachePlan> plans;
+    std::vector<const RS_Insert*> order;
 };
 
 // Discover block definitions used only by an INSERT's retained cache before
@@ -178,7 +195,8 @@ struct DisabledCachePlan {
 // cover all cache roots and their referenced definition graphs.
 bool discoverCachedInsertDependencies(const RS_Insert& source,
         std::unordered_set<RS_Graphic*>& graphics, std::vector<RS_Graphic*>* orderedGraphics,
-        std::size_t& graphRemaining, DisabledCachePlan& plan) {
+        std::size_t& graphRemaining, DisabledCachePlan& plan,
+        std::vector<const RS_Insert*>* definitionCaches = nullptr) {
     struct Node { const RS_Entity* entity; unsigned depth; };
     constexpr std::size_t limit = std::size_t{1} << 20;
     constexpr unsigned maxDepth = RS_InsertExpansionBudget::DefaultMaxNestingDepth;
@@ -193,7 +211,7 @@ bool discoverCachedInsertDependencies(const RS_Insert& source,
             !seen.insert(node.entity).second) return false;
         if (const auto* nested = dynamic_cast<const RS_Insert*>(node.entity)) {
             if (typeid(*nested) != typeid(RS_Insert) || !nested->isOwner() ||
-                !canCopyInsertBlocks(*nested, &graphics, orderedGraphics, &graphRemaining)) return false;
+                !canCopyInsertBlocks(*nested, &graphics, orderedGraphics, &graphRemaining, definitionCaches)) return false;
             plan.dependencies.push_back(nested);
         }
         if (const auto* container = dynamic_cast<const RS_EntityContainer*>(node.entity)) {
@@ -206,7 +224,7 @@ bool discoverCachedInsertDependencies(const RS_Insert& source,
 }
 
 bool inspectDisabledCache(const RS_Entity& root,
-                          const std::unordered_map<const RS_Layer*, RS_Graphic*>& owners,
+                          const LayerOwners& owners,
                           std::size_t& remaining, DisabledCachePlan* captureNames = nullptr) {
     std::vector<const RS_Entity*> pending{&root};
     std::unordered_set<const RS_Entity*> seen;
@@ -316,27 +334,81 @@ std::unique_ptr<RS_Entity> stageCachedNode(const RS_Entity& source,
     return std::move(prepared.entity);
 }
 
-bool prepareDisabledCache(const RS_Insert& source, const LC_OffsetCurveTransform::Steps& steps,
-                          const std::unordered_set<RS_Graphic*>& graphics,
-                          DisabledCachePlan& plan) {
+std::shared_ptr<const LayerOwners> collectLayerOwners(const std::unordered_set<RS_Graphic*>& graphics) {
     constexpr std::size_t limit = std::size_t{1} << 20;
+    auto owners = std::make_shared<LayerOwners>();
     std::size_t layers = 0;
     for (auto* graphic : graphics) {
-        if (!graphic || graphic->countLayers() > limit - layers) return false;
+        if (!graphic || graphic->countLayers() > limit - layers) return {};
         layers += graphic->countLayers();
         for (unsigned i = 0; i < graphic->countLayers(); ++i)
-            if (auto* layer = graphic->layerAt(i)) plan.layerOwners.emplace(layer, graphic);
+            if (auto* layer = graphic->layerAt(i)) owners->emplace(layer, graphic);
     }
-    if (!source.isOwner() || source.size() > limit) return false;
+    return owners;
+}
+
+bool prepareDisabledCache(const RS_Insert& source, const LC_OffsetCurveTransform::Steps& steps,
+                          const std::shared_ptr<const LayerOwners>& owners,
+                          DisabledCachePlan& plan, std::size_t* sharedRemaining = nullptr, bool checkRootLayer = false) {
+    constexpr std::size_t limit = std::size_t{1} << 20;
+    if (!owners || !source.isOwner() || source.size() > limit) return false;
+    plan.layerOwners = owners;
+    plan.originalLayer = source.getLayer(false);
+    if (checkRootLayer && plan.originalLayer && !owners->count(plan.originalLayer)) return false;
     plan.children.reserve(source.size());
-    std::size_t remaining = limit;
+    std::size_t localRemaining = limit;
+    auto& remaining = sharedRemaining ? *sharedRemaining : localRemaining;
     for (const auto* child : source) {
-        if (!child || !inspectDisabledCache(*child, plan.layerOwners, remaining, &plan)) return false;
+        if (!child || !inspectDisabledCache(*child, *owners, remaining, &plan)) return false;
         auto prepared = stageCachedNode(*child, steps, 1);
         // Copy must not silently discard editable native-offset metadata.
-        if (!prepared || !inspectDisabledCache(*prepared, plan.layerOwners, remaining)) return false;
+        if (!prepared || !inspectDisabledCache(*prepared, *owners, remaining)) return false;
         prepared->setParent(nullptr);
         plan.children.push_back(std::move(prepared));
+    }
+    return true;
+}
+
+// Build all definition-owned cache replacements before destination tables change.
+// Shared cache and graph budgets prevent many roots from multiplying the work.
+bool prepareDefinitionCaches(std::vector<const RS_Insert*>& roots,
+        std::unordered_set<RS_Graphic*>& graphics, std::vector<RS_Graphic*>* orderedGraphics,
+        std::size_t& graphRemaining, DefinitionCachePlans& plans,
+        std::shared_ptr<const LayerOwners>& owners) {
+    std::size_t cacheRemaining = std::size_t{1} << 20;
+    std::vector<const RS_Insert*> ordered;
+    for (std::size_t index = 0; index < roots.size(); ++index) {
+        const auto* root = roots[index];
+        if (plans.plans.find(root) != plans.plans.end()) continue;
+        auto& plan = plans.plans[root];
+        ordered.push_back(root);
+        plans.order.push_back(root);
+        // Dependencies may introduce further definition-owned caches. Append
+        // them to the same bounded queue and reach a fixed point before copy.
+        if (!discoverCachedInsertDependencies(*root, graphics, orderedGraphics, graphRemaining, plan, &roots)) return false;
+    }
+    // Collect all graphics first: a cache layer may belong to a graphic reached
+    // by a later definition's explicit block source.
+    if (ordered.empty()) return true;
+    owners = collectLayerOwners(graphics);
+    if (!owners) return false;
+    for (const auto* root : ordered) {
+        auto& plan = plans.plans.at(root);
+        if (!prepareDisabledCache(*root, {}, owners, plan, &cacheRemaining, true)) return false;
+    }
+    return true;
+}
+
+bool remapDisabledLayer(RS_Entity& entity, const LayerOwners& owners, RS_Graphic& destination) {
+    if (auto* layer = entity.getLayer(false)) {
+        const auto owner = owners.find(layer);
+        if (owner == owners.end() || !owner->second->getLayerList()->contains(layer)) return false;
+        auto* replacement = destination.findLayer(layer->getName());
+        if (!replacement) {
+            replacement = layer->clone();
+            destination.addLayer(replacement);
+        }
+        entity.setLayer(replacement);
     }
     return true;
 }
@@ -349,16 +421,7 @@ bool remapDisabledCache(DisabledCachePlan& plan, RS_Graphic& destination) {
         pending.pop_back();
         if (auto* insert = dynamic_cast<RS_Insert*>(entity))
             insert->rebindExplicitBlockSource(*destination.getBlockList());
-        if (auto* layer = entity->getLayer(false)) {
-            const auto owner = plan.layerOwners.find(layer);
-            if (owner == plan.layerOwners.end() || !owner->second->getLayerList()->contains(layer)) return false;
-            auto* replacement = destination.findLayer(layer->getName());
-            if (!replacement) {
-                replacement = layer->clone();
-                destination.addLayer(replacement);
-            }
-            entity->setLayer(replacement);
-        }
+        if (!remapDisabledLayer(*entity, *plan.layerOwners, destination)) return false;
         if (auto* container = dynamic_cast<RS_EntityContainer*>(entity))
             for (auto* child : *container) pending.push_back(child);
     }
@@ -503,6 +566,8 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
     RS_Insert* insert = nullptr;
     std::unique_ptr<RS_Insert> refreshed;
     DisabledCachePlan disabledCache;
+    DefinitionCachePlans definitionCaches;
+    std::shared_ptr<const LayerOwners> layerOwners;
     bool hasDisabledCache = false;
     std::vector<RS_Graphic*> insertGraphics;
     // Refresh a disposable clone, not the live INSERT: an unsupported block
@@ -511,12 +576,15 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
         insert = static_cast<RS_Insert*>(e);
         std::unordered_set<RS_Graphic*> graphics;
         std::size_t graphRemaining = CopyBlockBudget{}.remaining;
-        if (!canCopyInsertBlocks(*insert, &graphics, &insertGraphics, &graphRemaining)) return false;
+        std::vector<const RS_Insert*> definitionCacheRoots;
+        if (!canCopyInsertBlocks(*insert, &graphics, &insertGraphics, &graphRemaining, &definitionCacheRoots)) return false;
         hasDisabledCache = !insert->isUpdateEnabled() && insert->count() != 0;
         if (hasDisabledCache && !discoverCachedInsertDependencies(*insert, graphics,
-                &insertGraphics, graphRemaining, disabledCache)) return false;
+                &insertGraphics, graphRemaining, disabledCache, &definitionCacheRoots)) return false;
+        if (!prepareDefinitionCaches(definitionCacheRoots, graphics, &insertGraphics, graphRemaining, definitionCaches, layerOwners)) return false;
+        if (hasDisabledCache && !layerOwners) layerOwners = collectLayerOwners(graphics);
         if (hasDisabledCache && !prepareDisabledCache(*insert,
-                {LC_OffsetCurveTransform::Step::move(-ref)}, graphics, disabledCache)) return false;
+                {LC_OffsetCurveTransform::Step::move(-ref)}, layerOwners, disabledCache)) return false;
         if (hasDisabledCache) refreshed = insert->cloneWithoutCache();
         else refreshed.reset(static_cast<RS_Insert*>(insert->clone()));
         if (!refreshed || !refreshed->tryRefresh()) return false;
@@ -552,6 +620,7 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
         bool ready = false;
         try {
             CopyBlockBudget budget;
+            budget.definitionCaches = &definitionCaches;
             bool dependenciesReady = doCopyInsert(insert, clipboardGraphic, 0, budget);
             for (const auto* nested : disabledCache.dependencies) {
                 if (!dependenciesReady) break;
@@ -613,6 +682,10 @@ bool LC_CopyUtils::doCopyEntity(RS_Entity* e, const RS_Vector& ref, RS_Graphic* 
         if (hasDisabledCache)
             acceptedCacheNames.insert(acceptedCacheNames.end(), disabledCache.lineTypeNames.begin(),
                                       disabledCache.lineTypeNames.end());
+        for (const auto* root : definitionCaches.order) {
+            const auto& names = definitionCaches.plans.at(root).lineTypeNames;
+            acceptedCacheNames.insert(acceptedCacheNames.end(), names.begin(), names.end());
+        }
         return true;
     }
 
@@ -718,17 +791,38 @@ bool copyBlockWithBudget(const RS_Block* block, RS_Graphic* graphic, const unsig
     for (RS_Entity* e : *blockClone) {
         LC_CopyUtils::doCopyEntityLayer(e, graphic, source);
     }
-    // Discover definitions from the original tree: copied INSERTs may still
-    // resolve via their former explicit block source or the new parent.
+    // Discover definitions from the original tree before rebinding the clone.
+    // Block cloning preserves owned definition order, including nested groups.
+    std::vector<const RS_Insert*> originals;
     if (!visitOwnedDefinitionInserts(*block, budget, [&](const RS_Insert* nested) {
-        return LC_CopyUtils::doCopyInsert(nested, graphic, provenance, budget);
-    })) return false;
-    // The clone must resolve against the destination's definitions, including
-    // INSERTs nested inside an owned block or group.
-    if (!visitOwnedDefinitionInserts(*blockClone, budget, [&](RS_Insert* nested) {
-        nested->rebindExplicitBlockSource(*graphic->getBlockList());
+        originals.push_back(nested);
+        if (!LC_CopyUtils::doCopyInsert(nested, graphic, provenance, budget)) return false;
+        if (!budget.definitionCaches) return true;
+        const auto found = budget.definitionCaches->plans.find(nested);
+        if (found == budget.definitionCaches->plans.end()) return true;
+        for (const auto* dependency : found->second.dependencies)
+            if (!LC_CopyUtils::doCopyInsert(dependency, graphic, provenance, budget)) return false;
         return true;
     })) return false;
+    std::size_t next = 0;
+    if (!visitOwnedDefinitionInserts(*blockClone, budget, [&](RS_Insert* nested) {
+        if (next >= originals.size()) return false;
+        const auto* original = originals[next++];
+        nested->rebindExplicitBlockSource(*graphic->getBlockList());
+        if (!budget.definitionCaches) return true;
+        const auto found = budget.definitionCaches->plans.find(original);
+        if (found == budget.definitionCaches->plans.end()) return true;
+        auto& plan = found->second;
+        nested->setLayer(plan.originalLayer);
+        if (!remapDisabledLayer(*nested, *plan.layerOwners, *graphic) ||
+            !remapDisabledCache(plan, *graphic)) return false;
+        auto* parent = nested->getParent();
+        nested->reparent(nullptr);
+        const bool installed = nested->replaceDetachedDisabledCache(std::move(plan.children));
+        nested->reparent(parent);
+        if (installed) nested->calculateBorders();
+        return installed;
+    }) || next != originals.size()) return false;
     // The inserts in the copy came with their expansions, built from the
     // source's blocks and on its layers, and nothing rebuilds those of a
     // block definition later: do it now that the blocks they insert are here.
@@ -800,17 +894,22 @@ void LC_CopyUtils::paste(const RS_PasteData& data, RS_Graphic* graphic, LC_Docum
         const LC_OffsetCurveTransform::Steps steps{
             Step::scale(zero, scaleV), Step::rotate(zero, data.angle), Step::move(data.insertionPoint)};
         DisabledCachePlan disabledCache;
+        DefinitionCachePlans definitionCaches;
+        std::shared_ptr<const LayerOwners> layerOwners;
         bool hasDisabledCache = false;
         std::unique_ptr<RS_Insert> disabledShell;
         if (e->rtti() == RS2::EntityInsert) {
             const auto& insert = static_cast<const RS_Insert&>(*e);
             std::unordered_set<RS_Graphic*> graphics;
             std::size_t graphRemaining = CopyBlockBudget{}.remaining;
-            if (!canCopyInsertBlocks(insert, &graphics, nullptr, &graphRemaining)) continue;
+            std::vector<const RS_Insert*> definitionCacheRoots;
+            if (!canCopyInsertBlocks(insert, &graphics, nullptr, &graphRemaining, &definitionCacheRoots)) continue;
             hasDisabledCache = !insert.isUpdateEnabled() && insert.count() != 0;
             if (hasDisabledCache && !discoverCachedInsertDependencies(insert, graphics,
-                    nullptr, graphRemaining, disabledCache)) continue;
-            if (hasDisabledCache && !prepareDisabledCache(insert, steps, graphics, disabledCache)) continue;
+                    nullptr, graphRemaining, disabledCache, &definitionCacheRoots)) continue;
+            if (!prepareDefinitionCaches(definitionCacheRoots, graphics, nullptr, graphRemaining, definitionCaches, layerOwners)) continue;
+            if (hasDisabledCache && !layerOwners) layerOwners = collectLayerOwners(graphics);
+            if (hasDisabledCache && !prepareDisabledCache(insert, steps, layerOwners, disabledCache)) continue;
             if (hasDisabledCache) disabledShell = insert.cloneWithoutCache();
         }
         // **Symmetric**: scale/rot **around center** → move
@@ -839,6 +938,7 @@ void LC_CopyUtils::paste(const RS_PasteData& data, RS_Graphic* graphic, LC_Docum
         }
         if (e->rtti() == RS2::EntityInsert) {
             CopyBlockBudget budget;
+            budget.definitionCaches = &definitionCaches;
             if (!doCopyInsert(static_cast<const RS_Insert*>(e), graphic, RS_Entity::Identity | foreignTables, budget)) break;
             bool dependenciesReady = true;
             for (const auto* nested : disabledCache.dependencies) {
