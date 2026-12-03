@@ -288,6 +288,8 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 
 | `1a9b73b5c2034e9b96d6124d4af03fb4af03724b` / `e163fbe4937e381696b1f672b4236b12857f8969` — plan update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Reconciled the current plan, interim CI and remaining decision, implementation and acceptance work; no milestone or subplan changed. |
 | `e72f39dd1f69104b9ff85b15bd6d25fe5dfe1296` / `1a9b73b5c2034e9b96d6124d4af03fb4af03724b` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Added display-search work preflight and mixed-source transform characterization. Exact-commit Release and scoped ASan/UBSan results are recorded below. These are partial packet 7 and 10 evidence; no milestone or subplan changed. |
+| `734f3879b20e721bf82cc71ce615a3f745927fb2` / `e72f39dd1f69104b9ff85b15bd6d25fe5dfe1296` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded exact-commit Release and scoped sanitizer evidence for partial packet 7 and 10 work; no progress credit. |
+| `0f4749bee120c090a87a55209ec466f851c599f4` / `734f3879b20e721bf82cc71ce615a3f745927fb2` — test and CI update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Added high-origin local transform characterization and CTest coverage; recorded a scratch witness of stale capture rebinding. Exact-commit Release and scoped sanitizer results are below; packet 10 and source-authority outcomes remain open. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -970,6 +972,30 @@ selector includes both transform cases, and a bounded tangent-budget CTest is
 registered in the platform lane. Treat this as partial packet 10.2 evidence;
 worker localization, callback and complete source modes remain open. Exact
 commit qualification is recorded in the following plan receipt.
+
+**Localization and CI selector receipt:** code/test SHA
+`0f4749bee120c090a87a55209ec466f851c599f4`, parent
+`734f3879b20e721bf82cc71ce615a3f745927fb2`. Release CTest ran
+`librecad_spline_fit_tangent_budget_tests` and
+`librecad_fit_source_characterization_tests`, 2/2 passed. The direct
+`[dxf][filter][spline][fit-points][mixed-control-fit][characterization]`
+selector passed 5,209 assertions / 4 cases in both Release and scoped
+ASan/UBSan. Sanitizer CTest had integration registration disabled and found no
+tests; the direct `[RS_Spline][fitpoints][tangents][budget]` selector passed
+23 assertions / 2 cases. Sanitizer used leak detection disabled and
+halt-on-error for ASan/UBSan. Release CTest and selector log SHA-256:
+`641b6f22117b9c6e48868b08f51008429c29c851142eff3b28cfabdfc81dbe7d`,
+`ec20a611c1f4effb20b702356ffb6e751db0315cbc222fab791774ccd84a7eb4`;
+sanitizer selector hashes:
+`413c6974f49bc63bc96aa41f68fc009c432c7eb3752bfa3b726cd6ed75d89c55`,
+`69900003abe9e942aa46ee91a6f6496405bf91c2a92d4fb68fc2d3aa52406784`.
+Release and sanitizer fit-source runner hashes:
+`f778e40cfe8ea54ba30e34cd21090c911c7e18db3659514ce4b1894abf7ffa56`,
+`28e868052ffa8a29f742b4021f47b9301ede40f2f5d3ce0162cc900e6beb25ec`.
+The high-origin case qualifies the tested local transform only; source capture,
+worker localization, callback, topology and full packet 10 acceptance remain
+open. The new CTest entries require successful platform CI on the candidate;
+no milestone or subplan changes from this receipt.
 
 ### Readiness map for remaining work
 
