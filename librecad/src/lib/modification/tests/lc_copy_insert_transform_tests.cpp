@@ -1487,3 +1487,196 @@ TEST_CASE("Disabled INSERT transforms supported cached primitives in an owned gr
     CHECK(near(ellipse->getMajorP().y, 4.0));
     CHECK(near(ellipse->getRatio(), 0.5));
 }
+
+TEST_CASE("Disabled INSERT copy and paste preserves nested stale caches",
+          "[copy][paste][insert][staging][nested-disabled-support]") {
+    Drawing destination;
+    for (const bool nestedEnabled : {false, true}) {
+        INFO("nestedEnabled=" << nestedEnabled);
+        {
+            Drawing source;
+            auto* leaf = source.addBlock("NestedCacheLeaf", [](RS_Block& block) {
+                block.addEntity(new RS_Line(&block, {0, 0}, {2, 0}));
+            });
+            source.addBlock("NestedCacheRoot", [](RS_Block& block) {
+                block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+            });
+            auto* root = source.addInsert("NestedCacheRoot", {0, 0}, 0);
+            root->setUpdateEnabled(false);
+            root->clear();
+            auto* group = new RS_EntityContainer(root);
+            auto* nested = new RS_Insert(group,
+                RS_InsertData("NestedCacheLeaf", {3, 4}, {1, 1}, 0, 2, 1, {5, 0}));
+            REQUIRE(nested->count() == 2);
+            nested->setUpdateEnabled(nestedEnabled);
+            if (nestedEnabled) {
+                nested->rotate({0, 0}, std::numeric_limits<double>::infinity());
+                REQUIRE_FALSE(nested->lastSourceEditSucceeded());
+            }
+            group->addEntity(nested);
+            root->addEntity(group);
+            auto* originalChild = nested->entityAt(0);
+            leaf->addEntity(new RS_Line(leaf, {0, 1}, {2, 1}));
+            source.m_graphic.select(QList<RS_Entity*>{root}, true);
+            QList<RS_Entity*> selected{root};
+            REQUIRE(LC_CopyUtils::copy({1, 0}, selected, &source.m_graphic).size() == 1);
+            CHECK(root->entityAt(0) == group);
+            CHECK(nested->entityAt(0) == originalChild);
+            CHECK(nested->isUpdateEnabled() == nestedEnabled);
+            if (nestedEnabled) CHECK_FALSE(nested->lastSourceEditSucceeded());
+            auto* clipboard = RS_Clipboard::instance()->getGraphic();
+            REQUIRE(clipboard->findBlock("NestedCacheLeaf"));
+            auto* copied = dynamic_cast<RS_Insert*>(clipboard->entityAt(0));
+            REQUIRE(copied);
+            auto* copiedGroup = dynamic_cast<RS_EntityContainer*>(copied->entityAt(0));
+            REQUIRE(copiedGroup);
+            auto* copiedNested = dynamic_cast<RS_Insert*>(copiedGroup->entityAt(0));
+            REQUIRE(copiedNested);
+            CHECK(copiedNested->isUpdateEnabled() == nestedEnabled);
+            const auto copiedLines = linesOf(copiedNested);
+            REQUIRE(copiedLines.size() == 2);
+            CHECK(near(copiedLines.front().first.x, 2));
+        }
+        destination.paste(LC_CopyUtils::RS_PasteData({10, 20}, 2.0, M_PI / 2.0));
+        const auto pasted = destination.live(RS2::EntityInsert);
+        REQUIRE_FALSE(pasted.empty());
+        auto* root = dynamic_cast<RS_Insert*>(pasted.back());
+        REQUIRE(root);
+        auto* group = dynamic_cast<RS_EntityContainer*>(root->entityAt(0));
+        REQUIRE(group);
+        auto* nested = dynamic_cast<RS_Insert*>(group->entityAt(0));
+        REQUIRE(nested);
+        CHECK(nested->isUpdateEnabled() == nestedEnabled);
+        RS_Clipboard::instance()->clear();
+        const auto lines = linesOf(nested);
+        REQUIRE(lines.size() == 2);
+        CHECK(near(lines.front().first.x, 2));
+        CHECK(near(lines.front().first.y, 24));
+        CHECK(near(lines.front().second.x, 2));
+        CHECK(near(lines.front().second.y, 28));
+        CHECK(near(lines.back().first.x, 2));
+        CHECK(near(lines.back().first.y, 34));
+        CHECK(near(lines.back().second.x, 2));
+        CHECK(near(lines.back().second.y, 38));
+        REQUIRE(destination.m_graphic.undo());
+        CHECK(root->isDeleted());
+        REQUIRE(destination.m_graphic.redo());
+        CHECK_FALSE(root->isDeleted());
+        CHECK(linesOf(nested).size() == 2);
+    }
+}
+
+TEST_CASE("Nested disabled cache retains external layers and cached-only line types",
+          "[copy][paste][insert][staging][nested-disabled-support]") {
+    Drawing destination;
+    {
+        Drawing library;
+        auto* layer = new RS_Layer("NestedCachedLayer");
+        library.m_graphic.addLayer(layer);
+        auto* pattern = new LC_LineType("NestedCachedDash");
+        pattern->pattern = {3.0, -1.0};
+        REQUIRE(library.m_graphic.addLineType(pattern));
+        library.addBlock("ExternalCacheLeaf", [&](RS_Block& block) {
+            auto* line = new RS_Line(&block, {0, 0}, {2, 0});
+            line->setLayer(layer);
+            block.addEntity(line);
+        });
+        Drawing source;
+        source.addBlock("ExternalCacheRoot", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+        });
+        auto* root = source.addInsert("ExternalCacheRoot", {0, 0}, 0);
+        root->setUpdateEnabled(false);
+        root->clear();
+        auto* nested = new RS_Insert(root,
+            RS_InsertData("ExternalCacheLeaf", {3, 4}, {1, 1}, 0, 1, 1, {0, 0},
+                          library.m_graphic.getBlockList()));
+        nested->setUpdateEnabled(false);
+        REQUIRE(nested->count() == 1);
+        nested->entityAt(0)->setLayer(layer); // retained layer belongs to the external graphic
+        RS_Pen cachedPen;
+        cachedPen.setLineTypeName("NestedCachedDash");
+        nested->entityAt(0)->setPen(cachedPen);
+        root->addEntity(nested);
+        source.m_graphic.select(QList<RS_Entity*>{root}, true);
+        QList<RS_Entity*> selected{root};
+        REQUIRE(LC_CopyUtils::copy({1, 0}, selected, &source.m_graphic).size() == 1);
+        auto* clipboard = RS_Clipboard::instance()->getGraphic();
+        auto* copiedRoot = dynamic_cast<RS_Insert*>(clipboard->entityAt(0));
+        REQUIRE(copiedRoot);
+        auto* copiedNested = dynamic_cast<RS_Insert*>(copiedRoot->entityAt(0));
+        REQUIRE(copiedNested);
+        CHECK(copiedNested->getData().blockSource == clipboard->getBlockList());
+        REQUIRE(copiedNested->count() == 1);
+        CHECK(copiedNested->entityAt(0)->getLayer(false) == clipboard->findLayer("NestedCachedLayer"));
+        const auto* copiedPattern = clipboard->findLineType("NestedCachedDash");
+        REQUIRE(copiedPattern);
+        CHECK(copiedPattern->pattern == pattern->pattern);
+    }
+    destination.paste(LC_CopyUtils::RS_PasteData({0, 0}, 1.0, 0.0));
+    const auto pasted = destination.live(RS2::EntityInsert);
+    REQUIRE(pasted.size() == 1);
+    auto* root = dynamic_cast<RS_Insert*>(pasted.front());
+    REQUIRE(root);
+    auto* nested = dynamic_cast<RS_Insert*>(root->entityAt(0));
+    REQUIRE(nested);
+    RS_Clipboard::instance()->clear();
+    CHECK(nested->getData().blockSource == destination.m_graphic.getBlockList());
+    REQUIRE(nested->count() == 1);
+    CHECK(nested->entityAt(0)->getLayer(false) == destination.m_graphic.findLayer("NestedCachedLayer"));
+    const auto* pattern = destination.m_graphic.findLineType("NestedCachedDash");
+    REQUIRE(pattern);
+    CHECK(pattern->pattern == (std::vector<double>{3.0, -1.0}));
+}
+
+TEST_CASE("Nested cached INSERT refusal preserves source and copies independent siblings",
+          "[copy][paste][insert][staging][nested-disabled-support]") {
+    for (const bool missingBlock : {true, false}) {
+        INFO("missingBlock=" << missingBlock);
+        Drawing source;
+        auto* leaf = source.addBlock("RefusalCacheLeaf", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {2, 0}));
+        });
+        source.addBlock("RefusalCacheRoot", [](RS_Block& block) {
+            block.addEntity(new RS_Line(&block, {0, 0}, {1, 0}));
+        });
+        auto* root = source.addInsert("RefusalCacheRoot", {0, 0}, 0);
+        root->setUpdateEnabled(false);
+        root->clear();
+        std::unique_ptr<RS_Line> borrowed;
+        RS_Entity* child = nullptr;
+        if (missingBlock) {
+            auto* nested = new RS_Insert(root,
+                RS_InsertData("RefusalCacheLeaf", {3, 4}, {1, 1}, 0, 1, 1, {0, 0}));
+            REQUIRE(nested->count() == 1);
+            root->addEntity(nested);
+            child = nested;
+            source.m_graphic.removeBlock(leaf);
+        } else {
+            borrowed = std::make_unique<RS_Line>(nullptr, RS_Vector{3, 4}, RS_Vector{5, 4});
+            auto* group = new RS_EntityContainer(root, false);
+            group->addEntity(borrowed.get());
+            root->addEntity(group);
+            child = group;
+        }
+        auto* sibling = new RS_Line(&source.m_graphic, {10, 0}, {11, 0});
+        source.m_graphic.addEntity(sibling);
+        const auto low = root->getMin();
+        const auto high = root->getMax();
+        source.m_graphic.select(QList<RS_Entity*>{root, sibling}, true);
+        QList<RS_Entity*> selected{root, sibling};
+        const auto copied = LC_CopyUtils::copy({1, 0}, selected, &source.m_graphic);
+        REQUIRE(copied.size() == 1);
+        CHECK(copied.front() == sibling);
+        CHECK(root->entityAt(0) == child);
+        CHECK(root->getMin() == low);
+        CHECK(root->getMax() == high);
+        CHECK(root->isSelected());
+        CHECK_FALSE(root->isDeleted());
+        auto* clipboard = RS_Clipboard::instance()->getGraphic();
+        REQUIRE(clipboard);
+        CHECK(clipboard->findBlock("RefusalCacheRoot") == nullptr);
+        REQUIRE(clipboard->count() == 1);
+        CHECK(clipboard->entityAt(0)->rtti() == RS2::EntityLine);
+    }
+}

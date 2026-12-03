@@ -539,6 +539,14 @@ RS_Entity* RS_Insert::clone() const{
 	return new RS_Insert(*this);
 }
 
+RS_Insert::RS_Insert(const RS_Insert& other, bool copyChildren)
+    : RS_EntityContainer(other, copyChildren), m_data(other.m_data),
+      m_lastSourceEditStatus(other.m_lastSourceEditStatus) {}
+
+std::unique_ptr<RS_Insert> RS_Insert::cloneWithoutCache() const {
+    return std::unique_ptr<RS_Insert>(new RS_Insert(*this, false));
+}
+
 /**
  * Updates the entity buffer of this insert entity. This method
  * needs to be called whenever the block this insert is based on changes.

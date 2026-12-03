@@ -33,6 +33,7 @@
 #include <cmath>
 #include <iostream>
 #include <limits>
+#include <memory>
 #include <new>
 #include <stdexcept>
 #include <optional>
@@ -1055,7 +1056,9 @@ void RS_Spline::fillDisplayComponents(
       const double share = std::ceil(
           static_cast<double>(segmentBudget) * (breaks[k + 1] - breaks[k]) /
           domainLength);
-      const size_t requested = std::isfinite(share)
+      // Saturate in floating point before conversion: a finite value can
+      // still exceed the representable range of size_t.
+      const size_t requested = std::isfinite(share) && share < static_cast<double>(available)
           ? std::max<size_t>(1, static_cast<size_t>(share))
           : available;
       const size_t count = std::min(available, requested);
@@ -1095,9 +1098,9 @@ void RS_Spline::fillDisplayComponents(
     const size_t remainingSpans = spanCount - k - 1;
     const size_t available = g_maximumDisplaySegments - segmentsUsed - remainingSpans;
     const double requested = std::max({1.0, share, needed});
-    const size_t count = !std::isfinite(requested)
+    const size_t count = !std::isfinite(requested) || requested >= static_cast<double>(available)
         ? available
-        : std::min(available, static_cast<size_t>(requested));
+        : static_cast<size_t>(requested);
     if (!appendSpan(k, count)) {
       (void)uniformFallback();
       return;
@@ -3144,20 +3147,15 @@ bool RS_Spline::fitTangentsMatchCurve() const {
   if (data.knotslist.size() < order ||
       data.knotslist.size() - order != data.controlPoints.size() ||
       data.weights.size() != data.controlPoints.size()) return false;
-  // Nearest-point queries below walk the displayed child entities for every
-  // fit point. Normal spline updates create at most this many line segments;
-  // reject externally modified or nested children before starting that work.
-  const std::size_t displayCount = count();
+  // The verifier regenerates its own bounded display approximation from the
+  // current net. Each knot value may occur at most order times, so a valid
+  // clamped spline with at most g_maximumDisplaySegments spans cannot require
+  // more than this many controls. Check before allocating or scanning knots.
   constexpr std::size_t maxNearestLineChecks =
       RS_SplineFitBudget::MaxPointCount * g_maximumDisplaySegments;
-  if (displayCount > g_maximumDisplaySegments ||
-      displayCount > maxNearestLineChecks / data.fitPoints.size()) return false;
-  for (const auto* child : *this) {
-    if (child == nullptr || child->rtti() != RS2::EntityLine ||
-        child->isContainer()) return false;
-  }
+  if (data.controlPoints.size() > g_maximumDisplaySegments * order) return false;
   // validate() checks knot ordering with comparisons that cannot reject NaN.
-  // Refuse it before endpoint binary searches or cached display-line checks.
+  // Refuse it before endpoint binary searches or display regeneration.
   if (std::any_of(data.knotslist.begin(), data.knotslist.end(),
                   [](double knot) { return !std::isfinite(knot); })) return false;
   if (std::any_of(data.weights.begin(), data.weights.end(),
@@ -3187,12 +3185,8 @@ bool RS_Spline::fitTangentsMatchCurve() const {
   const double pointTolerance = std::max(
       data.fitTolerance, 128.0 * std::numeric_limits<double>::epsilon() *
                              coordinateScale);
-  for (const auto& point : data.fitPoints) {
+  for (const auto& point : data.fitPoints)
     if (!finitePlanar(point)) return false;
-    const RS_Vector nearest = getNearestPointOnEntity(point, true);
-    if (!finitePlanar(nearest) || nearest.distanceTo(point) > pointTolerance)
-      return false;
-  }
 
   const auto matchesDirection = [coordinateScale](const RS_Vector& actual,
                                                    const RS_Vector& expected,
@@ -3211,12 +3205,49 @@ bool RS_Spline::fitTangentsMatchCurve() const {
     return actualDirection.distanceTo(expectedDirection) <=
            std::max(1e-8, representationalError);
   };
-  return matchesDirection(startJet.first, data.fitStartTangent,
-                          data.controlPoints[1].distanceTo(
-                              data.controlPoints.front())) &&
-         matchesDirection(endJet.first, data.fitEndTangent,
-                          data.controlPoints.back().distanceTo(
-                              data.controlPoints[data.controlPoints.size() - 2]));
+  if (!matchesDirection(startJet.first, data.fitStartTangent,
+                        data.controlPoints[1].distanceTo(data.controlPoints.front())) ||
+      !matchesDirection(endJet.first, data.fitEndTangent,
+                        data.controlPoints.back().distanceTo(
+                            data.controlPoints[data.controlPoints.size() - 2]))) return false;
+
+  // Display children are mutable and can be stale, hidden or externally
+  // replaced. Rebuild from the validated net without touching them. This is
+  // still a tessellated approximation, not a curve-distance certificate.
+  try {
+    std::vector<std::vector<RS_Vector>> components;
+    fillDisplayComponents(components);
+    std::size_t segmentCount = 0;
+    for (const auto& component : components) {
+      const std::size_t segments = component.empty() ? 0 : component.size() - 1;
+      if (segments > g_maximumDisplaySegments - segmentCount) return false;
+      segmentCount += segments;
+    }
+    if (segmentCount == 0 || segmentCount > maxNearestLineChecks / data.fitPoints.size())
+      return false;
+    std::vector<std::unique_ptr<RS_Line>> segments;
+    segments.reserve(segmentCount);
+    for (const auto& component : components) {
+      for (std::size_t i = 1; i < component.size(); ++i)
+        segments.push_back(std::make_unique<RS_Line>(nullptr, component[i-1], component[i]));
+    }
+    for (const auto& point : data.fitPoints) {
+      bool matched = false;
+      for (const auto& segment : segments) {
+        const RS_Vector nearest = segment->getNearestPointOnEntity(point, true);
+        if (finitePlanar(nearest) && nearest.distanceTo(point) <= pointTolerance) {
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) return false;
+    }
+    return true;
+  } catch (const std::bad_alloc&) {
+    return false;
+  } catch (const std::length_error&) {
+    return false;
+  }
 }
 
 double RS_Spline::getDerivative(const double t, const bool isX) const {

@@ -155,6 +155,9 @@ public:
 
     RS_Entity* clone() const override;
 
+    /** Copy source attributes without cloning the derived expansion cache. */
+    [[nodiscard]] std::unique_ptr<RS_Insert> cloneWithoutCache() const;
+
     /** @return RS2::EntityInsert */
     RS2::EntityType rtti() const  override{
         return RS2::EntityInsert;
@@ -282,6 +285,7 @@ public:
     friend std::ostream& operator <<(std::ostream& os, const RS_Insert& i);
 
 protected:
+    RS_Insert(const RS_Insert& other, bool copyChildren);
     void applySourceEdit(const LC_InsertTransform& edit, const char* operation);
     bool prepareExpansion(const RS_InsertData& data, RS_Block& block,
                           const RS_InsertExpansionBudget& budget,

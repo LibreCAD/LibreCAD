@@ -1647,7 +1647,7 @@ TEST_CASE("RS_Spline tangent metadata verification respects the fit-point budget
   CHECK(sameSplineDataBits(refused.getData(), oversized));
 }
 
-TEST_CASE("RS_Spline tangent verification bounds display child work",
+TEST_CASE("RS_Spline tangent verification is independent of display children",
           "[RS_Spline][fitpoints][tangents][budget][display]") {
   struct RestoreDebugLevel {
     RS_Debug::RS_DebugLevel level;
@@ -1681,7 +1681,7 @@ TEST_CASE("RS_Spline tangent verification bounds display child work",
   const auto minBefore = spline.getMin();
   const auto maxBefore = spline.getMax();
   const auto* firstBefore = spline.entityAt(0);
-  CHECK_FALSE(spline.fitTangentsMatchCurve());
+  CHECK(spline.fitTangentsMatchCurve());
   CHECK(spline.count() == displayLimit + 1);
   CHECK(spline.entityAt(0) == firstBefore);
   CHECK(sameSplineDataBits(spline.getData(), before));
@@ -1692,10 +1692,23 @@ TEST_CASE("RS_Spline tangent verification bounds display child work",
   spline.addEntity(new RS_Spline(&spline, data));
   REQUIRE(spline.count() == 1);
   const auto* nestedBefore = spline.entityAt(0);
-  CHECK_FALSE(spline.fitTangentsMatchCurve());
+  CHECK(spline.fitTangentsMatchCurve());
   CHECK(spline.count() == 1);
   CHECK(spline.entityAt(0) == nestedBefore);
   CHECK(sameSplineDataBits(spline.getData(), before));
+
+  spline.clear();
+  auto* hiddenLine = new RS_Line(&spline, {0.0, 9.0}, {4.0, 9.0});
+  spline.addEntity(hiddenLine);
+  hiddenLine->setVisible(false);
+  hiddenLine->setFlag(RS2::FlagDeleted);
+  CHECK(spline.fitTangentsMatchCurve());
+  CHECK(spline.count() == 1);
+  CHECK(spline.entityAt(0) == hiddenLine);
+  spline.clear();
+  CHECK(spline.fitTangentsMatchCurve());
+  spline.setVisible(false);
+  CHECK(spline.fitTangentsMatchCurve());
 }
 
 TEST_CASE("RS_Spline tangent verification rejects nonfinite interior knots",
@@ -3071,4 +3084,196 @@ TEST_CASE("Spline transforms cannot revive a stale fit binding",
         wrapped.savedOpenKnots = {0, 0, 0, 1, 1, 1};
         exercise(wrapped, reverseData, [](RS_Spline& spline) { spline.revertDirection(); });
     }
+}
+
+TEST_CASE("RS_Spline tangent verification detects a stale display after direct net mutation",
+          "[RS_Spline][fitpoints][tangents][stale-display]") {
+  RS_SplineData data{3, false};
+  data.controlPoints = {{0,0}, {1,0}, {2,0}, {3,0}, {4,0}, {5,0}};
+  data.knotslist = {0,0,0,0, 1.0/3.0,2.0/3.0, 1,1,1,1};
+  data.weights = {1,1,1,1,1,1};
+  data.fitPoints = {{0,0}, {2.5,0}, {5,0}};
+  data.fitTangentsConstrained = true;
+  data.fitTolerance = 1e-4;
+  data.fitStartTangent = {1,0};
+  data.fitEndTangent = {1,0};
+  RS_Spline spline{nullptr, data};
+  REQUIRE(spline.validate());
+  REQUIRE(spline.fitTangentsMatchCurve());
+  REQUIRE(spline.count() > 0);
+  const auto* firstChild = spline.entityAt(0);
+  spline.getData().controlPoints[2].y = 10;
+  LC_CurveJet jet;
+  REQUIRE(spline.tryEvaluateJet(0.5, LC_CurveEvaluationSide::Interior, jet));
+  REQUIRE(jet.point.y > 1.0);
+  CHECK(spline.entityAt(0) == firstChild);
+  CHECK_FALSE(spline.fitTangentsMatchCurve());
+}
+
+TEST_CASE("RS_Spline tangent verification ignores an injected display line",
+          "[RS_Spline][fitpoints][tangents][stale-display]") {
+  RS_SplineData data{1, false};
+  data.controlPoints = {{0,0}, {5,0}};
+  data.knotslist = {0,0,1,1};
+  data.weights = {1,1};
+  data.fitPoints = {{0,0}, {2.5,10}, {5,0}};
+  data.fitTangentsConstrained = true;
+  data.fitTolerance = 1e-4;
+  data.fitStartTangent = {1,0};
+  data.fitEndTangent = {1,0};
+  RS_Spline spline{nullptr, data};
+  REQUIRE(spline.validate());
+  REQUIRE_FALSE(spline.fitTangentsMatchCurve());
+  spline.addEntity(new RS_Line(&spline, {2,10}, {3,10}));
+  CHECK_FALSE(spline.fitTangentsMatchCurve());
+}
+
+TEST_CASE("RS_Spline validates a current fit with a stale display",
+          "[RS_Spline][fitpoints][tangents][stale-display]") {
+  RS_SplineData data{1, false};
+  data.controlPoints = {{0,0}, {5,0}};
+  data.knotslist = {0,0,1,1};
+  data.weights = {1,1};
+  data.fitPoints = {{0,0}, {2.5,0}, {5,0}};
+  data.fitTangentsConstrained = true;
+  data.fitTolerance = 1e-4;
+  data.fitStartTangent = {1,0};
+  data.fitEndTangent = {1,0};
+  RS_Spline spline{nullptr, data};
+  REQUIRE(spline.fitTangentsMatchCurve());
+  REQUIRE(spline.count() > 0);
+  const auto* child = spline.entityAt(0);
+  for (auto& point : spline.getData().controlPoints) point.y = 2;
+  for (auto& point : spline.getData().fitPoints) point.y = 2;
+  CHECK(spline.fitTangentsMatchCurve());
+  CHECK(spline.entityAt(0) == child);
+}
+
+TEST_CASE("RS_Spline data-only fit verification retains segment snap semantics",
+          "[RS_Spline][fitpoints][tangents][stale-display][segment-semantics]") {
+  const auto makeData = [](double length, double tolerance) {
+    RS_SplineData data{1, false};
+    data.controlPoints = {{0,0}, {length,0}};
+    data.knotslist = {0,0,1,1};
+    data.weights = {1,1};
+    data.fitPoints = {{0,0}, {length,0}};
+    data.fitTangentsConstrained = true;
+    data.fitTolerance = tolerance;
+    data.fitStartTangent = {1,0};
+    data.fitEndTangent = {1,0};
+    return data;
+  };
+  SECTION("near-endpoint projection retains the line tolerance") {
+    RS_Spline spline{nullptr, makeData(5.0, 1e-14)};
+    REQUIRE(spline.count() > 0);
+    const auto* line = dynamic_cast<const RS_Line*>(spline.entityAt(0));
+    REQUIRE(line);
+    const double segmentLength = line->getStartpoint().distanceTo(line->getEndpoint());
+    const double offset = segmentLength * RS_TOLERANCE * 0.5;
+    REQUIRE(offset > 128.0 * std::numeric_limits<double>::epsilon() * 5.0);
+    const RS_Vector probe{-offset, 0};
+    CHECK(line->getNearestPointOnEntity(probe, true).distanceTo(probe) < offset * 0.01);
+    spline.getData().fitPoints.front() = probe;
+    CHECK(spline.fitTangentsMatchCurve());
+  }
+  SECTION("very short segments retain the midpoint fallback") {
+    RS_Spline spline{nullptr, makeData(1e-9, 1e-13)};
+    REQUIRE(spline.count() > 0);
+    const auto* line = dynamic_cast<const RS_Line*>(spline.entityAt(0));
+    REQUIRE(line);
+    REQUIRE(line->getStartpoint().distanceTo(line->getEndpoint()) < std::sqrt(RS_TOLERANCE2));
+    CHECK(line->getNearestPointOnEntity({0,0}, true).x == Approx(line->getMiddlePoint().x));
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+  }
+}
+
+TEST_CASE("RS_Spline data-only fit verification bounds current-net work",
+          "[RS_Spline][fitpoints][tangents][stale-display][net-budget]") {
+  struct RestoreDebugLevel { RS_Debug::RS_DebugLevel level; ~RestoreDebugLevel() { RS_DEBUG->setLevel(level); } } restore{RS_DEBUG->getLevel()};
+  RS_DEBUG->setLevel(RS_Debug::D_WARNING);
+  auto dataFor = [](std::size_t spans, std::size_t degree) {
+    RS_SplineData data{static_cast<int>(degree), false};
+    const std::size_t order = degree + 1;
+    for (std::size_t span = 0; span < spans; ++span)
+      for (std::size_t i = 0; i < order; ++i) {
+        data.controlPoints.emplace_back(static_cast<double>(span) + static_cast<double>(i) / degree, 0.0);
+        data.weights.push_back(1.0);
+      }
+    for (std::size_t knot = 0; knot <= spans; ++knot)
+      for (std::size_t i = 0; i < order; ++i) data.knotslist.push_back(static_cast<double>(knot));
+    data.fitPoints = {{0,0}, {static_cast<double>(spans),0}};
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = data.fitEndTangent = RS_Vector{1,0};
+    data.fitTolerance = 1e-6;
+    return data;
+  };
+  RS_Spline spline{nullptr, dataFor(1, 3)};
+  const auto* oldChild = spline.entityAt(0);
+  SECTION("maximum control and segment budget") {
+    spline.getData() = dataFor(4096, 3);
+    REQUIRE(spline.getData().controlPoints.size() == 16384);
+    REQUIRE(spline.validate());
+    CHECK(spline.fitTangentsMatchCurve());
+    CHECK(spline.entityAt(0) == oldChild);
+    spline.getData().controlPoints.emplace_back(4096, 0);
+    spline.getData().weights.push_back(1.0);
+    spline.getData().knotslist.insert(spline.getData().knotslist.end() - 4, 4095.5);
+    REQUIRE(spline.getData().controlPoints.size() == 16385);
+    REQUIRE(spline.validate());
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+    CHECK(spline.entityAt(0) == oldChild);
+  }
+  SECTION("over-budget spans yield no approximation") {
+    RS_SplineData many{1, false};
+    for (std::size_t i = 0; i <= 4097; ++i) { many.controlPoints.emplace_back(static_cast<double>(i), 0.0); many.weights.push_back(1.0); }
+    many.knotslist.push_back(0.0);
+    for (std::size_t i = 0; i <= 4097; ++i) many.knotslist.push_back(static_cast<double>(i));
+    many.knotslist.push_back(4097.0);
+    many.fitPoints = {{0,0}, {4097,0}};
+    many.fitTangentsConstrained = true;
+    many.fitStartTangent = many.fitEndTangent = RS_Vector{1,0};
+    many.fitTolerance = 1e-6;
+    spline.getData() = std::move(many);
+    REQUIRE(spline.getData().controlPoints.size() < 8192);
+    REQUIRE(spline.validate());
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+    CHECK(spline.entityAt(0) == oldChild);
+  }
+  SECTION("nonfinite controls preserve display") {
+    spline.getData().controlPoints[2].x = std::numeric_limits<double>::infinity();
+    CHECK_FALSE(spline.fitTangentsMatchCurve());
+    CHECK(spline.entityAt(0) == oldChild);
+  }
+}
+
+TEST_CASE("RS_Spline fit verification handles extreme rational curvature without unsafe conversion",
+          "[RS_Spline][fitpoints][tangents][stale-display][extreme]") {
+  RS_SplineData seed{1, false};
+  seed.controlPoints = {{0,0}, {2,0}};
+  seed.knotslist = {0,0,1,1};
+  seed.weights = {1,1};
+  RS_Spline spline{nullptr, seed};
+  REQUIRE(spline.count() > 0);
+  const auto* oldChild = spline.entityAt(0);
+  for (double weight : {1e-8, 1e-12, 1e-14, 1e-16}) {
+    INFO("weight=" << weight);
+    RS_SplineData data{2, false};
+    data.controlPoints = {{0,0}, {1,100}, {2,0}};
+    data.knotslist = {0,0,0,1,1,1};
+    data.weights = {1, weight, 1};
+    data.fitPoints = {{0,0}, {2,0}};
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = {1,100};
+    data.fitEndTangent = {1,-100};
+    data.fitTolerance = 1e-3;
+    spline.getData() = data;
+    REQUIRE(spline.validate());
+    LC_CurveJet jet;
+    REQUIRE(spline.tryEvaluateJet(0.5, LC_CurveEvaluationSide::Interior, jet));
+    CHECK(std::isfinite(jet.point.x));
+    CHECK(std::isfinite(jet.point.y));
+    CHECK_NOTHROW(spline.fitTangentsMatchCurve());
+    CHECK(sameSplineDataBits(spline.getData(), data));
+    CHECK(spline.entityAt(0) == oldChild);
+  }
 }

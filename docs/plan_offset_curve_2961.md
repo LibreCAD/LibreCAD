@@ -1594,7 +1594,7 @@ spline `84fd75178479349b7a317a0321983ba6712d478f44bafa131f363b5070da25e4`,
 `ffb4b263d0c8b12795b9b29789061978c52349388aaef4caa66c7474aec9ceee`.
 Cross-platform CI, table atomicity and listener reentry remain open.
 
-**INSERT transfer and disabled-cache slice:** this change adds source-rooted traversal of INSERT definitions
+**INSERT transfer and disabled-cache slice at `dfc564b0d`:** that change added source-rooted traversal of INSERT definitions
 inside owned block containers, rebinds explicit block sources to the receiving
 graphic's block list while retaining their pen-resolution mode, and preflights
 the source graph before paste table publication. A disabled INSERT candidate
@@ -1602,7 +1602,7 @@ stages its cached children separately, maps known live layers to the receiving
 graphic, applies copy/paste transforms to the cached geometry, and replaces the
 cache while detached. This partial path admits only owning, exact generic
 containers and exact line, point, circle, arc and ellipse leaves with layer pointers
-that can be matched to a reachable live source graphic. It refuses nonempty
+that can be matched to a reachable live source graphic. At that SHA it refused nonempty
 disabled INSERTs in definitions and cached INSERTs, dimensions, hatches, leaders,
 text, splines/native offsets and other specialized or unverified entities before
 table transfer; empty disabled caches remain eligible. Cached-only named pens
@@ -1664,6 +1664,60 @@ cap admits the measured 512-point case; eligible larger products are refused
 with `LimitExceeded`. Scale/shear callers and the full A3.c gate remain open.
 Platform CI, reentrant listeners, table atomicity and the compatibility cases
 in the handoff above remain open; no aggregate milestone or subplan closes.
+
+**Selected-root nested cache and cubic verifier slice:** this change stages owned nested INSERT caches one node at a time, transforming source data
+and retained children separately while preserving update-enabled flags. It
+preflights cache-only referenced blocks and source graphics before transfer,
+rebinds explicit block sources and remaps verified live layers. Populated
+disabled INSERTs inside copied block definitions remain refused; extend their
+cache staging separately, including source and clipboard closure, line types,
+arrays and mixed update flags. The candidate retains the existing conservative
+exact-type policy and table/listener limitations. Qualify on the committed SHA
+with focused copy/paste, independent-sibling, source-lifetime, transform and
+sanitizer checks before recording implementation evidence or credit.
+
+The cubic `RS_Spline` implementation no longer checks fit points against mutable or
+stale display children: it recomputes a bounded display approximation from the
+current net without replacing the displayed children. It caps control/segment
+work and saturates finite tessellation counts before integer conversion. This
+remains an approximation, not a fit-to-curve distance certificate: retain A3.c
+until independently bounded curve-distance, parameter/branch and geometric
+acceptance criteria pass. Keep invalid data, bounded exhaustion, source/cache
+immutability, supported import/export and worker outcomes as distinct cases.
+
+**Open cubic fit-distance witness:** on the pre-commit data-only verifier,
+`/private/tmp/offset3193-cubic-chord-proof/chord.cpp` builds a cubic Bézier
+with controls `(0,0), (1/4,1/2), (3/4,1/2), (1,0)`, unit weights, endpoint
+tangents `(1,2), (1,-2)` and tolerance `1e-10`. The verifier admits fit point
+`(1583/131072, 93/4096)`, the midpoint of the first of 32 display chords.
+Independently, exact rational arithmetic gives `Cx'(t) >= 3/4` and
+`|Cy'(t)| <= 3/2` on `[0,1]`. At `t=1/64`, subtracting twice the horizontal
+misalignment from the vertical gap leaves `3/262144`; therefore the distance
+from the point to the whole curve is at least `(3/262144)/sqrt(5)`, approximately
+`5.12e-6`, which exceeds tolerance. This is a false-positive witness, not a
+certificate or an acceptance pass: replace or augment display-chord matching
+with a bounded curve-distance proof before closing A3.c or promising fit-point
+geometric validity. Source, run log, exact proof script and proof log SHA-256:
+`c4d3eaad191ba54cf1aefc441f7365ced123286d5bfdf446a039aa7f4932c1a4`,
+`b94c864d9c648c9312d6bf3a55702edcc441d868277b10d1475af711d99171d4`,
+`127a0cfd38f9056bb8c48a6fa4261fee77dcaedbf95b536bc631ed3cedf95e35`,
+`617ba96691424c192f1e965c12929cc15be4ba10b06a5d86e96449db85b9132b`.
+The helper used a pre-commit Release library, not an exact PR SHA;
+its files and build recipe are in `/private/tmp/offset3193-cubic-chord-proof/`.
+
+**Indexed linetype merge — scratch groundwork only:** prototype patch
+`/private/tmp/offset3193-indexed-linetype-groundwork.patch`, SHA-256
+`ac284ec6a53581e01fc6ce6bcb84bbd30cacaba08ec402869eb17cc6bfc11587`,
+contains an unbuilt, unqualified indexed batch operation and draft tests. It
+preserves normalized-key first-entry lookup and per-request modified-state
+semantics in design, but requires independent review, exact budget/overflow and
+alias tests, and matching collision/order fixtures. Referenced names and source
+graphics are currently known after publication; a finite batch refusal there
+would silently omit definitions. Integrate only through observer-safe scratch
+staging or an equivalent prepublication transaction that resolves all names,
+source order, allocations and failure statuses before publishing entities and
+tables. Allocation exceptions and listener reentry require their own proof.
+No progress credit follows from this scratch artifact.
 
 **Affine nominal-tolerance arithmetic — scratch only:** an independent local
 prototype evaluates vector-rotation and shear norms with exact rational
