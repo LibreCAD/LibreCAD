@@ -1127,10 +1127,29 @@ Release/sanitizer worker runner hashes:
 spline runner hashes:
 `8a8722e9e0565c0b139256b408bb088a5da744a37a6bebd26fce125309a5b804`,
 `70fadc002325f9f5c269a11b74026fdcc932150a05b0e867d6364c9a774f1113`.
-A factor-three full native transform was refused; the exact refusal point was
-not isolated, so outward tolerance rounding is tested separately against exact
-binary64 constants. Neither that refusal nor this receipt closes
+A factor-three typed native transform was refused by the exact
+`m_worldTolerance × scale` certificate-transport check: the scratch witness
+had exactly representable source/cache coordinates, but its tolerance product
+was inexact. Source/cache state remained unchanged. The witness source, binary
+and log SHA-256 values are
+`f2a58ad3d4687a4b99b84b4f89413b2bcad7d69125c21ea1a9ceea59b915ef43`,
+`e63addaad62999b23374610b895cb954bdb552a68cf9638f090cc589b667eaf8`,
+`ed3a0543c498eeb04bdd6e628a0ae61423cc94c164c3559600d338b7eced4b9f`.
+Outward rounding of the separate fit tolerance is tested against exact binary64
+constants; any change to certificate tolerance requires geometry, admission,
+through-point and save/reopen qualification. Neither this refusal nor the receipt closes
 packet 7.5.2, packet 10, or final-candidate qualification.
+
+**Project source-list follow-up:** `lc_offsetcurve_internal.h` is explicitly
+listed with the other entity headers in CMake and qmake project files. The
+Release CMake spline target build passed. `qmake6` generated an out-of-tree
+Makefile with `LIBRECAD_ENABLE_OPENTYPE=false`; the header appears in its
+`DIST` inputs. Build and qmake log SHA-256 values are
+`1ab68e71b95e829034c56d01fdd3325205eb05c3352616d4c20d786a021c1dd4` and
+`d65c3a7fa3000ac9444e1a1f3435def09f314a1fe6a0345811a2f09d34abda2a`.
+A separate minimal qmake reproduction established that a header omitted from
+`HEADERS` can be omitted from the source distribution. No feature milestone
+or subplan changes.
 
 ### Readiness map for remaining work
 
