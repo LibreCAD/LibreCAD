@@ -286,6 +286,9 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `00b8719e73c8dc60a724044b744a803da34d2bf5` / `6d0fadbff1a548bbe8c10a252ad12cdfb5748aa2` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Immutable body snapshot changed no milestones or subplans because exact-SHA evidence was pending; packet 7 remained 3/6 (50.0%). Added the selected 512-point refusal before per-sample tangent checks and exact-boundary/oversized atomicity coverage. Exact-SHA Release build passed; focused boundary selection passed 8 assertions / 1 case, tangent selection 202 / 10, and full `[RS_Spline]` selection 6,433 / 50. Scoped ASan/UBSan boundary selection passed 8 / 1 with leak detection disabled. Source/test diff SHA-256: `a257479a3764b7307eaae71a574fa39a72296acba1a98eaf0fcb1f706fb94c05`. Logs and runner hashes appear in the current verifier receipt. |
 | `e163fbe4937e381696b1f672b4236b12857f8969` / `00b8719e73c8dc60a724044b744a803da34d2bf5` — plan update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Credited packet 7.5.1 after exact-SHA Release and scoped ASan/UBSan qualification; no milestone changed. Full section, packet and subplan vectors are in the commit body. Interim CI outcomes are recorded in the current candidate snapshot; final-candidate qualification remains open. |
 
+| `1a9b73b5c2034e9b96d6124d4af03fb4af03724b` / `e163fbe4937e381696b1f672b4236b12857f8969` — plan update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Reconciled the current plan, interim CI and remaining decision, implementation and acceptance work; no milestone or subplan changed. |
+| `e72f39dd1f69104b9ff85b15bd6d25fe5dfe1296` / `1a9b73b5c2034e9b96d6124d4af03fb4af03724b` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Added display-search work preflight and mixed-source transform characterization. Exact-commit Release and scoped ASan/UBSan results are recorded below. These are partial packet 7 and 10 evidence; no milestone or subplan changed. |
+
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
 results subsequently qualified S3.b. The S3.c regression commit
@@ -914,6 +917,31 @@ transformed fit points and sampled loci for move, both rotations, scale, shear,
 mirror and reversal. Both are partial evidence for packets 7 and 10; no
 milestone or subplan closes until its complete acceptance criteria pass. Record
 exact-commit Release and sanitizer results in a following ledger update.
+
+**Exact-commit slice receipt:** code/test SHA
+`e72f39dd1f69104b9ff85b15bd6d25fe5dfe1296`, parent
+`1a9b73b5c2034e9b96d6124d4af03fb4af03724b`. Release and scoped
+ASan/UBSan builds of `librecad_spline_mirror_tests` and
+`librecad_fit_source_characterization_tests` passed. With
+`QT_QPA_PLATFORM=offscreen`, the `[RS_Spline][fitpoints][tangents]` selector
+passed 217 assertions / 11 cases and the
+`[dxf][filter][spline][fit-points][mixed-control-fit][transform]` selector
+passed 1,516 assertions / 1 case in each build. Sanitizer runs used
+`ASAN_OPTIONS=detect_leaks=0:halt_on_error=1` and
+`UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`. The registered
+`librecad_fit_source_characterization_tests` CTest also passed 1/1 on Release;
+its existing selector is separate from the new transform selector. Release log
+SHA-256 values: tangents `0b32d00cfb6584502c1fd38cf1f0f83955fee6d9ba0887eb4f9ed52eccba0d98`,
+transform `1e5c37d3b1739f086f2b8d5a282321f53681e1673c1662d3164b31640368dde9`;
+CTest `da854c9d270126f4cfd6a8e07856837f5c0439fcd5535a3c422b7fbe46ae98b9`.
+Sanitizer logs: tangents `043cd00ea3aea8dfe3f14236e2bb78117ec5e372a226ac0dc1edf5995fa284f5`,
+transform `b6b8bd4cf1911b18501d37deb7be93769d5d639530cea182e91122a8254c637f`.
+Release runner hashes: spline `94e9a0fa215f937d75fc5fd1758df331e52372d4743e8a2eb88c5ce69f570a51`,
+transform `c6630f8a3dd8fdbaa585491828c66dcc0155caf885341ec3d7f4bf3f39b64934`;
+sanitizer runner hashes: spline `abc50e6419a1b03b9aa95c37fa3aba74bce5a2d807c56fe0a178a6ee755526a5`,
+transform `5e61a917285d75b693d884fd530edb5586c22ce350d847b416acb5962016559c`.
+These results do not complete packet 7.5.2, packet 10.1/10.2 or their milestones;
+the full refusal, topology, worker and source-authority matrix remains open.
 
 ### Readiness map for remaining work
 
