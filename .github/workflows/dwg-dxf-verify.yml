@@ -167,15 +167,19 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   VerifyDwgDxfFast:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
-        uses: actions/checkout@main
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           submodules: recursive
+          persist-credentials: false
 
       - name: Install test dependencies
         run: |
@@ -229,13 +233,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@main
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           submodules: recursive
+          persist-credentials: false
 
       - name: Install Qt6
-        uses: jurplel/install-qt-action@v4
+        uses: jurplel/install-qt-action@v4.5.0
         with:
           version: '6.9.*'
           host: ${{ matrix.qt_host }}
@@ -246,7 +251,7 @@ jobs:
           tools: tools_cmake
 
       - name: Add MSBuild to PATH
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@v2.0.0
         with:
           msbuild-architecture: ${{ matrix.msbuild_arch }}
 
