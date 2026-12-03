@@ -355,6 +355,8 @@ not a substitute for testing the rebased SHA.
 | `b99ed53aeb0075b2cfbc6090dcbaa9ca5f8dcff3` — dimension cache characterization | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
 | `05d5ca3ebe2df309a21b53b947a697237adbac78` — INSERT conic validation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
 | `0503536f5250cbc20c4dded7ec15d40bc7f7f33e` — interval tie filter | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); partial work only; no aggregate milestone changed. |
+| `082d3425c2a33a06ebe1e8cb166a84a40606217b` — conic and dimension receipt | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); no aggregate milestone changed. |
+| `667e0d3fa801357e17ddff3fa464b7055d8607b3` — sampled distance ordering | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | Gates 7/21 (33.3%); D 0/8 (0.0%); no aggregate milestone changed. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -1961,9 +1963,45 @@ The following are commit-sized handoffs, not completion credit. Keep the fit-sou
 | H.4 — transform tolerance and staging | Transport nominal fit tolerance by an outward bound for the represented transform while checking finite coordinates and propagating status through disposable clone, group, INSERT and hatch paths. Keep nominal tolerance distinct from transformed-coordinate rounding and do not infer support for custom or regenerating containers. Audit nonuniform scale, reflection, rotation, shear, identity, and direct legacy void callers as separate paths. | Independent rational operator-norm and predecessor tests; alias, invalid coordinate, zero, overflow, atomic refusal and unchanged sibling cases. Exercise nested owned/borrowed, disabled/enabled and specialized containers, preview/commit and undo; document precise refusal classes. |
 | H.5 — final integration | After the above and the destination/dimension contracts are implemented, run the affected fit, offset worker, modification, copy/paste, rendering, export/reopen and platform matrix on the same committed source and test inputs. Reconcile all failures and explicitly document skipped configurations. | Record command, platform, artifact and source hashes, counts and logs; no final gate or broader feature percentage advances from a partial selector or a source-equivalent run where exact-head evidence is required. |
 
+### Sampled nearest-distance ordering follow-up
+
+`667e0d3fa801357e17ddff3fa464b7055d8607b3` corrects a further witnessed
+failure: rounded component subtraction and `hypot` can reverse the order even
+when rounded distances differ. The prior implementation failed 2/4 assertions
+on the end-to-end witness; its log SHA-256 is
+`e84604179e8dc99ba5c26fe02dc49309551461f3e7392fc91d5e4a2fa2fcb738`.
+For finite candidates sharing a query the new path first bounds the factored
+squared-distance difference with outward intervals. If necessary it retries with
+a common reversible power-of-two scaling, then falls back to exact rational
+arithmetic. Different finite queries also use exact comparison. It orders the
+sampled points; it does not certify root generation or the overall solver.
+
+Combined Release passed eight focused CTests, copy 5,763 / 74 and spline-points
+plus arrows 4,933 / 55. Logs under `/private/tmp/offset3193-order3-release-`
+have SHA-256: CTest `2ab34ff1994548d4ddea438e7d5e863c3e0f234bbe12c0952d19513137fe74ff`,
+geometry `e506a3d122d29d9ac5ca901a6f4bec4b52133199d69cc30de0cfbec9a5a63e62`,
+copy `b43ef70be76b3dfa13fab3d59e627f5bfe0f901f8bec564288e1e57286125885`.
+Scoped ASan/UBSan on matching source/test inputs over the prior qualified overlay
+passed distance-tie 554 / 4 and full spline-points 4,475 / 49, with leak
+detection disabled and halt-on-error enabled. Logs under
+`/private/tmp/offset3193-distance-order-asan/` have SHA-256
+`53aa9e6c185be215394d9166cbe44fe700159c69bb185f32730c65243cd717b9` and
+`fe77133c27a8af5567d8fe1a9fe057993e9398b92735b1db9816dc6d7bb0a888`.
+This overlay is source-equivalent scoped evidence, not a clean full build.
+
+An independent 30,000-case differential check against exact rational signs,
+including cancellation and subnormal values under all four standard rounding
+modes, found no false interval certifications; scratch log SHA-256
+`7308aa8c0a86b6707f18fd9afd9973fa1a21dab020ef09515396ed956be14dc5`.
+On one 4,096-control, `1e200`-scale workload, reversible scaling reduced the
+always-filtered path from 12.66 ms / 137,316 allocations to 3.56 ms / 22,573;
+the ordinary same-run result was 3.13 ms / 22,517. These are host-specific
+measurements; exact fallback and overall latency remain subject to qualification.
+H.2 and all aggregate counters remain open and unchanged.
+
 ### Nearest-distance filter and current checks
 
-`0503536f5250cbc20c4dded7ec15d40bc7f7f33e` first bounds the factored
+At the historical `0503536f5250cbc20c4dded7ec15d40bc7f7f33e`, the tie-only path bounded the factored
 squared-distance difference using outward intervals when candidates share a
 query. It uses the exact rational comparison whenever the bound overlaps zero,
 overflows or cannot prove a sign. A 250-case analytic grid covers both signs and
