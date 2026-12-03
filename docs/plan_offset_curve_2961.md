@@ -1966,8 +1966,10 @@ latter includes destination graph 59 / 6 and rotation-copy 74 / 1. The earlier
 run with stale test executables is excluded; the initially failing high-origin
 verifier expectation was corrected after checking that its sample lies on the
 now-finite continuous segment, and all counts above are from reruns. The scoped
-ASan/UBSan rebuild and current PR platform jobs are pending; do not infer their
-status from these Release results.
+ASan/UBSan rebuild was stopped at 5% of the full library rebuild and has no
+result; resume it or use a reviewed source-equivalent scoped build before
+crediting sanitizer qualification. Current PR platform jobs are pending; do not
+infer their status from these Release results.
 
 Release logs under `/private/tmp/offset3193-current-release-`: build SHA-256
 `6f00e1492d817056de58585f4e3e9d5ed94a30f23c56c1f7527954616b82545b`, CTest
