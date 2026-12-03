@@ -448,9 +448,31 @@ namespace {
             *dist = std::numeric_limits<double>::infinity();
             return 0.0;
         }
-        // There is only one line segment. Use represented coordinates as
-        // exact rationals so subtraction, dot products and clamping cannot
-        // overflow or erase a tiny segment at a large origin.
+        // Integer coordinates in this range have differences no larger than
+        // 2^24. Their three products and sum are exact binary64 integers below
+        // 2^50, so the projection needs no arbitrary-precision intermediates.
+        constexpr double integerLimit = 0x1p23;
+        const auto smallInteger = [](double value) {
+            return std::abs(value) <= integerLimit && std::trunc(value) == value;
+        };
+        if (std::numeric_limits<double>::radix == 2 && std::numeric_limits<double>::digits >= 53 &&
+            smallInteger(coord.x) && smallInteger(coord.y) && smallInteger(coord.z) &&
+            smallInteger(x1.x) && smallInteger(x1.y) && smallInteger(x1.z) &&
+            smallInteger(x2.x) && smallInteger(x2.y) && smallInteger(x2.z)) {
+            const double dx = x2.x - x1.x, dy = x2.y - x1.y, dz = x2.z - x1.z;
+            const double denominator = dx*dx + dy*dy + dz*dz;
+            double t = 0.0;
+            if (denominator != 0.0) {
+                const double numerator = (coord.x - x1.x) * dx + (coord.y - x1.y) * dy +
+                                         (coord.z - x1.z) * dz;
+                if (numerator >= denominator) t = 1.0;
+                else if (numerator > 0.0) t = numerator / denominator;
+            }
+            *dist = (coord - interpolateLine(x1, x2, t)).magnitude();
+            return t;
+        }
+        // Other represented coordinates use exact rationals so subtraction,
+        // dot products and clamping cannot overflow or erase a tiny segment.
         using Exact = boost::multiprecision::cpp_rational;
         const Exact dx = Exact{x2.x} - Exact{x1.x};
         const Exact dy = Exact{x2.y} - Exact{x1.y};

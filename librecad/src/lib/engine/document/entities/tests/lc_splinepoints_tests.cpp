@@ -658,6 +658,39 @@ TEST_CASE("Spline-points line nearest uses finite local XYZ geometry",
     }
 }
 
+TEST_CASE("Spline-points line integer projection agrees with a rational oracle",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][line]") {
+    using Exact = boost::multiprecision::cpp_rational;
+    for (const double sign : {1., -1.}) {
+        for (int k = 0; k != 32; ++k) {
+            const double a = sign * (8388608. - k * 7919.);
+            const RS_Vector start{a, -3., 7.};
+            const RS_Vector end{a - sign * (31. + k), 11., -5.};
+            const RS_Vector query{a - sign * (7. + k/2), 5., 13.};
+            const Exact dx = Exact{end.x} - Exact{start.x};
+            const Exact dy = Exact{end.y} - Exact{start.y};
+            const Exact dz = Exact{end.z} - Exact{start.z};
+            const Exact den = dx*dx + dy*dy + dz*dz;
+            const Exact num = (Exact{query.x} - Exact{start.x})*dx +
+                              (Exact{query.y} - Exact{start.y})*dy +
+                              (Exact{query.z} - Exact{start.z})*dz;
+            const double t = num <= 0 ? 0. : num >= den ? 1. : (num/den).convert_to<double>();
+            const auto spline = fromControlPoints({start, end});
+            double distance = -1.;
+            const RS_Vector nearest = spline.getNearestPointOnEntity(query, true, &distance);
+            REQUIRE(nearest.valid);
+            const RS_Vector expected{start.x + (end.x-start.x)*t,
+                                     start.y + (end.y-start.y)*t,
+                                     start.z + (end.z-start.z)*t};
+            const double epsilon = 8 * std::numeric_limits<double>::epsilon();
+            CHECK(std::abs(nearest.x - expected.x) <= epsilon * std::max(1., std::abs(expected.x)));
+            CHECK(std::abs(nearest.y - expected.y) <= epsilon * std::max(1., std::abs(expected.y)));
+            CHECK(std::abs(nearest.z - expected.z) <= epsilon * std::max(1., std::abs(expected.z)));
+            CHECK(distance == Approx((query - expected).magnitude()));
+        }
+    }
+}
+
 TEST_CASE("Quadratic nearest points retain local geometry at large origins",
           "[spline][LC_SplinePoints][nearest-parameter][high-origin]") {
     // The middle open segment is (2+s, .5+2s^2), s in [-.5,.5].
