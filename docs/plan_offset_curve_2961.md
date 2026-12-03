@@ -292,6 +292,8 @@ controls, and scoped ASan/UBSan selections all pass on that committed tree.
 | `0f4749bee120c090a87a55209ec466f851c599f4` / `734f3879b20e721bf82cc71ce615a3f745927fb2` — test and CI update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Added high-origin local transform characterization and CTest coverage; recorded a scratch witness of stale capture rebinding. Exact-commit Release and scoped sanitizer results are below; packet 10 and source-authority outcomes remain open. |
 | `b087ff2cff91140be75a9db3e89b837e14c904b5` / `0f4749bee120c090a87a55209ec466f851c599f4` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded Release and scoped sanitizer qualification of the high-origin and CTest slice; no milestone or subplan changed. |
 | `8f6259529fd35c19df2790338b34385e3ad5f62c` / `b087ff2cff91140be75a9db3e89b837e14c904b5` — callback characterization | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Added a real selection callback witness and documented provenance design constraints. Exact-commit Release and sanitizer results appear below; packet 10.3 remains open. |
+| `6114eab63b726db0ecbe31fda84e1a9947a0b467` / `8f6259529fd35c19df2790338b34385e3ad5f62c` — evidence update | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Recorded the selection-callback qualification; no milestone or subplan changed. |
+| `7d71f42143bb6c5a92db56440cba5bcbbb03dce9` / `6114eab63b726db0ecbe31fda84e1a9947a0b467` — implementation | 9/9 (100.0%) | 4/9 (44.4%) | 0/9 (0.0%) | 0/6 (0.0%) | 4/24 (16.7%) | 9/9 (100.0%) | 1/12 (8.3%) | 3/9 (33.3%) | **26/63 (41.3%)** | 7/21 (33.3%) | Corrected typed source/output tangent transport and rejected nonfinite verifier knots. Exact-commit focused checks and the separate all-family watchdog outcome are below; broader packet 7 and 10 acceptance remains open. |
 
 The S3.b implementation commit's immutable body snapshot is 10/63 (15.9%),
 with S3.a complete and S3.b pending; exact-SHA Release and scoped ASan/UBSan
@@ -1049,6 +1051,38 @@ bounds and display children. These are partial packet 7.5.2 and 10.2/10.4
 work, not completion of their full source, callback, topology and persistence
 matrices. Exact-commit Release and scoped sanitizer results are recorded in the
 following receipt.
+
+**Tangent integrity exact-commit receipt:** code/test SHA
+`7d71f42143bb6c5a92db56440cba5bcbbb03dce9`, parent
+`6114eab63b726db0ecbe31fda84e1a9947a0b467`. Release and scoped ASan/UBSan
+worker-client `[lc-offsetcurve][worker-client][typed-source][tangents][transform]`
+passed (2,163 and 3,167 assertions respectively, 1 case each; asynchronous
+wait-loop assertion counts vary). The case regenerates each transformed source
+through the worker. Release and sanitizer `[RS_Spline][fitpoints][tangents]`
+passed 241 assertions / 12 cases each; Release tangent-budget CTest passed 1/1
+and the sanitizer budget selector passed 47 assertions / 3 cases. Sanitizer
+used `detect_leaks=0:halt_on_error=1` and `halt_on_error=1:print_stacktrace=1`.
+Release/sanitizer worker logs:
+`98d265275a2bf24210095ddad42d40c3d8d99973fc6101d9aecbb88040b9ecd2`,
+`6b4f694cc07b14a471465c5f5fb8de2cf592e73657b404f6be7f2ca133eaf2ec`;
+tangent logs:
+`c081d32d32464922023d049ae5ba3b5fd5729b9d749b57b30db4d7c1a76f7105`,
+`bf6c80ac56a215c160d6d72030d89308ba1b153fbeded974fbe58c1109cd5ee9`;
+budget CTest/sanitizer logs:
+`6bc87cc87ba6aee47eca2f0293f3aa5bc8a05af6c8880afb0d832d14e019c76f`,
+`e1357682fa3516a5d19be0088a545fbda696fc3a87d162cd1aed6f462c4e60d7`.
+Worker runner hashes are
+`e02a837b5df7b67bc18d74de32382cc01b1317bb2b8fa10796482f2a6ac6f804` and
+`e8abc13873901c5aa9d8bf87a08c686310f936ed676c52a0a89f0fcc5735c55e`;
+spline runner hashes are
+`51e532865b2b69186251b9fd22b991bc5057968a1d140f67702d18c3f592f115` and
+`855bccc2ab5fe6f28086157070cb2311ccb3a986e33fb4ba8f1a4ff1571e5344`.
+The adjacent Release all-family worker case hit the default 150-second suite
+watchdog after 550,283 passing assertions; log SHA-256
+`47020f64f2cf96efdda1a931f50636283a53fd8d2f3503a8584b01dbaa7e8611`.
+A rerun with the CI-configured `LC_OFFSET_CLIENT_TEST_TIMEOUT_MS=900000` is
+in progress and is not credited here. These focused checks do not close the
+larger verifier, transform, provenance or final-candidate matrices.
 
 ### Readiness map for remaining work
 
