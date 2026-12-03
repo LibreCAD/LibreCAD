@@ -36,6 +36,7 @@
 #include <QSet>
 
 #include "lc_linemath.h"
+#include "lc_insertexpansionvalidation.h"
 #include "lc_offsetcurvetransform.h"
 #include "rs_arc.h"
 #include "rs_block.h"
@@ -782,7 +783,8 @@ bool canPublishInsertTo(const RS_Insert& selected, RS_Graphic& destination,
                 } else {
                     LC_InsertTransformParts parts;
                     if (leaves++ >= budget.maxDerivedEntities ||
-                        item.transform.decompose(parts) != LC_InsertTransformDecompositionStatus::Ok)
+                        item.transform.decompose(parts) != LC_InsertTransformDecompositionStatus::Ok ||
+                        !lcInsertPrimitiveTransformFinite(*entity, item.transform, parts))
                         return false;
                 }
             }

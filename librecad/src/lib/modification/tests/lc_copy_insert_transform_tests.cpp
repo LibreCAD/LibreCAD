@@ -2614,3 +2614,90 @@ TEST_CASE("Paste rejects an overflowing destination block winner before publicat
     CHECK(destination.m_graphic.countBlocks() == beforeBlocks);
     CHECK(destination.m_graphic.countLayers() == beforeLayers);
 }
+
+TEST_CASE("Paste validates destination-winning primitive coordinates before publication",
+          "[copy][paste][insert][staging][destination-graph][leaf-coordinates]") {
+    bool point = false, overflow = true;
+    SECTION("line overflow") {}
+    SECTION("point overflow") { point = true; }
+    SECTION("finite line control") { overflow = false; }
+    SECTION("finite point control") { point = true; overflow = false; }
+    const double magnitude = std::numeric_limits<double>::max() * (overflow ? 0.6 : 0.4);
+    Drawing destination;
+    auto* winner = new RS_Block(&destination.m_graphic,
+        RS_BlockData("LeafWinner", {0, 0}, false));
+    destination.m_graphic.addBlock(winner);
+    if (point) winner->addEntity(new RS_Point(winner, {magnitude, 0}));
+    else winner->addEntity(new RS_Line(winner, {magnitude, 0}, {magnitude, 1}));
+    {
+        Drawing source;
+        source.addBlock("LeafWinner", [point](RS_Block& block) {
+            if (point) block.addEntity(new RS_Point(&block, {1, 0}));
+            else block.addEntity(new RS_Line(&block, {1, 0}, {2, 0}));
+        });
+        source.addBlock("LeafContainer", [](RS_Block& block) {
+            block.addEntity(new RS_Insert(&block,
+                RS_InsertData("LeafWinner", {0, 0}, {2, 2}, 0, 1, 1, {0, 0})));
+        });
+        auto* selected = source.addInsert("LeafContainer", {0, 0}, 0);
+        REQUIRE(selected->count() == 1);
+        auto* sibling = new RS_Line(&source.m_graphic, {10, 0}, {11, 0});
+        source.m_graphic.addEntity(sibling);
+        source.copy({selected, sibling});
+        REQUIRE(RS_Clipboard::instance()->getGraphic()->count() == 2);
+    }
+    const auto beforeBlocks = destination.m_graphic.countBlocks();
+    const auto beforeLayers = destination.m_graphic.countLayers();
+    destination.paste(LC_CopyUtils::RS_PasteData({0, 0}, 1, 0));
+    REQUIRE(destination.live(RS2::EntityLine).size() == 1);
+    CHECK(destination.m_graphic.findBlock("LeafWinner") == winner);
+    CHECK(destination.m_graphic.countLayers() == beforeLayers);
+    if (overflow) {
+        CHECK(destination.live(RS2::EntityInsert).isEmpty());
+        CHECK(destination.m_graphic.findBlock("LeafContainer") == nullptr);
+        CHECK(destination.m_graphic.countBlocks() == beforeBlocks);
+    } else {
+        const auto inserted = destination.live(RS2::EntityInsert);
+        REQUIRE(inserted.size() == 1);
+        const auto* copiedInsert = dynamic_cast<const RS_Insert*>(inserted.front());
+        REQUIRE(copiedInsert);
+        REQUIRE(copiedInsert->count() == 1);
+        const auto* child = copiedInsert->entityAt(0);
+        REQUIRE(child);
+        CHECK(child->rtti() == (point ? RS2::EntityPoint : RS2::EntityLine));
+        CHECK(std::isfinite(child->getStartpoint().x));
+        CHECK(child->getStartpoint().x == magnitude * 2.0);
+        REQUIRE(destination.m_graphic.findBlock("LeafContainer"));
+        CHECK(destination.m_graphic.countBlocks() == beforeBlocks + 1);
+    }
+}
+
+TEST_CASE("INSERT refresh retains its old expansion when primitive coordinates overflow",
+          "[copy][insert][staging][leaf-coordinates]") {
+    bool point = false;
+    SECTION("line") {}
+    SECTION("point") { point = true; }
+    Drawing drawing;
+    RS_Line* line = nullptr;
+    RS_Point* dot = nullptr;
+    drawing.addBlock("RefreshLeaf", [&](RS_Block& block) {
+        if (point) {
+            dot = new RS_Point(&block, {1, 0});
+            block.addEntity(dot);
+        } else {
+            line = new RS_Line(&block, {1, 0}, {2, 0});
+            block.addEntity(line);
+        }
+    });
+    auto* insert = drawing.addInsert("RefreshLeaf", {0, 0}, 0, {2, 2});
+    REQUIRE(insert->count() == 1);
+    auto* oldChild = insert->entityAt(0);
+    const auto start = oldChild->getStartpoint();
+    const double large = std::numeric_limits<double>::max() * 0.6;
+    if (point) dot->setPos({large, 0});
+    else line->moveStartpoint({large, 0});
+    CHECK_FALSE(insert->tryRefresh());
+    REQUIRE(insert->count() == 1);
+    CHECK(insert->entityAt(0) == oldChild);
+    CHECK(insert->entityAt(0)->getStartpoint() == start);
+}

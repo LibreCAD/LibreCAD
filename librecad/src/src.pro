@@ -598,6 +598,7 @@ HEADERS += \
     lib/engine/document/entities/rs_hatch.h \
     lib/engine/document/entities/lc_hyperbola.h \
     lib/engine/document/entities/lc_insert_transform.h \
+    lib/engine/document/entities/lc_insertexpansionvalidation.h \
     lib/engine/document/entities/rs_insert.h \
     lib/engine/document/entities/rs_image.h \
     lib/engine/document/entities/lc_wipeout.h \

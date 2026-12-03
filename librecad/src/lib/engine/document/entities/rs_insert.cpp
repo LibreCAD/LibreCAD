@@ -26,6 +26,7 @@
 
 #include "rs_insert.h"
 #include "lc_insert_transform.h"
+#include "lc_insertexpansionvalidation.h"
 #include "lc_offsetcurve.h"
 #include "lc_offsetcurvetransform.h"
 
@@ -38,6 +39,7 @@
 #include <optional>
 #include <stdexcept>
 #include <type_traits>
+#include <typeinfo>
 #include <unordered_map>
 #include <vector>
 
@@ -51,7 +53,37 @@
 #include "rs_graphic.h"
 #include "rs_hatch.h"
 #include "rs_layer.h"
+#include "rs_line.h"
+#include "rs_point.h"
 #include "rs_pen.h"
+
+bool lcInsertPrimitiveTransformFinite(const RS_Entity& entity,
+    const LC_InsertTransform& transform, const LC_InsertTransformParts& parts) {
+    const auto finite = [](const RS_Vector& p) {
+        return p.valid && std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z);
+    };
+    const auto transformPoint = [&](RS_Vector point) {
+        if (!finite(point)) return false;
+        point.scale(lcInsertTransformOrigin(), {parts.scaleX, std::abs(parts.scaleY)});
+        if (!finite(point)) return false;
+        if (parts.reversesOrientation) {
+            point.mirror(lcInsertTransformOrigin(), lcInsertTransformReflectionAxisPoint());
+            if (!finite(point)) return false;
+        }
+        point.rotate(lcInsertTransformOrigin(), parts.angle);
+        if (!finite(point)) return false;
+        point.move({transform.tx, transform.ty});
+        return finite(point);
+    };
+    // Do not assume an inherited virtual transform has these semantics.
+    if (typeid(entity) == typeid(RS_Line)) {
+        const auto& line = static_cast<const RS_Line&>(entity);
+        return transformPoint(line.getStartpoint()) && transformPoint(line.getEndpoint());
+    }
+    if (typeid(entity) == typeid(RS_Point))
+        return transformPoint(static_cast<const RS_Point&>(entity).getPos());
+    return true;
+}
 
 namespace {
 
@@ -693,6 +725,7 @@ bool RS_Insert::prepareExpansion(const RS_InsertData& data, RS_Block& block,
                             lcInsertTransformDecompositionStatusName(decompositionStatus));
             return false;
         }
+        if (!lcInsertPrimitiveTransformFinite(source, transform, parts)) return false;
         bool offsetFallback = false;
         if (!LC_OffsetCurveTransform::canCloneOwnedHatches(source)) return false;
         auto clone = cloneForTransform(source, parts, offsetFallback);

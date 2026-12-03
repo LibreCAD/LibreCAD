@@ -986,6 +986,7 @@ set (SHARED_SOURCES
     librecad/src/lib/engine/document/entities/lc_wipeout.h
     librecad/src/lib/engine/document/entities/lc_insert_transform.cpp
     librecad/src/lib/engine/document/entities/lc_insert_transform.h
+    librecad/src/lib/engine/document/entities/lc_insertexpansionvalidation.h
      librecad/src/lib/engine/document/entities/rs_insert.cpp
      librecad/src/lib/engine/document/entities/rs_insert.h
      librecad/src/lib/engine/document/entities/rs_leader.cpp
