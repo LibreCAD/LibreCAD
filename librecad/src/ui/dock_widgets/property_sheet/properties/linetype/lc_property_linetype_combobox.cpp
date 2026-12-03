@@ -24,6 +24,7 @@
 
 #include "lc_peninforegistry.h"
 #include "lc_property_linetype_combobox_view.h"
+#include "lc_property_multi.h"
 
 LC_PropertyLineTypeCombobox::LC_PropertyLineTypeCombobox(LC_PropertyLineTypeComboboxView* view, QWidget* parent, const bool showByLayer,
                                                          const bool showUnchanged)
@@ -65,5 +66,21 @@ void LC_PropertyLineTypeCombobox::onLinetypeChanged([[maybe_unused]] const RS2::
     // enum of a stock row.
     RS_Pen pen = m_property->value().pen();
     applyLineTypeTo(pen);
-    m_property->setValue(LC_PenLineTypeValue(pen), m_view->changeReasonDueToEdit());
+    auto reason = m_view->changeReasonDueToEdit();
+    // Semantically equal pens may have different stored names. Propagate an
+    // explicit choice even when the first selected pen already has that name.
+    const auto* multi = qobject_cast<const LC_PropertyMulti*>(m_view->getStateProperty());
+    if (multi != nullptr) {
+        for (const auto* property : multi->getProperties()) {
+            const auto* lineTypeProperty = static_cast<const LC_PropertyLineType*>(property);
+            const RS_Pen current = lineTypeProperty->value().pen();
+            if (property->isEditableByUser() &&
+                (current.getLineType() != pen.getLineType() ||
+                 current.getLineTypeId() != pen.getLineTypeId())) {
+                reason |= PropertyChangeReasonMultiEdit;
+                break;
+            }
+        }
+    }
+    m_property->setValue(LC_PenLineTypeValue(pen), reason);
 }

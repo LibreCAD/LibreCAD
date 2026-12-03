@@ -50,6 +50,15 @@ public:
         return m_lineTypeList;
     }
 
+protected:
+    bool doCheckValueEqualToCurrent(ValueType other) override {
+        const ValueType current = value();
+        // Equivalent drawing patterns can have different stored names, which
+        // select different rows in the editor and must survive an explicit edit.
+        return current.lineType() == other.lineType() &&
+               current.pen().getLineTypeId() == other.pen().getLineTypeId();
+    }
+
 private:
     const LC_LineTypeList* m_lineTypeList = nullptr;
 };

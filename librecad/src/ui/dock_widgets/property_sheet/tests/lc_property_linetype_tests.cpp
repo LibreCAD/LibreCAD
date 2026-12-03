@@ -385,6 +385,90 @@ TEST_CASE("The entity line type property carries the name",
     CHECK(updated->getPen(false).getLineType() == RS2::DashLine);
 }
 
+TEST_CASE("Choosing a redefined drawing line type records its name",
+          "[ui][linetype][property-sheet]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addLineType(graphic, QStringLiteral("DASHED"), {2.0, -6.0});
+    SheetFixture fixture;
+    RS_Line* line = addLine(graphic, RS_Pen(RS_Color(Qt::red), RS2::Width00, RS2::DashLine));
+    REQUIRE_FALSE(line->getPen(false).hasLineTypeName());
+    graphic.select(QList<RS_Entity*>{line}, true);
+    fixture.show(graphic);
+
+    LC_PropertiesSheet* properties = fixture.properties();
+    REQUIRE(properties != nullptr);
+    LC_Property* property =
+        propertyUnder(properties, QStringLiteral("_secGeneral"), QStringLiteral("$linetype"));
+    REQUIRE(property != nullptr);
+    QComboBox* combo = openLineTypeEditor(properties, property);
+    REQUIRE(combo != nullptr);
+    const int row = combo->findText(QStringLiteral("DASHED"));
+    REQUIRE(row >= 0);
+    combo->setCurrentIndex(row);
+    emit combo->activated(row);
+
+    REQUIRE(waitForSheet([&graphic]() {
+        if (graphic.getSelection()->isEmpty()) {
+            return false;
+        }
+        const RS_Pen pen = graphic.getSelection()->first()->getPen(false);
+        return pen.hasLineTypeName() && pen.getLineTypeName() == QStringLiteral("DASHED");
+    }));
+}
+
+TEST_CASE("Choosing a redefined drawing line type updates a mixed representation selection",
+          "[ui][linetype][property-sheet]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addLineType(graphic, QStringLiteral("DASHED"), {2.0, -6.0});
+    SheetFixture fixture;
+    RS_Line* unnamed = addLine(graphic, RS_Pen(RS_Color(Qt::red), RS2::Width00, RS2::DashLine));
+    RS_Line* named = addLine(graphic, namedPen(QStringLiteral("DASHED")));
+    REQUIRE_FALSE(unnamed->getPen(false).hasLineTypeName());
+    REQUIRE(named->getPen(false).hasLineTypeName());
+    bool firstIsNamed = false;
+    SECTION("unnamed entity first") {
+        graphic.select(QList<RS_Entity*>{unnamed, named}, true);
+    }
+    SECTION("named entity first") {
+        firstIsNamed = true;
+        graphic.select(QList<RS_Entity*>{named, unnamed}, true);
+    }
+    fixture.show(graphic);
+
+    LC_PropertiesSheet* properties = fixture.properties();
+    REQUIRE(properties != nullptr);
+    LC_Property* property =
+        propertyUnder(properties, QStringLiteral("_secGeneral"), QStringLiteral("$linetype"));
+    REQUIRE(property != nullptr);
+    CHECK_FALSE(property->isMultiValue());
+    LC_PropertyLineType* typed = lineTypeOf(property);
+    REQUIRE(typed != nullptr);
+    REQUIRE(typed->value().hasName() == firstIsNamed);
+    QComboBox* combo = openLineTypeEditor(properties, property);
+    REQUIRE(combo != nullptr);
+    const int row = combo->findText(QStringLiteral("DASHED"));
+    REQUIRE(row >= 0);
+    combo->setCurrentIndex(row);
+    emit combo->activated(row);
+
+    REQUIRE(waitForSheet([&graphic]() {
+        const auto* selection = graphic.getSelection();
+        int count = 0;
+        for (const RS_Entity* entity : *selection) {
+            ++count;
+            const RS_Pen pen = entity->getPen(false);
+            if (!pen.hasLineTypeName() || pen.getLineTypeName() != QStringLiteral("DASHED")) {
+                return false;
+            }
+        }
+        return count == 2;
+    }));
+}
+
 TEST_CASE("The active layer line type property carries the name",
           "[ui][linetype][property-sheet]") {
     (void)lc::test::application();
@@ -419,6 +503,14 @@ TEST_CASE("The active layer line type property carries the name",
     typed->value().applyTo(pen);
     CHECK(pen.getLineTypeName() == QStringLiteral("VENDOR_TAB"));
 
+    typed->setValue(LC_PenLineTypeValue(RS2::DashLine));
+    CHECK_FALSE(layer->getPen().hasLineTypeName());
+    CHECK(layer->getPen().getLineType() == RS2::DashLine);
+
+    // Equal drawing patterns can still carry different names in the layer.
+    typed->setValue(LC_PenLineTypeValue(namedPen(QStringLiteral("DASHED"))));
+    CHECK(layer->getPen().hasLineTypeName());
+    CHECK(layer->getPen().getLineTypeName() == QStringLiteral("DASHED"));
     typed->setValue(LC_PenLineTypeValue(RS2::DashLine));
     CHECK_FALSE(layer->getPen().hasLineTypeName());
     CHECK(layer->getPen().getLineType() == RS2::DashLine);
