@@ -611,6 +611,70 @@ TEST_CASE("LC_SplinePoints nearest quadratic stays on the finite segment",
     }
 }
 
+TEST_CASE("Quadratic nearest points retain local geometry at large origins",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin]") {
+    // The middle open segment is (2+s, .5+2s^2), s in [-.5,.5].
+    // For a query at (2, .625), the unique minimum is s=0; the other
+    // segments are at least .5 away in x. Translate and scale this exact
+    // oracle without relying on the nearest-point implementation.
+    for (const double sign : {1., -1.}) {
+        for (const auto& values : {std::pair<double, double>{1e16, 8.},
+                                   {std::ldexp(1., 1020), std::ldexp(1., 970)}}) {
+            const double origin = sign * values.first;
+            const double step = values.second;
+            const auto spline = fromControlPoints({{origin, 0}, {origin + step, 2*step},
+                {origin + 2*step, 0}, {origin + 3*step, 2*step}, {origin + 4*step, 0}});
+            const RS_Vector query{origin + 2*step, .625*step};
+            double distance = -1.;
+            const RS_Vector nearest = spline.getNearestPointOnEntity(query, true, &distance);
+            REQUIRE(nearest.valid);
+            CHECK(nearest.x == query.x);
+            CHECK(nearest.y / step == Approx(.5).margin(1e-10));
+            CHECK(distance / step == Approx(.125).margin(1e-10));
+        }
+    }
+}
+
+TEST_CASE("Closed quadratic nearest selection compares large distances across segments",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin]") {
+    const double origin = std::ldexp(1., 1020), step = std::ldexp(1., 970);
+    for (const double sign : {1., -1.}) {
+        const double o = sign * origin;
+        const auto spline = fromControlPoints({{o - 2*step, 0}, {o, -2*step},
+                                                {o + 2*step, 0}, {o, 2*step}}, true);
+        double distance = -1.;
+        const RS_Vector nearest = spline.getNearestPointOnEntity({o, -2*step}, true, &distance);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == o);
+        CHECK(nearest.y / step == Approx(-1.5).margin(1e-10));
+        CHECK(distance / step == Approx(.5).margin(1e-10));
+    }
+}
+
+TEST_CASE("Quadratic nearest handles finite opposite extremes and z coordinates",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin]") {
+    SECTION("finite convex interpolation survives an overflowing difference") {
+        const double m = std::numeric_limits<double>::max();
+        const auto spline = fromControlPoints({{-m, 0}, {0, 0}, {m, 0}});
+        double distance = -1.;
+        const RS_Vector nearest = spline.getNearestPointOnEntity({0, 1}, true, &distance);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == 0.);
+        CHECK(nearest.y == 0.);
+        CHECK(distance == Approx(1.));
+    }
+    SECTION("stationary point uses all three coordinates") {
+        const auto spline = fromControlPoints({{0, 0, 0}, {1, 0, 1}, {2, 0, 2}});
+        double distance = -1.;
+        const RS_Vector nearest = spline.getNearestPointOnEntity({0, 0, 2}, true, &distance);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == Approx(1.));
+        CHECK(nearest.y == Approx(0.));
+        CHECK(nearest.z == Approx(1.));
+        CHECK(distance == Approx(std::sqrt(2.)));
+    }
+}
+
 TEST_CASE("LC_SplinePoints transforms keep constrained fit tangents consistent",
           "[spline][LC_SplinePoints][fit-tangents][transform]") {
     LC_SplinePointsData data{false, false};

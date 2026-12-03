@@ -453,8 +453,22 @@ namespace {
     }
 
     RS_Vector getQuadAtPoint(const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2, const double dt) {
-        const RS_Vector vRes = x1 * (1.0 - dt) * (1.0 - dt) + c1 * 2.0 * dt * (1.0 - dt) + x2 * dt * dt;
-        return vRes;
+        // A local frame preserves small offsets at a large drawing origin and
+        // avoids multiplying an absolute control coordinate by two. If a
+        // difference itself overflows, use convex de Casteljau interpolation.
+        if (dt == 0.0) return x1;
+        if (dt == 1.0) return x2;
+        const double v = 1.0 - dt;
+        const RS_Vector local = x1 + (c1 - x1) * (2.0 * dt * v) + (x2 - x1) * (dt * dt);
+        if (std::isfinite(local.x) && std::isfinite(local.y) && std::isfinite(local.z)) return local;
+        const auto lerp = [dt, v](double a, double b) {
+            return (a < 0.0) != (b < 0.0) ? a * v + b * dt : a + (b - a) * dt;
+        };
+        const auto quadratic = [&](double a, double b, double c) {
+            return lerp(lerp(a, b), lerp(b, c));
+        };
+        return {quadratic(x1.x, c1.x, x2.x), quadratic(x1.y, c1.y, x2.y),
+                quadratic(x1.z, c1.z, x2.z)};
     }
 
     RS_Vector getQuadDirAtPoint(const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2, const double dt) {
@@ -462,18 +476,11 @@ namespace {
         return vRes;
     }
 
-    double getDistToQuadAtPointSquared(const RS_Vector& coord, const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2,
-                                       const double dt) {
-        if (dt < RS_TOLERANCE) {
-            return (coord - x1).squared();
-        }
-
-        if (dt > 1.0 - RS_TOLERANCE) {
-            return (coord - x2).squared();
-        }
-
-        const RS_Vector vx = getQuadAtPoint(x1, c1, x2, dt);
-        return (coord - vx).squared();
+    double getDistToQuadAtPoint(const RS_Vector& coord, const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2,
+                                const double dt) {
+        if (dt < RS_TOLERANCE) return (coord - x1).magnitude();
+        if (dt > 1.0 - RS_TOLERANCE) return (coord - x2).magnitude();
+        return (coord - getQuadAtPoint(x1, c1, x2, dt)).magnitude();
     }
 
     // returns true if the new distance was smaller than previous one
@@ -494,12 +501,39 @@ namespace {
         return bRes;
     }
 
-    double getDistToQuadSquared(const RS_Vector& coord, const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2, double* dist) {
-        double a1 = (x2.x - 2.0 * c1.x + x1.x) * (x2.x - 2.0 * c1.x + x1.x) + (x2.y - 2.0 * c1.y + x1.y) * (x2.y - 2.0 * c1.y + x1.y);
-        double a2 = 3.0 * ((c1.x - x1.x) * (x2.x - 2.0 * c1.x + x1.x) + (c1.y - x1.y) * (x2.y - 2.0 * c1.y + x1.y));
-        double a3 = 2.0 * (c1.x - x1.x) * (c1.x - x1.x) + (x1.x - coord.x) * (x2.x - 2.0 * c1.x + x1.x) + 2.0 * (c1.y - x1.y) * (c1.y
-            - x1.y) + (x1.y - coord.y) * (x2.y - 2.0 * c1.y + x1.y);
-        double a4 = (x1.x - coord.x) * (c1.x - x1.x) + (x1.y - coord.y) * (c1.y - x1.y);
+    double getDistToQuad(const RS_Vector& coord, const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2, double* dist) {
+        // Form the stationary-distance polynomial from local differences.
+        // Normalize extreme magnitudes before products; a common positive
+        // factor leaves its roots unchanged. Halve inputs first only if a
+        // subtraction of finite coordinates would itself overflow.
+        RS_Vector first = c1 - x1;
+        RS_Vector next = x2 - c1;
+        RS_Vector offset = x1 - coord;
+        const auto finite = [](const RS_Vector& p) {
+            return std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z);
+        };
+        if (!finite(first) || !finite(next) || !finite(offset)) {
+            first = c1 * 0.5 - x1 * 0.5;
+            next = x2 * 0.5 - c1 * 0.5;
+            offset = x1 * 0.5 - coord * 0.5;
+        }
+        const double scale = std::max({std::abs(first.x), std::abs(first.y), std::abs(first.z),
+                                       std::abs(next.x), std::abs(next.y), std::abs(next.z),
+                                       std::abs(offset.x), std::abs(offset.y), std::abs(offset.z)});
+        if (std::isfinite(scale) && scale > 0.0 && (scale > 1e100 || scale < 1e-100)) {
+            // RS_Vector's division has a geometric tolerance threshold; use
+            // component division for the small, but nonzero, scaling case.
+            const auto divide = [scale](RS_Vector& p) { p.x /= scale; p.y /= scale; p.z /= scale; };
+            divide(first); divide(next); divide(offset);
+        }
+        const RS_Vector curvature = next - first;
+        const auto dot = [](const RS_Vector& a, const RS_Vector& b) {
+            return a.x * b.x + a.y * b.y + a.z * b.z;
+        };
+        double a1 = dot(curvature, curvature);
+        double a2 = 3.0 * dot(first, curvature);
+        double a3 = 2.0 * dot(first, first) + dot(offset, curvature);
+        double a4 = dot(offset, first);
 
         // Small drawing coordinates produce small coefficients even when the
         // quadratic has a distinct interior nearest point. Normalize only the
@@ -543,16 +577,16 @@ namespace {
             // so the reported nearest point agrees with the measured distance.
             const double t = dSolValue < RS_TOLERANCE ? 0.0 :
                              dSolValue > 1.0 - RS_TOLERANCE ? 1.0 : dSolValue;
-            dNewDist = getDistToQuadAtPointSquared(coord, x1, c1, x2, t);
+            dNewDist = getDistToQuadAtPoint(coord, x1, c1, x2, t);
             setNewDist(bResSet, dNewDist, t, &dDist, &dRes);
             bResSet = true;
         }
 
-        dNewDist = (coord - x1).squared();
+        dNewDist = (coord - x1).magnitude();
         setNewDist(bResSet, dNewDist, 0.0, &dDist, &dRes);
         bResSet = true;
 
-        dNewDist = (coord - x2).squared();
+        dNewDist = (coord - x2).magnitude();
         setNewDist(bResSet, dNewDist, 1.0, &dDist, &dRes);
 
         *dist = dDist;
@@ -1233,7 +1267,7 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
         vControl = m_data.controlPoints.at(0);
         vEnd = midpoint(m_data.controlPoints.at(0), m_data.controlPoints.at(1));
 
-        dRes = getDistToQuadSquared(coord, vStart, vControl, vEnd, &dDist);
+        dRes = getDistToQuad(coord, vStart, vControl, vEnd, &dDist);
         iRes = 1;
 
         for (size_t i = 1; i < n - 1; ++i) {
@@ -1241,7 +1275,7 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
             vControl = m_data.controlPoints.at(i);
             vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
-            dNewRes = getDistToQuadSquared(coord, vStart, vControl, vEnd, &dNewDist);
+            dNewRes = getDistToQuad(coord, vStart, vControl, vEnd, &dNewDist);
             if (setNewDist(true, dNewDist, dNewRes, &dDist, &dRes)) {
                 iRes = i + 1;
             }
@@ -1251,7 +1285,7 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
         vControl = m_data.controlPoints.at(n - 1);
         vEnd = midpoint(m_data.controlPoints.at(n - 1), m_data.controlPoints.at(0));
 
-        dNewRes = getDistToQuadSquared(coord, vStart, vControl, vEnd, &dNewDist);
+        dNewRes = getDistToQuad(coord, vStart, vControl, vEnd, &dNewDist);
         if (setNewDist(true, dNewDist, dNewRes, &dDist, &dRes)) {
             iRes = n;
         }
@@ -1285,16 +1319,16 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
         vEnd = m_data.controlPoints.at(2);
 
         if (n < 4) {
-            *dt = getDistToQuadSquared(coord, vStart, vControl, vEnd, &dDist);
+            *dt = getDistToQuad(coord, vStart, vControl, vEnd, &dDist);
             if (dist != nullptr) {
-                *dist = std::sqrt(dDist);
+                *dist = dDist;
             }
             return 1;
         }
 
         vEnd = midpoint(m_data.controlPoints.at(1), m_data.controlPoints.at(2));
 
-        dRes = getDistToQuadSquared(coord, vStart, vControl, vEnd, &dDist);
+        dRes = getDistToQuad(coord, vStart, vControl, vEnd, &dDist);
         iRes = 1;
 
         for (size_t i = 2; i < n - 2; i++) {
@@ -1302,7 +1336,7 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
             vControl = m_data.controlPoints.at(i);
             vEnd = midpoint(m_data.controlPoints.at(i), m_data.controlPoints.at(i + 1));
 
-            dNewRes = getDistToQuadSquared(coord, vStart, vControl, vEnd, &dNewDist);
+            dNewRes = getDistToQuad(coord, vStart, vControl, vEnd, &dNewDist);
             if (setNewDist(true, dNewDist, dNewRes, &dDist, &dRes)) {
                 iRes = i;
             }
@@ -1312,7 +1346,7 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
         vControl = m_data.controlPoints.at(n - 2);
         vEnd = m_data.controlPoints.at(n - 1);
 
-        dNewRes = getDistToQuadSquared(coord, vStart, vControl, vEnd, &dNewDist);
+        dNewRes = getDistToQuad(coord, vStart, vControl, vEnd, &dNewDist);
         if (setNewDist(true, dNewDist, dNewRes, &dDist, &dRes)) {
             iRes = n - 2;
         }
@@ -1320,7 +1354,7 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
 
     *dt = dRes;
     if (dist != nullptr) {
-        *dist = std::sqrt(dDist);
+        *dist = dDist;
     }
     return iRes;
 }
