@@ -476,32 +476,69 @@ namespace {
         return vRes;
     }
 
-    double getDistToQuadAtPoint(const RS_Vector& coord, const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2,
-                                const double dt) {
-        if (dt < RS_TOLERANCE) return (coord - x1).magnitude();
-        if (dt > 1.0 - RS_TOLERANCE) return (coord - x2).magnitude();
-        return (coord - getQuadAtPoint(x1, c1, x2, dt)).magnitude();
+    // Compare distances by mantissa and exponent so that candidate distances
+    // above DBL_MAX remain ordered. The public distance is still +infinity
+    // when the selected value cannot be represented as a double.
+    struct CandidateDistance {
+        double mantissa = 0.0;
+        int exponent = 0;
+
+        static CandidateDistance between(const RS_Vector& a, const RS_Vector& b) {
+            const double norm = (a - b).magnitude();
+            CandidateDistance result;
+            if (std::isfinite(norm)) {
+                result.mantissa = std::frexp(norm, &result.exponent);
+                return result;
+            }
+            // For finite endpoints each quarter-scaled component is at most
+            // DBL_MAX/2, so even the XYZ norm is finite. Scaling is exact
+            // except for insignificant underflow in very small coordinates.
+            const double scaled = std::hypot(std::hypot(a.x * 0.25 - b.x * 0.25,
+                                                        a.y * 0.25 - b.y * 0.25),
+                                             a.z * 0.25 - b.z * 0.25);
+            if (!std::isfinite(scaled)) {
+                result.mantissa = std::numeric_limits<double>::infinity();
+                result.exponent = std::numeric_limits<int>::max();
+                return result;
+            }
+            result.mantissa = std::frexp(scaled, &result.exponent);
+            result.exponent += 2;
+            return result;
+        }
+
+        bool operator<(const CandidateDistance& other) const {
+            if (mantissa == 0.0 || other.mantissa == 0.0)
+                return mantissa == 0.0 && other.mantissa != 0.0;
+            if (exponent != other.exponent) return exponent < other.exponent;
+            return mantissa < other.mantissa;
+        }
+
+        double value() const {
+            if (exponent > std::numeric_limits<double>::max_exponent)
+                return std::numeric_limits<double>::infinity();
+            return std::ldexp(mantissa, exponent);
+        }
+    };
+
+    CandidateDistance getDistToQuadAtPoint(const RS_Vector& coord, const RS_Vector& x1, const RS_Vector& c1,
+                                           const RS_Vector& x2, const double dt) {
+        if (dt < RS_TOLERANCE) return CandidateDistance::between(coord, x1);
+        if (dt > 1.0 - RS_TOLERANCE) return CandidateDistance::between(coord, x2);
+        return CandidateDistance::between(coord, getQuadAtPoint(x1, c1, x2, dt));
     }
 
-    // returns true if the new distance was smaller than previous one
-    bool setNewDist(const bool bResSet, const double dNewDist, const double dNewT, double* pdDist, double* pdt) {
-        bool bRes = false;
-        if (bResSet) {
-            if (dNewDist < *pdDist) {
-                *pdDist = dNewDist;
-                *pdt = dNewT;
-                bRes = true;
-            }
-        }
-        else {
+    // Keep the first candidate on a rounded-distance tie.
+    bool setNewDist(const bool bResSet, const CandidateDistance& dNewDist, const double dNewT,
+                    CandidateDistance* pdDist, double* pdt) {
+        if (!bResSet || dNewDist < *pdDist) {
             *pdDist = dNewDist;
             *pdt = dNewT;
-            bRes = true;
+            return true;
         }
-        return bRes;
+        return false;
     }
 
-    double getDistToQuad(const RS_Vector& coord, const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2, double* dist) {
+    double getDistToQuad(const RS_Vector& coord, const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2, CandidateDistance* dist) {
         // Form the stationary-distance polynomial from local differences.
         // Normalize extreme magnitudes before products; a common positive
         // factor leaves its roots unchanged. Halve inputs first only if a
@@ -568,7 +605,7 @@ namespace {
         // Never return an out-of-domain sentinel as a curve parameter.
 
         bool bResSet = false;
-        double dDist = 0., dNewDist;
+        CandidateDistance dDist, dNewDist;
         double dRes = 0.;
         for (const double dSolValue : dSol) {
             if (!std::isfinite(dSolValue)) continue;
@@ -582,11 +619,11 @@ namespace {
             bResSet = true;
         }
 
-        dNewDist = (coord - x1).magnitude();
+        dNewDist = CandidateDistance::between(coord, x1);
         setNewDist(bResSet, dNewDist, 0.0, &dDist, &dRes);
         bResSet = true;
 
-        dNewDist = (coord - x2).magnitude();
+        dNewDist = CandidateDistance::between(coord, x2);
         setNewDist(bResSet, dNewDist, 1.0, &dDist, &dRes);
 
         *dist = dDist;
@@ -1254,7 +1291,7 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
 
     RS_Vector vStart(false), vControl(false), vEnd(false), vRes(false);
 
-    double dDist = 0., dNewDist = 0.;
+    CandidateDistance dDist, dNewDist;
     double dRes, dNewRes;
     int iRes = -1;
 
@@ -1308,9 +1345,10 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
 
         if (n < 3) {
             // getDistToLine() reports a distance, not its square
-            *dt = getDistToLine(coord, vStart, vEnd, &dDist);
+            double lineDistance = 0.0;
+            *dt = getDistToLine(coord, vStart, vEnd, &lineDistance);
             if (dist != nullptr) {
-                *dist = dDist;
+                *dist = lineDistance;
             }
             return 1;
         }
@@ -1321,7 +1359,7 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
         if (n < 4) {
             *dt = getDistToQuad(coord, vStart, vControl, vEnd, &dDist);
             if (dist != nullptr) {
-                *dist = dDist;
+                *dist = dDist.value();
             }
             return 1;
         }
@@ -1354,7 +1392,7 @@ int LC_SplinePoints::getNearestQuad(const RS_Vector& coord, double* dist, double
 
     *dt = dRes;
     if (dist != nullptr) {
-        *dist = dDist;
+        *dist = dDist.value();
     }
     return iRes;
 }

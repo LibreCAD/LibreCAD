@@ -19,6 +19,8 @@
  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  ******************************************************************************/
 
+#include <boost/multiprecision/cpp_int.hpp>
+
 #include <catch2/catch_approx.hpp>
 #include <catch2/generators/catch_generators.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -673,6 +675,112 @@ TEST_CASE("Quadratic nearest handles finite opposite extremes and z coordinates"
         CHECK(nearest.z == Approx(1.));
         CHECK(distance == Approx(std::sqrt(2.)));
     }
+}
+
+TEST_CASE("Quadratic nearest orders distances above the double range",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-order]") {
+    using Exact = boost::multiprecision::cpp_rational;
+    const auto squaredDistance = [](const RS_Vector& a, const RS_Vector& b) -> Exact {
+        const Exact dx = Exact{a.x} - Exact{b.x};
+        const Exact dy = Exact{a.y} - Exact{b.y};
+        const Exact dz = Exact{a.z} - Exact{b.z};
+        return dx*dx + dy*dy + dz*dz;
+    };
+    const double m = std::numeric_limits<double>::max();
+    SECTION("subtraction exceeds the double range") {
+        for (const double sign : {1., -1.}) {
+            const RS_Vector query{-sign * .9*m, 0};
+            const std::vector<RS_Vector> controls{{sign * .9*m, 0}, {sign * .8*m, 0},
+                                                   {sign * .6*m, 0}, {sign * .4*m, 0}};
+            const Exact nearestSquared = squaredDistance(query, controls.back());
+            CHECK(nearestSquared > Exact{m}*Exact{m});
+            for (size_t i = 0; i + 1 < controls.size(); ++i)
+                CHECK(nearestSquared < squaredDistance(query, controls[i]));
+            const auto spline = fromControlPoints(controls);
+            double distance = 0.;
+            const auto nearest = spline.getNearestPointOnEntity(query, true, &distance);
+            REQUIRE(nearest.valid);
+            CHECK(nearest.x == controls.back().x);
+            CHECK(nearest.y == controls.back().y);
+            CHECK(std::isinf(distance));
+        }
+    }
+    SECTION("finite coordinate differences have an overflowing norm") {
+        for (const double sign : {1., -1.}) {
+            const RS_Vector query{0, 0};
+            const std::vector<RS_Vector> controls{{sign * .95*m, sign * .95*m},
+                {sign * .9*m, sign * .9*m}, {sign * .8*m, sign * .8*m},
+                {sign * .75*m, sign * .75*m}};
+            const Exact nearestSquared = squaredDistance(query, controls.back());
+            CHECK(nearestSquared > Exact{m}*Exact{m});
+            for (size_t i = 0; i + 1 < controls.size(); ++i)
+                CHECK(nearestSquared < squaredDistance(query, controls[i]));
+            const auto spline = fromControlPoints(controls);
+            double distance = 0.;
+            const auto nearest = spline.getNearestPointOnEntity(query, true, &distance);
+            REQUIRE(nearest.valid);
+            CHECK(nearest.x == controls.back().x);
+            CHECK(nearest.y == controls.back().y);
+            CHECK(std::isinf(distance));
+        }
+    }
+    SECTION("three dimensional norm exceeds the range") {
+        const RS_Vector query{0, 0, 0};
+        const std::vector<RS_Vector> controls{{.9*m, .9*m, .9*m}, {.8*m, .8*m, .8*m},
+            {.7*m, .7*m, .7*m}, {.65*m, .65*m, .65*m}};
+        const Exact nearestSquared = squaredDistance(query, controls.back());
+        CHECK(nearestSquared > Exact{m}*Exact{m});
+        for (size_t i = 0; i + 1 < controls.size(); ++i)
+            CHECK(nearestSquared < squaredDistance(query, controls[i]));
+        const auto spline = fromControlPoints(controls);
+        double distance = 0.;
+        const auto nearest = spline.getNearestPointOnEntity(query, true, &distance);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == controls.back().x);
+        CHECK(nearest.y == controls.back().y);
+        CHECK(nearest.z == controls.back().z);
+        CHECK(std::isinf(distance));
+    }
+    SECTION("a finite distance wins against an overflowing one") {
+        const RS_Vector query{0, 0};
+        const std::vector<RS_Vector> controls{{.95*m, .95*m}, {.9*m, .9*m},
+                                               {.75*m, .75*m}, {.5*m, .5*m}};
+        CHECK(squaredDistance(query, controls.front()) > Exact{m}*Exact{m});
+        CHECK(squaredDistance(query, controls.back()) < Exact{m}*Exact{m});
+        const auto spline = fromControlPoints(controls);
+        double distance = 0.;
+        const auto nearest = spline.getNearestPointOnEntity(query, true, &distance);
+        REQUIRE(nearest.valid);
+        CHECK(nearest.x == controls.back().x);
+        CHECK(nearest.y == controls.back().y);
+        CHECK(std::isfinite(distance));
+    }
+
+}
+
+TEST_CASE("Quadratic nearest retains the first segment on an extreme distance tie",
+          "[spline][LC_SplinePoints][nearest-parameter][high-origin][distance-order]") {
+    using Exact = boost::multiprecision::cpp_rational;
+    const double m = std::numeric_limits<double>::max();
+    const RS_Vector query{-m, 0};
+    const std::vector<RS_Vector> controls{{.5*m, -.3*m}, {.9*m, -.3*m},
+                                           {.9*m, .3*m}, {.5*m, .3*m}};
+    const auto squaredDistance = [](const RS_Vector& a, const RS_Vector& b) -> Exact {
+        const Exact dx = Exact{a.x} - Exact{b.x};
+        const Exact dy = Exact{a.y} - Exact{b.y};
+        return dx*dx + dy*dy;
+    };
+    // The two ends are exactly equidistant; their joining arc moves to the
+    // right, away from the query, so the first endpoint wins a tie.
+    CHECK(squaredDistance(query, controls.front()) == squaredDistance(query, controls.back()));
+    CHECK(squaredDistance(query, controls.front()) > Exact{m}*Exact{m});
+    const auto spline = fromControlPoints(controls);
+    double distance = 0.;
+    const auto nearest = spline.getNearestPointOnEntity(query, true, &distance);
+    REQUIRE(nearest.valid);
+    CHECK(nearest.x == controls.front().x);
+    CHECK(nearest.y == controls.front().y);
+    CHECK(std::isinf(distance));
 }
 
 TEST_CASE("LC_SplinePoints transforms keep constrained fit tangents consistent",
