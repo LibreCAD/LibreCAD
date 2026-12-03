@@ -3902,6 +3902,41 @@ TEST_CASE("Spline move publishes complete geometry before selection callbacks",
   }
 }
 
+TEST_CASE("Spline move tolerates source deletion by a selection callback",
+          "[RS_Spline][move][staging][callback][lifetime]") {
+  REQUIRE(lc::test::ensureSettings());
+  struct Observer final : LC_SelectedSetListener {
+    RS_Spline *spline = nullptr;
+    RS_Graphic *graphic = nullptr;
+    bool removed = false;
+    int calls = 0;
+    void selectionChanged() override {
+      ++calls;
+      removed = graphic->removeEntity(spline);
+      spline = nullptr;
+    }
+  };
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  RS_SplineData data{1, false};
+  data.controlPoints = {{1,1}, {3,1}};
+  data.knotslist = {0,0,1,1}; data.weights = {1,1};
+  auto *spline = new RS_Spline(&graphic, data);
+  graphic.addEntity(spline);
+  REQUIRE(spline->count() > 0);
+  graphic.select(QList<RS_Entity *>{spline->first()}, true);
+  Observer observer;
+  observer.spline = spline; observer.graphic = &graphic;
+  graphic.getSelection()->addListener(&observer);
+  const bool moved = spline->tryMove({1,2});
+  graphic.getSelection()->removeListener(&observer);
+  CHECK(moved);
+  CHECK(observer.calls == 1);
+  CHECK(observer.removed);
+  CHECK(graphic.count() == 0);
+  CHECK(graphic.getSelection()->isEmpty());
+}
+
 TEST_CASE("Staged spline move refusal preserves the source and sibling",
           "[RS_Spline][move][staging]") {
   namespace tx = LC_OffsetCurveTransform;
