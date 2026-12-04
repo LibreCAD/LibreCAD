@@ -1298,6 +1298,73 @@ private slots:
         QVERIFY(walls->isFrozen());
     }
 
+    // Issue #3319: layer rows can be light even under a dark application
+    // palette; selected rows use the view's separate highlight background.
+    void layerTreeIconContrastFollowsRowAndSelection()
+    {
+        RS_Graphic graphic;
+        graphic.newDoc();
+        RS_Layer* zero = graphic.findLayer("0");
+        QVERIFY(zero != nullptr);
+        graphic.addLayer(new RS_Layer("Walls"));
+        graphic.addLayer(new RS_Layer("Group-Child"));
+        graphic.activateLayer(zero);
+
+        QWidget parent;
+        QTreeView view(&parent);
+        LC_LayerTreeModelOptions options;
+        options.activeLayerBgColor = Qt::white;
+        options.virtualLayerBgColor = Qt::white;
+        LC_LayerTreeModel model(&parent, &options);
+        view.setModel(&model);
+        model.setLayerList(graphic.getLayerList());
+
+        QPalette palette = view.palette();
+        for (QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive, QPalette::Disabled}) {
+            palette.setColor(group, QPalette::Base, Qt::black);
+            palette.setColor(group, QPalette::Highlight, Qt::black);
+        }
+        view.setPalette(palette);
+
+        QModelIndex active, normal, virtualRow;
+        for (int row = 0; row < model.rowCount(QModelIndex()); ++row) {
+            const QModelIndex name = model.index(row, LC_LayerTreeModel::NAME, QModelIndex());
+            if (name.data().toString() == "0") active = name;
+            if (name.data().toString() == "Walls") normal = name;
+            if (name.data().toString() == "Group") virtualRow = name;
+        }
+        QVERIFY(active.isValid());
+        QVERIFY(normal.isValid());
+        QVERIFY(virtualRow.isValid());
+
+        const auto iconFor = [&model](const QModelIndex& row, int column) {
+            const QModelIndex index = model.index(row.row(), column, row.parent());
+            return qvariant_cast<QIcon>(index.data(Qt::DecorationRole));
+        };
+        const QSize size(48, 48);
+        const auto render = [&size](const QIcon& icon, QIcon::Mode mode = QIcon::Normal) {
+            return icon.pixmap(size, mode).toImage();
+        };
+        const QImage visibleLight = render(QIcon(":/icons/visible.svg"));
+        const QImage visibleDark = render(QIcon(":/icons/dark/visible.svg"));
+        QVERIFY(!visibleLight.isNull());
+        QVERIFY(visibleLight != visibleDark);
+        QCOMPARE(render(iconFor(active, LC_LayerTreeModel::VISIBLE)), visibleLight);
+        QCOMPARE(render(iconFor(normal, LC_LayerTreeModel::VISIBLE)), visibleDark);
+        QCOMPARE(render(iconFor(virtualRow, LC_LayerTreeModel::EMPTY)),
+                 render(QIcon(":/icons/copy.svg")));
+        QCOMPARE(render(iconFor(active, LC_LayerTreeModel::VISIBLE), QIcon::Selected), visibleDark);
+
+        // A light selection and a dark active-row setting must select the
+        // corresponding assets independently of one another.
+        for (QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive, QPalette::Disabled})
+            palette.setColor(group, QPalette::Highlight, Qt::white);
+        view.setPalette(palette);
+        options.activeLayerBgColor = Qt::black;
+        QCOMPARE(render(iconFor(active, LC_LayerTreeModel::VISIBLE)), visibleDark);
+        QCOMPARE(render(iconFor(active, LC_LayerTreeModel::VISIBLE), QIcon::Selected), visibleLight);
+    }
+
     // A layer added hidden, as a paste or a library insert brings one in, does
     // not become current: what is pasted goes to the current layer, and would
     // not be seen. A layer added shown becomes current, as before.

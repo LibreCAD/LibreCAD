@@ -23,6 +23,7 @@
 ** This copyright notice MUST APPEAR in all copies of the script!
 **
 **********************************************************************/
+#include "lc_icon.h"
 #include "qg_dlgtext.h"
 
 #include <QTextCodec>
@@ -45,6 +46,24 @@ QG_DlgText::QG_DlgText(QWidget* parent, bool modal, Qt::WindowFlags fl)
 {
     setModal(modal);
     setupUi(this);
+    bClear->setIcon(LC_Icon::fromSvg(":/icons/new.svg"));
+    bLoad->setIcon(LC_Icon::fromSvg(":/icons/open.svg"));
+    bSave->setIcon(LC_Icon::fromSvg(":/icons/save.svg"));
+    bCut->setIcon(LC_Icon::fromSvg(":/icons/cut.svg"));
+    bCopy->setIcon(LC_Icon::fromSvg(":/icons/copy.svg"));
+    bPaste->setIcon(LC_Icon::fromSvg(":/icons/paste.svg"));
+    bBC->setIcon(LC_Icon::fromSvg(":/icons/text_align_bottomcenter.svg"));
+    bBR->setIcon(LC_Icon::fromSvg(":/icons/text_align_bottomright.svg"));
+    bMR->setIcon(LC_Icon::fromSvg(":/icons/text_align_middleright.svg"));
+    bBL->setIcon(LC_Icon::fromSvg(":/icons/text_align_bottomleft.svg"));
+    bML->setIcon(LC_Icon::fromSvg(":/icons/text_align_middleleft.svg"));
+    bLL->setIcon(LC_Icon::fromSvg(":/icons/text_align_baselineleft.svg"));
+    bTC->setIcon(LC_Icon::fromSvg(":/icons/text_align_topcenter.svg"));
+    bLR->setIcon(LC_Icon::fromSvg(":/icons/text_align_baselineright.svg"));
+    bLC->setIcon(LC_Icon::fromSvg(":/icons/text_align_baselinecenter.svg"));
+    bTL->setIcon(LC_Icon::fromSvg(":/icons/text_align_topleft.svg"));
+    bTR->setIcon(LC_Icon::fromSvg(":/icons/text_align_topright.svg"));
+    bMC->setIcon(LC_Icon::fromSvg(":/icons/text_align_middlecenter.svg"));
 
     init();
 }

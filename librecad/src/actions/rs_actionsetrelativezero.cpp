@@ -24,6 +24,7 @@
 **
 **********************************************************************/
 
+#include "lc_icon.h"
 #include "rs_actionsetrelativezero.h"
 
 #include <QAction>
@@ -49,7 +50,7 @@ QAction* RS_ActionSetRelativeZero::createGUIAction(RS2::ActionType /*type*/, QOb
 								  QKeySequence(), nullptr); */
 	QAction* action = new QAction(tr("Set &Relative Zero"), nullptr);
     //action->zetStatusTip(tr("Set position of the Relative Zero point"));
-        action->setIcon(QIcon(":/extui/relzeromove.png"));
+        action->setIcon(LC_Icon::fromResource(":/extui/relzeromove.png"));
     return action;
 }
 

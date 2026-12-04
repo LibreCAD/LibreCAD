@@ -11,5 +11,6 @@
 <file>manual.png</file>
 <file>splash_librecad.png</file>
 <file>donate.png</file>
+<file>dark/editclear.png</file>
 </qresource>
 </RCC>

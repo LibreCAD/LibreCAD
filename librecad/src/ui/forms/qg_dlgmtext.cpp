@@ -24,6 +24,7 @@
 **
 **********************************************************************/
 
+#include "lc_icon.h"
 #include <vector>
 #include <QTextBlock>
 #include <QTextBlockFormat>
@@ -55,6 +56,21 @@ QG_DlgMText::QG_DlgMText(QWidget* parent, bool modal, Qt::WindowFlags fl)
 {
     setModal(modal);
     setupUi(this);
+    bTR->setIcon(LC_Icon::fromSvg(":/icons/mtext_align_topright.svg"));
+    bTL->setIcon(LC_Icon::fromSvg(":/icons/mtext_align_topleft.svg"));
+    bML->setIcon(LC_Icon::fromSvg(":/icons/mtext_align_middleleft.svg"));
+    bMC->setIcon(LC_Icon::fromSvg(":/icons/mtext_align_middlecenter.svg"));
+    bMR->setIcon(LC_Icon::fromSvg(":/icons/mtext_align_middleright.svg"));
+    bBL->setIcon(LC_Icon::fromSvg(":/icons/mtext_align_bottomleft.svg"));
+    bBR->setIcon(LC_Icon::fromSvg(":/icons/mtext_align_bottomright.svg"));
+    bBC->setIcon(LC_Icon::fromSvg(":/icons/mtext_align_bottomcenter.svg"));
+    bTC->setIcon(LC_Icon::fromSvg(":/icons/mtext_align_topcenter.svg"));
+    bClear->setIcon(LC_Icon::fromSvg(":/icons/new.svg"));
+    bLoad->setIcon(LC_Icon::fromSvg(":/icons/open.svg"));
+    bSave->setIcon(LC_Icon::fromSvg(":/icons/save.svg"));
+    bCut->setIcon(LC_Icon::fromSvg(":/icons/cut.svg"));
+    bCopy->setIcon(LC_Icon::fromSvg(":/icons/copy.svg"));
+    bPaste->setIcon(LC_Icon::fromSvg(":/icons/paste.svg"));
     alignmentButtons = {{bTL, bTC, bTR, bML, bMC, bMR, bBL, bBC, bBR}};
 
     init();

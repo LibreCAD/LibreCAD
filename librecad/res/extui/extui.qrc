@@ -190,5 +190,13 @@
         <file>circle2pr.png</file>
         <file>splinepoints.png</file>
         <file>menusplinepoints.png</file>
+        <file>dark/back.png</file>
+        <file>dark/relzeromove.png</file>
+        <file>dark/restrictnothing.png</file>
+        <file>dark/selectdoubles.png</file>
+        <file>dark/selectinters.png</file>
+        <file>dark/selectinvert.png</file>
+        <file>dark/selectlayer.png</file>
+        <file>dark/selectsingle.png</file>
     </qresource>
 </RCC>

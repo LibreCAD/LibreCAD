@@ -22,6 +22,7 @@
 **
 **********************************************************************/
 
+#include "lc_icon.h"
 #include <QCheckBox>
 #include <QKeyEvent>
 #include <QLabel>
@@ -81,6 +82,20 @@ LC_PenPaletteWidget::LC_PenPaletteWidget(const QString& title, QWidget* parent) 
     Ui::LC_PenPaletteWidget(){
 
     setupUi(this);
+    tbSettings->setIcon(LC_Icon::fromResource(":/actions/configure.png"));
+    tbEditSelectResolvedFromEntity->setIcon(LC_Icon::fromResource(":/extui/relzeromove.png"));
+    tbEditSelectFromEntity->setIcon(LC_Icon::fromResource(":/extui/selectsingle.png"));
+    tbEditSelectEntitiesByResolvedPen->setIcon(LC_Icon::fromResource(":/extui/selectinvert.png"));
+    tbEditSelectEntities->setIcon(LC_Icon::fromResource(":/extui/selectinters.png"));
+    tbEditSave->setIcon(LC_Icon::fromResource(":/actions/filesave.png"));
+    tbEditApplyToSelection->setIcon(LC_Icon::fromResource(":/extui/selectdoubles.png"));
+    tbEditApplyFromCurrent->setIcon(LC_Icon::fromResource(":/actions/editredo.png"));
+    tbSetAsCurrent->setIcon(LC_Icon::fromResource(":/actions/editundo.png"));
+    tbUpdateCurrentPenByActiveLayer->setIcon(LC_Icon::fromResource(":/extui/back.png"));
+    tbPickFromActiveLayer->setIcon(LC_Icon::fromResource(":/extui/selectlayer.png"));
+    tbApplyToActiveLayer->setIcon(LC_Icon::fromResource(":/ui/layeredit.png"));
+
+    tbRemove->setIcon(LC_Icon::fromSvg(":/icons/remove.svg"));
 
     // make buttons flexible
     auto *layButtonsFlex = new LC_FlexLayout(2, 6, 6);
