@@ -422,6 +422,25 @@ std::vector<size_t> breakMultiplicities(const std::vector<double> &knots,
   return multiplicity;
 }
 
+// At an interior knot of multiplicity degree+1, the one-sided limits are
+// adjacent control points, irrespective of their positive weights. Compare
+// their represented coordinates exactly: RS_Vector equality is tolerant and
+// would turn a small genuine gap into a synthetic segment.
+bool fullKnotHasGap(const RS_SplineData &data, double knot, bool &gap) {
+  const auto first = data.knotslist.begin() +
+                     static_cast<std::ptrdiff_t>(data.degree + 1);
+  const auto end = data.knotslist.begin() +
+                   static_cast<std::ptrdiff_t>(data.controlPoints.size());
+  const auto found = std::lower_bound(first, end, knot);
+  if (found == end || *found != knot) return false;
+  const auto rightIndex = static_cast<size_t>(found - data.knotslist.begin());
+  if (rightIndex == 0 || rightIndex >= data.controlPoints.size()) return false;
+  const auto &left = data.controlPoints[rightIndex - 1];
+  const auto &right = data.controlPoints[rightIndex];
+  gap = left.x != right.x || left.y != right.y || left.z != right.z;
+  return true;
+}
+
 bool buildArcLengthTable(const RS_Spline &spline, ArcLengthTable &table) { // uncached
   const std::vector<double> breaks = spline.getBreakParameters();
   if (breaks.size() < 2) {
@@ -1039,10 +1058,18 @@ void RS_Spline::fillDisplayComponents(
     if (components.empty()) {
       components.emplace_back();
       components.back().push_back(start.point);
-    } else if (k > 0 && multiplicity[k] >= m_data.degree &&
-               start.point != components.back().back()) {
-      components.emplace_back();
-      components.back().push_back(start.point);
+    } else if (k > 0) {
+      bool gap = false;
+      if (multiplicity[k] > m_data.degree + 1 ||
+          (multiplicity[k] == m_data.degree + 1 &&
+           !fullKnotHasGap(m_data, a, gap))) {
+        return false;
+      }
+      if (gap || (multiplicity[k] >= m_data.degree &&
+                  start.point != components.back().back())) {
+        components.emplace_back();
+        components.back().push_back(start.point);
+      }
     }
     for (size_t i = 1; i <= segmentCount; ++i) {
       const bool end = i == segmentCount;
@@ -3131,6 +3158,7 @@ bool RS_Spline::tryStroke(const double tolerance, const size_t maxVertices,
   if (!append(breaks.front(), LC_CurveEvaluationSide::Right)) {
     return fail();
   }
+  const std::vector<size_t> multiplicity = breakMultiplicities(m_data.knotslist, breaks);
   // A knot may break the curve: put its right limit in a new component when
   // it differs from the previous span's left limit. Never spend approximation
   // tolerance by connecting the two sides with a synthetic chord.
@@ -3141,7 +3169,13 @@ bool RS_Spline::tryStroke(const double tolerance, const size_t maxVertices,
       if (!tryEvaluateJet(breaks[i - 1], LC_CurveEvaluationSide::Right, start)) {
         return fail();
       }
-      if (start.point != components.back().back()) {
+      bool distinctLimits = false;
+      if (multiplicity[i - 1] > m_data.degree + 1 ||
+          (multiplicity[i - 1] == m_data.degree + 1 &&
+           !fullKnotHasGap(m_data, breaks[i - 1], distinctLimits))) {
+        return fail();
+      }
+      if (distinctLimits || start.point != components.back().back()) {
         components.emplace_back();
         if (!append(breaks[i - 1], LC_CurveEvaluationSide::Right)) {
           return fail();

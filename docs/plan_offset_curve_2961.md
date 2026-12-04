@@ -36,7 +36,7 @@ the product as implemented. The numbered gates track the remaining work.
 | Current code and test candidate | `c3df464b829d72616a42509ea4fba8cb82dcbb83` | Published shared aligned-dimension staging budget on top of the actual-worker fit-binding characterization and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
 
 
-The latest published plan-entry head was `3232f6638a91dfc9bdd93bb720edf4961d297f06`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
+The latest published plan-entry head was `817f711cfc6c0bd8bddfd8cd206ee2ff944632cc`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
 
 The machine-readable validation inventory is preserved in the separate
 [inventory fixture][inventory]. The local inventory runner defaults to this
@@ -447,6 +447,36 @@ unchanged.
 | 20 | 0/3 | 0.0% |
 
 #### Current code and commit-ready handoff (2026-12-03)
+
+**Small full-knot gaps:** the parent `817f711cfc6c0bd8bddfd8cd206ee2ff944632cc`
+treated a `5e-11` gap as continuous in both display and R12 stroke; the
+respective baseline logs have SHA-256
+`f82cfd90e9e677454952b1644b1be2ea1bee4f45bf5018fdaeed9d182fe1cccd`
+and `e43c8033b666360d17297bb1ceacdd9c025773ea61e94bfa26a8c98ee6c5c3f7`.
+The implementation compares the adjacent represented controls exactly at
+full-multiplicity knots, while retaining prior handling of other joins.
+Release passes full `[RS_Spline]` 8,082 assertions / 85 cases, affected format
+15,640 / 30, existing R12 matrix 2,919 / 7 and `[lc-offsetcurve]` 1,133,566 / 59.
+ASan/UBSan passes full `[RS_Spline]` 8,082 / 85, the new R12 case 6 / 1 and
+the existing R12 matrix 2,919 / 7; leak detection was disabled. The R12 matrix
+is a focused runner linked against the rebuilt library; other selections use
+the corresponding rebuilt registered targets. Release spline/format/R12/native
+log SHA-256 `72f1a214920b9ad1eae2f86cecc0d3921e38613990c711a7f3c248ec32686a4e`,
+`27a91553f8c49b0746a406b2a92c5c6cf94bc7bcd464330970a043167d9da516`,
+`66add163fbc450abd931da1b22a98a7fd8a3d557b2adb51f6de54fa5433eb132`,
+`734fe2df6ab6dd0fa6f9b70eeb1c9a4b6d5d84ddc95bc6260876686303dbebc2`;
+sanitizer spline/new-R12/R12-matrix logs
+`ea67846a64308a801befc648b39e28d579faf653788d1bd75644d3e6357dbdd6`,
+`e5e8356cf12a4084f508ce1f5073e8d82ce6bd27ee1f564483e15e39f084b12b`,
+`c95987b69eb80892124c059b6b5e7276ac98c571091bb2f45795d29ad7ffa889`.
+The source and two changed test files have SHA-256
+`a88902a554a98b214cde8a2c943f978af0dd7b1506b3179199e9e51d592aac91`,
+`38bfbde4e1132645855f090ac9dcafaebc3035ecefa1246823061bdb926bde80`,
+`9f3a6419d59e99f3656eafa477ebfc94acf7e64fef45be740cd1242073766fe9`.
+This requalifies the affected S2 display and R12 behavior on the local source
+tree; exact final-candidate platform checks remain under F2. Explode and hatch
+still require component-aware handling, and the separate close-knot and
+high-origin limitations remain open.
 
 At this handoff, the published pre-rebase PR head was `f72324e4c7a928199cdff94a6aa4ed20e938b322`; the rebased candidate `c10f0add98a3a2deb9f93308016ee2626e36f368` was published and extended through `c3df464b829d72616a42509ea4fba8cb82dcbb83`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. The 4,943 non-merge patches are range-diff equivalent and all 15 merges remain; historical receipts retain their original SHA and must not be called exact-head evidence. Recheck remote refs before publication. No acceptance count changes from the rebase or partial slices: closeout 26/63 (41.3%), gates 7/21 (33.3%), cached-dimension subplan D 0/8 (0.0%). Packet 5 subplans are 5/7 (71.4%); 5.1 and 5.2 remain open.
 

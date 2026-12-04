@@ -2595,6 +2595,78 @@ TEST_CASE("RS_Spline::tryStroke starts a span after a break at its own point", "
     CHECK(components[1].front().distanceTo(RS_Vector{4, 3}) < 1e-12);
 }
 
+TEST_CASE("RS_Spline stroke preserves sub-tolerance knot breaks", "[spline][jet][stroke-small-gap][RS_Spline]") {
+    // A full-multiplicity interior knot joins two independently defined spans.
+    // Even a gap smaller than RS_TOLERANCE must not become a drawn chord.
+    for (const double gap : {5.0e-11, -5.0e-11}) {
+        RS_SplineData data(1, false);
+        data.controlPoints = {{0, 0}, {1, 0}, {1, gap}, {2, gap}};
+        data.knotslist = {0, 0, 1, 1, 2, 2};
+        data.weights = {1, 1, 1, 1};
+        RS_Spline spline(nullptr, data);
+        REQUIRE(spline.validate());
+        REQUIRE(spline.count() > 0);
+        for (const RS_Entity *segment : spline) {
+            REQUIRE(segment != nullptr);
+            const double startY = segment->getStartpoint().y;
+            const double endY = segment->getEndpoint().y;
+            CHECK(((startY == 0.0 && endY == 0.0) ||
+                   (startY == gap && endY == gap)));
+        }
+        std::vector<std::vector<RS_Vector>> components;
+        REQUIRE(spline.tryStroke(1e-4, 100, components));
+        REQUIRE(components.size() == 2);
+        CHECK(components[0].back().y == 0.0);
+        CHECK(components[1].front().y == gap);
+        CHECK_FALSE(spline.tryStroke(1e-4, 3, components));
+        CHECK(components.empty());
+
+        // Full multiplicity can also describe a continuous join, including
+        // when the adjacent endpoints are exactly equal.
+        data.controlPoints[2] = data.controlPoints[1];
+        RS_Spline continuous(nullptr, data);
+        REQUIRE(continuous.tryStroke(1e-4, 100, components));
+        REQUIRE(components.size() == 1);
+    }
+}
+
+TEST_CASE("RS_Spline stroke distinguishes full-multiplicity rational joins", "[spline][jet][stroke-small-gap][RS_Spline]") {
+    RS_SplineData data(2, false);
+    data.controlPoints = {{-1, 0}, {-0.5, 0}, {0, 0},
+                          {0, 5.0e-11}, {0.5, 5.0e-11}, {1, 5.0e-11}};
+    data.knotslist = {0, 0, 0, 1, 1, 1, 2, 2, 2};
+    data.weights = {1, 1, 1, 2, 2, 2};
+    std::vector<std::vector<RS_Vector>> components;
+    RS_Spline broken(nullptr, data);
+    REQUIRE(broken.validate());
+    REQUIRE(broken.tryStroke(1e-3, 1000, components));
+    REQUIRE(components.size() == 2);
+    CHECK(components[0].back().y == 0.0);
+    CHECK(components[1].front().y == 5.0e-11);
+
+    data.controlPoints[3] = data.controlPoints[2];
+    RS_Spline continuous(nullptr, data);
+    REQUIRE(continuous.tryStroke(1e-3, 1000, components));
+    CHECK(components.size() == 1);
+}
+
+TEST_CASE("RS_Spline stroke finds a later break", "[spline][jet][stroke-small-gap][RS_Spline]") {
+    RS_SplineData data(2, false);
+    data.controlPoints = {{-2, 0}, {-1, 0}, {0, 0}, {1, 0},
+                          {1, 5.0e-11}, {2, 5.0e-11}, {3, 5.0e-11}};
+    data.knotslist = {0, 0, 0, 1, 2, 2, 2, 3, 3, 3};
+    data.weights = {1, 1, 1, 1, 2, 2, 2};
+    RS_Spline spline(nullptr, data);
+    REQUIRE(spline.validate());
+    std::vector<std::vector<RS_Vector>> components;
+    REQUIRE(spline.tryStroke(1e-3, 1000, components));
+    REQUIRE(components.size() == 2);
+    CHECK(components[0].back().x == 1.0);
+    CHECK(components[0].back().y == 0.0);
+    CHECK(components[1].front().x == 1.0);
+    CHECK(components[1].front().y == 5.0e-11);
+}
+
 TEST_CASE("RS_Spline display and hit testing preserve discontinuities",
           "[spline][display-break][RS_Spline]") {
     RS_SplineData broken(1, false);

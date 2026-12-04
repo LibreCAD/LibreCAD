@@ -1364,6 +1364,35 @@ TEST_CASE("A closed spline written to R12 is a polyline on its curve",
   CHECK(vertices.back().distanceTo(curve.back()) < 1e-9);
 }
 
+TEST_CASE("R12 export refuses a spline with a sub-tolerance gap",
+          "[dxf][filter][spline][r12][stroke-small-gap]") {
+  ensureSettings();
+  RS_SplineData data(1, false);
+  data.controlPoints = {{0, 0}, {1, 0}, {1, 5.0e-11}, {2, 5.0e-11}};
+  data.knotslist = {0, 0, 1, 1, 2, 2};
+  data.weights = {1, 1, 1, 1};
+  RS_Graphic drawing;
+  drawing.initForNewDocument();
+  auto *spline = new RS_Spline(&drawing, data);
+  REQUIRE(spline->validate());
+  drawing.addEntity(spline);
+  const auto path = tempPath("r12_small_gap.dxf");
+  const std::string existing = "original drawing bytes\n";
+  {
+    std::ofstream out(path, std::ios::binary);
+    out << existing;
+    REQUIRE(out.good());
+  }
+  RS_FilterDXFRW writer;
+  CHECK_FALSE(writer.fileExport(drawing, QString::fromStdString(path), RS2::FormatDXFRW12));
+  std::ifstream in(path, std::ios::binary);
+  const std::string actual((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+  CHECK(actual == existing);
+  CHECK(drawing.count() == 1);
+  CHECK(spline->getData().controlPoints[2].y == 5.0e-11);
+  std::filesystem::remove(path);
+}
+
 TEST_CASE("Fit-point SPLINE intent survives DXF and DWG file round trips",
           "[dxf][dwg][filter][spline][fit-points][roundtrip]") {
   ensureSettings();

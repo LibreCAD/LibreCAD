@@ -345,6 +345,7 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 | `e2e775e5fcb6c82bf30936089a54dbf5faf744d2` | `574b1095cbe691483b77a4295aaec0425fadcd3a` | Docs: refine remaining staging and preview work | 26/63 (41.3%) | 7/21 (33.3%) |
 | `90c8698a584f3f0483dd8cc313aaac6c43cb9685` | `e2e775e5fcb6c82bf30936089a54dbf5faf744d2` | Docs: prioritize implementation-ready closeout | 26/63 (41.3%) | 7/21 (33.3%) |
 | `3232f6638a91dfc9bdd93bb720edf4961d297f06` | `90c8698a584f3f0483dd8cc313aaac6c43cb9685` | Docs: record preview and spline readiness evidence | 26/63 (41.3%) | 7/21 (33.3%) |
+| `817f711cfc6c0bd8bddfd8cd206ee2ff944632cc` | `3232f6638a91dfc9bdd93bb720edf4961d297f06` | Docs: detail span-local spline follow-up | 26/63 (41.3%) | 7/21 (33.3%) |
 
 ## Earlier progress procedure (superseded)
 
