@@ -105,6 +105,12 @@ RS_DimAligned::RS_DimAligned(const RS_DimAligned& other, bool copyChildren)
     : RS_Dimension(other, copyChildren), m_dimAlignedData(other.m_dimAlignedData) {}
 
 std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(const RS_Vector& offset) const {
+    RetainedDimensionBudget budget;
+    return cloneRetainedTranslated(offset, budget);
+}
+
+std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(
+        const RS_Vector& offset, RetainedDimensionBudget& budget) const {
 #if defined(__FAST_MATH__) || defined(_M_FP_FAST) || \
     (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0) || \
     !defined(FLT_EVAL_METHOD) || FLT_EVAL_METHOD != 0
@@ -119,6 +125,12 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(const RS_V
     if (typeid(*this) != typeid(RS_DimAligned) || !isOwner() || !offset.valid || offset.z != 0. ||
         !std::isfinite(offset.x) || !std::isfinite(offset.y) || !std::isfinite(offset.z) || size() > 65536) return {};
     try {
+        auto remaining = budget;
+        if (remaining.dimensions == 0) return {};
+        const std::size_t nodeLimit = std::min(std::size_t{65536}, remaining.nodes);
+        const std::size_t vertexLimit = std::min(std::size_t{65536}, remaining.arrowVertices);
+        const std::size_t styleLimit = std::min(std::size_t{1048576}, remaining.styleUnits);
+        if (size() > nodeLimit) return {};
         // Detaching must not resurrect an entity whose source ancestor is in
         // the undo list. Bound the walk and reject parent cycles explicitly.
         std::unordered_set<const RS_Entity*> ancestors;
@@ -138,8 +150,7 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(const RS_V
         // LC_DimStyle::copyTo copies these eleven QString fields; its cached
         // TextPattern objects are not copied, and it has no dynamic vectors.
         // Charge all copied code units before the override's deep copy.
-        constexpr std::size_t maxStyleUnits=1048576;
-        std::size_t remainingStyleUnits=maxStyleUnits;
+        std::size_t remainingStyleUnits=styleLimit;
         const auto chargeString=[&](const QString& value) {
             const auto count=static_cast<std::size_t>(value.size());
             if (count>remainingStyleUnits) return false;
@@ -161,8 +172,8 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(const RS_V
                 t==typeid(LC_ArrowHeadClosedBlank) || t==typeid(LC_ArrowHeadOpen) ||
                 t==typeid(LC_ArrowIntegral) || t==typeid(LC_ArrowNone) || t==typeid(LC_ArrowTick);
         };
-        std::size_t remainingVertices=65536;
-        std::size_t remainingNodes=65536-size();
+        std::size_t remainingVertices=vertexLimit;
+        std::size_t remainingNodes=nodeLimit-size();
         const auto scanTextFeatures = [&](const RS_MText& text) {
             struct Item { const RS_Entity* entity; unsigned depth; };
             std::vector<Item> pending;
@@ -317,7 +328,8 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(const RS_V
         }
         const bool autoBorders=result->getAutoUpdateBorders();
         result->setAutoUpdateBorders(false);
-        RS_MText::RetainedGlyphBudget glyphBudget;
+        RS_MText::RetainedGlyphBudget glyphBudget{remaining.glyphNodes, remaining.glyphTextUnits,
+            remaining.glyphPreviewBytes, remaining.glyphLookupWork};
         for (const auto* child : *this) {
             if (!bounds(*child)) return {};
             const auto& type=typeid(*child);
@@ -390,6 +402,15 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(const RS_V
         }
         result->setAutoUpdateBorders(autoBorders);
         if (!identity) result->moveBorders(offset);
+        --remaining.dimensions;
+        remaining.nodes -= nodeLimit - remainingNodes;
+        remaining.arrowVertices -= vertexLimit - remainingVertices;
+        remaining.styleUnits -= styleLimit - remainingStyleUnits;
+        remaining.glyphNodes = glyphBudget.nodes;
+        remaining.glyphTextUnits = glyphBudget.textUnits;
+        remaining.glyphPreviewBytes = glyphBudget.previewBytes;
+        remaining.glyphLookupWork = glyphBudget.lookupWork;
+        budget = remaining;
         return result;
     } catch (const std::bad_alloc&) { return {}; }
       catch (const std::length_error&) { return {}; }

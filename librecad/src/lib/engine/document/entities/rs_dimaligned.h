@@ -28,6 +28,7 @@
 #define RS_DIMALIGNED_H
 
 #include "rs_dimension.h"
+#include <cstddef>
 
 /**
  * Holds the data that defines an aligned dimension entity.
@@ -67,6 +68,19 @@ public:
     RS_DimAligned(RS_EntityContainer* parent, const RS_DimensionData& d, const RS_DimAlignedData& ed);
     RS_DimAligned(const RS_DimAligned& other);
     RS_Entity* clone() const override;
+    // Callers may share these remaining units across an entire staging batch.
+    // A failed staging call does not charge the budget: stop the batch on the
+    // first refusal so repeated failed attempts cannot bypass the work bound.
+    struct RetainedDimensionBudget {
+        std::size_t dimensions = 65536;
+        std::size_t nodes = 65536;
+        std::size_t arrowVertices = 65536;
+        std::size_t styleUnits = 1048576;
+        std::size_t glyphNodes = 65536;
+        std::size_t glyphTextUnits = 1048576;
+        std::size_t glyphPreviewBytes = 8 * 1024 * 1024;
+        std::size_t glyphLookupWork = 16 * 1024 * 1024;
+    };
     /** Stage an isolated retained-cache XY translation without regeneration.
      * Exact RS_DimAligned and supported exact children only; explicit layers,
      * external handles, deleted/cyclic ancestors, unsupported math modes and
@@ -78,10 +92,13 @@ public:
      * within that budget, so whole-display topology is not certified. Cached
      * line lengths, arrow vertices and stale stored bounds are retained.
      * The caller must transfer named styles and inherited resources separately.
-     * One MText label is admitted until shared source-list budgets exist; copied
+     * Multiple MText labels share the dimension's retained-glyph budget; copied
      * style strings, cached nodes and built-in arrow vertices have explicit caps.
      */
     [[nodiscard]] std::unique_ptr<RS_DimAligned> cloneRetainedTranslated(const RS_Vector& offset) const;
+    // Charge a shared budget only on success. The caller must stop on refusal.
+    [[nodiscard]] std::unique_ptr<RS_DimAligned> cloneRetainedTranslated(
+        const RS_Vector& offset, RetainedDimensionBudget& budget) const;
 
     /**	@return RS2::EntityDimAligned */
     RS2::EntityType rtti() const override {

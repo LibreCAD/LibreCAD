@@ -801,6 +801,122 @@ TEST_CASE("Aligned retained dimensions stage multiple independently owned labels
     CHECK(labels==2); CHECK(glyphs>=3);
 }
 
+TEST_CASE("Aligned dimensions share transactional staging work across a batch",
+          "[text-source][dimension][aligned][retained-translation][batch-budget]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::SourceFonts fonts;
+    RS_Graphic graphic; graphic.initForNewDocument();
+    RS_DimensionData data;
+    data.definitionPoint={0,3}; data.middleOfText={5,3};
+    data.style=QStringLiteral("Standard"); data.text=QStringLiteral("AB\\P\\S1^2;C");
+    data.m_dimStyleOverride=std::make_unique<LC_DimStyle>();
+    data.m_dimStyleOverride->extensionLine()->setLineTypeFirst("Dash");
+    RS_DimAligned source(&graphic,data,{{0,0},{10,0}});
+    source.setLayer(static_cast<RS_Layer*>(nullptr)); source.update();
+    REQUIRE(source.count()>0);
+    using Budget=RS_DimAligned::RetainedDimensionBudget;
+    const Budget initial;
+    Budget remaining=initial;
+    auto first=source.cloneRetainedTranslated({4,8},remaining); REQUIRE(first);
+    const Budget cost{initial.dimensions-remaining.dimensions, initial.nodes-remaining.nodes,
+        initial.arrowVertices-remaining.arrowVertices, initial.styleUnits-remaining.styleUnits,
+        initial.glyphNodes-remaining.glyphNodes, initial.glyphTextUnits-remaining.glyphTextUnits,
+        initial.glyphPreviewBytes-remaining.glyphPreviewBytes, initial.glyphLookupWork-remaining.glyphLookupWork};
+    CHECK(cost.dimensions==1); REQUIRE(cost.nodes>0); REQUIRE(cost.arrowVertices>0);
+    REQUIRE(cost.styleUnits>0); REQUIRE(cost.glyphNodes>0); REQUIRE(cost.glyphTextUnits>0);
+    REQUIRE(cost.glyphLookupWork>0);
+    Budget exact=cost;
+    REQUIRE(source.cloneRetainedTranslated({4,8},exact));
+    CHECK(exact.dimensions==0); CHECK(exact.nodes==0); CHECK(exact.arrowVertices==0);
+    CHECK(exact.styleUnits==0); CHECK(exact.glyphNodes==0); CHECK(exact.glyphTextUnits==0);
+    CHECK(exact.glyphPreviewBytes==0); CHECK(exact.glyphLookupWork==0);
+    for (int field=0; field<8; ++field) {
+        Budget insufficient=cost;
+        std::size_t* values[]{&insufficient.dimensions,&insufficient.nodes,&insufficient.arrowVertices,
+            &insufficient.styleUnits,&insufficient.glyphNodes,&insufficient.glyphTextUnits,
+            &insufficient.glyphPreviewBytes,&insufficient.glyphLookupWork};
+        if (!*values[field]) continue;
+        --*values[field];
+        const auto before=insufficient;
+        CHECK_FALSE(source.cloneRetainedTranslated({4,8},insufficient));
+        CHECK(insufficient.dimensions==before.dimensions); CHECK(insufficient.nodes==before.nodes);
+        CHECK(insufficient.arrowVertices==before.arrowVertices); CHECK(insufficient.styleUnits==before.styleUnits);
+        CHECK(insufficient.glyphNodes==before.glyphNodes); CHECK(insufficient.glyphTextUnits==before.glyphTextUnits);
+        CHECK(insufficient.glyphPreviewBytes==before.glyphPreviewBytes); CHECK(insufficient.glyphLookupWork==before.glyphLookupWork);
+    }
+    RS_DimAligned second(&graphic,data,{{0,0},{10,0}});
+    second.setLayer(static_cast<RS_Layer*>(nullptr)); second.update();
+    const std::array<std::size_t Budget::*,8> fields{
+        &Budget::dimensions,&Budget::nodes,&Budget::arrowVertices,&Budget::styleUnits,
+        &Budget::glyphNodes,&Budget::glyphTextUnits,&Budget::glyphPreviewBytes,&Budget::glyphLookupWork};
+    Budget secondRemaining=initial;
+    REQUIRE(second.cloneRetainedTranslated({4,8},secondRemaining));
+    for (auto field:fields) CHECK(initial.*field-secondRemaining.*field==cost.*field);
+    Budget shared{2,cost.nodes*2,cost.arrowVertices*2,cost.styleUnits*2,cost.glyphNodes*2,
+        cost.glyphTextUnits*2,cost.glyphPreviewBytes*2,cost.glyphLookupWork*2};
+    REQUIRE(source.cloneRetainedTranslated({4,8},shared));
+    REQUIRE(second.cloneRetainedTranslated({4,8},shared));
+    for (auto field:fields) CHECK(shared.*field==0);
+    for (auto exhausted:fields) {
+        if (!(cost.*exhausted)) continue;
+        Budget limited{2,cost.nodes*2,cost.arrowVertices*2,cost.styleUnits*2,cost.glyphNodes*2,
+            cost.glyphTextUnits*2,cost.glyphPreviewBytes*2,cost.glyphLookupWork*2};
+        --(limited.*exhausted);
+        auto accepted=source.cloneRetainedTranslated({4,8},limited); REQUIRE(accepted);
+        const auto before=limited;
+        CHECK_FALSE(second.cloneRetainedTranslated({4,8},limited));
+        for (auto field:fields) CHECK(limited.*field==before.*field);
+        CHECK(accepted->getDefinitionPoint()==RS_Vector(4,11));
+    }
+    CHECK(source.getDefinitionPoint()==RS_Vector(0,3));
+    CHECK(second.getDefinitionPoint()==RS_Vector(0,3));
+    CHECK(first->getDefinitionPoint()==RS_Vector(4,11));
+}
+
+TEST_CASE("Aligned dimension staging charges no absent glyph or arrow work",
+          "[text-source][dimension][aligned][retained-translation][batch-budget][empty]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    RS_DimensionData data;
+    data.definitionPoint={0,3}; data.middleOfText={5,3};
+    data.style=QStringLiteral("Standard");
+    for (const bool empty : {false,true}) {
+        CAPTURE(empty);
+        RS_DimAligned source(nullptr,data,{{0,0},{10,0}});
+        source.setLayer(static_cast<RS_Layer*>(nullptr));
+        auto* line=new RS_Line(&source, RS_Vector{0,0}, RS_Vector{10,0});
+        line->setLayer(static_cast<RS_Layer*>(nullptr));
+        source.addEntity(line);
+        REQUIRE(source.hasValidBorders());
+        if (empty) {
+            // Retained stale borders are permitted independently of the
+            // visible child tree; removing the child must not recompute them.
+            source.setAutoUpdateBorders(false);
+            REQUIRE(source.removeEntity(line));
+            REQUIRE(source.hasValidBorders());
+        }
+        const auto oldMin=source.getMin(), oldMax=source.getMax();
+        RS_DimAligned::RetainedDimensionBudget budget;
+        budget.dimensions=1;
+        budget.nodes=empty ? 0 : 1;
+        budget.arrowVertices=0;
+        budget.styleUnits=static_cast<std::size_t>(data.style.size()+data.text.size());
+        budget.glyphNodes=budget.glyphTextUnits=budget.glyphPreviewBytes=budget.glyphLookupWork=0;
+        auto result=source.cloneRetainedTranslated({4,8},budget);
+        REQUIRE(result);
+        CHECK(result->count()==(empty ? 0u : 1u));
+        CHECK(result->getMin()==oldMin+RS_Vector(4,8));
+        CHECK(result->getMax()==oldMax+RS_Vector(4,8));
+        CHECK(source.getMin()==oldMin); CHECK(source.getMax()==oldMax);
+        CHECK(budget.dimensions==0); CHECK(budget.nodes==0); CHECK(budget.arrowVertices==0);
+        CHECK(budget.styleUnits==0); CHECK(budget.glyphNodes==0); CHECK(budget.glyphTextUnits==0);
+        CHECK(budget.glyphPreviewBytes==0); CHECK(budget.glyphLookupWork==0);
+        CHECK_FALSE(source.cloneRetainedTranslated({4,8},budget));
+        CHECK(budget.dimensions==0); CHECK(budget.nodes==0);
+    }
+}
+
 TEST_CASE("Aligned labels share preview work and refuse the combined excess atomically",
           "[text-source][dimension][aligned][retained-translation][budget]") {
     REQUIRE(lc::test::ensureSettings());
@@ -857,6 +973,26 @@ TEST_CASE("Aligned labels share preview work and refuse the combined excess atom
     CHECK_FALSE(second->cloneWithOwnedGlyphSourcesTranslated({4,8},1.,combined));
     CHECK(combined.nodes==afterFirst.nodes); CHECK(combined.textUnits==afterFirst.textUnits);
     CHECK(combined.previewBytes==afterFirst.previewBytes); CHECK(combined.lookupWork==afterFirst.lookupWork);
+    // A batch of separate dimensions must share the same preview-byte cap.
+    RS_BlockList leftFont(true), rightFont(true);
+    RS_DimAligned left(&graphic,data,{{0,0},{10,0}}), right(&graphic,data,{{0,0},{10,0}});
+    left.setLayer(static_cast<RS_Layer*>(nullptr)); right.setLayer(static_cast<RS_Layer*>(nullptr));
+    left.update(); right.update();
+    RS_MText *leftText=nullptr, *rightText=nullptr;
+    for (auto* child:left) if ((leftText=dynamic_cast<RS_MText*>(child))) break;
+    for (auto* child:right) if ((rightText=dynamic_cast<RS_MText*>(child))) break;
+    REQUIRE(leftText); REQUIRE(rightText);
+    REQUIRE(attachPreview(*leftText,leftFont)); REQUIRE(attachPreview(*rightText,rightFont));
+    RS_DimAligned::RetainedDimensionBudget batch;
+    auto leftCopy=left.cloneRetainedTranslated({4,8},batch); REQUIRE(leftCopy);
+    const auto afterLeft=batch;
+    CHECK_FALSE(right.cloneRetainedTranslated({4,8},batch));
+    CHECK(batch.dimensions==afterLeft.dimensions); CHECK(batch.nodes==afterLeft.nodes);
+    CHECK(batch.arrowVertices==afterLeft.arrowVertices); CHECK(batch.styleUnits==afterLeft.styleUnits);
+    CHECK(batch.glyphNodes==afterLeft.glyphNodes); CHECK(batch.glyphTextUnits==afterLeft.glyphTextUnits);
+    CHECK(batch.glyphPreviewBytes==afterLeft.glyphPreviewBytes); CHECK(batch.glyphLookupWork==afterLeft.glyphLookupWork);
+    CHECK(leftCopy->getDefinitionPoint()==left.getDefinitionPoint()+RS_Vector(4,8));
+    REQUIRE(right.cloneRetainedTranslated({4,8}));
     const auto oldCount=source.count(); const auto oldMin=source.getMin(),oldMax=source.getMax();
     const auto oldFirst=first->getInsertionPoint(),oldSecond=second->getInsertionPoint();
     const auto oldDefinition=source.getDefinitionPoint();
