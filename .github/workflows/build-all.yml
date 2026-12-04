@@ -563,36 +563,59 @@ jobs:
           [System.IO.Compression.ZipFile]::ExtractToDirectory($x64.FullName, $staged)
           [xml]$manifest = Get-Content -LiteralPath (Join-Path $staged 'AppxManifest.xml') -Raw
           $identityName = $manifest.Package.Identity.Name
-          Add-AppxPackage -Register (Join-Path $staged 'AppxManifest.xml')
-          $installed = Get-AppxPackage -Name $identityName
-          if (-not $installed) { throw "The package $identityName did not register." }
-          Write-Host "Registered $($installed.PackageFullName)"
+          $installed = $null
+          try {
+            Add-AppxPackage -Register (Join-Path $staged 'AppxManifest.xml')
+            $installed = Get-AppxPackage -Name $identityName
+            if (-not $installed) { throw "The package $identityName did not register." }
+            Write-Host "Registered $($installed.PackageFullName)"
 
-          # Run the packaged program once, as a converter.  It is a GUI
-          # program, so wait for it explicitly.  This also checks that the
-          # package holds every DLL it needs.  Without a console window Qt
-          # logs to the debugger, so it is told to log to the redirected
-          # stderr instead.
-          $sample = Get-Item -LiteralPath (Join-Path $staged 'resources\library\misc\screw.dxf')
-          $png = Join-Path $env:RUNNER_TEMP 'msix-smoke.png'
-          $errors = Join-Path $env:RUNNER_TEMP 'msix-smoke-stderr.txt'
-          $env:QT_FORCE_STDERR_LOGGING = '1'
-          $converter = Start-Process -FilePath (Join-Path $staged 'LibreCAD.exe') `
-            -ArgumentList @('dxf2png', '-o', "`"$png`"", "`"$($sample.FullName)`"") `
-            -NoNewWindow -Wait -PassThru -RedirectStandardError $errors
-          if (Test-Path $errors) { Get-Content $errors }
-          if ($converter.ExitCode -ne 0) { throw "LibreCAD.exe dxf2png exited with $($converter.ExitCode)." }
-          if (-not (Test-Path $png)) { throw "LibreCAD.exe dxf2png wrote no PNG for $($sample.Name)." }
-          if (-not ((Test-Path -LiteralPath $errors) -and (Select-String -LiteralPath $errors -SimpleMatch 'Done' -Quiet))) {
-            throw "LibreCAD.exe dxf2png wrote nothing to the redirected stderr; Qt's messages went elsewhere."
+            # Run the packaged program once, as a converter.  It is a GUI
+            # program, so wait for it explicitly.  This also checks that the
+            # package holds every DLL it needs.  Without a console window Qt
+            # logs to the debugger, so it is told to log to the redirected
+            # stderr instead.
+            $sample = Get-Item -LiteralPath (Join-Path $staged 'resources\library\misc\screw.dxf')
+            # Capture the actual GUI from the staged payload under the reporter's
+            # Qt platform/style. QT_SCALE_FACTOR simulates Qt scaling only.
+            & scripts\tests\msix-gui-smoke.ps1 `
+              -Executable (Join-Path $staged 'LibreCAD.exe') `
+              -Drawing $sample.FullName `
+              -OutputDirectory (Join-Path $env:GITHUB_WORKSPACE 'msix-gui')
+            $png = Join-Path $env:RUNNER_TEMP 'msix-smoke.png'
+            $errors = Join-Path $env:RUNNER_TEMP 'msix-smoke-stderr.txt'
+            $env:QT_FORCE_STDERR_LOGGING = '1'
+            $converter = Start-Process -FilePath (Join-Path $staged 'LibreCAD.exe') `
+              -ArgumentList @('dxf2png', '-o', "`"$png`"", "`"$($sample.FullName)`"") `
+              -NoNewWindow -Wait -PassThru -RedirectStandardError $errors
+            if (Test-Path $errors) { Get-Content $errors }
+            if ($converter.ExitCode -ne 0) { throw "LibreCAD.exe dxf2png exited with $($converter.ExitCode)." }
+            if (-not (Test-Path $png)) { throw "LibreCAD.exe dxf2png wrote no PNG for $($sample.Name)." }
+            if (-not ((Test-Path -LiteralPath $errors) -and (Select-String -LiteralPath $errors -SimpleMatch 'Done' -Quiet))) {
+              throw "LibreCAD.exe dxf2png wrote nothing to the redirected stderr; Qt's messages went elsewhere."
+            }
+            Write-Host "Converted $($sample.Name) to PNG"
+
+          } finally {
+            try {
+              Get-AppxPackage -Name $identityName | ForEach-Object { Remove-AppxPackage -Package $_.PackageFullName }
+            } catch { Write-Warning "Could not unregister ${identityName}: $_" }
+            try {
+              if (Test-Path -LiteralPath $staged) { Remove-Item -LiteralPath $staged -Recurse -Force }
+            } catch { Write-Warning "Could not remove the staged package: $_" }
           }
-          Write-Host "Converted $($sample.Name) to PNG"
-
-          Remove-AppxPackage -Package $installed.PackageFullName
-          Remove-Item -LiteralPath $staged -Recurse -Force
         # Windows PowerShell, not pwsh: the Appx module is built on WinRT and
         # fails to load in PowerShell 7 with 0x80131539.
         shell: powershell
+
+      - name: Upload MSIX GUI captures
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: winMsixGuiCaptures
+          path: msix-gui/*.png
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Windows App Certification Kit
         run: |
