@@ -4493,6 +4493,21 @@ if (BUILD_TESTS)
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS spline-mirror TIMEOUT 120)
+        add_test(NAME librecad_spline_small_gap_tests
+            COMMAND $<TARGET_FILE:librecad_spline_mirror_tests>
+                "[stroke-small-gap]" --reporter compact --warn NoAssertions)
+        add_test(NAME librecad_spline_r12_small_gap_tests
+            COMMAND $<TARGET_FILE:librecad_dxf_closed_spline_tests>
+                "[stroke-small-gap]" --reporter compact --warn NoAssertions)
+        add_test(NAME librecad_spline_explode_component_tests
+            COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
+                "[spline][explode][components],[lc-offsetcurve][f-actions][explode]"
+                --reporter compact --warn NoAssertions)
+        set_tests_properties(librecad_spline_small_gap_tests
+            librecad_spline_r12_small_gap_tests librecad_spline_explode_component_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS spline-components TIMEOUT 120)
         add_test(NAME librecad_spline_wrapped_weights_tests
             COMMAND $<TARGET_FILE:librecad_spline_mirror_tests>
                 "[RS_Spline][wrapped][malformed-weights]" --reporter compact)

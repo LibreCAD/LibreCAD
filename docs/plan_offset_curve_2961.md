@@ -33,10 +33,10 @@ the product as implemented. The numbered gates track the remaining work.
 
 | Snapshot | Verified revision | Role |
 | --- | --- | --- |
-| Current code and test candidate | `406eb6f474c7d3061308c3a016b2092f201d0c8d` | Published deferred spline retirement after linear-dimension staging, the small-gap fix and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
+| Current code and test candidate | `3b87b1de8d8ab226b3031616ef39644351d34412` | Published component-aware Explode after deferred spline retirement, dimension staging and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
 
 
-The latest published plan-entry head was `5773baf38d12583f5ee7fbbbf5c9e0753be54588`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
+The latest published plan-entry head was `3b87b1de8d8ab226b3031616ef39644351d34412`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
 
 The machine-readable validation inventory is preserved in the separate
 [inventory fixture][inventory]. The local inventory runner defaults to this
@@ -277,7 +277,7 @@ commit and receipt fields.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the current published code/test candidate is `406eb6f474c7d3061308c3a016b2092f201d0c8d`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the current published code/test candidate is `3b87b1de8d8ab226b3031616ef39644351d34412`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
 | B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b and A3.a are qualified; record A1.b/c before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
@@ -584,7 +584,7 @@ alone does not close D.3, D.4, D.5 or D.6. The independent replacement and
 allocation-failure CTests also pass 2/2 on `ab58dd898`; log SHA-256
 `7bfdabff48452043f928d6e870b513559bf98c5e22833a3bc565d9bdb36e5451`.
 
-**Explode component integration:** the combined action now samples ordinary
+**Explode component integration:** `3b87b1de8d8ab226b3031616ef39644351d34412` samples ordinary
 and native spline spans separately at real full-knot gaps, validates exact
 closed seams, presents component previews without a bounding-box substitute,
 and stages all output before changing the batch. It supports two-point Spline
@@ -610,6 +610,17 @@ Changed action implementation, header and test source hashes are
 The shared tiny closed-polyline reopen defect, nonplanar file support, hatch
 component handling, close-knot evaluation and final-platform checks remain open.
 This slice does not close an additional milestone or cached-dimension step.
+
+**Component test registration:** the integration CTest lane now selects
+small-gap display, R12 refusal and Explode component cases explicitly, with
+nonzero-assertion checks. The same three registered tests pass 3/3 in both
+Release and ASan/UBSan on the combined local code; sanitizer leak detection was
+disabled. CMake source SHA-256
+`36ef996a8cbcfa18180a74e5ded761aac04c5ef9a4c9ef6e89d1b107a2195300`;
+Release and sanitizer CTest logs SHA-256
+`d501e08b9f24f78710a599eb9c2f86e249557f1544be8ff392e1104a30d654aa` and
+`220cbc247da123e9d94ad1c04b8c1a41c5b5f035b0535ec176cf75a116`.
+Linux and Windows CI outcomes for the final candidate remain under F2.
 
 **Retained font and refresh boundary:** an isolated translation-only glyph
 prototype retained stale and intentionally hidden display through source/font
