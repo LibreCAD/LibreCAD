@@ -7,7 +7,12 @@
 #include <QFile>
 #include <QIcon>
 #include <QImage>
+#include <QMenu>
+#include <QPainter>
 #include <QPalette>
+#include <QScopedPointer>
+#include <QStyle>
+#include <QStyleFactory>
 #include <QToolButton>
 #include <QWindow>
 #include <QtTest>
@@ -44,6 +49,36 @@ int countPixels(const QImage& image, bool green) {
             if (green ? c.green() > 180 && c.red() < 40 && c.blue() < 180
                       : c.red() > 180 && c.green() > 180 && c.blue() > 180)
                 ++count;
+        }
+    }
+    return count;
+}
+
+int darkDetailsNextToGreen(const QImage& image) {
+    int count = 0;
+    for (int y = 0; y < image.height(); ++y) {
+        for (int x = 0; x < image.width(); ++x) {
+            const QColor detail = QColor::fromRgba(image.pixel(x, y));
+            // Exclude transparent pixels and the #1e1e1e background fill.
+            if (detail.alpha() < 200 || detail.red() >= 20 ||
+                detail.green() >= 20 || detail.blue() >= 20)
+                continue;
+            bool nextToGreen = false;
+            for (int dy = -3; dy <= 3 && !nextToGreen; ++dy) {
+                for (int dx = -3; dx <= 3; ++dx) {
+                    const int px = x + dx;
+                    const int py = y + dy;
+                    if (px < 0 || py < 0 || px >= image.width() || py >= image.height())
+                        continue;
+                    const QColor neighbor = QColor::fromRgba(image.pixel(px, py));
+                    if (neighbor.alpha() >= 200 && neighbor.red() < 40 &&
+                        neighbor.green() > 180 && neighbor.blue() < 180) {
+                        nextToGreen = true;
+                        break;
+                    }
+                }
+            }
+            if (nextToGreen) ++count;
         }
     }
     return count;
@@ -87,6 +122,19 @@ private slots:
         QCOMPARE(icon.pixmap(96, 96).toImage(), before);
     }
 
+    void darkIconsRetainLegibleDetailsOnGreen() {
+        QApplication::setPalette(paletteWithBackground(originalPalette, Qt::black, Qt::white));
+        for (const QString& name : {QString("polygonal_area"), QString("explode"),
+                                    QString("close"), QString("close_all")}) {
+            const QString path = ":/icons/" + name + ".svg";
+            const QImage image = LC_Icon::fromSvg(path).pixmap(96, 96).toImage();
+            QVERIFY2(!image.isNull(), qPrintable(path));
+            QVERIFY2(darkDetailsNextToGreen(image) > 5, qPrintable(path));
+            // The outer light portions remain legible against the dark UI.
+            QVERIFY2(countPixels(image, false) > 5, qPrintable(path));
+        }
+    }
+
     void sizeAndDisabledModeRemainRenderable() {
         QApplication::setPalette(paletteWithBackground(originalPalette, Qt::black, Qt::white));
         const QIcon icon = LC_Icon::fromSvg(":/icons/line_2p.svg");
@@ -126,6 +174,62 @@ private slots:
         QVERIFY(after != before);
         QVERIFY2(countPixels(after, false) > 0, "The action's light outline must be painted");
         QVERIFY2(countPixels(after, true) > 0, "The action's green accent must be painted");
+    }
+
+    void splitPaletteKeepsSharedActionVisible() {
+        const QIcon icon = LC_Icon::fromSvg(":/icons/line_2p.svg");
+        for (bool darkWindow : {false, true}) {
+            QPalette palette = paletteWithBackground(originalPalette,
+                darkWindow ? Qt::black : Qt::white, darkWindow ? Qt::white : Qt::black);
+            palette.setColor(QPalette::Button, darkWindow ? Qt::white : Qt::black);
+            palette.setColor(QPalette::ButtonText, darkWindow ? Qt::black : Qt::white);
+            QApplication::setPalette(palette);
+            const QIcon native(darkWindow ? ":/icons/dark/line_2p.svg" : ":/icons/line_2p.svg");
+            for (QIcon::Mode mode : {QIcon::Normal, QIcon::Disabled, QIcon::Active, QIcon::Selected}) {
+                const QImage original = native.pixmap(48, 48, mode).toImage().convertToFormat(QImage::Format_ARGB32);
+                const QImage outlined = icon.pixmap(48, 48, mode).toImage().convertToFormat(QImage::Format_ARGB32);
+                QCOMPARE(outlined.size(), original.size());
+                int haloPixels = 0;
+                for (int y = 0; y < outlined.height(); ++y) {
+                    for (int x = 0; x < outlined.width(); ++x) {
+                        const QColor c = QColor::fromRgba(outlined.pixel(x, y));
+                        if (!qAlpha(original.pixel(x, y)) && c.alpha() &&
+                            (darkWindow ? c.red() < 10 : c.red() > 245))
+                            ++haloPixels;
+                    }
+                }
+                QVERIFY2(haloPixels > 0, "A shared action needs an outline for the opposite background");
+            }
+
+            // QIcon::paint is a separate engine entry point from QIcon::pixmap.
+            QImage painted(48, 48, QImage::Format_ARGB32);
+            painted.fill(Qt::transparent);
+            QPainter painter(&painted);
+            icon.paint(&painter, painted.rect());
+            painter.end();
+            QVERIFY(countPixels(painted, true) > 0);
+            QVERIFY(countPixels(painted, false) > 0);
+            QVERIFY(darkDetailsNextToGreen(painted) > 0);
+
+            QScopedPointer<QStyle> style(QStyleFactory::create("Fusion"));
+            QVERIFY(!style.isNull());
+            QToolButton button;
+            QAction action(&button);
+            action.setText("Line");
+            action.setIcon(icon);
+            button.setStyle(style.data());
+            button.setDefaultAction(&action);
+            button.setIconSize(QSize(24, 24));
+            button.resize(48, 48);
+            QMenu menu;
+            menu.setStyle(style.data());
+            menu.addAction(&action);
+            button.show();
+            menu.show();
+            QApplication::processEvents();
+            QVERIFY(countPixels(button.grab().toImage(), true) > 0);
+            QVERIFY(countPixels(menu.grab().toImage(), true) > 0);
+        }
     }
 
     void highDpiPixmapUsesWindowScale() {

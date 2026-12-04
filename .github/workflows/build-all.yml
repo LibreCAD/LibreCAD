@@ -385,10 +385,26 @@ jobs:
           cd /d "%RUNNER_TEMP%\dark-icon-tests"
           "%LC_ICON_TEST_QT%\bin\qmake.exe" "%GITHUB_WORKSPACE%\librecad\src\main\tests\dark_icon_tests.pro" "CONFIG+=release" "CONFIG-=debug" "CONFIG-=debug_and_release" || exit /b 1
           nmake || exit /b 1
-          set QT_QPA_PLATFORM=offscreen
-          dark_icon_tests.exe || exit /b 1
-          set QT_SCALE_FACTOR=2
-          dark_icon_tests.exe || exit /b 1
+          rem Verify the test actually executed: Qt can send test output to
+          rem a file even when a Windows runner has no attached console.
+          set "QT_QPA_PLATFORM=offscreen"
+          for %%S in (1 2) do (
+            set "QT_SCALE_FACTOR=%%S"
+            dark_icon_tests.exe -o "offscreen-%%S.txt,txt" || exit /b 1
+            type "offscreen-%%S.txt" || exit /b 1
+            findstr /c:"PASS   : DarkIconTests::toolButtonRepaintsExistingAction()" "offscreen-%%S.txt" >nul || exit /b 1
+            findstr /c:"0 failed, 0 skipped" "offscreen-%%S.txt" >nul || exit /b 1
+          )
+          rem Exercise the reporter's platform and style with a real Qt
+          rem Windows platform plugin. The tests set the palette explicitly.
+          set "QT_QPA_PLATFORM=windows"
+          for %%S in (1 2) do (
+            set "QT_SCALE_FACTOR=%%S"
+            dark_icon_tests.exe -platform windows:darkmode=2 -style fusion -o "windows-%%S.txt,txt" || exit /b 1
+            type "windows-%%S.txt" || exit /b 1
+            findstr /c:"PASS   : DarkIconTests::toolButtonRepaintsExistingAction()" "windows-%%S.txt" >nul || exit /b 1
+            findstr /c:"0 failed, 0 skipped" "windows-%%S.txt" >nul || exit /b 1
+          )
 
       - name: Install boost
         shell: bash
@@ -610,7 +626,7 @@ jobs:
         continue-on-error: true
 
       - name: Upload App Certification Kit report
-        if: always() && github.event_name == 'push'
+        if: always()
         uses: actions/upload-artifact@v5
         with:
           name: winMsixWackReport

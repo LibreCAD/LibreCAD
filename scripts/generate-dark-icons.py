@@ -21,6 +21,21 @@ STYLE = re.compile(r"\bstyle\s*=\s*(?P<q>['\"])(?P<value>.*?)(?P=q)", re.I | re.
 DECLARATION = re.compile(r"(?P<prefix>(?:^|;)\s*(?P<name>fill|stroke|stop-color)\s*:\s*)(?P<value>[^;]+)", re.I)
 
 
+def edit_tag(text, element, tag_id, edit):
+    """Edit one known SVG element and fail if upstream artwork changes."""
+    pattern = rf'<{element}\b[^>]*\bid="{re.escape(tag_id)}"[^>]*>'
+    text, count = re.subn(pattern, lambda match: edit(match.group()), text, flags=re.S)
+    if count != 1:
+        raise ValueError(f"Expected one {element} with id {tag_id}; found {count}")
+    return text
+
+
+def replace_once(text, old, new):
+    if text.count(old) != 1:
+        raise ValueError(f"Expected one {old!r} in an icon element")
+    return text.replace(old, new, 1)
+
+
 def paint(value, name, filename):
     color = re.sub(r"\s+", "", value).lower()
     name = name.lower()
@@ -50,6 +65,28 @@ def generate(source):
 
     text = PAINT.sub(attribute, text)
     text = STYLE.sub(style, text)
+    if source.name == "polygonal_area.svg":
+        # The A is painted inside a bright-green shape, not on the palette.
+        text = edit_tag(text, "g", "text4254",
+                        lambda tag: replace_once(tag, "fill:#e6e6e6", "fill:#000000"))
+    if source.name == "explode.svg":
+        # The four X marks lie inside green nodes and need a dark stroke.
+        for tag_id in ("path10868", "path10870", "path10876", "path10878",
+                       "path10884", "path10886", "path10892", "path10894"):
+            text = edit_tag(text, "path", tag_id,
+                            lambda tag: replace_once(tag, "stroke:#e6e6e6", "stroke:#000000"))
+    if source.name in ("close.svg", "close_all.svg"):
+        # These green X shapes overlap green pages and extend onto the dark
+        # palette. A black keyline distinguishes the X from the page; a light
+        # outer halo keeps that keyline visible where it meets the palette.
+        ids = ("path10912",) if source.name == "close.svg" else ("path10912-5", "path10912-52")
+        for tag_id in ids:
+            def outlined(tag):
+                halo = replace_once(tag, f'id="{tag_id}"', f'id="{tag_id}-halo"')
+                halo = replace_once(halo, "fill:#00ff7f", "fill:none")
+                halo = replace_once(halo, "stroke-width:1.69333339", "stroke-width:3.69333339")
+                return halo + "\n" + replace_once(tag, "stroke:#e6e6e6", "stroke:#000000")
+            text = edit_tag(text, "path", tag_id, outlined)
     if source.name == "visible.svg":
         # The small white spot is the eye's specular highlight, not a background.
         def restore_highlight(match):
