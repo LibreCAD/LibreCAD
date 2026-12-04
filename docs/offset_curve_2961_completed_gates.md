@@ -347,6 +347,7 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 | `3232f6638a91dfc9bdd93bb720edf4961d297f06` | `90c8698a584f3f0483dd8cc313aaac6c43cb9685` | Docs: record preview and spline readiness evidence | 26/63 (41.3%) | 7/21 (33.3%) |
 | `817f711cfc6c0bd8bddfd8cd206ee2ff944632cc` | `3232f6638a91dfc9bdd93bb720edf4961d297f06` | Docs: detail span-local spline follow-up | 26/63 (41.3%) | 7/21 (33.3%) |
 | `760954aef17ebe90b9f639caeaede383f9e104ed` | `817f711cfc6c0bd8bddfd8cd206ee2ff944632cc` | Preserve small gaps in spline display and R12 export | 26/63 (41.3%) | 7/21 (33.3%) |
+| `ab58dd89874d2f8448c991d6baf2b58f9a4ace30` | `760954aef17ebe90b9f639caeaede383f9e104ed` | Classify replacement document domains without callbacks | 26/63 (41.3%) | 7/21 (33.3%) |
 
 ## Earlier progress procedure (superseded)
 

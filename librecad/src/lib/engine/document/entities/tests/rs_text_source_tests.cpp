@@ -10,12 +10,15 @@
 #include <memory>
 #include <array>
 #include <cfenv>
+#include <limits>
+#include <typeinfo>
 #include <unordered_map>
 #include <utility>
 #ifndef LC_TEXT_STATE_ONLY
 #include "rs_text.h"
 #include "rs_mtext.h"
 #include "rs_dimaligned.h"
+#include "rs_dimlinear.h"
 #include "rs_graphic.h"
 #include "lc_dimarrowblock.h"
 #include "lc_arrow_headclosed.h"
@@ -2043,6 +2046,115 @@ TEST_CASE("Aligned dimension stages stale definition and visible cache separatel
     CHECK(result->getDefinitionPoint()==RS_Vector(104,208));
     RS_Insert* glyph=nullptr;
     std::vector<RS_Entity*> pending{result.get()};
+    while (!pending.empty()&&!glyph) {
+        auto* entity=pending.back(); pending.pop_back();
+        glyph=dynamic_cast<RS_Insert*>(entity);
+        if (auto* container=dynamic_cast<RS_EntityContainer*>(entity))
+            for (auto* child:*container) if (child) pending.push_back(child);
+    }
+    REQUIRE(glyph); REQUIRE(glyph->getBlockForInsert()); CHECK(glyph->tryRefresh());
+}
+
+TEST_CASE("Linear dimension stages stale definition and retained cache independently",
+          "[text-source][dimension][linear][retained-translation]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    std::unique_ptr<RS_DimLinear> copied;
+    {
+        lc::test::SourceFonts fonts;
+        RS_Graphic graphic; graphic.initForNewDocument();
+        RS_DimensionData data;
+        data.definitionPoint={0,3}; data.middleOfText={5,3};
+        data.style=QStringLiteral("Standard"); data.text=QStringLiteral("<>");
+        data.m_dimStyleOverride=std::make_unique<LC_DimStyle>();
+        data.m_dimStyleOverride->extensionLine()->setLineTypeFirst("OverrideDash");
+        RS_DimLinear source(&graphic,data,{{0,0},{10,0},.3,.1});
+        source.setLayer(static_cast<RS_Layer*>(nullptr)); source.update();
+        source.getDimStyleOverride()->text()->setModifyCheckMode(LC_DimStyle::ModificationAware::UNSET);
+        source.getDimStyleOverride()->arc()->setModifyCheckMode(LC_DimStyle::ModificationAware::ALL);
+        REQUIRE(source.count()>0);
+        RS_MText* label=nullptr;
+        for (auto* child:source) if (!label) label=dynamic_cast<RS_MText*>(child);
+        REQUIRE(label); label->setText(QStringLiteral("AB\\P\\S1^2;C")); label->update();
+        source.calculateBorders();
+        const auto measurement=source.getMeasurement(); REQUIRE(measurement>0.);
+        const auto beforeLow=source.getMin(), beforeHigh=source.getMax();
+        source.setDefinitionPoint({100,200}); source.setExtensionPoint1({-4,9});
+        const auto first=source.getExtensionPoint1(), second=source.getExtensionPoint2();
+        const auto middle=source.getMiddleOfText();
+        const auto offset=RS_Vector{.25,.5};
+        copied=source.cloneRetainedTranslated(offset); REQUIRE(copied);
+        const auto exactPoint=[](const RS_Vector& actual, const RS_Vector& expected) {
+            CHECK(actual.valid == expected.valid);
+            CHECK(actual.x == expected.x); CHECK(actual.y == expected.y); CHECK(actual.z == expected.z);
+        };
+        CHECK(copied->getParent()==nullptr);
+        exactPoint(copied->getDefinitionPoint(), RS_Vector(100.25,200.5));
+        exactPoint(copied->getMiddleOfText(), middle+offset);
+        exactPoint(copied->getExtensionPoint1(), first+offset);
+        exactPoint(copied->getExtensionPoint2(), second+offset);
+        CHECK(copied->getAngle()==source.getAngle());
+        CHECK(copied->getOblique()==source.getOblique());
+        CHECK(copied->getMeasurement()==measurement);
+        CHECK(copied->getMin()==beforeLow+offset); CHECK(copied->getMax()==beforeHigh+offset);
+        REQUIRE(copied->getDimStyleOverride());
+        CHECK(copied->getDimStyleOverride()!=source.getDimStyleOverride());
+        CHECK(copied->getDimStyleOverride()->extensionLine()->lineTypeFirstRaw()=="OverrideDash");
+        CHECK(copied->getDimStyleOverride()->text()->getModifyCheckMode()==LC_DimStyle::ModificationAware::UNSET);
+        CHECK(copied->getDimStyleOverride()->arc()->getModifyCheckMode()==LC_DimStyle::ModificationAware::ALL);
+        REQUIRE(copied->count()==source.count());
+        for (int i=0; i<source.count(); ++i) {
+            const auto* before=source.entityAt(i); const auto* after=copied->entityAt(i);
+            REQUIRE(before); REQUIRE(after); CHECK(typeid(*before)==typeid(*after));
+            CHECK(after->getParent()==copied.get()); CHECK(after->getPen(false)==before->getPen(false));
+            if (const auto* line=dynamic_cast<const RS_Line*>(before)) {
+                auto* moved=dynamic_cast<const RS_Line*>(after); REQUIRE(moved);
+                exactPoint(moved->getStartpoint(),line->getStartpoint()+offset);
+                exactPoint(moved->getEndpoint(),line->getEndpoint()+offset);
+            }
+            if (const auto* text=dynamic_cast<const RS_MText*>(before)) {
+                auto* moved=dynamic_cast<const RS_MText*>(after); REQUIRE(moved);
+                exactPoint(moved->getInsertionPoint(),text->getInsertionPoint()+offset);
+            }
+        }
+        CHECK(source.getDefinitionPoint()==RS_Vector(100,200));
+        CHECK(source.getExtensionPoint1()==first);
+        CHECK(source.cloneRetainedTranslated({0,0}));
+        CHECK_FALSE(source.cloneRetainedTranslated({0,0,1}));
+        // The caller's budget is shared across aligned and linear dimensions.
+        RS_DimAligned aligned(&graphic, data, {{0,0},{10,0}});
+        aligned.setLayer(static_cast<RS_Layer*>(nullptr)); aligned.update();
+        RS_DimLinear::RetainedDimensionBudget shared; shared.dimensions=1;
+        auto firstStage=source.cloneRetainedTranslated({0,0}, shared);
+        REQUIRE(firstStage); CHECK(shared.dimensions==0);
+        const auto nodesLeft=shared.nodes, glyphNodesLeft=shared.glyphNodes;
+        CHECK_FALSE(aligned.cloneRetainedTranslated({0,0}, shared));
+        CHECK(shared.nodes==nodesLeft); CHECK(shared.glyphNodes==glyphNodesLeft);
+        shared.dimensions=1;
+        auto alignedStage=aligned.cloneRetainedTranslated({0,0}, shared);
+        REQUIRE(alignedStage); CHECK(shared.dimensions==0);
+        CHECK_FALSE(source.cloneRetainedTranslated({0,0}, shared));
+        RS_DimLinear::RetainedDimensionBudget budget; budget.dimensions=0;
+        CHECK_FALSE(source.cloneRetainedTranslated(offset,budget)); CHECK(budget.dimensions==0);
+        auto* unknown=new RS_Insert(&source,RS_InsertData{}); source.addEntity(unknown);
+        CHECK_FALSE(source.cloneRetainedTranslated(offset));
+        CHECK(source.entityAt(source.count()-1)==unknown);
+        CHECK(source.removeEntity(unknown));
+        struct DerivedLinear : RS_DimLinear { using RS_DimLinear::RS_DimLinear; };
+        DerivedLinear derived(&graphic,data,{{0,0},{10,0},.3,.1});
+        RS_DimLinear::RetainedDimensionBudget derivedBudget;
+        const auto remainingDimensions=derivedBudget.dimensions;
+        CHECK_FALSE(derived.cloneRetainedTranslated({0,0},derivedBudget));
+        CHECK(derivedBudget.dimensions==remainingDimensions);
+        source.setAngle(std::numeric_limits<double>::quiet_NaN());
+        CHECK_FALSE(source.cloneRetainedTranslated(offset));
+        source.setAngle(.3);
+        source.setOblique(std::numeric_limits<double>::infinity());
+        CHECK_FALSE(source.cloneRetainedTranslated(offset));
+        CHECK(std::isinf(source.getOblique()));
+    }
+    REQUIRE(copied); CHECK(copied->getDefinitionPoint()==RS_Vector(100.25,200.5));
+    RS_Insert* glyph=nullptr; std::vector<RS_Entity*> pending{copied.get()};
     while (!pending.empty()&&!glyph) {
         auto* entity=pending.back(); pending.pop_back();
         glyph=dynamic_cast<RS_Insert*>(entity);

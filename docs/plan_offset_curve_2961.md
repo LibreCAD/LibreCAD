@@ -33,10 +33,10 @@ the product as implemented. The numbered gates track the remaining work.
 
 | Snapshot | Verified revision | Role |
 | --- | --- | --- |
-| Current code and test candidate | `760954aef17ebe90b9f639caeaede383f9e104ed` | Published small-gap display and R12 fix after shared aligned-dimension staging and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
+| Current code and test candidate | `ab58dd89874d2f8448c991d6baf2b58f9a4ace30` | Published replacement preparation after the small-gap display and R12 fix and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
 
 
-The latest published plan-entry head was `760954aef17ebe90b9f639caeaede383f9e104ed`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
+The latest published plan-entry head was `ab58dd89874d2f8448c991d6baf2b58f9a4ace30`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
 
 The machine-readable validation inventory is preserved in the separate
 [inventory fixture][inventory]. The local inventory runner defaults to this
@@ -277,7 +277,7 @@ commit and receipt fields.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the current published code/test candidate is `760954aef17ebe90b9f639caeaede383f9e104ed`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the current published code/test candidate is `ab58dd89874d2f8448c991d6baf2b58f9a4ace30`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
 | B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b and A3.a are qualified; record A1.b/c before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
@@ -478,7 +478,7 @@ tree; exact final-candidate platform checks remain under F2. Explode and hatch
 still require component-aware handling, and the separate close-knot and
 high-origin limitations remain open.
 
-**Replacement preparation:** document selection domains are now classified
+**Replacement preparation:** `ab58dd89874d2f8448c991d6baf2b58f9a4ace30` classifies document selection domains
 by their actual C++ type before retirement, without calling overridable
 `isDocument()` methods or assuming an arbitrary entity is a document. The
 baseline synthetic test invoked those methods unexpectedly (log SHA-256
@@ -539,6 +539,28 @@ thaw. Newly added observer cases were not compiled or run. Visibility provenance
 must cover nested descendants and direct flag edits while frozen; the flattened
 flags alone cannot distinguish intrinsic hiding from inherited hiding. The draft
 remains unshipped and earns no credit.
+
+**Linear-dimension retained staging:** exact `RS_DimLinear` now shares the
+aligned subtype's isolated XY-translation staging and caller-owned budget,
+retaining subtype angles, measurement, override modes, definition and stale
+visible children without regeneration. The focused linear case passes 136
+assertions; full `[text-source]` passes 3,056 / 34 in both Release and
+ASan/UBSan. Four registered text, replacement, replacement-failure and spline
+CTests pass; leak detection was disabled for sanitizer runs. Release full and
+focused, sanitizer full, and CTest log SHA-256 are
+`f5b03302ebce20d50c97e244ff3bfa3233ca9b95a873cc439124d3e0f9abf254`,
+`e76893c2d3a97f4a4d7e10c49e9f6988d9ffd328b571395767f2b2e5dba6e539`,
+`00a99e396d74a5122a2b0b5d15c0b1f7b612df26538f3aefa24c8683afe2d768`, and
+`ce1fb76a43ff13fe2855907c2771070547bf03f3bee27bd6dd411912005e70b9`.
+The changed aligned implementation, linear implementation and test files have
+SHA-256 `d5a0e7016e9f070fd87a5ae362861c34c0863dcca28420ac62cc2a9986ac0e6b`,
+`a253ab57b0fb5bb52c4ac814bdc932070221b5952d55be68146749c89b938220`, and
+`7922100f5c817beb1ed0e597102d210209e0d2cbbc8b681182cf285c9a3edce7`.
+Explicit layers/handles, other transforms, inherited appearance, destination
+resources, reflow and batch copy/paste are still unqualified; this primitive
+alone does not close D.3, D.4, D.5 or D.6. The independent replacement and
+allocation-failure CTests also pass 2/2 on `ab58dd898`; log SHA-256
+`7bfdabff48452043f928d6e870b513559bf98c5e22833a3bc565d9bdb36e5451`.
 
 **Next cached-dimension integration handoff:** `efba21d9284e82b1c8f20fb04f647836f93c00df` implements the isolated aligned-dimension XY-only staging prerequisite with a no-children shell, retained measurement/override and independently staged children. Extend only after its remaining scope is qualified: other subclasses and transforms, inherited appearance and resource transfer remain unsupported. Multiple retained labels now share one dimension-wide budget in `105d4f94797da048b413ad134e78cdc6d1da46ae`; the caller-owned budget in `c3df464b829d72616a42509ea4fba8cb82dcbb83` can span dimensions, but copy/paste has not yet threaded it through the batch. The font source lists belong to the text subtree, not the drawing's block table: extend inspector, dependency discovery and remapping with typed MText handling before integration, since `remapDisabledCache()` otherwise rebinds every INSERT to the destination drawing list. Preserve floating-point step order and admit only the qualified XY sequence. Resolve inherited text pen/layer, style and subtype fallback, overrides, fonts, linetypes and custom arrow blocks before source closure. Keep the existing conservative table/batch guard until dependency publication, reentry and rollback are qualified. Exercise stale definition versus visible children, source and clipboard destruction, style collisions, failure/retry and independent siblings. This work does not yet close D.3, D.4 or D.6.
 

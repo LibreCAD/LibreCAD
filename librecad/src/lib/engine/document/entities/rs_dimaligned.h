@@ -81,6 +81,7 @@ public:
         std::size_t glyphPreviewBytes = 8 * 1024 * 1024;
         std::size_t glyphLookupWork = 16 * 1024 * 1024;
     };
+
     /** Stage an isolated retained-cache XY translation without regeneration.
      * Exact RS_DimAligned and supported exact children only; explicit layers,
      * external handles, deleted/cyclic ancestors, unsupported math modes and
@@ -134,6 +135,9 @@ public:
     void getDimPoints(RS_Vector& dimP1, RS_Vector& dimP2) const;
 
 private:
+    friend class RS_DimLinear;
+    [[nodiscard]] static std::unique_ptr<RS_Dimension> cloneRetainedTranslatedCommon(
+        const RS_Dimension& source, const RS_Vector& offset, RetainedDimensionBudget& budget);
     RS_DimAligned(const RS_DimAligned& other, bool copyChildren);
 protected:
     double doGetDistanceToPoint(const RS_Vector& coord, RS_Entity** entity, RS2::ResolveLevel level, double solidDist) const override;

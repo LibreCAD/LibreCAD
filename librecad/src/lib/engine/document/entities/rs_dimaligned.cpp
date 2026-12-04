@@ -36,6 +36,7 @@
 #include <typeinfo>
 #include <unordered_set>
 
+#include "rs_dimlinear.h"
 #include "rs_arc.h"
 #include "rs_circle.h"
 #include "rs_point.h"
@@ -111,6 +112,12 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(const RS_V
 
 std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(
         const RS_Vector& offset, RetainedDimensionBudget& budget) const {
+    auto result = cloneRetainedTranslatedCommon(*this, offset, budget);
+    return std::unique_ptr<RS_DimAligned>(static_cast<RS_DimAligned*>(result.release()));
+}
+
+std::unique_ptr<RS_Dimension> RS_DimAligned::cloneRetainedTranslatedCommon(
+        const RS_Dimension& source, const RS_Vector& offset, RetainedDimensionBudget& budget) {
 #if defined(__FAST_MATH__) || defined(_M_FP_FAST) || \
     (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0) || \
     !defined(FLT_EVAL_METHOD) || FLT_EVAL_METHOD != 0
@@ -122,19 +129,19 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(
 #else
     return {};
 #endif
-    if (typeid(*this) != typeid(RS_DimAligned) || !isOwner() || !offset.valid || offset.z != 0. ||
-        !std::isfinite(offset.x) || !std::isfinite(offset.y) || !std::isfinite(offset.z) || size() > 65536) return {};
+    if ((typeid(source) != typeid(RS_DimAligned) && typeid(source) != typeid(RS_DimLinear)) || !source.isOwner() || !offset.valid || offset.z != 0. ||
+        !std::isfinite(offset.x) || !std::isfinite(offset.y) || !std::isfinite(offset.z) || source.size() > 65536) return {};
     try {
         auto remaining = budget;
         if (remaining.dimensions == 0) return {};
         const std::size_t nodeLimit = std::min(std::size_t{65536}, remaining.nodes);
         const std::size_t vertexLimit = std::min(std::size_t{65536}, remaining.arrowVertices);
         const std::size_t styleLimit = std::min(std::size_t{1048576}, remaining.styleUnits);
-        if (size() > nodeLimit) return {};
+        if (source.size() > nodeLimit) return {};
         // Detaching must not resurrect an entity whose source ancestor is in
         // the undo list. Bound the walk and reject parent cycles explicitly.
         std::unordered_set<const RS_Entity*> ancestors;
-        for (const RS_Entity* ancestor=this; ancestor; ancestor=ancestor->getParent()) {
+        for (const RS_Entity* ancestor=&source; ancestor; ancestor=ancestor->getParent()) {
             if (ancestors.size()>=256 || !ancestors.insert(ancestor).second ||
                 ancestor->getFlag(RS2::FlagDeleted)) return {};
         }
@@ -144,9 +151,9 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(
                 !e.fullVisualStyleHandle() && !e.faceVisualStyleHandle() && !e.edgeVisualStyleHandle() &&
                 !e.xDictHandle() && !e.sourceHandle() && !e.ownerLineage() && e.userDefVarCount() == 0;
         };
-        if (!admit(*this) || !std::isfinite(m_dimGenericData.angle) ||
-            !std::isfinite(m_dimGenericData.horizontalAxisDirection) ||
-            !std::isfinite(m_dimGenericData.lineSpacingFactor) || !std::isfinite(m_dimMeasurement)) return {};
+        if (!admit(source) || !std::isfinite(source.m_dimGenericData.angle) ||
+            !std::isfinite(source.m_dimGenericData.horizontalAxisDirection) ||
+            !std::isfinite(source.m_dimGenericData.lineSpacingFactor) || !std::isfinite(source.m_dimMeasurement)) return {};
         // LC_DimStyle::copyTo copies these eleven QString fields; its cached
         // TextPattern objects are not copied, and it has no dynamic vectors.
         // Charge all copied code units before the override's deep copy.
@@ -156,11 +163,11 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(
             if (count>remainingStyleUnits) return false;
             remainingStyleUnits-=count; return true;
         };
-        if (!chargeString(m_dimGenericData.text)||!chargeString(m_dimGenericData.style)) return {};
-        if (const auto* style=getDimStyleOverride()) {
+        if (!chargeString(source.m_dimGenericData.text)||!chargeString(source.m_dimGenericData.style)) return {};
+        if (const auto* style=source.getDimStyleOverride()) {
             if (!style->trySnapshotRawResourceNames(remainingStyleUnits)) return {};
         }
-        const auto lo = getMin(), hi = getMax();
+        const auto lo = source.getMin(), hi = source.getMax();
         if (!lo.valid || !hi.valid || !std::isfinite(lo.x) || !std::isfinite(lo.y) ||
             !std::isfinite(hi.x) || !std::isfinite(hi.y) || lo.x > hi.x || lo.y > hi.y) return {};
         double scale = std::max(hi.x-lo.x, hi.y-lo.y);
@@ -173,7 +180,7 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(
                 t==typeid(LC_ArrowIntegral) || t==typeid(LC_ArrowNone) || t==typeid(LC_ArrowTick);
         };
         std::size_t remainingVertices=vertexLimit;
-        std::size_t remainingNodes=nodeLimit-size();
+        std::size_t remainingNodes=nodeLimit-source.size();
         const auto scanTextFeatures = [&](const RS_MText& text) {
             struct Item { const RS_Entity* entity; unsigned depth; };
             std::vector<Item> pending;
@@ -209,9 +216,9 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(
             return true;
         };
         std::unordered_set<const RS_Entity*> directChildren;
-        for (const auto* child : *this) {
+        for (const auto* child : source) {
             if (!child || !directChildren.insert(child).second ||
-                child->getParent() != this || !admit(*child)) return {};
+                child->getParent() != &source || !admit(*child)) return {};
             const auto& type = typeid(*child);
             if (type == typeid(RS_Line)) {
                 const auto& line = static_cast<const RS_Line&>(*child);
@@ -258,8 +265,12 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(
         // Definition points can intentionally be stale relative to the cache.
         // Include their separations so a wide display cannot hide distortion
         // of a tiny measured span.
-        const auto definition=getDefinitionPoint(), text=getMiddleOfText();
-        const auto first=getExtensionPoint1(), second=getExtensionPoint2();
+        const auto definition=source.getDefinitionPoint(), text=source.getMiddleOfText();
+        const auto* aligned = dynamic_cast<const RS_DimAligned*>(&source);
+        const auto* linear = dynamic_cast<const RS_DimLinear*>(&source);
+        if (linear && (!std::isfinite(linear->getAngle()) || !std::isfinite(linear->getOblique()))) return {};
+        const auto first=aligned ? aligned->getExtensionPoint1() : linear->getExtensionPoint1();
+        const auto second=aligned ? aligned->getExtensionPoint2() : linear->getExtensionPoint2();
         const RS_Vector points[]{definition,text,first,second};
         for (const auto& p:points)
             if (!p.valid||!std::isfinite(p.x)||!std::isfinite(p.y)||!std::isfinite(p.z)) return {};
@@ -287,18 +298,20 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(
                 (a.x==b.x||a.x+offset.x!=b.x+offset.x)&&
                 (a.y==b.y||a.y+offset.y!=b.y+offset.y);
         };
-        if (!point(definition)||!point(text)||!point(first)||!point(second)||!bounds(*this)) return {};
+        if (!point(definition)||!point(text)||!point(first)||!point(second)||!bounds(source)) return {};
         for (std::size_t i=0;i<4;++i) for (std::size_t j=i+1;j<4;++j) {
             const auto& a=points[i]; const auto& b=points[j];
             if ((a.x!=b.x||a.y!=b.y||a.z!=b.z) &&
                 a.x+offset.x==b.x+offset.x && a.y+offset.y==b.y+offset.y && a.z==b.z) return {};
         }
         const bool identity=offset.x==0. && offset.y==0.;
-        auto result=std::unique_ptr<RS_DimAligned>(new RS_DimAligned(*this,false));
+        std::unique_ptr<RS_Dimension> result;
+        if (aligned) result.reset(new RS_DimAligned(*aligned,false));
+        else result.reset(new RS_DimLinear(*linear,false));
         // Ordinary LC_DimStyle copies currently use their default merge
         // modes. Retained staging also preserves each source mode, without
         // changing normal dimension/style copy semantics elsewhere.
-        if (const auto* before=getDimStyleOverride()) {
+        if (const auto* before=source.getDimStyleOverride()) {
             auto* after=result->getDimStyleOverride();
             if (!after) return {};
             const auto copyMode=[](const LC_DimStyle::ModificationAware* from,
@@ -324,13 +337,19 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(
         result->setParent(nullptr);
         if (!identity) {
             result->setDefinitionPoint(definition+offset); result->setMiddleOfText(text+offset);
-            result->setExtensionPoint1(first+offset); result->setExtensionPoint2(second+offset);
+            if (aligned) {
+                auto& typed = static_cast<RS_DimAligned&>(*result);
+                typed.setExtensionPoint1(first+offset); typed.setExtensionPoint2(second+offset);
+            } else {
+                auto& typed = static_cast<RS_DimLinear&>(*result);
+                typed.setExtensionPoint1(first+offset); typed.setExtensionPoint2(second+offset);
+            }
         }
         const bool autoBorders=result->getAutoUpdateBorders();
         result->setAutoUpdateBorders(false);
         RS_MText::RetainedGlyphBudget glyphBudget{remaining.glyphNodes, remaining.glyphTextUnits,
             remaining.glyphPreviewBytes, remaining.glyphLookupWork};
-        for (const auto* child : *this) {
+        for (const auto* child : source) {
             if (!bounds(*child)) return {};
             const auto& type=typeid(*child);
             std::unique_ptr<RS_Entity> clone;
