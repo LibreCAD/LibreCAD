@@ -33,12 +33,18 @@
 #include <utility>
 #include <vector>
 
+#include <QPainterPath>
+
 #include "lc_splinepoints.h"
 #include "lc_splinemidpoint.h"
 #include "lc_parabola.h"
 #include "rs_vector.h"
 
 using Catch::Approx;
+
+double drawPatternQuad(const std::vector<double>& pattern, int count, double offset,
+                       QPainterPath& path, const RS_Vector& start,
+                       const RS_Vector& control, const RS_Vector& end);
 
 namespace {
 bool near(const RS_Vector& a, const RS_Vector& b, const double tol = 1e-12) {
@@ -678,6 +684,184 @@ TEST_CASE("Quadratic spline length and arc midpoint include the third coordinate
         CHECK(middle.x == Approx(expected.x).margin(1e-8));
         CHECK(middle.z == Approx(expected.z).margin(1e-8));
         CHECK(distance == Approx(0.).margin(1e-8));
+    }
+}
+
+TEST_CASE("Quadratic arc length is scale invariant for curved XYZ geometry",
+          "[spline][LC_SplinePoints][length][xyz][scale]") {
+    // Independent Simpson integration of B'(t)=(2+2t, 2-4t, 4-4t),
+    // followed by bisection of its accumulated arc length.
+    const auto integral = [](double end) {
+        constexpr int steps = 8192;
+        const double h = end / steps;
+        const auto speed = [](double t) {
+            return std::hypot(std::hypot(2. + 2.*t, 2. - 4.*t), 4. - 4.*t);
+        };
+        double sum = speed(0.) + speed(end);
+        for (int i = 1; i < steps; ++i) sum += (i % 2 ? 4. : 2.) * speed(i*h);
+        return sum*h/3.;
+    };
+    const double expectedLength = integral(1.);
+    double low = 0., high = 1.;
+    for (int i = 0; i < 48; ++i) {
+        const double mid = (low + high)*.5;
+        if (integral(mid) < expectedLength*.5) low = mid; else high = mid;
+    }
+    const double t = (low + high)*.5;
+    const RS_Vector expected{2.*t + t*t, 2.*t*(1. - t), 4.*t - 2.*t*t};
+    for (double scale : {1e-100, 1e-8, 1., 1e80, 1e150}) {
+        CAPTURE(scale);
+        const auto spline = fromControlPoints({{0,0,0}, {scale,scale,2*scale}, {3*scale,0,2*scale}});
+        CHECK(spline.getLength()/scale == Approx(expectedLength).epsilon(1e-12));
+        double distance = -1.;
+        const auto middle = spline.getNearestMiddle(expected*scale, &distance, 1);
+        REQUIRE(middle.valid);
+        CHECK(middle.x/scale == Approx(expected.x).epsilon(1e-10));
+        CHECK(middle.y/scale == Approx(expected.y).epsilon(1e-10));
+        CHECK(middle.z/scale == Approx(expected.z).epsilon(1e-10));
+    }
+}
+
+TEST_CASE("Quadratic arc length handles near-turnarounds and extreme coordinates",
+          "[spline][LC_SplinePoints][length][xyz][scale]") {
+    SECTION("independent quadrature near a turnaround") {
+        for (double bend : {1e-2, 1e-4, 1e-6, 1e-8}) {
+            constexpr int steps = 262144;
+            const auto speed = [bend](double t) { return std::hypot(2.-4.*t, 2.*bend*t); };
+            double sum = speed(0.) + speed(1.);
+            for (int i = 1; i < steps; ++i)
+                sum += (i % 2 ? 4. : 2.) * speed(double(i)/steps);
+            const double expected = sum/(3.*steps);
+            for (double scale : {1e-100, 1., 1e100}) {
+                CAPTURE(bend, scale);
+                const auto spline = fromControlPoints({{0,0}, {scale,0}, {0,bend*scale}});
+                CHECK(spline.getLength()/scale == Approx(expected).epsilon(2e-11));
+            }
+        }
+    }
+    SECTION("noncentral narrow bend does not fool quadrature agreement") {
+        // 100-digit analytic integral for the exact binary64 controls below.
+        const auto spline = fromControlPoints({{0,0}, {-.025,5e-7}, {.45,1e-6}});
+        CHECK(spline.getLength() == Approx(.4525000000134851562649755797623621).epsilon(2e-15));
+    }
+    SECTION("inverse arc length before a near-turnaround") {
+        for (double bend : {1e-2, 1e-4, 1e-6}) {
+            const auto integral = [bend](double end, int steps) {
+                const double h = end/steps;
+                const auto speed = [bend](double t) { return std::hypot(2.-4.*t, 2.*bend*t); };
+                double sum = speed(0.) + speed(end);
+                for (int i = 1; i < steps; ++i)
+                    sum += (i % 2 ? 4. : 2.) * speed(i*h);
+                return sum*h/3.;
+            };
+            const double third = integral(1., 262144)/3.;
+            double low = 0., high = .5;
+            for (int i = 0; i < 44; ++i) {
+                const double mid = (low+high)*.5;
+                if (integral(mid, 4096) < third) low = mid; else high = mid;
+            }
+            const double t = (low+high)*.5;
+            for (double scale : {1e-8, 1., 1e80}) {
+                CAPTURE(bend, scale);
+                const auto spline = fromControlPoints({{0,0}, {scale,0}, {0,bend*scale}});
+                const RS_Vector expected{2.*t*(1.-t)*scale, bend*t*t*scale};
+                const auto point = spline.getNearestMiddle(expected, nullptr, 2);
+                REQUIRE(point.valid);
+                CHECK(point.x/scale == Approx(expected.x/scale).epsilon(2e-9));
+                CHECK(point.y/scale == Approx(expected.y/scale).epsilon(2e-9));
+            }
+        }
+    }
+    SECTION("represented increments survive a high origin") {
+        const double origin = 1e16, scale = 8.;
+        const auto local = fromControlPoints({{0,0}, {scale,scale}, {3*scale,0}});
+        const auto translated = fromControlPoints({{origin,origin}, {origin+scale,origin+scale},
+                                                   {origin+3*scale,origin}});
+        CHECK(translated.getLength() == Approx(local.getLength()).epsilon(1e-14));
+    }
+    SECTION("subnormal finite length and unrepresentable length") {
+        const double tiny = std::numeric_limits<double>::denorm_min();
+        if (tiny != 0.) {
+            const auto spline = fromControlPoints({{0,0}, {tiny,0}, {0,0}});
+            CHECK(spline.getLength() == tiny);
+        }
+        const double large = std::numeric_limits<double>::max();
+        const auto spline = fromControlPoints({{-large,0}, {0,0}, {large,0}});
+        CHECK(std::isinf(spline.getLength()));
+    }
+}
+
+TEST_CASE("Quadratic arc-length callers handle nonrepresentable results",
+          "[spline][LC_SplinePoints][length][xyz][scale]") {
+    const double large = std::numeric_limits<double>::max();
+    SECTION("single and multi-segment midpoint refuse an infinite length") {
+        for (const auto& controls : {std::vector<RS_Vector>{{-large,0}, {0,0}, {large,0}},
+                                     std::vector<RS_Vector>{{-large,0}, {0,0}, {large,0}, {large,1}}}) {
+            const auto spline = fromControlPoints(controls);
+            REQUIRE(std::isinf(spline.getLength()));
+            double distance = -1.;
+            const auto point = spline.getNearestMiddle({0,0}, &distance, 2);
+            CHECK_FALSE(point.valid);
+            CHECK(distance == RS_MAXDOUBLE);
+        }
+    }
+    SECTION("finite high-origin midpoint stays inside its control hull") {
+        const auto spline = fromControlPoints({{large*.89,0}, {large*.90,0}, {large*.91,0}});
+        REQUIRE(std::isfinite(spline.getLength()));
+        const auto point = spline.getNearestMiddle({large*.90,0}, nullptr, 1);
+        REQUIRE(point.valid);
+        CHECK(std::isfinite(point.x));
+        CHECK(point.x/large == Approx(.90).epsilon(1e-14));
+    }
+    SECTION("rounded multi-segment steps refuse beyond the final segment") {
+        const double tiny = std::numeric_limits<double>::denorm_min();
+        if (tiny != 0.) {
+            const auto spline = fromControlPoints({{0,0}, {tiny,0}, {3*tiny,0}, {5*tiny,0}});
+            double distance = -1.;
+            const auto point = spline.getNearestMiddle({0,0}, &distance, 6);
+            CHECK_FALSE(point.valid);
+            CHECK(distance == RS_MAXDOUBLE);
+        }
+    }
+    SECTION("pattern refuses unrepresentable arc without changing path or offset") {
+        const std::vector<double> pattern{.25, -.25};
+        QPainterPath path;
+        path.moveTo(0,0);
+        path.lineTo(1,1);
+        const QPainterPath before(path);
+        CHECK(drawPatternQuad(pattern, 2, .1, path, {-large,0}, {0,0}, {large,0}) == .1);
+        CHECK(path == before);
+    }
+    SECTION("finite pattern keeps its existing path and reaches the endpoint") {
+        const std::vector<double> pattern{.25, -.25};
+        QPainterPath path;
+        path.moveTo(0,0);
+        const double offset = drawPatternQuad(pattern, 2, .1, path, {0,0}, {1,1}, {2,0});
+        CHECK(std::isfinite(offset));
+        CHECK(path.elementCount() > 1);
+        CHECK(path.currentPosition().x() == Approx(2.).margin(1e-12));
+        CHECK(path.currentPosition().y() == Approx(0.).margin(1e-12));
+    }
+    SECTION("successive quadratic segments preserve the dash offset and prefix") {
+        const std::vector<double> pattern{.25, -.25};
+        QPainterPath whole;
+        whole.moveTo(-1,0);
+        whole.lineTo(0,0);
+        QPainterPath split(whole);
+        const double wholeOffset = drawPatternQuad(pattern, 2, .1, whole, {0,0}, {1,1}, {2,0});
+        const double firstOffset = drawPatternQuad(pattern, 2, .1, split, {0,0}, {.5,.5}, {1,.5});
+        const int prefixCount = split.elementCount();
+        const QPainterPath prefix(split);
+        const double splitOffset = drawPatternQuad(pattern, 2, firstOffset, split, {1,.5}, {1.5,.5}, {2,0});
+        CHECK(splitOffset == Approx(wholeOffset).margin(1e-11));
+        REQUIRE(split.elementCount() > prefixCount);
+        for (int i = 0; i < prefixCount; ++i) {
+            CHECK(split.elementAt(i).x == prefix.elementAt(i).x);
+            CHECK(split.elementAt(i).y == prefix.elementAt(i).y);
+            CHECK(split.elementAt(i).type == prefix.elementAt(i).type);
+        }
+        CHECK(split.currentPosition().x() == Approx(2.).margin(1e-12));
+        CHECK(split.currentPosition().y() == Approx(0.).margin(1e-12));
     }
 }
 

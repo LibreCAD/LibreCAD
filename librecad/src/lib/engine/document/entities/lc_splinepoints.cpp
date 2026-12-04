@@ -207,7 +207,19 @@ namespace {
     }
 
     RS_Vector getQuadPoint(const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2, const double dt) {
-        return x1 * (1.0 - dt) * (1.0 - dt) + c1 * 2.0 * dt * (1.0 - dt) + x2 * dt * dt;
+        const RS_Vector point = x1 * (1.0 - dt) * (1.0 - dt) + c1 * 2.0 * dt * (1.0 - dt) + x2 * dt * dt;
+        if (finiteValidPoint(point) || dt < 0. || dt > 1. || !std::isfinite(dt) ||
+            !finiteValidPoint(x1) || !finiteValidPoint(c1) || !finiteValidPoint(x2)) return point;
+        // The polynomial form can overflow even when the point lies inside
+        // the finite control hull. De Casteljau with safe convex interpolation
+        // keeps opposite-sign subtraction and same-sign addition bounded.
+        const auto lerp = [dt](double a, double b) {
+            return std::signbit(a) == std::signbit(b)
+                ? a + (b-a)*dt : a*(1.-dt) + b*dt;
+        };
+        return {lerp(lerp(x1.x,c1.x), lerp(c1.x,x2.x)),
+                lerp(lerp(x1.y,c1.y), lerp(c1.y,x2.y)),
+                lerp(lerp(x1.z,c1.z), lerp(c1.z,x2.z))};
     }
 
     void strokeQuad(std::vector<RS_Vector>* plist, const RS_Vector& vx1, const RS_Vector& vc1, const RS_Vector& vx2, const int iSeg) {
@@ -252,175 +264,176 @@ namespace {
         return x1 * (1.0 - dt1) * (1.0 - dt2) + c1 * dt1 * (1.0 - dt2) + c1 * dt2 * (1.0 - dt1) + x2 * dt1 * dt2;
     }
 
-    double lenInt(const double x) {
-        // Issue #1610 : when x is negative and much smaller than -1E5, sqrt(1+x*x) is very close to -x, so
-        // brute force evaluation of x+y loses significant digits quickly when the absolute value of a negative
-        // x gets larger. when x+y is evaluated to be negative, log(x+y) will become meaningless.
-        // The solution, for negative x, when x+y may lose significant digits, evaluating log(x+y) as
-        //   log( y + x ) = log ((y^2 - x^2)/(y - x)) = - log(y - x)
-        const double y = std::sqrt(1 + x * x);
-        if (std::signbit(x)) {
-            return x * y - std::log(y - x);
-        }
-        return x * y + std::log(y + x);
-    }
+    // Represent the endpoint derivatives in units of an exact power of two.
+    // Subtract before scaling to retain small differences at a large origin;
+    // halve the operands only if a finite-coordinate difference overflows.
+    struct ScaledQuadSpeed {
+        double a[3]{};
+        double d[3]{};
+        int exponent = 0;
+        bool valid = false;
 
-    double getQuadLength(const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2, const double t1, const double t2) {
-        const RS_Vector xh1 = (c1 - x1) * 2.0;
-        const RS_Vector xh2 = (x2 - c1) * 2.0;
-        const RS_Vector xd1 = xh2 - xh1;
-        const RS_Vector xd2 = xh1;
-
-        const double dx1 = xd1.squared();
-        double dx2 = xd2.squared();
-        const double dx12 = xd1.x * xd2.x + xd1.y * xd2.y + xd1.z * xd2.z;
-        const double dDet = dx1 * dx2 - dx12 * dx12; // always >= 0 from Schwarz inequality
-
-        double dRes = 0.0;
-
-        if (dDet > RS_TOLERANCE) {
-            const double dA = std::sqrt(dDet);
-            const double v1 = (dx1 * t1 + dx12) / dA;
-            const double v2 = (dx1 * t2 + dx12) / dA;
-            dRes = (lenInt(v2) - lenInt(v1)) * dDet / 2.0 / dx1 / std::sqrt(dx1);
-        }
-        else {
-            if (dx1 < RS_TOLERANCE) {
-                dRes = std::sqrt(dx2) * (t2 - t1);
+        ScaledQuadSpeed(const RS_Vector& start, const RS_Vector& control, const RS_Vector& end) {
+            if (!finiteValidPoint(start) || !finiteValidPoint(control) || !finiteValidPoint(end)) return;
+            const double p[3]{start.x, start.y, start.z};
+            const double c[3]{control.x, control.y, control.z};
+            const double q[3]{end.x, end.y, end.z};
+            double first[3], second[3], maxDiff = 0.;
+            bool halve = false;
+            for (int i = 0; i < 3; ++i) {
+                first[i] = c[i] - p[i];
+                second[i] = q[i] - c[i];
+                halve = halve || !std::isfinite(first[i]) || !std::isfinite(second[i]);
             }
-            else {
-                dx2 = std::sqrt(dx1);
-                // The collinear speed is the absolute value of a linear
-                // function. Its sign may change at a turnaround.
-                const double u1 = dx2 * t1 + dx12 / dx2;
-                const double u2 = dx2 * t2 + dx12 / dx2;
-                if ((u1 >= 0.0 && u2 >= 0.0) || (u1 <= 0.0 && u2 <= 0.0)) {
-                    // On one side of the turnaround speed is linear; the
-                    // trapezoid avoids subtracting nearly equal squares.
-                    dRes = (t2 - t1) * (std::abs(u1) * 0.5 + std::abs(u2) * 0.5);
-                } else {
-                    dRes = (u2 * std::abs(u2) - u1 * std::abs(u1)) / (2.0 * dx2);
+            if (halve) {
+                for (int i = 0; i < 3; ++i) {
+                    first[i] = c[i]*.5 - p[i]*.5;
+                    second[i] = q[i]*.5 - c[i]*.5;
                 }
             }
-        }
-
-        return dRes;
-    }
-
-    double getQuadLengthDeriv(const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2, const double t2) {
-        const RS_Vector xh1 = (c1 - x1) * 2.0;
-        const RS_Vector xh2 = (x2 - c1) * 2.0;
-        const RS_Vector xd1 = xh2 - xh1;
-        const RS_Vector xd2 = xh1;
-
-        const double dx1 = xd1.squared();
-        double dx2 = xd2.squared();
-        const double dx12 = xd1.x * xd2.x + xd1.y * xd2.y + xd1.z * xd2.z;
-        const double dDet = dx1 * dx2 - dx12 * dx12; // always >= 0 from Schwarz inequality
-
-        double dRes = 0.0;
-
-        if (dDet > RS_TOLERANCE) {
-            const double dA = std::sqrt(dDet);
-            const double v2 = (dx1 * t2 + dx12) / dA;
-            const double v3 = v2 * v2;
-            const double v4 = 1.0 + v3;
-            const double v5 = std::sqrt(v4);
-            dRes = ((v2 + v5) / (v4 + v2 * v5) + (2.0 * v3 + 1.0) / v5) * dA / 2.0 / std::sqrt(dx1);
-        }
-        else {
-            if (dx1 < RS_TOLERANCE) {
-                dRes = std::sqrt(dx2);
+            for (int i = 0; i < 3; ++i)
+                maxDiff = std::max({maxDiff, std::abs(first[i]), std::abs(second[i])});
+            if (maxDiff == 0.) { valid = true; return; }
+            std::frexp(maxDiff, &exponent);
+            for (int i = 0; i < 3; ++i) {
+                a[i] = 2.*std::scalbn(first[i], -exponent);
+                d[i] = 2.*std::scalbn(second[i], -exponent) - a[i];
             }
-            else {
-                dx2 = std::sqrt(dx1);
-                dRes = std::abs(dx2 * t2 + dx12 / dx2);
-            }
+            if (halve) ++exponent;
+            valid = true;
         }
 
-        return dRes;
+        double speed(double t) const {
+            return std::hypot(std::hypot(std::fma(t, d[0], a[0]), std::fma(t, d[1], a[1])),
+                              std::fma(t, d[2], a[2]));
+        }
+
+        // Compare two independent Gauss-Legendre rules. Splitting at the
+        // minimum-speed point resolves a near-collinear turnaround efficiently.
+        double quadrature(double left, double right, int depth) const {
+            static constexpr double x8[]{.183434642495649805, .525532409916328986,
+                                         .796666477413626740, .960289856497536232};
+            static constexpr double w8[]{.362683783378361983, .313706645877887287,
+                                         .222381034453374471, .101228536290376259};
+            static constexpr double x16[]{.095012509837637440, .281603550779258913,
+                                          .458016777657227386, .617876244402643748,
+                                          .755404408355003034, .865631202387831744,
+                                          .944575023073232576, .989400934991649933};
+            static constexpr double w16[]{.189450610455068496, .182603415044923589,
+                                          .169156519395002538, .149595988816576733,
+                                          .124628971255533872, .095158511682492785,
+                                          .062253523938647893, .027152459411754095};
+            const double mid = (left + right)*.5, half = (right - left)*.5;
+            double coarse = 0., fine = 0.;
+            for (int i = 0; i < 4; ++i)
+                coarse += w8[i]*(speed(mid-half*x8[i]) + speed(mid+half*x8[i]));
+            for (int i = 0; i < 8; ++i)
+                fine += w16[i]*(speed(mid-half*x16[i]) + speed(mid+half*x16[i]));
+            coarse *= half; fine *= half;
+            if (depth == 0 || std::abs(fine-coarse) <= 32.*std::numeric_limits<double>::epsilon()*std::abs(fine))
+                return fine;
+            return quadrature(left, mid, depth-1) + quadrature(mid, right, depth-1);
+        }
+
+        double length(double left, double right) const {
+            if (left == right) return 0.;
+            if (left > right) return -length(right, left);
+            const double d2 = d[0]*d[0] + d[1]*d[1] + d[2]*d[2];
+            if (d2 == 0.) return (right-left)*speed(left);
+            const double cx = a[1]*d[2] - a[2]*d[1];
+            const double cy = a[2]*d[0] - a[0]*d[2];
+            const double cz = a[0]*d[1] - a[1]*d[0];
+            const double turn = -(a[0]*d[0] + a[1]*d[1] + a[2]*d[2])/d2;
+            if (cx == 0. && cy == 0. && cz == 0.) {
+                // Exact collinearity: speed is piecewise linear, including a cusp.
+                if (turn > left && turn < right)
+                    return .5*((turn-left)*speed(left) + (right-turn)*speed(right));
+                return (right-left)*(.5*speed(left) + .5*speed(right));
+            }
+            if (turn > left && turn < right) {
+                const double slope = std::sqrt(d2);
+                const double minimum = std::hypot(std::hypot(cx, cy), cz)/slope;
+                const double span = right-left;
+                const double straight = .5*slope*((turn-left)*(turn-left) + (right-turn)*(right-turn));
+                if (minimum == 0.) return straight;
+                // The area between hypot(u,minimum) and |u| is bounded by
+                // 2*h^2/slope*(1 + log(1+slope*span/h)). This avoids
+                // unresolvable sub-ULP cusps only when their total effect is
+                // below rounding at the interval's scale.
+                const double logRatio = std::log(slope*span) - std::log(minimum);
+                const double logBound = logRatio > 0. ? logRatio + std::log(2.) : std::log(2.);
+                const double deviation = 2.*(minimum*minimum)/slope*(1. + logBound);
+                if (deviation <= std::numeric_limits<double>::epsilon()*straight) return straight;
+                // A pair of rules can falsely agree when a narrow bend lies
+                // at an endpoint. Bound each interval's distance/width ratio
+                // by growing outward geometrically from the speed minimum.
+                const auto side = [&](double limit, double direction) {
+                    double result = 0., inner = turn, step = 8.*minimum/slope;
+                    const double distance = std::abs(limit-turn);
+                    while (step < distance) {
+                        const double outer = turn + direction*step;
+                        if (outer == inner || outer == turn) break;
+                        result += direction > 0. ? quadrature(inner, outer, 12)
+                                                 : quadrature(outer, inner, 12);
+                        inner = outer;
+                        step *= 8.;
+                    }
+                    return result + (direction > 0. ? quadrature(inner, limit, 12)
+                                                    : quadrature(limit, inner, 12));
+                };
+                return side(left, -1.) + side(right, 1.);
+            }
+            // Away from a speed minimum, bound the trapezoid error using
+            // max |speed''| = |a cross d|^2 / min(speed)^3. This avoids
+            // quadrature for nearly linear intervals without a fixed drawing-
+            // unit cutoff; only use it when the error is below roundoff.
+            const double v0 = speed(left), v1 = speed(right);
+            const double minimum = std::min(v0, v1);
+            const double span = right-left;
+            const double trapezoid = span*(.5*v0 + .5*v1);
+            const double cross2 = cx*cx + cy*cy + cz*cz;
+            if (minimum > 0. && cross2*span*span*span <=
+                    12.*std::numeric_limits<double>::epsilon()*trapezoid*minimum*minimum*minimum)
+                return trapezoid;
+            return quadrature(left, right, 12);
+        }
+    };
+
+    double getQuadLength(const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2, const double t1, const double t2) {
+        const ScaledQuadSpeed quad(x1, c1, x2);
+        if (!quad.valid || !std::isfinite(t1) || !std::isfinite(t2))
+            return std::numeric_limits<double>::quiet_NaN();
+        return std::scalbn(quad.length(t1, t2), quad.exponent);
     }
 
     double getQuadPointAtDist(const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2, const double t1, const double dDist) {
-        const RS_Vector xh1 = (c1 - x1) * 2.0;
-        const RS_Vector xh2 = (x2 - c1) * 2.0;
-        const RS_Vector xd1 = xh2 - xh1;
-        const RS_Vector xd2 = xh1;
-
-        const double dx1 = xd1.squared();
-        double dx2 = xd2.squared();
-        const double dx12 = xd1.x * xd2.x + xd1.y * xd2.y + xd1.z * xd2.z;
-        const double dDet = dx1 * dx2 - dx12 * dx12; // always >= 0 from Schwarz inequality
-
-        double dRes = RS_MAXDOUBLE;
-
-        std::vector<double> dCoefs(0, 0.);
-        std::vector<double> dSol(0, 0.);
-
-        if (dDet > RS_TOLERANCE) {
-            const double dA = std::sqrt(dDet);
-            const double v1 = (dx1 * t1 + dx12) / dA;
-            //double v2 = (dx1*t2 + dx12)/dA;
-            //dDist = (LenInt(v2) - LenInt(v1))*dDet/2.0/dx1/std::sqrt(dx1);
-            //LenInt(v2) = 2.0*dx1*std::sqrt(dx1)*dDist/dDet + LenInt(v1);
-            const double dB = 2.0 * dx1 * std::sqrt(dx1) * dDist / dDet + lenInt(v1);
-
-            dCoefs.push_back(0.0);
-            dCoefs.push_back(0.0);
-            dCoefs.push_back(2.0 * dB);
-            dCoefs.push_back(-dB * dB);
-            dSol = RS_Math::quarticSolver(dCoefs);
-
-            dRes = t1;
-            double a1 = 0;
-            for (const double& d : dSol) {
-                const double a0 = (d * dA - dx12) / dx1;
-                const double a2 = getQuadLength(x1, c1, x2, t1, a0);
-                if (std::abs(dDist - a2) < std::abs(dDist - a1)) {
-                    a1 = a2;
-                    dRes = a0;
-                }
+        const ScaledQuadSpeed quad(x1, c1, x2);
+        if (!quad.valid || !std::isfinite(t1) || !std::isfinite(dDist) || t1 < 0. || t1 > 1. || dDist < 0.)
+            return RS_MAXDOUBLE;
+        if (dDist == 0.) return t1;
+        const double target = std::scalbn(dDist, -quad.exponent);
+        if (!std::isfinite(target) || t1 == 1.) return RS_MAXDOUBLE;
+        if (target == 0.) return t1;
+        double lo = t1, hi = 1.;
+        const double initialSpeed = quad.speed(t1);
+        const double estimate = initialSpeed > 0. ? target/initialSpeed : 1. - t1;
+        double t = t1 + std::min(1. - t1, estimate);
+        if (t == t1) return t1;
+        for (int i = 0; i < 64; ++i) {
+            const double current = quad.length(t1, t);
+            const double delta = current - target;
+            if (std::abs(delta) <= 8.*std::numeric_limits<double>::epsilon()*target) return t;
+            if (t == 1. && delta < 0.) {
+                return -delta <= 16.*std::numeric_limits<double>::epsilon()*target ? 1. : RS_MAXDOUBLE;
             }
-
-            // we believe we are pretty close to the solution at the moment
-            // so we only perform three iterations
-            for (int i = 0; i < 3; i++) {
-                a1 = getQuadLength(x1, c1, x2, t1, dRes) - dDist;
-                const double a2 = getQuadLengthDeriv(x1, c1, x2, dRes);
-                if (std::abs(a2) > RS_TOLERANCE) {
-                    dRes -= a1 / a2;
-                }
-            }
+            if (delta < 0.) lo = t; else hi = t;
+            const double v = quad.speed(t);
+            double next = v > 0. ? t - delta/v : (lo+hi)*.5;
+            if (!(next > lo && next < hi)) next = (lo+hi)*.5;
+            if (next == t || next == lo || next == hi) return next;
+            t = next;
         }
-        else {
-            if (dx1 < RS_TOLERANCE) {
-                if (dx2 > RS_TOLERANCE) {
-                    dRes = t1 + dDist / std::sqrt(dx2);
-                }
-            }
-            else {
-                dx2 = std::sqrt(dx1);
-                // Invert the monotone primitive of |dx2*t + dx12/dx2|;
-                // unlike a single signed quadratic it crosses a turnaround.
-                const double base = dx12 / dx2;
-                const double u1 = dx2 * t1 + base;
-                const double target = u1 * std::abs(u1) + 2.0 * dx2 * dDist;
-                const double u2 = std::copysign(std::sqrt(std::abs(target)), target);
-                const double meanSpeed = std::abs(u1) * 0.5 + std::abs(u2) * 0.5;
-                if (dDist == 0.0) {
-                    dRes = t1;
-                } else if (((u1 >= 0.0 && u2 >= 0.0) || (u1 <= 0.0 && u2 <= 0.0)) &&
-                           meanSpeed > 0.0) {
-                    // Rationalize the difference of the two roots so short
-                    // distances are not lost by subtracting nearby values.
-                    dRes = t1 + dDist / meanSpeed;
-                } else {
-                    dRes = (u2 - base) / dx2;
-                }
-            }
-        }
-
-        return dRes;
+        return t;
     }
 
     RS_Vector getThreePointsControl(const RS_Vector& x1, const RS_Vector& x2, const RS_Vector& x3) {
@@ -1565,13 +1578,15 @@ double LC_SplinePoints::doGetDistanceToPoint(const RS_Vector& coord, RS_Entity**
 
 RS_Vector LC_SplinePoints::getSplinePointAtDist(double dDist, const int iStartSeg, const double dStartT, int* piSeg, double* pdt) const {
     RS_Vector vRes(false);
-    if (m_data.closed) {
+    if (m_data.closed || !std::isfinite(dDist) || dDist < 0.) {
         return vRes;
     }
 
     RS_Vector vStart(false), vControl(false), vEnd(false);
 
     const size_t n = m_data.controlPoints.size();
+    if (n < 4 || iStartSeg < 1 || static_cast<size_t>(iStartSeg) >= n-1 ||
+        !std::isfinite(dStartT) || dStartT < 0. || dStartT > 1.) return vRes;
     size_t i = iStartSeg;
 
     getQuadPoints(i, &vStart, &vControl, &vEnd);
@@ -1587,7 +1602,7 @@ RS_Vector LC_SplinePoints::getSplinePointAtDist(double dDist, const int iStartSe
         i++;
     }
 
-    if (dDist > dQuadDist) {
+    if (dDist > dQuadDist && i < n-1) {
         dDist -= dQuadDist;
         vStart = vEnd;
         vControl = m_data.controlPoints.at(n - 2);
@@ -1602,7 +1617,9 @@ RS_Vector LC_SplinePoints::getSplinePointAtDist(double dDist, const int iStartSe
             t0 = dStartT;
         }
         const double dt = getQuadPointAtDist(vStart, vControl, vEnd, t0, dDist);
+        if (!std::isfinite(dt) || dt < t0 || dt > 1.) return RS_Vector(false);
         vRes = getQuadPoint(vStart, vControl, vEnd, dt);
+        if (!finiteValidPoint(vRes)) return RS_Vector(false);
         *piSeg = i - 1;
         *pdt = dt;
     }
@@ -1647,17 +1664,23 @@ RS_Vector LC_SplinePoints::doGetNearestMiddle(const RS_Vector& coord, double* di
     double dCurDist = 0., dt = 0.;
     double dMinDist = RS_MAXDOUBLE;
     const double dDist = getLength() / (1.0 + middlePoints);
+    if (!std::isfinite(dDist) || dDist < 0.) return RS_Vector(false);
 
     vControl = vEnd;
     vEnd = m_data.controlPoints.at(2);
 
     if (n < 4) {
         dt = getQuadPointAtDist(vStart, vControl, vEnd, 0.0, dDist);
+        if (!std::isfinite(dt) || dt < 0. || dt > 1.) return RS_Vector(false);
         vRes = getQuadPoint(vStart, vControl, vEnd, dt);
+        if (!finiteValidPoint(vRes)) return RS_Vector(false);
         dMinDist = (vRes - coord).magnitude();
         for (int j = 1; j < middlePoints; j++) {
-            dt = getQuadPointAtDist(vStart, vControl, vEnd, dt, dDist);
+            const double next = getQuadPointAtDist(vStart, vControl, vEnd, dt, dDist);
+            if (!std::isfinite(next) || next < dt || next > 1.) return RS_Vector(false);
+            dt = next;
             vNext = getQuadPoint(vStart, vControl, vEnd, dt);
+            if (!finiteValidPoint(vNext)) return RS_Vector(false);
             dCurDist = (vNext - coord).magnitude();
 
             if (dCurDist < dMinDist) {
@@ -1680,6 +1703,7 @@ RS_Vector LC_SplinePoints::doGetNearestMiddle(const RS_Vector& coord, double* di
     int i = 2;
     while (vRes.valid && i <= middlePoints) {
         vNext = getSplinePointAtDist(dDist, iNext, dt, &iNext, &dt);
+        if (!vNext.valid) return RS_Vector(false);
         dCurDist = (vNext - coord).magnitude();
 
         if (vNext.valid && dCurDist < dMinDist) {
@@ -2380,10 +2404,13 @@ double drawPatternLine(const std::vector<double>& pdPattern, const int iPattern,
 // returns new pattern offset;
 double drawPatternQuad(const std::vector<double>& pdPattern, const int iPattern, double patternOffset, QPainterPath& qPath,
                        const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2) {
+    const double originalOffset = patternOffset;
     const double dLen = getQuadLength(x1, c1, x2, 0.0, 1.0);
-    if (dLen < RS_TOLERANCE) {
-        return patternOffset;
+    if (!std::isfinite(dLen) || dLen < RS_TOLERANCE) {
+        return originalOffset;
     }
+    struct PatternStep { bool draw; QPointF control; QPointF end; };
+    std::vector<PatternStep> stagedSteps;
 
     int i = 0;
     double dCurSegLen = 0.0;
@@ -2413,6 +2440,7 @@ double drawPatternQuad(const std::vector<double>& pdPattern, const int iPattern,
     double dCurLen = dLen;
     if (dCurSegLen < dCurLen) {
         dt2 = getQuadPointAtDist(x1, c1, x2, dt1, dCurSegLen);
+        if (!std::isfinite(dt2) || dt2 < dt1 || dt2 > 1.) return originalOffset;
         dCurLen -= dCurSegLen;
     }
     else {
@@ -2423,12 +2451,14 @@ double drawPatternQuad(const std::vector<double>& pdPattern, const int iPattern,
     RS_Vector c2;
 
     RS_Vector p2 = getQuadPoint(x1, c1, x2, dt2);
+    if (!finiteValidPoint(p2)) return originalOffset;
     if (pdPattern[i] < 0) {
-        qPath.moveTo(QPointF(p2.x, p2.y));
+        stagedSteps.push_back({false, {}, QPointF(p2.x, p2.y)});
     }
     else {
         c2 = getSubQuadControlPoint(x1, c1, x2, dt1, dt2);
-        qPath.quadTo(QPointF(c2.x, c2.y), QPointF(p2.x, p2.y));
+        if (!finiteValidPoint(c2)) return originalOffset;
+        stagedSteps.push_back({true, QPointF(c2.x, c2.y), QPointF(p2.x, p2.y)});
     }
 
     i++;
@@ -2442,6 +2472,7 @@ double drawPatternQuad(const std::vector<double>& pdPattern, const int iPattern,
         dCurSegLen = std::abs(pdPattern[i]);
         if (dCurLen > dCurSegLen) {
             dt2 = getQuadPointAtDist(x1, c1, x2, dt1, dCurSegLen);
+            if (!std::isfinite(dt2) || dt2 < dt1 || dt2 > 1.) return originalOffset;
             dCurLen -= dCurSegLen;
         }
         else {
@@ -2451,12 +2482,14 @@ double drawPatternQuad(const std::vector<double>& pdPattern, const int iPattern,
         }
 
         p2 = getQuadPoint(x1, c1, x2, dt2);
+        if (!finiteValidPoint(p2)) return originalOffset;
         if (pdPattern[i] < 0) {
-            qPath.moveTo(QPointF(p2.x, p2.y));
+            stagedSteps.push_back({false, {}, QPointF(p2.x, p2.y)});
         }
         else {
             c2 = getSubQuadControlPoint(x1, c1, x2, dt1, dt2);
-            qPath.quadTo(QPointF(c2.x, c2.y), QPointF(p2.x, p2.y));
+            if (!finiteValidPoint(c2)) return originalOffset;
+            stagedSteps.push_back({true, QPointF(c2.x, c2.y), QPointF(p2.x, p2.y)});
         }
 
         i++;
@@ -2467,6 +2500,10 @@ double drawPatternQuad(const std::vector<double>& pdPattern, const int iPattern,
 
     while (i > 0) {
         dSegOffs += std::abs(pdPattern[--i]);
+    }
+    for (const auto& step : stagedSteps) {
+        if (step.draw) qPath.quadTo(step.control, step.end);
+        else qPath.moveTo(step.end);
     }
     return dSegOffs;
 }
