@@ -34419,7 +34419,7 @@ std::shared_ptr<DRW_Spline> makeDrwSplineFromRSSpline(const RS_Spline *sp) {
   const bool weightsAlign = (ws.size() == cps.size());
   const bool isRational =
       weightsAlign && std::any_of(ws.begin(), ws.end(), [](double w) {
-        return std::abs(w - 1.0) > 1e-9;
+        return w != 1.0;
       });
   // Set both DXF entity-level closed (bit 0) and hatch-boundary
   // periodic (bit 1) for cross-format consistency. See helper above.

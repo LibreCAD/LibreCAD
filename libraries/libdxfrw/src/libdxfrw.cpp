@@ -44,6 +44,20 @@
 
 namespace {
 
+// Spline weights and knots need enough decimal digits to recover their exact
+// binary64 values. Restore the surrounding record's formatting afterwards.
+struct SplinePrecisionGuard {
+    std::ostream *stream;
+    std::streamsize previous;
+    explicit SplinePrecisionGuard(std::ostream *output)
+        : stream(output), previous(output ? output->precision() : 0) {
+        if (stream) stream->precision(std::numeric_limits<double>::max_digits10);
+    }
+    ~SplinePrecisionGuard() {
+        if (stream) stream->precision(previous);
+    }
+};
+
 bool updateRawDxfApplicationDepth(const DRW_Variant& value, int& depth);
 bool validateCapturedRawDxfObject(const DRW_RawDxfObject& object,
                                   bool binaryOutput);
@@ -3835,19 +3849,7 @@ bool dxfRW::writeSpline(DRW_Spline *ent){
             m_writeError = true;
             return false;
         }
-        struct StreamPrecisionGuard {
-            std::ostream *stream;
-            std::streamsize previous;
-            explicit StreamPrecisionGuard(std::ostream *output)
-                : stream(output), previous(output ? output->precision() : 0) {
-                if (stream)
-                    stream->precision(std::numeric_limits<double>::max_digits10);
-            }
-            ~StreamPrecisionGuard() {
-                if (stream)
-                    stream->precision(previous);
-            }
-        } precisionGuard(writer->stream());
+        SplinePrecisionGuard precisionGuard(writer->stream());
         EntityRecordScope scope(*this, ent);
         writer->writeString(0, "SPLINE");
         if (!writeEntity(ent))
@@ -4014,6 +4016,7 @@ bool dxfRW::writeHatch(DRW_Hatch *ent){
                             break;
                         }
                         case DRW::SPLINE:{
+                        SplinePrecisionGuard precisionGuard(writer->stream());
                         writer->writeInt16(72, 4);
                             DRW_Spline* sp = (DRW_Spline*)loop->objlist.at(j).get();
                         writer->writeInt32(94, sp->degree);

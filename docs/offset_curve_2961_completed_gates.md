@@ -354,6 +354,8 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 | `5773baf38d12583f5ee7fbbbf5c9e0753be54588` | `a568df21d8e160808e2af0b5b249c20b6a4d4d4b` | Docs: archive completed qualification details | 26/63 (41.3%) | 7/21 (33.3%) |
 | `3b87b1de8d8ab226b3031616ef39644351d34412` | `5773baf38d12583f5ee7fbbbf5c9e0753be54588` | Preserve spline components when exploding | 26/63 (41.3%) | 7/21 (33.3%) |
 
+| `fa5b5b1c1eb8bb51db54b831d2d69b7014b6c1db` | `3b87b1de8d8ab226b3031616ef39644351d34412` | Register spline component regressions in CI | 26/63 (41.3%) | 7/21 (33.3%) |
+
 ## Earlier progress procedure (superseded)
 
 This historical text is preserved for provenance only. Its example template contains old denominators; use the active plan's current vector and instructions.

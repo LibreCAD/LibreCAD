@@ -3965,6 +3965,7 @@ if (BUILD_TESTS)
         librecad_hatch_tests
         librecad/src/lib/engine/document/entities/tests/rs_hatch_tests.cpp)
     target_sources(librecad_hatch_tests PRIVATE
+        librecad/src/lib/filters/tests/lc_hatch_spline_precision_tests.cpp
         librecad/src/lib/engine/document/container/tests/lc_loopclassifier_tests.cpp
         librecad/src/lib/engine/document/container/tests/lc_looputils_tests.cpp
         librecad/src/lib/engine/document/entities/tests/lc_hatchdensity_tests.cpp
