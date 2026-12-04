@@ -766,6 +766,15 @@ RS_Insert::RS_Insert(const RS_Insert& other, bool copyChildren)
     : RS_EntityContainer(other, copyChildren), m_data(other.m_data),
       m_lastSourceEditStatus(other.m_lastSourceEditStatus) {}
 
+bool RS_Insert::bindOwnedBlockSource(std::shared_ptr<RS_BlockList> source) {
+    if (!source || !source->isOwner() || !source->find(m_data.name)) return false;
+    m_data.blockSource = source.get();
+    invalidateBlockCache();
+    // Releasing a previous list may notify a listener that deletes this INSERT.
+    setOwnedInsertBlockSource(std::move(source));
+    return true;
+}
+
 std::unique_ptr<RS_Insert> RS_Insert::cloneWithoutCache() const {
     return std::unique_ptr<RS_Insert>(new RS_Insert(*this, false));
 }

@@ -31,14 +31,26 @@
 #include <cmath>
 #include <iostream>
 #include <limits>
+#include <memory>
+#include <stdexcept>
+#include <typeinfo>
+#include <unordered_map>
+#include <unordered_set>
 
 #include <QLocale>
 
+#include "rs_arc.h"
+#include "rs_block.h"
+#include "rs_blocklist.h"
+#include "rs_circle.h"
 #include "rs_debug.h"
+#include "rs_fontchar.h"
 #include "rs_font.h"
 #include "rs_fontlist.h"
 #include "rs_insert.h"
 #include "rs_line.h"
+#include "rs_point.h"
+#include "rs_polyline.h"
 #include "rs_math.h"
 #include "rs_painter.h"
 #include "rs_pen.h"
@@ -433,6 +445,165 @@ RS_MText::RS_MText(const RS_MText& other)
 
 RS_Entity* RS_MText::clone() const {
     return new RS_MText(*this);
+}
+
+std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSources() const {
+    // The source and its font lists must stay alive during this call. All
+    // copying happens only after a bounded, owned-tree preflight; no source
+    // or global font list is mutated.
+    try {
+        constexpr std::size_t maxNodes = 65536;
+        constexpr unsigned maxDepth = 256;
+        constexpr std::size_t maxCopiedTextUnits = 1048576;
+        constexpr std::size_t maxPreviewBytes = 8 * 1024 * 1024;
+        // RS_BlockList::find normalizes every candidate name. Bound the total
+        // input units examined, not merely the number of retained blocks.
+        constexpr std::size_t maxLookupWork = 16 * 1024 * 1024;
+        constexpr std::size_t maxBlockNameUnits = 4096;
+        std::size_t textUnits = 0, previewBytes = 0, lookupWork = 0;
+        const auto charge = [](std::size_t& used, std::size_t amount, std::size_t limit) {
+            if (amount > limit - used) return false;
+            used += amount;
+            return true;
+        };
+        struct ListWork { std::size_t count = 0, nameUnits = 0; };
+        const auto chargeLookup = [&](const ListWork& list, std::size_t queryUnits) {
+            // Also count pointer comparisons and the normalized query. Checked
+            // division avoids overflowing before the shared-work comparison.
+            if (queryUnits == std::numeric_limits<std::size_t>::max()) return false;
+            const auto perEntry = queryUnits + 1;
+            if (list.count > (maxLookupWork - lookupWork) / perEntry) return false;
+            return charge(lookupWork, list.count * perEntry, maxLookupWork) &&
+                   charge(lookupWork, list.nameUnits, maxLookupWork) &&
+                   charge(lookupWork, queryUnits, maxLookupWork);
+        };
+        struct Node { const RS_Entity* entity; unsigned depth; bool font; };
+        std::vector<Node> pending{{this, 0, false}};
+        std::unordered_set<const RS_Entity*> seen;
+        std::unordered_map<const RS_Block*, const RS_BlockList*> scheduledBlocks;
+        std::unordered_map<const RS_BlockList*, std::shared_ptr<RS_BlockList>> lists;
+        std::unordered_map<const RS_BlockList*, ListWork> sourceWork, frozenWork;
+        std::unordered_map<const RS_Insert*, std::shared_ptr<RS_BlockList>> bindings;
+        std::size_t visited = 0;
+        while (!pending.empty()) {
+            const Node node = pending.back(); pending.pop_back();
+            const auto* entity = node.entity;
+            if (!entity || node.depth > maxDepth || ++visited > maxNodes ||
+                !seen.insert(entity).second || entity->getFlag(RS2::FlagDeleted) ||
+                !entity->getDrwExtData().empty() || !entity->reactorHandles().empty() ||
+                entity->userDefVarCount() != 0) return {};
+            if (entity->getLayer(false) != nullptr) return {};
+            const auto& type = typeid(*entity);
+            const bool text = type == typeid(RS_MText);
+            const bool line = type == typeid(LC_TextLine);
+            const bool insert = type == typeid(RS_Insert);
+            const bool plain = type == typeid(RS_EntityContainer) || type == typeid(RS_Line) ||
+                type == typeid(RS_Arc) || type == typeid(RS_Circle) || type == typeid(RS_Point) ||
+                type == typeid(RS_Polyline) || type == typeid(RS_Block) || type == typeid(RS_FontChar);
+            if ((!text && !line && !insert && !plain) || (node.font && (text || line || insert))) return {};
+            if (node.font && (type == typeid(RS_Block) || type == typeid(RS_FontChar))) {
+                const auto* block = static_cast<const RS_Block*>(entity);
+                if (block->getGraphicView() != nullptr ||
+                    !charge(previewBytes, block->getPreviewData().size(), maxPreviewBytes) ||
+                    !charge(textUnits, static_cast<std::size_t>(block->getName().size()), maxCopiedTextUnits)) return {};
+            }
+            if (text) {
+                const auto* value = static_cast<const RS_MText*>(entity);
+                if (!charge(textUnits, static_cast<std::size_t>(value->m_data.text.size()), maxCopiedTextUnits) ||
+                    !charge(textUnits, static_cast<std::size_t>(value->m_data.style.size()), maxCopiedTextUnits) ||
+                    !charge(textUnits, static_cast<std::size_t>(value->m_data.textState.source().size()), maxCopiedTextUnits)) return {};
+            }
+            if (insert) {
+                const auto* glyph = static_cast<const RS_Insert*>(entity);
+                const auto data = glyph->getData();
+                if (!data.blockSource || data.name.size() > 4096 ||
+                    !charge(textUnits, static_cast<std::size_t>(data.name.size()), maxCopiedTextUnits)) return {};
+                auto [work, firstList] = sourceWork.try_emplace(data.blockSource);
+                if (firstList) {
+                    const int count = data.blockSource->count();
+                    if (count < 0 || static_cast<std::size_t>(count) > maxNodes ||
+                        !charge(lookupWork, static_cast<std::size_t>(count), maxLookupWork)) return {};
+                    for (const auto* block : *data.blockSource) {
+                        // find() follows each candidate's parent chain while
+                        // checking deletion. Font letters are detached; refuse
+                        // external parent chains we cannot bound or retain.
+                        if (!block || block->getParent() != nullptr) return {};
+                        const auto nameSize = static_cast<std::size_t>(block->getName().size());
+                        if (nameSize > maxBlockNameUnits ||
+                            !charge(work->second.nameUnits, nameSize, maxLookupWork)) return {};
+                        ++work->second.count;
+                    }
+                }
+                if (!chargeLookup(work->second, static_cast<std::size_t>(data.name.size()))) return {};
+                auto* block = glyph->getBlockForInsert();
+                if (!block || (typeid(*block) != typeid(RS_Block) && typeid(*block) != typeid(RS_FontChar))) return {};
+                auto& frozen = lists[data.blockSource];
+                if (!frozen) frozen = std::make_shared<RS_BlockList>(true);
+                // Defer block cloning until every object has passed preflight.
+                bindings.emplace(glyph, frozen);
+                const auto [scheduled, first] = scheduledBlocks.emplace(block, data.blockSource);
+                // One block referenced through several lists would otherwise
+                // be charged once but copied once per list.
+                if (!first && scheduled->second != data.blockSource) return {};
+                if (first) pending.push_back({block, node.depth + 1, true});
+            }
+            if (const auto* container = dynamic_cast<const RS_EntityContainer*>(entity)) {
+                if (!container->isOwner() || container->size() > maxNodes - visited ||
+                    pending.size() > maxNodes - visited - container->size()) return {};
+                for (const auto* child : *container) {
+                    if (!child) return {};
+                    pending.push_back({child, node.depth + 1, node.font});
+                }
+            }
+        }
+        // Resolve each source block once. Budget the list's linear duplicate
+        // check (including NFC normalization) before each insertion.
+        for (const auto& [sourceBlock, sourceList] : scheduledBlocks) {
+            const auto& frozen = lists.at(sourceList);
+            auto& work = frozenWork[frozen.get()];
+            const auto nameSize = static_cast<std::size_t>(sourceBlock->getName().size());
+            if (!chargeLookup(work, nameSize) ||
+                !charge(lookupWork, work.count, maxLookupWork)) return {};
+            auto block = std::unique_ptr<RS_Entity>(sourceBlock->clone());
+            auto* copied = dynamic_cast<RS_Block*>(block.get());
+            if (!copied || typeid(*copied) != typeid(RS_Block)) return {};
+            copied->setParent(nullptr);
+            copied->setGraphicView(nullptr);
+            copied->setPen(sourceBlock->getPen(false));
+            copied->setFlags(sourceBlock->getFlags());
+            if (!frozen->add(copied, false)) { block.release(); return {}; }
+            block.release();
+            ++work.count;
+            if (!charge(work.nameUnits, nameSize, maxLookupWork)) return {};
+        }
+        auto result = std::make_unique<RS_MText>(*this);
+        result->setParent(nullptr);
+        std::vector<std::pair<const RS_Entity*, RS_Entity*>> copies{{this, result.get()}};
+        while (!copies.empty()) {
+            const auto [original, copied] = copies.back(); copies.pop_back();
+            if (!original || !copied || original == copied ||
+                (typeid(*original) != typeid(*copied) &&
+                 !(typeid(*original) == typeid(RS_FontChar) && typeid(*copied) == typeid(RS_Block)))) return {};
+            if (const auto* glyph = dynamic_cast<const RS_Insert*>(original)) {
+                auto found = bindings.find(glyph);
+                if (found == bindings.end() ||
+                    !chargeLookup(frozenWork.at(found->second.get()),
+                                  static_cast<std::size_t>(glyph->getData().name.size())) ||
+                    !static_cast<RS_Insert*>(copied)->bindOwnedBlockSource(found->second)) return {};
+            }
+            const auto* from = dynamic_cast<const RS_EntityContainer*>(original);
+            auto* to = dynamic_cast<RS_EntityContainer*>(copied);
+            if (from) {
+                if (!to || from->count() != to->count()) return {};
+                for (int i = 0; i < from->count(); ++i) copies.emplace_back(from->entityAt(i), to->entityAt(i));
+            }
+        }
+        return result;
+    } catch (const std::bad_alloc&) {
+        return {};
+    } catch (const std::length_error&) {
+        return {};
+    }
 }
 
 // fixme - test concept for using UI proxies for heavy entities on modification operation (rotate, scale etc).

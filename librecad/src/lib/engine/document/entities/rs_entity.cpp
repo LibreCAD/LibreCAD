@@ -57,6 +57,7 @@
 #include "rs_vector.h"
 
 struct RS_Entity::Impl {
+    std::shared_ptr<RS_BlockList> ownedInsertBlockSource;
     //! pen (attributes) for this entity
     RS_Pen pen;
     std::map<QString, QString> varList;
@@ -120,7 +121,11 @@ RS_Entity& RS_Entity::operator =(const RS_Entity& other) {
         m_maxV = other.m_maxV;
         m_layer = other.m_layer;
         m_updateEnabled = other.m_updateEnabled;
-        m_pImpl = std::make_unique<Impl>(*other.m_pImpl);
+        auto replacement = std::make_unique<Impl>(*other.m_pImpl);
+        // Base assignment does not replace an INSERT's source data. Preserve
+        // the destination's private owner and do not copy the source's owner.
+        replacement->ownedInsertBlockSource = m_pImpl->ownedInsertBlockSource;
+        m_pImpl = std::move(replacement);
         setFlags((getFlags() & RS2::FlagsTransient) | (other.getFlags() & ~RS2::FlagsTransient));
         initId();
     }
@@ -128,6 +133,16 @@ RS_Entity& RS_Entity::operator =(const RS_Entity& other) {
 }
 
 RS_Entity::~RS_Entity() = default;
+
+const std::shared_ptr<RS_BlockList>& RS_Entity::ownedInsertBlockSource() const noexcept {
+    return m_pImpl->ownedInsertBlockSource;
+}
+
+void RS_Entity::setOwnedInsertBlockSource(std::shared_ptr<RS_BlockList> source) noexcept {
+    // A retired block list can notify listeners that delete this entity. Swap
+    // first; releasing the old owner is the last action on return from here.
+    m_pImpl->ownedInsertBlockSource.swap(source);
+}
 
 /**
  * Copy constructor.

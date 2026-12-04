@@ -29,6 +29,7 @@
 #define RS_INSERT_H
 
 #include <cstddef>
+#include <memory>
 
 #include "lc_insert_transform.h"
 #include "rs_entitycontainer.h"
@@ -183,8 +184,15 @@ public:
      *  The caller must transfer the definition and refresh when appropriate.
      */
     void rebindExplicitBlockSource(RS_BlockList& destination) noexcept {
-        if (m_data.blockSource != nullptr) m_data.blockSource = &destination;
+        bool releaseOwner = false;
+        if (m_data.blockSource != nullptr) {
+            m_data.blockSource = &destination;
+            releaseOwner = ownedInsertBlockSource().get() != &destination;
+        }
         invalidateBlockCache();
+        // Destruction of the old list can call observers that delete this
+        // INSERT. Do not access this object after releasing the last owner.
+        if (releaseOwner) setOwnedInsertBlockSource({});
     }
 
     /** Replace the cache of a detached, unpublished disabled INSERT candidate.
@@ -283,6 +291,11 @@ public:
     void mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) override;
 
     friend std::ostream& operator <<(std::ostream& os, const RS_Insert& i);
+
+private:
+    friend class RS_MText;
+    // Only retained MText snapshots bind private, cycle-free source lists.
+    [[nodiscard]] bool bindOwnedBlockSource(std::shared_ptr<RS_BlockList> source);
 
 protected:
     RS_Insert(const RS_Insert& other, bool copyChildren);

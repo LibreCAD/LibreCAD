@@ -33,8 +33,10 @@
 #include <optional>
 #include <map>
 #include <limits>
+#include <memory>
 #include <stdexcept>
 #include <unordered_set>
+#include <vector>
 
 #include "lc_containertraverser.h"
 #include "lc_looputils.h"
@@ -224,14 +226,23 @@ RS_EntityContainer::RS_EntityContainer(const RS_EntityContainer& other, const bo
     if (!copyChildren) {
         return;
     }
+    // The destructor of this container is not called if a child clone or an
+    // append throws during construction. Keep each new child owned until the
+    // entire list has been copied, including the currently appended child.
+    std::vector<std::unique_ptr<RS_Entity>> copies;
+    if (m_autoDelete) copies.reserve(other.m_entities.size());
     m_entities.reserve(other.m_entities.size());
     for (RS_Entity* entity : std::as_const(other.m_entities)) {
         if (entity != nullptr && m_autoDelete) {
-            entity = entity->clone();
-            entity->setParent(this);
+            auto copy = std::unique_ptr<RS_Entity>(entity->clone());
+            copy->setParent(this);
+            m_entities.append(copy.get());
+            copies.push_back(std::move(copy));
+        } else {
+            m_entities.append(entity); // same positions as the original's
         }
-        m_entities.append(entity); // same positions as the original's
     }
+    for (auto& copy : copies) copy.release();
 }
 
 /**

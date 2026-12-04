@@ -12,6 +12,11 @@
 #include "rs_text.h"
 #include "rs_mtext.h"
 #include "rs_insert.h"
+#include "rs_block.h"
+#include "rs_blocklist.h"
+#include "rs_blocklistlistener.h"
+#include "rs_line.h"
+#include "rs_layer.h"
 #include "lc_filtertestsupport.h"
 #include "lc_sourcefonts.h"
 #endif
@@ -611,6 +616,347 @@ TEST_CASE("Entity accessors distinguish unavailable transport profiles and expli
     };
     check(text, Syntax::Plain);
     check(mtext, Syntax::MText);
+}
+
+TEST_CASE("Container and block clones release partial children on failure",
+          "[text-source][clone][exception-safety]") {
+    struct CloneLine final : RS_Line {
+        CloneLine(RS_EntityContainer* parent, int& made, int& destroyed, bool fail = false)
+            : RS_Line(parent, {0,0}, {1,1}), made(made), destroyed(destroyed), fail(fail) {}
+        ~CloneLine() override { if (isCopy) ++destroyed; }
+        RS_Entity* clone() const override {
+            if (fail) throw std::bad_alloc();
+            auto copy = std::make_unique<CloneLine>(*this);
+            copy->isCopy = true;
+            ++made;
+            return copy.release();
+        }
+        int& made;
+        int& destroyed;
+        bool fail;
+        bool isCopy = false;
+    };
+    struct FailingDerived final : RS_EntityContainer {
+        explicit FailingDerived(RS_EntityContainer* parent) : RS_EntityContainer(parent) {}
+        FailingDerived(const FailingDerived& other) : RS_EntityContainer(other) { throw std::bad_alloc(); }
+        RS_Entity* clone() const override { return new FailingDerived(*this); }
+    };
+    int made = 0, destroyed = 0;
+    SECTION("derived copy fails after its base has cloned children") {
+        RS_EntityContainer source;
+        source.addEntity(new CloneLine(&source, made, destroyed));
+        auto nested = std::make_unique<FailingDerived>(&source);
+        nested->addEntity(new CloneLine(nested.get(), made, destroyed));
+        source.addEntity(nested.get()); nested.release();
+        CHECK_THROWS_AS(source.clone(), std::bad_alloc);
+        CHECK(made == 2);
+        CHECK(destroyed == 2);
+        CHECK(source.count() == 2);
+    }
+    SECTION("borrowed children remain borrowed") {
+        CloneLine child(nullptr, made, destroyed);
+        RS_EntityContainer source(nullptr, false);
+        source.addEntity(&child);
+        auto copy = std::unique_ptr<RS_EntityContainer>(static_cast<RS_EntityContainer*>(source.clone()));
+        REQUIRE(copy);
+        CHECK(copy->entityAt(0) == &child);
+        CHECK(child.getParent() == nullptr);
+        CHECK(made == 0);
+        CHECK(destroyed == 0);
+    }
+    SECTION("owning container copy") {
+        RS_EntityContainer source;
+        source.addEntity(new CloneLine(&source, made, destroyed));
+        source.addEntity(new CloneLine(&source, made, destroyed, true));
+        CHECK_THROWS_AS(source.clone(), std::bad_alloc);
+        CHECK(made == 1);
+        CHECK(destroyed == 1);
+        CHECK(source.count() == 2);
+    }
+    SECTION("block copy") {
+        RS_Block source{nullptr, RS_BlockData{QStringLiteral("test"), {0,0}, false}};
+        source.addEntity(new CloneLine(&source, made, destroyed));
+        source.addEntity(new CloneLine(&source, made, destroyed, true));
+        CHECK_THROWS_AS(source.clone(), std::bad_alloc);
+        CHECK(made == 1);
+        CHECK(destroyed == 1);
+        CHECK(source.count() == 2);
+    }
+}
+
+TEST_CASE("MText retained glyph snapshots outlive their original font sources",
+          "[text-source][mtext][owned-glyph-source]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::SourceFonts fonts;
+    std::unique_ptr<RS_MText> frozen;
+    std::unique_ptr<RS_Entity> extracted;
+    RS_BlockList* oldSource = nullptr;
+    {
+        RS_BlockList local(true);
+        RS_EntityContainer sourceParent;
+        RS_MTextData data{{2,3}, 9., 100., RS_MTextData::VATop, RS_MTextData::HALeft,
+            RS_MTextData::LeftToRight, RS_MTextData::AtLeast, 1.,
+            QStringLiteral("AB\\P\\S1^2;C"), QStringLiteral("standard"), 0., RS2::Update};
+        RS_MText original{&sourceParent, data};
+        std::vector<RS_Entity*> pending{&original};
+        std::size_t glyphCount = 0;
+        while (!pending.empty()) {
+            auto* entity = pending.back(); pending.pop_back();
+            if (auto* glyph = dynamic_cast<RS_Insert*>(entity)) {
+                auto* block = glyph->getBlockForInsert(); REQUIRE(block);
+                if (!local.find(block->getName())) {
+                    auto copy = std::unique_ptr<RS_Entity>(block->clone());
+                    auto* cloned = dynamic_cast<RS_Block*>(copy.get()); REQUIRE(cloned);
+                    cloned->setParent(nullptr); cloned->setGraphicView(nullptr);
+                    REQUIRE(local.add(cloned, false)); copy.release();
+                }
+                glyph->rebindExplicitBlockSource(local);
+                REQUIRE(glyph->getBlockForInsert() != nullptr);
+                ++glyphCount;
+            }
+            if (auto* container = dynamic_cast<RS_EntityContainer*>(entity))
+                for (auto* child : *container) if (child) pending.push_back(child);
+        }
+        REQUIRE(glyphCount >= 5);
+        original.setInsertionPoint({200,300}); // retain the old rendered display
+        frozen = original.cloneWithOwnedGlyphSources();
+        REQUIRE(frozen);
+        CHECK(frozen->getParent() == nullptr);
+        CHECK(frozen->getInsertionPoint() == RS_Vector(200,300));
+        CHECK(frozen->getMin() == original.getMin());
+        CHECK(frozen->getMax() == original.getMax());
+        oldSource = &local;
+    }
+    std::vector<RS_Entity*> pending{frozen.get()};
+    std::size_t glyphCount = 0;
+    while (!pending.empty()) {
+        auto* entity = pending.back(); pending.pop_back();
+        if (auto* glyph = dynamic_cast<RS_Insert*>(entity)) {
+            REQUIRE(glyph->getData().blockSource);
+            CHECK(glyph->getData().blockSource != oldSource);
+            REQUIRE(glyph->getBlockForInsert());
+            if (!extracted) { extracted.reset(glyph->clone()); extracted->setParent(nullptr); }
+            ++glyphCount;
+        }
+        if (auto* container = dynamic_cast<RS_EntityContainer*>(entity))
+            for (auto* child : *container) if (child) pending.push_back(child);
+    }
+    REQUIRE(glyphCount >= 5);
+    auto independent = std::unique_ptr<RS_MText>(static_cast<RS_MText*>(frozen->clone()));
+    frozen.reset();
+    auto* extractedGlyph = dynamic_cast<RS_Insert*>(extracted.get()); REQUIRE(extractedGlyph);
+    REQUIRE(extractedGlyph->getBlockForInsert());
+    CHECK(extractedGlyph->tryRefresh());
+    independent.reset();
+    REQUIRE(extractedGlyph->getBlockForInsert());
+    CHECK(extractedGlyph->tryRefresh());
+    // The cache-free clone must also keep its source alive. Rebinding to the
+    // same list retains ownership; changing lists releases the old source.
+    auto shell = extractedGlyph->cloneWithoutCache();
+    extracted.reset();
+    auto* owned = shell->getData().blockSource; REQUIRE(owned);
+    struct Observer final : RS_BlockListListener {
+        bool destroyed = false;
+        void blockListDestroyed() override { destroyed = true; }
+    } observer;
+    owned->addListener(&observer);
+    RS_Line unrelated{nullptr, {0,0}, {1,1}};
+    static_cast<RS_Entity&>(unrelated) = static_cast<const RS_Entity&>(*shell);
+    static_cast<RS_Entity&>(*shell) = static_cast<const RS_Entity&>(unrelated);
+    CHECK_FALSE(observer.destroyed);
+    REQUIRE(shell->getBlockForInsert());
+    shell->rebindExplicitBlockSource(*owned);
+    CHECK_FALSE(observer.destroyed);
+    auto* originalBlock = shell->getBlockForInsert(); REQUIRE(originalBlock);
+    RS_BlockList destination(true);
+    auto blockCopy = std::unique_ptr<RS_Entity>(originalBlock->clone());
+    auto* replacement = dynamic_cast<RS_Block*>(blockCopy.get()); REQUIRE(replacement);
+    replacement->setParent(nullptr); replacement->setGraphicView(nullptr);
+    REQUIRE(destination.add(replacement, false)); blockCopy.release();
+    shell->rebindExplicitBlockSource(destination);
+    CHECK(observer.destroyed);
+    CHECK(shell->getBlockForInsert() == replacement);
+    shell.reset();
+}
+
+TEST_CASE("Glyph source rebinding tolerates deletion by a source-list observer",
+          "[text-source][mtext][owned-glyph-source][observer]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::SourceFonts fonts;
+    std::unique_ptr<RS_Insert> glyph;
+    {
+        RS_MTextData data{{0,0}, 9., 100., RS_MTextData::VATop, RS_MTextData::HALeft,
+            RS_MTextData::LeftToRight, RS_MTextData::AtLeast, 1.,
+            QStringLiteral("A"), QStringLiteral("standard"), 0., RS2::Update};
+        RS_MText original(nullptr, data);
+        auto frozen = original.cloneWithOwnedGlyphSources(); REQUIRE(frozen);
+        std::vector<RS_Entity*> pending{frozen.get()};
+        while (!pending.empty() && !glyph) {
+            auto* entity = pending.back(); pending.pop_back();
+            if (auto* insert = dynamic_cast<RS_Insert*>(entity)) glyph = insert->cloneWithoutCache();
+            if (auto* container = dynamic_cast<RS_EntityContainer*>(entity))
+                for (auto* child : *container) if (child) pending.push_back(child);
+        }
+        REQUIRE(glyph);
+    }
+    auto* oldSource = glyph->getData().blockSource; REQUIRE(oldSource);
+    REQUIRE(glyph->getBlockForInsert()); // populate the old-source cache
+    RS_BlockList destination(true);
+    struct DeleteGlyph final : RS_BlockListListener {
+        std::unique_ptr<RS_Insert>& glyph;
+        RS_BlockList& destination;
+        bool called = false, rebound = false, cacheCleared = false;
+        DeleteGlyph(std::unique_ptr<RS_Insert>& g, RS_BlockList& d) : glyph(g), destination(d) {}
+        void blockListDestroyed() override {
+            called = true;
+            rebound = glyph && glyph->getData().blockSource == &destination;
+            cacheCleared = glyph && glyph->getBlockForInsert() == nullptr;
+            glyph.reset();
+        }
+    } listener(glyph, destination);
+    oldSource->addListener(&listener);
+    glyph->rebindExplicitBlockSource(destination);
+    CHECK(listener.called);
+    CHECK(listener.rebound);
+    CHECK(listener.cacheCleared);
+    CHECK_FALSE(glyph);
+}
+
+TEST_CASE("Retained glyph snapshots bound aggregate block lookup work",
+          "[text-source][mtext][owned-glyph-source][work-limit]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::SourceFonts fonts;
+    RS_BlockList local(true);
+    auto makeText = [](int count) {
+        RS_MTextData data{{0,0}, 9., 100., RS_MTextData::VATop, RS_MTextData::HALeft,
+            RS_MTextData::LeftToRight, RS_MTextData::AtLeast, 1.,
+            QString(count, QLatin1Char('A')), QStringLiteral("standard"), 0., RS2::Update};
+        return std::make_unique<RS_MText>(nullptr, data);
+    };
+    auto small = makeText(2);
+    auto large = makeText(48);
+    auto glyphsOf = [](RS_MText& text) {
+        std::vector<RS_Insert*> glyphs;
+        std::vector<RS_Entity*> pending{&text};
+        while (!pending.empty()) {
+            auto* entity = pending.back(); pending.pop_back();
+            if (auto* glyph = dynamic_cast<RS_Insert*>(entity)) glyphs.push_back(glyph);
+            if (auto* container = dynamic_cast<RS_EntityContainer*>(entity))
+                for (auto* child : *container) if (child) pending.push_back(child);
+        }
+        return glyphs;
+    };
+    const auto smallGlyphs = glyphsOf(*small);
+    const auto largeGlyphs = glyphsOf(*large);
+    REQUIRE(smallGlyphs.size() == 2);
+    REQUIRE(largeGlyphs.size() == 48);
+    auto* fontBlock = smallGlyphs.front()->getBlockForInsert(); REQUIRE(fontBlock);
+    auto block = std::unique_ptr<RS_Entity>(fontBlock->clone());
+    auto* copied = dynamic_cast<RS_Block*>(block.get()); REQUIRE(copied);
+    copied->setParent(nullptr); copied->setGraphicView(nullptr);
+    REQUIRE(local.add(copied, false)); block.release();
+    // find() normalizes every name it examines. A shared work budget must
+    // account for all names and all glyphs, including cache hits.
+    for (int i = 0; i < 128; ++i) {
+        const QString name = QString(3900, QLatin1Char('x')) + QString::number(i);
+        auto dummy = std::make_unique<RS_Block>(nullptr, RS_BlockData{name, {0,0}, false});
+        REQUIRE(local.add(dummy.get(), false));
+        dummy.release();
+    }
+    for (auto* glyph : smallGlyphs) glyph->rebindExplicitBlockSource(local);
+    for (auto* glyph : largeGlyphs) glyph->rebindExplicitBlockSource(local);
+    CHECK(small->cloneWithOwnedGlyphSources());
+    CHECK_FALSE(large->cloneWithOwnedGlyphSources());
+    for (const auto* glyph : largeGlyphs) CHECK(glyph->getData().blockSource == &local);
+    CHECK(large->count() > 0);
+}
+
+TEST_CASE("Retained glyph snapshot refuses borrowed and unknown display nodes",
+          "[text-source][mtext][owned-glyph-source]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::SourceFonts fonts;
+    RS_MTextData data{{0,0}, 9., 100., RS_MTextData::VATop, RS_MTextData::HALeft,
+        RS_MTextData::LeftToRight, RS_MTextData::AtLeast, 1.,
+        QStringLiteral("AA"), QStringLiteral("standard"), 0., RS2::Update};
+    RS_MText original{nullptr, data};
+    REQUIRE(original.count() > 0);
+    auto* line = dynamic_cast<RS_EntityContainer*>(original.entityAt(0)); REQUIRE(line);
+    const auto before = original.count();
+    SECTION("explicit root layer is refused") {
+        RS_Layer layer{QStringLiteral("source layer")};
+        original.setLayer(&layer);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        original.setLayer(static_cast<RS_Layer*>(nullptr));
+    }
+    SECTION("borrowed text tree") {
+        original.setOwner(false);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        original.setOwner(true);
+        CHECK(original.count() == before);
+    }
+    SECTION("one source block aliased by different lists is refused") {
+        std::vector<RS_Insert*> glyphs;
+        std::vector<RS_Entity*> pending{line};
+        while (!pending.empty()) {
+            auto* entity = pending.back(); pending.pop_back();
+            if (auto* glyph = dynamic_cast<RS_Insert*>(entity)) glyphs.push_back(glyph);
+            if (auto* container = dynamic_cast<RS_EntityContainer*>(entity))
+                for (auto* child : *container) if (child) pending.push_back(child);
+        }
+        REQUIRE(glyphs.size() == 2);
+        auto* previous = glyphs[0]->getData().blockSource; REQUIRE(previous);
+        REQUIRE(glyphs[1]->getData().blockSource == previous);
+        auto* block = glyphs[0]->getBlockForInsert(); REQUIRE(block);
+        RS_BlockList first(false), second(false);
+        REQUIRE(first.add(block, false)); REQUIRE(second.add(block, false));
+        glyphs[0]->rebindExplicitBlockSource(first);
+        glyphs[1]->rebindExplicitBlockSource(second);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        glyphs[0]->rebindExplicitBlockSource(*previous);
+        glyphs[1]->rebindExplicitBlockSource(*previous);
+    }
+    SECTION("nested glyph source insert is refused before cloning") {
+        RS_Insert* glyph = nullptr;
+        std::vector<RS_Entity*> pending{line};
+        while (!pending.empty() && !glyph) {
+            auto* entity = pending.back(); pending.pop_back();
+            glyph = dynamic_cast<RS_Insert*>(entity);
+            if (auto* container = dynamic_cast<RS_EntityContainer*>(entity))
+                for (auto* child : *container) if (child) pending.push_back(child);
+        }
+        REQUIRE(glyph);
+        auto* previous = glyph->getData().blockSource; REQUIRE(previous);
+        auto* originalBlock = glyph->getBlockForInsert(); REQUIRE(originalBlock);
+        RS_BlockList local(true);
+        auto copy = std::unique_ptr<RS_Entity>(originalBlock->clone());
+        auto* block = dynamic_cast<RS_Block*>(copy.get()); REQUIRE(block);
+        block->setParent(nullptr); block->setGraphicView(nullptr);
+        RS_InsertData nestedData{block->getName(), {0,0}, {1,1}, 0., 1, 1,
+                                 {0,0}, &local, RS2::NoUpdate};
+        block->addEntity(new RS_Insert(block, nestedData));
+        REQUIRE(local.add(block, false)); copy.release();
+        glyph->rebindExplicitBlockSource(local);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        CHECK(glyph->getBlockForInsert() == block);
+        glyph->rebindExplicitBlockSource(*previous);
+    }
+    SECTION("unknown child is not cloned") {
+        struct DerivedLine final : RS_Line {
+            DerivedLine(RS_EntityContainer* p, int& count) : RS_Line(p, {0,0}, {1,1}), calls(count) {}
+            RS_Entity* clone() const override { ++calls; return new DerivedLine(*this); }
+            int& calls;
+        };
+        int cloneCalls = 0;
+        auto* extra = new DerivedLine(line, cloneCalls);
+        line->addEntity(extra);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        CHECK(cloneCalls == 0);
+        CHECK(line->entityAt(line->count() - 1) == extra);
+    }
 }
 
 TEST_CASE("MText clones preserve retained glyph parent relationships",

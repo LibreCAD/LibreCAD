@@ -27,6 +27,8 @@
 #ifndef RS_MTEXT_H
 #define RS_MTEXT_H
 
+#include <memory>
+
 #include <vector>
 
 #include "rs_entitycontainer.h"
@@ -151,6 +153,14 @@ public:
     ~RS_MText() override = default;
 
     RS_Entity* clone() const override;
+
+    /** Clone a retained display and snapshot its explicitly sourced glyph blocks.
+     *  Returns null for borrowed, unsupported or over-budget trees. This does
+     *  not stage transforms or transfer drawing layers and styles. The root
+     *  is detached; explicit layers anywhere in the retained tree are refused.
+     */
+    [[nodiscard]] std::unique_ptr<RS_MText> cloneWithOwnedGlyphSources() const;
+
 
     /**	@return RS2::EntityText */
     RS2::EntityType rtti() const override {
