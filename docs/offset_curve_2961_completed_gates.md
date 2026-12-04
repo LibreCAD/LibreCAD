@@ -1413,6 +1413,95 @@ remain the same.
    in the current progress section. This completes A3.a's resource/input and
    atomic-refusal contract; A3.b now has exact-SHA `fca96c735` high-origin and `43fb561d` degree-clamp, duplicate-degeneracy, fractional and scale-aware oracles. Ambiguous/stale-source cases remain open.
 
+### Completed knot-gap and retirement receipts
+
+**Small full-knot gaps:** `760954aef17ebe90b9f639caeaede383f9e104ed` fixes a defect where the parent `817f711cfc6c0bd8bddfd8cd206ee2ff944632cc`
+treated a `5e-11` gap as continuous in both display and R12 stroke; the
+respective baseline logs have SHA-256
+`f82cfd90e9e677454952b1644b1be2ea1bee4f45bf5018fdaeed9d182fe1cccd`
+and `e43c8033b666360d17297bb1ceacdd9c025773ea61e94bfa26a8c98ee6c5c3f7`.
+The implementation compares the adjacent represented controls exactly at
+full-multiplicity knots, while retaining prior handling of other joins.
+Release passes full `[RS_Spline]` 8,082 assertions / 85 cases, affected format
+15,640 / 30, existing R12 matrix 2,919 / 7 and `[lc-offsetcurve]` 1,133,566 / 59.
+ASan/UBSan passes full `[RS_Spline]` 8,082 / 85, the new R12 case 6 / 1 and
+the existing R12 matrix 2,919 / 7; leak detection was disabled. The R12 matrix
+is a focused runner linked against the rebuilt library; other selections use
+the corresponding rebuilt registered targets. Release spline/format/R12/native
+log SHA-256 `72f1a214920b9ad1eae2f86cecc0d3921e38613990c711a7f3c248ec32686a4e`,
+`27a91553f8c49b0746a406b2a92c5c6cf94bc7bcd464330970a043167d9da516`,
+`66add163fbc450abd931da1b22a98a7fd8a3d557b2adb51f6de54fa5433eb132`,
+`734fe2df6ab6dd0fa6f9b70eeb1c9a4b6d5d84ddc95bc6260876686303dbebc2`;
+sanitizer spline/new-R12/R12-matrix logs
+`ea67846a64308a801befc648b39e28d579faf653788d1bd75644d3e6357dbdd6`,
+`e5e8356cf12a4084f508ce1f5073e8d82ce6bd27ee1f564483e15e39f084b12b`,
+`c95987b69eb80892124c059b6b5e7276ac98c571091bb2f45795d29ad7ffa889`.
+The source and two changed test files have SHA-256
+`a88902a554a98b214cde8a2c943f978af0dd7b1506b3179199e9e51d592aac91`,
+`38bfbde4e1132645855f090ac9dcafaebc3035ecefa1246823061bdb926bde80`,
+`9f3a6419d59e99f3656eafa477ebfc94acf7e64fef45be740cd1242073766fe9`.
+This requalifies the affected S2 display and R12 behavior on the local source
+tree; exact final-candidate platform checks remain under F2. Explode and hatch
+still require component-aware handling, and the separate close-knot and
+high-origin limitations remain open.
+
+**Replacement preparation:** `ab58dd89874d2f8448c991d6baf2b58f9a4ace30` classifies document selection domains
+by their actual C++ type before retirement, without calling overridable
+`isDocument()` methods or assuming an arbitrary entity is a document. The
+baseline synthetic test invoked those methods unexpectedly (log SHA-256
+`d2124d685b8a8720c49a5486caf3d4cc5bb04a43195d229cf14e017b42392055`).
+On the local combined source, Release and ASan/UBSan each pass the complete
+replacement suite 114 assertions / 8 cases and spline move staging 123 / 5;
+Release text-source passes 2,920 / 33. Leak detection was disabled. The
+Release replacement/move/text log SHA-256 values are
+`7c174f6f53ff9afa6bc76adbf1fef716921be5a0ef4ca81a23ff4140cb5238f9`,
+`b914caac7571db2912c98e95d4777d8eb651b4c6b422e709a8c02333b1f75e26`,
+`2aca81f0fc9e1a62c60a89c8c21fa98f2a3210714cb23427522f290f35582c64`;
+sanitizer replacement/move logs are
+`ff94b633ff7a6d24cc3e8624bf308325eb167d460dc85caeced5fabd3468ad3b`,
+`13155aa8926ceea5b11827676c7347f7854883beb1581a60a00582f433320234`.
+The changed production/test files have SHA-256
+`9d57be09cc25447aa187362aef0dac26ca0bf82a8acda19304fb48aa321298a1` and
+`f820c27e6bf1d88982e33bfc3a8700fc91361c0d70acfc5761046c91700106ab`.
+This is a prerequisite, not an atomic-preview fix: default retirement may
+still run old-child destructors before a caller publishes its own fields.
+Resolve that ordering and test observer reentry, action lifetime and exception
+outcomes before closing H.4 or the preview transaction.
+
+**Spline retirement ordering:** `406eb6f474c7d3061308c3a016b2092f201d0c8d` makes a staged spline replacement reject nested
+document domains as before while deferring old-child destruction until after
+the new definition, fit freshness, display and bounds are published. A
+baseline observer saw the old definition during retirement (log SHA-256
+`6a55938dc7eae58b8108da037052150c9c2fb62aec30177841310300da565115`).
+Scoped mixed-object overlays rebuilding the changed spline and container units
+pass in Release and ASan/UBSan:
+retirement 19 assertions / 3 cases, move staging 133 / 7, full `[RS_Spline]`
+8,101 / 88, and replacement/container 120 / 9. Sanitizer leak detection was
+disabled. Release retirement/move/full logs have SHA-256
+`a6940dde0979ef6abaf079d4b5deafc8a731f4d4f5a700fc2a12c058d0f574a3`,
+`fadc20647054623ff6b316ff09872ddf885061ccdd7e87a730ecee6cd94d4323`,
+`34c6fcb6663db6effcaa94349d34eecced83a854cf113ebfb51a41a4db47088c`;
+sanitizer equivalents are
+`3587db8d04de68dcc890eec8be93cf495846b36364d18cd204433206e12c08c3`,
+`3ffbf712104d1aea5c4ea00f92dd330f7f3e5906f5564c3ee6712c7cf9c66a61`,
+`4253071b6a3c9c0017a7cf97787fb354c332f3dd15ad0050fdc050d75fc8225a`.
+The current source hashes for spline and container implementations are
+`aff4a4a511bacdacd09f3d8995a80136860c1edd960ace685d2d19fa99199569` and
+`fedbb30f0616b95be9008907651ebf356db8749fe392cf3ddcd2c27ff8015460`.
+On the combined code at `406eb6f474c7d3061308c3a016b2092f201d0c8d`, rebuilt
+Release and ASan/UBSan each pass full spline 8,101 / 88 and replacement 120 / 9;
+Release replacement/failure CTests pass 2/2. Release build/spline/container/CTest
+log SHA-256 `5ed7f0d8baec0a08444fa906859cb93921e422903c8fe828057f7bfdb0ec089d`,
+`8b3464af7bd9f27477b6e2521944462396078a93bd6939eaa5dc66b6a1d751c6`,
+`9349274a7bf4590aae589aa3241e9319c1929b4bc908f600f23366fd9a33dda7`,
+`8b4740c27cf1f69b58b025cea092518dfb412ad7c5af9f958d326fc857fd4b54`;
+sanitizer build/spline/container logs
+`3db1ca703f81bd182f1eb33c5fcdd35daf43e6e8c6a262b47ce10d6e702755e1`,
+`5a18d7c09e0b8110b047ce61c0d237258d9340ade0c268b97813fc2ca43f16c2`,
+`6de1fcf0f19afc4d0a476514da3c58e92ac5728c7746abeffcdb9154efd35ce6`.
+Leak detection was disabled. These results do not close H.4 or qualify preview
+publication; final-platform evidence remains separate.
+
 [issue]: https://github.com/LibreCAD/LibreCAD/issues/2961
 [pr]: https://github.com/LibreCAD/LibreCAD/pull/3193
 [inventory]: offset_curve_2961_validation_inventory.txt
