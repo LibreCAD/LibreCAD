@@ -351,6 +351,7 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 | `ad26113bfef5d7dfd421863245640cc0eeca4a92` | `ab58dd89874d2f8448c991d6baf2b58f9a4ace30` | Stage retained linear dimension geometry | 26/63 (41.3%) | 7/21 (33.3%) |
 | `406eb6f474c7d3061308c3a016b2092f201d0c8d` | `ad26113bfef5d7dfd421863245640cc0eeca4a92` | Defer spline display retirement until publication | 26/63 (41.3%) | 7/21 (33.3%) |
 | `a568df21d8e160808e2af0b5b249c20b6a4d4d4b` | `406eb6f474c7d3061308c3a016b2092f201d0c8d` | Docs: record combined retirement checks and closure gap | 26/63 (41.3%) | 7/21 (33.3%) |
+| `5773baf38d12583f5ee7fbbbf5c9e0753be54588` | `a568df21d8e160808e2af0b5b249c20b6a4d4d4b` | Docs: archive completed qualification details | 26/63 (41.3%) | 7/21 (33.3%) |
 
 ## Earlier progress procedure (superseded)
 

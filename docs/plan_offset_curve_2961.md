@@ -36,7 +36,7 @@ the product as implemented. The numbered gates track the remaining work.
 | Current code and test candidate | `406eb6f474c7d3061308c3a016b2092f201d0c8d` | Published deferred spline retirement after linear-dimension staging, the small-gap fix and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
 
 
-The latest published plan-entry head was `a568df21d8e160808e2af0b5b249c20b6a4d4d4b`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
+The latest published plan-entry head was `5773baf38d12583f5ee7fbbbf5c9e0753be54588`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
 
 The machine-readable validation inventory is preserved in the separate
 [inventory fixture][inventory]. The local inventory runner defaults to this
@@ -584,6 +584,50 @@ alone does not close D.3, D.4, D.5 or D.6. The independent replacement and
 allocation-failure CTests also pass 2/2 on `ab58dd898`; log SHA-256
 `7bfdabff48452043f928d6e870b513559bf98c5e22833a3bc565d9bdb36e5451`.
 
+**Explode component integration:** the combined action now samples ordinary
+and native spline spans separately at real full-knot gaps, validates exact
+closed seams, presents component previews without a bounding-box substitute,
+and stages all output before changing the batch. It supports two-point Spline
+Points and the advertised parabola path, honors requested counts, and refuses
+collapsed grids, nonfinite output edges or unrepresentable polyline totals
+without deleting the source. Nonplanar active geometry is refused with hover
+and commit feedback because the existing line and polyline file paths flatten
+Z; inactive fit metadata is not used to decide the active geometry. An
+independent mixed-object characterization observed Z flattening for both spline
+families, both output modes and DXF/DWG 2018 (81 assertions, log SHA-256
+`f988ee07964fd174176c305fa378d0bca2feca2c72855ed476147f23ecf417a1`).
+On the combined source with parent `5773baf38d12583f5ee7fbbbf5c9e0753be54588`,
+Release and ASan/UBSan each pass focused action selections 3,104 assertions /
+21 cases; adjacent Release f-actions pass 11,870 / 26. Leak detection was
+disabled. Release/sanitizer focused and Release adjacent logs have SHA-256
+`26b82367482cf498837844975725fda1b07cd343c9c2f7e07120ce80c54abfe5`,
+`ae08e20f1a46e9aef6436e16765a59597d3a651d6db39b581899acbe02956bbd`,
+`cd0127da4306100cfce8966c8dd8385877237625670e94b18f56afd61265176b`.
+Changed action implementation, header and test source hashes are
+`b6f4bce69d752f45978b6bd07034915e049beb9285dc0b2c0a6ec0cddc45f0e2`,
+`c051a2593bb0ba7e99fd58f97bf6f5072d816c3d983993dfbdb5158b0940f7ae`,
+`8cdef3396a82170f5a2fb2afae71bc5404ffdd7d6cc4e764e89c5a280942810a`.
+The shared tiny closed-polyline reopen defect, nonplanar file support, hatch
+component handling, close-knot evaluation and final-platform checks remain open.
+This slice does not close an additional milestone or cached-dimension step.
+
+**Retained font and refresh boundary:** an isolated translation-only glyph
+prototype retained stale and intentionally hidden display through source/font
+and clipboard destruction, destination block-name collision and freeze/thaw
+(82 passing assertions, log SHA-256
+`e6276f3409cb5f3a3f4d65b113730fdd677faccfca35ef1c470cac5fa545b19a`).
+It is not shippable: a text edit after font closure left zero glyph lines
+(84/85 assertions, log `0b14c656c92b894938f23952042953891242ee577402e8b8e735731b6e15efd1`),
+and a later rejected rotation cleared seven retained lines (83/84, log
+`ddccc7444ad9695bcc9d82f0b130cf16803a20b0f029d70941f9ffd54ac6e14d`).
+Design a bounded immutable font snapshot carrying base and inline font metrics,
+glyph definitions and fallback selection. Stacked children must inherit it
+before their first update; unavailable glyphs/styles need explicit atomic
+refusal or a bounded complete-font closure. Stage definition, display, flags,
+bounds and resource bindings together before publication. Qualify reflow,
+bidi, stacks, transforms, resource collisions, undo and callback behavior before
+crediting D.3/D.6; the scratch code is not an implementation receipt.
+
 **Next cached-dimension integration handoff:** `efba21d9284e82b1c8f20fb04f647836f93c00df` implements the isolated aligned-dimension XY-only staging prerequisite with a no-children shell, retained measurement/override and independently staged children. Extend only after its remaining scope is qualified: other subclasses and transforms, inherited appearance and resource transfer remain unsupported. Multiple retained labels now share one dimension-wide budget in `105d4f94797da048b413ad134e78cdc6d1da46ae`; the caller-owned budget in `c3df464b829d72616a42509ea4fba8cb82dcbb83` can span dimensions, but copy/paste has not yet threaded it through the batch. The font source lists belong to the text subtree, not the drawing's block table: extend inspector, dependency discovery and remapping with typed MText handling before integration, since `remapDisabledCache()` otherwise rebinds every INSERT to the destination drawing list. Preserve floating-point step order and admit only the qualified XY sequence. Resolve inherited text pen/layer, style and subtype fallback, overrides, fonts, linetypes and custom arrow blocks before source closure. Keep the existing conservative table/batch guard until dependency publication, reentry and rollback are qualified. Exercise stale definition versus visible children, source and clipboard destruction, style collisions, failure/retry and independent siblings. This work does not yet close D.3, D.4 or D.6.
 
 **Implementation-ready dimension integration sequence:** (1) Inventory style overrides and source resources without publishing; preserve all per-group modification modes in retained snapshots and test effective-style behavior. (2) Give glyph INSERTs a typed MText/font-owned traversal boundary for discovery, graph selection, refresh and remapping, with a shared batch-wide lookup and clone budget. (3) Define and stage exact layer, style, linetype and arrow-block collision decisions transactionally; real imported aligned dimensions can carry explicit layers such as `DIM$LINEAR` and nonzero handles, so qualify their remapping rather than treating the isolated helper's refusal as feature completion. (4) Preflight both directly selected dimension roots and INSERT-owned caches, including unsupported transforms, before any table mutation; publish only after rollback and reentry behavior is tested. (5) Exercise stale display, source and clipboard closure, direct and nested roots, resource collisions, a later independent sibling and undo/redo. Keep D.3, D.4 and D.6 open until their full acceptance rows pass.
@@ -674,6 +718,17 @@ short and coincident straight/arc closures, repeated vertices, both bulge
 signs, move/rotate/mirror, save/reopen and unrelated existing polyline cases.
 Do not ship either the zero-only threshold or raw-endpoint-only prototype:
 the former creates a spurious edge and the latter breaks arc-to-line continuity.
+
+The related polyline investigation also reproduced three independent edit
+failures: an arc-to-line join gap, opening an explicitly repeated-first path
+removing an authored segment, and nonuniform scaling of a curved closing child
+followed by refresh duplicating that child. The mixed-object Release witness
+`/private/tmp/polyline-source-investigation/proof.cpp` and `baseline.log` have
+SHA-256 `3303bf0775e1ec0dc32c6605488c749fffaa1849fd657b4c9ffd3658d19ae54f`
+and `3da993f62155ec2d99c10dc7885832d0864ca336b9b71f72bd2a7bb757ebf279`.
+Carry explicit generated-closing-child identity through conic replacement;
+keep authored vertex records and evaluated child joins bound through edits,
+copy, transforms and output. These witnesses remain open.
 
 **Spline-points cut integration prerequisite:** `RS_Modification::cut` currently discards the mutated `LC_SplinePoints` clone and publishes a fresh uncut clone in the investigated path. Merely publishing the mutated clone is insufficient: the existing multi-span/closed cut can alter the locus because implicit midpoint joins cannot express an arbitrary split exactly. Specify and test a geometry-preserving fragment representation, attributes, open/closed results, undo/redo and ordinary/native behavior before enabling spline-pair Trim; batch Trim and Division currently do not support spline-points targets. A scratch quadratic `RS_Spline` conversion passes ordinary-scale in-memory open/closed checks but is not ready: a rounded degree-2 line midpoint can bow the line at high origin (for `(1e16,1e16)` to `(1e16+2,1e16+4)`, the rounded midpoint is off the line), and split operations need a bounded-error or refusal contract. The current ordinary-spline DXF writer and reader discard control-point Z; scratch XYZ save/reopen cases produced 68 failed assertions. Inspect `RS_FilterDXFRW::writeSpline` and `makeSplineFromDrw`, plus `handleQuadraticConicSpline` which can convert planar-looking control nets before preserving their raw type. Fix or explicitly refuse unsupported persistence before accepting such output; qualify DXF and DWG separately and do not use a planar flag alone as evidence of Z preservation. Knot clamping currently uses XY-only homogeneous controls; a 4D replacement must handle underflow (for example `z=1e-10`, `weight=1e-320`) without silent loss, and must not turn clamp failure into a successful import with invisible geometry. Unsupported high-degree fallback and fit-only/mixed XYZ are separate cases. The unshipped raw-control prototype `/private/tmp/offset3193-spline3d-prototype.patch` (SHA-256 `37c11955c7f1721ec6f735b110c60bc362eff728681698c4996f809e136c01dd`) passed 5,184 assertions / 10 scoped Release cases but its clamp guard regresses an existing planar asymmetric spline with a `denorm_min` coordinate: the old helper passes and the prototype fails. Logs: matrix `39494272151048970e64331ca819e85905727f90097e31492b8a7f9057091f88`, baseline `6da1bcc0fb17169cf27dfbacbd76295bd2edcf13074c9b3f958242387a934133`, prototype `75d758adc328efa6e10501e068b64698ed7e5650cc9b3c22b99bae9ceaac111b`. Do not transplant it until bounded 4D insertion and a visible, transactional failure/preservation path are qualified. A newer exact-rational endpoint-insertion prototype `/private/tmp/offset3193-spline3d-exact-final-prototype.patch` (SHA-256 `28f292de3d7a7f1a70d53e3778e3df0d04835733b6cac4918d09ff13b998a661`) passes the earlier subnormal witness and scoped XYZ matrix 5,123 / 9, adjacent spline format 20,755 / 37 and helper 801 / 4 (exact-only reproduction script `/private/tmp/offset3193-spline3d-build/exact-repro.py`, SHA-256 `e4c3e883bafeb7087b124e25f4fe3437814a384e6def55ac17b87cf996dba7aa`; focused log `9c5bf9b4803cbd04468ad1434b1f22331e746d610cc93fbcc7ee686e683443f2`), but exact intermediate arithmetic cannot guarantee a representable result: rounding a clamped high-origin control produces a line cross product of −4 (failing log SHA-256 `b735ced1578e86cc68bb71711309b3ce68e6f51d6d7515be221c1bad2b949561`). A scratch general-open representation preserves that witness but changes Standard spline validation and worker/edit contracts. Preserve the original raw locus or provide a valid transactional failure path; review representation, compatibility, bounded resources and platform behavior before implementation. Stage list changes transactionally without releasing owners before all allocations succeed, and verify the batch-wide attribute setting does not affect unrelated queued entities. The high-origin midpoint witness has a nonzero line cross product of −4 (scratch log SHA-256 `9ab77ed24d87e860d16ebe9ca50a3bf27722c1f0a625fb6df4742356771b1976`). Endpoint and degenerate-source refusals passed in the prototype (log `6fa8af513dccf283a52a1c45792166518e1169d8b8a6a7bf5302fb09665d3a20`). The unshipped prototype patch is `/private/tmp/offset3193-spline-cut-prototype.patch` (SHA-256 `c587def026bc319d3aa633e787d3c7820e7b3044373f3a1a83e6e3008b0edad4`), with reproduction commands in `/private/tmp/offset3193-spline-cut-build.py`; nonprecision XYZ failure log `72232c2560aba552997c6d81189687e7e202444b2752094d985256f269bf4121`. Preserve the reproduction as a failing baseline, not a completed gate.
 
