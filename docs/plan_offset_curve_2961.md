@@ -759,6 +759,27 @@ lossy path is insufficient. The cache-admission drift decision does not set an
 export or source-conversion tolerance. Requalify this slice and affected H1/H3
 and final-candidate evidence after the contract is resolved.
 
+A valid `2^30`-origin DXF witness gives a half-ULP mismatch of
+`1/8,388,608` drawing units (log
+`9580988ecce2a0e85f64b49e73b0499a8d207501652b7bdb0f48c8fd4b8a92d7`);
+the earlier clamped export was open by 10,000 units on that fixture. An
+isolated piecewise quadratic encoding using the actual rounded joins and
+repeated interior knots preserves the validated loop through two DXF/DWG saves
+(105 assertions, log `76d0f0bf0b2b8f7621486a49fa60d19a8b3cb7cf3cd351fa5b63350b85ae0b46`).
+It needs strict recognition of counts, flags, knots and joins on import,
+checked per-edge and aggregate hatch item budgets, failure propagation, and
+independent-reader qualification. Incoming uniform splines with an unrepresentable
+join still need source preservation or non-destructive import refusal.
+A real ANSI31 hatch at angle `.37` also moves source coordinates during cached
+loop rotation and inverse rotation; the first and second save displacements in
+one `2^30` fixture are about `3.05e-8` and `2.83e-8` (log
+`6be4075f8d6f5513f082bc685c8cb6ba105135307fe93f1e25cd973a277fa4d1`).
+Encoding the validated loop alone does not close this source-provenance gap.
+The existing high-origin test uses a solid hatch and does not exercise rotated
+pattern loops; add a loaded patterned fixture with an independent oracle. Do
+not broaden the existing single-RS_Spline source shortcut without proving cache
+freshness, source ownership and split/self-crossing topology.
+
 **Invalid export remains open:** A NaN active spline-point control can make
 hatch validation fail while DXF export silently drops that hatch, reports
 success and replaces the destination; stale cached loops are another entry.

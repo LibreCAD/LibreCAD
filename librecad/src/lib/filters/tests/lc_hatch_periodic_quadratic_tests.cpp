@@ -298,7 +298,7 @@ TEST_CASE("Closed crossing spline-points retains its written locus", "[hatch][sp
  CHECK(restored->getTotalArea()==Catch::Approx(hatch->getTotalArea()).margin(1e-6));
 }
 
-TEST_CASE("Periodic hatch export keeps its locus at a high origin and rotated pattern", "[hatch][spline][periodic-net][high-origin]") {
+TEST_CASE("Solid periodic hatch export keeps its locus at a high origin", "[hatch][spline][periodic-net][high-origin]") {
  REQUIRE(lc::test::ensureSettings());lc::test::QuietLog quiet;
  for(double angle : {0.,.37}) {
   INFO("hatch angle "<<angle);RS_Graphic doc;doc.initForNewDocument();
