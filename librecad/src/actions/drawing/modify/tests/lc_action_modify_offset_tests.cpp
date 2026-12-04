@@ -38,6 +38,7 @@
 #include "lc_offsetcurveactiontestsupport.h"
 #include "lc_cursoroverlayinfo.h"
 #include "lc_curveoffset.h"
+#include "lc_curveoffsetinternal.h"
 #include "lc_hyperbola.h"
 #include "lc_parabola.h"
 #include "lc_splinepoints.h"
@@ -608,6 +609,77 @@ TEST_CASE("Offset preview through the view matches the released worker commit",
     REQUIRE(action->workerReport().sources.size() == 1);
     CHECK(action->workerReport().sources.front().cacheEngineRuns == 0);
     CHECK(action->workerReport().sources.front().reusedCacheCopies == preview.size());
+    view->beginClose();
+}
+
+TEST_CASE("Offset view preserves the drawing when quadratic fit verification exceeds its budget",
+          "[curve-offset][action][fit-tangent-budget][event-pipeline][gui]") {
+    REQUIRE(lc::test::application());
+    auto graphic=std::make_unique<Graphic>(); graphic->initForNewDocument();
+    CapturingContext context;
+    auto view=std::make_unique<QG_GraphicView>(nullptr,graphic.get(),&context);
+    view->resize(640,480); view->initView();
+    const auto lineData=[](int count) {
+        LC_SplinePointsData data{false,false};
+        for (int i=0;i<count;++i) data.splinePoints.emplace_back(double(i),0.);
+        data.fitTangentsConstrained=true;
+        data.fitStartTangent=data.fitEndTangent=RS_Vector{1.,0.};
+        data.fitTolerance=1e-8;
+        return data;
+    };
+    auto* source=new LC_SplinePoints(graphic.get(),lineData(4));
+    source->setLayer(graphic->getActiveLayer()); graphic->addEntity(source);
+    RS_Selection(graphic.get(),view->getViewPort()).selectSingle(source);
+    RS_SnapMode snap; snap.snapFree=true; view->setDefaultSnapMode(snap);
+    auto* prefs=view->getInfoCursorOverlayPreferences();
+    prefs->enabled=true; prefs->showEntityInfoOnModification=true;
+    auto action=std::make_shared<OffsetProbe>(&context);
+    action->setDistanceFixed(true); action->setDistance(.25); action->setKeepOriginals(false);
+    REQUIRE(view->setCurrentAction(action));
+    const auto sendMouse=[&](QEvent::Type type,RS_Vector world,Qt::MouseButton button,Qt::MouseButtons buttons) {
+        double x=0.,y=0.; view->getViewPort()->toUI(world,x,y);
+        const QPoint point(qRound(x),qRound(y));
+        QMouseEvent event(type,QPointF(point),QPointF(view->mapToGlobal(point)),button,buttons,Qt::NoModifier);
+        QApplication::sendEvent(view.get(),&event);
+    };
+    const RS_Vector side{1.,2.};
+    sendMouse(QEvent::MouseMove,side,Qt::NoButton,Qt::NoButton);
+    REQUIRE_FALSE(action->m_preview->isEmpty());
+
+    LC_SplinePoints oversized(nullptr,lineData(515));
+    bool exceeded=false;
+    REQUIRE_FALSE(oversized.fitTangentsMatchCurve(LC_CurveOffsetInternal::MaxQuadraticFitPointSegmentChecks,exceeded));
+    REQUIRE(exceeded);
+    source->getData()=oversized.getData(); source->calculateBorders();
+    const auto before=source->getData();
+    const auto oldMin=source->getMin(),oldMax=source->getMax();
+    const auto undo=graphic->countUndoCycles(),redo=graphic->countRedoCycles();
+    const auto epoch=graphic->undoStateEpoch();
+    REQUIRE(source->isSelected());
+    // Switch side so the cached successful preview cannot be reused.
+    const RS_Vector refusedSide{1.,-2.};
+    action->m_infoCursorOverlayData->clear();
+    sendMouse(QEvent::MouseMove,refusedSide,Qt::NoButton,Qt::NoButton);
+    CHECK(action->m_preview->isEmpty());
+    CHECK(action->m_infoCursorOverlayData->getZone2().contains("too complex to preview"));
+    CHECK(graphic->count()==1); CHECK(graphic->countUndoCycles()==undo); CHECK(graphic->countRedoCycles()==redo);
+    CHECK(graphic->undoStateEpoch()==epoch);
+    sendMouse(QEvent::MouseButtonPress,refusedSide,Qt::LeftButton,Qt::LeftButton);
+    sendMouse(QEvent::MouseButtonRelease,refusedSide,Qt::LeftButton,Qt::NoButton);
+    CHECK(action->m_preview->isEmpty());
+    CHECK_FALSE(source->isDeleted()); CHECK(source->isSelected());
+    CHECK(graphic->count()==1); CHECK(graphic->countUndoCycles()==undo); CHECK(graphic->countRedoCycles()==redo);
+    // An empty undo section advances the mutation epoch but leaves history intact.
+    CHECK(source->getData().splinePoints==before.splinePoints);
+    CHECK(source->getData().controlPoints==before.controlPoints);
+    CHECK(source->getData().fitTangentsConstrained==before.fitTangentsConstrained);
+    CHECK(source->getData().fitStartTangent==before.fitStartTangent);
+    CHECK(source->getData().fitEndTangent==before.fitEndTangent);
+    CHECK(source->getData().fitTolerance==before.fitTolerance);
+    CHECK(source->getMin()==oldMin); CHECK(source->getMax()==oldMax);
+    REQUIRE_FALSE(context.messages.isEmpty());
+    CHECK(context.messages.join(" ").contains("the offset is too complex"));
+    CHECK_FALSE(action->isFinished());
     view->beginClose();
 }
 

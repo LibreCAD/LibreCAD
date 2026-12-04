@@ -4644,7 +4644,10 @@ if (BUILD_TESTS)
         add_test(NAME librecad_quadratic_fit_tangent_document_tests
             COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
                 "[modification][offsetcurve][fit-tangent-budget]" --reporter compact)
-        set_tests_properties(librecad_quadratic_fit_tangent_worker_tests librecad_quadratic_fit_tangent_document_tests PROPERTIES
+        add_test(NAME librecad_quadratic_fit_tangent_view_tests
+            COMMAND $<TARGET_FILE:librecad_offset_creation_action_tests>
+                "[curve-offset][action][fit-tangent-budget]" --reporter compact)
+        set_tests_properties(librecad_quadratic_fit_tangent_worker_tests librecad_quadratic_fit_tangent_document_tests librecad_quadratic_fit_tangent_view_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS spline-fit-budget TIMEOUT 120)
