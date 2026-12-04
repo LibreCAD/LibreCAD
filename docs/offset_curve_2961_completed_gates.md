@@ -343,6 +343,7 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 | `5d3b8708f153504525329743e6365b0c2d207b77` | `5574b0efd000149c16fcfb04c52dd2ac5298a6e0` | Docs: move completed work out of active plan | 26/63 (41.3%) | 7/21 (33.3%) |
 | `574b1095cbe691483b77a4295aaec0425fadcd3a` | `5d3b8708f153504525329743e6365b0c2d207b77` | Docs: restore active qualification and sanitizer receipt | 26/63 (41.3%) | 7/21 (33.3%) |
 | `e2e775e5fcb6c82bf30936089a54dbf5faf744d2` | `574b1095cbe691483b77a4295aaec0425fadcd3a` | Docs: refine remaining staging and preview work | 26/63 (41.3%) | 7/21 (33.3%) |
+| `90c8698a584f3f0483dd8cc313aaac6c43cb9685` | `e2e775e5fcb6c82bf30936089a54dbf5faf744d2` | Docs: prioritize implementation-ready closeout | 26/63 (41.3%) | 7/21 (33.3%) |
 
 ## Earlier progress procedure (superseded)
 
