@@ -358,6 +358,8 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 
 | `836617050874137ec92876bc20a3ae8623278700` | `fa5b5b1c1eb8bb51db54b831d2d69b7014b6c1db` | Preserve near-unit hatch spline weights | 26/63 (41.3%) | 7/21 (33.3%) |
 
+| `54a5c7d73b2f1739bcbeadc2fe02101e68d03288` | `836617050874137ec92876bc20a3ae8623278700` | Fix DWG hatch spline fit-tangent alignment | 26/63 (41.3%) | 7/21 (33.3%) |
+
 ## Earlier progress procedure (superseded)
 
 This historical text is preserved for provenance only. Its example template contains old denominators; use the active plan's current vector and instructions.

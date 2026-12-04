@@ -33,10 +33,10 @@ the product as implemented. The numbered gates track the remaining work.
 
 | Snapshot | Verified revision | Role |
 | --- | --- | --- |
-| Current code and test candidate | `836617050874137ec92876bc20a3ae8623278700` | Published hatch spline weight precision and component-aware Explode after deferred spline retirement, dimension staging and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
+| Current code and test candidate | `54a5c7d73b2f1739bcbeadc2fe02101e68d03288` | Published hatch spline DWG alignment, weight precision and component-aware Explode after deferred spline retirement, dimension staging and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
 
 
-The latest published plan-entry head was `836617050874137ec92876bc20a3ae8623278700`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
+The latest published code/test head was `54a5c7d73b2f1739bcbeadc2fe02101e68d03288`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
 
 The machine-readable validation inventory is preserved in the separate
 [inventory fixture][inventory]. The local inventory runner defaults to this
@@ -86,7 +86,7 @@ scaled witnesses where the operation or changed code makes them meaningful.
 | Properties and source choice | `librecad_offset_properties_dialog_tests` and `librecad_offset_properties_sheet_tests`. Source family selection/highlight, staged single and batch edits, and acceptance or refusal with undo behavior. | §4 checks placeholders, keyboard/compact layout, drawing selection, representative family changes and rollback in the packaged app. |
 | Restore Original | `lc_action_offsetcurve_restoreoriginal.cpp` and its registered tests. Restores a fresh entity from the embedded source with an independent undoable insertion. | §4 records restored type, location, attributes and undo/redo followed by Save As and reopen. |
 | Trim and Trim Two | `librecad_offset_trim_tests` for actions and `librecad_offset_source_persistence_tests` for typed sources and saved fragments. Both-operand profiles 19 and 44 are already implemented. | §4 dispositions the old intermittent results and checks plain fragments and atomic undo in the packaged app. §5 reruns invalidated or required candidate rows. |
-| Render and derived operations | `lc_offsetcurve_cached_dispatch_tests.cpp` exercises painter paths, pattern and hatch use of displayed geometry. Output can remain usable as ordinary geometry without an editable definition. | §3 fixes ordinary spline break/seam behavior. §§4–5 compare actual viewport and exported geometry after changes to shared rendering or cache paths. |
+| Render and derived operations | `lc_offsetcurve_cached_dispatch_tests.cpp` exercises painter paths, pattern and hatch use of displayed geometry. Output can remain usable as ordinary geometry without an editable definition. | S1–S3 cover their recorded spline cases; close-knot, hatch topology and tiny closed-polyline reopen remain open. §§4–5 compare actual viewport and exported geometry after shared-path changes. |
 | File and worker interoperability | The app saves supported native carriers when admitted, and ordinary geometry otherwise. The focused source persistence test target, worker request/result/client targets, and independent fixture corpus cover different layers. | §1 covers cross-platform cache selection. §2 covers mixed fit data and persistence. §§4–5 check independent readers, relocation and installed runtime. |
 
 Do not infer feature coverage from worker capability alone. For a changed row,
@@ -131,12 +131,12 @@ remain under their original measure. Do not infer historical milestone counts.
 | 5. Final candidate and review | 3/9 | 33.3% | Gates F1–F3 in §5. |
 | **Overall closeout** | **26/63** | **41.3%** | Sum of §1, §§2.1–2.3 and §§3–5. |
 
-Historical per-commit snapshots are retained in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-progress-snapshots). The current snapshot is **26/63 (41.3%)**, **7/21 gates (33.3%)**, and cached-dimension subplan **D 0/8 (0.0%)**. Commit bodies retain the complete section, packet and subplan vectors.
+Historical per-commit snapshots are retained in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-progress-snapshots). The current snapshot is **26/63 (41.3%)**, **7/21 gates (33.3%)**, and cached-dimension subplan **D 0/8 (0.0%)**, and hatch subplan **H 0/5 (0.0%)**. Commit bodies retain the complete section, packet and subplan vectors.
 
 **After every commit intended for the PR branch**, put the full progress vector below in the commit body, even when all counts are unchanged. Recompute from the checklist: mark completed or reopened milestone and subplan IDs separately; count only evidence that satisfies each exit rule; reopen invalidated evidence; and round each displayed percentage to one decimal place. Packet fractions are views of the same milestones, not additional overall credit. Keep the 63-milestone and 21-gate denominators unless a separately recorded scope decision changes them; record the prior and replacement denominators, date and acceptance criteria for any change.
 
 ```text
-Progress after this commit: changed milestones = {completed/reopened/none}; changed subplans = {completed/reopened/none}; §1 {n}/9 ({p}%); §2.1 {n}/9 ({p}%); §2.2 {n}/9 ({p}%); §2.3 {n}/6 ({p}%); §2 total {n}/24 ({p}%); §3 {n}/9 ({p}%); §4 {n}/12 ({p}%); §5 {n}/9 ({p}%); overall {n}/63 ({p}%); closed gates {n}/21 ({p}%); packets {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/1 ({p}%), 5={n}/3 ({p}%), 6={n}/1 ({p}%), 7={n}/2 ({p}%), 8={n}/3 ({p}%), 9={n}/1 ({p}%), 10={n}/2 ({p}%), 11={n}/1 ({p}%), 12={n}/2 ({p}%), 13={n}/3 ({p}%), 14={n}/3 ({p}%), 15={n}/2 ({p}%), 16={n}/3 ({p}%), 17={n}/3 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; subplans {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/3 ({p}%), 5={n}/7 ({p}%), 6={n}/6 ({p}%), 7={n}/7 ({p}%), 8={n}/3 ({p}%), 9={n}/3 ({p}%), 10={n}/4 ({p}%), 11={n}/4 ({p}%), 12={n}/3 ({p}%), 13={n}/3 ({p}%), 14={n}/4 ({p}%), 15={n}/17 ({p}%), 16={n}/4 ({p}%), 17={n}/4 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; D {n}/8 ({p}%); evidence: {tested SHA, command, result or unchanged}.
+Progress after this commit: changed milestones = {completed/reopened/none}; changed subplans = {completed/reopened/none}; §1 {n}/9 ({p}%); §2.1 {n}/9 ({p}%); §2.2 {n}/9 ({p}%); §2.3 {n}/6 ({p}%); §2 total {n}/24 ({p}%); §3 {n}/9 ({p}%); §4 {n}/12 ({p}%); §5 {n}/9 ({p}%); overall {n}/63 ({p}%); closed gates {n}/21 ({p}%); packets {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/1 ({p}%), 5={n}/3 ({p}%), 6={n}/1 ({p}%), 7={n}/2 ({p}%), 8={n}/3 ({p}%), 9={n}/1 ({p}%), 10={n}/2 ({p}%), 11={n}/1 ({p}%), 12={n}/2 ({p}%), 13={n}/3 ({p}%), 14={n}/3 ({p}%), 15={n}/2 ({p}%), 16={n}/3 ({p}%), 17={n}/3 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; subplans {1={n}/4 ({p}%), 2={n}/2 ({p}%), 3={n}/2 ({p}%), 4={n}/3 ({p}%), 5={n}/7 ({p}%), 6={n}/6 ({p}%), 7={n}/7 ({p}%), 8={n}/3 ({p}%), 9={n}/3 ({p}%), 10={n}/4 ({p}%), 11={n}/4 ({p}%), 12={n}/3 ({p}%), 13={n}/3 ({p}%), 14={n}/4 ({p}%), 15={n}/17 ({p}%), 16={n}/4 ({p}%), 17={n}/4 ({p}%), 18={n}/3 ({p}%), 19={n}/3 ({p}%), 20={n}/3 ({p}%)}; D {n}/8 ({p}%); H {n}/5 ({p}%); evidence: {tested SHA, command, result or unchanged}.
 ```
 
 Before committing, record the affected files, prerequisites, exact tested source SHA, build configuration, selector, nonzero case/assertion counts and result. For documentation-only work say so and identify any unchanged evidence. The next substantive plan edit adds every intervening commit's full SHA, parent, publication state, vector and evidence to the [archived progress ledger](offset_curve_2961_completed_gates.md#recent-published-commit-snapshots); a commit body is the immediate record because a commit cannot contain its own SHA. Preserve historical snapshots and rebase mappings. Final-candidate gates require the actual final head and applicable platform results.
@@ -277,7 +277,7 @@ commit and receipt fields.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the current published code/test candidate is `836617050874137ec92876bc20a3ae8623278700`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the current published code/test candidate is `54a5c7d73b2f1739bcbeadc2fe02101e68d03288`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
 | B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b and A3.a are qualified; record A1.b/c before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
@@ -681,6 +681,33 @@ child orders, multiple loops, patterned and solid hatches, zero and aliased
 offsets, nested/borrowed trees, selected descendants, reentry, undo and reopen.
 
 
+#### Hatch topology and persistence subplan H — 0/5 (0.0%)
+
+These five binary outcomes track newly discovered integration scope separately;
+they do not add to the established 63 milestones or 21 gates. Update H and its
+percentage in every commit body. Archive completed outcome details with their
+receipts. S1–S3 remain complete for their documented inputs; re-run and reopen
+an affected milestone if a later change invalidates its exit evidence. H5 feeds
+U3 independent-reader acceptance and F2/F3 final-candidate qualification.
+
+| Outcome | Implementation sequence and exit evidence |
+| --- | --- |
+| H1. Source and topology contract | Specify retained degree, knots, weights, periodicity, edge direction, full-multiplicity limits and source-to-loop association for multiple edges and holes. Define preservation versus explicit refusal at unsupported geometry; never weld a representable gap or insert a synthetic chord. Verify independent rational and polynomial loci, reversed edges, coincident joins and `5e-11` gaps. |
+| H2. Transactional import | Trace DXF/DWG `addHatch` through file status: choose object-level and whole-file failure behavior, communicate unsupported boundaries and partial imports, and never silently report success after losing a hatch. Stage loops and ownership before attachment; test block/nested owners, existing and later valid siblings, callbacks, document/undo state and failure at each stage. |
+| H3. Source-preserving export and reopen | Preserve original components across clone, edit, loop extraction and export; `RS_Hatch::exportLoops` currently retains a source only for one loop and one spline. Test mixed edges, holes and multiple splines in DXF/DWG, checking every edge, knot, weight, periodic flag and independent locus on reopen. Near-unit raw export evidence alone does not satisfy this outcome. |
+| H4. Transform and action transaction | Implement isolated staged hatch transformation and atomic publication as described above, with a compatibility policy for existing dense, missing-pattern and disabled-update states. Stage every requested move/rotate/rotate2/moveRotate copy per source before publication; retain successful independent siblings. Test second-copy refusal, both keep-original modes, preview/commit, undo/redo, selection and visible refusal; move must not change relative zero or report success on failure. Treat mirror/stretch separately. |
+| H5. Integration and independent readers | Re-run affected historical spline evidence, full hatch/format and sanitizer tests on the final candidate; cover old and supported DWG versions, prior malformed output, no-DWG builds and independent readers. Record versions, topology/locus, errors and hashes; map external-reader acceptance to U3 and exact-head results/review to F2/F3. |
+
+A mixed-object Release witness shows why H4 is open: with two `1e16` moves,
+a degree-1 spline accepts the first copy and refuses the second, but the batch
+publishes the first alongside two successful line copies while keeping the
+original spline (log SHA-256
+`da7d4e9b6e10a1c541e493a5b2c837d3c419cc773f21693c68a90a1abe175f89`). Batch additions/deletions and owned copies must be staged before
+publication, including allocation failure; a failed rotate can currently leave
+an owned copy in a non-owning failed batch. Account for action selection of
+refused originals and bound or otherwise handle programmatic copy counts and
+loop overflow. Qualify preview and document transaction separately.
+
 **Retained font and refresh boundary:** an isolated translation-only glyph
 prototype retained stale and intentionally hidden display through source/font
 and clipboard destruction, destination block-name collision and freeze/thaw
@@ -726,7 +753,7 @@ check made only before the callback is insufficient. Add a regression with
 ordinary built-in and unsupported subclass cases, action removal, descendant
 traversal and postcommit notification. This is not final-head qualification.
 
-**Close-knot stroke consumer witness:** the unshipped scratch patch
+**Historical close-knot stroke consumer witness:** the unshipped scratch patch
 `/private/tmp/offset3193-spline-deep-investigation.patch` (SHA-256
 `7e0953b47f93ab034a55031d346224eace0556b9577df44b253f64a639fca78d`)
 adds exact fractional sampling and diagnostics to the earlier display
@@ -739,11 +766,7 @@ under `/private/tmp/offset3193-spline-deep-build/` have respective SHA-256
 `20744ddf778f24a049861fb5fb05039f4f5fbc25d233022281536a3a277d81b4`,
 `9b365cedfbc08dc01d4c90a3314c3e000a3b17a7cfc247c7c50dfe87fed38379`,
 and `139d542899bd6408a09881325e595c9c5832d73b275efb9e4617afa753b5405d`.
-Explode uses the single vector for preview and commit and may delete the
-source; hatch import fits a single edge from sampled points and can drop an
-empty result. Implement component-aware output or explicit atomic refusal in
-both consumers before enabling this representation; account for small-gap
-endpoint snapping and preserve original geometry on failure. The scratch
+At the time of this witness Explode used a single vector; `3b87b1de8d8ab226b3031616ef39644351d34412` now uses component-aware preview and commit with grid and nonplanar refusals. Tiny closed-polyline reopen remains open. Hatch import still fits a single edge from sampled points and can drop an empty result. Give hatch component-aware output or explicit propagated refusal before enabling this representation; account for small-gap endpoint snapping and preserve original geometry on failure. The scratch
 patch deliberately contains a failing diagnostic and must not be applied as-is.
 A separate local component sampler preserves exact span fractions and separate
 components in 36 focused mixed-object Release assertions, including rational
