@@ -8,6 +8,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/catch_approx.hpp>
 #include <memory>
+#include <array>
 #include <cfenv>
 #include <unordered_map>
 #include <utility>
@@ -27,6 +28,7 @@
 #include "rs_arc.h"
 #include "rs_point.h"
 #include "rs_layer.h"
+#include "rs_filterdxfrw.h"
 #include "lc_filtertestsupport.h"
 #include "lc_sourcefonts.h"
 #endif
@@ -1465,6 +1467,77 @@ TEST_CASE("Retained MText translation rejects unrepresentable and stale unsuppor
     CHECK(original.getInsertionPoint() == before);
 }
 
+TEST_CASE("Raw dimension style resource inventory is bounded and independent",
+          "[text-source][dimension][style][resources]") {
+    std::optional<LC_DimStyle::RawResourceNames> captured;
+    {
+        LC_DimStyle style(QStringLiteral("Styled"));
+        style.text()->setStyle(QStringLiteral("Text Ω"));
+        style.dimensionLine()->setLineType(QStringLiteral("ByLayer"));
+        style.extensionLine()->setLineTypeFirst(QStringLiteral("ByBlock"));
+        style.extensionLine()->setLineTypeSecond(QStringLiteral("Dash"));
+        style.arrowhead()->setSameBlockName(QStringLiteral("Arrow"));
+        style.arrowhead()->setArrowHeadBlockNameFirst(QStringLiteral("First"));
+        style.arrowhead()->setArrowHeadBlockNameSecond(QStringLiteral("Second"));
+        style.leader()->setArrowBlockName(QStringLiteral("Leader"));
+        style.linearFormat()->setAltPrefixOrSuffix(QStringLiteral("alt<>"));
+        style.linearFormat()->setPrefixOrSuffix(QStringLiteral("<>mm"));
+        style.text()->setModifyCheckMode(LC_DimStyle::ModificationAware::UNSET);
+        const std::size_t units = 6+6+7+7+4+5+5+6+6+5+4;
+        auto insufficient = units-1;
+        CHECK_FALSE(style.trySnapshotRawResourceNames(insufficient));
+        CHECK(insufficient == units-1);
+        auto exact = units;
+        captured=style.trySnapshotRawResourceNames(exact);
+        REQUIRE(captured); CHECK(exact == 0);
+        CHECK(captured->textFlags==style.text()->getFlags());
+        CHECK(captured->dimensionLineFlags==style.dimensionLine()->getFlags());
+        CHECK(captured->extensionLineFlags==style.extensionLine()->getFlags());
+        CHECK(captured->arrowheadFlags==style.arrowhead()->getFlags());
+        CHECK(captured->leaderFlags==style.leader()->getFlags());
+        CHECK(captured->linearFormatFlags==style.linearFormat()->getFlags());
+        CHECK(captured->textMode==LC_DimStyle::ModificationAware::UNSET);
+        style.text()->setStyle(QStringLiteral("changed"));
+    }
+    REQUIRE(captured);
+    CHECK(captured->styleName==QStringLiteral("Styled"));
+    CHECK(captured->textStyle==QStringLiteral("Text Ω"));
+    CHECK(captured->dimensionLineType==QStringLiteral("ByLayer"));
+    CHECK(captured->firstExtensionLineType==QStringLiteral("ByBlock"));
+    CHECK(captured->secondExtensionLineType==QStringLiteral("Dash"));
+    CHECK(captured->sameArrowBlock==QStringLiteral("Arrow"));
+    CHECK(captured->firstArrowBlock==QStringLiteral("First"));
+    CHECK(captured->secondArrowBlock==QStringLiteral("Second"));
+    CHECK(captured->leaderArrowBlock==QStringLiteral("Leader"));
+    CHECK(captured->alternatePrefixSuffix==QStringLiteral("alt<>"));
+    CHECK(captured->prefixSuffix==QStringLiteral("<>mm"));
+}
+
+TEST_CASE("Imported aligned dimension with drawing identity stays refused by retained staging",
+          "[text-source][dimension][aligned][import]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::SourceFonts fonts;
+    RS_Graphic graphic; graphic.initForNewDocument();
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileImport(graphic, QStringLiteral(LIBRECAD_SOURCE_DIR "/librecad/res/dxf/dim_sample.dxf"), RS2::FormatDXFRW));
+    RS_DimAligned* aligned=nullptr;
+    for (auto* entity:graphic) {
+        if (auto* candidate=dynamic_cast<RS_DimAligned*>(entity)) {
+            if (candidate->sourceHandle()!=0) { aligned=candidate; break; }
+        }
+    }
+    REQUIRE(aligned);
+    const auto handle=aligned->sourceHandle();
+    const auto definition=aligned->getDefinitionPoint();
+    const auto* layer=aligned->getLayer(false);
+    REQUIRE(layer);
+    CHECK_FALSE(aligned->cloneRetainedTranslated({1,2}));
+    CHECK(aligned->sourceHandle()==handle);
+    CHECK(aligned->getDefinitionPoint()==definition);
+    CHECK(aligned->getLayer(false)==layer);
+}
+
 TEST_CASE("Aligned dimension stages stale definition and visible cache separately",
           "[text-source][dimension][aligned][retained-translation]") {
     REQUIRE(lc::test::ensureSettings());
@@ -1503,6 +1576,12 @@ TEST_CASE("Aligned dimension stages stale definition and visible cache separatel
         const auto arrowMin=arrow->getMin(), arrowMax=arrow->getMax();
         const auto oldMin=source.getMin(),oldMax=source.getMax();
         source.setDefinitionPoint({100,200}); source.setExtensionPoint1({-4,9});
+        auto* sourceStyle=source.getDimStyleOverride(); REQUIRE(sourceStyle);
+        sourceStyle->text()->setStyle(QStringLiteral("RetainedFace"));
+        sourceStyle->text()->setModifyCheckMode(LC_DimStyle::ModificationAware::UNSET);
+        sourceStyle->arc()->setModifyCheckMode(LC_DimStyle::ModificationAware::ALL);
+        sourceStyle->fractions()->setModifyCheckMode(LC_DimStyle::ModificationAware::UNSET);
+        sourceStyle->leader()->setModifyCheckMode(LC_DimStyle::ModificationAware::ALL);
         const auto childCount=source.count();
         result=source.cloneRetainedTranslated({4,8}); REQUIRE(result);
         CHECK(result->getParent()==nullptr);
@@ -1515,6 +1594,28 @@ TEST_CASE("Aligned dimension stages stale definition and visible cache separatel
         REQUIRE(result->getDimStyleOverride()); REQUIRE(source.getDimStyleOverride());
         CHECK(result->getDimStyleOverride()!=source.getDimStyleOverride());
         CHECK(result->getDimStyleOverride()->extensionLine()->lineTypeFirstRaw()=="OverrideDash");
+        const auto groups=[](LC_DimStyle* style) {
+            return std::array<LC_DimStyle::ModificationAware*,15>{
+                style->angularFormat(),style->arrowhead(),style->arc(),style->dimensionLine(),
+                style->extensionLine(),style->leader(),style->latteralTolerance(),style->mleader(),
+                style->radial(),style->roundOff(),style->scaling(),style->text(),
+                style->linearFormat(),style->fractions(),style->zerosSuppression()};
+        };
+        const auto beforeGroups=groups(sourceStyle), afterGroups=groups(result->getDimStyleOverride());
+        for (std::size_t i=0;i<beforeGroups.size();++i)
+            CHECK(afterGroups[i]->getModifyCheckMode()==beforeGroups[i]->getModifyCheckMode());
+        std::unique_ptr<LC_DimStyle> effectiveSource(graphic.getEffectiveDimStyle(
+            source.getStyle(), RS2::EntityDimAligned, sourceStyle));
+        std::unique_ptr<LC_DimStyle> effectiveCopy(graphic.getEffectiveDimStyle(
+            result->getStyle(), RS2::EntityDimAligned, result->getDimStyleOverride()));
+        REQUIRE(effectiveSource); REQUIRE(effectiveCopy);
+        CHECK(effectiveSource->text()->style()==effectiveCopy->text()->style());
+        CHECK(effectiveSource->extensionLine()->lineTypeFirstRaw()==
+              effectiveCopy->extensionLine()->lineTypeFirstRaw());
+        LC_DimStyle parentStyle; parentStyle.text()->setStyle(QStringLiteral("ParentFace"));
+        result->getDimStyleOverride()->text()->merge(parentStyle.text());
+        CHECK(result->getDimStyleOverride()->text()->style()==QStringLiteral("RetainedFace"));
+        CHECK(sourceStyle->text()->style()==QStringLiteral("RetainedFace"));
         REQUIRE(result->count()==childCount);
         CHECK(result->getMin()==oldMin+RS_Vector(4,8)); CHECK(result->getMax()==oldMax+RS_Vector(4,8));
         RS_MText* copiedText=nullptr; LC_DimArrow* copiedArrow=nullptr;
@@ -1541,6 +1642,19 @@ TEST_CASE("Aligned dimension stages stale definition and visible cache separatel
         CHECK(text->getInsertionPoint()==textPosition);
         CHECK(arrow->getPosition()==arrowPosition);
         CHECK(source.cloneRetainedTranslated({0,0}));
+        auto* activeLayer=graphic.getActiveLayer(); REQUIRE(activeLayer);
+        source.setLayer(activeLayer);
+        CHECK_FALSE(source.cloneRetainedTranslated({4,8}));
+        CHECK(source.getLayer(false)==activeLayer);
+        RS_Layer namedLayer(QStringLiteral("Dimension layer"));
+        source.setLayer(&namedLayer);
+        CHECK_FALSE(source.cloneRetainedTranslated({4,8}));
+        CHECK(source.getLayer(false)==&namedLayer);
+        source.setLayer(static_cast<RS_Layer*>(nullptr));
+        source.setSourceHandle(0xDF);
+        CHECK_FALSE(source.cloneRetainedTranslated({4,8}));
+        CHECK(source.sourceHandle()==0xDF);
+        source.setSourceHandle(0);
         graphic.setFlag(RS2::FlagDeleted);
         CHECK_FALSE(source.cloneRetainedTranslated({4,8}));
         CHECK_FALSE(source.getFlag(RS2::FlagDeleted));

@@ -139,24 +139,15 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(const RS_V
         // TextPattern objects are not copied, and it has no dynamic vectors.
         // Charge all copied code units before the override's deep copy.
         constexpr std::size_t maxStyleUnits=1048576;
-        std::size_t styleUnits=0;
+        std::size_t remainingStyleUnits=maxStyleUnits;
         const auto chargeString=[&](const QString& value) {
             const auto count=static_cast<std::size_t>(value.size());
-            if (count>maxStyleUnits-styleUnits) return false;
-            styleUnits+=count; return true;
+            if (count>remainingStyleUnits) return false;
+            remainingStyleUnits-=count; return true;
         };
         if (!chargeString(m_dimGenericData.text)||!chargeString(m_dimGenericData.style)) return {};
         if (const auto* style=getDimStyleOverride()) {
-            if (!chargeString(style->getName()) || !chargeString(style->text()->style()) ||
-                !chargeString(style->dimensionLine()->lineTypeName()) ||
-                !chargeString(style->extensionLine()->lineTypeFirstRaw()) ||
-                !chargeString(style->extensionLine()->lineTypeSecondRaw()) ||
-                !chargeString(style->arrowhead()->sameBlockName()) ||
-                !chargeString(style->arrowhead()->arrowHeadBlockNameFirst()) ||
-                !chargeString(style->arrowhead()->arrowHeadBlockNameSecond()) ||
-                !chargeString(style->leader()->arrowBlockName()) ||
-                !chargeString(style->linearFormat()->altPrefixOrSuffix()) ||
-                !chargeString(style->linearFormat()->prefixOrSuffix())) return {};
+            if (!style->trySnapshotRawResourceNames(remainingStyleUnits)) return {};
         }
         const auto lo = getMin(), hi = getMax();
         if (!lo.valid || !hi.valid || !std::isfinite(lo.x) || !std::isfinite(lo.y) ||
@@ -295,6 +286,32 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(const RS_V
         }
         const bool identity=offset.x==0. && offset.y==0.;
         auto result=std::unique_ptr<RS_DimAligned>(new RS_DimAligned(*this,false));
+        // Ordinary LC_DimStyle copies currently use their default merge
+        // modes. Retained staging also preserves each source mode, without
+        // changing normal dimension/style copy semantics elsewhere.
+        if (const auto* before=getDimStyleOverride()) {
+            auto* after=result->getDimStyleOverride();
+            if (!after) return {};
+            const auto copyMode=[](const LC_DimStyle::ModificationAware* from,
+                                   LC_DimStyle::ModificationAware* to) {
+                to->setModifyCheckMode(from->getModifyCheckMode());
+            };
+            copyMode(before->angularFormat(),after->angularFormat());
+            copyMode(before->arrowhead(),after->arrowhead());
+            copyMode(before->arc(),after->arc());
+            copyMode(before->dimensionLine(),after->dimensionLine());
+            copyMode(before->extensionLine(),after->extensionLine());
+            copyMode(before->leader(),after->leader());
+            copyMode(before->latteralTolerance(),after->latteralTolerance());
+            copyMode(before->mleader(),after->mleader());
+            copyMode(before->radial(),after->radial());
+            copyMode(before->roundOff(),after->roundOff());
+            copyMode(before->scaling(),after->scaling());
+            copyMode(before->text(),after->text());
+            copyMode(before->linearFormat(),after->linearFormat());
+            copyMode(before->fractions(),after->fractions());
+            copyMode(before->zerosSuppression(),after->zerosSuppression());
+        }
         result->setParent(nullptr);
         if (!identity) {
             result->setDefinitionPoint(definition+offset); result->setMiddleOfText(text+offset);
