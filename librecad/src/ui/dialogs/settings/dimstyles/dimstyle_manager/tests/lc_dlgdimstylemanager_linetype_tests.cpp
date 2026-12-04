@@ -20,30 +20,43 @@
 // built-ins, keeps a style's own spelling when it opens, writes a drawing row
 // back as a name, and hands the drawing's line types to its preview.
 
+#include <memory>
 #include <vector>
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QApplication>
+#include <QDialog>
 #include <QString>
+#include <QStringList>
+#include <QTimer>
+#include <QToolButton>
 
+#include "dxf_format.h"
 #include "lc_actiontestsupport.h"
 #include "lc_dimstyle.h"
 #include "lc_dimstylepreviewgraphicview.h"
+#include "lc_dlg_dimension.h"
 #include "lc_dlgdimstylemanager.h"
 #include "lc_linetype.h"
 #include "lc_linetypelist.h"
 #include "lc_linetypenames.h"
 #include "qg_graphicview.h"
 #include "qg_linetypebox.h"
+#include "rs_dimlinear.h"
 #include "rs_graphic.h"
 
 namespace {
+
+const std::vector<double> redefinedDashPattern{64.0, -32.0};
+constexpr double drawingLineTypeScale = 2.75;
 
 // An imported record as the filter will make it from an LTYPE entry.
 void addLineType(RS_Graphic& graphic, const QString& name, const std::vector<double>& pattern) {
     auto* entry = new LC_LineType(name);
     entry->pattern = pattern;
     entry->origin = LC_LineType::Origin::Imported;
+    entry->hasImportedRecord = true;
     graphic.addLineType(entry);
 }
 
@@ -51,6 +64,11 @@ void addVendorLineTypes(RS_Graphic& graphic) {
     addLineType(graphic, QStringLiteral("VENDOR_TAB"), {10.0, -5.0});
     addLineType(graphic, QStringLiteral("VENDOR_DOT"), {0.0, -5.0});
     addLineType(graphic, QStringLiteral("VENDOR_DASHDOT"), {20.0, -5.0, 0.0, -5.0});
+}
+
+void redefineDashLine(RS_Graphic& graphic) {
+    addLineType(graphic, QStringLiteral("DASHED"), redefinedDashPattern);
+    graphic.addVariable(QStringLiteral("$LTSCALE"), drawingLineTypeScale, DXF_FORMAT_GC_LTScale);
 }
 
 // A style whose dimension line names VENDOR_TAB, whose first extension line
@@ -72,6 +90,23 @@ int chooseRow(QG_LineTypeBox& combo, const QString& text) {
         emit combo.activated(row);
     }
     return row;
+}
+
+const RS_Graphic* previewGraphicOf(const QWidget& dialog) {
+    // The preview class carries no Q_OBJECT of its own; find it through its base.
+    for (auto* view : dialog.findChildren<QG_GraphicView*>()) {
+        if (auto* preview = dynamic_cast<LC_DimStylePreviewGraphicView*>(view)) {
+            return preview->getGraphic();
+        }
+    }
+    return nullptr;
+}
+
+void checkPreviewDashLine(const RS_Graphic& graphic) {
+    const auto* dashed = graphic.findLineType(QStringLiteral("DASHED"));
+    REQUIRE(dashed != nullptr);
+    CHECK(dashed->pattern == redefinedDashPattern);
+    CHECK(graphic.getVariableDouble(QStringLiteral("$LTSCALE"), 1.0) == drawingLineTypeScale);
 }
 
 } // namespace
@@ -164,24 +199,99 @@ TEST_CASE("The dimension style preview takes the drawing's line types",
     RS_Graphic graphic;
     graphic.initForNewDocument();
     addVendorLineTypes(graphic);
+    redefineDashLine(graphic);
 
     LC_DimStyle style(QStringLiteral("VENDOR_STYLE"));
     fillVendorStyle(style);
 
     LC_DlgDimStyleManager manager(nullptr, &style, &graphic, RS2::EntityDimLinear);
-    // The preview class carries no Q_OBJECT of its own; find it through its base.
-    LC_DimStylePreviewGraphicView* preview = nullptr;
-    for (QG_GraphicView* view : manager.findChildren<QG_GraphicView*>()) {
-        preview = dynamic_cast<LC_DimStylePreviewGraphicView*>(view);
-        if (preview != nullptr) {
-            break;
-        }
-    }
-    REQUIRE(preview != nullptr);
-    RS_Graphic* previewGraphic = preview->getGraphic();
+    const auto* previewGraphic = previewGraphicOf(manager);
     REQUIRE(previewGraphic != nullptr);
+    REQUIRE(previewGraphic->count() > 0);
 
-    LC_LineType* entry = previewGraphic->getLineTypeList().find(QStringLiteral("VENDOR_TAB"));
+    const auto* entry = previewGraphic->findLineType(QStringLiteral("VENDOR_TAB"));
     REQUIRE(entry != nullptr);
     CHECK(entry->pattern == std::vector<double>{10.0, -5.0});
+    checkPreviewDashLine(*previewGraphic);
+}
+
+TEST_CASE("An entity dimension override can select Continuous over inherited drawing line types",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addVendorLineTypes(graphic);
+    redefineDashLine(graphic);
+
+    const QString styleName = QStringLiteral("VENDOR_STYLE");
+    auto* baseStyle = new LC_DimStyle(styleName);
+    fillVendorStyle(*baseStyle);
+    baseStyle->extensionLine()->setLineTypeSecond(QStringLiteral("VENDOR_DASHDOT"));
+    graphic.addDimStyle(baseStyle);
+    graphic.setDefaultDimStyleName(styleName);
+    REQUIRE(baseStyle->dimensionLine()->lineType() == RS2::SolidLine);
+    REQUIRE(baseStyle->extensionLine()->lineTypeFirst() == RS2::SolidLine);
+    REQUIRE(baseStyle->extensionLine()->lineTypeSecond() == RS2::SolidLine);
+
+    RS_DimensionData data;
+    data.definitionPoint = RS_Vector{0.0, 10.0};
+    data.middleOfText = RS_Vector{5.0, 10.0};
+    data.style = styleName;
+    RS_DimLinear dimension(&graphic, data, RS_DimLinearData(RS_Vector{0.0, 0.0}, RS_Vector{10.0, 0.0}, 0.0, 0.0));
+    dimension.setLayer(QStringLiteral("0"));
+    lc::test::TestGraphicView view;
+    view.setDocument(&graphic);
+    LC_DlgDimension dialog(nullptr, view.getViewPort(), &dimension);
+
+    const auto* previewGraphic = previewGraphicOf(dialog);
+    REQUIRE(previewGraphic != nullptr);
+    checkPreviewDashLine(*previewGraphic);
+
+    auto* newOverride = dialog.findChild<QToolButton*>(QStringLiteral("tbDimNew"));
+    REQUIRE(newOverride != nullptr);
+    REQUIRE(newOverride->isEnabled());
+    QStringList initialLineTypes;
+    int changedRows = 0;
+    QTimer chooseLineTypes;
+    QObject::connect(&chooseLineTypes, &QTimer::timeout, &dialog, [&] {
+        auto* manager = qobject_cast<LC_DlgDimStyleManager*>(QApplication::activeModalWidget());
+        if (manager == nullptr) {
+            return;
+        }
+        chooseLineTypes.stop();
+        for (const char* name : {"cbDimLineLineType", "cbExtLineType1", "cbExtLineType2"}) {
+            if (auto* box = lineTypeBox(*manager, name)) {
+                initialLineTypes.append(box->currentText());
+                changedRows += chooseRow(*box, QStringLiteral("Continuous")) >= 0;
+            }
+        }
+        manager->accept();
+    });
+    QTimer watchdog;
+    QObject::connect(&watchdog, &QTimer::timeout, &dialog, [&dialog] {
+        if (auto* modal = qobject_cast<QDialog*>(QApplication::activeModalWidget())) {
+            modal->reject();
+        }
+        else if (auto* manager = dialog.findChild<LC_DlgDimStyleManager*>()) {
+            manager->reject();
+        }
+    });
+    chooseLineTypes.start(10);
+    watchdog.start(10000);
+    newOverride->click();
+    chooseLineTypes.stop();
+    watchdog.stop();
+    CHECK(initialLineTypes == QStringList{QStringLiteral("VENDOR_TAB"), QStringLiteral("VENDOR_DOT"),
+                                         QStringLiteral("VENDOR_DASHDOT")});
+    REQUIRE(changedRows == 3);
+    dialog.updateEntity();
+
+    CHECK(dimension.getStyle() == styleName);
+    REQUIRE(dimension.getDimStyleOverride() != nullptr);
+    const std::unique_ptr<LC_DimStyle> effectiveStyle{dimension.getEffectiveDimStyle()};
+    REQUIRE(effectiveStyle != nullptr);
+    const QString continuous = LC_LineTypeNames::lineTypeToName(RS2::SolidLine);
+    CHECK(effectiveStyle->dimensionLine()->lineTypeName() == continuous);
+    CHECK(effectiveStyle->extensionLine()->lineTypeFirstRaw() == continuous);
+    CHECK(effectiveStyle->extensionLine()->lineTypeSecondRaw() == continuous);
 }
