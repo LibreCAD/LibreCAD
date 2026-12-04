@@ -360,6 +360,8 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 
 | `54a5c7d73b2f1739bcbeadc2fe02101e68d03288` | `836617050874137ec92876bc20a3ae8623278700` | Fix DWG hatch spline fit-tangent alignment | 26/63 (41.3%) | 7/21 (33.3%) |
 
+| `ff526156635c7405683b092ce9582217764e6131` | `54a5c7d73b2f1739bcbeadc2fe02101e68d03288` | Docs: detail hatch implementation readiness | 26/63 (41.3%) | 7/21 (33.3%) |
+
 ## Earlier progress procedure (superseded)
 
 This historical text is preserved for provenance only. Its example template contains old denominators; use the active plan's current vector and instructions.

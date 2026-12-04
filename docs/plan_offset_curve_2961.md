@@ -681,6 +681,28 @@ child orders, multiple loops, patterned and solid hatches, zero and aliased
 offsets, nested/borrowed trees, selected descendants, reentry, undo and reopen.
 
 
+**Current bounded format-lane failure:** On macOS arm64 Release, the registered
+`librecad_dxf_fast_tests` CTest on the combined code failed: 883 of 893 cases
+passed, seven failed and three skipped; 84,776 of 84,803 assertions passed.
+The five quadratic hatch assertions above account for two failed cases; two
+INSERT-expansion coverage cases contribute 18 failures across text, dimensions
+and tolerance types; three text/attribute cases contribute four failures
+(rotated attribute copies, standalone MTEXT rotation and nested attributed
+INSERT Explode). Log SHA-256
+`79a39a1749e9b8deff36f1746ca61472d5e739fc75e5cf7af4edcef22212a099`.
+The 22 non-hatch assertions reproduce in five focused cases against a saved
+source-equivalent `3b87b1de8d8ab226b3031616ef39644351d34412` Release archive,
+with current compiled test objects; this predates the hatch writer fixes but is
+not a clean master comparison. Logs are `/private/tmp/offset3193-hatch-components-build/baseline-fail-{0..4}.log`.
+The Linux/Windows format workflow registers and runs this lane; local failure
+is a qualification risk, not a report of its pending CI result. Reproduce each
+case in isolation and against its relevant earlier candidate, identify whether
+its behavior is intended or a regression, fix the product or correct an
+independently justified expectation, then rerun the full lane and affected
+sanitizer and action/undo tests. Do not mark F2 complete while these failures
+remain undispositioned. The 2010+ DWG file case added with the writer fix passes
+within this lane; it does not qualify the other failures.
+
 #### Hatch topology and persistence subplan H — 0/5 (0.0%)
 
 These five binary outcomes track newly discovered integration scope separately;
@@ -706,7 +728,14 @@ original spline (log SHA-256
 publication, including allocation failure; a failed rotate can currently leave
 an owned copy in a non-owning failed batch. Account for action selection of
 refused originals and bound or otherwise handle programmatic copy counts and
-loop overflow. Qualify preview and document transaction separately.
+loop overflow. Qualify preview and document transaction separately. The
+unshipped per-source staging prototype passes 272 mixed-object Release
+assertions (`18cf87c15df692632ab69fb241ac37c2c87c01fea4e9cd12e211faeff1687654`)
+but injected failure in the second source leaves earlier copies queued without
+their source deletion (`890ea7668bf64ac9d347f38ad3a93fbf141fa51207051dc7fa94c063d9284f24`).
+Retain ownership through capacity reservation and commit additions/deletions
+together; qualify actual Qt allocation behavior, duplicate sources, prefix
+batches and selection/action feedback before using the prototype.
 
 **Retained font and refresh boundary:** an isolated translation-only glyph
 prototype retained stale and intentionally hidden display through source/font
