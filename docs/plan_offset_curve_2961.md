@@ -33,6 +33,7 @@ the product as implemented. The numbered gates track the remaining work.
 
 | Snapshot | Verified revision | Role |
 | --- | --- | --- |
+| Latest committed product candidate | `68d989d8a38e3202369715f1656358cd55890c99` | Incorporates the recent spline geometry, move and CTest slices. The latest plan follows it; uncommitted text work is excluded. The current local base is `944eac07c0f0036cf716584d2242f8ca58018cce`. |
 | Draft PR #3193, before rebase | `00a316a7b` (parent `e9f34e45b`) | Head confirmed through GitHub immediately before rebase; base was `b7bd6b692804bb657b050c6a5652a231d3b566b6`. |
 | Rebased code candidate, historical local preparation | `52825ab20` (parent `acbc4167f`) | Rebased with `--rebase-merges` onto master `47c51369c0aa9debbb0e3ebed14825c8395fd8fd`; subsequently published as `474a6124d`. |
 | Draft PR #3193, rebased code published | `474a6124d` (parent `52825ab20`) | First published code head after the rebase; the following plan-only commits update its ledger. |
@@ -80,12 +81,10 @@ the product as implemented. The numbered gates track the remaining work.
 | Earlier verifier code/test candidate | `00b8719e73c8dc60a724044b744a803da34d2bf5` (parent `6d0fadbff1a548bbe8c10a252ad12cdfb5748aa2`) | `RS_Spline::fitTangentsMatchCurve` now applies the shared 512-point budget before nearest-point checks. The exact-boundary and oversized-refusal selection passes 8 assertions / 1 case in Release and scoped ASan/UBSan; the tangent selection passes 202 assertions / 10 cases and the full `[RS_Spline]` Release selection passes 6,433 assertions / 50 cases. Code/test diff SHA-256 from `6d0fadb`: `a257479a3764b7307eaae71a574fa39a72296acba1a98eaf0fcb1f706fb94c05`. This snapshot credits the resource-bound verifier unit; A3.c and packet 7 remain open for stale-source integration and the complete affected matrix. PR #3193 remains open/draft/mergeable on base `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975`. |
 
 The first rebase onto `47c51369c0aa9debbb0e3ebed14825c8395fd8fd` is historical.
-After master advanced by two commits, the requested second rebase onto current
+After master advanced by two commits, the requested second rebase onto the then-current
 `origin/master` `fde79cbfb67fe4f031d6dc9f4e9f07065a6bd975` completed and was
 published as `d7153f6f9052f488504f08f7051d195fc4d76268`; GitHub now reports the
-draft open, mergeable and based on that same master SHA. F1.a–F1.c remain
-complete, with the current mapping and conflict resolutions recorded above and
-in the rebase map. Exact-head validation and review remain open. The standalone
+draft open, mergeable and based on that same master SHA at that historical snapshot. The later locally fetched base is `944eac07c0f0036cf716584d2242f8ca58018cce`, an ancestor of candidate `68d989d8a`; recheck remote refs for subsequent updates. F1.a–F1.c remain complete for their recorded acceptance, while exact-head validation and review remain open. The standalone
 source copy under `/private/tmp/offset-3193-current` has mixed revisions; its
 sibling source files are unsuitable as a build baseline. Use the clean checkout
 of the latest PR branch for new implementation. Keep the [design
@@ -844,8 +843,7 @@ Recent scoped receipts (not final-head qualification): the integer fast path's A
 
 #### Current commit queue and progress effects (2026-12-03)
 
-Use this queue to select the next smallest reviewable slice. Cache policy, admission tests and C3.a–C3.c are complete on the current PR
-candidate; current Linux and Windows x64 receipts are recorded under subplan 4.
+Use this queue to select the next smallest reviewable slice. Cache policy, admission tests and C3.a–C3.c have qualified receipts on the specified earlier candidates; Linux and Windows x64 receipts are recorded under subplan 4. Final-head qualification remains open.
 Work in parallel on attributable Trim dispositions, fit-source decisions and
 the independent characterization and arithmetic slices below; keep genuine
 fit edits blocked until
