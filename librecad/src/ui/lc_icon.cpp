@@ -26,7 +26,7 @@ public:
     }
 
     void paint(QPainter *painter, const QRect &rect, QIcon::Mode mode, QIcon::State state) override {
-        if (!needsOutline()) {
+        if (!needsOutline(mode)) {
             icon().paint(painter, rect, Qt::AlignCenter, mode, state);
             return;
         }
@@ -68,16 +68,25 @@ public:
         result.setDevicePixelRatio(1);
         if (result.width() > size.width() || result.height() > size.height())
             result = result.scaled(size, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-        if (needsOutline() && !result.isNull())
+        if (needsOutline(mode) && !result.isNull())
             result = outlined(result, qMax(1, qRound(scale)), mode);
         return result;
     }
 
 private:
-    static bool needsOutline() {
+    static bool needsOutline(QIcon::Mode mode) {
         const QPalette palette = QApplication::palette();
-        return (palette.color(QPalette::Window).lightness() < 128) !=
-               (palette.color(QPalette::Button).lightness() < 128);
+        const bool darkWindow = palette.color(QPalette::Window).lightness() < 128;
+        if (darkWindow != (palette.color(QPalette::Button).lightness() < 128))
+            return true;
+        // An action can be shared by active and inactive views, and the icon
+        // engine is not told which view is painting it. Selected icons need
+        // contrast with both possible selection backgrounds.
+        if (mode == QIcon::Selected) {
+            return darkWindow != (palette.color(QPalette::Active, QPalette::Highlight).lightness() < 128) ||
+                   darkWindow != (palette.color(QPalette::Inactive, QPalette::Highlight).lightness() < 128);
+        }
+        return false;
     }
 
     static QPixmap outlined(const QPixmap &pixmap, int radius, QIcon::Mode mode) {

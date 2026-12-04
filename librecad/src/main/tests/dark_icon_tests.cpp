@@ -136,7 +136,9 @@ private slots:
     }
 
     void sizeAndDisabledModeRemainRenderable() {
-        QApplication::setPalette(paletteWithBackground(originalPalette, Qt::black, Qt::white));
+        QPalette dark = paletteWithBackground(originalPalette, Qt::black, Qt::white);
+        dark.setColor(QPalette::Highlight, Qt::black);
+        QApplication::setPalette(dark);
         const QIcon icon = LC_Icon::fromSvg(":/icons/line_2p.svg");
         for (int size : {24, 48}) {
             QVERIFY(!icon.pixmap(size, size, QIcon::Normal).isNull());
@@ -266,6 +268,68 @@ private slots:
             break;
         }
         QVERIFY2(checked, "The test needs an icon with artwork at the pixmap boundary");
+    }
+
+    void selectedIconContrastsWithHighlight() {
+        const QIcon icon = LC_Icon::fromSvg(":/icons/line_2p.svg");
+        for (bool darkWindow : {false, true}) {
+            const QColor background = darkWindow ? Qt::black : Qt::white;
+            const QColor foreground = darkWindow ? Qt::white : Qt::black;
+            QPalette palette = paletteWithBackground(originalPalette, background, foreground);
+            palette.setColor(QPalette::Highlight, background);
+            QApplication::setPalette(palette);
+            const QIcon native(darkWindow ? ":/icons/dark/line_2p.svg" : ":/icons/line_2p.svg");
+            for (QIcon::State state : {QIcon::On, QIcon::Off})
+                QCOMPARE(icon.pixmap(48, 48, QIcon::Selected, state).toImage(),
+                         native.pixmap(48, 48, QIcon::Selected, state).toImage());
+
+            // Either active or inactive selection may be drawn with the same
+            // QAction; the engine has no view-specific palette information.
+            for (QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive}) {
+                palette.setColor(QPalette::Highlight, background);
+                palette.setColor(group, QPalette::Highlight, foreground);
+                QApplication::setPalette(palette);
+                for (QIcon::Mode mode : {QIcon::Normal, QIcon::Disabled})
+                    QCOMPARE(icon.pixmap(48, 48, mode).toImage(), native.pixmap(48, 48, mode).toImage());
+                for (QIcon::State state : {QIcon::On, QIcon::Off}) {
+                    const QImage original = native.pixmap(48, 48, QIcon::Selected, state)
+                                                .toImage().convertToFormat(QImage::Format_ARGB32);
+                    const QImage outlined = icon.pixmap(48, 48, QIcon::Selected, state)
+                                                .toImage().convertToFormat(QImage::Format_ARGB32);
+                    QCOMPARE(outlined.size(), original.size());
+                    int haloPixels = 0;
+                    for (int y = 0; y < outlined.height(); ++y) {
+                        for (int x = 0; x < outlined.width(); ++x) {
+                            const QColor c = QColor::fromRgba(outlined.pixel(x, y));
+                            if (!qAlpha(original.pixel(x, y)) && c.alpha() &&
+                                (darkWindow ? c.red() < 10 : c.red() > 245))
+                                ++haloPixels;
+                        }
+                    }
+                    QVERIFY2(haloPixels > 0, "Selected artwork needs contrast against its highlight");
+                }
+                QImage painted(48, 48, QImage::Format_ARGB32);
+                painted.fill(Qt::transparent);
+                QPainter painter(&painted);
+                icon.paint(&painter, painted.rect(), Qt::AlignCenter, QIcon::Selected);
+                painter.end();
+                QImage originalPainted(48, 48, QImage::Format_ARGB32);
+                originalPainted.fill(Qt::transparent);
+                QPainter originalPainter(&originalPainted);
+                native.paint(&originalPainter, originalPainted.rect(), Qt::AlignCenter, QIcon::Selected);
+                originalPainter.end();
+                int paintedHalo = 0;
+                for (int y = 0; y < painted.height(); ++y) {
+                    for (int x = 0; x < painted.width(); ++x) {
+                        const QColor c = QColor::fromRgba(painted.pixel(x, y));
+                        if (!qAlpha(originalPainted.pixel(x, y)) && c.alpha() &&
+                            (darkWindow ? c.red() < 10 : c.red() > 245))
+                            ++paintedHalo;
+                    }
+                }
+                QVERIFY2(paintedHalo > 0, "Direct selected icon painting needs the same outline");
+            }
+        }
     }
 
     void highDpiPixmapUsesWindowScale() {
