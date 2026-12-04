@@ -1,0 +1,42 @@
+<!-- lc2961-h6-original-inventory-v1:begin -->
+| IDs | Single condition(s), in suffix order | Expected boundary |
+|---|---|---|
+| H6-CLI-01 | Missing --run | CLI / RUN_MODE_REQUIRED |
+| H6-CLI-02 | Unknown option | CLI / ARG_UNKNOWN_OPTION |
+| H6-CLI-03 | Duplicate --run | CLI / ARG_DUPLICATE_OPTION |
+| H6-CLI-04 | Missing option value | CLI / ARG_MISSING_VALUE |
+| H6-CLI-05,06,07 | Zero, one, three receipt paths | CLI / RECEIPT_COUNT |
+| H6-CLI-08 | Repeated path | CLI / RECEIPT_PATH_DUPLICATE |
+| H6-CLI-09 | Distinct paths with duplicate IDs through real CLI | RECEIPT_JOIN / RECEIPT_ID_DUPLICATE |
+| H6-CLI-10 | Reversed expected pair through real CLI | RECEIPT_JOIN / RECEIPT_ORDER_MISMATCH |
+| H6-CLI-11 | Relative receipt path | CLI / ARG_RELATIVE_PATH |
+| H6-ID-01 | Missing file | RECEIPT_IO / RECEIPT_NOT_FOUND |
+| H6-ID-02a..02f | Stale revisions V506,V507,V508,V509,V510,V511 | IDENTITY / REVISION_MISMATCH |
+| H6-ID-03a..03c | Synthetic stale candidate tuples V509,V510,V511 | IDENTITY / CANDIDATE_MISMATCH |
+| H6-ID-04 | Stale manifest tuple | IDENTITY / MANIFEST_MISMATCH |
+| H6-ID-05 | Other candidate field mismatch | IDENTITY / CANDIDATE_MISMATCH |
+| H6-ID-06 | Other manifest field mismatch | IDENTITY / MANIFEST_MISMATCH |
+| H6-ID-07 | Environment digest mismatch | IDENTITY / ENVIRONMENT_MISMATCH |
+| H6-ID-08 | Runtime mismatch | IDENTITY / NODE_MISMATCH |
+| H6-ID-09 | Runner source mismatch | IDENTITY / RUNNER_MISMATCH |
+| H6-ID-10 | Canonical cwd mismatch | IDENTITY / CWD_MISMATCH |
+| H6-ID-11 | Expected output-root mismatch | IDENTITY / RUN_ROOT_MISMATCH |
+| H6-TREE-01a..01b | Invalid UTF-8; malformed JSON | RECEIPT_PARSE / REPORT_PARSE_FAILED |
+| H6-TREE-02a..02h | Duplicate/reordered/missing/extra key; BOM; CR; double LF; other noncanonical bytes | RECEIPT_CANONICAL / REPORT_NONCANONICAL |
+| H6-TREE-03a..03d | Non-PASS; nonzero exit; signal; spawn-error shape | RECEIPT_RESULT / CHILD_NOT_PASS |
+| H6-TREE-04a..04c | Zero/multiple/noncanonical stdout line | RECEIPT_STREAM / STDOUT_SHAPE |
+| H6-TREE-05a..05c | Persisted genuine report bytes/hash/size binding substitution, H5 owned readback throws | READBACK / MANIFEST_MISMATCH |
+| H6-TREE-05d..05f | Stdout/stderr sidecar; basename/ID, H3 receipt binding | RECEIPT_BINDING / FILE_BINDING_MISMATCH |
+| H6-TREE-06a..06b | Wrong mode; nonregular file | FILESYSTEM / FILE_METADATA_MISMATCH |
+| H6-TREE-07a..07b | Missing/extra tree entry | FILESYSTEM / RECEIPT_TREE_MEMBERSHIP |
+| H6-TREE-08a..08c | Symlink; hardlink; alias | FILESYSTEM / PATH_NOT_REGULAR_SINGLE_LINK |
+| H6-TREE-09a..09c | Overlap; ancestor/descendant; protected-path overlap | PATH_POLICY / PATH_POLICY_VIOLATION |
+| H6-RACE-01 | Parent changes before exclusive creation | ROOT_PREFLIGHT / PARENT_IDENTITY_CHANGED |
+| H6-RACE-02a..02b | Report/sidecar changes between validations | REVALIDATION / RECEIPT_CHANGED |
+| H6-RACE-03 | Readback differs | REVALIDATION / READBACK_MISMATCH |
+| H6-RACE-04 | Output root appears after final check | ROOT_CAS / ROOT_ALREADY_EXISTS |
+| H6-JOIN-01 | Same receipt tree/path through exported transaction | CLI / RECEIPT_PATH_DUPLICATE |
+| H6-JOIN-02 | Duplicate ID through exported transaction | RECEIPT_JOIN / RECEIPT_ID_DUPLICATE |
+| H6-JOIN-03 | Pair order mismatch through exported transaction | RECEIPT_JOIN / RECEIPT_ORDER_MISMATCH |
+| H6-JOIN-04 | Self-consistent H3 output digest/bytes disagree with actual persisted prefix; H4 owned join throws | JOIN / OUTPUT_MISMATCH |
+<!-- lc2961-h6-original-inventory-v1:end -->

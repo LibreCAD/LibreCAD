@@ -31,7 +31,7 @@ LC_ArrowHeadClosedBlank::LC_ArrowHeadClosedBlank(RS_EntityContainer* container, 
 }
 
 RS_Entity* LC_ArrowHeadClosedBlank::clone() const {
-    return new LC_ArrowHeadClosedBlank(getParent(), getPosition(), getAngle(), getArrowSize(), getOwnAngle());
+    return new LC_ArrowHeadClosedBlank(*this);
 }
 
 void LC_ArrowHeadClosedBlank::draw(RS_Painter* painter) {

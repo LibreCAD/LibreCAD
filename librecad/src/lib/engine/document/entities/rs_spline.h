@@ -30,9 +30,11 @@
 #ifndef RS_SPLINE_H
 #define RS_SPLINE_H
 
-#include <iosfwd>
+#include <cstddef>
 #include <cstdint>
+#include <iosfwd>
 #include <vector>
+#include <optional>
 
 #include "lc_curvejet.h"
 #include "rs_entitycontainer.h"
@@ -77,6 +79,28 @@ struct RS_SplineData {
   /** Fit points for interpolation */
   std::vector<RS_Vector> fitPoints;
 
+  /** Fit-point tolerance from the source SPLINE, when available. */
+  double fitTolerance = 1.0e-7;
+
+  /** True when source endpoint tangents cannot be represented by this spline. */
+  bool fitTangentsConstrained = false;
+
+  /** Source endpoint tangent vectors; zero means that endpoint is unconstrained. */
+  RS_Vector fitStartTangent{0.0, 0.0, 0.0};
+  RS_Vector fitEndTangent{0.0, 0.0, 0.0};
+
+  void clearFitTangents() {
+    fitTangentsConstrained = false;
+    fitStartTangent = {0.0, 0.0, 0.0};
+    fitEndTangent = {0.0, 0.0, 0.0};
+  }
+
+  /** A direct control-net edit makes the previous fit definition stale. */
+  void clearFitDefinition() {
+    fitPoints.clear();
+    clearFitTangents();
+  }
+
   /** Degree (1-3) */
   size_t degree = 3;
 
@@ -100,12 +124,28 @@ struct RS_SplineData {
   bool m_periodicFlag = false;
 };
 
+/** Shared limits for the dense fit-point interpolation paths. */
+struct RS_SplineFitBudget {
+  static constexpr std::size_t MaxPointCount = 512;
+  static constexpr std::size_t MaxSystemSize = 512;
+  static constexpr std::size_t MaxMatrixCells = MaxSystemSize * MaxSystemSize;
+  static constexpr std::size_t MaxWorkspaceBytes = 8 * 1024 * 1024;
+  static constexpr std::size_t MaxWorkUnits =
+      2 * MaxSystemSize * MaxSystemSize * MaxSystemSize;
+
+  /** Account for dense matrices, solver vectors and row-vector metadata. */
+  static bool allows(std::size_t pointCount,
+                     std::size_t systemSize) noexcept;
+};
+
 /**
  * Spline entity class. Supports B-splines and rational B-splines.
  * Inherits from RS_EntityContainer.
  */
 class RS_Spline : public RS_EntityContainer {
 public:
+  static constexpr int MaxSupportedDegree = 6;
+
   /** Constructor with parent and data */
   RS_Spline(RS_EntityContainer *parent, const RS_SplineData &d);
 
@@ -123,6 +163,15 @@ public:
 
   /** Get const spline data reference */
   const RS_SplineData &getData() const;
+
+  /** Mutation detector for the complete representation, not a geometric certificate. */
+  static std::uint64_t geometryFingerprint(const RS_SplineData &data) noexcept;
+
+  /** True if the stored fit definition still belongs to this complete data state. */
+  bool hasCurrentFitDefinition() const noexcept;
+
+  /** Data-only bound for constructor/update display allocation, including fallbacks. */
+  static std::optional<std::size_t> displayEntityUpperBound(const RS_SplineData &data) noexcept;
 
   /** Get unwrapped size (control points without wrapping) */
   size_t getUnwrappedSize() const;
@@ -151,7 +200,7 @@ public:
   /** Calculate bounding box from control points */
   void calculateBorders() override;
 
-  /** Set degree (1-3), throws if invalid */
+  /** Set degree (1-MaxSupportedDegree), throws if invalid */
   void setDegree(int degree);
 
   /** Get degree */
@@ -191,20 +240,29 @@ public:
 
 
 
-  /** Move by offset */
+  /** Move by offset; leave the spline unchanged if transformed coordinates overflow. */
   void move(const RS_Vector &offset) override;
+  /** Move an ordinary spline, reporting invalid or unrepresentable geometry. */
+  bool tryMove(const RS_Vector &offset);
 
   /** Rotate by angle */
   void rotate(const RS_Vector &center, double angle) override;
 
   /** Rotate by angle vector */
   void rotate(const RS_Vector &center, const RS_Vector &angleVector) override;
+  /** Rotate an ordinary spline, reporting nonfinite geometry or tolerance refusal. */
+  bool tryRotate(const RS_Vector &center, double angle);
+  bool tryRotate(const RS_Vector &center, const RS_Vector &angleVector);
 
   /** Scale by factor */
   void scale(const RS_Vector &center, const RS_Vector &factor) override;
+  /** Scale an ordinary spline, reporting refusal before a tolerance overflow/underflow. */
+  bool tryScale(const RS_Vector &center, const RS_Vector &factor);
 
-  /** Shear by factor */
+  /** Shear by factor. The legacy override leaves the source unchanged on refusal. */
   RS_Entity &shear(double k) override;
+  /** Shear an ordinary spline, reporting unrepresentable tolerance transport. */
+  bool tryShear(double k);
 
   /** Mirror across axis */
   void mirror(const RS_Vector &axisPoint1,
@@ -262,7 +320,7 @@ public:
   /** Get knot vector (unwrapped) */
   std::vector<double> getKnotVector() const;
 
-  /** Set knot vector, validate size and monotonicity */
+  /** Set a finite nondecreasing knot vector; valid repeated knots are preserved. */
   void setKnotVector(const std::vector<double> &knots);
 
   /** Generate open knot vector */
@@ -293,6 +351,16 @@ public:
   /** Set fit points and generate spline via interpolation */
   void setFitPoints(const std::vector<RS_Vector> &fitPoints,
                     bool useCentripetal = true);
+
+  /** Return false without changing this entity when interpolation is refused. */
+  bool trySetFitPoints(const std::vector<RS_Vector> &fitPoints,
+                       bool useCentripetal = true);
+
+  /** Interpolate cubic fit points with exact non-zero endpoint derivatives. */
+  bool setFitPointsWithTangents(const std::vector<RS_Vector> &fitPoints,
+                                const RS_Vector &startTangent,
+                                const RS_Vector &endTangent,
+                                bool useCentripetal = true);
 
   /** Change spline type (Standard, ClampedOpen, WrappedClosed) */
   void changeType(RS_SplineData::SplineType newType);
@@ -342,6 +410,14 @@ public:
   bool tryEvaluateJet(double t, LC_CurveEvaluationSide side, LC_CurveJet &jet) const;
 
   /**
+   * Whether constrained fit points are near the displayed approximation and
+   * endpoint tangent directions agree with the evaluated curve.
+   * Open degree 1–3 splines with positive finite weights, finite fit points and
+   * at least one verifiable endpoint direction may be admitted.
+   */
+  bool fitTangentsMatchCurve() const;
+
+  /**
    * Conservative enclosures of the point and its first and second derivatives
    * over the parameter box [a, b], which must lie inside one knot span (between
    * consecutive break parameters). The span's homogeneous Bezier net over the
@@ -356,18 +432,30 @@ public:
    */
   bool tryBoundJet(double a, double b, LC_CurveJetBounds &bounds, bool products = false) const;
 
+  /** Add a signed-distance-specific no-root certificate for rational cusp isolation. */
+  bool tryBoundJetForCusp(double a, double b, LC_CurveJetBounds &bounds,
+                          double signedDistance) const;
+
   /**
-   * The vertices of a polyline within @p tolerance of the curve, independent
-   * of the segments it is drawn with. Each chord lies in one knot span, and a
-   * chord over a parameter interval of length h strays at most h^2 / 8 times
-   * the largest |C''| there, which tryBoundJet() bounds.
-   * @return false, with @p vertices empty, if the curve cannot be bounded or
+   * The vertices of component polylines within @p tolerance of the curve,
+   * independent of the segments it is drawn with. Components split at every
+   * knot whose one-sided points differ. Each chord lies in one knot span, and
+   * a chord over a parameter interval of length h strays at most h^2 / 8 times
+   * the largest |C''| there, which tryBoundJet() bounds. The vertex limit
+   * counts all component vertices, including both sides of a discontinuity.
+   * @return false, with @p components empty, if the curve cannot be bounded or
    *         needs more than @p maxVertices vertices.
    */
-  bool tryStroke(double tolerance, size_t maxVertices, std::vector<RS_Vector> &vertices) const;
+  bool tryStroke(double tolerance, size_t maxVertices,
+                 std::vector<std::vector<RS_Vector>> &components) const;
 
   friend class RS_FilterDXFRW;
+  friend class LC_OffsetCreationSources;
 protected:
+    /** Publish staged data/display children without invoking update() or listeners midcommit. */
+    OwnedReplacement replacePreparedSpline(RS_Spline &prepared);
+    /** Keep a stale fit definition stale when staging a known representation transform. */
+    void preserveFitDefinitionFreshness(RS_Spline &prepared) const noexcept;
     /** Nearest endpoint or control point */
     RS_Vector doGetNearestEndpoint(const RS_Vector &coord, double *dist, RS_Entity** entity) const override;
     /** Nearest reference point (overrides container method) */
@@ -391,6 +479,11 @@ public:
   };
 
 private:
+  friend class RS_FilterDXFRW;
+
+  bool tryBoundJetImpl(double a, double b, LC_CurveJetBounds &bounds, bool products,
+                       bool cuspPolynomial, double signedDistance) const;
+
   /**
    * The table above for the spline's current data, tabulated on the first
    * call and kept until the data change: it costs 40 evaluations of the
@@ -404,20 +497,19 @@ private:
   mutable std::uint64_t m_arcLengthFor{0};
   mutable bool m_arcLengthBuilt{false};
 
-  /**
-   * The vertices update() draws the spline with: every knot span a share of
-   * 32 segments over the domain and at least one, more where its chords would
-   * stray from it by more than a thousandth of its control points' extent.
-   * Refinement stops at 4096 vertices, after which each remaining span still
-   * gets the one vertex the curve cannot be drawn without, and one more where
-   * a knot of full multiplicity breaks it. A spline with more knot spans than
-   * that budget is drawn with 4096 uniform samples instead, and one that
-   * cannot be bounded with 32.
-   */
-  void fillDisplayPoints(std::vector<RS_Vector> &points) const;
+  /** Bounded display polylines, split wherever adjacent knot spans are discontinuous. */
+  void fillDisplayComponents(std::vector<std::vector<RS_Vector>> &components) const;
 
   /** Internal spline data */
   RS_SplineData m_data;
+  /** Snapshot token used to reject stale fit metadata after direct getData() mutation. */
+  std::uint64_t m_fitDefinitionFingerprint{0};
+  bool m_fitDefinitionBound{false};
+
+  /** Rebind fit metadata only after operations that knowingly transform both representations. */
+  void bindFitDefinitionToCurrentData() noexcept;
+  /** Preserve the pre-transform freshness decision across a full data transform. */
+  void updateFitDefinitionFreshnessAfterTransform(bool wasCurrent) noexcept;
 
   /**
    * Container for position + exact analytical 1st + 2nd derivatives

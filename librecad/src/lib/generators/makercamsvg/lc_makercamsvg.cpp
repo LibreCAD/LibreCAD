@@ -22,6 +22,7 @@
 //
 
 #include "lc_makercamsvg.h"
+#include "lc_splinemidpoint.h"
 
 #include <algorithm>
 
@@ -227,6 +228,7 @@ void LC_MakerCamSVG::writeEntity(RS_Entity* entity) {
             writeEllipse(static_cast<RS_Ellipse*>(entity));
             break;
         case RS2::EntitySpline:
+        case RS2::EntityOffsetCurve:
             writeSpline(static_cast<RS_Spline*>(entity));
             break;
         case RS2::EntitySplinePoints:
@@ -762,13 +764,13 @@ std::vector<RS_Vector> LC_MakerCamSVG::calcQuadraticBezierPoints(const std::vect
         for (size_t i = 0; i < control_points_size - 1; i++) {
             bezier_points.push_back(controlPoints[i]);
 
-            bezier_points.push_back((controlPoints[i] + controlPoints[i + 1]) / 2.0);
+            bezier_points.push_back(LC_SplineMidpoint::midpoint(controlPoints[i], controlPoints[i + 1]));
         }
 
         bezier_points.push_back(controlPoints[control_points_size - 1]);
-        bezier_points.push_back((controlPoints[control_points_size - 1] + controlPoints[0]) / 2.0);
+        bezier_points.push_back(LC_SplineMidpoint::midpoint(controlPoints[control_points_size - 1], controlPoints[0]));
         bezier_points.push_back(controlPoints[0]);
-        bezier_points.push_back((controlPoints[0] + controlPoints[1]) / 2.0);
+        bezier_points.push_back(LC_SplineMidpoint::midpoint(controlPoints[0], controlPoints[1]));
 
         // Remove superfluous first point
         bezier_points.erase(bezier_points.begin());
@@ -780,7 +782,7 @@ std::vector<RS_Vector> LC_MakerCamSVG::calcQuadraticBezierPoints(const std::vect
             const bool first_or_last = i == 0 || i == control_points_size - 2;
 
             if (!first_or_last) {
-                bezier_points.push_back((controlPoints[i] + controlPoints[i + 1]) / 2.0);
+                bezier_points.push_back(LC_SplineMidpoint::midpoint(controlPoints[i], controlPoints[i + 1]));
             }
         }
 

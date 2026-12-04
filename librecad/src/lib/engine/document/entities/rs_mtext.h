@@ -27,6 +27,9 @@
 #ifndef RS_MTEXT_H
 #define RS_MTEXT_H
 
+#include <cstddef>
+#include <memory>
+
 #include <vector>
 
 #include "rs_entitycontainer.h"
@@ -147,9 +150,61 @@ std::ostream& operator<<(std::ostream& os, const RS_MTextData& td);
 class RS_MText : public RS_EntityContainer {
 public:
     RS_MText(RS_EntityContainer* parent, const RS_MTextData& d);
+    RS_MText(const RS_MText& other);
     ~RS_MText() override = default;
 
     RS_Entity* clone() const override;
+
+    /** Clone a retained display and snapshot its explicitly sourced glyph blocks.
+     *  Returns null for borrowed, unsupported or over-budget trees. This does
+     *  not stage transforms or transfer drawing layers and styles. The root
+     *  is detached; explicit layers and unresolved resource/ownership handles
+     *  anywhere in the retained tree are refused. Deleted or cyclic source
+     *  ancestors are refused; source ancestors and font lists must stay alive
+     *  for the duration of the call.
+     *  Raw pen fields are retained, but appearance inherited from the original
+     *  root's parent (including pen and layer) is not. The caller must resolve
+     *  or transfer those attributes and styles before relying on that appearance.
+     */
+    struct RetainedGlyphBudget {
+        std::size_t nodes = 65536;
+        std::size_t textUnits = 1048576;
+        std::size_t previewBytes = 8 * 1024 * 1024;
+        std::size_t lookupWork = 16 * 1024 * 1024;
+    };
+    [[nodiscard]] std::unique_ptr<RS_MText> cloneWithOwnedGlyphSources() const;
+    // Charge a shared budget on success only. Failure leaves it unchanged; a
+    // caller sharing the budget must stop on refusal to bound attempted work.
+    [[nodiscard]] std::unique_ptr<RS_MText> cloneWithOwnedGlyphSources(RetainedGlyphBudget& budget) const;
+
+    /** Stage a finite XY translation of the retained display and definition.
+     * Returns null on unsupported, unrepresentable or unowned input. Glyph
+     * caches are translated without regeneration; the source stays unchanged.
+     * Requires strict IEEE binary64 round-to-nearest, without excess precision
+     * or known fast/finite-only math modes; unsupported modes are refused.
+     * Addition error is bounded by 256 machine epsilons times the smaller of
+     * the retained root's XY extent and its smallest primitive feature; point
+     * and degenerate features require exact additions. Line lengths retain
+     * their old cached values: this translation's coordinate error is bounded,
+     * but any pre-existing cache discrepancy is preserved. These checks can
+     * refuse small moves at large origins. Distinct
+     * points on different features can merge
+     * within this error budget; whole-curve topology is not certified. Ordinary
+     * clone semantics clear transient selection/highlight flags. Points
+     * with stale bounds are refused, because their move recalculates bounds.
+     * As with cloneWithOwnedGlyphSources(), inherited root appearance is not
+     * transferred. Rotation, scaling and nonzero Z are not supported here.
+     */
+    [[nodiscard]] std::unique_ptr<RS_MText> cloneWithOwnedGlyphSourcesTranslated(const RS_Vector& offset) const;
+    /** As above, additionally limiting each addition's absolute rounding error.
+     * The supplied limit must be finite and nonnegative. */
+    [[nodiscard]] std::unique_ptr<RS_MText> cloneWithOwnedGlyphSourcesTranslated(const RS_Vector& offset,
+                                                                                double maximumAdditionError) const;
+    // Charge the shared budget only when the whole translation succeeds.
+    [[nodiscard]] std::unique_ptr<RS_MText> cloneWithOwnedGlyphSourcesTranslated(const RS_Vector& offset,
+                                                                                double maximumAdditionError,
+                                                                                RetainedGlyphBudget& budget) const;
+
 
     /**	@return RS2::EntityText */
     RS2::EntityType rtti() const override {

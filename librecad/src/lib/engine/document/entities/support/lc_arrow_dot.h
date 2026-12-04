@@ -36,6 +36,7 @@ public:
     DotArrowSubtype getSubType() const {return m_subType;}
 protected:
     void createVertexes(double size);
+    void doCalculateBorders() override;
 private:
     DotArrowSubtype m_subType;
 };

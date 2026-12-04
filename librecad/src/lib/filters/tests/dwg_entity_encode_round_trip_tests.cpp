@@ -137,6 +137,13 @@ bool encodeThreeStreams(DRW_Entity& source, DRW::Version version,
         return false;
     }
 
+    std::uint64_t objectSizeBit = 0;
+    if (version == DRW::AC1021) {
+        dwgBufferW prefix;
+        prefix.putObjType(version, DrwEntityEncodeTestAccess::oType(source));
+        objectSizeBit = prefix.bitCount();
+    }
+
     body.alignToByte();
     const std::size_t stringBytes = strings.data().size();
     if (stringBytes != 0)
@@ -148,6 +155,9 @@ bool encodeThreeStreams(DRW_Entity& source, DRW::Version version,
     body.putRawShort16(stringBitSize);
     body.putBit(stringBytes != 0 ? 1 : 0);
     body.alignToByte();
+
+    if (version == DRW::AC1021)
+        body.patchRawLong32AtBit(objectSizeBit, body.bitCount());
 
     handles.alignToByte();
     const std::size_t handleStart = body.size();
@@ -1139,22 +1149,76 @@ TEST_CASE("DRW_Spline::encodeDwg round-trips a fit-point spline",
     src.nfit = 3;
     DrwEntityEncodeTestAccess::layerH(src).ref = 0x12;
 
-    for (DRW::Version ver : {DRW::AC1015, DRW::AC1018}) {
-        dwgBufferW w;
-        REQUIRE(DrwEntityEncodeTestAccess::encode(src, ver, &w));
-        auto bytes = snapshot(w);
+    for (DRW::Version ver : {DRW::AC1015, DRW::AC1018, DRW::AC1021,
+                             DRW::AC1024, DRW::AC1027, DRW::AC1032}) {
+        INFO("DWG version " << static_cast<int>(ver));
+        std::vector<std::uint8_t> bytes;
+        std::uint32_t handleBitSize = 0;
+        if (ver <= DRW::AC1018) {
+            dwgBufferW w;
+            REQUIRE(DrwEntityEncodeTestAccess::encode(src, ver, &w));
+            bytes = snapshot(w);
+        } else {
+            EncodedEntityFrame frame;
+            REQUIRE(encodeThreeStreams(src, ver, frame));
+            bytes = std::move(frame.bytes);
+            handleBitSize = frame.handleBitSize;
+        }
         dwgBuffer r(bytes.data(), bytes.size());
         DRW_Spline dst;
-        REQUIRE(DrwEntityEncodeTestAccess::parse(dst, ver, &r));
+        REQUIRE(DrwEntityEncodeTestAccess::parse(dst, ver, &r, handleBitSize));
 
+        CHECK(dst.m_scenario == 2);
         REQUIRE(dst.degree         == 3);
         REQUIRE(dst.nfit           == 3);
         REQUIRE(dst.fitlist.size() == 3);
-        REQUIRE(dst.fitlist[1]->x  == 5.0);
-        REQUIRE(dst.fitlist[1]->y  == 5.0);
-        REQUIRE(dst.tgStart.x      == 1.0);
-        REQUIRE(dst.tgEnd.y        == 1.0);
+        CHECK(dst.fitlist[0]->x == 0.0);
+        CHECK(dst.fitlist[0]->y == 0.0);
+        CHECK(dst.fitlist[1]->x == 5.0);
+        CHECK(dst.fitlist[1]->y == 5.0);
+        CHECK(dst.fitlist[2]->x == 10.0);
+        CHECK(dst.fitlist[2]->y == 0.0);
+        CHECK(dst.tolfit == Approx(src.tolfit));
+        CHECK(dst.tgStart.x == 1.0);
+        CHECK(dst.tgStart.y == 0.0);
+        CHECK(dst.tgEnd.x == 0.0);
+        CHECK(dst.tgEnd.y == 1.0);
     }
+}
+
+TEST_CASE("DRW_Spline::encodeDwg preserves closed fit-point state in R2018",
+          "[dwg-write][entity-encode]") {
+    DRW_Spline src;
+    src.handle = 0xF2;
+    src.flags = 0x09;
+    src.degree = 2;
+    src.tolfit = 2e-8;
+    src.tgStart = DRW_Coord{1.0, 0.0, 0.0};
+    src.tgEnd = DRW_Coord{1.0, 0.0, 0.0};
+    src.m_scenario = 2;
+    src.fitlist.push_back(std::make_shared<DRW_Coord>(DRW_Coord{0.0, 0.0, 0.0}));
+    src.fitlist.push_back(std::make_shared<DRW_Coord>(DRW_Coord{2.0, 0.0, 0.0}));
+    src.fitlist.push_back(std::make_shared<DRW_Coord>(DRW_Coord{1.0, 2.0, 0.0}));
+    src.nfit = static_cast<std::int32_t>(src.fitlist.size());
+    DrwEntityEncodeTestAccess::layerH(src).ref = 0x12;
+
+    EncodedEntityFrame frame;
+    REQUIRE(encodeThreeStreams(src, DRW::AC1032, frame));
+    dwgBuffer r(frame.bytes.data(), frame.bytes.size());
+    DRW_Spline dst;
+    REQUIRE(DrwEntityEncodeTestAccess::parse(
+        dst, DRW::AC1032, &r, frame.handleBitSize));
+
+    CHECK(dst.m_scenario == 2);
+    CHECK(dst.m_splineFlags1 & 0x01);
+    CHECK(dst.m_splineFlags1 & 0x04);
+    CHECK(dst.m_splineFlags1 & 0x08);
+    CHECK(dst.m_knotParam == 0);
+    CHECK(dst.flags & 0x01);
+    REQUIRE(dst.fitlist.size() == src.fitlist.size());
+    CHECK(dst.fitlist[1]->x == 2.0);
+    CHECK(dst.fitlist[2]->y == 2.0);
+    CHECK(dst.tolfit == Approx(src.tolfit));
 }
 
 TEST_CASE("DRW_Spline::parseDwg rejects impossible control-point layout",
@@ -4298,4 +4362,92 @@ TEST_CASE("DWG modern 3DLINE reads raw-double body after common prologue",
     DRW_3DLine rejected;
     CHECK_FALSE(DrwEntityEncodeTestAccess::parse(
         rejected, DRW::AC1015, &truncatedInput));
+}
+
+TEST_CASE("DWG hatch spline edges round-trip with and without fit points",
+          "[dwg-write][entity-encode][hatch][spline]") {
+    for (const DRW::Version version : {DRW::AC1024, DRW::AC1027, DRW::AC1032}) {
+        for (const bool withFitPoints : {false, true}) {
+            INFO("DWG version " << static_cast<int>(version)
+                                << ", fit points " << withFitPoints);
+            DRW_Hatch source;
+            source.handle = 0xB0;
+            source.color = 256;
+            source.ltypeScale = 1.0;
+            source.basePoint = DRW_Coord{0.0, 0.0, 0.0};
+            source.extPoint = DRW_Coord{0.0, 0.0, 1.0};
+            source.name = "SOLID";
+            source.solid = 1;
+            source.associative = 0;
+            source.hstyle = 1;
+            source.hpattern = 1;
+            source.loopsnum = 1;
+            DrwEntityEncodeTestAccess::layerH(source).ref = 0x12;
+
+            auto loop = std::make_shared<DRW_HatchLoop>(1);
+            auto spline = std::make_shared<DRW_Spline>();
+            spline->degree = 2;
+            spline->flags = 4;
+            spline->knotslist = {0.0, 0.0, 0.0, 1.0, 1.0, 1.0};
+            spline->controllist = {
+                std::make_shared<DRW_Coord>(0.0, 0.0, 1.0),
+                std::make_shared<DRW_Coord>(2.0, 4.0, 4.0),
+                std::make_shared<DRW_Coord>(4.0, 0.0, 1.0)};
+            if (withFitPoints) {
+                spline->fitlist = {
+                    std::make_shared<DRW_Coord>(0.0, 0.0, 0.0),
+                    std::make_shared<DRW_Coord>(2.0, 3.2, 0.0),
+                    std::make_shared<DRW_Coord>(4.0, 0.0, 0.0)};
+                spline->tgStart = DRW_Coord{3.0, 7.0, 0.0};
+                spline->tgEnd = DRW_Coord{5.0, -9.0, 0.0};
+            }
+            auto line = std::make_shared<DRW_Line>();
+            line->basePoint = DRW_Coord{4.0, 0.0, 0.0};
+            line->secPoint = DRW_Coord{0.0, 0.0, 0.0};
+            loop->objlist = {spline, line};
+            source.looplist = {loop};
+
+            EncodedEntityFrame frame;
+            REQUIRE(encodeThreeStreams(source, version, frame));
+            dwgBuffer reader(frame.bytes.data(), frame.bytes.size());
+            DRW_Hatch decoded;
+            REQUIRE(DrwEntityEncodeTestAccess::parse(decoded, version, &reader,
+                                                      frame.handleBitSize));
+            CHECK(decoded.solid == source.solid);
+            CHECK(decoded.hstyle == source.hstyle);
+            CHECK(decoded.hpattern == source.hpattern);
+            REQUIRE(decoded.looplist.size() == 1);
+            REQUIRE(decoded.looplist[0]->objlist.size() == 2);
+            const auto* result = dynamic_cast<const DRW_Spline*>(
+                decoded.looplist[0]->objlist[0].get());
+            REQUIRE(result != nullptr);
+            CHECK(result->degree == spline->degree);
+            CHECK(result->flags == spline->flags);
+            CHECK(result->knotslist == spline->knotslist);
+            REQUIRE(result->controllist.size() == spline->controllist.size());
+            for (std::size_t i = 0; i < spline->controllist.size(); ++i) {
+                CHECK(result->controllist[i]->x == spline->controllist[i]->x);
+                CHECK(result->controllist[i]->y == spline->controllist[i]->y);
+                CHECK(result->controllist[i]->z == spline->controllist[i]->z);
+            }
+            REQUIRE(result->fitlist.size() == spline->fitlist.size());
+            for (std::size_t i = 0; i < spline->fitlist.size(); ++i) {
+                CHECK(result->fitlist[i]->x == spline->fitlist[i]->x);
+                CHECK(result->fitlist[i]->y == spline->fitlist[i]->y);
+            }
+            if (withFitPoints) {
+                CHECK(result->tgStart.x == spline->tgStart.x);
+                CHECK(result->tgStart.y == spline->tgStart.y);
+                CHECK(result->tgEnd.x == spline->tgEnd.x);
+                CHECK(result->tgEnd.y == spline->tgEnd.y);
+            }
+            const auto* resultLine = dynamic_cast<const DRW_Line*>(
+                decoded.looplist[0]->objlist[1].get());
+            REQUIRE(resultLine != nullptr);
+            CHECK(resultLine->basePoint.x == line->basePoint.x);
+            CHECK(resultLine->basePoint.y == line->basePoint.y);
+            CHECK(resultLine->secPoint.x == line->secPoint.x);
+            CHECK(resultLine->secPoint.y == line->secPoint.y);
+        }
+    }
 }

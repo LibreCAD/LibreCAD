@@ -27,6 +27,7 @@
 #include <cstddef>
 #include <iostream>
 #include <limits>
+#include <memory>
 #include <vector>
 
 #include <QSet>
@@ -69,8 +70,12 @@ RS_Block::RS_Block(RS_EntityContainer* parent, const RS_BlockData& blockData)
     setPen(blockDefinitionPreviewPen());
 }
 
+RS_Block::~RS_Block() {
+    invalidateLifetime();
+}
+
 RS_Entity* RS_Block::clone() const {
-    const auto blk = new RS_Block(getParent(), RS_BlockData(m_data));
+    auto blk = std::make_unique<RS_Block>(getParent(), RS_BlockData(m_data));
     blk->setGraphicView(getGraphicView()); // fixme - remove this dependency
 
     for (const RS_Entity* entity : getEntityList()) {
@@ -82,12 +87,13 @@ RS_Entity* RS_Block::clone() const {
         // flag, not isDeleted(), which also follows the parent chain and
         // would make a clone of a deleted block come out empty.
         if (entity != nullptr && !entity->getFlag(RS2::FlagDeleted)) {
-            RS_Entity* copy = entity->clone();
-            copy->setParent(blk);
-            blk->push_back(copy);
+            auto copy = std::unique_ptr<RS_Entity>(entity->clone());
+            copy->setParent(blk.get());
+            blk->push_back(copy.get());
+            copy.release();
         }
     }
-    return blk;
+    return blk.release();
 }
 
 RS_LayerList* RS_Block::getLayerList() {

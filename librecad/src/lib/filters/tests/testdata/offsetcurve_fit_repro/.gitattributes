@@ -1,0 +1,2 @@
+# The characterization test pins this DXF byte hash; do not normalize newlines.
+mixed-quadratic-control-fit.dxf -text

@@ -31,7 +31,7 @@ LC_ArrowIntegral::LC_ArrowIntegral(RS_EntityContainer* container, const RS_Vecto
 }
 
 RS_Entity* LC_ArrowIntegral::clone() const {
-    return new LC_ArrowIntegral(getParent(), getPosition(), getAngle(), getArrowSize());
+    return new LC_ArrowIntegral(*this);
 }
 
 void LC_ArrowIntegral::draw(RS_Painter* painter) {

@@ -1,0 +1,28 @@
+{
+  "binary": "/private/tmp/offset-3193-s1c-release/librecad_tests",
+  "binary_sha256": "706552f8078051318dde9d14ad3f36f1da3ea2637ca3f87895bb2402fbd08919",
+  "binary_unchanged": true,
+  "family": "high-origin-typed",
+  "mode_environment": {},
+  "worker_timeout_ms": null,
+  "profile_timeout_seconds": 120.0,
+  "requested_profiles": [
+    0
+  ],
+  "passed_profiles": [
+    0
+  ],
+  "failed_profiles": [],
+  "elapsed_seconds": 1.054,
+  "results": [
+    {
+      "family": "high-origin-typed",
+      "profile": 0,
+      "passed": true,
+      "assertions": 92,
+      "test_cases": 1,
+      "elapsed_seconds": 1.012,
+      "detail": "passed"
+    }
+  ]
+}

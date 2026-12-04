@@ -38,6 +38,37 @@ LC_DimStyle::LC_DimStyle() : m_name{STANDARD_DIM_STYLE} {
     init();
 }
 
+std::optional<LC_DimStyle::RawResourceNames>
+LC_DimStyle::trySnapshotRawResourceNames(std::size_t& remainingUnits) const {
+    RawResourceNames names{
+        getName(), text()->style(), dimensionLine()->lineTypeName(),
+        extensionLine()->lineTypeFirstRaw(), extensionLine()->lineTypeSecondRaw(),
+        arrowhead()->sameBlockName(), arrowhead()->arrowHeadBlockNameFirst(),
+        arrowhead()->arrowHeadBlockNameSecond(), leader()->arrowBlockName(),
+        linearFormat()->altPrefixOrSuffix(), linearFormat()->prefixOrSuffix(),
+        text()->getFlags(), dimensionLine()->getFlags(), extensionLine()->getFlags(),
+        arrowhead()->getFlags(), leader()->getFlags(), linearFormat()->getFlags(),
+        text()->getModifyCheckMode(), dimensionLine()->getModifyCheckMode(),
+        extensionLine()->getModifyCheckMode(), arrowhead()->getModifyCheckMode(),
+        leader()->getModifyCheckMode(), linearFormat()->getModifyCheckMode()
+    };
+    auto left = remainingUnits;
+    const QString* values[] = {
+        &names.styleName, &names.textStyle, &names.dimensionLineType,
+        &names.firstExtensionLineType, &names.secondExtensionLineType,
+        &names.sameArrowBlock, &names.firstArrowBlock, &names.secondArrowBlock,
+        &names.leaderArrowBlock, &names.alternatePrefixSuffix, &names.prefixSuffix
+    };
+    for (const auto* value : values) {
+        const auto size = static_cast<std::size_t>(value->size());
+        if (size > left) return std::nullopt;
+        left -= size;
+    }
+    std::optional<RawResourceNames> result(std::move(names));
+    remainingUnits = left;
+    return result;
+}
+
 void LC_DimStyle::init() {
     m_angularUnitFormattingStyle = std::make_unique<AngularFormat>();
     m_arrowheadStyle = std::make_unique<Arrowhead>();
@@ -191,11 +222,11 @@ void LC_DimStyle::resetFlags(const bool toUnset) const {
 }
 
 LC_DimStyle* LC_DimStyle::getCopy() const {
-    const auto copy = new LC_DimStyle();
-    copyTo(copy);
+    auto copy = std::make_unique<LC_DimStyle>();
+    copyTo(copy.get());
     copy->m_name = m_name;
     copy->m_fromVars = m_fromVars;
-    return copy;
+    return copy.release();
 }
 
 const QString& LC_DimStyle::getName() const {

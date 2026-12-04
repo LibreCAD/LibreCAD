@@ -5,6 +5,7 @@
 ** SPDX-License-Identifier: GPL-2.0-or-later
 ****************************************************************************/
 #include "rs_entitycontainer.h"
+#include "rs_block.h"
 #include "rs_graphic.h"
 #include "rs_line.h"
 #include "lc_selectedset.h"
@@ -19,6 +20,8 @@ void initializeSettings() {
 }
 struct AtomicContainer : RS_EntityContainer {
     using RS_EntityContainer::RS_EntityContainer;
+    using RS_EntityContainer::RetiredDocumentPolicy;
+    using RS_EntityContainer::RetiredEntityPolicy;
     using RS_EntityContainer::replaceOwnedEntities;
 };
 std::vector<std::unique_ptr<RS_Entity>> replacement() {
@@ -133,4 +136,205 @@ TEST_CASE("Replacement notification is postcommit even when listeners throw or r
     ReentrantObserver reentrant;reentrant.target=&target;graphic.getSelection()->addListener(&reentrant);
     input=replacement();auto next=target.replaceOwnedEntities(std::move(input));next.notify();
     CHECK(reentrant.calls==1);CHECK(target.isEmpty());CHECK(graphic.getSelection()->isEmpty());
+}
+
+TEST_CASE("Owned replacement safely retires nested document selection domains",
+          "[entity-container][replace][retired-document]") {
+    initializeSettings();
+    struct RetiredObserver : LC_SelectedSetListener {
+        AtomicContainer *target = nullptr; bool *published = nullptr;
+        int changes = 0, destroyed = 0;
+        void selectionChanged() override { ++changes; }
+        void selectedSetDestroyed() override {
+            ++destroyed; CHECK(*published); CHECK(target->count() == 1);
+            CHECK(target->getMin() == RS_Vector(100, 200));
+            CHECK(target->getMax() == RS_Vector(110, 220));
+        }
+    };
+    struct SurvivingObserver : LC_SelectedSetListener {
+        AtomicContainer *target = nullptr; LC_SelectedSet *selection = nullptr;
+        RS_Entity *survivor = nullptr; bool *published = nullptr; int changes = 0;
+        void selectionChanged() override {
+            ++changes; CHECK(*published); CHECK(target->count() == 1);
+            REQUIRE_FALSE(selection->isEmpty()); CHECK(selection->first() == survivor);
+            CHECK(survivor->getFlag(RS2::FlagSelected));
+        }
+    };
+
+    RS_Graphic graphic;
+    auto *borrowed = new RS_Line(&graphic, RS_LineData({-2, -1}, {-1, -1}));
+    graphic.addEntity(borrowed); graphic.select(QList<RS_Entity*>{borrowed});
+    AtomicContainer target(&graphic);
+    auto *block = new RS_Block(&target, RS_BlockData("retired", {0, 0}, false));
+    auto *leaf = new RS_Line(block, RS_LineData({1, 2}, {3, 4})); block->addEntity(leaf);
+    auto *nested = new RS_Block(block, RS_BlockData("nested", {0, 0}, false));
+    auto *nestedLeaf = new RS_Line(nested, RS_LineData({5, 6}, {7, 8}));
+    nested->addEntity(nestedLeaf); block->addEntity(nested); target.addEntity(block);
+    block->select(QList<RS_Entity*>{leaf}); nested->select(QList<RS_Entity*>{nestedLeaf});
+    // An outer selection can explicitly contain nested-document nodes.
+    block->RS_Entity::setSelectionFlag(true); graphic.getSelection()->add(block);
+    graphic.getSelection()->add(nestedLeaf); block->getSelection()->add(nestedLeaf);
+    block->getSelection()->add(borrowed); // Borrowed entity survives retirement.
+
+    bool published = false; RetiredObserver outerRetired, innerRetired;
+    outerRetired.target = innerRetired.target = &target;
+    outerRetired.published = innerRetired.published = &published;
+    block->getSelection()->addListener(&outerRetired); nested->getSelection()->addListener(&innerRetired);
+    SurvivingObserver surviving; surviving.target = &target; surviving.selection = graphic.getSelection();
+    surviving.survivor = borrowed; surviving.published = &published;
+    graphic.getSelection()->addListener(&surviving);
+
+    auto refused = replacement(); const auto *incoming = refused.front().get();
+    CHECK_THROWS_AS(target.replaceOwnedEntities(std::move(refused)), std::invalid_argument);
+    REQUIRE(refused.size() == 1); CHECK(refused.front().get() == incoming);
+    CHECK(target.first() == block); CHECK(outerRetired.destroyed == 0);
+    auto notification = target.replaceOwnedEntities(std::move(refused), AtomicContainer::RetiredDocumentPolicy::Retire);
+    CHECK(target.first() == incoming); CHECK(outerRetired.destroyed == 0); CHECK(innerRetired.destroyed == 0);
+    CHECK(outerRetired.changes == 0); CHECK(innerRetired.changes == 0); CHECK(surviving.changes == 0);
+    REQUIRE_FALSE(graphic.getSelection()->isEmpty()); CHECK(graphic.getSelection()->first() == borrowed);
+    CHECK(borrowed->getFlag(RS2::FlagSelected)); CHECK_FALSE(block->getFlag(RS2::FlagSelected));
+    CHECK_FALSE(leaf->getFlag(RS2::FlagSelected)); CHECK_FALSE(nestedLeaf->getFlag(RS2::FlagSelected));
+    published = true; notification.notify();
+    CHECK(outerRetired.destroyed == 1); CHECK(innerRetired.destroyed == 1);
+    CHECK(outerRetired.changes == 0); CHECK(innerRetired.changes == 0);
+    CHECK(surviving.changes == 1); CHECK(borrowed->getFlag(RS2::FlagSelected));
+    notification.notify(); CHECK(surviving.changes == 1);
+    graphic.getSelection()->removeListener(&surviving);
+}
+
+TEST_CASE("Retired document callbacks cannot leave dangling selection notifications",
+          "[entity-container][replace][retired-document]") {
+    initializeSettings();
+    struct DestroyGraphic : LC_SelectedSetListener {
+        std::unique_ptr<RS_Graphic> *graphic = nullptr; bool *published = nullptr;
+        int destroyed = 0, changes = 0;
+        void selectionChanged() override { ++changes; }
+        void selectedSetDestroyed() override { ++destroyed; CHECK(*published); graphic->reset(); }
+    };
+    struct OuterObserver : LC_SelectedSetListener {
+        int changes = 0, destroyed = 0;
+        void selectionChanged() override { ++changes; }
+        void selectedSetDestroyed() override { ++destroyed; }
+    };
+    auto graphic = std::make_unique<RS_Graphic>(); AtomicContainer target(graphic.get());
+    auto *block = new RS_Block(&target, RS_BlockData("retired", {0, 0}, false));
+    auto *leaf = new RS_Line(block, RS_LineData({1, 2}, {3, 4})); block->addEntity(leaf); target.addEntity(block);
+    block->select(QList<RS_Entity*>{leaf}); graphic->getSelection()->add(leaf);
+    bool published = false; DestroyGraphic destroyGraphic; destroyGraphic.graphic = &graphic; destroyGraphic.published = &published;
+    block->getSelection()->addListener(&destroyGraphic); OuterObserver outer; graphic->getSelection()->addListener(&outer);
+    auto input = replacement();
+    auto notification = target.replaceOwnedEntities(std::move(input), AtomicContainer::RetiredDocumentPolicy::Retire);
+    CHECK(destroyGraphic.destroyed == 0); CHECK(outer.changes == 0);
+    published = true; notification.notify();
+    CHECK_FALSE(graphic); CHECK(destroyGraphic.destroyed == 1); CHECK(destroyGraphic.changes == 0);
+    CHECK(outer.changes == 0); CHECK(outer.destroyed == 1); target.setParent(nullptr);
+}
+
+TEST_CASE("Unnotified replacement still releases retired document trees",
+          "[entity-container][replace][retired-document]") {
+    initializeSettings();
+    struct DestroyedObserver : LC_SelectedSetListener {
+        int destroyed = 0;
+        void selectionChanged() override { FAIL("retired selection must not notify changes"); }
+        void selectedSetDestroyed() override { ++destroyed; }
+    } observer;
+    RS_Graphic graphic; AtomicContainer target(&graphic);
+    auto *block = new RS_Block(&target, RS_BlockData("retired", {0, 0}, false));
+    auto *leaf = new RS_Line(block, RS_LineData({1, 2}, {3, 4}));
+    block->addEntity(leaf); target.addEntity(block); block->select(QList<RS_Entity*>{leaf});
+    block->getSelection()->addListener(&observer);
+    {
+        auto input = replacement();
+        auto notification = target.replaceOwnedEntities(std::move(input), AtomicContainer::RetiredDocumentPolicy::Retire);
+        CHECK(observer.destroyed == 0);
+    }
+    CHECK(observer.destroyed == 1);
+    CHECK(target.getMin() == RS_Vector(100, 200));
+}
+
+TEST_CASE("Owned replacement identifies document domains without virtual queries",
+          "[entity-container][replace][document-classification]") {
+    initializeSettings();
+    struct ProbedLine : RS_Line {
+        int *queries;
+        bool pretendDocument = false;
+        ProbedLine(RS_EntityContainer *parent, int &count)
+            : RS_Line(parent, RS_LineData({1, 2}, {3, 4})), queries(&count) {}
+        bool isDocument() const override { ++*queries; return pretendDocument; }
+    };
+    struct ProbedGraphic : RS_Graphic {
+        mutable int queries = 0;
+        bool isDocument() const override { ++queries; return true; }
+    };
+    struct ProbedBlock : RS_Block {
+        mutable int queries = 0;
+        explicit ProbedBlock(RS_EntityContainer *parent)
+            : RS_Block(parent, RS_BlockData("retired", {0, 0}, false)) {}
+        bool isDocument() const override { ++queries; return false; }
+    };
+
+    ProbedGraphic graphic;
+    AtomicContainer target(&graphic);
+    int lineQueries = 0;
+    auto *line = new ProbedLine(&target, lineQueries);
+    target.addEntity(line);
+    graphic.select(QList<RS_Entity*>{line});
+    REQUIRE_FALSE(graphic.getSelection()->isEmpty());
+    lineQueries = 0;
+    graphic.queries = 0;
+    auto input = replacement();
+    auto notification = target.replaceOwnedEntities(std::move(input));
+    CHECK(lineQueries == 0);
+    CHECK(graphic.queries == 0);
+    CHECK(graphic.getSelection()->isEmpty());
+    notification.notify();
+
+    target.clear();
+    auto *block = new ProbedBlock(&target);
+    target.addEntity(block);
+    block->queries = 0;
+    graphic.queries = 0;
+    input = replacement();
+    CHECK_THROWS_AS(target.replaceOwnedEntities(std::move(input)), std::invalid_argument);
+    CHECK(block->queries == 0);
+    CHECK(graphic.queries == 0);
+    CHECK(target.first() == block);
+    CHECK(input.size() == 1);
+
+    target.clear();
+    auto *pretender = new ProbedLine(&target, lineQueries);
+    target.addEntity(pretender);
+    pretender->pretendDocument = true;
+    lineQueries = 0;
+    auto last = target.replaceOwnedEntities(std::move(input));
+    CHECK(lineQueries == 0);
+    CHECK(target.count() == 1);
+    last.notify();
+}
+
+
+TEST_CASE("Deferred child retirement preserves document-domain refusal",
+          "[entity-container][replace][deferred-retirement]") {
+    struct ObservedLine final : RS_Line {
+        bool &destroyed;
+        ObservedLine(RS_EntityContainer *parent, bool &state)
+            : RS_Line(parent, RS_LineData{{1,2},{3,4}}), destroyed(state) {}
+        ~ObservedLine() override { destroyed=true; }
+    };
+    initializeSettings();
+    RS_Graphic graphic; AtomicContainer target(&graphic);
+    bool destroyed=false;
+    target.addEntity(new ObservedLine(&target,destroyed));
+    auto input=replacement();
+    auto notification=target.replaceOwnedEntities(std::move(input),
+        AtomicContainer::RetiredDocumentPolicy::Reject, AtomicContainer::RetiredEntityPolicy::Defer);
+    CHECK_FALSE(destroyed);
+    CHECK(target.getMin()==RS_Vector(100,200));
+    notification.notify(); CHECK(destroyed);
+    target.clear();
+    auto *block=new RS_Block(&target,RS_BlockData("retired",{0,0},false)); target.addEntity(block);
+    input=replacement();
+    CHECK_THROWS_AS(target.replaceOwnedEntities(std::move(input),
+        AtomicContainer::RetiredDocumentPolicy::Reject, AtomicContainer::RetiredEntityPolicy::Defer), std::invalid_argument);
+    CHECK(target.first()==block); CHECK(input.size()==1);
 }

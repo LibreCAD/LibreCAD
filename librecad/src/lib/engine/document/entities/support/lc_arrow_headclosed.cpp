@@ -33,7 +33,7 @@ LC_ArrowHeadClosed::LC_ArrowHeadClosed(RS_EntityContainer* container, const RS_V
 }
 
 RS_Entity* LC_ArrowHeadClosed::clone() const {
-    return new LC_ArrowHeadClosed(getParent(), getPosition(), getAngle(), getArrowSize(), m_ownAngle, m_filled);
+    return new LC_ArrowHeadClosed(*this);
 }
 
 void LC_ArrowHeadClosed::draw(RS_Painter* painter) {
