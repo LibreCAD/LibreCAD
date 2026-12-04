@@ -694,6 +694,18 @@ The 22 non-hatch assertions reproduce in five focused cases against a saved
 source-equivalent `3b87b1de8d8ab226b3031616ef39644351d34412` Release archive,
 with current compiled test objects; this predates the hatch writer fixes but is
 not a clean master comparison. Logs are `/private/tmp/offset3193-hatch-components-build/baseline-fail-{0..4}.log`.
+A mixed-object diagnostic attributes all 22 non-hatch assertions to the
+specialized rotation scan rejecting INSERT children under TEXT/MTEXT and their
+dimension/tolerance parents. An unrestricted INSERT bypass makes all five cases
+pass but is unsafe: child rotation can refuse after earlier siblings changed,
+and MTEXT regeneration can erase evidence of refusal. Implement a typed
+font-glyph provenance boundary and status-bearing detached rotation, preserving
+insertion points, angles, baselines, line references and font bindings. Reject
+unknown or borrowed document INSERTs. Qualify direct text and dimensions,
+nested/array INSERTs, glyph lifetime and visibility, scalar/vector rotation,
+zero and large-origin transforms, child failure, preview/commit and undo/reopen.
+The passing diagnostic logs are `/private/tmp/offset3193-hatch-components-build/transform-diagnostic-{0..4}.log`;
+the bypass is not a production patch.
 The Linux/Windows format workflow registers and runs this lane; local failure
 is a qualification risk, not a report of its pending CI result. Reproduce each
 case in isolation and against its relevant earlier candidate, identify whether
