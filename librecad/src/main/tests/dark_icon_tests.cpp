@@ -35,6 +35,7 @@ QPalette paletteWithBackground(const QPalette& base, const QColor& background,
     QPalette result(base);
     result.setColor(QPalette::Window, background);
     result.setColor(QPalette::Button, background);
+    result.setColor(QPalette::Highlight, background);
     result.setColor(QPalette::WindowText, foreground);
     result.setColor(QPalette::ButtonText, foreground);
     return result;
@@ -279,22 +280,21 @@ private slots:
             palette.setColor(QPalette::Highlight, background);
             QApplication::setPalette(palette);
             const QIcon native(darkWindow ? ":/icons/dark/line_2p.svg" : ":/icons/line_2p.svg");
-            for (QIcon::State state : {QIcon::On, QIcon::Off})
-                QCOMPARE(icon.pixmap(48, 48, QIcon::Selected, state).toImage(),
-                         native.pixmap(48, 48, QIcon::Selected, state).toImage());
+            for (QIcon::Mode mode : {QIcon::Normal, QIcon::Disabled, QIcon::Active, QIcon::Selected})
+                for (QIcon::State state : {QIcon::On, QIcon::Off})
+                    QCOMPARE(icon.pixmap(48, 48, mode, state).toImage(),
+                             native.pixmap(48, 48, mode, state).toImage());
 
-            // Either active or inactive selection may be drawn with the same
-            // QAction; the engine has no view-specific palette information.
-            for (QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive}) {
+            // Any palette group may draw this shared action over a highlight.
+            for (QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive, QPalette::Disabled}) {
                 palette.setColor(QPalette::Highlight, background);
                 palette.setColor(group, QPalette::Highlight, foreground);
                 QApplication::setPalette(palette);
-                for (QIcon::Mode mode : {QIcon::Normal, QIcon::Disabled})
-                    QCOMPARE(icon.pixmap(48, 48, mode).toImage(), native.pixmap(48, 48, mode).toImage());
-                for (QIcon::State state : {QIcon::On, QIcon::Off}) {
-                    const QImage original = native.pixmap(48, 48, QIcon::Selected, state)
+                for (QIcon::Mode mode : {QIcon::Normal, QIcon::Disabled, QIcon::Active, QIcon::Selected}) {
+                  for (QIcon::State state : {QIcon::On, QIcon::Off}) {
+                    const QImage original = native.pixmap(48, 48, mode, state)
                                                 .toImage().convertToFormat(QImage::Format_ARGB32);
-                    const QImage outlined = icon.pixmap(48, 48, QIcon::Selected, state)
+                    const QImage outlined = icon.pixmap(48, 48, mode, state)
                                                 .toImage().convertToFormat(QImage::Format_ARGB32);
                     QCOMPARE(outlined.size(), original.size());
                     int haloPixels = 0;
@@ -307,6 +307,7 @@ private slots:
                         }
                     }
                     QVERIFY2(haloPixels > 0, "Selected artwork needs contrast against its highlight");
+                  }
                 }
                 QImage painted(48, 48, QImage::Format_ARGB32);
                 painted.fill(Qt::transparent);
@@ -330,6 +331,44 @@ private slots:
                 QVERIFY2(paintedHalo > 0, "Direct selected icon painting needs the same outline");
             }
         }
+    }
+
+    void hoveredMenuIconContrastsWithHighlight() {
+      for (const QString& styleName : {QString("Fusion"), QString("macintosh")}) {
+        QScopedPointer<QStyle> style(QStyleFactory::create(styleName));
+        if (style.isNull()) {
+            QVERIFY2(styleName != "Fusion", "Fusion style is required for this test");
+            continue;
+        }
+        for (bool darkWindow : {false, true}) {
+            const QColor background = darkWindow ? Qt::black : Qt::white;
+            const QColor foreground = darkWindow ? Qt::white : Qt::black;
+            QPalette palette = paletteWithBackground(originalPalette, background, foreground);
+            palette.setColor(QPalette::Base, background);
+            palette.setColor(QPalette::Highlight, foreground);
+            palette.setColor(QPalette::HighlightedText, background);
+            QApplication::setPalette(palette);
+
+            QMenu menu;
+            menu.setStyle(style.data());
+            QAction action("Line", &menu);
+            const QString path = ":/icons/line_2p.svg";
+            action.setIcon(LC_Icon::fromSvg(path));
+            menu.addAction(&action);
+            menu.show();
+            menu.setActiveAction(&action);
+            QApplication::processEvents();
+            QCOMPARE(menu.activeAction(), &action);
+            const QImage outlined = menu.grab().toImage();
+
+            action.setIcon(QIcon(darkWindow ? ":/icons/dark/line_2p.svg" : path));
+            QApplication::processEvents();
+            const QImage original = menu.grab().toImage();
+            QVERIFY(!outlined.isNull());
+            QCOMPARE(outlined.size(), original.size());
+            QVERIFY2(outlined != original, "Hovered menu artwork needs contrast with the highlight");
+        }
+      }
     }
 
     void highDpiPixmapUsesWindowScale() {

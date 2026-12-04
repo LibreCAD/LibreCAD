@@ -26,7 +26,7 @@ public:
     }
 
     void paint(QPainter *painter, const QRect &rect, QIcon::Mode mode, QIcon::State state) override {
-        if (!needsOutline(mode)) {
+        if (!needsOutline()) {
             icon().paint(painter, rect, Qt::AlignCenter, mode, state);
             return;
         }
@@ -68,23 +68,23 @@ public:
         result.setDevicePixelRatio(1);
         if (result.width() > size.width() || result.height() > size.height())
             result = result.scaled(size, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-        if (needsOutline(mode) && !result.isNull())
+        if (needsOutline() && !result.isNull())
             result = outlined(result, qMax(1, qRound(scale)), mode);
         return result;
     }
 
 private:
-    static bool needsOutline(QIcon::Mode mode) {
+    static bool needsOutline() {
         const QPalette palette = QApplication::palette();
         const bool darkWindow = palette.color(QPalette::Window).lightness() < 128;
         if (darkWindow != (palette.color(QPalette::Button).lightness() < 128))
             return true;
-        // An action can be shared by active and inactive views, and the icon
-        // engine is not told which view is painting it. Selected icons need
-        // contrast with both possible selection backgrounds.
-        if (mode == QIcon::Selected) {
-            return darkWindow != (palette.color(QPalette::Active, QPalette::Highlight).lightness() < 128) ||
-                   darkWindow != (palette.color(QPalette::Inactive, QPalette::Highlight).lightness() < 128);
+        // A shared action may appear over a selection in any icon mode:
+        // Fusion menus request Active, while macOS menus can request Normal.
+        // The icon engine cannot identify the view or its palette group.
+        for (QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive, QPalette::Disabled}) {
+            if (darkWindow != (palette.color(group, QPalette::Highlight).lightness() < 128))
+                return true;
         }
         return false;
     }
