@@ -33,10 +33,10 @@ the product as implemented. The numbered gates track the remaining work.
 
 | Snapshot | Verified revision | Role |
 | --- | --- | --- |
-| Current code and test candidate | `54a5c7d73b2f1739bcbeadc2fe02101e68d03288` | Published hatch spline DWG alignment, weight precision and component-aware Explode after deferred spline retirement, dimension staging and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
+| Current code and test candidate | `f603df1be7ea1352a4264f92b3856eab5f96e940` | Published periodic hatch conversion, DWG alignment, weight precision and component-aware Explode after deferred spline retirement, dimension staging and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
 
 
-The latest published code/test head was `54a5c7d73b2f1739bcbeadc2fe02101e68d03288`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
+The latest published code/test head was `f603df1be7ea1352a4264f92b3856eab5f96e940`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
 
 The machine-readable validation inventory is preserved in the separate
 [inventory fixture][inventory]. The local inventory runner defaults to this
@@ -277,7 +277,7 @@ commit and receipt fields.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the current published code/test candidate is `54a5c7d73b2f1739bcbeadc2fe02101e68d03288`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the current published code/test candidate is `f603df1be7ea1352a4264f92b3856eab5f96e940`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
 | B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b and A3.a are qualified; record A1.b/c before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
@@ -732,7 +732,7 @@ U3 independent-reader acceptance and F2/F3 final-candidate qualification.
 | H4. Transform and action transaction | Implement isolated staged hatch transformation and atomic publication as described above, with a compatibility policy for existing dense, missing-pattern and disabled-update states. Stage every requested move/rotate/rotate2/moveRotate copy per source before publication; retain successful independent siblings. Test second-copy refusal, both keep-original modes, preview/commit, undo/redo, selection and visible refusal; move must not change relative zero or report success on failure. Treat mirror/stretch separately. |
 | H5. Integration and independent readers | Re-run affected historical spline evidence, full hatch/format and sanitizer tests on the final candidate; cover old and supported DWG versions, prior malformed output, no-DWG builds and independent readers. Record versions, topology/locus, errors and hashes; map external-reader acceptance to U3 and exact-head results/review to F2/F3. |
 
-**Periodic quadratic hatch slice:** The current candidate converts the exact
+**Periodic quadratic hatch slice:** `f603df1be7ea1352a4264f92b3856eab5f96e940` converts the exact
 uniform, planar, nonrational wrapped quadratic net to closed spline points with
 the matching seam, and emits a correctly wrapped uniform net for supported
 closed control-mode spline points. Raw DXF/DWG records and an independent
@@ -756,9 +756,15 @@ success and replaces the destination; stale cached loops are another entry.
 An unshipped DXF/DWG 2000/2018 prototype preserves a sentinel on refusal, but
 cut-mode active-field selection, R12, borrowed/shared trees and a precise
 resettable save diagnostic require a settled contract and tests before use.
-On failed export surface the geometry reason through `lastError`/FileIO rather
-than claiming a filename error; verify retries, early failures, reentry, undo
-and modified state. Scratch patch SHA-256
+The existing DXF/DWG finalizers check the failure latch before staged-file
+publication; validation must inspect live active geometry rather than only a
+possibly stale loop cache. Cut mode uses control points even when
+`useControlPoints` is false, while the current writer selects fit points by
+that flag; fix or explicitly refuse that case before claiming active-field
+validation. Define a compatible borrowed/shared traversal and R12 policy.
+On failed export surface a reset-per-attempt geometry reason through
+`lastError`/FileIO, not the successful-omission report or a filename error;
+verify same-filter retry, early failures, reentry, undo and modified state. Scratch patch SHA-256
 `50921b3c7fa9cd95770aacefc5af0d3b5f8a33b030fa5319c5c8d18e7e1fd4cf`.
 
 A mixed-object Release witness shows why H4 is open: with two `1e16` moves,

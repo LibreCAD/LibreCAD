@@ -370,6 +370,8 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 
 | `6bea8139e08cc3303ec4bc28d784bb3175dec2b5` | `d9b0053cc34adaeb6d18fc832ab8904a99ddedd9` | Docs: record multi-copy lifetime witness | 26/63 (41.3%) | 7/21 (33.3%) |
 
+| `f603df1be7ea1352a4264f92b3856eab5f96e940` | `6bea8139e08cc3303ec4bc28d784bb3175dec2b5` | Preserve periodic quadratic hatch boundaries | 26/63 (41.3%) | 7/21 (33.3%) |
+
 ## Earlier progress procedure (superseded)
 
 This historical text is preserved for provenance only. Its example template contains old denominators; use the active plan's current vector and instructions.
