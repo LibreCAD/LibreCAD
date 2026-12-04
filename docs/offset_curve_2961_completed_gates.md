@@ -341,6 +341,7 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 | `293e07b87aa82069903ab3c9832e5044f1ae75e1` | `25b29ed0e3752e28c091f9dc458479c23a349012` | Docs: record close-knot compatibility findings | 26/63 (41.3%) | 7/21 (33.3%) |
 | `5574b0efd000149c16fcfb04c52dd2ac5298a6e0` | `293e07b87aa82069903ab3c9832e5044f1ae75e1` | Docs: record spline and preview prototype limits | 26/63 (41.3%) | 7/21 (33.3%) |
 | `5d3b8708f153504525329743e6365b0c2d207b77` | `5574b0efd000149c16fcfb04c52dd2ac5298a6e0` | Docs: move completed work out of active plan | 26/63 (41.3%) | 7/21 (33.3%) |
+| `574b1095cbe691483b77a4295aaec0425fadcd3a` | `5d3b8708f153504525329743e6365b0c2d207b77` | Docs: restore active qualification and sanitizer receipt | 26/63 (41.3%) | 7/21 (33.3%) |
 
 ## Earlier progress procedure (superseded)
 
