@@ -23,7 +23,7 @@ USA.
 -->
 # Editable Offset Curves Closeout Plan (#2961)
 
-Updated 2026-12-03. [Issue #2961][issue] · [Draft PR #3193][pr]
+Updated 2026-12-04. [Issue #2961][issue] · [Draft PR #3193][pr]
 
 Issue #2961 asks for an ellipse offset that can be edited without exposing a
 large set of spline control points. The PR adds that editing model, broadens
@@ -36,7 +36,7 @@ the product as implemented. The numbered gates track the remaining work.
 | Current code and test candidate | `406eb6f474c7d3061308c3a016b2092f201d0c8d` | Published deferred spline retirement after linear-dimension staging, the small-gap fix and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
 
 
-The latest published plan-entry head was `406eb6f474c7d3061308c3a016b2092f201d0c8d`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
+The latest published plan-entry head was `a568df21d8e160808e2af0b5b249c20b6a4d4d4b`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
 
 The machine-readable validation inventory is preserved in the separate
 [inventory fixture][inventory]. The local inventory runner defaults to this
@@ -378,19 +378,7 @@ every commit, including unchanged fractions, using one decimal place.
 | 19 — Exact-head qualification | **19.1** F2.a: enumerate required final-SHA CI jobs, triggers, skips and completed outcomes. **19.2** F2.b: audit final-SHA artifacts, profiles, assertions and worker relocation against the matrix. **19.3** F2.c: run applicable focused spline, sanitizer, file-version, build and packaging checks on the final candidate and record limitations. |
 | 20 — Review and disposition | **20.1** F3.a: publish final behavior, scope and remaining dispositions in the PR description. **20.2** F3.b: record attributable human review against the candidate SHA. **20.3** F3.c: resolve or explicitly disposition every blocking finding and record the reviewed final SHA. |
 
-**Historical C3.c artifact payloads (`83602ce0ff7b302721476cc10aaa348286b4a0e1`):** Both Linux and Windows x64 receipts identify the pinned R2018 input as 19,781 bytes, SHA-256 `435d451cb2006b5584bee9df157cf90fe41553b2b9b9a36f7c3dbd3f68834d22`, cache fingerprint `7a35cffa0c8578d7`, and one ellipse carrier with native-editable states and ellipse counts `[0,1,0,1]`. Shared carrier attributes are layer `C3C_SOURCE`, RGB `[17,31,47]`, color flags `0`, line type `1`, and line width `50`. These prior receipts remain historical provenance for candidate `83602ce0ff7b302721476cc10aaa348286b4a0e1`; current rebased-candidate receipts are listed in the following section. Output hashes are ordered `macos-input-no-edit`, `after-restore`, `after-undo`, `after-redo`:
-
-- Linux x86_64: `a143e18123925b91a20137af955fdf471578463fd9cc4f1b1ecfbefe600d6673`, `0bc660f6e1b30c5b5ff63f813138fd1d8a7e3f0794fe8ea8ddf21d8bb0732619`, `420ab195f8dac5e2bb1ac65fffd84c095c503ee0db89d93175b4b2481955be5d`, `0bc660f6e1b30c5b5ff63f813138fd1d8a7e3f0794fe8ea8ddf21d8bb0732619`. Artifact ZIP is 33,259 bytes. Test-runner SHA file contains `abb3ef7a53f33b12dc20052da24eac09d3bbc84d3c901e16b1ecb4bc68570481`.
-- Windows x64: `1f13839b48e4dcfbe55b885619e1d6012d3cdf91470f1b4d06f38d6b985f7e6a`, `9c6acda023e6403b6024e1330abf200f18660f139b2b7b5627a706e3e7a87612`, `fccf335bfe08b0334cb60b7c70466fee3a3396fce3989239a04838f89e1d9fff`, `9c6acda023e6403b6024e1330abf200f18660f139b2b7b5627a706e3e7a87612`. Artifact ZIP is 36,248 bytes. Test-runner SHA file contains `236442348D3AB445D04996F873DD55AF4D4FC45C2F36D442227CAA5D36419668`.
-
-Linux and Windows selector logs and receipt-file hashes, artifact IDs/digests and the 163-assertion outcomes are given in subplan 4.2/4.3 above. The ARM64 job also passes its bounded tests, profiles and relocated-worker exercise; C3.c is x64-qualified because that ARM64 lane does not run the selector.
-
-**C3.c artifact payloads at the rebased candidate (PR branch `c7298aa72ed09d2f2e9f647b9728f2400977c362`; product source `d7153f6f9052f488504f08f7051d195fc4d76268`; PR merge candidate `427750c3c92699d9746ed6d4762a1c20c57bcd23`; DWG/DXF run `47016297775`):** Linux job `143946621241` and Windows x64 job `143946620767` each report “All tests passed (163 assertions in 1 test case)” for `[lc-offsetcurve][c3c][platform-fixture]`. Both receipts name input size 19,781 bytes, SHA-256 `435d451cb2006b5584bee9df157cf90fe41553b2b9b9a36f7c3dbd3f68834d22`, native cache fingerprint `7a35cffa0c8578d7`, center `(0,0)`, major `(1,0)`, ratio `1`, angles `0/0.1`, distance `0.25`, `toward_center=false`, `cache_reversed=false`, relative tolerance `1e-4`, and attributes layer `C3C_SOURCE`, RGB `[17,31,47]`, color flags `0`, line type `1`, line width `50`. Both report native-editable states and ellipse counts `[0,1,0,1]`. Output hashes are ordered `macos-input-no-edit`, `after-restore`, `after-undo`, `after-redo`:
-
-- Linux x86_64: `a143e18123925b91a20137af955fdf471578463fd9cc4f1b1ecfbefe600d6673`, `0bc660f6e1b30c5b5ff63f813138fd1d8a7e3f0794fe8ea8ddf21d8bb0732619`, `420ab195f8dac5e2bb1ac65fffd84c095c503ee0db89d93175b4b2481955be5d`, `0bc660f6e1b30c5b5ff63f813138fd1d8a7e3f0794fe8ea8ddf21d8bb0732619`. Runner SHA-256 `6c434ec2bb54138a83f18d723ccb6fbbda5e11e564cbefbd1c9c42a002ff8a86`; receipt SHA-256 `1f3ffa8a954ca710eaef23231105af40ba91707503d1195e82c074a42a2ba7ac`; test.log SHA-256 `e2c1993fb92e570446fbcea21d069ab32f945a71ae32a5192f7d34c49cb3acc0`. Artifact `15678739933`, digest `sha256:f777c7c7b96875b741d21ca1d2787dee8ff6c7af2f21ef38dd81d7469fcffe65`, 33,258 bytes. The full Linux job, including worker relocation, completed successfully.
-- Windows x64: `1f13839b48e4dcfbe55b885619e1d6012d3cdf91470f1b4d06f38d6b985f7e6a`, `9c6acda023e6403b6024e1330abf200f18660f139b2b7b5627a706e3e7a87612`, `fccf335bfe08b0334cb60b7c70466fee3a3396fce3989239a04838f89e1d9fff`, `9c6acda023e6403b6024e1330abf200f18660f139b2b7b5627a706e3e7a87612`. Runner SHA-256 `8512abd41e9ee8847046be59bad3de8ee06199fd260c8ca307b4d01372fbdabd`; receipt SHA-256 `0a8aca0cf1829ca53d21f6c82924f67f4f89cc7077eda605a1ef5726ab427c7f`; test.log SHA-256 `1840399ea851ac32d78ae1483ea2b473ffd693a0bd6695c46113a37ab852dc14`. Artifact `15683948346`, digest `sha256:99092456901267a1560bac6d44626302e2db4197fe6f0cb930b4d01372fbdabd`, 36,245 bytes. Selector, profile and artifact-retention steps passed; the separate worker-relocation step remained active at the recorded snapshot.
-
-Linux and Windows output hashes intentionally differ by platform; both reproduce the same shared input, cache fingerprint, metadata and state outcomes. ARM64 job `143946621140` passed bounded tests and profiles but does not execute this selector; its separate relocation step was still running. Text Foundations run `47016297738` and Pixi run `47016297669` passed. Continuous build run `47016297772` remained active. These unrelated active jobs do not block C3.c and are not credited as complete here.
+The completed [C3.c platform artifact payloads](offset_curve_2961_completed_gates.md#archived-c3c-payloads) are retained in the archive. Recheck applicable final-candidate lanes under F2.
 
 This subplan breakdown takes effect on 2026-12-02 and does not change the
 21-gate or 63-milestone denominator. The packet 15 subplan denominator is
@@ -2489,192 +2477,7 @@ cache carriers as macOS-written. The tracked evidence does not establish the
 authoring platform. That wording is corrected above; cross-platform credit now
 requires an explicitly authored input and a recorded source/helper identity.
 
-**Historical S1.c implementation chain:** before the 2026-12-03 rebase, exact
-implementation head `90af4cee21523fdcfaf0e5edc8adb48035b5d131` was an ancestor of
-S3 baseline `2199a1ecc3585121be9855e4bf7a924307aa3644`. The current range-diff
-maps it to `99a92a82593c6d0213810228e1db4d44a9bd03a8`; its old SHA is no longer
-an ancestor. The source/test diff from characterization commit
-`e75b638fac6ced6e014903be2adbc69e78fa6a52` has SHA-256
-`c73f4afc389bc0e99f851facabb8630cd76b3cfc4d0b447f953033a3eb7d8fa4`. The
-historical packet-entry head `0459bcbbe78c6c6eec7e1b73bd9864efd8012d0d` maps to
-`6d82afa1883b5f781433dab15f1fd7d635d11bd5`; the pre-rebase local commits formed
-a linear fast-forward chain from that point. Exact-SHA Release and sanitizer
-results are historical evidence recorded below. The plan-bearing commit
-`8dc43d53` closed S1.c, moving closeout
-to 9/63 (14.3%), §3 6/9 (66.7%), and 3/21 closed gates (14.3%); later plan
-commit `921f8fe` carried that snapshot without changing milestone status.
-
-S1.a/S1.b, S2.a–S2.c and S3.a–S3.c are complete. The mutation entry
-point is `RS_Spline::setKnot` in
-`librecad/src/lib/engine/document/entities/rs_spline.cpp`. The file lanes are
-`makeSplineFromDrw` and `RS_FilterDXFRW::writeSpline` in
-`librecad/src/lib/filters/rs_filterdxfrw.cpp`; the regression home is
-`librecad/src/lib/filters/tests/dxf_closed_spline_tests.cpp`. Existing tests
-cover untouched closed/periodic round trips. S1.c now proves accepted knot edits
-survive export and production-reader reopen across DXF and all six enabled DWG
-revisions, using exact raw fields and sampled locus comparisons. Keep R12
-polyline behavior under completed S2.c; its adjacent R12 selection was rerun
-because the writer path also canonicalizes the reserved marker.
-
-**S1.c observed behavior and current codec decision:** before the codec change,
-the edited noncanonical wrapped tail reopened as a different net: controls 8→11,
-knots 12→15 and weights 8→11. Its bounds and display-child count changed, and
-the maximum bidirectional sampled locus distance was 1.10290643633691654.
-The baseline was reproduced by the `[knot-edit]` case on source tree
-`ac902bcf59094e313444aadc9fbdf95f95a31fac` (815 assertions, 14 expected
-failures); untouched legacy, clamped-closed and open-meeting-ends rows remain
-compatibility controls.
-
-The candidate uses reserved XDATA application ID
-`LIBRECAD_SPLINE_RAW_NET`, version 1 (group 1001 plus one integer group 1070).
-It records the interpretation needed to recover a closed wrapped raw net; it
-does not replace or alter the geometry fields. The importer honors it only
-when there is exactly one complete, supported marker group, the closed/periodic
-flags are present, the control net is wrapped, and `WrappedClosed` validation
-succeeds. Unknown versions, malformed groups, duplicates and absent markers
-continue through the legacy import path. The writer removes stale/duplicate
-reserved groups, emits one canonical marker only for a `validate()`-passing
-wrapped net whose closed entity fails the reader's geometric-closure or
-periodic-knot recognition, and retains unrelated XDATA. Canonical wrapped
-nets stay unmarked. Normal DXF/DWG SPLINE output can carry the marker; R12
-removes it because S2.c writes a polyline. APPID registration
-must match emitted markers. This is a narrowly scoped subtype-restoration rule:
-it selects the internal type for a raw net that already passes wrapped-spline
-validation; it does not rewrite controls, knots, weights or the locus. If the
-marker is incomplete, duplicated, unknown or yields invalid data, use the
-existing import fallback. Do not infer the type from repeated controls alone.
-
-**S1.c sequence and sub-plans (completed):** the characterization, code/test
-implementation and exact-SHA qualification are split below so each commit has
-an auditable boundary. Commits `e75b638` and `90af4cee` both carried unchanged
-progress; this plan-bearing commit records the exact code SHA, hashes and full
-acceptance matrix, then credits S1.c. Future PR commits continue the same
-progress-line and ledger rule.
-
-1. **Characterization — complete at local commit**
-   `e75b638fac6ced6e014903be2adbc69e78fa6a52`. Capture rational weights;
-   exercise no-op, first, interior, wrapped-tail and period-boundary edits;
-   save and reopen through the production reader. The pre-fix DXF run had one
-   case and 815 assertions, with 14 failures isolated to the edited
-   noncanonical tail. It is intentionally a failing baseline and leaves
-   progress at 8/63 (12.7%). Preserve the baseline DXF hash and log in that
-   commit's ledger row.
-
-2. **Minimal reader/writer correction — complete at `90af4cee`.** The
-   implementation keeps the versioned marker in the importer, writer and APPID
-   collection path; canonicalizes the reserved marker; preserves foreign XDATA;
-   and leaves valid unmarked legacy input on the existing path. Malformed,
-   duplicate, unknown-version and absent-marker controls prove that only one
-   complete supported marker enables raw-net interpretation. The exact-SHA
-   Release matrix passed the edited DXF and six-revision DWG matrix (1 case /
-   5,819 assertions), marker controls (1 / 52), periodic selection (2 / 8,104),
-   broader closed-spline round trips (11 / 14,302), `[RS_Spline]` (43 / 4,027),
-   and R12 requalification (7 / 2,919). Exact-SHA scoped ASan/UBSan passed the
-   periodic matrix (2 / 8,104), marker controls (1 / 52) and R12 selection
-   (7 / 2,919), with leak detection disabled. Commit `90af4cee` correctly
-   reports unchanged progress: §3 5/9, overall 8/63, gates 2/21. Exact logs and
-   hashes are in the qualification tables below.
-
-3. **Focused completion checks — complete on exact commit `90af4cee`.** The
-   Release build and all six selections, plus the three scoped ASan/UBSan
-   selections, passed on the committed source/test tree with DWGSUPPORT enabled.
-   Sanitizer leak detection was disabled. The edit matrix observes degree,
-   flags, controls, knots, weights, bounds, display children and independently
-   sampled locus for each edit and output format; it records DXF and DWG versions
-   plus 42 output hashes. Do not claim subtype identity where the file format
-   does not encode it. R12 was rerun because `writeSpline` strips the marker on
-   the qualified polyline path; that remains S2.c requalification, not new S1.c
-   credit.
-
-4. **S1.c acceptance and progress update — complete in this plan-bearing
-   commit.** Canonical, nonuniform rational and noncanonical-tail edits round-trip
-   across DXF and supported DWG revisions with the raw representation, display
-   state and sampled visible locus preserved. Untouched legacy, LibreCAD
-   2.2.0/2.2.1, clamped-closed, open-meeting-ends and marker malformed/unknown/
-   duplicate/absent controls are retained. No S1.c export-refusal case exists:
-   marker-capable versions write the SPLINE, while R12 emits the already-qualified
-   ordinary polyline path; S2.c separately verifies byte-identical preservation
-   of an existing destination on refusal. The exact Release and sanitizer
-   results on `90af4cee` meet this milestone's exit conditions. This plan update
-   credits S1.c: §3 6/9 (66.7%), overall 9/63 (14.3%), closed gates 3/21
-   (14.3%). If later code invalidates this evidence, reopen S1.c in that
-   commit's progress snapshot.
-
-**S1.c qualification evidence.** The exact tested source/test tree is commit
-`90af4cee21523fdcfaf0e5edc8adb48035b5d131`, parent
-`e75b638fac6ced6e014903be2adbc69e78fa6a52`. Its code/test diff from that parent
-has SHA-256 `c73f4afc389bc0e99f851facabb8630cd76b3cfc4d0b447f953033a3eb7d8fa4`;
-plan edits are excluded from this code/test identity. Release: CMake
-`CMAKE_BUILD_TYPE=Release`, `BUILD_TESTS=ON`, `DWGSUPPORT` enabled. The edited
-matrix covers DXF and DWG R2000, 2004, 2007, 2010, 2013 and 2018. Release
-target build:
-`cmake --build /private/tmp/offset-3193-s1c-release --target librecad_tests -j4`.
-
-| Release selection | Result | Log artifact (SHA-256) |
-| --- | --- | --- |
-| Baseline on pre-fix source tree `ac902bcf59094e313444aadc9fbdf95f95a31fac`: `./librecad_tests '[knot-edit]' --reporter compact --durations yes` | Expected failure: 1 case / 815 assertions; 801 passed, 14 failed only for edited noncanonical tail. Export SHA-256 `cbe0d20b5a8a4d2aa0576060283d5f8634dd8bb57eff3f911442a93b55437fbb`; controls 8→11, knots 12→15, weights 8→11; bounds/children changed; maximum sampled bidirectional locus distance 1.10290643633691654. | `/private/tmp/offset-3193-s1c-baseline-2c473f282.log` — `820911e8f3f50b9e9397eb96f3c68d1eabfc8c0dd8814483513a74f7ee7e99d2` |
-| `./librecad_tests '[knot-edit]' --reporter compact --success --durations yes` | Pass: 1 case / 5,819 assertions; edited raw net across DXF and all six enabled DWG revisions. The log exposes the per-export hashes; 42 unique revision/edit hashes are listed in the manifest. | `/private/tmp/offset-3193-s1c-marker-format-90af.log` — `a739fcf4de4eb0e1954a9ef29d6b67cbb7e78d80404592d2069ab3a324bf6cf6`; manifest `/private/tmp/offset-3193-s1c-output-hashes-90af.txt` — `4bf62271619a093a07c94a1747d5155d8dc2ea9422b13262b617199a2cf586a5` |
-| `./librecad_tests 'Closed spline raw-net marker requires one supported complete group' --reporter compact --durations yes` | Pass: 1 case / 52 assertions; supported, unknown, malformed, duplicate and absent-marker behavior. | `/private/tmp/offset-3193-s1c-marker-controls-90af.log` — `41138d25b70dad907dc2e41912cd319abbf29a0ee7b5519ae4581f670ea30fb0` |
-| `./librecad_tests '[dxf][dwg][filter][spline][periodic][roundtrip]' --reporter compact --durations yes` | Pass: 2 cases / 8,104 assertions. | `/private/tmp/offset-3193-s1c-periodic-release-90af.log` — `81ecf68ec85ba5ba3104254364961b86a5b180d67bac797824067097020415ff` |
-| `./librecad_tests '[dxf][dwg][filter][spline][roundtrip]' --reporter compact --durations yes` | Pass: 11 cases / 14,302 assertions. | `/private/tmp/offset-3193-s1c-roundtrip-release-90af.log` — `a916308f708efd6f0c846a103ec3c9b6c97be7da202ff8c4192d6b654a41c2c6` |
-| `./librecad_tests '[RS_Spline]' --reporter compact --durations yes` | Pass: 43 cases / 4,027 assertions. | `/private/tmp/offset-3193-s1c-rs-spline-release-90af.log` — `38ca315cac535aeb4d8610341409ae3c022552414325013385c554f1d5ad495b` |
-| `./librecad_tests '[curve-offset][d1][persistence][r12]' --reporter compact --durations yes` | Pass: 7 cases / 2,919 assertions. R12 was requalified because the writer also strips the marker on the polyline path; this gives no new S1.c credit. | `/private/tmp/offset-3193-s1c-r12-release-90af.log` — `8429811dd6388c21d856febd07560071133e2c4f8030ece923ef6086e8fc50c4` |
-
-**S1.c ASan/UBSan evidence.** A Debug target for exact source/test commit
-`90af4cee21523fdcfaf0e5edc8adb48035b5d131` was built with `BUILD_TESTS=ON`, C and C++ flags
-`-fsanitize=address,undefined -fno-omit-frame-pointer`, executable and shared
-linker flags `-fsanitize=address,undefined`, and `DWGSUPPORT` enabled.
-Build command:
-`cmake --build /private/tmp/offset-3193-s1c-asan --target librecad_tests -j4`.
-The exact-commit target build completed before these selections. Test environment:
-`ASAN_OPTIONS=detect_leaks=0`,
-`UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1`.
-
-| Sanitizer selection | Result | Log artifact (SHA-256) |
-| --- | --- | --- |
-| `./librecad_tests '[dxf][dwg][filter][spline][periodic][roundtrip]' --reporter compact --durations yes` | Pass: 2 cases / 8,104 assertions; includes all six DWG output revisions. No ASan/UBSan report; leak detection disabled. | `/private/tmp/offset-3193-s1c-periodic-asan-90af.log` — `6bbb0eaacf44f50f9c71887edf97c26b6828f1b9ded9ad00ec9d185112665f22` |
-| `./librecad_tests 'Closed spline raw-net marker requires one supported complete group' --reporter compact --durations yes` | Pass: 1 case / 52 assertions. No ASan/UBSan report; leak detection disabled. | `/private/tmp/offset-3193-s1c-marker-controls-asan-90af.log` — `b6f513fd89758d1574bf51a01d434f525d6bb99058fad25a94080bc4ee54d1e3` |
-| `./librecad_tests '[curve-offset][d1][persistence][r12]' --reporter compact --durations yes` | Pass: 7 cases / 2,919 assertions. No ASan/UBSan report; leak detection disabled; this requalifies S2.c output behavior only. | `/private/tmp/offset-3193-s1c-r12-asan-90af.log` — `29dc368bf27da486bdb38396820907da4df48f297909f69494033e5ba75c2994` |
-
-
-**Historical S1.b baseline at `937da96cb`:** the closed setter mutated the live
-knot vector, normalized it with `ensureMonotonic`, then regenerated periodic
-wrapping; this could discard requested tail values and change repeated-knot
-multiplicity. It bypassed the open setter's preflight, and `update()` cleared
-visible children before validation. These statements describe that historical
-revision, not current code.
-
-**Current S1.b behavior at `f3685807a`:** wrapped-closed `setKnot` addresses
-the stored `m_data.knotslist`. On recognized periodic extensions it propagates
-phase aliases; a period-boundary edit adjusts later period lengths, while a
-nonperiodic/noncanonical stored tail is edited in place without normalization.
-It validates a complete finite, sorted candidate and the resulting spline
-before publication, preserves geometric seam status, rebuilds a disposable old
-view if needed, atomically replaces prepared data/display/bounds, and notifies
-only after acceptance. Rejected values and allocation/length failures do not
-mutate live state. A real accepted edit clears the fit definition; bit-identical
-no-ops retain their existing behavior. Release and scoped ASan/UBSan overlay
-runs each passed `[RS_Spline]` (4,027 assertions / 43 cases) and
-`[curve-offset][d1][persistence][r12]` (2,919 / 7); sanitizer leak detection
-was disabled. S1.c is complete; full candidate-head CI remains open.
-
-**Current S1.c codec evidence:** the pre-fix behavior and versioned XDATA
-interpretation above are implemented in the importer, writer and APPID
-collection path at `90af4cee21523fdcfaf0e5edc8adb48035b5d131`. Exact-SHA Release
-and scoped ASan/UBSan results, artifact paths and hashes are recorded below.
-The source/test patch identity is pinned to its parent, and the exact-SHA
-Release and scoped sanitizer results are recorded below. This work is complete;
-only later candidate changes that invalidate these inputs reopen it.
-
-The S1.b and S1.c implementation sequences and all S3 mirror work are
-complete. S3.c's wrapped/derived regression, focused target and three-platform
-CTest qualification are recorded above. Section 3 has no active implementation
-packet. Every commit continues to record a `Progress after this commit:` line
-with full section, overall and gate percentages, all 20 packet-milestone
-percentages, and all 20 packet subplan percentages, whether counts change or
-remain the same.
-
-
+Preserve the versioned `LIBRECAD_SPLINE_RAW_NET` marker, supported wrapped-net interpretation and legacy fallback in `RS_Spline::setKnot`, `makeSplineFromDrw` and `RS_FilterDXFRW::writeSpline`; requalify affected file and R12 paths when code changes. The [completed S1.c sequence and qualification](offset_curve_2961_completed_gates.md#archived-s1c-detail) are archived.
 
 ### Decision records required before dependent code
 
@@ -2719,60 +2522,7 @@ fit-point fields do not imply the same authority or edit contract.
 | Fit-only file `RS_Spline` | With no serialized controls, `addSpline` uses `trySetFitPoints` or `setFitPointsWithTangents` to generate the active control net. At code SHA `a30152f98a3870f3ca6e04d535ea62fb177cd324`, the shared policy accepts at most 512 fit points, 512 system rows, 262,144 matrix cells, 8 MiB modeled dense-solver workspace, and `2 × 512³` work units. The checked dimensions and work estimate run before matrix allocation. At code/test SHA `fca96c7359f9e08336fd680f4f94f6216249dcc1`, ordinary interpolation now subtracts the first fit point, solves in that local frame and restores the origin to solved controls; tangent interpolation already uses local coordinates. At `43fb561d729ba169732bd1b8c63461e11c75e0b3`, only exact zero parameter range selects the constant curve; the positive second-difference term is scale-independent. | The legacy void setter delegates to the status-returning API and leaves the entity unchanged on refusal. Fit-only DXF/DWG import rejects fewer than two or over-limit points, a missing point record, and failed interpolation before adding an entity. Control-net imports keep their serialized geometry and drop only oversized fit metadata. Cubic write-time fit verification uses the same budget; refusal selects control-net serialization. | A3.a's cap and atomic-refusal contract is complete on exact code/test SHA `13d1cb79656e6739573f4aba7d35351891359167`; Release, CTest and scoped ASan/UBSan qualify the API and DXF/DWG file paths. The 8 MiB number models coefficient/augmented/elimination-copy matrices, solver vectors and row metadata; the independent 512-point input cap bounds point-driven allocations. A3.b now has exact-SHA high-origin, degree-clamp, duplicate-degeneracy, fractional-parameter and scale-aware evidence on `fca96c7359f9e08336fd680f4f94f6216249dcc1` and `43fb561d729ba169732bd1b8c63461e11c75e0b3`; ambiguous/stale source outcomes remain open. Stale and integrated verifier qualification remain in A3.c. |
 | `LC_SplinePoints` quadratic/fit-point entity | Separate native entity used by spline-point actions and some import/hatch paths; `updateControlPointsUI` runs its quadratic fit-control solver over `splinePoints`. | `LC_PropertiesEditingWidgetSplinePoints` switches between its fit-point and control-point lists and calls `update()` after edits. This is not the mixed `RS_Spline` source-authority path above. | Keep its edit/round-trip rows separate. Do not count its existing point editor as mixed-source fit-edit support or reuse its quadratic solver as the cubic mixed-source branch rule. |
 
-**A3.a implementation-ready sequence:**
-
-1. **5.3.1 — choose the budget from a bounded benchmark.** A temporary Release
-   harness on macOS arm64 / AppleClang 21 measured 32 points at 389 µs, 64 at
-   415 µs, 128 at 1,092 µs, 256 at 5,385 µs and 512 at 35,680 µs. `getrusage`
-   recorded peak-RSS increases of 311,296 bytes for the 32-point run and
-   7,012,352 bytes for 512 points. Measurements are host-specific; the harness
-   was removed after measuring and no binary/log hash was retained. The cap
-   allows the largest measured case while keeping its observed auxiliary
-   memory below the modeled ceiling.
-2. **5.3.2 — enforce one checked budget in `RS_Spline`.** Code SHA
-   `a30152f98a3870f3ca6e04d535ea62fb177cd324` defines a shared 512-point and
-   512-row limit, 262,144 matrix cells, 8 MiB modeled solver workspace, and
-   268,435,456 work units (`2 × 512³`, accounting for X and Y solves).
-   `RS_SplineFitBudget::allows` checks the point and system limits before
-   multiplication, checks matrix-cell and cubic-work limits, and checks the
-   estimated bytes for the coefficient matrix, augmented matrix, elimination
-   copy, four RHS/solution vectors and three row-vector metadata arrays before
-   dense allocations. The model excludes input-owned point storage and
-   general spline/display allocations; the independent 512-point limit bounds
-   those point-driven allocations. Both ordinary and tangent-constrained fit
-   solvers consult the same budget before matrix creation. `trySetFitPoints`
-   returns success/failure while the legacy `setFitPoints` signature remains
-   source-compatible and transactionally leaves live state untouched on
-   refusal.
-3. **5.3.3 — apply the budget to file paths.** The same code SHA refuses
-   fit-only imports outside the 2–512 point range, missing point records, and
-   unsolved interpolation before adding an entity. Existing serialized nets
-   remain the displayed geometry if their fit metadata exceeds the bound; the
-   metadata is dropped. Cubic write-time reconstruction only runs when the
-   shared budget admits its fit list, so refusal writes the valid control net.
-4. **5.3.4 — API boundary regressions (complete on
-   `1aaa21dbc9d4fcecdc6293e635e2d52b2c09422f`).** The
-   `[RS_Spline][fitpoints][budget]` case accepts 512-point ordinary and
-   tangent-constrained solves, refuses 513 points, accepts the 512-row bound,
-   refuses 513 rows and a `SIZE_MAX` point/system pair, and verifies complete
-   spline data, fit binding, bounds and display children remain unchanged after
-   refusal. The exact-SHA Release budget selector passed 1,044 assertions;
-   `[RS_Spline][fitpoints]` passed 1,308 assertions in 12 cases. The singular
-   interpolation transaction remains a separate control. High-origin/tiny
-   geometry is still an independent qualification case and is not credited by
-   this boundary run.
-5. **5.3.5 — file-path and resource qualification (complete on
-   `13d1cb79656e6739573f4aba7d35351891359167`).** The focused Release selector
-   passed 74 assertions / 2 cases, registered CTest passed 1/1, and the same
-   selector passed 74 assertions / 2 cases in scoped ASan/UBSan with leak
-   detection disabled. Cases accept a 512-point fit-only DXF import; refuse
-   513 points, insufficient or incomplete records and singular interpolation
-   without publishing an entity; preserve the serialized control net while
-   dropping oversized mixed metadata; and write 513-point fit metadata as the
-   retained control net without fit intent through DXF and DWG R2018, with
-   unchanged reopened geometry. Commands, binary hashes and log checksums are
-   in the current progress section. This completes A3.a's resource/input and
-   atomic-refusal contract; A3.b now has exact-SHA `fca96c735` high-origin and `43fb561d` degree-clamp, duplicate-degeneracy, fractional and scale-aware oracles. Ambiguous/stale-source cases remain open.
+The [completed A3.a budget sequence and qualification](offset_curve_2961_completed_gates.md#archived-a3a-sequence) are archived. Retain the singular-interpolation control; ambiguous/stale-source, high-origin/tiny and integrated verifier outcomes remain under A3.b/c.
 
 **Current implementation slice:** code SHA
 `a30152f98a3870f3ca6e04d535ea62fb177cd324` adds shared fit interpolation limits,
