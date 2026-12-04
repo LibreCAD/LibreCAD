@@ -931,6 +931,96 @@ TEST_CASE("Worker preserves current mixed fit source across a high-origin frame"
     }
 }
 
+TEST_CASE("Worker round trip characterizes stale and current mixed fit bindings",
+          "[lc-offsetcurve][worker-client][spline][mixed-fit][fit-binding][characterization]") {
+    auto& rt = runtime();
+    OwnedClient owned{rt};
+    RS_EntityContainer parent;
+    RS_Line attributes{&parent, RS_LineData{{0, 0}, {1, 0}}};
+    RS_SplineData data{2, false};
+    data.controlPoints = {{0,0}, {2,1}, {4,0}};
+    data.knotslist = {0,0,0,1,1,1};
+    data.weights = {1,1,1};
+    data.fitPoints = {{0,0}, {2,.5}, {4,0}};
+    data.fitTolerance = 1e-7;
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = {4,2}; data.fitEndTangent = {4,-2};
+    RS_Spline stale{nullptr, data};
+    REQUIRE(stale.hasCurrentFitDefinition());
+    stale.getData().fitTolerance = 2e-7; // Direct edit invalidates its binding.
+    REQUIRE_FALSE(stale.hasCurrentFitDefinition());
+    RS_Spline current{nullptr, stale.getData()};
+    REQUIRE(current.hasCurrentFitDefinition());
+    REQUIRE(current.fitTangentsMatchCurve());
+    const auto staleSource = LC_OffsetSourceGeometry::captureForGeneration(stale);
+    const auto currentSource = LC_OffsetSourceGeometry::captureForGeneration(current);
+    REQUIRE(staleSource); REQUIRE(currentSource);
+    const auto staleWire = Req::Values::encodeSourceGeometry(*staleSource);
+    REQUIRE(staleWire);
+    REQUIRE(staleWire == Req::Values::encodeSourceGeometry(*currentSource));
+
+    std::unique_ptr<LC_OffsetCurve> saved;
+    std::optional<std::uint64_t> fingerprint;
+    for (int i=0; i<2; ++i) {
+        const auto& source = i==0 ? *staleSource : *currentSource;
+        const LC_OffsetSourceDefinition definition{source, .125, 1e-4, false};
+        const qint64 id=99000+i;
+        Receipts receipts;
+        REQUIRE(owned.get().submit({token(id), Req::GenerateSource{definition, {}}},
+                                   Client::Mode::Commit, receipts.into(0)));
+        rt.until([&] { return receipts.calls[0] != 0; });
+        const auto& completion = completed(receipts.at(0), id, 7);
+        const auto& result = std::get<Reply::Native>(completion.reply().result);
+        REQUIRE(result.engineStatus == LC_CurveOffsetStatus::Ok);
+        REQUIRE(result.ordinaryStatus == Reply::OrdinaryStatus::Complete);
+        auto native = completion.nativeSource(attributes);
+        REQUIRE(native); REQUIRE(native->sourceDefinition());
+        CHECK(Req::Values::encodeSourceDefinition(*native->sourceDefinition()) ==
+              Req::Values::encodeSourceDefinition(definition));
+        const auto actual = RS_Spline::geometryFingerprint(native->getData());
+        if (fingerprint) CHECK(actual == *fingerprint); else fingerprint = actual;
+        // The source is B(t)=(4t,2t(1-t)); compare its analytic left offset
+        // independently of the transported spline and worker cache.
+        for (int sample=0; sample<=10; ++sample) {
+            const double t=static_cast<double>(sample)/10.;
+            const double dy=2.-4.*t, norm=std::hypot(4.,dy);
+            const RS_Vector expected{4.*t-.125*dy/norm, 2.*t*(1.-t)+.5/norm};
+            const auto nearest=native->getNearestPointOnEntity(expected,true);
+            REQUIRE(nearest.valid);
+            CHECK(nearest.distanceTo(expected)<.01);
+        }
+        auto restored = native->sourceDefinition()->source.makeGenerationEntity();
+        const auto* spline = dynamic_cast<const RS_Spline*>(restored.get());
+        REQUIRE(spline);
+        // Current wire values cannot encode the original entity binding state.
+        CHECK(spline->hasCurrentFitDefinition());
+        CHECK(spline->getData().fitTolerance == stale.getData().fitTolerance);
+        if (i==0) saved = std::move(native);
+    }
+    CHECK_FALSE(stale.hasCurrentFitDefinition());
+    CHECK(current.hasCurrentFitDefinition());
+    REQUIRE(saved);
+    REQUIRE(lc::test::ensureSettings());
+    RS_Graphic graphic; graphic.initForNewDocument();
+    saved->setParent(&graphic); saved->setLayer(graphic.getActiveLayer());
+    graphic.addEntity(saved.release());
+    lc::test::OutputDirectory directory("offset-stale-fit-worker-characterization");
+    const auto path = directory.file("roundtrip.dxf");
+    REQUIRE(lc::test::exportDrawing(graphic, path, RS2::FormatDXFRW2018));
+    RS_Graphic reopened; REQUIRE(lc::test::importDrawing(reopened, path, RS2::FormatDXFRW));
+    const LC_OffsetCurve* curve=nullptr;
+    for (const auto* entity : reopened) if (const auto* candidate=dynamic_cast<const LC_OffsetCurve*>(entity)) {
+        REQUIRE(curve == nullptr); curve=candidate;
+    }
+    REQUIRE(curve); REQUIRE(curve->sourceDefinition());
+    auto restored = curve->sourceDefinition()->source.makeGenerationEntity();
+    const auto* spline=dynamic_cast<const RS_Spline*>(restored.get());
+    REQUIRE(spline); CHECK(spline->hasCurrentFitDefinition());
+    CHECK(spline->getData().fitTolerance == stale.getData().fitTolerance);
+    CHECK(spline->getData().fitPoints == stale.getData().fitPoints);
+    CHECK(RS_Spline::geometryFingerprint(curve->getData()) == *fingerprint);
+}
+
 TEST_CASE("Worker client preserves high-origin spline-points source type through persistence",
           "[lc-offsetcurve][worker-client][spline-points][origin][cache]") {
     auto& rt = runtime();

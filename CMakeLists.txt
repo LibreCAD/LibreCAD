@@ -4624,6 +4624,13 @@ if (BUILD_TESTS)
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
             LABELS offset-native TIMEOUT 120)
+        add_test(NAME librecad_offset_fit_binding_worker_tests
+            COMMAND $<TARGET_FILE:librecad_offset_worker_client_tests>
+                "[lc-offsetcurve][worker-client][spline][mixed-fit][fit-binding][characterization]" --reporter compact)
+        set_tests_properties(librecad_offset_fit_binding_worker_tests PROPERTIES
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+            LABELS offset-native TIMEOUT 120)
         add_test(NAME librecad_offset_transform_staging_tests
             COMMAND $<TARGET_FILE:librecad_offset_native_tests>
                 "[lc-offsetcurve][transform-tool]" --reporter compact)
