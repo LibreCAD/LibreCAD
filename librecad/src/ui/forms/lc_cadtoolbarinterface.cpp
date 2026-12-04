@@ -1,3 +1,4 @@
+#include "lc_icon.h"
 #include <QMouseEvent>
 #include <QGridLayout>
 #include <QActionGroup>
@@ -27,7 +28,7 @@ void LC_CadToolBarInterface::initToolBars()
         m_pButtonForward = new QAction( QIcon(":/extui/forward.png"), "Continue", this);
 		//continue to default, no break by design
 	default:
-		m_pButtonBack = new QAction(QIcon(":/extui/back.png"), "Back", this);
+		m_pButtonBack = new QAction(LC_Icon::fromResource(":/extui/back.png"), "Back", this);
 	case RS2::ToolBarMain:
 		break;
 	}

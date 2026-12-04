@@ -1,0 +1,13 @@
+QT += widgets svg testlib
+CONFIG += console testcase c++11
+CONFIG -= app_bundle
+TARGET = dark_icon_tests
+DESTDIR = .
+INCLUDEPATH += ../../ui
+SOURCES += dark_icon_tests.cpp ../../ui/lc_icon.cpp
+HEADERS += ../../ui/lc_icon.h
+RESOURCES += ../../../res/icons/icons.qrc
+RESOURCES += ../../../res/extui/extui.qrc
+RESOURCES += ../../../res/ui/ui.qrc
+RESOURCES += ../../../res/actions/actions.qrc
+RESOURCES += ../../../res/main/main.qrc

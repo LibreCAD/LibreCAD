@@ -22,6 +22,7 @@
 **********************************************************************************
 */
 
+#include "lc_icon.h"
 #include "lc_widgetoptionsdialog.h"
 #include <QFileDialog>
 
@@ -29,6 +30,7 @@ LC_WidgetOptionsDialog::LC_WidgetOptionsDialog(QWidget* parent)
     : QDialog(parent)
 {
     setupUi(this);
+    stylesheet_button->setIcon(LC_Icon::fromSvg(":/icons/open.svg"));
 
     connect(stylesheet_button, SIGNAL(clicked()),
             this, SLOT(chooseStyleSheet()));

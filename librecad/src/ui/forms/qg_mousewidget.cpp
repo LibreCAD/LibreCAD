@@ -25,9 +25,11 @@
 **********************************************************************/
 #include "qg_mousewidget.h"
 
+#include <QEvent>
 #include <QVariant>
 #include <QSettings>
 
+#include "lc_icon.h"
 #include "rs_settings.h"
 
 /*
@@ -52,7 +54,23 @@ QG_MouseWidget::QG_MouseWidget(QWidget* parent, const char* name, Qt::WindowFlag
     setMaximumHeight( height);
     lLeftButton->setText("");
     lRightButton->setText("");
-    lMousePixmap->setPixmap( QPixmap(":/icons/mouse.svg").scaled( height, height));
+    mousePixmapReady = true;
+    updateMousePixmap();
+}
+
+void QG_MouseWidget::updateMousePixmap()
+{
+    const int size = maximumHeight();
+    lMousePixmap->setPixmap(LC_Icon::fromSvg(":/icons/mouse.svg").pixmap(size, size));
+}
+
+void QG_MouseWidget::changeEvent(QEvent* event)
+{
+    QWidget::changeEvent(event);
+    if (mousePixmapReady && (event->type() == QEvent::PaletteChange ||
+                             event->type() == QEvent::StyleChange)) {
+        updateMousePixmap();
+    }
 }
 
 /*

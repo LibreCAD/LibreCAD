@@ -1,0 +1,211 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Verify the built-in icons remain visible when the Qt palette changes.
+
+#include <QApplication>
+#include <QAction>
+#include <QDir>
+#include <QFile>
+#include <QIcon>
+#include <QImage>
+#include <QPalette>
+#include <QToolButton>
+#include <QWindow>
+#include <QtTest>
+
+#include "lc_icon.h"
+
+namespace {
+class PaintCountingToolButton : public QToolButton {
+public:
+    int paintCount = 0;
+protected:
+    void paintEvent(QPaintEvent* event) override {
+        ++paintCount;
+        QToolButton::paintEvent(event);
+    }
+};
+
+QPalette paletteWithBackground(const QPalette& base, const QColor& background,
+                               const QColor& foreground) {
+    QPalette result(base);
+    result.setColor(QPalette::Window, background);
+    result.setColor(QPalette::Button, background);
+    result.setColor(QPalette::WindowText, foreground);
+    result.setColor(QPalette::ButtonText, foreground);
+    return result;
+}
+
+int countPixels(const QImage& image, bool green) {
+    int count = 0;
+    for (int y = 0; y < image.height(); ++y) {
+        for (int x = 0; x < image.width(); ++x) {
+            const QColor c = QColor::fromRgba(image.pixel(x, y));
+            if (c.alpha() < 200) continue;
+            if (green ? c.green() > 180 && c.red() < 40 && c.blue() < 180
+                      : c.red() > 180 && c.green() > 180 && c.blue() > 180)
+                ++count;
+        }
+    }
+    return count;
+}
+}
+
+class DarkIconTests : public QObject {
+    Q_OBJECT
+    QPalette originalPalette;
+
+private slots:
+    void init() { originalPalette = QApplication::palette(); }
+    void cleanup() { QApplication::setPalette(originalPalette); }
+
+    void lightModePreservesOriginalArtwork() {
+        QApplication::setPalette(paletteWithBackground(originalPalette, Qt::white, Qt::black));
+        const QIcon actual = LC_Icon::fromSvg(":/icons/line_2p.svg");
+        const QIcon original(":/icons/line_2p.svg");
+        const QImage result = actual.pixmap(96, 96).toImage();
+        QVERIFY(!result.isNull());
+        QCOMPARE(result, original.pixmap(96, 96).toImage());
+    }
+
+    void existingIconTracksPaletteAndPreservesAccent() {
+        const QPalette light = paletteWithBackground(originalPalette, Qt::white, Qt::black);
+        const QPalette dark = paletteWithBackground(originalPalette, Qt::black, Qt::white);
+        QApplication::setPalette(light);
+        const QIcon icon = LC_Icon::fromSvg(":/icons/line_2p.svg");
+        const QImage before = icon.pixmap(96, 96).toImage();
+        QVERIFY(!before.isNull());
+        QVERIFY(countPixels(before, true) > 0);
+
+        QApplication::setPalette(dark);
+        const QImage after = icon.pixmap(96, 96).toImage();
+        QVERIFY(!after.isNull());
+        QVERIFY(after != before);
+        QVERIFY2(countPixels(after, false) > 0, "The dark icon must have a light outline");
+        QVERIFY2(countPixels(after, true) > 0, "The green endpoint accent must be retained");
+
+        QApplication::setPalette(light);
+        QCOMPARE(icon.pixmap(96, 96).toImage(), before);
+    }
+
+    void sizeAndDisabledModeRemainRenderable() {
+        QApplication::setPalette(paletteWithBackground(originalPalette, Qt::black, Qt::white));
+        const QIcon icon = LC_Icon::fromSvg(":/icons/line_2p.svg");
+        for (int size : {24, 48}) {
+            QVERIFY(!icon.pixmap(size, size, QIcon::Normal).isNull());
+            QVERIFY(!icon.pixmap(size, size, QIcon::Disabled).isNull());
+        }
+        const QIcon native(":/icons/dark/line_2p.svg");
+        for (QIcon::Mode mode : {QIcon::Normal, QIcon::Disabled, QIcon::Active, QIcon::Selected}) {
+            for (QIcon::State state : {QIcon::On, QIcon::Off}) {
+                const QSize requested(48, 24);
+                QCOMPARE(icon.pixmap(requested, mode, state).toImage(),
+                         native.pixmap(requested, mode, state).toImage());
+            }
+        }
+    }
+
+    void toolButtonRepaintsExistingAction() {
+        const QPalette light = paletteWithBackground(originalPalette, Qt::white, Qt::black);
+        const QPalette dark = paletteWithBackground(originalPalette, Qt::black, Qt::white);
+        QApplication::setPalette(light);
+        PaintCountingToolButton button;
+        QAction action(&button);
+        action.setIcon(LC_Icon::fromSvg(":/icons/line_2p.svg"));
+        button.setDefaultAction(&action);
+        button.setIconSize(QSize(48, 48));
+        button.resize(64, 64);
+        button.setStyleSheet("QToolButton { border: 0; background: #101010; }");
+        button.show();
+        QApplication::processEvents();
+        const QImage before = button.grab().toImage();
+        const int paintCount = button.paintCount;
+
+        QApplication::setPalette(dark);
+        QTRY_VERIFY(button.paintCount > paintCount);
+        const QImage after = button.grab().toImage();
+        QVERIFY(after != before);
+        QVERIFY2(countPixels(after, false) > 0, "The action's light outline must be painted");
+        QVERIFY2(countPixels(after, true) > 0, "The action's green accent must be painted");
+    }
+
+    void highDpiPixmapUsesWindowScale() {
+        QApplication::setPalette(paletteWithBackground(originalPalette, Qt::black, Qt::white));
+        QWindow window;
+        window.create();
+        const QIcon icon = LC_Icon::fromSvg(":/icons/line_2p.svg");
+        const QPixmap pixmap = icon.pixmap(&window, QSize(24, 24));
+        QVERIFY(!pixmap.isNull());
+        QCOMPARE(pixmap.devicePixelRatio(), window.devicePixelRatio());
+        QCOMPARE(pixmap.size(), QSize(qRound(24 * window.devicePixelRatio()),
+                                     qRound(24 * window.devicePixelRatio())));
+        const QPixmap native = QIcon(":/icons/dark/line_2p.svg").pixmap(&window, QSize(24, 24));
+        QCOMPARE(pixmap.toImage(), native.toImage());
+    }
+
+    void darkResourcesRenderForAllBuiltInSvgIcons() {
+        QApplication::setPalette(paletteWithBackground(originalPalette, Qt::black, Qt::white));
+        const QStringList names = QDir(":/icons").entryList({"*.svg"}, QDir::Files);
+        QVERIFY(names.size() > 200);
+        for (const QString& name : names) {
+            const QString lightPath = ":/icons/" + name;
+            const QString darkPath = ":/icons/dark/" + name;
+            QVERIFY2(QFile::exists(darkPath), qPrintable(darkPath));
+            const QImage expected = QIcon(darkPath).pixmap(48, 48).toImage();
+            const QImage actual = LC_Icon::fromSvg(lightPath).pixmap(48, 48).toImage();
+            QVERIFY2(!expected.isNull(), qPrintable(darkPath));
+            QVERIFY2(actual == expected, qPrintable(lightPath));
+        }
+    }
+
+    void pngResourcesFollowPaletteWithoutChangingAlpha() {
+        const QPalette light = paletteWithBackground(originalPalette, Qt::white, Qt::black);
+        const QPalette dark = paletteWithBackground(originalPalette, Qt::black, Qt::white);
+        for (const QString& path : {QString(":/extui/restrictnothing.png"),
+                                    QString(":/extui/selectsingle.png"),
+                                    QString(":/ui/lockedlayer.png"),
+                                    QString(":/actions/configure.png"),
+                                    QString(":/main/editclear.png")}) {
+            const int separator = path.lastIndexOf('/');
+            const QString darkPath = path.left(separator + 1) + "dark/" + path.mid(separator + 1);
+            QVERIFY2(QFile::exists(darkPath), qPrintable(darkPath));
+            QApplication::setPalette(light);
+            const QIcon icon = LC_Icon::fromResource(path);
+            const QImage before = icon.pixmap(48, 48).toImage();
+            QVERIFY2(!before.isNull(), qPrintable(path));
+            QCOMPARE(before, QIcon(path).pixmap(48, 48).toImage());
+
+            QApplication::setPalette(dark);
+            const QImage after = icon.pixmap(48, 48).toImage();
+            QVERIFY2(!after.isNull(), qPrintable(darkPath));
+            QCOMPARE(after, QIcon(darkPath).pixmap(48, 48).toImage());
+            QVERIFY2(after != before, qPrintable(path));
+            QCOMPARE(after.size(), before.size());
+            for (int y = 0; y < after.height(); ++y)
+                for (int x = 0; x < after.width(); ++x)
+                    QCOMPARE(qAlpha(after.pixel(x, y)), qAlpha(before.pixel(x, y)));
+        }
+    }
+
+    void missingIconsRemainEmpty() {
+        const QIcon icon = LC_Icon::fromSvg(":/icons/does-not-exist.svg");
+        QVERIFY(icon.pixmap(24, 24).isNull());
+    }
+
+    void missingDarkVariantFallsBackToOriginal() {
+        QApplication::setPalette(paletteWithBackground(originalPalette, Qt::black, Qt::white));
+        const QString path = ":/extui/align_bc.png";
+        QVERIFY(QFile::exists(path));
+        QVERIFY(!QFile::exists(":/extui/dark/align_bc.png"));
+        const QImage original = QIcon(path).pixmap(24, 24).toImage();
+        QVERIFY(!original.isNull());
+        QCOMPARE(LC_Icon::fromResource(path).pixmap(24, 24).toImage(), original);
+    }
+};
+
+int main(int argc, char** argv) {
+    QCoreApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
+    QApplication application(argc, argv);
+    DarkIconTests tests;
+    return QTest::qExec(&tests, argc, argv);
+}
+#include "dark_icon_tests.moc"

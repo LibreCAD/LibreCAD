@@ -22,27 +22,51 @@
 **
 **********************************************************************/
 
+#include <QApplication>
 #include <QColor>
+#include <QFile>
+#include <QTreeView>
 
 #include "lc_layertreemodel.h"
 #include "rs_debug.h"
 #include "lc_layertreemodel_options.h"
 
-LC_LayerTreeModel::LC_LayerTreeModel(QObject * parent, LC_LayerTreeModelOptions *ops) :QAbstractItemModel(parent) {
-    layerVisible = QIcon(":/icons/visible.svg");
-    layerHidden = QIcon(":/icons/invisible.svg");
-    layerDefreeze = QIcon(":/icons/unlocked.svg");
-    layerFreeze = QIcon(":/icons/locked.svg");
-    layerPrint = QIcon(":/icons/print.svg");
-    layerNoPrint = QIcon(":/icons/noprint.svg");
-    layerConstruction = QIcon(":/icons/construction_layer.svg");
-    layerNoConstruction = QIcon(":/icons/noconstruction.svg");
+LC_LayerTreeModel::RowIcon::RowIcon(const QString &path) {
+    const QString prefix = QStringLiteral(":/icons/");
+    QString darkPath = prefix + QStringLiteral("dark/") + path.mid(prefix.size());
+    if (!QFile::exists(darkPath))
+        darkPath = path;
+    const QString paths[] = {path, darkPath};
+    for (int row = 0; row != 2; ++row) {
+        for (int selected = 0; selected != 2; ++selected) {
+            QIcon icon(paths[row]);
+            // Selection background is independent of the regular row color.
+            icon.addFile(paths[selected], QSize(), QIcon::Selected, QIcon::Off);
+            icon.addFile(paths[selected], QSize(), QIcon::Selected, QIcon::On);
+            variants[row][selected] = icon;
+        }
+    }
+}
 
-    iconLayerVirtual = QIcon(":/icons/copy.svg");
-    iconLayerDimensional = QIcon(":/icons/dim_horizontal.svg");
-    iconLayerActual = QIcon(":/icons/line_rectangle.svg");
-    iconLayerAlternatePosition = QIcon(":/icons/rotate.svg");
-    iconLayerInformationalNotes = QIcon(":/icons/mtext.svg");
+QIcon LC_LayerTreeModel::RowIcon::icon(bool darkRow, bool darkSelection) const {
+    return variants[darkRow ? 1 : 0][darkSelection ? 1 : 0];
+}
+
+LC_LayerTreeModel::LC_LayerTreeModel(QObject * parent, LC_LayerTreeModelOptions *ops) :QAbstractItemModel(parent) {
+    layerVisible = RowIcon(":/icons/visible.svg");
+    layerHidden = RowIcon(":/icons/invisible.svg");
+    layerDefreeze = RowIcon(":/icons/unlocked.svg");
+    layerFreeze = RowIcon(":/icons/locked.svg");
+    layerPrint = RowIcon(":/icons/print.svg");
+    layerNoPrint = RowIcon(":/icons/noprint.svg");
+    layerConstruction = RowIcon(":/icons/construction_layer.svg");
+    layerNoConstruction = RowIcon(":/icons/noconstruction.svg");
+
+    iconLayerVirtual = RowIcon(":/icons/copy.svg");
+    iconLayerDimensional = RowIcon(":/icons/dim_horizontal.svg");
+    iconLayerActual = RowIcon(":/icons/line_rectangle.svg");
+    iconLayerAlternatePosition = RowIcon(":/icons/rotate.svg");
+    iconLayerInformationalNotes = RowIcon(":/icons/mtext.svg");
 
     rootItem = new LC_LayerTreeItem();
 
@@ -800,21 +824,55 @@ QVariant LC_LayerTreeModel::data ( const QModelIndex & index, int role ) const {
 
     switch (role) {
     case Qt::DecorationRole: {
+        // A layer tree can use explicit row colors even when the application
+        // palette is dark. The view, rather than the application window,
+        // supplies the effective Base and selection colors.
+        if (!iconView && QObject::parent()) {
+            const auto views = QObject::parent()->findChildren<QTreeView *>();
+            for (QTreeView *view : views) {
+                if (view->model() == this) {
+                    iconView = view;
+                    break;
+                }
+            }
+        }
+        const QPalette palette = iconView ? iconView->palette() : QApplication::palette();
+        QPalette::ColorGroup group = QPalette::Active;
+        if (iconView && !iconView->isEnabled())
+            group = QPalette::Disabled;
+        else if (iconView && !iconView->window()->isActiveWindow())
+            group = QPalette::Inactive;
+        const QColor base = palette.color(group, QPalette::Base);
+        QColor background = base;
+        if (layerItem->isVirtual())
+            background = options->virtualLayerBgColor;
+        else if (layerItem->isActiveLayer())
+            background = options->activeLayerBgColor;
+        if (!background.isValid())
+            background = base;
+        if (background.alpha() < 255) {
+            const qreal alpha = background.alphaF();
+            background = QColor::fromRgbF(background.redF() * alpha + base.redF() * (1 - alpha),
+                                         background.greenF() * alpha + base.greenF() * (1 - alpha),
+                                         background.blueF() * alpha + base.blueF() * (1 - alpha));
+        }
+        const bool darkRow = background.lightness() < 128;
+        const bool darkSelection = palette.color(group, QPalette::Highlight).lightness() < 128;
         switch (col) {
             case EMPTY: // show layer type icon
                 if (layerItem->isVirtual()){
-                    return iconLayerVirtual;
+                    return iconLayerVirtual.icon(darkRow, darkSelection);
                 } else {
                     int layerType = layerItem->getLayerType();
                     switch (layerType) {
                         case LC_LayerTreeItem::NORMAL:
-                            return iconLayerActual;
+                            return iconLayerActual.icon(darkRow, darkSelection);
                         case LC_LayerTreeItem::DIMENSIONAL:
-                            return iconLayerDimensional;
+                            return iconLayerDimensional.icon(darkRow, darkSelection);
                         case LC_LayerTreeItem::INFORMATIONAL:
-                            return iconLayerInformationalNotes;
+                            return iconLayerInformationalNotes.icon(darkRow, darkSelection);
                         case LC_LayerTreeItem::ALTERNATE_POSITION:
-                            return iconLayerAlternatePosition;
+                            return iconLayerAlternatePosition.icon(darkRow, darkSelection);
                         default: {
                             // we should not be there, it means invalid/unsupported layer type
                             // TODO - flag error
@@ -825,27 +883,27 @@ QVariant LC_LayerTreeModel::data ( const QModelIndex & index, int role ) const {
 
             case VISIBLE: // layer's visibility icon
                 if (layerItem->isVisible()){
-                    return layerVisible;
+                    return layerVisible.icon(darkRow, darkSelection);
                 }
-                return layerHidden;
+                return layerHidden.icon(darkRow, darkSelection);
 
             case LOCKED: // layer lock status
                 if (!layerItem->isLocked()){
-                    return layerDefreeze;
+                    return layerDefreeze.icon(darkRow, darkSelection);
                 }
-                return layerFreeze;
+                return layerFreeze.icon(darkRow, darkSelection);
 
             case PRINT: // layer print status
                 if (!layerItem->isPrint()){
-                    return layerNoPrint;
+                    return layerNoPrint.icon(darkRow, darkSelection);
                 }
-                return layerPrint;
+                return layerPrint.icon(darkRow, darkSelection);
 
             case CONSTRUCTION: // construction flat
                 if (!layerItem->isConstruction()){
-                    return layerNoConstruction;
+                    return layerNoConstruction.icon(darkRow, darkSelection);
                 }
-                return layerConstruction;
+                return layerConstruction.icon(darkRow, darkSelection);
 
             default:
                 break;

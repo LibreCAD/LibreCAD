@@ -35,5 +35,9 @@
 <file>zoomredraw.png</file>
 <file>zoomwindow.png</file>
 <file>back.png</file>
+<file>dark/configure.png</file>
+<file>dark/editredo.png</file>
+<file>dark/editundo.png</file>
+<file>dark/filesave.png</file>
 </qresource>
 </RCC>

@@ -28,6 +28,7 @@
 #include <QAbstractTableModel>
 #include <QIcon>
 #include <QItemSelection>
+#include <QPointer>
 #include <QRegularExpression>
 #include <QWidget>
 
@@ -105,19 +106,28 @@ private:
     bool renameLayersMap(const QHash<RS_Layer *, QString> &layersMap) const;
     QHash<RS_Layer *, QString> doGetPrimaryLayerRenameLayersMap(LC_LayerTreeItem *source, QString &newSourceName, int newLayerType);
 
-    QIcon layerVisible;
-    QIcon layerHidden;
-    QIcon layerDefreeze;
-    QIcon layerFreeze;
-    QIcon layerPrint;
-    QIcon layerNoPrint;
-    QIcon layerConstruction;
-    QIcon layerNoConstruction;
-    QIcon iconLayerVirtual;
-    QIcon iconLayerDimensional;
-    QIcon iconLayerAlternatePosition;
-    QIcon iconLayerInformationalNotes;
-    QIcon iconLayerActual;
+    // SVG icons for the row and selected-row backgrounds. Keep QIcon objects
+    // cached so Qt can continue to render each variant at the requested DPI.
+    struct RowIcon {
+        RowIcon() = default;
+        explicit RowIcon(const QString &path);
+        QIcon icon(bool darkRow, bool darkSelection) const;
+        QIcon variants[2][2];
+    };
+    RowIcon layerVisible;
+    RowIcon layerHidden;
+    RowIcon layerDefreeze;
+    RowIcon layerFreeze;
+    RowIcon layerPrint;
+    RowIcon layerNoPrint;
+    RowIcon layerConstruction;
+    RowIcon layerNoConstruction;
+    RowIcon iconLayerVirtual;
+    RowIcon iconLayerDimensional;
+    RowIcon iconLayerAlternatePosition;
+    RowIcon iconLayerInformationalNotes;
+    RowIcon iconLayerActual;
+    mutable QPointer<QWidget> iconView;
 
     int maxIndent{0};
 

@@ -63,5 +63,7 @@
         <file>width12.png</file>
         <file>lockedlayer.png</file>
         <file>unlockedlayer.png</file>
+        <file>dark/layeredit.png</file>
+        <file>dark/lockedlayer.png</file>
     </qresource>
 </RCC>
