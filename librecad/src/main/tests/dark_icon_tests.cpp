@@ -232,6 +232,42 @@ private slots:
         }
     }
 
+    void splitPaletteInsetsEdgeTouchingArtwork() {
+        QPalette palette = paletteWithBackground(originalPalette, Qt::white, Qt::black);
+        palette.setColor(QPalette::Button, Qt::black);
+        QApplication::setPalette(palette);
+        bool checked = false;
+        for (const QString& name : {QString("circle_by_arc"), QString("line_gap"),
+                                    QString("line_rel"), QString("slice_divide")}) {
+            const QString path = ":/icons/" + name + ".svg";
+            const QImage original = QIcon(path).pixmap(24, 24).toImage();
+            QVERIFY(!original.isNull());
+            bool touchesEdge = false;
+            for (int x = 0; x < original.width() && !touchesEdge; ++x)
+                touchesEdge = qAlpha(original.pixel(x, 0)) || qAlpha(original.pixel(x, original.height() - 1));
+            for (int y = 0; y < original.height() && !touchesEdge; ++y)
+                touchesEdge = qAlpha(original.pixel(0, y)) || qAlpha(original.pixel(original.width() - 1, y));
+            if (!touchesEdge) continue;
+            const QImage outlined = LC_Icon::fromSvg(path).pixmap(24, 24).toImage().convertToFormat(QImage::Format_ARGB32);
+            QCOMPARE(outlined.size(), original.size());
+            for (int x = 0; x < outlined.width(); ++x) {
+                for (int y : {0, outlined.height() - 1}) {
+                    const QColor c = QColor::fromRgba(outlined.pixel(x, y));
+                    QVERIFY(!c.alpha() || (c.red() > 245 && c.green() > 245 && c.blue() > 245));
+                }
+            }
+            for (int y = 0; y < outlined.height(); ++y) {
+                for (int x : {0, outlined.width() - 1}) {
+                    const QColor c = QColor::fromRgba(outlined.pixel(x, y));
+                    QVERIFY(!c.alpha() || (c.red() > 245 && c.green() > 245 && c.blue() > 245));
+                }
+            }
+            checked = true;
+            break;
+        }
+        QVERIFY2(checked, "The test needs an icon with artwork at the pixmap boundary");
+    }
+
     void highDpiPixmapUsesWindowScale() {
         QApplication::setPalette(paletteWithBackground(originalPalette, Qt::black, Qt::white));
         QWindow window;
