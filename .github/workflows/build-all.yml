@@ -343,7 +343,8 @@ jobs:
         uses: actions/checkout@main
         with:
           fetch-depth: 0
-          ref: ${{ github.ref }}
+          # Build the commit recorded for this run, even if the branch advances.
+          ref: ${{ github.sha }}
 
       - name: Test installer version parsing
         shell: powershell
@@ -518,7 +519,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@main
         with:
-          ref: ${{ github.ref }}
+          # Use the same run commit as the x64 package and its submission check.
+          ref: ${{ github.sha }}
 
       - name: Download x64 package
         uses: actions/download-artifact@v6

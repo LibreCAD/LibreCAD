@@ -186,11 +186,10 @@ copy is never started by a build; it runs when dispatched on 2.2.1.
 ## What each submission does to the product
 
 As on master:
-- **A submission copies the last published one** and changes only its
-  packages: the new `.msixupload` replaces the previous one.
+- **A submission copies the last published one** and replaces its packages
+  with the new `.msixupload`. The CLI also sets the base price to `Free`.
 - **Everything else carries over:** the listing, markets, the audience, the
-  publishing hold option and the price. Change those in Partner Center, not
-  through CI.
+  and publishing hold option. Change those in Partner Center, not through CI.
 - **The product must stay free:** the CLI updates free products only.
 - **Gradual rollout:** after a submission with one, the next run fails until
   the rollout is finalized or halted
