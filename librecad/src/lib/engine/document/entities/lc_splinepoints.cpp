@@ -33,6 +33,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include <limits>
 #include <new>
 #include <stdexcept>
+#include <typeinfo>
 
 #include <boost/multiprecision/cpp_int.hpp>
 #include <boost/multiprecision/cpp_bin_float.hpp>
@@ -44,6 +45,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "lc_momentquadrature.h"
 #include "lc_quadratic.h"
 #include "rs_circle.h"
+#include "rs_ellipse.h"
 #include "rs_information.h"
 #include "rs_line.h"
 #include "rs_math.h"
@@ -4124,12 +4126,120 @@ void addQuadraticQuadIntersect(RS_VectorSolutions* pVS, const std::vector<double
     }
 }
 
+// Two-control-point splines are finite straight segments. Form the conic
+// equation in the entity's own local geometry rather than using translated
+// world-space implicit coefficients, which can lose the radius by cancellation.
+static RS_VectorSolutions getLocalConicSegmentIntersect(const RS_Entity& entity,
+                                                         const RS_Vector& start,
+                                                         const RS_Vector& end) {
+    RS_VectorSolutions result;
+    const RS_Vector center = entity.getCenter();
+    if (!finiteIntersectionPoint(start) || !finiteIntersectionPoint(end) ||
+        !finiteIntersectionPoint(center)) return result;
+    const IntersectionExact x = IntersectionExact(start.x)-IntersectionExact(center.x);
+    const IntersectionExact y = IntersectionExact(start.y)-IntersectionExact(center.y);
+    const IntersectionExact dx = IntersectionExact(end.x)-IntersectionExact(start.x);
+    const IntersectionExact dy = IntersectionExact(end.y)-IntersectionExact(start.y);
+    IntersectionExact a=0, b=0, c=0;
+    if (entity.rtti() == RS2::EntityCircle) {
+        const double radius = entity.getRadius();
+        if (!finiteIntersectionPoint(RS_Vector{radius,0}) || radius <= 0.) return result;
+        const IntersectionExact r(radius);
+        a=dx*dx+dy*dy;
+        b=2*(x*dx+y*dy);
+        c=x*x+y*y-r*r;
+    } else if (entity.rtti() == RS2::EntityEllipse) {
+        const auto* ellipse=dynamic_cast<const RS_Ellipse*>(&entity);
+        if (!ellipse || !finiteIntersectionPoint(ellipse->getMajorP()) ||
+            !finiteIntersectionPoint(RS_Vector{ellipse->getRatio(),ellipse->getAngle1(),ellipse->getAngle2()}) ||
+            ellipse->getRatio() <= 0.) return result;
+        IntersectionExact mx(ellipse->getMajorP().x), my(ellipse->getMajorP().y);
+        const IntersectionExact mz(ellipse->getMajorP().z), ratio(ellipse->getRatio());
+        IntersectionExact direction2=mx*mx+my*my;
+        const IntersectionExact major2=direction2+mz*mz, ratio2=ratio*ratio;
+        if (major2 == 0 || ratio2 == 0) return result;
+        if (direction2 == 0) { mx=1; my=0; direction2=1; }
+        const IntersectionExact u=x*mx+y*my, du=dx*mx+dy*my;
+        const IntersectionExact v=x*my-y*mx, dv=dx*my-dy*mx;
+        a=ratio2*du*du+dv*dv;
+        b=2*(ratio2*u*du+v*dv);
+        c=ratio2*u*u+v*v-ratio2*direction2*major2;
+    } else {
+        return result;
+    }
+    if (a == 0) return result;
+    const IntersectionExact discriminant=b*b-4*a*c;
+    if (discriminant < 0) return result;
+    const IntersectionExact lower(-RS_TOLERANCE), upper(1.+RS_TOLERANCE);
+    const int count=discriminant == 0 ? 1 : 2;
+    const int firstSign=b >= 0 ? -1 : 1;
+    IntersectionWide roots[2];
+    if (count == 2) {
+        const IntersectionWide aw=a.convert_to<IntersectionWide>();
+        const IntersectionWide bw=b.convert_to<IntersectionWide>();
+        const IntersectionWide radical=sqrt(discriminant.convert_to<IntersectionWide>());
+        const IntersectionWide q=-(bw+(bw >= 0 ? radical : -radical))/2;
+        roots[0]=q/aw;
+        roots[1]=c.convert_to<IntersectionWide>()/q;
+    }
+    for (int i=0; i<count; ++i) {
+        const int radicalSign=count == 1 ? 0 : (i == 0 ? firstSign : -firstSign);
+        const auto compare=[&](const IntersectionExact& boundary) {
+            return compareQuadraticRoot(a,b,discriminant,radicalSign,boundary);
+        };
+        if (compare(lower) <= 0 || compare(upper) >= 0) continue;
+        const int belowZero=compare(0), aboveOne=compare(1);
+        const bool clamped=belowZero < 0 || aboveOne > 0;
+        if (count == 1 || clamped) {
+            IntersectionExact t=clamped ? IntersectionExact(belowZero < 0 ? 0 : 1)
+                                        : IntersectionExact(-b/(2*a));
+            const auto coordinate=[&](double p0,double p1) -> double {
+                return (IntersectionExact(p0)+t*(IntersectionExact(p1)-IntersectionExact(p0))).convert_to<double>();
+            };
+            const RS_Vector point{coordinate(start.x,end.x),coordinate(start.y,end.y),coordinate(start.z,end.z)};
+            if (finiteIntersectionPoint(point)) result.push_back(point);
+            continue;
+        }
+        IntersectionWide t=roots[i];
+        if (t < 0) t=0;
+        if (t > 1) t=1;
+        const auto coordinate=[&](double p0,double p1) -> double {
+            return (IntersectionWide(p0)+t*(IntersectionWide(p1)-IntersectionWide(p0))).convert_to<double>();
+        };
+        RS_Vector point{coordinate(start.x,end.x),coordinate(start.y,end.y),coordinate(start.z,end.z)};
+        if (needsIntersectionRefinement(point,start,start,end)) {
+            const IntersectionHuge ah=a.convert_to<IntersectionHuge>(), bh=b.convert_to<IntersectionHuge>();
+            const IntersectionHuge ch=c.convert_to<IntersectionHuge>();
+            const IntersectionHuge radical=sqrt(discriminant.convert_to<IntersectionHuge>());
+            const IntersectionHuge q=-(bh+(bh >= 0 ? radical : -radical))/2;
+            IntersectionHuge precise=i == 0 ? IntersectionHuge(q/ah) : IntersectionHuge(ch/q);
+            if (precise < 0) precise=0;
+            if (precise > 1) precise=1;
+            const auto coordinateHuge=[&](double p0,double p1) -> double {
+                return (IntersectionHuge(p0)+precise*(IntersectionHuge(p1)-IntersectionHuge(p0))).convert_to<double>();
+            };
+            point={coordinateHuge(start.x,end.x),coordinateHuge(start.y,end.y),coordinateHuge(start.z,end.z)};
+        }
+        if (finiteIntersectionPoint(point)) result.push_back(point);
+    }
+    return result;
+}
+
 RS_VectorSolutions LC_SplinePoints::getQuadraticIntersect(const RS_Entity* e1) const {
     RS_VectorSolutions ret;
 
     size_t n = m_data.controlPoints.size();
-    if (n < 2) {
+    if (n < 2 || e1 == nullptr) {
         return ret;
+    }
+    // Only built-in full conics have the contract assumed by this solver;
+    // subclasses may override getQuadratic(), and bounded arc filtering needs
+    // a certified angular-side decision before those types can be admitted.
+    const bool fullCircle=typeid(*e1) == typeid(RS_Circle);
+    const auto* ellipse=typeid(*e1) == typeid(RS_Ellipse) ? static_cast<const RS_Ellipse*>(e1) : nullptr;
+    const bool fullEllipse=ellipse && !ellipse->isEllipticArc();
+    if (!m_data.closed && n == 2 && (fullCircle || fullEllipse)) {
+        return getLocalConicSegmentIntersect(*e1, m_data.controlPoints[0], m_data.controlPoints[1]);
     }
 
     LC_Quadratic lcQuad = e1->getQuadratic();
@@ -4198,6 +4308,7 @@ RS_VectorSolutions LC_SplinePoints::getQuadraticIntersect(const RS_Entity* e1) c
 }
 
 RS_VectorSolutions LC_SplinePoints::getIntersection(const RS_Entity* e1, const RS_Entity* e2) {
+    if (e1 == nullptr || e2 == nullptr) return {};
     if (e2 == nullptr || (e1 != nullptr && e1->rtti() != RS2::EntitySplinePoints)) {
         std::swap(e1, e2);
     }

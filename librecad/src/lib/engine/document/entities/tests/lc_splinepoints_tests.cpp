@@ -36,6 +36,11 @@
 #include <QPainterPath>
 
 #include "lc_splinepoints.h"
+#include "rs_circle.h"
+#include "rs_arc.h"
+#include "rs_ellipse.h"
+#include "rs_information.h"
+#include "lc_quadratic.h"
 #include "lc_splinemidpoint.h"
 #include "lc_parabola.h"
 #include "rs_vector.h"
@@ -1022,6 +1027,157 @@ TEST_CASE("Spline-points line intersections respect bounded topology",
             CHECK(hits[1].valid);
         }
     }
+}
+
+TEST_CASE("Spline-points line intersects bounded circle and arc conics",
+          "[spline][LC_SplinePoints][intersection][conic-line]") {
+    const RS_Circle circle(RS_CircleData({0,0},1.));
+    const RS_Arc arc(RS_ArcData({0,0},1.,0.,std::acos(-1.)*.5,false));
+    SECTION("secant has two independently known intersections in both directions") {
+        for (bool reversed : {false,true}) {
+            const auto spline = reversed ? fromControlPoints({{2,0},{-2,0}})
+                                         : fromControlPoints({{-2,0},{2,0}});
+            for (bool wrapper : {false,true}) {
+                const auto hits = wrapper ? RS_Information::getIntersection(&spline,&circle,true)
+                                          : LC_SplinePoints::getIntersection(&spline,&circle);
+                REQUIRE(hits.size() == 2);
+                std::vector<double> xs;
+                for (const auto& hit : hits) { REQUIRE(hit.valid); CHECK(hit.y == Approx(0.).margin(1e-14)); xs.push_back(hit.x); }
+                std::sort(xs.begin(),xs.end());
+                CHECK(xs[0] == Approx(-1.).margin(1e-14));
+                CHECK(xs[1] == Approx(1.).margin(1e-14));
+            }
+        }
+    }
+    SECTION("tangent, miss and line endpoint clipping") {
+        const auto tangent = fromControlPoints({{-2,1},{2,1}}).getQuadraticIntersect(&circle);
+        REQUIRE(tangent.size() == 1);
+        CHECK(tangent[0].x == Approx(0.).margin(1e-14)); CHECK(tangent[0].y == Approx(1.).margin(1e-14));
+        CHECK(fromControlPoints({{-2,1.1},{2,1.1}}).getQuadraticIntersect(&circle).empty());
+        CHECK(fromControlPoints({{-.5,0},{.5,0}}).getQuadraticIntersect(&circle).empty());
+        const auto fromCenter = fromControlPoints({{0,0},{2,0}}).getQuadraticIntersect(&circle);
+        REQUIRE(fromCenter.size() == 1); CHECK(fromCenter[0].x == Approx(1.).margin(1e-14));
+        const auto endAtCircle = fromControlPoints({{-2,0},{-1,0}}).getQuadraticIntersect(&circle);
+        REQUIRE(endAtCircle.size() == 1); CHECK(endAtCircle[0].x == Approx(-1.).margin(1e-14));
+    }
+    SECTION("parameter tolerance clamps just-inside roots only") {
+        const auto insideStart=fromControlPoints({{-1.+5e-11,0}, {0,0}}).getQuadraticIntersect(&circle);
+        REQUIRE(insideStart.size() == 1); CHECK(insideStart[0].x == -1.+5e-11);
+        CHECK(fromControlPoints({{-1.+2e-10,0}, {0,0}}).getQuadraticIntersect(&circle).empty());
+        const auto insideEnd=fromControlPoints({{0,0}, {1.-5e-11,0}}).getQuadraticIntersect(&circle);
+        REQUIRE(insideEnd.size() == 1); CHECK(insideEnd[0].x == 1.-5e-11);
+        CHECK(fromControlPoints({{0,0}, {1.-2e-10,0}}).getQuadraticIntersect(&circle).empty());
+    }
+    SECTION("small circles and narrow tangents use local geometry") {
+        for (double radius : {1.,1e-4,1e-6,1e-8,1e-100}) {
+            CAPTURE(radius);
+            const RS_Circle small(RS_CircleData({0,0},radius));
+            const auto chord=fromControlPoints({{-2*radius,0},{2*radius,0}}).getQuadraticIntersect(&small);
+            REQUIRE(chord.size() == 2);
+            std::vector<double> xs;
+            for(const auto& point:chord) xs.push_back(point.x/radius);
+            std::sort(xs.begin(),xs.end());
+            CHECK(xs[0] == Approx(-1.).epsilon(1e-14)); CHECK(xs[1] == Approx(1.).epsilon(1e-14));
+        }
+        for (double span : {1.,1e-3,1e-6,1e-8}) {
+            CAPTURE(span);
+            const auto tangent=fromControlPoints({{-span,1},{span,1}}).getQuadraticIntersect(&circle);
+            REQUIRE(tangent.size() == 1);
+            CHECK(tangent[0].x == 0.); CHECK(tangent[0].y == 1.);
+        }
+        const auto lineBelow=fromControlPoints({{-2,std::nextafter(1.,0.)},{2,std::nextafter(1.,0.)}});
+        CHECK(lineBelow.getQuadraticIntersect(&circle).size() == 2);
+        const auto lineAbove=fromControlPoints({{-2,std::nextafter(1.,2.)},{2,std::nextafter(1.,2.)}});
+        CHECK(lineAbove.getQuadraticIntersect(&circle).empty());
+    }
+    SECTION("circle center at high origin does not lose its radius") {
+        const double origin=1e12;
+        const RS_Circle moved(RS_CircleData({origin,origin},16.));
+        const auto chord=fromControlPoints({{origin-32,origin},{origin+32,origin}}).getQuadraticIntersect(&moved);
+        REQUIRE(chord.size() == 2);
+        std::vector<double> xs; for(const auto& point:chord) xs.push_back(point.x-origin);
+        std::sort(xs.begin(),xs.end()); CHECK(xs[0] == -16.); CHECK(xs[1] == 16.);
+    }
+    SECTION("extreme cancellation retains tiny finite intersections") {
+        const auto longSegment=fromControlPoints({{-1e308,0},{1e308,0}});
+        const RS_Circle tinyCircle(RS_CircleData({1e-100,0},1e-101));
+        const auto circleHits=longSegment.getQuadraticIntersect(&tinyCircle);
+        REQUIRE(circleHits.size() == 2);
+        std::vector<double> xs;for(const auto& point:circleHits) xs.push_back(point.x/1e-100);
+        std::sort(xs.begin(),xs.end());CHECK(xs[0] == Approx(.9).epsilon(1e-14)); CHECK(xs[1] == Approx(1.1).epsilon(1e-14));
+        RS_EllipseData data{{1e-100,0},{2e-101,0},.5,0,0,false};
+        const RS_Ellipse tinyEllipse(nullptr,data);
+        const auto ellipseHits=longSegment.getQuadraticIntersect(&tinyEllipse);
+        REQUIRE(ellipseHits.size() == 2);
+        xs.clear();for(const auto& point:ellipseHits) xs.push_back(point.x/1e-100);
+        std::sort(xs.begin(),xs.end());CHECK(xs[0] == Approx(.8).epsilon(1e-14)); CHECK(xs[1] == Approx(1.2).epsilon(1e-14));
+    }
+    SECTION("ellipse major-axis hits survive rotation, scale and translation") {
+        for (double origin : {0.,1e12}) {
+            RS_EllipseData data{{origin,origin}, {3,4}, .5, 0,0,false};
+            const RS_Ellipse ellipse(nullptr,data);
+            const auto chord=fromControlPoints({{origin-6,origin-8,-2}, {origin+6,origin+8,2}}).getQuadraticIntersect(&ellipse);
+            REQUIRE(chord.size() == 2);
+            std::vector<RS_Vector> sorted(chord.begin(),chord.end());
+            std::sort(sorted.begin(),sorted.end(),[](const RS_Vector& a,const RS_Vector& b){return a.x<b.x;});
+            CHECK(sorted[0].x == origin-3); CHECK(sorted[0].y == origin-4); CHECK(sorted[0].z == Approx(-1.));
+            CHECK(sorted[1].x == origin+3); CHECK(sorted[1].y == origin+4); CHECK(sorted[1].z == Approx(1.));
+        }
+        RS_EllipseData elevatedData{{0,0}, {3,4,12}, .5, 0,0,false};
+        const RS_Ellipse elevated(nullptr,elevatedData);
+        const auto elevatedHits=fromControlPoints({{-15.6,-20.8},{15.6,20.8}}).getQuadraticIntersect(&elevated);
+        REQUIRE(elevatedHits.size() == 2);
+        std::vector<RS_Vector> elevatedSorted(elevatedHits.begin(),elevatedHits.end());
+        std::sort(elevatedSorted.begin(),elevatedSorted.end(),[](const RS_Vector& a,const RS_Vector& b){return a.x<b.x;});
+        CHECK(elevatedSorted[0].x == Approx(-7.8).epsilon(1e-14)); CHECK(elevatedSorted[0].y == Approx(-10.4).epsilon(1e-14));
+        CHECK(elevatedSorted[1].x == Approx(7.8).epsilon(1e-14)); CHECK(elevatedSorted[1].y == Approx(10.4).epsilon(1e-14));
+        RS_EllipseData data{{0,0}, {2e-6,0}, .5, 0,0,false};
+        const RS_Ellipse tiny(nullptr,data);
+        const auto chord=fromControlPoints({{-3e-6,0},{3e-6,0}}).getQuadraticIntersect(&tiny);
+        REQUIRE(chord.size() == 2);
+        std::vector<double> xs; for(const auto& point:chord) xs.push_back(point.x/1e-6);
+        std::sort(xs.begin(),xs.end()); CHECK(xs[0] == Approx(-2.).epsilon(1e-14)); CHECK(xs[1] == Approx(2.).epsilon(1e-14));
+    }
+    SECTION("derived conic preserves its virtual quadratic definition") {
+        struct DerivedCircle final : RS_Circle {
+            using RS_Circle::RS_Circle;
+            LC_Quadratic getQuadratic() const override { return LC_Quadratic(std::vector<double>{1.,0.,-.25}); }
+        } derived(RS_CircleData({0,0},1.));
+        const auto hits=fromControlPoints({{-2,0}, {2,0}}).getQuadraticIntersect(&derived);
+        REQUIRE(hits.size() == 1);
+        CHECK(hits[0].x == Approx(.25).margin(1e-14)); CHECK(hits[0].y == 0.);
+    }
+    SECTION("invalid dimensions and null dispatcher inputs refuse") {
+        const auto line=fromControlPoints({{-2,0}, {2,0}});
+        for (double radius : {0.,-1.,std::numeric_limits<double>::infinity(),std::numeric_limits<double>::quiet_NaN()}) {
+            const RS_Circle invalid(RS_CircleData({0,0},radius));
+            CHECK(line.getQuadraticIntersect(&invalid).empty());
+        }
+        for (double ratio : {0.,-.5,std::numeric_limits<double>::infinity(),std::numeric_limits<double>::quiet_NaN()}) {
+            RS_EllipseData data{{0,0},{2,0},ratio,0,0,false};
+            const RS_Ellipse invalid(nullptr,data);
+            CHECK(line.getQuadraticIntersect(&invalid).empty());
+        }
+        CHECK(LC_SplinePoints::getIntersection(nullptr,&line).empty());
+        CHECK(LC_SplinePoints::getIntersection(&line,nullptr).empty());
+        CHECK(LC_SplinePoints::getIntersection(nullptr,nullptr).empty());
+    }
+    SECTION("selected bounded arc cases retain their old generic result") {
+        const double pi=std::acos(-1.);
+        for (double radius : {1.,1e-8,1e-100}) {
+            const auto chord=fromControlPoints({{-2*radius,.5*radius},{2*radius,.5*radius}});
+            const RS_Arc arc(RS_ArcData({0,0},radius,0.,pi/2.,false));
+            CHECK(LC_SplinePoints::getIntersection(&chord,&arc).empty());
+            CHECK(RS_Information::getIntersection(&chord,&arc,true).empty());
+            CHECK(RS_Information::getIntersection(&arc,&chord,true).empty());
+            RS_EllipseData data{{0,0},{2*radius,0},.5,0.,pi/2.,false};
+            const RS_Ellipse ellipticArc(nullptr,data);
+            CHECK(LC_SplinePoints::getIntersection(&chord,&ellipticArc).empty());
+            CHECK(RS_Information::getIntersection(&chord,&ellipticArc,true).empty());
+            CHECK(RS_Information::getIntersection(&ellipticArc,&chord,true).empty());
+        }
+    }
+
 }
 
 TEST_CASE("Spline-points line nearest uses finite local XYZ geometry",
