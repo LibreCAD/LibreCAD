@@ -642,6 +642,26 @@ not restore the caller drawing. Design a detached document/resource transaction
 or an explicit partial-import contract that identifies omitted entities and
 prevents accidental overwrite of the original; test valid siblings before and
 after the failure, block owners, callback acceptance, retry and save paths.
+A source-equivalent DXF/DWG witness shows a skipped HATCH callback can still
+report success while valid sibling lines are added (15 assertions, log
+`831973d2a6f226abcb38f3c25f2195b3a0356d3e8a7a0d6d3b806afdfaf0a2f3`).
+One candidate for a non-overridable unsupported-boundary policy is: preflight
+raw hatch edges before attachment; latch a typed first cause and localized reason
+through both readers and MPolygon/XREF; return failure after callbacks; make
+FileIO, CLI and the staged import session distinguish this cause from ordinary
+recoverable partial reads; discard the staged graphic and surface the reason.
+This is a design option, not a settled policy or whole-file rollback for direct
+filter callers. Preserve existing partial-read choices for other errors, handle
+nested mixed-format XREFs, and do not finalize a failed template as saved.
+Test path/stream/bytes reuse and reset, valid siblings before/after, model/block
+owners, callback attempting acceptance, GUI/CLI reporting, template and preview
+loading, source immutability and retry. Direct caller transactions need their
+own staged document/resource publication if unchanged input is required.
+Prefer a concrete filter accessor for an initial slice if that avoids changing
+`RS_FilterInterface`'s vtable; check API compatibility before broadening it.
+Prevent rejected MPOLYGONs from being recorded as successfully represented.
+Enumerate any previously accepted input that becomes refused and retain
+polynomial, canonical, fit-only and recoverable-error control fixtures.
 The Linux/Windows format workflow registers and runs this lane; local failure
 is a qualification risk, not a report of its pending CI result. Reproduce each
 case in isolation and against its relevant earlier candidate, identify whether
@@ -2123,34 +2143,8 @@ H.2 and all aggregate counters remain open and unchanged.
 
 ### Nearest-distance filter and current checks
 
-At the historical `0503536f5250cbc20c4dded7ec15d40bc7f7f33e`, the tie-only path bounded the factored
-squared-distance difference using outward intervals when candidates share a
-query. It uses the exact rational comparison whenever the bound overlaps zero,
-overflows or cannot prove a sign. A 250-case analytic grid covers both signs and
-endpoint/interior extrema; a maximum-finite query exercises fallback. This is
-not a proof of root conditioning or ordering for unequal rounded estimates.
+The [historical nearest-distance filter receipt](offset_curve_2961_completed_gates.md#historical-nearest-distance-filter-receipt) records the prior implementation, benchmarks and scoped checks. Root conditioning remains unproved, and exact fallback and overall latency still require qualification.
 
-On the same host-specific 4,096-control tie-heavy benchmark, the filter measured
-3.06 ms/query and 22,517 allocations versus 26.0 ms and 165,084 for the
-unfiltered exact fallback; the selected-point checksum agreed. The filter
-benchmark log SHA-256 is
-`ba310f5f154d1fc904e5913ccca89b1bb820dee92fbda71e8f26774a44f1e7a8`; the
-runs were not platform qualification. Three subsequent sequential alternating
-runs gave medians 25.921 ms unfiltered and 2.931 ms filtered, with 165,084 and
-22,517 allocations respectively; the pre-fix baseline was 1.898 ms but chose
-incorrectly. Ordinary-query medians were 2.036 and 2.026 ms. Exact equality or
-ambiguous intervals still reach the rational fallback. Combined Release passed eight CTests,
-copy 5,763 / 74 and spline-points plus arrows 4,909 / 53. Logs under
-`/private/tmp/offset3193-filter-release-` have SHA-256: CTest
-`685d1b39b369abee025e8f7634383b2382670d964582f3d21797848d6dbf1224`, geometry
-`306ce08ba97c49f8877b1981ae6baf5b0e179bda2a49fe75e18611191ccde24c`, copy
-`51d5b74032f18e87a98531d1c15aa309a9a86f5d52663fdf3b4b300cef1fab1b`.
-Scoped ASan/UBSan rebuilt the exact changed source/test inputs against the
-preceding qualified overlay, with leak detection disabled and halt-on-error;
-distance-tie passed 530 / 2 and full spline-points 4,451 / 47. Log hashes under
-`/private/tmp/offset3193-distance-filter-asan/` are
-`55a8073777a0fb196adf0b958fe712c42cce4de8ef71115ce6e5cf3462fd2f9c` and
-`f5806771e922f27a29c00a36fc1c7a569f15a35f6185d1f59765560ce482dae9`.
 This is source-equivalent scoped evidence; current-head platform CI and H.2
 remain open. Progress remains 26/63 (41.3%), gates 7/21 (33.3%), D 0/8 (0.0%).
 
@@ -2285,32 +2279,15 @@ unbound. A callback mutation invalidates the sealed source. The test checks
 source data, display identity, bounds, undo and snapshot state; it characterizes
 current behavior and does not approve it as the future authority policy.
 
-Release passed 162 assertions / 1 focused case and 597 / 12 creation-source
-cases. Logs `/private/tmp/offset3193-fit-binding-focused.log` and
-`/private/tmp/offset3193-fit-binding-creation-sources.log` have SHA-256
-`32ab2cc06b228ba13db0a1561184460645ac19d0125b405f13318003aa6dffd9` and
-`a6133ec267f5279f203fe45c2d08c606f2dca60283cc15ca579d8a921446fa72`.
-Scoped ASan/UBSan on a pinned `95a90a46ef9dda68542b312e69d0c629180af823`
-snapshot passed the same 162 / 1 and 597 / 12. The changed test object was
-rebuilt over the unchanged preceding qualified overlay; leak detection was
-disabled and halt-on-error enabled. This is source-equivalent scoped evidence,
-not a clean full-library build. The two logs under
-`/private/tmp/offset3193-95a9-asan-scoped/` have SHA-256
-`993b056100983628b9bcae5ca0c865121fc761db88a8f023cb9dad49d9570cdf` and
-`4c6b87ebae9fd6cfc798b7da9e0c73b7b564c1d4238dba5c632a3cab7521241a`.
+The [fit-binding capture test receipts](offset_curve_2961_completed_gates.md#historical-fit-binding-capture-test-receipts) retain the Release and scoped sanitizer evidence.
+
 Actual worker execution and the decision-linked codec, callback and file matrix
 remain open; do not credit A1/E1 or packet 9/10 from this characterization.
 
 ### Regression registration
 
-`fc7192abfab686661187dffa86ca14c445d00ef0` registers focused high-origin
-spline-points and fit-binding snapshot CTests and adds the creation-publication
-runner to the bounded Linux and Windows build lists. Local Release CTest passed
-both new registrations and the existing INSERT staging case, 3/3. The test log
-`/private/tmp/offset3193-ci-registration.log` has SHA-256
-`4d255163d1bcb740f63ffd0afb8e01ebb4a8a453483dab0fa87c744a69ec0bcd`;
-the target-build log hash is
-`b2d314744d59d4a8ee62115a9d54fd138de2419ca36c3c87c52cd92510a868e7`.
+The [regression registration receipt](offset_curve_2961_completed_gates.md#historical-regression-registration-receipt) records the local target and CTest results.
+
 The updated platform workflow has not yet qualified on the new PR head.
 
 ### Current implementation and qualification receipt (2026-12-03)
@@ -2327,27 +2304,8 @@ transfer, actual transformed-leaf validation, batch-wide accounting, callback
 lifetime and atomic table publication remain open; none of these partial changes
 closes an existing milestone, gate or D unit.
 
-On source and corresponding test inputs matching `1a473d9b6c1b30523163ceb48819afac71385887`, macOS Release explicitly
-rebuilt the affected test executables. Six focused CTests passed; the full
-ordinary-spline selector passed 7,797 assertions / 77 cases, spline-points
-excluding the opt-in slow case passed 3,835 / 40, midpoint plus dimension-arrow
-selection passed 451 / 8, and the broad copy selection passed 5,254 / 67. The
-latter includes destination graph 59 / 6 and rotation-copy 74 / 1. The earlier
-run with stale test executables is excluded; the initially failing high-origin
-verifier expectation was corrected after checking that its sample lies on the
-now-finite continuous segment, and all counts above are from reruns. The clean scoped
-ASan/UBSan rebuild was stopped at 5%; the later source-equivalent overlay
-qualification is recorded above. It does not qualify later code. Platform jobs
-must be read against their actual head and not inferred from Release results.
+The [superseded candidate qualification receipt](offset_curve_2961_completed_gates.md#historical-superseded-candidate-qualification-receipt) records its exact Release and scoped sanitizer status. Platform jobs must be evaluated against their actual head.
 
-Release logs under `/private/tmp/offset3193-current-release-`: build SHA-256
-`6f00e1492d817056de58585f4e3e9d5ed94a30f23c56c1f7527954616b82545b`, CTest
-`efbe25d8a96004d1fe212d4029dcbb8044703e5e7d50ce4e87a70a8447239d8e`, spline
-`7d8bb5c9ebe9e5bca03acf6bb9a9c21fc5e152cf7a2b2b00b63ab4fc68aa4c05`,
-spline-points `fd229048150afa42f9b4f4f0bb274799b8639c5d83a5af02b2e64088ecc85f1b`,
-and midpoint/arrow `5252af6b73e5b2b914043fc5fb7fa94d22f9de8303a6c299e26b506aff045cd4`.
-Copy log `/private/tmp/offset3193-destination-transform-audit/integrated-copy.log`
-SHA-256 `ea7a09c96c71512ad0e3832966f63e9de0368007859c751cabfe3671afb0e703`.
 The progress snapshot remains **26/63 (41.3%)**, **7/21 gates (33.3%)**, and
 cached-dimension subplan **D 0/8 (0.0%)**; include D in each future commit vector.
 

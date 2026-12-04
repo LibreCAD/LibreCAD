@@ -376,6 +376,9 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 
 | `859bfc3af26fe62370a55bf3dec86010d3ec14c4` | `8fc2b7127b32226450eb54f4c66428e61bc36056` | Docs: track rounded quadratic join discrepancy | 26/63 (41.3%) | 7/21 (33.3%) |
 
+| `3ec6ab3d368e5e923ecb5dd2f1a3569b50d506aa` | `859bfc3af26fe62370a55bf3dec86010d3ec14c4` | Docs: refine hatch geometry precision handoff | 26/63 (41.3%) | 7/21 (33.3%) |
+| `d7483ad30dfe451970da43d3a67182db2437624e` | `3ec6ab3d368e5e923ecb5dd2f1a3569b50d506aa` | Docs: archive completed receipts and refine import staging | 26/63 (41.3%) | 7/21 (33.3%) |
+
 ## Earlier progress procedure (superseded)
 
 This historical text is preserved for provenance only. Its example template contains old denominators; use the active plan's current vector and instructions.
@@ -1501,6 +1504,88 @@ sanitizer build/spline/container logs
 `6de1fcf0f19afc4d0a476514da3c58e92ac5728c7746abeffcdb9154efd35ce6`.
 Leak detection was disabled. These results do not close H.4 or qualify preview
 publication; final-platform evidence remains separate.
+
+### Historical nearest-distance filter receipt
+
+At the historical `0503536f5250cbc20c4dded7ec15d40bc7f7f33e`, the tie-only path bounded the factored
+squared-distance difference using outward intervals when candidates share a
+query. It uses the exact rational comparison whenever the bound overlaps zero,
+overflows or cannot prove a sign. A 250-case analytic grid covers both signs and
+endpoint/interior extrema; a maximum-finite query exercises fallback. This is
+not a proof of root conditioning or ordering for unequal rounded estimates.
+
+On the same host-specific 4,096-control tie-heavy benchmark, the filter measured
+3.06 ms/query and 22,517 allocations versus 26.0 ms and 165,084 for the
+unfiltered exact fallback; the selected-point checksum agreed. The filter
+benchmark log SHA-256 is
+`ba310f5f154d1fc904e5913ccca89b1bb820dee92fbda71e8f26774a44f1e7a8`; the
+runs were not platform qualification. Three subsequent sequential alternating
+runs gave medians 25.921 ms unfiltered and 2.931 ms filtered, with 165,084 and
+22,517 allocations respectively; the pre-fix baseline was 1.898 ms but chose
+incorrectly. Ordinary-query medians were 2.036 and 2.026 ms. Exact equality or
+ambiguous intervals still reach the rational fallback. Combined Release passed eight CTests,
+copy 5,763 / 74 and spline-points plus arrows 4,909 / 53. Logs under
+`/private/tmp/offset3193-filter-release-` have SHA-256: CTest
+`685d1b39b369abee025e8f7634383b2382670d964582f3d21797848d6dbf1224`, geometry
+`306ce08ba97c49f8877b1981ae6baf5b0e179bda2a49fe75e18611191ccde24c`, copy
+`51d5b74032f18e87a98531d1c15aa309a9a86f5d52663fdf3b4b300cef1fab1b`.
+Scoped ASan/UBSan rebuilt the exact changed source/test inputs against the
+preceding qualified overlay, with leak detection disabled and halt-on-error;
+distance-tie passed 530 / 2 and full spline-points 4,451 / 47. Log hashes under
+`/private/tmp/offset3193-distance-filter-asan/` are
+`55a8073777a0fb196adf0b958fe712c42cce4de8ef71115ce6e5cf3462fd2f9c` and
+`f5806771e922f27a29c00a36fc1c7a569f15a35f6185d1f59765560ce482dae9`.
+
+### Historical fit-binding capture test receipts
+
+Release passed 162 assertions / 1 focused case and 597 / 12 creation-source
+cases. Logs `/private/tmp/offset3193-fit-binding-focused.log` and
+`/private/tmp/offset3193-fit-binding-creation-sources.log` have SHA-256
+`32ab2cc06b228ba13db0a1561184460645ac19d0125b405f13318003aa6dffd9` and
+`a6133ec267f5279f203fe45c2d08c606f2dca60283cc15ca579d8a921446fa72`.
+Scoped ASan/UBSan on a pinned `95a90a46ef9dda68542b312e69d0c629180af823`
+snapshot passed the same 162 / 1 and 597 / 12. The changed test object was
+rebuilt over the unchanged preceding qualified overlay; leak detection was
+disabled and halt-on-error enabled. This is source-equivalent scoped evidence,
+not a clean full-library build. The two logs under
+`/private/tmp/offset3193-95a9-asan-scoped/` have SHA-256
+`993b056100983628b9bcae5ca0c865121fc761db88a8f023cb9dad49d9570cdf` and
+`4c6b87ebae9fd6cfc798b7da9e0c73b7b564c1d4238dba5c632a3cab7521241a`.
+
+### Historical regression registration receipt
+
+`fc7192abfab686661187dffa86ca14c445d00ef0` registers focused high-origin
+spline-points and fit-binding snapshot CTests and adds the creation-publication
+runner to the bounded Linux and Windows build lists. Local Release CTest passed
+both new registrations and the existing INSERT staging case, 3/3. The test log
+`/private/tmp/offset3193-ci-registration.log` has SHA-256
+`4d255163d1bcb740f63ffd0afb8e01ebb4a8a453483dab0fa87c744a69ec0bcd`;
+the target-build log hash is
+`b2d314744d59d4a8ee62115a9d54fd138de2419ca36c3c87c52cd92510a868e7`.
+
+### Historical superseded candidate qualification receipt
+
+On source and corresponding test inputs matching `1a473d9b6c1b30523163ceb48819afac71385887`, macOS Release explicitly
+rebuilt the affected test executables. Six focused CTests passed; the full
+ordinary-spline selector passed 7,797 assertions / 77 cases, spline-points
+excluding the opt-in slow case passed 3,835 / 40, midpoint plus dimension-arrow
+selection passed 451 / 8, and the broad copy selection passed 5,254 / 67. The
+latter includes destination graph 59 / 6 and rotation-copy 74 / 1. The earlier
+run with stale test executables is excluded; the initially failing high-origin
+verifier expectation was corrected after checking that its sample lies on the
+now-finite continuous segment, and all counts above are from reruns. The clean scoped
+ASan/UBSan rebuild was stopped at 5%; the later source-equivalent overlay
+qualification is recorded above. It does not qualify later code. Platform jobs
+must be read against their actual head and not inferred from Release results.
+
+Release logs under `/private/tmp/offset3193-current-release-`: build SHA-256
+`6f00e1492d817056de58585f4e3e9d5ed94a30f23c56c1f7527954616b82545b`, CTest
+`efbe25d8a96004d1fe212d4029dcbb8044703e5e7d50ce4e87a70a8447239d8e`, spline
+`7d8bb5c9ebe9e5bca03acf6bb9a9c21fc5e152cf7a2b2b00b63ab4fc68aa4c05`,
+spline-points `fd229048150afa42f9b4f4f0bb274799b8639c5d83a5af02b2e64088ecc85f1b`,
+and midpoint/arrow `5252af6b73e5b2b914043fc5fb7fa94d22f9de8303a6c299e26b506aff045cd4`.
+Copy log `/private/tmp/offset3193-destination-transform-audit/integrated-copy.log`
+SHA-256 `ea7a09c96c71512ad0e3832966f63e9de0368007859c751cabfe3671afb0e703`.
 
 [issue]: https://github.com/LibreCAD/LibreCAD/issues/2961
 [pr]: https://github.com/LibreCAD/LibreCAD/pull/3193
