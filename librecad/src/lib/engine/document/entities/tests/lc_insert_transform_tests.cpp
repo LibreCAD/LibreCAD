@@ -1219,7 +1219,32 @@ TEST_CASE("INSERT staged edits publish bounds using visible refreshed children",
         }
         graphic.addBlock(block);
         RS_Insert insert(&graphic, insertData({0, 0}, {1, 1}, 0));
-        insert.move({3, 0}); REQUIRE(insert.lastSourceEditSucceeded());
+        const auto oldPosition = insert.getInsertionPoint();
+        const auto oldCount = insert.count();
+        const auto oldMin = insert.getMin(), oldMax = insert.getMax();
+        const bool hadValidBorders = insert.hasValidBorders();
+        insert.move({3, 0});
+        if (mode == 2) {
+            // Nonfinite line data is now rejected before expansion. Refusal
+            // must preserve the prior INSERT rather than publish bad bounds.
+            CHECK_FALSE(insert.lastSourceEditSucceeded());
+            CHECK(insert.getInsertionPoint() == oldPosition);
+            CHECK(insert.count() == oldCount);
+            CHECK(insert.hasValidBorders() == hadValidBorders);
+            CHECK(insert.getMin().valid == oldMin.valid);
+            CHECK(insert.getMin().x == oldMin.x); CHECK(insert.getMin().y == oldMin.y);
+            CHECK(insert.getMin().z == oldMin.z);
+            CHECK(insert.getMax().valid == oldMax.valid);
+            CHECK(insert.getMax().x == oldMax.x); CHECK(insert.getMax().y == oldMax.y);
+            CHECK(insert.getMax().z == oldMax.z);
+            auto* unchanged = dynamic_cast<RS_Line*>(block->entityAt(0)); REQUIRE(unchanged);
+            CHECK(unchanged->getStartpoint() == RS_Vector{0, 0});
+            CHECK(unchanged->getEndpoint().x == std::numeric_limits<double>::infinity());
+            CHECK(unchanged->getEndpoint().y == 0.0);
+            CHECK(unchanged->getEndpoint().z == 0.0);
+            continue;
+        }
+        REQUIRE(insert.lastSourceEditSucceeded());
         // A fresh reference exercises ordinary update/calculateBorders and is
         // independent of the staged publication path being checked.
         RS_Insert expected(&graphic, insertData({3, 0}, {1, 1}, 0));
