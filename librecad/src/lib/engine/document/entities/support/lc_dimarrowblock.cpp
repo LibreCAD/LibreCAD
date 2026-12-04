@@ -134,6 +134,10 @@ void LC_DimArrow::calculateBorders() {
     resetBorders();
     m_minV = RS_Vector::minimum(m_minV, m_position);
     m_maxV = RS_Vector::maximum(m_maxV, m_position);
+    // Several arrow variants draw a stem from this point, which can extend
+    // beyond their cached polygon vertices (for example, a tick arrow).
+    m_minV = RS_Vector::minimum(m_minV, m_dimLinePoint);
+    m_maxV = RS_Vector::maximum(m_maxV, m_dimLinePoint);
     doCalculateBorders();
 }
 

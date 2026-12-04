@@ -305,3 +305,32 @@ TEST_CASE("Cloning a dimension retains a transformed cached arrow",
     arrow->move({7, 8});
     CHECK(copiedArrow->getMin().distanceTo(before) < 1e-12);
 }
+
+TEST_CASE("Dimension arrow bounds include the visible stem after transforms",
+          "[dimension][arrow][clone][cached-display][stem-bounds]") {
+    auto check = [](const LC_DimArrow& arrow, const RS_Vector& stem) {
+        CHECK(arrow.getDimLinePoint().distanceTo(stem) < 1e-11);
+        CHECK(arrow.getMin().x <= stem.x + 1e-11);
+        CHECK(arrow.getMin().y <= stem.y + 1e-11);
+        CHECK(arrow.getMax().x >= stem.x - 1e-11);
+        CHECK(arrow.getMax().y >= stem.y - 1e-11);
+    };
+    for (const bool integral : {false, true}) {
+        std::unique_ptr<LC_DimArrow> arrow;
+        if (integral) arrow = std::make_unique<LC_ArrowIntegral>(nullptr, RS_Vector{10.,3.}, 0., 4.);
+        else arrow = std::make_unique<LC_ArrowTick>(nullptr, RS_Vector{10.,3.}, 0., 4., false);
+        check(*arrow, {6.,3.});
+        arrow->move({2.,-1.});
+        check(*arrow, {8.,2.});
+        arrow->rotate({0.,0.}, M_PI_2);
+        check(*arrow, {-2.,8.});
+        arrow->scale({0.,0.}, {-2.,3.});
+        check(*arrow, {4.,24.});
+        arrow->mirror({0.,0.}, {1.,0.});
+        check(*arrow, {4.,-24.});
+        const std::unique_ptr<RS_Entity> copy(arrow->clone());
+        const auto* copied = dynamic_cast<const LC_DimArrow*>(copy.get());
+        REQUIRE(copied);
+        check(*copied, {4.,-24.});
+    }
+}
