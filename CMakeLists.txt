@@ -4612,7 +4612,7 @@ if (BUILD_TESTS)
             LABELS spline-fit-budget TIMEOUT 120)
         add_test(NAME librecad_splinepoints_high_origin_tests
             COMMAND $<TARGET_FILE:librecad_hatch_tests>
-                "[LC_SplinePoints][nearest-parameter][high-origin],[LC_SplinePoints][length][xyz]" --reporter compact)
+                "[LC_SplinePoints][nearest-parameter][high-origin],[LC_SplinePoints][length][xyz],[LC_SplinePoints][intersection][scaled]" --reporter compact)
         set_tests_properties(librecad_splinepoints_high_origin_tests PROPERTIES
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"

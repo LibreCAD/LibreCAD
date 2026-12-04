@@ -865,6 +865,165 @@ TEST_CASE("Quadratic arc-length callers handle nonrepresentable results",
     }
 }
 
+TEST_CASE("Spline-points line intersections retain crossings across scales",
+          "[spline][LC_SplinePoints][intersection][scaled]") {
+    const double root = std::sqrt(.5);
+    for (double scale : {1e-200, 1e-8, 1e-6, 1., 1e80, 1e160}) {
+        CAPTURE(scale);
+        const auto spline = fromControlPoints({{0,0,0}, {scale,scale,scale}, {2*scale,0,2*scale}});
+        const auto hits = spline.getLineIntersect({0,.25*scale}, {2*scale,.25*scale});
+        REQUIRE(hits.size() == 2);
+        std::vector<double> x;
+        for (const auto& hit : hits) {
+            REQUIRE(hit.valid);
+            REQUIRE(std::isfinite(hit.x));
+            REQUIRE(std::isfinite(hit.y));
+            REQUIRE(std::isfinite(hit.z));
+            CHECK(hit.y/scale == Approx(.25).epsilon(1e-13));
+            CHECK(hit.z/scale == Approx(hit.x/scale).epsilon(1e-13));
+            x.push_back(hit.x/scale);
+        }
+        std::sort(x.begin(), x.end());
+        CHECK(x[0] == Approx(1.-root).epsilon(1e-13));
+        CHECK(x[1] == Approx(1.+root).epsilon(1e-13));
+
+        const auto line = fromControlPoints({{0,0,0}, {2*scale,0,2*scale}});
+        const auto lineHits = line.getLineIntersect({scale,-scale}, {scale,scale});
+        REQUIRE(lineHits.size() == 1);
+        CHECK(lineHits[0].valid);
+        CHECK(std::isfinite(lineHits[0].x));
+        CHECK(std::isfinite(lineHits[0].y));
+        CHECK(lineHits[0].x/scale == Approx(1.).epsilon(1e-13));
+        CHECK(lineHits[0].y == 0.);
+        CHECK(lineHits[0].z/scale == Approx(1.).epsilon(1e-13));
+    }
+}
+
+TEST_CASE("Spline-points line intersections respect bounded topology",
+          "[spline][LC_SplinePoints][intersection][scaled]") {
+    const auto spline = fromControlPoints({{0,0}, {1,1}, {2,0}});
+    SECTION("tangent, close crossings and a nearby miss") {
+        const auto tangent = spline.getLineIntersect({0,.5}, {2,.5});
+        REQUIRE(tangent.size() == 1);
+        CHECK(tangent[0].x == Approx(1.));
+        const double below = std::nextafter(.5, 0.);
+        const auto crossing = spline.getLineIntersect({0,below}, {2,below});
+        REQUIRE(crossing.size() == 2);
+        CHECK(crossing[0].x != crossing[1].x);
+        CHECK(spline.getLineIntersect({0,std::nextafter(.5,1.)}, {2,std::nextafter(.5,1.)}).empty());
+    }
+    SECTION("clipping, endpoints, reversed and zero-length line") {
+        const auto clipped = spline.getLineIntersect({0,.25}, {.5,.25});
+        REQUIRE(clipped.size() == 1);
+        CHECK(clipped[0].x == Approx(1.-std::sqrt(.5)));
+        CHECK(spline.getLineIntersect({.8,.25}, {1.2,.25}).empty());
+        CHECK(spline.getLineIntersect({2,0}, {0,0}).size() == 2);
+        CHECK(spline.getLineIntersect({1,.5}, {1,.5}).empty());
+    }
+    SECTION("parallel/overlapping line and nonfinite input") {
+        const auto line = fromControlPoints({{0,0}, {2,0}});
+        CHECK(line.getLineIntersect({0,0}, {2,0}).empty());
+        CHECK(line.getLineIntersect({0,1}, {2,1}).empty());
+        CHECK(spline.getLineIntersect({0,0}, {std::numeric_limits<double>::infinity(),1}).empty());
+    }
+    SECTION("high-origin represented coordinates") {
+        const double origin = 1e16;
+        const auto shifted = fromControlPoints({{origin,origin}, {origin+8,origin+16}, {origin+16,origin}});
+        const auto hits = shifted.getLineIntersect({origin+8,origin-8}, {origin+8,origin+16});
+        REQUIRE(hits.size() == 1);
+        CHECK(hits[0].x == origin+8);
+        CHECK(hits[0].y == origin+8);
+    }
+    SECTION("open multi-segment curve clips the query once") {
+        const auto multi = fromControlPoints({{-2,-2}, {-1,-1}, {0,0}, {1,1}, {2,2}});
+        const auto hits = multi.getLineIntersect({-2,.3}, {2,.3});
+        REQUIRE(hits.size() == 1);
+        CHECK(hits[0].x == Approx(.3).epsilon(1e-13));
+        CHECK(hits[0].y == Approx(.3).epsilon(1e-13));
+    }
+    SECTION("axis crossings preserve an exact zero coordinate") {
+        const auto crossing = fromControlPoints({{-1,-1}, {.13,1.3}, {1,-1}});
+        const auto horizontal = crossing.getLineIntersect({-2,0}, {2,0});
+        REQUIRE(horizontal.size() == 2);
+        CHECK(horizontal[0].y == 0.);
+        CHECK(horizontal[1].y == 0.);
+        const auto vertical = crossing.getLineIntersect({0,-2}, {0,2});
+        REQUIRE(vertical.size() == 1);
+        CHECK(vertical[0].x == 0.);
+    }
+    SECTION("fractional coordinates at multiple scales") {
+        const double discriminant = 1.-4.*(.4/2.34);
+        for (double scale : {1e-120, 1., 1e120}) {
+            const auto fractional = fromControlPoints({{.13*scale,.2*scale}, {.97*scale,1.37*scale},
+                                                       {2.36*scale,.2*scale}});
+            const auto hits = fractional.getLineIntersect({-.4*scale,.6*scale}, {3.*scale,.6*scale});
+            REQUIRE(hits.size() == 2);
+            std::vector<double> xs;
+            for (const auto& point : hits) {
+                CHECK(point.y/scale == Approx(.6).epsilon(1e-12));
+                xs.push_back(point.x/scale);
+            }
+            std::sort(xs.begin(), xs.end());
+            for (int i = 0; i < 2; ++i) {
+                const double t = .5*(1. + (i == 0 ? -1. : 1.)*std::sqrt(discriminant));
+                const double expected = .13*(1.-t)*(1.-t)+1.94*t*(1.-t)+2.36*t*t;
+                CHECK(xs[i] == Approx(expected).epsilon(1e-12));
+            }
+        }
+    }
+    SECTION("parameter tolerance does not accept an outside line") {
+        const auto line = fromControlPoints({{0,0}, {1,0}});
+        constexpr double tol = RS_TOLERANCE;
+        CHECK(line.getLineIntersect({-tol-1e-14,-1}, {-tol-1e-14,1}).empty());
+        const auto near = line.getLineIntersect({-tol+1e-14,-1}, {-tol+1e-14,1});
+        REQUIRE(near.size() == 1);
+        CHECK(near[0].x == 0.);
+        CHECK(line.getLineIntersect({-tol,-1}, {-tol,1}).size() == 1);
+        CHECK(line.getLineIntersect({1.+tol,-1}, {1.+tol,1}).size() == 1);
+        // Quadratic callers historically use strict parameter bounds.
+        CHECK(spline.getLineIntersect({-2.*tol,-1}, {-2.*tol,1}).empty());
+        CHECK(spline.getLineIntersect({2.*(1.+tol),-1}, {2.*(1.+tol),1}).empty());
+    }
+    SECTION("representable intersection survives extreme cancellation") {
+        const auto longLine = fromControlPoints({{-1e16,0,-1e16}, {1e16,0,1e16}});
+        const auto center = longLine.getLineIntersect({1,-1}, {1,1});
+        REQUIRE(center.size() == 1);
+        CHECK(center[0].x == 1.);
+        CHECK(center[0].z == 1.);
+
+        const auto hugeLine = fromControlPoints({{0,0}, {1e308,0}});
+        const auto tiny = hugeLine.getLineIntersect({1e-100,-1}, {1e-100,1});
+        REQUIRE(tiny.size() == 1);
+        CHECK(tiny[0].x == 1e-100);
+
+        const auto linearX = fromControlPoints({{-1e308,0,-1e308}, {0,1,1e-100}, {1e308,0,1e308}});
+        const auto exactRoot = linearX.getLineIntersect({1e-100,-1}, {1e-100,1});
+        REQUIRE(exactRoot.size() == 1);
+        CHECK(exactRoot[0].x == 1e-100);
+        CHECK(exactRoot[0].z == Approx(1.5e-100).epsilon(1e-14));
+
+        const auto curvedX = fromControlPoints({{-1e308,0,-1e308}, {2.5e307,1,0}, {5e307,0,1e308}});
+        const auto irrationalRoot = curvedX.getLineIntersect({1e-100,-1}, {1e-100,1});
+        REQUIRE(irrationalRoot.size() == 1);
+        CHECK(irrationalRoot[0].x == Approx(1e-100).epsilon(1e-14));
+        CHECK(irrationalRoot[0].y == Approx(.5).epsilon(1e-14));
+        CHECK(irrationalRoot[0].z == Approx((4./3.)*1e-100).epsilon(1e-14));
+    }
+    SECTION("nondefault rounding mode uses the exact fallback") {
+        const int original = std::fegetround();
+        struct RestoreRounding {
+            int mode;
+            ~RestoreRounding() { if (mode != -1) std::fesetround(mode); }
+        } restore{original};
+        if (original != -1 && std::fesetround(FE_DOWNWARD) == 0) {
+            const auto hits = spline.getLineIntersect({0,.25}, {2,.25});
+            REQUIRE(hits.size() == 2);
+            CHECK(hits[0].valid);
+            CHECK(hits[1].valid);
+        }
+    }
+}
+
 TEST_CASE("Spline-points line nearest uses finite local XYZ geometry",
           "[spline][LC_SplinePoints][nearest-parameter][high-origin][line]") {
     SECTION("short nonzero segment is not collapsed") {
