@@ -366,6 +366,8 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 
 | `ac5175aeefd80c2e2916ba9b20a7fe4d09b09dcb` | `352ce804c1949f05369c197c099004a6761cc57d` | Docs: trace text rotation qualification failures | 26/63 (41.3%) | 7/21 (33.3%) |
 
+| `d9b0053cc34adaeb6d18fc832ab8904a99ddedd9` | `ac5175aeefd80c2e2916ba9b20a7fe4d09b09dcb` | Docs: record quadratic hatch resave failure | 26/63 (41.3%) | 7/21 (33.3%) |
+
 ## Earlier progress procedure (superseded)
 
 This historical text is preserved for provenance only. Its example template contains old denominators; use the active plan's current vector and instructions.

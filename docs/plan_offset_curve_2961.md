@@ -766,6 +766,18 @@ their source deletion (`890ea7668bf64ac9d347f38ad3a93fbf141fa51207051dc7fa94c063
 Retain ownership through capacity reservation and commit additions/deletions
 together; qualify actual Qt allocation behavior, duplicate sources, prefix
 batches and selection/action feedback before using the prototype.
+A later scratch revision passes duplicate-input, shared-prefix and document
+undo/redo tests but is still unshipped: a custom line clone can delete a later
+selected source and throw, after which catch-and-continue dereferences that
+deleted source. ASan mixed-object witness source/log SHA-256
+`9f737ac738b8020b557199c1c2211ad84bddb0180908b4dd07722ef495cfe07c` /
+`0b23e386d296eba74742f311d9c7916d2663ed110ea755cffd93073aba2aef21`.
+This is demonstrated with an overridden clone; the equivalent built-in callback
+path has not been established. Aborting alone is insufficient if a callback
+can delete an earlier source already queued for deletion. Define source lifetime
+across callbacks and failure, including source/action deletion and actual Qt
+allocation/detachment, before continuing to later inputs. Scratch v4 SHA-256
+`17f2763bc8ed8dd94dfcce92ae4c59930b960de2b76994c1c20f901a7c4f8f82`.
 
 **Retained font and refresh boundary:** an isolated translation-only glyph
 prototype retained stale and intentionally hidden display through source/font
