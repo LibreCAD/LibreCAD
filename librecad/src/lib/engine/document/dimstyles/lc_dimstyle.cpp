@@ -191,11 +191,11 @@ void LC_DimStyle::resetFlags(const bool toUnset) const {
 }
 
 LC_DimStyle* LC_DimStyle::getCopy() const {
-    const auto copy = new LC_DimStyle();
-    copyTo(copy);
+    auto copy = std::make_unique<LC_DimStyle>();
+    copyTo(copy.get());
     copy->m_name = m_name;
     copy->m_fromVars = m_fromVars;
-    return copy;
+    return copy.release();
 }
 
 const QString& LC_DimStyle::getName() const {

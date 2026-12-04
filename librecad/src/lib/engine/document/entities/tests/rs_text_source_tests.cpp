@@ -14,6 +14,11 @@
 #ifndef LC_TEXT_STATE_ONLY
 #include "rs_text.h"
 #include "rs_mtext.h"
+#include "rs_dimaligned.h"
+#include "rs_graphic.h"
+#include "lc_dimarrowblock.h"
+#include "lc_arrow_headclosed.h"
+#include "rs_solid.h"
 #include "rs_insert.h"
 #include "rs_block.h"
 #include "rs_blocklist.h"
@@ -1083,6 +1088,25 @@ TEST_CASE("Retained glyph snapshots check nested parentage and document detached
     original.setPen(RS_Pen(RS2::FlagInvalid));
     REQUIRE(original.getLayer(true) == &inheritedLayer);
     REQUIRE(original.getPen(true) == inheritedPen);
+    sourceParent.setFlag(RS2::FlagDeleted);
+    CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+    CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated({1,2}));
+    sourceParent.delFlag(RS2::FlagDeleted);
+    original.setParent(&original);
+    CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+    CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated({1,2}));
+    original.setParent(&sourceParent);
+    std::vector<std::unique_ptr<RS_EntityContainer>> chain;
+    for (int i=0;i<255;++i) {
+        RS_EntityContainer* parent=chain.empty()?nullptr:chain.back().get();
+        chain.push_back(std::make_unique<RS_EntityContainer>(parent));
+    }
+    original.setParent(chain.back().get());
+    CHECK(original.cloneWithOwnedGlyphSources()); // root plus 255 ancestors
+    auto extra=std::make_unique<RS_EntityContainer>(chain.back().get());
+    original.setParent(extra.get());
+    CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+    original.setParent(&sourceParent);
     auto accepted = original.cloneWithOwnedGlyphSources();
     REQUIRE(accepted);
     CHECK(accepted->getParent() == nullptr);
@@ -1242,6 +1266,9 @@ TEST_CASE("Retained MText translation preserves stale glyph display and line met
         translated = original.cloneWithOwnedGlyphSourcesTranslated(offset);
         REQUIRE(translated);
         CHECK(original.cloneWithOwnedGlyphSourcesTranslated({.1,.2}));
+        CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated(offset,0.));
+        CHECK(original.cloneWithOwnedGlyphSourcesTranslated({0,0},0.));
+        CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated(offset,-1.));
         CHECK(original.getInsertionPoint() == RS_Vector(200,300));
         CHECK(stale->getStartpoint() == staleStart);
         CHECK(translated->getInsertionPoint() == RS_Vector(208,296));
@@ -1436,6 +1463,166 @@ TEST_CASE("Retained MText translation rejects unrepresentable and stale unsuppor
         CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated({1,2}));
     }
     CHECK(original.getInsertionPoint() == before);
+}
+
+TEST_CASE("Aligned dimension stages stale definition and visible cache separately",
+          "[text-source][dimension][aligned][retained-translation]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    std::unique_ptr<RS_DimAligned> result;
+    double retainedMeasurement=0.;
+    {
+        lc::test::SourceFonts fonts;
+        RS_Graphic graphic; graphic.initForNewDocument();
+        RS_DimensionData data;
+        data.definitionPoint={0,3}; data.middleOfText={5,3};
+        data.style=QStringLiteral("Standard"); data.text=QStringLiteral("AB\\P\\S1^2;C");
+        data.m_dimStyleOverride=std::make_unique<LC_DimStyle>();
+        data.m_dimStyleOverride->extensionLine()->setLineTypeFirst("OverrideDash");
+        RS_DimAligned source(&graphic,data,{{0,0},{10,0}});
+        source.setLayer(static_cast<RS_Layer*>(nullptr));
+        source.update();
+        REQUIRE(source.count()>0);
+        const double measure=source.getMeasurement(); retainedMeasurement=measure;
+        REQUIRE(measure>0.);
+        RS_MText* text=nullptr; LC_DimArrow* arrow=nullptr;
+        for (auto* child:source) {
+            if (!text) text=dynamic_cast<RS_MText*>(child);
+            if (!arrow) arrow=dynamic_cast<LC_DimArrow*>(child);
+        }
+        REQUIRE(text); REQUIRE(arrow);
+        auto* customArrow=new LC_ArrowHeadClosed(&source,{1,2},.4,2.,M_PI/12.,true);
+        customArrow->setLayer(static_cast<RS_Layer*>(nullptr));
+        customArrow->scale({0,0},{2.,.5});
+        source.addEntity(customArrow);
+        const auto customPrimitives=customArrow->exportPrimitives(); REQUIRE(customPrimitives.size()==1);
+        const auto* customSolid=dynamic_cast<const RS_Solid*>(customPrimitives.front().get()); REQUIRE(customSolid);
+        const auto textPosition=text->getInsertionPoint();
+        const auto arrowPosition=arrow->getPosition(), arrowEnd=arrow->getDimLinePoint();
+        arrow->moveBorders({100,50}); // retained arrow bounds intentionally stale
+        const auto arrowMin=arrow->getMin(), arrowMax=arrow->getMax();
+        const auto oldMin=source.getMin(),oldMax=source.getMax();
+        source.setDefinitionPoint({100,200}); source.setExtensionPoint1({-4,9});
+        const auto childCount=source.count();
+        result=source.cloneRetainedTranslated({4,8}); REQUIRE(result);
+        CHECK(result->getParent()==nullptr);
+        CHECK(result->getDefinitionPoint()==RS_Vector(104,208));
+        CHECK(result->getMiddleOfText()==source.getMiddleOfText()+RS_Vector(4,8));
+        CHECK(result->getExtensionPoint1()==RS_Vector(0,17));
+        CHECK(result->getExtensionPoint2()==source.getExtensionPoint2()+RS_Vector(4,8));
+        CHECK(result->getMeasurement()==measure);
+        CHECK(result->getStyle()==source.getStyle()); CHECK(result->getText()==source.getText());
+        REQUIRE(result->getDimStyleOverride()); REQUIRE(source.getDimStyleOverride());
+        CHECK(result->getDimStyleOverride()!=source.getDimStyleOverride());
+        CHECK(result->getDimStyleOverride()->extensionLine()->lineTypeFirstRaw()=="OverrideDash");
+        REQUIRE(result->count()==childCount);
+        CHECK(result->getMin()==oldMin+RS_Vector(4,8)); CHECK(result->getMax()==oldMax+RS_Vector(4,8));
+        RS_MText* copiedText=nullptr; LC_DimArrow* copiedArrow=nullptr;
+        for (int i=0;i<source.count();++i) {
+            auto* before=source.entityAt(i); auto* after=result->entityAt(i);
+            REQUIRE(before); REQUIRE(after);
+            CHECK(typeid(*before)==typeid(*after));
+            CHECK(after->getParent()==result.get());
+            CHECK(after->getPen(false)==before->getPen(false));
+            if (!copiedText) copiedText=dynamic_cast<RS_MText*>(after);
+            if (!copiedArrow) copiedArrow=dynamic_cast<LC_DimArrow*>(after);
+        }
+        REQUIRE(copiedText); REQUIRE(copiedArrow);
+        auto* copiedCustom=dynamic_cast<LC_ArrowHeadClosed*>(result->entityAt(result->count()-1)); REQUIRE(copiedCustom);
+        const auto copiedPrimitives=copiedCustom->exportPrimitives(); REQUIRE(copiedPrimitives.size()==1);
+        const auto* copiedSolid=dynamic_cast<const RS_Solid*>(copiedPrimitives.front().get()); REQUIRE(copiedSolid);
+        for (int i=0;i<3;++i) CHECK(copiedSolid->getCorner(i)==customSolid->getCorner(i)+RS_Vector(4,8));
+        CHECK(copiedText->getInsertionPoint()==textPosition+RS_Vector(4,8));
+        CHECK(copiedArrow->getPosition()==arrowPosition+RS_Vector(4,8));
+        CHECK(copiedArrow->getDimLinePoint()==arrowEnd+RS_Vector(4,8));
+        CHECK(copiedArrow->getMin()==arrowMin+RS_Vector(4,8));
+        CHECK(copiedArrow->getMax()==arrowMax+RS_Vector(4,8));
+        CHECK(source.getDefinitionPoint()==RS_Vector(100,200));
+        CHECK(text->getInsertionPoint()==textPosition);
+        CHECK(arrow->getPosition()==arrowPosition);
+        CHECK(source.cloneRetainedTranslated({0,0}));
+        graphic.setFlag(RS2::FlagDeleted);
+        CHECK_FALSE(source.cloneRetainedTranslated({4,8}));
+        CHECK_FALSE(source.getFlag(RS2::FlagDeleted));
+        graphic.delFlag(RS2::FlagDeleted);
+        auto* savedParent=source.getParent(); source.setParent(&source);
+        CHECK_FALSE(source.cloneRetainedTranslated({4,8}));
+        source.setParent(savedParent);
+#if defined(FE_TONEAREST) && defined(FE_DOWNWARD)
+        {
+            struct Restore { int mode=std::fegetround(); ~Restore() { if (mode!=-1) std::fesetround(mode); } } restore;
+            if (restore.mode!=-1 && std::fesetround(FE_DOWNWARD)==0) {
+                CHECK_FALSE(source.cloneRetainedTranslated({4,8}));
+                CHECK(source.getDefinitionPoint()==RS_Vector(100,200));
+            }
+        }
+#endif
+        auto* tinyArrow=static_cast<LC_ArrowHeadClosed*>(customArrow->clone());
+        tinyArrow->setParent(&source); tinyArrow->scale({0,0},{1.,1e-12}); source.addEntity(tinyArrow);
+        CHECK(source.cloneRetainedTranslated({0,0}));
+        CHECK_FALSE(source.cloneRetainedTranslated({0,.1}));
+        CHECK(source.removeEntity(tinyArrow));
+        auto* invalidLine=new RS_Line(&source,{1,1},{2,2});
+        RS_Insert empty(nullptr, RS_InsertData{}); empty.calculateBorders();
+        REQUIRE_FALSE(empty.getMin().valid); REQUIRE_FALSE(empty.getMax().valid);
+        static_cast<RS_Entity&>(*invalidLine)=static_cast<const RS_Entity&>(empty);
+        invalidLine->setParent(&source); invalidLine->setLayer(static_cast<RS_Layer*>(nullptr));
+        source.addEntity(invalidLine);
+        CHECK_FALSE(source.cloneRetainedTranslated({0,0}));
+        CHECK_FALSE(source.cloneRetainedTranslated({4,8}));
+        CHECK_FALSE(invalidLine->getMin().valid); CHECK_FALSE(invalidLine->getMax().valid);
+        CHECK(invalidLine->getStartpoint()==RS_Vector(1,1));
+        CHECK(source.removeEntity(invalidLine));
+        auto* style=source.getDimStyleOverride(); REQUIRE(style);
+        const auto oldStyleName=style->extensionLine()->lineTypeFirstRaw();
+        style->extensionLine()->setLineTypeFirst(QString(1048577, QLatin1Char('x')));
+        CHECK_FALSE(source.cloneRetainedTranslated({4,8}));
+        CHECK(style->extensionLine()->lineTypeFirstRaw().size()==1048577);
+        style->extensionLine()->setLineTypeFirst(oldStyleName);
+        RS_Insert* sourceGlyph=nullptr;
+        std::vector<RS_Entity*> glyphPending{text};
+        while (!glyphPending.empty()&&!sourceGlyph) {
+            auto* entity=glyphPending.back(); glyphPending.pop_back();
+            sourceGlyph=dynamic_cast<RS_Insert*>(entity);
+            if (auto* c=dynamic_cast<RS_EntityContainer*>(entity))
+                for (auto* nested:*c) if (nested) glyphPending.push_back(nested);
+        }
+        REQUIRE(sourceGlyph);
+        auto* tiny=new RS_Line(sourceGlyph,{0,0},{1e-200,0}); sourceGlyph->addEntity(tiny);
+        CHECK_FALSE(source.cloneRetainedTranslated({.1,0}));
+        CHECK(tiny->getEndpoint()==RS_Vector(1e-200,0));
+        CHECK(sourceGlyph->removeEntity(tiny));
+        CHECK_FALSE(source.cloneRetainedTranslated({0,0,1}));
+        CHECK_FALSE(source.cloneRetainedTranslated({1e308,0}));
+        const auto savedFirst=source.getExtensionPoint1(), savedSecond=source.getExtensionPoint2();
+        source.setExtensionPoint1({1,0}); source.setExtensionPoint2({1.+1e-12,0});
+        const auto tinyMeasurement=source.getMeasuredValue(); REQUIRE(tinyMeasurement);
+        CHECK_FALSE(source.cloneRetainedTranslated({1e4,0}));
+        REQUIRE(source.getMeasuredValue()); CHECK(*source.getMeasuredValue()==*tinyMeasurement);
+        CHECK(source.getMeasurement()==measure);
+        source.setExtensionPoint1(savedFirst); source.setExtensionPoint2(savedSecond);
+        auto* secondLabel=static_cast<RS_MText*>(text->clone());
+        secondLabel->setParent(&source); source.addEntity(secondLabel);
+        CHECK_FALSE(source.cloneRetainedTranslated({4,8})); // one label until shared text budget
+        CHECK(source.removeEntity(secondLabel));
+        auto* unknown=new RS_Insert(&source,RS_InsertData{}); source.addEntity(unknown);
+        CHECK_FALSE(source.cloneRetainedTranslated({4,8}));
+        CHECK(source.entityAt(source.count()-1)==unknown);
+    }
+    REQUIRE(result);
+    REQUIRE(result->getDimStyleOverride());
+    CHECK(result->getDimStyleOverride()->extensionLine()->lineTypeFirstRaw()=="OverrideDash");
+    CHECK(result->getMeasurement()==retainedMeasurement);
+    CHECK(result->getDefinitionPoint()==RS_Vector(104,208));
+    RS_Insert* glyph=nullptr;
+    std::vector<RS_Entity*> pending{result.get()};
+    while (!pending.empty()&&!glyph) {
+        auto* entity=pending.back(); pending.pop_back();
+        glyph=dynamic_cast<RS_Insert*>(entity);
+        if (auto* container=dynamic_cast<RS_EntityContainer*>(entity))
+            for (auto* child:*container) if (child) pending.push_back(child);
+    }
+    REQUIRE(glyph); REQUIRE(glyph->getBlockForInsert()); CHECK(glyph->tryRefresh());
 }
 
 TEST_CASE("MText clones preserve retained glyph parent relationships",

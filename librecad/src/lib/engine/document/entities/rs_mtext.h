@@ -158,7 +158,9 @@ public:
      *  Returns null for borrowed, unsupported or over-budget trees. This does
      *  not stage transforms or transfer drawing layers and styles. The root
      *  is detached; explicit layers and unresolved resource/ownership handles
-     *  anywhere in the retained tree are refused.
+     *  anywhere in the retained tree are refused. Deleted or cyclic source
+     *  ancestors are refused; source ancestors and font lists must stay alive
+     *  for the duration of the call.
      *  Raw pen fields are retained, but appearance inherited from the original
      *  root's parent (including pen and layer) is not. The caller must resolve
      *  or transfer those attributes and styles before relying on that appearance.
@@ -184,6 +186,10 @@ public:
      * transferred. Rotation, scaling and nonzero Z are not supported here.
      */
     [[nodiscard]] std::unique_ptr<RS_MText> cloneWithOwnedGlyphSourcesTranslated(const RS_Vector& offset) const;
+    /** As above, additionally limiting each addition's absolute rounding error.
+     * The supplied limit must be finite and nonnegative. */
+    [[nodiscard]] std::unique_ptr<RS_MText> cloneWithOwnedGlyphSourcesTranslated(const RS_Vector& offset,
+                                                                                double maximumAdditionError) const;
 
 
     /**	@return RS2::EntityText */

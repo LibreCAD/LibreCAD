@@ -27,7 +27,31 @@
 #include "rs_dimaligned.h"
 
 #include <iostream>
+#include <algorithm>
+#include <cfenv>
+#include <cfloat>
+#include <limits>
+#include <memory>
+#include <stdexcept>
+#include <typeinfo>
+#include <unordered_set>
 
+#include "rs_arc.h"
+#include "rs_circle.h"
+#include "rs_point.h"
+#include "rs_mtext.h"
+#include "lc_dimarrowblockpoly.h"
+#include "lc_arrow_box.h"
+#include "lc_arrow_circle.h"
+#include "lc_arrow_datum.h"
+#include "lc_arrow_dot.h"
+#include "lc_arrow_headclosed.h"
+#include "lc_arrow_headclosed2.h"
+#include "lc_arrow_headclosed_blank.h"
+#include "lc_arrow_headopen.h"
+#include "lc_arrow_integral.h"
+#include "lc_arrow_none.h"
+#include "lc_arrow_tick.h"
 #include "rs_constructionline.h"
 #include "rs_debug.h"
 #include "rs_graphic.h"
@@ -75,6 +99,284 @@ RS_DimAligned::RS_DimAligned(const RS_DimAligned& other)
 RS_Entity* RS_DimAligned::clone() const {
     const auto d = new RS_DimAligned(*this);
     return d;
+}
+
+RS_DimAligned::RS_DimAligned(const RS_DimAligned& other, bool copyChildren)
+    : RS_Dimension(other, copyChildren), m_dimAlignedData(other.m_dimAlignedData) {}
+
+std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(const RS_Vector& offset) const {
+#if defined(__FAST_MATH__) || defined(_M_FP_FAST) || \
+    (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0) || \
+    !defined(FLT_EVAL_METHOD) || FLT_EVAL_METHOD != 0
+    return {};
+#endif
+#if defined(FE_TONEAREST)
+    if (!std::numeric_limits<double>::is_iec559 || std::numeric_limits<double>::radix != 2 ||
+        std::numeric_limits<double>::digits != 53 || std::fegetround() != FE_TONEAREST) return {};
+#else
+    return {};
+#endif
+    if (typeid(*this) != typeid(RS_DimAligned) || !isOwner() || !offset.valid || offset.z != 0. ||
+        !std::isfinite(offset.x) || !std::isfinite(offset.y) || !std::isfinite(offset.z) || size() > 65536) return {};
+    try {
+        // Detaching must not resurrect an entity whose source ancestor is in
+        // the undo list. Bound the walk and reject parent cycles explicitly.
+        std::unordered_set<const RS_Entity*> ancestors;
+        for (const RS_Entity* ancestor=this; ancestor; ancestor=ancestor->getParent()) {
+            if (ancestors.size()>=256 || !ancestors.insert(ancestor).second ||
+                ancestor->getFlag(RS2::FlagDeleted)) return {};
+        }
+        const auto admit = [](const RS_Entity& e) {
+            return !e.getFlag(RS2::FlagDeleted) && !e.getLayer(false) && e.getDrwExtData().empty() &&
+                e.reactorHandles().empty() && !e.materialHandle() && !e.plotStyleHandle() && !e.shadowHandle() &&
+                !e.fullVisualStyleHandle() && !e.faceVisualStyleHandle() && !e.edgeVisualStyleHandle() &&
+                !e.xDictHandle() && !e.sourceHandle() && !e.ownerLineage() && e.userDefVarCount() == 0;
+        };
+        if (!admit(*this) || !std::isfinite(m_dimGenericData.angle) ||
+            !std::isfinite(m_dimGenericData.horizontalAxisDirection) ||
+            !std::isfinite(m_dimGenericData.lineSpacingFactor) || !std::isfinite(m_dimMeasurement)) return {};
+        // LC_DimStyle::copyTo copies these eleven QString fields; its cached
+        // TextPattern objects are not copied, and it has no dynamic vectors.
+        // Charge all copied code units before the override's deep copy.
+        constexpr std::size_t maxStyleUnits=1048576;
+        std::size_t styleUnits=0;
+        const auto chargeString=[&](const QString& value) {
+            const auto count=static_cast<std::size_t>(value.size());
+            if (count>maxStyleUnits-styleUnits) return false;
+            styleUnits+=count; return true;
+        };
+        if (!chargeString(m_dimGenericData.text)||!chargeString(m_dimGenericData.style)) return {};
+        if (const auto* style=getDimStyleOverride()) {
+            if (!chargeString(style->getName()) || !chargeString(style->text()->style()) ||
+                !chargeString(style->dimensionLine()->lineTypeName()) ||
+                !chargeString(style->extensionLine()->lineTypeFirstRaw()) ||
+                !chargeString(style->extensionLine()->lineTypeSecondRaw()) ||
+                !chargeString(style->arrowhead()->sameBlockName()) ||
+                !chargeString(style->arrowhead()->arrowHeadBlockNameFirst()) ||
+                !chargeString(style->arrowhead()->arrowHeadBlockNameSecond()) ||
+                !chargeString(style->leader()->arrowBlockName()) ||
+                !chargeString(style->linearFormat()->altPrefixOrSuffix()) ||
+                !chargeString(style->linearFormat()->prefixOrSuffix())) return {};
+        }
+        const auto lo = getMin(), hi = getMax();
+        if (!lo.valid || !hi.valid || !std::isfinite(lo.x) || !std::isfinite(lo.y) ||
+            !std::isfinite(hi.x) || !std::isfinite(hi.y) || lo.x > hi.x || lo.y > hi.y) return {};
+        double scale = std::max(hi.x-lo.x, hi.y-lo.y);
+        if (!std::isfinite(scale)) return {};
+        const auto isArrow = [](const RS_Entity& e) {
+            const auto& t=typeid(e);
+            return t==typeid(LC_ArrowBox) || t==typeid(LC_ArrowCircle) || t==typeid(LC_ArrowDatum) ||
+                t==typeid(LC_ArrowDot) || t==typeid(LC_ArrowHeadClosed) || t==typeid(LC_ArrowHeadClosed2) ||
+                t==typeid(LC_ArrowHeadClosedBlank) || t==typeid(LC_ArrowHeadOpen) ||
+                t==typeid(LC_ArrowIntegral) || t==typeid(LC_ArrowNone) || t==typeid(LC_ArrowTick);
+        };
+        std::size_t remainingVertices=65536;
+        std::size_t remainingNodes=65536-size();
+        const auto scanTextFeatures = [&](const RS_MText& text) {
+            struct Item { const RS_Entity* entity; unsigned depth; };
+            std::vector<Item> pending;
+            std::unordered_set<const RS_Entity*> seen;
+            if (!text.isOwner() || text.size()>remainingNodes) return false;
+            seen.insert(&text);
+            for (const auto* child:text) pending.push_back({child,1});
+            while (!pending.empty()) {
+                const auto item=pending.back(); pending.pop_back();
+                if (!item.entity || item.depth>256 || !remainingNodes || !seen.insert(item.entity).second) return false;
+                --remainingNodes;
+                const auto& t=typeid(*item.entity);
+                if (t==typeid(RS_Line)) {
+                    const auto& line=static_cast<const RS_Line&>(*item.entity);
+                    const auto a=line.getStartpoint(), b=line.getEndpoint();
+                    const double dx=std::abs(b.x-a.x), dy=std::abs(b.y-a.y);
+                    if (!a.valid||!b.valid||!std::isfinite(dx)||!std::isfinite(dy)) return false;
+                    scale=std::min(scale,std::max(dx,dy));
+                } else if (t==typeid(RS_Arc)) {
+                    const double radius=static_cast<const RS_Arc&>(*item.entity).getRadius();
+                    if (!std::isfinite(radius)||radius<0.) return false;
+                    scale=std::min(scale,radius);
+                } else if (t==typeid(RS_Circle)) {
+                    const double radius=static_cast<const RS_Circle&>(*item.entity).getRadius();
+                    if (!std::isfinite(radius)||radius<0.) return false;
+                    scale=std::min(scale,radius);
+                } else if (t==typeid(RS_Point)) scale=0.;
+                if (const auto* c=dynamic_cast<const RS_EntityContainer*>(item.entity)) {
+                    if (!c->isOwner() || pending.size()>remainingNodes || c->size()>remainingNodes-pending.size()) return false;
+                    for (const auto* child:*c) pending.push_back({child,item.depth+1});
+                }
+            }
+            return true;
+        };
+        bool hasText=false;
+        for (const auto* child : *this) {
+            if (!child || child->getParent() != this || !admit(*child)) return {};
+            const auto& type = typeid(*child);
+            if (type == typeid(RS_Line)) {
+                const auto& line = static_cast<const RS_Line&>(*child);
+                const auto a=line.getStartpoint(), b=line.getEndpoint();
+                const double dx=std::abs(b.x-a.x), dy=std::abs(b.y-a.y);
+                if (!a.valid || !b.valid || !std::isfinite(dx) || !std::isfinite(dy)) return {};
+                scale=std::min(scale,std::max(dx,dy));
+            } else if (type == typeid(RS_Arc)) {
+                const double radius=static_cast<const RS_Arc&>(*child).getRadius();
+                if (!std::isfinite(radius) || radius<0.) return {};
+                scale=std::min(scale,radius);
+            } else if (type == typeid(RS_Circle)) {
+                const double radius=static_cast<const RS_Circle&>(*child).getRadius();
+                if (!std::isfinite(radius) || radius<0.) return {};
+                scale=std::min(scale,radius);
+            } else if (type == typeid(RS_Point)) scale=0.;
+            else if (isArrow(*child)) {
+                const auto* arrow=dynamic_cast<const LC_DimArrowPoly*>(child);
+                if (!arrow || !std::isfinite(arrow->getArrowSize()) || arrow->getArrowSize()<0. ||
+                    !std::isfinite(arrow->getAngle()) || arrow->m_vertices.size()>16 ||
+                    arrow->m_vertices.size()>remainingVertices) return {};
+                remainingVertices-=arrow->m_vertices.size();
+                scale=std::min(scale,arrow->getArrowSize());
+                // Built-ins have at most seven vertices. Bound every distinct
+                // retained arrow anchor separation so highly nonuniform prior
+                // transforms cannot hide tiny edges behind nominal size.
+                std::vector<RS_Vector> anchors=arrow->m_vertices;
+                anchors.push_back(arrow->m_position); anchors.push_back(arrow->m_dimLinePoint);
+                for (const auto& a:anchors)
+                    if (!a.valid||!std::isfinite(a.x)||!std::isfinite(a.y)||!std::isfinite(a.z)) return {};
+                for (std::size_t i=0;i<anchors.size();++i) for (std::size_t j=i+1;j<anchors.size();++j) {
+                    const auto& a=anchors[i]; const auto& b=anchors[j];
+                    if (a.x==b.x&&a.y==b.y&&a.z==b.z) continue;
+                    const double dx=std::abs(a.x-b.x),dy=std::abs(a.y-b.y);
+                    if (!std::isfinite(dx)||!std::isfinite(dy)) return {};
+                    scale=std::min(scale,std::max(dx,dy));
+                }
+                if (type==typeid(LC_ArrowCircle)) scale=std::min(scale,arrow->getArrowSize()*.25);
+                if (type==typeid(LC_ArrowDot)) scale=std::min(scale,arrow->getArrowSize()*.1);
+            } else if (type == typeid(RS_MText)) {
+                // The text helper has its own node/source-list budget. Until
+                // it accepts a shared dimension-wide budget, allow one label.
+                if (hasText || !scanTextFeatures(static_cast<const RS_MText&>(*child))) return {};
+                hasText=true;
+            } else return {};
+        }
+        // Definition points can intentionally be stale relative to the cache.
+        // Include their separations so a wide display cannot hide distortion
+        // of a tiny measured span.
+        const auto definition=getDefinitionPoint(), text=getMiddleOfText();
+        const auto first=getExtensionPoint1(), second=getExtensionPoint2();
+        const RS_Vector points[]{definition,text,first,second};
+        for (const auto& p:points)
+            if (!p.valid||!std::isfinite(p.x)||!std::isfinite(p.y)||!std::isfinite(p.z)) return {};
+        for (std::size_t i=0;i<4;++i) for (std::size_t j=i+1;j<4;++j) {
+            const auto& a=points[i]; const auto& b=points[j];
+            if (a.x==b.x&&a.y==b.y&&a.z==b.z) continue;
+            const double dx=std::abs(a.x-b.x),dy=std::abs(a.y-b.y);
+            if (!std::isfinite(dx)||!std::isfinite(dy)) return {};
+            scale=std::min(scale,std::max(dx,dy));
+        }
+        const double bound=256.*std::numeric_limits<double>::epsilon()*scale;
+        const auto added=[&](double x,double d) {
+            const double sum=x+d, b=sum-x;
+            if (!std::isfinite(sum)||!std::isfinite(b)) return false;
+            const double err=(x-(sum-b))+(d-b);
+            return std::isfinite(err)&&std::abs(err)<=bound;
+        };
+        const auto point=[&](const RS_Vector& v) {
+            return v.valid&&std::isfinite(v.x)&&std::isfinite(v.y)&&std::isfinite(v.z)&&added(v.x,offset.x)&&added(v.y,offset.y);
+        };
+        const auto bounds=[&](const RS_Entity& e) {
+            const auto a=e.getMin(),b=e.getMax();
+            if (!a.valid && !b.valid) return true;
+            return point(a)&&point(b)&&a.x<=b.x&&a.y<=b.y&&
+                (a.x==b.x||a.x+offset.x!=b.x+offset.x)&&
+                (a.y==b.y||a.y+offset.y!=b.y+offset.y);
+        };
+        if (!point(definition)||!point(text)||!point(first)||!point(second)||!bounds(*this)) return {};
+        for (std::size_t i=0;i<4;++i) for (std::size_t j=i+1;j<4;++j) {
+            const auto& a=points[i]; const auto& b=points[j];
+            if ((a.x!=b.x||a.y!=b.y||a.z!=b.z) &&
+                a.x+offset.x==b.x+offset.x && a.y+offset.y==b.y+offset.y && a.z==b.z) return {};
+        }
+        const bool identity=offset.x==0. && offset.y==0.;
+        auto result=std::unique_ptr<RS_DimAligned>(new RS_DimAligned(*this,false));
+        result->setParent(nullptr);
+        if (!identity) {
+            result->setDefinitionPoint(definition+offset); result->setMiddleOfText(text+offset);
+            result->setExtensionPoint1(first+offset); result->setExtensionPoint2(second+offset);
+        }
+        const bool autoBorders=result->getAutoUpdateBorders();
+        result->setAutoUpdateBorders(false);
+        for (const auto* child : *this) {
+            if (!bounds(*child)) return {};
+            const auto& type=typeid(*child);
+            std::unique_ptr<RS_Entity> clone;
+            if (type==typeid(RS_MText)) {
+                clone=static_cast<const RS_MText*>(child)->cloneWithOwnedGlyphSourcesTranslated(offset,bound);
+            } else {
+                clone.reset(child->clone());
+                if (!clone || typeid(*clone)!=type) return {};
+                if (type==typeid(RS_Line)) {
+                    if (!clone->getMin().valid || !clone->getMax().valid) return {};
+                    auto& line=static_cast<RS_Line&>(*clone);
+                    if (!point(line.getStartpoint())||!point(line.getEndpoint())||!std::isfinite(line.getLength())||line.getLength()<0.) return {};
+                    if (!identity) line.move(offset);
+                } else if (type==typeid(RS_Arc)) {
+                    if (!clone->getMin().valid || !clone->getMax().valid) return {};
+                    auto& arc=static_cast<RS_Arc&>(*clone);
+                    if (!point(arc.m_data.center)||!point(arc.m_startPoint)||!point(arc.m_endPoint)||
+                        !point(arc.m_middlePoint)||!std::isfinite(arc.m_data.radius)||arc.m_data.radius<0.||
+                    !std::isfinite(arc.m_data.angle1)||!std::isfinite(arc.m_data.angle2)||
+                    !std::isfinite(arc.m_data.startAngleDegrees)||!std::isfinite(arc.m_data.otherAngleDegrees)||
+                    !std::isfinite(arc.m_data.angularLength)||!std::isfinite(arc.getLength())) return {};
+                    if (!identity) {
+                        arc.m_data.center+=offset; arc.m_startPoint+=offset; arc.m_endPoint+=offset;
+                        arc.m_middlePoint+=offset; arc.moveBorders(offset);
+                    }
+                } else if (type==typeid(RS_Circle)) {
+                    if (!clone->getMin().valid || !clone->getMax().valid) return {};
+                    auto& circle=static_cast<RS_Circle&>(*clone);
+                    if (!point(circle.getCenter()) || !std::isfinite(circle.getRadius())) return {};
+                    if (!identity) circle.move(offset);
+                } else if (type==typeid(RS_Point)) {
+                    auto& pt=static_cast<RS_Point&>(*clone);
+                    const auto pos=pt.getPos(), lo=pt.getMin(), hi=pt.getMax();
+                    if (!point(pos) || !lo.valid || !hi.valid || lo.x!=pos.x || lo.y!=pos.y || lo.z!=pos.z ||
+                        hi.x!=pos.x || hi.y!=pos.y || hi.z!=pos.z) return {};
+                    if (!identity) pt.move(offset);
+                } else if (isArrow(*clone)) {
+                    auto& arrow=static_cast<LC_DimArrowPoly&>(*clone);
+                    if (!point(arrow.m_position)||!point(arrow.m_dimLinePoint)) return {};
+                    struct ArrowPoint { RS_Vector before, after; };
+                    std::vector<ArrowPoint> points;
+                    points.reserve(arrow.m_vertices.size()+2);
+                    points.push_back({arrow.m_position,arrow.m_position+offset});
+                    points.push_back({arrow.m_dimLinePoint,arrow.m_dimLinePoint+offset});
+                    for (const auto& vertex:arrow.m_vertices) {
+                        if (!point(vertex)) return {};
+                        points.push_back({vertex,vertex+offset});
+                    }
+                    const auto less=[](const ArrowPoint& a,const ArrowPoint& b) {
+                        if (a.after.x!=b.after.x) return a.after.x<b.after.x;
+                        if (a.after.y!=b.after.y) return a.after.y<b.after.y;
+                        return a.after.z<b.after.z;
+                    };
+                    std::sort(points.begin(),points.end(),less);
+                    for (std::size_t i=1;i<points.size();++i) {
+                        const auto& a=points[i-1]; const auto& b=points[i];
+                        if (a.after.x==b.after.x&&a.after.y==b.after.y&&a.after.z==b.after.z&&
+                            (a.before.x!=b.before.x||a.before.y!=b.before.y||a.before.z!=b.before.z)) return {};
+                    }
+                    if (!identity) {
+                        arrow.m_position+=offset; arrow.m_dimLinePoint+=offset;
+                        for (auto& vertex:arrow.m_vertices) vertex+=offset;
+                        if (arrow.getMin().valid && arrow.getMax().valid) arrow.moveBorders(offset);
+                    }
+                } else return {};
+            }
+            if (!clone) return {};
+            clone->setParent(result.get()); result->addEntity(clone.get()); clone.release();
+        }
+        result->setAutoUpdateBorders(autoBorders);
+        if (!identity) result->moveBorders(offset);
+        return result;
+    } catch (const std::bad_alloc&) { return {}; }
+      catch (const std::length_error&) { return {}; }
 }
 
 RS_VectorSolutions RS_DimAligned::getRefPoints() const {

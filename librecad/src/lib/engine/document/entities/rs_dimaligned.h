@@ -67,6 +67,21 @@ public:
     RS_DimAligned(RS_EntityContainer* parent, const RS_DimensionData& d, const RS_DimAlignedData& ed);
     RS_DimAligned(const RS_DimAligned& other);
     RS_Entity* clone() const override;
+    /** Stage an isolated retained-cache XY translation without regeneration.
+     * Exact RS_DimAligned and supported exact children only; explicit layers,
+     * external handles, deleted/cyclic ancestors, unsupported math modes and
+     * unrepresentable data refuse. Source ancestors must stay alive during the
+     * call. Ordinary clone semantics clear transient selection/highlight flags.
+     * Requires strict binary64 round-to-nearest. Addition residual is bounded by
+     * 256 epsilons times the smallest root/primitive/arrow-anchor XY feature;
+     * zero-size features require exact additions. Different children can merge
+     * within that budget, so whole-display topology is not certified. Cached
+     * line lengths, arrow vertices and stale stored bounds are retained.
+     * The caller must transfer named styles and inherited resources separately.
+     * One MText label is admitted until shared source-list budgets exist; copied
+     * style strings, cached nodes and built-in arrow vertices have explicit caps.
+     */
+    [[nodiscard]] std::unique_ptr<RS_DimAligned> cloneRetainedTranslated(const RS_Vector& offset) const;
 
     /**	@return RS2::EntityDimAligned */
     RS2::EntityType rtti() const override {
@@ -101,6 +116,8 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const RS_DimAligned& d);
     void getDimPoints(RS_Vector& dimP1, RS_Vector& dimP2) const;
 
+private:
+    RS_DimAligned(const RS_DimAligned& other, bool copyChildren);
 protected:
     double doGetDistanceToPoint(const RS_Vector& coord, RS_Entity** entity, RS2::ResolveLevel level, double solidDist) const override;
 private:

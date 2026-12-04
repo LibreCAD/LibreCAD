@@ -454,6 +454,13 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSources() const {
     // copying happens only after a bounded, owned-tree preflight; no source
     // or global font list is mutated.
     try {
+        // A detached clone must not resurrect content hidden by an undone
+        // ancestor. Bound the source-parent walk and reject cycles.
+        std::unordered_set<const RS_Entity*> ancestors;
+        for (const RS_Entity* ancestor=this; ancestor; ancestor=ancestor->getParent()) {
+            if (ancestors.size()>=256 || !ancestors.insert(ancestor).second ||
+                ancestor->getFlag(RS2::FlagDeleted)) return {};
+        }
         constexpr std::size_t maxNodes = 65536;
         constexpr unsigned maxDepth = 256;
         constexpr std::size_t maxCopiedTextUnits = 1048576;
@@ -662,6 +669,12 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSources() const {
 }
 
 std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSourcesTranslated(const RS_Vector& offset) const {
+    return cloneWithOwnedGlyphSourcesTranslated(offset, std::numeric_limits<double>::max());
+}
+
+std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSourcesTranslated(const RS_Vector& offset,
+                                                                         double maximumAdditionError) const {
+    if (!std::isfinite(maximumAdditionError) || maximumAdditionError < 0.) return {};
     // The twoSum residual used below assumes strict IEEE binary64 operations
     // with rounding to nearest. Refuse known reassociation/finite-only modes
     // and excess intermediate precision rather than weakening the bound.
@@ -724,7 +737,8 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSourcesTranslated(const R
         // Bound every addition by the smallest local feature, never by the
         // world-space origin. twoSum exposes the exact rounding residual even
         // where long double has the same precision as double.
-        const double errorBound = 256. * std::numeric_limits<double>::epsilon() * localScale;
+        const double errorBound = std::min(maximumAdditionError,
+                                           256. * std::numeric_limits<double>::epsilon() * localScale);
         const auto addAdmitted = [&](double value, double displacement) {
             const double sum = value + displacement;
             if (!std::isfinite(sum)) return false;
