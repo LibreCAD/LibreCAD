@@ -15258,8 +15258,11 @@ bool DRW_Hatch::encodeDwgBoundaryData(DRW::Version version, dwgBufferW *buf,
                             DRW_Coord f2{fp->x, fp->y, 0.0};
                             buf->put2RawDouble(f2);
                         }
-                        buf->put2RawDouble(sp->tgStart);
-                        buf->put2RawDouble(sp->tgEnd);
+                        // Fit tangents are present only when fit points are present.
+                        if (!sp->fitlist.empty()) {
+                            buf->put2RawDouble(sp->tgStart);
+                            buf->put2RawDouble(sp->tgEnd);
+                        }
                     }
                 } else {
                     return false;

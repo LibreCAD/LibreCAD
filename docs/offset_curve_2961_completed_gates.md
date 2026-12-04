@@ -356,6 +356,8 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 
 | `fa5b5b1c1eb8bb51db54b831d2d69b7014b6c1db` | `3b87b1de8d8ab226b3031616ef39644351d34412` | Register spline component regressions in CI | 26/63 (41.3%) | 7/21 (33.3%) |
 
+| `836617050874137ec92876bc20a3ae8623278700` | `fa5b5b1c1eb8bb51db54b831d2d69b7014b6c1db` | Preserve near-unit hatch spline weights | 26/63 (41.3%) | 7/21 (33.3%) |
+
 ## Earlier progress procedure (superseded)
 
 This historical text is preserved for provenance only. Its example template contains old denominators; use the active plan's current vector and instructions.

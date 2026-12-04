@@ -33,10 +33,10 @@ the product as implemented. The numbered gates track the remaining work.
 
 | Snapshot | Verified revision | Role |
 | --- | --- | --- |
-| Current code and test candidate | `fa5b5b1c1eb8bb51db54b831d2d69b7014b6c1db` | Published component regressions in CI and component-aware Explode after deferred spline retirement, dimension staging and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
+| Current code and test candidate | `836617050874137ec92876bc20a3ae8623278700` | Published hatch spline weight precision and component-aware Explode after deferred spline retirement, dimension staging and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
 
 
-The latest published plan-entry head was `fa5b5b1c1eb8bb51db54b831d2d69b7014b6c1db`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
+The latest published plan-entry head was `836617050874137ec92876bc20a3ae8623278700`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
 
 The machine-readable validation inventory is preserved in the separate
 [inventory fixture][inventory]. The local inventory runner defaults to this
@@ -277,7 +277,7 @@ commit and receipt fields.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the current published code/test candidate is `fa5b5b1c1eb8bb51db54b831d2d69b7014b6c1db`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the current published code/test candidate is `836617050874137ec92876bc20a3ae8623278700`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
 | B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b and A3.a are qualified; record A1.b/c before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
@@ -622,7 +622,7 @@ Release and sanitizer CTest logs SHA-256
 `220cbc247da123e9d94ad1c04b8c1a41c5b5a9f5b5f035b0535ec176cf75a116`.
 Linux and Windows CI outcomes for the final candidate remain under F2.
 
-**Hatch spline export precision and import handoff:** The current candidate
+**Hatch spline export precision and import handoff:** `836617050874137ec92876bc20a3ae8623278700`
 preserves every non-unit rational weight and writes hatch spline values with
 binary64 round-trip precision. Degree-2 and degree-3 periodic hatch cases check
 near-unit values in DXF 2000/2018 records and raw DWG 2000/2018 spline edges.
@@ -647,9 +647,39 @@ closed seams, rational and polynomial boundaries, multiple loops, DXF/DWG file
 round trips, independent readers, undo and nested owners. A valid spline-plus-line
 hatch moved by `1e16` currently leaves the spline in place while the line moves
 (proof log `49dbefd0716d3dba3c7bd36b2538736769caebebc845cd4a71dd02a47fa0eb26`),
-so the exact-import prototype is not safe to ship. DWG 2010+ spline fit-tangent
-record alignment also requires a separate fix and file-level qualification.
+so the exact-import prototype is not safe to ship. The current DWG writer correction emits fit tangents only when fit points are
+present. Its 2010/2013/2018 raw matrix checks zero and nonzero fit data,
+weights, the following line and post-loop fields (192 assertions); a real-file
+spline-plus-line reopen test passes 37 assertions. Both cases pass in Release
+and ASan/UBSan, as does the registered hatch CTest (1/1 each; leak detection
+disabled). Release raw/file/hatch log SHA-256
+`ae74c103d80c6f36888b9697da600bf4205080424330afbbf056e2b831747476`,
+`10587b43de08cb892459afb8e0fa0a057863f28f51f8d39a92ab28b37bc62f26`,
+`7f9abe81b880505e99176cda80b0db77588ec9958aaa79ae2d2b7685d383c2c0`;
+sanitizer logs `0645c3e817315cc82a566755f578583a0abfbf6769b52c327e57c5c20a8d2a20`,
+`3aef55c50676af94a9c8efbd55be3ebada05ea1913978818b0dcb5c92805130c`,
+`59d5bcb52e40e5b6dbfeac89cd00ba25949ebb279a2ca2f85f468ae9ce3b2308`.
+Previously malformed files and independent-reader interoperability remain open.
 These findings close no additional milestone or cached-dimension step.
+
+A bounded translation slice should add a status-bearing hatch move: admit only
+owned, acyclic, non-aliased supported trees; clone and move on disposable state;
+validate contour, caches and finite bounds; then publish children and associated
+hatch state together before notifying observers. Audit cache and parent ownership,
+clone and allocation failure, and callback deletion before using deferred
+retirement. Hatch cloning retains the live parent while `update()` runs, so
+detaching afterward does not establish isolation; construct a detached deep
+clone or prove equivalent isolation. Staged transforms can partially mutate their
+receiver and are only safe on disposable state; they also return success after
+`update()` without checking the hatch error. Define compatibility for a hatch
+that was already invalid and validate the transformed contour and pattern. The modification clone path already propagates staged
+move/rotate/scale refusal, but direct hatch methods and mirror/stretch need
+separate contracts. Move/rotate actions queue each copy as it succeeds; a later
+refusal may leave earlier copies, while scale stages copies per source. Define
+and test the copy transaction and action feedback separately. Exercise both
+child orders, multiple loops, patterned and solid hatches, zero and aliased
+offsets, nested/borrowed trees, selected descendants, reentry, undo and reopen.
+
 
 **Retained font and refresh boundary:** an isolated translation-only glyph
 prototype retained stale and intentionally hidden display through source/font
