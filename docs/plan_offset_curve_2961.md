@@ -682,14 +682,14 @@ offsets, nested/borrowed trees, selected descendants, reentry, undo and reopen.
 
 
 **Current bounded format-lane failure:** On macOS arm64 Release, the registered
-`librecad_dxf_fast_tests` CTest on the combined code failed: 883 of 893 cases
-passed, seven failed and three skipped; 84,776 of 84,803 assertions passed.
-The five quadratic hatch assertions above account for two failed cases; two
+`librecad_dxf_fast_tests` CTest on the combined code failed: 894 of 902 cases
+passed, five failed and three skipped; 106,408 of 106,430 assertions passed.
+The periodic quadratic slice cleared the five previous hatch failures. Two
 INSERT-expansion coverage cases contribute 18 failures across text, dimensions
 and tolerance types; three text/attribute cases contribute four failures
 (rotated attribute copies, standalone MTEXT rotation and nested attributed
 INSERT Explode). Log SHA-256
-`79a39a1749e9b8deff36f1746ca61472d5e739fc75e5cf7af4edcef22212a099`.
+`6429de8bdc4b255d0871bf65448881d09a653d876e8295dc3919a200d10329cb`.
 The 22 non-hatch assertions reproduce in five focused cases against a saved
 source-equivalent `3b87b1de8d8ab226b3031616ef39644351d34412` Release archive,
 with current compiled test objects; this predates the hatch writer fixes but is
@@ -732,23 +732,34 @@ U3 independent-reader acceptance and F2/F3 final-candidate qualification.
 | H4. Transform and action transaction | Implement isolated staged hatch transformation and atomic publication as described above, with a compatibility policy for existing dense, missing-pattern and disabled-update states. Stage every requested move/rotate/rotate2/moveRotate copy per source before publication; retain successful independent siblings. Test second-copy refusal, both keep-original modes, preview/commit, undo/redo, selection and visible refusal; move must not change relative zero or report success on failure. Treat mirror/stretch separately. |
 | H5. Integration and independent readers | Re-run affected historical spline evidence, full hatch/format and sanitizer tests on the final candidate; cover old and supported DWG versions, prior malformed output, no-DWG builds and independent readers. Record versions, topology/locus, errors and hashes; map external-reader acceptance to U3 and exact-head results/review to F2/F3. |
 
-**Quadratic wrap experiment (unshipped):** An exact canonical periodic,
-unweighted degree-2 source with two repeated wrap controls can be represented
-as a closed `LC_SplinePoints` net without those repeats; sampled loci pass
-9,968 assertions over 3, 4, 5, 8 and 17 controls, cyclic shifts and both
-orientations (log `99d58e418c0c59cf6827ffc40a7efa368fca9d849f4ca845f29fb65fba8b2f1e`).
-The narrow import overlay passes the previous hatch cases but cannot ship as a
-persistence fix: on import and second DXF save the writer emits four controls
-with clamped knots `0,0,0,1,2,2,2` and a periodic flag. An independent
-quadratic evaluation gives an open 40-unit seam; LibreCAD's own reimport masks
-the loss by ignoring those knots (independent proof log
-`0b8e5cdab0fc67bc9d0945ba34b713081bcab59b33c16a1d9ee86331ab61d0c6`).
-Preserve the source net or write a correctly wrapped periodic net, then compare
-raw records and independent loci through at least two DXF/DWG save/reopen
-cycles, including seam, direction, metadata and noncanonical refusal. The
-prototype is `/private/tmp/offset3193-hatch-wrap-proof/filter.patch`
-(SHA-256 `a42aff03b5ba90703a1280d0e44d02eb349cf81fb3f655ae5367cc8b66d8b632`);
-neither the prototype nor same-reader success closes H1 or H3.
+**Periodic quadratic hatch slice:** The current candidate converts the exact
+uniform, planar, nonrational wrapped quadratic net to closed spline points with
+the matching seam, and emits a correctly wrapped uniform net for supported
+closed control-mode spline points. Raw DXF/DWG records and an independent
+exact-rational locus oracle check cyclic shifts, reversed nets, several control
+counts, high-origin input and two saves/reopens. Combined Release and ASan/UBSan
+focused tests each passed 21,627 assertions / nine cases; registered hatch CTest
+passed 1/1 in each configuration (leak detection disabled). Focused/hatch log
+SHA-256: Release `c3364871aca93f3761432db1844b42a28ca852941e7a3902594285c23940290c` /
+`7b96a2997ccea7f24d662951ae81cf45d0e85a227b652c29432a62aa6800cc67`;
+sanitizer `693ef04ef655a00b40bcda65096d3cfc5bfe4b1897b0d525cf2ff7c579df01f0` /
+`1205c1f5fd51d7c4f0ef37a85627cd4add260229e283b88c92765ee9a704c1ce`.
+The existing hatch format selector passed 307 assertions / three cases in each
+configuration. Noncanonical, rational, nonuniform, nonplanar and fit-metadata
+imports retain their previous conversion behavior; source provenance,
+independent readers, all versions and transactional refusal remain under H1–H5.
+This limited slice does not close a hatch outcome.
+
+**Invalid export remains open:** A NaN active spline-point control can make
+hatch validation fail while DXF export silently drops that hatch, reports
+success and replaces the destination; stale cached loops are another entry.
+An unshipped DXF/DWG 2000/2018 prototype preserves a sentinel on refusal, but
+cut-mode active-field selection, R12, borrowed/shared trees and a precise
+resettable save diagnostic require a settled contract and tests before use.
+On failed export surface the geometry reason through `lastError`/FileIO rather
+than claiming a filename error; verify retries, early failures, reentry, undo
+and modified state. Scratch patch SHA-256
+`50921b3c7fa9cd95770aacefc5af0d3b5f8a33b030fa5319c5c8d18e7e1fd4cf`.
 
 A mixed-object Release witness shows why H4 is open: with two `1e16` moves,
 a degree-1 spline accepts the first copy and refuses the second, but the batch
