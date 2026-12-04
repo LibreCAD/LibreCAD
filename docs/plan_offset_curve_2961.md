@@ -732,6 +732,24 @@ U3 independent-reader acceptance and F2/F3 final-candidate qualification.
 | H4. Transform and action transaction | Implement isolated staged hatch transformation and atomic publication as described above, with a compatibility policy for existing dense, missing-pattern and disabled-update states. Stage every requested move/rotate/rotate2/moveRotate copy per source before publication; retain successful independent siblings. Test second-copy refusal, both keep-original modes, preview/commit, undo/redo, selection and visible refusal; move must not change relative zero or report success on failure. Treat mirror/stretch separately. |
 | H5. Integration and independent readers | Re-run affected historical spline evidence, full hatch/format and sanitizer tests on the final candidate; cover old and supported DWG versions, prior malformed output, no-DWG builds and independent readers. Record versions, topology/locus, errors and hashes; map external-reader acceptance to U3 and exact-head results/review to F2/F3. |
 
+**Quadratic wrap experiment (unshipped):** An exact canonical periodic,
+unweighted degree-2 source with two repeated wrap controls can be represented
+as a closed `LC_SplinePoints` net without those repeats; sampled loci pass
+9,968 assertions over 3, 4, 5, 8 and 17 controls, cyclic shifts and both
+orientations (log `99d58e418c0c59cf6827ffc40a7efa368fca9d849f4ca845f29fb65fba8b2f1e`).
+The narrow import overlay passes the previous hatch cases but cannot ship as a
+persistence fix: on import and second DXF save the writer emits four controls
+with clamped knots `0,0,0,1,2,2,2` and a periodic flag. An independent
+quadratic evaluation gives an open 40-unit seam; LibreCAD's own reimport masks
+the loss by ignoring those knots (independent proof log
+`0b8e5cdab0fc67bc9d0945ba34b713081bcab59b33c16a1d9ee86331ab61d0c6`).
+Preserve the source net or write a correctly wrapped periodic net, then compare
+raw records and independent loci through at least two DXF/DWG save/reopen
+cycles, including seam, direction, metadata and noncanonical refusal. The
+prototype is `/private/tmp/offset3193-hatch-wrap-proof/filter.patch`
+(SHA-256 `a42aff03b5ba90703a1280d0e44d02eb349cf81fb3f655ae5367cc8b66d8b632`);
+neither the prototype nor same-reader success closes H1 or H3.
+
 A mixed-object Release witness shows why H4 is open: with two `1e16` moves,
 a degree-1 spline accepts the first copy and refuses the second, but the batch
 publishes the first alongside two successful line copies while keeping the

@@ -364,6 +364,8 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 
 | `352ce804c1949f05369c197c099004a6761cc57d` | `ff526156635c7405683b092ce9582217764e6131` | Docs: record bounded format qualification gaps | 26/63 (41.3%) | 7/21 (33.3%) |
 
+| `ac5175aeefd80c2e2916ba9b20a7fe4d09b09dcb` | `352ce804c1949f05369c197c099004a6761cc57d` | Docs: trace text rotation qualification failures | 26/63 (41.3%) | 7/21 (33.3%) |
+
 ## Earlier progress procedure (superseded)
 
 This historical text is preserved for provenance only. Its example template contains old denominators; use the active plan's current vector and instructions.
