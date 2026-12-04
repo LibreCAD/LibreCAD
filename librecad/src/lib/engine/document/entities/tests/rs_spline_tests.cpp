@@ -4265,3 +4265,106 @@ TEST_CASE("Staged shear never bypasses a custom spline override",
     CHECK(sameSplineDataBits(source->getData(), original));
   }
 }
+
+TEST_CASE("Spline publishes definition before retiring display children",
+          "[RS_Spline][move][staging][retirement]") {
+  struct ObserverLine final : RS_Line {
+    RS_Spline *owner;
+    bool &called;
+    bool &complete;
+    ObserverLine(RS_Spline *spline, bool &wasCalled, bool &wasComplete)
+        : RS_Line(spline, RS_LineData{{1,1},{3,1}}), owner(spline), called(wasCalled), complete(wasComplete) {}
+    ~ObserverLine() override {
+      called = true;
+      complete = owner->getData().controlPoints.front() == RS_Vector(2,3) &&
+                 owner->getData().controlPoints.back() == RS_Vector(4,3) &&
+                 owner->count() > 0 && owner->getMin() == RS_Vector(2,3) &&
+                 owner->getMax() == RS_Vector(4,3) && owner->hasCurrentFitDefinition();
+    }
+  };
+  REQUIRE(lc::test::ensureSettings());
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  RS_SplineData data{1, false};
+  data.controlPoints = {{1,1},{3,1}}; data.fitPoints = data.controlPoints;
+  data.knotslist = {0,0,1,1}; data.weights = {1,1};
+  auto *spline = new RS_Spline(&graphic, data); graphic.addEntity(spline);
+  spline->clear();
+  bool called = false, complete = false;
+  spline->addEntity(new ObserverLine(spline, called, complete));
+  REQUIRE(spline->tryMove({1,2}));
+  CHECK(called);
+  CHECK(complete);
+}
+
+TEST_CASE("Retired spline display can remove the published source",
+          "[RS_Spline][move][staging][retirement][lifetime]") {
+  struct RemovingLine final : RS_Line {
+    RS_Graphic *document;
+    RS_Spline *owner;
+    bool &removed;
+    RemovingLine(RS_Graphic *graphic, RS_Spline *spline, bool &wasRemoved)
+        : RS_Line(spline, RS_LineData{{1,1},{3,1}}), document(graphic), owner(spline), removed(wasRemoved) {}
+    ~RemovingLine() override { removed = document->removeEntity(owner); }
+  };
+  struct Observer final : LC_SelectedSetListener {
+    RS_Graphic *document = nullptr;
+    int calls = 0;
+    bool complete = false;
+    void selectionChanged() override {
+      ++calls;
+      complete = document->count() == 0 && document->getSelection()->isEmpty();
+    }
+  };
+  REQUIRE(lc::test::ensureSettings());
+  RS_Graphic graphic; graphic.initForNewDocument();
+  RS_SplineData data{1, false}; data.controlPoints={{1,1},{3,1}};
+  data.knotslist={0,0,1,1}; data.weights={1,1};
+  auto *spline=new RS_Spline(&graphic,data); graphic.addEntity(spline); spline->clear();
+  bool removed=false;
+  auto *old=new RemovingLine(&graphic,spline,removed); spline->addEntity(old);
+  graphic.select(QList<RS_Entity*>{old}, true);
+  Observer observer; observer.document=&graphic; graphic.getSelection()->addListener(&observer);
+  const bool moved=spline->tryMove({1,2});
+  graphic.getSelection()->removeListener(&observer);
+  CHECK(moved); CHECK(removed); CHECK(graphic.count()==0);
+  CHECK(observer.calls==1); CHECK(observer.complete);
+}
+
+TEST_CASE("Staged spline edits publish fields before display retirement",
+          "[RS_Spline][staging][retirement][edits]") {
+  struct ObservedLine final : RS_Line {
+    RS_Spline &owner; bool &called; bool &complete; bool fit;
+    ObservedLine(RS_Spline &spline, bool &wasCalled, bool &wasComplete, bool fitEdit,
+                 const RS_Vector& start={1,1}, const RS_Vector& end={3,1})
+        : RS_Line(&spline, RS_LineData{start,end}), owner(spline),
+          called(wasCalled), complete(wasComplete), fit(fitEdit) {}
+    ~ObservedLine() override {
+      called=true;
+      complete=owner.count()>0 && (fit
+          ? owner.getData().fitPoints.size()==2 && owner.getData().fitPoints.front()==RS_Vector(2,3) &&
+            owner.hasCurrentFitDefinition()
+          : owner.getData().knotslist.front()==-0.25 && owner.getData().fitPoints.empty());
+    }
+  };
+  REQUIRE(lc::test::ensureSettings());
+  bool called=false, complete=false;
+  SECTION("fit points") {
+    RS_SplineData data{1,false}; data.controlPoints={{1,1},{3,1}};
+    data.knotslist={0,0,1,1}; data.weights={1,1};
+    RS_Spline spline(nullptr,data); spline.clear();
+    spline.addEntity(new ObservedLine(spline,called,complete,true));
+    REQUIRE(spline.trySetFitPoints({{2,3},{5,4}}));
+    CHECK(called); CHECK(complete);
+  }
+  SECTION("wrapped knots") {
+    RS_Spline spline(nullptr,makeCanonicalWrappedData());
+    REQUIRE(spline.validate()); REQUIRE(spline.count()>0);
+    const auto start=spline.first()->getStartpoint();
+    const auto end=spline.last()->getEndpoint();
+    spline.clear();
+    spline.addEntity(new ObservedLine(spline,called,complete,false,start,end));
+    spline.setKnot(0,-0.25);
+    CHECK(called); CHECK(complete);
+  }
+}

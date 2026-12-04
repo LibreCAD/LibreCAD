@@ -723,7 +723,10 @@ RS_EntityContainer::OwnedReplacement RS_Spline::replacePreparedSpline(RS_Spline 
   static_assert(std::is_nothrow_swappable_v<RS_SplineData>);
   const auto minimum = prepared.getMin(), maximum = prepared.getMax();
   auto children = prepared.takeEntities();
-  auto notification = replaceOwnedEntities(std::move(children));
+  // Keep document-domain refusal, but retire old display children only after
+  // the definition, freshness state and bounds have all been published.
+  auto notification = replaceOwnedEntities(std::move(children), RetiredDocumentPolicy::Reject,
+                                            RetiredEntityPolicy::Defer);
   using std::swap;
   swap(m_data, prepared.m_data);
   swap(m_fitDefinitionFingerprint, prepared.m_fitDefinitionFingerprint);

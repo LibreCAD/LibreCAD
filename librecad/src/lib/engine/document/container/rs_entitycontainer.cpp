@@ -126,6 +126,14 @@ void RS_EntityContainer::OwnedReplacement::notify() {
 
 RS_EntityContainer::OwnedReplacement RS_EntityContainer::replaceOwnedEntities(
         std::vector<std::unique_ptr<RS_Entity>> &&incoming, const RetiredDocumentPolicy policy) {
+    return replaceOwnedEntities(std::move(incoming), policy, RetiredEntityPolicy::DestroyImmediately);
+}
+
+RS_EntityContainer::OwnedReplacement RS_EntityContainer::replaceOwnedEntities(
+        std::vector<std::unique_ptr<RS_Entity>> &&incoming, const RetiredDocumentPolicy policy,
+        const RetiredEntityPolicy entityPolicy) {
+    const bool deferRetirement = policy == RetiredDocumentPolicy::Retire ||
+                                 entityPolicy == RetiredEntityPolicy::Defer;
     if (!m_autoDelete) throw std::invalid_argument("Atomic owned replacement requires an owning container");
     if (incoming.size()>static_cast<std::size_t>(std::numeric_limits<qsizetype>::max()))
         throw std::length_error("Atomic owned replacement exceeds native list capacity");
@@ -186,15 +194,15 @@ RS_EntityContainer::OwnedReplacement RS_EntityContainer::replaceOwnedEntities(
     std::vector<SelectionChange> selections;
     selections.reserve(candidates.size());
     OwnedReplacement notification;notification.m_changed.reserve(candidates.size());
-    if (policy == RetiredDocumentPolicy::Retire)
+    if (deferRetirement)
         notification.m_retired.reserve(m_entities.size());
     for (const auto &entry:candidates)
         selections.push_back({entry.first,entry.second.document->watchLifetime(),
                               entry.first->prepareRemoval(entry.second.entities)});
 
     // Publish the prepared state without allocation or virtual callbacks.
-    // With Reject policy, retiring old entities below can still invoke their
-    // destructors; Retire defers that work to the returned notification.
+    // Destructors run here only when immediate retirement was requested;
+    // deferred retirement happens through the returned notification.
     for (auto &entry:selections)
         if (entry.selection->commitRemoval(std::move(entry.prepared)) &&
             retiredDomains.find(entry.selection) == retiredDomains.end())
@@ -204,7 +212,7 @@ RS_EntityContainer::OwnedReplacement RS_EntityContainer::replaceOwnedEntities(
     for (auto &entity:incoming) { entity->setParent(this);entity.release(); }
     m_minV=minimum;m_maxV=maximum;
     for (auto *entity:std::as_const(prepared)) {
-        if (policy == RetiredDocumentPolicy::Retire && entity) {
+        if (deferRetirement && entity) {
             entity->setParent(nullptr);
             notification.m_retired.emplace_back(entity);
         } else {

@@ -21,6 +21,7 @@ void initializeSettings() {
 struct AtomicContainer : RS_EntityContainer {
     using RS_EntityContainer::RS_EntityContainer;
     using RS_EntityContainer::RetiredDocumentPolicy;
+    using RS_EntityContainer::RetiredEntityPolicy;
     using RS_EntityContainer::replaceOwnedEntities;
 };
 std::vector<std::unique_ptr<RS_Entity>> replacement() {
@@ -309,4 +310,31 @@ TEST_CASE("Owned replacement identifies document domains without virtual queries
     CHECK(lineQueries == 0);
     CHECK(target.count() == 1);
     last.notify();
+}
+
+
+TEST_CASE("Deferred child retirement preserves document-domain refusal",
+          "[entity-container][replace][deferred-retirement]") {
+    struct ObservedLine final : RS_Line {
+        bool &destroyed;
+        ObservedLine(RS_EntityContainer *parent, bool &state)
+            : RS_Line(parent, RS_LineData{{1,2},{3,4}}), destroyed(state) {}
+        ~ObservedLine() override { destroyed=true; }
+    };
+    initializeSettings();
+    RS_Graphic graphic; AtomicContainer target(&graphic);
+    bool destroyed=false;
+    target.addEntity(new ObservedLine(&target,destroyed));
+    auto input=replacement();
+    auto notification=target.replaceOwnedEntities(std::move(input),
+        AtomicContainer::RetiredDocumentPolicy::Reject, AtomicContainer::RetiredEntityPolicy::Defer);
+    CHECK_FALSE(destroyed);
+    CHECK(target.getMin()==RS_Vector(100,200));
+    notification.notify(); CHECK(destroyed);
+    target.clear();
+    auto *block=new RS_Block(&target,RS_BlockData("retired",{0,0},false)); target.addEntity(block);
+    input=replacement();
+    CHECK_THROWS_AS(target.replaceOwnedEntities(std::move(input),
+        AtomicContainer::RetiredDocumentPolicy::Reject, AtomicContainer::RetiredEntityPolicy::Defer), std::invalid_argument);
+    CHECK(target.first()==block); CHECK(input.size()==1);
 }

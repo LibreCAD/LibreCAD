@@ -277,6 +277,9 @@ protected:
     // domain has a shorter lifetime than a postcommit notification. Callers
     // that own a disposable derived tree may opt in explicitly.
     enum class RetiredDocumentPolicy { Reject, Retire };
+    // Defer old child destruction until after caller-owned fields are published,
+    // independently of whether nested document domains are admitted.
+    enum class RetiredEntityPolicy { DestroyImmediately, Defer };
     class OwnedReplacement {
     public:
         OwnedReplacement(OwnedReplacement &&) noexcept = default;
@@ -304,6 +307,8 @@ protected:
     // model thread must not mutate selection/reenter during prepare/commit.
     OwnedReplacement replaceOwnedEntities(std::vector<std::unique_ptr<RS_Entity>> &&incoming,
         RetiredDocumentPolicy policy = RetiredDocumentPolicy::Reject);
+    OwnedReplacement replaceOwnedEntities(std::vector<std::unique_ptr<RS_Entity>> &&incoming,
+        RetiredDocumentPolicy policy, RetiredEntityPolicy entityPolicy);
 
     /**
      * @brief getLoops for hatch, split closed loops into single simple loops. All returned containers are owned by
