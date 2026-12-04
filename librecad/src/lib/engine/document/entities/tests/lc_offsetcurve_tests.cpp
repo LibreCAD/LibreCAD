@@ -840,6 +840,16 @@ TEST_CASE("Quadratic fit tangent verification has a checked generation work budg
 
     auto oversized = makeLine(515);
     REQUIRE(oversized.fitTangentsMatchCurve());
+    CHECK_FALSE(oversized.fitTangentsMatchCurve(cap, exceeded));
+    CHECK(exceeded);
+    oversized.getData().splinePoints.front().y = 1.0;
+    CHECK_FALSE(oversized.fitTangentsMatchCurve(cap, exceeded));
+    CHECK_FALSE(exceeded);
+    oversized.getData().splinePoints.front().y = 0.0;
+    oversized.getData().fitStartTangent = {-1.0, 0.0};
+    CHECK_FALSE(oversized.fitTangentsMatchCurve(cap, exceeded));
+    CHECK_FALSE(exceeded);
+    oversized.getData().fitStartTangent = {1.0, 0.0};
     oversized.setFlag(RS2::FlagSelected);
     const auto before = oversized.getData();
     const auto min = oversized.getMin();

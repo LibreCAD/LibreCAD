@@ -26,6 +26,7 @@
 #include "lc_hatchtestsupport.h"
 #include "lc_offsetcurve.h"
 #include "lc_offsetcurvetransform.h"
+#include "lc_splinepoints.h"
 #include "rs_block.h"
 #include "rs_clipboard.h"
 #include "rs_insert.h"
@@ -397,6 +398,60 @@ TEST_CASE("A real offset engine refusal keeps its source while an unrelated sele
     CHECK(result.sources[1].complete()); REQUIRE(pending.ctx.entitiesToAdd.size() == 1);
     CHECK(pending.ctx.entitiesToAdd.front()->rtti() == RS2::EntityLine); CHECK(pending.ctx.entitiesToDelete == QList<RS_Entity*>{line});
     before.check(); lineBefore.check();
+}
+
+TEST_CASE("Quadratic fit verification refusal preserves source through sibling undo and redo",
+          "[modification][offsetcurve][fit-tangent-budget][undo]") {
+    Drawing drawing;
+    LC_SplinePointsData data{false, false};
+    for (std::size_t i = 0; i < 515; ++i)
+        data.splinePoints.emplace_back(static_cast<double>(i), 0.0);
+    data.fitTangentsConstrained = true;
+    data.fitStartTangent = data.fitEndTangent = RS_Vector{1.0, 0.0};
+    data.fitTolerance = 1e-8;
+    auto* source = new LC_SplinePoints(&drawing.graphic, data);
+    drawing.graphic.addEntity(source);
+    source->setFlag(RS2::FlagSelected);
+    const auto beforeData = source->getData();
+    const auto beforeMin = source->getMin(), beforeMax = source->getMax();
+    const SourceState before{*source};
+    auto* line = new RS_Line(&drawing.graphic, RS_Vector{20, 10}, RS_Vector{30, 10});
+    drawing.graphic.addEntity(line);
+    RS_Entity* added = nullptr;
+    const auto unchanged = [&] {
+        before.check();
+        CHECK(source->getData().splinePoints == beforeData.splinePoints);
+        CHECK(source->getData().controlPoints == beforeData.controlPoints);
+        CHECK(source->getData().fitTangentsConstrained == beforeData.fitTangentsConstrained);
+        CHECK(source->getData().fitStartTangent == beforeData.fitStartTangent);
+        CHECK(source->getData().fitEndTangent == beforeData.fitEndTangent);
+        CHECK(source->getData().fitTolerance == beforeData.fitTolerance);
+        CHECK(source->getMin() == beforeMin); CHECK(source->getMax() == beforeMax);
+    };
+    {
+        Pending preview;
+        const auto outcome = RS_Modification::offsetWithOutcome(
+            request(), {source}, true, LC_OffsetBatchLimits::preview(), preview.ctx);
+        REQUIRE(outcome.sources.size() == 1);
+        CHECK(outcome.sources[0].engineStatus == LC_CurveOffsetStatus::LimitExceeded);
+        CHECK(outcome.sources[0].createdEntities.empty());
+        CHECK(preview.ctx.entitiesToAdd.empty()); CHECK(preview.ctx.entitiesToDelete.empty());
+        unchanged();
+    }
+    REQUIRE(drawing.modify([&](LC_DocumentModificationBatch& ctx) {
+        const auto outcome = RS_Modification::offsetWithOutcome(request(), {source, line}, false, {}, ctx);
+        REQUIRE(outcome.sources.size() == 2);
+        CHECK(outcome.sources[0].engineStatus == LC_CurveOffsetStatus::LimitExceeded);
+        CHECK(outcome.sources[0].createdEntities.empty());
+        CHECK(outcome.sources[1].complete());
+        REQUIRE(ctx.entitiesToAdd.size() == 1);
+        CHECK(ctx.entitiesToDelete == QList<RS_Entity*>{line});
+        added = ctx.entitiesToAdd.front();
+        return outcome.anySourceSucceeded();
+    }));
+    REQUIRE(added); unchanged(); CHECK(line->isDeleted()); CHECK_FALSE(added->isDeleted());
+    REQUIRE(drawing.graphic.undo()); unchanged(); CHECK_FALSE(line->isDeleted()); CHECK(added->isDeleted());
+    REQUIRE(drawing.graphic.redo()); unchanged(); CHECK(line->isDeleted()); CHECK_FALSE(added->isDeleted());
 }
 
 TEST_CASE("Native offset additions and replacement ownership participate in actual undo and redo",

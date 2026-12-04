@@ -4376,7 +4376,6 @@ bool LC_SplinePoints::fitTangentsMatchCurveImpl(const std::size_t* budget,
     constexpr std::size_t maxWork = std::size_t{1} << 20;
     const auto count = getSegmentCount();
     if (m_data.controlPoints.size() > maxWork || m_data.splinePoints.size() > maxWork ||
-        (budget && !fitTangentChecksWithinBudget(m_data.splinePoints.size(), count, *budget)) ||
         !fitTangentChecksWithinBudget(m_data.splinePoints.size(), count, maxWork)) {
         if (limitExceeded) *limitExceeded = true;
         return false;
@@ -4466,6 +4465,12 @@ bool LC_SplinePoints::fitTangentsMatchCurveImpl(const std::size_t* budget,
                                        ? last.start : last.end;
         if (!exactPointMatches(first.start, m_data.splinePoints.front()) ||
             !exactPointMatches(lastPoint, m_data.splinePoints.back())) return false;
+        // Endpoint and tangent validation is linear and bounded above. Report
+        // invalid source data before enforcing the point-by-segment budget.
+        if (budget && !fitTangentChecksWithinBudget(m_data.splinePoints.size(), count, *budget)) {
+            if (limitExceeded) *limitExceeded = true;
+            return false;
+        }
         if (m_data.splinePoints.size() == 2) return true;
 
         // Candidate parameters are represented binary doubles; rational
