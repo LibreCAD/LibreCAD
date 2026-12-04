@@ -6,7 +6,10 @@
 ****************************************************************************/
 #include "lc_textentitystate.h"
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/catch_approx.hpp>
 #include <memory>
+#include <cfenv>
+#include <unordered_map>
 #include <utility>
 #ifndef LC_TEXT_STATE_ONLY
 #include "rs_text.h"
@@ -16,6 +19,8 @@
 #include "rs_blocklist.h"
 #include "rs_blocklistlistener.h"
 #include "rs_line.h"
+#include "rs_arc.h"
+#include "rs_point.h"
 #include "rs_layer.h"
 #include "lc_filtertestsupport.h"
 #include "lc_sourcefonts.h"
@@ -942,6 +947,51 @@ TEST_CASE("Retained glyph snapshot refuses borrowed and unknown display nodes",
         CHECK(copiedGlyph->getParent() == copiedLine);
         glyph->setParent(&original);
     }
+    SECTION("a cached block with an external view is refused") {
+        auto block = std::make_unique<RS_Block>(line, RS_BlockData{QStringLiteral("cached"), {0,0}, false});
+        auto* raw = block.get();
+        line->addEntity(raw); block.release();
+        // A non-null pointer is enough for preflight; it is never dereferenced.
+        raw->setGraphicView(reinterpret_cast<RS_GraphicView*>(&original));
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        CHECK(raw->getGraphicView() != nullptr);
+        raw->setGraphicView(nullptr);
+    }
+    SECTION("cached block previews share the snapshot byte budget") {
+        auto block = std::make_unique<RS_Block>(line, RS_BlockData{QStringLiteral("cached"), {0,0}, false});
+        auto* raw = block.get();
+        raw->setPreviewData(std::vector<std::uint8_t>(8 * 1024 * 1024 + 1, 42));
+        line->addEntity(raw); block.release();
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        CHECK(raw->getPreviewData().size() == 8 * 1024 * 1024 + 1);
+    }
+    SECTION("unresolved source-resource handles are refused") {
+        auto* glyph = dynamic_cast<RS_Insert*>(line->entityAt(0)); REQUIRE(glyph);
+        glyph->setMaterialHandle(42);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        CHECK(glyph->materialHandle() == 42);
+        glyph->setMaterialHandle(0);
+        glyph->setPlotStyleHandle(9);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        glyph->setPlotStyleHandle(0);
+        glyph->setShadowHandle(10);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        glyph->setShadowHandle(0);
+        glyph->setVisualStyleHandles(11,12,13);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        glyph->setVisualStyleHandles(0,0,0);
+        glyph->setXDictHandle(14);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        glyph->setXDictHandle(0);
+        glyph->setSourceHandle(7);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        CHECK(glyph->sourceHandle() == 7);
+        glyph->setSourceHandle(0);
+        glyph->setOwnerLineage(8);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        CHECK(glyph->ownerLineage() == 8);
+        glyph->setOwnerLineage(0);
+    }
     SECTION("explicit root layer is refused") {
         RS_Layer layer{QStringLiteral("source layer")};
         original.setLayer(&layer);
@@ -1072,6 +1122,320 @@ TEST_CASE("Retained glyph snapshots check nested parentage and document detached
     CHECK(original.getLayer(true) == &inheritedLayer);
     CHECK(original.getPen(true) == inheritedPen);
     nestedGlyph->setParent(nested);
+}
+
+TEST_CASE("Retained snapshots preserve composite block entity state",
+          "[text-source][mtext][owned-glyph-source][composite]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::SourceFonts fonts;
+    const RS_Pen pen{RS_Color(27,81,149), RS2::Width01, RS2::SolidLine};
+    auto configure = [&](RS_Block& block) {
+        block.setPen(pen);
+        block.setActivePen(pen);
+        block.setVisible(false);
+        block.setFlag(RS2::FlagSelected);
+        block.setUpdateEnabled(false);
+        block.setAutoUpdateBorders(false);
+        block.setModified(true);
+        block.moveBorders({100,20}); // intentionally stale
+    };
+    const auto compare = [&](const RS_Block& before, const RS_Block& after) {
+        CHECK(after.getPen(false) == before.getPen(false));
+        CHECK(after.getActivePen() == before.getActivePen());
+        CHECK(after.getFlag(RS2::FlagVisible) == before.getFlag(RS2::FlagVisible));
+        CHECK_FALSE(after.getFlag(RS2::FlagSelected));
+        CHECK(after.isUpdateEnabled() == before.isUpdateEnabled());
+        CHECK(after.getAutoUpdateBorders() == before.getAutoUpdateBorders());
+        CHECK(after.isModified() == before.isModified());
+        CHECK(after.getMin() == before.getMin());
+        CHECK(after.getMax() == before.getMax());
+    };
+    RS_MTextData data{{0,0}, 9., 100., RS_MTextData::VATop, RS_MTextData::HALeft,
+        RS_MTextData::LeftToRight, RS_MTextData::AtLeast, 1.,
+        QStringLiteral("A"), QStringLiteral("standard"), 0., RS2::Update};
+    RS_MText original{nullptr, data};
+    auto* line = dynamic_cast<RS_EntityContainer*>(original.entityAt(0)); REQUIRE(line);
+    auto* glyph = dynamic_cast<RS_Insert*>(line->entityAt(0)); REQUIRE(glyph);
+    SECTION("a nested cached block keeps persistent state") {
+        auto* outer = new RS_Block(line, RS_BlockData{QStringLiteral("outer"), {0,0}, false});
+        auto* inner = new RS_Block(outer, RS_BlockData{QStringLiteral("inner"), {0,0}, false});
+        inner->addEntity(new RS_Line(inner, {0,0}, {2,3}));
+        inner->calculateBorders();
+        outer->addEntity(inner); outer->calculateBorders();
+        configure(*outer); configure(*inner);
+        line->addEntity(outer);
+        auto copy = original.cloneWithOwnedGlyphSources(); REQUIRE(copy);
+        auto* copiedLine = dynamic_cast<RS_EntityContainer*>(copy->entityAt(0)); REQUIRE(copiedLine);
+        auto* copiedOuter = dynamic_cast<RS_Block*>(copiedLine->entityAt(copiedLine->count()-1)); REQUIRE(copiedOuter);
+        auto* copiedInner = dynamic_cast<RS_Block*>(copiedOuter->entityAt(0)); REQUIRE(copiedInner);
+        compare(*outer, *copiedOuter); compare(*inner, *copiedInner);
+        CHECK(copiedOuter->getParent() == copiedLine);
+        CHECK(copiedInner->getParent() == copiedOuter);
+    }
+    SECTION("a nested frozen source block keeps persistent state after source closure") {
+        std::unique_ptr<RS_MText> copy;
+        RS_Pen expectedPen;
+        RS_Vector expectedMin, expectedMax;
+        {
+            RS_BlockList local(true);
+            auto* previous = glyph->getData().blockSource; REQUIRE(previous);
+            auto* fontBlock = glyph->getBlockForInsert(); REQUIRE(fontBlock);
+            auto entity = std::unique_ptr<RS_Entity>(fontBlock->clone());
+            auto* block = dynamic_cast<RS_Block*>(entity.get()); REQUIRE(block);
+            block->setParent(nullptr); block->setGraphicView(nullptr);
+            auto* inner = new RS_Block(block, RS_BlockData{QStringLiteral("inner"), {0,0}, false});
+            inner->addEntity(new RS_Line(inner, {0,0}, {2,3})); inner->calculateBorders();
+            configure(*inner);
+            block->addEntity(inner);
+            REQUIRE(local.add(block, false)); entity.release();
+            glyph->rebindExplicitBlockSource(local);
+            copy = original.cloneWithOwnedGlyphSources(); REQUIRE(copy);
+            expectedPen = inner->getPen(false); expectedMin = inner->getMin(); expectedMax = inner->getMax();
+            glyph->rebindExplicitBlockSource(*previous);
+        }
+        auto* copiedLine = dynamic_cast<RS_EntityContainer*>(copy->entityAt(0)); REQUIRE(copiedLine);
+        auto* copiedGlyph = dynamic_cast<RS_Insert*>(copiedLine->entityAt(0)); REQUIRE(copiedGlyph);
+        auto* frozen = copiedGlyph->getBlockForInsert(); REQUIRE(frozen);
+        auto* inner = dynamic_cast<RS_Block*>(frozen->entityAt(frozen->count()-1)); REQUIRE(inner);
+        CHECK(inner->getPen(false) == expectedPen);
+        CHECK_FALSE(inner->getFlag(RS2::FlagVisible));
+        CHECK_FALSE(inner->getFlag(RS2::FlagSelected));
+        CHECK_FALSE(inner->isUpdateEnabled());
+        CHECK_FALSE(inner->getAutoUpdateBorders());
+        CHECK(inner->isModified());
+        CHECK(inner->getMin() == expectedMin); CHECK(inner->getMax() == expectedMax);
+    }
+}
+
+TEST_CASE("Retained MText translation preserves stale glyph display and line metadata",
+          "[text-source][mtext][owned-glyph-source][translation]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    struct TextAccess : RS_MText { using RS_MText::LC_TextLine; };
+    std::unique_ptr<RS_MText> translated;
+    {
+        lc::test::SourceFonts fonts;
+        RS_MTextData data{{2,3}, 9., 100., RS_MTextData::VATop, RS_MTextData::HALeft,
+            RS_MTextData::LeftToRight, RS_MTextData::AtLeast, 1.,
+            QStringLiteral("AB\\P\\S1^2;C"), QStringLiteral("standard"), 0., RS2::Update};
+        RS_MText original{nullptr, data};
+        auto* firstLine = dynamic_cast<RS_EntityContainer*>(original.entityAt(0)); REQUIRE(firstLine);
+        auto* glyph = dynamic_cast<RS_Insert*>(firstLine->entityAt(0)); REQUIRE(glyph);
+        auto* disabledGlyph = dynamic_cast<RS_Insert*>(firstLine->entityAt(1)); REQUIRE(disabledGlyph);
+        disabledGlyph->setUpdateEnabled(false);
+        glyph->setFlag(RS2::FlagSelected);
+        RS_Line* stale = nullptr;
+        std::vector<RS_Entity*> search{glyph};
+        while (!search.empty() && !stale) {
+            auto* entity = search.back(); search.pop_back();
+            stale = dynamic_cast<RS_Line*>(entity);
+            if (auto* container = dynamic_cast<RS_EntityContainer*>(entity))
+                for (auto* child : *container) if (child) search.push_back(child);
+        }
+        REQUIRE(stale);
+        stale->move({.25,.5}); // glyph source and retained cache intentionally disagree
+        stale->updateLength();
+        const auto staleStart = stale->getStartpoint();
+        original.setInsertionPoint({200,300}); // text definition also differs from its display
+        const RS_Vector offset{8.,-4.};
+        translated = original.cloneWithOwnedGlyphSourcesTranslated(offset);
+        REQUIRE(translated);
+        CHECK(original.cloneWithOwnedGlyphSourcesTranslated({.1,.2}));
+        CHECK(original.getInsertionPoint() == RS_Vector(200,300));
+        CHECK(stale->getStartpoint() == staleStart);
+        CHECK(translated->getInsertionPoint() == RS_Vector(208,296));
+        CHECK(translated->getText() == original.getText());
+        CHECK(translated->getStyle() == original.getStyle());
+        std::vector<std::pair<const RS_Entity*, const RS_Entity*>> pairs{{&original,translated.get()}};
+        std::unordered_map<const RS_Entity*, const RS_Entity*> counterparts;
+        int glyphs = 0, lines = 0, textLines = 0, nested = 0;
+        while (!pairs.empty()) {
+            const auto [before, after] = pairs.back(); pairs.pop_back();
+            REQUIRE(before); REQUIRE(after);
+            counterparts.emplace(before, after);
+            CHECK(before != after);
+            CHECK(typeid(*before) == typeid(*after));
+            if (before->getMin().valid && before->getMax().valid) {
+                CHECK(after->getMin().x == Catch::Approx(before->getMin().x + offset.x));
+                CHECK(after->getMin().y == Catch::Approx(before->getMin().y + offset.y));
+                CHECK(after->getMax().x == Catch::Approx(before->getMax().x + offset.x));
+                CHECK(after->getMax().y == Catch::Approx(before->getMax().y + offset.y));
+            }
+            if (const auto* oldText = dynamic_cast<const RS_MText*>(before)) {
+                const auto* newText = dynamic_cast<const RS_MText*>(after); REQUIRE(newText);
+                CHECK(newText->getInsertionPoint().x == Catch::Approx(oldText->getInsertionPoint().x + offset.x));
+                CHECK(newText->getInsertionPoint().y == Catch::Approx(oldText->getInsertionPoint().y + offset.y));
+                if (oldText != &original) ++nested;
+            }
+            if (const auto* oldLine = dynamic_cast<const TextAccess::LC_TextLine*>(before)) {
+                const auto* newLine = dynamic_cast<const TextAccess::LC_TextLine*>(after); REQUIRE(newLine);
+                CHECK(newLine->getTextSize() == oldLine->getTextSize());
+                const auto checkReference = [&](const RS_Vector& before, const RS_Vector& after) {
+                    CHECK(after.valid == before.valid);
+                    if (before.valid) {
+                        CHECK(after.x == Catch::Approx(before.x + offset.x));
+                        CHECK(after.y == Catch::Approx(before.y + offset.y));
+                    } else {
+                        CHECK(after.x == before.x); CHECK(after.y == before.y); CHECK(after.z == before.z);
+                    }
+                };
+                checkReference(oldLine->getBaselineStart(), newLine->getBaselineStart());
+                checkReference(oldLine->getBaselineEnd(), newLine->getBaselineEnd());
+                checkReference(oldLine->getLeftBottomCorner(), newLine->getLeftBottomCorner());
+                ++textLines;
+            }
+            if (const auto* oldGlyph = dynamic_cast<const RS_Insert*>(before)) {
+                const auto* newGlyph = dynamic_cast<const RS_Insert*>(after); REQUIRE(newGlyph);
+                CHECK(newGlyph->getInsertionPoint().x == Catch::Approx(oldGlyph->getInsertionPoint().x + offset.x));
+                CHECK(newGlyph->getInsertionPoint().y == Catch::Approx(oldGlyph->getInsertionPoint().y + offset.y));
+                CHECK(newGlyph->isUpdateEnabled() == oldGlyph->isUpdateEnabled());
+                CHECK_FALSE(newGlyph->getFlag(RS2::FlagSelected));
+                REQUIRE(newGlyph->getData().blockSource);
+                CHECK(newGlyph->getData().blockSource != oldGlyph->getData().blockSource);
+                ++glyphs;
+            }
+            if (const auto* oldLine = dynamic_cast<const RS_Line*>(before)) {
+                const auto* newLine = dynamic_cast<const RS_Line*>(after); REQUIRE(newLine);
+                CHECK(newLine->getStartpoint().x == Catch::Approx(oldLine->getStartpoint().x + offset.x));
+                CHECK(newLine->getStartpoint().y == Catch::Approx(oldLine->getStartpoint().y + offset.y));
+                CHECK(newLine->getEndpoint().x == Catch::Approx(oldLine->getEndpoint().x + offset.x));
+                CHECK(newLine->getEndpoint().y == Catch::Approx(oldLine->getEndpoint().y + offset.y));
+                ++lines;
+            }
+            if (const auto* oldContainer = dynamic_cast<const RS_EntityContainer*>(before)) {
+                const auto* newContainer = dynamic_cast<const RS_EntityContainer*>(after); REQUIRE(newContainer);
+                REQUIRE(newContainer->count() == oldContainer->count());
+                for (int i = 0; i < oldContainer->count(); ++i)
+                    pairs.emplace_back(oldContainer->entityAt(i), newContainer->entityAt(i));
+            }
+        }
+        CHECK(glyphs >= 5); CHECK(lines > 0); CHECK(textLines >= 3); CHECK(nested >= 2);
+        for (const auto& [before, after] : counterparts) {
+            if (before == &original) { CHECK(after->getParent() == nullptr); continue; }
+            auto found = counterparts.find(before->getParent()); REQUIRE(found != counterparts.end());
+            CHECK(after->getParent() == found->second);
+        }
+    }
+    // After font and source destruction, a retained glyph remains independently refreshable.
+    REQUIRE(translated);
+    RS_Insert* found = nullptr;
+    std::vector<RS_Entity*> pending{translated.get()};
+    while (!pending.empty() && !found) {
+        auto* entity = pending.back(); pending.pop_back();
+        found = dynamic_cast<RS_Insert*>(entity);
+        if (auto* container = dynamic_cast<RS_EntityContainer*>(entity))
+            for (auto* child : *container) if (child) pending.push_back(child);
+    }
+    REQUIRE(found); REQUIRE(found->getBlockForInsert());
+    found->setUpdateEnabled(true); CHECK(found->tryRefresh());
+}
+
+TEST_CASE("Retained MText translation rejects unrepresentable and stale unsupported state",
+          "[text-source][mtext][owned-glyph-source][translation]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::SourceFonts fonts;
+    RS_MTextData data{{2,3}, 9., 100., RS_MTextData::VATop, RS_MTextData::HALeft,
+        RS_MTextData::LeftToRight, RS_MTextData::AtLeast, 1.,
+        QStringLiteral("A"), QStringLiteral("standard"), 0., RS2::Update};
+    RS_MText original{nullptr, data};
+    auto* line = dynamic_cast<RS_EntityContainer*>(original.entityAt(0)); REQUIRE(line);
+    auto* glyph = dynamic_cast<RS_Insert*>(line->entityAt(0)); REQUIRE(glyph);
+    const auto before = original.getInsertionPoint();
+    SECTION("invalid offset and unrepresentable coordinate shift") {
+        CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated({NAN,0}));
+        CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated({0,0,1}));
+        CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated({1e308,1e308}));
+        CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated({1e16,0}));
+        CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated({-1e16,0}));
+        CHECK(original.cloneWithOwnedGlyphSourcesTranslated({0,0}));
+    }
+    SECTION("rounding preserves both current and stale cached lengths") {
+        auto* segment = new RS_Line(glyph, {.1,0}, {.3,0}); glyph->addEntity(segment);
+        const auto originalLength = segment->getLength();
+        REQUIRE(originalLength == segment->getStartpoint().distanceTo(segment->getEndpoint()));
+        auto copy = original.cloneWithOwnedGlyphSourcesTranslated({.2,0}); REQUIRE(copy);
+        auto* copyLine = dynamic_cast<RS_EntityContainer*>(copy->entityAt(0)); REQUIRE(copyLine);
+        auto* copyGlyph = dynamic_cast<RS_Insert*>(copyLine->entityAt(0)); REQUIRE(copyGlyph);
+        auto* moved = dynamic_cast<RS_Line*>(copyGlyph->entityAt(copyGlyph->count()-1)); REQUIRE(moved);
+        CHECK(moved->getLength() == originalLength);
+        CHECK(moved->getLength() != moved->getStartpoint().distanceTo(moved->getEndpoint()));
+        CHECK(segment->getLength() == originalLength);
+        segment->move({.2,0}); // moves endpoints, but deliberately does not rebuild the length cache
+        REQUIRE(segment->getLength() != segment->getStartpoint().distanceTo(segment->getEndpoint()));
+        auto staleCopy = original.cloneWithOwnedGlyphSourcesTranslated({8,0}); REQUIRE(staleCopy);
+        auto* staleLine = dynamic_cast<RS_EntityContainer*>(staleCopy->entityAt(0)); REQUIRE(staleLine);
+        auto* staleGlyph = dynamic_cast<RS_Insert*>(staleLine->entityAt(0)); REQUIRE(staleGlyph);
+        auto* staleSegment = dynamic_cast<RS_Line*>(staleGlyph->entityAt(staleGlyph->count()-1)); REQUIRE(staleSegment);
+        CHECK(staleSegment->getLength() == originalLength);
+        CHECK(segment->getLength() == originalLength);
+    }
+    SECTION("directed rounding refuses without changing the source") {
+#if defined(FE_TONEAREST) && defined(FE_DOWNWARD)
+        struct RestoreRounding {
+            int previous = std::fegetround();
+            ~RestoreRounding() { if (previous != -1) std::fesetround(previous); }
+        } restore;
+        if (restore.previous != -1 && std::fesetround(FE_DOWNWARD) == 0) {
+            CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated({.1,.2}));
+            CHECK(original.getInsertionPoint() == before);
+        }
+#endif
+    }
+    SECTION("point with stale stored bounds") {
+        auto* point = new RS_Point(glyph, {2,3}); glyph->addEntity(point);
+        point->moveBorders({100,0});
+        CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated({1,2}));
+        CHECK(point->getPos() == RS_Vector(2,3));
+        CHECK(point->getMin() == RS_Vector(102,3));
+    }
+    SECTION("arc retains stale private caches and bounds") {
+        auto* arc = new RS_Arc(glyph, RS_ArcData{{0,0}, 2., 0., 1., false}); glyph->addEntity(arc);
+        const auto start = arc->getStartpoint(), end = arc->getEndpoint(), middle = arc->getMiddlePoint();
+        arc->getData().center += RS_Vector{.25,.5}; // source and endpoint cache differ
+        arc->moveBorders({100,0});
+        const auto lo = arc->getMin(), hi = arc->getMax(), center = arc->getCenter();
+        auto copy = original.cloneWithOwnedGlyphSourcesTranslated({1,2}); REQUIRE(copy);
+        auto* copyLine = dynamic_cast<RS_EntityContainer*>(copy->entityAt(0)); REQUIRE(copyLine);
+        auto* copyGlyph = dynamic_cast<RS_Insert*>(copyLine->entityAt(0)); REQUIRE(copyGlyph);
+        auto* copied = dynamic_cast<RS_Arc*>(copyGlyph->entityAt(copyGlyph->count()-1)); REQUIRE(copied);
+        CHECK(copied->getStartpoint() == start + RS_Vector(1,2));
+        CHECK(copied->getEndpoint() == end + RS_Vector(1,2));
+        CHECK(copied->getMiddlePoint() == middle + RS_Vector(1,2));
+        CHECK(copied->getCenter() == center + RS_Vector(1,2));
+        CHECK(copied->getMin() == lo + RS_Vector(1,2));
+        CHECK(copied->getMax() == hi + RS_Vector(1,2));
+        CHECK(arc->getStartpoint() == start);
+    }
+    SECTION("near-duplicate disconnected anchors may merge within the error budget") {
+        REQUIRE(8. + 1e-16 == 8.);
+        auto* first = new RS_Line(glyph, {0,0}, {1,0});
+        auto* second = new RS_Line(glyph, {1e-16,0}, {1,1});
+        glyph->addEntity(first); glyph->addEntity(second);
+        auto copy = original.cloneWithOwnedGlyphSourcesTranslated({8,0}); REQUIRE(copy);
+        auto* copyLine = dynamic_cast<RS_EntityContainer*>(copy->entityAt(0)); REQUIRE(copyLine);
+        auto* copyGlyph = dynamic_cast<RS_Insert*>(copyLine->entityAt(0)); REQUIRE(copyGlyph);
+        auto* movedFirst = dynamic_cast<RS_Line*>(copyGlyph->entityAt(copyGlyph->count()-2)); REQUIRE(movedFirst);
+        auto* movedSecond = dynamic_cast<RS_Line*>(copyGlyph->entityAt(copyGlyph->count()-1)); REQUIRE(movedSecond);
+        CHECK(movedFirst->getStartpoint() == movedSecond->getStartpoint());
+        CHECK(first->getStartpoint().x == 0.);
+        CHECK(second->getStartpoint().x == 1e-16);
+    }
+    SECTION("tiny disconnected feature constrains rounding even with stale large bounds") {
+        auto* tiny = new RS_Line(glyph, {0,0}, {1e-200,0}); glyph->addEntity(tiny);
+        original.moveBorders({1e100,0}); // retained bounds are intentionally stale
+        CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated({.1,0}));
+        CHECK(tiny->getStartpoint() == RS_Vector(0,0));
+        CHECK(tiny->getEndpoint() == RS_Vector(1e-200,0));
+    }
+    SECTION("nested document cache is not an ordinary display group") {
+        auto* block = new RS_Block(glyph, RS_BlockData{QStringLiteral("cached"), {0,0}, false});
+        glyph->addEntity(block);
+        CHECK(original.cloneWithOwnedGlyphSources());
+        CHECK_FALSE(original.cloneWithOwnedGlyphSourcesTranslated({1,2}));
+    }
+    CHECK(original.getInsertionPoint() == before);
 }
 
 TEST_CASE("MText clones preserve retained glyph parent relationships",
