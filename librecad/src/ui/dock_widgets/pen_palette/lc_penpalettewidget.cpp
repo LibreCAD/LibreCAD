@@ -33,6 +33,8 @@
 #include <QTimer>
 
 #include "lc_flexlayout.h"
+#include "lc_linetypelist.h"
+#include "lc_linetypenames.h"
 #include "lc_mouse_tracking_table_view.h"
 #include "lc_penitem.h"
 #include "lc_penpalettedata.h"
@@ -51,11 +53,18 @@
 
 class QTableView;
 
-// The palette holds built-in line types only, and the enum of a drawing's line
-// type is a stand-in for it. So this pen's enum names its line type only when
-// the pen has no name, or the name of that enum.
-static bool builtInRowNamesLineType(const RS_Pen& pen) {
-    return pen.getLineTypeFoldId() == 0;
+static bool drawingRedefinesLineType(const RS_Graphic* graphic, RS2::LineType lineType) {
+    if (graphic == nullptr) {
+        return false;
+    }
+    const LC_LineType* entry = graphic->findLineType(LC_LineTypeNames::lineTypeToName(lineType));
+    return entry != nullptr && LC_LineTypeList::redefinesBuiltIn(*entry);
+}
+
+// Palette rows use stock patterns. A named pen can refer to a drawing's own
+// pattern even when it uses the built-in's canonical name.
+static bool usesStockLineType(const RS_Pen& pen, bool drawingRedefinesBuiltIn) {
+    return pen.getLineTypeFoldId() == 0 && (!drawingRedefinesBuiltIn || !pen.hasLineTypeName());
 }
 
 /**
@@ -740,7 +749,8 @@ void LC_PenPaletteWidget::doSelectEntitiesThatMatchToPenAttributes(const RS2::Li
         return;
     }
     const auto graphic = m_graphicView->getGraphic(true);
-
+    const bool matchLineType = lineType != RS2::LineTypeUnchanged;
+    const bool redefinedLineType = matchLineType && drawingRedefinesLineType(graphic, lineType);
     int selectedCount = 0;
     bool hasEntitiesOnFrozenLayers = false;
     bool hasEntitiesOnLockedLayers = false;
@@ -751,12 +761,8 @@ void LC_PenPaletteWidget::doSelectEntitiesThatMatchToPenAttributes(const RS2::Li
         // based on parameter, we'll use either entity's attributes pen - or resolved pen that is actually used for drawing
         RS_Pen pen = e->getPen(resolvePens);
 
-        if (lineType != RS2::LineTypeUnchanged) {
-            // test linetype match only if target line type is not "unchanged" (which means "any")
-            // a drawing's line type shares an enum with a built-in, and is not that built-in
-            if (pen.getLineType() != lineType || !builtInRowNamesLineType(pen)) {
-                continue;
-            }
+        if (matchLineType && (pen.getLineType() != lineType || !usesStockLineType(pen, redefinedLineType))) {
+            continue;
         }
 
         if (width != RS2::WidthUnchanged) {
@@ -1267,9 +1273,11 @@ void LC_PenPaletteWidget::doFillPenEditorByPen(const RS_Pen& pen) {
     lePenName->setText("");
     const RS_Color color = pen.getColor();
     const RS2::LineWidth width = pen.getWidth();
-    // A drawing's line type has no built-in row, so leave "unchanged": applying
-    // the editor then keeps the pen's own name instead of its stand-in enum.
-    const RS2::LineType lineType = builtInRowNamesLineType(pen) ? pen.getLineType() : RS2::LineTypeUnchanged;
+    const RS2::LineType sourceLineType = pen.getLineType();
+    const auto* graphic = m_graphicView != nullptr ? m_graphicView->getGraphic(true) : nullptr;
+    const bool redefinedLineType = pen.hasLineTypeName() && drawingRedefinesLineType(graphic, sourceLineType);
+    // Leave the line type unchanged when a palette row cannot represent the pen.
+    const RS2::LineType lineType = usesStockLineType(pen, redefinedLineType) ? sourceLineType : RS2::LineTypeUnchanged;
     doUpdatePenEditorByPenAttributes(color, width, lineType);
 }
 

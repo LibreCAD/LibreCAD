@@ -179,6 +179,28 @@ TEST_CASE("Selecting by the editor's drawing pen follows the resolved names",
     CHECK_FALSE(flags[4]);
 }
 
+TEST_CASE("Selecting by stock Dash skips a drawing's redefined DASHED",
+          "[gui][linetype][palette]") {
+    PaletteFixture fixture;
+    addLineType(fixture.m_graphic, QStringLiteral("DASHED"), {64.0, -32.0});
+    fixture.m_vendorLayer->setPen(namedPen(QStringLiteral("DASHED")));
+    fixture.m_palette.cbType->setLineType(RS2::DashLine);
+    fixture.m_palette.cbWidth->setCurrentIndex(0);
+    fixture.m_palette.cbColor->setCurrentIndex(0);
+
+    SECTION("stored pens") {
+        fixture.m_palette.selectEntitiesWithAttributesPenByPenEditor();
+    }
+    SECTION("resolved pens") {
+        fixture.m_palette.selectEntitiesWithDrawingPenByPenEditor();
+    }
+
+    const auto flags = selectedFlags(fixture);
+    CHECK(flags[2]);
+    CHECK_FALSE(flags[3]);
+    CHECK_FALSE(flags[4]);
+}
+
 TEST_CASE("Filling from an entity keeps a drawing's line type out of the editor",
           "[gui][linetype][palette]") {
     PaletteFixture fixture;
@@ -223,6 +245,44 @@ TEST_CASE("Filling from a drawing pen and from the active layer keeps the unchan
     fixture.m_palette.cbType->setLineType(RS2::SolidLine);
     fixture.m_palette.fillPenEditorByActiveLayer();
     CHECK(fixture.m_palette.cbType->currentIndex() == 0);
+}
+
+TEST_CASE("Applying the editor after picking an entity preserves its drawing line type",
+          "[gui][linetype][palette]") {
+    PaletteFixture fixture;
+    int index = 0;
+    SECTION("a drawing-specific name") {
+        index = 0;
+    }
+    SECTION("a redefined built-in name") {
+        addLineType(fixture.m_graphic, QStringLiteral("DASHED"), {64.0, -32.0});
+        index = 3;
+    }
+
+    auto* original = fixture.m_entities[index];
+    const RS_Pen originalPen = original->getPen(false);
+    selectOnly(fixture, index);
+    fixture.m_palette.fillPenEditorBySelectedEntityAttributesPen();
+    CHECK(fixture.m_palette.cbType->currentIndex() == 0);
+    fixture.m_palette.cbColor->setColor(RS_Color(Qt::blue));
+    fixture.m_palette.applyEditorPenToSelection();
+
+    QList<RS_Entity*> selected;
+    fixture.m_graphic.collectSelected(selected);
+    REQUIRE(selected.size() == 1);
+    auto* replacement = selected.front();
+    REQUIRE(replacement != original);
+    CHECK(original->isDeleted());
+    const RS_Pen pen = replacement->getPen(false);
+    CHECK(pen.hasLineTypeName());
+    CHECK(pen.getLineTypeName() == originalPen.getLineTypeName());
+    CHECK(pen.getWidth() == originalPen.getWidth());
+    CHECK(pen.getColor() == RS_Color(Qt::blue));
+
+    REQUIRE(fixture.m_graphic.undo());
+    CHECK(replacement->isDeleted());
+    CHECK_FALSE(original->isDeleted());
+    CHECK(original->getPen(false) == originalPen);
 }
 
 TEST_CASE("Applying the editor to the active layer after filling from it keeps its line type",
