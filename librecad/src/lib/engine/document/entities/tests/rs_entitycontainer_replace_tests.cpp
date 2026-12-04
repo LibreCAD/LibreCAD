@@ -250,3 +250,63 @@ TEST_CASE("Unnotified replacement still releases retired document trees",
     CHECK(observer.destroyed == 1);
     CHECK(target.getMin() == RS_Vector(100, 200));
 }
+
+TEST_CASE("Owned replacement identifies document domains without virtual queries",
+          "[entity-container][replace][document-classification]") {
+    initializeSettings();
+    struct ProbedLine : RS_Line {
+        int *queries;
+        bool pretendDocument = false;
+        ProbedLine(RS_EntityContainer *parent, int &count)
+            : RS_Line(parent, RS_LineData({1, 2}, {3, 4})), queries(&count) {}
+        bool isDocument() const override { ++*queries; return pretendDocument; }
+    };
+    struct ProbedGraphic : RS_Graphic {
+        mutable int queries = 0;
+        bool isDocument() const override { ++queries; return true; }
+    };
+    struct ProbedBlock : RS_Block {
+        mutable int queries = 0;
+        explicit ProbedBlock(RS_EntityContainer *parent)
+            : RS_Block(parent, RS_BlockData("retired", {0, 0}, false)) {}
+        bool isDocument() const override { ++queries; return false; }
+    };
+
+    ProbedGraphic graphic;
+    AtomicContainer target(&graphic);
+    int lineQueries = 0;
+    auto *line = new ProbedLine(&target, lineQueries);
+    target.addEntity(line);
+    graphic.select(QList<RS_Entity*>{line});
+    REQUIRE_FALSE(graphic.getSelection()->isEmpty());
+    lineQueries = 0;
+    graphic.queries = 0;
+    auto input = replacement();
+    auto notification = target.replaceOwnedEntities(std::move(input));
+    CHECK(lineQueries == 0);
+    CHECK(graphic.queries == 0);
+    CHECK(graphic.getSelection()->isEmpty());
+    notification.notify();
+
+    target.clear();
+    auto *block = new ProbedBlock(&target);
+    target.addEntity(block);
+    block->queries = 0;
+    graphic.queries = 0;
+    input = replacement();
+    CHECK_THROWS_AS(target.replaceOwnedEntities(std::move(input)), std::invalid_argument);
+    CHECK(block->queries == 0);
+    CHECK(graphic.queries == 0);
+    CHECK(target.first() == block);
+    CHECK(input.size() == 1);
+
+    target.clear();
+    auto *pretender = new ProbedLine(&target, lineQueries);
+    target.addEntity(pretender);
+    pretender->pretendDocument = true;
+    lineQueries = 0;
+    auto last = target.replaceOwnedEntities(std::move(input));
+    CHECK(lineQueries == 0);
+    CHECK(target.count() == 1);
+    last.notify();
+}

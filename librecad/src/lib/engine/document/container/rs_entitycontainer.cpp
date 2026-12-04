@@ -158,17 +158,18 @@ RS_EntityContainer::OwnedReplacement RS_EntityContainer::replaceOwnedEntities(
     std::unordered_set<LC_SelectedSet*> retiredDomains;
     for (std::size_t i=0;i<oldNodes.size();++i) {
         auto *entity=oldNodes[i];
-        if (entity->isDocument()) {
+        // Classification must not call an overridable entity method: a callback
+        // here could alter or destroy the tree while it is being prepared.
+        if (auto *document=dynamic_cast<RS_Document*>(entity)) {
             if (policy == RetiredDocumentPolicy::Reject)
                 throw std::invalid_argument("Atomic owned replacement cannot retire a document/selection domain");
-            retiredDomains.insert(static_cast<RS_Document*>(entity)->getSelection());
+            retiredDomains.insert(document->getSelection());
         }
         // A descendant may be selected explicitly in an enclosing document,
         // even across an intervening block/document selection domain. Remove
         // it from every such ancestor selection before its storage is retired.
         for (auto *ancestor=entity; ancestor; ancestor=ancestor->getParent()) {
-            if (ancestor->isDocument()) {
-                auto *document=static_cast<RS_Document*>(ancestor);
+            if (auto *document=dynamic_cast<RS_Document*>(ancestor)) {
                 auto &candidate=candidates[document->getSelection()];
                 candidate.document=document;
                 candidate.entities.insert(entity);
@@ -191,7 +192,9 @@ RS_EntityContainer::OwnedReplacement RS_EntityContainer::replaceOwnedEntities(
         selections.push_back({entry.first,entry.second.document->watchLifetime(),
                               entry.first->prepareRemoval(entry.second.entities)});
 
-    // No allocation, virtual callbacks or bounds calculation below this point.
+    // Publish the prepared state without allocation or virtual callbacks.
+    // With Reject policy, retiring old entities below can still invoke their
+    // destructors; Retire defers that work to the returned notification.
     for (auto &entry:selections)
         if (entry.selection->commitRemoval(std::move(entry.prepared)) &&
             retiredDomains.find(entry.selection) == retiredDomains.end())

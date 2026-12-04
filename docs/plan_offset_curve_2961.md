@@ -33,10 +33,10 @@ the product as implemented. The numbered gates track the remaining work.
 
 | Snapshot | Verified revision | Role |
 | --- | --- | --- |
-| Current code and test candidate | `c3df464b829d72616a42509ea4fba8cb82dcbb83` | Published shared aligned-dimension staging budget on top of the actual-worker fit-binding characterization and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
+| Current code and test candidate | `760954aef17ebe90b9f639caeaede383f9e104ed` | Published small-gap display and R12 fix after shared aligned-dimension staging and the rebase onto `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs and exact-head platform checks. Historical receipt SHAs below identify their original trees, not rewritten heads. |
 
 
-The latest published plan-entry head was `817f711cfc6c0bd8bddfd8cd206ee2ff944632cc`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
+The latest published plan-entry head was `760954aef17ebe90b9f639caeaede383f9e104ed`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. Recheck live refs before publication. Earlier candidate identities and rebase receipts are in the [completed-work archive](offset_curve_2961_completed_gates.md#historical-candidate-snapshots) and the rebase map. Use the clean latest PR checkout for implementation; the sibling source files under `/private/tmp/offset-3193-current` are mixed revisions, although its plan mirror is maintained.
 
 The machine-readable validation inventory is preserved in the separate
 [inventory fixture][inventory]. The local inventory runner defaults to this
@@ -277,7 +277,7 @@ commit and receipt fields.
 
 | Slice | Entry condition and owner | Implementation and verification | Exit evidence |
 | --- | --- | --- | --- |
-| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the current published code/test candidate is `c3df464b829d72616a42509ea4fba8cb82dcbb83` and subsequent plan-only commits are in the ledger. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
+| A. Remaining fixtures and decisions | Start from the latest verified PR branch head; the current published code/test candidate is `760954aef17ebe90b9f639caeaede383f9e104ed`. Cache and fit witnesses are tracked. Maintainers/geometry owner record decisions. | Keep the mixed-quadratic mismatch as historical pre-fix evidence; its current raw-net import and unchanged-file round trip are complete. Cache policy and A3.a bounds are complete. Record A1.b/c fit-intent and topology behavior, E1 edit contract and D0 interaction decision as separate attributable outcomes. Do not repeat fixture preparation or A2.a/A1.a/A2.b. Spline setter, display/export and mirror witnesses are already complete in §3; reopen only if later changes invalidate them. | Each decision has an owner/source, explicit alternatives chosen, affected file/input classes, refusal behavior and the exact gate IDs it closes. Unresolved decisions remain visible prerequisites, not assumed defaults. New witnesses record expected/observed behavior and are reproducible from a source fixture or generator. |
 | B. Cache admission | Complete; see §1 receipts. | Preserve the selected admission and fallback rule through subsequent changes. | Requalify affected evidence when a later change invalidates it; final-candidate checks remain in F2. |
 | C. Remaining fit compatibility and verifier | A1.a/A2.a/A2.b and A3.a are qualified; record A1.b/c before behavior expansion. | Add independent-oracle cases for stale/direct mutation, genuine edit, fit-only/control-only, tangent-constrained, closed/periodic and supported DWG paths. Implement bounded verification only after resource and refusal rules are chosen. | Each advertised input class has either preserved geometry and source fields or an explicit atomic, geometry-preserving refusal; independent locus, attributes, stale data and resource limits are asserted. |
 | D. Fit edits and transformations | Slice C's authority, branch/provenance and verifier contracts are available; implementer. | Implement only advertised edit operations. Keep transforms, callback mutation, worker localization, preview/commit and undo/redo in separable commits when they touch distinct state paths. | §2.1–§2.2 cases pass for every claimed mode, including no-op, failure, resource bounds, complete rollback and reopen. No silent refit or inert grip is exposed. |
@@ -448,7 +448,7 @@ unchanged.
 
 #### Current code and commit-ready handoff (2026-12-03)
 
-**Small full-knot gaps:** the parent `817f711cfc6c0bd8bddfd8cd206ee2ff944632cc`
+**Small full-knot gaps:** `760954aef17ebe90b9f639caeaede383f9e104ed` fixes a defect where the parent `817f711cfc6c0bd8bddfd8cd206ee2ff944632cc`
 treated a `5e-11` gap as continuous in both display and R12 stroke; the
 respective baseline logs have SHA-256
 `f82cfd90e9e677454952b1644b1be2ea1bee4f45bf5018fdaeed9d182fe1cccd`
@@ -477,6 +477,29 @@ This requalifies the affected S2 display and R12 behavior on the local source
 tree; exact final-candidate platform checks remain under F2. Explode and hatch
 still require component-aware handling, and the separate close-knot and
 high-origin limitations remain open.
+
+**Replacement preparation:** document selection domains are now classified
+by their actual C++ type before retirement, without calling overridable
+`isDocument()` methods or assuming an arbitrary entity is a document. The
+baseline synthetic test invoked those methods unexpectedly (log SHA-256
+`d2124d685b8a8720c49a5486caf3d4cc5bb04a43195d229cf14e017b42392055`).
+On the local combined source, Release and ASan/UBSan each pass the complete
+replacement suite 114 assertions / 8 cases and spline move staging 123 / 5;
+Release text-source passes 2,920 / 33. Leak detection was disabled. The
+Release replacement/move/text log SHA-256 values are
+`7c174f6f53ff9afa6bc76adbf1fef716921be5a0ef4ca81a23ff4140cb5238f9`,
+`b914caac7571db2912c98e95d4777d8eb651b4c6b422e709a8c02333b1f75e26`,
+`2aca81f0fc9e1a62c60a89c8c21fa98f2a3210714cb23427522f290f35582c64`;
+sanitizer replacement/move logs are
+`ff94b633ff7a6d24cc3e8624bf308325eb167d460dc85caeced5fabd3468ad3b`,
+`13155aa8926ceea5b11827676c7347f7854883beb1581a60a00582f433320234`.
+The changed production/test files have SHA-256
+`9d57be09cc25447aa187362aef0dac26ca0bf82a8acda19304fb48aa321298a1` and
+`f820c27e6bf1d88982e33bfc3a8700fc91361c0d70acfc5761046c91700106ab`.
+This is a prerequisite, not an atomic-preview fix: default retirement may
+still run old-child destructors before a caller publishes its own fields.
+Resolve that ordering and test observer reentry, action lifetime and exception
+outcomes before closing H.4 or the preview transaction.
 
 At this handoff, the published pre-rebase PR head was `f72324e4c7a928199cdff94a6aa4ed20e938b322`; the rebased candidate `c10f0add98a3a2deb9f93308016ee2626e36f368` was published and extended through `c3df464b829d72616a42509ea4fba8cb82dcbb83`, based on `origin/master` `98c81a6ab3c472276e8a8006237ac1e35addd1f8`. The 4,943 non-merge patches are range-diff equivalent and all 15 merges remain; historical receipts retain their original SHA and must not be called exact-head evidence. Recheck remote refs before publication. No acceptance count changes from the rebase or partial slices: closeout 26/63 (41.3%), gates 7/21 (33.3%), cached-dimension subplan D 0/8 (0.0%). Packet 5 subplans are 5/7 (71.4%); 5.1 and 5.2 remain open.
 
