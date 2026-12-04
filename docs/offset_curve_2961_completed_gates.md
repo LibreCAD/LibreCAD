@@ -372,6 +372,8 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 
 | `f603df1be7ea1352a4264f92b3856eab5f96e940` | `6bea8139e08cc3303ec4bc28d784bb3175dec2b5` | Preserve periodic quadratic hatch boundaries | 26/63 (41.3%) | 7/21 (33.3%) |
 
+| `8fc2b7127b32226450eb54f4c66428e61bc36056` | `f603df1be7ea1352a4264f92b3856eab5f96e940` | Docs: update hatch follow-up for current code | 26/63 (41.3%) | 7/21 (33.3%) |
+
 ## Earlier progress procedure (superseded)
 
 This historical text is preserved for provenance only. Its example template contains old denominators; use the active plan's current vector and instructions.

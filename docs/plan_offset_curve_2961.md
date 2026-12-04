@@ -735,9 +735,7 @@ U3 independent-reader acceptance and F2/F3 final-candidate qualification.
 **Periodic quadratic hatch slice:** `f603df1be7ea1352a4264f92b3856eab5f96e940` converts the exact
 uniform, planar, nonrational wrapped quadratic net to closed spline points with
 the matching seam, and emits a correctly wrapped uniform net for supported
-closed control-mode spline points. Raw DXF/DWG records and an independent
-exact-rational locus oracle check cyclic shifts, reversed nets, several control
-counts, high-origin input and two saves/reopens. Combined Release and ASan/UBSan
+closed control-mode spline points. Raw DXF/DWG records and an exact-rational ideal uniform-spline oracle check cyclic shifts, reversed nets, several control counts, high-origin input and two saves/reopens. The oracle models unrounded midpoints; it does not prove equality to the rounded joins used by `LC_SplinePoints`. Combined Release and ASan/UBSan
 focused tests each passed 21,627 assertions / nine cases; registered hatch CTest
 passed 1/1 in each configuration (leak detection disabled). Focused/hatch log
 SHA-256: Release `c3364871aca93f3761432db1844b42a28ca852941e7a3902594285c23940290c` /
@@ -749,6 +747,17 @@ configuration. Noncanonical, rational, nonuniform, nonplanar and fit-metadata
 imports retain their previous conversion behavior; source provenance,
 independent readers, all versions and transactional refusal remain under H1–H5.
 This limited slice does not close a hatch outcome.
+
+A newly identified precision boundary remains open: for adjacent coordinates
+`2^53` and `2^53+2`, the mathematical midpoint is `2^53+1` while the LC
+binary64 join rounds to `2^53`. This affects both import and export of uniform
+periodic quadratics and the proposed open cut-control writer. Construct actual
+high-origin file witnesses and compare the serialized and live segment loci
+using exact representations of the *rounded* LC joins. Preserve the represented
+locus, or propagate a non-destructive refusal; a silent fallback to the legacy
+lossy path is insufficient. The cache-admission drift decision does not set an
+export or source-conversion tolerance. Requalify this slice and affected H1/H3
+and final-candidate evidence after the contract is resolved.
 
 **Invalid export remains open:** A NaN active spline-point control can make
 hatch validation fail while DXF export silently drops that hatch, reports
