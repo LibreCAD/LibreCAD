@@ -12,6 +12,7 @@
 #include <QImage>
 #include <QPainter>
 #include <QPalette>
+#include <cmath>
 
 namespace {
 class PaletteIconEngine : public QIconEngine {
@@ -77,16 +78,29 @@ private:
     static bool needsOutline() {
         const QPalette palette = QApplication::palette();
         const bool darkWindow = palette.color(QPalette::Window).lightness() < 128;
-        if (darkWindow != (palette.color(QPalette::Button).lightness() < 128))
-            return true;
-        // A shared action may appear over a selection in any icon mode:
-        // Fusion menus request Active, while macOS menus can request Normal.
-        // The icon engine cannot identify the view or its palette group.
+        // The two authored variants use black and #e6e6e6 as their primary
+        // outlines. A shared action can be drawn against any of these roles,
+        // in any icon mode and palette group, without the engine knowing which
+        // widget requested it. Add a halo only if that outline lacks contrast.
+        const qreal foreground = darkWindow ? luminance(QColor(230, 230, 230)) : 0;
         for (QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive, QPalette::Disabled}) {
-            if (darkWindow != (palette.color(group, QPalette::Highlight).lightness() < 128))
-                return true;
+            for (QPalette::ColorRole role : {QPalette::Window, QPalette::Button, QPalette::Highlight}) {
+                const qreal background = luminance(palette.color(group, role));
+                const qreal contrast = (qMax(foreground, background) + 0.05) /
+                                       (qMin(foreground, background) + 0.05);
+                if (contrast < 3.0)
+                    return true;
+            }
         }
         return false;
+    }
+
+    static qreal luminance(const QColor &color) {
+        const auto linear = [](qreal channel) {
+            return channel <= 0.04045 ? channel / 12.92 : std::pow((channel + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * linear(color.redF()) + 0.7152 * linear(color.greenF()) +
+               0.0722 * linear(color.blueF());
     }
 
     static QPixmap outlined(const QPixmap &pixmap, int radius, QIcon::Mode mode) {

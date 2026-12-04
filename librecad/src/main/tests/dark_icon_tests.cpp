@@ -103,6 +103,29 @@ private slots:
         QCOMPARE(result, original.pixmap(96, 96).toImage());
     }
 
+    void standardFusionPalettePreservesLightArtwork() {
+        QScopedPointer<QStyle> style(QStyleFactory::create("Fusion"));
+        QVERIFY(!style.isNull());
+        QApplication::setPalette(style->standardPalette());
+        const QStringList names = QDir(":/icons").entryList({"*.svg"}, QDir::Files);
+        QVERIFY(names.size() > 200);
+        for (const QString& name : names) {
+            const QString path = ":/icons/" + name;
+            const QIcon native(path);
+            const QIcon icon = LC_Icon::fromSvg(path);
+            const QImage actual = icon.pixmap(24, 24).toImage();
+            QVERIFY2(!actual.isNull(), qPrintable(path));
+            QVERIFY2(actual == native.pixmap(24, 24).toImage(), qPrintable(path));
+        }
+        const QString path = ":/icons/circle_by_arc.svg";
+        const QIcon native(path);
+        const QIcon icon = LC_Icon::fromSvg(path);
+        for (QIcon::Mode mode : {QIcon::Normal, QIcon::Disabled, QIcon::Active, QIcon::Selected})
+            for (QIcon::State state : {QIcon::On, QIcon::Off})
+                QCOMPARE(icon.pixmap(48, 48, mode, state).toImage(),
+                         native.pixmap(48, 48, mode, state).toImage());
+    }
+
     void existingIconTracksPaletteAndPreservesAccent() {
         const QPalette light = paletteWithBackground(originalPalette, Qt::white, Qt::black);
         const QPalette dark = paletteWithBackground(originalPalette, Qt::black, Qt::white);
