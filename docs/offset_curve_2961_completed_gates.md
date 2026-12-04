@@ -349,6 +349,7 @@ Progress after this commit: changed milestones = none; changed subplans = none; 
 | `760954aef17ebe90b9f639caeaede383f9e104ed` | `817f711cfc6c0bd8bddfd8cd206ee2ff944632cc` | Preserve small gaps in spline display and R12 export | 26/63 (41.3%) | 7/21 (33.3%) |
 | `ab58dd89874d2f8448c991d6baf2b58f9a4ace30` | `760954aef17ebe90b9f639caeaede383f9e104ed` | Classify replacement document domains without callbacks | 26/63 (41.3%) | 7/21 (33.3%) |
 | `ad26113bfef5d7dfd421863245640cc0eeca4a92` | `ab58dd89874d2f8448c991d6baf2b58f9a4ace30` | Stage retained linear dimension geometry | 26/63 (41.3%) | 7/21 (33.3%) |
+| `406eb6f474c7d3061308c3a016b2092f201d0c8d` | `ad26113bfef5d7dfd421863245640cc0eeca4a92` | Defer spline display retirement until publication | 26/63 (41.3%) | 7/21 (33.3%) |
 
 ## Earlier progress procedure (superseded)
 
