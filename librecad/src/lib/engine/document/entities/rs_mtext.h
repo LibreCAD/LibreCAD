@@ -27,6 +27,7 @@
 #ifndef RS_MTEXT_H
 #define RS_MTEXT_H
 
+#include <cstddef>
 #include <memory>
 
 #include <vector>
@@ -165,7 +166,16 @@ public:
      *  root's parent (including pen and layer) is not. The caller must resolve
      *  or transfer those attributes and styles before relying on that appearance.
      */
+    struct RetainedGlyphBudget {
+        std::size_t nodes = 65536;
+        std::size_t textUnits = 1048576;
+        std::size_t previewBytes = 8 * 1024 * 1024;
+        std::size_t lookupWork = 16 * 1024 * 1024;
+    };
     [[nodiscard]] std::unique_ptr<RS_MText> cloneWithOwnedGlyphSources() const;
+    // Charge a shared budget on success only. Failure leaves it unchanged; a
+    // caller sharing the budget must stop on refusal to bound attempted work.
+    [[nodiscard]] std::unique_ptr<RS_MText> cloneWithOwnedGlyphSources(RetainedGlyphBudget& budget) const;
 
     /** Stage a finite XY translation of the retained display and definition.
      * Returns null on unsupported, unrepresentable or unowned input. Glyph
@@ -190,6 +200,10 @@ public:
      * The supplied limit must be finite and nonnegative. */
     [[nodiscard]] std::unique_ptr<RS_MText> cloneWithOwnedGlyphSourcesTranslated(const RS_Vector& offset,
                                                                                 double maximumAdditionError) const;
+    // Charge the shared budget only when the whole translation succeeds.
+    [[nodiscard]] std::unique_ptr<RS_MText> cloneWithOwnedGlyphSourcesTranslated(const RS_Vector& offset,
+                                                                                double maximumAdditionError,
+                                                                                RetainedGlyphBudget& budget) const;
 
 
     /**	@return RS2::EntityText */

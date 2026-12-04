@@ -450,6 +450,11 @@ RS_Entity* RS_MText::clone() const {
 }
 
 std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSources() const {
+    RetainedGlyphBudget budget;
+    return cloneWithOwnedGlyphSources(budget);
+}
+
+std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSources(RetainedGlyphBudget& budget) const {
     // The source and its font lists must stay alive during this call. All
     // copying happens only after a bounded, owned-tree preflight; no source
     // or global font list is mutated.
@@ -461,13 +466,14 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSources() const {
             if (ancestors.size()>=256 || !ancestors.insert(ancestor).second ||
                 ancestor->getFlag(RS2::FlagDeleted)) return {};
         }
-        constexpr std::size_t maxNodes = 65536;
+        constexpr std::size_t maxNodesPerTree = 65536;
+        const std::size_t maxNodes = std::min(maxNodesPerTree, budget.nodes);
         constexpr unsigned maxDepth = 256;
-        constexpr std::size_t maxCopiedTextUnits = 1048576;
-        constexpr std::size_t maxPreviewBytes = 8 * 1024 * 1024;
+        const std::size_t maxCopiedTextUnits = std::min(std::size_t{1048576}, budget.textUnits);
+        const std::size_t maxPreviewBytes = std::min(std::size_t{8 * 1024 * 1024}, budget.previewBytes);
         // RS_BlockList::find normalizes every candidate name. Bound the total
         // input units examined, not merely the number of retained blocks.
-        constexpr std::size_t maxLookupWork = 16 * 1024 * 1024;
+        const std::size_t maxLookupWork = std::min(std::size_t{16 * 1024 * 1024}, budget.lookupWork);
         constexpr std::size_t maxBlockNameUnits = 4096;
         std::size_t textUnits = 0, previewBytes = 0, lookupWork = 0;
         const auto charge = [](std::size_t& used, std::size_t amount, std::size_t limit) {
@@ -541,7 +547,7 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSources() const {
                 auto [work, firstList] = sourceWork.try_emplace(data.blockSource);
                 if (firstList) {
                     const int count = data.blockSource->count();
-                    if (count < 0 || static_cast<std::size_t>(count) > maxNodes ||
+                    if (count < 0 || static_cast<std::size_t>(count) > maxNodesPerTree ||
                         !charge(lookupWork, static_cast<std::size_t>(count), maxLookupWork)) return {};
                     for (const auto* block : *data.blockSource) {
                         // find() follows each candidate's parent chain while
@@ -660,6 +666,10 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSources() const {
                 for (int i = 0; i < from->count(); ++i) copies.emplace_back(from->entityAt(i), to->entityAt(i));
             }
         }
+        budget.nodes -= visited;
+        budget.textUnits -= textUnits;
+        budget.previewBytes -= previewBytes;
+        budget.lookupWork -= lookupWork;
         return result;
     } catch (const std::bad_alloc&) {
         return {};
@@ -674,6 +684,13 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSourcesTranslated(const R
 
 std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSourcesTranslated(const RS_Vector& offset,
                                                                          double maximumAdditionError) const {
+    RetainedGlyphBudget budget;
+    return cloneWithOwnedGlyphSourcesTranslated(offset, maximumAdditionError, budget);
+}
+
+std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSourcesTranslated(const RS_Vector& offset,
+                                                                         double maximumAdditionError,
+                                                                         RetainedGlyphBudget& budget) const {
     if (!std::isfinite(maximumAdditionError) || maximumAdditionError < 0.) return {};
     // The twoSum residual used below assumes strict IEEE binary64 operations
     // with rounding to nearest. Refuse known reassociation/finite-only modes
@@ -692,7 +709,8 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSourcesTranslated(const R
     if (!offset.valid || !std::isfinite(offset.x) || !std::isfinite(offset.y) ||
         !std::isfinite(offset.z) || offset.z != 0.) return {};
     try {
-        auto result = cloneWithOwnedGlyphSources();
+        auto remaining = budget;
+        auto result = cloneWithOwnedGlyphSources(remaining);
         if (!result) return {};
         const bool identity = offset.x == 0. && offset.y == 0.;
         const auto rootLo = result->getMin(), rootHi = result->getMax();
@@ -871,6 +889,7 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSourcesTranslated(const R
                 for (auto* child : *container) pending.push_back({child, node.depth + 1});
             }
         }
+        budget = remaining;
         return result;
     } catch (const std::bad_alloc&) {
         return {};

@@ -696,6 +696,183 @@ TEST_CASE("Container and block clones release partial children on failure",
     }
 }
 
+TEST_CASE("Retained glyph snapshots share a transactional work budget",
+          "[text-source][mtext][owned-glyph-source][budget]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::SourceFonts fonts;
+    RS_MTextData data{{2,3}, 9., 100., RS_MTextData::VATop, RS_MTextData::HALeft,
+        RS_MTextData::LeftToRight, RS_MTextData::AtLeast, 1.,
+        QStringLiteral("AB\\P\\S1^2;C"), QStringLiteral("standard"), 0., RS2::Update};
+    RS_MText source(nullptr, data);
+    using Budget=RS_MText::RetainedGlyphBudget;
+    const Budget initial;
+    Budget probe=initial;
+    REQUIRE(source.cloneWithOwnedGlyphSourcesTranslated({1,2},1.,probe));
+    const Budget cost{initial.nodes-probe.nodes, initial.textUnits-probe.textUnits,
+                      initial.previewBytes-probe.previewBytes, initial.lookupWork-probe.lookupWork};
+    REQUIRE(cost.nodes>0); REQUIRE(cost.textUnits>0); REQUIRE(cost.lookupWork>0);
+    Budget exact=cost;
+    REQUIRE(source.cloneWithOwnedGlyphSourcesTranslated({1,2},1.,exact));
+    CHECK(exact.nodes==0); CHECK(exact.textUnits==0);
+    CHECK(exact.previewBytes==0); CHECK(exact.lookupWork==0);
+    for (int field=0; field<4; ++field) {
+        Budget insufficient=cost;
+        std::size_t* values[]{&insufficient.nodes,&insufficient.textUnits,
+                              &insufficient.previewBytes,&insufficient.lookupWork};
+        if (!*values[field]) continue;
+        --*values[field];
+        const Budget before=insufficient;
+        CHECK_FALSE(source.cloneWithOwnedGlyphSourcesTranslated({1,2},1.,insufficient));
+        CHECK(insufficient.nodes==before.nodes); CHECK(insufficient.textUnits==before.textUnits);
+        CHECK(insufficient.previewBytes==before.previewBytes); CHECK(insufficient.lookupWork==before.lookupWork);
+    }
+    Budget two{cost.nodes*2,cost.textUnits*2,cost.previewBytes*2,cost.lookupWork*2};
+    REQUIRE(source.cloneWithOwnedGlyphSourcesTranslated({1,2},1.,two));
+    REQUIRE(source.cloneWithOwnedGlyphSourcesTranslated({1,2},1.,two));
+    CHECK(two.nodes==0); CHECK(two.textUnits==0); CHECK(two.lookupWork==0);
+    Budget rollback=cost;
+    CHECK_FALSE(source.cloneWithOwnedGlyphSourcesTranslated({1e308,1e308},1.,rollback));
+    CHECK(rollback.nodes==cost.nodes); CHECK(rollback.textUnits==cost.textUnits);
+    CHECK(rollback.previewBytes==cost.previewBytes); CHECK(rollback.lookupWork==cost.lookupWork);
+}
+
+TEST_CASE("Aligned retained dimensions stage multiple independently owned labels",
+          "[text-source][dimension][aligned][retained-translation][multiple-labels]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    std::unique_ptr<RS_DimAligned> staged;
+    std::vector<RS_Vector> originalPositions;
+    {
+        lc::test::SourceFonts fonts;
+        RS_Graphic graphic; graphic.initForNewDocument();
+        RS_DimensionData data;
+        data.definitionPoint={0,3}; data.middleOfText={5,3};
+        data.style=QStringLiteral("Standard"); data.text=QStringLiteral("AB");
+        RS_DimAligned source(&graphic,data,{{0,0},{10,0}});
+        source.setLayer(static_cast<RS_Layer*>(nullptr));
+        source.update();
+        RS_MTextData extraData{{15,4}, 3., 100., RS_MTextData::VATop, RS_MTextData::HALeft,
+            RS_MTextData::LeftToRight, RS_MTextData::AtLeast, 1.,
+            QStringLiteral("C\\S1^2;D"), QStringLiteral("standard"), 0., RS2::Update};
+        auto* extra=new RS_MText(&source,extraData);
+        extra->setLayer(static_cast<RS_Layer*>(nullptr));
+        source.addEntity(extra);
+        for (const auto* child:source)
+            if (const auto* text=dynamic_cast<const RS_MText*>(child))
+                originalPositions.push_back(text->getInsertionPoint());
+        REQUIRE(originalPositions.size()==2);
+        staged=source.cloneRetainedTranslated({4,8}); REQUIRE(staged);
+        std::size_t index=0;
+        for (const auto* child:*staged) if (const auto* text=dynamic_cast<const RS_MText*>(child)) {
+            REQUIRE(index<originalPositions.size());
+            CHECK(text->getInsertionPoint()==originalPositions[index++]+RS_Vector(4,8));
+            CHECK(text->getParent()==staged.get());
+        }
+        CHECK(index==2);
+        // Malformed owners can alias the same direct child. Replace one slot
+        // temporarily, then restore it before destruction to avoid double-delete.
+        auto firstSlot=source.end(), secondSlot=source.end();
+        for (auto it=source.begin();it!=source.end();++it) if (dynamic_cast<RS_MText*>(*it)) {
+            if (firstSlot==source.end()) firstSlot=it; else { secondSlot=it; break; }
+        }
+        REQUIRE(firstSlot!=source.end()); REQUIRE(secondSlot!=source.end());
+        auto*& aliased=*secondSlot;
+        struct RestoreSlot { RS_Entity*& slot; RS_Entity* saved; ~RestoreSlot() { slot=saved; } } restore{aliased,aliased};
+        aliased=*firstSlot;
+        CHECK_FALSE(source.cloneRetainedTranslated({4,8}));
+        CHECK(*firstSlot==aliased);
+    }
+    std::size_t labels=0, glyphs=0;
+    for (auto* child:*staged) if (auto* text=dynamic_cast<RS_MText*>(child)) {
+        ++labels;
+        std::vector<RS_Entity*> pending{text};
+        while (!pending.empty()) {
+            auto* entity=pending.back(); pending.pop_back();
+            if (auto* glyph=dynamic_cast<RS_Insert*>(entity)) {
+                REQUIRE(glyph->getData().blockSource);
+                REQUIRE(glyph->getBlockForInsert());
+                ++glyphs;
+            }
+            if (auto* container=dynamic_cast<RS_EntityContainer*>(entity))
+                for (auto* nested:*container) if (nested) pending.push_back(nested);
+        }
+    }
+    CHECK(labels==2); CHECK(glyphs>=3);
+}
+
+TEST_CASE("Aligned labels share preview work and refuse the combined excess atomically",
+          "[text-source][dimension][aligned][retained-translation][budget]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::SourceFonts fonts;
+    RS_BlockList firstFont(true), secondFont(true);
+    RS_Graphic graphic; graphic.initForNewDocument();
+    RS_DimensionData data;
+    data.definitionPoint={0,3}; data.middleOfText={5,3};
+    data.style=QStringLiteral("Standard"); data.text=QStringLiteral("A");
+    RS_DimAligned source(&graphic,data,{{0,0},{10,0}});
+    source.setLayer(static_cast<RS_Layer*>(nullptr)); source.update();
+    RS_MText* first=nullptr;
+    for (auto* child:source) if ((first=dynamic_cast<RS_MText*>(child))) break;
+    REQUIRE(first);
+    auto* second=static_cast<RS_MText*>(first->clone());
+    second->setParent(&source); source.addEntity(second);
+    const auto attachPreview=[](RS_MText& text,RS_BlockList& list) {
+        std::vector<RS_Entity*> pending{&text};
+        while (!pending.empty()) {
+            auto* entity=pending.back(); pending.pop_back();
+            if (auto* glyph=dynamic_cast<RS_Insert*>(entity)) {
+                const auto* original=glyph->getBlockForInsert();
+                if (!original) return false;
+                std::unique_ptr<RS_Entity> clone(original->clone());
+                auto* block=dynamic_cast<RS_Block*>(clone.get());
+                if (!block) return false;
+                block->setParent(nullptr); block->setGraphicView(nullptr);
+                block->setPreviewData(std::vector<std::uint8_t>(4 * 1024 * 1024 + 1,42));
+                if (!list.add(block,false)) { clone.release(); return false; }
+                clone.release(); glyph->rebindExplicitBlockSource(list);
+                return glyph->getBlockForInsert()==block;
+            }
+            if (auto* container=dynamic_cast<RS_EntityContainer*>(entity))
+                for (auto* child:*container) if (child) pending.push_back(child);
+        }
+        return false;
+    };
+    REQUIRE(attachPreview(*first,firstFont)); REQUIRE(attachPreview(*second,secondFont));
+    using Budget=RS_MText::RetainedGlyphBudget;
+    Budget probe;
+    REQUIRE(first->cloneWithOwnedGlyphSourcesTranslated({4,8},1.,probe));
+    const std::size_t bytes=Budget{}.previewBytes-probe.previewBytes;
+    REQUIRE(bytes>4 * 1024 * 1024);
+    Budget exact; exact.previewBytes=bytes;
+    REQUIRE(first->cloneWithOwnedGlyphSourcesTranslated({4,8},1.,exact));
+    CHECK(exact.previewBytes==0);
+    Budget tooSmall; tooSmall.previewBytes=bytes-1;
+    CHECK_FALSE(first->cloneWithOwnedGlyphSourcesTranslated({4,8},1.,tooSmall));
+    CHECK(tooSmall.previewBytes==bytes-1);
+    Budget combined;
+    REQUIRE(first->cloneWithOwnedGlyphSourcesTranslated({4,8},1.,combined));
+    const auto afterFirst=combined;
+    CHECK_FALSE(second->cloneWithOwnedGlyphSourcesTranslated({4,8},1.,combined));
+    CHECK(combined.nodes==afterFirst.nodes); CHECK(combined.textUnits==afterFirst.textUnits);
+    CHECK(combined.previewBytes==afterFirst.previewBytes); CHECK(combined.lookupWork==afterFirst.lookupWork);
+    const auto oldCount=source.count(); const auto oldMin=source.getMin(),oldMax=source.getMax();
+    const auto oldFirst=first->getInsertionPoint(),oldSecond=second->getInsertionPoint();
+    const auto oldDefinition=source.getDefinitionPoint();
+    CHECK_FALSE(source.cloneRetainedTranslated({4,8}));
+    CHECK(source.count()==oldCount); CHECK(source.getMin()==oldMin); CHECK(source.getMax()==oldMax);
+    CHECK(source.getDefinitionPoint()==oldDefinition);
+    CHECK(first->getInsertionPoint()==oldFirst); CHECK(second->getInsertionPoint()==oldSecond);
+    REQUIRE(first->cloneWithOwnedGlyphSourcesTranslated({4,8},1.));
+    REQUIRE(second->cloneWithOwnedGlyphSourcesTranslated({4,8},1.));
+    REQUIRE(firstFont.at(0)); REQUIRE(secondFont.at(0));
+    firstFont.at(0)->setPreviewData({}); secondFont.at(0)->setPreviewData({});
+    auto accepted=source.cloneRetainedTranslated({4,8}); REQUIRE(accepted);
+    CHECK(accepted->count()==oldCount);
+    CHECK(accepted->getDefinitionPoint()==oldDefinition+RS_Vector(4,8));
+}
+
 TEST_CASE("MText retained glyph snapshots outlive their original font sources",
           "[text-source][mtext][owned-glyph-source]") {
     REQUIRE(lc::test::ensureSettings());
@@ -1717,7 +1894,7 @@ TEST_CASE("Aligned dimension stages stale definition and visible cache separatel
         source.setExtensionPoint1(savedFirst); source.setExtensionPoint2(savedSecond);
         auto* secondLabel=static_cast<RS_MText*>(text->clone());
         secondLabel->setParent(&source); source.addEntity(secondLabel);
-        CHECK_FALSE(source.cloneRetainedTranslated({4,8})); // one label until shared text budget
+        CHECK(source.cloneRetainedTranslated({4,8})); // labels share the retained-glyph budget
         CHECK(source.removeEntity(secondLabel));
         auto* unknown=new RS_Insert(&source,RS_InsertData{}); source.addEntity(unknown);
         CHECK_FALSE(source.cloneRetainedTranslated({4,8}));

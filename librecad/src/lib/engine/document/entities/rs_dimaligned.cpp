@@ -197,9 +197,10 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(const RS_V
             }
             return true;
         };
-        bool hasText=false;
+        std::unordered_set<const RS_Entity*> directChildren;
         for (const auto* child : *this) {
-            if (!child || child->getParent() != this || !admit(*child)) return {};
+            if (!child || !directChildren.insert(child).second ||
+                child->getParent() != this || !admit(*child)) return {};
             const auto& type = typeid(*child);
             if (type == typeid(RS_Line)) {
                 const auto& line = static_cast<const RS_Line&>(*child);
@@ -240,10 +241,7 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(const RS_V
                 if (type==typeid(LC_ArrowCircle)) scale=std::min(scale,arrow->getArrowSize()*.25);
                 if (type==typeid(LC_ArrowDot)) scale=std::min(scale,arrow->getArrowSize()*.1);
             } else if (type == typeid(RS_MText)) {
-                // The text helper has its own node/source-list budget. Until
-                // it accepts a shared dimension-wide budget, allow one label.
-                if (hasText || !scanTextFeatures(static_cast<const RS_MText&>(*child))) return {};
-                hasText=true;
+                if (!scanTextFeatures(static_cast<const RS_MText&>(*child))) return {};
             } else return {};
         }
         // Definition points can intentionally be stale relative to the cache.
@@ -319,12 +317,13 @@ std::unique_ptr<RS_DimAligned> RS_DimAligned::cloneRetainedTranslated(const RS_V
         }
         const bool autoBorders=result->getAutoUpdateBorders();
         result->setAutoUpdateBorders(false);
+        RS_MText::RetainedGlyphBudget glyphBudget;
         for (const auto* child : *this) {
             if (!bounds(*child)) return {};
             const auto& type=typeid(*child);
             std::unique_ptr<RS_Entity> clone;
             if (type==typeid(RS_MText)) {
-                clone=static_cast<const RS_MText*>(child)->cloneWithOwnedGlyphSourcesTranslated(offset,bound);
+                clone=static_cast<const RS_MText*>(child)->cloneWithOwnedGlyphSourcesTranslated(offset,bound,glyphBudget);
             } else {
                 clone.reset(child->clone());
                 if (!clone || typeid(*clone)!=type) return {};
