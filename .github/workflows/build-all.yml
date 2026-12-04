@@ -376,9 +376,14 @@ jobs:
         shell: cmd
         run: |
           python "%GITHUB_WORKSPACE%\scripts\generate-dark-icons.py" --check || exit /b 1
+          rem install-qt-action's Qt5_Dir can be relative to the workspace.
+          rem Resolve it before changing to the isolated build directory.
+          for %%I in ("%Qt5_Dir%") do set "LC_ICON_TEST_QT=%%~fI"
+          set "PATH=%LC_ICON_TEST_QT%\bin;%PATH%"
+          set "QT_PLUGIN_PATH=%LC_ICON_TEST_QT%\plugins"
           mkdir "%RUNNER_TEMP%\dark-icon-tests"
           cd /d "%RUNNER_TEMP%\dark-icon-tests"
-          qmake "%GITHUB_WORKSPACE%\librecad\src\main\tests\dark_icon_tests.pro" "CONFIG+=release" "CONFIG-=debug" "CONFIG-=debug_and_release" || exit /b 1
+          "%LC_ICON_TEST_QT%\bin\qmake.exe" "%GITHUB_WORKSPACE%\librecad\src\main\tests\dark_icon_tests.pro" "CONFIG+=release" "CONFIG-=debug" "CONFIG-=debug_and_release" || exit /b 1
           nmake || exit /b 1
           set QT_QPA_PLATFORM=offscreen
           dark_icon_tests.exe || exit /b 1
