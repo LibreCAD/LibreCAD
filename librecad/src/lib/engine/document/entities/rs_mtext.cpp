@@ -477,7 +477,13 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSources() const {
                    charge(lookupWork, list.nameUnits, maxLookupWork) &&
                    charge(lookupWork, queryUnits, maxLookupWork);
         };
-        struct Node { const RS_Entity* entity; unsigned depth; bool font; };
+        struct Node {
+            const RS_Entity* entity;
+            unsigned depth;
+            bool font;
+            const RS_EntityContainer* owner = nullptr;
+            const RS_EntityContainer* logicalTextParent = nullptr;
+        };
         std::vector<Node> pending{{this, 0, false}};
         std::unordered_set<const RS_Entity*> seen;
         std::unordered_map<const RS_Block*, const RS_BlockList*> scheduledBlocks;
@@ -489,6 +495,8 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSources() const {
             const Node node = pending.back(); pending.pop_back();
             const auto* entity = node.entity;
             if (!entity || node.depth > maxDepth || ++visited > maxNodes ||
+                (node.owner && entity->getParent() != node.owner &&
+                 (!node.logicalTextParent || entity->getParent() != node.logicalTextParent)) ||
                 !seen.insert(entity).second || entity->getFlag(RS2::FlagDeleted) ||
                 !entity->getDrwExtData().empty() || !entity->reactorHandles().empty() ||
                 entity->userDefVarCount() != 0) return {};
@@ -550,9 +558,18 @@ std::unique_ptr<RS_MText> RS_MText::cloneWithOwnedGlyphSources() const {
             if (const auto* container = dynamic_cast<const RS_EntityContainer*>(entity)) {
                 if (!container->isOwner() || container->size() > maxNodes - visited ||
                     pending.size() > maxNodes - visited - container->size()) return {};
+                // Text-line children normally belong to the line but glyph
+                // INSERTs are logically parented to the containing MText.
+                // The MText copy constructor restores precisely this relation;
+                // reject all other parents rather than silently reparenting.
+                const RS_EntityContainer* logicalTextParent = nullptr;
+                if (typeid(*container) == typeid(LC_TextLine) && node.owner &&
+                    container->getParent() == node.owner && typeid(*node.owner) == typeid(RS_MText)) {
+                    logicalTextParent = node.owner;
+                }
                 for (const auto* child : *container) {
                     if (!child) return {};
-                    pending.push_back({child, node.depth + 1, node.font});
+                    pending.push_back({child, node.depth + 1, node.font, container, logicalTextParent});
                 }
             }
         }

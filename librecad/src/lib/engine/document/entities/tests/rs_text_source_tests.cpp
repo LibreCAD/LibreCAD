@@ -886,6 +886,62 @@ TEST_CASE("Retained glyph snapshot refuses borrowed and unknown display nodes",
     REQUIRE(original.count() > 0);
     auto* line = dynamic_cast<RS_EntityContainer*>(original.entityAt(0)); REQUIRE(line);
     const auto before = original.count();
+    SECTION("an alien glyph parent is refused without mutation") {
+        auto* glyph = dynamic_cast<RS_Insert*>(line->entityAt(0)); REQUIRE(glyph);
+        REQUIRE(glyph->getParent() == &original);
+        RS_EntityContainer alien;
+        const auto* source = glyph->getData().blockSource;
+        glyph->setParent(&alien);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        CHECK(glyph->getParent() == &alien);
+        CHECK(glyph->getData().blockSource == source);
+        CHECK(original.count() == before);
+        glyph->setParent(&original);
+    }
+    SECTION("an alien retained glyph child parent is refused") {
+        auto* glyph = dynamic_cast<RS_Insert*>(line->entityAt(0)); REQUIRE(glyph);
+        REQUIRE(glyph->count() > 0);
+        auto* child = glyph->first(); REQUIRE(child);
+        REQUIRE(child->getParent() == glyph);
+        RS_EntityContainer alien;
+        child->setParent(&alien);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        CHECK(child->getParent() == &alien);
+        CHECK(glyph->first() == child);
+        child->setParent(glyph);
+    }
+    SECTION("a nested line cannot borrow the outer MText parent for its glyphs") {
+        auto clonedLine = std::unique_ptr<RS_Entity>(line->clone());
+        auto* inner = dynamic_cast<RS_EntityContainer*>(clonedLine.get()); REQUIRE(inner);
+        auto* glyph = dynamic_cast<RS_Insert*>(inner->entityAt(0)); REQUIRE(glyph);
+        inner->setParent(&original);
+        glyph->setParent(&original);
+        line->addEntity(inner);
+        clonedLine.release();
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        CHECK(inner->getParent() == &original);
+        CHECK(glyph->getParent() == &original);
+    }
+    SECTION("an alien text-line parent is refused without mutation") {
+        RS_EntityContainer alien;
+        REQUIRE(line->getParent() == &original);
+        line->setParent(&alien);
+        CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+        CHECK(line->getParent() == &alien);
+        CHECK(original.count() == before);
+        line->setParent(&original);
+    }
+    SECTION("a glyph parented to its owning line is preserved") {
+        auto* glyph = dynamic_cast<RS_Insert*>(line->entityAt(0)); REQUIRE(glyph);
+        REQUIRE(glyph->getParent() == &original);
+        glyph->setParent(line);
+        auto copy = original.cloneWithOwnedGlyphSources();
+        REQUIRE(copy);
+        auto* copiedLine = dynamic_cast<RS_EntityContainer*>(copy->entityAt(0)); REQUIRE(copiedLine);
+        auto* copiedGlyph = dynamic_cast<RS_Insert*>(copiedLine->entityAt(0)); REQUIRE(copiedGlyph);
+        CHECK(copiedGlyph->getParent() == copiedLine);
+        glyph->setParent(&original);
+    }
     SECTION("explicit root layer is refused") {
         RS_Layer layer{QStringLiteral("source layer")};
         original.setLayer(&layer);
@@ -957,6 +1013,65 @@ TEST_CASE("Retained glyph snapshot refuses borrowed and unknown display nodes",
         CHECK(cloneCalls == 0);
         CHECK(line->entityAt(line->count() - 1) == extra);
     }
+}
+
+TEST_CASE("Retained glyph snapshots check nested parentage and document detached root inheritance",
+          "[text-source][mtext][owned-glyph-source][parentage]") {
+    REQUIRE(lc::test::ensureSettings());
+    lc::test::QuietLog quiet;
+    lc::test::SourceFonts fonts;
+    RS_Layer inheritedLayer{QStringLiteral("inherited")};
+    RS_EntityContainer sourceParent;
+    const RS_Pen inheritedPen{RS_Color(12,34,56), RS2::Width01, RS2::SolidLine};
+    sourceParent.setPen(inheritedPen);
+    sourceParent.setLayer(&inheritedLayer);
+    RS_MTextData data{{0,0}, 9., 100., RS_MTextData::VATop, RS_MTextData::HALeft,
+        RS_MTextData::LeftToRight, RS_MTextData::AtLeast, 1.,
+        QStringLiteral("A\\S1^2;B"), QStringLiteral("standard"), 0., RS2::Update};
+    RS_MText original{&sourceParent, data};
+    original.setLayer(static_cast<RS_Layer*>(nullptr));
+    original.setPen(RS_Pen(RS2::FlagInvalid));
+    REQUIRE(original.getLayer(true) == &inheritedLayer);
+    REQUIRE(original.getPen(true) == inheritedPen);
+    auto accepted = original.cloneWithOwnedGlyphSources();
+    REQUIRE(accepted);
+    CHECK(accepted->getParent() == nullptr);
+    CHECK(accepted->getLayer(false) == nullptr);
+    CHECK(accepted->getLayer(true) == nullptr);
+    CHECK_FALSE(accepted->getPen(false).isValid());
+    CHECK_FALSE(accepted->getPen(true).isValid());
+    RS_MText* copiedNested = nullptr;
+    std::vector<RS_Entity*> copiedPending{accepted.get()};
+    while (!copiedPending.empty() && !copiedNested) {
+        auto* entity = copiedPending.back(); copiedPending.pop_back();
+        if (entity != accepted.get()) copiedNested = dynamic_cast<RS_MText*>(entity);
+        if (auto* container = dynamic_cast<RS_EntityContainer*>(entity))
+            for (auto* child : *container) if (child) copiedPending.push_back(child);
+    }
+    REQUIRE(copiedNested);
+    auto* copiedLine = dynamic_cast<RS_EntityContainer*>(copiedNested->entityAt(0)); REQUIRE(copiedLine);
+    auto* copiedGlyph = dynamic_cast<RS_Insert*>(copiedLine->entityAt(0)); REQUIRE(copiedGlyph);
+    CHECK(copiedLine->getParent() == copiedNested);
+    CHECK(copiedGlyph->getParent() == copiedNested);
+    RS_MText* nested = nullptr;
+    std::vector<RS_Entity*> pending{&original};
+    while (!pending.empty() && !nested) {
+        auto* entity = pending.back(); pending.pop_back();
+        if (entity != &original) nested = dynamic_cast<RS_MText*>(entity);
+        if (auto* container = dynamic_cast<RS_EntityContainer*>(entity))
+            for (auto* child : *container) if (child) pending.push_back(child);
+    }
+    REQUIRE(nested);
+    auto* nestedLine = dynamic_cast<RS_EntityContainer*>(nested->entityAt(0)); REQUIRE(nestedLine);
+    auto* nestedGlyph = dynamic_cast<RS_Insert*>(nestedLine->entityAt(0)); REQUIRE(nestedGlyph);
+    REQUIRE(nestedGlyph->getParent() == nested);
+    RS_EntityContainer alien;
+    nestedGlyph->setParent(&alien);
+    CHECK_FALSE(original.cloneWithOwnedGlyphSources());
+    CHECK(nestedGlyph->getParent() == &alien);
+    CHECK(original.getLayer(true) == &inheritedLayer);
+    CHECK(original.getPen(true) == inheritedPen);
+    nestedGlyph->setParent(nested);
 }
 
 TEST_CASE("MText clones preserve retained glyph parent relationships",

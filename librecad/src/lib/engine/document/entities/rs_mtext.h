@@ -158,6 +158,9 @@ public:
      *  Returns null for borrowed, unsupported or over-budget trees. This does
      *  not stage transforms or transfer drawing layers and styles. The root
      *  is detached; explicit layers anywhere in the retained tree are refused.
+     *  Raw pen fields are retained, but appearance inherited from the original
+     *  root's parent (including pen and layer) is not. The caller must resolve
+     *  or transfer those attributes and styles before relying on that appearance.
      */
     [[nodiscard]] std::unique_ptr<RS_MText> cloneWithOwnedGlyphSources() const;
 
