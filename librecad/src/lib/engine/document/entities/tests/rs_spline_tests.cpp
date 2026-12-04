@@ -3797,6 +3797,52 @@ TEST_CASE("Spline move preflights overflow and preserves aliased offsets",
     CHECK(constant.tryMove({1e16,0}));
     CHECK(constant.getData().controlPoints[0].x == 1e16);
   }
+  SECTION("partial control or fit point collapse refuses atomically") {
+    RS_SplineData data{1, false};
+    data.controlPoints = {{0,0}, {1,0}, {8,0}};
+    data.knotslist = {0,0,.5,1,1}; data.weights = {1,1,1};
+    const RS_Vector shift{1e16, 0};
+    REQUIRE(data.controlPoints[0].x + shift.x == data.controlPoints[1].x + shift.x);
+    REQUIRE(data.controlPoints[1].x + shift.x != data.controlPoints[2].x + shift.x);
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.validate());
+    REQUIRE(spline.count() > 0);
+    const auto before = spline.getData();
+    const auto* child = spline.first();
+    const auto minimum = spline.getMin(), maximum = spline.getMax();
+    CHECK_FALSE(spline.tryMove(shift));
+    CHECK(sameSplineDataBits(spline.getData(), before));
+    CHECK(spline.first() == child);
+    CHECK(samePointBits(spline.getMin(), minimum));
+    CHECK(samePointBits(spline.getMax(), maximum));
+
+    // Distinct fit samples can collapse even when every control pair survives.
+    data.controlPoints = {{0,0}, {4,0}, {8,0}};
+    data.fitPoints = {{0,0}, {1,0}, {8,0}};
+    RS_Spline fit{nullptr, data};
+    REQUIRE(fit.hasCurrentFitDefinition());
+    const auto fitBefore = fit.getData();
+    const auto* fitChild = fit.first();
+    CHECK_FALSE(fit.tryMove(shift));
+    CHECK(sameSplineDataBits(fit.getData(), fitBefore));
+    CHECK(fit.hasCurrentFitDefinition());
+    CHECK(fit.first() == fitChild);
+  }
+  SECTION("already repeated weighted controls remain movable") {
+    RS_SplineData data{2, false};
+    data.controlPoints = {{0,0}, {0,0}, {4,0}, {8,0}, {12,0}};
+    data.knotslist = {0,0,0,.5,.5,1,1,1}; data.weights = {1,2,1,3,1};
+    data.fitPoints = {{0,0}, {0,0}, {4,0}, {8,0}, {12,0}};
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.validate());
+    REQUIRE(spline.count() > 0);
+    REQUIRE(spline.hasCurrentFitDefinition());
+    CHECK(spline.tryMove({1e16,0}));
+    CHECK(spline.getData().controlPoints[0].x == 1e16);
+    CHECK(spline.getData().controlPoints[1].x == 1e16);
+    CHECK(spline.getData().controlPoints[2].x == 1e16 + 4);
+    CHECK(spline.hasCurrentFitDefinition());
+  }
   SECTION("finite coordinates that lose display refuse without mutation") {
     const double maximum = std::numeric_limits<double>::max();
     RS_SplineData data{2, false};
@@ -3833,11 +3879,25 @@ TEST_CASE("Spline move preflights overflow and preserves aliased offsets",
     const auto before = spline.getData();
     const auto *child = spline.first();
     spline.setOwner(false);
+    CHECK_FALSE(spline.tryMove({0,0}));
     CHECK_FALSE(spline.tryMove({1,2}));
     CHECK_FALSE(spline.isOwner());
     CHECK(spline.first() == child);
     CHECK(sameSplineDataBits(spline.getData(), before));
     spline.setOwner(true); // Restore ownership for cleanup.
+  }
+  SECTION("identity still refuses a corrupt displayed spline") {
+    RS_SplineData data{1, false};
+    data.controlPoints = {{0,0}, {2,0}};
+    data.knotslist = {0,0,1,1}; data.weights = {1,1};
+    RS_Spline spline{nullptr, data};
+    REQUIRE(spline.count() > 0);
+    spline.getData().knotslist.clear();
+    const auto before = spline.getData();
+    const auto* first = spline.first();
+    CHECK_FALSE(spline.tryMove({0,0}));
+    CHECK(sameSplineDataBits(spline.getData(), before));
+    CHECK(spline.first() == first);
   }
   SECTION("the displacement can alias the first stored control point") {
     RS_SplineData data{1, false};
@@ -3856,6 +3916,41 @@ TEST_CASE("Spline move preflights overflow and preserves aliased offsets",
     CHECK(spline.getData().fitTolerance == data.fitTolerance);
     CHECK(spline.hasCurrentFitDefinition());
   }
+}
+
+TEST_CASE("A zero spline move retains the selected display without notification",
+          "[RS_Spline][move][staging][identity]") {
+  REQUIRE(lc::test::ensureSettings());
+  struct Observer final : LC_SelectedSetListener {
+    int calls = 0;
+    void selectionChanged() override { ++calls; }
+  };
+  RS_Graphic graphic;
+  graphic.initForNewDocument();
+  RS_SplineData data{1, false};
+  data.controlPoints = {{1,1}, {3,1}};
+  data.fitPoints = data.controlPoints;
+  data.knotslist = {0,0,1,1}; data.weights = {1,1};
+  auto *spline = new RS_Spline(&graphic, data);
+  graphic.addEntity(spline);
+  REQUIRE(spline->count() > 0);
+  REQUIRE(spline->hasCurrentFitDefinition());
+  auto* first = spline->first();
+  graphic.select(QList<RS_Entity *>{first}, true);
+  REQUIRE_FALSE(graphic.getSelection()->isEmpty());
+  Observer observer;
+  graphic.getSelection()->addListener(&observer);
+  const auto before = spline->getData();
+  const auto minimum = spline->getMin(), maximum = spline->getMax();
+  CHECK(spline->tryMove({0.0, -0.0, 0.0}));
+  graphic.getSelection()->removeListener(&observer);
+  CHECK(observer.calls == 0);
+  CHECK(spline->first() == first);
+  CHECK_FALSE(graphic.getSelection()->isEmpty());
+  CHECK(sameSplineDataBits(spline->getData(), before));
+  CHECK(spline->hasCurrentFitDefinition());
+  CHECK(samePointBits(spline->getMin(), minimum));
+  CHECK(samePointBits(spline->getMax(), maximum));
 }
 
 TEST_CASE("Spline move publishes complete geometry before selection callbacks",
@@ -3961,8 +4056,8 @@ TEST_CASE("Staged spline move refusal preserves the source and sibling",
   CHECK(sameSplineDataBits(spline->getData(), before));
 
   RS_SplineData shortData{1, false};
-  shortData.controlPoints = {{0,0}, {1,0}};
-  shortData.knotslist = {0,0,1,1}; shortData.weights = {1,1};
+  shortData.controlPoints = {{0,0}, {1,0}, {8,0}};
+  shortData.knotslist = {0,0,.5,1,1}; shortData.weights = {1,1,1};
   RS_EntityContainer shortGroup{nullptr};
   auto* shortLine = new RS_Line(&shortGroup, {0,1}, {1,1});
   auto* shortSpline = new RS_Spline(&shortGroup, shortData);

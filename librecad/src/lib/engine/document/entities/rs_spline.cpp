@@ -1299,20 +1299,24 @@ bool RS_Spline::tryMove(const RS_Vector &offset) {
   };
   if (!std::all_of(m_data.controlPoints.begin(), m_data.controlPoints.end(), finiteMoved) ||
       !std::all_of(m_data.fitPoints.begin(), m_data.fitPoints.end(), finiteMoved)) return false;
-  // A finite translation can still erase the entire control net when small
-  // differences round away at a large origin. Preserve existing constant
-  // splines, but refuse to collapse an originally nonconstant net to a point.
-  if (!m_data.controlPoints.empty()) {
-    const RS_Vector first = m_data.controlPoints.front();
-    const RS_Vector moved = first + displacement;
-    bool distinct = false, movedDistinct = false;
-    for (const auto &point : m_data.controlPoints) {
-      distinct = distinct || point.x != first.x || point.y != first.y || point.z != first.z;
-      movedDistinct = movedDistinct || point.x + displacement.x != moved.x ||
-                      point.y + displacement.y != moved.y || point.z + displacement.z != moved.z;
+  // A finite translation can round distinct neighboring controls or fit
+  // samples onto the same coordinate even when the overall net remains
+  // nonconstant. Refuse this loss conservatively: a repeated pair that was
+  // already coincident remains admissible, including weighted controls.
+  // Comparing adjacent pairs is linear and also detects complete collapse;
+  // it does not certify every possible change in the curve under rounding.
+  const auto collapsesAdjacentPair = [&](const std::vector<RS_Vector> &points) {
+    for (size_t i = 1; i < points.size(); ++i) {
+      const RS_Vector &a = points[i - 1], &b = points[i];
+      const bool distinct = a.x != b.x || a.y != b.y || a.z != b.z;
+      if (distinct && a.x + displacement.x == b.x + displacement.x &&
+          a.y + displacement.y == b.y + displacement.y &&
+          a.z + displacement.z == b.z + displacement.z) return true;
     }
-    if (distinct && !movedDistinct) return false;
-  }
+    return false;
+  };
+  if (collapsesAdjacentPair(m_data.controlPoints) ||
+      collapsesAdjacentPair(m_data.fitPoints)) return false;
   // Build the entire replacement before changing the source. A finite control
   // net can still make display evaluation fail after translation; publishing
   // the coordinates first would then silently erase the old displayed curve.
@@ -1342,6 +1346,10 @@ bool RS_Spline::tryMove(const RS_Vector &offset) {
     }
     if (prepared.count() > 0 &&
         (!finitePoint(prepared.getMin()) || !finitePoint(prepared.getMax()))) return false;
+    // An identity still undergoes the same ownership and detached-display
+    // validation, but must not retire selected children or rewrite exact data.
+    if (displacement.x == 0.0 && displacement.y == 0.0 && displacement.z == 0.0)
+      return true;
     notification.emplace(replacePreparedSpline(prepared));
   } catch (const std::bad_alloc &) {
     return false;
