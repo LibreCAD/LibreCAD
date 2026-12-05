@@ -1879,6 +1879,9 @@ void QC_ApplicationWindow::notifyCurrentDrawingOptionsChanged() {
     m_ucsListWidget->reload();
     m_namedViewsWidget->reload();
     graphicView->loadSettings();
+    // The pen toolbar's combo lists the drawing's line types; refill it now that
+    // the dialog may have added entries.
+    m_penToolBar->setGraphicView(graphicView);
     graphic->update();
     graphicView->redraw();
     graphicView->repaint();

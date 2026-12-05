@@ -1275,9 +1275,12 @@ void QG_DlgOptionsDrawing::setupLineTypesTab() const {
 }
 
 bool QG_DlgOptionsDrawing::readLineTypeFile(const QString& path, QByteArray& data) {
-    (void) path;
-    (void) data;
-    return false;
+    QFile file(path);
+    if (!file.open(QFile::ReadOnly)) {
+        return false;
+    }
+    data = file.readAll();
+    return true;
 }
 
 bool QG_DlgOptionsDrawing::hasLineTypeName(const QString& name) const {
@@ -1295,8 +1298,6 @@ bool QG_DlgOptionsDrawing::hasLineTypeName(const QString& name) const {
 }
 
 void QG_DlgOptionsDrawing::loadLineTypeEntries(const std::vector<LC_LineType>& entries) {
-    (void) entries;
-    return;
     QString firstLoadedKey;
     for (const LC_LineType& entry : entries) {
         if (hasLineTypeName(entry.name)) {
@@ -1327,10 +1328,13 @@ void QG_DlgOptionsDrawing::loadLineTypeEntries(const std::vector<LC_LineType>& e
 }
 
 bool QG_DlgOptionsDrawing::hasPendingLineTypes() const {
-    return false;
+    return !m_pendingLineTypes.empty();
 }
 
 void QG_DlgOptionsDrawing::applyPendingLineTypes() const {
+    for (const LC_LineType& entry : m_pendingLineTypes) {
+        m_graphic->addLineType(new LC_LineType(entry));
+    }
 }
 
 void QG_DlgOptionsDrawing::loadLineTypesFromFile() {

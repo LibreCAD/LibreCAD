@@ -89,7 +89,7 @@ void appendIssue(LC_LinFile::ReadResult& result, LC_LinFile::Issue::Kind kind,
     LC_LinFile::Issue issue;
     issue.kind = kind;
     issue.line = line;
-    (void) name;
+    issue.name = name;
     issue.text = text;
     result.issues.push_back(issue);
 }
@@ -287,6 +287,7 @@ QByteArray LC_LinFile::write(const std::vector<LC_LineType>& entries,
             Issue issue;
             issue.kind = kind;
             issue.line = static_cast<int>(i) + 1;
+            issue.name = entry.name.trimmed();
             issue.text = text;
             issues->push_back(issue);
         };
