@@ -1661,8 +1661,6 @@ set (SHARED_SOURCES
      librecad/src/ui/dialogs/settings/options_drawing/lc_dlgnewcustomvariable.h
      librecad/src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.cpp
      librecad/src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.h
-     librecad/src/ui/dialogs/settings/options_drawing/lc_linetypestab.cpp
-     librecad/src/ui/dialogs/settings/options_drawing/lc_linetypestab.h
      librecad/src/ui/dialogs/settings/options_drawing/lg_dimzerosbox.cpp
      librecad/src/ui/dialogs/settings/options_drawing/lg_dimzerosbox.h
      librecad/src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp

@@ -53,11 +53,6 @@ const int kPreviewAreaWidth = 32;
 const int kStrokeHeight = 3;
 const int kMinSegment = 3;
 
-// A combo row draws a pattern in the stock pictures' centred area.
-int comboAreaWidth(const QSize& logical) {
-    return std::min(kPreviewAreaWidth, logical.width());
-}
-
 QString dashListText(const std::vector<double>& pattern) {
     QStringList parts;
     for (const double value : pattern) {
@@ -88,10 +83,62 @@ struct LitRun {
     int width;
 };
 
+/// Preserve the physical scale if a period fits after rounding and imposing the
+/// minimum width for visible dots and gaps. Otherwise, fit one period where
+/// possible, or show only complete elements at the start of the pattern.
+std::vector<LitRun> layOutPatternAtScale(const std::vector<double>& canonical, const int areaWidth,
+                                        const double period, const double pixelsPerUnit) {
+    std::vector<LitRun> runs;
+    const bool fit = !std::isfinite(pixelsPerUnit) || pixelsPerUnit <= 0.0 ||
+                     period * pixelsPerUnit > areaWidth;
+    std::vector<int> widths;
+    widths.reserve(canonical.size());
+    long long totalWidth = 0;
+    for (const double value : canonical) {
+        const double pixels = fit ? (value / period) * areaWidth : value * pixelsPerUnit;
+        const int width = std::max(kMinSegment, qRound(pixels));
+        widths.push_back(width);
+        totalWidth += width;
+    }
+    const long long minimumWidth = static_cast<long long>(widths.size()) * kMinSegment;
+    if (totalWidth > areaWidth && minimumWidth <= areaWidth) {
+        // Distribute the space left after each element's minimum proportionally
+        // among the wider elements. Carry the remaining pixels forward so
+        // rounding cannot leave the last element outside the area.
+        long long oldSpace = totalWidth - minimumWidth;
+        long long newSpace = areaWidth - minimumWidth;
+        for (int& width : widths) {
+            const int extra = width - kMinSegment;
+            if (extra > 0) {
+                const auto fitted = static_cast<int>(extra * newSpace / oldSpace);
+                width = kMinSegment + fitted;
+                oldSpace -= extra;
+                newSpace -= fitted;
+            }
+        }
+    }
+    int x = 0;
+    do {
+        for (std::size_t i = 0; i < widths.size() && x < areaWidth; ++i) {
+            // A dash the right edge would cut is left out: a cut dash reads as
+            // a shorter element, or as a dot.
+            if (widths[i] > areaWidth - x) {
+                return runs;
+            }
+            if (i % 2 == 0) {
+                runs.push_back({x, widths[i]});
+            }
+            x += widths[i];
+        }
+    } while (!fit && x < areaWidth);
+    return runs;
+}
+
 /// The lit runs of a pattern across an area measured in whole logical pixels:
 /// every dash and gap is at least three pixels wide, and a dot advances like a
 /// dash so the gaps on both of its sides survive.
-std::vector<LitRun> layOutPattern(const std::vector<double>& pattern, const int areaWidth) {
+std::vector<LitRun> layOutPattern(const std::vector<double>& pattern, const int areaWidth,
+                                  const std::optional<double> pixelsPerUnit) {
     std::vector<LitRun> runs;
     const std::vector<double> canonical = LC_LineTypeNames::canonicalDashes(pattern);
     double period = 0.0;
@@ -102,6 +149,9 @@ std::vector<LitRun> layOutPattern(const std::vector<double>& pattern, const int 
         // Nothing to alternate: one solid bar across the drawing area.
         runs.push_back({0, areaWidth});
         return runs;
+    }
+    if (pixelsPerUnit) {
+        return layOutPatternAtScale(canonical, areaWidth, period, *pixelsPerUnit);
     }
     const int elements = static_cast<int>(canonical.size());
     int periods = elements <= 2 ? 3 : (elements <= 4 ? 2 : 1);
@@ -159,67 +209,6 @@ std::vector<LitRun> layOutPattern(const std::vector<double>& pattern, const int 
     return runs;
 }
 
-/// Preserve the physical scale if a period fits after rounding and imposing the
-/// minimum width for visible dots and gaps. Otherwise, fit one period where
-/// possible, or show only complete elements at the start of the pattern.
-std::vector<LitRun> layOutPatternAtScale(const std::vector<double>& pattern, const int areaWidth,
-                                       const double pixelsPerUnit) {
-    std::vector<LitRun> runs;
-    const std::vector<double> canonical = LC_LineTypeNames::canonicalDashes(pattern);
-    double period = 0.0;
-    for (const double value : canonical) {
-        period += value;
-    }
-    if (canonical.empty() || !(period > 0.0)) {
-        // Nothing to alternate: one solid bar across the drawing area.
-        runs.push_back({0, areaWidth});
-        return runs;
-    }
-    const bool fit = !std::isfinite(pixelsPerUnit) || pixelsPerUnit <= 0.0 ||
-                     period * pixelsPerUnit > areaWidth;
-    std::vector<int> widths;
-    widths.reserve(canonical.size());
-    long long totalWidth = 0;
-    for (const double value : canonical) {
-        const double pixels = fit ? (value / period) * areaWidth : value * pixelsPerUnit;
-        const int width = std::max(kMinSegment, qRound(pixels));
-        widths.push_back(width);
-        totalWidth += width;
-    }
-    const long long minimumWidth = static_cast<long long>(widths.size()) * kMinSegment;
-    if (totalWidth > areaWidth && minimumWidth <= areaWidth) {
-        // Distribute the space left after each element's minimum proportionally
-        // among the wider elements. Carry the remaining pixels forward so
-        // rounding cannot leave the last element outside the area.
-        long long oldSpace = totalWidth - minimumWidth;
-        long long newSpace = areaWidth - minimumWidth;
-        for (int& width : widths) {
-            const int extra = width - kMinSegment;
-            if (extra > 0) {
-                const auto fitted = static_cast<int>(extra * newSpace / oldSpace);
-                width = kMinSegment + fitted;
-                oldSpace -= extra;
-                newSpace -= fitted;
-            }
-        }
-    }
-    int x = 0;
-    do {
-        for (std::size_t i = 0; i < widths.size() && x < areaWidth; ++i) {
-            // A dash the right edge would cut is left out: a cut dash reads as
-            // a shorter element, or as a dot.
-            if (widths[i] > areaWidth - x) {
-                return runs;
-            }
-            if (i % 2 == 0) {
-                runs.push_back({x, widths[i]});
-            }
-            x += widths[i];
-        }
-    } while (!fit && x < areaWidth);
-    return runs;
-}
-
 QPixmap layerStockPixmap(const RS2::LineType type) {
     switch (type) {
         case RS2::NoPen:
@@ -239,8 +228,8 @@ QPixmap layerStockPixmap(const RS2::LineType type) {
 }
 
 QPixmap paintPatternPixmap(const std::vector<double>& pattern, const QColor& color,
-                           const QSize& logical, const int areaWidth,
-                           const std::optional<double> pixelsPerUnit, const qreal dpr) {
+                           const QSize& logical, const qreal dpr,
+                           const std::optional<double> pixelsPerUnit) {
     QPixmap pixmap(QSize(qRound(logical.width() * dpr), qRound(logical.height() * dpr)));
     pixmap.setDevicePixelRatio(dpr);
     pixmap.fill(Qt::transparent);
@@ -249,15 +238,13 @@ QPixmap paintPatternPixmap(const std::vector<double>& pattern, const QColor& col
     painter.setRenderHint(QPainter::Antialiasing, false);
     painter.setPen(Qt::NoPen);
 
-    // The drawing area is centred; in a combo row it is the stock pictures'
-    // 32x12 area, so a preview's dashes start and end where theirs do.
+    // Scaled samples use the full width. Combo previews use the same
+    // centred 32x12 area as the stock .lci pictures.
+    const int areaWidth = pixelsPerUnit ? logical.width() : std::min(kPreviewAreaWidth, logical.width());
     const int areaX = (logical.width() - areaWidth) / 2;
     const int strokeY = (logical.height() - kStrokeHeight) / 2;
 
-    const std::vector<LitRun> runs = pixelsPerUnit
-        ? layOutPatternAtScale(pattern, areaWidth, *pixelsPerUnit)
-        : layOutPattern(pattern, areaWidth);
-    for (const LitRun& run : runs) {
+    for (const LitRun& run : layOutPattern(pattern, areaWidth, pixelsPerUnit)) {
         painter.fillRect(QRect(areaX + run.x, strokeY, run.width, kStrokeHeight), color);
     }
     return pixmap;
@@ -327,9 +314,9 @@ QColor iconColorForMode(const QIcon::Mode mode, const QPalette& palette) {
 
 /// One picture per icon mode, in the color the stock pictures take for it: the
 /// preview of a pattern, or the "no definition" picture for a null pattern.
-QIcon modeIconFor(const std::vector<double>* pattern, const QSize& logical, const int areaWidth,
-                  const std::optional<double> pixelsPerUnit, const qreal dpr, const QPalette& palette,
-                  const QFont& font) {
+QIcon modeIconFor(const std::vector<double>* pattern, const QSize& logical, const qreal dpr,
+                  const QPalette& palette, const QFont& font,
+                  const std::optional<double> pixelsPerUnit = std::nullopt) {
     QIcon icon;
     const QIcon::Mode modes[] = {
         QIcon::Normal, QIcon::Active, QIcon::Selected, QIcon::Disabled};
@@ -346,7 +333,7 @@ QIcon modeIconFor(const std::vector<double>* pattern, const QSize& logical, cons
         }
         if (pixmap.isNull()) {
             pixmap = pattern != nullptr
-                ? paintPatternPixmap(*pattern, color, logical, areaWidth, pixelsPerUnit, dpr)
+                ? paintPatternPixmap(*pattern, color, logical, dpr, pixelsPerUnit)
                 : paintMissingPixmap(color, logical, dpr, font);
             painted.push_back({color, pixmap});
         }
@@ -837,8 +824,7 @@ QIcon QG_LineTypeBox::modeIcon(const std::vector<double>* pattern) const {
     if (!logical.isValid() || logical.width() <= 0 || logical.height() <= 0) {
         logical = kPreviewIconSize;
     }
-    return modeIconFor(pattern, logical, comboAreaWidth(logical), std::nullopt, devicePixelRatioF(),
-                       palette(), font());
+    return modeIconFor(pattern, logical, devicePixelRatioF(), palette(), font());
 }
 
 QIcon QG_LineTypeBox::previewIcon(const std::vector<double>& pattern) const {
@@ -956,8 +942,7 @@ QIcon QG_LineTypeBox::patternIcon(const std::vector<double>& pattern, const doub
     if (logicalSize.isEmpty() || !std::isfinite(devicePixelRatio) || devicePixelRatio <= 0.0) {
         return {};
     }
-    return modeIconFor(&pattern, logicalSize, logicalSize.width(), pixelsPerUnit, devicePixelRatio,
-                       palette, QFont());
+    return modeIconFor(&pattern, logicalSize, devicePixelRatio, palette, QFont(), pixelsPerUnit);
 }
 
 QG_LineTypeBox::RowLook QG_LineTypeBox::rowLookOf(const LC_LineTypeList* list, const RS_Pen& pen,
@@ -971,16 +956,13 @@ QG_LineTypeBox::RowLook QG_LineTypeBox::rowLookOf(const LC_LineTypeList* list, c
     if (!name.isEmpty()) {
         const LC_LineType* entry = list->find(name);
         if (entry != nullptr && isDrawingEntry(*entry)) {
-            look.icon = modeIconFor(&entry->pattern, kPreviewIconSize,
-                                    comboAreaWidth(kPreviewIconSize), std::nullopt, devicePixelRatio,
-                                    palette, font);
+            look.icon = modeIconFor(&entry->pattern, kPreviewIconSize, devicePixelRatio, palette, font);
             look.text = entry->name;
             return look;
         }
         if (!isCanonicalNameFor(name, pen.getLineType())) {
             // The drawing does not define the name: the temporary row.
-            look.icon = modeIconFor(nullptr, kPreviewIconSize, comboAreaWidth(kPreviewIconSize),
-                                    std::nullopt, devicePixelRatio, palette, font);
+            look.icon = modeIconFor(nullptr, kPreviewIconSize, devicePixelRatio, palette, font);
             look.text = temporaryRowText(name);
             return look;
         }
@@ -989,9 +971,7 @@ QG_LineTypeBox::RowLook QG_LineTypeBox::rowLookOf(const LC_LineTypeList* list, c
     // row from the drawing's record, and the text stays the stock row's.
     const LC_LineType* record = list->find(LC_LineTypeNames::lineTypeToName(pen.getLineType()));
     if (record != nullptr && LC_LineTypeList::redefinesBuiltIn(*record)) {
-        look.icon = modeIconFor(&record->pattern, kPreviewIconSize,
-                                comboAreaWidth(kPreviewIconSize), std::nullopt, devicePixelRatio,
-                                palette, font);
+        look.icon = modeIconFor(&record->pattern, kPreviewIconSize, devicePixelRatio, palette, font);
     }
     return look;
 }

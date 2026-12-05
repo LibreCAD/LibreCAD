@@ -31,7 +31,6 @@
 #include "ui_qg_dlgoptionsdrawing.h"
 
 class LC_DimStyleTreeModel;
-class LC_LineTypesTab;
 class RS_Graphic;
 class RS_Vector;
 
@@ -119,13 +118,13 @@ private:
     QGraphicsScene* m_paperScene{nullptr};
     std::unique_ptr<RS_Vector> m_spacing;
     LC_DimStylePreviewGraphicView* m_previewView{nullptr};
-    LC_LineTypesTab* m_lineTypesTab{nullptr};
     bool m_hasImportantModificationsToAskOnCancel = false;
 
     void init();
     void prepareDimStyleItems(QList<LC_DimStyleItem*>& items) const;
     void collectStylesUsage(QMap<QString, int>& map) const;
     void setupDimStylesTab();
+    void setupLineTypesTab() const;
     void setupVariablesTab() const;
     void _toRemove_validateDimsOld() const;
     bool validateDimensionsTab() const;
