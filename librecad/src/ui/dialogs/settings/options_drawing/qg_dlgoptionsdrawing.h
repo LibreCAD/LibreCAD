@@ -135,6 +135,8 @@ private:
     struct PendingLineType {
         LC_LineType entry;
         RS2::Unit unit;
+        // Whether the entry was chosen over a definition the drawing had.
+        bool replaces;
     };
     std::vector<PendingLineType> m_pendingLineTypes;
 

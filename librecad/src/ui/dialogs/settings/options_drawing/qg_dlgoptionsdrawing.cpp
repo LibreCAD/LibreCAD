@@ -1322,15 +1322,14 @@ void QG_DlgOptionsDrawing::loadLineTypeEntries(const std::vector<LC_LineType>& e
     const RS2::Unit unit = selectedDrawingUnit();
     QString firstLoadedKey;
     for (const LC_LineType& entry : entries) {
-        if (m_graphic != nullptr && m_graphic->findLineType(entry.name) != nullptr) {
-            continue;
-        }
+        const bool replaces = m_graphic->findLineType(entry.name) != nullptr;
         const int index = pendingIndex(entry.name);
         if (index >= 0) {
             // A later load of the same name replaces the pending one.
-            m_pendingLineTypes[static_cast<std::size_t>(index)] = {entry, unit};
+            PendingLineType& pending = m_pendingLineTypes[static_cast<std::size_t>(index)];
+            pending = {entry, unit, replaces || pending.replaces};
         } else {
-            m_pendingLineTypes.push_back({entry, unit});
+            m_pendingLineTypes.push_back({entry, unit, replaces});
         }
         if (firstLoadedKey.isEmpty()) {
             firstLoadedKey = entry.key();
@@ -1843,9 +1842,14 @@ void QG_DlgOptionsDrawing::validate() {
         _toRemove_validateDimsOld();
 #endif
         validateDimensionsTab();
-        for (const LC_LineType& entry : lineTypes) {
+        for (std::size_t i = 0; i < lineTypes.size(); ++i) {
+            const LC_LineType& entry = lineTypes[i];
             if (m_graphic->findLineType(entry.name) == nullptr) {
                 m_graphic->addLineType(new LC_LineType(entry));
+            } else if (m_pendingLineTypes[i].replaces) {
+                // The writer saves the table's definition over the record the
+                // drawing's file had, so the new definition survives a save.
+                m_graphic->redefineLineType(entry.name, entry.pattern, entry.description);
             }
         }
         m_pendingLineTypes.clear();
