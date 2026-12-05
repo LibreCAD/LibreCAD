@@ -35,6 +35,7 @@
 #include <QStringList>
 
 #include <algorithm>
+#include <cmath>
 #include <utility>
 #include <vector>
 
@@ -51,6 +52,11 @@ const QSize kPreviewIconSize(40, 14);
 const int kPreviewAreaWidth = 32;
 const int kStrokeHeight = 3;
 const int kMinSegment = 3;
+
+// A combo row draws a pattern in the stock pictures' centred area.
+int comboAreaWidth(const QSize& logical) {
+    return std::min(kPreviewAreaWidth, logical.width());
+}
 
 QString dashListText(const std::vector<double>& pattern) {
     QStringList parts;
@@ -153,6 +159,44 @@ std::vector<LitRun> layOutPattern(const std::vector<double>& pattern, const int 
     return runs;
 }
 
+/// The lit runs of a pattern at pixelsPerUnit: a period longer than the area is
+/// drawn smaller so one whole period shows. Every element is at least
+/// kMinSegment wide, so each step advances by at least that much.
+std::vector<LitRun> layOutPatternAtScale(const std::vector<double>& pattern, const int areaWidth,
+                                         const double pixelsPerUnit) {
+    std::vector<LitRun> runs;
+    const std::vector<double> canonical = LC_LineTypeNames::canonicalDashes(pattern);
+    double period = 0.0;
+    for (const double value : canonical) {
+        period += value;
+    }
+    if (canonical.empty() || !(period > 0.0)) {
+        // Nothing to alternate: one solid bar across the drawing area.
+        runs.push_back({0, areaWidth});
+        return runs;
+    }
+    double scale = pixelsPerUnit;
+    if (!std::isfinite(scale) || !(scale > 0.0) || period * scale > areaWidth) {
+        scale = areaWidth / period;
+    }
+    std::vector<int> widths;
+    for (const double value : canonical) {
+        widths.push_back(std::max(kMinSegment, qRound(value * scale)));
+    }
+    int x = 0;
+    while (x < areaWidth) {
+        for (std::size_t i = 0; i < widths.size() && x < areaWidth; ++i) {
+            // A dash the right edge would cut is left out: a cut dash reads as
+            // a shorter element, or as a dot.
+            if (i % 2 == 0 && x + widths[i] <= areaWidth) {
+                runs.push_back({x, widths[i]});
+            }
+            x += widths[i];
+        }
+    }
+    return runs;
+}
+
 QPixmap layerStockPixmap(const RS2::LineType type) {
     switch (type) {
         case RS2::NoPen:
@@ -172,7 +216,8 @@ QPixmap layerStockPixmap(const RS2::LineType type) {
 }
 
 QPixmap paintPatternPixmap(const std::vector<double>& pattern, const QColor& color,
-                           const QSize& logical, const qreal dpr) {
+                           const QSize& logical, const int areaWidth,
+                           const double pixelsPerUnit, const qreal dpr) {
     QPixmap pixmap(QSize(qRound(logical.width() * dpr), qRound(logical.height() * dpr)));
     pixmap.setDevicePixelRatio(dpr);
     pixmap.fill(Qt::transparent);
@@ -181,13 +226,15 @@ QPixmap paintPatternPixmap(const std::vector<double>& pattern, const QColor& col
     painter.setRenderHint(QPainter::Antialiasing, false);
     painter.setPen(Qt::NoPen);
 
-    // The stock .lci pictures occupy a centred 32x12 area; a preview uses the
-    // same whole-pixel area so its dashes start and end where the stock ones do.
-    const int areaWidth = std::min(kPreviewAreaWidth, logical.width());
+    // The drawing area is centred; in a combo row it is the stock pictures'
+    // 32x12 area, so a preview's dashes start and end where theirs do.
     const int areaX = (logical.width() - areaWidth) / 2;
     const int strokeY = (logical.height() - kStrokeHeight) / 2;
 
-    for (const LitRun& run : layOutPattern(pattern, areaWidth)) {
+    const std::vector<LitRun> runs = pixelsPerUnit > 0.0
+        ? layOutPatternAtScale(pattern, areaWidth, pixelsPerUnit)
+        : layOutPattern(pattern, areaWidth);
+    for (const LitRun& run : runs) {
         painter.fillRect(QRect(areaX + run.x, strokeY, run.width, kStrokeHeight), color);
     }
     return pixmap;
@@ -257,8 +304,9 @@ QColor iconColorForMode(const QIcon::Mode mode, const QPalette& palette) {
 
 /// One picture per icon mode, in the color the stock pictures take for it: the
 /// preview of a pattern, or the "no definition" picture for a null pattern.
-QIcon modeIconFor(const std::vector<double>* pattern, const QSize& logical, const qreal dpr,
-                  const QPalette& palette, const QFont& font) {
+QIcon modeIconFor(const std::vector<double>* pattern, const QSize& logical, const int areaWidth,
+                  const double pixelsPerUnit, const qreal dpr, const QPalette& palette,
+                  const QFont& font) {
     QIcon icon;
     const QIcon::Mode modes[] = {
         QIcon::Normal, QIcon::Active, QIcon::Selected, QIcon::Disabled};
@@ -275,22 +323,13 @@ QIcon modeIconFor(const std::vector<double>* pattern, const QSize& logical, cons
         }
         if (pixmap.isNull()) {
             pixmap = pattern != nullptr
-                ? paintPatternPixmap(*pattern, color, logical, dpr)
+                ? paintPatternPixmap(*pattern, color, logical, areaWidth, pixelsPerUnit, dpr)
                 : paintMissingPixmap(color, logical, dpr, font);
             painted.push_back({color, pixmap});
         }
         icon.addPixmap(pixmap, mode, QIcon::Off);
     }
     return icon;
-}
-
-/// The rows the table adds: a spelling of its own or a built-in it redefines.
-bool isDisplayedEntry(const LC_LineType& entry) {
-    const QString canonical = LC_LineTypeNames::lineTypeToName(
-        LC_LineTypeNames::nameToLineType(entry.name));
-    // key() is already the fold of the name.
-    const bool ownSpelling = entry.key() != LC_LineTypeNames::foldName(canonical);
-    return ownSpelling || LC_LineTypeList::redefinesBuiltIn(entry);
 }
 
 bool isCanonicalNameFor(const QString& name, const RS2::LineType type) {
@@ -427,7 +466,7 @@ void QG_LineTypeBox::fillRows(const LC_LineTypeList* list) {
         }
         // A built-in the record redefines is one of the drawing's rows too,
         // beside its stock row.
-        if (!isDisplayedEntry(*entry)) {
+        if (!isDrawingEntry(*entry)) {
             continue;
         }
         rows.push_back(entry);
@@ -775,7 +814,8 @@ QIcon QG_LineTypeBox::modeIcon(const std::vector<double>* pattern) const {
     if (!logical.isValid() || logical.width() <= 0 || logical.height() <= 0) {
         logical = kPreviewIconSize;
     }
-    return modeIconFor(pattern, logical, devicePixelRatioF(), palette(), font());
+    return modeIconFor(pattern, logical, comboAreaWidth(logical), 0.0, devicePixelRatioF(),
+                       palette(), font());
 }
 
 QIcon QG_LineTypeBox::previewIcon(const std::vector<double>& pattern) const {
@@ -879,6 +919,31 @@ void QG_LineTypeBox::setLayerLineTypeOf(const RS_Pen& layerPen) {
     slotLineTypeChanged(currentIndex());
 }
 
+bool QG_LineTypeBox::isDrawingEntry(const LC_LineType& entry) {
+    const QString canonical = LC_LineTypeNames::lineTypeToName(
+        LC_LineTypeNames::nameToLineType(entry.name));
+    // key() is already the fold of the name.
+    const bool ownSpelling = entry.key() != LC_LineTypeNames::foldName(canonical);
+    return ownSpelling || LC_LineTypeList::redefinesBuiltIn(entry);
+}
+
+QIcon QG_LineTypeBox::patternIcon(const std::vector<double>& pattern, const double pixelsPerUnit,
+                                  const QSize& logicalSize, const qreal devicePixelRatio,
+                                  const QPalette& palette) {
+    double sampleScale = pixelsPerUnit;
+    if (!std::isfinite(sampleScale) || !(sampleScale > 0.0)) {
+        // No usable scale: show one whole period across the width.
+        const std::vector<double> canonical = LC_LineTypeNames::canonicalDashes(pattern);
+        double period = 0.0;
+        for (const double value : canonical) {
+            period += value;
+        }
+        sampleScale = period > 0.0 ? logicalSize.width() / period : 1.0;
+    }
+    return modeIconFor(&pattern, logicalSize, logicalSize.width(), sampleScale, devicePixelRatio,
+                       palette, QFont());
+}
+
 QG_LineTypeBox::RowLook QG_LineTypeBox::rowLookOf(const LC_LineTypeList* list, const RS_Pen& pen,
                                                    const QPalette& palette, const qreal devicePixelRatio,
                                                    const QFont& font) {
@@ -889,14 +954,17 @@ QG_LineTypeBox::RowLook QG_LineTypeBox::rowLookOf(const LC_LineTypeList* list, c
     const QString name = pen.hasLineTypeName() ? pen.getLineTypeName() : QString();
     if (!name.isEmpty()) {
         const LC_LineType* entry = list->find(name);
-        if (entry != nullptr && isDisplayedEntry(*entry)) {
-            look.icon = modeIconFor(&entry->pattern, kPreviewIconSize, devicePixelRatio, palette, font);
+        if (entry != nullptr && isDrawingEntry(*entry)) {
+            look.icon = modeIconFor(&entry->pattern, kPreviewIconSize,
+                                    comboAreaWidth(kPreviewIconSize), 0.0, devicePixelRatio,
+                                    palette, font);
             look.text = entry->name;
             return look;
         }
         if (!isCanonicalNameFor(name, pen.getLineType())) {
             // The drawing does not define the name: the temporary row.
-            look.icon = modeIconFor(nullptr, kPreviewIconSize, devicePixelRatio, palette, font);
+            look.icon = modeIconFor(nullptr, kPreviewIconSize, comboAreaWidth(kPreviewIconSize),
+                                    0.0, devicePixelRatio, palette, font);
             look.text = temporaryRowText(name);
             return look;
         }
@@ -905,7 +973,9 @@ QG_LineTypeBox::RowLook QG_LineTypeBox::rowLookOf(const LC_LineTypeList* list, c
     // row from the drawing's record, and the text stays the stock row's.
     const LC_LineType* record = list->find(LC_LineTypeNames::lineTypeToName(pen.getLineType()));
     if (record != nullptr && LC_LineTypeList::redefinesBuiltIn(*record)) {
-        look.icon = modeIconFor(&record->pattern, kPreviewIconSize, devicePixelRatio, palette, font);
+        look.icon = modeIconFor(&record->pattern, kPreviewIconSize,
+                                comboAreaWidth(kPreviewIconSize), 0.0, devicePixelRatio,
+                                palette, font);
     }
     return look;
 }
