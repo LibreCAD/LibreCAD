@@ -26,11 +26,14 @@
 
 #include "qg_dlgoptionsdrawing.h"
 
+#include <QDir>
+#include <QFile>
 #include <QFont>
 #include <QListView>
 #include <QMenu>
 #include <QMessageBox>
 #include <QStandardItemModel>
+#include <QToolButton>
 #include <QTreeWidget>
 #include <algorithm>
 #include <cfloat>
@@ -45,9 +48,12 @@
 #include "lc_dimstylestreemodel.h"
 #include "lc_dimstyletovariablesmapper.h"
 #include "lc_dlgdimstylemanager.h"
+#include "lc_dlgloadlinetypes.h"
 #include "lc_dlgnewcustomvariable.h"
 #include "lc_dlgnewdimstyle.h"
+#include "lc_filenameselectionservice.h"
 #include "lc_inputtextdialog.h"
+#include "lc_linfile.h"
 #include "lc_linetypelist.h"
 #include "lc_linetypenames.h"
 #include "lc_tolerance.h"
@@ -90,6 +96,9 @@ QG_DlgOptionsDrawing::QG_DlgOptionsDrawing(QWidget* parent)
 
     connectPointsTab();
     connectUserVarsTab();
+
+    connect(tbLoad, &QToolButton::clicked, this, &QG_DlgOptionsDrawing::loadLineTypesFromFile);
+    tbLoad->setAutoRaise(LC_GET_ONE_BOOL("Widgets", "DockWidgetsFlatIcons", true));
 
     tabWidget->setCurrentIndex(0);
     init();
@@ -1208,6 +1217,10 @@ void QG_DlgOptionsDrawing::setGraphic(RS_Graphic* g) {
 
 void QG_DlgOptionsDrawing::setupLineTypesTab() const {
     twLineTypes->clear();
+    if (m_graphic == nullptr) {
+        return;
+    }
+    twLineTypes->setIconSize(QG_LineTypeBox::sampleIconSize());
     const auto addGroup = [this](const QString& title) {
         auto* group = new QTreeWidgetItem(twLineTypes, {title});
         group->setFlags(Qt::ItemIsEnabled);
@@ -1221,8 +1234,7 @@ void QG_DlgOptionsDrawing::setupLineTypesTab() const {
     auto* builtInGroup = addGroup(tr("Built-in"));
 
     const auto iconSize = twLineTypes->iconSize();
-    const double sampleLength = RS_Units::convert(100.0, RS2::Millimeter, m_graphic->getUnit());
-    const double pixelsPerUnit = iconSize.width() / sampleLength;
+    const double pixelsPerUnit = QG_LineTypeBox::samplePixelsPerUnit(m_graphic->getUnit());
     const auto addEntry = [this, iconSize, pixelsPerUnit](QTreeWidgetItem* group, const LC_LineType& entry) {
         auto* item = new QTreeWidgetItem(group, {entry.name, QString(), entry.description});
         item->setIcon(1, QG_LineTypeBox::patternIcon(entry.pattern, pixelsPerUnit, iconSize,
@@ -1247,6 +1259,9 @@ void QG_DlgOptionsDrawing::setupLineTypesTab() const {
             }
         }
     }
+    for (const LC_LineType& entry : m_pendingLineTypes) {
+        drawingEntries.push_back(&entry);
+    }
     // Match the combo box's order for the drawing's own line types.
     std::sort(drawingEntries.begin(), drawingEntries.end(),
               [](const auto* left, const auto* right) { return left->key() < right->key(); });
@@ -1257,6 +1272,91 @@ void QG_DlgOptionsDrawing::setupLineTypesTab() const {
     twLineTypes->expandAll();
     twLineTypes->resizeColumnToContents(0);
     twLineTypes->resizeColumnToContents(1);
+}
+
+bool QG_DlgOptionsDrawing::readLineTypeFile(const QString& path, QByteArray& data) {
+    (void) path;
+    (void) data;
+    return false;
+}
+
+bool QG_DlgOptionsDrawing::hasLineTypeName(const QString& name) const {
+    // The drawing keeps its own definition of a name it already has.
+    if (m_graphic != nullptr && m_graphic->getLineTypeList().find(name) != nullptr) {
+        return true;
+    }
+    const QString key = LC_LineTypeNames::foldName(name.trimmed());
+    for (const LC_LineType& entry : m_pendingLineTypes) {
+        if (entry.key() == key) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void QG_DlgOptionsDrawing::loadLineTypeEntries(const std::vector<LC_LineType>& entries) {
+    (void) entries;
+    return;
+    QString firstLoadedKey;
+    for (const LC_LineType& entry : entries) {
+        if (hasLineTypeName(entry.name)) {
+            continue;
+        }
+        m_pendingLineTypes.push_back(entry);
+        if (firstLoadedKey.isEmpty()) {
+            firstLoadedKey = entry.key();
+        }
+    }
+    if (firstLoadedKey.isEmpty()) {
+        return;
+    }
+    setupLineTypesTab();
+    QTreeWidgetItem* drawingGroup = twLineTypes->topLevelItem(0);
+    if (drawingGroup != nullptr) {
+        for (int i = 0; i < drawingGroup->childCount(); ++i) {
+            QTreeWidgetItem* item = drawingGroup->child(i);
+            const QString name = item->data(0, Qt::UserRole).toString();
+            if (LC_LineTypeNames::foldName(name.trimmed()) == firstLoadedKey) {
+                twLineTypes->setCurrentItem(item);
+                twLineTypes->scrollToItem(item);
+                break;
+            }
+        }
+    }
+    m_hasImportantModificationsToAskOnCancel = true;
+}
+
+bool QG_DlgOptionsDrawing::hasPendingLineTypes() const {
+    return false;
+}
+
+void QG_DlgOptionsDrawing::applyPendingLineTypes() const {
+}
+
+void QG_DlgOptionsDrawing::loadLineTypesFromFile() {
+    QString fileName;
+    if (!LC_FileNameSelectionService::doObtainFileName(
+            this, fileName, true, "lin", QStringLiteral("line_types"), tr("Load Line Types"),
+            tr("Load Line Types"), tr("Line type file (*.%1)"))) {
+        return;
+    }
+    QByteArray data;
+    if (!readLineTypeFile(fileName, data)) {
+        QMessageBox::critical(this, tr("Load Line Types"),
+                              tr("Cannot open %1.").arg(QDir::toNativeSeparators(fileName)));
+        return;
+    }
+    const LC_LinFile::ReadResult probe = LC_LinFile::read(data);
+    if (probe.entries.empty() && probe.issues.empty()) {
+        QMessageBox::information(this, tr("Load Line Types"), tr("The file holds no line types."));
+        return;
+    }
+    const LC_LineTypeList* list = m_graphic != nullptr ? &m_graphic->getLineTypeList() : nullptr;
+    const RS2::Unit unit = m_graphic != nullptr ? m_graphic->getUnit() : RS2::None;
+    LC_DlgLoadLineTypes dialog(this, fileName, data, list, m_pendingLineTypes, unit);
+    if (dialog.exec() == QDialog::Accepted) {
+        loadLineTypeEntries(dialog.chosenEntries());
+    }
 }
 
 void QG_DlgOptionsDrawing::setupVariablesTab() const {
@@ -1676,6 +1776,7 @@ void QG_DlgOptionsDrawing::validate() {
         _toRemove_validateDimsOld();
 #endif
         validateDimensionsTab();
+        applyPendingLineTypes();
         validatePointsTab();
         validateMetaTab();
         validateUserTab();

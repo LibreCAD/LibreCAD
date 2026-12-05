@@ -2008,6 +2008,40 @@
       </attribute>
       <layout class="QGridLayout" name="lineTypesLayout">
        <item row="0" column="0">
+        <layout class="QHBoxLayout" name="loadButtonsLayout">
+         <item>
+          <widget class="QToolButton" name="tbLoad">
+           <property name="toolTip">
+            <string>Load line types from a file</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="../../../../../res/icons/icons.qrc">
+             <normaloff>:/icons/import.lci</normaloff>:/icons/import.lci</iconset>
+           </property>
+           <property name="autoRaise">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="loadButtonsSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item row="1" column="0">
         <widget class="QTreeWidget" name="twLineTypes">
          <property name="uniformRowHeights">
           <bool>true</bool>

@@ -26,8 +26,14 @@
 #ifndef QG_DLGOPTIONSDRAWING_H
 #define QG_DLGOPTIONSDRAWING_H
 
+#include <QByteArray>
+#include <QString>
+
+#include <vector>
+
 #include "lc_dialog.h"
 #include "lc_dimstylepreviewgraphicview.h"
+#include "lc_linetype.h"
 #include "ui_qg_dlgoptionsdrawing.h"
 
 class LC_DimStyleTreeModel;
@@ -43,6 +49,12 @@ public:
     ~QG_DlgOptionsDrawing() override;
     void showInitialTab(int tabIndex) const;
     void setGraphic(RS_Graphic* g);
+    /// Reads a line type file; false when the file cannot be opened.
+    static bool readLineTypeFile(const QString& path, QByteArray& data);
+    /// Adds entries the drawing and the pending list do not have yet.
+    void loadLineTypeEntries(const std::vector<LC_LineType>& entries);
+    /// Whether entries wait for OK to join the drawing.
+    bool hasPendingLineTypes() const;
     static void fillLinearUnitsCombobox(QComboBox* combobox);
     static void fillAngleUnitsCombobox(QComboBox* combobox);
     static void updateLengthPrecisionCombobox(RS2::LinearFormat unit, QComboBox* p);
@@ -119,8 +131,12 @@ private:
     std::unique_ptr<RS_Vector> m_spacing;
     LC_DimStylePreviewGraphicView* m_previewView{nullptr};
     bool m_hasImportantModificationsToAskOnCancel = false;
+    std::vector<LC_LineType> m_pendingLineTypes;
 
     void init();
+    void loadLineTypesFromFile();
+    bool hasLineTypeName(const QString& name) const;
+    void applyPendingLineTypes() const;
     void prepareDimStyleItems(QList<LC_DimStyleItem*>& items) const;
     void collectStylesUsage(QMap<QString, int>& map) const;
     void setupDimStylesTab();

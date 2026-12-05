@@ -792,3 +792,81 @@ TEST_CASE("LC_LinFile round trips the entries it writes",
         CHECK_FALSE(back.entries[i].hasImportedRecord);
     }
 }
+
+TEST_CASE("Every record-level issue carries its record's name",
+          "[linetype][linfile][issues]") {
+    const QString tooMany = QStringLiteral("A") + QString(257, QLatin1Char(','));
+    const LC_LinFile::ReadResult result = LC_LinFile::read(textFile({
+        QStringLiteral("*VENDOR_MISSING,missing"),
+        QStringLiteral("*BAD:NAME,bad"),
+        QStringLiteral("A,1,-1"),
+        QStringLiteral("*DASHED,custom"),
+        QStringLiteral("A,1,-1"),
+        QStringLiteral("*VENDOR_DUP,first"),
+        QStringLiteral("A,1,-1"),
+        QStringLiteral("*vendor_dup,second"),
+        QStringLiteral("A,2,-2"),
+        QStringLiteral("*VENDOR_CPLX,complex"),
+        QStringLiteral("A,[SHAPE]"),
+        QStringLiteral("*VENDOR_BAD,bad"),
+        QStringLiteral("A,abc"),
+        QStringLiteral("*VENDOR_GAP,gap"),
+        QStringLiteral("A,-5,1"),
+        QStringLiteral("*VENDOR_NODRAW,empty"),
+        QStringLiteral("A"),
+        QStringLiteral("*VENDOR_MANY,many"),
+        tooMany,
+    }));
+
+    const std::vector<std::pair<LC_LinFile::Issue::Kind, QString>> expected{
+        {LC_LinFile::Issue::Kind::MissingPattern, QStringLiteral("VENDOR_MISSING")},
+        {LC_LinFile::Issue::Kind::InvalidName, QStringLiteral("BAD:NAME")},
+        {LC_LinFile::Issue::Kind::BuiltInName, QStringLiteral("DASHED")},
+        {LC_LinFile::Issue::Kind::DuplicateName, QStringLiteral("vendor_dup")},
+        {LC_LinFile::Issue::Kind::ComplexElement, QStringLiteral("VENDOR_CPLX")},
+        {LC_LinFile::Issue::Kind::BadNumber, QStringLiteral("VENDOR_BAD")},
+        {LC_LinFile::Issue::Kind::FirstElementNotDash, QStringLiteral("VENDOR_GAP")},
+        {LC_LinFile::Issue::Kind::CannotDraw, QStringLiteral("VENDOR_NODRAW")},
+        {LC_LinFile::Issue::Kind::TooManyElements, QStringLiteral("VENDOR_MANY")},
+    };
+    REQUIRE(result.issues.size() == expected.size());
+    for (std::size_t i = 0; i < expected.size(); ++i) {
+        INFO("issue " << i);
+        CHECK(result.issues[i].kind == expected[i].first);
+        CHECK(result.issues[i].name == expected[i].second);
+    }
+}
+
+TEST_CASE("Lines outside a record carry no name", "[linetype][linfile][issues]") {
+    const LC_LinFile::ReadResult result = LC_LinFile::read(textFile({
+        QStringLiteral("nonsense"),
+        QStringLiteral("A,1,-1"),
+    }));
+    REQUIRE(result.issues.size() == 2);
+    CHECK(result.issues[0].kind == LC_LinFile::Issue::Kind::UnknownLine);
+    CHECK(result.issues[0].name.isEmpty());
+    CHECK(result.issues[0].text == QStringLiteral("nonsense"));
+    CHECK(result.issues[1].kind == LC_LinFile::Issue::Kind::OrphanPattern);
+    CHECK(result.issues[1].name.isEmpty());
+    CHECK(result.issues[1].text == QStringLiteral("A,1,-1"));
+}
+
+TEST_CASE("A writer issue carries the entry's name", "[linetype][linfile][issues]") {
+    std::vector<double> many;
+    for (int i = 0; i < LC_LinFile::kMaxElements + 1; ++i) {
+        many.push_back(i % 2 == 0 ? 1.0 : -1.0);
+    }
+    std::vector<LC_LinFile::Issue> issues;
+    (void) LC_LinFile::write(
+        {
+            makeEntry(QStringLiteral("VENDOR_GOOD"), {1.0, -1.0}),
+            makeEntry(QStringLiteral("BAD:NAME"), {1.0, -1.0}),
+            makeEntry(QStringLiteral("VENDOR_NOGAP"), {5.0, 6.0}),
+            makeEntry(QStringLiteral("VENDOR_MANY"), many),
+        },
+        &issues);
+    REQUIRE(issues.size() == 3);
+    CHECK(issues[0].name == QStringLiteral("BAD:NAME"));
+    CHECK(issues[1].name == QStringLiteral("VENDOR_NOGAP"));
+    CHECK(issues[2].name == QStringLiteral("VENDOR_MANY"));
+}
