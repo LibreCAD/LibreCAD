@@ -89,8 +89,8 @@ public:
     /// The icon size of a combo that has a drawing's list.
     static QSize listIconSize();
     /// A picture of a dash list at pixelsPerUnit pixels per drawing unit across
-    /// the whole width; a period longer than the width is drawn smaller so one
-    /// whole period shows.
+    /// the whole width. A long period is fitted when the minimum widths for
+    /// visible dots and gaps allow it; otherwise the start of the pattern shows.
     static QIcon patternIcon(const std::vector<double>& pattern, double pixelsPerUnit,
                              const QSize& logicalSize, qreal devicePixelRatio,
                              const QPalette& palette);

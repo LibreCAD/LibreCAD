@@ -1141,6 +1141,7 @@ void QG_DlgOptionsDrawing::setGraphic(RS_Graphic* g) {
     m_graphic = g;
 
     if (m_graphic == nullptr) {
+        m_lineTypesTab->setLineTypeList(nullptr, RS2::None);
         RS_DEBUG->print(" QG_DlgOptionsDrawing::setGraphic(nullptr)\n");
         return;
     }

@@ -23,21 +23,18 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
-#include <cstdlib>
 #include <vector>
 
 #include <catch2/catch_test_macros.hpp>
 
 #include <QIcon>
 #include <QImage>
-#include <QPalette>
 #include <QPixmap>
 #include <QSize>
 #include <QString>
 #include <QStringList>
 #include <QTabWidget>
 #include <QTreeWidget>
-#include <QTreeWidgetItem>
 #include <QVariant>
 #include <QWidget>
 
@@ -423,6 +420,31 @@ TEST_CASE("patternIcon lays out dashes at a physical scale", "[gui][linetype][di
         CHECK(runs.front().start == 0);
     }
 
+    SECTION("minimum widths do not push the first period's dot out of the sample") {
+        const QImage image = pictureOf({94.0, -1.0, 0.0, -1.0}, 1.0);
+        skipUnlessWholePixelRatio(image);
+        const std::vector<LitRun> runs = litRuns(image);
+        REQUIRE(runs.size() == 2);
+        CHECK(runs.at(0).start == 0);
+        CHECK(runs.at(0).length == 87);
+        CHECK(runs.at(1).start == 90);
+        CHECK(runs.at(1).length == 3);
+    }
+
+    SECTION("a period too dense to fit shows complete elements at its start") {
+        std::vector<double> pattern;
+        for (int i = 0; i < 32; ++i) {
+            pattern.push_back(1.0);
+            pattern.push_back(-1.0);
+        }
+        const QImage image = pictureOf(pattern, 2.0);
+        skipUnlessWholePixelRatio(image);
+        const std::vector<LitRun> runs = litRuns(image);
+        REQUIRE(runs.size() == 16);
+        CHECK(runs.back().start == 90);
+        CHECK(runs.back().length == 3);
+    }
+
     SECTION("no scale shows one whole period") {
         const QImage image = pictureOf({10.0, -5.0}, 0.0);
         skipUnlessWholePixelRatio(image);
@@ -430,6 +452,15 @@ TEST_CASE("patternIcon lays out dashes at a physical scale", "[gui][linetype][di
         REQUIRE(runs.size() == 1);
         CHECK(runs.front().start == 0);
         CHECK(runs.front().length == 64);
+    }
+
+    SECTION("no scale also fits a subnormal period") {
+        const QImage image = pictureOf({1.0e-310, -1.0e-310}, 0.0);
+        skipUnlessWholePixelRatio(image);
+        const std::vector<LitRun> runs = litRuns(image);
+        REQUIRE(runs.size() == 1);
+        CHECK(runs.front().start == 0);
+        CHECK(runs.front().length == 48);
     }
 }
 
@@ -460,15 +491,16 @@ TEST_CASE("The combo list picture keeps its centred drawing area",
 TEST_CASE("A line types tab without a drawing shows no rows",
           "[gui][linetype][dialog]") {
     (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
     QG_DlgOptionsDrawing dialog;
     QTreeWidget* tree = lineTypesTree(dialog);
     CHECK(tree->topLevelItemCount() == 0);
 
-    LC_LineTypesTab tab;
-    tab.setLineTypeList(nullptr, RS2::Millimeter);
-    auto* emptyTree = tab.findChild<QTreeWidget*>(QStringLiteral("twLineTypes"));
-    REQUIRE(emptyTree != nullptr);
-    CHECK(emptyTree->topLevelItemCount() == 0);
+    dialog.setGraphic(&graphic);
+    REQUIRE(tree->topLevelItemCount() > 0);
+    dialog.setGraphic(nullptr);
+    CHECK(tree->topLevelItemCount() == 0);
 }
 
 TEST_CASE("A null list empties a filled line types tab", "[gui][linetype][dialog]") {

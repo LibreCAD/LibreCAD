@@ -28,15 +28,13 @@
 
 #include <QFont>
 #include <QHeaderView>
-#include <QPalette>
 #include <QSize>
-#include <QTreeWidgetItem>
+#include <QTreeWidget>
 
 #include "lc_linetype.h"
 #include "lc_linetypelist.h"
 #include "lc_linetypenames.h"
 #include "qg_linetypebox.h"
-#include "rs.h"
 #include "rs_units.h"
 #include "ui_lc_linetypestab.h"
 
