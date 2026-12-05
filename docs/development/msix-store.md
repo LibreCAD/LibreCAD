@@ -417,6 +417,28 @@ through the **Submit MSIX to Microsoft Store** workflow below.
   still being processed when the job stopped waiting, the job warns, and the
   commit can still fail; Partner Center shows the outcome.
 
+### Stable 2.2.1 submissions
+
+The default branch's **Submit stable MSIX to Microsoft Store** workflow
+automatically selects a successful same-repository `2.2.1` branch build for
+the current head, verifies its MSIX packaging job, and submits its bundle to
+the stable product. It retries daily if a previous submission is in progress,
+and skips a version already published or older than a published package.
+The manual stable submission workflow on `2.2.1` remains available for release
+tags and explicit manual operations.
+
+The automatic job uses the `microsoft-store-stable` environment. Its deployment
+branch policy must allow `master` for this workflow, and retain `2.2.1` for
+the manual workflow; existing reviewer protection rules still apply. This
+environment change is separate from merging the workflow. Both workflows use
+the same concurrency group to serialize their Store operations.
+
+The Store CLI checks for a pending submission before upload, but this check
+and the upload are separate operations. A submission created in Partner Center
+or by another external client in between can race the upload. Avoid concurrent
+external submissions. A successful workflow may mean it skipped an existing
+submission; check the job summary and Partner Center for the actual state.
+
 ### What each submission does to the product
 
 - Each run creates a new submission as a copy of the last published one and
