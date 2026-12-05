@@ -66,8 +66,8 @@ account. Without these variables a build uses the placeholder identity
 `LibreCAD.Development` and publisher `CN=LibreCAD Development`, so CI still
 exercises the packaging; Partner Center refuses such a package.
 
-`msix-store-submit.yml` submits a release's bundle to the Store, as
-described under Submitting a release below.
+`msix-store-submit.yml` submits a branch build or release bundle to the Store,
+as described under Store submissions below.
 
 ## One-time setup
 
@@ -149,7 +149,19 @@ describes for LibreCAD-beta (steps 2 to 9), with these differences:
 
 The privacy policy is master's `PRIVACY.md`, as for LibreCAD-beta.
 
-## Submitting a release
+## Store submissions
+
+The default branch's stable submission router dispatches this workflow after
+the current `2.2.1` branch build completes, and retries daily. It selects only
+a successful MSIX package job for the current branch head. The stable
+environment's protection rules still apply. The automatic run skips a pending
+submission found during preflight and retries later; it also skips a package
+when the Store already has the same or a newer version, and does not override
+a failing required certification test. The preflight and CLI upload are not
+atomic: another Partner Center client can create a submission between them,
+which the CLI could replace. Avoid making submissions outside CI at that time.
+
+For a manual release submission:
 
 After a `v2.2.1.N` tag has built green:
 1. Open **Actions > Submit MSIX to Microsoft Store > Run workflow**.
@@ -167,8 +179,9 @@ The job:
    `MICROSOFT_STORE_PUBLISHER`: a placeholder or a LibreCAD-beta bundle;
 3. refuses the run if its App Certification Kit report has a failing required
    test (`ignore_wack` overrides);
-4. refuses to start while another submission of the product is in progress,
-   whatever its state (`replace_pending` deletes it instead);
+4. skips an automatic run while another submission is in progress, or when the
+   Store already has the same or a newer package. Manual runs fail on a pending
+   submission unless `replace_pending` is set, which deletes it;
 5. uploads the `.msixupload` to a new draft with the msstore CLI pinned as on
    master; `no_commit` stops here and leaves the draft, which
    `msstore submission publish <product id>` sends on later;
@@ -176,20 +189,21 @@ The job:
    process the commit, and writes the submission's state and a Partner Center
    link to the job summary.
 
-A green job means the commit went through, not that the submission passed
-certification, which can take up to three business days.
+A green job can also mean an automatic submission was skipped. Otherwise,
+check its reported submission state: the Store may still be processing the
+commit, and certification can take up to three business days.
 
 Master's copy of `msix-store-submit.yml` handles LibreCAD-beta. GitHub starts
-a `workflow_run` workflow only from the default branch's file, so 2.2.1's
-copy is never started by a build; it runs when dispatched on 2.2.1.
+`workflow_run` and scheduled workflows from the default branch, whose stable
+router dispatches this workflow on `2.2.1`.
 
 ## What each submission does to the product
 
 As on master:
 - **A submission copies the last published one** and replaces its packages
   with the new `.msixupload`. The CLI also sets the base price to `Free`.
-- **Everything else carries over:** the listing, markets, the audience, the
-  and publishing hold option. Change those in Partner Center, not through CI.
+- **Everything else carries over:** the listing, markets, audience, and
+  publishing hold option. Change those in Partner Center, not through CI.
 - **The product must stay free:** the CLI updates free products only.
 - **Gradual rollout:** after a submission with one, the next run fails until
   the rollout is finalized or halted

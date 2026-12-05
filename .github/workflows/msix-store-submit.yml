@@ -21,15 +21,15 @@
 # ********************************************************************************
 
 # Submits an MSIX bundle built by "Continuous build" on 2.2.1 to the stable
-# LibreCAD product of the Microsoft Store.  Master's copy of this file
-# submits master's builds to LibreCAD-beta; this one runs only when it is
-# dispatched on 2.2.1 ("Use workflow from: 2.2.1"), since GitHub starts a
-# workflow_run workflow only from the default branch's file.
+# LibreCAD product of the Microsoft Store. Master's copy of this file
+# submits master's builds to LibreCAD-beta. This one is dispatched on 2.2.1
+# by a maintainer or by the default branch's stable submission router.
 #
 # The Store signs a submission after certification, so the bundle this takes
-# is deliberately unsigned. A release is submitted by hand: dispatch this on
-# 2.2.1 with the run ID of the tag build of the release, and a reviewer of the
-# microsoft-store-stable environment approves the job. Certification can take
+# is deliberately unsigned. A release can be submitted by hand: dispatch this
+# on 2.2.1 with the run ID of the tag build. The microsoft-store-stable
+# environment's protection rules apply to automatic and manual runs.
+# Certification can take
 # up to three business days; only one submission can be in progress at a time.
 # The first submission is made by hand in Partner Center.
 #
@@ -61,10 +61,16 @@ on:
         description: 'Accept a push build of the head of 2.2.1 instead of a release tag build'
         type: boolean
         default: false
+      automatic:
+        description: 'Automatic retry: skip pending or already-published builds'
+        type: boolean
+        default: false
 
 # The stable and beta products do not share a submission, so they do not wait
 # for each other.
-concurrency: microsoft-store-submission-stable
+concurrency:
+  group: microsoft-store-submission-stable
+  queue: max
 
 permissions:
   actions: read
@@ -88,6 +94,11 @@ jobs:
         # The values themselves are never printed.
         run: |
           $problems = @()
+          if ($env:AUTOMATIC -eq 'true' -and
+              ($env:REPLACE_PENDING -eq 'true' -or $env:IGNORE_WACK -eq 'true' -or
+               $env:NO_COMMIT -eq 'true' -or $env:ALLOW_BRANCH_BUILD -ne 'true')) {
+            $problems += 'Automatic submission requires a branch build and cannot use manual overrides.'
+          }
           foreach ($name in 'AZURE_AD_TENANT_ID', 'AZURE_AD_APPLICATION_CLIENT_ID', 'AZURE_AD_APPLICATION_SECRET', 'SELLER_ID') {
             $value = [Environment]::GetEnvironmentVariable($name)
             if ([string]::IsNullOrWhiteSpace($value)) {
@@ -116,6 +127,11 @@ jobs:
           AZURE_AD_APPLICATION_SECRET: ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
           SELLER_ID: ${{ secrets.SELLER_ID }}
           IDENTITY_NAME: ${{ vars.MICROSOFT_STORE_IDENTITY_NAME }}
+          AUTOMATIC: ${{ inputs.automatic }}
+          REPLACE_PENDING: ${{ inputs.replace_pending }}
+          IGNORE_WACK: ${{ inputs.ignore_wack }}
+          NO_COMMIT: ${{ inputs.no_commit }}
+          ALLOW_BRANCH_BUILD: ${{ inputs.allow_branch_build }}
 
       - name: Check the build run
         run: |
@@ -131,6 +147,12 @@ jobs:
           if ($run.path -notlike '.github/workflows/build-all.yml*' -or $run.event -ne 'push' -or
               $run.head_repository.full_name -ne $env:GITHUB_REPOSITORY) {
             throw "Run $env:RUN_ID is not a push run of build-all.yml in this repository ($($run.path), $($run.event), $($run.head_repository.full_name))."
+          }
+          if ($env:AUTOMATIC -eq 'true' -and $run.head_branch -ne '2.2.1') {
+            throw 'Automatic submission accepts only a build of the 2.2.1 branch.'
+          }
+          if ($env:AUTOMATIC -eq 'true' -and ($run.status -ne 'completed' -or $run.conclusion -ne 'success')) {
+            throw "Automatic submission requires a completed, successful build; run $env:RUN_ID is $($run.status)/$($run.conclusion)."
           }
           if ($run.head_branch -match '^v2\.2\.1\.[0-9]+$') {
             # The run of a tag push names the tag as its branch.  An annotated
@@ -168,6 +190,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.run_id }}
           ALLOW_BRANCH_BUILD: ${{ inputs.allow_branch_build }}
+          AUTOMATIC: ${{ inputs.automatic }}
 
       - name: Download the bundle
         run: |
@@ -281,6 +304,7 @@ jobs:
           SELLER_ID: ${{ secrets.SELLER_ID }}
 
       - name: Check for a submission in progress
+        id: store-eligibility
         run: |
           # msstore publish deletes a submission in progress without looking at
           # it, even one in certification or held for release.
@@ -303,6 +327,31 @@ jobs:
           if (-not $app) { throw "msstore apps get failed after 3 attempts (last exit code $exitCode)." }
           if ($null -eq $app.PendingApplicationSubmission) {
             Write-Host 'No submission in progress.'
+            if ($env:AUTOMATIC -eq 'true') {
+              # The daily retry must not resubmit the same or an older package.
+              $publishedId = $app.LastPublishedApplicationSubmission.Id
+              if ([string]::IsNullOrWhiteSpace($publishedId)) {
+                throw 'The Store product has no published submission; refusing an automatic update.'
+              }
+              $published = msstore submission get "$env:MICROSOFT_STORE_PRODUCT_ID" | ConvertFrom-Json
+              if ($LASTEXITCODE -ne 0 -or -not $published -or $published.id -ne $publishedId) {
+                throw "Could not verify the published submission $publishedId."
+              }
+              $versions = @($published.applicationPackages | ForEach-Object {
+                if ([string]::IsNullOrWhiteSpace($_.version)) { throw 'A published package has no version.' }
+                [version]($_.version)
+              })
+              if ($versions.Count -eq 0) { throw 'The published submission has no package versions.' }
+              $target = [version]$env:package_version
+              if (@($versions | Where-Object { $_ -ge $target }).Count -gt 0) {
+                Write-Host "Package $target is already published or older than a published package."
+                @('### Microsoft Store submission', '', "Package $target is already published or older; no Store changes were made.") |
+                  Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+                'submit=false' | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+                exit 0
+              }
+            }
+            'submit=true' | Out-File -FilePath $env:GITHUB_OUTPUT -Append
             exit 0
           }
           $pendingId = $app.PendingApplicationSubmission.Id
@@ -311,27 +360,58 @@ jobs:
           }
           $pending = msstore submission get "$env:MICROSOFT_STORE_PRODUCT_ID" | ConvertFrom-Json
           $url = "https://partner.microsoft.com/dashboard/products/$env:MICROSOFT_STORE_PRODUCT_ID/submissions/$pendingId"
+          if ($LASTEXITCODE -ne 0 -or -not $pending -or $pending.id -ne $pendingId) {
+            throw "Could not verify the pending submission $pendingId."
+          }
+          if ($env:AUTOMATIC -eq 'true') {
+            Write-Host "::notice::Submission $pendingId is still '$($pending.status)'; a scheduled run will retry: $url"
+            @('### Microsoft Store submission', '', "Submission [$pendingId]($url) is still $($pending.status). No Store changes were made; a scheduled run will retry.") |
+              Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            'submit=false' | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            exit 0
+          }
           if ($env:REPLACE_PENDING -ne 'true') {
             throw "Submission $pendingId is in progress with status '$($pending.status)': $url. Wait until it is published or delete it in Partner Center, or re-run with replace_pending."
           }
           Write-Host "::warning::Replacing submission $pendingId (status '$($pending.status)'), as replace_pending asks."
+          'submit=true' | Out-File -FilePath $env:GITHUB_OUTPUT -Append
         shell: pwsh
         env:
           REPLACE_PENDING: ${{ inputs.replace_pending }}
+          AUTOMATIC: ${{ inputs.automatic }}
 
       - name: Upload to a draft submission
         id: upload
+        if: steps.store-eligibility.outputs.submit == 'true'
         run: |
+          if ($env:AUTOMATIC -eq 'true') {
+            # Recheck after validation and environment approval; the branch may
+            # have advanced since the run was selected.
+            $branch = gh api "repos/$env:GITHUB_REPOSITORY/branches/2.2.1" | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or -not $branch) { throw 'Could not read the head of 2.2.1.' }
+            $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:RUN_ID" | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or -not $run) { throw "Could not read build run $env:RUN_ID." }
+            if ($branch.commit.sha -notmatch '^[0-9a-fA-F]{40}$' -or $run.head_sha -notmatch '^[0-9a-fA-F]{40}$') {
+              throw 'The branch or build response has no valid commit SHA.'
+            }
+            if ($run.head_sha -ne $branch.commit.sha) {
+              throw "Run $env:RUN_ID is for $($run.head_sha), but 2.2.1 is now $($branch.commit.sha); refusing to submit a stale build."
+            }
+          }
           # Never add -v: at that level msstore logs the submission's writable
           # upload URL, and this repository's logs are public.  --priceId keeps
           # the product free when the Store reports no usable price.
           msstore publish "$env:upload_path" --appId "$env:MICROSOFT_STORE_PRODUCT_ID" --noCommit --priceId Free
           if ($LASTEXITCODE -ne 0) { throw "msstore publish failed with exit code $LASTEXITCODE." }
         shell: pwsh
+        env:
+          AUTOMATIC: ${{ inputs.automatic }}
+          RUN_ID: ${{ inputs.run_id }}
+          GH_TOKEN: ${{ github.token }}
 
       - name: Send the submission to certification
         id: commit
-        if: ${{ !inputs.no_commit }}
+        if: ${{ steps.store-eligibility.outputs.submit == 'true' && !inputs.no_commit }}
         # A separate process from the upload: msstore never refreshes its
         # one-hour token.
         run: |
@@ -340,7 +420,7 @@ jobs:
         shell: pwsh
 
       - name: Wait for the commit
-        if: ${{ !inputs.no_commit }}
+        if: ${{ steps.store-eligibility.outputs.submit == 'true' && !inputs.no_commit }}
         # Waits for the commit only, not for certification, which takes days;
         # a commit can take over an hour, and the next step reports whatever
         # state the submission has reached.

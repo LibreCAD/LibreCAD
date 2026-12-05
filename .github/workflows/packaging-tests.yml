@@ -7,6 +7,7 @@ on:
     branches: [2.2.1]
     paths:
       - '.github/workflows/build-all.yml'
+      - '.github/workflows/msix-store-submit.yml'
       - '.github/workflows/packaging-tests.yml'
       - 'scripts/build-windows.bat'
       - 'scripts/release_github.sh'
@@ -32,3 +33,9 @@ jobs:
       - name: Test installer version parsing
         shell: powershell
         run: ./scripts/tests/installer-version-tests.ps1
+      - name: Test automatic Store submission eligibility
+        run: |
+          ruby scripts/tests/msix-store-eligibility-tests.rb
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ruby scripts/tests/msix-store-build-guard-tests.rb
+          exit $LASTEXITCODE
