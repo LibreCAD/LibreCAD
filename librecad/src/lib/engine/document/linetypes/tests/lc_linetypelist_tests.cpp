@@ -36,6 +36,7 @@
 
 #include <QDateTime>
 #include <QString>
+#include <QStringList>
 
 #include "lc_filtertestsupport.h"
 #include "lc_linetype.h"
@@ -1043,4 +1044,50 @@ TEST_CASE("A drawing adopts a line type without becoming modified",
     third.pattern = {0.0, -5.0};
     CHECK(graphic.adoptLineType(third) != nullptr);
     CHECK(graphic.isModified());
+}
+
+TEST_CASE("LC_LineTypeList::redefine keeps the entry's spelling and import flags",
+          "[linetype][linetypelist][redefine]") {
+    LC_LineTypeList list;
+    auto* entry = new LC_LineType(QStringLiteral("VENDOR_TAB"));
+    entry->description = QStringLiteral("Tab marks");
+    entry->pattern = {10.0, -5.0};
+    entry->origin = LC_LineType::Origin::Imported;
+    entry->hasImportedRecord = true;
+    list.add(entry);
+    list.setModified(false);
+
+    REQUIRE(list.redefine(QStringLiteral("vendor_tab"), {20.0, -10.0},
+                          QStringLiteral("Wider tab marks")));
+    const LC_LineType* changed = list.find(QStringLiteral("VENDOR_TAB"));
+    REQUIRE(changed != nullptr);
+    CHECK(changed->name == QStringLiteral("VENDOR_TAB"));
+    CHECK(changed->pattern == std::vector<double>{20.0, -10.0});
+    CHECK(changed->description == QStringLiteral("Wider tab marks"));
+    CHECK(changed->origin == LC_LineType::Origin::Imported);
+    CHECK(changed->hasImportedRecord);
+    CHECK(list.isModified());
+}
+
+TEST_CASE("LC_LineTypeList::redefine refuses a missing entry and built-in names",
+          "[linetype][linetypelist][redefine]") {
+    LC_LineTypeList list;
+    list.setModified(false);
+    const LC_LineType* dashed = list.find(QStringLiteral("DASHED"));
+    REQUIRE(dashed != nullptr);
+    const QString name = dashed->name;
+    const std::vector<double> pattern = dashed->pattern;
+    const QString description = dashed->description;
+
+    const QStringList refused{
+        QStringLiteral("VENDOR_MISSING"), QStringLiteral("DASHED"),
+        QStringLiteral("dashed"), QStringLiteral("BYLAYER"), QStringLiteral("ByBlock")};
+    for (const QString& candidate : refused) {
+        INFO("name " << candidate.toStdString());
+        CHECK_FALSE(list.redefine(candidate, {1.0, -1.0}, QStringLiteral("changed")));
+        CHECK_FALSE(list.isModified());
+    }
+    CHECK(dashed->name == name);
+    CHECK(dashed->pattern == pattern);
+    CHECK(dashed->description == description);
 }

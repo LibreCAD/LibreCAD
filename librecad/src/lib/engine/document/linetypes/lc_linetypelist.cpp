@@ -222,6 +222,14 @@ LC_LineType* LC_LineTypeList::add(LC_LineType* entry) {
     return existing;
 }
 
+bool LC_LineTypeList::redefine(const QString& name, const std::vector<double>& pattern,
+                               const QString& description) {
+    (void) name;
+    (void) pattern;
+    (void) description;
+    return false;
+}
+
 bool LC_LineTypeList::redefinesBuiltIn(const LC_LineType& entry) {
     if (entry.pattern.empty() || !LC_LineTypeNames::isKnownName(entry.key())) {
         return false;

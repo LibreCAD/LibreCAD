@@ -1270,7 +1270,15 @@ void QG_DlgOptionsDrawing::setupLineTypesTab() const {
     }
     const auto pendingEntries = pendingLineTypesInUnit(unit);
     for (const LC_LineType& entry : pendingEntries) {
-        drawingEntries.push_back(&entry);
+        auto existing = std::find_if(drawingEntries.begin(), drawingEntries.end(),
+                                     [&entry](const LC_LineType* row) {
+                                         return row->key() == entry.key();
+                                     });
+        if (existing != drawingEntries.end()) {
+            *existing = &entry;
+        } else {
+            drawingEntries.push_back(&entry);
+        }
     }
     // Match the combo box's order for the drawing's own line types.
     std::sort(drawingEntries.begin(), drawingEntries.end(),
@@ -1297,18 +1305,14 @@ bool QG_DlgOptionsDrawing::readLineTypeFile(const QString& path, QByteArray& dat
     return true;
 }
 
-bool QG_DlgOptionsDrawing::hasLineTypeName(const QString& name) const {
-    // The drawing keeps its own definition of a name it already has.
-    if (m_graphic != nullptr && m_graphic->getLineTypeList().find(name) != nullptr) {
-        return true;
-    }
+int QG_DlgOptionsDrawing::pendingIndex(const QString& name) const {
     const QString key = LC_LineTypeNames::foldName(name.trimmed());
-    for (const PendingLineType& pending : m_pendingLineTypes) {
-        if (pending.entry.key() == key) {
-            return true;
+    for (std::size_t i = 0; i < m_pendingLineTypes.size(); ++i) {
+        if (m_pendingLineTypes[i].entry.key() == key) {
+            return static_cast<int>(i);
         }
     }
-    return false;
+    return -1;
 }
 
 void QG_DlgOptionsDrawing::loadLineTypeEntries(const std::vector<LC_LineType>& entries) {
@@ -1318,10 +1322,16 @@ void QG_DlgOptionsDrawing::loadLineTypeEntries(const std::vector<LC_LineType>& e
     const RS2::Unit unit = selectedDrawingUnit();
     QString firstLoadedKey;
     for (const LC_LineType& entry : entries) {
-        if (hasLineTypeName(entry.name)) {
+        if (m_graphic != nullptr && m_graphic->findLineType(entry.name) != nullptr) {
             continue;
         }
-        m_pendingLineTypes.push_back({entry, unit});
+        const int index = pendingIndex(entry.name);
+        if (index >= 0) {
+            // A later load of the same name replaces the pending one.
+            m_pendingLineTypes[static_cast<std::size_t>(index)] = {entry, unit};
+        } else {
+            m_pendingLineTypes.push_back({entry, unit});
+        }
         if (firstLoadedKey.isEmpty()) {
             firstLoadedKey = entry.key();
         }
