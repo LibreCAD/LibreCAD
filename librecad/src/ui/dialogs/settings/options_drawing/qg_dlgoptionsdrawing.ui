@@ -2002,6 +2002,50 @@
        </item>
       </layout>
      </widget>
+     <widget class="QWidget" name="tabLineTypes">
+      <attribute name="title">
+       <string>&amp;Line Types</string>
+      </attribute>
+      <layout class="QGridLayout" name="lineTypesLayout">
+       <item row="0" column="0">
+        <widget class="QTreeWidget" name="twLineTypes">
+         <property name="uniformRowHeights">
+          <bool>true</bool>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <property name="editTriggers">
+          <set>QAbstractItemView::NoEditTriggers</set>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>96</width>
+           <height>14</height>
+          </size>
+         </property>
+         <attribute name="headerStretchLastSection">
+          <bool>true</bool>
+         </attribute>
+         <column>
+          <property name="text">
+           <string>Line Type</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Appearance</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Description</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
      <widget class="QWidget" name="tabSplines">
       <attribute name="title">
        <string>&amp;Splines and Lines</string>

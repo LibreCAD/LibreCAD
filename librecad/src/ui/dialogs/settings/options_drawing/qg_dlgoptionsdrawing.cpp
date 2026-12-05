@@ -26,11 +26,15 @@
 
 #include "qg_dlgoptionsdrawing.h"
 
+#include <QFont>
 #include <QListView>
 #include <QMenu>
 #include <QMessageBox>
 #include <QStandardItemModel>
+#include <QTreeWidget>
+#include <algorithm>
 #include <cfloat>
+#include <vector>
 
 #include "lc_colornumbers.h"
 #include "lc_defaults.h"
@@ -44,8 +48,11 @@
 #include "lc_dlgnewcustomvariable.h"
 #include "lc_dlgnewdimstyle.h"
 #include "lc_inputtextdialog.h"
+#include "lc_linetypelist.h"
+#include "lc_linetypenames.h"
 #include "lc_tolerance.h"
 #include "qc_applicationwindow.h"
+#include "qg_linetypebox.h"
 #include "rs_debug.h"
 #include "rs_filterdxfrw.h"
 #include "rs_font.h"
@@ -1137,6 +1144,7 @@ void QG_DlgOptionsDrawing::setGraphic(RS_Graphic* g) {
     m_graphic = g;
 
     if (m_graphic == nullptr) {
+        twLineTypes->clear();
         RS_DEBUG->print(" QG_DlgOptionsDrawing::setGraphic(nullptr)\n");
         return;
     }
@@ -1195,6 +1203,60 @@ void QG_DlgOptionsDrawing::setGraphic(RS_Graphic* g) {
     setupMetaTab();
     setupUserTab();
     setupVariablesTab();
+    setupLineTypesTab();
+}
+
+void QG_DlgOptionsDrawing::setupLineTypesTab() const {
+    twLineTypes->clear();
+    const auto addGroup = [this](const QString& title) {
+        auto* group = new QTreeWidgetItem(twLineTypes, {title});
+        group->setFlags(Qt::ItemIsEnabled);
+        group->setFirstColumnSpanned(true);
+        QFont font = group->font(0);
+        font.setBold(true);
+        group->setFont(0, font);
+        return group;
+    };
+    auto* drawingGroup = addGroup(tr("This drawing"));
+    auto* builtInGroup = addGroup(tr("Built-in"));
+
+    const auto iconSize = twLineTypes->iconSize();
+    const double sampleLength = RS_Units::convert(100.0, RS2::Millimeter, m_graphic->getUnit());
+    const double pixelsPerUnit = iconSize.width() / sampleLength;
+    const auto addEntry = [this, iconSize, pixelsPerUnit](QTreeWidgetItem* group, const LC_LineType& entry) {
+        auto* item = new QTreeWidgetItem(group, {entry.name, QString(), entry.description});
+        item->setIcon(1, QG_LineTypeBox::patternIcon(entry.pattern, pixelsPerUnit, iconSize,
+                                                    tabLineTypes->devicePixelRatioF(), tabLineTypes->palette()));
+        item->setData(0, Qt::UserRole, entry.name);
+        item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
+    };
+
+    std::vector<const LC_LineType*> drawingEntries;
+    const LC_LineTypeList& list = m_graphic->getLineTypeList();
+    for (unsigned i = 0; i < list.count(); ++i) {
+        const LC_LineType* entry = list.at(i);
+        if (entry == nullptr) {
+            continue;
+        }
+        if (QG_LineTypeBox::isDrawingEntry(*entry)) {
+            drawingEntries.push_back(entry);
+        } else {
+            const auto type = LC_LineTypeNames::nameToLineType(entry->name);
+            if (type != RS2::LineByLayer && type != RS2::LineByBlock) {
+                addEntry(builtInGroup, *entry);
+            }
+        }
+    }
+    // Match the combo box's order for the drawing's own line types.
+    std::sort(drawingEntries.begin(), drawingEntries.end(),
+              [](const auto* left, const auto* right) { return left->key() < right->key(); });
+    for (const LC_LineType* entry : drawingEntries) {
+        addEntry(drawingGroup, *entry);
+    }
+
+    twLineTypes->expandAll();
+    twLineTypes->resizeColumnToContents(0);
+    twLineTypes->resizeColumnToContents(1);
 }
 
 void QG_DlgOptionsDrawing::setupVariablesTab() const {

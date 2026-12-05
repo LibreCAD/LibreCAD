@@ -2883,6 +2883,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/entity/tests/lc_propertieseditingwidgetinserttests.cpp
         librecad/src/ui/dock_widgets/block_widget/tests/lc_blockwidget_filter_tests.cpp
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgoptionsdrawingtests.cpp
+        librecad/src/ui/dialogs/settings/options_drawing/tests/lc_linetypestab_tests.cpp
         librecad/src/ui/dialogs/settings/options_widget/tests/lc_stylesheetoptiontests.cpp
         librecad/src/ui/dock_widgets/layers_tree/tests/lc_layertreewidget_tests.cpp
         librecad/src/ui/dock_widgets/layers_tree/tests/lc_layertreemodel_tests.cpp
@@ -3594,6 +3595,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/actions/quick_selection/tests/lc_quickselection_linetype_tests.cpp
         librecad/src/ui/dock_widgets/pen_palette/tests/lc_penpalette_linetype_tests.cpp
         librecad/src/ui/dialogs/settings/dimstyles/dimstyle_manager/tests/lc_dlgdimstylemanager_linetype_tests.cpp
+        librecad/src/ui/dialogs/settings/options_drawing/tests/lc_linetypestab_tests.cpp
         ${LIBRECAD_RES})
     set_target_properties(librecad_linetype_ui_tests PROPERTIES AUTORCC ON)
     # Later rungs test widgets whose headers include their uic output.
