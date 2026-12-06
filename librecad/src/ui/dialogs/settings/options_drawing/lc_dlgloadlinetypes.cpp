@@ -243,7 +243,8 @@ void LC_DlgLoadLineTypes::selectAll() {
 }
 
 void LC_DlgLoadLineTypes::clearAll() {
-    // Clearing never replaces anything, so Clear All unchecks the known rows too.
+    // Also clear checked replacements temporarily unavailable in the current unit.
+    m_replacementKeys.clear();
     setAllChecked(m_entryItems, Qt::Unchecked);
 }
 

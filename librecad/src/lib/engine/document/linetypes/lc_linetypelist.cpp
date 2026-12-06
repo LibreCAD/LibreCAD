@@ -158,6 +158,7 @@ bool LC_LineTypeList::rename(const QString& oldName, const QString& newName) {
     entry->name = trimmed;
     // No archived record carries the new name.
     entry->hasImportedRecord = false;
+    entry->definitionReplaced = false;
     setModified(true);
     return true;
 }
@@ -207,10 +208,12 @@ LC_LineType* LC_LineTypeList::add(LC_LineType* entry) {
             }
         }
         if (existing->name != entry->name || existing->pattern != entry->pattern ||
-            existing->description != entry->description) {
+            existing->description != entry->description ||
+            existing->definitionReplaced != entry->definitionReplaced) {
             existing->name = entry->name;
             existing->description = entry->description;
             existing->pattern = entry->pattern;
+            existing->definitionReplaced = entry->definitionReplaced;
             setModified(true);
         }
     }
@@ -225,13 +228,14 @@ LC_LineType* LC_LineTypeList::add(LC_LineType* entry) {
 bool LC_LineTypeList::redefine(const QString& name, const std::vector<double>& pattern,
                                const QString& description) {
     LC_LineType* entry = find(name);
-    if (entry == nullptr || isBuiltInName(name)) {
+    if (entry == nullptr || isBuiltInName(name.trimmed())) {
         return false;
     }
     // The file's record still names the object, and the writer saves this
     // table definition over it, so the spelling and import flags stay.
     entry->pattern = pattern;
     entry->description = description;
+    entry->definitionReplaced = true;
     setModified(true);
     return true;
 }

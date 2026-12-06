@@ -1268,13 +1268,14 @@ void QG_DlgOptionsDrawing::setupLineTypesTab() const {
             }
         }
     }
-    const auto pendingEntries = pendingLineTypesInUnit(unit);
-    for (const LC_LineType& entry : pendingEntries) {
+    auto pendingEntries = pendingLineTypesInUnit(unit);
+    for (LC_LineType& entry : pendingEntries) {
         auto existing = std::find_if(drawingEntries.begin(), drawingEntries.end(),
                                      [&entry](const LC_LineType* row) {
                                          return row->key() == entry.key();
                                      });
         if (existing != drawingEntries.end()) {
+            entry.name = (*existing)->name;
             *existing = &entry;
         } else {
             drawingEntries.push_back(&entry);

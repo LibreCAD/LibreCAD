@@ -22,6 +22,7 @@
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <QApplication>
 #include <QComboBox>
@@ -617,7 +618,8 @@ TEST_CASE("Loading an existing name replaces the drawing's definition",
     (void)lc::test::application();
     RS_Graphic graphic;
     graphic.initForNewDocument();
-    addLineType(graphic, QStringLiteral("VENDOR_TAB"), {10.0, -5.0},
+    const QString drawingName = QStringLiteral("Vendor_Tab");
+    addLineType(graphic, drawingName, {10.0, -5.0},
                 QStringLiteral("Tab marks"));
     graphic.setModified(false);
 
@@ -627,7 +629,7 @@ TEST_CASE("Loading an existing name replaces the drawing's definition",
     REQUIRE(tree != nullptr);
     QTreeWidgetItem* drawingGroup = tree->topLevelItem(0);
     REQUIRE(drawingGroup != nullptr);
-    QTreeWidgetItem* row = childByText(drawingGroup, QStringLiteral("VENDOR_TAB"));
+    QTreeWidgetItem* row = childByText(drawingGroup, drawingName);
     REQUIRE(row != nullptr);
     const QImage before = iconImage(row->icon(1), tree->iconSize());
 
@@ -636,7 +638,7 @@ TEST_CASE("Loading an existing name replaces the drawing's definition",
     CHECK(dialog.hasPendingLineTypes());
     drawingGroup = tree->topLevelItem(0);
     REQUIRE(drawingGroup != nullptr);
-    row = childByText(drawingGroup, QStringLiteral("VENDOR_TAB"));
+    row = childByText(drawingGroup, drawingName);
     REQUIRE(row != nullptr);
     CHECK(row->text(2) == QStringLiteral("Wider tab marks"));
     const QImage after = iconImage(row->icon(1), tree->iconSize());
@@ -645,6 +647,7 @@ TEST_CASE("Loading an existing name replaces the drawing's definition",
     pressOk(dialog);
     const LC_LineType* changed = graphic.findLineType(QStringLiteral("VENDOR_TAB"));
     REQUIRE(changed != nullptr);
+    CHECK(changed->name == drawingName);
     CHECK(changed->pattern == std::vector<double>{20.0, -10.0});
     CHECK(changed->description == QStringLiteral("Wider tab marks"));
     CHECK(graphic.getLineTypeList().isModified());
@@ -660,12 +663,16 @@ TEST_CASE("Loading an existing name replaces the drawing's definition",
 
 TEST_CASE("A replaced line type survives a DXF save", "[gui][linetype][dialog]") {
     (void)lc::test::application();
+    const bool hasDashes = GENERATE(true, false);
+    CAPTURE(hasDashes);
+    const auto originalPattern = hasDashes ? std::vector<double>{10.0, -5.0}
+                                           : std::vector<double>{};
     QTemporaryDir dir;
     REQUIRE(dir.isValid());
 
     RS_Graphic source;
     source.initForNewDocument();
-    addLineType(source, QStringLiteral("VENDOR_TAB"), {10.0, -5.0},
+    addLineType(source, QStringLiteral("VENDOR_TAB"), originalPattern,
                 QStringLiteral("Tab marks"));
     const QString firstPath = dir.filePath(QStringLiteral("first.dxf"));
     RS_FilterDXFRW filter;
@@ -676,7 +683,9 @@ TEST_CASE("A replaced line type survives a DXF save", "[gui][linetype][dialog]")
     REQUIRE(filter.fileImport(graphic, firstPath, RS2::FormatDXFRW));
     const LC_LineType* imported = graphic.findLineType(QStringLiteral("VENDOR_TAB"));
     REQUIRE(imported != nullptr);
-    CHECK(imported->pattern == std::vector<double>{10.0, -5.0});
+    CHECK(imported->hasImportedRecord);
+    CHECK(imported->pattern == originalPattern);
+    CHECK(imported->description == QStringLiteral("Tab marks"));
 
     QG_DlgOptionsDrawing dialog;
     dialog.setGraphic(&graphic);

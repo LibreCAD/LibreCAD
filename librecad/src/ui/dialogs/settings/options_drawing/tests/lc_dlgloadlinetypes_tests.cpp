@@ -488,3 +488,33 @@ TEST_CASE("A known row can be checked as a replacement",
     CHECK(replacement.front().name == QStringLiteral("VENDOR_DOT"));
     CHECK(buttonBox(dialog)->button(QDialogButtonBox::Ok)->isEnabled());
 }
+
+TEST_CASE("Clear All clears a replacement hidden by the file unit",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addLineType(graphic, QStringLiteral("VENDOR_BIG"), {1.0, -5.0});
+    const QByteArray data("*VENDOR_BIG,big\nA,1e307,-5\n");
+    LC_DlgLoadLineTypes dialog(nullptr, QStringLiteral("/tmp/vendor.lin"), data,
+                               &graphic.getLineTypeList(), {}, RS2::Millimeter);
+    auto* tree = lineTypesTree(dialog);
+    const auto knownGroup = [tree] {
+        return groupByText(tree, QStringLiteral("Already in this drawing"));
+    };
+    REQUIRE(knownGroup() != nullptr);
+    knownGroup()->child(0)->setCheckState(0, Qt::Checked);
+    REQUIRE(dialog.chosenEntries().size() == 1);
+
+    auto* combo = dialog.findChild<QComboBox*>(QStringLiteral("cbFileUnit"));
+    REQUIRE(combo != nullptr);
+    combo->setCurrentIndex(1);
+    REQUIRE(knownGroup() == nullptr);
+    button(dialog, "tbClearAll")->click();
+    combo->setCurrentIndex(0);
+
+    REQUIRE(knownGroup() != nullptr);
+    CHECK(knownGroup()->child(0)->checkState(0) == Qt::Unchecked);
+    CHECK(dialog.chosenEntries().empty());
+    CHECK_FALSE(buttonBox(dialog)->button(QDialogButtonBox::Ok)->isEnabled());
+}

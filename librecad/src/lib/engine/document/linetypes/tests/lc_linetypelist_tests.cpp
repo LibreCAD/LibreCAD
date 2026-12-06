@@ -1081,7 +1081,8 @@ TEST_CASE("LC_LineTypeList::redefine refuses a missing entry and built-in names"
 
     const QStringList refused{
         QStringLiteral("VENDOR_MISSING"), QStringLiteral("DASHED"),
-        QStringLiteral("dashed"), QStringLiteral("BYLAYER"), QStringLiteral("ByBlock")};
+        QStringLiteral("dashed"), QStringLiteral(" DASHED "),
+        QStringLiteral("BYLAYER"), QStringLiteral("ByBlock")};
     for (const QString& candidate : refused) {
         INFO("name " << candidate.toStdString());
         CHECK_FALSE(list.redefine(candidate, {1.0, -1.0}, QStringLiteral("changed")));
