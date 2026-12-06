@@ -333,6 +333,7 @@ void LC_MenuFactoryMain::createSettingsMenu(QMenuBar* menuBar, QList<QMenu*>& to
                               "ReloadStyleSheet",
                               "",
                               "OptionsDrawing",
+                              "LineTypes",
                           });
 
     topMenuMenus << m_menusHolder->m_menuSettings;

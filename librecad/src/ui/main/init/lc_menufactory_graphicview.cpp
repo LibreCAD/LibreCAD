@@ -407,6 +407,7 @@ void LC_MenuFactoryGraphicView::createGVMenuEdit(QMenu* ctxMenu, LC_ActionContex
 void LC_MenuFactoryGraphicView::createGVMenuOptions(QMenu* ctxMenu) const {
     subMenu(ctxMenu, tr("Options"), "sub_options", ":/icons/settings.lci", {
                 "OptionsDrawing",
+                "LineTypes",
                 "OptionsGeneral",
                 "WidgetOptions",
                 "ShortcutsOptions"
