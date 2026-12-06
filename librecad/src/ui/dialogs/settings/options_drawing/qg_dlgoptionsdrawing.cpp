@@ -1268,9 +1268,18 @@ void QG_DlgOptionsDrawing::setupLineTypesTab() const {
             }
         }
     }
-    const auto pendingEntries = pendingLineTypesInUnit(unit);
-    for (const LC_LineType& entry : pendingEntries) {
-        drawingEntries.push_back(&entry);
+    auto pendingEntries = pendingLineTypesInUnit(unit);
+    for (LC_LineType& entry : pendingEntries) {
+        auto existing = std::find_if(drawingEntries.begin(), drawingEntries.end(),
+                                     [&entry](const LC_LineType* row) {
+                                         return row->key() == entry.key();
+                                     });
+        if (existing != drawingEntries.end()) {
+            entry.name = (*existing)->name;
+            *existing = &entry;
+        } else {
+            drawingEntries.push_back(&entry);
+        }
     }
     // Match the combo box's order for the drawing's own line types.
     std::sort(drawingEntries.begin(), drawingEntries.end(),
@@ -1297,18 +1306,14 @@ bool QG_DlgOptionsDrawing::readLineTypeFile(const QString& path, QByteArray& dat
     return true;
 }
 
-bool QG_DlgOptionsDrawing::hasLineTypeName(const QString& name) const {
-    // The drawing keeps its own definition of a name it already has.
-    if (m_graphic != nullptr && m_graphic->getLineTypeList().find(name) != nullptr) {
-        return true;
-    }
+int QG_DlgOptionsDrawing::pendingIndex(const QString& name) const {
     const QString key = LC_LineTypeNames::foldName(name.trimmed());
-    for (const PendingLineType& pending : m_pendingLineTypes) {
-        if (pending.entry.key() == key) {
-            return true;
+    for (std::size_t i = 0; i < m_pendingLineTypes.size(); ++i) {
+        if (m_pendingLineTypes[i].entry.key() == key) {
+            return static_cast<int>(i);
         }
     }
-    return false;
+    return -1;
 }
 
 void QG_DlgOptionsDrawing::loadLineTypeEntries(const std::vector<LC_LineType>& entries) {
@@ -1318,10 +1323,15 @@ void QG_DlgOptionsDrawing::loadLineTypeEntries(const std::vector<LC_LineType>& e
     const RS2::Unit unit = selectedDrawingUnit();
     QString firstLoadedKey;
     for (const LC_LineType& entry : entries) {
-        if (hasLineTypeName(entry.name)) {
-            continue;
+        const bool replaces = m_graphic->findLineType(entry.name) != nullptr;
+        const int index = pendingIndex(entry.name);
+        if (index >= 0) {
+            // A later load of the same name replaces the pending one.
+            PendingLineType& pending = m_pendingLineTypes[static_cast<std::size_t>(index)];
+            pending = {entry, unit, replaces || pending.replaces};
+        } else {
+            m_pendingLineTypes.push_back({entry, unit, replaces});
         }
-        m_pendingLineTypes.push_back({entry, unit});
         if (firstLoadedKey.isEmpty()) {
             firstLoadedKey = entry.key();
         }
@@ -1833,9 +1843,14 @@ void QG_DlgOptionsDrawing::validate() {
         _toRemove_validateDimsOld();
 #endif
         validateDimensionsTab();
-        for (const LC_LineType& entry : lineTypes) {
+        for (std::size_t i = 0; i < lineTypes.size(); ++i) {
+            const LC_LineType& entry = lineTypes[i];
             if (m_graphic->findLineType(entry.name) == nullptr) {
                 m_graphic->addLineType(new LC_LineType(entry));
+            } else if (m_pendingLineTypes[i].replaces) {
+                // The writer saves the table's definition over the record the
+                // drawing's file had, so the new definition survives a save.
+                m_graphic->redefineLineType(entry.name, entry.pattern, entry.description);
             }
         }
         m_pendingLineTypes.clear();

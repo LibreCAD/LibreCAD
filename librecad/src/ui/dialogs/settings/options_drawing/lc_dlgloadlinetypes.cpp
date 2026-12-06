@@ -121,12 +121,15 @@ void LC_DlgLoadLineTypes::readFile() {
 }
 
 void LC_DlgLoadLineTypes::onFileUnitChanged() {
-    for (const QTreeWidgetItem* item : m_newItems) {
+    for (const QTreeWidgetItem* item : m_entryItems) {
         const QString key = LC_LineTypeNames::foldName(item->text(0));
-        if (item->checkState(0) == Qt::Checked) {
-            m_uncheckedKeys.remove(key);
+        // A new record starts checked and a known one unchecked; keep what differs.
+        const bool known = m_presentKeys.contains(key);
+        QSet<QString>& changedKeys = known ? m_replacementKeys : m_uncheckedKeys;
+        if ((item->checkState(0) == Qt::Checked) == known) {
+            changedKeys.insert(key);
         } else {
-            m_uncheckedKeys.insert(key);
+            changedKeys.remove(key);
         }
     }
     readFile();
@@ -138,6 +141,7 @@ void LC_DlgLoadLineTypes::fillTree() {
     const QSignalBlocker blocker(ui->twLineTypes);
     ui->twLineTypes->clear();
     m_newItems.clear();
+    m_entryItems.clear();
 
     const QSize iconSize = ui->twLineTypes->iconSize();
     const double pixelsPerUnit = QG_LineTypeBox::samplePixelsPerUnit(m_drawingUnit);
@@ -163,12 +167,11 @@ void LC_DlgLoadLineTypes::fillTree() {
             item->setText(0, entry.name);
             setEntryPicture(item, entry, pixelsPerUnit, iconSize, devicePixelRatio, currentPalette);
             item->setText(2, entry.description);
-            // Qt derives the disabled look from the Normal pixmap, as it greys
-            // the row's text; the icon's own Disabled picture is not grey.
-            const QIcon colored = item->icon(1);
-            item->setIcon(1, QIcon(colored.pixmap(iconSize, devicePixelRatio)));
-            item->setFlags(Qt::NoItemFlags);
-            item->setToolTip(0, tr("The drawing keeps its own definition of this line type."));
+            item->setData(0, Qt::UserRole, static_cast<int>(i));
+            item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable);
+            item->setCheckState(0, m_replacementKeys.contains(entry.key()) ? Qt::Checked : Qt::Unchecked);
+            item->setToolTip(0, tr("Checked, the file's definition replaces the drawing's."));
+            m_entryItems.append(item);
             continue;
         }
         auto* item = new QTreeWidgetItem(newGroup);
@@ -179,6 +182,7 @@ void LC_DlgLoadLineTypes::fillTree() {
         item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable);
         item->setCheckState(0, m_uncheckedKeys.contains(entry.key()) ? Qt::Unchecked : Qt::Checked);
         m_newItems.append(item);
+        m_entryItems.append(item);
     }
 
     QTreeWidgetItem* issueGroup = nullptr;
@@ -223,7 +227,7 @@ bool LC_DlgLoadLineTypes::isEmpty() const {
 
 std::vector<LC_LineType> LC_DlgLoadLineTypes::chosenEntries() const {
     std::vector<LC_LineType> entries;
-    for (const QTreeWidgetItem* item : m_newItems) {
+    for (const QTreeWidgetItem* item : m_entryItems) {
         if (item->checkState(0) != Qt::Checked) {
             continue;
         }
@@ -234,23 +238,26 @@ std::vector<LC_LineType> LC_DlgLoadLineTypes::chosenEntries() const {
 }
 
 void LC_DlgLoadLineTypes::selectAll() {
-    setAllChecked(Qt::Checked);
+    // A replacement is deliberate, so Select All leaves the known rows alone.
+    setAllChecked(m_newItems, Qt::Checked);
 }
 
 void LC_DlgLoadLineTypes::clearAll() {
-    setAllChecked(Qt::Unchecked);
+    // Also clear checked replacements temporarily unavailable in the current unit.
+    m_replacementKeys.clear();
+    setAllChecked(m_entryItems, Qt::Unchecked);
 }
 
-void LC_DlgLoadLineTypes::setAllChecked(Qt::CheckState state) {
+void LC_DlgLoadLineTypes::setAllChecked(const QList<QTreeWidgetItem*>& items, Qt::CheckState state) {
     const QSignalBlocker blocker(ui->twLineTypes);
-    for (QTreeWidgetItem* item : m_newItems) {
+    for (QTreeWidgetItem* item : items) {
         item->setCheckState(0, state);
     }
     updateOk();
 }
 
 void LC_DlgLoadLineTypes::updateOk() {
-    const bool hasChecked = std::any_of(m_newItems.cbegin(), m_newItems.cend(),
+    const bool hasChecked = std::any_of(m_entryItems.cbegin(), m_entryItems.cend(),
         [](const QTreeWidgetItem* item) { return item->checkState(0) == Qt::Checked; });
     ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(hasChecked);
 }

@@ -60,7 +60,7 @@ private slots:
 private:
     void readFile();
     void fillTree();
-    void setAllChecked(Qt::CheckState state);
+    void setAllChecked(const QList<QTreeWidgetItem*>& items, Qt::CheckState state);
     QString reasonFor(LC_LinFile::Issue::Kind kind) const;
     RS2::Unit fileUnit() const;
     Ui::LC_DlgLoadLineTypes* ui;
@@ -70,7 +70,10 @@ private:
     QSet<QString> m_presentKeys;
     // A unit change can temporarily hide a record that the user unchecked.
     QSet<QString> m_uncheckedKeys;
+    // Likewise for a known record that the user checked as a replacement.
+    QSet<QString> m_replacementKeys;
     QList<QTreeWidgetItem*> m_newItems;
+    QList<QTreeWidgetItem*> m_entryItems;
 };
 
 #endif

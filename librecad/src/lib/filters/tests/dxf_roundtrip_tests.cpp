@@ -10120,10 +10120,15 @@ TEST_CASE("DXF writes a changed complex line type without its segments",
   LC_LineType *entry = graphic.findLineType(QStringLiteral("VENDOR_CPLX"));
   REQUIRE(entry != nullptr);
   REQUIRE(entry->pattern == std::vector<double>{20.0, -10.0});
-  entry->pattern = {12.0, -6.0};
+  SECTION("the dash lengths change") {
+    entry->pattern = {12.0, -6.0};
+  }
+  SECTION("an explicit replacement matches the visible definition") {
+    REQUIRE(graphic.redefineLineType(entry->name, entry->pattern, entry->description));
+  }
 
   REQUIRE(exportAs(graphic, out));
-  CHECK(ltypeRecordsSpelt(out, "VENDOR_CPLX") == Records{{12.0, -6.0}});
+  CHECK(ltypeRecordsSpelt(out, "VENDOR_CPLX") == Records{entry->pattern});
   CHECK(ltypeRecordGroupValues(out, "VENDOR_CPLX", "73") ==
         std::vector<std::string>{"2"});
   // The table has no complex elements; the archived application group stays.
