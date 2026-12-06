@@ -2398,3 +2398,22 @@ void QG_DlgOptionsDrawing::updateAnglePrecisionCombobox(const RS2::AngleFormat f
     }
     p->setCurrentIndex(index);
 }
+
+bool QG_DlgOptionsDrawing::writeLineTypeFile(const QString& path,
+                                             const std::vector<LC_LineType>& entries,
+                                             std::vector<LC_LinFile::Issue>* issues) {
+    (void) path;
+    (void) entries;
+    (void) issues;
+    return false;
+}
+
+std::vector<LC_LineType> QG_DlgOptionsDrawing::drawingLineTypes() const {
+    return {};
+}
+
+void QG_DlgOptionsDrawing::exportLineTypes() {
+}
+
+void QG_DlgOptionsDrawing::updateExportEnabled() const {
+}

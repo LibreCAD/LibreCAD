@@ -2044,6 +2044,23 @@
           </widget>
          </item>
          <item>
+          <widget class="QToolButton" name="tbExport">
+           <property name="toolTip">
+            <string>Export line types to a file</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="../../../../../res/icons/icons.qrc">
+             <normaloff>:/icons/export.lci</normaloff>:/icons/export.lci</iconset>
+           </property>
+           <property name="autoRaise">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
           <widget class="QToolButton" name="tbLoad">
            <property name="toolTip">
             <string>Load line types from a file</string>

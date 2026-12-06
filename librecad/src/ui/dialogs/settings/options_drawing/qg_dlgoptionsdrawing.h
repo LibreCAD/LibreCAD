@@ -33,6 +33,7 @@
 
 #include "lc_dialog.h"
 #include "lc_dimstylepreviewgraphicview.h"
+#include "lc_linfile.h"
 #include "lc_linetype.h"
 #include "ui_qg_dlgoptionsdrawing.h"
 
@@ -52,6 +53,12 @@ public:
     void setGraphic(RS_Graphic* g);
     /// Reads a line type file; false when the file cannot be opened.
     static bool readLineTypeFile(const QString& path, QByteArray& data);
+    /// Writes the entries to a line type file; false when it cannot be written.
+    static bool writeLineTypeFile(const QString& path,
+                                  const std::vector<LC_LineType>& entries,
+                                  std::vector<LC_LinFile::Issue>* issues);
+    /// The drawing's own line types, with pending definitions applied.
+    std::vector<LC_LineType> drawingLineTypes() const;
     /// Stages new entries and replacements, with patterns expressed in the unit currently
     /// selected; the latest wins.
     void loadLineTypeEntries(const std::vector<LC_LineType>& entries, bool descriptionOnly = false);
@@ -144,6 +151,8 @@ private:
 
     void init();
     void loadLineTypesFromFile();
+    void exportLineTypes();
+    void updateExportEnabled() const;
     void newLineType();
     void editLineType(const QTreeWidgetItem* item);
     void updateEditEnabled() const;
