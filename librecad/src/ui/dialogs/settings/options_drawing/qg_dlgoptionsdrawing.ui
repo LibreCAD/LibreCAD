@@ -2010,6 +2010,40 @@
        <item row="0" column="0">
         <layout class="QHBoxLayout" name="loadButtonsLayout">
          <item>
+          <widget class="QToolButton" name="tbNew">
+           <property name="toolTip">
+            <string>New line type</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="../../../../../res/icons/icons.qrc">
+             <normaloff>:/icons/add.lci</normaloff>:/icons/add.lci</iconset>
+           </property>
+           <property name="autoRaise">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QToolButton" name="tbEdit">
+           <property name="toolTip">
+            <string>Edit line type</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="../../../../../res/icons/icons.qrc">
+             <normaloff>:/icons/attributes.lci</normaloff>:/icons/attributes.lci</iconset>
+           </property>
+           <property name="autoRaise">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
           <widget class="QToolButton" name="tbLoad">
            <property name="toolTip">
             <string>Load line types from a file</string>

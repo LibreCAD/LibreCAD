@@ -52,6 +52,8 @@ public:
     bool isEmpty() const;
     /// The checked entries in file order.
     std::vector<LC_LineType> chosenEntries() const;
+    /// What is wrong with a record, worded to follow its name or line number.
+    static QString reasonFor(LC_LinFile::Issue::Kind kind);
 private slots:
     void selectAll();
     void clearAll();
@@ -61,7 +63,6 @@ private:
     void readFile();
     void fillTree();
     void setAllChecked(const QList<QTreeWidgetItem*>& items, Qt::CheckState state);
-    QString reasonFor(LC_LinFile::Issue::Kind kind) const;
     RS2::Unit fileUnit() const;
     Ui::LC_DlgLoadLineTypes* ui;
     QByteArray m_data;
