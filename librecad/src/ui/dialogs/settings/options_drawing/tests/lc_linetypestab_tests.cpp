@@ -20,26 +20,43 @@
 #include <utility>
 #include <vector>
 
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
+#include <QApplication>
+#include <QComboBox>
+#include <QDialogButtonBox>
+#include <QDir>
+#include <QFile>
+#include <QFileDialog>
 #include <QIcon>
 #include <QImage>
+#include <QMessageBox>
 #include <QPixmap>
 #include <QSize>
 #include <QString>
 #include <QStringList>
 #include <QTabWidget>
+#include <QTemporaryDir>
+#include <QTimer>
+#include <QToolButton>
 #include <QTreeWidget>
+#include <QTreeWidgetItem>
 #include <QVariant>
 #include <QWidget>
 
 #include "lc_actiontestsupport.h"
+#include "lc_dlgloadlinetypes.h"
+#include "lc_linfile.h"
 #include "lc_linetype.h"
 #include "lc_linetypenames.h"
 #include "qg_dlgoptionsdrawing.h"
 #include "qg_linetypebox.h"
 #include "rs.h"
+#include "rs_filterdxfrw.h"
 #include "rs_graphic.h"
+#include "rs_settings.h"
+#include "rs_system.h"
 
 namespace {
 
@@ -99,6 +116,26 @@ std::vector<LitRun> entryRuns(const QTreeWidget& tree, int group, const QString&
     }
     FAIL("Missing line type " << name.toStdString());
     return {};
+}
+
+LC_LineType pendingEntry(const QString& name, const std::vector<double>& pattern,
+                         const QString& description = QString()) {
+    LC_LineType entry(name);
+    entry.pattern = pattern;
+    entry.description = description;
+    entry.origin = LC_LineType::Origin::Imported;
+    entry.hasImportedRecord = false;
+    return entry;
+}
+
+void pressOk(QWidget& dialog) {
+    // Accepting preferences can create the application window and scan its CAD library.
+    if (!RS_SYSTEM->checkInit()) {
+        RS_SYSTEM->init("LibreCAD", "tests", "librecad-tests", "librecad_tests");
+    }
+    auto* buttons = dialog.findChild<QDialogButtonBox*>(QStringLiteral("buttonBox"));
+    REQUIRE(buttons != nullptr);
+    buttons->button(QDialogButtonBox::Ok)->click();
 }
 
 } // namespace
@@ -255,4 +292,304 @@ TEST_CASE("The line type combo keeps its centered legacy preview", "[gui][linety
     REQUIRE(row >= 0);
     CHECK(litRuns(box.itemIcon(row), box.iconSize()) ==
           (std::vector<LitRun>{{4, 7}, {15, 7}, {26, 7}}));
+}
+
+TEST_CASE("readLineTypeFile reads a line type file and rejects a missing path",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    const QString path = dir.filePath(QStringLiteral("vendor.lin"));
+    QFile file(path);
+    REQUIRE(file.open(QFile::WriteOnly));
+    file.write("*VENDOR_TAB,Tab marks\nA,10,-5\n");
+    file.close();
+
+    QByteArray data;
+    REQUIRE(QG_DlgOptionsDrawing::readLineTypeFile(path, data));
+    const LC_LinFile::ReadResult result = LC_LinFile::read(data);
+    REQUIRE(result.entries.size() == 1);
+    CHECK(result.entries.front().name == QStringLiteral("VENDOR_TAB"));
+    CHECK(result.entries.front().description == QStringLiteral("Tab marks"));
+    CHECK(result.entries.front().pattern == std::vector<double>{10.0, -5.0});
+    CHECK(result.issues.empty());
+
+    QByteArray missing;
+    CHECK_FALSE(QG_DlgOptionsDrawing::readLineTypeFile(dir.filePath(QStringLiteral("missing.lin")), missing));
+}
+
+TEST_CASE("The tab loads new line types into its pending list",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addLineType(graphic, QStringLiteral("VENDOR_DOT"), {0.0, -5.0});
+
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+
+    dialog.loadLineTypeEntries({pendingEntry(QStringLiteral("VENDOR_TAB"), {10.0, -5.0},
+                                             QStringLiteral("Tab marks")),
+                                pendingEntry(QStringLiteral("VENDOR_DASHDOT"), {20.0, -5.0, 0.0, -5.0})});
+    CHECK(dialog.hasPendingLineTypes());
+
+    auto* tree = dialog.findChild<QTreeWidget*>(QStringLiteral("twLineTypes"));
+    REQUIRE(tree != nullptr);
+    QTreeWidgetItem* drawingGroup = tree->topLevelItem(0);
+    REQUIRE(drawingGroup != nullptr);
+    CHECK(drawingGroup->text(0) == QStringLiteral("This drawing"));
+    REQUIRE(drawingGroup->childCount() == 3);
+    CHECK(drawingGroup->child(0)->text(0) == QStringLiteral("VENDOR_DASHDOT"));
+    CHECK(drawingGroup->child(1)->text(0) == QStringLiteral("VENDOR_DOT"));
+    CHECK(drawingGroup->child(2)->text(0) == QStringLiteral("VENDOR_TAB"));
+    CHECK(!drawingGroup->child(0)->icon(1).isNull());
+    CHECK(!drawingGroup->child(2)->icon(1).isNull());
+    REQUIRE(tree->currentItem() != nullptr);
+    CHECK(tree->currentItem()->text(0) == QStringLiteral("VENDOR_TAB"));
+
+    dialog.loadLineTypeEntries({pendingEntry(QStringLiteral("VENDOR_TAB"), {10.0, -5.0})});
+    CHECK(drawingGroup->childCount() == 3);
+    dialog.loadLineTypeEntries({pendingEntry(QStringLiteral("VENDOR_DOT"), {0.0, -5.0})});
+    CHECK(drawingGroup->childCount() == 3);
+    CHECK(dialog.hasPendingLineTypes());
+}
+
+TEST_CASE("Drawing Preferences applies loaded line types on OK only",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    {
+        QG_DlgOptionsDrawing dialog;
+        dialog.setGraphic(&graphic);
+        dialog.loadLineTypeEntries({pendingEntry(QStringLiteral("VENDOR_TAB"), {10.0, -5.0},
+                                                 QStringLiteral("Tab marks"))});
+        pressOk(dialog);
+    }
+
+    const LC_LineType* added = graphic.findLineType(QStringLiteral("VENDOR_TAB"));
+    REQUIRE(added != nullptr);
+    CHECK(added->pattern == std::vector<double>{10.0, -5.0});
+    CHECK(added->description == QStringLiteral("Tab marks"));
+    CHECK(added->origin == LC_LineType::Origin::Imported);
+    CHECK_FALSE(added->hasImportedRecord);
+    CHECK(graphic.isModified());
+
+    RS_Graphic untouched;
+    untouched.initForNewDocument();
+    {
+        QG_DlgOptionsDrawing dialog;
+        dialog.setGraphic(&untouched);
+        dialog.loadLineTypeEntries({pendingEntry(QStringLiteral("VENDOR_TAB"), {10.0, -5.0})});
+    }
+    CHECK(untouched.findLineType(QStringLiteral("VENDOR_TAB")) == nullptr);
+}
+
+TEST_CASE("Loading a line type uses the drawing unit selected in Drawing Preferences",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const QString path = directory.filePath(QStringLiteral("vendor.lin"));
+    const QByteArray definition("*VENDOR_TAB,Tab marks\nA,25.4,-12.7\n");
+    {
+        QFile file(path);
+        REQUIRE(file.open(QIODevice::WriteOnly));
+        REQUIRE(file.write(definition) == definition.size());
+    }
+
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setUnit(RS2::Millimeter);
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    dialog.cbUnit->setCurrentIndex(RS2::Inch);
+
+    int defaultFileUnit = -1;
+    QTimer driver;
+    QObject::connect(&driver, &QTimer::timeout, &dialog, [&] {
+        QWidget* modal = QApplication::activeModalWidget();
+        if (auto* fileDialog = qobject_cast<QFileDialog*>(modal)) {
+            fileDialog->selectFile(path);
+            static_cast<QDialog*>(fileDialog)->accept();
+            if (fileDialog->isVisible()) {
+                fileDialog->reject();
+            }
+            return;
+        }
+        if (auto* chooser = qobject_cast<LC_DlgLoadLineTypes*>(modal)) {
+            auto* units = chooser->findChild<QComboBox*>(QStringLiteral("cbFileUnit"));
+            auto* buttons = chooser->findChild<QDialogButtonBox*>(QStringLiteral("buttonBox"));
+            if (units != nullptr && buttons != nullptr) {
+                defaultFileUnit = units->currentData().toInt();
+                units->setCurrentIndex(units->findData(static_cast<int>(RS2::Millimeter)));
+                if (auto* ok = buttons->button(QDialogButtonBox::Ok); ok != nullptr && ok->isEnabled()) {
+                    ok->click();
+                    return;
+                }
+            }
+        }
+        if (auto* unexpected = qobject_cast<QDialog*>(modal)) {
+            unexpected->reject();
+        }
+    });
+    const bool useQtDialog = LC_GET_ONE_BOOL("Defaults", "UseQtFileOpenDialog");
+    LC_SET_ONE("Defaults", "UseQtFileOpenDialog", true);
+    driver.start();
+    dialog.tbLoad->click();
+    driver.stop();
+    LC_SET_ONE("Defaults", "UseQtFileOpenDialog", useQtDialog);
+
+    CHECK(defaultFileUnit == static_cast<int>(RS2::Inch));
+    CHECK(dialog.hasPendingLineTypes());
+    CHECK(graphic.getUnit() == RS2::Millimeter);
+    pressOk(dialog);
+
+    const LC_LineType* entry = graphic.findLineType(QStringLiteral("VENDOR_TAB"));
+    REQUIRE(entry != nullptr);
+    CHECK(graphic.getUnit() == RS2::Inch);
+    REQUIRE(entry->pattern.size() == 2);
+    CHECK(entry->pattern.front() == Catch::Approx(1.0));
+    CHECK(entry->pattern.back() == Catch::Approx(-0.5));
+}
+
+TEST_CASE("Loaded line types keep their physical size when the drawing unit changes",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setUnit(RS2::Millimeter);
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    const QString firstName = QStringLiteral("VENDOR_MM");
+    const QString secondName = QStringLiteral("VENDOR_INCH");
+
+    dialog.loadLineTypeEntries({pendingEntry(firstName, {25.4, -12.7})});
+    const auto preview = entryRuns(*dialog.twLineTypes, 0, firstName);
+    REQUIRE_FALSE(preview.empty());
+    dialog.cbUnit->setCurrentIndex(RS2::Inch);
+    dialog.loadLineTypeEntries({pendingEntry(secondName, {1.0, -0.5})});
+    dialog.cbUnit->setCurrentIndex(RS2::Foot);
+    dialog.cbUnit->setCurrentIndex(RS2::Inch);
+
+    CHECK(entryRuns(*dialog.twLineTypes, 0, firstName) == preview);
+    CHECK(entryRuns(*dialog.twLineTypes, 0, secondName) == preview);
+    CHECK(graphic.getUnit() == RS2::Millimeter);
+    CHECK(graphic.findLineType(firstName) == nullptr);
+    CHECK(graphic.findLineType(secondName) == nullptr);
+
+    pressOk(dialog);
+    CHECK(graphic.getUnit() == RS2::Inch);
+    for (const auto& name : {firstName, secondName}) {
+        const LC_LineType* entry = graphic.findLineType(name);
+        REQUIRE(entry != nullptr);
+        REQUIRE(entry->pattern.size() == 2);
+        CHECK(entry->pattern.front() == Catch::Approx(1.0));
+        CHECK(entry->pattern.back() == Catch::Approx(-0.5));
+    }
+}
+
+TEST_CASE("A drawing definition added after selection takes precedence at OK",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    const QString name = QStringLiteral("VENDOR_TAB");
+    dialog.loadLineTypeEntries({pendingEntry(name, {10.0, -5.0})});
+    addLineType(graphic, QStringLiteral("vendor_tab"), {20.0, -10.0});
+
+    pressOk(dialog);
+
+    const LC_LineType* entry = graphic.findLineType(name);
+    REQUIRE(entry != nullptr);
+    CHECK(entry->name == QStringLiteral("vendor_tab"));
+    CHECK(entry->pattern == std::vector<double>{20.0, -10.0});
+}
+
+TEST_CASE("An out-of-range loaded line type prevents accepting a unit change",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setUnit(RS2::Millimeter);
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    const QString regularName = QStringLiteral("VENDOR_TAB");
+    const QString largeName = QStringLiteral("VENDOR_BIG");
+    dialog.loadLineTypeEntries({pendingEntry(regularName, {10.0, -5.0}),
+                                pendingEntry(largeName, {1e307, -5.0})});
+    dialog.cbUnit->setCurrentIndex(RS2::Nanometer);
+
+    QString warningText;
+    QTimer::singleShot(0, &dialog, [&warningText] {
+        if (auto* warning = qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) {
+            warningText = warning->text();
+            warning->done(QMessageBox::Ok);
+        }
+    });
+    pressOk(dialog);
+    CHECK(warningText.contains(largeName));
+    CHECK(graphic.getUnit() == RS2::Millimeter);
+    CHECK(graphic.findLineType(regularName) == nullptr);
+    CHECK(graphic.findLineType(largeName) == nullptr);
+
+    dialog.cbUnit->setCurrentIndex(RS2::Millimeter);
+    pressOk(dialog);
+    REQUIRE(graphic.findLineType(regularName) != nullptr);
+    const LC_LineType* large = graphic.findLineType(largeName);
+    REQUIRE(large != nullptr);
+    CHECK(large->pattern == std::vector<double>{1e307, -5.0});
+}
+
+TEST_CASE("A loaded line type survives a DXF round trip",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    {
+        QG_DlgOptionsDrawing dialog;
+        dialog.setGraphic(&graphic);
+        dialog.loadLineTypeEntries({pendingEntry(QStringLiteral("VENDOR_TAB"), {10.0, -5.0},
+                                                 QStringLiteral("Tab marks"))});
+        pressOk(dialog);
+    }
+
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    const QString path = dir.filePath(QStringLiteral("linetypes.dxf"));
+    RS_FilterDXFRW filter;
+    REQUIRE(filter.fileExport(graphic, path, RS2::FormatDXFRW));
+    RS_Graphic reloaded;
+    reloaded.initForNewDocument();
+    REQUIRE(filter.fileImport(reloaded, path, RS2::FormatDXFRW));
+
+    const LC_LineType* entry = reloaded.findLineType(QStringLiteral("VENDOR_TAB"));
+    REQUIRE(entry != nullptr);
+    CHECK(entry->pattern == std::vector<double>{10.0, -5.0});
+    CHECK(entry->description == QStringLiteral("Tab marks"));
+}
+
+TEST_CASE("The line types tab has a load button above its list",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    dialog.resize(700, 600);
+    dialog.tabWidget->setCurrentWidget(dialog.tabLineTypes);
+    dialog.show();
+    QApplication::processEvents();
+
+    auto* loadButton = dialog.findChild<QToolButton*>(QStringLiteral("tbLoad"));
+    REQUIRE(loadButton != nullptr);
+    CHECK(loadButton->toolTip() == QStringLiteral("Load line types from a file"));
+    auto* tree = dialog.findChild<QTreeWidget*>(QStringLiteral("twLineTypes"));
+    REQUIRE(tree != nullptr);
+    const int buttonBottom =
+        loadButton->mapTo(dialog.tabLineTypes, QPoint(0, loadButton->height())).y();
+    const int treeTop = tree->mapTo(dialog.tabLineTypes, QPoint(0, 0)).y();
+    CHECK(buttonBottom <= treeTop);
 }

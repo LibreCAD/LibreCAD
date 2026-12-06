@@ -333,6 +333,7 @@ public:
                   RS2::DxfTextEncoding encoding = RS2::DxfTextEncoding::Declared);
     void notifyCurrentDrawingOptionsChanged();
     void changeDrawingOptions(int tabToShowIndex);
+    void refreshDrawingLineTypes(const RS_Graphic& graphic) const;
     void closeWindow(QC_MDIWindow* win) override;
 
     // todo - think about more generic way of obtainin widgets!

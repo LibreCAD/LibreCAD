@@ -105,6 +105,42 @@ TEST_CASE("The pen toolbar offers the line types of its drawing",
     CHECK(lastPen.getLineTypeName() == QStringLiteral("VENDOR_TAB"));
 }
 
+TEST_CASE("Refreshing line types keeps the toolbar selection and repaints By Layer",
+          "[gui][pen][linetype][toolbar]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    auto* layer = new RS_Layer(QStringLiteral("Imported pattern"));
+    const QString name = QStringLiteral("VENDOR_TAB");
+    layer->setPen(namedPen(name));
+    graphic.addLayer(layer);
+    REQUIRE(graphic.activateLayer(layer, true));
+
+    lc::test::TestGraphicView view;
+    view.setDocument(&graphic);
+    QG_PenToolBar toolbar(QStringLiteral("pen"));
+    toolbar.setGraphicView(&view);
+    QG_LineTypeBox* combo = lineTypeBox(toolbar);
+    REQUIRE(combo != nullptr);
+    REQUIRE(combo->findText(name) < 0);
+
+    toolbar.setLineType(RS2::DashLine);
+    const auto selected = combo->currentText();
+    int emissions = 0;
+    QObject::connect(&toolbar, &QG_PenToolBar::penChanged, [&] { ++emissions; });
+
+    addLineType(graphic, name, {10.0, -5.0});
+    toolbar.refreshLineTypes(graphic.getLineTypeList());
+
+    const int importedRow = combo->findText(name);
+    REQUIRE(importedRow >= 0);
+    CHECK(rowImage(*combo, 0) == rowImage(*combo, importedRow));
+    CHECK(combo->currentText() == selected);
+    CHECK(toolbar.getPen().getLineType() == RS2::DashLine);
+    CHECK_FALSE(toolbar.getPen().hasLineTypeName());
+    CHECK(emissions == 0);
+}
+
 TEST_CASE("A whole pen reaches the active pen with its name",
           "[gui][pen][linetype][toolbar]") {
     (void)lc::test::application();

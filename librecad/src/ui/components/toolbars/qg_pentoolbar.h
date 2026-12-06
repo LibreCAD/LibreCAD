@@ -36,6 +36,7 @@
 #include "rs_pen.h"
 
 class RS_LayerList;
+class LC_LineTypeList;
 class QG_ColorBox;
 class QG_WidthBox;
 class QG_LineTypeBox;
@@ -71,6 +72,7 @@ public:
     void emitPenChanged();
 
     void setGraphicView(RS_GraphicView* gview) override;
+    void refreshLineTypes(const LC_LineTypeList& list);
 
 public
     slots :

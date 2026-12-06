@@ -44,10 +44,16 @@
 #include "lc_linetypelist.h"
 #include "lc_linetypenames.h"
 #include "rs_debug.h"
+#include "rs_units.h"
 
 namespace {
 // Wide enough to read a dash list; list mode only.
 const QSize kPreviewIconSize(40, 14);
+// About a pixel per millimeter of the sample length below.
+const QSize kSampleIconSize(96, 14);
+// The lists show about this much of a line at full size, as other CAD programs
+// show a sample, so line types that differ only in size look different.
+const double kSampleLengthMm = 100.0;
 // The stock .lci pictures use a centred 32x12 area; a preview draws in it too.
 const int kPreviewAreaWidth = 32;
 const int kStrokeHeight = 3;
@@ -978,6 +984,19 @@ QG_LineTypeBox::RowLook QG_LineTypeBox::rowLookOf(const LC_LineTypeList* list, c
 
 QSize QG_LineTypeBox::listIconSize() {
     return kPreviewIconSize;
+}
+
+QSize QG_LineTypeBox::sampleIconSize() {
+    return kSampleIconSize;
+}
+
+double QG_LineTypeBox::samplePixelsPerUnit(const RS2::Unit unit) {
+    const RS2::Unit sampleUnit = unit == RS2::None ? RS2::Millimeter : unit;
+    double sampleLength = RS_Units::convert(kSampleLengthMm, RS2::Millimeter, sampleUnit);
+    if (!std::isfinite(sampleLength) || !(sampleLength > 0.0)) {
+        sampleLength = kSampleLengthMm;
+    }
+    return sampleIconSize().width() / sampleLength;
 }
 
 /**

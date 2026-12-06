@@ -65,8 +65,8 @@ bool LC_FileNameSelectionService::doObtainFileName(QWidget* parent, QString& fil
         if (!files.isEmpty()) {
             fileName = files.front();
             const QString extension = QString(".").append(extensionStr);
-            if (!fileName.endsWith(extension)) {
-                fileName = fileName +extension;
+            if (!forRead && !fileName.endsWith(extension)) {
+                fileName += extension;
             }
             proceed = true;
         }
