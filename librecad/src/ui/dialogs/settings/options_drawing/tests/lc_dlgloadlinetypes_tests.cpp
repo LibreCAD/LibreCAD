@@ -25,22 +25,30 @@
 
 #include <catch2/catch_test_macros.hpp>
 
-#include <QColor>
 #include <QComboBox>
 #include <QDialogButtonBox>
+#include <QFile>
+#include <QFileDialog>
+#include <QFileInfo>
 #include <QIcon>
 #include <QImage>
+#include <QLabel>
 #include <QPushButton>
 #include <QString>
+#include <QTemporaryDir>
+#include <QTextDocument>
+#include <QTimer>
 #include <QTreeWidget>
 #include <QTreeWidgetItem>
 
 #include "lc_actiontestsupport.h"
 #include "lc_dlgloadlinetypes.h"
+#include "lc_filenameselectionservice.h"
 #include "lc_linetype.h"
 #include "lc_linetypelist.h"
 #include "rs.h"
 #include "rs_graphic.h"
+#include "rs_settings.h"
 
 namespace {
 
@@ -51,16 +59,6 @@ void addLineType(RS_Graphic& graphic, const QString& name, const std::vector<dou
     entry->description = description;
     entry->origin = LC_LineType::Origin::Imported;
     graphic.addLineType(entry);
-}
-
-LC_LineType resultEntry(const QString& name, const std::vector<double>& pattern,
-                        const QString& description = QString()) {
-    LC_LineType entry(name);
-    entry.pattern = pattern;
-    entry.description = description;
-    entry.origin = LC_LineType::Origin::Imported;
-    entry.hasImportedRecord = false;
-    return entry;
 }
 
 void checkPattern(const std::vector<double>& actual, const std::vector<double>& expected) {
@@ -136,6 +134,62 @@ QByteArray singleTabData() {
 }
 
 } // namespace
+
+TEST_CASE("The file picker preserves the selected line type file's extension",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const QString path = directory.filePath(QStringLiteral("vendor.LIN"));
+    {
+        QFile file(path);
+        REQUIRE(file.open(QIODevice::WriteOnly));
+        REQUIRE(file.write(singleTabData()) == singleTabData().size());
+    }
+
+    QWidget parent;
+    QTimer::singleShot(0, &parent, [&] {
+        auto* fileDialog = parent.findChild<QFileDialog*>();
+        if (fileDialog != nullptr) {
+            fileDialog->selectFile(path);
+            static_cast<QDialog*>(fileDialog)->accept();
+            if (fileDialog->isVisible()) {
+                fileDialog->reject();
+            }
+        }
+    });
+    const bool useQtDialog = LC_GET_ONE_BOOL("Defaults", "UseQtFileOpenDialog");
+    LC_SET_ONE("Defaults", "UseQtFileOpenDialog", true);
+    QString selected;
+    const bool accepted = LC_FileNameSelectionService::doObtainFileName(
+        &parent, selected, true, QStringLiteral("lin"), QStringLiteral("line_types"),
+        QStringLiteral("Load Line Types"), QString(), QStringLiteral("Line type file (*.%1)"));
+    LC_SET_ONE("Defaults", "UseQtFileOpenDialog", useQtDialog);
+
+    REQUIRE(accepted);
+    CHECK(QFileInfo(selected).fileName() == QStringLiteral("vendor.LIN"));
+    CHECK(QFileInfo(selected).canonicalFilePath() == QFileInfo(path).canonicalFilePath());
+}
+
+TEST_CASE("The load chooser displays file paths and diagnostics as literal text",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    const QString fileName = QStringLiteral("<b>vendor.lin");
+    const QByteArray data("<b>vendor</b>\n*VENDOR_BAD\nA,%2,-1\n");
+    LC_DlgLoadLineTypes dialog(nullptr, fileName, data, nullptr, {}, RS2::Millimeter);
+    auto* label = dialog.findChild<QLabel*>(QStringLiteral("lblFile"));
+    REQUIRE(label != nullptr);
+    CHECK(label->textFormat() == Qt::PlainText);
+    CHECK(label->text().contains(fileName));
+
+    auto* issues = groupByText(lineTypesTree(dialog), QStringLiteral("Cannot be loaded"));
+    REQUIRE(issues != nullptr);
+    REQUIRE(issues->childCount() == 2);
+    QTextDocument tooltip;
+    tooltip.setHtml(issues->child(0)->toolTip(2));
+    CHECK(tooltip.toPlainText() == QStringLiteral("<b>vendor</b>"));
+    CHECK(issues->child(1)->text(2).endsWith(QStringLiteral("%2 (line 3)")));
+}
 
 TEST_CASE("The load chooser separates new, known and refused records",
           "[gui][linetype][dialog]") {
@@ -227,12 +281,9 @@ TEST_CASE("A pending entry counts as already in the drawing",
     RS_Graphic graphic;
     graphic.initForNewDocument();
 
-    LC_LinFile::ReadResult result;
-    std::vector<LC_LineType> pending;
-    pending.push_back(resultEntry(QStringLiteral("VENDOR_TAB"), {10.0, -5.0}));
-
     LC_DlgLoadLineTypes dialog(nullptr, QStringLiteral("/tmp/vendor.lin"), singleTabData(),
-                               &graphic.getLineTypeList(), pending, RS2::Millimeter);
+                               &graphic.getLineTypeList(), {QStringLiteral("VENDOR_TAB")},
+                               RS2::Millimeter);
     QTreeWidget* tree = lineTypesTree(dialog);
     REQUIRE(tree->topLevelItemCount() == 1);
     CHECK(tree->topLevelItem(0)->text(0) == QStringLiteral("Already in this drawing"));
@@ -259,11 +310,13 @@ TEST_CASE("The load chooser shows the start of a long line it cannot load",
     CHECK(issues->child(0)->text(0) == QStringLiteral("Line 3"));
     CHECK(text.size() < 200);
     CHECK(text.startsWith(QStringLiteral("is not part of a line type: ") + shown));
-    CHECK(issues->child(0)->toolTip(2) == shown);
+    QTextDocument tooltip;
+    tooltip.setHtml(issues->child(0)->toolTip(2));
+    CHECK(tooltip.toPlainText() == shown);
 }
 
 
-TEST_CASE("A known row's disabled picture follows its grey text",
+TEST_CASE("A known row uses the style's disabled line type picture",
           "[gui][linetype][dialog]") {
     (void)lc::test::application();
     RS_Graphic graphic;
@@ -279,28 +332,12 @@ TEST_CASE("A known row's disabled picture follows its grey text",
     const QIcon icon = knownGroup->child(0)->icon(1);
     const QSize size = tree->iconSize();
     const qreal ratio = tree->devicePixelRatioF();
-    if (std::abs(ratio - qRound(ratio)) > 0.001) {
-        SKIP("the picture is not drawn in whole device pixels");
-    }
-    const QImage normal =
-        icon.pixmap(size, ratio, QIcon::Normal).toImage().convertToFormat(QImage::Format_ARGB32);
-    const QImage disabled =
-        icon.pixmap(size, ratio, QIcon::Disabled).toImage().convertToFormat(QImage::Format_ARGB32);
-    const auto meanLit = [](const QImage& image) {
-        double sum = 0.0;
-        int count = 0;
-        for (int y = 0; y < image.height(); ++y) {
-            for (int x = 0; x < image.width(); ++x) {
-                const QColor pixel = image.pixelColor(x, y);
-                if (pixel.alpha() > 32) {
-                    sum += (pixel.red() + pixel.green() + pixel.blue()) / 3.0;
-                    ++count;
-                }
-            }
-        }
-        return count > 0 ? sum / count : 0.0;
-    };
-    CHECK(meanLit(disabled) > meanLit(normal));
+    const QPixmap normal = icon.pixmap(size, ratio, QIcon::Normal);
+    REQUIRE_FALSE(normal.isNull());
+
+    const QIcon automaticDisabled(normal);
+    CHECK(icon.pixmap(size, ratio, QIcon::Disabled).toImage() ==
+          automaticDisabled.pixmap(size, ratio, QIcon::Disabled).toImage());
 }
 
 
@@ -353,6 +390,19 @@ TEST_CASE("The chooser defaults to inches for an inch drawing",
     checkPattern(chosen.front().pattern, {10.0, -5.0});
 }
 
+TEST_CASE("The chooser defaults to inches for a drawing in feet",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    LC_DlgLoadLineTypes dialog(nullptr, QStringLiteral("/tmp/vendor.lin"), singleTabData(),
+                               nullptr, {}, RS2::Foot);
+    auto* combo = dialog.findChild<QComboBox*>(QStringLiteral("cbFileUnit"));
+    REQUIRE(combo != nullptr);
+    CHECK(combo->currentData().toInt() == static_cast<int>(RS2::Inch));
+    const auto chosen = dialog.chosenEntries();
+    REQUIRE(chosen.size() == 1);
+    checkPattern(chosen.front().pattern, {10.0 / 12.0, -5.0 / 12.0});
+}
+
 TEST_CASE("The chooser converts millimeter values into a meter drawing",
           "[gui][linetype][dialog]") {
     (void)lc::test::application();
@@ -401,8 +451,10 @@ TEST_CASE("An inch reading moves an out-of-range value to BadNumber",
     LC_DlgLoadLineTypes dialog(nullptr, QStringLiteral("/tmp/vendor.lin"), data,
                                &graphic.getLineTypeList(), {}, RS2::Millimeter);
     QTreeWidget* tree = lineTypesTree(dialog);
-    CHECK(groupByText(tree, QStringLiteral("New")) != nullptr);
+    QTreeWidgetItem* newGroup = groupByText(tree, QStringLiteral("New"));
+    REQUIRE(newGroup != nullptr);
     CHECK(dialog.chosenEntries().size() == 1);
+    newGroup->child(0)->setCheckState(0, Qt::Unchecked);
 
     auto* combo = dialog.findChild<QComboBox*>(QStringLiteral("cbFileUnit"));
     REQUIRE(combo != nullptr);
@@ -412,6 +464,12 @@ TEST_CASE("An inch reading moves an out-of-range value to BadNumber",
     REQUIRE(issues != nullptr);
     REQUIRE(issues->childCount() == 1);
     CHECK(issues->child(0)->text(0) == QStringLiteral("VENDOR_BIG"));
-    CHECK(issues->child(0)->text(2).contains(QStringLiteral("not a number")));
+    CHECK(issues->child(0)->text(2).contains(QStringLiteral("out-of-range number")));
     CHECK(dialog.chosenEntries().empty());
+
+    combo->setCurrentIndex(0);
+    newGroup = groupByText(tree, QStringLiteral("New"));
+    REQUIRE(newGroup != nullptr);
+    CHECK(newGroup->child(0)->checkState(0) == Qt::Unchecked);
+    CHECK_FALSE(buttonBox(dialog)->button(QDialogButtonBox::Ok)->isEnabled());
 }

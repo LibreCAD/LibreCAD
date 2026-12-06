@@ -20,20 +20,25 @@
 #include <utility>
 #include <vector>
 
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
 #include <QApplication>
+#include <QComboBox>
 #include <QDialogButtonBox>
 #include <QDir>
 #include <QFile>
+#include <QFileDialog>
 #include <QIcon>
 #include <QImage>
+#include <QMessageBox>
 #include <QPixmap>
 #include <QSize>
 #include <QString>
 #include <QStringList>
 #include <QTabWidget>
 #include <QTemporaryDir>
+#include <QTimer>
 #include <QToolButton>
 #include <QTreeWidget>
 #include <QTreeWidgetItem>
@@ -41,6 +46,7 @@
 #include <QWidget>
 
 #include "lc_actiontestsupport.h"
+#include "lc_dlgloadlinetypes.h"
 #include "lc_linfile.h"
 #include "lc_linetype.h"
 #include "lc_linetypenames.h"
@@ -49,6 +55,8 @@
 #include "rs.h"
 #include "rs_filterdxfrw.h"
 #include "rs_graphic.h"
+#include "rs_settings.h"
+#include "rs_system.h"
 
 namespace {
 
@@ -121,6 +129,10 @@ LC_LineType pendingEntry(const QString& name, const std::vector<double>& pattern
 }
 
 void pressOk(QWidget& dialog) {
+    // Accepting preferences can create the application window and scan its CAD library.
+    if (!RS_SYSTEM->checkInit()) {
+        RS_SYSTEM->init("LibreCAD", "tests", "librecad-tests", "librecad_tests");
+    }
     auto* buttons = dialog.findChild<QDialogButtonBox*>(QStringLiteral("buttonBox"));
     REQUIRE(buttons != nullptr);
     buttons->button(QDialogButtonBox::Ok)->click();
@@ -371,6 +383,164 @@ TEST_CASE("Drawing Preferences applies loaded line types on OK only",
         dialog.loadLineTypeEntries({pendingEntry(QStringLiteral("VENDOR_TAB"), {10.0, -5.0})});
     }
     CHECK(untouched.findLineType(QStringLiteral("VENDOR_TAB")) == nullptr);
+}
+
+TEST_CASE("Loading a line type uses the drawing unit selected in Drawing Preferences",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const QString path = directory.filePath(QStringLiteral("vendor.lin"));
+    const QByteArray definition("*VENDOR_TAB,Tab marks\nA,25.4,-12.7\n");
+    {
+        QFile file(path);
+        REQUIRE(file.open(QIODevice::WriteOnly));
+        REQUIRE(file.write(definition) == definition.size());
+    }
+
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setUnit(RS2::Millimeter);
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    dialog.cbUnit->setCurrentIndex(RS2::Inch);
+
+    int defaultFileUnit = -1;
+    QTimer driver;
+    QObject::connect(&driver, &QTimer::timeout, &dialog, [&] {
+        QWidget* modal = QApplication::activeModalWidget();
+        if (auto* fileDialog = qobject_cast<QFileDialog*>(modal)) {
+            fileDialog->selectFile(path);
+            static_cast<QDialog*>(fileDialog)->accept();
+            if (fileDialog->isVisible()) {
+                fileDialog->reject();
+            }
+            return;
+        }
+        if (auto* chooser = qobject_cast<LC_DlgLoadLineTypes*>(modal)) {
+            auto* units = chooser->findChild<QComboBox*>(QStringLiteral("cbFileUnit"));
+            auto* buttons = chooser->findChild<QDialogButtonBox*>(QStringLiteral("buttonBox"));
+            if (units != nullptr && buttons != nullptr) {
+                defaultFileUnit = units->currentData().toInt();
+                units->setCurrentIndex(units->findData(static_cast<int>(RS2::Millimeter)));
+                if (auto* ok = buttons->button(QDialogButtonBox::Ok); ok != nullptr && ok->isEnabled()) {
+                    ok->click();
+                    return;
+                }
+            }
+        }
+        if (auto* unexpected = qobject_cast<QDialog*>(modal)) {
+            unexpected->reject();
+        }
+    });
+    const bool useQtDialog = LC_GET_ONE_BOOL("Defaults", "UseQtFileOpenDialog");
+    LC_SET_ONE("Defaults", "UseQtFileOpenDialog", true);
+    driver.start();
+    dialog.tbLoad->click();
+    driver.stop();
+    LC_SET_ONE("Defaults", "UseQtFileOpenDialog", useQtDialog);
+
+    CHECK(defaultFileUnit == static_cast<int>(RS2::Inch));
+    CHECK(dialog.hasPendingLineTypes());
+    CHECK(graphic.getUnit() == RS2::Millimeter);
+    pressOk(dialog);
+
+    const LC_LineType* entry = graphic.findLineType(QStringLiteral("VENDOR_TAB"));
+    REQUIRE(entry != nullptr);
+    CHECK(graphic.getUnit() == RS2::Inch);
+    REQUIRE(entry->pattern.size() == 2);
+    CHECK(entry->pattern.front() == Catch::Approx(1.0));
+    CHECK(entry->pattern.back() == Catch::Approx(-0.5));
+}
+
+TEST_CASE("Loaded line types keep their physical size when the drawing unit changes",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setUnit(RS2::Millimeter);
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    const QString firstName = QStringLiteral("VENDOR_MM");
+    const QString secondName = QStringLiteral("VENDOR_INCH");
+
+    dialog.loadLineTypeEntries({pendingEntry(firstName, {25.4, -12.7})});
+    const auto preview = entryRuns(*dialog.twLineTypes, 0, firstName);
+    REQUIRE_FALSE(preview.empty());
+    dialog.cbUnit->setCurrentIndex(RS2::Inch);
+    dialog.loadLineTypeEntries({pendingEntry(secondName, {1.0, -0.5})});
+    dialog.cbUnit->setCurrentIndex(RS2::Foot);
+    dialog.cbUnit->setCurrentIndex(RS2::Inch);
+
+    CHECK(entryRuns(*dialog.twLineTypes, 0, firstName) == preview);
+    CHECK(entryRuns(*dialog.twLineTypes, 0, secondName) == preview);
+    CHECK(graphic.getUnit() == RS2::Millimeter);
+    CHECK(graphic.findLineType(firstName) == nullptr);
+    CHECK(graphic.findLineType(secondName) == nullptr);
+
+    pressOk(dialog);
+    CHECK(graphic.getUnit() == RS2::Inch);
+    for (const auto& name : {firstName, secondName}) {
+        const LC_LineType* entry = graphic.findLineType(name);
+        REQUIRE(entry != nullptr);
+        REQUIRE(entry->pattern.size() == 2);
+        CHECK(entry->pattern.front() == Catch::Approx(1.0));
+        CHECK(entry->pattern.back() == Catch::Approx(-0.5));
+    }
+}
+
+TEST_CASE("A drawing definition added after selection takes precedence at OK",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    const QString name = QStringLiteral("VENDOR_TAB");
+    dialog.loadLineTypeEntries({pendingEntry(name, {10.0, -5.0})});
+    addLineType(graphic, QStringLiteral("vendor_tab"), {20.0, -10.0});
+
+    pressOk(dialog);
+
+    const LC_LineType* entry = graphic.findLineType(name);
+    REQUIRE(entry != nullptr);
+    CHECK(entry->name == QStringLiteral("vendor_tab"));
+    CHECK(entry->pattern == std::vector<double>{20.0, -10.0});
+}
+
+TEST_CASE("An out-of-range loaded line type prevents accepting a unit change",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setUnit(RS2::Millimeter);
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    const QString regularName = QStringLiteral("VENDOR_TAB");
+    const QString largeName = QStringLiteral("VENDOR_BIG");
+    dialog.loadLineTypeEntries({pendingEntry(regularName, {10.0, -5.0}),
+                                pendingEntry(largeName, {1e307, -5.0})});
+    dialog.cbUnit->setCurrentIndex(RS2::Nanometer);
+
+    QString warningText;
+    QTimer::singleShot(0, &dialog, [&warningText] {
+        if (auto* warning = qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) {
+            warningText = warning->text();
+            warning->done(QMessageBox::Ok);
+        }
+    });
+    pressOk(dialog);
+    CHECK(warningText.contains(largeName));
+    CHECK(graphic.getUnit() == RS2::Millimeter);
+    CHECK(graphic.findLineType(regularName) == nullptr);
+    CHECK(graphic.findLineType(largeName) == nullptr);
+
+    dialog.cbUnit->setCurrentIndex(RS2::Millimeter);
+    pressOk(dialog);
+    REQUIRE(graphic.findLineType(regularName) != nullptr);
+    const LC_LineType* large = graphic.findLineType(largeName);
+    REQUIRE(large != nullptr);
+    CHECK(large->pattern == std::vector<double>{1e307, -5.0});
 }
 
 TEST_CASE("A loaded line type survives a DXF round trip",

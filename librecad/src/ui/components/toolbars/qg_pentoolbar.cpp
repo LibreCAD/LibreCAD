@@ -217,6 +217,15 @@ void QG_PenToolBar::setGraphicView(RS_GraphicView* gview) {
     rememberLineTypeDefinition();
 }
 
+void QG_PenToolBar::refreshLineTypes(const LC_LineTypeList& list) {
+    const QSignalBlocker blocker(m_lineTypeBox.get());
+    m_lineTypeBox->rebuild(&list);
+    if (const auto* layer = m_layerList != nullptr ? m_layerList->getActive() : nullptr) {
+        m_lineTypeBox->setLayerLineTypeOf(layer->getPen());
+    }
+    rememberLineTypeDefinition();
+}
+
 RS_Pen QG_PenToolBar::getPen() const {
     return *m_currentPen;
 }

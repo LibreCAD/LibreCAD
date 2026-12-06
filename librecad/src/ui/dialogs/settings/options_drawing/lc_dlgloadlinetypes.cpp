@@ -22,6 +22,8 @@
 
 #include "lc_dlgloadlinetypes.h"
 
+#include <algorithm>
+
 #include <QComboBox>
 #include <QDialogButtonBox>
 #include <QDir>
@@ -30,7 +32,9 @@
 #include <QPalette>
 #include <QPushButton>
 #include <QSet>
+#include <QSignalBlocker>
 #include <QSize>
+#include <QTextDocument>
 #include <QTreeWidgetItem>
 
 #include "lc_linetype.h"
@@ -72,10 +76,10 @@ void setEntryPicture(QTreeWidgetItem* item, const LC_LineType& entry, const doub
 LC_DlgLoadLineTypes::LC_DlgLoadLineTypes(QWidget* parent, const QString& fileName,
                                          const QByteArray& data,
                                          const LC_LineTypeList* drawingList,
-                                         const std::vector<LC_LineType>& pendingEntries,
+                                         const QSet<QString>& pendingKeys,
                                          const RS2::Unit unit)
     : LC_Dialog(parent, "LoadLineTypes"), ui(new Ui::LC_DlgLoadLineTypes), m_data(data),
-      m_drawingUnit(unit == RS2::None ? RS2::Millimeter : unit) {
+      m_drawingUnit(unit == RS2::None ? RS2::Millimeter : unit), m_presentKeys(pendingKeys) {
     ui->setupUi(this);
     ui->lblFile->setText(tr("File: %1").arg(QDir::toNativeSeparators(fileName)));
     ui->twLineTypes->setIconSize(QG_LineTypeBox::sampleIconSize());
@@ -84,9 +88,7 @@ LC_DlgLoadLineTypes::LC_DlgLoadLineTypes(QWidget* parent, const QString& fileNam
     ui->cbFileUnit->addItem(RS_Units::unitToString(RS2::Millimeter),
                             static_cast<int>(RS2::Millimeter));
     ui->cbFileUnit->addItem(RS_Units::unitToString(RS2::Inch), static_cast<int>(RS2::Inch));
-    // A file most likely matches the drawing: inches for an inch drawing,
-    // millimeters otherwise.
-    ui->cbFileUnit->setCurrentIndex(m_drawingUnit == RS2::Inch ? 1 : 0);
+    ui->cbFileUnit->setCurrentIndex(RS_Units::isMetric(m_drawingUnit) ? 0 : 1);
 
     if (drawingList != nullptr) {
         for (unsigned i = 0; i < drawingList->count(); ++i) {
@@ -96,14 +98,10 @@ LC_DlgLoadLineTypes::LC_DlgLoadLineTypes(QWidget* parent, const QString& fileNam
             }
         }
     }
-    for (const LC_LineType& entry : pendingEntries) {
-        m_presentKeys.insert(entry.key());
-    }
-
     readFile();
-    fillTree({});
+    fillTree();
 
-    connect(ui->cbFileUnit, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
+    connect(ui->cbFileUnit, &QComboBox::currentIndexChanged, this,
             &LC_DlgLoadLineTypes::onFileUnitChanged);
     connect(ui->tbSelectAll, &QPushButton::clicked, this, &LC_DlgLoadLineTypes::selectAll);
     connect(ui->tbClearAll, &QPushButton::clicked, this, &LC_DlgLoadLineTypes::clearAll);
@@ -122,19 +120,22 @@ void LC_DlgLoadLineTypes::readFile() {
     m_result = LC_LinFile::read(m_data, factor);
 }
 
-void LC_DlgLoadLineTypes::onFileUnitChanged(const int index) {
-    (void) index;
-    QHash<QString, bool> checkStates;
+void LC_DlgLoadLineTypes::onFileUnitChanged() {
     for (const QTreeWidgetItem* item : m_newItems) {
-        checkStates.insert(LC_LineTypeNames::foldName(item->text(0).trimmed()),
-                           item->checkState(0) == Qt::Checked);
+        const QString key = LC_LineTypeNames::foldName(item->text(0));
+        if (item->checkState(0) == Qt::Checked) {
+            m_uncheckedKeys.remove(key);
+        } else {
+            m_uncheckedKeys.insert(key);
+        }
     }
     readFile();
-    fillTree(checkStates);
+    fillTree();
     updateOk();
 }
 
-void LC_DlgLoadLineTypes::fillTree(const QHash<QString, bool>& checkStates) {
+void LC_DlgLoadLineTypes::fillTree() {
+    const QSignalBlocker blocker(ui->twLineTypes);
     ui->twLineTypes->clear();
     m_newItems.clear();
 
@@ -176,7 +177,7 @@ void LC_DlgLoadLineTypes::fillTree(const QHash<QString, bool>& checkStates) {
         item->setText(2, entry.description);
         item->setData(0, Qt::UserRole, static_cast<int>(i));
         item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable);
-        item->setCheckState(0, checkStates.value(entry.key(), true) ? Qt::Checked : Qt::Unchecked);
+        item->setCheckState(0, m_uncheckedKeys.contains(entry.key()) ? Qt::Unchecked : Qt::Checked);
         m_newItems.append(item);
     }
 
@@ -197,12 +198,12 @@ void LC_DlgLoadLineTypes::fillTree(const QHash<QString, bool>& checkStates) {
             reasonText += QStringLiteral(": ") + text;
         }
         if (!issue.name.isEmpty()) {
-            reasonText = tr("%1 (line %2)").arg(reasonText).arg(issue.line);
+            reasonText = tr("%1 (line %2)").arg(reasonText, QString::number(issue.line));
         }
         item->setText(2, reasonText);
         if (issue.kind == LC_LinFile::Issue::Kind::UnknownLine ||
             issue.kind == LC_LinFile::Issue::Kind::OrphanPattern) {
-            item->setToolTip(2, text);
+            item->setToolTip(2, Qt::convertFromPlainText(text, Qt::WhiteSpacePre));
         }
         item->setFlags(Qt::NoItemFlags);
     }
@@ -216,6 +217,10 @@ LC_DlgLoadLineTypes::~LC_DlgLoadLineTypes() {
     delete ui;
 }
 
+bool LC_DlgLoadLineTypes::isEmpty() const {
+    return m_result.entries.empty() && m_result.issues.empty();
+}
+
 std::vector<LC_LineType> LC_DlgLoadLineTypes::chosenEntries() const {
     std::vector<LC_LineType> entries;
     for (const QTreeWidgetItem* item : m_newItems) {
@@ -223,36 +228,31 @@ std::vector<LC_LineType> LC_DlgLoadLineTypes::chosenEntries() const {
             continue;
         }
         const int index = item->data(0, Qt::UserRole).toInt();
-        LC_LineType entry = m_result.entries.at(static_cast<std::size_t>(index));
-        entry.origin = LC_LineType::Origin::Imported;
-        entry.hasImportedRecord = false;
-        entries.push_back(entry);
+        entries.push_back(m_result.entries.at(static_cast<std::size_t>(index)));
     }
     return entries;
 }
 
 void LC_DlgLoadLineTypes::selectAll() {
-    for (QTreeWidgetItem* item : m_newItems) {
-        item->setCheckState(0, Qt::Checked);
-    }
-    updateOk();
+    setAllChecked(Qt::Checked);
 }
 
 void LC_DlgLoadLineTypes::clearAll() {
+    setAllChecked(Qt::Unchecked);
+}
+
+void LC_DlgLoadLineTypes::setAllChecked(Qt::CheckState state) {
+    const QSignalBlocker blocker(ui->twLineTypes);
     for (QTreeWidgetItem* item : m_newItems) {
-        item->setCheckState(0, Qt::Unchecked);
+        item->setCheckState(0, state);
     }
     updateOk();
 }
 
 void LC_DlgLoadLineTypes::updateOk() {
-    int checked = 0;
-    for (const QTreeWidgetItem* item : m_newItems) {
-        if (item->checkState(0) == Qt::Checked) {
-            ++checked;
-        }
-    }
-    ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(checked > 0);
+    const bool hasChecked = std::any_of(m_newItems.cbegin(), m_newItems.cend(),
+        [](const QTreeWidgetItem* item) { return item->checkState(0) == Qt::Checked; });
+    ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(hasChecked);
 }
 
 QString LC_DlgLoadLineTypes::reasonFor(const LC_LinFile::Issue::Kind kind) const {
@@ -264,7 +264,7 @@ QString LC_DlgLoadLineTypes::reasonFor(const LC_LinFile::Issue::Kind kind) const
         case LC_LinFile::Issue::Kind::OrphanPattern:
             return tr("is a line of dashes without a name");
         case LC_LinFile::Issue::Kind::BadNumber:
-            return tr("holds a value that is not a number");
+            return tr("contains an invalid or out-of-range number");
         case LC_LinFile::Issue::Kind::FirstElementNotDash:
             return tr("starts with a gap");
         case LC_LinFile::Issue::Kind::CannotDraw:

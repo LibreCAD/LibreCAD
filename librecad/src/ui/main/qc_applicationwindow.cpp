@@ -1879,12 +1879,17 @@ void QC_ApplicationWindow::notifyCurrentDrawingOptionsChanged() {
     m_ucsListWidget->reload();
     m_namedViewsWidget->reload();
     graphicView->loadSettings();
-    // The pen toolbar's combo lists the drawing's line types; refill it now that
-    // the dialog may have added entries.
-    m_penToolBar->setGraphicView(graphicView);
+    m_penToolBar->refreshLineTypes(graphic->getLineTypeList());
     graphic->update();
     graphicView->redraw();
     graphicView->repaint();
+}
+
+void QC_ApplicationWindow::refreshDrawingLineTypes(const RS_Graphic& graphic) const {
+    const auto* graphicView = getCurrentGraphicView();
+    if (graphicView != nullptr && graphicView->getGraphic(true) == &graphic) {
+        m_penToolBar->refreshLineTypes(graphic.getLineTypeList());
+    }
 }
 
 void QC_ApplicationWindow::changeDrawingOptions(const int tabToShowIndex) {

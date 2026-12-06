@@ -26,7 +26,6 @@
 #include <vector>
 
 #include <QByteArray>
-#include <QHash>
 #include <QList>
 #include <QSet>
 
@@ -46,19 +45,22 @@ class LC_DlgLoadLineTypes : public LC_Dialog {
     Q_OBJECT
 public:
     LC_DlgLoadLineTypes(QWidget* parent, const QString& fileName, const QByteArray& data,
-                        const LC_LineTypeList* drawingList,
-                        const std::vector<LC_LineType>& pendingEntries, RS2::Unit unit);
+                        const LC_LineTypeList* drawingList, const QSet<QString>& pendingKeys,
+                        RS2::Unit unit);
     ~LC_DlgLoadLineTypes() override;
+    /// Whether the file contains neither line type records nor issues.
+    bool isEmpty() const;
     /// The checked entries in file order.
     std::vector<LC_LineType> chosenEntries() const;
 private slots:
     void selectAll();
     void clearAll();
     void updateOk();
-    void onFileUnitChanged(int index);
+    void onFileUnitChanged();
 private:
     void readFile();
-    void fillTree(const QHash<QString, bool>& checkStates);
+    void fillTree();
+    void setAllChecked(Qt::CheckState state);
     QString reasonFor(LC_LinFile::Issue::Kind kind) const;
     RS2::Unit fileUnit() const;
     Ui::LC_DlgLoadLineTypes* ui;
@@ -66,6 +68,8 @@ private:
     RS2::Unit m_drawingUnit{RS2::Millimeter};
     LC_LinFile::ReadResult m_result;
     QSet<QString> m_presentKeys;
+    // A unit change can temporarily hide a record that the user unchecked.
+    QSet<QString> m_uncheckedKeys;
     QList<QTreeWidgetItem*> m_newItems;
 };
 

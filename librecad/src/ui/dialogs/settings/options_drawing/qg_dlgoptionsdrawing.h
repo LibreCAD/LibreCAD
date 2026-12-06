@@ -51,7 +51,7 @@ public:
     void setGraphic(RS_Graphic* g);
     /// Reads a line type file; false when the file cannot be opened.
     static bool readLineTypeFile(const QString& path, QByteArray& data);
-    /// Adds entries the drawing and the pending list do not have yet.
+    /// Stages new entries, with patterns expressed in the unit currently selected.
     void loadLineTypeEntries(const std::vector<LC_LineType>& entries);
     /// Whether entries wait for OK to join the drawing.
     bool hasPendingLineTypes() const;
@@ -131,12 +131,17 @@ private:
     std::unique_ptr<RS_Vector> m_spacing;
     LC_DimStylePreviewGraphicView* m_previewView{nullptr};
     bool m_hasImportantModificationsToAskOnCancel = false;
-    std::vector<LC_LineType> m_pendingLineTypes;
+    struct PendingLineType {
+        LC_LineType entry;
+        RS2::Unit unit;
+    };
+    std::vector<PendingLineType> m_pendingLineTypes;
 
     void init();
     void loadLineTypesFromFile();
     bool hasLineTypeName(const QString& name) const;
-    void applyPendingLineTypes() const;
+    RS2::Unit selectedDrawingUnit() const;
+    std::vector<LC_LineType> pendingLineTypesInUnit(RS2::Unit unit) const;
     void prepareDimStyleItems(QList<LC_DimStyleItem*>& items) const;
     void collectStylesUsage(QMap<QString, int>& map) const;
     void setupDimStylesTab();
