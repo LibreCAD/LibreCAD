@@ -24,10 +24,13 @@
 
 #include <QDialogButtonBox>
 #include <QLineEdit>
+#include <QLocale>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QSize>
 #include <QStringList>
-#include <QToolButton>
+
+#include <algorithm>
 
 #include "lc_dlgloadlinetypes.h"
 #include "lc_linfile.h"
@@ -38,6 +41,11 @@
 
 namespace {
 const QSize kSampleSize(288, 16);
+
+bool containsLineBreak(const QString& text) {
+    static const QRegularExpression lineBreak(QStringLiteral("\\R"));
+    return lineBreak.match(text).hasMatch();
+}
 
 QString upperFirst(const QString& text) {
     if (text.isEmpty()) {
@@ -56,7 +64,6 @@ LC_DlgLineTypeEditor::LC_DlgLineTypeEditor(QWidget* parent, const LC_LineTypeLis
       m_unit(unit), m_editEntry(entryToEdit), m_result(QString()) {
     ui->setupUi(this);
     setWindowTitle(entryToEdit != nullptr ? tr("Edit Line Type") : tr("New Line Type"));
-    ui->leName->setMaxLength(255);
     // Renaming comes later; the field is disabled, as the layer dialog does
     // for a name that cannot change.
     ui->leName->setEnabled(entryToEdit == nullptr);
@@ -67,6 +74,8 @@ LC_DlgLineTypeEditor::LC_DlgLineTypeEditor(QWidget* parent, const LC_LineTypeLis
         ui->leName->setText(entryToEdit->name);
         ui->leDescription->setText(entryToEdit->description);
         setPatternText(entryToEdit->pattern);
+        m_originalPatternText = ui->lePattern->text();
+        m_originalDescriptionText = ui->leDescription->text();
     }
     connect(ui->leName, &QLineEdit::textChanged, this, &LC_DlgLineTypeEditor::updateState);
     connect(ui->leDescription, &QLineEdit::textChanged, this, &LC_DlgLineTypeEditor::updateState);
@@ -83,7 +92,7 @@ LC_DlgLineTypeEditor::~LC_DlgLineTypeEditor() {
 void LC_DlgLineTypeEditor::setPatternText(const std::vector<double>& pattern) {
     QStringList parts;
     for (const double value : pattern) {
-        parts << QString::number(value, 'g', 10);
+        parts << QString::number(value, 'g', QLocale::FloatingPointShortest);
     }
     ui->lePattern->setText(parts.join(QStringLiteral(", ")));
 }
@@ -104,55 +113,63 @@ QString LC_DlgLineTypeEditor::convertedIssue(const LC_LinFile::Issue::Kind kind)
     return upperFirst(LC_DlgLoadLineTypes::reasonFor(kind));
 }
 
-void LC_DlgLineTypeEditor::updateState() {
-    const QString name = ui->leName->text().trimmed();
-    const QString description = ui->leDescription->text().trimmed();
-    const QByteArray synthetic = QByteArray("*N\nA,") + ui->lePattern->text().toUtf8();
-    const LC_LinFile::ReadResult parsed = LC_LinFile::read(synthetic);
-
-    m_pattern.clear();
-    m_error.clear();
-    QString patternError;
-    if (!parsed.issues.empty()) {
-        patternError = convertedIssue(parsed.issues.front().kind);
-    } else if (!parsed.entries.empty()) {
-        m_pattern = parsed.entries.front().pattern;
-    } else {
-        patternError = convertedIssue(LC_LinFile::Issue::Kind::CannotDraw);
-    }
-
-    // The fields are checked in the order they are filled in: the name first.
+QString LC_DlgLineTypeEditor::newNameError(const QString& name) const {
     switch (LC_LineType::checkName(name)) {
         case LC_LineType::NameCheck::Ok:
             break;
         case LC_LineType::NameCheck::Empty:
-            m_error = tr("Enter a name.");
-            break;
+            return tr("Enter a name.");
         case LC_LineType::NameCheck::TooLong:
-            m_error = tr("A name has at most 255 characters.");
-            break;
+            return tr("A name has at most 255 characters.");
         case LC_LineType::NameCheck::ControlCharacter:
-            m_error = tr("A name cannot hold control characters.");
-            break;
+            return tr("A name cannot hold control characters.");
         case LC_LineType::NameCheck::ReservedCharacter:
-            m_error = tr("A name cannot hold any of these characters: %1")
-                          .arg(QStringLiteral("<>/\\\":;?*|,=`"));
-            break;
+            return tr("A name cannot hold any of these characters: %1")
+                .arg(QStringLiteral("<>/\\\":;?*|,=`"));
     }
-    if (m_error.isEmpty() && LC_LineTypeList::isBuiltInName(name)) {
-        m_error = tr("LibreCAD has a built-in line type of that name.");
+    if (LC_LineTypeList::isBuiltInName(name)) {
+        return tr("LibreCAD has a built-in line type of that name.");
     }
-    if (m_error.isEmpty() && m_editEntry == nullptr) {
-        const QString key = LC_LineTypeNames::foldName(name);
-        bool present = m_list != nullptr && m_list->find(name) != nullptr;
-        for (const QString& pendingKey : m_pendingKeys) {
-            if (pendingKey == key) {
-                present = true;
-                break;
-            }
+    const QString key = LC_LineTypeNames::foldName(name);
+    if ((m_list != nullptr && m_list->find(name) != nullptr) ||
+        std::find(m_pendingKeys.cbegin(), m_pendingKeys.cend(), key) != m_pendingKeys.cend()) {
+        return tr("The drawing already has a line type of that name.");
+    }
+    return {};
+}
+
+void LC_DlgLineTypeEditor::updateState() {
+    const QString name = ui->leName->text().trimmed();
+    const QString descriptionText = ui->leDescription->text();
+    const QString patternText = ui->lePattern->text();
+    const bool editing = m_editEntry != nullptr;
+    const bool keepDescription = editing && descriptionText == m_originalDescriptionText;
+
+    m_pattern.clear();
+    QString patternError;
+    if (containsLineBreak(patternText)) {
+        patternError = tr("Enter the pattern on one line.");
+    } else if (editing && patternText == m_originalPatternText) {
+        // Existing drawing patterns can use values the LIN format cannot express.
+        m_pattern = m_editEntry->pattern;
+    } else {
+        const QByteArray synthetic = QByteArray("*N\nA,") + patternText.toUtf8();
+        const LC_LinFile::ReadResult parsed = LC_LinFile::read(synthetic);
+        if (!parsed.issues.empty()) {
+            patternError = convertedIssue(parsed.issues.front().kind);
+        } else if (!parsed.entries.empty()) {
+            m_pattern = parsed.entries.front().pattern;
+        } else {
+            patternError = convertedIssue(LC_LinFile::Issue::Kind::CannotDraw);
         }
-        if (present) {
-            m_error = tr("The drawing already has a line type of that name.");
+    }
+
+    m_error = editing ? QString() : newNameError(name);
+    if (m_error.isEmpty() && !keepDescription) {
+        if (descriptionText.contains(QChar::Null)) {
+            m_error = tr("A description cannot hold a null character.");
+        } else if (containsLineBreak(descriptionText)) {
+            m_error = tr("Enter the description on one line.");
         }
     }
     if (m_error.isEmpty()) {
@@ -164,25 +181,18 @@ void LC_DlgLineTypeEditor::updateState() {
     ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(m_valid);
 
     if (m_valid) {
-        if (m_editEntry != nullptr) {
-            m_result = *m_editEntry;
-            m_result.description = description;
-            m_result.pattern = m_pattern;
-        } else {
-            m_result = LC_LineType(name);
-            m_result.description = description;
-            m_result.pattern = m_pattern;
-            m_result.origin = LC_LineType::Origin::Imported;
-            m_result.hasImportedRecord = false;
-        }
+        m_result = editing ? *m_editEntry : LC_LineType(name);
+        m_result.description = keepDescription ? m_editEntry->description : descriptionText.trimmed();
+        m_result.pattern = m_pattern;
     }
 
     if (m_pattern.empty()) {
         ui->lblSample->clear();
     } else {
+        const qreal pixelRatio = devicePixelRatioF();
         const QIcon icon = QG_LineTypeBox::patternIcon(
             m_pattern, QG_LineTypeBox::samplePixelsPerUnit(m_unit), kSampleSize,
-            devicePixelRatioF(), palette());
-        ui->lblSample->setPixmap(icon.pixmap(kSampleSize));
+            pixelRatio, palette());
+        ui->lblSample->setPixmap(icon.pixmap(kSampleSize, pixelRatio));
     }
 }

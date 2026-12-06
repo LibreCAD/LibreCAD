@@ -52,7 +52,7 @@ public:
 private slots:
     void updateState();
 private:
-    QString validate() const;
+    QString newNameError(const QString& name) const;
     QString convertedIssue(const LC_LinFile::Issue::Kind kind) const;
     void setPatternText(const std::vector<double>& pattern);
     Ui::LC_DlgLineTypeEditor* ui;
@@ -60,6 +60,8 @@ private:
     std::vector<QString> m_pendingKeys;
     RS2::Unit m_unit{RS2::None};
     const LC_LineType* m_editEntry{nullptr};
+    QString m_originalPatternText;
+    QString m_originalDescriptionText;
     std::vector<double> m_pattern;
     LC_LineType m_result;
     bool m_valid{false};

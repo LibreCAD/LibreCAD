@@ -2015,7 +2015,7 @@
             <string>New line type</string>
            </property>
            <property name="text">
-            <string/>
+            <string>New line type</string>
            </property>
            <property name="icon">
             <iconset resource="../../../../../res/icons/icons.qrc">
@@ -2032,7 +2032,7 @@
             <string>Edit line type</string>
            </property>
            <property name="text">
-            <string/>
+            <string>Edit line type</string>
            </property>
            <property name="icon">
             <iconset resource="../../../../../res/icons/icons.qrc">

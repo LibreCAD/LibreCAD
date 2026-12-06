@@ -20,6 +20,7 @@
 // keeps the sample and the OK state in step with them.
 
 #include <cmath>
+#include <limits>
 #include <vector>
 
 #include <catch2/catch_test_macros.hpp>
@@ -123,8 +124,8 @@ TEST_CASE("The editor refuses each invalid name", "[gui][linetype][dialog][edito
         CHECK_FALSE(buttons(editor)->button(QDialogButtonBox::Ok)->isEnabled());
     }
     SECTION("too long name") {
-        name->setMaxLength(1000);
         name->setText(QString(256, QLatin1Char('A')));
+        CHECK(name->text().size() == 256);
         CHECK(editor.errorText() == QStringLiteral("A name has at most 255 characters."));
         CHECK_FALSE(editor.isValid());
     }
@@ -200,6 +201,11 @@ TEST_CASE("The editor refuses each invalid pattern", "[gui][linetype][dialog][ed
               QStringLiteral("Holds text or shapes, which LibreCAD cannot draw"));
         CHECK_FALSE(editor.isValid());
     }
+    SECTION("multiple lines") {
+        pattern->setText(QStringLiteral("10, -5\n\n"));
+        CHECK(editor.errorText() == QStringLiteral("Enter the pattern on one line."));
+        CHECK_FALSE(editor.isValid());
+    }
 }
 
 TEST_CASE("A valid editor enables OK and returns the pattern",
@@ -217,6 +223,24 @@ TEST_CASE("A valid editor enables OK and returns the pattern",
     CHECK(result.pattern == std::vector<double>{10.0, -5.0, 0.0, -5.0});
     CHECK(result.origin == LC_LineType::Origin::Imported);
     CHECK_FALSE(result.hasImportedRecord);
+}
+
+TEST_CASE("The editor refuses a description that cannot fit on a DXF line",
+          "[gui][linetype][dialog][editor]") {
+    (void)lc::test::application();
+    LC_LineTypeList list;
+    LC_DlgLineTypeEditor editor(nullptr, &list, {}, RS2::Millimeter);
+    fillValid(editor);
+    QLineEdit* description = edit(editor, "leDescription");
+    SECTION("multiple lines") {
+        description->setText(QStringLiteral("First line\nSecond line"));
+        CHECK(editor.errorText() == QStringLiteral("Enter the description on one line."));
+    }
+    SECTION("null character") {
+        description->setText(QStringLiteral("Tab") + QChar(QChar::Null) + QStringLiteral("marks"));
+        CHECK(editor.errorText() == QStringLiteral("A description cannot hold a null character."));
+    }
+    CHECK_FALSE(buttons(editor)->button(QDialogButtonBox::Ok)->isEnabled());
 }
 
 TEST_CASE("The editor sample follows the pattern at the tab's scale",
@@ -257,4 +281,44 @@ TEST_CASE("Editing starts from the entry and keeps its name and flags",
     CHECK(result.name == QStringLiteral("VENDOR_TAB"));
     CHECK(result.origin == LC_LineType::Origin::Imported);
     CHECK(result.hasImportedRecord);
+}
+
+TEST_CASE("Editing keeps the original name and exact lengths of untouched elements",
+          "[gui][linetype][dialog][editor]") {
+    (void)lc::test::application();
+    LC_LineTypeList list;
+    const double max = std::numeric_limits<double>::max();
+    const LC_LineType entry = existingEntry(QStringLiteral("XREF|VENDOR_TAB"),
+                                            {1.0 / 3.0, -max, 0.0, -5.0},
+                                            QStringLiteral("  Tab marks  "));
+    LC_DlgLineTypeEditor editor(nullptr, &list, {}, RS2::Millimeter, &entry);
+    QLineEdit* pattern = edit(editor, "lePattern");
+    const auto finalComma = pattern->text().lastIndexOf(QLatin1Char(','));
+    REQUIRE(finalComma > 0);
+    pattern->setText(pattern->text().left(finalComma + 1) + QStringLiteral(" -10"));
+
+    REQUIRE(editor.isValid());
+    const LC_LineType result = editor.result();
+    CHECK(result.name == entry.name);
+    CHECK(result.description == entry.description);
+    CHECK(result.pattern == std::vector<double>{1.0 / 3.0, -max, 0.0, -10.0});
+}
+
+TEST_CASE("Editing a description preserves the original drawing pattern",
+          "[gui][linetype][dialog][editor]") {
+    (void)lc::test::application();
+    LC_LineTypeList list;
+    std::vector<double> manyDashes(258, -5.0);
+    manyDashes.front() = 10.0;
+    const std::vector<std::vector<double>> patterns{{}, {-5.0, 10.0}, manyDashes};
+    for (const auto& pattern : patterns) {
+        CAPTURE(pattern.size());
+        const LC_LineType entry = existingEntry(QStringLiteral("VENDOR_TAB"), pattern,
+                                                QStringLiteral("Tab marks"));
+        LC_DlgLineTypeEditor editor(nullptr, &list, {}, RS2::Millimeter, &entry);
+        edit(editor, "leDescription")->setText(QStringLiteral("Updated marks"));
+        REQUIRE(editor.isValid());
+        CHECK(editor.result().pattern == pattern);
+        CHECK(editor.result().description == QStringLiteral("Updated marks"));
+    }
 }

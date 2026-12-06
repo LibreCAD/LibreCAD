@@ -24,6 +24,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <QAccessible>
 #include <QApplication>
 #include <QComboBox>
 #include <QDialogButtonBox>
@@ -717,11 +718,21 @@ TEST_CASE("The tab enables edit only for a drawing's own entry",
     addLineType(graphic, QStringLiteral("DASHED"), {25.0, -10.0});
 
     QG_DlgOptionsDrawing dialog;
-    dialog.setGraphic(&graphic);
     auto* tree = dialog.findChild<QTreeWidget*>(QStringLiteral("twLineTypes"));
+    auto* newButton = dialog.findChild<QToolButton*>(QStringLiteral("tbNew"));
     auto* editButton = dialog.findChild<QToolButton*>(QStringLiteral("tbEdit"));
     REQUIRE(tree != nullptr);
+    REQUIRE(newButton != nullptr);
     REQUIRE(editButton != nullptr);
+    for (auto* button : {newButton, editButton}) {
+        auto* accessible = QAccessible::queryAccessibleInterface(button);
+        REQUIRE(accessible != nullptr);
+        CHECK_FALSE(accessible->text(QAccessible::Name).isEmpty());
+    }
+    CHECK_FALSE(newButton->isEnabled());
+
+    dialog.setGraphic(&graphic);
+    CHECK(newButton->isEnabled());
     CHECK_FALSE(editButton->isEnabled());
 
     QTreeWidgetItem* drawingGroup = tree->topLevelItem(0);
@@ -748,6 +759,21 @@ TEST_CASE("The tab enables edit only for a drawing's own entry",
     REQUIRE(custom != nullptr);
     tree->setCurrentItem(custom);
     CHECK(editButton->isEnabled());
+
+    QTreeWidgetItem* clicked = childByText(drawingGroup, QStringLiteral("VENDOR_DOT"));
+    REQUIRE(clicked != nullptr);
+    QString editedName;
+    QTimer::singleShot(0, &dialog, [&] {
+        auto* editor = dialog.findChild<LC_DlgLineTypeEditor*>();
+        if (editor != nullptr) {
+            if (auto* name = editor->findChild<QLineEdit*>(QStringLiteral("leName"))) {
+                editedName = name->text();
+            }
+            editor->reject();
+        }
+    });
+    emit tree->itemDoubleClicked(clicked, 0);
+    CHECK(editedName == QStringLiteral("VENDOR_DOT"));
 }
 
 TEST_CASE("The tab creates and edits line types through the editor",
@@ -838,4 +864,45 @@ TEST_CASE("The tab creates and edits line types through the editor",
     CHECK(edited->pattern == std::vector<double>{30.0, -15.0});
     CHECK(edited->description == QStringLiteral("Wider tab marks"));
     CHECK(graphic.findLineType(QStringLiteral("VENDOR_NEW")) != nullptr);
+}
+
+TEST_CASE("Editing a name-only line type stages only a changed description",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    const bool changeDescription = GENERATE(false, true);
+    const QString name = QStringLiteral("VENDOR_SOLID");
+    const QString original = QStringLiteral(" Original ");
+    const QString updated = QStringLiteral("Updated");
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addLineType(graphic, name, {}, original);
+
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    auto* row = childByText(dialog.twLineTypes->topLevelItem(0), name);
+    REQUIRE(row != nullptr);
+    dialog.twLineTypes->setCurrentItem(row);
+    REQUIRE(dialog.tbEdit->isEnabled());
+
+    bool valid = false;
+    QTimer::singleShot(0, &dialog, [&] {
+        if (auto* editor = dialog.findChild<LC_DlgLineTypeEditor*>()) {
+            if (changeDescription) {
+                editor->findChild<QLineEdit*>(QStringLiteral("leDescription"))->setText(updated);
+            }
+            valid = editor->isValid();
+            editor->done(valid ? QDialog::Accepted : QDialog::Rejected);
+        }
+    });
+    dialog.tbEdit->click();
+    REQUIRE(valid);
+    CHECK(dialog.hasPendingLineTypes() == changeDescription);
+    const auto* entry = graphic.findLineType(name);
+    REQUIRE(entry != nullptr);
+    CHECK(entry->description == original);
+
+    pressOk(dialog);
+    CHECK(entry->description == (changeDescription ? updated : original));
+    CHECK(entry->pattern.empty());
+    CHECK_FALSE(entry->definitionReplaced);
 }
