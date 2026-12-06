@@ -2550,3 +2550,41 @@ void QG_DlgOptionsDrawing::updateAnglePrecisionCombobox(const RS2::AngleFormat f
     }
     p->setCurrentIndex(index);
 }
+
+bool QG_DlgOptionsDrawing::removeLineType(const QString& name) {
+    (void) name;
+    return false;
+}
+
+bool QG_DlgOptionsDrawing::renameLineType(const QString& oldName, const QString& newName,
+                                          QString* error) {
+    (void) oldName;
+    (void) newName;
+    (void) error;
+    return false;
+}
+
+void QG_DlgOptionsDrawing::removeCurrentLineType() {
+}
+
+void QG_DlgOptionsDrawing::renameCurrentLineType() {
+}
+
+void QG_DlgOptionsDrawing::updateRowActions() const {
+}
+
+bool QG_DlgOptionsDrawing::isUnusedDrawingItem(const QTreeWidgetItem* item) const {
+    (void) item;
+    return false;
+}
+
+QString QG_DlgOptionsDrawing::tableKeyForDisplayed(const QString& name) const {
+    (void) name;
+    return QString();
+}
+
+QString QG_DlgOptionsDrawing::nameError(const QString& name, const QString& oldKey) const {
+    (void) name;
+    (void) oldKey;
+    return QString();
+}
