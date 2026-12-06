@@ -407,22 +407,24 @@ void appendExportLoops(const LC_LoopUtils::LC_Loops& node,
         appendExportLoops(child, depth + 1, pivot, loopAngle, out);
 }
 
-// True when the given extracted container holds exactly one RS_Spline
-// anywhere in it. validate() flattens source entities with ResolveAll, so
-// an RS_Spline reaches the sorter as its chord lines; the writer wants to
-// write the SPLINE edge back for the single-spline draw-hatch input.
+// True when the given source container holds one spline-family entity and
+// only straight-line remainder. validate() flattens splines with ResolveAll,
+// so the writer must preserve the original spline alongside its closing lines.
 bool holdsSingleRsSpline(const RS_EntityContainer& container) {
     bool found = false;
     lc::LC_ContainerTraverser traverser{container, RS2::ResolveNone};
     for (const RS_Entity* entity : traverser.entities()) {
         if (entity == nullptr) continue;
-        if (entity->rtti() == RS2::EntitySpline) {
+        if (entity->rtti() == RS2::EntitySpline ||
+            entity->rtti() == RS2::EntityOffsetCurve) {
             if (found) return false;
             found = true;
             continue;
         }
+        if (entity->rtti() == RS2::EntityLine)
+            continue;
         // A nested container is explored by the traverser already; any
-        // non-spline atomic entity rules the single-spline case out.
+        // other atomic entity rules this source-preservation case out.
         if (entity->isAtomic())
             return false;
     }
@@ -1034,6 +1036,16 @@ void RS_Hatch::move(const RS_Vector& offset) {
     update();
 }
 
+bool RS_Hatch::moveStaged(const std::function<bool(RS_Entity&)>& moveLoop) {
+    if (!isOwner() || !moveLoop) return false;
+    for (RS_Entity* en : std::as_const(*this)) {
+        if (en && en->isContainer() && !moveLoop(*en)) return false;
+    }
+    m_needOptimization = true;
+    update();
+    return true;
+}
+
 void RS_Hatch::rotate(const RS_Vector& center, const double angle) {
     rotate(center, RS_Vector{angle});
 }
@@ -1049,6 +1061,18 @@ void RS_Hatch::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
     update();
 }
 
+bool RS_Hatch::rotateStaged(const RS_Vector& angleVector,
+                            const std::function<bool(RS_Entity&)>& rotateLoop) {
+    if (!isOwner() || !rotateLoop) return false;
+    for (RS_Entity* en : std::as_const(*this)) {
+        if (en && en->isContainer() && !rotateLoop(*en)) return false;
+    }
+    m_needOptimization = true;
+    m_data.angle = RS_Math::correctAngle(m_data.angle + angleVector.angle());
+    update();
+    return true;
+}
+
 void RS_Hatch::scale(const RS_Vector& center, const RS_Vector& factor) {
     m_needOptimization = true;
     for(RS_Entity* en: std::as_const(*this)) {
@@ -1058,6 +1082,18 @@ void RS_Hatch::scale(const RS_Vector& center, const RS_Vector& factor) {
     }
     m_data.scale *= factor.x;
     update();
+}
+
+bool RS_Hatch::scaleStaged(const RS_Vector& factor,
+                           const std::function<bool(RS_Entity&)>& scaleLoop) {
+    if (!isOwner() || !scaleLoop) return false;
+    for (RS_Entity* en : std::as_const(*this)) {
+        if (en && en->isContainer() && !scaleLoop(*en)) return false;
+    }
+    m_needOptimization = true;
+    m_data.scale *= factor.x;
+    update();
+    return true;
 }
 
 void RS_Hatch::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {

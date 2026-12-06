@@ -30,6 +30,7 @@
 // the ODA File Converter confirms; without the repeats only a reader that
 // wraps periodic splines itself, as LibreCAD does, would close it.
 
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 #include <catch2/generators/catch_generators_range.hpp>
@@ -42,8 +43,10 @@
 
 #include "lc_containertraverser.h"
 #include "lc_filtertestsupport.h"
+#include "lc_splinepoints.h"
 #include "rs_graphic.h"
 #include "rs_hatch.h"
+#include "rs_line.h"
 #include "rs_spline.h"
 
 namespace {
@@ -273,5 +276,59 @@ TEST_CASE("A hatch bounded by a closed spline is saved to DWG and opens again",
     CHECK(std::abs(read.front()->getTotalArea() - area) <= 1e-4 * area);
     const double length = curveLength(splineCase);
     CHECK(std::abs(boundaryLength(*read.front()) - length) <= 1e-3 * length);
+}
+
+TEST_CASE("A spline and line hatch boundary reopens from DWG",
+          "[hatch][spline][dwg]") {
+    lc::test::QuietLog quiet;
+    REQUIRE(lc::test::ensureSettings());
+    for (const auto format : {RS2::FormatDWG2010, RS2::FormatDWG2013,
+                              RS2::FormatDWG2018}) {
+        INFO("DWG format " << static_cast<int>(format));
+        RS_Graphic graphic;
+        graphic.initForNewDocument();
+        auto* hatch = new RS_Hatch(&graphic,
+            RS_HatchData(true, 1.0, 0.0, QStringLiteral("SOLID")));
+        auto* loop = new RS_EntityContainer(hatch);
+        RS_SplineData data(2, false);
+        data.controlPoints = {{0.0, 0.0}, {2.0, 4.0}, {4.0, 0.0}};
+        data.knotslist = {0.0, 0.0, 0.0, 1.0, 1.0, 1.0};
+        data.weights = {1.0, 1.0, 1.0};
+        loop->addEntity(new RS_Spline(loop, data));
+        loop->addEntity(new RS_Line(loop, {4.0, 0.0}, {0.0, 0.0}));
+        hatch->addEntity(loop);
+        graphic.addEntity(hatch);
+        hatch->update();
+        REQUIRE(hatch->getUpdateError() == RS_Hatch::HATCH_OK);
+        const lc::test::OutputDirectory out("hatch_spline_line_dwg");
+        const auto file = out.file("spline_line.dwg");
+        REQUIRE(lc::test::exportDrawing(graphic, file, format));
+        RS_Graphic reopened;
+        reopened.initForNewDocument();
+        REQUIRE(lc::test::importDrawing(reopened, file, RS2::FormatDWG));
+        const auto hatches = hatchesOf(reopened);
+        REQUIRE(hatches.size() == 1);
+        CHECK(hatches.front()->getUpdateError() == RS_Hatch::HATCH_OK);
+        const LC_SplinePoints* splinePoints = nullptr;
+        const RS_Spline* spline = nullptr;
+        const RS_Line* line = nullptr;
+        for (const auto* child : *hatches.front()) {
+            if (!child || child->rtti() != RS2::EntityContainer) continue;
+            for (const auto* edge : *static_cast<const RS_EntityContainer*>(child)) {
+                if (const auto* s = dynamic_cast<const LC_SplinePoints*>(edge)) splinePoints = s;
+                if (const auto* s = dynamic_cast<const RS_Spline*>(edge)) spline = s;
+                if (const auto* l = dynamic_cast<const RS_Line*>(edge)) line = l;
+            }
+        }
+        REQUIRE((spline != nullptr || splinePoints != nullptr));
+        REQUIRE(line != nullptr);
+        LC_CurveJet jet;
+        REQUIRE((spline ? spline->tryEvaluateJet(0.5, LC_CurveEvaluationSide::Interior, jet)
+                        : splinePoints->tryEvaluateJet(0.5, LC_CurveEvaluationSide::Interior, jet)));
+        CHECK(jet.point.x == Catch::Approx(2.0));
+        CHECK(jet.point.y == Catch::Approx(2.0));
+        CHECK(line->getStartpoint().x == Catch::Approx(4.0));
+        CHECK(line->getEndpoint().x == Catch::Approx(0.0));
+    }
 }
 #endif

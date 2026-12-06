@@ -23,6 +23,8 @@
 
 #include "lc_dimarrowblock.h"
 
+#include <cmath>
+
 LC_DimArrow::LC_DimArrow(RS_EntityContainer* parent, const RS_Vector& pos, const double angle, const double size) : RS_AtomicEntity{parent},
     m_position{pos}, m_angle{angle}, m_arrowSize{size} {
 }
@@ -76,6 +78,12 @@ void LC_DimArrow::scale(const RS_Vector& center, const RS_Vector& factor) {
     m_position.scale(center, factor);
     m_dimLinePoint.scale(center, factor);
     m_angle = RS_Vector(m_angle).scale(factor).angle();
+    // Circular arrowheads draw their radius from this scalar, independently of
+    // the transformed vertices. A uniform scale (including a reflection) has
+    // one exact radius; anisotropic scaling cannot be represented by a scalar.
+    if (std::abs(factor.x) == std::abs(factor.y)) {
+        m_arrowSize *= std::abs(factor.x);
+    }
     doScale(center, factor);
     calculateBorders();
 }
@@ -126,6 +134,10 @@ void LC_DimArrow::calculateBorders() {
     resetBorders();
     m_minV = RS_Vector::minimum(m_minV, m_position);
     m_maxV = RS_Vector::maximum(m_maxV, m_position);
+    // Several arrow variants draw a stem from this point, which can extend
+    // beyond their cached polygon vertices (for example, a tick arrow).
+    m_minV = RS_Vector::minimum(m_minV, m_dimLinePoint);
+    m_maxV = RS_Vector::maximum(m_maxV, m_dimLinePoint);
     doCalculateBorders();
 }
 

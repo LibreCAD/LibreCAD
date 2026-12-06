@@ -25,13 +25,14 @@ name: DWG/DXF verification
 
 on:
   push:
-    branches: [master]
+    branches: [master, 'codex/**']
     paths:
       - '.github/workflows/dwg-dxf-verify.yml'
       - 'CMakeLists.txt'
       - 'libraries/libdxfrw/**'
       - 'librecad/src/lib/filters/**'
       - 'librecad/src/lib/engine/undo/**'
+      - 'librecad/src/lib/engine/rs.h'
       - 'librecad/src/lib/engine/document/entities/rs_entity.*'
       - 'librecad/src/lib/engine/document/entities/rs_hatch.*'
       - 'librecad/src/lib/engine/document/entities/lc_hatchdensity.*'
@@ -52,7 +53,7 @@ on:
       - 'librecad/src/lib/engine/document/entities/rs_text.*'
       - 'librecad/src/lib/engine/document/entities/rs_insert.*'
       - 'librecad/src/lib/engine/document/entities/lc_text*'
-      - 'librecad/src/lib/engine/document/entities/rs_entitycontainer.*'
+      - 'librecad/src/lib/engine/document/container/rs_entitycontainer.*'
       - 'librecad/src/lib/engine/document/entities/tests/**'
       - 'librecad/src/lib/engine/document/entities/*dim*'
       - 'librecad/src/ui/dialogs/entity/lc_dlg_dimension.*'
@@ -62,6 +63,7 @@ on:
       - 'librecad/src/ui/main/tests/lc_docklayout_tests.cpp'
       - 'librecad/src/lib/engine/document/fonts/**'
       - 'librecad/src/test/**'
+      - 'librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_tests.cpp'
       - 'librecad/src/main/console_dxf2png.*'
       - 'librecad/src/main/tests/lc_consolesvgexporttests.cpp'
       - 'librecad/src/lib/gui/render/headless/lc_printviewportrenderer.*'
@@ -73,6 +75,7 @@ on:
       - 'librecad/src/lib/gui/render/lc_graphicviewportrenderer.h'
       - 'librecad/src/lib/gui/tests/lc_linetype_render_tests.cpp'
       - 'librecad/src/lib/gui/tests/lc_graphicviewrenderer_tests.cpp'
+      - 'librecad/src/lib/offset_worker/**'
       - 'librecad/src/ui/components/comboboxes/**'
       - 'librecad/src/ui/components/pen/**'
       - 'librecad/src/ui/components/toolbars/**'
@@ -96,79 +99,13 @@ on:
       - 'scripts/dwg-fast-check.sh'
   pull_request:
     branches: [master]
-    paths:
-      - '.github/workflows/dwg-dxf-verify.yml'
-      - 'CMakeLists.txt'
-      - 'libraries/libdxfrw/**'
-      - 'librecad/src/lib/filters/**'
-      - 'librecad/src/lib/engine/undo/**'
-      - 'librecad/src/lib/engine/document/entities/rs_entity.*'
-      - 'librecad/src/lib/engine/document/entities/rs_hatch.*'
-      - 'librecad/src/lib/engine/document/entities/lc_hatchdensity.*'
-      - 'librecad/src/lib/engine/document/entities/lc_parabola.*'
-      - 'librecad/src/lib/engine/document/entities/rs_polyline.*'
-      - 'librecad/src/lib/engine/document/entities/rs_arc.*'
-      - 'librecad/src/lib/engine/document/entities/rs_circle.*'
-      - 'librecad/src/lib/engine/document/entities/rs_ellipse.*'
-      - 'librecad/src/lib/engine/document/entities/rs_line.*'
-      - 'librecad/src/lib/engine/document/entities/lc_hyperbola.*'
-      - 'librecad/src/lib/engine/document/entities/lc_splinepoints.*'
-      - 'librecad/src/lib/engine/document/entities/lc_momentquadrature.*'
-      - 'librecad/src/lib/engine/document/entities/lc_secondmoment.h'
-      - 'librecad/src/lib/engine/document/container/**'
-      - 'librecad/src/lib/information/rs_information.*'
-      - 'librecad/src/lib/information/tests/lc_insidecontour_tests.cpp'
-      - 'librecad/src/lib/engine/document/entities/rs_mtext.*'
-      - 'librecad/src/lib/engine/document/entities/rs_text.*'
-      - 'librecad/src/lib/engine/document/entities/rs_insert.*'
-      - 'librecad/src/lib/engine/document/entities/lc_text*'
-      - 'librecad/src/lib/engine/document/entities/rs_entitycontainer.*'
-      - 'librecad/src/lib/engine/document/entities/tests/**'
-      - 'librecad/src/lib/engine/document/entities/*dim*'
-      - 'librecad/src/ui/dialogs/entity/lc_dlg_dimension.*'
-      - 'librecad/src/ui/dialogs/entity/lc_entitypropertiesdlg.*'
-      - 'librecad/src/ui/dock_widgets/property_sheet/**'
-      - 'librecad/src/ui/main/init/lc_menufactory_graphicview.*'
-      - 'librecad/src/ui/main/tests/lc_docklayout_tests.cpp'
-      - 'librecad/src/lib/engine/document/fonts/**'
-      - 'librecad/src/test/**'
-      - 'librecad/src/main/console_dxf2png.*'
-      - 'librecad/src/main/tests/lc_consolesvgexporttests.cpp'
-      - 'librecad/src/lib/gui/render/headless/lc_printviewportrenderer.*'
-      - 'librecad/src/lib/gui/render/rs_painter.*'
-      - 'librecad/src/lib/gui/render/widget/lc_graphicviewrenderer.*'
-      - 'librecad/src/lib/gui/grid/lc_gridsystem.*'
-      - 'librecad/src/lib/gui/tests/rs_painter_tests.cpp'
-      - 'librecad/src/lib/gui/render/lc_graphicviewportrenderer.cpp'
-      - 'librecad/src/lib/gui/render/lc_graphicviewportrenderer.h'
-      - 'librecad/src/lib/gui/tests/lc_linetype_render_tests.cpp'
-      - 'librecad/src/lib/gui/tests/lc_graphicviewrenderer_tests.cpp'
-      - 'librecad/src/ui/components/comboboxes/**'
-      - 'librecad/src/ui/components/pen/**'
-      - 'librecad/src/ui/components/toolbars/**'
-      - 'librecad/src/ui/dock_widgets/pen_palette/**'
-      - 'librecad/src/actions/drawing/pen/**'
-      - 'librecad/src/ui/dialogs/entity/**'
-      - 'librecad/src/ui/dialogs/actions/**'
-      - 'librecad/src/ui/dialogs/settings/dimstyles/**'
-      - 'librecad/src/ui/dialogs/tests/**'
-      - 'librecad/src/ui/dialogs/qg_dialogfactory.*'
-      - 'librecad/src/ui/lc_actionhandlerfactory.cpp'
-      - 'librecad/src/ui/dock_widgets/layer_widget/**'
-      - 'librecad/src/ui/dock_widgets/layers_tree/**'
-      - 'librecad/src/lib/gui/rs_dialogfactoryinterface.h'
-      - 'librecad/src/actions/dock_widgets/layer/**'
-      - 'librecad/src/actions/drawing/modify/lc_action_modify_attributes.cpp'
-      - 'librecad/src/lib/engine/document/dimstyles/**'
-      - 'librecad/src/lib/engine/document/layers/**'
-      - 'librecad/src/lib/engine/document/linetypes/**'
-      - 'librecad/src/lib/engine/document/rs_graphic.*'
-      - 'scripts/dwg-fast-check.sh'
+    # Large feature PRs can exceed GitHub's path-filter comparison window.
+    # Keep the PR gate unconditional so those branches still qualify DWG/DXF.
   workflow_dispatch:
 
 # A newer push to the same branch or pull request supersedes a run still in progress.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 permissions:
@@ -196,10 +133,12 @@ jobs:
       - name: Configure bounded DWG/DXF test lanes
         run: |
           cmake -S . -B format-tests -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
             -DBUILD_TESTS=ON \
             -DLIBRECAD_ENABLE_OPENTYPE=OFF \
             -DLIBDXFRW_BUILD_DOC=OFF \
             -DLIBRECAD_REGISTER_INTEGRATION_TESTS=ON \
+            -DLIBRECAD_REGISTER_OFFSET_WORKER_TESTS=ON \
             -DLIBRECAD_REGISTER_FULL_TESTS=OFF \
             -DLIBRECAD_REGISTER_FORMAT_TESTS=OFF \
             -DLIBRECAD_REGISTER_CROSS_READ_SMOKE=OFF
@@ -207,13 +146,91 @@ jobs:
       - name: Build bounded DWG/DXF test lanes
         run: |
           cmake --build format-tests \
-            --target librecad_dwg_fast_tests librecad_dxf_fast_tests librecad_lc_consolesvgexporttests librecad_painter_tests \
+            --target librecad_dwg_fast_tests librecad_dwg_write_fast_tests librecad_dxf_fast_tests librecad_console_command_utils_tests \
+              librecad_offset_hostilefile_tests librecad_offset_adapter_tests \
+              librecad_offset_external_plugin_tests \
+              librecad_lc_consolesvgexporttests librecad_painter_tests \
               libdxfrw_dxf_embedded_scope_tests libdxfrw_verified_write_tests librecad_text_native_tests \
-              librecad_dimension_clipboard_tests librecad_hatch_tests librecad_linetype_ui_tests librecad_layer_ui_tests librecad_colorbox_ui_tests \
+              librecad_dimension_clipboard_tests \
+              librecad_offset_worker librecad_offset_worker_wire_tests librecad_offset_worker_request_tests \
+              librecad_offset_worker_result_tests librecad_offset_worker_kernel_tests \
+              librecad_offset_worker_process_tests librecad_offset_worker_client_tests \
+              librecad_offset_worker_fault_tests librecad_offset_worker_geometry_timeout_tests \
+              librecad_offset_creation_action_tests librecad_offset_creation_publication_tests librecad_offset_cache_trim_failure_tests \
+              librecad_offset_cache_check_failure_tests librecad_hatch_tests librecad_spline_mirror_tests librecad_offset_native_tests \
+              librecad_dxf_closed_spline_tests \
+              librecad_linetype_ui_tests librecad_layer_ui_tests librecad_offset_properties_sheet_tests \
+              librecad_colorbox_ui_tests librecad_fit_source_characterization_tests \
             -j"$(nproc)"
+          cmake --build format-tests --target librecad_offset_trim_tests --parallel 2
+          cmake --build format-tests --target librecad_offset_source_persistence_tests --parallel 2
 
       - name: Run bounded DWG/DXF test lanes
-        run: ctest --test-dir format-tests --output-on-failure
+        run: |
+          ctest --test-dir format-tests --output-on-failure
+          format-tests/librecad_dwg_write_fast_tests "[dwg-write][dictionary][nod]" --warn NoAssertions
+          QT_QPA_PLATFORM=offscreen format-tests/librecad_offset_adapter_tests "[sync-api]"
+          QT_QPA_PLATFORM=offscreen format-tests/librecad_offset_creation_action_tests "[lc-offsetcurve][creation-worker]"
+          QT_QPA_PLATFORM=offscreen LIBRECAD_TEST_OFFSET_WORKER_TIMEOUT_MS=30000 format-tests/librecad_offset_trim_tests "[trim-worker-two-stage-diagnostics]" --warn NoAssertions
+          QT_QPA_PLATFORM=offscreen format-tests/librecad_offset_hostilefile_tests "mixed-bulge RegionBoundary worker branches round-trip as ordinary splines" --warn NoAssertions
+          format-tests/librecad_offset_cache_trim_failure_tests
+          format-tests/librecad_offset_cache_check_failure_tests
+
+      - name: Run offset source persistence profiles
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/offset-source-profiles"
+          mkdir -p "$output"
+          sha256sum format-tests/LibreCADOffsetWorker > "$output/worker.sha256"
+          unset LC_OFFSET_HYPERBOLA_HIGH_ORIGIN LC_OFFSET_HYPERBOLA_VERY_HIGH_ORIGIN
+          unset LC_OFFSET_HYPERBOLA_TRIM_TWO LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO
+          LC_OFFSET_HYPERBOLA_HIGH_ORIGIN=1 LC_OFFSET_HYPERBOLA_TRIM_TWO=1 \
+            python3 scripts/run_offset_trim_profile_matrix.py format-tests/librecad_offset_source_persistence_tests hyperbola --profile 19 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "$output/hyperbola-trim-two" --summary-json "$output/hyperbola-trim-two.json"
+          LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=1 \
+            python3 scripts/run_offset_trim_profile_matrix.py format-tests/librecad_offset_source_persistence_tests high-degree-spline --profile 44 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "$output/high-degree-trim-two" --summary-json "$output/high-degree-trim-two.json"
+          python3 scripts/run_offset_trim_profile_matrix.py format-tests/librecad_offset_source_persistence_tests periodic-spline --profile 1079 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "$output/periodic" --summary-json "$output/periodic.json"
+          mkdir -p "$output/c3c"
+          sha256sum format-tests/librecad_offset_source_persistence_tests > "$output/c3c/test-runner.sha256"
+          LIBRECAD_C3C_RECEIPT="$output/c3c/receipt.json" \
+            format-tests/librecad_offset_source_persistence_tests \
+              "[lc-offsetcurve][c3c][platform-fixture]" --reporter compact \
+              2>&1 | tee "$output/c3c/test.log"
+
+      - name: Retain offset source persistence results
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: offset-source-persistence-linux
+          path: ${{ runner.temp }}/offset-source-profiles
+          if-no-files-found: warn
+
+      - name: Install and exercise relocated offset worker
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/offset worker install"
+          cmake --install format-tests --component OffsetWorker --prefix "$stage"
+          test -x "$stage/bin/LibreCADOffsetWorker"
+          cp format-tests/librecad_offset_worker_client_tests "$stage/bin/"
+          cd "$stage/bin"
+          for shard in 0 1 2 3 4 5 6 7; do
+            LC_OFFSET_CLIENT_TEST_TIMEOUT_MS=900000 ./librecad_offset_worker_client_tests \
+              "[lc-offsetcurve][worker-client]~[hyperbola-cusp-persistence]~[parabola-permutation-persistence]~[parabola-profile-matrix]" \
+              --order lex --shard-count 8 --shard-index "$shard"
+          done
+          LC_OFFSET_CLIENT_TEST_TIMEOUT_MS=900000 ./librecad_offset_worker_client_tests \
+            "[parabola-permutation-persistence]"
+          LC_OFFSET_CLIENT_TEST_TIMEOUT_MS=900000 ./librecad_offset_worker_client_tests \
+            "[parabola-profile-matrix]"
+          for shard in $(seq 0 19); do
+            LC_OFFSET_CLIENT_TEST_TIMEOUT_MS=900000 \
+              LC_OFFSET_CLIENT_HYPERBOLA_CUSP_SHARD="$shard" \
+              ./librecad_offset_worker_client_tests "[hyperbola-cusp-persistence]"
+          done
 
   VerifyDwgDxfWindows:
     strategy:
@@ -286,10 +303,117 @@ jobs:
           call "%VSPATH%\VC\Auxiliary\Build\vcvarsall.bat" ${{ matrix.vcvars_arch }} || exit /b 1
           set "PATH=%VSPATH%\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;%PATH%"
           ninja --version || exit /b 1
-          cmake.exe -S . -B generated-tests -G Ninja -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT="%CD%\boost" -DCMAKE_CXX_FLAGS="/EHsc" -DBUILD_TESTS=ON -DLIBRECAD_ENABLE_OPENTYPE=OFF -DLIBRECAD_REGISTER_INTEGRATION_TESTS=ON -DLIBRECAD_REGISTER_FULL_TESTS=OFF -DLIBRECAD_REGISTER_FORMAT_TESTS=OFF -DLIBRECAD_REGISTER_CROSS_READ_SMOKE=OFF || exit /b 1
-          cmake --build generated-tests --parallel --target librecad_dwg_fast_tests librecad_dxf_fast_tests librecad_lc_consolesvgexporttests librecad_painter_tests libdxfrw_dxf_embedded_scope_tests libdxfrw_verified_write_tests librecad_text_native_tests librecad_dimension_clipboard_tests librecad_hatch_tests librecad_linetype_ui_tests librecad_layer_ui_tests librecad_colorbox_ui_tests || exit /b 1
+          cmake.exe -S . -B generated-tests -G Ninja -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT="%CD%\boost" -DCMAKE_CXX_FLAGS="/EHsc" -DBUILD_TESTS=ON -DLIBRECAD_ENABLE_OPENTYPE=OFF -DLIBRECAD_REGISTER_INTEGRATION_TESTS=ON -DLIBRECAD_REGISTER_OFFSET_WORKER_TESTS=ON -DLIBRECAD_REGISTER_FULL_TESTS=OFF -DLIBRECAD_REGISTER_FORMAT_TESTS=OFF -DLIBRECAD_REGISTER_CROSS_READ_SMOKE=OFF || exit /b 1
+          cmake --build generated-tests --parallel --target librecad_dwg_fast_tests librecad_dxf_fast_tests librecad_console_command_utils_tests librecad_offset_hostilefile_tests librecad_offset_adapter_tests librecad_offset_external_plugin_tests librecad_lc_consolesvgexporttests librecad_painter_tests libdxfrw_dxf_embedded_scope_tests libdxfrw_verified_write_tests librecad_text_native_tests librecad_dimension_clipboard_tests librecad_hatch_tests librecad_spline_mirror_tests librecad_offset_native_tests librecad_dxf_closed_spline_tests librecad_linetype_ui_tests librecad_layer_ui_tests librecad_offset_properties_sheet_tests librecad_colorbox_ui_tests librecad_fit_source_characterization_tests librecad_offset_worker librecad_offset_worker_wire_tests librecad_offset_worker_request_tests librecad_offset_worker_result_tests librecad_offset_worker_kernel_tests librecad_offset_worker_process_tests librecad_offset_worker_client_tests librecad_offset_worker_fault_tests librecad_offset_worker_geometry_timeout_tests librecad_offset_creation_action_tests librecad_offset_creation_publication_tests librecad_offset_cache_trim_failure_tests librecad_offset_cache_check_failure_tests || exit /b 1
+          cmake --build generated-tests --parallel 4 --target librecad_offset_source_persistence_tests || exit /b 1
         shell: cmd
 
       - name: Run bounded DWG/DXF test lanes
-        run: ctest --test-dir generated-tests --output-on-failure
+        run: |
+          ctest --test-dir generated-tests --output-on-failure || exit /b 1
+          set QT_QPA_PLATFORM=offscreen
+          set LC_OFFSET_CLIENT_TEST_TIMEOUT_MS=900000
+          generated-tests\librecad_offset_adapter_tests.exe "[sync-api]"
+          if errorlevel 1 exit /b 1
+          generated-tests\librecad_offset_creation_action_tests.exe "[lc-offsetcurve][creation-worker]"
+          if errorlevel 1 exit /b 1
+          generated-tests\librecad_offset_hostilefile_tests.exe "mixed-bulge RegionBoundary worker branches round-trip as ordinary splines" --warn NoAssertions
+          if errorlevel 1 exit /b 1
+          generated-tests\librecad_offset_cache_trim_failure_tests.exe
+          if errorlevel 1 exit /b 1
+          generated-tests\librecad_offset_cache_check_failure_tests.exe
+          if errorlevel 1 exit /b 1
+        shell: cmd
+
+      - name: Run offset source persistence profiles
+        if: matrix.vcvars_arch == 'x64'
+        run: |
+          set QT_QPA_PLATFORM=offscreen
+          set PYTHONDONTWRITEBYTECODE=1
+          python -m unittest discover -s scripts -p test_run_offset_trim_profile_matrix.py -v || exit /b 1
+          if not exist "%RUNNER_TEMP%\offset-source-profiles" mkdir "%RUNNER_TEMP%\offset-source-profiles"
+          powershell -NoProfile -Command "(Get-FileHash -Algorithm SHA256 'generated-tests\LibreCADOffsetWorker.exe').Hash" > "%RUNNER_TEMP%\offset-source-profiles\worker.sha256" || exit /b 1
+          set LC_OFFSET_HYPERBOLA_HIGH_ORIGIN=1
+          set LC_OFFSET_HYPERBOLA_VERY_HIGH_ORIGIN=
+          set LC_OFFSET_HYPERBOLA_TRIM_TWO=
+          python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe hyperbola --profile 19 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\hyperbola" --summary-json "%RUNNER_TEMP%\offset-source-profiles\hyperbola.json" || exit /b 1
+          set LC_OFFSET_HYPERBOLA_TRIM_TWO=1
+          python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe hyperbola --profile 19 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\hyperbola-trim-two" --summary-json "%RUNNER_TEMP%\offset-source-profiles\hyperbola-trim-two.json" || exit /b 1
+          set LC_OFFSET_HYPERBOLA_TRIM_TWO=
+          set LC_OFFSET_HYPERBOLA_HIGH_ORIGIN=
+          set LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=
+          python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe high-degree-spline --profile 44 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\high-degree" --summary-json "%RUNNER_TEMP%\offset-source-profiles\high-degree.json" || exit /b 1
+          set LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=1
+          python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe high-degree-spline --profile 44 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\high-degree-trim-two" --summary-json "%RUNNER_TEMP%\offset-source-profiles\high-degree-trim-two.json" || exit /b 1
+          set LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=
+          python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe periodic-spline --profile 1079 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\periodic" --summary-json "%RUNNER_TEMP%\offset-source-profiles\periodic.json" || exit /b 1
+          if not exist "%RUNNER_TEMP%\offset-source-profiles\c3c" mkdir "%RUNNER_TEMP%\offset-source-profiles\c3c"
+          powershell -NoProfile -Command "(Get-FileHash -Algorithm SHA256 'generated-tests\librecad_offset_source_persistence_tests.exe').Hash" > "%RUNNER_TEMP%\offset-source-profiles\c3c\test-runner.sha256" || exit /b 1
+          set LIBRECAD_C3C_RECEIPT=%RUNNER_TEMP%\offset-source-profiles\c3c\receipt.json
+          generated-tests\librecad_offset_source_persistence_tests.exe "[lc-offsetcurve][c3c][platform-fixture]" --reporter compact > "%RUNNER_TEMP%\offset-source-profiles\c3c\test.log" 2>&1
+          if errorlevel 1 (
+            type "%RUNNER_TEMP%\offset-source-profiles\c3c\test.log"
+            exit /b 1
+          )
+        shell: cmd
+
+      - name: Retain offset source persistence results
+        if: always() && matrix.vcvars_arch == 'x64'
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: offset-source-persistence-windows-x64
+          path: ${{ runner.temp }}/offset-source-profiles
+          if-no-files-found: warn
+
+      - name: Run offset source persistence profiles on ARM64
+        if: matrix.vcvars_arch == 'arm64'
+        run: |
+          set QT_QPA_PLATFORM=offscreen
+          set PYTHONDONTWRITEBYTECODE=1
+          if not exist "%RUNNER_TEMP%\offset-source-profiles" mkdir "%RUNNER_TEMP%\offset-source-profiles"
+          powershell -NoProfile -Command "(Get-FileHash -Algorithm SHA256 'generated-tests\LibreCADOffsetWorker.exe').Hash" > "%RUNNER_TEMP%\offset-source-profiles\worker.sha256" || exit /b 1
+          set LC_OFFSET_HYPERBOLA_HIGH_ORIGIN=1
+          set LC_OFFSET_HYPERBOLA_VERY_HIGH_ORIGIN=
+          set LC_OFFSET_HYPERBOLA_TRIM_TWO=1
+          set LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=
+          python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe hyperbola --profile 19 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\hyperbola-trim-two" --summary-json "%RUNNER_TEMP%\offset-source-profiles\hyperbola-trim-two.json" || exit /b 1
+          set LC_OFFSET_HYPERBOLA_HIGH_ORIGIN=
+          set LC_OFFSET_HYPERBOLA_TRIM_TWO=
+          set LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=1
+          python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe high-degree-spline --profile 44 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\high-degree-trim-two" --summary-json "%RUNNER_TEMP%\offset-source-profiles\high-degree-trim-two.json" || exit /b 1
+          set LC_OFFSET_TRIM_HIGH_DEGREE_SPLINE_TRIM_TWO=
+          python scripts/run_offset_trim_profile_matrix.py generated-tests\librecad_offset_source_persistence_tests.exe periodic-spline --profile 1079 --timeout-seconds 1200 --worker-timeout-ms 900000 --log-dir "%RUNNER_TEMP%\offset-source-profiles\periodic" --summary-json "%RUNNER_TEMP%\offset-source-profiles\periodic.json" || exit /b 1
+        shell: cmd
+
+      - name: Retain offset source persistence results on ARM64
+        if: always() && matrix.vcvars_arch == 'arm64'
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: offset-source-persistence-windows-arm64
+          path: ${{ runner.temp }}/offset-source-profiles
+          if-no-files-found: warn
+
+      - name: Install and exercise relocated offset worker
+        run: |
+          set "STAGE=%RUNNER_TEMP%\offset worker install"
+          cmake --install generated-tests --config Release --component OffsetWorker --prefix "%STAGE%" || exit /b 1
+          if not exist "%STAGE%\bin\LibreCADOffsetWorker.exe" exit /b 1
+          copy /Y generated-tests\librecad_offset_worker_client_tests.exe "%STAGE%\bin" || exit /b 1
+          set QT_QPA_PLATFORM=offscreen
+          set LC_OFFSET_CLIENT_TEST_TIMEOUT_MS=900000
+          pushd "%STAGE%\bin"
+          for /L %%I in (0,1,7) do (
+            librecad_offset_worker_client_tests.exe "[lc-offsetcurve][worker-client]~[hyperbola-cusp-persistence]~[parabola-permutation-persistence]~[parabola-profile-matrix]" --order lex --shard-count 8 --shard-index %%I
+            if errorlevel 1 exit /b 1
+          )
+          librecad_offset_worker_client_tests.exe "[parabola-permutation-persistence]"
+          if errorlevel 1 exit /b 1
+          librecad_offset_worker_client_tests.exe "[parabola-profile-matrix]"
+          if errorlevel 1 exit /b 1
+          for /L %%I in (0,1,19) do (
+            set LC_OFFSET_CLIENT_HYPERBOLA_CUSP_SHARD=%%I
+            librecad_offset_worker_client_tests.exe "[hyperbola-cusp-persistence]"
+            if errorlevel 1 exit /b 1
+          )
+          popd
         shell: cmd

@@ -31,7 +31,7 @@ LC_ArrowBox::LC_ArrowBox(RS_EntityContainer* container, const RS_Vector& pos, co
 }
 
 RS_Entity* LC_ArrowBox::clone() const {
-    return new LC_ArrowBox(getParent(), getPosition(), getAngle(), getArrowSize(), m_filled);
+    return new LC_ArrowBox(*this);
 }
 
 void LC_ArrowBox::draw(RS_Painter* painter) {

@@ -28,6 +28,7 @@
 #define RS_DIMLINEAR_H
 
 #include "rs_dimension.h"
+#include "rs_dimaligned.h"
 
 /**
  * Holds the data that defines a linear and aligned dimension entity.
@@ -78,6 +79,12 @@ public:
     RS_DimLinear(const RS_DimLinear& entity);
     ~RS_DimLinear() override = default;
     RS_Entity* clone() const override;
+    using RetainedDimensionBudget = RS_DimAligned::RetainedDimensionBudget;
+    /** Stage an isolated retained-cache XY translation under the same bounds
+     * and resource rules as RS_DimAligned::cloneRetainedTranslated. */
+    [[nodiscard]] std::unique_ptr<RS_DimLinear> cloneRetainedTranslated(const RS_Vector& offset) const;
+    [[nodiscard]] std::unique_ptr<RS_DimLinear> cloneRetainedTranslated(
+        const RS_Vector& offset, RetainedDimensionBudget& budget) const;
 
     /** @return RS2::EntityDimLinear */
     RS2::EntityType rtti() const override {
@@ -137,6 +144,9 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const RS_DimLinear& d);
     void getDimPoints(RS_Vector& dimP1, RS_Vector& dimP2) const;
 
+private:
+    friend class RS_DimAligned;
+    RS_DimLinear(const RS_DimLinear& entity, bool copyChildren);
 protected:
     /** Extended data. */
     RS_DimLinearData m_dimLinearData;

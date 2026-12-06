@@ -38,7 +38,7 @@ class dwgRW;
 /// ACadSharp/ODA expectations.
 class dwgWriter15 : public dwgWriter {
 public:
-    dwgWriter15(std::ofstream *stream, DRW_Header *header)
+    dwgWriter15(std::ostream *stream, DRW_Header *header)
         : dwgWriter(stream, header) {
         configureTextCodec();
         // Pre-seed with canonical reserved handles so add*() deduplication
@@ -211,7 +211,9 @@ protected:
     /// per-object frame (MS objectSize + body bytes + RS CRC16 LE) to
     /// `m_buf`, record the (handle, offset) pair in `m_objectMap`.
     /// CRC is over the MS prefix + body bytes per LibreDWG convention.
-    virtual void finishObject();
+    enum class StringStreamStart { ByteAligned, Packed };
+    virtual void finishObject(
+        StringStreamStart stringStreamStart = StringStreamStart::ByteAligned);
 
     /// Derived R2007+ writers can reject a frame during final assembly.
     /// Callers must observe that failure before publishing ownership state.

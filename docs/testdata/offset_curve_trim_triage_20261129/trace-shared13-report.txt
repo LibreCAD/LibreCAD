@@ -1,0 +1,112 @@
+Filters: "Native Trim commit rejects source changes from option callbacks before publication","T actual public mouse Trim admits only its own undo cycle and retries an empty refusal in both modes","I trimmed every typed source family to plain fragments","T native Trim action previews commits and undoes a worker-created typed hyperbola offset","Stored cache Trim output admission has one bounded caller-lowerable limit","Dense sinusoidal cache maps component roots and enforces the Trim Two output cap","Native Trim action commits asynchronously with a responsive event loop","T Trim Two trims worker-created high-origin typed source families","bounded hyperbola source trims through document actions and file lanes","Native Trim action reaps a stopped helper after its deadline and retries","Prepared trim consumes original ordinary spline and double native operands in either order","Native Trim action refuses changed inputs while a worker is pending","T Trim Two action trims a worker-created typed ellipse offset against a line in both pick orders"
+RNG seed: 3193
+0.917 s: Native Trim commit rejects source changes from option callbacks before publication
+6.207 s: T actual public mouse Trim admits only its own undo cycle and retries an empty refusal in both modes
+1.184 s: I trimmed every typed source family to plain fragments
+1.181 s: I trimmed every typed source family to plain fragments
+1.225 s: I trimmed every typed source family to plain fragments
+1.200 s: I trimmed every typed source family to plain fragments
+1.235 s: I trimmed every typed source family to plain fragments
+1.196 s: I trimmed every typed source family to plain fragments
+1.177 s: I trimmed every typed source family to plain fragments
+1.209 s: I trimmed every typed source family to plain fragments
+1.199 s: I trimmed every typed source family to plain fragments
+1.228 s: I trimmed every typed source family to plain fragments
+1.315 s: I trimmed every typed source family to plain fragments
+1.316 s: I trimmed every typed source family to plain fragments
+1.343 s: I trimmed every typed source family to plain fragments
+1.325 s: I trimmed every typed source family to plain fragments
+1.366 s: I trimmed every typed source family to plain fragments
+8.404 s: I trimmed every typed source family to plain fragments
+7.981 s: I trimmed every typed source family to plain fragments
+8.287 s: I trimmed every typed source family to plain fragments
+7.961 s: I trimmed every typed source family to plain fragments
+8.108 s: I trimmed every typed source family to plain fragments
+1.192 s: I trimmed every typed source family to plain fragments
+1.187 s: I trimmed every typed source family to plain fragments
+1.374 s: I trimmed every typed source family to plain fragments
+1.910 s: I trimmed every typed source family to plain fragments
+2.990 s: I trimmed every typed source family to plain fragments
+2.586 s: I trimmed every typed source family to plain fragments
+1.314 s: I trimmed every typed source family to plain fragments
+1.249 s: I trimmed every typed source family to plain fragments
+1.379 s: I trimmed every typed source family to plain fragments
+2.131 s: I trimmed every typed source family to plain fragments
+2.120 s: I trimmed every typed source family to plain fragments
+2.251 s: I trimmed every typed source family to plain fragments
+2.230 s: I trimmed every typed source family to plain fragments
+2.584 s: I trimmed every typed source family to plain fragments
+2.826 s: I trimmed every typed source family to plain fragments
+2.398 s: I trimmed every typed source family to plain fragments
+2.738 s: I trimmed every typed source family to plain fragments
+2.154 s: I trimmed every typed source family to plain fragments
+2.205 s: I trimmed every typed source family to plain fragments
+2.300 s: I trimmed every typed source family to plain fragments
+2.141 s: I trimmed every typed source family to plain fragments
+2.131 s: I trimmed every typed source family to plain fragments
+2.212 s: I trimmed every typed source family to plain fragments
+2.135 s: I trimmed every typed source family to plain fragments
+2.410 s: I trimmed every typed source family to plain fragments
+1.944 s: I trimmed every typed source family to plain fragments
+1.701 s: I trimmed every typed source family to plain fragments
+1.794 s: I trimmed every typed source family to plain fragments
+1.729 s: I trimmed every typed source family to plain fragments
+1.829 s: I trimmed every typed source family to plain fragments
+1.780 s: I trimmed every typed source family to plain fragments
+1.734 s: I trimmed every typed source family to plain fragments
+1.826 s: I trimmed every typed source family to plain fragments
+1.816 s: I trimmed every typed source family to plain fragments
+2.349 s: I trimmed every typed source family to plain fragments
+1.858 s: I trimmed every typed source family to plain fragments
+1.819 s: I trimmed every typed source family to plain fragments
+1.906 s: I trimmed every typed source family to plain fragments
+1.875 s: I trimmed every typed source family to plain fragments
+1.861 s: I trimmed every typed source family to plain fragments
+1.933 s: I trimmed every typed source family to plain fragments
+1.703 s: I trimmed every typed source family to plain fragments
+1.751 s: I trimmed every typed source family to plain fragments
+1.718 s: I trimmed every typed source family to plain fragments
+1.757 s: I trimmed every typed source family to plain fragments
+1.739 s: I trimmed every typed source family to plain fragments
+1.722 s: I trimmed every typed source family to plain fragments
+1.818 s: I trimmed every typed source family to plain fragments
+1.745 s: I trimmed every typed source family to plain fragments
+2.001 s: I trimmed every typed source family to plain fragments
+1.734 s: I trimmed every typed source family to plain fragments
+1.718 s: I trimmed every typed source family to plain fragments
+1.765 s: I trimmed every typed source family to plain fragments
+1.744 s: I trimmed every typed source family to plain fragments
+1.832 s: I trimmed every typed source family to plain fragments
+1.742 s: I trimmed every typed source family to plain fragments
+1.704 s: I trimmed every typed source family to plain fragments
+2.310 s: I trimmed every typed source family to plain fragments
+1.707 s: I trimmed every typed source family to plain fragments
+1.791 s: I trimmed every typed source family to plain fragments
+2.047 s: I trimmed every typed source family to plain fragments
+1.859 s: I trimmed every typed source family to plain fragments
+2.250 s: I trimmed every typed source family to plain fragments
+1.818 s: I trimmed every typed source family to plain fragments
+1.771 s: I trimmed every typed source family to plain fragments
+1.849 s: I trimmed every typed source family to plain fragments
+1.736 s: I trimmed every typed source family to plain fragments
+1.831 s: I trimmed every typed source family to plain fragments
+1.748 s: I trimmed every typed source family to plain fragments
+1.826 s: I trimmed every typed source family to plain fragments
+1.762 s: I trimmed every typed source family to plain fragments
+1.878 s: I trimmed every typed source family to plain fragments
+1.816 s: I trimmed every typed source family to plain fragments
+1.775 s: I trimmed every typed source family to plain fragments
+1.833 s: I trimmed every typed source family to plain fragments
+1.873 s: I trimmed every typed source family to plain fragments
+1.833 s: I trimmed every typed source family to plain fragments
+1.871 s: I trimmed every typed source family to plain fragments
+1.834 s: I trimmed every typed source family to plain fragments
+1.909 s: I trimmed every typed source family to plain fragments
+4.140 s: T native Trim action previews commits and undoes a worker-created typed hyperbola offset
+0.000 s: Stored cache Trim output admission has one bounded caller-lowerable limit
+4.128 s: Dense sinusoidal cache maps component roots and enforces the Trim Two output cap
+2.595 s: Native Trim action commits asynchronously with a responsive event loop
+/private/tmp/offset-3193-current/librecad/src/actions/drawing/modify/tests/lc_offsetcachetrim_action_tests.cpp:9197: FAILED: !(f.action->m_preview->isEmpty()) for: !true with 8 messages: 'frame := 1000000000000.0' and 'sourceFamily := 0' and 'towardCentre := false' and 'splineFirst := false' and 'Update from Source: 1 updated, 0 unchanged, 0 refused.' and 'prepared.refusal := 0' and 'prepared.rootCount := 1' and 'prepared.fragments.size() := 1'
+0.000 s: T Trim Two trims worker-created high-origin typed source families
+test cases:    8 |    7 passed | 1 failed
+assertions: 8022 | 8021 passed | 1 failed
