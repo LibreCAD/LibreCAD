@@ -50,6 +50,7 @@
 #include "lc_dimstylestreemodel.h"
 #include "lc_dimstyletovariablesmapper.h"
 #include "lc_dlgdimstylemanager.h"
+#include "lc_dlglinetypeeditor.h"
 #include "lc_dlgloadlinetypes.h"
 #include "lc_dlgnewcustomvariable.h"
 #include "lc_dlgnewdimstyle.h"
@@ -98,9 +99,19 @@ QG_DlgOptionsDrawing::QG_DlgOptionsDrawing(QWidget* parent)
     connectPointsTab();
     connectUserVarsTab();
 
+    const bool autoRaise = LC_GET_ONE_BOOL("Widgets", "DockWidgetsFlatIcons", true);
+    tbNew->setAutoRaise(autoRaise);
+    tbEdit->setAutoRaise(autoRaise);
+    tbLoad->setAutoRaise(autoRaise);
+    connect(tbNew, &QToolButton::clicked, this, &QG_DlgOptionsDrawing::newLineType);
+    connect(tbEdit, &QToolButton::clicked, this, &QG_DlgOptionsDrawing::editCurrentLineType);
     connect(tbLoad, &QToolButton::clicked, this, &QG_DlgOptionsDrawing::loadLineTypesFromFile);
+    connect(twLineTypes, &QTreeWidget::currentItemChanged, this,
+            &QG_DlgOptionsDrawing::updateEditEnabled);
+    connect(twLineTypes, &QTreeWidget::itemDoubleClicked, this,
+            &QG_DlgOptionsDrawing::editCurrentLineType);
     tbLoad->setEnabled(false);
-    tbLoad->setAutoRaise(LC_GET_ONE_BOOL("Widgets", "DockWidgetsFlatIcons", true));
+    updateEditEnabled();
 
     tabWidget->setCurrentIndex(0);
     init();
@@ -1291,6 +1302,60 @@ void QG_DlgOptionsDrawing::setupLineTypesTab() const {
     twLineTypes->expandAll();
     twLineTypes->resizeColumnToContents(0);
     twLineTypes->resizeColumnToContents(1);
+    updateEditEnabled();
+}
+
+bool QG_DlgOptionsDrawing::isEditableItem(const QTreeWidgetItem* item) const {
+    if (item == nullptr || item->parent() != twLineTypes->topLevelItem(0)) {
+        return false;
+    }
+    const QString name = item->data(0, Qt::UserRole).toString();
+    return !name.isEmpty() && !LC_LineTypeList::isBuiltInName(name);
+}
+
+void QG_DlgOptionsDrawing::updateEditEnabled() const {
+    tbEdit->setEnabled(isEditableItem(twLineTypes->currentItem()));
+}
+
+void QG_DlgOptionsDrawing::newLineType() {
+    if (m_graphic == nullptr) {
+        return;
+    }
+    const RS2::Unit unit = selectedDrawingUnit();
+    const auto pending = pendingLineTypesInUnit(unit);
+    LC_DlgLineTypeEditor editor(this, &m_graphic->getLineTypeList(), pending, unit);
+    if (editor.exec() == QDialog::Accepted) {
+        loadLineTypeEntries({editor.result()});
+    }
+}
+
+void QG_DlgOptionsDrawing::editCurrentLineType() {
+    const QTreeWidgetItem* item = twLineTypes->currentItem();
+    if (!isEditableItem(item) || m_graphic == nullptr) {
+        return;
+    }
+    const QString name = item->data(0, Qt::UserRole).toString();
+    const QString key = LC_LineTypeNames::foldName(name.trimmed());
+    const RS2::Unit unit = selectedDrawingUnit();
+    const auto pending = pendingLineTypesInUnit(unit);
+    const LC_LineType* entry = nullptr;
+    for (const LC_LineType& candidate : pending) {
+        if (candidate.key() == key) {
+            entry = &candidate;
+            break;
+        }
+    }
+    if (entry == nullptr) {
+        // A unit change leaves the drawing's own patterns as they are.
+        entry = m_graphic->getLineTypeList().find(name);
+        if (entry == nullptr) {
+            return;
+        }
+    }
+    LC_DlgLineTypeEditor editor(this, &m_graphic->getLineTypeList(), pending, unit, entry);
+    if (editor.exec() == QDialog::Accepted) {
+        loadLineTypeEntries({editor.result()});
+    }
 }
 
 bool QG_DlgOptionsDrawing::readLineTypeFile(const QString& path, QByteArray& data) {

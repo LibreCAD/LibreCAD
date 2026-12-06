@@ -37,6 +37,7 @@
 #include "ui_qg_dlgoptionsdrawing.h"
 
 class LC_DimStyleTreeModel;
+class QTreeWidgetItem;
 class RS_Graphic;
 class RS_Vector;
 
@@ -142,6 +143,10 @@ private:
 
     void init();
     void loadLineTypesFromFile();
+    void newLineType();
+    void editCurrentLineType();
+    void updateEditEnabled() const;
+    bool isEditableItem(const QTreeWidgetItem* item) const;
     int pendingIndex(const QString& name) const;
     RS2::Unit selectedDrawingUnit() const;
     std::vector<LC_LineType> pendingLineTypesInUnit(RS2::Unit unit) const;
