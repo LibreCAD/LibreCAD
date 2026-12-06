@@ -262,7 +262,7 @@ void LC_DlgLoadLineTypes::updateOk() {
     ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(hasChecked);
 }
 
-QString LC_DlgLoadLineTypes::reasonFor(const LC_LinFile::Issue::Kind kind) const {
+QString LC_DlgLoadLineTypes::reasonFor(const LC_LinFile::Issue::Kind kind) {
     switch (kind) {
         case LC_LinFile::Issue::Kind::UnknownLine:
             return tr("is not part of a line type");

@@ -226,16 +226,18 @@ LC_LineType* LC_LineTypeList::add(LC_LineType* entry) {
 }
 
 bool LC_LineTypeList::redefine(const QString& name, const std::vector<double>& pattern,
-                               const QString& description) {
+                               const QString& description, bool replacePattern) {
     LC_LineType* entry = find(name);
     if (entry == nullptr || isBuiltInName(name.trimmed())) {
         return false;
     }
     // The file's record still names the object, and the writer saves this
     // table definition over it, so the spelling and import flags stay.
-    entry->pattern = pattern;
+    if (replacePattern) {
+        entry->pattern = pattern;
+        entry->definitionReplaced = true;
+    }
     entry->description = description;
-    entry->definitionReplaced = true;
     setModified(true);
     return true;
 }

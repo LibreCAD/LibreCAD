@@ -81,9 +81,10 @@ public:
     /// dashes, so the drawing paints that built-in from this entry.
     static bool redefinesBuiltIn(const LC_LineType& entry);
     /// Replaces the definition of an existing entry, keeping its spelling and
-    /// import flags; refuses a missing entry and a built-in name.
+    /// import flags; refuses a missing entry and a built-in name. Set
+    /// replacePattern to false to update the description alone.
     bool redefine(const QString& name, const std::vector<double>& pattern,
-                  const QString& description);
+                  const QString& description, bool replacePattern = true);
 
     bool isModified() const {
         return m_modified;

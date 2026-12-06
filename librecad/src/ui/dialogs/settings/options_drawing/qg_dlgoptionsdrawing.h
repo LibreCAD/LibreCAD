@@ -37,6 +37,7 @@
 #include "ui_qg_dlgoptionsdrawing.h"
 
 class LC_DimStyleTreeModel;
+class QTreeWidgetItem;
 class RS_Graphic;
 class RS_Vector;
 
@@ -53,7 +54,7 @@ public:
     static bool readLineTypeFile(const QString& path, QByteArray& data);
     /// Stages new entries and replacements, with patterns expressed in the unit currently
     /// selected; the latest wins.
-    void loadLineTypeEntries(const std::vector<LC_LineType>& entries);
+    void loadLineTypeEntries(const std::vector<LC_LineType>& entries, bool descriptionOnly = false);
     /// Whether entries wait for OK to join the drawing.
     bool hasPendingLineTypes() const;
     static void fillLinearUnitsCombobox(QComboBox* combobox);
@@ -137,11 +138,16 @@ private:
         RS2::Unit unit;
         // Whether the entry was chosen over a definition the drawing had.
         bool replaces;
+        bool descriptionOnly = false;
     };
     std::vector<PendingLineType> m_pendingLineTypes;
 
     void init();
     void loadLineTypesFromFile();
+    void newLineType();
+    void editLineType(const QTreeWidgetItem* item);
+    void updateEditEnabled() const;
+    bool isEditableItem(const QTreeWidgetItem* item) const;
     int pendingIndex(const QString& name) const;
     RS2::Unit selectedDrawingUnit() const;
     std::vector<LC_LineType> pendingLineTypesInUnit(RS2::Unit unit) const;

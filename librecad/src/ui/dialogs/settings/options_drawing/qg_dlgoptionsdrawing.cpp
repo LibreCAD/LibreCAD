@@ -50,6 +50,7 @@
 #include "lc_dimstylestreemodel.h"
 #include "lc_dimstyletovariablesmapper.h"
 #include "lc_dlgdimstylemanager.h"
+#include "lc_dlglinetypeeditor.h"
 #include "lc_dlgloadlinetypes.h"
 #include "lc_dlgnewcustomvariable.h"
 #include "lc_dlgnewdimstyle.h"
@@ -98,9 +99,19 @@ QG_DlgOptionsDrawing::QG_DlgOptionsDrawing(QWidget* parent)
     connectPointsTab();
     connectUserVarsTab();
 
+    const bool autoRaise = LC_GET_ONE_BOOL("Widgets", "DockWidgetsFlatIcons", true);
+    tbNew->setAutoRaise(autoRaise);
+    tbEdit->setAutoRaise(autoRaise);
+    tbLoad->setAutoRaise(autoRaise);
+    connect(tbNew, &QToolButton::clicked, this, &QG_DlgOptionsDrawing::newLineType);
+    connect(tbEdit, &QToolButton::clicked, this, [this] { editLineType(twLineTypes->currentItem()); });
     connect(tbLoad, &QToolButton::clicked, this, &QG_DlgOptionsDrawing::loadLineTypesFromFile);
+    connect(twLineTypes, &QTreeWidget::currentItemChanged, this,
+            &QG_DlgOptionsDrawing::updateEditEnabled);
+    connect(twLineTypes, &QTreeWidget::itemDoubleClicked, this, &QG_DlgOptionsDrawing::editLineType);
+    tbNew->setEnabled(false);
     tbLoad->setEnabled(false);
-    tbLoad->setAutoRaise(LC_GET_ONE_BOOL("Widgets", "DockWidgetsFlatIcons", true));
+    updateEditEnabled();
 
     tabWidget->setCurrentIndex(0);
     init();
@@ -1158,6 +1169,7 @@ void QG_DlgOptionsDrawing::setGraphic(RS_Graphic* g) {
         m_pendingLineTypes.clear();
     }
     m_graphic = g;
+    tbNew->setEnabled(m_graphic != nullptr);
     tbLoad->setEnabled(m_graphic != nullptr);
 
     if (m_graphic == nullptr) {
@@ -1291,6 +1303,63 @@ void QG_DlgOptionsDrawing::setupLineTypesTab() const {
     twLineTypes->expandAll();
     twLineTypes->resizeColumnToContents(0);
     twLineTypes->resizeColumnToContents(1);
+    updateEditEnabled();
+}
+
+bool QG_DlgOptionsDrawing::isEditableItem(const QTreeWidgetItem* item) const {
+    if (item == nullptr || item->parent() != twLineTypes->topLevelItem(0)) {
+        return false;
+    }
+    const QString name = item->data(0, Qt::UserRole).toString().trimmed();
+    return !name.isEmpty() && !LC_LineTypeList::isBuiltInName(name);
+}
+
+void QG_DlgOptionsDrawing::updateEditEnabled() const {
+    tbEdit->setEnabled(isEditableItem(twLineTypes->currentItem()));
+}
+
+void QG_DlgOptionsDrawing::newLineType() {
+    if (m_graphic == nullptr) {
+        return;
+    }
+    const RS2::Unit unit = selectedDrawingUnit();
+    const auto pending = pendingLineTypesInUnit(unit);
+    LC_DlgLineTypeEditor editor(this, &m_graphic->getLineTypeList(), pending, unit);
+    if (editor.exec() == QDialog::Accepted) {
+        loadLineTypeEntries({editor.result()});
+    }
+}
+
+void QG_DlgOptionsDrawing::editLineType(const QTreeWidgetItem* item) {
+    if (!isEditableItem(item) || m_graphic == nullptr) {
+        return;
+    }
+    const QString name = item->data(0, Qt::UserRole).toString();
+    const QString key = LC_LineTypeNames::foldName(name.trimmed());
+    const RS2::Unit unit = selectedDrawingUnit();
+    const auto pending = pendingLineTypesInUnit(unit);
+    const LC_LineType* entry = nullptr;
+    for (const LC_LineType& candidate : pending) {
+        if (candidate.key() == key) {
+            entry = &candidate;
+            break;
+        }
+    }
+    if (entry == nullptr) {
+        // A unit change leaves the drawing's own patterns as they are.
+        entry = m_graphic->getLineTypeList().find(name);
+        if (entry == nullptr) {
+            return;
+        }
+    }
+    LC_DlgLineTypeEditor editor(this, &m_graphic->getLineTypeList(), pending, unit, entry);
+    if (editor.exec() == QDialog::Accepted) {
+        const auto updated = editor.result();
+        const bool samePattern = updated.pattern == entry->pattern;
+        if (!samePattern || updated.description != entry->description) {
+            loadLineTypeEntries({updated}, samePattern);
+        }
+    }
 }
 
 bool QG_DlgOptionsDrawing::readLineTypeFile(const QString& path, QByteArray& data) {
@@ -1316,7 +1385,8 @@ int QG_DlgOptionsDrawing::pendingIndex(const QString& name) const {
     return -1;
 }
 
-void QG_DlgOptionsDrawing::loadLineTypeEntries(const std::vector<LC_LineType>& entries) {
+void QG_DlgOptionsDrawing::loadLineTypeEntries(const std::vector<LC_LineType>& entries,
+                                                bool descriptionOnly) {
     if (m_graphic == nullptr) {
         return;
     }
@@ -1326,11 +1396,14 @@ void QG_DlgOptionsDrawing::loadLineTypeEntries(const std::vector<LC_LineType>& e
         const bool replaces = m_graphic->findLineType(entry.name) != nullptr;
         const int index = pendingIndex(entry.name);
         if (index >= 0) {
-            // A later load of the same name replaces the pending one.
             PendingLineType& pending = m_pendingLineTypes[static_cast<std::size_t>(index)];
-            pending = {entry, unit, replaces || pending.replaces};
+            if (descriptionOnly) {
+                pending.entry.description = entry.description;
+            } else {
+                pending = {entry, unit, replaces || pending.replaces};
+            }
         } else {
-            m_pendingLineTypes.push_back({entry, unit, replaces});
+            m_pendingLineTypes.push_back({entry, unit, replaces, descriptionOnly && replaces});
         }
         if (firstLoadedKey.isEmpty()) {
             firstLoadedKey = entry.key();
@@ -1367,7 +1440,7 @@ std::vector<LC_LineType> QG_DlgOptionsDrawing::pendingLineTypesInUnit(const RS2:
     entries.reserve(m_pendingLineTypes.size());
     for (const PendingLineType& pending : m_pendingLineTypes) {
         entries.push_back(pending.entry);
-        if (pending.unit == unit) {
+        if (pending.unit == unit || pending.descriptionOnly) {
             continue;
         }
         // Always convert from the unit used by the chooser, even after repeated changes.
@@ -1823,8 +1896,9 @@ void QG_DlgOptionsDrawing::validate() {
 
     if (m_graphic != nullptr) {
         const auto lineTypes = pendingLineTypesInUnit(selectedDrawingUnit());
-        for (const LC_LineType& entry : lineTypes) {
-            if (entry.pattern.empty()) {
+        for (std::size_t i = 0; i < lineTypes.size(); ++i) {
+            const LC_LineType& entry = lineTypes[i];
+            if (entry.pattern.empty() && !m_pendingLineTypes[i].descriptionOnly) {
                 QMessageBox::warning(this, tr("Options"),
                                      tr("Line type '%1' is out of range in the selected drawing unit.")
                                          .arg(entry.name));
@@ -1845,9 +1919,12 @@ void QG_DlgOptionsDrawing::validate() {
         validateDimensionsTab();
         for (std::size_t i = 0; i < lineTypes.size(); ++i) {
             const LC_LineType& entry = lineTypes[i];
-            if (m_graphic->findLineType(entry.name) == nullptr) {
+            const auto& pending = m_pendingLineTypes[i];
+            if (pending.descriptionOnly) {
+                m_graphic->redefineLineType(entry.name, entry.pattern, entry.description, false);
+            } else if (m_graphic->findLineType(entry.name) == nullptr) {
                 m_graphic->addLineType(new LC_LineType(entry));
-            } else if (m_pendingLineTypes[i].replaces) {
+            } else if (pending.replaces) {
                 // The writer saves the table's definition over the record the
                 // drawing's file had, so the new definition survives a save.
                 m_graphic->redefineLineType(entry.name, entry.pattern, entry.description);

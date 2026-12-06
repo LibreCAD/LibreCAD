@@ -8440,6 +8440,7 @@ TEST_CASE("DXF ISO alias keeps its literal name instead of the family name",
 TEST_CASE("DXF complex linetype record travels through export opaque",
           "[dxf][roundtrip][filter][linetype][named]") {
   ensureSettings();
+  const bool editDescription = GENERATE(false, true);
   const std::string src = writeFixture("named_t8_src.dxf", kNamedR2000Fixture);
   const std::string out = tmpFile("named_t8_out.dxf");
   std::filesystem::remove(out);
@@ -8450,10 +8451,21 @@ TEST_CASE("DXF complex linetype record travels through export opaque",
     REQUIRE(filter.fileImport(graphic, QString::fromStdString(src),
                               RS2::FormatDXFRW));
   }
+  if (editDescription) {
+    const auto *entry = graphic.findLineType(QStringLiteral("VENDOR_CPLX"));
+    REQUIRE(entry != nullptr);
+    REQUIRE(graphic.redefineLineType(entry->name, entry->pattern,
+                                     QStringLiteral("Updated"), false));
+  }
   {
     RS_FilterDXFRW filter;
     REQUIRE(filter.fileExport(graphic, QString::fromStdString(out),
                               RS2::FormatDXFRW2000));
+  }
+
+  if (editDescription) {
+    CHECK(ltypeRecordGroupValues(out, "VENDOR_CPLX", "3") ==
+          std::vector<std::string>{"Updated"});
   }
 
   // Handles are minted afresh and 73/40 recomputed; the pattern and every
