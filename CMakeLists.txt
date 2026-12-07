@@ -1665,6 +1665,8 @@ set (SHARED_SOURCES
      librecad/src/ui/dialogs/settings/options_drawing/lc_dlgloadlinetypes.h
      librecad/src/ui/dialogs/settings/options_drawing/lc_dlglinetypeeditor.cpp
      librecad/src/ui/dialogs/settings/options_drawing/lc_dlglinetypeeditor.h
+     librecad/src/ui/dialogs/settings/options_drawing/lc_dlgexportlinetypes.cpp
+     librecad/src/ui/dialogs/settings/options_drawing/lc_dlgexportlinetypes.h
      librecad/src/ui/dialogs/settings/options_drawing/lg_dimzerosbox.cpp
      librecad/src/ui/dialogs/settings/options_drawing/lg_dimzerosbox.h
      librecad/src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp
@@ -2889,6 +2891,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgoptionsdrawingtests.cpp
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgloadlinetypes_tests.cpp
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlglinetypeeditor_tests.cpp
+        librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgexportlinetypes_tests.cpp
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_linetypestab_tests.cpp
         librecad/src/ui/dialogs/settings/options_widget/tests/lc_stylesheetoptiontests.cpp
         librecad/src/ui/dock_widgets/layers_tree/tests/lc_layertreewidget_tests.cpp
@@ -3603,6 +3606,7 @@ if (BUILD_TESTS)
         librecad/src/ui/dialogs/settings/dimstyles/dimstyle_manager/tests/lc_dlgdimstylemanager_linetype_tests.cpp
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgloadlinetypes_tests.cpp
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlglinetypeeditor_tests.cpp
+        librecad/src/ui/dialogs/settings/options_drawing/tests/lc_dlgexportlinetypes_tests.cpp
         librecad/src/ui/dialogs/settings/options_drawing/tests/lc_linetypestab_tests.cpp
         ${LIBRECAD_RES})
     set_target_properties(librecad_linetype_ui_tests PROPERTIES AUTORCC ON)

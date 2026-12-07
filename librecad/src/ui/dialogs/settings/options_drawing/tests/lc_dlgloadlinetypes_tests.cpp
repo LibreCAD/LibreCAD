@@ -21,6 +21,7 @@
 // new ones.
 
 #include <cmath>
+#include <utility>
 #include <vector>
 
 #include <catch2/catch_test_macros.hpp>
@@ -169,6 +170,39 @@ TEST_CASE("The file picker preserves the selected line type file's extension",
     REQUIRE(accepted);
     CHECK(QFileInfo(selected).fileName() == QStringLiteral("vendor.LIN"));
     CHECK(QFileInfo(selected).canonicalFilePath() == QFileInfo(path).canonicalFilePath());
+}
+
+TEST_CASE("The save picker returns the path chosen by the dialog",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const bool useQtDialog = LC_GET_ONE_BOOL("Defaults", "UseQtFileOpenDialog");
+    LC_SET_ONE("Defaults", "UseQtFileOpenDialog", true);
+
+    for (const auto& names : {std::pair{QStringLiteral("vendor.LIN"), QStringLiteral("vendor.LIN")},
+                              std::pair{QStringLiteral("vendor.txt"), QStringLiteral("vendor.txt")},
+                              std::pair{QStringLiteral("vendor"), QStringLiteral("vendor.lin")}}) {
+        QWidget parent;
+        const QString path = directory.filePath(names.first);
+        QTimer::singleShot(0, &parent, [&] {
+            auto* fileDialog = parent.findChild<QFileDialog*>();
+            if (fileDialog != nullptr) {
+                fileDialog->selectFile(path);
+                static_cast<QDialog*>(fileDialog)->accept();
+                if (fileDialog->isVisible()) {
+                    fileDialog->reject();
+                }
+            }
+        });
+        QString selected;
+        const bool accepted = LC_FileNameSelectionService::doObtainFileName(
+            &parent, selected, false, QStringLiteral("lin"), QStringLiteral("line_types"),
+            QString(), QStringLiteral("Export Line Types"), QStringLiteral("Line type file (*.%1)"));
+        CHECK(accepted);
+        CHECK(selected == directory.filePath(names.second));
+    }
+    LC_SET_ONE("Defaults", "UseQtFileOpenDialog", useQtDialog);
 }
 
 TEST_CASE("The load chooser displays file paths and diagnostics as literal text",
