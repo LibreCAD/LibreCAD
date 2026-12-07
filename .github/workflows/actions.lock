@@ -21,6 +21,9 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'jurplel/install-qt-action@v4.5.0'
         - 'microsoft/setup-msbuild@v2.0.0'
+    '.github/workflows/msix-stable-router.yml':
+        - 'actions/checkout@v4'
+        - 'microsoft/microsoft-store-apppublisher@cc9910a8d59f2eb55cbb83df0a3800cf3b5300e0'
     '.github/workflows/msix-store-submit.yml':
         - 'microsoft/microsoft-store-apppublisher@cc9910a8d59f2eb55cbb83df0a3800cf3b5300e0'
     '.github/workflows/run_pixi.yml':
@@ -30,6 +33,11 @@ workflows:
         - 'actions/checkout@v4.4.0'
         - 'actions/upload-artifact@v4.6.2'
 dependencies:
+    'actions/checkout@v4':
+        ref: 'v4'
+        commit: 'sha1-11d5960a326750d5838078e36cf38b85af677262'
+        owner_id: 44036562
+        repo_id: 197814629
     'actions/checkout@v4.4.0':
         ref: 'v4.4.0'
         commit: 'sha1-11d5960a326750d5838078e36cf38b85af677262'

@@ -26,6 +26,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - run: ruby scripts/test-msix-stable-router.rb
 
   test-store:
@@ -35,6 +37,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Test Store submission safeguards with mocked services
         run: |
           ruby scripts/tests/msix-store-eligibility-tests.rb
