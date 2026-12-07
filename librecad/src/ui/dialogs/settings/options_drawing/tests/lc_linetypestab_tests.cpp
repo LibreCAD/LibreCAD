@@ -16,6 +16,7 @@
 **
 **********************************************************************/
 
+#include <algorithm>
 #include <cmath>
 #include <utility>
 #include <vector>
@@ -49,6 +50,7 @@
 #include <QWidget>
 
 #include "lc_actiontestsupport.h"
+#include "lc_dlgexportlinetypes.h"
 #include "lc_dlglinetypeeditor.h"
 #include "lc_dlgloadlinetypes.h"
 #include "lc_linfile.h"
@@ -907,6 +909,33 @@ TEST_CASE("Editing a name-only line type stages only a changed description",
     CHECK_FALSE(entry->definitionReplaced);
 }
 
+TEST_CASE("Export leaves the destination untouched when no line types can be written",
+          "[gui][linetype][dialog]") {
+    QTemporaryDir dir;
+    REQUIRE(dir.isValid());
+    const QString existingPath = dir.filePath(QStringLiteral("existing.lin"));
+    QFile existing(existingPath);
+    REQUIRE(existing.open(QIODevice::WriteOnly));
+    REQUIRE(existing.write("old contents") == 12);
+    existing.close();
+    const std::vector<LC_LineType> entries{
+        pendingEntry(QStringLiteral("VENDOR_NAME_ONLY"), {}),
+    };
+    std::vector<LC_LinFile::Issue> issues;
+    CHECK(QG_DlgOptionsDrawing::writeLineTypeFile(existingPath, entries, &issues));
+    REQUIRE(issues.size() == 1);
+    CHECK(issues.front().name == QStringLiteral("VENDOR_NAME_ONLY"));
+    REQUIRE(existing.open(QIODevice::ReadOnly));
+    CHECK(existing.readAll() == QByteArray("old contents"));
+    existing.close();
+
+    const QString missingPath = dir.filePath(QStringLiteral("missing.lin"));
+    issues.clear();
+    CHECK(QG_DlgOptionsDrawing::writeLineTypeFile(missingPath, entries, &issues));
+    REQUIRE(issues.size() == 1);
+    CHECK_FALSE(QFile::exists(missingPath));
+}
+
 TEST_CASE("The tab lists its drawing rows and enables export while any exist",
           "[gui][linetype][dialog]") {
     (void)lc::test::application();
@@ -961,6 +990,10 @@ TEST_CASE("writeLineTypeFile writes the entries and reports what it leaves out",
                      QStringLiteral("Tab marks")),
         pendingEntry(QStringLiteral("VENDOR_DASHDOT"), {20.0, -5.0, 0.0, -5.0}),
     };
+    QFile existing(path);
+    REQUIRE(existing.open(QFile::WriteOnly));
+    REQUIRE(existing.write("old contents") == 12);
+    existing.close();
     std::vector<LC_LinFile::Issue> issues;
     REQUIRE(QG_DlgOptionsDrawing::writeLineTypeFile(path, entries, &issues));
     CHECK(issues.empty());
@@ -984,11 +1017,134 @@ TEST_CASE("writeLineTypeFile writes the entries and reports what it leaves out",
     CHECK(QG_DlgOptionsDrawing::writeLineTypeFile(badPath, withBadName, &badIssues));
     REQUIRE(badIssues.size() == 1);
     CHECK(badIssues.front().name.startsWith(QStringLiteral("VENDOR_BAD")));
-    QFile badFile(badPath);
-    REQUIRE(badFile.open(QFile::ReadOnly));
-    CHECK_FALSE(badFile.readAll().contains("VENDOR_BAD"));
-    badFile.close();
+    CHECK_FALSE(QFile::exists(badPath));
 
     CHECK_FALSE(QG_DlgOptionsDrawing::writeLineTypeFile(
         dir.filePath(QStringLiteral("missing/vendor.lin")), entries, nullptr));
+}
+
+TEST_CASE("Export warns only about written built-in names that cannot be loaded",
+          "[gui][linetype][dialog][export]") {
+    (void)lc::test::application();
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const QString path = directory.filePath(QStringLiteral("export.lin"));
+
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    addLineType(graphic, QStringLiteral("DASHED"), {10.0, -5.0});
+    std::vector<double> tooMany(258);
+    for (std::size_t i = 0; i < tooMany.size(); ++i) {
+        tooMany[i] = i % 2 == 0 ? 1.0 : -1.0;
+    }
+    addLineType(graphic, QStringLiteral("CENTER"), tooMany);
+    addLineType(graphic, QStringLiteral("VENDOR_TAB"), {3.0, -1.0});
+    for (const auto& item : std::vector<std::pair<QString, std::vector<double>>>{
+             {QStringLiteral("CENTER"), tooMany},
+             {QStringLiteral("VENDOR_TAB"), {3.0, -1.0}}}) {
+        LC_LineType* entry = graphic.findLineType(item.first);
+        REQUIRE(entry != nullptr);
+        entry->hasImportedRecord = true;
+        DRW_LType archived;
+        archived.name = item.first.toStdString();
+        archived.path = item.second;
+        DRW_LTypeSegment text;
+        text.shapeFlags = 2;
+        text.text = "GAS";
+        archived.segments = {text};
+        graphic.dwgAdvancedMetadata().addLineTypeName(archived);
+    }
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+
+    QString message;
+    QTimer driver;
+    QObject::connect(&driver, &QTimer::timeout, &dialog, [&] {
+        QWidget* modal = QApplication::activeModalWidget();
+        if (auto* chooser = qobject_cast<LC_DlgExportLineTypes*>(modal)) {
+            chooser->accept();
+        } else if (auto* fileDialog = qobject_cast<QFileDialog*>(modal)) {
+            fileDialog->selectFile(path);
+            static_cast<QDialog*>(fileDialog)->accept();
+        } else if (auto* box = qobject_cast<QMessageBox*>(modal)) {
+            message = box->text();
+            box->accept();
+        } else if (auto* unexpected = qobject_cast<QDialog*>(modal)) {
+            unexpected->reject();
+        }
+    });
+    const bool useQtDialog = LC_GET_ONE_BOOL("Defaults", "UseQtFileOpenDialog");
+    LC_SET_ONE("Defaults", "UseQtFileOpenDialog", true);
+    driver.start();
+    dialog.tbExport->click();
+    driver.stop();
+    LC_SET_ONE("Defaults", "UseQtFileOpenDialog", useQtDialog);
+
+    CHECK(message.contains(QStringLiteral("Line types exported: 2.")));
+    CHECK(message.contains(QStringLiteral("names are built in:\nDASHED\n\nText or shapes")));
+    CHECK(message.contains(QStringLiteral("line types:\nVENDOR_TAB\n\nLeft out:")));
+    CHECK(message.contains(QStringLiteral("CENTER:")));
+    QFile output(path);
+    REQUIRE(output.open(QFile::ReadOnly));
+    const QByteArray contents = output.readAll();
+    CHECK(contents.contains("*DASHED"));
+    CHECK(contents.contains("*VENDOR_TAB"));
+    CHECK_FALSE(contents.contains("*CENTER"));
+}
+
+TEST_CASE("Export detects archived complex line type elements that remain in the drawing",
+          "[gui][linetype][dialog]") {
+    (void)lc::test::application();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    const QString name = QStringLiteral("VENDOR_GAS");
+    addLineType(graphic, name, {20.0, -10.0});
+    LC_LineType* current = graphic.findLineType(name);
+    REQUIRE(current != nullptr);
+    current->hasImportedRecord = true;
+
+    DRW_LType archived;
+    archived.name = name.toStdString();
+    archived.path = {20.0, -10.0};
+    DRW_LTypeSegment dash;
+    dash.length = 20.0;
+    DRW_LTypeSegment text;
+    text.length = -10.0;
+    text.shapeFlags = 2;
+    text.text = "GAS";
+    archived.segments = {dash, text};
+    graphic.dwgAdvancedMetadata().addLineTypeName(archived);
+
+    QG_DlgOptionsDrawing dialog;
+    dialog.setGraphic(&graphic);
+    const auto isComplex = [&] {
+        const auto rows = dialog.drawingLineTypes();
+        const auto row = std::find_if(rows.begin(), rows.end(),
+                                      [&name](const LC_LineType& entry) { return entry.name == name; });
+        REQUIRE(row != rows.end());
+        return dialog.drawingLineTypeHasComplexElements(*row);
+    };
+    REQUIRE(isComplex());
+
+    SECTION("a description-only edit keeps the complex segment") {
+        dialog.loadLineTypeEntries({pendingEntry(name, {20.0, -10.0}, QStringLiteral("Updated"))}, true);
+        CHECK(isComplex());
+    }
+    SECTION("a staged replacement discards it even with unchanged dash lengths") {
+        dialog.loadLineTypeEntries({pendingEntry(name, {20.0, -10.0})});
+        CHECK_FALSE(isComplex());
+    }
+    SECTION("a replaced drawing definition discards it") {
+        current->definitionReplaced = true;
+        CHECK_FALSE(isComplex());
+    }
+    SECTION("changed drawing dash lengths discard it") {
+        current->pattern = {10.0, -5.0};
+        CHECK_FALSE(isComplex());
+    }
+    SECTION("ordinary archived dash segments are not complex") {
+        archived.segments[1].shapeFlags = 0;
+        graphic.dwgAdvancedMetadata().addLineTypeName(archived);
+        CHECK_FALSE(isComplex());
+    }
 }

@@ -28,6 +28,7 @@
 
 #include <QDir>
 #include <QFile>
+#include <QSaveFile>
 #include <QFont>
 #include <QListView>
 #include <QMenu>
@@ -1348,6 +1349,27 @@ std::vector<LC_LineType> QG_DlgOptionsDrawing::drawingLineTypes() const {
     return rows;
 }
 
+bool QG_DlgOptionsDrawing::drawingLineTypeHasComplexElements(const LC_LineType& entry) const {
+    if (m_graphic == nullptr) {
+        return false;
+    }
+    const int index = pendingIndex(entry.name);
+    if (index >= 0 && !m_pendingLineTypes[static_cast<std::size_t>(index)].descriptionOnly) {
+        return false;
+    }
+    const LC_LineType* current = m_graphic->findLineType(entry.name);
+    if (current == nullptr || !current->hasImportedRecord || current->definitionReplaced) {
+        return false;
+    }
+    const auto* source = m_graphic->dwgAdvancedMetadata().findLineTypeTableEntryByName(
+        current->name.toStdString());
+    if (source == nullptr || source->path != current->pattern) {
+        return false;
+    }
+    return std::any_of(source->segments.begin(), source->segments.end(),
+                       [](const DRW_LTypeSegment& segment) { return segment.shapeFlags != 0; });
+}
+
 void QG_DlgOptionsDrawing::newLineType() {
     if (m_graphic == nullptr) {
         return;
@@ -1411,11 +1433,14 @@ bool QG_DlgOptionsDrawing::writeLineTypeFile(const QString& path,
     // The file carries the drawing's values in its own unit; the reader asks
     // the unit when the file is loaded again.
     const QByteArray data = LC_LinFile::write(entries, issues);
-    QFile file(path);
-    if (!file.open(QFile::WriteOnly | QFile::Truncate)) {
+    if (data.isEmpty()) {
+        return true;
+    }
+    QSaveFile file(path);
+    if (!file.open(QFile::WriteOnly)) {
         return false;
     }
-    return file.write(data) == data.size();
+    return file.write(data) == data.size() && file.commit();
 }
 
 int QG_DlgOptionsDrawing::pendingIndex(const QString& name) const {
@@ -1554,6 +1579,50 @@ void QG_DlgOptionsDrawing::exportLineTypes() {
     }
     const int written = static_cast<int>(chosen.size()) - static_cast<int>(issues.size());
     QString message = tr("Line types exported: %1.").arg(written);
+    if (written == 0) {
+        message += QStringLiteral("\n") + tr("No file was written.");
+    }
+    QSet<int> skipped;
+    for (const LC_LinFile::Issue& issue : issues) {
+        skipped.insert(issue.line);
+    }
+    QStringList builtInNames;
+    QStringList complexNames;
+    int builtInCount = 0;
+    int complexCount = 0;
+    for (std::size_t i = 0; i < chosen.size(); ++i) {
+        if (skipped.contains(static_cast<int>(i) + 1)) {
+            continue;
+        }
+        if (LC_LineTypeList::isBuiltInName(chosen[i].name.trimmed())) {
+            ++builtInCount;
+            if (builtInNames.size() < 20) {
+                builtInNames << chosen[i].name;
+            }
+        }
+        if (drawingLineTypeHasComplexElements(chosen[i])) {
+            ++complexCount;
+            if (complexNames.size() < 20) {
+                complexNames << chosen[i].name;
+            }
+        }
+    }
+    if (builtInCount > 20) {
+        builtInNames << QStringLiteral("...");
+    }
+    if (!builtInNames.isEmpty()) {
+        message += QStringLiteral("\n\n") +
+                   tr("LibreCAD cannot load these exported line types because their names are built in:") +
+                   QStringLiteral("\n") + builtInNames.join(QStringLiteral("\n"));
+    }
+    if (complexCount > 20) {
+        complexNames << QStringLiteral("...");
+    }
+    if (!complexNames.isEmpty()) {
+        message += QStringLiteral("\n\n") +
+                   tr("Text or shapes were omitted from these exported line types:") +
+                   QStringLiteral("\n") + complexNames.join(QStringLiteral("\n"));
+    }
     if (!issues.empty()) {
         QStringList lines;
         const int shown = std::min(20, static_cast<int>(issues.size()));
@@ -1567,7 +1636,10 @@ void QG_DlgOptionsDrawing::exportLineTypes() {
         message += QStringLiteral("\n\n") + tr("Left out:") + QStringLiteral("\n") +
                    lines.join(QStringLiteral("\n"));
     }
-    QMessageBox::information(this, tr("Export Line Types"), message);
+    QMessageBox result(QMessageBox::Information, tr("Export Line Types"), message,
+                       QMessageBox::Ok, this);
+    result.setTextFormat(Qt::PlainText);
+    result.exec();
 }
 
 void QG_DlgOptionsDrawing::setupVariablesTab() const {

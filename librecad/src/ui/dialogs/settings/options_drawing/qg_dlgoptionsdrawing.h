@@ -53,12 +53,15 @@ public:
     void setGraphic(RS_Graphic* g);
     /// Reads a line type file; false when the file cannot be opened.
     static bool readLineTypeFile(const QString& path, QByteArray& data);
-    /// Writes the entries to a line type file; false when it cannot be written.
+    /// Writes exportable entries; leaves the file untouched if there are none.
+    /// Returns false when the file cannot be written.
     static bool writeLineTypeFile(const QString& path,
                                   const std::vector<LC_LineType>& entries,
                                   std::vector<LC_LinFile::Issue>* issues);
     /// The drawing's own line types, with pending definitions applied.
     std::vector<LC_LineType> drawingLineTypes() const;
+    /// Whether the definition still contains archived text or shape segments.
+    bool drawingLineTypeHasComplexElements(const LC_LineType& entry) const;
     /// Stages new entries and replacements, with patterns expressed in the unit currently
     /// selected; the latest wins.
     void loadLineTypeEntries(const std::vector<LC_LineType>& entries, bool descriptionOnly = false);
