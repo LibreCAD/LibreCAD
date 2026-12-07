@@ -3,6 +3,9 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/actions-lock-verify.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'github/gh-actions-lock@verify/v0.5.1'
     '.github/workflows/build-all.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
@@ -83,6 +86,11 @@ dependencies:
         commit: 'sha1-74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6'
         owner_id: 9919
         repo_id: 259445878
+    'github/gh-actions-lock@verify/v0.5.1':
+        ref: 'verify/v0.5.1'
+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
+        owner_id: 9919
+        repo_id: 1217640442
     'jurplel/install-qt-action@v4.5.0':
         ref: 'v4.5.0'
         commit: 'sha1-b344308e4483fc892e0d27b3cd1b173ebdd95f06'
