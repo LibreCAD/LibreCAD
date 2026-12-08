@@ -71,15 +71,6 @@ Ok to accept and start alignment.</source>
         <translation>Cliquez sur les options pour définir/supprimer, puis sur OK pour accepter et démarrer l&apos;alignement.</translation>
     </message>
     <message>
-        <source>If &apos;Keep original objects&apos; is checked,
-Align will copy rather than move the selected objects.
-If &apos;Specify base points first&apos; is checked,
-Align will prompt for the alignment points in the order
-first base, second base, first target, second target.</source>
-        <translation type="vanished">Si l&apos;option «&#xa0;Conserver les objets d&apos;origine&#xa0;» est cochée, Align copiera plutôt que de déplacer les objets sélectionnés.
-Si l&apos;option «&#xa0;Spécifier d&apos;abord les points de base&#xa0;» est cochée, Align demandera les points d&apos;alignement dans l&apos;ordre suivant&#xa0;: premier point de base, deuxième point de base, premier point cible, deuxième point cible.</translation>
-    </message>
-    <message>
         <location filename="../align/align.cpp" line="79"/>
         <source>first base point:</source>
         <translation>premier point de référence :</translation>
@@ -181,7 +172,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="78"/>
         <source>Line type</source>
-        <translation>Type de trait</translation>
+        <translation>Type de ligne</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="79"/>
@@ -358,7 +349,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="212"/>
         <source>POLYLINE</source>
-        <translation>LIGNE BRISÉE</translation>
+        <translation>POLYLIGNE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="213"/>
@@ -388,12 +379,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="232"/>
         <source>SPLINE</source>
-        <translation>CERCE</translation>
+        <translation>SPLINE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="235"/>
         <source>SPLINEPOINTS</source>
-        <translation>POINTS DE CERCE</translation>
+        <translation>POINTS DE SPLINE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="238"/>
@@ -403,7 +394,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="241"/>
         <source>DIMLEADER</source>
-        <translation>REPÈRE DE COTATION</translation>
+        <translation>COTE AVEC LIGNE DE REPÈRE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="244"/>
@@ -815,7 +806,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/divide.cpp" line="525"/>
         <source>POLYLINE</source>
-        <translation>POLYLINE</translation>
+        <translation>POLYLIGNE</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="526"/>
@@ -893,12 +884,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="133"/>
         <source>Breaks - Off</source>
-        <translation>Intervalles - Désactivé</translation>
+        <translation>Coupures - Désactivées</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="178"/>
         <source>&lt;i&gt;New&lt;/i&gt;</source>
-        <translation>translation 1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="209"/>
@@ -913,7 +904,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="245"/>
         <source>&lt;i&gt;&quot;New&quot;&lt;/i&gt;&lt;br&gt;Enter name&lt;br&gt;for a new layer&lt;br&gt;(if required?) to&lt;br&gt;draw ticks on.</source>
-        <translation>&quot;Nouveau&quot;. Entrez le nom d&apos;une nouvelle couche (si nécessaire) pour y dessiner les graduations.</translation>
+        <translation>&lt;i&gt;&quot;Nouveau&quot;&lt;/i&gt;&lt;br&gt;Entrez le nom&lt;br&gt;d&apos;un nouveau calque&lt;br&gt;(si nécessaire) sur&lt;br&gt;lequel dessiner les graduations.</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="250"/>
@@ -989,12 +980,12 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="117"/>
         <source>Dedendum (rel. to modulus)</source>
-        <translation>Déduction (par rapport au module)</translation>
+        <translation>Creux (par rapport au module)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="118"/>
         <source>Number of segments to draw (dedendum)</source>
-        <translation>Nombre de segments à dessiner (déduction)</translation>
+        <translation>Nombre de segments à dessiner (creux)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="119"/>
@@ -1280,13 +1271,13 @@ Utilisez les variables t ou x dans votre équation.</translation>
         <location filename="../plotequation/plotdialog.cpp" line="60"/>
         <source>Polyline</source>
         <comment>Plot Equation to generate RS_Polyline</comment>
-        <translation>Ligne brisée</translation>
+        <translation>Polyligne</translation>
     </message>
     <message>
         <location filename="../plotequation/plotdialog.cpp" line="61"/>
         <source>SplinePoints</source>
         <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
-        <translation>Points de cerce</translation>
+        <translation>Points de spline</translation>
     </message>
 </context>
 <context>

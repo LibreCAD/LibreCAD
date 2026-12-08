@@ -47,77 +47,16 @@
     </message>
 </context>
 <context>
-    <name>LC_AbstractActionDrawRectangle</name>
-    <message>
-        <source>To be created:</source>
-        <translation type="vanished">Создаваемый Объект:</translation>
-    </message>
-    <message>
-        <source>Rectangle</source>
-        <translation type="vanished">Прямоугольник</translation>
-    </message>
-    <message>
-        <source>Width:</source>
-        <translation type="vanished">Ширина:</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="vanished">Высота:</translation>
-    </message>
-    <message>
-        <source>Center:</source>
-        <translation type="vanished">Центр:</translation>
-    </message>
-    <message>
-        <source>Invalid Angle</source>
-        <translation type="vanished">Некорректный Угол</translation>
-    </message>
-    <message>
-        <source>Invalid radius</source>
-        <translation type="vanished">Некорректный радиус</translation>
-    </message>
-    <message>
-        <source>Invalid value</source>
-        <translation type="vanished">Некорректное значение</translation>
-    </message>
-    <message>
-        <source>Specify insertion point</source>
-        <translation type="vanished">Укажите точку вставки</translation>
-    </message>
-    <message>
-        <source>Specify angle</source>
-        <translation type="vanished">Укажите угол</translation>
-    </message>
-    <message>
-        <source>Specify size (width, height)</source>
-        <translation type="vanished">Укажите размер (ширина,высота)</translation>
-    </message>
-    <message>
-        <source>Specify corners type
-[str|round|bevels]</source>
-        <translation type="vanished">Укажите тип углов
-[str|round|bevels]</translation>
-    </message>
-    <message>
-        <source>Specify corner bevel length (x,y)</source>
-        <translation type="vanished">Укажите длину сторон фаски (x,y)</translation>
-    </message>
-    <message>
-        <source>Specify corner radius</source>
-        <translation type="vanished">Укажите радиус скругления</translation>
-    </message>
-    <message>
-        <source>Specify edges mode
-[both|hor|vert]</source>
-        <translation type="vanished">Укажите режим граней [both|hor|vert]</translation>
-    </message>
-</context>
-<context>
     <name>LC_AbstractActionWithPreview</name>
     <message>
         <location filename="../src/actions/drawing/lc_abstractactionwithpreview.cpp" line="644"/>
         <source> is not divided as it is locked.</source>
         <translation> не может быть разбит, так как он заблокирован.</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/lc_abstractactionwithpreview.cpp" line="652"/>
+        <source> is not divided as it is part of another entity.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/lc_abstractactionwithpreview.cpp" line="652"/>
@@ -277,7 +216,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimarc.cpp" line="191"/>
         <source>Specify dimension arc location</source>
-        <translation>Указать положение размерности дуги</translation>
+        <translation>Укажите положение размерной дуги</translation>
     </message>
 </context>
 <context>
@@ -285,12 +224,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimlinearbase.cpp" line="310"/>
         <source>Specify first extension line origin</source>
-        <translation>Укажите точку привязки первой размерной линии</translation>
+        <translation>Укажите начало первой выносной линии</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimlinearbase.cpp" line="300"/>
         <source>Specify second extension line origin</source>
-        <translation>Укажите точку привязки второй размерной линии</translation>
+        <translation>Укажите начало второй выносной линии</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimlinearbase.cpp" line="304"/>
@@ -355,73 +294,6 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimstyleapply.cpp" line="167"/>
         <source>Do not apply style override</source>
         <translation>Не применять переопределение стиля</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawArc2POptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Height of the arc (the distanсe between chord and top arc point)</source>
-        <translation type="vanished">Высота дуги (расстояние между хордой и верхней точкой дуги)</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="vanished">Высота:</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">Против часовой стрелке</translation>
-    </message>
-    <message>
-        <source>Pick angle from the drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>Radius of arc</source>
-        <translation type="vanished">Радиус дуги</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Радиус:</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">По часовой стрелке</translation>
-    </message>
-    <message>
-        <source>Central angle of the arc</source>
-        <translation type="vanished">Центральный угол дуги</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Центральный Угол:</translation>
-    </message>
-    <message>
-        <source>Length of the arc</source>
-        <translation type="vanished">Длина дуги</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Длина:</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">Измерить радиус на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick height from drawing</source>
-        <translation type="vanished">Измерить высоту на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">Измерить длину на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
     </message>
 </context>
 <context>
@@ -581,7 +453,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="549"/>
         <source>Specify end angle or [angle/chordlen]</source>
-        <translation>Укажите конечный угол или [угол/длину хорды]</translation>
+        <translation>Укажите конечный угол или [угол/хорда]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="549"/>
@@ -635,10 +507,6 @@ This block cannot be inserted.</source>
 </context>
 <context>
     <name>LC_ActionDrawBoundingBox</name>
-    <message>
-        <source>Select entities for bounding box (Enter to complete)</source>
-        <translation type="vanished">Выберите объекты для охватывающего прямоугольника  (Enter - завершает выбор)</translation>
-    </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_bounding_box.cpp" line="162"/>
         <source>Select entities for bounding box</source>
@@ -694,31 +562,6 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_center_mark.cpp" line="397"/>
         <source>Select circle, arc or ellipse</source>
         <translation>Выделите окружность, дугу или эллипс</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawCircle2PR</name>
-    <message>
-        <source>radius=%1 is too small for points selected
-distance between points=%2 is larger than diameter=%3</source>
-        <translation type="vanished">радиус=%1 слишком мал для выбранных точек
-расстояние между точками=%2 больше диаметра=%3</translation>
-    </message>
-    <message>
-        <source>Select from two possible circle centers</source>
-        <translation type="vanished">Выберите из двух возможных центров</translation>
-    </message>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">Укажите первую точку</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">Укажите вторую точку</translation>
-    </message>
-    <message>
-        <source>Select circle center</source>
-        <translation type="vanished">Укажите центр окружности</translation>
     </message>
 </context>
 <context>
@@ -874,7 +717,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_tangental_1entity_2points.cpp" line="449"/>
         <source>Specify a line/arc/circle</source>
-        <translation>Укажите прямую, дугу или окружность</translation>
+        <translation>Укажите линию, дугу или окружность</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_tangental_1entity_2points.cpp" line="452"/>
@@ -897,12 +740,12 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_tangental_2entities_1point.cpp" line="338"/>
         <source>Specify a line/arc/circle</source>
-        <translation>Укажите прямую, дугу или окружность</translation>
+        <translation>Укажите линию, дугу или окружность</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_tangental_2entities_1point.cpp" line="341"/>
         <source>Specify the another line/arc/circle</source>
-        <translation>Укажите вторую прямую, дугу или окружность</translation>
+        <translation>Укажите вторую линию, дугу или окружность</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_tangental_2entities_1point.cpp" line="344"/>
@@ -925,12 +768,12 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_tangental_2entities_radius.cpp" line="292"/>
         <source>Specify the first line/arc/circle</source>
-        <translation>Укажите первую прямую, дугу или окружность</translation>
+        <translation>Укажите первую линию, дугу или окружность</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_tangental_2entities_radius.cpp" line="295"/>
         <source>Specify the second line/arc/circle</source>
-        <translation>Укажите вторую прямую, дугу или окружность</translation>
+        <translation>Укажите вторую линию, дугу или окружность</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_tangental_2entities_radius.cpp" line="298"/>
@@ -948,12 +791,12 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_tangental_3entities.cpp" line="520"/>
         <source>Specify the first line/arc/circle</source>
-        <translation>Укажите первую прямую, дугу или окружность</translation>
+        <translation>Укажите первую линию, дугу или окружность</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_tangental_3entities.cpp" line="523"/>
         <source>Specify the second line/arc/circle</source>
-        <translation>Укажите вторую прямую, дугу или окружность</translation>
+        <translation>Укажите вторую линию, дугу или окружность</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_tangental_3entities.cpp" line="526"/>
@@ -967,28 +810,21 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
 </context>
 <context>
-    <name>LC_ActionDrawCross</name>
-    <message>
-        <source>Select circle, arc or ellipse</source>
-        <translation type="vanished">Выделите окружность, дугу или эллипс</translation>
-    </message>
-</context>
-<context>
     <name>LC_ActionDrawDimBaseline</name>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="416"/>
         <source>Select base linear/aligned dimension</source>
-        <translation>Выберите базовый линейный/выровненный размер</translation>
+        <translation>Выберите базовый линейный/параллельный размер</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="416"/>
         <source>Select distant extension point</source>
-        <translation>Выбрать дальную точку выноски</translation>
+        <translation>Выберите дальнюю точку выносной линии</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="419"/>
         <source>Specify second extension line origin</source>
-        <translation>Укажите точку привязки второй размерной линии</translation>
+        <translation>Укажите начало второй выносной линии</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="419"/>
@@ -1309,12 +1145,12 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="282"/>
         <source>Select first line</source>
-        <translation>Выделите первую прямую</translation>
+        <translation>Выделите первую линию</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="285"/>
         <source>Select second line</source>
-        <translation>Выделите вторую прямую</translation>
+        <translation>Выделите вторую линию</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="288"/>
@@ -1325,6 +1161,78 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="291"/>
         <source>Enter number of bisectors:</source>
         <translation>Укажите количество биссектрис:</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawLineDirect</name>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="350"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="510"/>
+        <source>Cannot open: draw at least one wall segment first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="371"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="551"/>
+        <source>Cannot place window: draw at least one wall segment first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="390"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="716"/>
+        <source>Cannot place door: draw at least one wall segment first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation type="unfinished">Невозможно отменить: достигнуто начало истории</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
+        <source>Specify first point</source>
+        <translation type="unfinished">Укажите первую точку</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
+        <source>Specify next point or type distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="797"/>
+        <source>Type opening width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="800"/>
+        <source>Click to choose marker side</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="803"/>
+        <source>Type window width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="806"/>
+        <source>Click to choose window direction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="809"/>
+        <source>Type door width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="812"/>
+        <source>Move to the swing side and desired hinge, then click</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
+        <source>Click near hinge end</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1411,148 +1319,6 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
 </context>
 <context>
-    <name>LC_ActionDrawLinePoints</name>
-    <message>
-        <source>Specify First Point</source>
-        <translation type="vanished">Укажите начальную точку</translation>
-    </message>
-    <message>
-        <source>Specify Second Point
-or [number|x|y|angle|p|edges|distance]</source>
-        <translation type="vanished">Укажите конечную точку или \n [number|x|y|angle|p|edges|distance]</translation>
-    </message>
-    <message>
-        <source>Specify Second Point
-or [number]</source>
-        <translation type="vanished">Укажите конечную точку точку или [number]</translation>
-    </message>
-    <message>
-        <source>Specify line direction
-[x|y|angle|p|distance]</source>
-        <translation type="vanished">Укажите режим направления прямой</translation>
-    </message>
-    <message>
-        <source>Specify line direction angle
-or [x|y|p|number|edges|distance]</source>
-        <translation type="vanished">Укажите угол прямой</translation>
-    </message>
-    <message>
-        <source>Specify edge points mode
-[none|start|end|both|distance]</source>
-        <translation type="vanished">Укажите режим конечных точек</translation>
-    </message>
-    <message>
-        <source>Specify fixed distance between points
-or[x|y|p|number|edges]</source>
-        <translation type="vanished">Укажите расстояние между точками</translation>
-    </message>
-    <message>
-        <source>Specify distance (%1)
-or [%2]</source>
-        <translation type="vanished">Укажите расстояние (%1)
-или [%2]&quot;)</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="vanished">X</translation>
-    </message>
-    <message>
-        <source>Back</source>
-        <translation type="vanished">Назад</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="vanished">Y</translation>
-    </message>
-    <message>
-        <source>Specify  distance (angle %1 deg)
-or [%2]</source>
-        <translation type="vanished">Укажите  дистанцию (угол %1 град.)
-или [%2]</translation>
-    </message>
-    <message>
-        <source>Specify points count</source>
-        <translation type="vanished">Укажите количество точек</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePolygon4</name>
-    <message>
-        <source>Specify second corner</source>
-        <translation type="vanished">Укажите вторую вершину</translation>
-    </message>
-    <message>
-        <source>Specify second tangent</source>
-        <translation type="vanished">Укажите вторую касательную</translation>
-    </message>
-    <message>
-        <source>Specify first corner</source>
-        <translation type="vanished">Укажите первую вершину</translation>
-    </message>
-    <message>
-        <source>Specify first tangent</source>
-        <translation type="vanished">Укажите первую касательную</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePolygonBase</name>
-    <message>
-        <source>Not a valid number. Try 1..9999</source>
-        <translation type="vanished">Недопустимое число вне диапазона 1..9999</translation>
-    </message>
-    <message>
-        <source>Invalid value of rounding radius</source>
-        <translation type="vanished">Недопустимое значение радиуса скругления</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Enter number:</source>
-        <translation type="vanished">Введите число вершин:</translation>
-    </message>
-    <message>
-        <source>Enter rounding radius:</source>
-        <translation type="vanished">Укажите радиус скругления:</translation>
-    </message>
-    <message>
-        <source>Specify center</source>
-        <translation type="vanished">Укажите центр</translation>
-    </message>
-    <message>
-        <source>To be created:</source>
-        <translation type="vanished">Создаваемый Объект:</translation>
-    </message>
-    <message>
-        <source>Center:</source>
-        <translation type="vanished">Центр:</translation>
-    </message>
-    <message>
-        <source>Start angle:</source>
-        <translation type="vanished">Начальный угол:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Радиус:</translation>
-    </message>
-    <message>
-        <source>Radius Inner:</source>
-        <translation type="vanished">Радиус вписаный:</translation>
-    </message>
-    <message>
-        <source>Polygon</source>
-        <translation type="vanished">Многоугольник</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePolygonCenTan</name>
-    <message>
-        <source>Specify a tangent</source>
-        <translation type="vanished">Укажите касательную</translation>
-    </message>
-</context>
-<context>
     <name>LC_ActionDrawLinePolygonCenterCorner</name>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_center_corner.cpp" line="41"/>
@@ -1609,17 +1375,13 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="74"/>
         <source>Resulting line is too short</source>
-        <translation>Результирующая прямая слишком короткая</translation>
+        <translation>Результирующая линия слишком короткая</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="180"/>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="400"/>
         <source>line</source>
         <translation>line</translation>
-    </message>
-    <message>
-        <source>fixed</source>
-        <translation type="obsolete">Зафиксировать</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="184"/>
@@ -1787,61 +1549,6 @@ or [%2]</source>
     </message>
 </context>
 <context>
-    <name>LC_ActionDrawLineToPerspectivePoint</name>
-    <message>
-        <source>Resulting line is too short</source>
-        <translation type="vanished">Результирующая прямая слишком короткая</translation>
-    </message>
-    <message>
-        <source>line</source>
-        <translation type="vanished">линия</translation>
-    </message>
-    <message>
-        <source>x</source>
-        <translation type="vanished">x</translation>
-    </message>
-    <message>
-        <source>y</source>
-        <translation type="vanished">y</translation>
-    </message>
-    <message>
-        <source>point</source>
-        <translation type="vanished">point</translation>
-    </message>
-    <message>
-        <source>free</source>
-        <translation type="vanished">free</translation>
-    </message>
-    <message>
-        <source>Invalid radiant point number.</source>
-        <translation type="vanished">Недопустимый индекс центральной точки.</translation>
-    </message>
-    <message>
-        <source>Specify start point</source>
-        <translation type="vanished">Укажите начальную точку</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">Укажите вторую точку</translation>
-    </message>
-    <message>
-        <source>Specify radiant point position</source>
-        <translation type="vanished">Укажите позицию центральной точки</translation>
-    </message>
-    <message>
-        <source>Specify line length</source>
-        <translation type="vanished">Укажите длину</translation>
-    </message>
-    <message>
-        <source>Specify line length type [%1|%2|%3|%4|%5]</source>
-        <translation type="obsolete">Укажите тип длины </translation>
-    </message>
-    <message>
-        <source>Specify number of radiant point to use [1-4]</source>
-        <translation type="vanished">Укажите номер активируемой центральной точки [1-4]</translation>
-    </message>
-</context>
-<context>
     <name>LC_ActionDrawMText</name>
     <message>
         <location filename="../src/actions/drawing/draw/text/lc_action_draw_mtext.cpp" line="194"/>
@@ -1852,29 +1559,6 @@ or [%2]</source>
         <location filename="../src/actions/drawing/draw/text/lc_action_draw_mtext.cpp" line="198"/>
         <source>Enter text:</source>
         <translation>Введите текст:</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawMidLine</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Select first entity</source>
-        <translation type="vanished">Выберите первый объект</translation>
-    </message>
-    <message>
-        <source>Select second entity</source>
-        <translation type="vanished">Выберите второй объект</translation>
-    </message>
-    <message>
-        <source>Alternate endpoints</source>
-        <translation type="vanished">Использовать другие концы объектов</translation>
-    </message>
-    <message>
-        <source>Enter offset value</source>
-        <translation type="vanished">Укажите значение смещения</translation>
     </message>
 </context>
 <context>
@@ -1999,21 +1683,21 @@ or [%2]</source>
         <source>Specify Second Point
 or [number|x|y|angle|p|edges|distance]</source>
         <translation>Укажите вторую точку
-или [number|x|y|angle|p|edges|distance]</translation>
+или [number|x|y|угол|p|edges|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="586"/>
         <source>Specify Second Point
 or [number]</source>
         <translation>Укажите вторую точку
-или [number]</translation>
+или [число]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="590"/>
         <source>Specify line direction
 [x|y|angle|p|distance]</source>
         <translation>Укажите направление линии
-[x|y|angle|p|distance]</translation>
+[x|y|угол|p|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="593"/>
@@ -2260,12 +1944,12 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_2points.cpp" line="310"/>
         <source>Specify point 1 snap [corner|mid-vert|mid-hor|middle]</source>
-        <translation>Укажите режим привязки первой точку [corner|mid-vert|mid-hor|middle]</translation>
+        <translation>Укажите режим привязки первой точки [corner|mid-vert|mid-hor|middle]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_2points.cpp" line="313"/>
         <source>Specify point 2 snap [corner|mid-vert|mid-hor|middle]</source>
-        <translation>Укажите режим привязки второй точку [corner|mid-vert|mid-hor|middle]</translation>
+        <translation>Укажите режим привязки второй точки [corner|mid-vert|mid-hor|middle]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_2points.cpp" line="316"/>
@@ -2409,7 +2093,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_slice_divide.cpp" line="238"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_slice_divide.cpp" line="248"/>
@@ -2435,6 +2119,11 @@ or [%2]</source>
 <context>
     <name>LC_ActionDrawSpline</name>
     <message>
+        <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="150"/>
+        <source>Cannot finalize spline: at least %1 control points required.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="240"/>
         <source>Specify first control point</source>
         <translation>Укажите первую контрольную точку</translation>
@@ -2448,6 +2137,11 @@ or [%2]</source>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="255"/>
         <source>Specify next control point</source>
         <translation>Укажите следующую контрольную точку</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="273"/>
+        <source>Cannot close spline: at least %1 control points required.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="309"/>
@@ -2586,12 +2280,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="597"/>
         <source>&amp;Window Zoom</source>
-        <translation>&amp;Увеличение окна</translation>
+        <translation>Показать &amp;рамкой</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="338"/>
         <source>Zoom &amp;Panning</source>
-        <translation>Масштабирование &amp;Панорамирование</translation>
+        <translation>&amp;Панорамирование</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="246"/>
@@ -2752,32 +2446,32 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="222"/>
         <source>Angle From Line</source>
-        <translation>Угол от Прямой</translation>
+        <translation>Угол от линии</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="223"/>
         <source>Orthogonal From Line</source>
-        <translation>Ортогональ от прямой</translation>
+        <translation>Ортогональ от линии</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="224"/>
         <source>From Point To Line</source>
-        <translation>От точки к прямой</translation>
+        <translation>От точки к линии</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="227"/>
         <source>Slice/Divide Line</source>
-        <translation>Поделить Прямую</translation>
+        <translation>Разделить линию</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="228"/>
         <source>Slice/Divide Circle</source>
-        <translation>Поделить Окружность</translation>
+        <translation>Разделить окружность</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="236"/>
         <source>Line of Points</source>
-        <translation>Прямая Точек</translation>
+        <translation>Линия точек</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="261"/>
@@ -2908,7 +2602,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="328"/>
         <source>&amp;Trim segments</source>
-        <translation>&amp;Подогнать отрезки</translation>
+        <translation>&amp;Обрезать сегменты</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="329"/>
@@ -2918,7 +2612,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="339"/>
         <source>&amp;MText</source>
-        <translation>&amp;Текст по строкам</translation>
+        <translation>&amp;Многострочный текст</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="340"/>
@@ -2968,7 +2662,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="357"/>
         <source>&amp;Leader</source>
-        <translation>П&amp;олка-выноска</translation>
+        <translation>&amp;Выноска</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="378"/>
@@ -2998,7 +2692,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="284"/>
         <source>&amp;2 Points, Length</source>
-        <translation>Дуга 2 Tочки, Длина дуги</translation>
+        <translation>&amp;Дуга: 2 точки, длина дуги</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="80"/>
@@ -3007,23 +2701,19 @@ or [%2]</source>
         <translation>Ассистент Относительной Точки</translation>
     </message>
     <message>
-        <source>Parameters of relative point assitant</source>
-        <translation type="vanished">Параметры Ассистента Относительной Точки</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="225"/>
         <source>Centerline</source>
-        <translation>Центральная линия</translation>
+        <translation>Осевая линия</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="226"/>
         <source>Center Mark</source>
-        <translation>Центральная Метка</translation>
+        <translation>Маркер центра</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="285"/>
         <source>&amp;2 Points, Height</source>
-        <translation>Дуга 2 Tочки, Высота</translation>
+        <translation>Ду&amp;га: 2 точки, высота</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="331"/>
@@ -3043,17 +2733,17 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="386"/>
         <source>Rotate T&amp;wo</source>
-        <translation>Вращени&amp;е по двум</translation>
+        <translation>Поворот по &amp;двум</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="387"/>
         <source>&amp;Properties</source>
-        <translation>&amp;Характеристики</translation>
+        <translation>&amp;Свойства</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="388"/>
         <source>&amp;Trim</source>
-        <translation>Подо&amp;гнать</translation>
+        <translation>&amp;Обрезать</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="390"/>
@@ -3068,7 +2758,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="393"/>
         <source>&amp;Stretch</source>
-        <translation>&amp;Вытянуть</translation>
+        <translation>&amp;Растянуть</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="394"/>
@@ -3118,7 +2808,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="472"/>
         <source>Add Guiding Line</source>
-        <translation>Добавить Опорную Прямую</translation>
+        <translation>Добавить опорную линию</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="473"/>
@@ -3138,7 +2828,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="586"/>
         <source>An&amp;gle between two lines</source>
-        <translation>&amp;Угол между двумя прямыми</translation>
+        <translation>&amp;Угол между двумя линиями</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="588"/>
@@ -3183,7 +2873,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="282"/>
         <source>&amp;2 Points, Angle</source>
-        <translation>Дуга 2 Tочки, Угол</translation>
+        <translation>Дуга: 2 точки, &amp;угол</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="283"/>
@@ -3253,7 +2943,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="400"/>
         <source>Line Join</source>
-        <translation>Соединить прямые</translation>
+        <translation>Соединить линии</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="401"/>
@@ -3283,7 +2973,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="416"/>
         <source>&amp;Pick Pen From Entity</source>
-        <translation>Выбрать Перо из Oбъекта</translation>
+        <translation>&amp;Выбрать перо из объекта</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="417"/>
@@ -3332,10 +3022,6 @@ or [%2]</source>
         <translation>Подсказка команды</translation>
     </message>
     <message>
-        <source>Snap on grid</source>
-        <translation type="vanished">К сетке</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="449"/>
         <source>Snap Middle Manual</source>
         <translation>К середине вручную</translation>
@@ -3343,7 +3029,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="455"/>
         <source>Snap on Endpoints</source>
-        <translation>К конечным точками</translation>
+        <translation>К конечным точкам</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="456"/>
@@ -3369,10 +3055,6 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="460"/>
         <source>Snap Intersection</source>
         <translation>К точкам пересечения</translation>
-    </message>
-    <message>
-        <source>Relative Angle</source>
-        <translation type="obsolete">Относительный угол</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="525"/>
@@ -3442,7 +3124,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="591"/>
         <source>Ang&amp;le between 3 points</source>
-        <translation>Угол между 3-мя Tочками</translation>
+        <translation>Уго&amp;л между 3 точками</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="604"/>
@@ -3462,17 +3144,17 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="608"/>
         <source>&amp;Isometric Left Grid</source>
-        <translation>Изметрическая сетка (Левая)</translation>
+        <translation>&amp;Изометрическая сетка (левая)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="609"/>
         <source>&amp;Isometric Top Grid</source>
-        <translation>Изметрическая сетка (Сверху)</translation>
+        <translation>Изо&amp;метрическая сетка (сверху)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="610"/>
         <source>&amp;Isometric Right Grid</source>
-        <translation>Изметрическая сетка (Правая)</translation>
+        <translation>Изометри&amp;ческая сетка (правая)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="621"/>
@@ -3575,11 +3257,6 @@ or [%2]</source>
         <translation>Отменить &amp;выделение</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="910"/>
-        <source>Ctrl+K</source>
-        <translation>Ctrl+K</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="745"/>
         <source>Invert Selection</source>
         <translation>Инвертировать выделение</translation>
@@ -3602,12 +3279,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="720"/>
         <source>Zoom &amp;In</source>
-        <translation>&amp;Приблизить</translation>
+        <translation>&amp;Увеличить</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="721"/>
         <source>Zoom &amp;Out</source>
-        <translation>&amp;Отдалить</translation>
+        <translation>У&amp;меньшить</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="722"/>
@@ -3695,12 +3372,6 @@ or [%2]</source>
         <translation>&amp;Сетка</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="927"/>
-        <source>Ctrl+G</source>
-        <comment>Toggle Grid</comment>
-        <translation>Ctrl+G</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="603"/>
         <source>&amp;Draft</source>
         <translation>&amp;Черновик</translation>
@@ -3709,12 +3380,6 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="606"/>
         <source>&amp;Statusbar</source>
         <translation>С&amp;трока состояния</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="930"/>
-        <source>Ctrl+I</source>
-        <comment>Hide Statusbar</comment>
-        <translation>Ctrl+I</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="715"/>
@@ -3844,12 +3509,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="67"/>
         <source>Line</source>
-        <translation>ПРЯМАЯ</translation>
+        <translation>ЛИНИЯ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="67"/>
         <source>Line drawing commands</source>
-        <translation>Команды создания прямых</translation>
+        <translation>Команды создания линий</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="68"/>
@@ -3961,14 +3626,6 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="79"/>
         <source>Additional Snaps</source>
         <translation>Дополнительный привязки</translation>
-    </message>
-    <message>
-        <source>Entering relative position</source>
-        <translation type="vanished">Ввод относительной точки</translation>
-    </message>
-    <message>
-        <source>Relative Point</source>
-        <translation type="vanished">Относительная точка</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="81"/>
@@ -4086,9 +3743,14 @@ or [%2]</source>
         <translation>Многоу&amp;гольник (Касат, Касат)</translation>
     </message>
     <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="222"/>
+        <source>Draw Fast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="229"/>
         <source>Radiant Line</source>
-        <translation>Лучистая прямая</translation>
+        <translation>Лучистая линия</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="237"/>
@@ -4163,7 +3825,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="302"/>
         <source>&amp;Explode spline to lines</source>
-        <translation>Прямые из сплайна</translation>
+        <translation>&amp;Разбить сплайн на отрезки</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="303"/>
@@ -4208,7 +3870,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="389"/>
         <source>Tr&amp;im Two</source>
-        <translation>&amp;Подогнать по двум</translation>
+        <translation>Обрезать &amp;два</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="391"/>
@@ -4271,18 +3933,6 @@ or [%2]</source>
         <translation>К сетке</translation>
     </message>
     <message>
-        <source>Add guiding line</source>
-        <translation type="vanished">Добавить опорную прямую</translation>
-    </message>
-    <message>
-        <source>Add guiding circle</source>
-        <translation type="vanished">Добавить опрорную окружность</translation>
-    </message>
-    <message>
-        <source>Add guiding point</source>
-        <translation type="vanished">Добавить опорную точку</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="534"/>
         <source>To WCS</source>
         <translation>К Мировой Системе Координат</translation>
@@ -4313,6 +3963,11 @@ or [%2]</source>
         <translation>Восстановить Рабочее Пространство</translation>
     </message>
     <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="568"/>
+        <source>Polar Snap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="572"/>
         <source>Move to Bottom</source>
         <translation>На Задний план</translation>
@@ -4336,6 +3991,11 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="600"/>
         <source>&amp;Main Menu</source>
         <translation>Главное меню</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="683"/>
+        <source>Open Legacy LibreCAD DXF (UTF-8)...</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="693"/>
@@ -4425,7 +4085,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="762"/>
         <source>&amp;Dimension Styles</source>
-        <translation>Стили Размеров</translation>
+        <translation>&amp;Размерные стили</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="772"/>
@@ -4476,12 +4136,6 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="754"/>
         <source>&amp;Selection Pointer</source>
         <translation>&amp;Указатель</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="929"/>
-        <source>Ctrl+D</source>
-        <comment>Toggle Draft Mode</comment>
-        <translation>Ctrl+D</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="194"/>
@@ -4563,6 +4217,11 @@ or [%2]</source>
         <source>Save A&amp;ll...</source>
         <translation>Сохранить &amp;Все...</translation>
     </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="392"/>
+        <source>Batch Trim</source>
+        <translation>Обрезать несколько объектов</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionFileExportMakerCam</name>
@@ -4571,23 +4230,30 @@ or [%2]</source>
         <source>Export as</source>
         <translation>Экспортировать как</translation>
     </message>
+    <message>
+        <location filename="../src/actions/file/lc_actionfileexportmakercam.cpp" line="112"/>
+        <source>Cannot write the file
+%1
+Please check the filename and permissions.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionInfo3PointsAngle</name>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="143"/>
         <source>Select first edge point of angle</source>
-        <translation>Укажите первую точку первой прямой угла</translation>
+        <translation>Укажите первую точку первой стороны угла</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="147"/>
         <source>Select second (intersection) point of angle</source>
-        <translation>Укажите точку вершины угла (пересечение прямых)</translation>
+        <translation>Укажите точку вершины угла (пересечение линий)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="151"/>
         <source>Select second edge point of angle</source>
-        <translation>Укажите вторую точку второй прямой угла</translation>
+        <translation>Укажите вторую точку второй стороны угла</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="192"/>
@@ -4617,14 +4283,15 @@ or [%2]</source>
         <source>Angle: %1
 Complementary: %2
 Supplementary: %3
-Alternative: %4
+Explementary angle: %4
 Start Edge Point: (%5 , %6)
 Intersection Point :(%7, %8)
 End Edge Point: (%9 , %10)</source>
+        <extracomment>%2 completes a right angle with %1; %3 a straight angle; %4 a full turn. Preserve the numbered placeholders.</extracomment>
         <translation>Угол: %1
-Дополнительный: %2
-Смежный: %3
-Выпуклый: %4
+Дополнение до прямого угла: %2
+Дополнение до развёрнутого угла: %3
+Сопряжённый угол: %4
 Начальная точка: (%5 , %6)
 Точка пересечения :(%7, %8)
 Конечная точка: (%9 , %10)</translation>
@@ -4643,17 +4310,20 @@ End Edge Point: (%9 , %10)</source>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="209"/>
         <source>Complementary:</source>
-        <translation>Дополнительный:</translation>
+        <extracomment>Complementary angle: right angle minus the measured angle (pi/2 - angle).</extracomment>
+        <translation>Дополнение до прямого угла:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="210"/>
         <source>Supplementary:</source>
-        <translation>Смежный:</translation>
+        <extracomment>Supplementary angle: straight angle minus the measured angle (pi - angle).</extracomment>
+        <translation>Дополнение до развёрнутого угла:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="211"/>
-        <source>Alternative: </source>
-        <translation>Сопряженный:</translation>
+        <source>Explementary angle: </source>
+        <extracomment>Completes one full turn with the measured angle (2*pi - angle).</extracomment>
+        <translation>Сопряжённый угол:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="213"/>
@@ -4691,10 +4361,10 @@ Polar: (%4 &lt; %5)
 Point On Entity: (%6 , %7)
 Point: (%8 , %9)</source>
         <translation>Расстояние: %1
-Картезианские: (%2 , %3)
+Декартовы: (%2 , %3)
 Полярные: (%4 &lt; %5)
-Точка в объекте: (%6 , %7)
-Точка: (%8 , %9)&quot;</translation>
+Точка на объекте: (%6 , %7)
+Точка: (%8 , %9)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_action_info_dist_point_to_entity.cpp" line="301"/>
@@ -4832,7 +4502,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="139"/>
         <source>Lines are parallel</source>
-        <translation>Прямые параллельны</translation>
+        <translation>Линии параллельны</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="159"/>
@@ -4850,19 +4520,22 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="161"/>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="319"/>
         <source>Complementary:</source>
-        <translation>Дополнительный:</translation>
+        <extracomment>Complementary angle: right angle minus the measured angle (pi/2 - angle).</extracomment>
+        <translation>Дополнение до прямого угла:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="162"/>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="320"/>
         <source>Supplementary:</source>
-        <translation>Смежный:</translation>
+        <extracomment>Supplementary angle: straight angle minus the measured angle (pi - angle).</extracomment>
+        <translation>Дополнение до развёрнутого угла:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="163"/>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="321"/>
-        <source>Alternative: </source>
-        <translation>Сопряженный:</translation>
+        <source>Explementary angle: </source>
+        <extracomment>Completes one full turn with the measured angle (2*pi - angle).</extracomment>
+        <translation>Сопряжённый угол:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="164"/>
@@ -4873,32 +4546,32 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="165"/>
         <source>Line 1 Angle:</source>
-        <translation>Угол прямой 1:</translation>
+        <translation>Угол линии 1:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="166"/>
         <source>Line 2 Angle:</source>
-        <translation>Угол прямой 2:</translation>
+        <translation>Угол линии 2:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="288"/>
         <source>Select first edge point of angle</source>
-        <translation>Укажите первую точку первой прямой угла</translation>
+        <translation>Укажите первую точку первой стороны угла</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="288"/>
         <source>Select first line/Pick Supplementary</source>
-        <translation>Выбрать первую прямую /Выбрать Смежный</translation>
+        <translation>Выберите первую линию / смежный угол</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="288"/>
         <source>Pick from line</source>
-        <translation>Выбрать угол прямой</translation>
+        <translation>Выбрать угол линии</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="292"/>
         <source>Select second (intersection) point of angle</source>
-        <translation>Укажите точку вершины угла (пересечение прямых)</translation>
+        <translation>Укажите точку вершины угла (пересечение линий)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="292"/>
@@ -4908,7 +4581,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="296"/>
         <source>Select second edge point of angle</source>
-        <translation>Укажите вторую точку второй прямой угла</translation>
+        <translation>Укажите вторую точку второй стороны угла</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="296"/>
@@ -4919,7 +4592,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="300"/>
         <source>Specify second line</source>
-        <translation>Укажите вторую прямую</translation>
+        <translation>Укажите вторую линию</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="300"/>
@@ -5188,10 +4861,6 @@ Point: (%8 , %9)</source>
         <translation>Кликните мышью или Enter для подтвержения выравнивания</translation>
     </message>
     <message>
-        <source>Select entities to align (Enter to complete)</source>
-        <translation type="vanished">Выберите объекты для выравнивания </translation>
-    </message>
-    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align.cpp" line="276"/>
         <source>Select entities to align</source>
         <translation>Выберите объекты для выравнивания</translation>
@@ -5333,7 +5002,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_attributes.cpp" line="71"/>
         <source>Select to modify attributes</source>
-        <translation>Выберите объекты для изменения аттрибутов</translation>
+        <translation>Выберите объекты для изменения атрибутов</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_attributes.cpp" line="72"/>
@@ -5343,7 +5012,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_attributes.cpp" line="72"/>
         <source>Modify attributes immediately after selecting</source>
-        <translation>Изменить аттрибуты сразу после выделения</translation>
+        <translation>Изменить атрибуты сразу после выделения</translation>
     </message>
 </context>
 <context>
@@ -5382,17 +5051,17 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="253"/>
         <source>Selected lines are parallel</source>
-        <translation>Выбраные прямые параллельны</translation>
+        <translation>Выбранные линии параллельны</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="257"/>
         <source>Selected lines are not children of the same polyline</source>
-        <translation>Выбраные прямые не принадлежат одной ломаной</translation>
+        <translation>Выбранные линии не принадлежат одной ломаной</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="261"/>
         <source>Both selected entities should be lines</source>
-        <translation>Оба выбраных объекта должны быть прямыми</translation>
+        <translation>Оба выбранных объекта должны быть линиями</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="265"/>
@@ -5429,6 +5098,11 @@ Point: (%8 , %9)</source>
 <context>
     <name>LC_ActionModifyBreakDivide</name>
     <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="181"/>
+        <source>The selected segment is the whole entity - with &quot;Remove selected&quot; off there is nothing to remove.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="151"/>
         <source>Invalid entity selected - no segments between intersections to break/divide.</source>
         <translation>Выбран неподходящий объект - нет сегментов между пересечениями с другими объектами</translation>
@@ -5436,7 +5110,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="248"/>
         <source>Break/Divide Line</source>
-        <translation>Разделение Прямой по пересечениям</translation>
+        <translation>Разделение линии по пересечениям</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="249"/>
@@ -5662,12 +5336,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_gap.cpp" line="459"/>
         <source>Select line</source>
-        <translation>Выберите прямую</translation>
+        <translation>Выберите линию</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_gap.cpp" line="459"/>
         <source>Use Alternative Line Endpoint</source>
-        <translation>Использовать другой конец прямой</translation>
+        <translation>Использовать другой конец линии</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_gap.cpp" line="463"/>
@@ -5685,7 +5359,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="132"/>
         <source>Lines are parallel</source>
-        <translation>Прямые параллельны</translation>
+        <translation>Линии параллельны</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="135"/>
@@ -5696,32 +5370,32 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="188"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="240"/>
         <source>No line selected</source>
-        <translation>Нет выбранной прямой</translation>
+        <translation>Нет выбранной линии</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="210"/>
         <source>Lines are parallel, can&apos;t merge</source>
-        <translation>Прямые параллельны, объединить нельзя</translation>
+        <translation>Линии параллельны, объединить нельзя</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="215"/>
         <source>Lines already intersects, can&apos;t merge</source>
-        <translation>Прямый уже пересекаются, нечего объединять</translation>
+        <translation>Линии уже пересекаются, объединить нельзя</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="836"/>
         <source>Select first line</source>
-        <translation>Выделите первую прямую</translation>
+        <translation>Выделите первую линию</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="839"/>
         <source>Select second line</source>
-        <translation>Выделите вторую прямую</translation>
+        <translation>Выделите вторую линию</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="842"/>
         <source>Select part of first line that should remain after trim</source>
-        <translation>Выберите часть первой прямой которая должна остаться после отсечения</translation>
+        <translation>Выберите часть первой линии, которая должна остаться после обрезки</translation>
     </message>
 </context>
 <context>
@@ -5744,12 +5418,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_mirror.cpp" line="151"/>
         <source>Line From:</source>
-        <translation>Начало прямой:</translation>
+        <translation>Начало линии:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_mirror.cpp" line="152"/>
         <source>Line To:</source>
-        <translation>Конец прямой:</translation>
+        <translation>Конец линии:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_mirror.cpp" line="251"/>
@@ -5764,7 +5438,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_mirror.cpp" line="258"/>
         <source>Specify mirror line</source>
-        <translation>Выберите прямую которая будет осью симметрии</translation>
+        <translation>Выберите линию, которая будет осью симметрии</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_mirror.cpp" line="258"/>
@@ -5815,6 +5489,11 @@ Point: (%8 , %9)</source>
         <translation>Создать копию</translation>
     </message>
     <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="218"/>
+        <source>Finish</source>
+        <translation type="unfinished">Закончить</translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="216"/>
         <source>Select to move</source>
         <translation>Выберите объекты для перемещения</translation>
@@ -5836,7 +5515,7 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="124"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="153"/>
         <source>Moving with rotation</source>
-        <translation>Сдвиг с поворотом</translation>
+        <translation>Перемещение с поворотом</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move_rotate.cpp" line="124"/>
@@ -5900,6 +5579,135 @@ Point: (%8 , %9)</source>
 <context>
     <name>LC_ActionModifyOffset</name>
     <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="109"/>
+        <source>hidden or locked</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="111"/>
+        <source>the current layer is missing, frozen or locked</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="113"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="128"/>
+        <source>nothing is left at this distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="115"/>
+        <source>too complex to preview; a click offsets it in full</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="115"/>
+        <source>the offset is too complex</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="117"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="152"/>
+        <source>it cannot be offset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="136"/>
+        <source>it has no length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="138"/>
+        <source>it is unbounded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="140"/>
+        <source>it has elliptic segments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="142"/>
+        <source>its offset would cross itself, which polylines do not support yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="144"/>
+        <source>it runs over itself</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="146"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="171"/>
+        <source>the distance is not valid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="148"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="157"/>
+        <source>the point does not show which side to offset to</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="154"/>
+        <source>it does not lie in the drawing plane</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="159"/>
+        <source>the curve does not move, or has a point where its direction cannot be found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="161"/>
+        <source>the curve has a gap or a corner the offset cannot join</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="164"/>
+        <source>the distance meets the curve&apos;s radius of curvature where that cannot be resolved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="166"/>
+        <source>the offset touches itself where it cannot be trimmed reliably</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="169"/>
+        <source>the offset cannot be fitted within the tolerance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="174"/>
+        <source>the offset could not be made</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="258"/>
+        <source>%1 of %2 selected entities could not be offset: %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="264"/>
+        <source>Only %1 of %2 copies fit, since nothing is left at a larger distance; the original was kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="269"/>
+        <source>%1 selected entities got fewer than %2 copies, since nothing is left at a larger distance; their originals were kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="275"/>
+        <source>Only %1 of %2 copies were made: %3; the original was kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="281"/>
+        <source>%1 selected entities got fewer than %2 copies: %3; their originals were kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="144"/>
         <source>Offset</source>
         <translation>Смещение</translation>
@@ -5910,24 +5718,25 @@ Point: (%8 , %9)</source>
         <translation>Расстояние:</translation>
     </message>
     <message>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="237"/>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="244"/>
-        <source>Specify direction of offset</source>
-        <translation>Укажите направление смещения</translation>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="436"/>
+        <source>Not a valid expression</source>
+        <translation type="unfinished">Недопустимое выражение</translation>
     </message>
     <message>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="240"/>
-        <source>Specify reference point for direction of offset</source>
-        <translation>Задайте базовую точку для направленя смещения</translation>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="523"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="531"/>
+        <source>Specify direction of offset, or enter distance &lt;%1&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="253"/>
-        <source>Select line, polyline, ellipse, circle or arc to create offset</source>
-        <translation>Выберите прямую, ломаную, эллипс, круг или дугу для создания смещения</translation>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="527"/>
+        <source>Specify reference point for direction of offset, or enter distance &lt;%1&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Select line, polyline, circle or arc to create offset</source>
-        <translation type="vanished">Выберите прямаю, ломаную, круг или дугу для создания смещения</translation>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="540"/>
+        <source>Select entities to offset</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="254"/>
@@ -6041,12 +5850,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="711"/>
         <source>Specify rotation center</source>
-        <translation>Укажите центр вращения</translation>
+        <translation>Укажите центр поворота</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="714"/>
         <source>Specify target point to rotate to</source>
-        <translation>Укажите целевую точку вращения</translation>
+        <translation>Укажите целевую точку поворота</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="717"/>
@@ -6059,7 +5868,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate_twice.cpp" line="145"/>
         <source>Rotating Twice</source>
-        <translation>Двойное вращение</translation>
+        <translation>Двойной поворот</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate_twice.cpp" line="146"/>
@@ -6084,7 +5893,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate_twice.cpp" line="214"/>
         <source>Select for two axis rotation</source>
-        <translation>Выберите объекты для вращения</translation>
+        <translation>Выберите объекты для поворота вокруг двух центров</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate_twice.cpp" line="215"/>
@@ -6333,7 +6142,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim_amount.cpp" line="207"/>
         <source>The chosen Entity is not an atomic entity or cannot be trimmed.</source>
-        <translation>Выбранный объект не является элементарным объектом или его невозможно подогнать.</translation>
+        <translation>Выбранный объект не является элементарным объектом или не может быть обрезан.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim_amount.cpp" line="232"/>
@@ -6343,7 +6152,45 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim_amount.cpp" line="267"/>
         <source>Select line/arc to trim OR enter length value:</source>
-        <translation>Выберите прямую/дугу для подгонки ИЛИ укажите значение длины</translation>
+        <translation>Выберите линию/дугу для обрезки ИЛИ укажите значение длины:</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionModifyTrimBatch</name>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="127"/>
+        <source>Removed</source>
+        <translation>Удалено</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="127"/>
+        <source>Trim Batch</source>
+        <translation>Обрезать несколько объектов</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="169"/>
+        <source>Trimmed %1 entities, removed %2 pieces (%3 undetermined kept)</source>
+        <translation>Обрезано объектов: %1, удалено частей: %2 (%3 оставлено, так как сторону определить не удалось)</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="212"/>
+        <source>Select entities to trim</source>
+        <translation>Выберите объекты для обрезки</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="218"/>
+        <source>Select limiting entity</source>
+        <translation>Выберите ограничивающий объект</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="221"/>
+        <source>Specify the side to keep</source>
+        <translation>Укажите сохраняемую сторону</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="84"/>
+        <source>None of the selected entities crosses the limit</source>
+        <translation>Ни один из выбранных объектов не пересекает ограничивающий объект</translation>
     </message>
 </context>
 <context>
@@ -6351,7 +6198,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/action_options/lc_action_options_properties_filler_base.cpp" line="294"/>
         <source>Snap Distance</source>
-        <translation>Дистанция привязки:</translation>
+        <translation>Расстояние привязки</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/lc_action_options_properties_filler_base.cpp" line="294"/>
@@ -6611,7 +6458,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="195"/>
         <source>At least two segments of polyline should be between selected points.</source>
-        <translation>Как минимум два сегмента ломаной должны быть между выбраными точками</translation>
+        <translation>Как минимум два сегмента ломаной должны быть между выбранными точками</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="213"/>
@@ -6696,7 +6543,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_trim.cpp" line="188"/>
         <source>Specify polyline to trim</source>
-        <translation>Укажите ломаную для подгонки</translation>
+        <translation>Укажите ломаную для обрезки</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_trim.cpp" line="191"/>
@@ -7262,10 +7109,6 @@ Some error occurred during XML generation.</source>
         <translation>Сочетание клавиш создает потенциальные конфликты. &lt;a href=\&quot;show\&quot;&gt;Посмотреть.&lt;/a&gt;</translation>
     </message>
     <message>
-        <source>Key sequence has potential conflicts. &lt;a href=&quot;#conflicts&quot;&gt;Show.&lt;/a&gt;</source>
-        <translation type="vanished">Сочетание клавиш создает потенциальные конфликты. &lt;a href=\&quot;#conflicts\&quot;&gt;Посмотреть.&lt;/a&gt;</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="409"/>
         <source>Some mappings are modified.
 Are you sure you are going to discard changes?</source>
@@ -7390,13 +7233,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_filler.cpp" line="51"/>
         <source>Current attributes</source>
-        <translation>С текущими аттрибутами</translation>
+        <translation>С текущими атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_filler.cpp" line="52"/>
         <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones</source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов. </translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_filler.cpp" line="61"/>
@@ -7419,13 +7261,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_widget.ui" line="46"/>
         <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones. </source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов. </translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_widget.ui" line="49"/>
         <source>Use Current Attributes</source>
-        <translation>С текущими &amp;аттрибутами</translation>
+        <translation>С текущими &amp;атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_widget.ui" line="56"/>
@@ -7642,7 +7483,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/components/status_bar/lc_anglesbasiswidget.ui" line="96"/>
         <source>Zero base angle relative to the current user coordinate system. 0.0 is 3pm.</source>
-        <translation>Угол на котором расположен базовый нулевой угол базиса, в градусах. Значение 0 - нулевой угол на 15 часов, 90 - на 12 часов. 180 - нулевой угол на 9 часов.</translation>
+        <translation>Базовый нулевой угол относительно текущей пользовательской системы координат. Значение 0 — направление на 15 часов, 90 — на 12 часов, 180 — на 9 часов.</translation>
     </message>
     <message>
         <location filename="../src/ui/components/status_bar/lc_anglesbasiswidget.ui" line="105"/>
@@ -7943,7 +7784,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="256"/>
         <source>Pick diameter value from the drawing</source>
-        <translation>Измерить угловую длину на чертеже</translation>
+        <translation>Измерить диаметр на чертеже</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="282"/>
@@ -7958,7 +7799,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="311"/>
         <source>Pick arc length value from the drawing</source>
-        <translation>Измерить угол на чертеже</translation>
+        <translation>Измерить длину дуги на чертеже</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="337"/>
@@ -8163,12 +8004,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_bevel_options_widget.ui" line="59"/>
         <source>Check to trim both entities to the bevel</source>
-        <translation>Установите, чтобы подогнать два объекта к фаске</translation>
+        <translation>Установите, чтобы обрезать оба объекта по фаске</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_bevel_options_widget.ui" line="62"/>
         <source>Trim</source>
-        <translation>Подогнать</translation>
+        <translation>Обрезать</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_bevel_options_widget.ui" line="85"/>
@@ -8426,11 +8267,6 @@ Are you sure you are going to discard changes?</source>
         <translation>Форма</translation>
     </message>
     <message>
-        <source>If checked, segements between intersection points will be removed. If unchecked - the entitiy will be divided in intersection points. </source>
-        <translation type="obsolete">Если выбрано, то сегменты определенные точками пересечения будут удаляться.
-Иначе. объект будет разделен в точках пересечения.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/action_options/modify/lc_break_divide_options_widget.ui" line="45"/>
         <source>If checked, segments between intersection points will be removed. If unchecked - the entitiy will be divided in intersection points. </source>
         <translation>Если выбрано, то сегменты определенные точками пересечения будут удаляться.
@@ -8463,7 +8299,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_line_options_filler.cpp" line="30"/>
         <source>Offset of line&apos;s length from original lines</source>
-        <translation>Смещение конца центральной прямой от линии, соединяющей вершины оригинальных прямых</translation>
+        <translation>Смещение конца осевой линии от линии, соединяющей вершины исходных линий</translation>
     </message>
 </context>
 <context>
@@ -8481,7 +8317,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_line_options_widget.ui" line="39"/>
         <source>Offset of line&apos;s length from original lines </source>
-        <translation>Смещение конца центральной прямой от линии, соединяющей вершины оригинальных прямых</translation>
+        <translation>Смещение конца осевой линии от линии, соединяющей вершины исходных линий </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_center_line_options_widget.ui" line="46"/>
@@ -8623,74 +8459,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/action_options/misc/lc_center_mark_options_widget.ui" line="241"/>
         <source>Pick angle from drawing</source>
         <translation>Измерить угол на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>LC_CircleByArcOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>If checked, original arc will be removed</source>
-        <translation type="vanished">Оставлять или заменять оригинальную дугу</translation>
-    </message>
-    <message>
-        <source>Replace arc</source>
-        <translation type="vanished">Заменить дугу</translation>
-    </message>
-    <message>
-        <source>Layer to which created circle should be placed</source>
-        <translation type="vanished">Слой, в который нужно поместить созданную окружность</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>layer</comment>
-        <translation type="vanished">Активный</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>layer</comment>
-        <translation type="vanished">Cлой дуги</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>pen</comment>
-        <translation type="vanished">Активное</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>pen</comment>
-        <translation type="vanished">Оригинальное</translation>
-    </message>
-    <message>
-        <source>Original Resolved</source>
-        <comment>pen</comment>
-        <translation type="vanished">Оригинальное Результирующее</translation>
-    </message>
-    <message>
-        <source>Pick offset value from drawing</source>
-        <translation type="vanished">Измерить смещение на чертеже</translation>
-    </message>
-    <message>
-        <source>Pen:</source>
-        <translation type="vanished">Перо:</translation>
-    </message>
-    <message>
-        <source>Pen to apply to created circle</source>
-        <translation type="vanished">Перо которое нужно применить к создаваемой окружности</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">Слой:</translation>
-    </message>
-    <message>
-        <source>Delta of circle&apos;s radius to arc&apos;s radius</source>
-        <translation type="vanished">Разница между радиусом оригинальной дуги и создаваемой окружности </translation>
-    </message>
-    <message>
-        <source>Radius Shift:</source>
-        <translation type="vanished">Смещение радиуса:</translation>
     </message>
 </context>
 <context>
@@ -8991,69 +8759,6 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_CrossOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>X:</source>
-        <translation type="vanished">X:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Type</source>
-        <translation type="vanished">Тип размера:</translation>
-    </message>
-    <message>
-        <source>Horizontal dimension of cross</source>
-        <translation type="vanished">Размер перекрестья по горизонтали</translation>
-    </message>
-    <message>
-        <source>Pick X value from drawing</source>
-        <translation type="vanished">Измерить значение X на чертеже</translation>
-    </message>
-    <message>
-        <source>Defines how to apply dimensions of cross</source>
-        <translation type="vanished">Опряделяет как трактовать заданые размеры</translation>
-    </message>
-    <message>
-        <source>Extension</source>
-        <translation type="vanished">Расширение</translation>
-    </message>
-    <message>
-        <source>Total Length</source>
-        <translation type="vanished">Полная длина</translation>
-    </message>
-    <message>
-        <source>Percent</source>
-        <translation type="vanished">Проценты</translation>
-    </message>
-    <message>
-        <source>Pick Y value from drawing</source>
-        <translation type="vanished">Измерить значение Y на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>Vertical dimension of the cross</source>
-        <translation type="vanished">Размер перекрестья по вертикали</translation>
-    </message>
-    <message>
-        <source>Rotation angle for cross around center</source>
-        <translation type="vanished">Угол поворота перекрестья относительно центра</translation>
-    </message>
-    <message>
-        <source>Y:</source>
-        <translation type="vanished">Y:</translation>
-    </message>
-</context>
-<context>
     <name>LC_DeviceOptions</name>
     <message>
         <location filename="../src/ui/dialogs/settings/options_device/lc_deviceoptions.ui" line="14"/>
@@ -9209,7 +8914,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/lc_dimstyleitem.cpp" line="111"/>
         <source>Leader and Tolerance</source>
-        <translation>Сноска и точность</translation>
+        <translation>Выноска и допуски</translation>
     </message>
 </context>
 <context>
@@ -9237,7 +8942,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/support/lc_dimstylepreviewpanel.ui" line="90"/>
         <source>Zoom Pan</source>
-        <translation>Позиционировать</translation>
+        <translation>Панорамирование</translation>
     </message>
 </context>
 <context>
@@ -9245,48 +8950,48 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="104"/>
         <source>Dimension Styles Export Error</source>
-        <translation>Ошибка Экспорта Стиля Размеров</translation>
+        <translation>Ошибка экспорта размерных стилей</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="105"/>
         <source>Can&apos;t open provided file for writing - check that provided location is writable. Dimension styles were not exported.</source>
-        <translation>Невозможно открыть указанный файл для записи - проверьте что запись разрешена. Стили размеров не были экспортированы.</translation>
+        <translation>Невозможно открыть указанный файл для записи - проверьте что запись разрешена. Размерные стили не были экспортированы.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="114"/>
         <source>Dimension Styles Export</source>
-        <translation>Экспорт Стиля Размеров</translation>
+        <translation>Экспорт размерных стилей</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="114"/>
         <source>Dimensions Styles were exported.</source>
-        <translation>Стили Размеров были экспортированы успешно.</translation>
+        <translation>Размерные стили экспортированы.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="125"/>
         <source>Dimension Styles Import Error</source>
-        <translation>Ошибка Импорта Стилей Размеров</translation>
+        <translation>Ошибка импорта размерных стилей</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="127"/>
         <source>Can&apos;t open provided file for reading. Dimension styles were not imported.</source>
-        <translation>Невозможно открыть указанный файл для чтения - проверьте что он доступен для записи. Стили размеров не были импортированы.</translation>
+        <translation>Невозможно открыть указанный файл для чтения. Размерные стили не были импортированы.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="133"/>
         <source>Unexpected error during dimension styles parsing. Message:</source>
-        <translation>Возникла неожиданная ошибка во время импорта стилей размеров. Сообщение:</translation>
+        <translation>Возникла неожиданная ошибка во время импорта размерных стилей. Сообщение:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="137"/>
         <source>Unexpected format of file, it does not contains LibreCAD dimension styles.</source>
-        <translation>Неизвестыный формат файла, он не содержит стили размеров LibreCAD.</translation>
+        <translation>Неизвестный формат файла: он не содержит размерных стилей LibreCAD.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="143"/>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="175"/>
         <source>Dimension Styles Import</source>
-        <translation>Импорт Стиля Размеров</translation>
+        <translation>Импорт размерных стилей</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="143"/>
@@ -9296,22 +9001,22 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="175"/>
         <source>Dimension styles were imported.</source>
-        <translation>Стили Размеров были импортированы успешно.</translation>
+        <translation>Размерные стили импортированы.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="183"/>
         <source>Import Dimension Styles</source>
-        <translation>Импорт Стилей Размеров</translation>
+        <translation>Импорт размерных стилей</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="183"/>
         <source>Export Dimension Styles</source>
-        <translation>Экспорт Стилей Размеров</translation>
+        <translation>Экспорт размерных стилей</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="184"/>
         <source>LibreCAD dimension styles file (*.%1)</source>
-        <translation>Файл стилей размеров LibreCAD (*.%1)</translation>
+        <translation>Файл размерных стилей LibreCAD (*.%1)</translation>
     </message>
 </context>
 <context>
@@ -10722,6 +10427,21 @@ Are you sure you are going to discard changes?</source>
         <translation>Размер</translation>
     </message>
     <message>
+        <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="175"/>
+        <source>Measured value:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="182"/>
+        <source>Unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="183"/>
+        <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="209"/>
         <source>Layer</source>
         <translation>Слой</translation>
@@ -10739,12 +10459,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="274"/>
         <source>Select dimension style</source>
-        <translation>Выделить текущий стиль размера</translation>
+        <translation>Выбрать размерный стиль</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="301"/>
         <source>Override entity&apos;s style</source>
-        <translation>Переопределить Стиль объекта размер </translation>
+        <translation>Переопределить стиль объекта</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="318"/>
@@ -10779,7 +10499,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="404"/>
         <source>Style Info</source>
-        <translation>Cтиль размера</translation>
+        <translation>Сведения о стиле</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="418"/>
@@ -10806,7 +10526,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="457"/>
         <source>Indicates whether style is overriden for specific entity (and so is unique for it).</source>
-        <translation>Указывает, переопределен ли стиль размер для этого объекта размер или же используется общий стиль.</translation>
+        <translation>Указывает, переопределён ли стиль для этого объекта (и, следовательно, уникален для него).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="499"/>
@@ -10892,7 +10612,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="163"/>
         <source>Aligned Dimension</source>
-        <translation>Выравненный размер</translation>
+        <translation>Параллельный размер</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="169"/>
@@ -10938,17 +10658,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="465"/>
         <source>New Dimension Style Override - </source>
-        <translation>Создание Переопределенного Стиля Размера - </translation>
+        <translation>Новое переопределение размерного стиля - </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="515"/>
         <source>Edit Dimension Style Override - </source>
-        <translation>Редактирование Переопределенного Стиля Размера - </translation>
+        <translation>Редактирование переопределения размерного стиля - </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="527"/>
         <source>View Dimension Style - </source>
-        <translation>Просмотр Стиля Размера - </translation>
+        <translation>Просмотр размерного стиля - </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="580"/>
@@ -11053,7 +10773,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="181"/>
         <source>Line Properties</source>
-        <translation>Свойства Прямой</translation>
+        <translation>Свойства линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="187"/>
@@ -11078,7 +10798,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="211"/>
         <source>Polyline Properties</source>
-        <translation>Свойства Кривой</translation>
+        <translation>Свойства ломаной</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="217"/>
@@ -11103,7 +10823,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="241"/>
         <source>Insert Properties</source>
-        <translation>Свойка Вставки</translation>
+        <translation>Свойства вставки</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="247"/>
@@ -11113,7 +10833,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="253"/>
         <source>MText Properties</source>
-        <translation>Свойства MText</translation>
+        <translation>Свойства многострочного текста</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="259"/>
@@ -11385,7 +11105,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.ui" line="139"/>
         <source>CTRL</source>
-        <translation>СTRL</translation>
+        <translation>CTRL</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.ui" line="146"/>
@@ -11460,7 +11180,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="110"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="111"/>
@@ -11525,7 +11245,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="123"/>
         <source>Dimension Aligned</source>
-        <translation>Выравненный размер</translation>
+        <translation>Параллельный размер</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="124"/>
@@ -11637,10 +11357,6 @@ Are you sure you are going to discard changes?</source>
         <translation>Восстанавливать вид при одиночном клике на строке таблицы</translation>
     </message>
     <message>
-        <source>If checked, the column with details of view&apos;s coordinate system will be show.</source>
-        <translation type="vanished">Если выбрано, будет показана колонка с деталями системы координат вида</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="85"/>
         <source>If checked, type of grid for saved view will be shown.</source>
         <translation>Если выбрано, будет показана колонка с типом сетки сохраненного вида</translation>
@@ -11666,10 +11382,6 @@ Are you sure you are going to discard changes?</source>
         <translation>Показывать колонку детелей системы координат</translation>
     </message>
     <message>
-        <source>If checked, type of grid for saved view will be shown</source>
-        <translation type="vanished">Если выбрано, будет показана колонка с типом сетки сохраненного вида</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="88"/>
         <source>Grid Type icon column</source>
         <translation>Показывать столбец с типом сетки</translation>
@@ -11678,10 +11390,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="58"/>
         <source>Type icon column</source>
         <translation>Показвать колонку с иконкой типа</translation>
-    </message>
-    <message>
-        <source>If checked, the column with details of view&apos;s coordinate system will be show</source>
-        <translation type="vanished">Если выбрано, будет показана колонка с деталями системы координат вида</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="55"/>
@@ -11709,10 +11417,6 @@ Are you sure you are going to discard changes?</source>
         <translation>Если выбрано, то будет показана колонка деталей.</translation>
     </message>
     <message>
-        <source>VIew Details column</source>
-        <translation type="vanished">Показывать колонку деталей</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="105"/>
         <source>If selected, grid lines will be drawn</source>
         <translation>Если выбрано, сетка будет отрисовываться</translation>
@@ -11726,14 +11430,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="141"/>
         <source>Operations</source>
         <translation>Операции</translation>
-    </message>
-    <message>
-        <source>On double-click on table item</source>
-        <translation type="vanished">При двойном щелчке мышью на элементе таблицы</translation>
-    </message>
-    <message>
-        <source>Defines which action should be performed on double click on view item of the table. </source>
-        <translation type="vanished">Определяет, какое действие должно быть выполнено по двойному щелчку мышью на строке вида в таблице.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="158"/>
@@ -11762,10 +11458,6 @@ Are you sure you are going to discard changes?</source>
 Иначе, вид должен быть восстановлен явно через вызов меню или нажатие на кнопку.</translation>
     </message>
     <message>
-        <source>Restore view on single click by table item</source>
-        <translation type="vanished">Восстанавливать вид при одиночном клике на строке таблицы</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="95"/>
         <source>If show, tooltip with additional information about view will be shown for table item.</source>
         <translation>Если выбрано, при наведении на строку таблицы видов будет показана подсказка с деталями вида. </translation>
@@ -11775,11 +11467,6 @@ Are you sure you are going to discard changes?</source>
         <source>If checked and during creation the view with entered name already exists, it will be updated by new position. Otherwise, unique name of new view will be required.</source>
         <translation>Если выбрано в во время создания вида будет введено имя существующего вида, то 
 позиция существующего вида будет обновлена. Иначе, для создания нового вида будет требоваться уникальное имя вида.</translation>
-    </message>
-    <message>
-        <source>If selected, confirmation dialog will be shown on removal of the view. Otherwise, view will be removed silently. </source>
-        <translation type="vanished">Если выбранно,перед удаленеим будет показан диалог для подтверждения удаления.
-Иначе, вид будет удален немедленно. </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="29"/>
@@ -11818,7 +11505,7 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.cpp" line="142"/>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.cpp" line="146"/>
         <source>New Dimension Style</source>
-        <translation>Новый Стиль Размерностей</translation>
+        <translation>Новый размерный стиль</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="20"/>
@@ -11828,7 +11515,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="30"/>
         <source>Defines which type of dimensions are controlled by this style.</source>
-        <translation>Определяет к каким типам разменростей будет применяться этот стиль.</translation>
+        <translation>Определяет, к каким типам размеров будет применяться этот стиль.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="34"/>
@@ -11863,7 +11550,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="64"/>
         <source>Leader And Tolerances</source>
-        <translation>Выносок и точностей</translation>
+        <translation>Выносок и допусков</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="95"/>
@@ -11873,7 +11560,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="105"/>
         <source>Existing dimension style which new style is based on</source>
-        <translation>Существующий базовый стиль размера, на основании которого будет создан новый стиль (все свойства стиля будут скопированы из базового)</translation>
+        <translation>Существующий базовый размерный стиль, на основании которого будет создан новый стиль (все свойства стиля будут скопированы из базового)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="112"/>
@@ -11883,7 +11570,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="128"/>
         <source>Name of new dimension style</source>
-        <translation>Имя нового стиля размеров</translation>
+        <translation>Имя нового размерного стиля</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.cpp" line="142"/>
@@ -11893,7 +11580,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.cpp" line="146"/>
         <source>Provided name of dimension style (%1) is not unique! Please enter another one.</source>
-        <translation>Указанное имя стиля размера (%1) не уникально, стиль с таким именем уже существует. Укажите другое имя.</translation>
+        <translation>Указанное имя размерного стиля (%1) не уникально, стиль с таким именем уже существует. Укажите другое имя.</translation>
     </message>
 </context>
 <context>
@@ -12090,10 +11777,6 @@ Are you sure you are going to discard changes?</source>
         <translation>Вид при отсутствии выделения</translation>
     </message>
     <message>
-        <source>Select sections that in should be shown properties sheet if there are no entities are selected</source>
-        <translation type="vanished">Выбор секций, которые будут показаны если на чертеже нет выделенных объектов.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="125"/>
         <source>Grid settings for drawing view</source>
         <translation>Настройки сетки чертежа</translation>
@@ -12142,14 +11825,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="138"/>
         <source>Active Pen</source>
         <translation>Текущее перо</translation>
-    </message>
-    <message>
-        <source>Paper format and margins for printing</source>
-        <translation type="vanished">Настройка формата бумаги и полей печати</translation>
-    </message>
-    <message>
-        <source>Print Paper</source>
-        <translation type="vanished">Бумага и печать</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="105"/>
@@ -12276,14 +11951,6 @@ Are you sure you are going to discard changes?</source>
         <source>Show generic selection actions button in toolbar</source>
         <translation>Показывать общие команды выделения</translation>
     </message>
-    <message>
-        <source>If enabled, computed properties for entities will be also shown (if any exists)</source>
-        <translation type="vanished">Если включено, таблица будет включать не только редактируемые свойства объектов, но также те, которые вычисляются на основании других свойств.</translation>
-    </message>
-    <message>
-        <source>Show computed properties</source>
-        <translation type="vanished">Показывать вычисляемые свойства</translation>
-    </message>
 </context>
 <context>
     <name>LC_DlgQuickSelection</name>
@@ -12356,22 +12023,14 @@ Are you sure you are going to discard changes?</source>
         <translation>Измерить расстояние на чертеже</translation>
     </message>
     <message>
-        <source>Pick coordinate component from drawing</source>
-        <translation type="vanished">Измерить компонент координаты на чертеже</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="509"/>
         <source>Tolerance:</source>
-        <translation>Точность:</translation>
-    </message>
-    <message>
-        <source>Tolearance range used for floating-point values comparison. Values considered equal, if the absolute unsigned difference between them is within this range. </source>
-        <translation type="vanished">Диапазон точности используемый при сравнения чисел с плавающей точкой. Значения считаются равными, если их абсолютная (беззнаковая) разность меньше заданного диапазона.</translation>
+        <translation>Допуск:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="553"/>
         <source>Update tolerance based on the document unit precision settings.</source>
-        <translation>Обновить точность согласно настройкам точности единиц в документе.</translation>
+        <translation>Обновить допуск согласно настройкам точности единиц документа.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="117"/>
@@ -12532,7 +12191,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="45"/>
         <source>Pen attributes</source>
-        <translation>Аттрибуты пера</translation>
+        <translation>Атрибуты пера</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="58"/>
@@ -12552,7 +12211,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="127"/>
         <source>Stated Tolerance</source>
-        <translation>Заявленная точность</translation>
+        <translation>Заданный допуск</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="133"/>
@@ -12594,10 +12253,6 @@ Are you sure you are going to discard changes?</source>
         <translation>Внешний вид</translation>
     </message>
     <message>
-        <source>Toolip with UCS details for table items</source>
-        <translation type="vanished">Показывать всплывающую подсказку для строк таблицы</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="26"/>
         <source>If сhecked, the tooltip with additional information about UCS will be shown for table item.</source>
         <translation>Если выбрано, будет показываться всплывающая подсказка с иформацией о системе координат.</translation>
@@ -12616,10 +12271,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="39"/>
         <source>Type icon column</source>
         <translation>Показвать столбец с иконкой типа</translation>
-    </message>
-    <message>
-        <source>If checked, column with details of UCS origin and angle will be shown in the table</source>
-        <translation type="vanished">Если выбрано, будет показана колонка с деталями базовой точки и угла системы координат</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="49"/>
@@ -12650,11 +12301,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="89"/>
         <source>Editing</source>
         <translation>Редактирование</translation>
-    </message>
-    <message>
-        <source>If selected, confirmation dialog will be shown on removal of the view. Otherwise, view will be removed silently. </source>
-        <translation type="vanished">Если выбранно,перед удаленеим будет показан диалог для подтверждения удаления.
-Иначе, система координт будет удалена немедленно. </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="95"/>
@@ -12696,12 +12342,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="140"/>
         <source>Pan, UCS Origin in Center</source>
-        <translation>Позиционирование, основание в центре</translation>
+        <translation>Панорамирование, начало ПСК в центре</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="145"/>
         <source>Pan, UCS Origin in Left-Bottom</source>
-        <translation>Позиционирование, основание слева-внизу</translation>
+        <translation>Панорамирование, начало ПСК слева внизу</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="153"/>
@@ -12729,29 +12375,9 @@ Are you sure you are going to discard changes?</source>
         <translation>Определяет количество миганий маркера системы координат для ее подсветки</translation>
     </message>
     <message>
-        <source>Defines which action should be performed on double click on the item of the table. </source>
-        <translation type="vanished">Определяет что должно произойти при двойном щелчке мышью на строке таблицы систем координат</translation>
-    </message>
-    <message>
-        <source>Restore UCS on single click by table item</source>
-        <translation type="vanished">Применять систему координат при одиночном клике на элемент таблицы</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="197"/>
         <source>On double-click on table item</source>
         <translation>При двойном щелчке мышью на элементе таблицы</translation>
-    </message>
-    <message>
-        <source>If checked, the column with icon for type of UCS will be shown in the table. </source>
-        <translation type="vanished">Если выбрано, будет показываться колонка с иконкой типа системы координат (пользовательская/мировая)</translation>
-    </message>
-    <message>
-        <source>If checked, the column with type of grid for UCS will be shown</source>
-        <translation type="vanished">Если выбрано, будет показываться колонка с типом сетки для системы координат</translation>
-    </message>
-    <message>
-        <source>Defines how drawing&apos;s view window should be adjusted after UCS is applied</source>
-        <translation type="vanished">Определяет как нужно обновить вид в окне чертежа после применения системы координат</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="174"/>
@@ -12781,12 +12407,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="46"/>
         <source>If checked, column with details of UCS origin and angle will be shown in the table.</source>
-        <translation>Если выбрано, будет показана колонка с деталями базовой точки и угла системы координат</translation>
-    </message>
-    <message>
-        <source>If selected, confirmation dialog will be shown on removal of the view. Otherwise, view will be removed silently.</source>
-        <translation type="obsolete">Если выбранно,перед удалением будет показан диалог для подтверждения удаления.
-Иначе,  будет удален немедленно. </translation>
+        <translation>Если выбрано, в таблице будет показана колонка с началом координат и углом ПСК.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="170"/>
@@ -12797,10 +12418,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="207"/>
         <source>UCS Highlight</source>
         <translation>Подсветка Системы Координат</translation>
-    </message>
-    <message>
-        <source>Defines delay between UCS marker blinks</source>
-        <translation type="vanished">Задает интервал задержки между миганием маркера</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="216"/>
@@ -12818,10 +12435,6 @@ Are you sure you are going to discard changes?</source>
         <translation>Интервал мигания: </translation>
     </message>
     <message>
-        <source>Defines amount of blinks of UCS marker for UCS highlighting</source>
-        <translation type="vanished">Определяет количество миганий маркера системы координат для ее подсветки</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="252"/>
         <source> times</source>
         <translation> раз</translation>
@@ -12834,7 +12447,7 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.cpp" line="48"/>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.cpp" line="51"/>
         <source>UCS Edit</source>
-        <translation>Пользовательская Система Координат</translation>
+        <translation>Редактирование ПСК</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.ui" line="37"/>
@@ -12862,7 +12475,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.ui" line="69"/>
         <source>Origin:</source>
-        <translation>Базовая точка:</translation>
+        <translation>Начало координат:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.ui" line="88"/>
@@ -13210,50 +12823,30 @@ Are you sure you are going to discard changes?</source>
 <context>
     <name>LC_DocumentsStorage</name>
     <message>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="113"/>
+        <source>The original legacy DXF is protected. Choose a different name for the recovered drawing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="121"/>
+        <source>LibreCAD cannot save &quot;%1&quot; in its own format. Choose a name to save the drawing as.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="148"/>
         <source>Unnamed</source>
         <translation>Безымянный</translation>
     </message>
-</context>
-<context>
-    <name>LC_DrawBoundingBoxOptions</name>
     <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="281"/>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="380"/>
+        <source>The original legacy DXF is protected. Save the recovered drawing to a different file.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Offset:</source>
-        <translation type="vanished">Смещение:</translation>
-    </message>
-    <message>
-        <source>If checked, bounding box for the entire selection will be created. Otherwise, it will be created for individual entities. </source>
-        <translation type="vanished">Если выбрано, то будет создан охватывающий прямоугольник для всего выделения.
-Иначе, прямоугольники будут созданы для каждого выделенного объекта.</translation>
-    </message>
-    <message>
-        <source>Selection As Group</source>
-        <translation type="vanished">Как группа целиком</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">Измерить смещение на чертеже</translation>
-    </message>
-    <message>
-        <source>If selected, only corner points will be drawn for bounding box. Otherwise, edge lines will be drawn.</source>
-        <translation type="vanished">Если выбрано,то будут созданы точки в вершинах охватывающего прямоугольника.
-Иначе, будут созданы линии граней. </translation>
-    </message>
-    <message>
-        <source>Corner points only</source>
-        <translation type="vanished">Только точки по углам</translation>
-    </message>
-    <message>
-        <source>If selected, bounding box is drawn as polyline</source>
-        <translation type="vanished">Если выбрано, то охватывающий прямоугольник будет одной ломаной, иначе будут созданы индивидуальные объекты</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">В ломаную</translation>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="446"/>
+        <source>Skipped a backup that would replace the protected original legacy DXF.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -13354,86 +12947,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="93"/>
         <source>Pick offset from drawing</source>
         <translation>Измерить смещение на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>LC_DuplicateOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Vertical offset of duplicate from original entity</source>
-        <translation type="vanished">Смещение относительно оригинального объекта по вертикали</translation>
-    </message>
-    <message>
-        <source>Horizontal offset of duplicate from original entity</source>
-        <translation type="vanished">Смещение относительно оригинального объекта по горизонтали</translation>
-    </message>
-    <message>
-        <source>Pick offset by X from drawing</source>
-        <translation type="vanished">Измерить смещение по горизонтали на чертеже</translation>
-    </message>
-    <message>
-        <source>Pen:</source>
-        <translation type="vanished">Перо:</translation>
-    </message>
-    <message>
-        <source>If checked, duplicate will be positioned in original&apos;s coordinates</source>
-        <translation type="vanished">Если выбран, дублика будет создан в той же позиции, что и оригинальный объект</translation>
-    </message>
-    <message>
-        <source>In Place</source>
-        <translation type="vanished">По месту</translation>
-    </message>
-    <message>
-        <source>Pick offset by Y from drawing</source>
-        <translation type="vanished">Измерить смещение по вертикали на чертеже</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">Слой:</translation>
-    </message>
-    <message>
-        <source>Pen to apply to created duplicate</source>
-        <translation type="vanished">Перо которое нужно применить к дубликату</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>pen</comment>
-        <translation type="vanished">Активное</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>pen</comment>
-        <translation type="vanished">Оригинальное</translation>
-    </message>
-    <message>
-        <source>Original Resolved</source>
-        <comment>pen</comment>
-        <translation type="vanished">Оригинальное Результирующее</translation>
-    </message>
-    <message>
-        <source>Layer to which duplicate should be placed</source>
-        <translation type="vanished">Слой, в который нужно поместить дубликат</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>layer</comment>
-        <translation type="vanished">Активный</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>layer</comment>
-        <translation type="vanished">Слой оригинала</translation>
-    </message>
-    <message>
-        <source>Offset Y:</source>
-        <translation type="vanished">Смещение по Y:</translation>
-    </message>
-    <message>
-        <source>Offset X:</source>
-        <translation type="vanished">Смещение по X:</translation>
     </message>
 </context>
 <context>
@@ -13615,69 +13128,6 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_Ellipse1PointOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Minor Radius:</source>
-        <translation type="vanished">Малая ось:</translation>
-    </message>
-    <message>
-        <source>Value of angle for major radius</source>
-        <translation type="vanished">Значения угла наклона главной оси</translation>
-    </message>
-    <message>
-        <source>If checked, angle for major radius may be specified</source>
-        <translation type="vanished">Если выбран, то можно задать угол наклона большой оси относительно оси Х</translation>
-    </message>
-    <message>
-        <source>Base Angle:</source>
-        <translation type="vanished">Угол наклона</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">Против часовой стрелке</translation>
-    </message>
-    <message>
-        <source>Pick major actions from drawing</source>
-        <translation type="vanished">Измерить радиус большой оси на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>If checked, major radius angle is specified by mouse</source>
-        <translation type="vanished">Если выбран, то угол наклона большой оси выбирается интерактивно мышью</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Вручную</translation>
-    </message>
-    <message>
-        <source>Length of major radius of ellipse</source>
-        <translation type="vanished">Длина радиуса большой оси эллипса</translation>
-    </message>
-    <message>
-        <source>Pick minor radius from drawing</source>
-        <translation type="vanished">Измерить радиус малой оси на чертеже</translation>
-    </message>
-    <message>
-        <source>Major Radius:</source>
-        <translation type="vanished">Большая ось:</translation>
-    </message>
-    <message>
-        <source>Length of minor radius of ellipse</source>
-        <translation type="vanished">Длина радиуса малой оси</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">По часовой стрелке</translation>
-    </message>
-</context>
-<context>
     <name>LC_Ellipse1PointOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="31"/>
@@ -13692,7 +13142,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="37"/>
         <source>Minor Radius</source>
-        <translation>Радиус младшей оси</translation>
+        <translation>Радиус малой оси</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="37"/>
@@ -13816,21 +13266,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1point_options_widget.ui" line="199"/>
         <source>Pick angle from drawing</source>
         <translation>Измерить угол на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>LC_EllipseArcOptions</name>
-    <message>
-        <source>Arc Options</source>
-        <translation type="vanished">Параметры дуги</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">По часовой стрелке</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">Против часовой стрелке</translation>
     </message>
 </context>
 <context>
@@ -14009,7 +13444,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="79"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="80"/>
@@ -14069,7 +13504,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="91"/>
         <source>Dimension Aligned</source>
-        <translation>Выравненный размер</translation>
+        <translation>Параллельный размер</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="92"/>
@@ -14130,14 +13565,6 @@ Are you sure you are going to discard changes?</source>
 <context>
     <name>LC_EntityTypePropertiesProvider</name>
     <message>
-        <source>X</source>
-        <translation type="vanished">X</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="vanished">Y</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="60"/>
         <source>Geometry</source>
         <translation>Геометрия</translation>
@@ -14148,14 +13575,6 @@ Are you sure you are going to discard changes?</source>
         <translation>Текст</translation>
     </message>
     <message>
-        <source>Text attributes</source>
-        <translation type="vanished">Свойства текста</translation>
-    </message>
-    <message>
-        <source>Other</source>
-        <translation type="vanished">Прочее</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="60"/>
         <source>Geometrical properties</source>
         <translation>Геометрические свойства</translation>
@@ -14164,10 +13583,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="65"/>
         <source>Text properties</source>
         <translation>Свойства текста</translation>
-    </message>
-    <message>
-        <source>Other properties</source>
-        <translation type="vanished">Другие свойства</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="70"/>
@@ -14240,6 +13655,11 @@ Are you sure you are going to discard changes?</source>
         <translation>Масштабирование и растягивание</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="100"/>
+        <source>Stretch selection</source>
+        <translation type="unfinished">Растянуть выделение</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="109"/>
         <source>Move and rotate selection</source>
         <translation>Переместить и повернуть выделение</translation>
@@ -14270,17 +13690,9 @@ Are you sure you are going to discard changes?</source>
         <translation>Дублировать</translation>
     </message>
     <message>
-        <source>Duplicating selection</source>
-        <translation type="vanished">Дублировать выделение</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="95"/>
         <source>Mirror</source>
         <translation>Отразить</translation>
-    </message>
-    <message>
-        <source>Mirroring selection</source>
-        <translation type="vanished">Отразить выделение</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="99"/>
@@ -14296,11 +13708,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="100"/>
         <source>Stretch</source>
         <translation>Растянуть</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="100"/>
-        <source>Strech selection</source>
-        <translation>Растянуть выделение</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="103"/>
@@ -14331,11 +13738,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="109"/>
         <source>Move rotate</source>
-        <translation>Сдвиг и поворот</translation>
-    </message>
-    <message>
-        <source>Moving and rotating selection</source>
-        <translation type="vanished">Перемещение и поворот выделения</translation>
+        <translation>Перемещение и поворот</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="110"/>
@@ -14407,6 +13810,11 @@ Are you sure you are going to discard changes?</source>
         <source>Width of entity pen line</source>
         <translation>Ширина линии объекта</translation>
     </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.h" line="330"/>
+        <source>Unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>LC_ExportLayersService</name>
@@ -14425,11 +13833,6 @@ Are you sure you are going to discard changes?</source>
 <context>
     <name>LC_ExportToImageService</name>
     <message>
-        <location filename="../src/ui/dialogs/file/export/image/lc_exporttoimageservice.cpp" line="52"/>
-        <source>Exporting drawing...</source>
-        <translation>Экспорт чертежа...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/file/export/image/lc_exporttoimageservice.cpp" line="59"/>
         <source>Exported: %1</source>
         <translation>Экспортирован: %1</translation>
@@ -14438,6 +13841,27 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/file/export/image/lc_exporttoimageservice.cpp" line="62"/>
         <source>Export failed!</source>
         <translation>Ошибка экспорта!</translation>
+    </message>
+</context>
+<context>
+    <name>LC_HatchDensity</name>
+    <message numerus="yes">
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="87"/>
+        <source>%n hatch(es) exceed the hatch pattern limit and are shown as fills.</source>
+        <translation type="unfinished">
+            <numerusform>%n штриховка превышает допустимую плотность образца и показана как заливка.</numerusform>
+            <numerusform>%n штриховки превышают допустимую плотность образца и показаны как заливка.</numerusform>
+            <numerusform>%n штриховок превышают допустимую плотность образца и показаны как заливка.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="95"/>
+        <source>R12 export: %n hatch(es) are too dense; their pattern is not written and they will look empty in the file.</source>
+        <translation type="unfinished">
+            <numerusform>Экспорт R12: %n штриховка слишком плотная; её образец не записан, и в файле она будет выглядеть пустой.</numerusform>
+            <numerusform>Экспорт R12: %n штриховки слишком плотные; их образец не записан, и в файле они будут выглядеть пустыми.</numerusform>
+            <numerusform>Экспорт R12: %n штриховок слишком плотные; их образец не записан, и в файле они будут выглядеть пустыми.</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -14450,7 +13874,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="35"/>
         <source>Pattern</source>
-        <translation>Шаблон</translation>
+        <translation>Образец</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="41"/>
@@ -14460,17 +13884,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="48"/>
         <source>Toggle solid fill (no pattern)</source>
-        <translation>Включает сплошную заливку цветом (без шаблона)</translation>
+        <translation>Включает сплошную заливку цветом (без образца)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="58"/>
         <source>Pattern:</source>
-        <translation>Шаблон:</translation>
+        <translation>Образец:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="65"/>
         <source>Hatch pattern name</source>
-        <translation>Имя шаблона штриховки</translation>
+        <translation>Имя образца штриховки</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="75"/>
@@ -14480,7 +13904,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="88"/>
         <source>Hatch pattern scale factor</source>
-        <translation>Коэффициент масштабирования шаблона штриховки</translation>
+        <translation>Коэффициент масштабирования образца штриховки</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="95"/>
@@ -14496,7 +13920,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="111"/>
         <source>Hatch pattern rotation angle, degrees</source>
-        <translation>Угло поворота шаблона в градусах (в пользовательской системе координат)</translation>
+        <translation>Угол поворота образца в градусах (в пользовательской системе координат)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_hatchpropertieseditingwidget.ui" line="121"/>
@@ -14686,7 +14110,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_hyperbola.ui" line="65"/>
         <source>Minor Radius (b):</source>
-        <translation>Радиус младшей оси (b):</translation>
+        <translation>Радиус малой оси (b):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_hyperbola.ui" line="75"/>
@@ -14752,30 +14176,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_hyperbola.ui" line="235"/>
         <source>Eccentricity:</source>
         <translation>Эксцентриситет:</translation>
-    </message>
-    <message>
-        <source>Invalid hyperbola definition</source>
-        <translation type="vanished">Некорректное определение гиперболы</translation>
-    </message>
-    <message>
-        <source>Foci must be distinct</source>
-        <translation type="vanished">Точки фокуса должны быть разные</translation>
-    </message>
-    <message>
-        <source>Invalid center coordinates</source>
-        <translation type="vanished">Некорректные координаты центра</translation>
-    </message>
-    <message>
-        <source>Major radius must be positive</source>
-        <translation type="vanished">Главный радиус должен быть больше 0</translation>
-    </message>
-    <message>
-        <source>Invalid rotation angle</source>
-        <translation type="vanished">Некорректный угол поворота</translation>
-    </message>
-    <message>
-        <source>Ratio or minor radius must be positive</source>
-        <translation type="vanished">Отношение радиусов или младший радиус дожны быть позитивны</translation>
     </message>
 </context>
 <context>
@@ -14948,10 +14348,6 @@ Are you sure you are going to discard changes?</source>
         <translation>Ширина:</translation>
     </message>
     <message>
-        <source>Width of image</source>
-        <translation type="vanished">Ширина изображения</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="138"/>
         <source>Pick width value from drawing</source>
         <translation>Измерить ширину на чертеже</translation>
@@ -14962,21 +14358,9 @@ Are you sure you are going to discard changes?</source>
         <translation>Высота:</translation>
     </message>
     <message>
-        <source>Height of image</source>
-        <translation type="vanished">Высота изображения</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="219"/>
         <source>Pick height value from the drawing</source>
         <translation>Измерить высоту на чертеже</translation>
-    </message>
-    <message>
-        <source>Scale:</source>
-        <translation type="vanished">Масштаб:</translation>
-    </message>
-    <message>
-        <source>Scaling factor</source>
-        <translation type="vanished">Коэффициент масштабирования</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="77"/>
@@ -14988,10 +14372,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="152"/>
         <source>Angle:</source>
         <translation>Угол наклона:</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">Угол наклона относительно оси X</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="198"/>
@@ -15023,22 +14403,6 @@ Are you sure you are going to discard changes?</source>
         <source>Select an image file</source>
         <translation>Выберите файл изображения</translation>
     </message>
-    <message>
-        <source>Size (px):</source>
-        <translation type="vanished">Размер (px):</translation>
-    </message>
-    <message>
-        <source>Size of image in pixels</source>
-        <translation type="vanished">Размер изображения в пикселях</translation>
-    </message>
-    <message>
-        <source>DPI</source>
-        <translation type="vanished">DPI</translation>
-    </message>
-    <message>
-        <source>Resolution (dots per inch)</source>
-        <translation type="vanished">Разрешение (количество точек на дюйм)</translation>
-    </message>
 </context>
 <context>
     <name>LC_IndexedPropertiesProviderBase</name>
@@ -15051,21 +14415,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_indexed_propertiesprovider_base.h" line="132"/>
         <source>Y</source>
         <translation>Y</translation>
-    </message>
-</context>
-<context>
-    <name>LC_InfoDist2Options</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>If checked, the point will be always inside selected entity</source>
-        <translation type="vanished">Если выбран, то точка будет всегда внутри выбраного объекта</translation>
-    </message>
-    <message>
-        <source>Snap On Entity</source>
-        <translation type="vanished">Привязка к объекту</translation>
     </message>
 </context>
 <context>
@@ -15443,14 +14792,6 @@ Are you sure you are going to discard changes?</source>
         <translation>Строка-разделитель уровней в иерархии слоев</translation>
     </message>
     <message>
-        <source>Layer Level Name Separator</source>
-        <translation type="vanished">Раделитель названия слоя</translation>
-    </message>
-    <message>
-        <source>Secondary Layer Suffixes</source>
-        <translation type="vanished">Суффиксы вторичных слоев</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="188"/>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="799"/>
         <source>Dimensional</source>
@@ -15481,10 +14822,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="247"/>
         <source>Suffix of layer&apos;s name that defines that layer is for alternative position.</source>
         <translation>Суффикс имени слоя, который определяет, что слой является слоем альтернативного положения.</translation>
-    </message>
-    <message>
-        <source>Duplicating Name</source>
-        <translation type="vanished">Дублирующиеся имена</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="61"/>
@@ -15627,17 +14964,9 @@ Are you sure you are going to discard changes?</source>
         <translation>Настройки различных цветов</translation>
     </message>
     <message>
-        <source>Colors</source>
-        <translation type="vanished">Цвета</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="470"/>
         <source>Background color for selected items in layers tree.</source>
         <translation>Цвет фона выбранных элементов в дереве слоев.</translation>
-    </message>
-    <message>
-        <source>Color for separator lines in layers tree view</source>
-        <translation type="vanished">Цвет линии разделителя элементов в дереве слоев</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="420"/>
@@ -15676,10 +15005,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="581"/>
         <source>Virtual layer background color</source>
         <translation>Фон виртуального слоя</translation>
-    </message>
-    <message>
-        <source>Threeview items separator grid</source>
-        <translation type="vanished">Линия разделителя в дереве</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="503"/>
@@ -15735,10 +15060,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.cpp" line="71"/>
         <source>Alternative Position Layer</source>
         <translation>Слой альтернативного положения</translation>
-    </message>
-    <message>
-        <source>grid</source>
-        <translation type="vanished">разделительной сетки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.cpp" line="103"/>
@@ -15959,6 +15280,11 @@ Please specify a different value.</source>
         <translation>В&amp;ыбрать объекты слоя</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="774"/>
+        <source>Restore Model/Paper Space Entity Visibility...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="726"/>
         <source>&amp;Create Layer Copy</source>
         <translation>Создать копи&amp;ю слоя</translation>
@@ -16038,6 +15364,18 @@ Please specify a different value.</source>
         <source>&amp;Find And Remove Empty Layers</source>
         <translation>&amp;Найти и удалить слои без объектов</translation>
     </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1802"/>
+        <source>Make %1 individually invisible model/paper-space entities on layer &quot;%2&quot; visible?
+
+This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entities that were intentionally hidden.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1807"/>
+        <source>Restore Entity Visibility</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>LC_LineAngleOptionsFiller</name>
@@ -16049,13 +15387,13 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="34"/>
         <source>Angle of line</source>
-        <translation>Угол прямой</translation>
+        <translation>Угол линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="44"/>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="53"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="45"/>
@@ -16091,7 +15429,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="68"/>
         <source>Length of line</source>
-        <translation>Длина прямой</translation>
+        <translation>Длина линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="77"/>
@@ -16111,12 +15449,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="85"/>
         <source>Line Snap</source>
-        <translation>Где в прямой</translation>
+        <translation>Привязка на линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="86"/>
         <source>Snap point for position of intersection point between created line and source entity (within original line)</source>
-        <translation>Положение точки пересечения прямых в базовой прямой</translation>
+        <translation>Положение точки пересечения линий на базовой линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="98"/>
@@ -16126,7 +15464,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_filler.cpp" line="99"/>
         <source>If selected, line will be orhotogonal to axis of angles basis. Otherwise - to screen axis</source>
-        <translation>Если выбрано, то прямая будет ортогональна к оси базиса углов. Иначе. к оси координат.</translation>
+        <translation>Если выбрано, линия будет ортогональна оси базиса углов. Иначе — оси экрана.</translation>
     </message>
 </context>
 <context>
@@ -16134,7 +15472,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.ui" line="32"/>
         <source>Line Angle Options</source>
-        <translation>Параметры прямой под заданным углом</translation>
+        <translation>Параметры линии под заданным углом</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.ui" line="62"/>
@@ -16154,7 +15492,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.ui" line="135"/>
         <source>Point on created line that will be placed into insertion point</source>
-        <translation>Определяет какая точка создаваемой прямой окажется в точке вставки</translation>
+        <translation>Определяет какая точка создаваемой линии окажется в точке вставки</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.ui" line="139"/>
@@ -16174,12 +15512,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.ui" line="169"/>
         <source>Length of line</source>
-        <translation>Длина прямой</translation>
+        <translation>Длина линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.ui" line="176"/>
         <source>If selected, line will be orhotogonal to axis of angles basis. Otherwise - to screen axis</source>
-        <translation>Если выбрано, то прямая будет ортогональна к оси базиса углов. Иначе. к оси координат.</translation>
+        <translation>Если выбрано, линия будет ортогональна оси базиса углов. Иначе — оси экрана.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.ui" line="179"/>
@@ -16189,17 +15527,17 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.ui" line="198"/>
         <source>Line angle</source>
-        <translation>Угол прямой</translation>
+        <translation>Угол линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.ui" line="205"/>
         <source>Pick line angle from drawing</source>
-        <translation>Измерить угол прямой на чертеже</translation>
+        <translation>Измерить угол линии на чертеже</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.ui" line="219"/>
         <source>PIck line length from drawing</source>
-        <translation>Измерить длину прямой на чертеже</translation>
+        <translation>Измерить длину линии на чертеже</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.ui" line="246"/>
@@ -16209,7 +15547,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.cpp" line="65"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.cpp" line="67"/>
@@ -16228,119 +15566,6 @@ Please specify a different value.</source>
     </message>
 </context>
 <context>
-    <name>LC_LineAngleRelOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>If checked, the length of line is defined by mouse position instead of setting</source>
-        <translation type="vanished">Если выбрано, длина создаваемой прямой задается интерактивно с помощью мыши</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Вручную</translation>
-    </message>
-    <message>
-        <source>Pick snap distance from drawing</source>
-        <translation type="vanished">Измерить расстояние привязки на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>Offset of tick snap point from intersection point</source>
-        <translation type="vanished">Смещение точки привязки создаваемой прямой относительно точки пересечения прямых</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">Измерить длину на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">Измерить смещение на чертеже</translation>
-    </message>
-    <message>
-        <source>If checked, original entity will be divided by intersection point.</source>
-        <translation type="vanished">Если выбрано, то базовая прямая будет разделена точкой пересечения на отдельные прямые</translation>
-    </message>
-    <message>
-        <source>Divide</source>
-        <translation type="vanished">Разделить</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Смещение:</translation>
-    </message>
-    <message>
-        <source>Distance of intersection point from specified line snap point</source>
-        <translation type="vanished">Расстояние точки пересечения прямых от точки привязки базовой прямой</translation>
-    </message>
-    <message>
-        <source>Defines which part of created line will be snapped to intersection point</source>
-        <translation type="vanished">Определяет какая точка создаваемой прямой окажется в точке пересечения с базовой прямой.</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">Начало</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">Середина</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">Конец</translation>
-    </message>
-    <message>
-        <source>Tick Snap:</source>
-        <translation type="vanished">В точке пересечения:</translation>
-    </message>
-    <message>
-        <source>Line Snap:</source>
-        <translation type="vanished">Где в прямой:</translation>
-    </message>
-    <message>
-        <source>Length of line</source>
-        <translation type="vanished">Длина прямой</translation>
-    </message>
-    <message>
-        <source>If checked, angle is relative to angle of selected entity</source>
-        <translation type="vanished">Если выбрано, заданый угол будет относительным (от базовой прямой).
-Иначе, заданный угол будет относительно оси X.</translation>
-    </message>
-    <message>
-        <source>Rel</source>
-        <translation type="vanished">Относительный</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Длина:</translation>
-    </message>
-    <message>
-        <source>Snap point for position of intersection point between created line and source entity (within original line)</source>
-        <translation type="vanished">Положение точки пересечения прямых в базовой прямой</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <comment>linesnap</comment>
-        <translation type="vanished">Вручную</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Snap Distance:</source>
-        <translation type="vanished">От привязки:</translation>
-    </message>
-    <message>
-        <source>Angle of line</source>
-        <translation type="vanished">Угол прямой</translation>
-    </message>
-</context>
-<context>
     <name>LC_LineAngleRelOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="32"/>
@@ -16350,7 +15575,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="32"/>
         <source>If checked, the length of line is defined by mouse position instead of setting</source>
-        <translation>Если выбрано, длина создаваемой прямой задается интерактивно с помощью мыши</translation>
+        <translation>Если выбрано, длина создаваемой линии задается интерактивно с помощью мыши</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="40"/>
@@ -16360,7 +15585,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="40"/>
         <source>Length of line</source>
-        <translation>Длина прямой</translation>
+        <translation>Длина линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="46"/>
@@ -16370,7 +15595,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="46"/>
         <source>Angle of line</source>
-        <translation>Угол прямой</translation>
+        <translation>Угол линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="52"/>
@@ -16380,8 +15605,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="52"/>
         <source>If checked, angle is relative to angle of selected entity</source>
-        <translation>Если выбрано, заданый угол будет относительным (от базовой прямой).
-Иначе, заданный угол будет относительно оси X.</translation>
+        <translation>Если выбрано, заданный угол будет относительным (от базовой линии). Иначе заданный угол отсчитывается от оси X.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="63"/>
@@ -16409,12 +15633,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="72"/>
         <source>Line Snap</source>
-        <translation>Где в прямой</translation>
+        <translation>Привязка на линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="73"/>
         <source>Snap point for position of intersection point between created line and source entity (within original line)</source>
-        <translation>Положение точки пересечения прямых в базовой прямой</translation>
+        <translation>Положение точки пересечения линий на базовой линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
@@ -16429,7 +15653,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="95"/>
         <source>Defines which part of created line will be snapped to intersection point</source>
-        <translation>Определяет какая точка создаваемой прямой окажется в точке пересечения с базовой прямой.</translation>
+        <translation>Определяет какая точка создаваемой линии окажется в точке пересечения с базовой линией.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="102"/>
@@ -16439,7 +15663,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="102"/>
         <source>Offset of tick snap point from intersection point</source>
-        <translation>Смещение точки привязки создаваемой прямой относительно точки пересечения прямых</translation>
+        <translation>Смещение точки привязки создаваемой линии относительно точки пересечения линий</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="108"/>
@@ -16449,7 +15673,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="108"/>
         <source>If checked, original entity will be divided by intersection point.</source>
-        <translation>Если выбрано, то базовая прямая будет разделена точкой пересечения на отдельные прямые</translation>
+        <translation>Если выбрано, то базовая линия будет разделена точкой пересечения на отдельные линии</translation>
     </message>
 </context>
 <context>
@@ -16462,12 +15686,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="50"/>
         <source>Distance of intersection point from specified line snap point</source>
-        <translation>Расстояние точки пересечения прямых от точки привязки базовой прямой</translation>
+        <translation>Расстояние точки пересечения линий от точки привязки базовой линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="57"/>
         <source>Snap point for position of intersection point between created line and source entity (within original line)</source>
-        <translation>Положение точки пересечения прямых в базовой прямой</translation>
+        <translation>Положение точки пересечения линий на базовой линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="61"/>
@@ -16496,12 +15720,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="102"/>
         <source>Angle of line</source>
-        <translation>Угол прямой</translation>
+        <translation>Угол линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="122"/>
         <source>If checked, original entity will be divided by intersection point.</source>
-        <translation>Если выбрано, то базовая прямая будет разделена точкой пересечения на отдельные прямые</translation>
+        <translation>Если выбрано, то базовая линия будет разделена точкой пересечения на отдельные линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="125"/>
@@ -16521,8 +15745,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="146"/>
         <source>If checked, angle is relative to angle of selected entity</source>
-        <translation>Если выбрано, заданый угол будет относительным (от базовой прямой).
-Иначе, заданный угол будет относительно оси X.</translation>
+        <translation>Если выбрано, заданный угол будет относительным (от базовой линии). Иначе заданный угол отсчитывается от оси X.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="149"/>
@@ -16532,12 +15755,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="156"/>
         <source>Line Snap:</source>
-        <translation>Где в прямой:</translation>
+        <translation>Привязка на линии:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="163"/>
         <source>If checked, the length of line is defined by mouse position instead of setting</source>
-        <translation>Если выбрано, длина создаваемой прямой задается интерактивно с помощью мыши</translation>
+        <translation>Если выбрано, длина создаваемой линии задается интерактивно с помощью мыши</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="166"/>
@@ -16552,7 +15775,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="205"/>
         <source>Length of line</source>
-        <translation>Длина прямой</translation>
+        <translation>Длина линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="212"/>
@@ -16572,12 +15795,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="265"/>
         <source>Offset of tick snap point from intersection point</source>
-        <translation>Смещение точки привязки создаваемой прямой относительно точки пересечения прямых</translation>
+        <translation>Смещение точки привязки создаваемой линии относительно точки пересечения линий</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="272"/>
         <source>Defines which part of created line will be snapped to intersection point</source>
-        <translation>Определяет какая точка создаваемой прямой окажется в точке пересечения с базовой прямой.</translation>
+        <translation>Определяет какая точка создаваемой линии окажется в точке пересечения с базовой линией.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="294"/>
@@ -16652,93 +15875,6 @@ Please specify a different value.</source>
     </message>
 </context>
 <context>
-    <name>LC_LineFromPointToLineOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Size:</source>
-        <translation type="vanished">Длина:</translation>
-    </message>
-    <message>
-        <source>End offset:</source>
-        <translation type="vanished">Смещение в конце:</translation>
-    </message>
-    <message>
-        <source>Offset for created line from intersection point</source>
-        <translation type="vanished">Смещение конца созданной прямой относительно точки пересечения</translation>
-    </message>
-    <message>
-        <source>Snap point for created line</source>
-        <translation type="vanished">Режим точки привязки для создаваемой прямой</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">Начало</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">Середина</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">Конец</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Длина:</translation>
-    </message>
-    <message>
-        <source>Fixed length of created line</source>
-        <translation type="vanished">Фиксированная длина созданой прямой</translation>
-    </message>
-    <message>
-        <source>Snap:</source>
-        <translation type="vanished">Привязка:</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">Измерить длину на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">Измерить смещение на чертеже</translation>
-    </message>
-    <message>
-        <source>Defines whether created line should be created to intersection point or should have fixed length</source>
-        <translation type="vanished">Определяет нужно ли продлить линию до точки пересечения прямых или же ее длина должна быть фиксирована</translation>
-    </message>
-    <message>
-        <source>To Intersection</source>
-        <translation type="vanished">До пересечения</translation>
-    </message>
-    <message>
-        <source>Fixed Length</source>
-        <translation type="vanished">Фиксированная</translation>
-    </message>
-    <message>
-        <source>If checked, created line will be orthogonal to selected line</source>
-        <translation type="vanished">Если выбрано, создаст прямую ортогональную выбранному объекту</translation>
-    </message>
-    <message>
-        <source>Orthogonal</source>
-        <translation type="vanished">Ортогональ</translation>
-    </message>
-    <message>
-        <source>Angle between original line and created one</source>
-        <translation type="vanished">Угол между оригинальным объектов прямой и создаваемой прямой</translation>
-    </message>
-</context>
-<context>
     <name>LC_LineFromPointToLineOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="34"/>
@@ -16748,7 +15884,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="34"/>
         <source>If checked, created line will be orthogonal to selected line</source>
-        <translation>Если выбрано, создаст прямую ортогональную выбранному объекту</translation>
+        <translation>Если выбрано, создаваемая линия будет ортогональна выбранной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="41"/>
@@ -16758,7 +15894,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="41"/>
         <source>Angle between original line and created one</source>
-        <translation>Угол между оригинальным объектов прямой и создаваемой прямой</translation>
+        <translation>Угол между исходной и создаваемой линиями</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="48"/>
@@ -16778,7 +15914,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="56"/>
         <source>Defines whether created line should be created to intersection point or should have fixed length</source>
-        <translation>Определяет нужно ли продлить линию до точки пересечения прямых или же ее длина должна быть фиксирована</translation>
+        <translation>Определяет, нужно ли продлить линию до точки пересечения линий или её длина должна быть фиксированной</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="66"/>
@@ -16788,7 +15924,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="66"/>
         <source>Offset for created line from intersection point</source>
-        <translation>Смещение конца созданной прямой относительно точки пересечения</translation>
+        <translation>Смещение конца созданной линии относительно точки пересечения</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="73"/>
@@ -16798,7 +15934,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="73"/>
         <source>Fixed length of created line</source>
-        <translation>Фиксированная длина созданой прямой</translation>
+        <translation>Фиксированная длина созданной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="82"/>
@@ -16823,7 +15959,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="88"/>
         <source>Snap point for created line</source>
-        <translation>Режим точки привязки для создаваемой прямой</translation>
+        <translation>Режим точки привязки для создаваемой линии</translation>
     </message>
 </context>
 <context>
@@ -16836,7 +15972,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="44"/>
         <source>Angle between original line and created one</source>
-        <translation>Угол между оригинальным объектов прямой и создаваемой прямой</translation>
+        <translation>Угол между исходной и создаваемой линиями</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="51"/>
@@ -16846,7 +15982,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="65"/>
         <source>If checked, created line will be orthogonal to selected line</source>
-        <translation>Если выбрано, создаст прямую ортогональную выбранному объекту</translation>
+        <translation>Если выбрано, создаваемая линия будет ортогональна выбранной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="68"/>
@@ -16856,7 +15992,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="120"/>
         <source>Snap point for created line</source>
-        <translation>Режим точки привязки для создаваемой прямой</translation>
+        <translation>Режим точки привязки для создаваемой линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="124"/>
@@ -16886,7 +16022,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="196"/>
         <source>Fixed length of created line</source>
-        <translation>Фиксированная длина созданой прямой</translation>
+        <translation>Фиксированная длина созданной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="203"/>
@@ -16896,7 +16032,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="259"/>
         <source>Offset for created line from intersection point</source>
-        <translation>Смещение конца созданной прямой относительно точки пересечения</translation>
+        <translation>Смещение конца созданной линии относительно точки пересечения</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="266"/>
@@ -16911,7 +16047,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="318"/>
         <source>Defines whether created line should be created to intersection point or should have fixed length</source>
-        <translation>Определяет нужно ли продлить линию до точки пересечения прямых или же ее длина должна быть фиксирована</translation>
+        <translation>Определяет, нужно ли продлить линию до точки пересечения линий или её длина должна быть фиксированной</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="322"/>
@@ -16982,12 +16118,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="56"/>
         <source>Line Snap</source>
-        <translation>Где в прямой</translation>
+        <translation>Привязка на линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="56"/>
         <source>Snap point for gap on the line</source>
-        <translation>Позиция разрыва в прямой- может быть плавающей и задаваться вручную мышью, или же быть одной из точек прямой</translation>
+        <translation>Позиция разрыва на линии — может быть плавающей и задаваться мышью или быть одной из точек линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="63"/>
@@ -16997,7 +16133,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="63"/>
         <source>Distance from snap point</source>
-        <translation>Расстояние от точки привязки в прямой до точки привязки разрыва</translation>
+        <translation>Расстояние от точки привязки на линии до точки привязки разрыва</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="80"/>
@@ -17007,7 +16143,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="80"/>
         <source>Snap point of gap to line snap point</source>
-        <translation>Точка привязки разрыва относительно точки привязки в прямой</translation>
+        <translation>Точка привязки разрыва относительно точки привязки на линии</translation>
     </message>
 </context>
 <context>
@@ -17020,7 +16156,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="32"/>
         <source>Snap point of gap to line snap point</source>
-        <translation>Точка привязки разрыва относительно точки привязки в прямой</translation>
+        <translation>Точка привязки разрыва относительно точки привязки на линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="36"/>
@@ -17053,7 +16189,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="68"/>
         <source>Snap point for gap on the line</source>
-        <translation>Позиция разрыва в прямой- может быть плавающей и задаваться вручную мышью, или же быть одной из точек прямой</translation>
+        <translation>Позиция разрыва на линии — может быть плавающей и задаваться мышью или быть одной из точек линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="72"/>
@@ -17082,7 +16218,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="95"/>
         <source>Line Snap:</source>
-        <translation>Где в прямой:</translation>
+        <translation>Привязка на линии:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="134"/>
@@ -17107,92 +16243,17 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="177"/>
         <source>Distance from snap point</source>
-        <translation>Расстояние от точки привязки в прямой до точки привязки разрыва</translation>
+        <translation>Расстояние от точки привязки на линии до точки привязки разрыва</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="184"/>
         <source>Snap Distance:</source>
-        <translation>Дистанция привязки:</translation>
+        <translation>Расстояние привязки:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="191"/>
         <source>Pick snap distance from drawing</source>
-        <translation>Измерить смещение расстояние от точки привязки на прямой до точки привязки разрыва на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>LC_LineJoinOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>If checked, polyline will be created instead of individual lines</source>
-        <translation type="vanished">Если выбрано, то вместо индивидуальных прямых будет создана ломаная</translation>
-    </message>
-    <message>
-        <source>Create Polyline</source>
-        <translation type="vanished">В ломаную</translation>
-    </message>
-    <message>
-        <source>Policy for the line was selected second</source>
-        <translation type="vanished">Политика изменения для второй выбраной прямой</translation>
-    </message>
-    <message>
-        <source>Extend/Trim</source>
-        <translation type="vanished">Продлить/Обрезать</translation>
-    </message>
-    <message>
-        <source>Add segment</source>
-        <translation type="vanished">Добавить сегмент</translation>
-    </message>
-    <message>
-        <source>No change</source>
-        <translation type="vanished">Не менять</translation>
-    </message>
-    <message>
-        <source>Line 1:</source>
-        <translation type="vanished">Прямая 1:</translation>
-    </message>
-    <message>
-        <source>Line 2:</source>
-        <translation type="vanished">Прямая 2:</translation>
-    </message>
-    <message>
-        <source>Policy for joining line that was selected first</source>
-        <translation type="vanished">Политика изменения для первой выбраной прямой</translation>
-    </message>
-    <message>
-        <source>Defines how pen should be applied to created entities</source>
-        <translation type="vanished">Определяет как нужно применять атрибуты к созданым объектам</translation>
-    </message>
-    <message>
-        <source>Active Pen</source>
-        <translation type="vanished">Текущее перо</translation>
-    </message>
-    <message>
-        <source>Line 1</source>
-        <translation type="vanished">Как в прямой 1</translation>
-    </message>
-    <message>
-        <source>Line 2</source>
-        <translation type="vanished">Как в прямой 2</translation>
-    </message>
-    <message>
-        <source>Both lines</source>
-        <translation type="vanished">Из обоих</translation>
-    </message>
-    <message>
-        <source>Attributes:</source>
-        <translation type="vanished">Аттрибуты:</translation>
-    </message>
-    <message>
-        <source>If checked, original lines will be removed</source>
-        <translation type="vanished">Если выбрано, оригинальные прямые будут удалены. </translation>
-    </message>
-    <message>
-        <source>Remove originals</source>
-        <translation type="vanished">&amp;Удалить оригинал</translation>
+        <translation>Измерить на чертеже расстояние от точки привязки на линии до точки привязки разрыва</translation>
     </message>
 </context>
 <context>
@@ -17200,7 +16261,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="35"/>
         <source>Extend/Trim</source>
-        <translation>Продлить/Обрезать</translation>
+        <translation>Удлинить/Обрезать</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="36"/>
@@ -17216,23 +16277,23 @@ Please specify a different value.</source>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="41"/>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="59"/>
         <source>Line 1</source>
-        <translation>Как в прямой 1</translation>
+        <translation>Как в линии 1</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="41"/>
         <source>Policy for joining line that was selected first</source>
-        <translation>Политика изменения для первой выбраной прямой</translation>
+        <translation>Политика изменения для первой выбранной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="48"/>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="60"/>
         <source>Line 2</source>
-        <translation>Как в прямой 2</translation>
+        <translation>Как в линии 2</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="48"/>
         <source>Policy for the line was selected second</source>
-        <translation>Политика изменения для второй выбраной прямой</translation>
+        <translation>Политика изменения для второй выбранной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="58"/>
@@ -17262,7 +16323,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="78"/>
         <source>If checked, polyline will be created instead of individual lines</source>
-        <translation>Если выбрано, то вместо индивидуальных прямых будет создана ломаная</translation>
+        <translation>Если выбрано, то вместо отдельных линий будет создана ломаная</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="89"/>
@@ -17272,7 +16333,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="89"/>
         <source>If checked, original lines will be removed</source>
-        <translation>Если выбрано, оригинальные прямые будут удалены. </translation>
+        <translation>Если выбрано, оригинальные линии будут удалены.</translation>
     </message>
 </context>
 <context>
@@ -17285,7 +16346,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="38"/>
         <source>If checked, polyline will be created instead of individual lines</source>
-        <translation>Если выбрано, то вместо индивидуальных прямых будет создана ломаная</translation>
+        <translation>Если выбрано, то вместо отдельных линий будет создана ломаная</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="41"/>
@@ -17295,13 +16356,13 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="66"/>
         <source>Policy for the line was selected second</source>
-        <translation>Политика изменения для второй выбраной прямой</translation>
+        <translation>Политика изменения для второй выбранной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="70"/>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="124"/>
         <source>Extend/Trim</source>
-        <translation>Продлить/Обрезать</translation>
+        <translation>Удлинить/Обрезать</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="75"/>
@@ -17318,17 +16379,17 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="88"/>
         <source>Line 1:</source>
-        <translation>Прямая 1:</translation>
+        <translation>Линия 1:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="95"/>
         <source>Line 2:</source>
-        <translation>Прямая 2:</translation>
+        <translation>Линия 2:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="120"/>
         <source>Policy for joining line that was selected first</source>
-        <translation>Политика изменения для первой выбраной прямой</translation>
+        <translation>Политика изменения для первой выбранной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="160"/>
@@ -17343,12 +16404,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="169"/>
         <source>Line 1</source>
-        <translation>Как в прямой 1</translation>
+        <translation>Как в линии 1</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="174"/>
         <source>Line 2</source>
-        <translation>Как в прямой 2</translation>
+        <translation>Как в линии 2</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="179"/>
@@ -17358,12 +16419,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="187"/>
         <source>Attributes:</source>
-        <translation>Аттрибуты:</translation>
+        <translation>Атрибуты:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="207"/>
         <source>If checked, original lines will be removed</source>
-        <translation>Если выбрано, оригинальные прямые будут удалены. </translation>
+        <translation>Если выбрано, оригинальные линии будут удалены.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="210"/>
@@ -17386,7 +16447,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_filler.cpp" line="36"/>
         <source>Generic commands for line</source>
-        <translation>Общие команды для прямой</translation>
+        <translation>Общие команды для линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_filler.cpp" line="38"/>
@@ -17411,7 +16472,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_filler.cpp" line="46"/>
         <source>Undo/redo commands for line</source>
-        <translation>Команды отмены\повторения для прямой</translation>
+        <translation>Команды отмены/повторения для линии</translation>
     </message>
 </context>
 <context>
@@ -17419,7 +16480,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_widget.ui" line="32"/>
         <source>Line Options</source>
-        <translation>Параметры прямой</translation>
+        <translation>Параметры линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_options_widget.ui" line="53"/>
@@ -17472,7 +16533,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_options_filler.cpp" line="37"/>
         <source>Number of parallels to create</source>
-        <translation>Количество создаваемых параллельных прямых</translation>
+        <translation>Количество создаваемых параллельных линий</translation>
     </message>
 </context>
 <context>
@@ -17480,7 +16541,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_options_widget.ui" line="32"/>
         <source>Line Parallel Options</source>
-        <translation>Параметры параллельной прямой</translation>
+        <translation>Параметры параллельной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_options_widget.ui" line="56"/>
@@ -17505,7 +16566,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_options_widget.ui" line="109"/>
         <source>Number of parallels to create</source>
-        <translation>Количество создаваемых параллельных прямых</translation>
+        <translation>Количество создаваемых параллельных линий</translation>
     </message>
 </context>
 <context>
@@ -17518,7 +16579,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_filler.cpp" line="31"/>
         <source>Number of parallels to create</source>
-        <translation>Количество создаваемых параллельных прямых</translation>
+        <translation>Количество создаваемых параллельных линий</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_filler.cpp" line="39"/>
@@ -17551,7 +16612,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_widget.ui" line="50"/>
         <source>Number of parallels to create</source>
-        <translation>Количество создаваемых параллельных прямых</translation>
+        <translation>Количество создаваемых параллельных линий</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_widget.ui" line="79"/>
@@ -17577,87 +16638,6 @@ Please specify a different value.</source>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_widget.ui" line="121"/>
         <source>Within</source>
         <translation>Внутри</translation>
-    </message>
-</context>
-<context>
-    <name>LC_LinePointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Controls how points on the edges (start/end points) should be created.</source>
-        <translation type="vanished">Определяет, как нужно создавать точки в начале и конце линии</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation type="vanished">Нет</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">Оба</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">Начало</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">Конец</translation>
-    </message>
-    <message>
-        <source>Pick distance from drawing</source>
-        <translation type="vanished">Измерить расстояние на чертеже</translation>
-    </message>
-    <message>
-        <source>Number of points to create</source>
-        <translation type="vanished">Количество создаваемых точек</translation>
-    </message>
-    <message>
-        <source>Edge Points:</source>
-        <translation type="vanished">Концы:</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>Specifies whether all points should fit between start/end points of line or whether the length of line is calculated based on number of points and distance between points.</source>
-        <translation type="vanished">Если выбрано, то все точки будут только между началом и концом заданой линии.
-Иначе, длина созданой линии точек будет вычисляться основываясь на количестве точек и расстоянии между ними. </translation>
-    </message>
-    <message>
-        <source>Fit Line</source>
-        <translation type="vanished">Вместить</translation>
-    </message>
-    <message>
-        <source>Distance between points.</source>
-        <translation type="vanished">Дистанция между точками</translation>
-    </message>
-    <message>
-        <source>If checked, line of points will be drawn with specified angle</source>
-        <translation type="vanished">Если выбрано, линия точек будет создана под определенным углом</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Number of points:</source>
-        <translation type="vanished">Количество точек:</translation>
-    </message>
-    <message>
-        <source>If checked, fixed specified distance between points will be used. Otherwise, distance will be calculated.</source>
-        <translation type="vanished">Если выбрано, то между точками будет фиксированное расстояние.
-Иначе, расстояние межу точками будет вычисляться по длине линии и количеству точек.</translation>
-    </message>
-    <message>
-        <source>Fixed Distance</source>
-        <translation type="vanished">Дистанция</translation>
-    </message>
-    <message>
-        <source>Angle of line</source>
-        <translation type="vanished">Угол наклона линии относительно оси Х</translation>
     </message>
 </context>
 <context>
@@ -17716,7 +16696,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_widget.ui" line="143"/>
         <source>Distance between points.</source>
-        <translation>Дистанция между точками</translation>
+        <translation>Расстояние между точками.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_widget.ui" line="153"/>
@@ -17732,7 +16712,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_widget.ui" line="179"/>
         <source>Fixed Distance</source>
-        <translation>Дистанция</translation>
+        <translation>Фиксированное расстояние</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_widget.ui" line="193"/>
@@ -17747,7 +16727,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_widget.ui" line="250"/>
         <source>Angle of line</source>
-        <translation>Угол прямой</translation>
+        <translation>Угол линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_widget.ui" line="257"/>
@@ -17833,7 +16813,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="32"/>
         <source>Selection of radiant (center) point draw to</source>
-        <translation>Выбор центральной точки, к которой направлены прямые</translation>
+        <translation>Выбор центральной точки, к которой направлены линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="38"/>
@@ -17843,12 +16823,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="38"/>
         <source>Specifies position of active radiant point</source>
-        <translation>Выбор центральной точки, к которой направлены прямые</translation>
+        <translation>Выбор центральной точки, к которой направлены линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="47"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="48"/>
@@ -17888,7 +16868,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_filler.cpp" line="63"/>
         <source>Length of line to draw</source>
-        <translation>Длина создаваемой прямой</translation>
+        <translation>Длина создаваемой линии</translation>
     </message>
 </context>
 <context>
@@ -17906,7 +16886,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="46"/>
         <source>Selection of radiant (center) point draw to</source>
-        <translation>Выбор центральной точки к которой направлены прямые</translation>
+        <translation>Выбор центральной точки к которой направлены линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="50"/>
@@ -17936,7 +16916,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="80"/>
         <source>Length of line to draw</source>
-        <translation>Длина создаваемой прямой</translation>
+        <translation>Длина создаваемой линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="87"/>
@@ -17952,7 +16932,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="111"/>
         <source>Pick X coordinate of radiant point from drawing</source>
-        <translation>Измерить X координатy центральной точки на чертеже</translation>
+        <translation>Измерить X координату центральной точки на чертеже</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="125"/>
@@ -17972,7 +16952,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="143"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="148"/>
@@ -18002,7 +16982,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_radiant_options_widget.ui" line="185"/>
         <source>Pick Y coordinate of radiant point from drawing</source>
-        <translation>Измерить Y координатy центральной точки на чертеже</translation>
+        <translation>Измерить Y координату центральной точки на чертеже</translation>
     </message>
 </context>
 <context>
@@ -18015,7 +16995,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_filler.cpp" line="35"/>
         <source>Angle of line</source>
-        <translation>Угол прямой</translation>
+        <translation>Угол линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_filler.cpp" line="42"/>
@@ -18025,7 +17005,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_filler.cpp" line="42"/>
         <source>Length of line</source>
-        <translation>Длина прямой</translation>
+        <translation>Длина линии</translation>
     </message>
 </context>
 <context>
@@ -18033,7 +17013,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="32"/>
         <source>Line Relative Angle Options</source>
-        <translation>Параметры прямой под относительным углом</translation>
+        <translation>Параметры линии под относительным углом</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="56"/>
@@ -18043,7 +17023,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="72"/>
         <source>Line angle</source>
-        <translation>Угол прямой</translation>
+        <translation>Угол линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_rel_angle_options_widget.ui" line="79"/>
@@ -18097,12 +17077,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="42"/>
         <source>Direction mode for line drawing</source>
-        <translation>Режим направления для рисования прямой</translation>
+        <translation>Режим направления для рисования линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="50"/>
         <source>Angle of line</source>
-        <translation>Угол прямой</translation>
+        <translation>Угол линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="57"/>
@@ -18112,7 +17092,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="57"/>
         <source>If checked, angle is relative to previous segment</source>
-        <translation>Если выбрано,использовать угол относительный к предыдущей прямой</translation>
+        <translation>Если выбрано, угол задаётся относительно предыдущего сегмента</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="64"/>
@@ -18132,13 +17112,13 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="65"/>
         <source>Creates polyline from line segments</source>
-        <translation>Объединить все нарисованные прямые в ломаную</translation>
+        <translation>Объединить все нарисованные линии в ломаную</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="72"/>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="82"/>
         <source>Generic commands for line</source>
-        <translation>Общие команды для прямой</translation>
+        <translation>Общие команды для линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="74"/>
@@ -18166,7 +17146,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="32"/>
         <source>Line Options</source>
-        <translation>Параметры прямой</translation>
+        <translation>Параметры линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="62"/>
@@ -18186,7 +17166,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="168"/>
         <source>Line to arbitrary point</source>
-        <translation>Рисовать прямую к произвольной точке</translation>
+        <translation>Рисовать линию к произвольной точке</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="171"/>
@@ -18206,12 +17186,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="218"/>
         <source>Angle of line</source>
-        <translation>Угол прямой</translation>
+        <translation>Угол линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="237"/>
         <source>Line by specified angle</source>
-        <translation>Прямая под фиксированным углом.</translation>
+        <translation>Линия под фиксированным углом</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="240"/>
@@ -18252,7 +17232,7 @@ Please specify a different value.</source>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="311"/>
         <source>If checked, angle is relative to previous segment</source>
         <extracomment>Angle is relative to previous segment</extracomment>
-        <translation>Если выбрано,использовать угол относительный к предыдущей прямой</translation>
+        <translation>Если выбрано, угол задаётся относительно предыдущего сегмента</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="314"/>
@@ -18262,7 +17242,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="321"/>
         <source>Creates polyline from line segments</source>
-        <translation>Объединить все нарисованные прямые в ломаную</translation>
+        <translation>Объединить все нарисованные линии в ломаную</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="324"/>
@@ -18273,93 +17253,6 @@ Please specify a different value.</source>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="331"/>
         <source>Pick angle from drawing</source>
         <translation>Измерить угол на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>LC_LineToPerspectivePointOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>1</source>
-        <translation type="vanished">1</translation>
-    </message>
-    <message>
-        <source>2</source>
-        <translation type="vanished">2</translation>
-    </message>
-    <message>
-        <source>3</source>
-        <translation type="vanished">3</translation>
-    </message>
-    <message>
-        <source>4</source>
-        <translation type="vanished">4</translation>
-    </message>
-    <message>
-        <source>X:</source>
-        <translation type="vanished">X:</translation>
-    </message>
-    <message>
-        <source>Length of line to draw</source>
-        <translation type="vanished">Длина создаваемой прямой</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Длина:</translation>
-    </message>
-    <message>
-        <source>Pick radiant point coordinates from drawing</source>
-        <translation type="vanished">Выбор позиции центральной точки на чертеже</translation>
-    </message>
-    <message>
-        <source>X coordinate of radiant point</source>
-        <translation type="vanished">Координата центральной точки по оси X</translation>
-    </message>
-    <message>
-        <source>Pick X coordinate of radiant point from drawing</source>
-        <translation type="vanished">Измерить X координатy центральной точки на чертеже</translation>
-    </message>
-    <message>
-        <source>To point</source>
-        <translation type="vanished">К центру</translation>
-    </message>
-    <message>
-        <source>Y:</source>
-        <translation type="vanished">Y:</translation>
-    </message>
-    <message>
-        <source>Defines how to handle length parameter</source>
-        <translation type="vanished">Определяет, как трактовать заданную длину</translation>
-    </message>
-    <message>
-        <source>Line</source>
-        <translation type="vanished">Отрезок</translation>
-    </message>
-    <message>
-        <source>By X</source>
-        <translation type="vanished">По X</translation>
-    </message>
-    <message>
-        <source>By Y</source>
-        <translation type="vanished">По Y</translation>
-    </message>
-    <message>
-        <source>To Point</source>
-        <translation type="vanished">К центру</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Вручную</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">Измерить длину на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick Y coordinate of radiant point from drawing</source>
-        <translation type="vanished">Измерить Y координатy центральной точки на чертеже</translation>
     </message>
 </context>
 <context>
@@ -18433,7 +17326,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="31"/>
         <source>MText content. Format codes (\F, \P, \S) are accepted as-is.</source>
-        <translation>Текстовое содержимое. Коды формата (\F, \P, \S) принимаются как есть.</translation>
+        <translation>Содержимое многострочного текста. Коды формата (\F, \P, \S) принимаются как есть.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_mtextpropertieseditingwidget.ui" line="44"/>
@@ -18624,10 +17517,6 @@ Please specify a different value.</source>
         <translation>Угловая длина дуги</translation>
     </message>
     <message>
-        <source>Circumference</source>
-        <translation type="vanished">Длина окружности</translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="74"/>
         <source>Circumference of arc</source>
         <translation>Длина окружности дуги</translation>
@@ -18709,7 +17598,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="45"/>
         <source>Color attribute as it is stored in the entity</source>
-        <translation>Значение аттрибута цвета объекта</translation>
+        <translation>Значение атрибута цвета объекта</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="51"/>
@@ -18729,7 +17618,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="57"/>
         <source>Width of line attribute that is stored in the entity</source>
-        <translation>Значение аттрибута ширины линии объекта</translation>
+        <translation>Значение атрибута толщины линии объекта</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="63"/>
@@ -18749,7 +17638,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="69"/>
         <source>Type of line attribute stored in the entity</source>
-        <translation>Значение аттрибута типа линии объекта</translation>
+        <translation>Значение атрибута типа линии объекта</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="75"/>
@@ -18810,10 +17699,6 @@ Please specify a different value.</source>
         <translation>Диаметр окружности</translation>
     </message>
     <message>
-        <source>Circumference</source>
-        <translation type="vanished">Длина окружности</translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="49"/>
         <source>Circumference of circle</source>
         <translation>Длина окружности</translation>
@@ -18840,7 +17725,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="29"/>
         <source>Dimension Aligned</source>
-        <translation>Выравненный размер</translation>
+        <translation>Параллельный размер</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="35"/>
@@ -18865,42 +17750,42 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="43"/>
         <source>First Extension Point X</source>
-        <translation>Первая точка выноски X</translation>
+        <translation>Первая точка выносной линии X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="43"/>
         <source>X coordinate for first extension point</source>
-        <translation>Координата первой точки выноски по оси X</translation>
+        <translation>Координата первой точки выносной линии по оси X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="47"/>
         <source>First Extension Point Y</source>
-        <translation>Первая точка выноски Y</translation>
+        <translation>Первая точка выносной линии Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="47"/>
         <source>Y coordinate for first extension point</source>
-        <translation>Координата первой точки выноски по оси Y</translation>
+        <translation>Координата первой точки выносной линии по оси Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="51"/>
         <source>Second Extension Point X</source>
-        <translation>Вторая точка выноски X</translation>
+        <translation>Вторая точка выносной линии X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="51"/>
         <source>X coordinate for second extension point</source>
-        <translation>Координата второй точки выноски по оси X</translation>
+        <translation>Координата второй точки выносной линии по оси X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="55"/>
         <source>Second Extension Point Y</source>
-        <translation>Вторая точка выноски Y</translation>
+        <translation>Вторая точка выносной линии Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="55"/>
         <source>Y coordinate for second extension point</source>
-        <translation>Координата второй точки выноски по оси Y</translation>
+        <translation>Координата второй точки выносной линии по оси Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="59"/>
@@ -19009,7 +17894,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="138"/>
         <source>Whether dimension has dimension style override or not</source>
-        <translation>Определяте, был ли преопределен стиль размера в конкретном размере</translation>
+        <translation>Определяет, переопределён ли размерный стиль в данном размере</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="193"/>
@@ -19044,12 +17929,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
         <source>Center mark</source>
-        <translation>Центральная метка</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
-        <source>Specified type of center mark on dimension (DIMCEN variable)</source>
-        <translation>Задает тип центрального маркера (переменная DIMCEN)</translation>
+        <translation>Маркер центра</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="211"/>
@@ -19069,12 +17949,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="218"/>
         <source>Center mark size</source>
-        <translation>Размер центральной метки</translation>
+        <translation>Размер маркера центра</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="218"/>
         <source>Specifies size of the center mark on the dimension (DIMCEN variable)</source>
-        <translation>Задает размер центрального маркера (переменная DIMCEN)</translation>
+        <translation>Задает размер маркера центра (переменная DIMCEN)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="224"/>
@@ -19143,7 +18023,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="253"/>
         <source>Dim line ext</source>
-        <translation>Удлинение за размерные</translation>
+        <translation>Удлинение за выносные</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="253"/>
@@ -19282,11 +18162,6 @@ Please specify a different value.</source>
         <translation>Цвет текста</translation>
     </message>
     <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="332"/>
-        <source>Specifies the color of the dimension of the text (DIMCLRT variable)</source>
-        <translation>Задает цвет текста размера (переменная DIMCLRT)</translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="336"/>
         <source>Text height</source>
         <translation>Высота текста</translation>
@@ -19322,11 +18197,6 @@ Please specify a different value.</source>
         <translation>Текст размера горизонтально</translation>
     </message>
     <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="353"/>
-        <source>Specified horizontal dimension text position (DIMJUST variable)</source>
-        <translation>Задает горизонтальную позицию текста размера (переменная DIMJUST)</translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="354"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="365"/>
         <source>Centered</source>
@@ -19356,11 +18226,6 @@ Please specify a different value.</source>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="364"/>
         <source>Text pos vert</source>
         <translation>Текст размера вертикально</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="364"/>
-        <source>Specified vertical dimension text position (DIMTAD variable)</source>
-        <translation>Задает вертикальную позицию текста размера (переменная DIMTAD)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="366"/>
@@ -19428,16 +18293,6 @@ Please specify a different value.</source>
         <translation>Символ длины дуги</translation>
     </message>
     <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="397"/>
-        <source>Specifies placement of the arch length dimension symbol (DIMARCSYM variable)</source>
-        <translation>Задает как обозначать длину дуги над текстом размера (переменная DIMARCSYM)</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="398"/>
-        <source>Preceeding dimension text</source>
-        <translation>Перед текстом размера</translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="399"/>
         <source>Above dimension text</source>
         <translation>Над текстом размера</translation>
@@ -19484,11 +18339,6 @@ Please specify a different value.</source>
         <translation>Текст размера</translation>
     </message>
     <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="433"/>
-        <source>Specified the text string of dimension (overrides Measurement string)</source>
-        <translation>Пользовательский текст размера (может переопределять измеренное значение)</translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="442"/>
         <source>Dim line forced</source>
         <translation>Размерная всегда</translation>
@@ -19516,7 +18366,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="456"/>
         <source>Specifies the overall scale factor applied to properties, that specify sizes, distances or offsets (DIMSCALE variable)</source>
-        <translation>Задает общий коэффициент масштабирования, применяемый к свойствам которые задают размеры, дистанции или смещения размеров (переменная DIMSCALE)</translation>
+        <translation>Задает общий коэффициент масштабирования, применяемый к свойствам, которые задают размеры, расстояния или смещения размеров (переменная DIMSCALE)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="495"/>
@@ -19564,9 +18414,44 @@ Please specify a different value.</source>
         <translation>Задает позицию текста размера между выносными линиями (переменная DIMTIX)</translation>
     </message>
     <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
+        <source>Specifies type of center mark on dimension (DIMCEN variable)</source>
+        <translation type="unfinished">Задает тип маркера центра (переменная DIMCEN)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="332"/>
+        <source>Specifies the color of the dimension text (DIMCLRT variable)</source>
+        <translation type="unfinished">Задает цвет текста размера (переменная DIMCLRT)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="353"/>
+        <source>Specifies horizontal dimension text position (DIMJUST variable)</source>
+        <translation type="unfinished">Задает горизонтальную позицию текста размера (переменная DIMJUST)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="364"/>
+        <source>Specifies vertical dimension text position (DIMTAD variable)</source>
+        <translation type="unfinished">Задает вертикальную позицию текста размера (переменная DIMTAD)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="397"/>
+        <source>Specifies placement of the arc length dimension symbol (DIMARCSYM variable)</source>
+        <translation type="unfinished">Задает как обозначать длину дуги над текстом размера (переменная DIMARCSYM)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="398"/>
+        <source>Preceding dimension text</source>
+        <translation type="unfinished">Перед текстом размера</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="433"/>
+        <source>Specifies the text string of dimension (overrides Measurement string)</source>
+        <translation type="unfinished">Пользовательский текст размера (может переопределять измеренное значение)</translation>
+    </message>
+    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="507"/>
-        <source>Place bettween if has room</source>
-        <translation>Внутри если есть место</translation>
+        <source>Place between if has room</source>
+        <translation type="unfinished">Внутри если есть место</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="508"/>
@@ -19591,12 +18476,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="520"/>
         <source>Move text, add leader</source>
-        <translation>Двигать текст и строить выноску</translation>
+        <translation>Перемещать текст, строить выноску</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="521"/>
         <source>Move text, no leader</source>
-        <translation>Двигать текст, без выноски</translation>
+        <translation>Перемещать текст, без выноски</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="533"/>
@@ -20173,7 +19058,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="927"/>
         <source>Alt tolerance suppress leading zeros</source>
-        <translation>Альт. допуск без ведущиx 0</translation>
+        <translation>Альт. допуск без ведущих 0</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="928"/>
@@ -20207,8 +19092,8 @@ Please specify a different value.</source>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="966"/>
-        <source>Sets suppression of zero inches for alterate units tolerance values in dimension (DIMALTTZ variable)</source>
-        <translation>Задает подавление нулевых дюймов в альтернативных десятичных единицах допуска размера (переменная DIMALTZ)</translation>
+        <source>Sets suppression of zero inches for alternate units tolerance values in dimension (DIMALTTZ variable)</source>
+        <translation type="unfinished">Задает подавление нулевых дюймов в альтернативных десятичных единицах допуска размера (переменная DIMALTZ)</translation>
     </message>
 </context>
 <context>
@@ -20269,42 +19154,42 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="44"/>
         <source>First Extension Point X</source>
-        <translation>Первая точка выноски X</translation>
+        <translation>Первая точка выносной линии X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="44"/>
         <source>X coordinate for first extension point</source>
-        <translation>Координата первой точки выноски по оси X</translation>
+        <translation>Координата первой точки выносной линии по оси X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="48"/>
         <source>First Extension Point Y</source>
-        <translation>Первая точка выноски Y</translation>
+        <translation>Первая точка выносной линии Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="48"/>
         <source>Y coordinate for first extension point</source>
-        <translation>Координата первой точки выноски по оси Y</translation>
+        <translation>Координата первой точки выносной линии по оси Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="52"/>
         <source>Second Extension Point X</source>
-        <translation>Вторая точка выноски X</translation>
+        <translation>Вторая точка выносной линии X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="52"/>
         <source>X coordinate for second extension point</source>
-        <translation>Координата второй точки выноски по оси X</translation>
+        <translation>Координата второй точки выносной линии по оси X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="56"/>
         <source>Second Extension Point Y</source>
-        <translation>Вторая точка выноски Y</translation>
+        <translation>Вторая точка выносной линии Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="56"/>
         <source>Y coordinate for second extension point</source>
-        <translation>Координата второй точки выноски по оси Y</translation>
+        <translation>Координата второй точки выносной линии по оси Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="60"/>
@@ -20338,13 +19223,13 @@ Please specify a different value.</source>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
-        <source>Obligue</source>
-        <translation>Наклон</translation>
+        <source>Oblique</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
-        <source>Dimension obligue angle</source>
-        <translation>Угол наклона размера</translation>
+        <source>Dimension oblique angle</source>
+        <translation type="unfinished">Угол наклона размера</translation>
     </message>
 </context>
 <context>
@@ -20461,8 +19346,8 @@ Please specify a different value.</source>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="71"/>
-        <source>Andle of horizontal direction for this dimension</source>
-        <translation>Угол направления горизонтали  для этого размера</translation>
+        <source>Angle of horizontal direction for this dimension</source>
+        <translation type="unfinished">Угол направления горизонтали  для этого размера</translation>
     </message>
 </context>
 <context>
@@ -20533,7 +19418,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
         <source>Minor Radius</source>
-        <translation>Радиус младшей оси</translation>
+        <translation>Радиус малой оси</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
@@ -20559,10 +19444,6 @@ Please specify a different value.</source>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="53"/>
         <source>Angle of the ellipse major axis</source>
         <translation>Угол поворота главной оси эллипса, в градусах</translation>
-    </message>
-    <message>
-        <source>Circumference</source>
-        <translation type="vanished">Длина окружности</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="57"/>
@@ -20682,12 +19563,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="38"/>
         <source>Pattern</source>
-        <translation>Шаблон</translation>
+        <translation>Образец</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="38"/>
         <source>Hatch pattern name</source>
-        <translation>Имя шаблона штриховки</translation>
+        <translation>Имя образца штриховки</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="42"/>
@@ -20764,6 +19645,11 @@ Please specify a different value.</source>
         <translation>Фокус 2 X</translation>
     </message>
     <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="43"/>
+        <source>Y coordinate for first focus point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="47"/>
         <source>X coordinate for second focus point</source>
         <translation>Координата точки второго фокуса гиперболы по оси X</translation>
@@ -20786,7 +19672,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
         <source>Minor Radius</source>
-        <translation>Радиус младшей оси</translation>
+        <translation>Радиус малой оси</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
@@ -20802,10 +19688,6 @@ Please specify a different value.</source>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="62"/>
         <source>Ratio of hyperbola axes</source>
         <translation>Отношение радиусов гиперболы</translation>
-    </message>
-    <message>
-        <source>Ratio of ellipse axes</source>
-        <translation type="obsolete">Отношение радиусов эллипса</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="66"/>
@@ -20858,17 +19740,9 @@ Please specify a different value.</source>
         <translation>Начальный угол</translation>
     </message>
     <message>
-        <source>Arc Start X</source>
-        <translation type="obsolete">Начальная дуги X</translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
         <source>X coordinate for start point</source>
         <translation>Координата начальной точки по оси X</translation>
-    </message>
-    <message>
-        <source>Arc Start Y</source>
-        <translation type="obsolete">Начальная дуги Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="74"/>
@@ -20876,38 +19750,14 @@ Please specify a different value.</source>
         <translation>Координата начальной точки по оси Y</translation>
     </message>
     <message>
-        <source>Arc End X</source>
-        <translation type="obsolete">Конечная дуги X</translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="78"/>
         <source>X coordinate for end point</source>
         <translation>Координата конечной точки по оси X</translation>
     </message>
     <message>
-        <source>Arc End Y</source>
-        <translation type="obsolete">Конечная дуги Y </translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="82"/>
         <source>Y coordinate for end point</source>
         <translation>Координата конечной точки по оси Y</translation>
-    </message>
-    <message>
-        <source>Arc Start Angle</source>
-        <translation type="obsolete">Начальный угол</translation>
-    </message>
-    <message>
-        <source>Start angle of arc</source>
-        <translation type="obsolete">Начальный угол дуги</translation>
-    </message>
-    <message>
-        <source>Arc End Angle</source>
-        <translation type="obsolete">Конечный угол</translation>
-    </message>
-    <message>
-        <source>End angle of arc</source>
-        <translation type="obsolete">Конечный угол дуги</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="94"/>
@@ -21177,7 +20027,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="29"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="33"/>
@@ -21227,7 +20077,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="49"/>
         <source>X coordinate for middle point</source>
-        <translation>Координата точки середины прямой по оси X</translation>
+        <translation>Координата точки середины линии по оси X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="53"/>
@@ -21237,7 +20087,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="53"/>
         <source>Y coordinate for middle point</source>
-        <translation>Координата точки середины прямой по оси Y</translation>
+        <translation>Координата точки середины линии по оси Y</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="57"/>
@@ -21247,7 +20097,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="57"/>
         <source>Length of line</source>
-        <translation>Длина прямой</translation>
+        <translation>Длина линии</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="61"/>
@@ -21257,7 +20107,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="61"/>
         <source>Angle from the 0.0 to start point</source>
-        <translation>Угол прямой в начальной точке</translation>
+        <translation>Угол линии в начальной точке</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="65"/>
@@ -21267,7 +20117,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="65"/>
         <source>Angle from the 0.0 to end point</source>
-        <translation>Угол прямой в конечной точке</translation>
+        <translation>Угол линии в конечной точке</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="69"/>
@@ -21277,7 +20127,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="69"/>
         <source>Angle of the line inclination to x-axis</source>
-        <translation>Угол наклона прямой к оси X</translation>
+        <translation>Угол наклона линии к оси X</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="74"/>
@@ -21343,13 +20193,9 @@ Please specify a different value.</source>
         <translation>Стиль</translation>
     </message>
     <message>
-        <source>Name of the text style</source>
-        <translation type="vanished">Название текстового стиля</translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="47"/>
-        <source>Name of the text style)</source>
-        <translation>Название текстового стиля</translation>
+        <source>Name of the text style</source>
+        <translation type="unfinished">Название текстового стиля</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="51"/>
@@ -21469,7 +20315,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="88"/>
         <source>Style of linespacing</source>
-        <translation>Cтиль применения межстрочного интервала</translation>
+        <translation>Стиль применения межстрочного интервала</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="89"/>
@@ -21943,13 +20789,9 @@ Please specify a different value.</source>
         <translation>Стиль</translation>
     </message>
     <message>
-        <source>Name of the text style</source>
-        <translation type="vanished">Название текстового стиля</translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="62"/>
-        <source>Name of the text style)</source>
-        <translation>Название текстового стиля</translation>
+        <source>Name of the text style</source>
+        <translation type="unfinished">Название текстового стиля</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="66"/>
@@ -21990,7 +20832,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="72"/>
         <source>Fit</source>
-        <translation>Подогнать</translation>
+        <translation>По ширине</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="77"/>
@@ -22052,445 +20894,6 @@ Please specify a different value.</source>
     </message>
 </context>
 <context>
-    <name>LC_MenuFactory</name>
-    <message>
-        <source>&amp;Help</source>
-        <translation type="vanished">&amp;Помощь</translation>
-    </message>
-    <message>
-        <source>On&amp;line Docs</source>
-        <translation type="vanished">Онлайн документация</translation>
-    </message>
-    <message>
-        <source>&amp;Wiki</source>
-        <translation type="vanished">&amp;Вики</translation>
-    </message>
-    <message>
-        <source>User&apos;s &amp;Manual</source>
-        <translation type="vanished">Руководство &amp;пользователя</translation>
-    </message>
-    <message>
-        <source>&amp;Commands</source>
-        <translation type="vanished">&amp;Команды</translation>
-    </message>
-    <message>
-        <source>&amp;Style Sheets</source>
-        <translation type="vanished">&amp;Таблица стилей</translation>
-    </message>
-    <message>
-        <source>Wid&amp;gets</source>
-        <translation type="vanished">&amp;Инструменты</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation type="vanished">О программе</translation>
-    </message>
-    <message>
-        <source>&amp;Forum</source>
-        <translation type="vanished">&amp;Форум</translation>
-    </message>
-    <message>
-        <source>Zulip &amp;Chat</source>
-        <translation type="vanished">Zulip &amp;Чат</translation>
-    </message>
-    <message>
-        <source>&amp;Submit Error</source>
-        <translation type="vanished">Сообщить об ошибке</translation>
-    </message>
-    <message>
-        <source>&amp;Request Feature</source>
-        <translation type="vanished">Запросить функционал</translation>
-    </message>
-    <message>
-        <source>&amp;Releases Page</source>
-        <translation type="vanished">Страница релизов</translation>
-    </message>
-    <message>
-        <source>&amp;Donate</source>
-        <translation type="vanished">&amp;Пожертвовать</translation>
-    </message>
-    <message>
-        <source>&amp;Line</source>
-        <translation type="vanished">&amp;Прямая</translation>
-    </message>
-    <message>
-        <source>Poin&amp;t</source>
-        <translation type="vanished">&amp;Точки</translation>
-    </message>
-    <message>
-        <source>&amp;Circle</source>
-        <translation type="vanished">&amp;Окружность</translation>
-    </message>
-    <message>
-        <source>&amp;Arc</source>
-        <translation type="vanished">&amp;Дуга</translation>
-    </message>
-    <message>
-        <source>Poly&amp;gon</source>
-        <translation type="vanished">Много&amp;угольник</translation>
-    </message>
-    <message>
-        <source>Splin&amp;e</source>
-        <translation type="vanished">Спл&amp;айн</translation>
-    </message>
-    <message>
-        <source>Ellip&amp;se</source>
-        <translation type="vanished">Эллипс</translation>
-    </message>
-    <message>
-        <source>&amp;Polyline</source>
-        <translation type="vanished">&amp;Ломаная</translation>
-    </message>
-    <message>
-        <source>&amp;Other</source>
-        <translation type="vanished">Прочее</translation>
-    </message>
-    <message>
-        <source>&amp;Draw</source>
-        <translation type="vanished">Рисовать</translation>
-    </message>
-    <message>
-        <source>&amp;Ellipse</source>
-        <translation type="vanished">&amp;Эллипс</translation>
-    </message>
-    <message>
-        <source>Ot&amp;her</source>
-        <translation type="vanished">Прочее</translation>
-    </message>
-    <message>
-        <source>&amp;Modify</source>
-        <translation type="vanished">Из&amp;менить</translation>
-    </message>
-    <message>
-        <source>&amp;Order</source>
-        <translation type="vanished">&amp;Порядок</translation>
-    </message>
-    <message>
-        <source>&amp;Dimensions</source>
-        <translation type="vanished">&amp;Размеры</translation>
-    </message>
-    <message>
-        <source>&amp;Info</source>
-        <translation type="vanished">&amp;Информация</translation>
-    </message>
-    <message>
-        <source>&amp;Tools</source>
-        <translation type="vanished">&amp;Инструменты</translation>
-    </message>
-    <message>
-        <source>&amp;Select</source>
-        <translation type="vanished">&amp;Выбор</translation>
-    </message>
-    <message>
-        <source>&amp;Dev Snapshot Release</source>
-        <translation type="vanished">Версия в разработке</translation>
-    </message>
-    <message>
-        <source>Dime&amp;nsion</source>
-        <translation type="vanished">&amp;Размеры</translation>
-    </message>
-    <message>
-        <source>&amp;File</source>
-        <translation type="vanished">&amp;Файл</translation>
-    </message>
-    <message>
-        <source>Recent Files</source>
-        <translation type="vanished">Недавние файлы</translation>
-    </message>
-    <message>
-        <source>Import</source>
-        <translation type="vanished">Импорт</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Экспорт</translation>
-    </message>
-    <message>
-        <source>&amp;Options</source>
-        <translation type="vanished">&amp;Настройки</translation>
-    </message>
-    <message>
-        <source>&amp;Edit</source>
-        <translation type="vanished">&amp;Правка</translation>
-    </message>
-    <message>
-        <source>&amp;View</source>
-        <translation type="vanished">&amp;Вид</translation>
-    </message>
-    <message>
-        <source>&amp;Views Restore</source>
-        <translation type="vanished">Восстановить Вид</translation>
-    </message>
-    <message>
-        <source>Pl&amp;ugins</source>
-        <translation type="vanished">&amp;Дополнения</translation>
-    </message>
-    <message>
-        <source>&amp;Workspace</source>
-        <translation type="vanished">Рабочее Пространство</translation>
-    </message>
-    <message>
-        <source>Dock Areas</source>
-        <translation type="vanished">Области стыковки</translation>
-    </message>
-    <message>
-        <source>Toolbar Areas</source>
-        <translation type="vanished">Области панелей инструментов</translation>
-    </message>
-    <message>
-        <source>CAD Wid&amp;gets</source>
-        <translation type="vanished">Компоненты СА&amp;ПР</translation>
-    </message>
-    <message>
-        <source>&amp;Drawings</source>
-        <translation type="vanished">&amp;Чертежи</translation>
-    </message>
-    <message>
-        <source>Context</source>
-        <translation type="vanished">Контекстное меню</translation>
-    </message>
-    <message>
-        <source>Toolbars</source>
-        <translation type="vanished">Панели</translation>
-    </message>
-    <message>
-        <source>Widgets</source>
-        <translation type="vanished">Компоненты</translation>
-    </message>
-    <message>
-        <source>CAD Widgets</source>
-        <translation type="vanished">Компоненты САПР</translation>
-    </message>
-    <message>
-        <source>CAD Toolbars</source>
-        <translation type="vanished">Панели САПР</translation>
-    </message>
-    <message>
-        <source>Select</source>
-        <translation type="vanished">Выбор объектов</translation>
-    </message>
-    <message>
-        <source>Recent</source>
-        <translation type="vanished">Недавние</translation>
-    </message>
-    <message>
-        <source>Modify</source>
-        <translation type="vanished">Изменить</translation>
-    </message>
-    <message>
-        <source>Modify More</source>
-        <translation type="vanished">Изменить еще</translation>
-    </message>
-    <message>
-        <source>Draw</source>
-        <translation type="vanished">Рисовать</translation>
-    </message>
-    <message>
-        <source>Line</source>
-        <translation type="vanished">Прямая</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">Ломаная</translation>
-    </message>
-    <message>
-        <source>Point</source>
-        <translation type="vanished">Точка</translation>
-    </message>
-    <message>
-        <source>Circle</source>
-        <translation type="vanished">Окружность</translation>
-    </message>
-    <message>
-        <source>Arc</source>
-        <translation type="vanished">Дуга</translation>
-    </message>
-    <message>
-        <source>Polygon</source>
-        <translation type="vanished">Многоугольник</translation>
-    </message>
-    <message>
-        <source>Polyline/Spline</source>
-        <translation type="vanished">Рисовать Ломаную/Кривую</translation>
-    </message>
-    <message>
-        <source>Ellipse</source>
-        <translation type="vanished">Эллипс</translation>
-    </message>
-    <message>
-        <source>Other</source>
-        <translation type="vanished">Прочее</translation>
-    </message>
-    <message>
-        <source>Add Dimensions</source>
-        <translation type="vanished">Добавить Размеры</translation>
-    </message>
-    <message>
-        <source>Align</source>
-        <translation type="vanished">Выравнивание</translation>
-    </message>
-    <message>
-        <source>Draw Order</source>
-        <translation type="vanished">Порядок</translation>
-    </message>
-    <message>
-        <source>Layers</source>
-        <translation type="vanished">Слои</translation>
-    </message>
-    <message>
-        <source>Info</source>
-        <translation type="vanished">Информация</translation>
-    </message>
-    <message>
-        <source>Workspaces</source>
-        <translation type="vanished">Рабочие Пространства</translation>
-    </message>
-    <message>
-        <source>Edit</source>
-        <translation type="vanished">Правка</translation>
-    </message>
-    <message>
-        <source>Options</source>
-        <translation type="vanished">Настройки</translation>
-    </message>
-    <message>
-        <source>&amp;Named Views</source>
-        <translation type="vanished">Именованные Виды</translation>
-    </message>
-    <message>
-        <source>Edit Properties</source>
-        <translation type="vanished">Свойства Объекта</translation>
-    </message>
-    <message>
-        <source>Modify Generic</source>
-        <translation type="vanished">Изменить </translation>
-    </message>
-    <message>
-        <source>Modify Line</source>
-        <translation type="vanished">Изменить Прямую</translation>
-    </message>
-    <message>
-        <source>Draw Line</source>
-        <translation type="vanished">Рисовать Прямую</translation>
-    </message>
-    <message>
-        <source>Draw Circle</source>
-        <translation type="vanished">Рисовать Окружность</translation>
-    </message>
-    <message>
-        <source>Draw Other</source>
-        <translation type="vanished">Рисовать прочее</translation>
-    </message>
-    <message>
-        <source>Modify Circle</source>
-        <translation type="vanished">Изменить Окружность</translation>
-    </message>
-    <message>
-        <source>Modify Arc</source>
-        <translation type="vanished">Исменить Дугу</translation>
-    </message>
-    <message>
-        <source>Modify Polyline</source>
-        <translation type="vanished">Изменить Ломаную</translation>
-    </message>
-    <message>
-        <source>Modify Spline</source>
-        <translation type="vanished">Изменить Сплайн</translation>
-    </message>
-    <message>
-        <source>Modify Spline Points</source>
-        <translation type="vanished">Изменить Сплайн По Точкам</translation>
-    </message>
-    <message>
-        <source>Modify Text</source>
-        <translation type="vanished">Изменить Текст</translation>
-    </message>
-    <message>
-        <source>Modify MText</source>
-        <translation type="vanished">Изменить МТекст</translation>
-    </message>
-    <message>
-        <source>Edit Block</source>
-        <translation type="vanished">Редактировать Блок</translation>
-    </message>
-    <message>
-        <source>Order</source>
-        <translation type="vanished">Порядок</translation>
-    </message>
-    <message>
-        <source>&amp;Toolbars</source>
-        <translation type="vanished">&amp;Панели</translation>
-    </message>
-    <message>
-        <source>&amp;CAD Toolbars</source>
-        <translation type="vanished">&amp;Панели САПР</translation>
-    </message>
-    <message>
-        <source>&amp;Workspaces</source>
-        <translation type="vanished">Рабочие Пространства</translation>
-    </message>
-    <message>
-        <source>Ta&amp;b mode</source>
-        <translation type="vanished">&amp;Режим вкладок</translation>
-    </message>
-    <message>
-        <source>&amp;Window mode</source>
-        <translation type="vanished">&amp;Оконный режим</translation>
-    </message>
-    <message>
-        <source>&amp;Layout</source>
-        <translation type="vanished">&amp;Расположение</translation>
-    </message>
-    <message>
-        <source>Rounded</source>
-        <translation type="vanished">Скругленное</translation>
-    </message>
-    <message>
-        <source>Triangular</source>
-        <translation type="vanished">Треугольное</translation>
-    </message>
-    <message>
-        <source>North</source>
-        <translation type="vanished">Север</translation>
-    </message>
-    <message>
-        <source>South</source>
-        <translation type="vanished">Юг</translation>
-    </message>
-    <message>
-        <source>East</source>
-        <translation type="vanished">Восток</translation>
-    </message>
-    <message>
-        <source>West</source>
-        <translation type="vanished">Запад</translation>
-    </message>
-    <message>
-        <source>&amp;Arrange</source>
-        <translation type="vanished">&amp;Упорядоченный</translation>
-    </message>
-    <message>
-        <source>&amp;Maximized</source>
-        <translation type="vanished">&amp;Увеличенный</translation>
-    </message>
-    <message>
-        <source>&amp;Cascade</source>
-        <translation type="vanished">&amp;Стопкой</translation>
-    </message>
-    <message>
-        <source>&amp;Tile</source>
-        <translation type="vanished">&amp;Мозаика</translation>
-    </message>
-    <message>
-        <source>Tile &amp;Vertically</source>
-        <translation type="vanished">Мозаика по &amp;вертикали</translation>
-    </message>
-    <message>
-        <source>Tile &amp;Horizontally</source>
-        <translation type="vanished">Мозаика по &amp;горизонтали</translation>
-    </message>
-</context>
-<context>
     <name>LC_MenuFactoryBase</name>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_base.cpp" line="55"/>
@@ -22519,7 +20922,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="139"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="143"/>
@@ -22579,7 +20982,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="220"/>
         <source>Draw Order</source>
-        <translation>Порядок</translation>
+        <translation>Порядок прорисовки</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="228"/>
@@ -22654,9 +21057,19 @@ Please specify a different value.</source>
         <translation>Изменить </translation>
     </message>
     <message>
+        <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="573"/>
+        <source>Copy value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="578"/>
+        <source>Copy formatted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="583"/>
         <source>Modify Line</source>
-        <translation>Изменить Прямую</translation>
+        <translation>Изменить линию</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="603"/>
@@ -22665,7 +21078,7 @@ Please specify a different value.</source>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="782"/>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="886"/>
         <source>Draw Line</source>
-        <translation>Рисовать Прямую</translation>
+        <translation>Рисовать линию</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="620"/>
@@ -22717,7 +21130,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="867"/>
         <source>Modify MText</source>
-        <translation>Изменить МТекст</translation>
+        <translation>Изменить многострочный текст</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="1025"/>
@@ -22820,7 +21233,7 @@ Please specify a different value.</source>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="212"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="246"/>
         <source>&amp;Line</source>
-        <translation>&amp;Прямая</translation>
+        <translation>&amp;Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="178"/>
@@ -23106,31 +21519,16 @@ Please specify a different value.</source>
     </message>
 </context>
 <context>
-    <name>LC_MidLineOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Смещение:</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">Измерить смещение на чертеже</translation>
-    </message>
-</context>
-<context>
     <name>LC_MirrorOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="31"/>
         <source>By line</source>
-        <translation>Относительно прямой</translation>
+        <translation>Относительно линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="31"/>
         <source>If checked, mirror will be performed by selected line entity</source>
-        <translation>Если выбрано, то объекты будут отражены относительно выбранной прямой</translation>
+        <translation>Если выбрано, то объекты будут отражены относительно выбранной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="38"/>
@@ -23145,13 +21543,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="47"/>
         <source>Current attributes</source>
-        <translation>С текущими аттрибутами</translation>
+        <translation>С текущими атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="48"/>
         <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones</source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов. </translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="57"/>
@@ -23259,202 +21656,6 @@ Please specify a different value.</source>
     </message>
 </context>
 <context>
-    <name>LC_ModifyAlignRefOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones. </source>
-        <translation type="vanished">Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов. </translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">С текущими &amp;аттрибутами</translation>
-    </message>
-    <message>
-        <source>If unchecked, original entities will be removed, otherwise they will survive.</source>
-        <translation type="vanished">Если выбрано, то оригинальные объекты останутся, иначе они будут удалены</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">&amp;Сохранить оригиналы</translation>
-    </message>
-    <message>
-        <source>If checked, mirrored entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">Если выбрано, созданые объекты будут созданы в активном слое, иначе они будут слоях объектов-оригиналов</translation>
-    </message>
-    <message>
-        <source>User Current Layer</source>
-        <translation type="vanished">В &amp;текущий слой</translation>
-    </message>
-    <message>
-        <source>If checked, entities will be scaled if necessary. Otherwise, they will be just positioned and rotated.</source>
-        <translation type="vanished">Если выбрано, то объекты будут масштабироваться с коэффициентом, зависящим от отношения расстояний исходных и конечных точек.
-Иначе, их размеры будут сохранены.</translation>
-    </message>
-    <message>
-        <source>Scale</source>
-        <translation type="vanished">Масштабировать</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyBreakDivideOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>If checked, segements between intersection points will be removed. If unchecked - the entitiy will be divided in intersection points. </source>
-        <translation type="vanished">Если выбрано, то сегменты определенные точками пересечения будут удаляться.
-Иначе. объект будет разделен в точках пересечения.</translation>
-    </message>
-    <message>
-        <source>Remove Segments</source>
-        <translation type="vanished">Удалять сегменты</translation>
-    </message>
-    <message>
-        <source>If checked, selected segment will be removed. Otherwise, selected segment will survive and remaining segments will be removed. </source>
-        <translation type="vanished">Если выбрано, то выбраные сегменты будут удалены.
-Иначе, выбраные сегменты останутся, и будут удалены остальные. </translation>
-    </message>
-    <message>
-        <source>Remove Selected</source>
-        <translation type="vanished">Выбраные</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyGapOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Snap Distance:</source>
-        <translation type="vanished">Дистанция привязки:</translation>
-    </message>
-    <message>
-        <source>Snap point of gap to line snap point</source>
-        <translation type="vanished">Точка привязки разрыва относительно точки привязки в прямой</translation>
-    </message>
-    <message>
-        <source>Line Snap:</source>
-        <translation type="vanished">Где в прямой:</translation>
-    </message>
-    <message>
-        <source>Gap Size:</source>
-        <translation type="vanished">Длина разрыва:</translation>
-    </message>
-    <message>
-        <source>Snap point for gap on the line</source>
-        <translation type="vanished">Позиция разрыва в прямой - может быть плавающей и задаваться вручную мышью, или же быть одной из точек прямой</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Вручную</translation>
-    </message>
-    <message>
-        <source>Gap Snap:</source>
-        <translation type="vanished">Привязка разрыва:</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <comment>gap</comment>
-        <translation type="vanished">Начало</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <comment>gap</comment>
-        <translation type="vanished">Середина</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <comment>gap</comment>
-        <translation type="vanished">Конец</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <comment>snap</comment>
-        <translation type="vanished">Вручную</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <comment>snap</comment>
-        <translation type="vanished">Начало</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <comment>snap</comment>
-        <translation type="vanished">Середина</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <comment>snap</comment>
-        <translation type="vanished">Конец</translation>
-    </message>
-    <message>
-        <source>PIck gap size from drawing</source>
-        <translation type="vanished">Измерить значение разрыва на чертеже</translation>
-    </message>
-    <message>
-        <source>Distance from snap point</source>
-        <translation type="vanished">Расстояние от точки привязки в прямой до точки привязки разрыва</translation>
-    </message>
-    <message>
-        <source>Pick snap distance from drawing</source>
-        <translation type="vanished">Измерить смещение расстояние от точки привязки на прямой до точки привязки разрыва на чертеже</translation>
-    </message>
-    <message>
-        <source>Size of the gap, if not free</source>
-        <translation type="vanished">Фиксированная длина разрыва если она не задается вручную</translation>
-    </message>
-    <message>
-        <source>If cheched, the size of the gap is determined by mouse</source>
-        <translation type="vanished">Если выбрано, то длина разрыва определяется вручную с помощью мыши</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyMirrorOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>If checked, mirror will be performed by selected line entity.</source>
-        <translation type="vanished">Если выбрано, то объекты будут отражены относительно выбранной прямой.</translation>
-    </message>
-    <message>
-        <source>Mirror to selected line</source>
-        <translation type="vanished">От прямой</translation>
-    </message>
-    <message>
-        <source>If unchecked, original entities will be removed, otherwise they will survive.</source>
-        <translation type="vanished">Если выбрано, то оригинальные объекты останутся, иначе они будут удалены</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">&amp;Сохранить оригиналы</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones. </source>
-        <translation type="vanished">Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов. </translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">С текущими &amp;аттрибутами</translation>
-    </message>
-    <message>
-        <source>If checked, mirrored entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">Если выбрано, созданые объекты будут созданы в активном слое, иначе они будут слоях объектов-оригиналов</translation>
-    </message>
-    <message>
-        <source>User Current Layer</source>
-        <translation type="vanished">В &amp;текущий слой</translation>
-    </message>
-</context>
-<context>
     <name>LC_ModifyMirrorOptionsWidget</name>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="14"/>
@@ -23464,12 +21665,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="32"/>
         <source>If checked, mirror will be performed by selected line entity.</source>
-        <translation>Если выбрано, то объекты будут отражены относительно выбранной прямой.</translation>
+        <translation>Если выбрано, то объекты будут отражены относительно выбранной линии.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="35"/>
         <source>Mirror to selected line</source>
-        <translation>От прямой</translation>
+        <translation>От линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="42"/>
@@ -23484,13 +21685,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="59"/>
         <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones. </source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов. </translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="62"/>
         <source>Use Current Attributes</source>
-        <translation>С текущими &amp;аттрибутами</translation>
+        <translation>С текущими &amp;атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="82"/>
@@ -23501,265 +21701,6 @@ Please specify a different value.</source>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="85"/>
         <source>User Current Layer</source>
         <translation>В текущий слой</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyRotateOptions</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">Параметры сдвига и поворота</translation>
-    </message>
-    <message>
-        <source>Free selection of factor should be performed by mouse if checked.</source>
-        <translation type="vanished">Если выбрано, второй угол поворота будет задаваться интерактивно.
-Иначе, будет использовано введенное значение.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Вручную</translation>
-    </message>
-    <message>
-        <source>If checked, new enties will be placed on current layer, otherwise they will be in original layers.</source>
-        <translation type="vanished">Если выбрано, созданые объекты будут созданы в активном слое, иначе они будут слоях объектов-оригиналов</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">В &amp;текущий слой</translation>
-    </message>
-    <message>
-        <source>If absolute, reference point will be rotated but entity will be rotated by second angle only, otherwise angles will summ up</source>
-        <translation type="vanished">Если выбрано, то произойдет поворот относительно базовой точки, но сам объект будет повернут только на второй угол.
-Иначе,объект будет повернут на сумму двух углов.</translation>
-    </message>
-    <message>
-        <source>Absolute</source>
-        <translation type="vanished">Абсолютный</translation>
-    </message>
-    <message>
-        <source>Angle to rotate entity around rotation center point</source>
-        <translation type="vanished">Угол поворота объектов относительно точки центра вращения</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, othewise original ones will be used. </source>
-        <translation type="vanished">Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">С текущими &amp;аттрибутами</translation>
-    </message>
-    <message>
-        <source>If checked, second rotation is around reference point</source>
-        <translation type="vanished">Если выбрано, объекты также будут повернуты относительно базовой точки</translation>
-    </message>
-    <message>
-        <source>Rotate twice</source>
-        <translation type="vanished">Вращать дважды</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">Угол поворота</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Angle for additional rotation around refrence point</source>
-        <translation type="vanished">Угол поворота объектов относительно базовой точки</translation>
-    </message>
-    <message>
-        <source>Relative</source>
-        <translation type="vanished">Относительный</translation>
-    </message>
-    <message>
-        <source>If selected, first it is necessary to specify center point. Otherwise - reference point. </source>
-        <translation type="vanished">Если выбрано, то сначала нужно указать точку центара вращения. Иначе -базовую точку.</translation>
-    </message>
-    <message>
-        <source>By Center</source>
-        <translation type="vanished">От Центра</translation>
-    </message>
-    <message>
-        <source>Pick rotation angle from drawing</source>
-        <translation type="vanished">Измерить угол поворота относительно центра вращения на чертеже</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will be survive, otherwise they will be removed.</source>
-        <translation type="vanished">Если выбрано, то оригинальные объекты останутся, иначе они будут удалены</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">&amp;Сохранить оригиналы</translation>
-    </message>
-    <message>
-        <source>Multiple copies will be created if checked.</source>
-        <translation type="vanished">Если выбрано, будет создано несколько копий объектов.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">Несколько копий</translation>
-    </message>
-    <message>
-        <source>Rotation Angle:</source>
-        <translation type="vanished">Угол Поворота:</translation>
-    </message>
-    <message>
-        <source>Specifies whether angle is defined by entered value or by mouse position</source>
-        <translation type="vanished">Если выбрано, угол поворота задается интерактивно с помощью мыши</translation>
-    </message>
-    <message>
-        <source>Pick second rotation angle from drawing</source>
-        <translation type="vanished">Измерить угол поворота относительно базовой точки на чертеже</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Количество копий</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyScaleOptions</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">Параметры масштабирования</translation>
-    </message>
-    <message>
-        <source>Y:</source>
-        <translation type="vanished">Y:</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created.</source>
-        <translation type="vanished">Если выбрано, будет создано несколько копий объектов.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">Несколько копий</translation>
-    </message>
-    <message>
-        <source>X:</source>
-        <translation type="vanished">X:</translation>
-    </message>
-    <message>
-        <source>If checked, the same scaling factor for X and Y axis will be applied.</source>
-        <translation type="vanished">Если выбрано,то один коэффициент масштабирования будет применен для масштабирования по оси X и Y.
-Иначе будут использованы разные коэффициенты.</translation>
-    </message>
-    <message>
-        <source>Isotropic</source>
-        <translation type="vanished">Одинаковый</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="vanished">Если выбрано, то оригинальные объекты останутся.
-Иначе они будут удалены.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">&amp;Сохранить оригиналы</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Количество копий</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation type="vanished">Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">С текущими &amp;аттрибутами</translation>
-    </message>
-    <message>
-        <source>Scale factor for Y axis</source>
-        <translation type="vanished">Коэффициент масштабирования по оси Y</translation>
-    </message>
-    <message>
-        <source>Scale Factor:</source>
-        <translation type="vanished">Масштаб</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed to current layer. Otherwise, they will be placed to original layers. </source>
-        <translation type="vanished">Если выбрано, созданые объекты будут созданы в активном слое
-Иначе они будут слоях объектов-оригиналов. </translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">В &amp;текущий слой</translation>
-    </message>
-    <message>
-        <source>If checked, factor will be freely selected by mouse. Otherwise, specified values of factors will be used.</source>
-        <translation type="vanished">Если выбрано, то коэффициенты масштабирования будут задаваться интерактивно мышью.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Вручную</translation>
-    </message>
-    <message>
-        <source>Scale factor for X axis</source>
-        <translation type="vanished">Коэффициент масштабирования по оси X</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyStretchOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="vanished">Если выбрано, то оригинальные объекты останутся.
-Иначе они будут удалены.</translation>
-    </message>
-    <message>
-        <source>Keep originals</source>
-        <translation type="vanished">&amp;Сохранить оригиналы</translation>
-    </message>
-</context>
-<context>
-    <name>LC_MoveOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed to current layer. Otherwise, they will be placed into original layers. </source>
-        <translation type="vanished">Если выбрано, созданые объекты будут созданы в активном слое
-Иначе они будут слоях объектов-оригиналов. </translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">В &amp;текущий слой</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Количество копий</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, owtherwise original ones will be used. </source>
-        <translation type="vanished">Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов. </translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">С текущими &amp;аттрибутами</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="vanished">Если выбрано, то оригинальные объекты останутся.
-Иначе они будут удалены.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">&amp;Сохранить оригиналы</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">Если выбрано, будет создано несколько копий объектов.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">Несколько копий</translation>
     </message>
 </context>
 <context>
@@ -23798,13 +21739,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="54"/>
         <source>Current attributes</source>
-        <translation>С текущими аттрибутами</translation>
+        <translation>С текущими атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="55"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used</source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_filler.cpp" line="64"/>
@@ -23842,13 +21782,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_widget.ui" line="68"/>
         <source>If checked, current attributes will be applied to created entities, owtherwise original ones will be used. </source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам. 
-Иначе, к копиям будут применены аттрибуты оригинальных объектов. </translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_widget.ui" line="71"/>
         <source>Use Current Attributes</source>
-        <translation>С текущими &amp;аттрибутами</translation>
+        <translation>С текущими &amp;атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_widget.ui" line="78"/>
@@ -23878,10 +21817,6 @@ Please specify a different value.</source>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="32"/>
         <source>Free Angle</source>
         <translation>Свободный угол</translation>
-    </message>
-    <message>
-        <source>If checked, rotation angle is defined by mouse. Otherwise, specified value is used.</source>
-        <translation type="vanished">Если выбрано, угол поворота задается интерактивно с помощью мыши</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="32"/>
@@ -23944,13 +21879,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="84"/>
         <source>Current attributes</source>
-        <translation>С текущими аттрибутами</translation>
+        <translation>С текущими атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="85"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used</source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_filler.cpp" line="94"/>
@@ -23968,18 +21902,17 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_widget.ui" line="32"/>
         <source>Move Rotate Options</source>
-        <translation>Параметры сдвига и поворота</translation>
+        <translation>Параметры перемещения и поворота</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_widget.ui" line="50"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_widget.ui" line="53"/>
         <source>Use Current Attributes</source>
-        <translation>С текущими &amp;аттрибутами</translation>
+        <translation>С текущими &amp;атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_rotate_options_widget.ui" line="60"/>
@@ -24091,14 +22024,6 @@ Please specify a different value.</source>
         <translation>...</translation>
     </message>
     <message>
-        <source>Filtering views by name</source>
-        <translation type="vanished">Фильтрация видов по имени</translation>
-    </message>
-    <message>
-        <source>Filter...</source>
-        <translation type="vanished">Фильтр...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewslistwidget.ui" line="55"/>
         <source>Settings</source>
         <translation>Настройки</translation>
@@ -24186,7 +22111,7 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewslistwidget.cpp" line="479"/>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewslistwidget.cpp" line="493"/>
         <source>&amp;Add View</source>
-        <translation>Coхранить Вид</translation>
+        <translation>&amp;Добавить вид</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewslistwidget.cpp" line="475"/>
@@ -24274,7 +22199,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="378"/>
         <source>UCS</source>
-        <translation>Пользовательская</translation>
+        <translation>ПСК</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="383"/>
@@ -24300,7 +22225,7 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="389"/>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="398"/>
         <source>UCS: </source>
-        <translation>Пользовательская: </translation>
+        <translation>ПСК: </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="398"/>
@@ -24315,12 +22240,12 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="400"/>
         <source>UCS Origin X: </source>
-        <translation>Базовый X: </translation>
+        <translation>Начало ПСК X: </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="400"/>
         <source>UCS Origin Y: </source>
-        <translation>Базовый Y: </translation>
+        <translation>Начало ПСК Y: </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="401"/>
@@ -24351,11 +22276,6 @@ Warning: this action can NOT be undone!</source>
         <translation>Фиксированное Расстояние</translation>
     </message>
     <message>
-        <source>If checked, fixes of distance of offset will be used, otherwise it will be defined by mouse.</source>
-        <translation type="obsolete">Если выбрано, то будет использована заданая величина смещения.
-Иначе, расстояние смещение будет задаваться интерактивно с помощью мыши.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="34"/>
         <source>If checked, fixed distance of offset will be used, otherwise it will be defined by mouse.</source>
         <translation>Если выбрано, то будет использована заданая величина смещения.
@@ -24369,7 +22289,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="41"/>
         <source>Distance for offset from original entity</source>
-        <translation>Дистанция смещения относительно оригинального объекта</translation>
+        <translation>Расстояние смещения от исходного объекта</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="49"/>
@@ -24405,13 +22325,12 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="72"/>
         <source>Current attributes</source>
-        <translation>С текущими аттрибутами</translation>
+        <translation>С текущими атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="73"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used</source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_filler.cpp" line="82"/>
@@ -24457,11 +22376,6 @@ Warning: this action can NOT be undone!</source>
         <translation>В текущий слой</translation>
     </message>
     <message>
-        <source>If checked, fixes of distance of offset will be used, otherwise it will be defined by mouse.</source>
-        <translation type="vanished">Если выбрано, то будет использована заданая величина смещения.
-Иначе, расстояние смещение будет задаваться интерактивно с помощью мыши.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="109"/>
         <source>If checked, fixed distance of offset will be used, otherwise it will be defined by mouse.</source>
         <translation>Если выбрано, то будет использована заданая величина смещения.
@@ -24475,13 +22389,12 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="119"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="122"/>
         <source>Use Current Attributes</source>
-        <translation>С текущими &amp;аттрибутами</translation>
+        <translation>С текущими &amp;атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="136"/>
@@ -24496,7 +22409,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="158"/>
         <source>Distance for offset from original entity</source>
-        <translation>Дистанция смещения относительно оригинального объекта</translation>
+        <translation>Расстояние смещения от исходного объекта</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_offset_options_widget.ui" line="172"/>
@@ -24546,45 +22459,6 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_parabola.ui" line="88"/>
         <source>Control Points</source>
         <translation>Контрольные точки</translation>
-    </message>
-    <message>
-        <source>Parabola control points cannot be collinear</source>
-        <translation type="vanished">Контрольные точки параболы не могут быть коллинеарными</translation>
-    </message>
-</context>
-<context>
-    <name>LC_PasteToPointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>If selected, the point entity used as insertion point will be deleted after paste operation. Otherwise, it will survive.</source>
-        <translation type="vanished">Если выбрано, то объект точка будет удален после вставки. Иначе, он останется в чертеже.</translation>
-    </message>
-    <message>
-        <source>Remove point</source>
-        <translation type="vanished">Удалять точку</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">Масштаб:</translation>
-    </message>
-    <message>
-        <source>Scale factor for pasted entities</source>
-        <translation type="vanished">Коэфиициент масштабирования вставляемых объектов (1.0 -без изменения масштаба)</translation>
-    </message>
-    <message>
-        <source>Rotation angle for pasted entities</source>
-        <translation type="vanished">Угол поворота вставляемого объекта относительно точки вставки</translation>
     </message>
 </context>
 <context>
@@ -24661,90 +22535,6 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/action_options/edit/lc_paste_to_points_options_widget.ui" line="143"/>
         <source>Pick angle from drawing</source>
         <translation>Измерить угол на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>LC_PasteTransformOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Rotation angle for pasted entities</source>
-        <translation type="vanished">Угол поворота вставляемого объекта относительно точки вставки</translation>
-    </message>
-    <message>
-        <source>Spacing between entities insertion points in rows. </source>
-        <translation type="vanished">Расстояния между точками вставки объектов в строки решетки</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Pick array spacing by X from drawing</source>
-        <translation type="vanished">Измерить расстояние между столбцами на чертеже</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">Масштаб:</translation>
-    </message>
-    <message>
-        <source>Pick array angle from drawing</source>
-        <translation type="vanished">Измерить угол решетки на чертеже</translation>
-    </message>
-    <message>
-        <source>Rotation angle for array.</source>
-        <translation type="vanished">Угол наколона решетки относительно оси Х</translation>
-    </message>
-    <message>
-        <source>Array rows number.</source>
-        <translation type="vanished">Количество строк решетки.</translation>
-    </message>
-    <message>
-        <source>Pick array spacing by Y from drawing</source>
-        <translation type="vanished">Измерить расстояние между строками на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>If checked, the same rotation angle is used for each individual paste and whole array. Otherwise, different angles are used. </source>
-        <translation type="vanished">Если выбрано, то будет использоваться одинаковое значение угла для наклона решетки и поворота объектов.
-Иначе, углы решетки и поворота объектов будут разными.</translation>
-    </message>
-    <message>
-        <source>Same Angles</source>
-        <translation type="vanished">Тот же угол</translation>
-    </message>
-    <message>
-        <source>Spacing:</source>
-        <translation type="vanished">Промежутки:</translation>
-    </message>
-    <message>
-        <source>Array columns number.</source>
-        <translation type="vanished">Количество колонок решетки.</translation>
-    </message>
-    <message>
-        <source>If checked, arrays of copies will be created on paste.</source>
-        <translation type="vanished">Если выбрано, то будет создана решетка из копий вставляемых объектов с колонками и строками, повернутая под заданым углом.</translation>
-    </message>
-    <message>
-        <source>Array</source>
-        <translation type="vanished">Решетка</translation>
-    </message>
-    <message>
-        <source>Array Angle:</source>
-        <translation type="vanished">Угол решетки:</translation>
-    </message>
-    <message>
-        <source>Scale factor for pasted entities</source>
-        <translation type="vanished">Коэффициент масштабирования вставляемых объектов (1.0 -без изменения масштаба)</translation>
-    </message>
-    <message>
-        <source>Spacing between insertion points of entities in columns.</source>
-        <translation type="vanished">Расстояния между точками вставки объектов в столбцы решетки</translation>
     </message>
 </context>
 <context>
@@ -25142,6 +22932,26 @@ Warning: this action can NOT be undone!</source>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="310"/>
+        <source>Hidden</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="311"/>
+        <source>Hidden (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="312"/>
+        <source>Hidden (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="313"/>
+        <source>Hidden (large)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="310"/>
         <source>Dash Dot</source>
         <translation>Штрихпунктирная</translation>
     </message>
@@ -25163,7 +22973,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="314"/>
         <source>Divide</source>
-        <translation>Пунктир 2</translation>
+        <translation>Штрихпунктирная с двумя точками</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="315"/>
@@ -25199,6 +23009,26 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="321"/>
         <source>Center (large)</source>
         <translation>Осевая (большая)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="326"/>
+        <source>Phantom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="327"/>
+        <source>Phantom (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="328"/>
+        <source>Phantom (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="329"/>
+        <source>Phantom (large)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="322"/>
@@ -25368,17 +23198,9 @@ Warning: this action can NOT be undone!</source>
         <translation>Название толщины линии</translation>
     </message>
     <message>
-        <source>Colors</source>
-        <translation type="vanished">Цвета</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="66"/>
         <source>Background color for pen element currently edited in pen&apos;s table</source>
         <translation>Цвет фона сроки активного пера в таблица</translation>
-    </message>
-    <message>
-        <source>Color of grid for pens list</source>
-        <translation type="vanished">Цвет сетки вокруг элементов таблицы перьев</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="32"/>
@@ -25401,10 +23223,6 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="79"/>
         <source>Entire table row is bold for active pen</source>
         <translation>Показыть всю строку таблицы жирным шрифтом для активного пера</translation>
-    </message>
-    <message>
-        <source>Grid Color:</source>
-        <translation type="vanished">Таблица:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="96"/>
@@ -25497,17 +23315,9 @@ Warning: this action can NOT be undone!</source>
         <translation>Название, если возможно</translation>
     </message>
     <message>
-        <source>If selected, additional messages will be show as part of pen related operations</source>
-        <translation type="vanished">Если выбрано, операции с перьями будут показывать дополнительные информационные сообщения</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="280"/>
         <source>Show info message if no entities may be selected by pen</source>
         <translation>Показывать сообщение если нет объектов с заданым пером для выделения</translation>
-    </message>
-    <message>
-        <source>On double click on table item</source>
-        <translation type="vanished">При двойном щелчке мышью на элементе таблицы</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="162"/>
@@ -25522,7 +23332,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.cpp" line="53"/>
         <source>Select entities by attributes pen</source>
-        <translation>Выбрать объекты с аттрибутами пера</translation>
+        <translation>Выбрать объекты с атрибутами пера</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.cpp" line="54"/>
@@ -25555,7 +23365,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="100"/>
         <source>Select Entities By Pen Attributes</source>
-        <translation>Выбрать объекты с такими же аттрибутами пера</translation>
+        <translation>Выбрать объекты с такими же атрибутами пера</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="120"/>
@@ -25697,7 +23507,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="306"/>
         <source>&amp;Select Entities With Attributes Pen</source>
-        <translation>Выбрать объекты с пером с такими же аттрибутами</translation>
+        <translation>&amp;Выбрать объекты с пером с такими же атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="308"/>
@@ -25732,6 +23542,14 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Расположение файла с перьями изменилось, пожалуйста перезапустите приложение чтобы использовать новые перья.
 
 Имейте в виду, что если вы сохраните перо без рестарта, текущие перья из палитры будут сохранены в новый файл и его существующее содержание будет перезаписано.</translation>
+    </message>
+</context>
+<context>
+    <name>LC_PluginInvoker</name>
+    <message>
+        <location filename="../src/plugins/lc_plugininvoker.cpp" line="113"/>
+        <source>Could not load plugin %1: %2</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -25778,38 +23596,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_point.ui" line="103"/>
         <source>Pick position from the drawing</source>
         <translation>Измерить координаты точки на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>LC_PointsLatticeOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Number of points by lattice Y direction (count of lattice rows)</source>
-        <translation type="vanished">Количество строк решетки во втором направлении</translation>
-    </message>
-    <message>
-        <source>Rows Count:</source>
-        <translation type="vanished">Строки:</translation>
-    </message>
-    <message>
-        <source>Columns Count:</source>
-        <translation type="vanished">Столбцы:</translation>
-    </message>
-    <message>
-        <source>Number of points by X lattice direction (count of lattice columns)</source>
-        <translation type="vanished">Количество колонок решетки в первом направлении</translation>
-    </message>
-    <message>
-        <source>If selected, last point of lattice will be adjusted accoriding to position of first point, so lattice will be rect or quadrangle</source>
-        <translation type="vanished">Если выбрано, то последняя точка будет автоматически выравнена по первой, и решетка будет в форме прямоугольника или параллелограмма.
-Иначе, положение последней точки не фиксировано.</translation>
-    </message>
-    <message>
-        <source>Adjust last point to first</source>
-        <translation type="vanished">Выравнивать последнюю точку</translation>
     </message>
 </context>
 <context>
@@ -25905,7 +23691,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="50"/>
         <source>Angle of line</source>
-        <translation>Угол прямой</translation>
+        <translation>Угол линии</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_filler.cpp" line="55"/>
@@ -26126,7 +23912,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_equidistant_options_widget.ui" line="32"/>
         <source>Line Relative Angle Options</source>
-        <translation>Параметры прямой под относительным углом</translation>
+        <translation>Параметры линии под относительным углом</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_equidistant_options_widget.ui" line="56"/>
@@ -26159,7 +23945,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="35"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="36"/>
@@ -26227,10 +24013,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Замкнуть</translation>
     </message>
     <message>
-        <source>Connects ends of the polyline so closed contour is created</source>
-        <translation type="vanished">Соединяет концы ломаной, образуя замкнутый контур</translation>
-    </message>
-    <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_filler.cpp" line="78"/>
         <source>Undo</source>
         <translation>Отменить</translation>
@@ -26286,7 +24068,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="80"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="100"/>
@@ -26452,7 +24234,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="72"/>
         <source>Apply Print Scale to line width</source>
-        <translation>Применить масштаб печати к ширине линии</translation>
+        <translation>Применить масштаб печати к толщине линий</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="78"/>
@@ -26595,7 +24377,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_widget.ui" line="105"/>
         <source>Apply Print Scale to line width</source>
-        <translation>Применить Шкалу печати к ширине линии</translation>
+        <translation>Применить масштаб печати к толщине линий</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_widget.ui" line="134"/>
@@ -26744,7 +24526,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_hyperbola.cpp" line="141"/>
         <source>Ratio or minor radius must be positive</source>
-        <translation>Отношение радиусов или младший радиус дожны быть позитивны</translation>
+        <translation>Отношение радиусов или малый радиус должны быть положительны</translation>
     </message>
 </context>
 <context>
@@ -26771,10 +24553,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="60"/>
         <source>Color</source>
         <translation>Цвет</translation>
-    </message>
-    <message>
-        <source>Color of active layer</source>
-        <translation type="obsolete">Цвет активного слоя</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="60"/>
@@ -26935,9 +24713,34 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Конечная точка дуги</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="85"/>
+        <source>Angle Length</source>
+        <translation type="unfinished">Угловая длина</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="81"/>
         <source>Arc Length</source>
         <translation>Угол дуги</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
+        <source>Break or divide the arc by intersection points</source>
+        <translation type="unfinished">Разбить дугу в точках пересечения с другими объектами</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="187"/>
+        <source>Create diametric dimension for arc</source>
+        <translation type="unfinished">Создать диаметральный размер для дуги</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="188"/>
+        <source>Create radial dimension for arc</source>
+        <translation type="unfinished">Создать радиальный размер для дуги</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="191"/>
+        <source>Creation of dimension, ordinate or arc</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="81"/>
@@ -26990,51 +24793,19 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Касательная окружность (2 О, 1 Т)</translation>
     </message>
     <message>
-        <source>Slice or divide a line</source>
-        <translation type="obsolete">Поделить прямуюу</translation>
-    </message>
-    <message>
-        <source>Break or divide the line by intesection points</source>
-        <translation type="obsolete">Разбить прямую в точках пересечения с другими объектами</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
-        <source>Create elipse inscribed</source>
-        <translation>Создать вписанный эллипс</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="179"/>
         <source>Create bounding box for arc</source>
         <translation>Создание рамки вокруг дуги</translation>
     </message>
     <message>
-        <source>Create of diametrci dimension for arc</source>
-        <translation type="obsolete">Создать диаметричческий размер для окружности</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="184"/>
-        <source>Create of radial dimension for arc</source>
-        <translation>Создать радиальный размер для дуги</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="188"/>
-        <source>Create of ordinate dimension for arc</source>
-        <translation>Создать ординатный размер для дуги</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="189"/>
-        <source>Create of arc dimension</source>
-        <translation>Создать дуговой размер для дуги</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="199"/>
         <source>Center marks and circle creation</source>
-        <translation>Создание центральной метки или окружности</translation>
+        <translation>Создание маркера центра или окружности</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="200"/>
         <source>Create center mark for selected circles and arcs</source>
-        <translation>Создать центральную метку для выделенных окружностей, дуг или эллипсов</translation>
+        <translation>Создать маркер центра для выделенных окружностей, дуг или эллипсов</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="201"/>
@@ -27069,7 +24840,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="142"/>
         <source>Arc trimming or dividing</source>
-        <translation>Разделение и подгонка дуги</translation>
+        <translation>Обрезка или разделение дуги</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="143"/>
@@ -27084,17 +24855,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="144"/>
         <source>Trim the arc by other entity</source>
-        <translation>Подогнать дугу с помощью другого объекта</translation>
+        <translation>Обрезать дугу другим объектом</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="148"/>
         <source>Create tangental circle by 2 points</source>
         <translation>Создать касательную окружность по двум точкам</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="149"/>
-        <source>Create tangental circle by 2 entitites and 1 point</source>
-        <translation>Создать касательную окружность по двум объектам и одной точке</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="153"/>
@@ -27107,33 +24873,24 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Касательная окружность (3 О)</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="154"/>
-        <source>Create tangental circle by 2 points and radius</source>
-        <translation>Создать касательную окружность по двум точкам и радиусу</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="158"/>
         <source>Create line tangental to arc</source>
-        <translation>Создать прямую, касательную к дуге</translation>
+        <translation>Создать линию, касательную к дуге</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="159"/>
         <source>Create line tangental for two circles/arcs</source>
-        <translation>Создать прямую, касательную в двум окружностям/дугам</translation>
+        <translation>Создать линию, касательную к двум окружностям/дугам</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="163"/>
         <source>Create line orthogonal to arc</source>
-        <translation>Создание прямой, касательной к дуге</translation>
-    </message>
-    <message>
-        <source>Create tangental orthogonal line to line</source>
-        <translation type="obsolete">Создать прямую, касательную к эллипсу и ортогональную к прямой</translation>
+        <translation>Создать линию, ортогональную к дуге</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="168"/>
         <source>Create line with relative angle to arc</source>
-        <translation>Создать прямую под относительным углом к этой дуге</translation>
+        <translation>Создать линию под относительным углом к этой дуге</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="169"/>
@@ -27148,11 +24905,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="144"/>
         <source>Trim</source>
-        <translation>Подогнать</translation>
+        <translation>Обрезать</translation>
     </message>
     <message>
-        <source>Creation of circle tangental to circle</source>
-        <translation type="obsolete">Создание окружностей, касательных к окружности</translation>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="153"/>
+        <source>Create tangental circle by 2 entities and 1 point</source>
+        <translation type="unfinished">Создать касательную окружность по двум объектам и одной точке</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="152"/>
@@ -27160,13 +24918,14 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Создание касательной окружности</translation>
     </message>
     <message>
-        <source>Tangent Circle(3 E)</source>
-        <translation type="vanished">Касательная окружность (3 О)</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="154"/>
         <source>Tangent Circle (2 E, R)</source>
         <translation>Касательная окружность (2 О, Р)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="158"/>
+        <source>Create tangental circle by 2 entities and radius</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="157"/>
@@ -27186,6 +24945,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Касательная (О,О)</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="166"/>
+        <source>Creation of orthogonal lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="163"/>
         <source>Orthogonal</source>
         <translation>Ортогональ</translation>
@@ -27198,7 +24962,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="164"/>
         <source>Create arc tangental line orthogonal to line</source>
-        <translation>Создать прямую, касательную к дуге и ортогональную к прямой</translation>
+        <translation>Создать линию, касательную к дуге и ортогональную к линии</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="171"/>
+        <source>Creation of line with relative angle or fillet</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="168"/>
@@ -27213,22 +24982,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="173"/>
         <source>Slice/Divide</source>
-        <translation>Поделить дугу</translation>
+        <translation>Разделить дугу</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="173"/>
         <source>Slice or divide an arc</source>
-        <translation>Поделить дугу на дуги</translation>
+        <translation>Разделить дугу на дуги</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="174"/>
         <source>Break/Divide</source>
         <translation>Разделить по пересечениям</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="174"/>
-        <source>Break or divide the arc by intesection points</source>
-        <translation>Разбить дугу в точках пересечения с другими объектами</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="177"/>
@@ -27239,6 +25003,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
         <source>Ellipse inscribed</source>
         <translation>Вписанный эллипс</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="182"/>
+        <source>Create ellipse inscribed</source>
+        <translation type="unfinished">Создать вписанный эллипс</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="179"/>
@@ -27256,19 +25025,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Разм. Диаметральный</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="183"/>
-        <source>Create of diametric dimension for arc</source>
-        <translation>Создать диаметральный размер для дуги</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="184"/>
         <source>Dim Radial</source>
         <translation>Разм. Радиальный</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="187"/>
-        <source>Creation of dimension, angular or ordinate</source>
-        <translation>Создание размера, углового или ординатного</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="188"/>
@@ -27276,18 +25035,24 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Разм. Ординатный</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="192"/>
+        <source>Create ordinate dimension for arc</source>
+        <translation type="unfinished">Создать ординатный размер для дуги</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="189"/>
         <source>Dim Arc</source>
         <translation>Разм. Дуговой</translation>
     </message>
     <message>
-        <source>Center marks and circless creation</source>
-        <translation type="vanished">Создание центральной метки или окружности</translation>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="193"/>
+        <source>Create arc dimension</source>
+        <translation type="unfinished">Создать дуговой размер для дуги</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="200"/>
         <source>Center mark</source>
-        <translation>Центральная метка</translation>
+        <translation>Маркер центра</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="201"/>
@@ -27305,18 +25070,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Изменить направление</translation>
     </message>
     <message>
-        <source>Circumference</source>
-        <translation type="vanished">Длина дуги</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="87"/>
         <source>Total linear length of arc</source>
-        <translation>Линейная длина дуги</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="87"/>
-        <source>Circumference</source>
-        <comment>arc</comment>
         <translation>Линейная длина дуги</translation>
     </message>
     <message>
@@ -27443,7 +25198,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="77"/>
         <source>Circle trimming or dividing</source>
-        <translation>Разделение или подгонка окружности</translation>
+        <translation>Обрезка или разделение окружности</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="78"/>
@@ -27458,17 +25213,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="79"/>
         <source>Trim circle by other entity</source>
-        <translation>Подогнать окружность с помощью другого объекта</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="83"/>
-        <source>Create tangental circle 2 points</source>
-        <translation>Создать касательную окружность по двум точкам</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
-        <source>Create tangental circle by 2 entitites and 1 point</source>
-        <translation>Создать касательную окружность по двум объектам и одной точке</translation>
+        <translation>Обрезать окружность другим объектом</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="88"/>
@@ -27476,29 +25221,24 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Создать окружность, касательную к трем объектам</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="89"/>
-        <source>Create tangental circle by 2 points and radius</source>
-        <translation>Создать касательную окружность по двум объектам и радиусу</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="93"/>
         <source>Create line tangental to circle</source>
-        <translation>Создать прямую, касательную к окружности</translation>
+        <translation>Создать линию, касательную к окружности</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="94"/>
         <source>Create line tangental to two circles</source>
-        <translation>Создать прямую, касательную в двум окружностям</translation>
+        <translation>Создать линию, касательную к двум окружностям</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="98"/>
         <source>Create line orthogonal to circle</source>
-        <translation>Создание прямой, касательной к окружности</translation>
+        <translation>Создать линию, ортогональную к окружности</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="99"/>
         <source>Create tangental orthogonal line to line</source>
-        <translation>Создать прямую, касательную к окружности и ортогональную к прямой</translation>
+        <translation>Создать линию, касательную к окружности и ортогональную к линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="102"/>
@@ -27508,22 +25248,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="103"/>
         <source>Slice or divide a circle</source>
-        <translation>Поделить окружность</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="104"/>
-        <source>Break or divide the circle by intesection points</source>
-        <translation>Разбить окружность в точках пересечения с другими объектами</translation>
+        <translation>Разделить окружность</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="108"/>
         <source>Create line with relative angle to circle</source>
-        <translation>Создать прямую под относительным углом к этой окружности</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
-        <source>Create elipse inscribed</source>
-        <translation>Создать вписанный эллипс</translation>
+        <translation>Создать линию под относительным углом к этой окружности</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="114"/>
@@ -27531,13 +25261,14 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Создание рамки вокруг окружности</translation>
     </message>
     <message>
-        <source>Create diametrci dimension for circle</source>
-        <translation type="obsolete">Создать диаметричческий размер для окружности</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="119"/>
         <source>Create radial dimension for circle</source>
         <translation>Создать радиальный размер для окружности</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="122"/>
+        <source>Creation of ordinate dimension or leader</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="123"/>
@@ -27552,12 +25283,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="136"/>
         <source>Create center mark for selected circles, ellipses and arcs</source>
-        <translation>Создать центральную метку для выделенных окружностей, дуг или эллипсов</translation>
+        <translation>Создать маркер центра для выделенных окружностей, дуг или эллипсов</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="79"/>
         <source>Trim</source>
-        <translation>Подогнать</translation>
+        <translation>Обрезать</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="82"/>
@@ -27570,9 +25301,19 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Касательная окружность (2 Т)</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="83"/>
+        <source>Create tangental circle by 2 points</source>
+        <translation type="unfinished">Создать касательную окружность по двум точкам</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
         <source>Tangent Circle (2 E, 1 P)</source>
         <translation>Касательная окружность (2 О, 1 Т)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
+        <source>Create tangental circle by 2 entities and 1 point</source>
+        <translation type="unfinished">Создать касательную окружность по двум объектам и одной точке</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="87"/>
@@ -27588,6 +25329,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="89"/>
         <source>Tangent Circle (2 E, R)</source>
         <translation>Касательная окружность (2 О, Р)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="89"/>
+        <source>Create tangental circle by 2 entities and radius</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="92"/>
@@ -27607,6 +25353,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Касательная (О,О)</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="97"/>
+        <source>Creation of orthogonal lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="98"/>
         <source>Orthogonal</source>
         <translation>Ортогональ</translation>
@@ -27619,12 +25370,22 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="103"/>
         <source>Slice/Divide</source>
-        <translation>Поделить Окружность</translation>
+        <translation>Разделить окружность</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="104"/>
         <source>Break/Divide</source>
         <translation>Разделить по пересечениям</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="104"/>
+        <source>Break or divide the circle by intersection points</source>
+        <translation type="unfinished">Разбить окружность в точках пересечения с другими объектами</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="107"/>
+        <source>Creation of line with relative angle or fillet</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="108"/>
@@ -27652,13 +25413,14 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Вписанный эллипс</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
+        <source>Create ellipse inscribed</source>
+        <translation type="unfinished">Создать вписанный эллипс</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="114"/>
         <source>Bounding box</source>
         <translation>Рамка вокруг</translation>
-    </message>
-    <message>
-        <source>Creation of bounding box for circle</source>
-        <translation type="obsolete">Создать рамку вокруг окружности</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="117"/>
@@ -27681,11 +25443,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Разм. Радиальный</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="122"/>
-        <source>Creation of dimension, angular or ordinate</source>
-        <translation>Создание размера, углового или ординатного</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="123"/>
         <source>Dim Ordinate</source>
         <translation>Разм. Ординатный</translation>
@@ -27696,26 +25453,14 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Выноска</translation>
     </message>
     <message>
-        <source>Creation of leader for circle</source>
-        <translation type="vanished">Создание выноски для окружности</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="135"/>
         <source>Center marks creation</source>
-        <translation>Создание центральной метки</translation>
+        <translation>Создание маркера центра</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="136"/>
         <source>Center mark</source>
-        <translation>Центральная метка</translation>
-    </message>
-    <message>
-        <source>Creates center mark for selected circles, ellipses and arcs</source>
-        <translation type="vanished">Создать центральную ментку для выделенных окружностей, дуг или эллипсов</translation>
-    </message>
-    <message>
-        <source>Circumference</source>
-        <translation type="vanished">Длина окружности</translation>
+        <translation>Маркер центра</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="49"/>
@@ -27744,22 +25489,22 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="29"/>
         <source>Ext point 1</source>
-        <translation>Первая точка выноски</translation>
+        <translation>Точка выносной линии 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="29"/>
         <source>Position of first extension point</source>
-        <translation>Координаты первой точки выноски</translation>
+        <translation>Координаты первой точки выносной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="36"/>
         <source>Ext point 2</source>
-        <translation>Вторая точка выноски</translation>
+        <translation>Точка выносной линии 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="36"/>
         <source>Position of second extension point</source>
-        <translation>Координаты второй точки выноски</translation>
+        <translation>Координаты второй точки выносной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="43"/>
@@ -27784,7 +25529,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="55"/>
         <source>Continues aligned dimension</source>
-        <translation>Продолжить цепь выравненных размеров</translation>
+        <translation>Продолжить цепь параллельных размеров</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="56"/>
@@ -27794,12 +25539,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="56"/>
         <source>Uses aligned dimension as base line and creates other dimensions</source>
-        <translation>Использовать выровненный размер для построения других размеров базовой линии</translation>
+        <translation>Использовать параллельный размер для построения других размеров базовой линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="64"/>
         <source>Apply dimension style to other dimension</source>
-        <translation>Применить стиль размера к другим размерам</translation>
+        <translation>Применить размерный стиль к другим размерам</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="65"/>
@@ -27817,42 +25562,42 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="29"/>
         <source>Line 1 start point</source>
-        <translation>Начало первой прямой</translation>
+        <translation>Начало первой линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="29"/>
         <source>Start point of first line</source>
-        <translation>Начальная точка первой прямой построения размера</translation>
+        <translation>Начальная точка первой линии построения размера</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="36"/>
         <source>Line 1 end point</source>
-        <translation>Конец первой прямой</translation>
+        <translation>Конец первой линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="36"/>
         <source>End point of first line</source>
-        <translation>Конечная точка первой прямой построения размера</translation>
+        <translation>Конечная точка первой линии построения размера</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="43"/>
         <source>Line 2 start point</source>
-        <translation>Начало второй прямой</translation>
+        <translation>Начало второй линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="43"/>
         <source>Start point of second line</source>
-        <translation>Начальная точка второй прямой построения размера</translation>
+        <translation>Начальная точка второй линии построения размера</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="50"/>
         <source>Line 2 end point</source>
-        <translation>Конец второй прямой</translation>
+        <translation>Конец второй линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="50"/>
         <source>End point of second line</source>
-        <translation>Конечная точка второй прямой построения размера</translation>
+        <translation>Конечная точка второй линии построения размера</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="57"/>
@@ -27867,7 +25612,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="69"/>
         <source>Apply dimension style to other dimension</source>
-        <translation>Применить стиль размера к другим размерам</translation>
+        <translation>Применить размерный стиль к другим размерам</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="70"/>
@@ -27895,7 +25640,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_arc.cpp" line="42"/>
         <source>Apply dimension style to other dimension</source>
-        <translation>Применить стиль размера к другим размерам</translation>
+        <translation>Применить размерный стиль к другим размерам</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_arc.cpp" line="43"/>
@@ -27948,7 +25693,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="63"/>
         <source>Specifies current dimension style by name</source>
-        <translation>Задает имя используемого стиля размеров</translation>
+        <translation>Задает имя используемого размерного стиля</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="99"/>
@@ -27958,22 +25703,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="100"/>
         <source>Clears dimension style override, if one is present for dimension</source>
-        <translation>Очищает переопределение стиля размера, если оно есть</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="127"/>
-        <source>Manage styles..</source>
-        <translation>Редактировать стили..</translation>
+        <translation>Очищает переопределение размерного стиля, если оно есть</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="128"/>
         <source>Invokes dimension styles management UI</source>
-        <translation>Показывает интерфес редактирования стилей размеров</translation>
+        <translation>Открывает диспетчер размерных стилей</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="130"/>
         <source>Dimension styles management</source>
-        <translation>Управление стилем размера</translation>
+        <translation>Управление размерными стилями</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="221"/>
@@ -27986,14 +25726,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Символы и Стрелки</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="236"/>
-        <source>Dimensions lines and arrows setup</source>
-        <translation>Настройки линий и стрелок размеров</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="265"/>
         <source>Arrow 1</source>
-        <translation>Стрелкa 1</translation>
+        <translation>Стрелка 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="265"/>
@@ -28003,7 +25738,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="287"/>
         <source>Arrow 2</source>
-        <translation>Стрелкa 2</translation>
+        <translation>Стрелка 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="287"/>
@@ -28040,22 +25775,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
         <source>Center mark</source>
-        <translation>Центральная метка</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
-        <source>Specified type of center mark on dimension (DIMCEN variable)</source>
-        <translation>Задает тип центрального маркера (переменная DIMCEN)</translation>
+        <translation>Маркер центра</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="360"/>
         <source>Center mark size</source>
-        <translation>Размер центральной метки</translation>
+        <translation>Размер маркера центра</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="361"/>
         <source>Specifies size of the center mark on the dimension (DIMCEN variable)</source>
-        <translation>Задает размер центрального маркера (переменная DIMCEN)</translation>
+        <translation>Задает размер маркера центра (переменная DIMCEN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="387"/>
@@ -28124,7 +25854,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="439"/>
         <source>Dim line ext</source>
-        <translation>Удлинение за размерные</translation>
+        <translation>Удлинение за выносные</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="440"/>
@@ -28274,11 +26004,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Цвет текста</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
-        <source>Specifies the color of the dimension of the text (DIMCLRT variable)</source>
-        <translation>Задает цвет текста размера (переменная DIMCLRT)</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="601"/>
         <source>Text height</source>
         <translation>Высота текста</translation>
@@ -28340,11 +26065,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Текст размера горизонтально</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="641"/>
-        <source>Specified horizontal dimension text position (DIMJUST variable)</source>
-        <translation>Задает горизонтальную позицию текста размера (переменная DIMJUST)</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="652"/>
         <source>Above</source>
         <translation>Над линией</translation>
@@ -28368,11 +26088,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="659"/>
         <source>Text pos vert</source>
         <translation>Текст размера вертикально</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="659"/>
-        <source>Specified vertical dimension text position (DIMTAD variable)</source>
-        <translation>Задает вертикальную позицию текста размера (переменная DIMTAD)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="667"/>
@@ -28405,11 +26120,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Точка текста</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="699"/>
-        <source>Preceeding dimension text</source>
-        <translation>Перед текстом размера</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="700"/>
         <source>Above dimension text</source>
         <translation>Над текстом размера</translation>
@@ -28418,11 +26128,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="707"/>
         <source>Arc length symbol</source>
         <translation>Символ длины дуги</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="708"/>
-        <source>Specifies placement of the arch length dimension symbol (DIMARCSYM variable)</source>
-        <translation>Задает как обозначать длину дуги над текстом размера (переменная DIMARCSYM)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="719"/>
@@ -28455,24 +26160,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Задает направление текста (переменная DIMTXTDIRECTION)</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
-        <source>Text measurement</source>
-        <translation>Значение измерения</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
-        <source>Specified dimension measurement value</source>
-        <translation>Содержит измеренное значение размера</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="754"/>
         <source>Text override</source>
         <translation>Текст размера</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="755"/>
-        <source>Specified the text string of dimension (overrides Measurement string)</source>
-        <translation>Пользовательский текст размера (может переопределять измеренное значение)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="764"/>
@@ -28513,7 +26203,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="800"/>
         <source>Specifies the overall scale factor applied to properties, that specify sizes, distances or offsets (DIMSCALE variable)</source>
-        <translation>Задает общий коэффициент масштабирования, применяемый к свойствам которые задают размеры, дистанции или смещения размеров (переменная DIMSCALE)</translation>
+        <translation>Задает общий коэффициент масштабирования, применяемый к свойствам, которые задают размеры, расстояния или смещения размеров (переменная DIMSCALE)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="811"/>
@@ -28541,11 +26231,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Определяет какие элементы перемещать для размещения  для текста и стрелок между выносными если места недостаточно (переменная DIMATFIT)</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="881"/>
-        <source>Place bettween if has room</source>
-        <translation>Внутри если есть место</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="882"/>
         <source>Always inside</source>
         <translation>Всегда внутри</translation>
@@ -28568,12 +26253,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="898"/>
         <source>Move text, add leader</source>
-        <translation>Двигать текст и строить выноску</translation>
+        <translation>Перемещать текст, строить выноску</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="899"/>
         <source>Move text, no leader</source>
-        <translation>Двигать текст, без выноски</translation>
+        <translation>Перемещать текст, без выноски</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="905"/>
@@ -28586,6 +26271,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Задает позицию текста размера при его перемещении (переменная DIMTMOVE)</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1593"/>
+        <source>Sets suppression of zero inches for alternate units tolerance values in dimension (DIMALTTZ variable)</source>
+        <translation type="unfinished">Задает подавление нулевых дюймов в альтернативных десятичных единицах допуска размера (переменная DIMALTZ)</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1789"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1790"/>
         <source>Regenerate dimensions</source>
@@ -28595,46 +26285,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1790"/>
         <source>Dim Regenerate</source>
         <translation>Пересоздать размеры</translation>
-    </message>
-    <message>
-        <source>1.00</source>
-        <translation type="vanished">1.00</translation>
-    </message>
-    <message>
-        <source>0.1</source>
-        <translation type="vanished">0.1</translation>
-    </message>
-    <message>
-        <source>0.01</source>
-        <translation type="vanished">0.01</translation>
-    </message>
-    <message>
-        <source>0.001</source>
-        <translation type="vanished">0.001</translation>
-    </message>
-    <message>
-        <source>0.0001</source>
-        <translation type="vanished">0.0001</translation>
-    </message>
-    <message>
-        <source>0.00001</source>
-        <translation type="vanished">0.00001</translation>
-    </message>
-    <message>
-        <source>0.000001</source>
-        <translation type="vanished">0.000001</translation>
-    </message>
-    <message>
-        <source>0.0000001</source>
-        <translation type="vanished">0.0000001</translation>
-    </message>
-    <message>
-        <source>0.00000001</source>
-        <translation type="vanished">0.00000001</translation>
-    </message>
-    <message>
-        <source>1</source>
-        <translation type="vanished">1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertyprovider_utils.cpp" line="233"/>
@@ -28667,10 +26317,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Архитектурный (метрический)</translation>
     </message>
     <message>
-        <source>0.10</source>
-        <translation type="vanished">0.10</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertyprovider_utils.cpp" line="219"/>
         <source>Decimal Degrees</source>
         <translation>Десятичные градусы</translation>
@@ -28694,6 +26340,66 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertyprovider_utils.cpp" line="223"/>
         <source>Surveyor&apos;s units</source>
         <translation>Геодезические единицы</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="127"/>
+        <source>Manage styles...</source>
+        <translation type="unfinished">Редактировать стили..</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="236"/>
+        <source>Dimension lines and arrows setup</source>
+        <translation type="unfinished">Настройки линий и стрелок размеров</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
+        <source>Specifies type of center mark on dimension (DIMCEN variable)</source>
+        <translation type="unfinished">Задает тип маркера центра (переменная DIMCEN)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
+        <source>Specifies the color of the dimension text (DIMCLRT variable)</source>
+        <translation type="unfinished">Задает цвет текста размера (переменная DIMCLRT)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="641"/>
+        <source>Specifies horizontal dimension text position (DIMJUST variable)</source>
+        <translation type="unfinished">Задает горизонтальную позицию текста размера (переменная DIMJUST)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="659"/>
+        <source>Specifies vertical dimension text position (DIMTAD variable)</source>
+        <translation type="unfinished">Задает вертикальную позицию текста размера (переменная DIMTAD)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="699"/>
+        <source>Preceding dimension text</source>
+        <translation type="unfinished">Перед текстом размера</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="708"/>
+        <source>Specifies placement of the arc length dimension symbol (DIMARCSYM variable)</source>
+        <translation type="unfinished">Задает как обозначать длину дуги над текстом размера (переменная DIMARCSYM)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
+        <source>Measured value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="740"/>
+        <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="746"/>
+        <source>Specifies the text string of dimension (overrides Measurement string)</source>
+        <translation type="unfinished">Пользовательский текст размера (может переопределять измеренное значение)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="872"/>
+        <source>Place between if has room</source>
+        <translation type="unfinished">Внутри если есть место</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="968"/>
@@ -28863,7 +26569,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1179"/>
         <source>Alternate units for dimensions</source>
-        <translation>Настройки альтернативныx единиц размеров</translation>
+        <translation>Настройки альтернативных единиц размеров</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1183"/>
@@ -29155,7 +26861,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1588"/>
         <source>Alt tolerance suppress leading zeros</source>
-        <translation>Альт. допуск без ведущиx 0</translation>
+        <translation>Альт. допуск без ведущих 0</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1589"/>
@@ -29186,11 +26892,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1619"/>
         <source>Alt tolerance suppress zero inches</source>
         <translation>Альт. допуск без 0 дюймов</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1620"/>
-        <source>Sets suppression of zero inches for alterate units tolerance values in dimension (DIMALTTZ variable)</source>
-        <translation>Задает подавление нулевых дюймов в альтернативных десятичных единицах допуска размера (переменная DIMALTZ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1781"/>
@@ -29238,7 +26939,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_diametric.cpp" line="54"/>
         <source>Apply dimension style to other dimension</source>
-        <translation>Применить стиль размера к другим размерам</translation>
+        <translation>Применить размерный стиль к другим размерам</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_diametric.cpp" line="55"/>
@@ -29256,7 +26957,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="30"/>
         <source>Ext point 1</source>
-        <translation>Первая точка выноски</translation>
+        <translation>Точка выносной линии 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="30"/>
@@ -29266,12 +26967,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="37"/>
         <source>Ext point 2</source>
-        <translation>Вторая точка выноски</translation>
+        <translation>Точка выносной линии 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="37"/>
         <source>Position of second extension point</source>
-        <translation>Координаты второй точки выноски</translation>
+        <translation>Координаты второй точки выносной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="44"/>
@@ -29327,7 +27028,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="79"/>
         <source>Apply dimension style to other dimension</source>
-        <translation>Применить стиль размера к другим размерам</translation>
+        <translation>Применить размерный стиль к другим размерам</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="80"/>
@@ -29345,7 +27046,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="35"/>
         <source>Feature point</source>
-        <translation>Тоачка определения</translation>
+        <translation>Точка определения</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="35"/>
@@ -29380,16 +27081,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="100"/>
         <source>Applies dimension style to other dimensions</source>
-        <translation>Применить стиль размера к другим размерам</translation>
+        <translation>Применить размерный стиль к другим размерам</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="101"/>
         <source>Select by base</source>
         <translation>Выбрать по СК</translation>
-    </message>
-    <message>
-        <source>Select with similar base</source>
-        <translation type="vanished">Выбрать с такой же базой</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_ordinate.cpp" line="102"/>
@@ -29452,7 +27149,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_radial.cpp" line="54"/>
         <source>Apply dimension style to other dimension</source>
-        <translation>Применить стиль размера к другим размерам</translation>
+        <translation>Применить размерный стиль к другим размерам</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_radial.cpp" line="55"/>
@@ -29523,7 +27220,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="63"/>
         <source>Radius Minor</source>
-        <translation>Радиус младшей оси</translation>
+        <translation>Радиус малой оси</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="63"/>
@@ -29562,9 +27259,14 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="120"/>
+        <source>Creation of orthogonal lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="120"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="125"/>
         <source>Creation of line tangental to ellipse</source>
-        <translation>Создать прямую, касательную к эллипсу</translation>
+        <translation>Создать линию, касательную к эллипсу</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="121"/>
@@ -29574,12 +27276,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="121"/>
         <source>Create line orthogonal to ellipse</source>
-        <translation>Создать прямую, касательную к элипсу</translation>
+        <translation>Создать линию, ортогональную к эллипсу</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="122"/>
         <source>Create tangental orthogonal line to line</source>
-        <translation>Создать прямую, касательную к эллипсу и ортогональную к прямой</translation>
+        <translation>Создать линию, касательную к эллипсу и ортогональную к линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="126"/>
@@ -29587,19 +27289,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Создать касательную к эллипсу</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="127"/>
-        <source>Create line tangental for two entitiers</source>
-        <translation>Создать пряму, касательную у двум объектам</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="130"/>
-        <source>Creation of line with relative angle</source>
-        <translation>Создать прямую под относительным углом</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="131"/>
         <source>Create line with relative angle to ellipse</source>
-        <translation>Создать прямую под относительным углом</translation>
+        <translation>Создать линию под относительным углом к эллипсу</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="132"/>
@@ -29614,11 +27306,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="149"/>
         <source>Create center mark for selected circles, ellipses and arcs</source>
-        <translation>Создать центральную метку для выделенных окружностей, дуг или эллипсов</translation>
-    </message>
-    <message>
-        <source>Creation line orthogonal to ellipse</source>
-        <translation type="vanished">Создать прямую, ортогональную к эллипсу</translation>
+        <translation>Создать маркер центра для выделенных окружностей, дуг или эллипсов</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="122"/>
@@ -29636,6 +27324,16 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Касательная (О,О)</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="127"/>
+        <source>Create line tangental for two entities</source>
+        <translation type="unfinished">Создать линию, касательную к двум объектам</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="130"/>
+        <source>Creation of line with relative angle or fillet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="131"/>
         <source>Relative</source>
         <translation>Под относительным углом</translation>
@@ -29644,10 +27342,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="132"/>
         <source>Fillet</source>
         <translation>Скругление</translation>
-    </message>
-    <message>
-        <source>Creates fillet for ellipse</source>
-        <translation type="vanished">Создать скругление</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="135"/>
@@ -29672,20 +27366,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="148"/>
         <source>Center marks creation</source>
-        <translation>Создание центральной метки</translation>
+        <translation>Создание маркера центра</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="149"/>
         <source>Center mark</source>
-        <translation>Центральная метка</translation>
-    </message>
-    <message>
-        <source>Creates center mark for selected circles, ellipses and arcs</source>
-        <translation type="vanished">Создать центральную ментку для выделенных окружностей, дуг или эллипсов</translation>
-    </message>
-    <message>
-        <source>Circumference</source>
-        <translation type="vanished">Длина</translation>
+        <translation>Маркер центра</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="94"/>
@@ -29714,17 +27400,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Конечная точка эллиптической дуги</translation>
     </message>
     <message>
-        <source>Circumference of circle</source>
-        <translation type="obsolete">Длина окружности</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="101"/>
         <source>Area</source>
         <translation>Площадь</translation>
-    </message>
-    <message>
-        <source>Area of circle</source>
-        <translation type="obsolete">Площадь окружности</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="107"/>
@@ -29732,17 +27410,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Начальная точка</translation>
     </message>
     <message>
-        <source>Start point of arc</source>
-        <translation type="vanished">Конечная точка дуги</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="111"/>
         <source>End</source>
         <translation>Конечная точка</translation>
-    </message>
-    <message>
-        <source>End point of arc</source>
-        <translation type="vanished">Конечная точка дуги</translation>
     </message>
 </context>
 <context>
@@ -29780,7 +27450,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="71"/>
         <source>Isometric Right</source>
-        <translation>Изометрическа сетка &quot;Справа&quot;</translation>
+        <translation>Изометрическая сетка &quot;Справа&quot;</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="72"/>
@@ -29794,8 +27464,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="112"/>
-        <source>Defines which time of grid should be drawn</source>
-        <translation>Определяет, какой тип сетки будет отрисован</translation>
+        <source>Defines which type of grid should be drawn</source>
+        <translation type="unfinished">Определяет, какой тип сетки будет отрисован</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="122"/>
@@ -30197,7 +27867,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="112"/>
         <source>Isometric Right</source>
-        <translation>Изометрическа сетка &quot;Справа&quot;</translation>
+        <translation>Изометрическая сетка &quot;Справа&quot;</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="116"/>
@@ -30246,8 +27916,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="176"/>
-        <source>Set ucs that corresponds to selected ordinate dimension</source>
-        <translation>Установить ПСК по ординатному размеру</translation>
+        <source>Set UCS that corresponds to selected ordinate dimension</source>
+        <translation type="unfinished">Установить ПСК по ординатному размеру</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="177"/>
@@ -30267,7 +27937,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="190"/>
         <source>Origin</source>
-        <translation>Базовая точка</translation>
+        <translation>Начало координат</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="190"/>
@@ -30334,8 +28004,18 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="115"/>
-        <source>Precision of linear units units used in drawing</source>
-        <translation>Точность линейных единиц, используемая в чертеже</translation>
+        <source>Precision of linear units used in drawing</source>
+        <translation type="unfinished">Точность линейных единиц, используемая в чертеже</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="137"/>
+        <source>Angles clockwise</source>
+        <translation type="unfinished">Углы по часовой</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="138"/>
+        <source>Direction of angles. If counterclockwise, 90 degrees is north, for clockwise - 90 degrees is south</source>
+        <translation type="unfinished">Направление отсчета углов. Если против часовой стрелки, то 90 градусов это направление вверх на север. Если по часовой - то 90 градусов это вниз на юг.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="130"/>
@@ -30346,16 +28026,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="130"/>
         <source>Primary linear units used by drawing</source>
         <translation>Линейные единицы измерения, используемые в чертеже</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="137"/>
-        <source>Angles clockwize</source>
-        <translation>Углы по часовой</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="138"/>
-        <source>Direction of angles. If counterclockwize, 90 degrees is north, for clockwise - 90 degrees is south</source>
-        <translation>Направление отсчета углов. Если против часовой стрелки, то 90 градусов это направление вверх на север. Если по часовой - то 90 градусов это вниз на юг.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="155"/>
@@ -30491,6 +28161,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Строка состояния</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="108"/>
+        <source>Defines whether status bar is shown or not</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="118"/>
         <source>Save workspace...</source>
         <translation>Сохранить...</translation>
@@ -30521,12 +28196,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="39"/>
         <source>Pattern</source>
-        <translation>Шаблон</translation>
+        <translation>Образец</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="39"/>
         <source>Hatch pattern name</source>
-        <translation>Имя шаблона штриховки</translation>
+        <translation>Имя образца штриховки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="53"/>
@@ -30557,6 +28232,16 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="67"/>
         <source>Area of hatch</source>
         <translation>Заштрихованная площадь</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="78"/>
+        <source>Pattern lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="79"/>
+        <source>Whether the pattern lines were generated</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -30614,7 +28299,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="71"/>
         <source>Radius Minor</source>
-        <translation>Радиус младшей оси</translation>
+        <translation>Радиус малой оси</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="71"/>
@@ -30662,6 +28347,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Определяет, какой фокус окажется внутри гиперболы</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="104"/>
+        <source>Eccentricity of hyperbola</source>
+        <translation type="unfinished">Эксцентриситет гиперболы</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="127"/>
         <source>End point of hyperbola</source>
         <translation>Конечная точка гиперболы</translation>
@@ -30692,18 +28382,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Создать рамку вокруг гиперболы</translation>
     </message>
     <message>
-        <source>Clockwise direction if reversed, counterclockwise otherwise</source>
-        <translation type="obsolete">При обратном направлении, дуга направлена по часовой стрелке. Иначе -дуга расположена против часовой стрелки.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="104"/>
         <source>Eccentricity</source>
         <translation>Эксцентриситет</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="104"/>
-        <source>Ecentricity of hyperbola</source>
-        <translation>Эксцентриситет гиперболы</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="110"/>
@@ -30740,10 +28421,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="127"/>
         <source>End</source>
         <translation>Конец</translation>
-    </message>
-    <message>
-        <source>End point of hyperbola </source>
-        <translation type="vanished">Конечная точка гиперболы</translation>
     </message>
 </context>
 <context>
@@ -30849,40 +28526,16 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Угол поворота изображения</translation>
     </message>
     <message>
-        <source>Width pixels</source>
-        <translation type="vanished">Ширина, px</translation>
-    </message>
-    <message>
-        <source>Width of image in pixels</source>
-        <translation type="vanished">Ширина изображения в пикселах</translation>
-    </message>
-    <message>
-        <source>Height pixels</source>
-        <translation type="vanished">Высота, px</translation>
-    </message>
-    <message>
-        <source>Height of image in pixels</source>
-        <translation type="vanished">Высота изображения в пикселах</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="112"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="147"/>
         <source>Width</source>
         <translation>Ширина</translation>
     </message>
     <message>
-        <source>Width of image</source>
-        <translation type="vanished">Ширина изображения</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="113"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="148"/>
         <source>Height</source>
         <translation>Высота</translation>
-    </message>
-    <message>
-        <source>Height of image</source>
-        <translation type="vanished">Высота изображения</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="167"/>
@@ -30993,10 +28646,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Редактировать блок из объекта вставки</translation>
     </message>
     <message>
-        <source>Amount of array rols</source>
-        <translation type="obsolete">Количество колонок решетки</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="102"/>
         <source>Spacing X</source>
         <translation>Промежуток по X</translation>
@@ -31056,8 +28705,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="64"/>
-        <source>Vertext of leader with given index</source>
-        <translation>Вершина выноски с заданным индексом</translation>
+        <source>Vertex of leader with given index</source>
+        <translation type="unfinished">Вершина выноски с заданным индексом</translation>
     </message>
 </context>
 <context>
@@ -31070,7 +28719,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="35"/>
         <source>Start point of line</source>
-        <translation>Начальная точка прямой</translation>
+        <translation>Начальная точка линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="41"/>
@@ -31080,15 +28729,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="41"/>
         <source>End point of line</source>
-        <translation>Конечная точка прямой</translation>
-    </message>
-    <message>
-        <source>Reverse line direction</source>
-        <translation type="vanished">Изменить направление</translation>
-    </message>
-    <message>
-        <source>Swaps start and end point of line</source>
-        <translation type="vanished">Меняет местами начальную и конечную точки примой</translation>
+        <translation>Конечная точка линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="49"/>
@@ -31098,7 +28739,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="49"/>
         <source>Length of line</source>
-        <translation>Длина прямой</translation>
+        <translation>Длина линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="55"/>
@@ -31108,7 +28749,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="55"/>
         <source>Angle from 0.0 to first point of line</source>
-        <translation>Угол прямой в начальной точке</translation>
+        <translation>Угол линии в начальной точке</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="61"/>
@@ -31118,11 +28759,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="61"/>
         <source>Angle from 0.0 to second point of line</source>
-        <translation>Угол прямой в конечной точке</translation>
-    </message>
-    <message>
-        <source>Line related operations</source>
-        <translation type="vanished">Операции с прямой</translation>
+        <translation>Угол линии в конечной точке</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="99"/>
@@ -31130,45 +28767,50 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Удлинить</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="99"/>
+        <source>Lengthen or shorten the line by a given distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="100"/>
         <source>Line Join</source>
-        <translation>Соединить прямые</translation>
+        <translation>Соединить линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="103"/>
         <source>Trimming two lines</source>
-        <translation>Подгонка прямой</translation>
+        <translation>Обрезка двух линий</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="104"/>
         <source>Trim</source>
-        <translation>Подогнать</translation>
+        <translation>Обрезать</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="98"/>
         <source>Length and lines join</source>
-        <translation>Размер и объединение прямых</translation>
+        <translation>Размер и объединение линий</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="99"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="140"/>
         <source>Create parallel line through point</source>
-        <translation>Создать параллельную прямую, проходящую через заданную точку</translation>
+        <translation>Создать параллельную линию, проходящую через заданную точку</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="104"/>
         <source>Trim line by limiting entity</source>
-        <translation>Подогнать прямую по другому объекту</translation>
+        <translation>Обрезать линию по ограничивающему объекту</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="105"/>
         <source>Trim Two</source>
-        <translation>Подогнать по двум</translation>
+        <translation>Обрезать две</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="105"/>
         <source>Trim two lines</source>
-        <translation>Подогнать по двум</translation>
+        <translation>Обрезать две линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="108"/>
@@ -31183,7 +28825,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="109"/>
         <source>Divide line</source>
-        <translation>Разделить прямую</translation>
+        <translation>Разделить линию</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="110"/>
@@ -31193,7 +28835,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="110"/>
         <source>Break the line by gap</source>
-        <translation>Создать разрыв прямой</translation>
+        <translation>Создать разрыв линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="132"/>
@@ -31203,12 +28845,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="133"/>
         <source>Create tangental arc in start point</source>
-        <translation>Создать дугу, касательную прямой в начальной точке</translation>
+        <translation>Создать дугу, касательную линии в начальной точке</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="134"/>
         <source>Create tangental arc in end point</source>
-        <translation>Создать дугу, касательную прямой в конечной точке</translation>
+        <translation>Создать дугу, касательную линии в конечной точке</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="135"/>
@@ -31216,24 +28858,14 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Создание касательной дуги</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="145"/>
-        <source>Create line orhtogonal to this line</source>
-        <translation>Создать прямую, ортогональную этой</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="146"/>
-        <source>Create line with related angle to this line</source>
-        <translation>Создать прямую под относительным углом к этой прямой</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="150"/>
         <source>Create line from point to this line</source>
-        <translation>Создать прямую от точки к этой прямой</translation>
+        <translation>Создать линию от точки к этой линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="151"/>
         <source>Create orthogonal line that is tangental to other entity</source>
-        <translation>Создать прямую, ортогональную к этой прямой и касательную к другому объекту </translation>
+        <translation>Создать линию, ортогональную к этой линии и касательную к другому объекту</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="155"/>
@@ -31241,19 +28873,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Касательная окружность (2 Т)</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="155"/>
-        <source>Create circle tangental 2 points</source>
-        <translation>Создать касательную окружность по двум точкам</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="156"/>
         <source>Tangential Circle (2 E, 1 P)</source>
         <translation>Касательная окружность (2 О, 1 Т)</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="156"/>
-        <source>Create circle tangental by 2 entitites and 1 point</source>
-        <translation>Создать касательную окружность по двум объектам и одной точке</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="160"/>
@@ -31266,58 +28888,39 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Создать окружность, касательную к трем объектам</translation>
     </message>
     <message>
-        <source>Tangential Cicle (2E, R)</source>
-        <translation type="vanished">Касательная Окружнсть (2О, Р)</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="161"/>
         <source>Create circle tangental by 2 entities and radius</source>
         <translation>Создать касательную окружность по двум объектам и радиусу</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
-        <source>Create elipse inscribed</source>
-        <translation>Создать вписанный эллипс</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
-        <source>Create of bounding box for line</source>
-        <translation>Создать рамку вокруг прямой</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="170"/>
         <source>Create a bevel</source>
-        <translation>Создать фаску угла прямых</translation>
+        <translation>Создать фаску на углу между линиями</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="171"/>
         <source>Create rounding between line and other entity</source>
-        <translation>Создать скругление между прямой и другим объектом</translation>
+        <translation>Создать скругление между линией и другим объектом</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="175"/>
         <source>Slice or divide a line</source>
-        <translation>Поделить прямую на отрезки</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
-        <source>Break or divide the line by intesection points</source>
-        <translation>Разбить прямую в точках пересечения с другими объектами</translation>
+        <translation>Разделить линию на отрезки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="179"/>
         <source>Create center line between two lines</source>
-        <translation>Создать центральную прямую между двумя прямыми</translation>
+        <translation>Создать осевую линию между двумя линиями</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="184"/>
         <source>Create aligned dimension for line</source>
-        <translation>Создать выровненный размер для прямой</translation>
+        <translation>Создать параллельный размер для линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="185"/>
         <source>Create linear dimension for line</source>
-        <translation>Создать линейный размер для прямой</translation>
+        <translation>Создать линейный размер для линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="189"/>
@@ -31327,12 +28930,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="190"/>
         <source>Create ordinate dimension for line</source>
-        <translation>Создать ординатный размер для прямой</translation>
+        <translation>Создать ординатный размер для линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="203"/>
         <source>Change direction of line by swapping start and end points</source>
-        <translation>Изменить направление прямой, поменяв начальную и конечную точки</translation>
+        <translation>Изменить направление линии, поменяв начальную и конечную точки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="134"/>
@@ -31342,7 +28945,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="100"/>
         <source>Join two lines</source>
-        <translation>Объединить две прямые</translation>
+        <translation>Объединить две линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="139"/>
@@ -31362,12 +28965,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="141"/>
         <source>Create bisector between lines</source>
-        <translation>Создать биссектриссу между прямыми</translation>
+        <translation>Создать биссектрису между линиями</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="144"/>
         <source>Creating orthogonal or relative angle lines</source>
-        <translation>Создание ортогонали или относительной прямой</translation>
+        <translation>Создание ортогональной линии или линии под относительным углом</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="145"/>
@@ -31375,19 +28978,19 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Ортогональ</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="145"/>
+        <source>Create line orthogonal to this line</source>
+        <translation type="unfinished">Создать линию, ортогональную этой</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="146"/>
         <source>Relative Angle</source>
         <translation>Относительный угол</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="149"/>
-        <source>Creation line from point or tangental orthogonal</source>
-        <translation>Создание прямой от точки или касательной ортогонали</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="150"/>
         <source>Line from Point</source>
-        <translation>От точки к прямой</translation>
+        <translation>От точки к линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="151"/>
@@ -31398,12 +29001,32 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="154"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="159"/>
         <source>Creation of circle tangental to line</source>
-        <translation>Создание окружности, касательной к прямой</translation>
+        <translation>Создание окружности, касательной к линии</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="146"/>
+        <source>Create line with relative angle to this line</source>
+        <translation type="unfinished">Создать линию под относительным углом к этой линии</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="149"/>
+        <source>Creation of line from point or tangental orthogonal</source>
+        <translation type="unfinished">Создание линии от точки или касательной ортогонали</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="155"/>
+        <source>Create circle tangental by 2 points</source>
+        <translation type="unfinished">Создать касательную окружность по двум точкам</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="156"/>
+        <source>Create circle tangental by 2 entities and 1 point</source>
+        <translation type="unfinished">Создать касательную окружность по двум объектам и одной точке</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="161"/>
-        <source>Tangential Cicle (2 E, R)</source>
-        <translation>Касательная окружность (2 О, Р)</translation>
+        <source>Tangential Circle (2 E, R)</source>
+        <translation type="unfinished">Касательная окружность (2 О, Р)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="164"/>
@@ -31416,14 +29039,24 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Вписанный эллипс</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
+        <source>Create ellipse inscribed</source>
+        <translation type="unfinished">Создать вписанный эллипс</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
         <source>Bounding box</source>
         <translation>Рамка вокруг</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
+        <source>Create bounding box for line</source>
+        <translation type="unfinished">Создать рамку вокруг линии</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="169"/>
         <source>Modification of line with bevel or fillet</source>
-        <translation>Именение прямой фаской или скруглением</translation>
+        <translation>Изменение линии фаской или скруглением</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="170"/>
@@ -31438,12 +29071,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="174"/>
         <source>Dividing line</source>
-        <translation>Разделение прямой</translation>
+        <translation>Разделение линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="175"/>
         <source>Slice/Divide</source>
-        <translation>Поделить прямую</translation>
+        <translation>Разделить линию</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
@@ -31451,14 +29084,19 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Разделить по пересечениям</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
+        <source>Break or divide the line by intersection points</source>
+        <translation type="unfinished">Разбить линию в точках пересечения с другими объектами</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="178"/>
         <source>Center line</source>
-        <translation>Центральная линия</translation>
+        <translation>Осевая линия</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="179"/>
         <source>Centerline</source>
-        <translation>Центральная линия</translation>
+        <translation>Осевая линия</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="180"/>
@@ -31473,12 +29111,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="183"/>
         <source>Creation of dimension, aligned or linear</source>
-        <translation>Создание размера, выровненного или линейного</translation>
+        <translation>Создание размера, параллельного или линейного</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="184"/>
         <source>Dim Aligned</source>
-        <translation>Разм. Выровненный</translation>
+        <translation>Разм. параллельный</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="185"/>
@@ -31511,18 +29149,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Изменить направление</translation>
     </message>
     <message>
-        <source>Changes direction of line by swapping start and end points</source>
-        <translation type="vanished">Изменить направление прямой, поменяв начальную и конечную точки</translation>
-    </message>
-    <message>
-        <source>Inclination</source>
-        <translation type="vanished">Угол наклона</translation>
-    </message>
-    <message>
-        <source>Angle of the line inclination to x-axis</source>
-        <translation type="vanished">Угол наклона прямой к оси X</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="77"/>
         <source>Delta</source>
         <translation>Разница</translation>
@@ -31540,7 +29166,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="88"/>
         <source>Middle point of line</source>
-        <translation>Средняя точка прямой</translation>
+        <translation>Средняя точка линии</translation>
     </message>
 </context>
 <context>
@@ -31573,7 +29199,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="45"/>
         <source>Content text of MText</source>
-        <translation>Содержимое MText </translation>
+        <translation>Содержимое многострочного текста</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="52"/>
@@ -31703,7 +29329,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="127"/>
         <source>Style of linespacing</source>
-        <translation>Cтиль применения межстрочного интервала</translation>
+        <translation>Стиль применения межстрочного интервала</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="135"/>
@@ -31741,10 +29367,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Создание рамки вокруг текста</translation>
     </message>
     <message>
-        <source>Explodes text into letters</source>
-        <translation type="vanished">Разбить текст на отдельные буквы</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="155"/>
         <source>Other text operations</source>
         <translation>Другие операции с текстом</translation>
@@ -31753,10 +29375,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="152"/>
         <source>Explode</source>
         <translation>Разбить</translation>
-    </message>
-    <message>
-        <source>Explodes text to indiviual strokes</source>
-        <translation type="vanished">Разбивает текст на инидвидуальные штрихи</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="156"/>
@@ -31817,21 +29435,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Создать рамку вокруг параболы</translation>
     </message>
     <message>
-        <source>vertex</source>
-        <translation type="vanished">Вершина</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="39"/>
         <source>Vertex of parabola</source>
         <translation>Точка вершины параболы</translation>
-    </message>
-    <message>
-        <source>Start Angle</source>
-        <translation type="vanished">Начальный угол</translation>
-    </message>
-    <message>
-        <source>Start angle of arc</source>
-        <translation type="obsolete">Начальный угол дуги</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="51"/>
@@ -31879,7 +29485,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="49"/>
         <source>Draw points in the middle of line between two points</source>
-        <translation>Рисовать точки на заданной прямой</translation>
+        <translation>Рисовать точки на линии между двумя точками</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="52"/>
@@ -31889,7 +29495,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="53"/>
         <source>Line of points</source>
-        <translation>Прямая точек</translation>
+        <translation>Линия точек</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_point.cpp" line="53"/>
@@ -31959,6 +29565,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="60"/>
         <source>Vertex</source>
         <translation>Вершина</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="60"/>
+        <source>Vertex of polyline with given index</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="71"/>
@@ -32059,17 +29670,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="109"/>
         <source>Trimming and exploding polyline</source>
-        <translation>Подгонка и разбивка ломаной</translation>
+        <translation>Обрезка и разбиение ломаной</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="110"/>
         <source>Trim segments</source>
-        <translation>Подогнать отрезки</translation>
+        <translation>Обрезать сегменты</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="110"/>
         <source>Trim segments of polyline</source>
-        <translation>Подгонка сегментов ломаной</translation>
+        <translation>Обрезка сегментов ломаной</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="111"/>
@@ -32118,18 +29729,18 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="120"/>
-        <source>Creates equidistnat polyline</source>
-        <translation>Создать эквидистантную ломаную</translation>
+        <source>Creates equidistant polyline</source>
+        <translation type="unfinished">Создать эквидистантную ломаную</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
+        <source>Revert direction of polyline, swapping start and end points</source>
+        <translation type="unfinished">Изменить направление ломаной, поменяв начальную и конечную точки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
         <source>Revert direction</source>
         <translation>Изменить направление</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
-        <source>Reverst direction of polyline, swapping start and end points</source>
-        <translation>Изменить направление ломаной, поменяв начальную и конечную точки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="123"/>
@@ -32308,6 +29919,16 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Удалить точку сплайна</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="145"/>
+        <source>Exploding spline and creating bounding box</source>
+        <translation type="unfinished">Разбиение сплайна и создание рамки вокруг</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="147"/>
+        <source>Bounding box</source>
+        <translation type="unfinished">Рамка вокруг</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="159"/>
         <source>Changes direction of spline by swapping start and end points</source>
         <translation>Изменить направление сплайна, поменяв начальную и конечную точки</translation>
@@ -32348,11 +29969,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Удалить точки между двумя точками сплайна</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="145"/>
-        <source>Exploding spline and creating rounding box</source>
-        <translation>Разбиение сплайна и создание рамки вокруг</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="146"/>
         <source>Explode</source>
         <translation>Разбить</translation>
@@ -32361,11 +29977,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="146"/>
         <source>Explode spline to lines</source>
         <translation>Разбить сплайн на отрезки</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="147"/>
-        <source>Rounding box</source>
-        <translation>Рамка вокруг</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="147"/>
@@ -32446,13 +30057,14 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Удалить точку сплайна</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="114"/>
+        <source>Tangent and bounding box</source>
+        <translation type="unfinished">Касательная и рамка вокруг</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="115"/>
         <source>Create tangental line in given position of spline</source>
         <translation>Создать касательную в точке сплайна</translation>
-    </message>
-    <message>
-        <source>Inserts point of spline</source>
-        <translation type="vanished">Вставить точку сплайна</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="99"/>
@@ -32515,19 +30127,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Разбить сплайн на отрезки</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="114"/>
-        <source>Tangent and rounding box</source>
-        <translation>Камательная и рамка вокруг</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="115"/>
         <source>Tangent (P,C)</source>
         <translation>Касательная (Т,О)</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="116"/>
-        <source>Rounding box</source>
-        <translation>Рамка вокруг</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="116"/>
@@ -32535,13 +30137,14 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Создать рамку вокруг сплайна</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="116"/>
+        <source>Bounding box</source>
+        <translation type="unfinished">Рамка вокруг</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="128"/>
         <source>Change direction of spline by swapping start and end points</source>
         <translation>Изменить направление сплайна, поменяв начальную и конечную точки</translation>
-    </message>
-    <message>
-        <source>Creates rounding box around spline</source>
-        <translation type="vanished">Создать рамку вокруг сплайна</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="127"/>
@@ -32552,18 +30155,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="128"/>
         <source>Revert direction</source>
         <translation>Изменить направление</translation>
-    </message>
-    <message>
-        <source>Changes direction of line by swapping start and end points</source>
-        <translation type="vanished">Изменить направление сплайна, поменяв начальную и конечную точки</translation>
-    </message>
-    <message>
-        <source>Vertex</source>
-        <translation type="obsolete">Вершина</translation>
-    </message>
-    <message>
-        <source>Index of current vertex of polyline</source>
-        <translation type="obsolete">Индекс текущей вершины ломаной</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="78"/>
@@ -32657,7 +30248,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="58"/>
         <source>Fit</source>
-        <translation>Подогнать</translation>
+        <translation>По ширине</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="65"/>
@@ -32693,11 +30284,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="83"/>
         <source>Content</source>
         <translation>Содержимое</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="83"/>
-        <source>Content text of MText</source>
-        <translation>Содержимое MText </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="89"/>
@@ -32785,10 +30371,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Создание рамки вокруг текста</translation>
     </message>
     <message>
-        <source>Explodes text into letters</source>
-        <translation type="vanished">Разбить текст на отдельные буквы</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="144"/>
         <source>Other text operations</source>
         <translation>Другие операции с текстом</translation>
@@ -32799,8 +30381,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Разбить</translation>
     </message>
     <message>
-        <source>Explodes text to indiviual strokes</source>
-        <translation type="vanished">Разбивает текст на инидвидуальные штрихи</translation>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="83"/>
+        <source>Content of the text</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="144"/>
@@ -32819,11 +30402,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/lib/view/lc_property_view.cpp" line="246"/>
         <source>Click to collapse</source>
         <translation>Кликните, чтобы распахнуть</translation>
-    </message>
-    <message>
-        <source>R</source>
-        <comment>Reset button text</comment>
-        <translation type="obsolete">R</translation>
     </message>
 </context>
 <context>
@@ -32865,12 +30443,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/double/lc_property_double_interactivepick_view.cpp" line="173"/>
         <source>Pick X component of position from drawing</source>
-        <translation>Измерить X координатy точки на чертеже</translation>
+        <translation>Измерить X координату точки на чертеже</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/double/lc_property_double_interactivepick_view.cpp" line="175"/>
         <source>Pick Y component of position from drawing</source>
-        <translation>Измерить Y координатy точки на чертеже</translation>
+        <translation>Измерить Y координату точки на чертеже</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/double/lc_property_double_interactivepick_view.cpp" line="177"/>
@@ -32889,13 +30467,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
 </context>
 <context>
-    <name>LC_PropertyMulti</name>
-    <message>
-        <source>(Multiple Values)</source>
-        <translation type="vanished">(Разные)</translation>
-    </message>
-</context>
-<context>
     <name>LC_PropertyQString</name>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/string/lc_property_qstring.cpp" line="40"/>
@@ -32905,7 +30476,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/string/lc_property_qstring.cpp" line="45"/>
         <source>(Multiline Text)</source>
-        <translation>(Строки...)</translation>
+        <translation>(Многострочный текст)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/properties/string/lc_property_qstring.cpp" line="56"/>
@@ -33086,7 +30657,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="560"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="578"/>
         <source>LINE</source>
-        <translation>ПРЯМАЯ</translation>
+        <translation>ЛИНИЯ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="604"/>
@@ -33168,7 +30739,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="935"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="956"/>
         <source>INSERT</source>
-        <translation>БЛОК</translation>
+        <translation>ВСТАВКА</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="971"/>
@@ -33347,10 +30918,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>Диаметр</translation>
     </message>
     <message>
-        <source>Circumference</source>
-        <translation type="vanished">Длина окружности</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="615"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="633"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="740"/>
@@ -33436,7 +31003,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="807"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="827"/>
         <source>Minor Radius</source>
-        <translation>Радиус младшей оси</translation>
+        <translation>Радиус малой оси</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="718"/>
@@ -33717,7 +31284,7 @@ Layer: </source>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1057"/>
         <source>Fit</source>
-        <translation>Подогнать</translation>
+        <translation>По ширине</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1071"/>
@@ -33880,6 +31447,11 @@ Layer: </source>
         <translation>Используются контрольные точки</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1396"/>
+        <source>Pattern lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1505"/>
         <source>[Override]</source>
         <translation>[Свой]</translation>
@@ -34039,7 +31611,7 @@ Layer: </source>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1578"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1594"/>
         <source>Extension Point 1</source>
-        <translation>Точка линии-выноски 2</translation>
+        <translation>Точка выносной линии 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1525"/>
@@ -34047,7 +31619,7 @@ Layer: </source>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1579"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1595"/>
         <source>Extension Point 2</source>
-        <translation>Точка линии-выноски 1</translation>
+        <translation>Точка выносной линии 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1557"/>
@@ -34103,7 +31675,7 @@ Layer: </source>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1574"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1589"/>
         <source>DIMALIGNED</source>
-        <translation>РАЗМЕР ВЫРОВНЕННЫЙ</translation>
+        <translation>РАЗМЕР ПАРАЛЛЕЛЬНЫЙ</translation>
     </message>
 </context>
 <context>
@@ -34296,6 +31868,11 @@ p, li { white-space: pre-wrap; }
         <translation>Собрать координаты</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="701"/>
+        <source>Layer &quot;%1&quot; is locked: unlock it to edit its entities.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="786"/>
         <source>No data - select entity of coordinates first...</source>
         <translation>Нет данных-сначала выберите объекты или координаты...</translation>
@@ -34341,17 +31918,9 @@ p, li { white-space: pre-wrap; }
         <translation>Детали Объекта</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, more detailed information about lines and arcs that are part of polyline will be show in Entity Info widget.&lt;br/&gt;Otherwise, only information about vertexes/bulges will be displayed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">Если выбрано, будет показана более детальная информация о индивидуальных 
-сегментах (прямые, дуги) ломаной.
-Иначе, будет включена только информация о вершинах и выпуклостях ломаной.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="81"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, more detailed information about lines and arcs that are part of polyline will be shown in Entity Info widget.&lt;br/&gt;Otherwise, only information about vertexes/bulges will be displayed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>Если выбрано, будет показана более детальная информация о индивидуальных 
-сегментах (прямые, дуги) ломаной.
-Иначе, будет включена только информация о вершинах и выпуклостях ломаной.</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Если выбрано, в виджете информации об объекте будет показана более детальная информация об отдельных сегментах (линиях и дугах) ломаной.&lt;br/&gt;Иначе будет показана только информация о вершинах и выпуклостях.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="84"/>
@@ -34400,297 +31969,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.cpp" line="44"/>
         <source>Points highlight pen</source>
         <translation>Перо подсветки точек</translation>
-    </message>
-</context>
-<context>
-    <name>LC_RadiantLineOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Pick radiant point coordinates from drawing</source>
-        <translation type="vanished">Выбор позиции центральной точки на чертеже</translation>
-    </message>
-    <message>
-        <source>Selection of radiant (center) point draw to</source>
-        <translation type="vanished">Выбор центральной точки к поторой напралены прямые</translation>
-    </message>
-    <message>
-        <source>1</source>
-        <translation type="vanished">1</translation>
-    </message>
-    <message>
-        <source>2</source>
-        <translation type="vanished">2</translation>
-    </message>
-    <message>
-        <source>3</source>
-        <translation type="vanished">3</translation>
-    </message>
-    <message>
-        <source>4</source>
-        <translation type="vanished">4</translation>
-    </message>
-    <message>
-        <source>X:</source>
-        <translation type="vanished">X:</translation>
-    </message>
-    <message>
-        <source>Length of line to draw</source>
-        <translation type="vanished">Длина создаваемой прямой</translation>
-    </message>
-    <message>
-        <source>X coordinate of radiant point</source>
-        <translation type="vanished">Координата центральной точки по оси X</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Длина:</translation>
-    </message>
-    <message>
-        <source>Pick X coordinate of radiant point from drawing</source>
-        <translation type="vanished">Измерить X координатy центральной точки на чертеже</translation>
-    </message>
-    <message>
-        <source>To point</source>
-        <translation type="vanished">К центру</translation>
-    </message>
-    <message>
-        <source>Y:</source>
-        <translation type="vanished">Y:</translation>
-    </message>
-    <message>
-        <source>Defines how to handle length parameter</source>
-        <translation type="vanished">Определяет, как трактовать заданную длину</translation>
-    </message>
-    <message>
-        <source>Line</source>
-        <translation type="vanished">Отрезок</translation>
-    </message>
-    <message>
-        <source>By X</source>
-        <translation type="vanished">По X</translation>
-    </message>
-    <message>
-        <source>By Y</source>
-        <translation type="vanished">По Y</translation>
-    </message>
-    <message>
-        <source>To Point</source>
-        <translation type="vanished">К центру</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Вручную</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">Измерить длину на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick Y coordinate of radiant point from drawing</source>
-        <translation type="vanished">Измерить Y координатy центральной точки на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Rectangle1PointOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Edges:</source>
-        <translation type="vanished">Грани:</translation>
-    </message>
-    <message>
-        <source>If checked, specifies that snap point should be shifted by radius of corners.</source>
-        <translation type="vanished">Если выбрано,то положение точки привязки будет смещено на радиус скругления углов</translation>
-    </message>
-    <message>
-        <source>Snap shift</source>
-        <translation type="vanished">Сдвиг привязки</translation>
-    </message>
-    <message>
-        <source>Length of bevel corner for Y direction. </source>
-        <translation type="vanished">Длина фаски по вертикали</translation>
-    </message>
-    <message>
-        <source>Defines which edges of rectangle should be drawn (so it is possible to create just two parallel lines instead of rectangle)</source>
-        <translation type="vanished">Определяет стороны прямоугольника которые должны быть созданы</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">Все</translation>
-    </message>
-    <message>
-        <source>Vertical</source>
-        <translation type="vanished">Вертикальные</translation>
-    </message>
-    <message>
-        <source>Horizontal</source>
-        <translation type="vanished">Горизонтальные</translation>
-    </message>
-    <message>
-        <source>Width of rectangle</source>
-        <translation type="vanished">Ширина прямоугольника</translation>
-    </message>
-    <message>
-        <source>Controls how corners of rectangle should be drawn.</source>
-        <translation type="vanished">Определяет как нужно рисовать углы прямоугольника</translation>
-    </message>
-    <message>
-        <source>Straight</source>
-        <translation type="vanished">Прямые</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">Скругление</translation>
-    </message>
-    <message>
-        <source>Bevel</source>
-        <translation type="vanished">Фаска</translation>
-    </message>
-    <message>
-        <source>If checked, rectangle will be rotated on specified angle.</source>
-        <translation type="vanished">Если выбрано, прямоугольник будет с наклоном на заданный угол относительно оси X</translation>
-    </message>
-    <message>
-        <source>Base Angle:</source>
-        <translation type="vanished">Угол наклона:</translation>
-    </message>
-    <message>
-        <source>If checked, specified height and width of rectangle defines distance between centers of arcs for rounding corners. Otherwise, these values defines outer size of the rectangle.</source>
-        <translation type="vanished">Если выбрано,то заданные размеры представляют собой размеры между центрами радиусов скругления углов.
-Иначе это внешние размеры прямоугольника.</translation>
-    </message>
-    <message>
-        <source>Size inner</source>
-        <translation type="vanished">Размеры внутри</translation>
-    </message>
-    <message>
-        <source>Length Y:</source>
-        <translation type="vanished">Фаска Y:</translation>
-    </message>
-    <message>
-        <source>If checked, rectangle will be created as polyline instead of individual segments.</source>
-        <translation type="vanished">Если выбрано, то вместо индивидуальных объектов будет создана ломаная</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">В ломаную</translation>
-    </message>
-    <message>
-        <source>Snap:</source>
-        <translation type="vanished">Точка привязки:</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="vanished">Высота:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Радиус:</translation>
-    </message>
-    <message>
-        <source>Length of bevel corner for X direction. </source>
-        <translation type="vanished">Длина фаски по горизонтали</translation>
-    </message>
-    <message>
-        <source>Length X:</source>
-        <translation type="vanished">Фаска X:</translation>
-    </message>
-    <message>
-        <source>Height of rectangle</source>
-        <translation type="vanished">Высота прямоугольника</translation>
-    </message>
-    <message>
-        <source>Radius of rounded corners.</source>
-        <translation type="vanished">Радиус скругления углов прямоугольника</translation>
-    </message>
-    <message>
-        <source>Point of rectangle wich will be placed to insertion point.</source>
-        <translation type="vanished">Область прямоугольника которая будет в точке вставки</translation>
-    </message>
-    <message>
-        <source>Top-left</source>
-        <translation type="vanished">Верх-левый</translation>
-    </message>
-    <message>
-        <source>Top</source>
-        <translation type="vanished">Верх</translation>
-    </message>
-    <message>
-        <source>Top-right</source>
-        <translation type="vanished">Верх-правый</translation>
-    </message>
-    <message>
-        <source>Left</source>
-        <translation type="vanished">Левый</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">Середина</translation>
-    </message>
-    <message>
-        <source>Right</source>
-        <translation type="vanished">Правый</translation>
-    </message>
-    <message>
-        <source>Bottom-left</source>
-        <translation type="vanished">Низ-левый</translation>
-    </message>
-    <message>
-        <source>Bottom</source>
-        <translation type="vanished">Низ</translation>
-    </message>
-    <message>
-        <source>Bottom-right</source>
-        <translation type="vanished">Низ правый</translation>
-    </message>
-    <message>
-        <source>Pick rotation angle from drawing</source>
-        <translation type="vanished">Измерить угол поворота прямоугольника на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick radius of rounded corners from drawing.</source>
-        <translation type="vanished">Измерить радиус скругления углов на чертеже</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">Угол наклона относительно оси X</translation>
-    </message>
-    <message>
-        <source>Pick height of rectangle from drawing</source>
-        <translation type="vanished">Измерить высоту на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick width of rectangle from drawing</source>
-        <translation type="vanished">Измерить ширину на чертеже</translation>
-    </message>
-    <message>
-        <source>Width:</source>
-        <translation type="vanished">Ширина:</translation>
-    </message>
-    <message>
-        <source>Corners:</source>
-        <translation type="vanished">Углы:</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel corner for X direction from drawing.</source>
-        <translation type="vanished">Измерить длину фаски по горизонтали на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel corner for Y direction from drawing.</source>
-        <translation type="vanished">Измерить длину фаски по вертикали на чертеже</translation>
-    </message>
-    <message>
-        <source>If checked, angle will be specified by mouse position. Otherwise, specified value will be used.</source>
-        <translation type="vanished">Если выбрано, угол наклона задается интерактивно с помощью мыши</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Вручную</translation>
     </message>
 </context>
 <context>
@@ -35061,153 +32339,6 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
-    <name>LC_Rectangle2PointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Defines which edges of rectangle should be drawn (so it is possible to create just two parallel lines instead of rectangle)</source>
-        <translation type="vanished">Определяет стороны прямоугольника которые должны быть созданы</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">Все</translation>
-    </message>
-    <message>
-        <source>Vertical</source>
-        <translation type="vanished">Вертикальные</translation>
-    </message>
-    <message>
-        <source>Horizontal</source>
-        <translation type="vanished">Горизонтальные</translation>
-    </message>
-    <message>
-        <source>Defines which point of rectangle should be placed into start point position.</source>
-        <translation type="vanished">Определяет точку прямоуголника которая окажется в первой базовой точке</translation>
-    </message>
-    <message>
-        <source>Corner</source>
-        <translation type="vanished">Угол</translation>
-    </message>
-    <message>
-        <source>Mid-Vertical</source>
-        <translation type="vanished">Центр-Верт</translation>
-    </message>
-    <message>
-        <source>Mid-Horizontal</source>
-        <translation type="vanished">Центр-Гор</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">Середина</translation>
-    </message>
-    <message>
-        <source>Pick rectangle rotation angle from drawing</source>
-        <translation type="vanished">Измерить угол наклона прямоугольника на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick radius of rounded corners from drawing. </source>
-        <translation type="vanished">Измерить радиус скругления углов на чертеже</translation>
-    </message>
-    <message>
-        <source>Corners:</source>
-        <translation type="vanished">Углы:</translation>
-    </message>
-    <message>
-        <source>Defines which point of rectangle should be placed into end point position. </source>
-        <translation type="vanished">Определяет точку прямоуголника которая окажется во второй базовой точке</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in X direction from drawing.</source>
-        <translation type="vanished">Измерить длину фаски по горизонтали на чертеже</translation>
-    </message>
-    <message>
-        <source>Edges:</source>
-        <translation type="vanished">Грани:</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in Y direction from drawing. </source>
-        <translation type="vanished">Измерить длину фаски по вертикали на чертеже</translation>
-    </message>
-    <message>
-        <source>Start Snap:</source>
-        <translation type="vanished">Начальная привязка:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in Y direction. </source>
-        <translation type="vanished">Длина фаски по вертикали</translation>
-    </message>
-    <message>
-        <source>If checked, specifies that snap points should be shifted by radius of corners.</source>
-        <translation type="vanished">Если выбрано,то положение точки привязки будет смещено на радиус скругления углов</translation>
-    </message>
-    <message>
-        <source>Snap shift</source>
-        <translation type="vanished">Сдвиг привязки</translation>
-    </message>
-    <message>
-        <source>Length X:</source>
-        <translation type="vanished">Фаска X:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Радиус:</translation>
-    </message>
-    <message>
-        <source>If checked, allows to specify rotation angle for rectangle.</source>
-        <translation type="vanished">Если выбрано, прямоугольник будет с наклоном на заданный угол относительно оси X</translation>
-    </message>
-    <message>
-        <source>Base Angle:</source>
-        <translation type="vanished">Угол наклона:</translation>
-    </message>
-    <message>
-        <source>Rectangle rotation angle.</source>
-        <translation type="vanished">Угол наклона прямоугольника относительно оси X</translation>
-    </message>
-    <message>
-        <source>End Snap:</source>
-        <translation type="vanished">Конечная привязка:</translation>
-    </message>
-    <message>
-        <source>Defines how corners of rectangle should be drawn. </source>
-        <translation type="vanished">Определяет как нужно рисовать углы прямоугольника</translation>
-    </message>
-    <message>
-        <source>Straight</source>
-        <translation type="vanished">Прямые</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">Скругление</translation>
-    </message>
-    <message>
-        <source>Bevel</source>
-        <translation type="vanished">Фаска</translation>
-    </message>
-    <message>
-        <source>Radius of rounded corners. </source>
-        <translation type="vanished">Радиус скругления углов прямоугольника</translation>
-    </message>
-    <message>
-        <source>Length Y:</source>
-        <translation type="vanished">Фаска Y:</translation>
-    </message>
-    <message>
-        <source>If checked, the entire rectangle will be drawn as polyline.</source>
-        <translation type="vanished">Если выбрано, то вся фигура будет одной ломаной, иначе будут созданы индивидуальные объекты</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">В ломаную</translation>
-    </message>
-    <message>
-        <source>Length of bevel in X direction.</source>
-        <translation type="vanished">Длина фаски по горизонтали</translation>
-    </message>
-</context>
-<context>
     <name>LC_Rectangle2PointsOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="36"/>
@@ -35465,147 +32596,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="361"/>
         <source>Pick length of bevel in Y direction from drawing. </source>
         <translation>Измерить длину фаски по вертикали на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Rectangle3PointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Inner angle of quadrangle.</source>
-        <translation type="vanished">Внутренний угол параллелограмма</translation>
-    </message>
-    <message>
-        <source>If checked, inner angle of quadrangle will be fixed to specified value.</source>
-        <translation type="vanished">Если выбрано, внутренний угол параллелограмма будет фиксирован и равен заданному значению.
-Иначе он будет определяться на основании позиций вершин.</translation>
-    </message>
-    <message>
-        <source>Fixed Inner Angle:</source>
-        <translation type="vanished">Фиксированный внутренний угол</translation>
-    </message>
-    <message>
-        <source>Base angle of rectangle. </source>
-        <translation type="vanished">Угол наклона прямоугольника относительно оси X</translation>
-    </message>
-    <message>
-        <source>Length X:</source>
-        <translation type="vanished">Фаска X:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in X direction.</source>
-        <translation type="vanished">Длина фаски по горизонтали</translation>
-    </message>
-    <message>
-        <source>Defines how corners should be drawn for rectangle. </source>
-        <translation type="vanished">Определяет как нужно рисовать углы прямоугольника</translation>
-    </message>
-    <message>
-        <source>Straight</source>
-        <translation type="vanished">Прямые</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">Скругление</translation>
-    </message>
-    <message>
-        <source>Bevel</source>
-        <translation type="vanished">Фаска</translation>
-    </message>
-    <message>
-        <source>Corners:</source>
-        <translation type="vanished">Углы:</translation>
-    </message>
-    <message>
-        <source>If checked, specifies that snap points should be shifted by radius of corners.</source>
-        <translation type="vanished">Если выбрано,то положение точки привязки будет смещено на радиус скругления углов</translation>
-    </message>
-    <message>
-        <source>Snap shift</source>
-        <translation type="vanished">Сдвиг привязки</translation>
-    </message>
-    <message>
-        <source>Length Y:</source>
-        <translation type="vanished">Фаска Y:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in Y direction. </source>
-        <translation type="vanished">Длина фаски по вертикали</translation>
-    </message>
-    <message>
-        <source>Radius of rounded corners.</source>
-        <translation type="vanished">Радиус скругления углов прямоугольника</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Радиус:</translation>
-    </message>
-    <message>
-        <source>If checked, the shape will be created as polyline. </source>
-        <translation type="vanished">Если выбрано, то вся фигура будет одной ломаной, иначе будут созданы индивидуальные объекты</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">В ломаную</translation>
-    </message>
-    <message>
-        <source>Pick inner angle of quadrangle from drawing.</source>
-        <translation type="vanished">Измерить внутренний угол параллелограмма на чертеже</translation>
-    </message>
-    <message>
-        <source>Edges:</source>
-        <translation type="vanished">Грани:</translation>
-    </message>
-    <message>
-        <source>Pick radius of rounded corners from drawing.</source>
-        <translation type="vanished">Измерить радиус скругления углов на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in X direction from drawing.</source>
-        <translation type="vanished">Измерить длину фаски по горизонтали на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in Y direction from drawing.</source>
-        <translation type="vanished">Измерить длину фаски по вертикали на чертеже</translation>
-    </message>
-    <message>
-        <source>Defines which edges of rectangle should be drawn (so it is possible to create just two parallel lines instead of rectangle)</source>
-        <translation type="vanished">Определяет стороны прямоугольника которые должны быть созданы</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">Все</translation>
-    </message>
-    <message>
-        <source>Vertical</source>
-        <translation type="vanished">Вертикальные</translation>
-    </message>
-    <message>
-        <source>Horizontal</source>
-        <translation type="vanished">Горизонтальные</translation>
-    </message>
-    <message>
-        <source>Pick base angle of rectangle from drawing</source>
-        <translation type="vanished">Измерить угол наклона прямоугольника на чертеже</translation>
-    </message>
-    <message>
-        <source>If checked, rectangle will be rotated to specified base angle.  Otherwise, base angle will be defined by angle between first and second points of rectangle.</source>
-        <translation type="vanished">Если выбрано, угол наклона прямоугольника будет фиксирован и равен введеному значению.
-Иначе, он будет определяться с помощью позиций вершин.</translation>
-    </message>
-    <message>
-        <source>Fixed Base Angle:</source>
-        <translation type="vanished">Фиксированный угол наклона</translation>
-    </message>
-    <message>
-        <source>If checked, quadrangle will be created instead of rectangle.</source>
-        <translation type="vanished">Если выбрано, то будет создаваться параллелограмм вместо прямоугольника</translation>
-    </message>
-    <message>
-        <source>Quadrangle</source>
-        <translation type="vanished">Параллелограмм</translation>
     </message>
 </context>
 <context>
@@ -35961,7 +32951,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/status_bar/lc_relzerocoordinateswidget.ui" line="35"/>
         <source>Relative Zero (Cartesian)</source>
-        <translation>Координаты Относительного Ноля (Картезианские)</translation>
+        <translation>Координаты относительного нуля (декартовы)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/status_bar/lc_relzerocoordinateswidget.ui" line="45"/>
@@ -35975,10 +32965,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="14"/>
         <source>Form</source>
         <translation>Форма</translation>
-    </message>
-    <message>
-        <source>Base point coordinates, relative coordinates will be calculated against this point</source>
-        <translation type="vanished">Координаты базовой точки - относительно ее.на основании введенных параметров будет рассчитана ожидаемая точка</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="51"/>
@@ -36070,10 +33056,6 @@ p, li { white-space: pre-wrap; }
         <translation>Нажмите для редактирования значения абсолютной координаты относительной точки по Y</translation>
     </message>
     <message>
-        <source>If checked, relative coordinates mode (the offset from base point) will be used. Otherwise - absolute coordinates mode.</source>
-        <translation type="vanished">&lt;p&gt;Если выбрано,будет использоваться режим относительных координат (смещение относительно базовой точки).&lt;br&gt;Иначе, режим абсолютных координат.&lt;/p&gt;</translation>
-    </message>
-    <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="200"/>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="407"/>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="547"/>
@@ -36129,7 +33111,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="485"/>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="1128"/>
         <source>Angle from base to new point</source>
-        <translation>Угол прямой от базовой к относительной точке</translation>
+        <translation>Угол линии от базовой к относительной точке</translation>
     </message>
     <message>
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.ui" line="501"/>
@@ -36269,114 +33251,11 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
-    <name>LC_ReleaseChecker</name>
-    <message>
-        <source>Sorry, some network error occurred during checking for new version.</source>
-        <translation type="vanished">Во время проверки наличия новой версии возникла сетевая ошибка.</translation>
-    </message>
-    <message>
-        <source>Unable to parse response from the server</source>
-        <translation type="vanished">Невозможно разобрать ответ от сервера.</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Rotate2Options</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">Параметры сдвига и поворота</translation>
-    </message>
-    <message>
-        <source>Specifies whetether copies will be inserted to current or original layer</source>
-        <translation type="vanished">Если выбрано, то оригинальные объекты останутся.
-Иначе они будут удалены.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">В &amp;текущий слой</translation>
-    </message>
-    <message>
-        <source>Adjust secondary angle so the sum of angles (relative rotation angle) is 0. With such setting entity will be moved but not rotated.</source>
-        <translation type="vanished">Подогнать значение второго угла таким образом, что сумма углов (относительный угол поворота) равен нулю.
-При этой настройке объекты будут размещаться по кругу, но без поворота.</translation>
-    </message>
-    <message>
-        <source>Angles mirrored</source>
-        <translation type="vanished">Отражение углов</translation>
-    </message>
-    <message>
-        <source>Pick primary angle from drawing</source>
-        <translation type="vanished">Измерить угол поворота относительно абсолютной базовой точки на чертеже</translation>
-    </message>
-    <message>
-        <source>Defines whether current or original drawing attributes will be applied</source>
-        <translation type="vanished">Если выбрано, то оригинальные объекты останутся.
-Иначе они будут удалены.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">С текущими &amp;аттрибутами</translation>
-    </message>
-    <message>
-        <source>Pick secondary angle from drawing</source>
-        <translation type="vanished">Измерить угол поворота относительно относительной базовой точки на чертеже</translation>
-    </message>
-    <message>
-        <source>Angle for rotation over absolute reference point</source>
-        <translation type="vanished">Угол поворота относительно абсолютной базовой точки</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">Если выбрано, будет создано несколько копий объектов.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">Несколько копий</translation>
-    </message>
-    <message>
-        <source>Number of copies to create</source>
-        <translation type="vanished">Количество создаваемых точек</translation>
-    </message>
-    <message>
-        <source>Secondary Angle:</source>
-        <translation type="vanished">Второй Угол:</translation>
-    </message>
-    <message>
-        <source>If checked, the same angle will be used for all copies. Otherwise, it will be increased proportionally to copy number. </source>
-        <translation type="vanished">Если выбрано, то одно значеие второго угла поворота будет использовано для всех копий.
-Иначе, второй угол будет увеличиваться пропрорцонально номеру копии.</translation>
-    </message>
-    <message>
-        <source>Same secondary angle for copies</source>
-        <translation type="vanished">Второй угол и для копий</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed. </source>
-        <translation type="vanished">Если выбрано, то оригинальные объекты останутся, иначе они будут удалены</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">&amp;Сохранить оригиналы</translation>
-    </message>
-    <message>
-        <source>Primary Angle:</source>
-        <translation type="vanished">Первый Угол:</translation>
-    </message>
-    <message>
-        <source>Angle to rotate over secondary reference point</source>
-        <translation type="vanished">Угол поворота относительно вспомогательной базовой точки</translation>
-    </message>
-</context>
-<context>
     <name>LC_Rotate2OptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="34"/>
         <source>Angles mirrored</source>
         <translation>Отражение углов</translation>
-    </message>
-    <message>
-        <source>Adjust secondary angle so the sum of angles (relative rotation angle) is 0. With such setting entity will be moved but not rotated.</source>
-        <translation type="vanished">Подогнать значение второго угла таким образом, что сумма углов (относительный угол поворота) равен нулю.
-При этой настройке объекты будут размещаться по кругу, но без поворота.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="35"/>
@@ -36438,13 +33317,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="84"/>
         <source>Current attributes</source>
-        <translation>С текущими аттрибутами</translation>
+        <translation>С текущими атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="85"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used</source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="94"/>
@@ -36462,7 +33340,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_widget.ui" line="32"/>
         <source>Move Rotate Options</source>
-        <translation>Параметры сдвига и поворота</translation>
+        <translation>Параметры перемещения и поворота</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_widget.ui" line="50"/>
@@ -36555,7 +33433,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_widget.ui" line="231"/>
         <source>Use Current Attributes</source>
-        <translation>С текущими &amp;аттрибутами</translation>
+        <translation>С текущими &amp;атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_widget.ui" line="238"/>
@@ -36569,10 +33447,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="34"/>
         <source>By Center</source>
         <translation>От Центра</translation>
-    </message>
-    <message>
-        <source>If selected, first it is necessary to specify center point. Otherwise - reference point. </source>
-        <translation type="vanished">Если выбрано, то сначала нужно указать точку центара вращения. Иначе -базовую точку.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="42"/>
@@ -36592,7 +33466,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="49"/>
         <source>Angle to rotate entity around rotation center point</source>
-        <translation>Угол поворота объектов относительно точки центра вращения</translation>
+        <translation>Угол поворота объектов относительно центра поворота</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="60"/>
@@ -36607,11 +33481,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="72"/>
         <source>Rotate Twice</source>
-        <translation>Вращать дважды</translation>
-    </message>
-    <message>
-        <source>If checked, second rotation is around reference point </source>
-        <translation type="vanished">Если выбрано, объекты также будут повернуты относительно базовой точки</translation>
+        <translation>Повернуть дважды</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="35"/>
@@ -36689,13 +33559,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="130"/>
         <source>Current attributes</source>
-        <translation>С текущими аттрибутами</translation>
+        <translation>С текущими атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="131"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used</source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="140"/>
@@ -36713,7 +33582,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="32"/>
         <source>Move Rotate Options</source>
-        <translation>Параметры сдвига и поворота</translation>
+        <translation>Параметры перемещения и поворота</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="63"/>
@@ -36723,23 +33592,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="89"/>
         <source>If checked, current attributes will be applied to created entities, othewise original ones will be used. </source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="92"/>
         <source>Use Current Attributes</source>
-        <translation>С текущими &amp;аттрибутами</translation>
+        <translation>С текущими &amp;атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="118"/>
         <source>Angle to rotate entity around rotation center point</source>
-        <translation>Угол поворота объектов относительно точки центра вращения</translation>
+        <translation>Угол поворота объектов относительно центра поворота</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="141"/>
         <source>Pick rotation angle from drawing</source>
-        <translation>Измерить угол поворота относительно центра вращения на чертеже</translation>
+        <translation>Измерить угол поворота на чертеже</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="155"/>
@@ -36785,7 +33653,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="202"/>
         <source>Rotate twice</source>
-        <translation>Вращать дважды</translation>
+        <translation>Повернуть дважды</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="209"/>
@@ -36855,12 +33723,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_filler.cpp" line="31"/>
         <source>Trim</source>
-        <translation>Подогнать</translation>
+        <translation>Обрезать</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_filler.cpp" line="31"/>
         <source>Check to trim both edges to the rounding</source>
-        <translation>Включите, чтобы подогнать грани при скруглении</translation>
+        <translation>Включите, чтобы обрезать обе кромки по скруглению</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_filler.cpp" line="37"/>
@@ -36883,12 +33751,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_widget.ui" line="59"/>
         <source>Check to trim both edges to the rounding</source>
-        <translation>Включите, чтобы подогнать грани при скруглении</translation>
+        <translation>Включите, чтобы обрезать обе кромки по скруглению</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_widget.ui" line="62"/>
         <source>Trim</source>
-        <translation>Подогнать</translation>
+        <translation>Обрезать</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_widget.ui" line="85"/>
@@ -36983,13 +33851,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="87"/>
         <source>Current attributes</source>
-        <translation>С текущими аттрибутами</translation>
+        <translation>С текущими атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="88"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used</source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_filler.cpp" line="97"/>
@@ -37007,7 +33874,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_widget.ui" line="32"/>
         <source>Move Rotate Options</source>
-        <translation>Параметры сдвига и поворота</translation>
+        <translation>Параметры перемещения и поворота</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_widget.ui" line="50"/>
@@ -37084,13 +33951,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_widget.ui" line="199"/>
         <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к копиям будут применены атрибуты оригинальных объектов. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_widget.ui" line="202"/>
         <source>Use Current Attributes</source>
-        <translation>С текущими &amp;аттрибутами</translation>
+        <translation>С текущими &amp;атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_widget.ui" line="209"/>
@@ -37183,7 +34049,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="130"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="137"/>
@@ -37390,143 +34256,6 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
-    <name>LC_SliceDivideOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Start Circle Angle:</source>
-        <translation type="vanished">Начальный угол:</translation>
-    </message>
-    <message>
-        <source>Start angle for circle from which ticks will start. </source>
-        <translation type="vanished">Начальный угол с которого начинаются лучи в окружности</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Смещение:</translation>
-    </message>
-    <message>
-        <source>Offset of tick snap point to intersection point. </source>
-        <translation type="vanished">Смещение точки пересечения луча и базового объекта в направлении луча</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол луча:</translation>
-    </message>
-    <message>
-        <source>Pick distance from drawing</source>
-        <translation type="vanished">Измерить расстояние на чертеже</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">Промежуток:</translation>
-    </message>
-    <message>
-        <source>Distance between ticks.</source>
-        <translation type="vanished">Расстояние между лучами</translation>
-    </message>
-    <message>
-        <source>If checked, selected entity will be divided by tick intersection points. </source>
-        <translation type="vanished">Если выбрано, то базовый объект будет разделен на несколько точками пересечения с лучами.</translation>
-    </message>
-    <message>
-        <source>Divide</source>
-        <translation type="vanished">Разделить</translation>
-    </message>
-    <message>
-        <source>Pick tick offset from drawing</source>
-        <translation type="vanished">Измерить смещение луча на чертеже</translation>
-    </message>
-    <message>
-        <source>Length of tick.</source>
-        <translation type="vanished">Длина луча</translation>
-    </message>
-    <message>
-        <source>Pick tick angle from drawing</source>
-        <translation type="vanished">Измерить угол луча на чертеже</translation>
-    </message>
-    <message>
-        <source>Tick snap:</source>
-        <translation type="vanished">Привязка луча:</translation>
-    </message>
-    <message>
-        <source>Pick tick length from drawing</source>
-        <translation type="vanished">Измерить длину прямой на чертеже</translation>
-    </message>
-    <message>
-        <source>PIck start circle angle from drawing</source>
-        <translation type="vanished">Измерить начальный угол окружности на чертеже</translation>
-    </message>
-    <message>
-        <source>Angle between tick and selected entity.</source>
-        <translation type="vanished">Угол между лучом и базовым объектом</translation>
-    </message>
-    <message>
-        <source>If checked, tick angle is related to selected entity, otherwise it is absolute angle.</source>
-        <translation type="vanished">Если выбрано, то используется относительный угол между базовым объектом и лучом.
-Иначе, это угол между лучем и осью координат X.</translation>
-    </message>
-    <message>
-        <source>Rel</source>
-        <translation type="vanished">Относительный</translation>
-    </message>
-    <message>
-        <source>Tick Length:</source>
-        <translation type="vanished">Длина луча:</translation>
-    </message>
-    <message>
-        <source>Defines which point of tick should be placed to intersection point with selected entity.</source>
-        <translation type="vanished">Определяет какая точка луча должна оказаться в точке пересечения с базовым объектом</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">Начало</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">Середина</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">Конец</translation>
-    </message>
-    <message>
-        <source>If checked, specified fixed distance between ticks will be used. Otherwise, distance will be calculated based on entity length and ticks count. </source>
-        <translation type="vanished">Если выбрано, то между лучами будет фиксированное растояние.
-Иначе, расстояние будет рассчитано исходя из длины базового объекта и количества лучей.</translation>
-    </message>
-    <message>
-        <source>Fixed </source>
-        <translation type="vanished">Фиксированное</translation>
-    </message>
-    <message>
-        <source>Count of ticks between edges of selected entity.</source>
-        <translation type="vanished">Количество лучей между концами выбранного объекта</translation>
-    </message>
-    <message>
-        <source>Count:</source>
-        <translation type="vanished">Количество:</translation>
-    </message>
-    <message>
-        <source>Devines how ticks on entity edges should be placed. </source>
-        <translation type="vanished">Определяет как создавать лучи для конечных точек объекта</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation type="vanished">Нет</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">Оба</translation>
-    </message>
-    <message>
-        <source>Edge Tick:</source>
-        <translation type="vanished">Концы:</translation>
-    </message>
-</context>
-<context>
     <name>LC_SliceDivideOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
@@ -37689,7 +34418,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="111"/>
         <source>Distance between ticks.</source>
-        <translation>Расстояние между лучами</translation>
+        <translation>Расстояние между засечками.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="142"/>
@@ -37726,7 +34455,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="179"/>
         <source>If checked, selected entity will be divided by tick intersection points. </source>
-        <translation>Если выбрано, то базовый объект будет разделен на несколько точками пересечения с лучами.</translation>
+        <translation>Если выбрано, то базовый объект будет разделен точками пересечения с засечками. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="182"/>
@@ -37746,22 +34475,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="203"/>
         <source>Pick tick offset from drawing</source>
-        <translation>Измерить смещение луча на чертеже</translation>
+        <translation>Измерить смещение засечки на чертеже</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="229"/>
         <source>Length of tick.</source>
-        <translation>Длина луча</translation>
+        <translation>Длина засечки.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="236"/>
         <source>Pick tick angle from drawing</source>
-        <translation>Измерить угол луча на чертеже</translation>
+        <translation>Измерить угол засечки на чертеже</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="250"/>
         <source>Defines which point of tick should be placed to intersection point with selected entity.</source>
-        <translation>Определяет какая точка луча должна оказаться в точке пересечения с базовым объектом</translation>
+        <translation>Определяет, какая точка засечки должна оказаться в точке пересечения с базовым объектом.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="259"/>
@@ -37771,17 +34500,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="284"/>
         <source>Offset of tick snap point to intersection point. </source>
-        <translation>Смещение точки пересечения луча и базового объекта в направлении луча</translation>
+        <translation>Смещение точки привязки засечки относительно точки пересечения. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="291"/>
         <source>Tick snap:</source>
-        <translation>Привязка луча:</translation>
+        <translation>Привязка засечки:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="298"/>
         <source>Tick Length:</source>
-        <translation>Длина луча:</translation>
+        <translation>Длина засечки:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="312"/>
@@ -37797,12 +34526,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="322"/>
         <source>Pick tick length from drawing</source>
-        <translation>Измерить длину прямой на чертеже</translation>
+        <translation>Измерить длину линии на чертеже</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="375"/>
         <source>Start angle for circle from which ticks will start. </source>
-        <translation>Начальный угол с которого начинаются лучи в окружности</translation>
+        <translation>Начальный угол на окружности, с которого начинаются засечки. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="382"/>
@@ -37828,7 +34557,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="454"/>
         <source>Count of ticks between edges of selected entity.</source>
-        <translation>Количество лучей между концами выбранного объекта</translation>
+        <translation>Количество засечек между концами выбранного объекта.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="464"/>
@@ -37838,7 +34567,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="486"/>
         <source>Angle between tick and selected entity.</source>
-        <translation>Угол между лучом и базовым объектом</translation>
+        <translation>Угол между засечкой и базовым объектом.</translation>
     </message>
 </context>
 <context>
@@ -37847,62 +34576,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/components/containers/lc_snapoptionswidgetsholder.ui" line="14"/>
         <source>Form</source>
         <translation>Форма</translation>
-    </message>
-</context>
-<context>
-    <name>LC_SplineExplodeOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Defines the number of line segments to be generated for each spline-fit spline-fit polyline</source>
-        <translation type="vanished">Определяет количество прямых для сегмента сплайна которые будут сгенерированы.
-Чем выше значение - тем точнее аппроксимация.</translation>
-    </message>
-    <message>
-        <source>If unchecked, original spline will be removed, otherwise it will survive.</source>
-        <translation type="vanished">Если выбрано, то оригинальные объекты останутся, иначе они будут удалены</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">&amp;Сохранить оригиналы</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for created entities, otherwise - original ones. </source>
-        <translation type="vanished">Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к созданным объектам будут применены аттрибуты оригинальных объектов. </translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">С текущими &amp;аттрибутами</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">Если выбрано, созданые объекты будут созданы в активном слое
-Иначе они будут слоях объектов-оригиналов. </translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">В &amp;текущий слой</translation>
-    </message>
-    <message>
-        <source>If checked, it is possible to specify custom amount of line segments. Otherwise, the value from settings for current drawing will be used.</source>
-        <translation type="vanished">Если выбранно, то можно задать количество сегментов между вершинами сплайна.
-Иначе, будет использоваться значение из настроек чертежа.</translation>
-    </message>
-    <message>
-        <source>Custom Segments Count</source>
-        <translation type="vanished">Заданное число сегментов</translation>
-    </message>
-    <message>
-        <source>If checked, line segments will be part of polyline. Otherwise, they will be individual lines</source>
-        <translation type="vanished">Если выбрана, будет создана одна ломаная из сегментов сплайна.
-Иначе, будут созданны отдельные прямые. </translation>
-    </message>
-    <message>
-        <source>To Polyline</source>
-        <translation type="vanished">В ломаную</translation>
     </message>
 </context>
 <context>
@@ -37926,8 +34599,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="43"/>
         <source>Defines the number of line segments to be generated for each spline-fit polyline</source>
-        <translation>Определяет количество прямых для сегмента сплайна которые будут сгенерированы.
-Чем выше значение - тем точнее аппроксимация.</translation>
+        <translation>Определяет количество отрезков, создаваемых для каждого сегмента сплайна. Чем выше значение, тем точнее аппроксимация.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="49"/>
@@ -37937,8 +34609,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="50"/>
         <source>If checked, line segments will be part of polyline. Otherwise, they will be individual lines</source>
-        <translation>Если выбрана, будет создана одна ломаная из сегментов сплайна.
-Иначе, будут созданны отдельные прямые. </translation>
+        <translation>Если выбрано, сегменты будут частью ломаной. Иначе будут созданы отдельные линии.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="57"/>
@@ -37953,13 +34624,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="66"/>
         <source>Current attributes</source>
-        <translation>С текущими аттрибутами</translation>
+        <translation>С текущими атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="67"/>
         <source>If checked, current attributes will be used for created entities, otherwise - original ones</source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к созданным объектам будут применены аттрибуты оригинальных объектов. </translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к созданным объектам будут применены атрибуты оригинальных объектов.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="76"/>
@@ -37982,8 +34652,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_widget.ui" line="32"/>
         <source>Defines the number of line segments to be generated for each spline-fit polyline</source>
-        <translation>Определяет количество прямых для сегмента сплайна которые будут сгенерированы. 
-Чем выше значение - тем точнее аппроксимация.</translation>
+        <translation>Определяет количество отрезков, создаваемых для каждого сегмента сплайна. Чем выше значение, тем точнее аппроксимация.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_widget.ui" line="39"/>
@@ -37998,13 +34667,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_widget.ui" line="56"/>
         <source>If checked, current attributes will be used for created entities, otherwise - original ones. </source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к созданным объектам будут применены аттрибуты оригинальных объектов. </translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к созданным объектам будут применены атрибуты оригинальных объектов. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_widget.ui" line="59"/>
         <source>Use Current Attributes</source>
-        <translation>С текущими &amp;аттрибутами</translation>
+        <translation>С текущими &amp;атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_widget.ui" line="73"/>
@@ -38030,71 +34698,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_widget.ui" line="93"/>
         <source>If checked, line segments will be part of polyline. Otherwise, they will be individual lines</source>
-        <translation>Если выбрана, будет создана одна ломаная из сегментов сплайна. 
-Иначе, будут созданны отдельные прямые. </translation>
+        <translation>Если выбрано, сегменты будут частью ломаной. Иначе будут созданы отдельные линии.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_widget.ui" line="96"/>
         <source>To Polyline</source>
         <translation>В ломаную</translation>
-    </message>
-</context>
-<context>
-    <name>LC_SplineFromPolylineOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">Если выбрано, созданый сплайн будет создан в активном слое
-Иначе он будет в слое оригинальной кривой. </translation>
-    </message>
-    <message>
-        <source>User Current Layer</source>
-        <translation type="vanished">В &amp;текущий слой</translation>
-    </message>
-    <message>
-        <source>Amount of middle points of polyline segment that will be added to spline. </source>
-        <translation type="vanished">Количество средних равномерно распределенных точек из сегмента ломаной которые будут добавлены в сплайн.</translation>
-    </message>
-    <message>
-        <source>Defines degree of the spline</source>
-        <translation type="vanished">Определяет степень сплайна</translation>
-    </message>
-    <message>
-        <source>If unchecked, original polyline will be removed, otherwise it will survive.</source>
-        <translation type="vanished">Если выбрано, то оригинальнaя ломаная останется, иначе она будет удалена</translation>
-    </message>
-    <message>
-        <source>Degree:</source>
-        <translation type="vanished">Степень:</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">&amp;Сохранить оригиналы</translation>
-    </message>
-    <message>
-        <source>Mid points:</source>
-        <translation type="vanished">Средних точек:</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for created entities, otherwise - original ones. </source>
-        <translation type="vanished">Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к созданным объектам будут применены аттрибуты оригинальных объектов. </translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">С текущими &amp;аттрибутами</translation>
-    </message>
-    <message>
-        <source>If checked, polyline vertexes are considered as spline points and spline by points will be created. Otherwise, they are considered as control points and orinary spline will be created.</source>
-        <translation type="vanished">Если выбрано, то точки из ломаной будут точками сплана и будет создан Сплайн по Точкам.
-Иначе, точки из ломаной это контрольные точки и будет содан Сплайн.</translation>
-    </message>
-    <message>
-        <source>Vertexes are spline points</source>
-        <translation type="vanished">Вершины как точки сплайн</translation>
     </message>
 </context>
 <context>
@@ -38138,22 +34747,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="51"/>
         <source>If unchecked, original polyline will be removed, otherwise it will survive</source>
-        <translation>Если выбрано, то оригинальнaя ломаная останется, иначе она будет удалена</translation>
-    </message>
-    <message>
-        <source>If unchecked, original spline will be removed, otherwise it will survive</source>
-        <translation type="obsolete">Если выбрано, то оригинальный сплайн останется, иначе он будет удален</translation>
+        <translation>Если выбрано, то оригинальная ломаная останется, иначе она будет удалена</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="60"/>
         <source>Current attributes</source>
-        <translation>С текущими аттрибутами</translation>
+        <translation>С текущими атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="61"/>
         <source>If checked, current attributes will be used for created entities, otherwise - original ones</source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к созданным объектам будут применены аттрибуты оригинальных объектов. </translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к созданным объектам будут применены атрибуты оригинальных объектов.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="70"/>
@@ -38196,7 +34800,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_widget.ui" line="68"/>
         <source>If unchecked, original polyline will be removed, otherwise it will survive.</source>
-        <translation>Если выбрано, то оригинальнaя ломаная останется, иначе она будет удалена</translation>
+        <translation>Если выбрано, то оригинальная ломаная останется, иначе она будет удалена</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_widget.ui" line="71"/>
@@ -38211,13 +34815,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_widget.ui" line="85"/>
         <source>If checked, current attributes will be used for created entities, otherwise - original ones. </source>
-        <translation>Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к созданным объектам будут применены аттрибуты оригинальных объектов. </translation>
+        <translation>Если выбрано, текущие атрибуты будут применены к созданным объектам. Иначе к созданным объектам будут применены атрибуты оригинальных объектов. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_widget.ui" line="88"/>
         <source>Use Current Attributes</source>
-        <translation>С текущими &amp;аттрибутами</translation>
+        <translation>С текущими &amp;атрибутами</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_widget.ui" line="95"/>
@@ -38229,11 +34832,6 @@ p, li { white-space: pre-wrap; }
         <source>If checked, polyline vertexes are considered as spline points and spline by points will be created. Otherwise, they are considered as control points and ordinary spline will be created.</source>
         <translation>Если выбрано, то точки из ломаной будут точками сплана и будет создан Сплайн по Точкам.
 Иначе, точки из ломаной это контрольные точки и будет создан Сплайн.</translation>
-    </message>
-    <message>
-        <source>If checked, polyline vertexes are considered as spline points and spline by points will be created. Otherwise, they are considered as control points and orinary spline will be created.</source>
-        <translation type="vanished">Если выбрано, то точки из ломаной будут точками сплана и будет создан Сплайн по Точкам. 
-Иначе, точки из ломаной это контрольные точки и будет содан Сплайн.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_widget.ui" line="105"/>
@@ -38363,10 +34961,6 @@ p, li { white-space: pre-wrap; }
 </context>
 <context>
     <name>LC_SplinePropertiesEditingWidget</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="14"/>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="17"/>
@@ -38515,69 +35109,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="83"/>
         <source>Degree used to approximate spline</source>
         <translation>Степень уравнения аппроксимации кривой между точками</translation>
-    </message>
-</context>
-<context>
-    <name>LC_StarOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>If checked, symmetric star will be created.</source>
-        <translation type="vanished">Если выбрано, то создаваемая звезда будет симметричной</translation>
-    </message>
-    <message>
-        <source>Symmetric</source>
-        <translation type="vanished">Симметрия</translation>
-    </message>
-    <message>
-        <source>Radius for inner edges.</source>
-        <translation type="vanished">Радиус скругления впадин между лучами</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">Лучи:</translation>
-    </message>
-    <message>
-        <source>Pick outer radius from drawing</source>
-        <translation type="vanished">Измерить радиус внешнего скругления на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick inner radius from drawing</source>
-        <translation type="vanished">Измерить радиус внутреннего скругления на чертеже</translation>
-    </message>
-    <message>
-        <source>Number of rays.</source>
-        <translation type="vanished">Количество лучей звезды</translation>
-    </message>
-    <message>
-        <source>If checked, outer edges will be rounded. </source>
-        <translation type="vanished">Если выбрано, то вершины звезды будут со скруглением</translation>
-    </message>
-    <message>
-        <source>Radius Outer</source>
-        <translation type="vanished">Радиус вершин</translation>
-    </message>
-    <message>
-        <source>If checked, inner edges will be rounded. </source>
-        <translation type="vanished">Если выбрано, то впадины лучей будут скруглены</translation>
-    </message>
-    <message>
-        <source>Radius Inner</source>
-        <translation type="vanished">Радиус впадин</translation>
-    </message>
-    <message>
-        <source>If checked, the star will be drawn as polyline. </source>
-        <translation type="vanished">Если выбрано, то вся фигура будет одной ломаной, иначе будут созданы индивидуальные объекты</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">В ломаную</translation>
-    </message>
-    <message>
-        <source>Radius for outer rays (edges).</source>
-        <translation type="vanished">Радиус скругления вершин лучей</translation>
     </message>
 </context>
 <context>
@@ -38985,7 +35516,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.cpp" line="58"/>
         <source>Fit</source>
-        <translation></translation>
+        <translation>По ширине</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.cpp" line="59"/>
@@ -39075,7 +35606,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="327"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="328"/>
@@ -39148,7 +35679,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="360"/>
         <source>Lines</source>
-        <translation>Прямые</translation>
+        <translation>Линии</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="361"/>
@@ -39203,7 +35734,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="395"/>
         <source>UCS</source>
-        <translation>Системa Координат</translation>
+        <translation>ПСК</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="416"/>
@@ -39241,7 +35772,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_filler.cpp" line="43"/>
         <source>If checked, trim/extension is performed for both sides of line.</source>
-        <translation>Если выбрано, то подгонка прямой будет выполнена для двух ее концов</translation>
+        <translation>Если выбрано, обрезка/удлинение линии выполняется с обоих концов.</translation>
     </message>
 </context>
 <context>
@@ -39249,7 +35780,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_widget.ui" line="20"/>
         <source>Trim Amount Options</source>
-        <translation>Параметры подгонки на величину</translation>
+        <translation>Параметры обрезки на величину</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_widget.ui" line="23"/>
@@ -39284,7 +35815,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_widget.ui" line="137"/>
         <source>If checked, trim/extension is performed for both sides of line.</source>
-        <translation>Если выбрано, то подгонка прямой будет выполнена для двух ее концов</translation>
+        <translation>Если выбрано, обрезка/удлинение линии выполняется с обоих концов.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_widget.ui" line="140"/>
@@ -39384,12 +35915,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="329"/>
         <source>Origin X: </source>
-        <translation>Базовый X: </translation>
+        <translation>Начало координат X: </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="330"/>
         <source>Origin Y: </source>
-        <translation>Базовый Y: </translation>
+        <translation>Начало координат Y: </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="331"/>
@@ -39404,7 +35935,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="333"/>
         <source>UCS: </source>
-        <translation>Пользовательская: </translation>
+        <translation>ПСК: </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="333"/>
@@ -39468,14 +35999,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistwidget.ui" line="162"/>
         <source>Settings</source>
         <translation>Настройки</translation>
-    </message>
-    <message>
-        <source>Filtering user coordinates by name</source>
-        <translation type="vanished">Фильтр систем координат по имени</translation>
-    </message>
-    <message>
-        <source>Filter...</source>
-        <translation type="vanished">Фильтр...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistwidget.cpp" line="230"/>
@@ -39581,33 +36104,6 @@ Warning: this action can NOT be undone!</source>
     </message>
 </context>
 <context>
-    <name>LC_UCSSetOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Форма</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Angle X-axis of new coordinate system</source>
-        <translation type="vanished">Угол оси Х для новой Пользовательской Системы Координат</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>Specifies whether X-Axis angle is defined by entered value or by mouse position</source>
-        <translation type="vanished">Если выбрано, угол наклона оси Х задается интерактивно с помощью мыши</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Вручную</translation>
-    </message>
-</context>
-<context>
     <name>LC_UCSStateWidget</name>
     <message>
         <location filename="../src/ui/components/status_bar/lc_ucsstatewidget.ui" line="14"/>
@@ -39662,7 +36158,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="130"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="131"/>
@@ -40220,33 +36716,6 @@ Warning: this action can NOT be undone!</source>
     </message>
 </context>
 <context>
-    <name>PolylineEquidistantOptions</name>
-    <message>
-        <source>Line Relative Angle Options</source>
-        <translation type="vanished">Параметры прямой с относительным углом наклона</translation>
-    </message>
-    <message>
-        <source>Spacing:</source>
-        <translation type="vanished">Расстояние:</translation>
-    </message>
-    <message>
-        <source>Distance from original polyline</source>
-        <translation type="vanished">Расстояние от исходной ломаной</translation>
-    </message>
-    <message>
-        <source>Copies:</source>
-        <translation type="vanished">Копий:</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Количество копий</translation>
-    </message>
-    <message>
-        <source>Pick spacing from drawing</source>
-        <translation type="vanished">Измерить расстояние от исходной на чертеже</translation>
-    </message>
-</context>
-<context>
     <name>QC_ActionGetEnt</name>
     <message>
         <location filename="../src/plugins/intern/qc_actiongetent.cpp" line="38"/>
@@ -40284,39 +36753,14 @@ Warning: this action can NOT be undone!</source>
 <context>
     <name>QC_ApplicationWindow</name>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="839"/>
-        <source>Creating new file...</source>
-        <translation>Создание нового файла...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="775"/>
         <source>unnamed document %1</source>
         <translation>безымянный документ %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1867"/>
-        <source>Opening recent file...</source>
-        <translation>Открытие последнего файла...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1140"/>
         <source>Loaded document: </source>
         <translation>Документ загружен: </translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1068"/>
-        <source>Opening aborted</source>
-        <translation>Открытие прервано</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1398"/>
-        <source>Printing...</source>
-        <translation>Печать...</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1501"/>
-        <source>Exiting application...</source>
-        <translation>Выход из программы...</translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="232"/>
@@ -40329,19 +36773,9 @@ Warning: this action can NOT be undone!</source>
         <translation>Был создан новый чертёж.</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="265"/>
-        <source>Saving drawing...</source>
-        <translation>Сохранение чертежа...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="276"/>
         <source>Saved drawing: %1</source>
         <translation>Чертёж сохранен: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1402"/>
-        <source>Printing complete</source>
-        <translation>Печать завершена</translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="771"/>
@@ -40356,11 +36790,6 @@ Please check the permissions.</source>
         <translation>Невозможно открыть файл
 %1
 Пожалуйста, проверьте, права доступа.</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1230"/>
-        <source>Auto-saving drawing...</source>
-        <translation>Автосохранение чертежа...</translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1240"/>
@@ -40428,14 +36857,14 @@ Please check its existence and permissions.</source>
         <translation>Файл &apos;%1&apos; не существует. Операция прервана</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="265"/>
-        <source>Saving drawing: %1</source>
-        <translation>Сохранение чертежа: % 1</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="271"/>
         <source>Save cancelled</source>
         <translation>Сохранение отменено</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="952"/>
+        <source>Saved drawing: %1. Left out: %2</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="406"/>
@@ -40456,6 +36885,48 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="412"/>
         <source>Save %1 &amp;as...</source>
         <translation>Сохраните %1 &amp;как...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1633"/>
+        <source>Use this only for known old LibreCAD R12–R2004 DXF files that contain UTF-8 text but declare the ANSI_1252 code page. This is not automatic encoding detection.
+
+The original opens in a separate document. Mixed encodings and raw metadata are not guaranteed to recover correctly. Review the result, then use Save As to save a corrected copy instead of replacing the original.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1640"/>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1777"/>
+        <source>Legacy LibreCAD DXF recovery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1648"/>
+        <source>Open Legacy LibreCAD DXF (UTF-8)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1649"/>
+        <source>DXF drawings (*.dxf *.DXF)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1774"/>
+        <source>Legacy LibreCAD UTF-8 recovery opens DXF files only. Use ordinary Open for DWG and other formats.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1847"/>
+        <source>Loaded with legacy LibreCAD UTF-8 recovery: %1. Use Save As to save a corrected copy. Mixed encodings and raw metadata are not guaranteed to recover correctly.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1851"/>
+        <source> Modelspace is empty; %n block(s) in the Blocks dock contain geometry.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1134"/>
@@ -40499,12 +36970,6 @@ Please check its existence and permissions.</source>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
         <translation>Пробел: временно установлен режим свободной привязки</translation>
     </message>
-    <message>
-        <location filename="../src/ui/qg_actionhandler.cpp" line="196"/>
-        <source>escape</source>
-        <comment>escape, go back from action steps</comment>
-        <translation>отмена</translation>
-    </message>
 </context>
 <context>
     <name>QG_ActiveLayerName</name>
@@ -40522,6 +36987,16 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/components/status_bar/qg_activelayername.ui" line="80"/>
         <source>Current Layer</source>
         <translation>Текущий слой</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/status_bar/qg_activelayername.cpp" line="90"/>
+        <source>The current layer is hidden: what is drawn on it is not shown until the layer is shown.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/status_bar/qg_activelayername.cpp" line="93"/>
+        <source>The current layer is locked, as no other layer is unlocked: it cannot be selected or modified.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -40542,14 +37017,19 @@ Please check its existence and permissions.</source>
         <translation>Имя блока</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/entity/qg_blockdialog.cpp" line="77"/>
-        <source>Renaming Block</source>
-        <translation>Переименование блока</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_blockdialog.cpp" line="78"/>
         <source>Could not name block. A block named &quot;%1&quot; already exists.</source>
         <translation>Переименование блока невозможно. Блок &quot;%1&quot; уже существует.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="354"/>
+        <source>Add Block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="390"/>
+        <source>Rename Block</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -40607,6 +37087,11 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="123"/>
         <source>Magenta</source>
         <translation>Пурпурный</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="316"/>
+        <source>Select Color</source>
+        <translation type="unfinished">Выбор цвета</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="112"/>
@@ -40745,12 +37230,6 @@ Please check its existence and permissions.</source>
         <translation>История команд и вывода</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandwidget.cpp" line="260"/>
-        <source>escape</source>
-        <comment>escape, go back from action steps</comment>
-        <translation>отмена</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandwidget.ui" line="54"/>
         <source>...</source>
         <translation>...</translation>
@@ -40796,7 +37275,7 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/components/status_bar/qg_coordinatewidget.ui" line="70"/>
         <source>Absolute Coordinates (Cartesian)</source>
-        <translation>Абсолютные координаты (Картезианские)</translation>
+        <translation>Абсолютные координаты (декартовы)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/status_bar/qg_coordinatewidget.ui" line="89"/>
@@ -40806,7 +37285,7 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/components/status_bar/qg_coordinatewidget.ui" line="137"/>
         <source>Relative Coordinates (Cartesian)</source>
-        <translation>Относительные координаты (Картезианские)</translation>
+        <translation>Относительные координаты (декартовы)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/status_bar/qg_coordinatewidget.ui" line="150"/>
@@ -40944,13 +37423,13 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.ui" line="69"/>
         <source>Pen attributes</source>
-        <translation>Аттрибуты пера</translation>
+        <translation>Атрибуты пера</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.ui" line="76"/>
         <source>Apply attributes also to all sub-entities of selected INSERT.
 This recursively modifies all entities of the Block itself.</source>
-        <translation>Для применения атрибутов ко всем подобъектам нажмите INSERT.
+        <translation>Применить атрибуты также ко всем подобъектам выбранной вставки блока (INSERT).
 Это рекурсивно изменит все объекты самого блока.</translation>
     </message>
     <message>
@@ -40979,7 +37458,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="28"/>
         <source>Scale factor for hatch pattern</source>
-        <translation>Коэффициент масштабирования шаблона штриховки</translation>
+        <translation>Коэффициент масштабирования образца штриховки</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="35"/>
@@ -41009,7 +37488,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="72"/>
         <source>Pattern of hatch</source>
-        <translation>Шаблон штриховки</translation>
+        <translation>Образец штриховки</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="95"/>
@@ -41019,7 +37498,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="101"/>
         <source>If enabled, preview of hatch pattern will be shown below</source>
-        <translation>Если выбрано, предпросмотр шаблона будет показан ниже</translation>
+        <translation>Если выбрано, предпросмотр образца будет показан ниже</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="104"/>
@@ -41036,6 +37515,11 @@ This recursively modifies all entities of the Block itself.</source>
         <source>Hatched area</source>
         <translation>Заштрихованная площадь</translation>
     </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.cpp" line="213"/>
+        <source>Preview: </source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgInitial</name>
@@ -41047,24 +37531,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/main/qg_dlginitial.ui" line="85"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:large; font-weight:700;&quot;&gt;Welcome to LibreCAD&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Please choose the unit you want to use for new drawings and your preferred language for Ui and Command.&lt;br/&gt;&lt;/p&gt;&lt;p&gt;You can change these settings later.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:large; font-weight:700;&quot;&gt;Добро пожаловать в LibreCAD!&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;PПожалуйста выберите единицы измерения, которые вы хотите использовать для новых чертежей
-и язык, который вы предпочитаете для интерфейса и команд.
-&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Вы сможете поменять эти настройки позже.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;font size=&quot;+1&quot;&gt;&lt;b&gt;Welcome to LibreCAD&lt;/b&gt;
-&lt;/font&gt;
-&lt;br&gt;
-Please choose the unit you want to use for new drawings
-&lt;br&gt;
-and your preferred language for Ui and Command.&lt;br&gt;
-(You can changes these settings later.)</source>
-        <translation type="vanished">&lt;font size=&quot;+1&quot;&gt;&lt;b&gt;Добро пожаловать в LibreCAD!&lt;/b&gt;
-&lt;/font&gt;
-&lt;br&gt;&lt;br&gt;
-Пожалуйста выберите единицы измерения, которые вы хотите использовать для новых чертежей
-и язык, который вы предпочитаете для интерфейса и команд.&lt;br&gt;&lt;br&gt;
-Вы сможете поменять эти настройки позже.</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:large; font-weight:700;&quot;&gt;Добро пожаловать в LibreCAD!&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Выберите единицы измерения, которые вы хотите использовать для новых чертежей, и язык интерфейса и команд.&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Вы сможете поменять эти настройки позже.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/main/qg_dlginitial.ui" line="231"/>
@@ -41075,10 +37542,6 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <location filename="../src/ui/dialogs/main/qg_dlginitial.ui" line="143"/>
         <source>GUI Language:</source>
         <translation>Язык интерфейса:</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:large; font-weight:700;&quot;&gt;Welcome to LibreCAD&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Please choose the unit you want to use for new drawings and your preferred language for Ui and Command.&lt;br/&gt;&lt;/p&gt;&lt;p&gt;You can changes these settings later.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:large; font-weight:700;&quot;&gt;Добро пожаловать в LibreCAD!&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Пожалуйста выберите единицы измерения, которые вы хотите использовать для новых чертежей и язык, который вы предпочитаете для интерфейса и команд.&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Вы сможете поменять эти настройки позже.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/main/qg_dlginitial.ui" line="187"/>
@@ -41166,7 +37629,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="70"/>
         <source>Layer of MText</source>
-        <translation>Слой текста</translation>
+        <translation>Слой многострочного текста</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="144"/>
@@ -41255,10 +37718,6 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <translation>Вставить символ</translation>
     </message>
     <message>
-        <source>Symbol insertion</source>
-        <translation type="vanished">Выбор символа для вставки в текст</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="881"/>
         <source>Degree (°)</source>
         <translation>° (Градус)</translation>
@@ -41307,10 +37766,6 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="929"/>
         <source>Pound (£)</source>
         <translation>£ (Фунт стерлинг)</translation>
-    </message>
-    <message>
-        <source>Yen (¥)</source>
-        <translation type="vanished">¥ (Иена)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="872"/>
@@ -42125,17 +38580,17 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="627"/>
         <source>Dimension style editing - </source>
-        <translation>Редактирование Стиля Размера - </translation>
+        <translation>Редактирование размерного стиля - </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="651"/>
         <source>Rename Dimension Style</source>
-        <translation>Переименование Стиля Размеров</translation>
+        <translation>Переименование размерного стиля</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="652"/>
         <source>Enter new unique name of dimension style (was &quot;%1&quot;):</source>
-        <translation>Укажите новое уникальное имя стиля размеров (было &quot;%1&quot;):</translation>
+        <translation>Укажите новое уникальное имя размерного стиля (было &quot;%1&quot;):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="671"/>
@@ -42143,27 +38598,27 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="692"/>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="699"/>
         <source>Removing Dimension Style</source>
-        <translation>Удаление Стиля Размера</translation>
+        <translation>Удаление размерного стиля</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="672"/>
         <source>Can&apos;t delete last dimension style. At least one should be present! </source>
-        <translation>Нельзя удалить все стили размеров. Чертеж должен содержать как минимум один стиль!</translation>
+        <translation>Нельзя удалить все размерные стили. Чертеж должен содержать как минимум один стиль! </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="685"/>
         <source>Can&apos;t delete dimension style as it&apos;s children is used in drawing. Only unused style may be deleted.</source>
-        <translation>Невозможно удалить Стиль РРазмера, поскольку дочерние стили используются в чертеже. Только неиспользуемые стили могут быть удалены.</translation>
+        <translation>Невозможно удалить размерный стиль, поскольку его дочерние стили используются в чертеже. Удалить можно только неиспользуемый стиль.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="693"/>
         <source>Are you sure you want to remove the dimension style &quot;%1&quot; together with child styles?</source>
-        <translation>Вы уверены что хотите удалить Стиль Размера  &quot;%1&quot; вместе с его дочерними стилями?</translation>
+        <translation>Вы уверены, что хотите удалить размерный стиль &quot;%1&quot; вместе с его дочерними стилями?</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="700"/>
         <source>Are you sure you want to remove the dimension style &quot;%1&quot;?</source>
-        <translation>Вы уверены что хотите удалить Стиль Размера &quot;%1&quot;?</translation>
+        <translation>Вы уверены, что хотите удалить размерный стиль &quot;%1&quot;?</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="936"/>
@@ -42440,7 +38895,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="576"/>
         <source>Zero base angle relative to the current user coordinate system. Affects polar coordinates input, snap to angle. 0.0 is 3pm.</source>
-        <translation>Угол на котором расположен базовый нулевой угол базиса, в градусах, от которого будут отсчитываться задаваемые углы. Значение 0 - нулевой угол на 15 часов, 90 - на 12 часов. 180 - нулевой угол на 9 часов.</translation>
+        <translation>Базовый нулевой угол относительно текущей пользовательской системы координат. Влияет на ввод полярных координат и привязку к углу. Значение 0 — направление на 15 часов, 90 — на 12 часов, 180 — на 9 часов.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="586"/>
@@ -42470,12 +38925,12 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="753"/>
         <source>Right isometric grid</source>
-        <translation>Изометрическа сетка проекция &quot;Справа&quot;</translation>
+        <translation>Изометрическая сетка, проекция &quot;Справа&quot;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="756"/>
         <source>Isometric Right</source>
-        <translation>Изометрическа сетка &quot;Справа&quot;</translation>
+        <translation>Изометрическая сетка &quot;Справа&quot;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="775"/>
@@ -42682,7 +39137,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1727"/>
         <source>Extension lines</source>
-        <translation>Линии-выноски</translation>
+        <translation>Выносные линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1734"/>
@@ -43027,7 +39482,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1771"/>
         <source>fixed extension line length</source>
-        <translation>Фиксированная длина линии-выноски</translation>
+        <translation>Фиксированная длина выносной линии</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="2176"/>
@@ -43137,7 +39592,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5966"/>
         <source>Hatch Patterns:</source>
-        <translation>Стили штриховки:</translation>
+        <translation>Образцы штриховки:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5990"/>
@@ -43243,7 +39698,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="872"/>
         <source>&amp;Handle Color:</source>
-        <translation>Цвет маркера &amp;продолжения:</translation>
+        <translation>Цвет &amp;промежуточного маркера:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="751"/>
@@ -43285,7 +39740,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6307"/>
         <source>Line length:</source>
-        <translation>Длина прямой:</translation>
+        <translation>Длина линии:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5147"/>
@@ -43300,7 +39755,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5267"/>
         <source>RIght Isometric Grid</source>
-        <translation>Изометрическа сетка &quot;Справа&quot;</translation>
+        <translation>Изометрическая сетка &quot;Справа&quot;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5205"/>
@@ -43479,7 +39934,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.cpp" line="1329"/>
         <source>Select Hatch Patterns Folder</source>
-        <translation>Выбор папки с штриховками</translation>
+        <translation>Выбор папки с образцами штриховки</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.cpp" line="1336"/>
@@ -43755,7 +40210,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="745"/>
         <source>Entity Handle</source>
-        <translation>Контрольные точки объектов</translation>
+        <translation>Маркеры объектов</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="888"/>
@@ -43765,32 +40220,32 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="809"/>
         <source>Color of end handle for entity</source>
-        <translation>Цвет конечной контрольной точки объекта</translation>
+        <translation>Цвет конечного маркера объекта</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="771"/>
         <source>Color for start handle of entity</source>
-        <translation>Цвет маркера начальной контрольной точки объекта</translation>
+        <translation>Цвет начального маркера объекта</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="854"/>
         <source>Color of non-endpoint handle of entity</source>
-        <translation>Цвет маркера промежуточной контрольной точки объекта</translation>
+        <translation>Цвет промежуточных маркеров объекта</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="847"/>
         <source>Handle Size:</source>
-        <translation>Размер точки</translation>
+        <translation>Размер маркера:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="933"/>
         <source>If enabled, entity handles are highlighted on hover (requires &quot;highlight entities on hover&quot; to be enabled)</source>
-        <translation>&lt;p&gt;Если выбрано, контрольные точки объектов показываются при подсветке объектов (если выбран режим подсветки объектов под курсором мыши)&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Если выбрано, маркеры объектов показываются при подсветке объектов (если выбран режим подсветки объектов под курсором мыши)&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="939"/>
         <source>Show entity handles on mouse hover</source>
-        <translation>Показывать контрольные точки при наведении мыши</translation>
+        <translation>Показывать маркеры объектов при наведении мыши</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="268"/>
@@ -43866,7 +40321,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="214"/>
         <source>If selected, drawing will be panned automatically if mouse is near drawing view boundaries</source>
-        <translation>&lt;p&gt;Если выбрано, чертеж будет позиционироваться автоматически&lt;br&gt;при приближении указателя мыши у границам области чертежа.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Если выбрано, чертеж будет автоматически панорамироваться&lt;br&gt;при приближении указателя мыши к границам области чертежа.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="166"/>
@@ -43933,17 +40388,17 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="147"/>
         <source>On mouse wheel zoom, pan to the middle of the window.</source>
-        <translation>При масштабировании чертежа колесиком мыши, позиционировать чертеж в центр окна</translation>
+        <translation>При масштабировании колесиком мыши панорамировать чертеж к центру окна.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="150"/>
         <source>Pan on wheel zoom</source>
-        <translation>Позиционировать при масштабировании колесиком мыши</translation>
+        <translation>Панорамировать при масштабировании колесиком мыши</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="134"/>
         <source>First time only pan</source>
-        <translation>Первый раз только позиционировать</translation>
+        <translation>В первый раз только панорамировать</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="950"/>
@@ -44164,12 +40619,12 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1005"/>
         <source>If checked, grid will not be drawn within view pan by mouse operation</source>
-        <translation>Если выбрано, сетка не будет отрисовываться во время позиционирования чертежа</translation>
+        <translation>Если выбрано, сетка не будет отрисовываться во время панорамирования чертежа мышью</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1008"/>
         <source>Don&apos;t draw grid on panning</source>
-        <translation>Не показывать сетку во время позиционирования чертежа</translation>
+        <translation>Не показывать сетку во время панорамирования</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1044"/>
@@ -44435,7 +40890,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6408"/>
         <source>Ellipse Minor Axis:</source>
-        <translation>Радиус младшей оси эллипса:</translation>
+        <translation>Радиус малой оси эллипса:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6314"/>
@@ -44641,9 +41096,39 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <translation>Размер шрифта метки опорных объектов</translation>
     </message>
     <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
+        <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
+        <source>Show drawing extents on scrollbars</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1801"/>
         <source>Snap Behavior</source>
         <translation>Поведение Привязки</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
+        <source>If selected, toolbar angle snap only snaps when the cursor is near the configured angle step.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2060"/>
+        <source>Soft Angle Snap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
+        <source>Soft Snap sensitivity:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2074"/>
+        <source>Maximum angular distance from the angle step before toolbar angle snap is applied.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2050"/>
@@ -44723,17 +41208,17 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2517"/>
         <source>Dynamic distance circles for points</source>
-        <translation>Oкружности расстояний между точками</translation>
+        <translation>Окружности расстояний между точками</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2524"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also create guiding rays for enpoints of lines from the document,  added into visual snap with step, similar to angle snap yet which is related to the line&apos;s own angle. &lt;/p&gt;&lt;p&gt;Otherwise, only tangential and normal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Если выбрано, визуальная привязка будет создавать опорные линии, расположенные с шагом угла угловой привязки в вершинах прямых из документа, включенных в привязку. Будут использоваться относительные углы с учетом угла прямой &lt;/p&gt;&lt;p&gt;Иначе, опорные прямые относительных углов создаваться не будут.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Если выбрано, визуальная привязка будет также создавать опорные лучи в конечных точках линий документа с шагом угла, как при угловой привязке, но относительно собственного угла линии.&lt;/p&gt;&lt;p&gt;Иначе для вершин будут учитываться только касательные и нормальные лучи.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2527"/>
         <source>Relative step rays for lines</source>
-        <translation>Относительные прямые с шагом угла для прямых</translation>
+        <translation>Относительные лучи с шагом угла для линий</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2534"/>
@@ -44744,6 +41229,11 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2537"/>
         <source>Tangential rays for distance circles</source>
         <translation>Касательные к окружностям расстояния</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
+        <source>Hide backup and autosave files</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5420"/>
@@ -44764,6 +41254,71 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5537"/>
         <source>Command line commands informer</source>
         <translation>Информатор команд командной строки</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
+        <source>Draw Fast Defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5641"/>
+        <source>Opening marker depth:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
+        <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>
+        <source>Window offset width:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5677"/>
+        <source>Distance between the wall line and the inner window line in Draw Fast window mode (&apos;w&apos; / &apos;window&apos; command).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5699"/>
+        <source>Door thickness:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5706"/>
+        <source>Thickness of the door slab in Draw Fast door mode. Set to 0 for a single-line door leaf.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5728"/>
+        <source>Door swing angle:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5735"/>
+        <source>Arc sweep angle for the door swing in Draw Fast door mode. 90 degrees draws a quarter-circle; 45 degrees draws a shallower arc.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5752"/>
+        <source>Door design:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5759"/>
+        <source>Door symbol style. &apos;Swing only&apos; draws the leaf and arc. &apos;Swing with opening line&apos; also draws a straight line across the full door opening.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5763"/>
+        <source>Swing only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5768"/>
+        <source>Swing with opening line</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5579"/>
@@ -44843,17 +41398,17 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6160"/>
         <source>If enabled, during pan operation TEXT and MTEXT objects will be drawn schematically</source>
-        <translation>Если выбрано, объекты ТЕКСТ и MTEXT будут отрисованы при позиционировании чертежа как черновики</translation>
+        <translation>Если выбрано, объекты TEXT и MTEXT будут отрисованы при панорамировании чертежа схематично</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6163"/>
         <source>If selected, text baselines will be drawn instead of the text letters (similar to draft mode) during panning. </source>
-        <translation>&lt;p&gt;Если выбрано, то вместо букв только базовые линии текста будут отрисованы во время позиционирования чертежа (как в режиме черновика).&lt;br&gt;Иначе, текст будет отрисован по-буквенно.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Если выбрано, то во время панорамирования чертежа вместо букв будут отрисованы только базовые линии текста (как в режиме черновика).&lt;br&gt;Иначе текст будет отрисован побуквенно.&lt;/p&gt; </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6166"/>
         <source>Draw text as draft within paning operations</source>
-        <translation>Рисовать текст черновиком при позиционировании чертежа</translation>
+        <translation>Рисовать текст черновиком при панорамировании</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6173"/>
@@ -44994,7 +41549,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1859"/>
         <source>Distance in screen coordinates that is used for catching entities </source>
-        <translation>Дистанция в экранныхкоординатах используемая для захвата объектов</translation>
+        <translation>Расстояние в экранных координатах, используемое для захвата объектов </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1898"/>
@@ -45299,10 +41854,6 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <translation>Маркер Относительного Нуля</translation>
     </message>
     <message>
-        <source>Behavior</source>
-        <translation type="vanished">Поведение</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1577"/>
         <source>Snap Marker</source>
         <translation>Маркер Привязки</translation>
@@ -45355,7 +41906,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6198"/>
         <source>Interpolate by line segments</source>
-        <translation>Интерполяция прямыми</translation>
+        <translation>Интерполяция отрезками</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6215"/>
@@ -45385,7 +41936,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6263"/>
         <source>Maximal distance betwen arc and segment interpolation line</source>
-        <translation>Максимальная допустимая дистанция между дугой и прямой интерполяции</translation>
+        <translation>Максимальное допустимое расстояние между дугой и линией интерполяции</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6291"/>
@@ -45455,7 +42006,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5157"/>
         <source>If enabled, it is possible to do with keys - zooming via +/-, scrolling via arrow keys, moving selected entities position via arrow keys and SHIFT/CTRL modifiers.</source>
-        <translation>&lt;p&gt;Если выбрано, то клавиатурой можно &lt;br&gt;&lt;ol&gt;&lt;li&gt;Менять масштаб чертежа клавишами +/-&lt;li&gt;Позиционировать чертеж (клавиши верх, вниз, влево, вправо)&lt;li&gt;Двигать выбранные объекты клавишами стрелок  с зажатыми SHIFT и (или) CTRL &lt;/ol&gt;&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Если выбрано, то клавиатурой можно &lt;br&gt;&lt;ol&gt;&lt;li&gt;Менять масштаб чертежа клавишами +/-&lt;li&gt;Панорамировать чертеж клавишами со стрелками&lt;li&gt;Перемещать выбранные объекты клавишами со стрелками с зажатыми SHIFT и (или) CTRL &lt;/ol&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5160"/>
@@ -45485,7 +42036,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5221"/>
         <source>Zero base angle relative to the current user coordinate system. Affects polar coordinates input, snap to angle. 0.0 is 3pm.</source>
-        <translation>Угол на котором расположен базовый нулевой угол базиса, в градусах, от которого будут отсчитываться задаваемые углы. Значение 0 - нулевой угол на 15 часов, 90 - на 12 часов. 180 - нулевой угол на 9 часов.</translation>
+        <translation>Базовый нулевой угол относительно текущей пользовательской системы координат. Влияет на ввод полярных координат и привязку к углу. Значение 0 — направление на 15 часов, 90 — на 12 часов, 180 — на 9 часов.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5260"/>
@@ -45515,7 +42066,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2034"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
-        <translation>Привязываться к линиям сетки если включена привязка &quot;К cетке&quot;</translation>
+        <translation> Привязываться к линиям сетки, если включена привязка &quot;К сетке&quot;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2044"/>
@@ -45523,26 +42074,14 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <translation>Визуальная привязка</translation>
     </message>
     <message>
-        <source>Document entity in visual snap</source>
-        <translation type="vanished">Объекты документа в визуальной привязке</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2275"/>
         <source>Highlighted point size</source>
         <translation>Размер выделенной точки</translation>
     </message>
     <message>
-        <source>px</source>
-        <translation type="vanished">px</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2356"/>
         <source>If checked, snap point requested by command and specified by the user will be added to visual snap automatically. Otherwise, it should be added manually.</source>
         <translation>&lt;p&gt;Если выбрано, то точки привязки выбранные пользователем во время исполнения команды будут добавлены в визуальную привязку автоматически.&lt;br&gt;Иначе, если необходимо, их нужно добавлять вручную&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <source>Add snapped point automatically</source>
-        <translation type="vanished">Добавлять выбранные точки привязки автоматически</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>
@@ -45563,18 +42102,6 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2392"/>
         <source>Manual adding points with CTRL key</source>
         <translation>Ручное добавление точек с клавишей CTRL </translation>
-    </message>
-    <message>
-        <source>If checked, visual snap will also consider rays for enpoints of guiding entities with step, similar to angle snap. Otherwise, only tangential and normal rays will be considered for vertexes.</source>
-        <translation type="vanished">&lt;p&gt;Если выбрано, визуальная привязка также включает лучи для конечных точек опорных объектов с шагом угловой привязки.&lt;br&gt;Иначе, учитываются только касательные и ортогональные лучи.&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <source>Angle snap step relative guiding rays for entities</source>
-        <translation type="vanished">Направляющие лучи с шагом привязки по углу, относительные углы</translation>
-    </message>
-    <message>
-        <source>ms</source>
-        <translation type="vanished">ms</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2295"/>
@@ -45612,21 +42139,9 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <translation>Задержка добавления/удаления объектов документа</translation>
     </message>
     <message>
-        <source>Projected snap point adding delay</source>
-        <translation type="vanished">Задержка добавления возможных точек привязки</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
         <source>Projected snap</source>
         <translation>Возможная привязка</translation>
-    </message>
-    <message>
-        <source>If checked, visual snap will also consider rays from guiding points with step, similar to angle snap. Otherwise, only vertical and horizontal rays will be considered for vertexes.</source>
-        <translation type="vanished">&lt;p&gt;Если выбрано, визуальная привязка также включает лучи для опорных точек с шагом угловой привязки.&lt;br&gt;Иначе, учитываются только вертикальные и горизонтальные лучи.&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <source>Angle snap step guiding rays for guiding points</source>
-        <translation type="vanished">Направляющие лучи с шагом привязки по углу, абсолютные углы</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2225"/>
@@ -45637,10 +42152,6 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2514"/>
         <source>If selected, guiding circles for distances between guiding points will be included into visual snap. Otherwise, they will be ignored. </source>
         <translation>&lt;p&gt;Если выбрано, то будут учитываться опорные окружнсти расстояний между опорными точками.&lt;br&gt;Иначе, они будут игнорироваться.&lt;/p&gt;</translation>
-    </message>
-    <message>
-        <source>Dynamic distance circles for guiding points</source>
-        <translation type="vanished">Динамические окружности расстояний между опорными точками</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
@@ -45663,10 +42174,6 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <translation>Размер точки возможной привязки</translation>
     </message>
     <message>
-        <source>Snap point adding/removal delay</source>
-        <translation type="vanished">Задержка добавления/удаления точек</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2165"/>
         <source>Color of guide points in visual snap</source>
         <translation>Цвет опорных точек в визуальной привязке</translation>
@@ -45682,14 +42189,6 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <translation>Расстояние в пикселях, которое используется для захвата объектов визуальной привязки</translation>
     </message>
     <message>
-        <source>Relative Position Assistant</source>
-        <translation type="vanished">Ассистент Относительной Точки</translation>
-    </message>
-    <message>
-        <source>&lt;p&gt;If selected, on invocation assistant will be in relative coordinates (offset) mode. &lt;br/&gt;Otherwise, it will prompt to enter absolute coordinates.&lt;/p&gt;</source>
-        <translation type="vanished">&lt;p&gt;Если выбрано, при вызове ассистента будет использован режим ввода относительных координат (смещений относительно базовой точки)&lt;br/&gt;Иначе, будут использован режим ввода абсолютных координат.&lt;/p&gt;</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2712"/>
         <source>Start in coordinates offset mode</source>
         <translation>Начинать в режиме смещений</translation>
@@ -45698,18 +42197,6 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2719"/>
         <source>Background:</source>
         <translation>Фон</translation>
-    </message>
-    <message>
-        <source>Color for relative position input assistant font</source>
-        <translation type="vanished">Цвет шрифта, используемого во всплывающем окне ассистента относительной точки</translation>
-    </message>
-    <message>
-        <source>Color for relative position input assistant popup background</source>
-        <translation type="vanished">Цвет фона всплывающего окна ассистента относительной точки</translation>
-    </message>
-    <message>
-        <source>Font size for relative position input assistant, in points</source>
-        <translation type="vanished">Размер шрифта, используемого во всплывающем окне ассистента относительной точки, в поинтах</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2622"/>
@@ -45722,38 +42209,6 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <translation>Запоминать последний использовавшийся режим координат</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4935"/>
-        <source>#</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4940"/>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5009"/>
-        <source>~</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4945"/>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5019"/>
-        <source>_</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4950"/>
-        <source>__</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4955"/>
-        <source>lcauto_</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4960"/>
-        <source>autosaved_</source>
-        <translation></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4984"/>
         <source>Auto-save file name prefix:</source>
         <translation>Префикс имени файла автосохранения:</translation>
@@ -45762,36 +42217,6 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5001"/>
         <source>Backup file name suffix:</source>
         <translation>Суффикс файла резервной копии:</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5014"/>
-        <source>$$</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5024"/>
-        <source>_backup</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5029"/>
-        <source>_bak</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5034"/>
-        <source>.bak</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5039"/>
-        <source>.backup</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5044"/>
-        <source>.lcb</source>
-        <translation></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
@@ -45916,7 +42341,7 @@ and your preferred language for Ui and Command.&lt;br&gt;
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5983"/>
         <source>Path to folder with hatch patterns</source>
-        <translation>Путь к папке с шаблонами штриховки</translation>
+        <translation>Путь к папке с образцами штриховки</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5941"/>
@@ -46033,12 +42458,6 @@ and your preferred language for Ui and Command.&lt;br&gt;
         <translation>Преобразуйте штриховые/точечные линии в контур SVG</translation>
     </message>
     <message>
-        <source>MakerCAM as of November 2014 does not hide SVG content
-that has been set invisibe (&quot;display: none&quot; or &quot;visibility: hidden&quot;).</source>
-        <translation type="vanished">MakerCAM по состоянию на ноябрь 2014 года не скрывает содержимое SVG&#xa0;
-которое было установлено невидимым (&quot;отображение: нет&quot; или &quot;видимость: скрыто&quot;).</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/file/export/makercam/qg_dlgoptionsmakercam.cpp" line="31"/>
         <source>MakerCAM as of November 2014 does not hide SVG content 
 that has been set invisibe (&quot;display: none&quot; or &quot;visibility: hidden&quot;).</source>
@@ -46080,24 +42499,6 @@ which can be useful in lasercut of plywood or for papercraft. </source>
         <source>Default width of elements can affect some CAM&apos;s/SVG Editors, 
 but ignored by other</source>
         <translation>Ширина элементов по умолчанию может влиять на некоторые редакторы CAM/SVG,&#xa0;
-но игнорироваться другими</translation>
-    </message>
-    <message>
-        <source>Exported images can be useful in SVG editors (Inkscape, etc),
-but avoided in some CAM&apos;s.</source>
-        <translation type="vanished">Экспортированные изображения могут быть использованы в SVG редакторах (Inkscape и т.д.),&#xa0;
-но некоторые CAM&apos;ы будут отброшены.</translation>
-    </message>
-    <message>
-        <source>Many CAM&apos;s(MakerCAM, EleskCAM, LaserWeb) ignore dashed/doted line style,
-which can be useful in lasercut of plywood or for papercraft. </source>
-        <translation type="vanished">Многие CAM&apos;ы(MakerCAM, EleskCAM, LaserWeb) игнорируют стиль пунктирной линии,&#xa0;
-который может быть полезен при лазерной резке фанеры или для изготовления поделок из бумаги. </translation>
-    </message>
-    <message>
-        <source>Default width of elements can affect some CAM&apos;s/SVG Editors,
-but ignored by other</source>
-        <translation type="vanished">Ширина элементов по умолчанию может влиять на некоторые редакторы CAM/SVG,&#xa0;
 но игнорироваться другими</translation>
     </message>
     <message>
@@ -46261,10 +42662,6 @@ so default step value required for baking</source>
         <translation>£ (Фунт стерлингов)</translation>
     </message>
     <message>
-        <source>Yen (¥)</source>
-        <translation type="vanished">¥ (Йена)</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="1007"/>
         <source>Times (×)</source>
         <translation>× (Умножение)</translation>
@@ -46306,13 +42703,29 @@ so default step value required for baking</source>
         <translation>Текст для вставки</translation>
     </message>
     <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="151"/>
+        <source>Text Direction</source>
+        <translation type="unfinished">Направление текста</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="155"/>
+        <source>Auto</source>
+        <translation type="unfinished">Авто</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="161"/>
+        <source>Left to Right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="166"/>
+        <source>Right to Left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="197"/>
         <source>Layer of text</source>
         <translation>Слой текста</translation>
-    </message>
-    <message>
-        <source>Obligue of text</source>
-        <translation type="vanished">Наклон букв</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="261"/>
@@ -46920,10 +43333,6 @@ so default step value required for baking</source>
         <translation>Угол:</translation>
     </message>
     <message>
-        <source>Oblique:</source>
-        <translation type="vanished">Наклон:</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="317"/>
         <source>Width factor:</source>
         <translation>Коэффициент ширины:</translation>
@@ -46959,7 +43368,7 @@ so default step value required for baking</source>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="547"/>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="550"/>
         <source>Fit</source>
-        <translation>Подогнать</translation>
+        <translation>По ширине</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="938"/>
@@ -47038,6 +43447,21 @@ so default step value required for baking</source>
         <translation>Формат обмена графическими данными DXF 2007 %1</translation>
     </message>
     <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="148"/>
+        <source>Drawing Exchange DXF 2018 %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="149"/>
+        <source>Drawing Exchange DXF 2013 %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="150"/>
+        <source>Drawing Exchange DXF 2010 %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="134"/>
         <source>Drawing Exchange DXF 2004 %1</source>
         <translation>Формат обмена графическими данными DXF 2004 %1</translation>
@@ -47046,6 +43470,11 @@ so default step value required for baking</source>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="136"/>
         <source>Drawing Exchange DXF R14 %1</source>
         <translation>Формат обмена графическими данными DXF R14 %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="164"/>
+        <source>ESRI Shapefile %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="149"/>
@@ -47078,6 +43507,101 @@ so default step value required for baking</source>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="248"/>
         <source>Untitled</source>
         <translation>Безымянный</translation>
+    </message>
+</context>
+<context>
+    <name>QG_GraphicView</name>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1352"/>
+        <source>View X %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1353"/>
+        <source>View Y %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1358"/>
+        <source>The drawing is empty · %1</source>
+        <comment>scrollbar tooltip: %1 is the view&apos;s range</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1365"/>
+        <source>Drawing X %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1366"/>
+        <source>Drawing Y %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1372"/>
+        <source>less than 0.1 view widths</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1372"/>
+        <source>less than 0.1 view heights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1376"/>
+        <source>≈%1 view widths</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1376"/>
+        <source>≈%1 view heights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1381"/>
+        <source>view spans the drawing&apos;s X range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1381"/>
+        <source>view spans the drawing&apos;s Y range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1384"/>
+        <source>drawing&apos;s X range is in view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1384"/>
+        <source>drawing&apos;s Y range is in view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1388"/>
+        <source>drawing&apos;s X range is %1 to the left (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1389"/>
+        <source>drawing&apos;s Y range is %1 down (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1394"/>
+        <source>drawing&apos;s X range is %1 to the right (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1395"/>
+        <source>drawing&apos;s Y range is %1 up (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1399"/>
+        <source>%1 · %2 · %3</source>
+        <comment>scrollbar tooltip: the drawing&apos;s range, the view&apos;s range, where the drawing is</comment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -47238,29 +43762,6 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
 </context>
 <context>
-    <name>QG_LineAngleOptions</name>
-    <message>
-        <source>Fixed</source>
-        <translation type="obsolete">Фиксированна</translation>
-    </message>
-    <message>
-        <source>Line</source>
-        <translation type="vanished">Прямая</translation>
-    </message>
-    <message>
-        <source>By X</source>
-        <translation type="vanished">По X</translation>
-    </message>
-    <message>
-        <source>By Y</source>
-        <translation type="vanished">По Y</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Вручную</translation>
-    </message>
-</context>
-<context>
     <name>QG_LineTypeBox</name>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="83"/>
@@ -47315,6 +43816,26 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="98"/>
+        <source>Hidden</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="99"/>
+        <source>Hidden (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="100"/>
+        <source>Hidden (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="101"/>
+        <source>Hidden (large)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="98"/>
         <source>Dash Dot</source>
         <translation>Штрихпунктирная</translation>
     </message>
@@ -47331,7 +43852,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="102"/>
         <source>Divide</source>
-        <translation>Пунктир 2</translation>
+        <translation>Штрихпунктирная с двумя точками</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="104"/>
@@ -47357,6 +43878,26 @@ The contents of a Construction Layer should not appear in printout.</source>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="109"/>
         <source>Center (large)</source>
         <translation>Осевая (большая)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="114"/>
+        <source>Phantom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="115"/>
+        <source>Phantom (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="116"/>
+        <source>Phantom (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="117"/>
+        <source>Phantom (large)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="110"/>
@@ -47464,21 +44005,6 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
-    <name>QG_PrintPreviewOptions</name>
-    <message>
-        <source>Invalid scale provided</source>
-        <translation type="vanished">Задано некорректное значение масштаба </translation>
-    </message>
-    <message>
-        <source>Paper scale factor larger than max print ratio</source>
-        <translation type="vanished">Коэффициент масштабирования бумаги больше максимального коэффициента печати</translation>
-    </message>
-    <message>
-        <source>Paper scale factor smaller than min print ratio</source>
-        <translation type="vanished">Коэффициент масштабирования бумаги меньше минимального коэффициента печати</translation>
-    </message>
-</context>
-<context>
     <name>QG_RecentFiles</name>
     <message>
         <location filename="../src/ui/main/support/qg_recentfiles.cpp" line="183"/>
@@ -47524,7 +44050,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/toolbars/qg_snaptoolbar.cpp" line="222"/>
         <source>locked</source>
-        <translation>закрытый</translation>
+        <translation>заблокировано</translation>
     </message>
     <message>
         <location filename="../src/ui/components/toolbars/qg_snaptoolbar.cpp" line="222"/>
@@ -47893,7 +44419,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1456"/>
         <source>Please use different pen attributes.</source>
-        <translation>Пожалуйста используйте другой набор аттрибутов пера.</translation>
+        <translation>Пожалуйста используйте другой набор атрибутов пера.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1466"/>
@@ -47930,6 +44456,11 @@ Please specify a different value.</source>
 Do you want to replace it?</source>
         <translation>%1 уже существует.
 Вы хотите заменить его?</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="496"/>
+        <source>ESRI Shapefile %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="500"/>
@@ -48237,7 +44768,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="787"/>
         <source>ZSoft Paintbrush</source>
-        <translation>ZМягкая кисть</translation>
+        <translation>ZSoft Paintbrush</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="790"/>
@@ -48258,14 +44789,6 @@ Do you want to replace it?</source>
         <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="799"/>
         <source>Tagged Image File Format</source>
         <translation>Теговый формат растровых изображений</translation>
-    </message>
-    <message>
-        <source>Old Drawing Exchange %1</source>
-        <translation type="vanished">Старый DXF %1</translation>
-    </message>
-    <message>
-        <source>Opened dwg file version %1.</source>
-        <translation type="vanished">Открыт файл DWG версии %1.</translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1022"/>
@@ -48292,6 +44815,24 @@ Do you want to replace it?</source>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1127"/>
         <source>entities</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="4365"/>
+        <source>DWG load: the block table lists %n block record(s) that the file does not contain (erased). They were skipped.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="4373"/>
+        <source>DWG load: %n entity(ies) belonged to block records that no longer exist (erased) and were skipped.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1151"/>
@@ -48334,6 +44875,24 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1654"/>
         <source>XREF load failed for block &quot;%1&quot;: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="17114"/>
+        <source>%1 object(s) read from another DXF version, which this version cannot hold</source>
+        <comment>RS_FilterDXFRW</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="17123"/>
+        <source>annotation scale or column data of %1 multi-line attribute(s)</source>
+        <comment>RS_FilterDXFRW</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="17130"/>
+        <source>%1 object(s) DWG cannot hold</source>
+        <comment>RS_FilterDXFRW</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -48548,7 +45107,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="342"/>
         <source>poly2</source>
         <comment>polygon by 2 vertices</comment>
-        <translation>многоуг2</translation>
+        <translation>poly2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="349"/>
@@ -48578,7 +45137,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="406"/>
         <source>tan3</source>
         <comment>circle tangent to 3</comment>
-        <translation>касат3</translation>
+        <translation>tan3</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="405"/>
@@ -48755,7 +45314,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="648"/>
         <source>dimaligned</source>
         <comment>dimension - aligned</comment>
-        <translation>размвыравн</translation>
+        <translation>размпарал</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="671"/>
@@ -48803,7 +45362,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="699"/>
         <source>dan</source>
         <comment>dimension - angular</comment>
-        <translation>руг</translation>
+        <translation>dan</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="684"/>
@@ -48827,7 +45386,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="691"/>
         <source>dd</source>
         <comment>dimension - diametric</comment>
-        <translation>рд</translation>
+        <translation>dd</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="704"/>
@@ -48839,7 +45398,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="705"/>
         <source>ld</source>
         <comment>dimension - leader</comment>
-        <translation>пв</translation>
+        <translation>ld</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="710"/>
@@ -48924,7 +45483,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="805"/>
         <source>cut</source>
         <comment>modify - divide (cut)</comment>
-        <translation>обрезать</translation>
+        <translation>разрезать</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="806"/>
@@ -49022,7 +45581,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="918"/>
         <source>snapfree</source>
         <comment>snap - free</comment>
-        <translation>безлимитный</translation>
+        <translation>привсвоб</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="920"/>
@@ -49226,7 +45785,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1096"/>
         <source>columnspacing</source>
-        <translation>столбинтервал</translation>
+        <translation>columnspacing</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1098"/>
@@ -49237,12 +45796,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1099"/>
         <source>length</source>
-        <translation>длина</translation>
+        <translation>length</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1102"/>
         <source>number</source>
-        <translation>номер</translation>
+        <translation>number</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1103"/>
@@ -49253,12 +45812,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1104"/>
         <source>rows</source>
-        <translation>строк</translation>
+        <translation>rows</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1105"/>
         <source>rowspacing</source>
-        <translation>рядинтервал</translation>
+        <translation>rowspacing</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1106"/>
@@ -49269,7 +45828,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1107"/>
         <source>trim</source>
-        <translation>подогнать</translation>
+        <translation>trim</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1197"/>
@@ -49417,7 +45976,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1242"/>
         <source>number</source>
         <comment>number</comment>
-        <translation>номер</translation>
+        <translation>число</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1243"/>
@@ -49643,23 +46202,6 @@ Do you want to replace it?</source>
         <translation>Сначала введите расстояние.</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="275"/>
-        <source>cal </source>
-        <comment>command to trigger cli calculator</comment>
-        <translation type="unfinished">калк</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="276"/>
-        <source>calculate </source>
-        <comment>command to trigger cli calculator</comment>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="311"/>
-        <source>cal</source>
-        <translation>cal</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="317"/>
         <source>Calculator mode: On</source>
         <translation>Режим расчета: Включен</translation>
@@ -49683,7 +46225,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="95"/>
         <source>line2p</source>
         <comment>draw line</comment>
-        <translation>линия2p</translation>
+        <translation>линия2т</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="103"/>
@@ -49743,7 +46285,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="124"/>
         <source>lineang</source>
         <comment>angled line</comment>
-        <translation>изогнутая</translation>
+        <translation>линугол</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="125"/>
@@ -49755,7 +46297,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="130"/>
         <source>linehor</source>
         <comment>horizontal line</comment>
-        <translation>линопер</translation>
+        <translation>лингор</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="131"/>
@@ -49767,7 +46309,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="136"/>
         <source>linever</source>
         <comment>vertical line</comment>
-        <translation>линприв</translation>
+        <translation>линверт</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="137"/>
@@ -49779,7 +46321,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="142"/>
         <source>linerec</source>
         <comment>draw rectangle</comment>
-        <translation>линпроц</translation>
+        <translation>прямоугольник</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="143"/>
@@ -50034,10 +46576,22 @@ Do you want to replace it?</source>
         <translation></translation>
     </message>
     <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="145"/>
+        <source>dfast</source>
+        <comment>draw fast</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="146"/>
+        <source>df</source>
+        <comment>draw fast</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/cmd/lc_commandItems.h" line="266"/>
         <source>lineoff</source>
         <comment>create parallel</comment>
-        <translation>линвыкл</translation>
+        <translation>линсмещ</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="267"/>
@@ -50121,7 +46675,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="313"/>
         <source>linerelang</source>
         <comment>relative line</comment>
-        <translation type="unfinished">от</translation>
+        <translation type="unfinished">линотн</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="314"/>
@@ -50133,7 +46687,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="319"/>
         <source>polygoncencor</source>
         <comment>polygon centre point</comment>
-        <translation>центральная точка многоугольника</translation>
+        <translation>многоугцентругол</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="320"/>
@@ -50223,7 +46777,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="369"/>
         <source>circle3p</source>
         <comment>circle 3 points</comment>
-        <translation>круг3p</translation>
+        <translation>круг3т</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="371"/>
@@ -50235,7 +46789,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="376"/>
         <source>circlecr</source>
         <comment>circle point radius</comment>
-        <translation>круг cr</translation>
+        <translation>кругцр</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="377"/>
@@ -50403,7 +46957,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="471"/>
         <source>arcellc2ax</source>
         <comment>arc ellipse</comment>
-        <translation>дуга эллипса2ax</translation>
+        <translation>дугаэллипса</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="472"/>
@@ -50553,7 +47107,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="566"/>
         <source>plineadd</source>
         <comment>pl add node</comment>
-        <translation>доблин</translation>
+        <translation>вставузел</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="567"/>
@@ -50577,7 +47131,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="578"/>
         <source>plinedel</source>
         <comment>pl delete node</comment>
-        <translation>удаллин</translation>
+        <translation>удалузел</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="579"/>
@@ -50589,7 +47143,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="584"/>
         <source>plinedeltwn</source>
         <comment>pl del between nodes</comment>
-        <translation>деленмежузл</translation>
+        <translation>удалмежузл</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="585"/>
@@ -50601,7 +47155,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="590"/>
         <source>plinetrm</source>
         <comment>pl trim segments</comment>
-        <translation>подгсегм</translation>
+        <translation>обрсегм</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="591"/>
@@ -50748,16 +47302,34 @@ Do you want to replace it?</source>
         <translation>перемещение</translation>
     </message>
     <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="751"/>
+        <source>rotate</source>
+        <comment>modify - rotate</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/cmd/lc_commandItems.h" line="724"/>
         <source>modrotate</source>
         <comment>modify - rotate</comment>
-        <translation>вращение</translation>
+        <translation>поворот</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="758"/>
+        <source>scale</source>
+        <comment>modify - scale</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="730"/>
         <source>modscale</source>
         <comment>modify - scale</comment>
         <translation>масштабирование</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="765"/>
+        <source>mirror</source>
+        <comment>modify -  mirror</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="736"/>
@@ -50802,16 +47374,22 @@ Do you want to replace it?</source>
         <translation>md</translation>
     </message>
     <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="791"/>
+        <source>trim</source>
+        <comment>modify - trim (extend)</comment>
+        <translation type="unfinished">обрезать</translation>
+    </message>
+    <message>
         <location filename="../src/cmd/lc_commandItems.h" line="761"/>
         <source>modtrim</source>
         <comment>modify - trim (extend)</comment>
-        <translation>подгонка</translation>
+        <translation>обрезка</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="767"/>
         <source>modtrim2</source>
         <comment>modify - multi trim (extend)</comment>
-        <translation>подгонка2</translation>
+        <translation>обрезка2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="774"/>
@@ -50862,10 +47440,22 @@ Do you want to replace it?</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/cmd/lc_commandItems.h" line="799"/>
+        <location filename="../src/cmd/lc_commandItems.h" line="813"/>
+        <source>o</source>
+        <comment>modify - offset</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="820"/>
         <source>bevel</source>
-        <comment>modify - fillet</comment>
-        <translation></translation>
+        <comment>modify - bevel</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="821"/>
+        <source>chamfer</source>
+        <comment>modify - bevel</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="804"/>
@@ -50895,13 +47485,19 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="832"/>
         <source>modexpltext</source>
         <comment>explode text strings</comment>
-        <translation>текстопис</translation>
+        <translation>разбтекст</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="833"/>
         <source>xt</source>
         <comment>explode text strings</comment>
         <translation>xt</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="870"/>
+        <source>explode</source>
+        <comment>explode block/polyline into entities</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="838"/>
@@ -50919,7 +47515,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="853"/>
         <source>infodistance</source>
         <comment>distance point to point</comment>
-        <translation>дистанция</translation>
+        <translation>расстояние</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="854"/>
@@ -50931,7 +47527,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="861"/>
         <source>infodistep</source>
         <comment>distance entity to point</comment>
-        <translation>инфшаг</translation>
+        <translation>инфрасстобъект</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="862"/>
@@ -51027,7 +47623,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1035"/>
         <source>drawpref</source>
         <comment>drawing preferences</comment>
-        <translation>предпрорис</translation>
+        <translation>настрчертежа</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1036"/>
@@ -51075,7 +47671,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1094"/>
         <location filename="../src/cmd/lc_commandItems.h" line="1204"/>
         <source>chordlen</source>
-        <translation></translation>
+        <translation>хорда</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1097"/>
@@ -51087,13 +47683,13 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1100"/>
         <source>length1</source>
         <comment>bevel/fillet length1</comment>
-        <translation>длина1</translation>
+        <translation>length1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1101"/>
         <source>length2</source>
         <comment>bevel/fillet length2</comment>
-        <translation>длина2</translation>
+        <translation>length2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1110"/>
@@ -51384,7 +47980,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1179"/>
         <source>fixed</source>
-        <translation type="unfinished">Зафиксировать</translation>
+        <translation type="unfinished">fixed</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1182"/>
@@ -51648,26 +48244,6 @@ Do you want to replace it?</source>
         <translation>арка e</translation>
     </message>
     <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="85"/>
-        <source>DWG support is not complete!</source>
-        <translation>Поддержка DWG не завершена!</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="87"/>
-        <source>If this file fails to open try an older DWG format</source>
-        <translation>Если этот файл не открывается, попробуйте старый формат DWG</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="88"/>
-        <source>or try to find a converter to make it a DXF file.</source>
-        <translation>или попытаться найти конвертер, чтобы сделать его DXF-файлом.</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="91"/>
-        <source>Information</source>
-        <translation>Сведения</translation>
-    </message>
-    <message>
         <location filename="../src/lib/fileio/rs_fileio.cpp" line="104"/>
         <source>Error</source>
         <comment>fileImport</comment>
@@ -51696,6 +48272,12 @@ Do you want to replace it?</source>
         <source>Ignore error and open the file?</source>
         <comment>dwgImport</comment>
         <translation>Игнорировать ошибку и открыть файл?</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/fileio/rs_fileio.cpp" line="218"/>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="11655"/>
+        <source>The original legacy DXF is protected. Save the recovered drawing to a different file.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1003"/>
@@ -51732,11 +48314,6 @@ Do you want to replace it?</source>
         <source>error reading DXF/DWG file header</source>
         <comment>RS_FilterDXFRW</comment>
         <translation>ошибка чтения заголовка файла DXF/DWG</translation>
-    </message>
-    <message>
-        <source>error reading DXF/DWG header dara</source>
-        <comment>RS_FilterDXFRW</comment>
-        <translation type="vanished">ошибка чтения DXF/DWG заголовка dara</translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1024"/>
@@ -51796,26 +48373,6 @@ Do you want to replace it?</source>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="85"/>
         <source>usage: </source>
         <translation>использование: </translation>
-    </message>
-    <message>
-        <source> [options] &lt;dxf_files&gt;</source>
-        <translation type="vanished"> [опции] &lt;dxf_files&gt;</translation>
-    </message>
-    <message>
-        <source> *.dxf</source>
-        <translation type="vanished"> *.dxf</translation>
-    </message>
-    <message>
-        <source>-- print all dxf files to pdf files with the same names.</source>
-        <translation type="vanished">-- печать всех dxf-файлов в pdf-файлы с одинаковыми именами.</translation>
-    </message>
-    <message>
-        <source> -o some.pdf *.dxf</source>
-        <translation type="vanished"> -o некоторые файлы.pdf *.dxf</translation>
-    </message>
-    <message>
-        <source>-- print all dxf files to &apos;some.pdf&apos; file.</source>
-        <translation type="vanished">-- распечатать все dxf-файлы в файл &apos;some.pdf&apos;.</translation>
     </message>
     <message>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="86"/>
@@ -51893,19 +48450,9 @@ Do you want to replace it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Paper size (Width x Height) in mm.</source>
-        <comment>WxH</comment>
-        <translation type="vanished">Размер бумаги (ширина x высота) в мм.</translation>
-    </message>
-    <message>
-        <source>Output resolution (DPI).</source>
-        <comment>integer</comment>
-        <translation type="vanished">Выходное разрешение (DPI).</translation>
-    </message>
-    <message>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="129"/>
         <source>Output scale. E.g.: 0.01 (for 1:100 scale).</source>
-        <translation>Выходная шкала. Например: 0,01 (для масштаба 1:100).</translation>
+        <translation>Выходной масштаб. Например: 0,01 (для масштаба 1:100).</translation>
     </message>
     <message>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="133"/>
@@ -51935,27 +48482,19 @@ Do you want to replace it?</source>
         <translation>Целевой выходной каталог.</translation>
     </message>
     <message>
-        <location filename="../src/main/console_dxf2dwg.cpp" line="177"/>
-        <source>DXF output version: r12, r14, r2000, r2004, r2007 (default), r2018.</source>
+        <location filename="../src/main/console_dxf2dwg.cpp" line="230"/>
+        <source>DXF output version: r12, r14, r2000, r2004, r2007 (default), r2010, r2013, r2018.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/main/console_dxf2dwg.cpp" line="183"/>
-        <source>DWG output version: r2000 (default), r2004, r2010, r2013, r2018.</source>
+        <location filename="../src/main/console_dxf2dwg.cpp" line="236"/>
+        <source>DWG output version: r2000 (default), r2004, r2007, r2010, r2013, r2018.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/main/console_dxf2dwg.cpp" line="189"/>
         <source>Input %1 file(s).</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>&lt;dxf_files&gt;</source>
-        <translation type="vanished">&lt;dxf_files&gt;</translation>
-    </message>
-    <message>
-        <source>Input DXF file(s)</source>
-        <translation type="vanished">Вход DXF файл(ов)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandwidget.cpp" line="56"/>
@@ -51986,7 +48525,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="39"/>
         <source>/CustomColor%1</source>
-        <translation>/Пользовательский Цвет%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="40"/>
@@ -52033,12 +48572,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/lib/engine/document/patterns/rs_patternlist.cpp" line="66"/>
         <source>Hatch:: no pattern found. Please set pattern path in application preferences</source>
-        <translation>Штриховка: Шаблоны не найдены. Пожалуйста укажите путь к шаблонам в настройках приложения</translation>
+        <translation>Штриховка: образцы не найдены. Укажите путь к образцам в настройках приложения</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/document/patterns/rs_patternlist.cpp" line="93"/>
         <source>Hatch:: loading pattern failed: %1</source>
-        <translation>Штриховка: ошибка загрузки шаблона: %1</translation>
+        <translation>Штриховка: ошибка загрузки образца: %1</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_widthbox.cpp" line="50"/>
@@ -52193,6 +48732,36 @@ Do you want to replace it?</source>
         <translation>МИР</translation>
     </message>
     <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="130"/>
+        <source>There is no layer &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="146"/>
+        <source>Layer &quot;%1&quot; is locked: unlock it to make it the current layer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="163"/>
+        <source>Layer &quot;%1&quot; is locked, so it cannot stay the current layer: &quot;%2&quot; is the current layer now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="168"/>
+        <source>Layer &quot;%1&quot; was not locked: it is the current layer, and no other layer is unlocked to take its place.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="357"/>
+        <source>Layer &quot;%1&quot; is being removed, so &quot;%2&quot; is the current layer now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="418"/>
+        <source>Layer &quot;0&quot; can never be removed.</source>
+        <translation type="unfinished">Слой &quot;0&quot; никогда не может быть удален.</translation>
+    </message>
+    <message>
         <location filename="../src/lib/engine/document/rs_graphic.cpp" line="668"/>
         <source>Invalid printing scale %1. Cannot fit print preview to page</source>
         <translation>Недопустимый масштаб печати - %1. Невозможно масштабировать что бы вписать в страницу.</translation>
@@ -52206,6 +48775,23 @@ Do you want to replace it?</source>
         <location filename="../src/lib/printing/lc_printing.cpp" line="165"/>
         <source>PDF files (*.pdf);;All files (*.*)</source>
         <translation>Файлы PDF (*.pdf);;Все файлы  (*.*)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="375"/>
+        <source>Cannot start printing on %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="376"/>
+        <source>Cannot write the file
+%1
+Please check the filename and permissions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="379"/>
+        <source>Print</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="432"/>
@@ -52261,7 +48847,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="472"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="476"/>
@@ -52326,7 +48912,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="524"/>
         <source>Dim. Aligned</source>
-        <translation>Разм.Выровненный</translation>
+        <translation>Разм. параллельный</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="528"/>
@@ -52368,9 +48954,59 @@ Do you want to replace it?</source>
         <source>%2 - command for &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/lib/engine/document/layers/rs_layerlist.cpp" line="346"/>
+        <source>Layer &quot;%1&quot; was not removed: it is the current layer. Make another layer current to remove it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/layers/rs_layerlist.cpp" line="354"/>
+        <source>Layer &quot;%1&quot; was not removed: it is the current layer, and no other layer is unlocked to take its place.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/layers/rs_layerlist.cpp" line="517"/>
+        <source>The current layer cannot be locked: no other layer is unlocked to take its place.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/undo/lc_undosection.cpp" line="130"/>
+        <source>Layer &quot;%1&quot; is the current layer and it is locked: unlock it, or add a layer that is not locked, to draw.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filtershp.cpp" line="493"/>
+        <source>Cannot open shapefile %1 (missing or corrupt .shx?)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filtershp.cpp" line="623"/>
+        <source>Shapefile %1 contained %2 records but none were readable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="811"/>
+        <source>trimbatch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="812"/>
+        <source>tb</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="813"/>
+        <source>mtrim</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
+    <message>
+        <location filename="../src/actions/dock_widgets/block/rs_actionblockscreate.cpp" line="61"/>
+        <source>Create Block</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <location filename="../src/actions/dock_widgets/block/rs_actionblockscreate.cpp" line="105"/>
         <source>Select contour</source>
@@ -52385,17 +49021,6 @@ Do you want to replace it?</source>
         <location filename="../src/actions/dock_widgets/block/rs_actionblockscreate.cpp" line="111"/>
         <source>Specify reference point</source>
         <translation>Укажите базовую точку</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionBlocksExplode</name>
-    <message>
-        <source>Select to explode container</source>
-        <translation type="vanished">Выберите объекты для разбиения</translation>
-    </message>
-    <message>
-        <source>Select and explode</source>
-        <translation type="vanished">Разобрать сразу после выделения</translation>
     </message>
 </context>
 <context>
@@ -52421,7 +49046,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="1002"/>
         <source>Lengthen Line</source>
-        <translation>Увеличить прямую</translation>
+        <translation>Удлинить линию</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="576"/>
@@ -52451,7 +49076,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="622"/>
         <source>Line</source>
-        <translation>Прямая</translation>
+        <translation>Линия</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="623"/>
@@ -52548,7 +49173,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="1018"/>
         <source>Zoom, pan or select entity</source>
-        <translation>Увеличте или позиционируйте чертеж или выберите объект</translation>
+        <translation>Масштабируйте, панорамируйте чертеж или выберите объект</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="1018"/>
@@ -52633,281 +49258,17 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/rs_actiondimlinear.cpp" line="224"/>
         <source>Snap to Adjacent Dim</source>
-        <translation>Привязка к соседней размерной линии/cвободная</translation>
+        <translation>Привязка к соседнему размеру</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/rs_actiondimlinear.cpp" line="214"/>
         <source>Specify second extension line origin</source>
-        <translation>Укажите точку привязки второй размерной линии</translation>
+        <translation>Укажите начало второй выносной линии</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/rs_actiondimlinear.cpp" line="224"/>
         <source>Specify dimension line location</source>
         <translation>Укажите положение размерной линии</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawArc</name>
-    <message>
-        <source>Length of chord should be non-zero</source>
-        <translation type="vanished">Длина хорды должна быть больше нуля</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Not a valid chord length</source>
-        <translation type="vanished">Недопустимая длина хорды</translation>
-    </message>
-    <message>
-        <source>Specify center</source>
-        <translation type="vanished">Укажите центр</translation>
-    </message>
-    <message>
-        <source>Specify start point</source>
-        <translation type="vanished">Укажите начальную точку</translation>
-    </message>
-    <message>
-        <source>Alternative Arc</source>
-        <translation type="vanished">Альтернативная дуга</translation>
-    </message>
-    <message>
-        <source>Specify chord length (negative for alt point):</source>
-        <translation type="vanished">Укажите длину хорды (меньше нуля - вторая точка):</translation>
-    </message>
-    <message>
-        <source>Use alternative arc point</source>
-        <translation type="vanished">Альтернативное решение</translation>
-    </message>
-    <message>
-        <source>Specify radius</source>
-        <translation type="vanished">Укажите радиус</translation>
-    </message>
-    <message>
-        <source>Specify start angle:</source>
-        <translation type="vanished">Укажите начальный угол:</translation>
-    </message>
-    <message>
-        <source>Specify end angle or [angle/chordlen]</source>
-        <translation type="vanished">Укажите конечный угол или [угол/длину хорды]</translation>
-    </message>
-    <message>
-        <source>Specify included angle:</source>
-        <translation type="vanished">Укажите внутренний угол:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawArc3P</name>
-    <message>
-        <source>Invalid arc data.</source>
-        <translation type="vanished">Некорректные данные дуги.</translation>
-    </message>
-    <message>
-        <source>Specify third point</source>
-        <translation type="vanished">Укажите третью точку</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">Укажите вторую точку</translation>
-    </message>
-    <message>
-        <source>Specify startpoint or [center]</source>
-        <translation type="vanished">Укажите начальную точку или [центр]</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawArcTangential</name>
-    <message>
-        <source>Specify base entity</source>
-        <translation type="vanished">Укажите базовый объект</translation>
-    </message>
-    <message>
-        <source>Alternate arc</source>
-        <translation type="vanished">Альтернативная дуга</translation>
-    </message>
-    <message>
-        <source>Alternate Arc</source>
-        <translation type="vanished">Альтернативная дуга</translation>
-    </message>
-    <message>
-        <source>Specify end angle</source>
-        <translation type="vanished">Укажите конечный угол</translation>
-    </message>
-    <message>
-        <source>Specify end point</source>
-        <translation type="vanished">Укажите конечную точку</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircle</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Specify center</source>
-        <translation type="vanished">Укажите центр</translation>
-    </message>
-    <message>
-        <source>Specify point on circle</source>
-        <translation type="vanished">Указать точку на круге</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircle2P</name>
-    <message>
-        <source>Invalid Circle data.</source>
-        <translation type="vanished">Некорректные данные окружности.</translation>
-    </message>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">Укажите первую точку</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">Укажите вторую точку</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircle3P</name>
-    <message>
-        <source>Invalid circle data.</source>
-        <translation type="vanished">Некорректные данные окружности.</translation>
-    </message>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">Укажите первую точку</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">Укажите вторую точку</translation>
-    </message>
-    <message>
-        <source>Specify third point</source>
-        <translation type="vanished">Укажите третью точку</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleCR</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Specify circle center</source>
-        <translation type="vanished">Укажите центр окружности</translation>
-    </message>
-    <message>
-        <source>Specify circle radius</source>
-        <translation type="vanished">Укажите радиус окружности</translation>
-    </message>
-    <message>
-        <source>radius=%1 is invalid (expression)</source>
-        <translation type="vanished">радиус=%1 недействителен (выражение)</translation>
-    </message>
-    <message>
-        <source>radius=%1 is invalid (negative)</source>
-        <translation type="vanished">радиус=% 1 недопустим (отрицательный)</translation>
-    </message>
-    <message>
-        <source>radius=%1 is invalid (zero)</source>
-        <translation type="vanished">радиус=% 1 недопустим (ноль)</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleInscribe</name>
-    <message>
-        <source>Specify the first line</source>
-        <translation type="vanished">Укажите первую линию</translation>
-    </message>
-    <message>
-        <source>Specify the second line</source>
-        <translation type="vanished">Укажите вторую линию</translation>
-    </message>
-    <message>
-        <source>Specify the third line</source>
-        <translation type="vanished">Укажите третью линию</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan1_2P</name>
-    <message>
-        <source>Specify the first point on the tangent circle</source>
-        <translation type="vanished">Укажите первую точку касательной к окружности</translation>
-    </message>
-    <message>
-        <source>Specify the second point on the tangent circle</source>
-        <translation type="vanished">Укажите вторую точку касательной к окружности</translation>
-    </message>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">Укажите центр касательной к окружности</translation>
-    </message>
-    <message>
-        <source>Specify a line/arc/circle</source>
-        <translation type="vanished">Укажите линию, дугу или окружность</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan2</name>
-    <message>
-        <source>Specify the first line/arc/circle</source>
-        <translation type="vanished">Укажите первую прямую, дугу или окружность</translation>
-    </message>
-    <message>
-        <source>Specify the second line/arc/circle</source>
-        <translation type="vanished">Укажите вторую прямую, дугу или окружность</translation>
-    </message>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">Укажите центр касательной к окружности</translation>
-    </message>
-    <message>
-        <source>No common tangential circle for radius &apos;%1&apos;</source>
-        <translation type="vanished">Нет общей касательной к окружности для радиуса &apos;%1&apos;</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan2_1P</name>
-    <message>
-        <source>Specify a line/arc/circle</source>
-        <translation type="vanished">Укажите прямую, дугу или окружность</translation>
-    </message>
-    <message>
-        <source>Specify the another line/arc/circle</source>
-        <translation type="vanished">Укажите вторую прямую, дугу или окружность</translation>
-    </message>
-    <message>
-        <source>Specify a point on the tangent circle</source>
-        <translation type="vanished">Укажите точку на окружности</translation>
-    </message>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">Укажите центр окружности</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan3</name>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">Укажите центр окружности</translation>
-    </message>
-    <message>
-        <source>Specify the first line/arc/circle</source>
-        <translation type="vanished">Укажите первую линию, дугу или окружность</translation>
-    </message>
-    <message>
-        <source>No common tangential circle for selected entities</source>
-        <translation type="vanished">Не существует общей тангенциальной окружности для выбранных объектов</translation>
-    </message>
-    <message>
-        <source>Specify the second line/arc/circle</source>
-        <translation type="vanished">Укажите вторую линию, дугу или окружность</translation>
-    </message>
-    <message>
-        <source>Specify the third line/arc/circle</source>
-        <translation type="vanished">Укажите третью линию, дугу или окружность</translation>
     </message>
 </context>
 <context>
@@ -53069,6 +49430,15 @@ Do you want to replace it?</source>
         <source>Hatch created successfully.</source>
         <translation>Штриховка создана успешно.</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="134"/>
+        <source>Hatch has %n duplicate boundary loop(s); duplicates cancel each other and leave that area empty.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="134"/>
         <source>Hatch Error: Invalid contour found!</source>
@@ -53077,12 +49447,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="138"/>
         <source>Hatch Error: Pattern not found!</source>
-        <translation>Ошибка штриховки: вид штриховки не найден!</translation>
+        <translation>Ошибка штриховки: образец штриховки не найден!</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="141"/>
         <source>Hatch Error: Contour or pattern too small!</source>
-        <translation>Ошибка штриховки: контур или вид штриховки слишком мал!</translation>
+        <translation>Ошибка штриховки: контур или образец штриховки слишком мал!</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="144"/>
@@ -53108,170 +49478,6 @@ Do you want to replace it?</source>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="185"/>
         <source>Hatch immediately after selection</source>
         <translation>Заштриховать сразу после выделения</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawImage</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Укажите базовую точку</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">Введите угол:</translation>
-    </message>
-    <message>
-        <source>Enter factor:</source>
-        <translation type="vanished">Введите коэффициент:</translation>
-    </message>
-    <message>
-        <source>Enter dpi:</source>
-        <translation type="vanished">Введите DPI:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLine</name>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">Укажите первую точку</translation>
-    </message>
-    <message>
-        <source>Specify next point or [%1]</source>
-        <translation type="vanished">Укажите следующую точку или [%1]</translation>
-    </message>
-    <message>
-        <source>Specify next point</source>
-        <translation type="vanished">Укажите следующую точку</translation>
-    </message>
-    <message>
-        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
-        <translation type="vanished">Невозможно замкнуть последовательность отрезков — выбрано недостаточно объектов или уже замкнуто.</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Begin of history reached</source>
-        <translation type="vanished">Невозможно отменить: достигнуто начало истории</translation>
-    </message>
-    <message>
-        <source>Cannot redo: End of history reached</source>
-        <translation type="vanished">Невозможно повторить: Достигнут конец истории</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineAngle</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Not a valid expression for angle</source>
-        <translation type="vanished">Недопустимое выражение для угла</translation>
-    </message>
-    <message>
-        <source>Not a valid expression for length</source>
-        <translation type="vanished">Недопустимое выражение для длины</translation>
-    </message>
-    <message>
-        <source>s</source>
-        <translation type="vanished">s</translation>
-    </message>
-    <message>
-        <source>m</source>
-        <translation type="vanished">m</translation>
-    </message>
-    <message>
-        <source>e</source>
-        <translation type="vanished">e</translation>
-    </message>
-    <message>
-        <source>fixed</source>
-        <translation type="obsolete">Зафиксировать</translation>
-    </message>
-    <message>
-        <source>line</source>
-        <translation type="vanished">line</translation>
-    </message>
-    <message>
-        <source>x</source>
-        <translation type="vanished">x</translation>
-    </message>
-    <message>
-        <source>y</source>
-        <translation type="vanished">y</translation>
-    </message>
-    <message>
-        <source>free</source>
-        <translation type="vanished">free</translation>
-    </message>
-    <message>
-        <source>Specify position</source>
-        <translation type="vanished">Укажите положение</translation>
-    </message>
-    <message>
-        <source>Alternate Direction</source>
-        <translation type="vanished">Альтернативное направление</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">Введите угол:</translation>
-    </message>
-    <message>
-        <source>Enter length:</source>
-        <translation type="vanished">Введите длину:</translation>
-    </message>
-    <message>
-        <source>Enter length type </source>
-        <translation type="vanished">Введите режим длины линии</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">Укажите вторую точку</translation>
-    </message>
-    <message>
-        <source>Enter snap type </source>
-        <translation type="vanished">Введите тип точки привязки</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineBisector</name>
-    <message>
-        <source> entities will be created</source>
-        <translation type="vanished"> объектов будет создано</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Select first line</source>
-        <translation type="vanished">Выделите первую линию</translation>
-    </message>
-    <message>
-        <source>Select second line</source>
-        <translation type="vanished">Выделите вторую линию</translation>
-    </message>
-    <message>
-        <source>Enter bisector length:</source>
-        <translation type="vanished">Укажите длину биссектрисы:</translation>
-    </message>
-    <message>
-        <source>Enter number of bisectors:</source>
-        <translation type="vanished">Укажите количество биссектрис:</translation>
-    </message>
-    <message>
-        <source>Number sector lines not in range: </source>
-        <comment>number of bisector to create must be in [1, 200]</comment>
-        <translation type="vanished">Количество биссектрис не в диапазоне: </translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineFree</name>
-    <message>
-        <source>Click and drag to draw a line</source>
-        <translation type="vanished">Щелкните мышью и потяните, чтобы нарисовать линию</translation>
     </message>
 </context>
 <context>
@@ -53304,74 +49510,6 @@ Do you want to replace it?</source>
         <location filename="../src/actions/drawing/draw/line/rs_actiondrawlineorthtan.cpp" line="260"/>
         <source>Select circle, arc or ellipse</source>
         <translation>Выделите окружность, дугу или эллипс</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineParallel</name>
-    <message>
-        <source> entities will be created</source>
-        <translation type="vanished"> объектов будет создано</translation>
-    </message>
-    <message>
-        <source>Enter number:</source>
-        <translation type="vanished">Введите число:</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Not a valid number. Try 1..99</source>
-        <translation type="vanished">Недопустимое число. Попробуйте от 1..99</translation>
-    </message>
-    <message>
-        <source>Specify Distance &lt;%1&gt; or select entity or [%2]</source>
-        <translation type="vanished">Укажите расстояние &lt;%1&gt; или выберите объект или [%2]</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineParallelThrough</name>
-    <message>
-        <source>Select entity</source>
-        <translation type="vanished">Выберите объект</translation>
-    </message>
-    <message>
-        <source>Specify through point</source>
-        <translation type="vanished">Укажите сквозную точку</translation>
-    </message>
-    <message>
-        <source> entities will be created</source>
-        <translation type="vanished"> объектов будет создано</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">Число:</translation>
-    </message>
-    <message>
-        <source>Not a valid number. Try 1..99</source>
-        <translation type="vanished">Недопустимое число. Попробуйте от 1..99</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLinePolygonCenCor</name>
-    <message>
-        <source>Specify a corner</source>
-        <translation type="vanished">Укажите вершину</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLinePolygonCorCor</name>
-    <message>
-        <source>Specify first corner</source>
-        <translation type="vanished">Укажите первую вершину</translation>
-    </message>
-    <message>
-        <source>Specify second corner</source>
-        <translation type="vanished">Укажите вторую вершину</translation>
     </message>
 </context>
 <context>
@@ -53413,29 +49551,6 @@ Do you want to replace it?</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionDrawLineRelAngle</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Select base entity</source>
-        <translation type="vanished">Выберите базовый объект</translation>
-    </message>
-    <message>
-        <source>Specify angle</source>
-        <translation type="vanished">Укажите угол</translation>
-    </message>
-    <message>
-        <source>Specify length</source>
-        <translation type="vanished">Укажите длину</translation>
-    </message>
-    <message>
-        <source>Specify position</source>
-        <translation type="vanished">Укажите положение</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionDrawLineTangent1</name>
     <message>
         <location filename="../src/actions/drawing/draw/line/rs_actiondrawlinetangent1.cpp" line="199"/>
@@ -53469,18 +49584,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/rs_actiondrawlinetangent2.cpp" line="226"/>
         <source>Select the tangent line closest to cursor</source>
-        <translation>Выберите касательную прямую</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawMText</name>
-    <message>
-        <source>Specify insertion point</source>
-        <translation type="vanished">Укажите точку вставки</translation>
-    </message>
-    <message>
-        <source>Enter text:</source>
-        <translation type="vanished">Введите текст:</translation>
+        <translation>Выберите касательную линию</translation>
     </message>
 </context>
 <context>
@@ -53489,103 +49593,6 @@ Do you want to replace it?</source>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_point.cpp" line="88"/>
         <source>Specify location</source>
         <translation>Укажите местоположение</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawPolyline</name>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">Укажите первую точку</translation>
-    </message>
-    <message>
-        <source>Specify next point or [%1]</source>
-        <translation type="vanished">Укажите следующую точку или [%1]</translation>
-    </message>
-    <message>
-        <source>Specify next point</source>
-        <translation type="vanished">Укажите следующую точку</translation>
-    </message>
-    <message>
-        <source>Cannot close sequence of lines: Not enough entities defined yet.</source>
-        <translation type="vanished">Невозможно замкнуть последовательность линий. Указано недостаточно элементов.</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="vanished">Невозможно отменить. Недостаточно элементов.</translation>
-    </message>
-    <message>
-        <source>Enter the end point x</source>
-        <translation type="vanished">Введите конечную точку x</translation>
-    </message>
-    <message>
-        <source>Enter number of polylines</source>
-        <translation type="vanished">Введите количество ломаных</translation>
-    </message>
-    <message>
-        <source>Enter an equation, f(x)</source>
-        <translation type="vanished">Введите уравнение, f(x)</translation>
-    </message>
-    <message>
-        <source>x</source>
-        <translation type="vanished">x</translation>
-    </message>
-    <message>
-        <source>Enter the start point x</source>
-        <translation type="vanished">Введите начало x</translation>
-    </message>
-    <message>
-        <source>The entered x is invalid.</source>
-        <translation type="vanished">Введенное x является недействительным.</translation>
-    </message>
-    <message>
-        <source>The step size entered is invalid.</source>
-        <translation type="vanished">Введенный размер шага недействителен.</translation>
-    </message>
-    <message>
-        <source>The value x entered is invalid.</source>
-        <translation type="vanished">Введенное значение x является недействительным.</translation>
-    </message>
-    <message>
-        <source>Alternative Arc</source>
-        <translation type="vanished">Альтернативная дуга</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawSpline</name>
-    <message>
-        <source>Specify first control point</source>
-        <translation type="vanished">Укажите первую контрольную точку</translation>
-    </message>
-    <message>
-        <source>Specify next control point or [%1]</source>
-        <translation type="vanished">Укажите следующую контрольную точку или [%1]</translation>
-    </message>
-    <message>
-        <source>Specify next control point</source>
-        <translation type="vanished">Укажите следующую контрольную точку</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="vanished">Невозможно отменить. Недостаточно элементов.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawText</name>
-    <message>
-        <source>Text: </source>
-        <translation type="vanished">Текст: </translation>
-    </message>
-    <message>
-        <source>Specify insertion point</source>
-        <translation type="vanished">Укажите точку вставки</translation>
-    </message>
-    <message>
-        <source>Enter text:</source>
-        <translation type="vanished">Введите текст:</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">Укажите вторую точку</translation>
     </message>
 </context>
 <context>
@@ -53648,45 +49655,35 @@ Do you want to replace it?</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionEditUndo</name>
-    <message>
-        <source>Nothing to undo!</source>
-        <translation type="vanished">Нечего отменять!</translation>
-    </message>
-    <message>
-        <source>Nothing to redo!</source>
-        <translation type="vanished">Нечего повторять!</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionInfoAngle</name>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="148"/>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="202"/>
         <source>Lines are parallel</source>
-        <translation>Прямые параллельны</translation>
+        <translation>Линии параллельны</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="251"/>
         <source>Specify first line</source>
-        <translation>Укажите первую прямую</translation>
+        <translation>Укажите первую линию</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="251"/>
         <source>Single Line Mode</source>
-        <translation>Угол одной прямой</translation>
+        <translation>Угол одной линии</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="96"/>
         <source>Angle: %1
 Complementary: %2
 Supplementary: %3
-Alternative: %4
+Explementary angle: %4
 </source>
+        <extracomment>%2 completes a right angle with %1; %3 a straight angle; %4 a full turn. Preserve the numbered placeholders.</extracomment>
         <translation>Угол: %1
-Дополнительный: %2
-Смежный: %3
-Сопряженный: %4
+Дополнение до прямого угла: %2
+Дополнение до развёрнутого угла: %3
+Сопряжённый угол: %4
 </translation>
     </message>
     <message>
@@ -53694,20 +49691,21 @@ Alternative: %4
         <source>Angle: %1
 Complementary: %2
 Supplementary: %3
-Alternative: %4
+Explementary angle: %4
 Intersection: (%5 , %6)
 Intersection :@(%7, %8)</source>
+        <extracomment>%2 completes a right angle with %1; %3 a straight angle; %4 a full turn. Preserve the numbered placeholders.</extracomment>
         <translation>Угол: %1
-Дополнительный: %2
-Смежный: %3
-Сопряженный: %4
+Дополнение до прямого угла: %2
+Дополнение до развёрнутого угла: %3
+Сопряжённый угол: %4
 Точка пересечения: (%5 , %6)
 Точка пересечения @ :(%7, %8)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="254"/>
         <source>Restart with first line selection</source>
-        <translation>Заново выбрать первую прямую</translation>
+        <translation>Заново выбрать первую линию</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="273"/>
@@ -53725,39 +49723,42 @@ Intersection :@(%7, %8)</source>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="273"/>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="290"/>
         <source>Complementary:</source>
-        <translation>Дополнительный:</translation>
+        <extracomment>Complementary angle: right angle minus the measured angle (pi/2 - angle).</extracomment>
+        <translation>Дополнение до прямого угла:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="274"/>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="291"/>
         <source>Supplementary:</source>
-        <translation>Смежный:</translation>
+        <extracomment>Supplementary angle: straight angle minus the measured angle (pi - angle).</extracomment>
+        <translation>Дополнение до развёрнутого угла:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="274"/>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="291"/>
-        <source>Alternative: </source>
-        <translation>Сопряженный:</translation>
+        <source>Explementary angle: </source>
+        <extracomment>Completes one full turn with the measured angle (2*pi - angle).</extracomment>
+        <translation>Сопряжённый угол:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="275"/>
         <source>Line From:</source>
-        <translation>Начало прямой:</translation>
+        <translation>Начало линии:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="275"/>
         <source>Line To:</source>
-        <translation>Конец прямой:</translation>
+        <translation>Конец линии:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="276"/>
         <source>Line Angle 1:</source>
-        <translation>Угол прямой 1:</translation>
+        <translation>Угол линии 1:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="276"/>
         <source>Line Angle 2:</source>
-        <translation>Угол прямой 2:</translation>
+        <translation>Угол линии 2:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="292"/>
@@ -53767,17 +49768,17 @@ Intersection :@(%7, %8)</source>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="292"/>
         <source>Line 1 Angle:</source>
-        <translation>Угол прямой 1:</translation>
+        <translation>Угол линии 1:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="292"/>
         <source>Line 2 Angle:</source>
-        <translation>Угол прямой 2:</translation>
+        <translation>Угол линии 2:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="254"/>
         <source>Specify second line</source>
-        <translation>Укажите вторую прямую</translation>
+        <translation>Укажите вторую линию</translation>
     </message>
 </context>
 <context>
@@ -53829,7 +49830,11 @@ Cartesian: (%2 , %3)
 Polar: (%4 &lt; %5)
 Start: (%6 , %7)
 End: (%8 , %9)</source>
-        <translation>Расстояние: %1\nКартезианские: (%2 , %3)\nПолярные: (%4 &lt; %5)\nНачало: (%6 , %7)\nКонец: (%8 , %9)</translation>
+        <translation>Расстояние: %1
+Декартовы: (%2 , %3)
+Полярные: (%4 &lt; %5)
+Начало: (%6 , %7)
+Конец: (%8 , %9)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfodist.cpp" line="102"/>
@@ -53870,53 +49875,6 @@ End: (%8 , %9)</source>
         <location filename="../src/actions/drawing/info/rs_actioninfodist.cpp" line="166"/>
         <source>Specify second point of distance</source>
         <translation>Укажите вторую точку измеряемого расстояния</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionInfoDist2</name>
-    <message>
-        <source>Distance: %1
-Cartesian: (%2 , %3)
-Polar: (%4 &lt; %5)
-Point On Entity: (%6 , %7)
-Point: (%8 , %9)</source>
-        <translation type="vanished">Расстояние: %1\nКартезианские: (%2 , %3)\nПолярные: (%4 &lt; %5)\nТочка в объекте: (%6 , %7)\nТочка: (%8 , %9)&quot;</translation>
-    </message>
-    <message>
-        <source>Specify entity</source>
-        <translation type="vanished">Укажите объект</translation>
-    </message>
-    <message>
-        <source>Do not snap to child entities in container</source>
-        <translation type="vanished">Не привязываться к объектам в контейнере</translation>
-    </message>
-    <message>
-        <source>Relative point is on entity</source>
-        <translation type="vanished">Перемещать точку Относительного Нуля внутри объекта</translation>
-    </message>
-    <message>
-        <source>Info</source>
-        <translation type="vanished">Информация</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">Расстояние:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>From:</source>
-        <translation type="vanished">Из точки:</translation>
-    </message>
-    <message>
-        <source>To:</source>
-        <translation type="vanished">В точку:</translation>
-    </message>
-    <message>
-        <source>Specify point</source>
-        <translation type="vanished">Укажите точку</translation>
     </message>
 </context>
 <context>
@@ -53999,832 +49957,6 @@ Point: (%8 , %9)</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionLibraryInsert</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Укажите базовую точку</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">Введите угол:</translation>
-    </message>
-    <message>
-        <source>Enter factor:</source>
-        <translation type="vanished">Введите коэффициент:</translation>
-    </message>
-    <message>
-        <source>Cannot open file &apos;%1&apos;</source>
-        <translation type="vanished">Невозможно открыть файл &apos;%1&apos;</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyCut</name>
-    <message>
-        <source>Divide</source>
-        <translation type="vanished">Разделение</translation>
-    </message>
-    <message>
-        <source>At:</source>
-        <translation type="vanished">В точке:</translation>
-    </message>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Объект не найден.</translation>
-    </message>
-    <message>
-        <source>Cutting point may not be entity&apos;s endpoint.</source>
-        <translation type="vanished">Точка обрезки не может быть конечной точкой объекта</translation>
-    </message>
-    <message>
-        <source>Specify entity to cut</source>
-        <translation type="vanished">Укажите объект для разделения</translation>
-    </message>
-    <message>
-        <source>Specify cutting point</source>
-        <translation type="vanished">Укажите точку разделения</translation>
-    </message>
-    <message>
-        <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
-        <translation type="vanished">Объект должен быть линией, дугой, окружностью, эллипсом или интерполированной кривой.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyDelete</name>
-    <message>
-        <source>Select to delete</source>
-        <translation type="vanished">Выберите объекты для удаления</translation>
-    </message>
-    <message>
-        <source>Delete immediately after selection</source>
-        <translation type="vanished">Удалить сразу после выделения</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Выбрать контур</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyDeleteFree</name>
-    <message>
-        <source>Specify first break point on a polyline</source>
-        <translation type="vanished">Укажите первую точку разделения ломаной</translation>
-    </message>
-    <message>
-        <source>Specify second break point on the same polyline</source>
-        <translation type="vanished">Укажите вторую точку разделения на той же ломаной</translation>
-    </message>
-    <message>
-        <source>Entities not in the same polyline.</source>
-        <translation type="vanished">Объекты не принадлежат ломаной.</translation>
-    </message>
-    <message>
-        <source>Parent of second entity is not a polyline</source>
-        <translation type="vanished">Второй родительский объект не является ломаной</translation>
-    </message>
-    <message>
-        <source>Parent of first entity is not a polyline</source>
-        <translation type="vanished">Родитель первого объекта — не ломаная</translation>
-    </message>
-    <message>
-        <source>Parent of second entity is nullptr</source>
-        <translation type="vanished">Родителем второго объекта является nullptr</translation>
-    </message>
-    <message>
-        <source>One of the chosen entities is nullptr</source>
-        <translation type="vanished">Одним из выбранных объектов является nullptr</translation>
-    </message>
-    <message>
-        <source>Parent of first entity is nullptr</source>
-        <translation type="vanished">Родителем первого объекта является nullptr</translation>
-    </message>
-    <message>
-        <source>First entity is nullptr</source>
-        <translation type="vanished">Первый объект nullptr</translation>
-    </message>
-    <message>
-        <source>Second entity is nullptr</source>
-        <translation type="vanished">Второй объект является nullptr</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyEntity</name>
-    <message>
-        <source>Click on entity to modify</source>
-        <translation type="vanished">Нажмите на объект для изменения</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyExplodeText</name>
-    <message>
-        <source>Explode immediately after selection</source>
-        <translation type="vanished">Разбить сразу после выделения</translation>
-    </message>
-    <message>
-        <source>Select to explode text</source>
-        <translation type="vanished">Выберите объекты для разбиения до букв</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyMirror</name>
-    <message>
-        <source>Mirror</source>
-        <translation type="vanished">Отражение</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Angle (alt):</source>
-        <translation type="vanished">Угол (дополняющий): </translation>
-    </message>
-    <message>
-        <source>Line From:</source>
-        <translation type="vanished">Конец оси:</translation>
-    </message>
-    <message>
-        <source>Line To:</source>
-        <translation type="vanished">Начало оси:</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Выбрать контур</translation>
-    </message>
-    <message>
-        <source>Select to mirror</source>
-        <translation type="vanished">Выберите объекты для отражения</translation>
-    </message>
-    <message>
-        <source>Specify mirror line</source>
-        <translation type="vanished">Выберите прямую которая будет осью симметрии</translation>
-    </message>
-    <message>
-        <source>Flip Vertically</source>
-        <translation type="vanished">Перевернуть Вертикально</translation>
-    </message>
-    <message>
-        <source>Flip Horizontally</source>
-        <translation type="vanished">Перевернуть Горизонтально</translation>
-    </message>
-    <message>
-        <source>Specify first point of mirror line</source>
-        <translation type="vanished">Укажите первую точку на оси симметрии</translation>
-    </message>
-    <message>
-        <source>Specify second point of mirror line</source>
-        <translation type="vanished">Укажите вторую точку на оси симметрии</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyMove</name>
-    <message>
-        <source>Moving Offset</source>
-        <translation type="vanished">Смещение перемещения</translation>
-    </message>
-    <message>
-        <source>Copy Offset</source>
-        <translation type="vanished">Смещение копии</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Укажите базовую точку</translation>
-    </message>
-    <message>
-        <source>Create a Copy</source>
-        <translation type="vanished">Создать копию</translation>
-    </message>
-    <message>
-        <source>Select to move</source>
-        <translation type="vanished">Выберите объекты для перемещения</translation>
-    </message>
-    <message>
-        <source>Move immediately after selection</source>
-        <translation type="vanished">Передвинуть сразу после выделения</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Выбрать контур</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">Укажите точку назначения</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyMoveRotate</name>
-    <message>
-        <source>Moving with rotation</source>
-        <translation type="vanished">Сдвиг с поворотом</translation>
-    </message>
-    <message>
-        <source>Source:</source>
-        <translation type="vanished">Исходная точка:</translation>
-    </message>
-    <message>
-        <source>Target:</source>
-        <translation type="vanished">Точка назначения:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Смещение:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Укажите базовую точку</translation>
-    </message>
-    <message>
-        <source>Select to move and rotate</source>
-        <translation type="vanished">Выберите объекты для перемещения и поворота</translation>
-    </message>
-    <message>
-        <source>Move and rotate immediately after selection</source>
-        <translation type="vanished">Передвинуть и повернуть сразу после выбора</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Выбрать контур</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">Укажите точку назначения</translation>
-    </message>
-    <message>
-        <source>Enter rotation angle:</source>
-        <translation type="vanished">Введите угол поворота:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyOffset</name>
-    <message>
-        <source>Offset</source>
-        <translation type="vanished">Смещение:</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">Расстояние:</translation>
-    </message>
-    <message>
-        <source>Specify direction of offset</source>
-        <translation type="vanished">Укажите направление смещения</translation>
-    </message>
-    <message>
-        <source>Specify reference point for direction of offset</source>
-        <translation type="vanished">Задайте базовую точку для направленя смещения</translation>
-    </message>
-    <message>
-        <source>Select line, polyline, circle or arc to create offset</source>
-        <translation type="vanished">Выберите прямаю, ломаную, круг или дугу для создания смещения</translation>
-    </message>
-    <message>
-        <source>Offset immediately after selection</source>
-        <translation type="vanished">Сместить сразу после выбора</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Выбрать контур</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRevertDirection</name>
-    <message>
-        <source>Select to revert direction</source>
-        <translation type="vanished">Выберите объекты для изменения направления</translation>
-    </message>
-    <message>
-        <source>Revert immediately after selection</source>
-        <translation type="vanished">Изменить направление сразу после выбора</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Выбрать контур</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRotate</name>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Укажите базовую точку</translation>
-    </message>
-    <message>
-        <source>Rotation</source>
-        <translation type="vanished">Поворот</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Source Point:</source>
-        <translation type="vanished">Исходная точка:</translation>
-    </message>
-    <message>
-        <source>Target Point:</source>
-        <translation type="vanished">Точка назначения:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Смещение:</translation>
-    </message>
-    <message>
-        <source>Reference Point:</source>
-        <translation type="vanished">Базовая точка:</translation>
-    </message>
-    <message>
-        <source>Center Point:</source>
-        <translation type="vanished">Центр поворота:</translation>
-    </message>
-    <message>
-        <source>Second Angle:</source>
-        <translation type="vanished">Второй Угол:</translation>
-    </message>
-    <message>
-        <source>Select to rotate</source>
-        <translation type="vanished">Выберите объекты для поворота</translation>
-    </message>
-    <message>
-        <source>Rotate immediately after selection</source>
-        <translation type="vanished">Повернуть сразу после выбора</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Выбрать контур</translation>
-    </message>
-    <message>
-        <source>Snap to center of selection</source>
-        <translation type="vanished">Использовать центр выделения как базовую точку</translation>
-    </message>
-    <message>
-        <source>Specify rotation center</source>
-        <translation type="vanished">Укажите центр вращения</translation>
-    </message>
-    <message>
-        <source>Specify target point to rotate to</source>
-        <translation type="vanished">Укажите целевую точку вращения</translation>
-    </message>
-    <message>
-        <source>Specify target point for rotation around reference point</source>
-        <translation type="vanished">Задайте точку назначения для поворота вокруг базовой точки</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRotate2</name>
-    <message>
-        <source>Rotating Twice</source>
-        <translation type="vanished">Двойное вращение</translation>
-    </message>
-    <message>
-        <source>Center 1:</source>
-        <translation type="vanished">Центр 1:</translation>
-    </message>
-    <message>
-        <source>Angle 1:</source>
-        <translation type="vanished">Угол 1:</translation>
-    </message>
-    <message>
-        <source>Center 2:</source>
-        <translation type="vanished">Центр 2:</translation>
-    </message>
-    <message>
-        <source>Angle 2:</source>
-        <translation type="vanished">Угол 2:</translation>
-    </message>
-    <message>
-        <source>Select for two axis rotation</source>
-        <translation type="vanished">Выберите объекты для вращения</translation>
-    </message>
-    <message>
-        <source>Rotate 2 Axis immediately after selection</source>
-        <translation type="vanished">Повернуть сразу после выбора</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Выбрать контур</translation>
-    </message>
-    <message>
-        <source>Specify absolute reference point</source>
-        <translation type="vanished">Укажите абсолютную базовую точку</translation>
-    </message>
-    <message>
-        <source>Specify relative reference point</source>
-        <translation type="vanished">Укажите относительную базовую точку</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRound</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">Скругление</translation>
-    </message>
-    <message>
-        <source>Point 1:</source>
-        <translation type="vanished">Точка 1:</translation>
-    </message>
-    <message>
-        <source>Point 2:</source>
-        <translation type="vanished">Точка 2:</translation>
-    </message>
-    <message>
-        <source>Specify second entity</source>
-        <translation type="vanished">Укажите второй объект</translation>
-    </message>
-    <message>
-        <source>Enter radius:</source>
-        <translation type="vanished">Введите радиус:</translation>
-    </message>
-    <message>
-        <source>Specify first entity or enter radius &lt;%1&gt;</source>
-        <translation type="vanished">Указать первый объект или выбрать радиус &lt;%1&gt;</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyScale</name>
-    <message>
-        <source>Scale</source>
-        <translation type="vanished">Масштабирование</translation>
-    </message>
-    <message>
-        <source>Center:</source>
-        <translation type="vanished">Центр: </translation>
-    </message>
-    <message>
-        <source>Source Point:</source>
-        <translation type="vanished">Исходная точка:</translation>
-    </message>
-    <message>
-        <source>Target Point:</source>
-        <translation type="vanished">Точка назначения:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Смещение:</translation>
-    </message>
-    <message>
-        <source>Scale by X:</source>
-        <translation type="vanished">Масштаб по X</translation>
-    </message>
-    <message>
-        <source>Scale by Y:</source>
-        <translation type="vanished">Масштаб по Y:</translation>
-    </message>
-    <message>
-        <source>Specify scale center</source>
-        <translation type="vanished">Укажите центральную точку масштабирования</translation>
-    </message>
-    <message>
-        <source>Snap to center of selection</source>
-        <translation type="vanished">Использовать центр выделения как базовую точку</translation>
-    </message>
-    <message>
-        <source>Specify source point</source>
-        <translation type="vanished">Укажите исходную точку</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">Укажите конечную точку</translation>
-    </message>
-    <message>
-        <source>Free snap</source>
-        <translation type="vanished">Свободная привязка</translation>
-    </message>
-    <message>
-        <source>Select to scale</source>
-        <translation type="vanished">Выберите объекты для масштабирования</translation>
-    </message>
-    <message>
-        <source>Scale immediately after selection</source>
-        <translation type="vanished">Масштабировать сразу после выделения</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Выбрать контур</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyStretch</name>
-    <message>
-        <source>Specify first corner</source>
-        <translation type="vanished">Укажите первый угол</translation>
-    </message>
-    <message>
-        <source>Specify second corner</source>
-        <translation type="vanished">Укажите второй угол</translation>
-    </message>
-    <message>
-        <source>Stretch</source>
-        <translation type="vanished">Растяжение</translation>
-    </message>
-    <message>
-        <source>Start Corner:</source>
-        <translation type="vanished">Начальный угол области:</translation>
-    </message>
-    <message>
-        <source>End Corner:</source>
-        <translation type="vanished">Конечный угол области:</translation>
-    </message>
-    <message>
-        <source>Reference Point:</source>
-        <translation type="vanished">Базовая точка:</translation>
-    </message>
-    <message>
-        <source>Target Point:</source>
-        <translation type="vanished">Точка назначения:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Смещение:</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Укажите базовую точку</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">Укажите точку назначения</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyTrim</name>
-    <message>
-        <source>Select first trim entity</source>
-        <translation type="vanished">Выберите первый объект для подгонки</translation>
-    </message>
-    <message>
-        <source>Select limiting entity</source>
-        <translation type="vanished">Выберите ограничивающий объект</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">Подгонка</translation>
-    </message>
-    <message>
-        <source>Trim Two</source>
-        <translation type="vanished">Подогнать по двум</translation>
-    </message>
-    <message>
-        <source>Intersection:</source>
-        <translation type="vanished">Точка пересечения:</translation>
-    </message>
-    <message>
-        <source>Intersection 2:</source>
-        <translation type="vanished">Точка пересечения 2:</translation>
-    </message>
-    <message>
-        <source>Select second trim entity</source>
-        <translation type="vanished">Выберите второй объект для подгонки</translation>
-    </message>
-    <message>
-        <source>Select entity to trim</source>
-        <translation type="vanished">Выберите объект для подгонки</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyTrimAmount</name>
-    <message>
-        <source>No entity found.</source>
-        <translation type="vanished">Объект на найден.</translation>
-    </message>
-    <message>
-        <source>The chosen Entity is not an atomic entity or cannot be trimmed.</source>
-        <translation type="vanished">Выбранный объект не является элементарным объектом или его невозможно подогнать.</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Select line/arc to trim OR enter length value:</source>
-        <translation type="vanished">Выберите прямую/дугу для подгонки ИЛИ укажите значение длины</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionOrder</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Объекты не найдены.</translation>
-    </message>
-    <message>
-        <source>Choose entities</source>
-        <translation type="vanished">Выберите объекты для изменения порядка</translation>
-    </message>
-    <message>
-        <source>Order immediately after selection</source>
-        <translation type="vanished">Упорядочить сразу после выбора</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Выбрать контур</translation>
-    </message>
-    <message>
-        <source>Choose entity for order</source>
-        <translation type="vanished">Укажите объекты для упорядочивания</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineAdd</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Объект не найден.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">Объект должен быть ломаной.</translation>
-    </message>
-    <message>
-        <source>Adding point is invalid.</source>
-        <translation type="vanished">Точка не может быть добавлена.</translation>
-    </message>
-    <message>
-        <source>Adding point is not on entity.</source>
-        <translation type="vanished">Добавленная точка не принадлежит объекту.</translation>
-    </message>
-    <message>
-        <source>Specify polyline to add nodes</source>
-        <translation type="vanished">Укажите ломаную для добавления вершин</translation>
-    </message>
-    <message>
-        <source>Specify adding node&apos;s point</source>
-        <translation type="vanished">Укажите точку добавляемой вершины</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineAppend</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Объект не найден.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">Объект должен быть ломаной.</translation>
-    </message>
-    <message>
-        <source>Click somewhere near the beginning or end of existing polyline.</source>
-        <translation type="vanished">Щёлкните рядом с началом или концом существующей ломаной.</translation>
-    </message>
-    <message>
-        <source>Enter number of polylines</source>
-        <translation type="vanished">Введите количество ломаных</translation>
-    </message>
-    <message>
-        <source>Specify the polyline somewhere near the beginning or end point</source>
-        <translation type="vanished">Укажите ломаную рядом с началом или концом точки</translation>
-    </message>
-    <message>
-        <source>Can not append nodes in a closed polyline.</source>
-        <translation type="vanished">Нельзя прикрепить узел к замкнутой ломаной.</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="vanished">Не могу отменить: мало объектов.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineDel</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Объект не найден.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">Объект должен быть ломаной.</translation>
-    </message>
-    <message>
-        <source>Specify polyline to delete node</source>
-        <translation type="vanished">Укажите ломаную для удаления вершины</translation>
-    </message>
-    <message>
-        <source>Specify deleting node&apos;s point</source>
-        <translation type="vanished">Укажите удаляемую вершину</translation>
-    </message>
-    <message>
-        <source>Deleting point is invalid.</source>
-        <translation type="vanished">Некорректная удаляемая точка.</translation>
-    </message>
-    <message>
-        <source>Deleting point is not on entity.</source>
-        <translation type="vanished">Удаляемая точка не принадлежит объекту.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineDelBetween</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Объект не найден.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">Объект должен быть ломаной.</translation>
-    </message>
-    <message>
-        <source>Deleting point is not on entity.</source>
-        <translation type="vanished">Удаляемая точка не принадлежит объекту.</translation>
-    </message>
-    <message>
-        <source>No polyline found.</source>
-        <translation type="vanished">Ломаная не найдена</translation>
-    </message>
-    <message>
-        <source>At least two segments of polyline should be between selected points.</source>
-        <translation type="vanished">Как минимум два сегмента ломаной должны быть между выбраными точками</translation>
-    </message>
-    <message>
-        <source>Specify polyline to delete between two nodes</source>
-        <translation type="vanished">Укажите ломаную для удаления отрезка между двумя вершинами</translation>
-    </message>
-    <message>
-        <source>Specify first node</source>
-        <translation type="vanished">Укажите первый узел</translation>
-    </message>
-    <message>
-        <source>Specify second node</source>
-        <translation type="vanished">Укажите вторую вершину</translation>
-    </message>
-    <message>
-        <source>Deleting point is invalid.</source>
-        <translation type="vanished">Некорректная удаляемая точка.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineEquidistant</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Объект не найден.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">Объект должен быть ломаной.</translation>
-    </message>
-    <message>
-        <source>Choose the original polyline</source>
-        <translation type="vanished">Укажите исходную ломаную</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineSegment</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Объект не найден.</translation>
-    </message>
-    <message>
-        <source>Choose one of the segments on the original polyline</source>
-        <translation type="vanished">Выберите один из отрезков на исходной ломаной</translation>
-    </message>
-    <message>
-        <source>Entity can not be a closed polyline.</source>
-        <translation type="vanished">Объект не может быть замкнутой ломаной.</translation>
-    </message>
-    <message>
-        <source>Polyline created</source>
-        <translation type="vanished">Ломаная создана</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineTrim</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Объект не найден.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">Объект должен быть ломаной.</translation>
-    </message>
-    <message>
-        <source>First segment should be on selected polyline.</source>
-        <translation type="vanished">Первый сегмент должен быть на выбраной ломаной</translation>
-    </message>
-    <message>
-        <source>Second segment should be on selected polyline and not equal to first one.</source>
-        <translation type="vanished">Второй сегмент должен быть на выбраной ломаной и не равен первому выбраному</translation>
-    </message>
-    <message>
-        <source>Specify polyline to trim</source>
-        <translation type="vanished">Укажите ломаную для подгонки</translation>
-    </message>
-    <message>
-        <source>Specify first segment</source>
-        <translation type="vanished">Укажите первый отрезок</translation>
-    </message>
-    <message>
-        <source>Specify second segment</source>
-        <translation type="vanished">Укажите второй отрезок</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionPrintPreview</name>
     <message>
         <location filename="../src/actions/print_preview/rs_actionprintpreview.cpp" line="333"/>
@@ -54903,101 +50035,6 @@ Point: (%8 , %9)</source>
         <location filename="../src/lib/actions/rs_actionselectbase.h" line="51"/>
         <source> (Enter or CTRL+LMB click to complete)</source>
         <translation>(Enter или CTRL+LKM клик для завершения)</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectContour</name>
-    <message>
-        <source>Entity must be an Atomic Entity.</source>
-        <translation type="vanished">Объект должен быть элементарным.</translation>
-    </message>
-    <message>
-        <source>Specify entity to select</source>
-        <translation type="vanished">Укажите объект для выделения</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectIntersected</name>
-    <message>
-        <source>Choose first point of intersection line</source>
-        <translation type="vanished">Укажите первую точку линии пересечения</translation>
-    </message>
-    <message>
-        <source>Select intersecting entity</source>
-        <translation type="vanished">Выбрать пересекающий объект</translation>
-    </message>
-    <message>
-        <source>Select child entities</source>
-        <translation type="vanished">Выбирать дочерние объекты</translation>
-    </message>
-    <message>
-        <source>Choose second point of intersection line</source>
-        <translation type="vanished">Укажите вторую точку линии пересечения</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectLayer</name>
-    <message>
-        <source>Specify entity with desired layer</source>
-        <translation type="vanished">Укажите объект с желаемым слоем для выделения</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectSingle</name>
-    <message>
-        <source>Specify entity to select</source>
-        <translation type="vanished">Укажите объект для выделения</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Выбрать контур</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectWindow</name>
-    <message>
-        <source>De-Selecting</source>
-        <translation type="vanished">Снятие выделения</translation>
-    </message>
-    <message>
-        <source>Selecting</source>
-        <translation type="vanished">Выделение</translation>
-    </message>
-    <message>
-        <source> entities </source>
-        <translation type="vanished"> объектов </translation>
-    </message>
-    <message>
-        <source>that intersect with box</source>
-        <translation type="vanished">которых пересекает рамка</translation>
-    </message>
-    <message>
-        <source>that are within box</source>
-        <translation type="vanished">которые внутри рамки</translation>
-    </message>
-    <message>
-        <source>Choose second edge</source>
-        <translation type="vanished">Выберите вторую грань</translation>
-    </message>
-    <message>
-        <source>Select Intersecting</source>
-        <translation type="vanished">Выбрать пересекающиеся</translation>
-    </message>
-    <message>
-        <source>De-select entities</source>
-        <translation type="vanished">Снять выделение</translation>
-    </message>
-    <message>
-        <source>Select entities</source>
-        <translation type="vanished">Выделение объекто</translation>
-    </message>
-    <message>
-        <source>De-select intersecting</source>
-        <translation type="vanished">Снять выделение пересекающихся</translation>
-    </message>
-    <message>
-        <source>Click and drag for the selection window</source>
-        <translation type="vanished">Нажмите и растяните рамку для выбора</translation>
     </message>
 </context>
 <context>
@@ -55105,7 +50142,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1351"/>
         <source>Distance</source>
-        <translation>К Дистанции</translation>
+        <translation>На расстоянии</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1353"/>
@@ -55177,16 +50214,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1435"/>
         <source>Tangential Distance (Explicit)</source>
-        <translation>Касательная к дистанции (заданной)</translation>
+        <translation>По касательной на расстоянии (заданном)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1438"/>
         <source>Distance (Point)</source>
         <translation>Расстояние (Точка)</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation type="vanished">Нет</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1380"/>
@@ -55207,28 +50240,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1405"/>
         <source>Line ray</source>
-        <translation>Луч прямой</translation>
-    </message>
-    <message>
-        <source>Vertex-Vertex</source>
-        <translation type="vanished">Вершина-Вершина</translation>
-    </message>
-    <message>
-        <source>Endpoint Tangent</source>
-        <translation type="vanished">Касательная вершины</translation>
+        <translation>Луч по линии</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1417"/>
         <source>Endpoint Normal</source>
         <translation>Нормаль вершины</translation>
-    </message>
-    <message>
-        <source>Tangent One</source>
-        <translation type="vanished">Касательная к одному</translation>
-    </message>
-    <message>
-        <source>Tangent Two</source>
-        <translation type="vanished">Касательная к двум</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1426"/>
@@ -55245,11 +50262,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1432"/>
         <source>Distance (Explicit)</source>
-        <translation>Дистанция (Заданная)</translation>
-    </message>
-    <message>
-        <source>Distance (Vertex)</source>
-        <translation type="vanished">Дистанция (Вершина)</translation>
+        <translation>Расстояние (заданное)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1441"/>
@@ -55329,143 +50342,6 @@ Point: (%8 , %9)</source>
     </message>
 </context>
 <context>
-    <name>Ui_ArcOptions</name>
-    <message>
-        <source>Arc Options</source>
-        <translation type="vanished">Параметры дуги</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">Против часовой стрелке</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">По часовой стрелке</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_ArcTangentialOptions</name>
-    <message>
-        <source>Tangential Arc Options</source>
-        <translation type="vanished">Параметры тангенциальной дуги</translation>
-    </message>
-    <message>
-        <source>If selected, tangental arc with specified radius will be created</source>
-        <translation type="vanished">Если выбрано, создаст тангенциальную дугу с заданым углом дуги</translation>
-    </message>
-    <message>
-        <source>Radius of the tangential arc</source>
-        <translation type="vanished">Радиус касательной к дуге</translation>
-    </message>
-    <message>
-        <source>If selected, arc with specified angle will be created</source>
-        <translation type="vanished">Если выбрано, создаст тангенциальную дугу с заданым радиусом</translation>
-    </message>
-    <message>
-        <source>Total subtending angle of the tangential arc</source>
-        <translation type="vanished">Общий угол наклона касательной к дуге</translation>
-    </message>
-    <message>
-        <source>Pick radius form drawing</source>
-        <translation type="vanished">Измерить радиус на чертеже</translation>
-    </message>
-    <message>
-        <source>Radius</source>
-        <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="vanished">Радиус</translation>
-    </message>
-    <message>
-        <source>Angle</source>
-        <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="vanished">Угол</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_BevelOptions</name>
-    <message>
-        <source>Bevel Options</source>
-        <translation type="vanished">Параметры фаски</translation>
-    </message>
-    <message>
-        <source>Check to trim both entities to the bevel</source>
-        <translation type="vanished">Установите, чтобы подогнать два объекта к фаске</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">Подогнать</translation>
-    </message>
-    <message>
-        <source>Length 1:</source>
-        <translation type="vanished">Длина 1:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in X direction.</source>
-        <translation type="vanished">Длина фаски по горизонтали</translation>
-    </message>
-    <message>
-        <source>Pick first length form drawing</source>
-        <translation type="vanished">Измерить длину фаски по горизонтали на чертеже</translation>
-    </message>
-    <message>
-        <source>Length 2:</source>
-        <translation type="vanished">Длина 2:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in Y direction. </source>
-        <translation type="vanished">Длина фаски по вертикали</translation>
-    </message>
-    <message>
-        <source>Pick second length form drawing</source>
-        <translation type="vanished">Измерить длину фаски по вертикали на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_CircleOptions</name>
-    <message>
-        <source>Circle Options</source>
-        <translation type="vanished">Параметры окружности</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Радиус:</translation>
-    </message>
-    <message>
-        <source>Radius of circle</source>
-        <translation type="vanished">Радиус окружности</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">Измерить радиус на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_CircleTan2Options</name>
-    <message>
-        <source>Circle Tangential2 Options</source>
-        <translation type="vanished">Касательная к окружности 2 варианта</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the tangential circle to draw&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Нарисовать радиус касательной к окружности&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Радиус:</translation>
-    </message>
-    <message>
-        <source>Radius of tangential circle</source>
-        <translation type="vanished">Радиус касательной к окружности</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">Измерить радиус на чертеже</translation>
-    </message>
-</context>
-<context>
     <name>Ui_DimOptions</name>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="32"/>
@@ -55480,7 +50356,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="57"/>
         <source>Dimension style</source>
-        <translation>Стиль размера</translation>
+        <translation>Размерный стиль</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="76"/>
@@ -55541,12 +50417,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="188"/>
         <source>Tolerance - Upper Limit</source>
-        <translation>Точность - верхний предел</translation>
+        <translation>Допуск - верхний предел</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="218"/>
         <source>Tolerance - Lower Limit</source>
-        <translation>Точность - нижний предел</translation>
+        <translation>Допуск - нижний предел</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="243"/>
@@ -55602,856 +50478,6 @@ Point: (%8 , %9)</source>
     </message>
 </context>
 <context>
-    <name>Ui_ImageOptions</name>
-    <message>
-        <source>Insert Options</source>
-        <translation type="vanished">Параметры вставки</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Rotation Angle</source>
-        <translation type="vanished">Угол поворота</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>Scale Factor:</source>
-        <translation type="vanished">Масштаб:</translation>
-    </message>
-    <message>
-        <source>DPI:</source>
-        <translation type="vanished">Разрешение (DPI):</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">Коэффициент масштабирования</translation>
-    </message>
-    <message>
-        <source>DPI of Image</source>
-        <translation type="vanished">DPI (количество точек на дюйм) для изображения</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_InsertOptions</name>
-    <message>
-        <source>Insert Options</source>
-        <translation type="vanished">Параметры вставки</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Rotation Angle</source>
-        <translation type="vanished">Угол поворота</translation>
-    </message>
-    <message>
-        <source>Factor:</source>
-        <translation type="vanished">Коэффициент:</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">Коэффициент масштабирования</translation>
-    </message>
-    <message>
-        <source>Array:</source>
-        <translation type="vanished">Массив:</translation>
-    </message>
-    <message>
-        <source>Number of Columns</source>
-        <translation type="vanished">Число столбцов</translation>
-    </message>
-    <message>
-        <source>Number of Rows</source>
-        <translation type="vanished">Число рядов</translation>
-    </message>
-    <message>
-        <source>Pick row spacing from drawing</source>
-        <translation type="vanished">Измерить расстояние между строками на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick column spacing from drawing</source>
-        <translation type="vanished">Измерить расстояние между столбцами на чертеже</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>Spacing:</source>
-        <translation type="vanished">Промежуток:</translation>
-    </message>
-    <message>
-        <source>Column Spacing</source>
-        <translation type="vanished">Расстояние между столбцами</translation>
-    </message>
-    <message>
-        <source>Row Spacing</source>
-        <translation type="vanished">Расстояние между рядами</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LibraryInsertOptions</name>
-    <message>
-        <source>Library Insert Options</source>
-        <translation type="vanished">Параметры вставки библиотечного элемента</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Rotation Angle</source>
-        <translation type="vanished">Угол поворота</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>Factor:</source>
-        <translation type="vanished">Коэффициент:</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">Коэффициент масштабирования</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineAngleOptions</name>
-    <message>
-        <source>Line Angle Options</source>
-        <translation type="vanished">Параметры прямой под заданным углом</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Line angle</source>
-        <translation type="vanished">Угол линии</translation>
-    </message>
-    <message>
-        <source>Specifies how to handle length parameter.</source>
-        <translation type="vanished">Определяет, как трактовать заданную длину</translation>
-    </message>
-    <message>
-        <source>Line</source>
-        <translation type="vanished">Прямая</translation>
-    </message>
-    <message>
-        <source>By X</source>
-        <translation type="vanished">По X</translation>
-    </message>
-    <message>
-        <source>By Y</source>
-        <translation type="vanished">По Y</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Вручную</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Длина:</translation>
-    </message>
-    <message>
-        <source>Length of line</source>
-        <translation type="vanished">Длина линии</translation>
-    </message>
-    <message>
-        <source>Snap Point:</source>
-        <translation type="vanished">Точка привязки:</translation>
-    </message>
-    <message>
-        <source>Pick line angle from drawing</source>
-        <translation type="vanished">Измерить угол прямой на чертеже</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">Начало</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">Середина</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">Конец</translation>
-    </message>
-    <message>
-        <source>PIck line length from drawing</source>
-        <translation type="vanished">Измерить длину прямой на чертеже</translation>
-    </message>
-    <message>
-        <source>If selected, line will be orhotogonal to axis of angles basis. Otherwise - to screen axis</source>
-        <translation type="vanished">Если выбрано, то прямая будет ортогональна к оси базиса углов. Иначе. к оси координат.</translation>
-    </message>
-    <message>
-        <source>To Angles Basis</source>
-        <translation type="vanished">К Базису углов</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineBisectorOptions</name>
-    <message>
-        <source>Line Bisector Options</source>
-        <translation type="vanished">Параметры биссектрисы</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Длина:</translation>
-    </message>
-    <message>
-        <source>Length of bisector</source>
-        <translation type="vanished">Длина биссектрисы</translation>
-    </message>
-    <message>
-        <source>Pick line length from drawing</source>
-        <translation type="vanished">Измерить длину биссектриссы на чертеже</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">Количество:</translation>
-    </message>
-    <message>
-        <source>Number of bisectors to create</source>
-        <translation type="vanished">Количество создаваемых биссектрис</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineOptions</name>
-    <message>
-        <source>Line Options</source>
-        <translation type="vanished">Параметры прямой</translation>
-    </message>
-    <message>
-        <source>Form a closed contour from lines drawn</source>
-        <translation type="vanished">Создать замкнутый контур из существующих линий</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="vanished">Замкнуть</translation>
-    </message>
-    <message>
-        <source>Undo the last line drawing</source>
-        <translation type="vanished">Отменить последнюю начерченную линию</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">Отменить</translation>
-    </message>
-    <message>
-        <source>Redo the last line drawing</source>
-        <translation type="vanished">Повторить последнюю начерченную линию</translation>
-    </message>
-    <message>
-        <source>Redo</source>
-        <translation type="vanished">Повторить</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineOptionsRel</name>
-    <message>
-        <source>Line Options</source>
-        <translation type="vanished">Параметры прямой</translation>
-    </message>
-    <message>
-        <source>Direction:</source>
-        <translation type="vanished">Направление:</translation>
-    </message>
-    <message>
-        <source>Creates polyline from line segments</source>
-        <translation type="vanished">Объединить все нарисованные прямые в ломаную</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">В ломаную</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>Vertical line</source>
-        <translation type="vanished">Вертикаль</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="vanished">Y</translation>
-    </message>
-    <message>
-        <source>Line by specified angle</source>
-        <translation type="vanished">Прямая под фиксированным углом.</translation>
-    </message>
-    <message>
-        <source>Angle</source>
-        <translation type="vanished">Угол</translation>
-    </message>
-    <message>
-        <source>Horizontal line</source>
-        <translation type="vanished">Горизонталь</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="vanished">X</translation>
-    </message>
-    <message>
-        <source>If checked, angle is relative to previous segment</source>
-        <extracomment>Angle is relative to previous segment</extracomment>
-        <translation type="vanished">Если выбрано,использовать угол относительный к предыдущей прямой</translation>
-    </message>
-    <message>
-        <source>Rel</source>
-        <translation type="vanished">Относительный</translation>
-    </message>
-    <message>
-        <source>Undo the last line drawing</source>
-        <translation type="vanished">Отменить последнюю начерченную линию</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">Отменить</translation>
-    </message>
-    <message>
-        <source>Form a closed contour from lines drawn</source>
-        <translation type="vanished">Создать замкнутый контур из существующих линий</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="vanished">Замкнуть</translation>
-    </message>
-    <message>
-        <source>Redo the last line drawing</source>
-        <translation type="vanished">Повторить последнюю начерченную линию</translation>
-    </message>
-    <message>
-        <source>Redo</source>
-        <translation type="vanished">Повторить</translation>
-    </message>
-    <message>
-        <source>Angle of line</source>
-        <translation type="vanished">Угол наклона линии (относительно оси Х или базового объекта)</translation>
-    </message>
-    <message>
-        <source>Line to arbitrary point</source>
-        <translation type="vanished">Рисовать прямую к произвольной точке</translation>
-    </message>
-    <message>
-        <source>Point</source>
-        <translation type="vanished">Точка</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineParallelOptions</name>
-    <message>
-        <source>Line Parallel Options</source>
-        <translation type="vanished">Параметры параллельной прямой</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">Расстояние:</translation>
-    </message>
-    <message>
-        <source>Distance to original entity</source>
-        <translation type="vanished">Расстояние до исходного объекта</translation>
-    </message>
-    <message>
-        <source>Pick distance from drawing</source>
-        <translation type="vanished">Измерить расстояние на чертеже</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">Количество:</translation>
-    </message>
-    <message>
-        <source>Number of parallels to create</source>
-        <translation type="vanished">Количество создаваемых параллельных прямых</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineParallelThroughOptions</name>
-    <message>
-        <source>Line Parallel Through Options</source>
-        <translation type="vanished">Параметры параллельной через точку</translation>
-    </message>
-    <message>
-        <source>If checked, parallels will be created on both sides of entity</source>
-        <translation type="vanished">Если выбрано, параллельные будет созданы с двух сторон от объекта</translation>
-    </message>
-    <message>
-        <source>Symmetric</source>
-        <translation type="vanished">Симметрично</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">Количество:</translation>
-    </message>
-    <message>
-        <source>Number of parallels to create</source>
-        <translation type="vanished">Количество создаваемых параллельных линий</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LinePolygonOptions</name>
-    <message>
-        <source>Polygon Options</source>
-        <translation type="vanished">Параметры многоугольника</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">Количество:</translation>
-    </message>
-    <message>
-        <source>If checked, vertexes of polygon will be rounded. </source>
-        <translation type="vanished">Если выбрано, то вершины многоугольника будут со скруглением</translation>
-    </message>
-    <message>
-        <source>Radius</source>
-        <translation type="vanished">Радиус скругления</translation>
-    </message>
-    <message>
-        <source>If checked, the polygon will be drawn as polyline. Otherwise, individual entities will be created. </source>
-        <translation type="vanished">Если выбрана, будет создана одна ломаная для всего многоугольника.
-Иначе, будут созданны отдельные объекты. </translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">В ломаную</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">Измерить радиус на чертеже</translation>
-    </message>
-    <message>
-        <source>Number of edges</source>
-        <translation type="vanished">Количество граней</translation>
-    </message>
-    <message>
-        <source>Rounding radius for vertex bevel.</source>
-        <translation type="vanished">Радиус скругления вершин</translation>
-    </message>
-    <message>
-        <source>If selected, reference points are for vertexes of polygon. Otherwise, they are for middle point of edges. </source>
-        <translation type="vanished">Если выбрано, то в заданных точках будут вершины многоугольника. Иначе, в них будут средние точки ребер. </translation>
-    </message>
-    <message>
-        <source>Vertex to Vertex</source>
-        <translation type="vanished">Вершина к Вершине</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineRelAngleOptions</name>
-    <message>
-        <source>Line Relative Angle Options</source>
-        <translation type="vanished">Параметры прямой под относительным углом</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Line angle</source>
-        <translation type="vanished">Угол прямой</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Длина:</translation>
-    </message>
-    <message>
-        <source>Length of line</source>
-        <translation type="vanished">Длина прямой</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">Измерить длину на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_MTextOptions</name>
-    <message>
-        <source>Text Options</source>
-        <translation type="vanished">Параметры текста</translation>
-    </message>
-    <message>
-        <source>Text:</source>
-        <translation type="vanished">Текст:</translation>
-    </message>
-    <message>
-        <source>Text to insert</source>
-        <translation type="vanished">Текст для вставки</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">Угол наклона относительно оси X</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_ModifyOffsetOptions</name>
-    <message>
-        <source>Modify Offset Options</source>
-        <translation type="vanished">Изменить параметры смещения</translation>
-    </message>
-    <message>
-        <source>Distance for offset from original entity</source>
-        <translation type="vanished">Дистанция смещения относительно оригинального объекта</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed into current layer, otherwise they will be in original layers.</source>
-        <translation type="vanished">Если выбрано, созданые объекты будут созданы в активном слое, иначе они будут слоях объектов-оригиналов</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">В &amp;текущий слой</translation>
-    </message>
-    <message>
-        <source>Number of copies.</source>
-        <translation type="vanished">Количество копий</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed. </source>
-        <translation type="vanished">Если выбрано, то оригинальные объекты останутся, иначе они будут удалены</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">&amp;Сохранить оригиналы</translation>
-    </message>
-    <message>
-        <source>If checked, fixes of distance of offset will be used, otherwise it will be defined by mouse.</source>
-        <translation type="vanished">Если выбрано, то будет использована заданая величина смещения.
-Иначе, расстояние смещение будет задаваться интерактивно с помощью мыши.</translation>
-    </message>
-    <message>
-        <source>Fixed Distance</source>
-        <translation type="vanished">Фиксированное Расстояние</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation type="vanished">Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">С текущими &amp;аттрибутами</translation>
-    </message>
-    <message>
-        <source>Pick distance from the drawing</source>
-        <translation type="vanished">Измерить смещение на чертеже</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">Если выбрано, будет создано несколько копий объектов.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">Несколько копий</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_MoveRotateOptions</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">Параметры сдвига и поворота</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation type="vanished">Если выбрано, текущие аттрибуты будут применены к созданным объектам.
-Иначе, к копиям будут применены аттрибуты оригинальных объектов.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">С текущими &amp;аттрибутами</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">Если выбрано, будет создано несколько копий объектов</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">Несколько копий</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>If checked, all copies will be rotated by the same agle. Otherwise, angle will be proportional to number of each copy. </source>
-        <translation type="vanished">Если выбрано, созданые объекты будут повернуты на одинаковый угол.
-Иначе, угол поворота будет пропорционален номеру копии. </translation>
-    </message>
-    <message>
-        <source>Same angle for copies</source>
-        <translation type="vanished">Тот же угол для копий</translation>
-    </message>
-    <message>
-        <source>Rotation angle. </source>
-        <translation type="vanished">Угол поворота</translation>
-    </message>
-    <message>
-        <source>Number of copies.</source>
-        <translation type="vanished">Количество копий</translation>
-    </message>
-    <message>
-        <source>If checked, rotation angle is defined by mouse. Otherwise, specified value is used.</source>
-        <translation type="vanished">Если выбрано, угол поворота задается интерактивно с помощью мыши</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Вручную</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed into current layer, otherwise the will be in original layers. </source>
-        <translation type="vanished">Если выбрано, созданые объекты будут созданы в активном слое, иначе они будут слоях объектов-оригиналов</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">В &amp;текущий слой</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed. </source>
-        <translation type="vanished">Если выбрано, то оригинальные объекты останутся, иначе они будут удалены</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">&amp;Сохранить оригинал</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_PolylineOptions</name>
-    <message>
-        <source>Polyline Options</source>
-        <translation type="vanished">Параметры ломаной</translation>
-    </message>
-    <message>
-        <source>Connects ends of the polyline so closed contour is created</source>
-        <translation type="vanished">Соединяет концы ломаной, образуя замкнутый контур</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="vanished">Замкнуть</translation>
-    </message>
-    <message>
-        <source>Undo for previous vertex</source>
-        <translation type="vanished">Отменяет предыдущую вершину</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">Отменить</translation>
-    </message>
-    <message>
-        <source>Segment Type:</source>
-        <translation type="vanished">Тип сегмента:</translation>
-    </message>
-    <message>
-        <source>Defines which segment of polyline should be created</source>
-        <translation type="vanished">Определяет, какой именно тип сегмента ломаной будет создан</translation>
-    </message>
-    <message>
-        <source>Line</source>
-        <translation type="vanished">Прямая</translation>
-    </message>
-    <message>
-        <source>Tangential</source>
-        <translation type="vanished">Касательная</translation>
-    </message>
-    <message>
-        <source>Tan Radius</source>
-        <translation type="vanished">Касательная дуга с радиусом</translation>
-    </message>
-    <message>
-        <source>Tan Angle</source>
-        <translation type="vanished">Касательная дуга с углом</translation>
-    </message>
-    <message>
-        <source>Angle</source>
-        <translation type="vanished">Угол</translation>
-    </message>
-    <message>
-        <source>Tangential arc</source>
-        <translation type="vanished">Касательная дуга</translation>
-    </message>
-    <message>
-        <source>Tangental arc with fixed radius</source>
-        <translation type="vanished">Тангенциальная дуга с заданным радиусом</translation>
-    </message>
-    <message>
-        <source>Tangental arc with fixed angle</source>
-        <translation type="vanished">Тангенциальная дуга с заданным углом</translation>
-    </message>
-    <message>
-        <source>Arc with angle</source>
-        <translation type="vanished">Дуга с углом</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Радиус:</translation>
-    </message>
-    <message>
-        <source>Radius of arc</source>
-        <translation type="vanished">Радиус дуги</translation>
-    </message>
-    <message>
-        <source>Pick radius form drawing</source>
-        <translation type="vanished">Измерить радиус на чертеже</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Angle of arc</source>
-        <translation type="vanished">Угол дуги</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>Counter Clockwise</source>
-        <translation type="vanished">Против часовой стрелки</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">По часовой стрелке</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_PrintPreviewOptions</name>
-    <message>
-        <source>Print Preview Options</source>
-        <translation type="vanished">Параметры предварительного просмотра</translation>
-    </message>
-    <message>
-        <source>Landscape Orientation</source>
-        <translation type="vanished">Альбомная ориентация</translation>
-    </message>
-    <message>
-        <source>Drawing Settings</source>
-        <translation type="vanished">Настройки чертежа</translation>
-    </message>
-    <message>
-        <source>Scale:</source>
-        <translation type="vanished">Масштаб:</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;printed size : drawing size&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;размер печати : размер чертежа&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Print Scale is locked to the current value&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Зафиксировать масштаб печати на текущем значении&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>fixed</source>
-        <translation type="vanished">Зафиксировать</translation>
-    </message>
-    <message>
-        <source>Toggle Black / White mode</source>
-        <translation type="vanished">Переключить чёрно-белый режим</translation>
-    </message>
-    <message>
-        <source>Landscape Orientation of paper</source>
-        <translation type="vanished">Альбомная ориентация листа бумаги</translation>
-    </message>
-    <message>
-        <source>Portrait Orientation of paper</source>
-        <translation type="vanished">Портрертная ориентация листа бумаги</translation>
-    </message>
-    <message>
-        <source>Apply Print Scale to line width</source>
-        <translation type="vanished">Применить Шкалу печати к ширине линии</translation>
-    </message>
-    <message>
-        <source>Page in center of drawing</source>
-        <translation type="vanished">Поместить страницу в центр чертежа</translation>
-    </message>
-    <message>
-        <source>Zoom to Print Area</source>
-        <translation type="vanished">Масштабировать до размера области печати</translation>
-    </message>
-    <message>
-        <source>Fit to 1 Page</source>
-        <translation type="vanished">Вместить в 1 страницу</translation>
-    </message>
-    <message>
-        <source>If enabled, paper space will include specified amount of pages organized in columns and rows</source>
-        <translation type="vanished">Если выбрано, чертеж будет напечатан на наскольких страницах плиткой.
-Пространство бумаги будет включать в себя несколько страниц с заданными чистом колонок и столбцов.</translation>
-    </message>
-    <message>
-        <source>Tiled Print</source>
-        <translation type="vanished">Печать плиткой</translation>
-    </message>
-    <message>
-        <source>Pages Rows::</source>
-        <translation type="vanished">Строки:</translation>
-    </message>
-    <message>
-        <source>Amount of pages columns</source>
-        <translation type="vanished">Количество страниц в ширину</translation>
-    </message>
-    <message>
-        <source>Pages Columns:</source>
-        <translation type="vanished">Колонки:</translation>
-    </message>
-    <message>
-        <source>Amount of pages rows</source>
-        <translation type="vanished">Количество страниц в высоту</translation>
-    </message>
-    <message>
-        <source>Calculate number of pages needed to contain the drawing</source>
-        <translation type="vanished">Рассчитать количество страниц, необходимых для удержания чертежа</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_RoundOptions</name>
-    <message>
-        <source>Round Options</source>
-        <translation type="vanished">Параметры скругления</translation>
-    </message>
-    <message>
-        <source>Check to trim both edges to the rounding</source>
-        <translation type="vanished">Включите, чтобы подогнать грани при скруглении</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">Подогнать</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Радиус:</translation>
-    </message>
-    <message>
-        <source>Rounding radius</source>
-        <translation type="vanished">Радиус скругления</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">Измерить радиус на чертеже</translation>
-    </message>
-</context>
-<context>
     <name>Ui_SnapDistOptions</name>
     <message>
         <location filename="../src/ui/action_options/snap/qg_snapdistoptions.ui" line="32"/>
@@ -56471,7 +50497,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/action_options/snap/qg_snapdistoptions.ui" line="67"/>
         <source>Pick distance from drawing.</source>
-        <translation>Измерить дистанцию на чертеже</translation>
+        <translation>Измерить расстояние на чертеже.</translation>
     </message>
 </context>
 <context>
@@ -56492,324 +50518,5 @@ Point: (%8 , %9)</source>
         <translation>Число точек разделяющих кривую на равные отрезки</translation>
     </message>
 </context>
-<context>
-    <name>Ui_SplineOptions</name>
-    <message>
-        <source>Spline Options</source>
-        <translation type="vanished">Параметры сплайна</translation>
-    </message>
-    <message>
-        <source>Degree:</source>
-        <translation type="vanished">Степень:</translation>
-    </message>
-    <message>
-        <source>Spline&apos;s degree used for approximation between points</source>
-        <translation type="vanished">Степень уравнения аппроксимации кривой между точками</translation>
-    </message>
-    <message>
-        <source>If selected, closed spline is created</source>
-        <translation type="vanished">Если выбрано, то создается замкнутый контур сплайна</translation>
-    </message>
-    <message>
-        <source>Closed</source>
-        <translation type="vanished">Закрытый</translation>
-    </message>
-    <message>
-        <source>Undo previous point</source>
-        <translation type="vanished">Отменяет предыдущую точку</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">Отменить</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_TextOptions</name>
-    <message>
-        <source>Text Options</source>
-        <translation type="vanished">Параметры текста</translation>
-    </message>
-    <message>
-        <source>Text:</source>
-        <translation type="vanished">Текст:</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Измерить угол на чертеже</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">Угол наклона относительно оси X</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_TrimAmountOptions</name>
-    <message>
-        <source>Trim Amount Options</source>
-        <translation type="vanished">Параметры подгонки на величину</translation>
-    </message>
-    <message>
-        <source>Distance. Negative values for trimming, positive values for extending.</source>
-        <translation type="vanished">Расстояние. Отрицательные значения для обрезки, положительные для удлинения.</translation>
-    </message>
-    <message>
-        <source>Total</source>
-        <translation type="vanished">Общая</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Длина:</translation>
-    </message>
-    <message>
-        <source>Distance. Negative values for trimming, positive values for extending. Negative sign is ignored when trimming to final total length.</source>
-        <translation type="vanished">Расстояние. Отрицательные значения для обрезки, положительные для удлинения. Отрицательный знак не учитывается, когда установлена окончательная длина отрезка.</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">Измерить длину на чертеже</translation>
-    </message>
-    <message>
-        <source>If checked, trim/extension is performed for both sides of line.</source>
-        <translation type="vanished">Если выбрано, то подгонка прямой будет выполнена для двух ее концов</translation>
-    </message>
-    <message>
-        <source>Symmetric</source>
-        <translation type="vanished">Симметрично</translation>
-    </message>
-    <message>
-        <source>The input length is used as total length after trimming, instead of length increase</source>
-        <translation type="vanished">Используется введенная длина как окончательная длина отрезка после обрезки, вместо размера увеличения</translation>
-    </message>
-</context>
-<context>
-    <name>lc_action_block_insert.</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Укажите базовую точку</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">Введите угол:</translation>
-    </message>
-    <message>
-        <source>Enter factor:</source>
-        <translation type="vanished">Введите коэффициент:</translation>
-    </message>
-    <message>
-        <source>Enter columns:</source>
-        <translation type="vanished">Введите количество столбцов:</translation>
-    </message>
-    <message>
-        <source>Enter rows:</source>
-        <translation type="vanished">Введите количество рядов:</translation>
-    </message>
-    <message>
-        <source>Enter column spacing:</source>
-        <translation type="vanished">Введите промежуток между столбцами:</translation>
-    </message>
-    <message>
-        <source>Enter row spacing:</source>
-        <translation type="vanished">Введите промежуток между рядами:</translation>
-    </message>
-    <message>
-        <source>Block cannot contain an insert of itself.</source>
-        <translation type="vanished">Блок не может содержать вставки сам по себе.</translation>
-    </message>
-    <message>
-        <source> has nested insert of current block in:
-</source>
-        <translation type="vanished"> вложена вставка из текущего блока в:
-</translation>
-    </message>
-    <message>
-        <source>
-This block cannot be inserted.</source>
-        <translation type="vanished">
-Этот блок нельзя вставить.</translation>
-    </message>
-</context>
-<context>
-    <name>lc_action_modify_align_ref.</name>
-    <message>
-        <source>Align References</source>
-        <translation type="vanished">Выравнивание по точкам</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Смещение:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Угол:</translation>
-    </message>
-    <message>
-        <source>Scale:</source>
-        <translation type="vanished">Масштаб:</translation>
-    </message>
-    <message>
-        <source>Align immediately after selection</source>
-        <translation type="vanished">Выровнять сразу после выделения</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Выбрать контур</translation>
-    </message>
-    <message>
-        <source>Select to align</source>
-        <translation type="vanished">Выберите объекты для выравнивания</translation>
-    </message>
-    <message>
-        <source>Select first reference point</source>
-        <translation type="vanished">Укажите первую исходную точку</translation>
-    </message>
-    <message>
-        <source>Select first target point</source>
-        <translation type="vanished">Укажите первую точку назначения</translation>
-    </message>
-    <message>
-        <source>Select second reference point</source>
-        <translation type="vanished">Укажите вторую исходную точку</translation>
-    </message>
-    <message>
-        <source>Select second target point</source>
-        <translation type="vanished">Укажите вторую точку назначения</translation>
-    </message>
-</context>
-<context>
-    <name>lc_action_modify_align_single.</name>
-    <message>
-        <source>Align action at the moment supports only World Coordinates system, and may not be invoked if User Coordinate System is active.</source>
-        <translation type="vanished">Команда поддерживает только Мировую Систему Координат, и не может быть выполнена если активна Пользовательская Система Координат</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Смещение:</translation>
-    </message>
-    <message>
-        <source>Align to </source>
-        <translation type="vanished">Выровнивание по </translation>
-    </message>
-    <message>
-        <source>Entity</source>
-        <translation type="vanished">Объекту</translation>
-    </message>
-    <message>
-        <source>Position</source>
-        <translation type="vanished">Позиции</translation>
-    </message>
-    <message>
-        <source>Drawing</source>
-        <translation type="vanished">Чертежу</translation>
-    </message>
-    <message>
-        <source>Reference: </source>
-        <translation type="vanished">Назначение:</translation>
-    </message>
-    <message>
-        <source>Select base alignment entity</source>
-        <translation type="vanished">Выберите базовый объект выравнивания</translation>
-    </message>
-    <message>
-        <source>Specify base alignment point</source>
-        <translation type="vanished">Укажите базовую точку выравнивания</translation>
-    </message>
-    <message>
-        <source>Select entity to align</source>
-        <translation type="vanished">Выберите объект для выравнивания</translation>
-    </message>
-    <message>
-        <source>Finish alignment after selection</source>
-        <translation type="vanished">Выровнять и закончить после выбора объекта</translation>
-    </message>
-    <message>
-        <source>Coordinate is accepted only for Align to &quot;Position&quot;</source>
-        <translation type="vanished">Координата задается только при выравнивании к координате</translation>
-    </message>
-</context>
-<context>
-    <name>lc_action_modify_attributes.</name>
-    <message>
-        <source>Select to modify attributes</source>
-        <translation type="vanished">Выберите объекты для изменения аттрибутов</translation>
-    </message>
-    <message>
-        <source>Modify attributes immediately after selecting</source>
-        <translation type="vanished">Изменить аттрибуты сразу после выделения</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Выбрать контур</translation>
-    </message>
-</context>
-<context>
-    <name>lc_action_modify_bevel.</name>
-    <message>
-        <source>Selected lines are parallel</source>
-        <translation type="vanished">Выбраные прямые параллельны</translation>
-    </message>
-    <message>
-        <source>Selected lines are not children of the same polyline</source>
-        <translation type="vanished">Выбраные прямые не принадлежат одной ломаной</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">Подогнать</translation>
-    </message>
-    <message>
-        <source>Intersection:</source>
-        <translation type="vanished">Точка пересечения: </translation>
-    </message>
-    <message>
-        <source>Point 1:</source>
-        <translation type="vanished">Точка 1:</translation>
-    </message>
-    <message>
-        <source>Point 2:</source>
-        <translation type="vanished">Точка 2:</translation>
-    </message>
-    <message>
-        <source>Invalid entity selected (non-trimmable).</source>
-        <translation type="vanished">Выбран некорректный объект который не поддерживает обрезку</translation>
-    </message>
-    <message>
-        <source>Invalid entity selected (non-atomic).</source>
-        <translation type="vanished">Выбраный некорректный объект который не атомарный</translation>
-    </message>
-    <message>
-        <source>Both selected entities should be lines</source>
-        <translation type="vanished">Оба выбраных объекта должны быть прямыми</translation>
-    </message>
-    <message>
-        <source>Invalid entity selected (non-trimmable with first entity).</source>
-        <translation type="vanished">Выбран некорректный объект который не может быть обрезан первым объектом</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Недопустимое выражение</translation>
-    </message>
-    <message>
-        <source>Select first entity</source>
-        <translation type="vanished">Выберите первый объект</translation>
-    </message>
-    <message>
-        <source>Select second entity</source>
-        <translation type="vanished">Выберите второй объект</translation>
-    </message>
-    <message>
-        <source>Enter length 1:</source>
-        <translation type="vanished">Введите длину 1:</translation>
-    </message>
-    <message>
-        <source>Enter length 2:</source>
-        <translation type="vanished">Введите длину 2:</translation>
-    </message>
-</context>
+
 </TS>

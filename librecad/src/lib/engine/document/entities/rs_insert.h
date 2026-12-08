@@ -89,6 +89,10 @@ struct RS_InsertData {
     //! out of one that was explicitly marked invalid.
     static RS_Vector usableScale(const RS_Vector& scale);
 
+    //! The largest column or row count LibreCAD reads back from a DXF file
+    //! (libdxfrw's kMaxMInsertCount); one more and the whole file fails to open.
+    static constexpr int MaxArrayCount = 32767;
+
 	QString name;
 	RS_Vector insertionPoint;
 	RS_Vector scaleFactor;
@@ -116,12 +120,20 @@ struct RS_InsertExpansionBudget {
     // This is separate from derived entities: an empty BLOCK can otherwise
     // make a huge MINSERT grid consume unbounded traversal work.
     static constexpr std::size_t DefaultMaxArrayInstances = DefaultMaxDerivedEntities;
+    // Shared across every hatch clone of one expansion: once the pool is
+    // used up, any remaining clones become HATCH_TOO_DENSE. 0 is a valid
+    // value and leaves every pattern hatch of the expansion as a tint; the
+    // expansion itself never fails because of hatch work.
+    static constexpr std::size_t DefaultMaxHatchPieces = 1000000U;
 
     std::size_t maxNestingDepth {DefaultMaxNestingDepth};
     std::size_t maxDerivedEntities {DefaultMaxDerivedEntities};
     std::size_t maxArrayInstances {DefaultMaxArrayInstances};
+    std::size_t maxHatchPieces {DefaultMaxHatchPieces};
 
     [[nodiscard]] bool isValid() const noexcept {
+        // A hatch budget of 0 is intentional (tint everything); it does not
+        // invalidate the expansion.
         return maxNestingDepth > 0U && maxDerivedEntities > 0U
                && maxArrayInstances > 0U;
     }
@@ -191,7 +203,8 @@ public:
     }
 
     void setScale(const RS_Vector& s) {
-        m_data.scaleFactor = s;
+        // The constructor's rule: a zero or non-finite factor leaves the reference empty.
+        m_data.scaleFactor = RS_InsertData::usableScale(s);
     }
 
     double getAngle() const {

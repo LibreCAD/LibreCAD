@@ -3,22 +3,68 @@ on:
   push:
     branches:
       - master
-  # Check macOS and Windows ARM64 packaging before changes reach master.
+  # Run the lightweight change detector for every PR so the MSIX check is
+  # always reported; expensive Windows jobs run only for package inputs.
   pull_request:
-    paths:
-      - '.github/workflows/build-all.yml'
-      - 'scripts/*osx*'
-      - 'scripts/*macos*'
-      - 'scripts/postprocess-windows/nsis-msvc.nsi'
-      - 'scripts/build-msix*.ps1'
-      - 'scripts/msix/**'
+    branches: [master]
 
 # A newer push supersedes a build that is still running.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Read-only token for every job. UpdateAssets, the only job that writes to
+# the repository, asks for contents: write itself.
+permissions:
+  contents: read
+
 jobs:
+  DetectMsixChanges:
+    runs-on: ubuntu-24.04
+    outputs:
+      msix_changed: ${{ steps.msix-changes.outputs.msix_changed }}
+      macos_changed: ${{ steps.msix-changes.outputs.macos_changed }}
+      arm64_changed: ${{ steps.msix-changes.outputs.arm64_changed }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Detect MSIX inputs
+        id: msix-changes
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            echo 'msix_changed=true' >> "$GITHUB_OUTPUT"
+            echo 'macos_changed=true' >> "$GITHUB_OUTPUT"
+            echo 'arm64_changed=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! files=$(git diff --name-only HEAD^1 HEAD); then
+            echo '::warning::Could not inspect the PR diff; running the Windows package checks.'
+            echo 'msix_changed=true' >> "$GITHUB_OUTPUT"
+            echo 'macos_changed=true' >> "$GITHUB_OUTPUT"
+            echo 'arm64_changed=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if grep -Eq '^(\.github/(workflows/build-all\.yml|aqt-windows\.ini)|scripts/build-msix[^/]*\.ps1|scripts/msix/|scripts/copy-vc-runtime\.ps1|scripts/postprocess-windows/nsis-msvc\.nsi|licenses/|LICENSE$)' <<< "$files"; then
+            echo 'msix_changed=true' >> "$GITHUB_OUTPUT"
+            echo 'arm64_changed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'msix_changed=false' >> "$GITHUB_OUTPUT"
+          fi
+          if grep -Eq '^(\.github/workflows/build-all\.yml|scripts/[^/]*osx[^/]*|scripts/[^/]*macos[^/]*)' <<< "$files"; then
+            echo 'macos_changed=true' >> "$GITHUB_OUTPUT"
+            echo 'arm64_changed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'macos_changed=false' >> "$GITHUB_OUTPUT"
+          fi
+          if ! grep -q '^arm64_changed=' "$GITHUB_OUTPUT"; then
+            echo 'arm64_changed=false' >> "$GITHUB_OUTPUT"
+          fi
+
   BuildLinux:
     if: github.event_name == 'push'
     runs-on: ubuntu-24.04
@@ -26,10 +72,11 @@ jobs:
       output1: ${{ steps.artifact-upload-step.outputs.artifact-id }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@main
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           submodules: recursive
+          persist-credentials: false
 
       - name: Install dependencies
         run: |
@@ -72,7 +119,7 @@ jobs:
 
       - name: Upload artifact
         id: artifact-upload-step
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: linuxAssets
           path: |
@@ -87,9 +134,10 @@ jobs:
       output1: ${{ steps.artifact-upload-step.outputs.artifact-id }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@main
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Qt and dependencies
         run: |
@@ -138,7 +186,7 @@ jobs:
 
       - name: Upload artifact
         id: artifact-upload-step
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: linuxAssetsAarch64
           path: |
@@ -151,18 +199,19 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
-        uses: actions/checkout@main
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Qt6
-        uses: jurplel/install-qt-action@v4
+        uses: jurplel/install-qt-action@v4.5.0
         with:
           version: '6.9.*'
           modules: 'qt5compat'
 
       - name: install snap
-        uses: samuelmeuli/action-snapcraft@v2
+        uses: samuelmeuli/action-snapcraft@v2.1.1
 
       - name: Create snapcraft
         run: |
@@ -173,31 +222,34 @@ jobs:
           mv librecad*.snap LibreCAD-`git describe --always`.snap
 
       - name: Uploading snap
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: snapAssets
           path: ${{github.workspace}}/LibreCAD*.snap
           retention-days: 2
 
   BuildMacOS:
-    runs-on: macos-14
+    needs: [DetectMsixChanges]
+    if: github.event_name == 'push' || needs.DetectMsixChanges.outputs.macos_changed == 'true'
+    runs-on: macos-15
     outputs:
       output1: ${{ steps.artifact-upload-step.outputs.artifact-id }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@main
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: uninstall p7zip
         run: |
           brew uninstall p7zip
 
       - name: Install Qt6
-        uses: jurplel/install-qt-action@v4
+        uses: jurplel/install-qt-action@v4.5.0
         with:
           version: '6.9.*'
-          modules: 'qt5compat'
+          modules: 'qt5compat qtpdf'
           arch: 'clang_64'
 
       - name: Install boost dependencies
@@ -235,6 +287,12 @@ jobs:
             --app LibreCAD.app \
             --architectures arm64,x86_64
 
+          # Qt's PDF image plugin must survive deployment and pruning.
+          test -f LibreCAD.app/Contents/PlugIns/imageformats/libqpdf.dylib
+          test -d LibreCAD.app/Contents/Frameworks/QtPdf.framework
+          archs=" $(lipo -archs LibreCAD.app/Contents/PlugIns/imageformats/libqpdf.dylib) "
+          [[ $archs == *' arm64 '* && $archs == *' x86_64 '* ]]
+
           # Exercise the fallback image backend from the same finalized app.
           # This validates both image paths without compiling LibreCAD twice.
           scripts/create-osx-dmg.sh \
@@ -246,7 +304,7 @@ jobs:
 
       - name: Upload artifact
         id: artifact-upload-step
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: macOSAssets
           path: |
@@ -257,29 +315,33 @@ jobs:
           retention-days: 2
 
   BuildWindows64:
-    if: github.event_name == 'push'
+    needs: [DetectMsixChanges]
+    if: github.event_name == 'push' || needs.DetectMsixChanges.outputs.msix_changed == 'true'
     runs-on: windows-2022
     outputs:
       output1: ${{ steps.artifact-upload-step.outputs.artifact-id }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@main
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Qt6
-        uses: jurplel/install-qt-action@v4
+        uses: jurplel/install-qt-action@v4.5.0
+        env:
+          AQT_CONFIG: ${{ github.workspace }}/.github/aqt-windows.ini
         with:
           version: '6.9.*'
           host: 'windows'
           arch: 'win64_msvc2022_64'
           target: 'desktop'
           tools-only: 'false'
-          modules: 'qt3d qt5compat qtimageformats qtshadertools'
+          modules: 'qt3d qt5compat qtimageformats qtpdf qtshadertools'
           tools: 'tools_cmake'
 
       - name: (3) Add MSBuild to PATH
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@v2.0.0
 
       - name: Install boost
         run: |
@@ -361,9 +423,18 @@ jobs:
           if exist windows\iconengines\*.lib del /q windows\iconengines\*.lib
           if exist windows\iconengines\*.exp del /q windows\iconengines\*.exp
           if not exist windows\iconengines\lc_svgiconengine.dll exit /b 1
+          if not exist windows\Qt6Pdf.dll (echo Qt6Pdf.dll was not deployed & exit /b 1)
+          if not exist windows\imageformats\qpdf.dll (echo imageformats\qpdf.dll was not deployed & exit /b 1)
           set LC_ARCH=AMD64
           call "${{ github.workspace }}\scripts\build-nsis.bat"
         shell: cmd
+
+      - name: Check that a PDF image renders
+        # Qt's PDF image plugin fails silently, so look at the pixels.
+        timeout-minutes: 10
+        run: |
+          & scripts\check-pdf-image.ps1 -Program windows\LibreCAD.exe
+        shell: pwsh
 
       - name: Rename installer
         run: |
@@ -372,7 +443,7 @@ jobs:
 
       - name: Upload artifact
         id: artifact-upload-step
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: win64Assets
           path: LibreCAD*.exe
@@ -380,9 +451,10 @@ jobs:
 
       - name: Package MSIX
         id: package-msix
-        # A failed Store package must not hold back the installers on master;
-        # nothing is uploaded, so PackageWindowsMsix fails for want of the
-        # artifact instead.  It takes under a minute; the limit turns a hang
+        # A push's failed Store package must not hold back the installers on
+        # master; its skipped upload makes PackageWindowsMsix fail for the
+        # missing artifact instead. On PRs, failures block the MSIX check.
+        # It takes under a minute; the limit turns a hang
         # into a failure, which continue-on-error absorbs, not a cancellation.
         continue-on-error: ${{ github.event_name == 'push' }}
         timeout-minutes: 10
@@ -431,7 +503,7 @@ jobs:
         if: steps.package-msix.outcome == 'success'
         continue-on-error: ${{ github.event_name == 'push' }}
         timeout-minutes: 10
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: win64Msix
           path: msix-output/*.msix*
@@ -439,27 +511,31 @@ jobs:
           retention-days: 2
 
   BuildWindowsARM64:
+    needs: [DetectMsixChanges]
+    if: github.event_name == 'push' || needs.DetectMsixChanges.outputs.arm64_changed == 'true'
     runs-on: windows-11-vs2026-arm
     outputs:
       output1: ${{ steps.artifact-upload-step.outputs.artifact-id }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@main
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Qt6
-        uses: jurplel/install-qt-action@v4
+        uses: jurplel/install-qt-action@v4.5.0
         with:
           version: '6.9.*'
           host: 'windows_arm64'
           arch: 'win64_msvc2022_arm64'
           target: 'desktop'
           tools-only: 'false'
+          # Qt ships no PDF module for Windows ARM64.
           modules: 'qt5compat qtimageformats qtshadertools'
 
       - name: (3) Add MSBuild to PATH
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@v2.0.0
         with:
           msbuild-architecture: arm64
 
@@ -557,32 +633,18 @@ jobs:
 
       - name: Upload artifact
         id: artifact-upload-step
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: winARM64Assets
           path: LibreCAD*.exe
           retention-days: 2
 
-      - name: Detect MSIX changes
-        # A pull request checks the MSIX only when it changes what goes into
-        # it, so that other pull requests keep the checks they had.
-        id: msix-changes
-        if: github.event_name == 'pull_request'
-        run: |
-          # The checkout is the merge commit; its first parent is the base.
-          $files = git diff --name-only HEAD^1 HEAD
-          if ($LASTEXITCODE -ne 0 -or ($files | Select-String -Pattern '^(\.github/workflows/build-all\.yml|scripts/build-msix[^/]*\.ps1|scripts/msix/|licenses/|LICENSE$)' -Quiet)) {
-            Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'changed=true'
-          }
-          exit 0
-        shell: pwsh
-
       - name: Package MSIX
         id: package-msix
-        if: github.event_name == 'push' || steps.msix-changes.outputs.changed == 'true'
-        # A failed Store package must not hold back the installers on master;
-        # nothing is uploaded, so PackageWindowsMsix fails for want of the
-        # artifact instead.  It takes under a minute; the limit turns a hang
+        # A push's failed Store package must not hold back the installers on
+        # master; its skipped upload makes PackageWindowsMsix fail for the
+        # missing artifact instead. On PRs, failures block the MSIX check.
+        # It takes under a minute; the limit turns a hang
         # into a failure, which continue-on-error absorbs, not a cancellation.
         continue-on-error: ${{ github.event_name == 'push' }}
         timeout-minutes: 10
@@ -628,12 +690,11 @@ jobs:
         shell: pwsh
 
       - name: Upload MSIX artifact
-        # Only pushes bundle the packages for the Store; on a pull request the
-        # package is a check and adds no artifact.
-        if: steps.package-msix.outcome == 'success' && github.event_name == 'push'
-        continue-on-error: true
+        # The PR bundle check needs this package; upload errors must fail PRs.
+        if: steps.package-msix.outcome == 'success'
+        continue-on-error: ${{ github.event_name == 'push' }}
         timeout-minutes: 10
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: winARM64Msix
           path: msix-output/*.msix*
@@ -641,23 +702,25 @@ jobs:
           retention-days: 2
 
   PackageWindowsMsix:
-    if: github.event_name == 'push'
-    needs: [BuildWindows64, BuildWindowsARM64]
+    needs: [DetectMsixChanges, BuildWindows64, BuildWindowsARM64]
+    if: github.event_name == 'push' || needs.DetectMsixChanges.outputs.msix_changed == 'true'
     # x64, because the smoke test registers and runs the x64 package.
     # MakeAppx bundles any architecture.
     runs-on: windows-2022
     steps:
       - name: Checkout code
-        uses: actions/checkout@main
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Download x64 package
-        uses: actions/download-artifact@main
+        uses: actions/download-artifact@v8.0.2
         with:
           name: win64Msix
           path: msix-x64
 
       - name: Download arm64 package
-        uses: actions/download-artifact@main
+        uses: actions/download-artifact@v8.0.2
         with:
           name: winARM64Msix
           path: msix-arm64
@@ -761,8 +824,8 @@ jobs:
         continue-on-error: true
 
       - name: Upload App Certification Kit report
-        if: always()
-        uses: actions/upload-artifact@main
+        if: always() && github.event_name == 'push'
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: winMsixWackReport
           path: wack/wack-report.xml
@@ -770,7 +833,8 @@ jobs:
           retention-days: 30
 
       - name: Upload MSIX bundle
-        uses: actions/upload-artifact@main
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: winMsixBundle
           # The .msixupload holds the .msixbundle; uploading both would store
@@ -787,7 +851,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@main
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
@@ -858,7 +922,7 @@ jobs:
           EOF
 
       - name: Fetch artifacts
-        uses: actions/download-artifact@main
+        uses: actions/download-artifact@v8.0.2
         with:
           # The installers only; the MSIX packages are not published here.
           pattern: '*Assets*'
@@ -874,7 +938,7 @@ jobs:
 
       - name: Upload latest pre-release
         if: steps.head.outputs.publish == 'true'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v2.6.2
         with:
           name: ${{ steps.release_metadata.outputs.release_name }}
           tag_name: ${{ steps.release_metadata.outputs.release_tag }}

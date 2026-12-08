@@ -153,26 +153,33 @@ public:
     }
     unsigned countLayers() const {return m_layerList.count();}
     RS_Layer* layerAt(const unsigned i) const {return m_layerList.at(i);}
-    void activateLayer(const QString& name, const bool notify = false) {m_layerList.activate(name, notify);}
-    void activateLayer(RS_Layer* layer, const bool notify = false) {m_layerList.activate(layer, notify);}
+    // RS_LayerList::activate() says which layers can be made current
+    bool activateLayer(const QString& name, const bool notify = false) {return m_layerList.activate(name, notify);}
+    bool activateLayer(RS_Layer* layer, const bool notify = false) {return m_layerList.activate(layer, notify);}
+    bool activateChosenLayer(const QString& name);
+    bool activateChosenLayer(RS_Layer* layer);
+    /// makes the drawing's saved current layer current, hidden or not; a locked one gives way to another layer
+    void restoreActiveLayer(RS_Layer* layer) {m_layerList.restoreActive(layer);}
     RS_Layer* getActiveLayer() const {return m_layerList.getActive();}
     virtual void addLayer(RS_Layer* layer) {m_layerList.add(layer);}
-    void removeLayer(RS_Layer* layer);
+    bool removeLayer(RS_Layer* layer);
+    bool removeChosenLayer(RS_Layer* layer);
     void editLayer(RS_Layer* layer, const RS_Layer& source) {m_layerList.edit(layer, source);}
     RS_Layer* findLayer(const QString& name) {return m_layerList.find(name);}
     void toggleLayer(const QString& name);
     void toggleLayer(RS_Layer* layer);
-    void toggleLayerLock(RS_Layer* layer) {m_layerList.toggleLock(layer); validateSelection();}
+    // locking the current layer makes another layer current, or is not done: see RS_LayerList::CurrentLayerLock
+    void toggleLayerLock(RS_Layer* layer);
     void toggleLayerPrint(RS_Layer* layer) {m_layerList.togglePrint(layer);}
     void toggleLayerConstruction(RS_Layer* layer) {m_layerList.toggleConstruction(layer);}
     void freezeAllLayers(bool freeze);
-    void lockAllLayers(const bool lock) {m_layerList.lockAll(lock);validateSelection();}
-    void toggleLockLayers(const QList<RS_Layer*>& layers){m_layerList.toggleLockMulti(layers);validateSelection();}
+    void lockAllLayers(bool lock);
+    void toggleLockLayers(const QList<RS_Layer*>& layers);
     void togglePrintLayers(const QList<RS_Layer*>& layers){m_layerList.togglePrintMulti(layers);validateSelection();}
     void toggleConstructionLayers(const QList<RS_Layer*>& layers){m_layerList.toggleConstructionMulti(layers);validateSelection();}
     void toggleFreezeLayers(const QList<RS_Layer*>& layers);
     void setFreezeLayers(const QList<RS_Layer*>& layersEnable, const QList<RS_Layer*>& layersDisable);
-    void setLockLayers(const QList<RS_Layer*>& layersToUnlock, const QList<RS_Layer*>& layersToLock){m_layerList.setLockMulti(layersToUnlock, layersToLock);validateSelection();}
+    void setLockLayers(const QList<RS_Layer*>& layersToUnlock, const QList<RS_Layer*>& layersToLock);
     void setPrintLayers(const QList<RS_Layer*>& layersNoPrint, const QList<RS_Layer*>& layersPrint){m_layerList.setPrintMulti(layersNoPrint, layersPrint);validateSelection();}
     void setConstructionLayers(const QList<RS_Layer*>& layersNoConstruction, const QList<RS_Layer*>& layersConstruction){m_layerList.setConstructionMulti(layersNoConstruction, layersConstruction);validateSelection();}
 
@@ -186,7 +193,25 @@ public:
     unsigned countLineTypes() const {return m_lineTypeList.count();}
     LC_LineType* lineTypeAt(const unsigned i) const {return m_lineTypeList.at(i);}
     LC_LineType* addLineType(LC_LineType* lineType) {return m_lineTypeList.add(lineType);}
+    bool removeLineType(const QString& name) {return m_lineTypeList.remove(name);}
+    bool renameLineType(const QString& oldName, const QString& newName) {
+        return m_lineTypeList.rename(oldName, newName);
+    }
+    bool isLineTypeRemoved(const QString& name) const {
+        return m_lineTypeList.isRemoved(name);
+    }
     LC_LineType* findLineType(const QString& name) const {return m_lineTypeList.find(name);}
+    /// Replaces an existing entry's definition, keeping its spelling and flags.
+    bool redefineLineType(const QString& name, const std::vector<double>& pattern,
+                          const QString& description, bool replacePattern = true) {
+        return m_lineTypeList.redefine(name, pattern, description, replacePattern);
+    }
+    /// Takes the definition of a line type that arrives with a pen, as a paste
+    /// takes those of the entities it brings: a copy when the table has no
+    /// entry of that name, the dashes when its entry has none. The drawing is
+    /// not marked modified: the user has not edited it.
+    LC_LineType* adoptLineType(const LC_LineType& entry);
+    const LC_LineTypeList& getLineTypeList() const {return m_lineTypeList;}
     void mergeLineTypes(const RS_Graphic& source) {m_lineTypeList.merge(source.m_lineTypeList);}
     /// every line type name the drawing gives as a string, each once
     std::vector<QString> referencedLineTypeNames() const;
@@ -365,11 +390,14 @@ public:
     void updateFallbackDimStyle(const LC_DimStyle* fromStyle);
     void replaceDimStylesList(const QString& defaultStyleName, const QList<LC_DimStyle*>& styles);
     void validateSelection() const {m_selectedSet->cleanup();}
+    void reportLockUnavailable() const;
 protected:
     void fireGraphicModified(bool modified) const;
 private:
     /** Rebuild INSERT visibility and refresh cached drawing state after layer changes. */
     void refreshLayerVisibility();
+    /** Says on the command line what locking layers did to the current layer. */
+    void reportCurrentLayerLock(const RS_LayerList::CurrentLayerLock& outcome) const;
     /** Rebuild derived INSERT children after block visibility changes. */
     void refreshBlockVisibility();
 

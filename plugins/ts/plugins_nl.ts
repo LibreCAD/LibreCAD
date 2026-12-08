@@ -71,15 +71,6 @@ Ok to accept and start alignment.</source>
         <translation>Klik op de opties om in of uit te schakelen. Klik op &apos;OK&apos; om te accepteren en de uitlijning te starten.</translation>
     </message>
     <message>
-        <source>If &apos;Keep original objects&apos; is checked,
-Align will copy rather than move the selected objects.
-If &apos;Specify base points first&apos; is checked,
-Align will prompt for the alignment points in the order
-first base, second base, first target, second target.</source>
-        <translation type="vanished">Als &apos;Originele objecten behouden&apos; is aangevinkt, kopieert Uitlijnen de geselecteerde objecten in plaats van ze te verplaatsen.
-Als &apos;Eerst basispunten specificeren&apos; is aangevinkt, vraagt Uitlijnen om de uitlijningspunten in de volgende volgorde: eerst basispunt, tweede basispunt, eerste doel, tweede doel.</translation>
-    </message>
-    <message>
         <location filename="../align/align.cpp" line="79"/>
         <source>first base point:</source>
         <translation>Eerste basis punt:</translation>
@@ -176,7 +167,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="78"/>
         <source>Line type</source>
-        <translation>Lijn type</translation>
+        <translation>Lijntype</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="79"/>
@@ -241,7 +232,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <location filename="../list/list.cpp" line="133"/>
         <location filename="../list/list.cpp" line="143"/>
         <source>center point</source>
-        <translation>center punt</translation>
+        <translation>middelpunt</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="123"/>
@@ -298,7 +289,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="170"/>
         <source>SOLID</source>
-        <translation>VOLLEDIG</translation>
+        <translation>SOLID</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="174"/>
@@ -398,7 +389,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="241"/>
         <source>DIMLEADER</source>
-        <translation>DIMLEIDER</translation>
+        <translation>DIMLEADER</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="244"/>
@@ -1027,7 +1018,7 @@ markeringen op te tekenen.</translation>
     <message>
         <location filename="../gear/gear.cpp" line="125"/>
         <source>Draw pitch circle?</source>
-        <translation>Tandheboommiddenlijn tekenen?</translation>
+        <translation>Steekcirkel tekenen?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="126"/>
@@ -1037,7 +1028,7 @@ markeringen op te tekenen.</translation>
     <message>
         <location filename="../gear/gear.cpp" line="127"/>
         <source>Draw root circle?</source>
-        <translation>Teken de cirkel van de wortel?</translation>
+        <translation>Teken de voetcirkel?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="128"/>

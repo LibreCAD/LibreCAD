@@ -40,6 +40,26 @@ struct LC_LineType {
     enum class Origin : unsigned char { BuiltIn, Imported };
     Origin origin = Origin::Imported;
     bool hasImportedRecord = false; // an archived DRW_LType backs this entry
+    bool definitionReplaced = false; // supersedes the archived definition in full
+
+    /// Why an application may not give a line type a name.
+    enum class NameCheck : unsigned char {
+        Ok,
+        Empty,
+        TooLong,
+        ControlCharacter,
+        ReservedCharacter,
+    };
+    /// Checks a name a dialog or a line type file gives a line type: something
+    /// left after trimming, at most 255 characters, no control character
+    /// (QChar::Other_Control: C0, DEL and C1) and none of < > / \ " : ; ? * | , = `.
+    /// A name read from a drawing is not checked: there the file is the authority.
+    static NameCheck checkName(const QString& name);
+    static bool isValidName(const QString& name);
+
+    /// whether an R12 symbol table can hold the name: 1 to 31 ASCII letters,
+    /// digits, $, - and _, spaces included in the count
+    static bool fitsR12Name(const QString& name);
 
     /// what two spellings of one line type share: trimmed, NFC, ASCII upper case
     QString key() const;

@@ -71,15 +71,6 @@ Ok to accept and start alignment.</source>
         <translation>Klikněte na možnosti pro nastavení/zrušení, potvrďte pro přijetí a spuštění zarovnání.</translation>
     </message>
     <message>
-        <source>If &apos;Keep original objects&apos; is checked,
-Align will copy rather than move the selected objects.
-If &apos;Specify base points first&apos; is checked,
-Align will prompt for the alignment points in the order
-first base, second base, first target, second target.</source>
-        <translation type="vanished">Pokud je zaškrtnuto políčko „Zachovat původní objekty“, nástroj Zarovnat bude vybrané objekty kopírovat, nikoli přesouvat.
-Pokud je zaškrtnuto políčko „Nejprve určit základní body“, nástroj Zarovnat bude vyžadovat zadání zarovnávacích bodů v pořadí: první základní bod, druhý základní bod, první cílový bod, druhý cílový bod.</translation>
-    </message>
-    <message>
         <location filename="../align/align.cpp" line="79"/>
         <source>first base point:</source>
         <translation>První základní bod:</translation>
@@ -181,7 +172,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="78"/>
         <source>Line type</source>
-        <translation>Druh čáry</translation>
+        <translation>Typ čáry</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="79"/>
@@ -308,7 +299,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="174"/>
         <source>MTEXT</source>
-        <translation>VTEXT</translation>
+        <translation>VÍCEŘÁDKOVÝ TEXT</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="177"/>
@@ -318,12 +309,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="181"/>
         <source>TEXTCONTENT</source>
-        <translation>TEXTCONTENT</translation>
+        <translation>OBSAH TEXTU</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="184"/>
         <source>INSERT</source>
-        <translation>VLOŽENÉ</translation>
+        <translation>REFERENCE BLOKU</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="187"/>
@@ -388,17 +379,17 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="232"/>
         <source>SPLINE</source>
-        <translation>SPLAJNA</translation>
+        <translation>SPLAJN</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="235"/>
         <source>SPLINEPOINTS</source>
-        <translation>BODY SPLAJNY</translation>
+        <translation>SPLAJN PŘES BODY</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="238"/>
         <source>HATCH</source>
-        <translation>ŠRAFA</translation>
+        <translation>ŠRAFY</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="241"/>
@@ -413,7 +404,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="247"/>
         <source>DIMLINEAR</source>
-        <translation>PŘÍMÁ KÓTA</translation>
+        <translation>LINEÁRNÍ KÓTA</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="250"/>
@@ -701,7 +692,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/divide.cpp" line="439"/>
         <source>Empty Entity</source>
-        <translation>Prázdná entita</translation>
+        <translation>Prázdný prvek</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="447"/>
@@ -716,7 +707,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/divide.cpp" line="455"/>
         <source>Layer</source>
-        <translation>Vrstva</translation>
+        <translation>Hladina</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="457"/>
@@ -800,7 +791,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/divide.cpp" line="513"/>
         <source>CIRCLE</source>
-        <translation>KRUH</translation>
+        <translation>KRUŽNICE</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="519"/>
@@ -815,7 +806,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/divide.cpp" line="525"/>
         <source>POLYLINE</source>
-        <translation>POLYLINKA</translation>
+        <translation>KŘIVKA</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="526"/>
@@ -858,7 +849,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="68"/>
         <source>Layers</source>
-        <translation>Vrstvy</translation>
+        <translation>Hladiny</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="74"/>
@@ -913,7 +904,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../divide/dividedlg.cpp" line="245"/>
         <source>&lt;i&gt;&quot;New&quot;&lt;/i&gt;&lt;br&gt;Enter name&lt;br&gt;for a new layer&lt;br&gt;(if required?) to&lt;br&gt;draw ticks on.</source>
-        <translation>&lt;i&gt;&quot;Nový&quot;&lt;/i&gt;&lt;br&gt;Zadejte název nové vrstvy (volitelné), na kterou se budou kreslit čárky.</translation>
+        <translation>&lt;i&gt;&quot;Nový&quot;&lt;/i&gt;&lt;br&gt;Zadejte název nové hladiny (volitelné), do které se budou kreslit čárky.</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="250"/>
@@ -1014,7 +1005,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="123"/>
         <source>Use layers?</source>
-        <translation>Použít vrstvy?</translation>
+        <translation>Použít hladiny?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="124"/>

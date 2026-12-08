@@ -71,15 +71,6 @@ Ok to accept and start alignment.</source>
         <translation>Klicka på alternativen för att ställa in/ta bort, OK för att acceptera och starta justeringen.</translation>
     </message>
     <message>
-        <source>If &apos;Keep original objects&apos; is checked,
-Align will copy rather than move the selected objects.
-If &apos;Specify base points first&apos; is checked,
-Align will prompt for the alignment points in the order
-first base, second base, first target, second target.</source>
-        <translation type="vanished">Om &quot;Behåll ursprungliga objekt&quot; är markerat kommer Justera att kopiera snarare än att flytta de valda objekten.
-Om &quot;Ange baspunkter först&quot; är markerat kommer Justera att fråga efter justeringspunkterna i ordningen: först baspunkt, andra baspunkt, första målpunkt, andra målpunkt.</translation>
-    </message>
-    <message>
         <location filename="../align/align.cpp" line="79"/>
         <source>first base point:</source>
         <translation>första baspunkten:</translation>
@@ -607,12 +598,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="307"/>
         <source>Point 3D layer is empty</source>
-        <translation>3D-punktskiktet är tomt</translation>
+        <translation>3D-punktlagret är tomt</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="310"/>
         <source>Point elevation layer is empty</source>
-        <translation>Punkthöjdskiktet är tomt</translation>
+        <translation>Punkthöjdslagret är tomt</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="311"/>
@@ -696,7 +687,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/divide.cpp" line="439"/>
         <source>Empty Entity</source>
-        <translation>Tom enhet</translation>
+        <translation>Tom entitet</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="447"/>
@@ -762,12 +753,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/divide.cpp" line="489"/>
         <source>Inc.</source>
-        <translation>translation 1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="494"/>
         <source>ARC</source>
-        <translation>translation 2</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="495"/>

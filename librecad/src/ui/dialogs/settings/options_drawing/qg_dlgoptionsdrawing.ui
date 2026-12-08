@@ -2002,6 +2002,135 @@
        </item>
       </layout>
      </widget>
+     <widget class="QWidget" name="tabLineTypes">
+      <attribute name="title">
+       <string>&amp;Line Types</string>
+      </attribute>
+      <layout class="QGridLayout" name="lineTypesLayout">
+       <item row="0" column="0">
+        <layout class="QHBoxLayout" name="loadButtonsLayout">
+         <item>
+          <widget class="QToolButton" name="tbNew">
+           <property name="toolTip">
+            <string>New line type</string>
+           </property>
+           <property name="text">
+            <string>New line type</string>
+           </property>
+           <property name="icon">
+            <iconset resource="../../../../../res/icons/icons.qrc">
+             <normaloff>:/icons/add.lci</normaloff>:/icons/add.lci</iconset>
+           </property>
+           <property name="autoRaise">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QToolButton" name="tbEdit">
+           <property name="toolTip">
+            <string>Edit line type</string>
+           </property>
+           <property name="text">
+            <string>Edit line type</string>
+           </property>
+           <property name="icon">
+            <iconset resource="../../../../../res/icons/icons.qrc">
+             <normaloff>:/icons/attributes.lci</normaloff>:/icons/attributes.lci</iconset>
+           </property>
+           <property name="autoRaise">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QToolButton" name="tbExport">
+           <property name="toolTip">
+            <string>Export line types to a file</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="../../../../../res/icons/icons.qrc">
+             <normaloff>:/icons/export.lci</normaloff>:/icons/export.lci</iconset>
+           </property>
+           <property name="autoRaise">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QToolButton" name="tbLoad">
+           <property name="toolTip">
+            <string>Load line types from a file</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="../../../../../res/icons/icons.qrc">
+             <normaloff>:/icons/import.lci</normaloff>:/icons/import.lci</iconset>
+           </property>
+           <property name="autoRaise">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="loadButtonsSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item row="1" column="0">
+        <widget class="QTreeWidget" name="twLineTypes">
+         <property name="uniformRowHeights">
+          <bool>true</bool>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <property name="editTriggers">
+          <set>QAbstractItemView::NoEditTriggers</set>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>96</width>
+           <height>14</height>
+          </size>
+         </property>
+         <attribute name="headerStretchLastSection">
+          <bool>true</bool>
+         </attribute>
+         <column>
+          <property name="text">
+           <string>Line Type</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Appearance</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Description</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+      </layout>
+     </widget>
      <widget class="QWidget" name="tabSplines">
       <attribute name="title">
        <string>&amp;Splines and Lines</string>

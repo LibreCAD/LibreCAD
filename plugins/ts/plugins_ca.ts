@@ -73,15 +73,6 @@ Ok to accept and start alignment.</source>
         <translation>Feu clic a les opcions per activar/desactivar, feu clic a Acceptar per acceptar i iniciar l&apos;alineació.</translation>
     </message>
     <message>
-        <source>If &apos;Keep original objects&apos; is checked,
-Align will copy rather than move the selected objects.
-If &apos;Specify base points first&apos; is checked,
-Align will prompt for the alignment points in the order
-first base, second base, first target, second target.</source>
-        <translation type="vanished">Si està marcada l&apos;opció &apos;Conserva els objectes originals&apos;, la funció &apos;Alinea&apos; copiarà en lloc de moure els objectes seleccionats.
-Si està marcada l&apos;opció &apos;Especifica els punts base primer&apos;, la funció &apos;Alinea&apos; sol·licitarà els punts d&apos;alineació en l&apos;ordre següent: primer punt base, segon punt base, primer punt objectiu, segon punt objectiu.</translation>
-    </message>
-    <message>
         <location filename="../align/align.cpp" line="79"/>
         <source>first base point:</source>
         <translation>primer punt d&apos;origen:</translation>
@@ -320,7 +311,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="184"/>
         <source>INSERT</source>
-        <translation>INSEREIX</translation>
+        <translation>INSERCIÓ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="187"/>
@@ -395,12 +386,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="238"/>
         <source>HATCH</source>
-        <translation>RATLLAT</translation>
+        <translation>OMBREJAT</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="241"/>
         <source>DIMLEADER</source>
-        <translation>Cota guia</translation>
+        <translation>Línia de referència</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="244"/>
@@ -1016,7 +1007,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="124"/>
         <source>Draw addendum circle?</source>
-        <translation>Dibuixar el cercle addicional?</translation>
+        <translation>Dibuixar el cercle de cap?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="125"/>
@@ -1205,7 +1196,7 @@ anti-clockwise.</source>
         <location filename="../plotequation/plot.cpp" line="30"/>
         <location filename="../plotequation/plot.cpp" line="37"/>
         <source>Plot plugin</source>
-        <translation>Connector d&apos;impressió</translation>
+        <translation>Connector de traçat d&apos;equacions</translation>
     </message>
     <message>
         <location filename="../plotequation/plot.cpp" line="38"/>

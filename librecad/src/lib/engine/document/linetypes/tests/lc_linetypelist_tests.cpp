@@ -36,6 +36,7 @@
 
 #include <QDateTime>
 #include <QString>
+#include <QStringList>
 
 #include "lc_filtertestsupport.h"
 #include "lc_linetype.h"
@@ -187,6 +188,22 @@ TEST_CASE("LC_LineTypeNames::builtinMetrics lists the 35 rows of writeLTypes()' 
         CHECK_FALSE(rows[i].pattern.empty());
         CHECK(rows[i].length > 0.0);
     }
+}
+
+TEST_CASE("LC_LineTypeList::namesOutsideR12 lists the names an R12 symbol table cannot hold",
+          "[linetype][list][name]") {
+    LC_LineTypeList list;
+    CHECK(list.namesOutsideR12().isEmpty());
+
+    REQUIRE(list.add(makeRecord(QStringLiteral("VENDOR_TAB"), {10.0, -5.0})) != nullptr);
+    REQUIRE(list.add(makeRecord(QStringLiteral("Vendor tab"), {2.0, -2.0})) != nullptr);
+    const QString tooLong(40, QChar(u'A'));
+    REQUIRE(list.add(makeRecord(tooLong, {1.0, -1.0})) != nullptr);
+
+    const QStringList names = list.namesOutsideR12();
+    REQUIRE(names.size() == 2);
+    CHECK(names[0] == QStringLiteral("Vendor tab"));
+    CHECK(names[1] == tooLong);
 }
 
 TEST_CASE("LC_LineTypeList::find resolves a name by its folded key",
@@ -362,6 +379,80 @@ TEST_CASE("LC_LineTypeList::add on a built-in: dashes replace the seed, a name-o
         CHECK(list.count() == 35);
         CHECK(byBlock->name == "ByBlock");
         CHECK_FALSE(byBlock->hasImportedRecord);
+    }
+}
+
+TEST_CASE("LC_LineTypeList::patternMatchesSeed compares the canonical dashes with the seed",
+          "[linetype][list][seed]") {
+    SECTION("a built-in's own values match") {
+        LC_LineType entry(QStringLiteral("HIDDEN"));
+        entry.pattern = {6.35, -3.175};
+        CHECK(LC_LineTypeList::patternMatchesSeed(entry));
+    }
+    SECTION("a redefinition does not") {
+        LC_LineType entry(QStringLiteral("HIDDEN"));
+        entry.pattern = {64.0, -32.0};
+        CHECK_FALSE(LC_LineTypeList::patternMatchesSeed(entry));
+    }
+    SECTION("values that differ in the twelfth decimal still match") {
+        LC_LineType entry(QStringLiteral("DASHED"));
+        entry.pattern = {12.7 + 1e-12, -6.35 - 1e-12};
+        CHECK(LC_LineTypeList::patternMatchesSeed(entry));
+    }
+    SECTION("a vendor name has no seed") {
+        LC_LineType entry(QStringLiteral("VENDOR_TAB"));
+        entry.pattern = {10.0, -5.0};
+        CHECK_FALSE(LC_LineTypeList::patternMatchesSeed(entry));
+    }
+    SECTION("a name-only record has no dashes") {
+        LC_LineType entry(QStringLiteral("HIDDEN"));
+        CHECK_FALSE(LC_LineTypeList::patternMatchesSeed(entry));
+    }
+    SECTION("a line type without dashes has no seed to match") {
+        LC_LineType entry(QStringLiteral("BYLAYER"));
+        entry.pattern = {5.0, -5.0};
+        CHECK_FALSE(LC_LineTypeList::patternMatchesSeed(entry));
+    }
+    SECTION("an alias compares with the seed of the enum it names") {
+        LC_LineType entry(QStringLiteral("ACAD_ISO02W100"));
+        entry.pattern = {12.7, -6.35};
+        CHECK(LC_LineTypeList::patternMatchesSeed(entry));
+        entry.pattern = {5.0, -5.0};
+        CHECK_FALSE(LC_LineTypeList::patternMatchesSeed(entry));
+    }
+}
+
+TEST_CASE("An entry redefines a built-in only with other dashes",
+          "[linetype][list][seed]") {
+    SECTION("an untouched seed does not") {
+        LC_LineTypeList list;
+        const LC_LineType* dashed = list.find(QStringLiteral("DASHED"));
+        REQUIRE(dashed != nullptr);
+        CHECK_FALSE(LC_LineTypeList::redefinesBuiltIn(*dashed));
+    }
+    SECTION("a vendor name does not") {
+        LC_LineType entry(QStringLiteral("VENDOR_TAB"));
+        entry.pattern = {10.0, -5.0};
+        CHECK_FALSE(LC_LineTypeList::redefinesBuiltIn(entry));
+    }
+    SECTION("a built-in record without dashes does not") {
+        LC_LineType entry(QStringLiteral("DASHED"));
+        CHECK_FALSE(LC_LineTypeList::redefinesBuiltIn(entry));
+    }
+    SECTION("dashes on CONTINUOUS do not") {
+        LC_LineType entry(QStringLiteral("CONTINUOUS"));
+        entry.pattern = {10.0, -5.0};
+        CHECK_FALSE(LC_LineTypeList::redefinesBuiltIn(entry));
+    }
+    SECTION("other dashes on DASHED do") {
+        LC_LineType entry(QStringLiteral("DASHED"));
+        entry.pattern = {64.0, -32.0};
+        CHECK(LC_LineTypeList::redefinesBuiltIn(entry));
+    }
+    SECTION("other dashes on HIDDEN do") {
+        LC_LineType entry(QStringLiteral("HIDDEN"));
+        entry.pattern = {64.0, -32.0};
+        CHECK(LC_LineTypeList::redefinesBuiltIn(entry));
     }
 }
 
@@ -713,4 +804,291 @@ TEST_CASE("LC_LineTypeList::merge by name copies the definitions the names find"
     destination.merge(source, {});
     CHECK_FALSE(destination.isModified());
     CHECK(destination.count() == 38);
+}
+
+TEST_CASE("LC_LineTypeList::remove deletes an entry and refuses a name it lacks",
+          "[linetype][list][remove]") {
+    int live = 0;
+    {
+        LC_LineTypeList list;
+        auto* vendor = new CountedLineType(QStringLiteral("VENDOR_TAB"), live);
+        vendor->pattern = {10.0, -5.0};
+        REQUIRE(list.add(vendor) == vendor);
+        REQUIRE(live == 1);
+        list.setModified(false);
+
+        CHECK(list.remove(QStringLiteral(" vendor_tab ")));
+        CHECK(list.find(QStringLiteral("VENDOR_TAB")) == nullptr);
+        CHECK(live == 0);
+        CHECK(list.isModified());
+        CHECK(list.isRemoved(QStringLiteral("VENDOR_TAB")));
+
+        list.setModified(false);
+        CHECK_FALSE(list.remove(QStringLiteral("VENDOR_TAB")));
+        CHECK_FALSE(list.remove(QStringLiteral("VENDOR_MISSING")));
+        CHECK_FALSE(list.isModified());
+        CHECK(list.count() == 35);
+    }
+    CHECK(live == 0);
+}
+
+TEST_CASE("LC_LineTypeList::remove refuses a built-in name",
+          "[linetype][list][remove]") {
+    LC_LineTypeList list;
+    list.setModified(false);
+    for (const char* name : {"DASHED", "dashed", "BYLAYER", "ByBlock", "CONTINUOUS"}) {
+        INFO("name " << name);
+        CHECK_FALSE(list.remove(QString::fromUtf8(name)));
+    }
+    CHECK(list.count() == 35);
+    CHECK_FALSE(list.isModified());
+    CHECK_FALSE(list.isRemoved(QStringLiteral("DASHED")));
+}
+
+TEST_CASE("LC_LineTypeList::rename renames an entry and records the old key",
+          "[linetype][list][rename]") {
+    LC_LineTypeList list;
+    auto* vendor = makeRecord(QStringLiteral("VENDOR_TAB"), {10.0, -5.0},
+                              QStringLiteral("Tab marks"));
+    REQUIRE(list.add(vendor) == vendor);
+    list.setModified(false);
+
+    CHECK(list.rename(QStringLiteral(" vendor_tab "), QStringLiteral(" VENDOR_LONG ")));
+    CHECK(vendor->name == "VENDOR_LONG");
+    CHECK(vendor->pattern == std::vector<double>{10.0, -5.0});
+    CHECK(vendor->description == "Tab marks");
+    CHECK_FALSE(vendor->hasImportedRecord);
+    CHECK(list.isModified());
+    CHECK(list.find(QStringLiteral("VENDOR_TAB")) == nullptr);
+    CHECK(list.find(QStringLiteral("VENDOR_LONG")) == vendor);
+    CHECK(list.isRemoved(QStringLiteral("VENDOR_TAB")));
+    CHECK_FALSE(list.isRemoved(QStringLiteral("VENDOR_LONG")));
+    CHECK(list.count() == 36);
+}
+
+TEST_CASE("LC_LineTypeList::rename refuses a name it may not take",
+          "[linetype][list][rename]") {
+    LC_LineTypeList list;
+    auto* vendor = makeRecord(QStringLiteral("VENDOR_TAB"), {10.0, -5.0});
+    auto* other = makeRecord(QStringLiteral("VENDOR_OTHER"), {2.0, -2.0});
+    REQUIRE(list.add(vendor) == vendor);
+    REQUIRE(list.add(other) == other);
+    list.setModified(false);
+
+    CHECK_FALSE(list.rename(QStringLiteral("VENDOR_MISSING"), QStringLiteral("VENDOR_LONG")));
+    CHECK_FALSE(list.rename(QStringLiteral("DASHED"), QStringLiteral("VENDOR_LONG")));
+    CHECK_FALSE(list.rename(QStringLiteral("VENDOR_TAB"), QStringLiteral("HIDDEN")));
+    CHECK_FALSE(list.rename(QStringLiteral("VENDOR_TAB"), QString()));
+    CHECK_FALSE(list.rename(QStringLiteral("VENDOR_TAB"), QStringLiteral("VENDOR:TAB")));
+    CHECK_FALSE(list.rename(QStringLiteral("VENDOR_TAB"), QStringLiteral("vendor_other")));
+    CHECK_FALSE(list.rename(QStringLiteral("VENDOR_TAB"), QStringLiteral("vendor_tab")));
+    CHECK_FALSE(list.rename(QStringLiteral("VENDOR_TAB"), QStringLiteral(" VENDOR_TAB ")));
+    CHECK(vendor->name == "VENDOR_TAB");
+    CHECK(vendor->hasImportedRecord);
+    CHECK_FALSE(list.isModified());
+    CHECK_FALSE(list.isRemoved(QStringLiteral("VENDOR_TAB")));
+    CHECK(list.count() == 37);
+}
+
+TEST_CASE("LC_LineTypeList::isRemoved follows a new entry and clear",
+          "[linetype][list][remove]") {
+    LC_LineTypeList list;
+    REQUIRE(list.add(makeRecord(QStringLiteral("VENDOR_TAB"), {10.0, -5.0})) != nullptr);
+    REQUIRE(list.remove(QStringLiteral("VENDOR_TAB")));
+    CHECK(list.isRemoved(QStringLiteral(" vendor_tab ")));
+    // A name removed and created again is the table's.
+    LC_LineType* again = list.add(makeRecord(QStringLiteral("VENDOR_TAB"), {20.0, -10.0}));
+    REQUIRE(again != nullptr);
+    CHECK_FALSE(list.isRemoved(QStringLiteral("VENDOR_TAB")));
+    // A rename records the old key only.
+    REQUIRE(list.rename(QStringLiteral("VENDOR_TAB"), QStringLiteral("VENDOR_LONG")));
+    CHECK(list.isRemoved(QStringLiteral("VENDOR_TAB")));
+    CHECK_FALSE(list.isRemoved(QStringLiteral("VENDOR_LONG")));
+    // clear() is a clean document.
+    list.clear();
+    CHECK_FALSE(list.isRemoved(QStringLiteral("VENDOR_TAB")));
+    CHECK_FALSE(list.isRemoved(QStringLiteral("VENDOR_LONG")));
+    CHECK(list.count() == 35);
+}
+
+TEST_CASE("LC_LineTypeList::merge of one entry brings its dashes",
+          "[linetype][list][merge]") {
+    LC_LineTypeList list;
+    list.setModified(false);
+    const unsigned builtins = list.count();
+
+    // A name the list lacks gains a copy, with no record of this drawing.
+    LC_LineType incoming(QStringLiteral("VENDOR_TAB"));
+    incoming.description = QStringLiteral("Tabulated");
+    incoming.pattern = {10.0, -5.0};
+    list.merge(incoming);
+    CHECK(list.count() == builtins + 1);
+    CHECK(list.isModified());
+    const LC_LineType* copy = list.find(QStringLiteral("VENDOR_TAB"));
+    REQUIRE(copy != nullptr);
+    CHECK(copy != &incoming);
+    CHECK(copy->name == QStringLiteral("VENDOR_TAB"));
+    CHECK(copy->description == QStringLiteral("Tabulated"));
+    CHECK(copy->pattern == std::vector<double>{10.0, -5.0});
+    CHECK_FALSE(copy->hasImportedRecord);
+
+    // An entry without dashes brings nothing.
+    list.setModified(false);
+    LC_LineType noDashes(QStringLiteral("VENDOR_EMPTY"));
+    list.merge(noDashes);
+    CHECK(list.find(QStringLiteral("VENDOR_EMPTY")) == nullptr);
+    CHECK_FALSE(list.isModified());
+
+    // A blank name brings nothing.
+    LC_LineType blank(QStringLiteral("   "));
+    blank.pattern = {1.0, -1.0};
+    list.merge(blank);
+    CHECK(list.count() == builtins + 1);
+    CHECK_FALSE(list.isModified());
+
+    // A record that only names a line type takes the dashes; its spelling and
+    // its record stay its own.
+    LC_LineType* naming = list.add(makeRecord(QStringLiteral("Vendor_named"), {},
+                                              QStringLiteral("Ours")));
+    REQUIRE(naming != nullptr);
+    list.setModified(false);
+    LC_LineType theirs(QStringLiteral("VENDOR_NAMED"));
+    theirs.pattern = {4.0, -4.0};
+    list.merge(theirs);
+    CHECK(list.find(QStringLiteral("VENDOR_NAMED")) == naming);
+    CHECK(naming->name == QStringLiteral("Vendor_named"));
+    CHECK(naming->description == QStringLiteral("Ours"));
+    CHECK(naming->pattern == std::vector<double>{4.0, -4.0});
+    CHECK(list.isModified());
+
+    // A definition of its own stays.
+    list.setModified(false);
+    LC_LineType weaker(QStringLiteral("VENDOR_TAB"));
+    weaker.pattern = {1.0, -1.0};
+    list.merge(weaker);
+    const LC_LineType* kept = list.find(QStringLiteral("VENDOR_TAB"));
+    REQUIRE(kept != nullptr);
+    CHECK(kept->pattern == std::vector<double>{10.0, -5.0});
+    CHECK_FALSE(list.isModified());
+}
+
+TEST_CASE("A drawing adopts a line type without becoming modified",
+          "[linetype][list][graphic]") {
+    (void)lc::test::ensureSettings();
+    RS_Graphic graphic;
+    graphic.initForNewDocument();
+    graphic.setModified(false);
+    REQUIRE_FALSE(graphic.isModified());
+
+    LC_LineType entry(QStringLiteral("VENDOR_TAB"));
+    entry.description = QStringLiteral("Tabulated");
+    entry.pattern = {10.0, -5.0};
+    LC_LineType* adopted = graphic.adoptLineType(entry);
+    REQUIRE(adopted != nullptr);
+    CHECK(adopted == graphic.findLineType(QStringLiteral("VENDOR_TAB")));
+    CHECK(adopted->pattern == std::vector<double>{10.0, -5.0});
+    CHECK(adopted->description == QStringLiteral("Tabulated"));
+    CHECK_FALSE(adopted->hasImportedRecord);
+    CHECK_FALSE(graphic.isModified());
+    CHECK_FALSE(graphic.getLineTypeList().isModified());
+
+    // The drawing's own definition wins.
+    LC_LineType other(QStringLiteral("VENDOR_TAB"));
+    other.pattern = {1.0, -1.0};
+    LC_LineType* again = graphic.adoptLineType(other);
+    REQUIRE(again != nullptr);
+    CHECK(again == adopted);
+    CHECK(again->pattern == std::vector<double>{10.0, -5.0});
+
+    // A record that only names a line type takes the incoming dashes.
+    RS_Graphic naming;
+    naming.initForNewDocument();
+    LC_LineType* spelling = naming.addLineType(makeRecord(QStringLiteral("vendor_tab"), {}));
+    REQUIRE(spelling != nullptr);
+    naming.setModified(false);
+    LC_LineType* filled = naming.adoptLineType(entry);
+    REQUIRE(filled != nullptr);
+    CHECK(filled == spelling);
+    CHECK(filled->name == QStringLiteral("vendor_tab"));
+    CHECK(filled->pattern == std::vector<double>{10.0, -5.0});
+    CHECK_FALSE(naming.isModified());
+    CHECK_FALSE(naming.getLineTypeList().isModified());
+
+    // A built-in is never altered.
+    const LC_LineType* seedDashed = graphic.findLineType(QStringLiteral("DASHED"));
+    REQUIRE(seedDashed != nullptr);
+    const std::vector<double> seeded = seedDashed->pattern;
+    LC_LineType builtin(QStringLiteral("DASHED"));
+    builtin.pattern = {64.0, -32.0};
+    LC_LineType* kept = graphic.adoptLineType(builtin);
+    REQUIRE(kept == seedDashed);
+    CHECK(kept->pattern == seeded);
+    CHECK(kept->origin == LC_LineType::Origin::BuiltIn);
+    CHECK_FALSE(graphic.isModified());
+    CHECK_FALSE(graphic.getLineTypeList().isModified());
+
+    // An entry without dashes, and one with a blank name, add nothing.
+    const unsigned rows = graphic.countLineTypes();
+    LC_LineType noDashes(QStringLiteral("VENDOR_DOT"));
+    CHECK(graphic.adoptLineType(noDashes) == nullptr);
+    CHECK(graphic.countLineTypes() == rows);
+    LC_LineType blank(QStringLiteral("   "));
+    blank.pattern = {1.0, -1.0};
+    CHECK(graphic.adoptLineType(blank) == nullptr);
+    CHECK(graphic.countLineTypes() == rows);
+    CHECK_FALSE(graphic.isModified());
+
+    // A drawing already modified stays modified.
+    graphic.setModified(true);
+    LC_LineType third(QStringLiteral("VENDOR_DOT"));
+    third.pattern = {0.0, -5.0};
+    CHECK(graphic.adoptLineType(third) != nullptr);
+    CHECK(graphic.isModified());
+}
+
+TEST_CASE("LC_LineTypeList::redefine keeps the entry's spelling and import flags",
+          "[linetype][linetypelist][redefine]") {
+    LC_LineTypeList list;
+    auto* entry = new LC_LineType(QStringLiteral("VENDOR_TAB"));
+    entry->description = QStringLiteral("Tab marks");
+    entry->pattern = {10.0, -5.0};
+    entry->origin = LC_LineType::Origin::Imported;
+    entry->hasImportedRecord = true;
+    list.add(entry);
+    list.setModified(false);
+
+    REQUIRE(list.redefine(QStringLiteral("vendor_tab"), {20.0, -10.0},
+                          QStringLiteral("Wider tab marks")));
+    const LC_LineType* changed = list.find(QStringLiteral("VENDOR_TAB"));
+    REQUIRE(changed != nullptr);
+    CHECK(changed->name == QStringLiteral("VENDOR_TAB"));
+    CHECK(changed->pattern == std::vector<double>{20.0, -10.0});
+    CHECK(changed->description == QStringLiteral("Wider tab marks"));
+    CHECK(changed->origin == LC_LineType::Origin::Imported);
+    CHECK(changed->hasImportedRecord);
+    CHECK(list.isModified());
+}
+
+TEST_CASE("LC_LineTypeList::redefine refuses a missing entry and built-in names",
+          "[linetype][linetypelist][redefine]") {
+    LC_LineTypeList list;
+    list.setModified(false);
+    const LC_LineType* dashed = list.find(QStringLiteral("DASHED"));
+    REQUIRE(dashed != nullptr);
+    const QString name = dashed->name;
+    const std::vector<double> pattern = dashed->pattern;
+    const QString description = dashed->description;
+
+    const QStringList refused{
+        QStringLiteral("VENDOR_MISSING"), QStringLiteral("DASHED"),
+        QStringLiteral("dashed"), QStringLiteral(" DASHED "),
+        QStringLiteral("BYLAYER"), QStringLiteral("ByBlock")};
+    for (const QString& candidate : refused) {
+        INFO("name " << candidate.toStdString());
+        CHECK_FALSE(list.redefine(candidate, {1.0, -1.0}, QStringLiteral("changed")));
+        CHECK_FALSE(list.isModified());
+    }
+    CHECK(dashed->name == name);
+    CHECK(dashed->pattern == pattern);
+    CHECK(dashed->description == description);
 }

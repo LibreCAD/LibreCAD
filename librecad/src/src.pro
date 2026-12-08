@@ -523,7 +523,9 @@ HEADERS += \
     lib/engine/document/views/lc_viewslist.h \
     lib/engine/document/entities/lc_cachedlengthentity.h \
     lib/engine/overlays/crosshair/lc_crosshair.h \
+    lib/engine/document/container/lc_loopclassifier.h \
     lib/engine/document/container/lc_looputils.h \
+    lib/engine/document/container/lc_patternlinededup.h \
     lib/engine/document/entities/lc_parabola.h \
     lib/engine/overlays/references/lc_refarc.h \
     lib/engine/overlays/references/lc_refcircle.h \
@@ -571,6 +573,7 @@ HEADERS += \
     lib/engine/document/fonts/lc_textfontregistry.h \
     lib/engine/document/fonts/rs_fontlist.h \
     lib/engine/document/rs_graphic.h \
+    lib/engine/document/entities/lc_hatchdensity.h \
     lib/engine/document/entities/rs_hatch.h \
     lib/engine/document/entities/lc_hyperbola.h \
     lib/engine/document/entities/lc_insert_transform.h \
@@ -580,6 +583,7 @@ HEADERS += \
     lib/engine/document/layers/rs_layer.h \
     lib/engine/document/layers/rs_layerlist.h \
     lib/engine/document/layers/rs_layerlistlistener.h \
+    lib/engine/document/linetypes/lc_linfile.h \
     lib/engine/document/linetypes/lc_linetype.h \
     lib/engine/document/linetypes/lc_linetypelist.h \
     lib/engine/document/entities/rs_leader.h \
@@ -600,6 +604,7 @@ HEADERS += \
     lib/engine/document/entities/rs_spline.h \
     lib/engine/document/entities/lc_splinepoints.h \
     lib/engine/document/entities/lc_secondmoment.h \
+    lib/engine/document/entities/lc_momentquadrature.h \
     lib/engine/rs_system.h \
     lib/engine/document/entities/rs_text.h \
     lib/engine/undo/lc_undoablerelzero.h \
@@ -617,6 +622,7 @@ HEADERS += \
     lib/fileio/lc_filenameselectionservice.h \
     lib/filters/lc_embeddedtextxdata.h \
     lib/filters/lc_embeddedtextmodel.h \
+    lib/filters/lc_hatchdefinitionlines.h \
     lib/filters/lc_hyperbolaspline.h \
     lib/filters/lc_parabolaspline.h \
     lib/filters/rs_filtercxf.h \
@@ -642,6 +648,8 @@ HEADERS += \
     lib/gui/lc_relative_point_input_widget.h \
     lib/math/lc_quadraticutils.h \
     lib/modification/lc_division.h \
+    lib/modification/lc_curvesplit.h \
+    lib/modification/lc_trimbatch.h \
     lib/modification/lc_copyutils.h \
     lib/properties/lc_property.h \
     lib/properties/lc_property_atomic.h \
@@ -696,6 +704,9 @@ HEADERS += \
     ui/dialogs/settings/dimstyles/lc_dimstylestreemodel.h \
     ui/dialogs/settings/options_drawing/lc_dlgnewcustomvariable.h \
     ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.h \
+    ui/dialogs/settings/options_drawing/lc_dlgloadlinetypes.h \
+    ui/dialogs/settings/options_drawing/lc_dlglinetypeeditor.h \
+    ui/dialogs/settings/options_drawing/lc_dlgexportlinetypes.h \
     ui/dialogs/settings/options_drawing/lc_dimstylesexporter.h \
     ui/dialogs/settings/options_widget/lc_dlgiconssetup.h \
     ui/dialogs/settings/dimstyles/lc_dimstyleitem.h \
@@ -778,6 +789,7 @@ HEADERS += \
     lib/gui/rs_coordinateevent.h \
     lib/gui/rs_dialogfactory.h \
     lib/gui/rs_dialogfactoryinterface.h \
+    lib/gui/lc_hatchdensitytext.h \
     lib/gui/rs_graphicview.h \
     lib/gui/grid/rs_grid.h \
     lib/gui/rs_linetypepattern.h \
@@ -913,6 +925,7 @@ HEADERS += \
     ui/dock_widgets/property_sheet/properties/layer/lc_property_layer_combobox.h \
     ui/dock_widgets/property_sheet/properties/layer/lc_property_layer_combobox_view.h \
     ui/dock_widgets/property_sheet/properties/linetype/lc_property_linetype.h \
+    ui/dock_widgets/property_sheet/properties/linetype/lc_property_linetype_value.h \
     ui/dock_widgets/property_sheet/properties/linetype/lc_property_linetype_combobox.h \
     ui/dock_widgets/property_sheet/properties/linetype/lc_property_linetype_combobox_view.h \
     ui/dock_widgets/property_sheet/properties/linewidth/lc_property_linewidth.h \
@@ -1080,6 +1093,7 @@ SOURCES += \
     lib/engine/utils/lc_rectregion.cpp \
     lib/filters/lc_embeddedtextxdata.cpp \
     lib/filters/lc_embeddedtextmodel.cpp \
+    lib/filters/lc_hatchdefinitionlines.cpp \
     lib/filters/lc_hyperbolaspline.cpp \
     lib/filters/lc_parabolaspline.cpp \
     lib/generators/layers/lc_layersexporter.cpp \
@@ -1092,6 +1106,8 @@ SOURCES += \
     lib/gui/lc_relative_point_input_widget.cpp \
     lib/math/lc_quadraticutils.cpp \
     lib/modification/lc_division.cpp \
+    lib/modification/lc_curvesplit.cpp \
+    lib/modification/lc_trimbatch.cpp \
     lib/modification/lc_copyutils.cpp \
     plugins/lc_plugininvoker.cpp \
     lib/actions/lc_actioncontext.cpp \
@@ -1146,6 +1162,9 @@ SOURCES += \
     ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp \
     ui/dialogs/settings/options_drawing/lc_dlgnewcustomvariable.cpp \
     ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.cpp \
+    ui/dialogs/settings/options_drawing/lc_dlgloadlinetypes.cpp \
+    ui/dialogs/settings/options_drawing/lc_dlglinetypeeditor.cpp \
+    ui/dialogs/settings/options_drawing/lc_dlgexportlinetypes.cpp \
     ui/dialogs/settings/options_widget/lc_dlgiconssetup.cpp \
     ui/dialogs/file/export/layers/lc_layerexportoptions.cpp \
     ui/dock_widgets/cad/lc_caddockwidget.cpp \
@@ -1216,7 +1235,9 @@ SOURCES += \
     lib/engine/document/views/lc_viewslist.cpp \
     lib/engine/document/entities/lc_cachedlengthentity.cpp \
     lib/engine/overlays/crosshair/lc_crosshair.cpp \
+    lib/engine/document/container/lc_loopclassifier.cpp \
     lib/engine/document/container/lc_looputils.cpp \
+    lib/engine/document/container/lc_patternlinededup.cpp \
     lib/engine/document/entities/lc_parabola.cpp \
     lib/engine/overlays/references/lc_refarc.cpp \
     lib/engine/overlays/references/lc_refcircle.cpp \
@@ -1252,6 +1273,7 @@ SOURCES += \
     lib/engine/document/fonts/lc_opentypefont.cpp \
     lib/engine/document/fonts/lc_textfontregistry.cpp \
     lib/engine/document/rs_graphic.cpp \
+    lib/engine/document/entities/lc_hatchdensity.cpp \
     lib/engine/document/entities/rs_hatch.cpp \
     lib/engine/document/entities/lc_hyperbola.cpp \
     lib/engine/document/entities/lc_insert_transform.cpp \
@@ -1260,6 +1282,7 @@ SOURCES += \
     lib/engine/document/entities/lc_wipeout.cpp \
     lib/engine/document/layers/rs_layer.cpp \
     lib/engine/document/layers/rs_layerlist.cpp \
+    lib/engine/document/linetypes/lc_linfile.cpp \
     lib/engine/document/linetypes/lc_linetype.cpp \
     lib/engine/document/linetypes/lc_linetypelist.cpp \
     lib/engine/document/entities/rs_leader.cpp \
@@ -1275,6 +1298,7 @@ SOURCES += \
     lib/engine/document/entities/rs_solid.cpp \
     lib/engine/document/entities/rs_spline.cpp \
     lib/engine/document/entities/lc_splinepoints.cpp \
+    lib/engine/document/entities/lc_momentquadrature.cpp \
     lib/engine/rs_system.cpp \
     lib/engine/document/entities/rs_text.cpp \
     lib/engine/undo/rs_undo.cpp \
@@ -1325,6 +1349,7 @@ SOURCES += \
     lib/gui/grid/lc_lattice.cpp \
     lib/gui/grid/lc_orthogonalgrid.cpp \
     lib/gui/rs_dialogfactory.cpp \
+    lib/gui/lc_hatchdensitytext.cpp \
     #lib/gui/rs_eventhandler.cpp \
     lib/gui/rs_graphicview.cpp \
     lib/gui/grid/rs_grid.cpp \
@@ -1565,6 +1590,7 @@ HEADERS += actions/dock_widgets/block/rs_actionblocksadd.h \
     actions/drawing/modify/lc_action_modify_scale.h \
     actions/drawing/modify/lc_action_modify_stretch.h \
     actions/drawing/modify/lc_action_modify_trim.h \
+    actions/drawing/modify/lc_action_modify_trim_batch.h \
     actions/drawing/modify/lc_action_modify_trim_amount.h \
     actions/drawing/modify/lc_action_modify_order.h \
     actions/drawing/pen/lc_actionpenapply.h \
@@ -1731,6 +1757,7 @@ SOURCES += actions/dock_widgets/block/rs_actionblocksadd.cpp \
     actions/drawing/modify/lc_action_modify_scale.cpp \
     actions/drawing/modify/lc_action_modify_stretch.cpp \
     actions/drawing/modify/lc_action_modify_trim.cpp \
+    actions/drawing/modify/lc_action_modify_trim_batch.cpp \
     actions/drawing/modify/lc_action_modify_trim_amount.cpp \
     actions/drawing/modify/lc_action_modify_order.cpp \
     actions/drawing/pen/lc_actionpenapply.cpp \
@@ -2382,6 +2409,9 @@ FORMS = ui/action_options/circle/lc_circle_by_arc_options_widget.ui \
        ui/dialogs/settings/options_device/lc_deviceoptions.ui \
        ui/dialogs/settings/options_drawing/lc_dlgnewcustomvariable.ui \
        ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui \
+       ui/dialogs/settings/options_drawing/lc_dlgloadlinetypes.ui \
+       ui/dialogs/settings/options_drawing/lc_dlglinetypeeditor.ui \
+       ui/dialogs/settings/options_drawing/lc_dlgexportlinetypes.ui \
        ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui \
        ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui \
        ui/dialogs/settings/dimstyles/dimstyle_manager/support/lc_dimstylepreviewpanel.ui \

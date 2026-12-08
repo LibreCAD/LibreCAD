@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Exercise the workflow's actual PowerShell against mocked Store responses.
+require 'yaml'
+require 'json'
+require 'open3'
+require 'tmpdir'
+root = File.expand_path('../..', __dir__)
+pwsh = ENV.fetch('TEST_PWSH', 'pwsh')
+workflow = YAML.load_file(File.join(root, '.github/workflows/msix-stable-router.yml'))
+step = workflow.fetch('jobs').fetch('submit').fetch('steps').find { |s| s['name'] == 'Check for a submission in progress' }
+abort 'eligibility step not found' unless step
+Dir.mktmpdir('eligibility-') do |dir|
+  File.write(File.join(dir, 'actual.ps1'), step.fetch('run'))
+  File.write(File.join(dir, 'test.ps1'), <<~'PS')
+    $ErrorActionPreference = 'Stop'
+    function msstore {
+      $global:LASTEXITCODE = if ($env:FAIL_COMMAND -eq $args[0]) { 1 } else { 0 }
+      if ($args[0] -eq 'apps') { return $env:MOCK_APP }
+      if ($args[0] -eq 'submission') { return $env:MOCK_SUBMISSION }
+      throw "Unexpected msstore invocation"
+    }
+    function Start-Sleep { param([int]$Seconds) }
+    & $env:STEP_PATH
+  PS
+  product = '9P5HJRNLTNKR'
+  app = {Id:product, PendingApplicationSubmission:nil, LastPublishedApplicationSubmission:{Id:'published-1'}}
+  pending = app.merge(PendingApplicationSubmission:{Id:'pending-1'})
+  tests = [
+    ['automatic older',app,{id:'published-1',applicationPackages:[{version:'2.2.3609.0'}]},0,'true'],
+    ['automatic equal',app,{id:'published-1',applicationPackages:[{version:'2.2.3610.0'}]},0,'false'],
+    ['automatic newer',app,{id:'published-1',applicationPackages:[{version:'2.2.3611.0'}]},0,'false'],
+    ['mixed published versions',app,{id:'published-1',applicationPackages:[{version:'2.2.3609.0'},{version:'2.2.3611.0'}]},0,'false'],
+    ['automatic pending',pending,{id:'pending-1',status:'Certification'},0,'false'],
+    ['missing packages',app,{id:'published-1',applicationPackages:[]},1,nil],
+    ['wrong product',app.merge(Id:'WRONG'),{},1,nil],
+    ['wrong published id',app,{id:'wrong',applicationPackages:[{version:'2.2.3609.0'}]},1,nil],
+    ['bad pending id',app.merge(PendingApplicationSubmission:{Id:''}),{},1,nil],
+    ['missing published id',app.merge(LastPublishedApplicationSubmission:nil),{},1,nil],
+    ['bad version',app,{id:'published-1',applicationPackages:[{version:'invalid'}]},1,nil],
+    ['missing version',app,{id:'published-1',applicationPackages:[{}]},1,nil],
+    ['apps fails',app,{},1,nil,'apps'],
+    ['submission fails',app,{id:'published-1',applicationPackages:[{version:'2.2.3609.0'}]},1,nil,'submission'],
+  ]
+  failures = 0
+  tests.each_with_index do |(name, record, sub, expected_status, expected_output, fail_command), index|
+    output=File.join(dir, "out-#{index}")
+    summary=File.join(dir, "summary-#{index}")
+    File.write(output, ''); File.write(summary, '')
+    env={'STEP_PATH'=>File.join(dir,'actual.ps1'),'GITHUB_OUTPUT'=>output,'GITHUB_STEP_SUMMARY'=>summary,
+         'FAIL_COMMAND'=>fail_command.to_s,'MOCK_APP'=>JSON.generate(record),'MOCK_SUBMISSION'=>JSON.generate(sub),
+         'MICROSOFT_STORE_PRODUCT_ID'=>product,
+         'package_version'=>'2.2.3610.0'}
+    stdout,stderr,status=Open3.capture3(env,pwsh,'-NoLogo','-NoProfile','-File',File.join(dir,'test.ps1'))
+    result=File.read(output)
+    ok=status.exitstatus == expected_status && (expected_output.nil? || result.include?("submit=#{expected_output}"))
+    failures+=1 unless ok
+    puts "#{ok ? 'PASS' : 'FAIL'} #{name}: exit=#{status.exitstatus}, output=#{result.inspect}"
+    puts "stdout=#{stdout.inspect}\nstderr=#{stderr.inspect}" unless ok
+  end
+  config = workflow.fetch('jobs').fetch('submit').fetch('steps').find { |s| s['name'] == 'Check the Store configuration' }
+  abort 'configuration step not found' unless config
+  config_path = File.join(dir, 'config.ps1')
+  File.write(config_path, "$ErrorActionPreference = 'Stop'\n" + config.fetch('run'))
+  base_env = {
+    'AZURE_AD_TENANT_ID' => '00000000-0000-0000-0000-000000000001',
+    'AZURE_AD_APPLICATION_CLIENT_ID' => '00000000-0000-0000-0000-000000000002',
+    'AZURE_AD_APPLICATION_SECRET' => 'test-secret', 'SELLER_ID' => 'test-seller',
+    'MICROSOFT_STORE_PRODUCT_ID' => product, 'IDENTITY_NAME' => 'LibreCAD.LibreCAD'
+  }
+  [
+    ['valid configuration', {}, 0],
+    ['missing secret', {'SELLER_ID' => ''}, 1],
+    ['invalid client ID', {'AZURE_AD_APPLICATION_CLIENT_ID' => 'invalid'}, 1],
+    ['invalid product ID', {'MICROSOFT_STORE_PRODUCT_ID' => ''}, 1],
+    ['missing identity', {'IDENTITY_NAME' => ''}, 1]
+  ].each do |name, override, expected|
+    stdout, stderr, status = Open3.capture3(base_env.merge(override), pwsh, '-NoLogo', '-NoProfile', '-File', config_path)
+    ok = status.exitstatus == expected
+    failures += 1 unless ok
+    puts "#{ok ? 'PASS' : 'FAIL'} #{name}: exit=#{status.exitstatus}"
+    puts "stdout=#{stdout.inspect}\nstderr=#{stderr.inspect}" unless ok
+  end
+  exit 1 unless failures.zero?
+end

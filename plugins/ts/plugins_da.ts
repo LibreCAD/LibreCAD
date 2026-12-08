@@ -71,15 +71,6 @@ Ok to accept and start alignment.</source>
         <translation>Klik på indstillingerne for at aktivere/deaktivere, og klik på OK for at acceptere og starte justeringen.</translation>
     </message>
     <message>
-        <source>If &apos;Keep original objects&apos; is checked,
-Align will copy rather than move the selected objects.
-If &apos;Specify base points first&apos; is checked,
-Align will prompt for the alignment points in the order
-first base, second base, first target, second target.</source>
-        <translation type="vanished">Hvis &apos;Behold originale objekter&apos; er markeret, vil Juster kopiere de valgte objekter i stedet for at flytte dem.
-Hvis &apos;Angiv basispunkter først&apos; er markeret, vil Juster bede om justeringspunkterne i følgende rækkefølge: først basispunkt, derefter andet basispunkt, derefter første målpunkt og til sidst andet målpunkt.</translation>
-    </message>
-    <message>
         <location filename="../align/align.cpp" line="79"/>
         <source>first base point:</source>
         <translation>Første udgangspunkt:</translation>
@@ -151,7 +142,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="58"/>
         <source>Empty Entity</source>
-        <translation>Slet objekt</translation>
+        <translation>Tomt objekt</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="65"/>
@@ -191,14 +182,14 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="86"/>
         <source>POINT</source>
-        <translation>UDPEG</translation>
+        <translation>PUNKT</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="87"/>
         <location filename="../list/list.cpp" line="178"/>
         <location filename="../list/list.cpp" line="220"/>
         <source>in point</source>
-        <translation>aktuelle objekt</translation>
+        <translation>i punkt</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="92"/>
@@ -353,7 +344,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="212"/>
         <source>POLYLINE</source>
-        <translation>KNÆKLINJE</translation>
+        <translation>POLYLINJE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="213"/>
@@ -378,12 +369,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="229"/>
         <source>IMAGE</source>
-        <translation>BILLED</translation>
+        <translation>BILLEDE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="232"/>
         <source>SPLINE</source>
-        <translation>KURVE</translation>
+        <translation>SPLINE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="235"/>
@@ -393,7 +384,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="238"/>
         <source>HATCH</source>
-        <translation>SKRAVER</translation>
+        <translation>SKRAVERING</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="241"/>
@@ -447,12 +438,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../sameprop/sameprop.cpp" line="40"/>
         <source>select original entity:</source>
-        <translation>vælg oprindelige helhed:</translation>
+        <translation>vælg oprindeligt objekt:</translation>
     </message>
     <message>
         <location filename="../sameprop/sameprop.cpp" line="42"/>
         <source>select entities to change</source>
-        <translation>Vægl helheder at ændre</translation>
+        <translation>vælg objekter, der skal ændres</translation>
     </message>
 </context>
 <context>
@@ -696,7 +687,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/divide.cpp" line="439"/>
         <source>Empty Entity</source>
-        <translation>Tom enhed</translation>
+        <translation>Tomt objekt</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="447"/>
@@ -767,13 +758,13 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/divide.cpp" line="494"/>
         <source>ARC</source>
-        <translation>BUUE</translation>
+        <translation>BUE</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="495"/>
         <location filename="../divide/divide.cpp" line="514"/>
         <source>center point</source>
-        <translation>midterpunkt</translation>
+        <translation>centrum</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="501"/>
@@ -1067,7 +1058,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../list/list.cpp" line="276"/>
         <source>List entities</source>
-        <translation>Vis enheder</translation>
+        <translation>Vis objekter</translation>
     </message>
 </context>
 <context>

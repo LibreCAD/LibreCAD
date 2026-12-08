@@ -124,7 +124,7 @@ void LC_PropertiesProviderDimBase::createMiscSection(LC_PropertyContainer* conta
         auto clickHandler = []([[maybe_unused]] RS_Dimension* entity, [[maybe_unused]]const int linkIndex) {
             QC_ApplicationWindow::getAppWindow()->changeDrawingOptions(3);
         };
-        LC_PropertyProviderUtils::createSingleEntityCommand<RS_Dimension>(cont, "propertyName", tr("Manage styles.."),
+        LC_PropertyProviderUtils::createSingleEntityCommand<RS_Dimension>(cont, "propertyName", tr("Manage styles..."),
                                                                        tr("Invokes dimension styles management UI"), "",
                                                                        "", nullptr,
                                                                        clickHandler, tr("Dimension styles management"));
@@ -233,7 +233,7 @@ void LC_PropertiesProviderDimBase::createLinesAndArrowsSection(LC_PropertyContai
     const auto cont = createSection(container, {
                                         SECTION_DIM_LINES_AND_ARROWS,
                                         tr("Lines and Arrows"),
-                                        tr("Dimensions lines and arrows setup")
+                                        tr("Dimension lines and arrows setup")
                                     });
 
     auto funPositiveDoubleSpin = []([[maybe_unused]] RS_Dimension* dimension, LC_PropertyViewDescriptor& descriptor)-> bool {
@@ -331,7 +331,7 @@ void LC_PropertiesProviderDimBase::createLinesAndArrowsSection(LC_PropertyContai
                 {LC_DimStyle::Radial::DRAW_NOTHING, tr("None")}
             }
         };
-        addEnum_DS({"dimCenterMark", tr("Center mark"), tr("Specified type of center mark on dimension (DIMCEN variable)")},
+        addEnum_DS({"dimCenterMark", tr("Center mark"), tr("Specifies type of center mark on dimension (DIMCEN variable)")},
                    &dimjustPolicyDescriptor, [](const LC_DimStyle* ds) -> LC_PropertyEnumValueType {
                        return ds->radial()->drawingMode();
                    }, [](const LC_PropertyEnumValueType& v, const LC_DimStyle* ds) -> void {
@@ -583,7 +583,7 @@ void LC_PropertiesProviderDimBase::createTextSection(LC_PropertyContainer* conta
                     text->setExplicitBackgroundFillColor(color);
                 }, list, cont);
 
-    addColor_DS({"dimTextColor", tr("Text color"), tr("Specifies the color of the dimension of the text (DIMCLRT variable)")},
+    addColor_DS({"dimTextColor", tr("Text color"), tr("Specifies the color of the dimension text (DIMCLRT variable)")},
                 [](const LC_DimStyle* ds) -> RS_Color {
                     const auto text = ds->text();
                     return text->color();
@@ -638,7 +638,7 @@ void LC_PropertiesProviderDimBase::createTextSection(LC_PropertyContainer* conta
                 {LC_DimStyle::Text::ABOVE_ALIGN_EXT_TWO, tr("Over second ext line")}
             }
         };
-        addEnum_DS({"dimTextHor", tr("Text pos hor"), tr("Specified horizontal dimension text position (DIMJUST variable)")},
+        addEnum_DS({"dimTextHor", tr("Text pos hor"), tr("Specifies horizontal dimension text position (DIMJUST variable)")},
                    &dimjustPolicyDescriptor, [](const LC_DimStyle* ds) -> LC_PropertyEnumValueType {
                        return ds->text()->horizontalPositioning();
                    }, [](const LC_PropertyEnumValueType& v, const LC_DimStyle* ds) -> void {
@@ -656,7 +656,7 @@ void LC_PropertiesProviderDimBase::createTextSection(LC_PropertyContainer* conta
         }
     };
 
-    addEnum_DS({"dimTextVert", tr("Text pos vert"), tr("Specified vertical dimension text position (DIMTAD variable)")},
+    addEnum_DS({"dimTextVert", tr("Text pos vert"), tr("Specifies vertical dimension text position (DIMTAD variable)")},
                &dimtadPolicyDescriptor, [](const LC_DimStyle* ds) -> LC_PropertyEnumValueType {
                    return ds->text()->verticalPositioning();
                }, [](const LC_PropertyEnumValueType& v, const LC_DimStyle* ds) -> void {
@@ -696,7 +696,7 @@ void LC_PropertiesProviderDimBase::createTextSection(LC_PropertyContainer* conta
         static LC_EnumDescriptor dimarcsymPolicyDescriptor = {
             "DIMARCSYMPolicy",
             {
-                {LC_DimStyle::Arc::BEFORE, tr("Preceeding dimension text")},
+                {LC_DimStyle::Arc::BEFORE, tr("Preceding dimension text")},
                 {LC_DimStyle::Arc::ABOVE, tr("Above dimension text")},
                 {LC_DimStyle::Arc::NONE, tr("None")}
             }
@@ -705,7 +705,7 @@ void LC_PropertiesProviderDimBase::createTextSection(LC_PropertyContainer* conta
         addEnum_DS({
                        "dimTextArcLen",
                        tr("Arc length symbol"),
-                       tr("Specifies placement of the arch length dimension symbol (DIMARCSYM variable)")
+                       tr("Specifies placement of the arc length dimension symbol (DIMARCSYM variable)")
                    }, &dimarcsymPolicyDescriptor, [](const LC_DimStyle* ds) -> LC_PropertyEnumValueType {
                        return ds->arc()->arcSymbolPosition();
                    }, [](const LC_PropertyEnumValueType& v, const LC_DimStyle* ds) -> void {
@@ -736,23 +736,14 @@ void LC_PropertiesProviderDimBase::createTextSection(LC_PropertyContainer* conta
                    ds->text()->setReadingDirectionRaw(v);
                }, list, cont);
 
-    addReadOnlyString<RS_Dimension>({"dimTextMeasurement", tr("Text measurement"), tr("Specified dimension measurement value")},
-                                    [this](const RS_Dimension* e)-> QString {
-                                        const double measurement = e->getMeasurement();
-                                        QString value;
-                                        if (e->rtti() == RS2::EntityDimAngular) {
-                                            value = formatRawAngle(measurement, RS2::AngleFormat::DegreesDecimal);
-                                        }
-                                        else {
-                                            value = formatDouble(measurement);
-                                        }
-                                        return value;
-                                    }, list, cont);
+    addReadOnlyString<RS_Dimension>({"dimTextMeasurement", tr("Measured value"),
+                                     tr("Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.")},
+                                    [](const RS_Dimension* e) -> QString { return e->getMeasuredValueText(); }, list, cont, true);
 
     addString<RS_Dimension>({
                                 "dimTextOverride",
                                 tr("Text override"),
-                                tr("Specified the text string of dimension (overrides Measurement string)")
+                                tr("Specifies the text string of dimension (overrides Measurement string)")
                             }, [](const RS_Dimension* e) -> QString {
                                 return e->getText();
                             }, [](const QString& v, RS_Dimension* e) -> void {
@@ -878,7 +869,7 @@ void LC_PropertiesProviderDimBase::createFitSection(LC_PropertyContainer* contai
         static LC_EnumDescriptor dimtixDescriptor = {
             "dimtix",
             {
-                {LC_DimStyle::Text::PLACE_BETWEEN_IF_SUFFICIENT_ROOM, tr("Place bettween if has room")},
+                {LC_DimStyle::Text::PLACE_BETWEEN_IF_SUFFICIENT_ROOM, tr("Place between if has room")},
                 {LC_DimStyle::Text::PLACE_ALWAYS_INSIDE, tr("Always inside")}
             }
         };
@@ -1599,7 +1590,7 @@ void LC_PropertiesProviderDimBase::createTolerancesSection(LC_PropertyContainer*
         addBoolean_DS({
                           "dimTolAltSuppressZeroInch",
                           tr("Alt tolerance suppress zero inches"),
-                          tr("Sets suppression of zero inches for alterate units tolerance values in dimension (DIMALTTZ variable)")
+                          tr("Sets suppression of zero inches for alternate units tolerance values in dimension (DIMALTTZ variable)")
                       }, [](const LC_DimStyle* ds) -> bool {
                           const auto zerosSuppression = ds->zerosSuppression();
                           return zerosSuppression->isAltTolSuppressZeroInches();
@@ -1642,17 +1633,21 @@ void LC_PropertiesProviderDimBase::addLineType_DS(const LC_Property::Names& name
                                                               LC_PropertyContainer* container, QList<LC_PropertyAtomic*>* props) -> void {
         auto* property = new LC_PropertyLineType(container, false);
         property->setNames(n);
-        createDelegatedStorage<RS2::LineType, RS_Dimension>([funGetValue](RS_Dimension* e)-> RS2::LineType {
-                                                                LC_DimStyle* dimStyle = e->getEffectiveCachedDimStyle();
-                                                                return funGetValue(dimStyle);
-                                                            }, [funSetValue](RS2::LineType& l, RS_Dimension* e) -> void {
-                                                                LC_DimStyle* dimStyle = e->getEffectiveDimStyleOverride();
-                                                                funSetValue(l, dimStyle);
-                                                            }, [funGetValue](const RS2::LineType& l, RS_Dimension* e) -> bool {
-                                                                LC_DimStyle* ds = e->getEffectiveCachedDimStyle();
-                                                                const bool equals = l == funGetValue(ds);
-                                                                return equals;
-                                                            }, entity, property);
+        // A dimension style names its line types by enum: the value carries no
+        // name, and the table has no list to offer.
+        createDelegatedStorage<LC_PenLineTypeValue, RS_Dimension>(
+            [funGetValue](RS_Dimension* e)-> LC_PenLineTypeValue {
+                LC_DimStyle* dimStyle = e->getEffectiveCachedDimStyle();
+                return LC_PenLineTypeValue(funGetValue(dimStyle));
+            }, [funSetValue](const LC_PenLineTypeValue& value, RS_Dimension* e) -> void {
+                RS2::LineType lineType = value.lineType();
+                LC_DimStyle* dimStyle = e->getEffectiveDimStyleOverride();
+                funSetValue(lineType, dimStyle);
+            }, [funGetValue](const LC_PenLineTypeValue& value, RS_Dimension* e) -> bool {
+                LC_DimStyle* ds = e->getEffectiveCachedDimStyle();
+                const LC_PenLineTypeValue current(funGetValue(ds));
+                return value == current;
+            }, entity, property);
         if (funGetValue == nullptr) {
             property->setReadOnly();
         }

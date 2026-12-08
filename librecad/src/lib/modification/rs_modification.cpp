@@ -41,6 +41,7 @@
 #include "lc_linemath.h"
 #include "lc_offsetresultcheck.h"
 #include "lc_splinepoints.h"
+#include "lc_trimbatch.h"
 #include "rs_spline.h"
 #include "lc_undosection.h"
 #include "rs_arc.h"
@@ -75,15 +76,6 @@ namespace {
     bool acceptedInsertSourceEdit(const RS_Entity& entity) {
         return entity.rtti() != RS2::EntityInsert
                || static_cast<const RS_Insert&>(entity).lastSourceEditSucceeded();
-    }
-
-    // RS_Modification::trim() replaces what it trims by a copy it adds to the document, which is right only for
-    // an entity the document holds itself. A segment of a polyline would leave a gap in it, and a line of a block
-    // reference, dimension or spline would be freed by its owner when that rebuilds its lines, while the undo
-    // history still holds it.
-    bool isReplaceableByTrim(const RS_Entity& entity) {
-        const RS_EntityContainer* parent = entity.getParent();
-        return parent == nullptr || parent->isDocument();
     }
 
     RS_VectorSolutions findIntersection(const RS_Entity& trimEntity, const RS_Entity& limitEntity, double tolerance = 1e-4) {
@@ -2718,6 +2710,10 @@ bool RS_Modification::stretch(const RS_Vector& firstCorner, const RS_Vector& sec
 
     for (const auto e : entitiesList) {
         // fixme - sand - iteration over all entities in container???
+        if (e == nullptr || e->isLocked()) {
+            // an entity of a locked layer is not modified
+            continue;
+        }
         /*if (e != nullptr && e->isVisible() && !e->isLocked()) {
             if ((e->isInWindow(firstCorner, secondCorner) ||
                 e->hasEndpointsWithinWindow(firstCorner, secondCorner))) {*/
@@ -2756,7 +2752,8 @@ static void updateExplodedChildrenRecursively(const RS_EntityContainer* ec, cons
 
     clone->update();
 
-    if (clone->isContainer()) {
+    // the lines update() has just built for a spline follow it
+    if (clone->isContainer() && clone->rtti() != RS2::EntitySpline) {
         const auto subContainer = static_cast<RS_EntityContainer*>(clone);
         // fixme - sand - while we can't iterate just by children and go deeper???
         for (RS_Entity* en : lc::LC_ContainerTraverser{*subContainer, rl}.entities()) {
@@ -2783,7 +2780,8 @@ bool RS_Modification::explode(const QList<RS_Entity*>& entitiesList, LC_Document
                 case RS2::EntityMText:
                 case RS2::EntityText:
                 case RS2::EntityHatch:
-                case RS2::EntityPolyline: {
+                case RS2::EntityPolyline:
+                case RS2::EntitySpline: { // its lines have no pen of their own
                     resolveLevel = RS2::ResolveAll;
                     resolveLayer = true;
                     resolvePen = true;
@@ -2907,11 +2905,22 @@ bool RS_Modification::doExplodeTextIntoLetters(const RS_MText* text, LC_Document
                 else if (e3->rtti() == RS2::EntityInsert) {
                     // normal letters:
                     const auto letter = static_cast<RS_Insert*>(e3);
+                    // a backslash or a brace alone is a code of the text, and a
+                    // letter of "\W" text is scaled wider or narrower than high
+                    QString letterText = letter->getName();
+                    if (letterText == "\\" || letterText == "{" || letterText == "}") {
+                        letterText.prepend('\\');
+                    }
+                    const RS_Vector scale = letter->getScale();
+                    const double widthFactor = scale.x / scale.y;
+                    if (std::isfinite(widthFactor) && widthFactor > RS_TOLERANCE && !RS_Math::equal(widthFactor, 1.0)) {
+                        letterText.prepend(RS_MText::widthFactorCommand(widthFactor));
+                    }
 
                     const auto letterAsText = new RS_MText(nullptr, RS_MTextData(letter->getInsertionPoint(), text->getHeight(), 100.0,
                                                                                  RS_MTextData::VABottom, RS_MTextData::HALeft,
                                                                                  RS_MTextData::LeftToRight, RS_MTextData::Exact, 1.0,
-                                                                                 letter->getName(), text->getStyle(), letter->getAngle(),
+                                                                                 letterText, text->getStyle(), letter->getAngle(),
                                                                                  RS2::Update));
 
                     letterAsText->setLayer(text->getLayer());

@@ -14,6 +14,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Read-only token by default. The Analyze job lists the scopes it needs, and
+# the report is pushed to another repository with its own secret.
+permissions:
+  contents: read
+
 jobs:
   analyze:
     name: Analyze
@@ -38,13 +43,14 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@main
+      uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 0
+        persist-credentials: false
 
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
-      uses: github/codeql-action/init@v3
+      uses: github/codeql-action/init@v3.39.5
       with:
         languages: ${{ matrix.language }}
         build-mode: ${{ matrix.build-mode }}
@@ -57,7 +63,7 @@ jobs:
 
 
     - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@v3
+      uses: github/codeql-action/analyze@v3.39.5
       with:
         category: "/language:${{matrix.language}}"
 
@@ -69,12 +75,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@main
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Qt6
-        uses: jurplel/install-qt-action@v4
+        uses: jurplel/install-qt-action@v4.5.0
         with:
           aqtversion: '==3.1.*'
           version: '6.9.0'
@@ -114,7 +121,7 @@ jobs:
 
       - name: Push changes
         if: github.event_name != 'pull_request' && github.repository_owner == 'LibreCAD'
-        uses: ad-m/github-push-action@master
+        uses: ad-m/github-push-action@v1.3.0
         with:
           repository: ${{github.repository_owner}}/static-analyzer-reports
           github_token: ${{secrets.LC_PUSH_ANALYZER_REPORT}}

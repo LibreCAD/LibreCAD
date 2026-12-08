@@ -169,6 +169,11 @@ write access could publish from any branch.
    | `AZURE_AD_APPLICATION_SECRET` | Client secret value; it expires, so plan its rotation |
    | `SELLER_ID` | Partner Center seller ID, from Account settings > Identifiers |
 
+The first step of the submit job checks that all four secrets are set, that
+the tenant and client IDs are GUIDs and that `MICROSOFT_STORE_BETA_PRODUCT_ID`
+is a Store ID. It lists everything that is wrong and stops, before it
+downloads the bundle or installs the CLI.
+
 The credentials only work once the account side is wired up as well:
 
 - The Entra tenant must be associated with the Partner Center account.
@@ -373,26 +378,32 @@ through the **Submit MSIX to Microsoft Store** workflow below.
   an MSIX failure instead of holding back the installers. MakeAppx writes
   its file list to `msix-output\makeappx-*.log`, which the job prints when
   packaging fails or times out.
-- A pull request that changes `build-all.yml`, `scripts/build-msix*.ps1` or
-  `scripts/msix/` starts `build-all.yml`, which builds macOS and ARM64 as
-  for any pull request, and also packages the ARM64 MSIX as a check: a
-  packaging failure fails the job after its NSIS installer has been
-  uploaded, and nothing is uploaded for the MSIX, so the pull request's
-  artifacts are the ones it had before. Pull requests that start the
-  workflow for other files (the macOS scripts, `nsis-msvc.nsi`) skip the
-  check unless they also change `licenses/` or `LICENSE`, which the
-  package copies; those two alone do not start the workflow and are first
-  packaged on `master`. Bundling runs on pushes only.
-- To submit an update, manually dispatch **Submit MSIX to Microsoft Store**
-  on `master` with the run ID of the **Continuous build** run whose bundle
-  should ship. A reviewer of the `microsoft-store` environment must approve
-  the job. The job:
-  1. accepts only a push run of `build-all.yml` on `master`, and refuses a
-     bundle with the placeholder identity;
+- Every pull request to `master` starts `build-all.yml`, so its required MSIX
+  check is present even when the Windows package jobs are skipped. Changes to
+  `build-all.yml`, `scripts/build-msix*.ps1`, `scripts/msix/`,
+  `scripts/copy-vc-runtime.ps1`, `scripts/postprocess-windows/nsis-msvc.nsi`,
+  `licenses/` or `LICENSE` build and smoke-test the x64+ARM64 bundle. The MSIX
+  inputs are also checked individually; packaging or upload failures fail the
+  PR. MacOS script changes retain the macOS and ARM64 build checks. PR builds
+  do not upload Store bundle or certification-report artifacts.
+
+- After each successful **Continuous build** push to `master`, **Submit MSIX to
+  Microsoft Store** starts automatically with that run's bundle. If the overall
+  build was canceled by another job, it can still submit when `PackageWindowsMsix`
+  succeeded and the run's commit is still current on `master`. A daily scheduled
+  run retries the successful package for the current master commit when no
+  submission is pending and that package version is not yet published. It uses
+  the same `microsoft-store` environment, so a reviewer must approve each
+  submission job before it can use the Store credentials. Manual dispatch on
+  `master` remains available to submit a selected build run. The job:
+  1. accepts only a same-repository push run of `build-all.yml` on `master`,
+     verifies `PackageWindowsMsix` succeeded and the run is still current on
+     `master`, and refuses a bundle with the placeholder identity;
   2. refuses the run if its App Certification Kit report has a failing
      required test (`ignore_wack` overrides);
-  3. refuses to start while another submission is in progress, whatever its
-     state, and links to it (`replace_pending` deletes it instead);
+  3. waits without changing the Store while another submission is in progress
+     and links to it; scheduled runs retry after it finishes. Manual dispatch
+     with `replace_pending` still explicitly replaces it;
   4. uploads the `.msixupload` to a new draft with a pinned msstore CLI;
      `no_commit` stops here and leaves the draft, which
      `msstore submission publish <product id>` sends on later (Partner
@@ -406,7 +417,29 @@ through the **Submit MSIX to Microsoft Store** workflow below.
   still being processed when the job stopped waiting, the job warns, and the
   commit can still fail; Partner Center shows the outcome.
 
-### What a dispatch does to the product
+### Stable 2.2.1 submissions
+
+The default branch's **Submit stable MSIX to Microsoft Store** workflow
+automatically selects a successful same-repository `2.2.1` branch build for
+the current head, verifies its MSIX packaging job, and submits its bundle to
+the stable product. It retries daily if a previous submission is in progress,
+and skips a version already published or older than a published package.
+The manual stable submission workflow on `2.2.1` remains available for release
+tags and explicit manual operations.
+
+The automatic job uses the `microsoft-store-stable` environment. Its deployment
+branch policy must allow `master` for this workflow, and retain `2.2.1` for
+the manual workflow; existing reviewer protection rules still apply. This
+environment change is separate from merging the workflow. Both workflows use
+the same concurrency group to serialize their Store operations.
+
+The Store CLI checks for a pending submission before upload, but this check
+and the upload are separate operations. A submission created in Partner Center
+or by another external client in between can race the upload. Avoid concurrent
+external submissions. A successful workflow may mean it skipped an existing
+submission; check the job summary and Partner Center for the actual state.
+
+### What each submission does to the product
 
 - Each run creates a new submission as a copy of the last published one and
   changes only its packages: the new `.msixupload` replaces the previous

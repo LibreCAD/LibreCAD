@@ -71,15 +71,6 @@ Ok to accept and start alignment.</source>
         <translation>Haga clic en las opciones para activar/desactivar, Aceptar para confirmar y comenzar la alineación.</translation>
     </message>
     <message>
-        <source>If &apos;Keep original objects&apos; is checked,
-Align will copy rather than move the selected objects.
-If &apos;Specify base points first&apos; is checked,
-Align will prompt for the alignment points in the order
-first base, second base, first target, second target.</source>
-        <translation type="vanished">Si está marcada la opción &apos;Mantener objetos originales&apos;, la función Alinear copiará en lugar de mover los objetos seleccionados.
-Si está marcada la opción &apos;Especificar primero los puntos base&apos;, la función Alinear solicitará los puntos de alineación en el siguiente orden: primero el punto base, luego el segundo punto base, luego el primer punto de destino y, por último, el segundo punto de destino.</translation>
-    </message>
-    <message>
         <location filename="../align/align.cpp" line="79"/>
         <source>first base point:</source>
         <translation>primer punto base:</translation>
@@ -393,7 +384,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="235"/>
         <source>SPLINEPOINTS</source>
-        <translation>PUNTOS DE CURVA</translation>
+        <translation>SPLINE POR PUNTOS</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="238"/>
@@ -984,22 +975,22 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="116"/>
         <source>Addendum (rel. to modulus)</source>
-        <translation>Adición (relativo al módulo)</translation>
+        <translation>Adendo (relativo al módulo)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="117"/>
         <source>Dedendum (rel. to modulus)</source>
-        <translation>Deducción (relativo al módulo)</translation>
+        <translation>Dedendo (relativo al módulo)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="118"/>
         <source>Number of segments to draw (dedendum)</source>
-        <translation>Número de segmentos a dibujar (deducción)</translation>
+        <translation>Número de segmentos a dibujar (dedendo)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="119"/>
         <source>Number of segments to draw (addendum)</source>
-        <translation>Número de segmentos a dibujar (adición)</translation>
+        <translation>Número de segmentos a dibujar (adendo)</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="120"/>
@@ -1019,7 +1010,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../gear/gear.cpp" line="124"/>
         <source>Draw addendum circle?</source>
-        <translation>¿Dibujar el círculo del apéndice?</translation>
+        <translation>¿Dibujar el círculo de adendo?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="125"/>
@@ -1287,7 +1278,7 @@ Use t o x en su ecuación como una variable/parámetro.
         <location filename="../plotequation/plotdialog.cpp" line="61"/>
         <source>SplinePoints</source>
         <comment>Plot Equation to generate 2nd spline by LC_SplinePoints</comment>
-        <translation>Puntos de la curva de Bézier</translation>
+        <translation>Spline por puntos</translation>
     </message>
 </context>
 <context>

@@ -39,118 +39,6 @@
     </message>
 </context>
 <context>
-    <name>CustomToolbarCreator</name>
-    <message>
-        <source>Frame</source>
-        <translation type="vanished">フレーム</translation>
-    </message>
-    <message>
-        <source>&gt;</source>
-        <translation type="vanished">ツイート</translation>
-    </message>
-    <message>
-        <source>&lt;</source>
-        <translation type="vanished">ツイート</translation>
-    </message>
-    <message>
-        <source>+</source>
-        <translation type="vanished">+</translation>
-    </message>
-    <message>
-        <source>-</source>
-        <translation type="vanished">-</translation>
-    </message>
-    <message>
-        <source>input a name and then press +</source>
-        <translation type="vanished">名前を入力して + を押してください</translation>
-    </message>
-    <message>
-        <source>Save</source>
-        <translation type="vanished">保存</translation>
-    </message>
-</context>
-<context>
-    <name>CustomWidgetCreator</name>
-    <message>
-        <source>Frame</source>
-        <translation type="vanished">フレーム</translation>
-    </message>
-    <message>
-        <source>-&gt;</source>
-        <translation type="vanished">-&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;-</source>
-        <translation type="vanished">&lt;-</translation>
-    </message>
-    <message>
-        <source>Save</source>
-        <translation type="vanished">保存</translation>
-    </message>
-</context>
-<context>
-    <name>DlgParabola</name>
-    <message>
-        <source>Parabola</source>
-        <translation type="vanished">パラボラ</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="vanished">ジオメトリ</translation>
-    </message>
-    <message>
-        <source>Points on Spline</source>
-        <translation type="vanished">Splineのポイント</translation>
-    </message>
-    <message>
-        <source>Control Points</source>
-        <translation type="vanished">コントロールポイント</translation>
-    </message>
-</context>
-<context>
-    <name>DlgSplinePoints</name>
-    <message>
-        <source>SplinePoints</source>
-        <translation type="vanished">スプライン点</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="vanished">ジオメトリ</translation>
-    </message>
-    <message>
-        <source>Closed</source>
-        <translation type="vanished">閉じる</translation>
-    </message>
-    <message>
-        <source>If selected, spline points are used</source>
-        <translation type="vanished">選択した場合、スプラインポイントが使用されます</translation>
-    </message>
-    <message>
-        <source>Spline Points</source>
-        <translation type="vanished">スプラインポイント</translation>
-    </message>
-    <message>
-        <source>If selected, control points are used</source>
-        <translation type="vanished">選択した場合、制御ポイントが使用されます</translation>
-    </message>
-    <message>
-        <source>Control Points</source>
-        <translation type="vanished">コントロールポイント</translation>
-    </message>
-    <message>
-        <source>Points on Spline</source>
-        <translation type="vanished">Splineのポイント</translation>
-    </message>
-</context>
-<context>
     <name>LC_AbstractActionDrawLine</name>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_abstractactiondrawline.cpp" line="64"/>
@@ -159,78 +47,16 @@
     </message>
 </context>
 <context>
-    <name>LC_AbstractActionDrawRectangle</name>
-    <message>
-        <source>To be created:</source>
-        <translation type="vanished">作成する:</translation>
-    </message>
-    <message>
-        <source>Rectangle</source>
-        <translation type="vanished">長方形</translation>
-    </message>
-    <message>
-        <source>Width:</source>
-        <translation type="vanished">幅:</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="vanished">高さ:</translation>
-    </message>
-    <message>
-        <source>Center:</source>
-        <translation type="vanished">センター:</translation>
-    </message>
-    <message>
-        <source>Invalid Angle</source>
-        <translation type="vanished">無効な角度</translation>
-    </message>
-    <message>
-        <source>Invalid radius</source>
-        <translation type="vanished">無効な半径</translation>
-    </message>
-    <message>
-        <source>Invalid value</source>
-        <translation type="vanished">無効値</translation>
-    </message>
-    <message>
-        <source>Specify insertion point</source>
-        <translation type="vanished">インサートポイントを指定する</translation>
-    </message>
-    <message>
-        <source>Specify angle</source>
-        <translation type="vanished">角度を指定する</translation>
-    </message>
-    <message>
-        <source>Specify size (width, height)</source>
-        <translation type="vanished">サイズ(幅、高さ)を指定する</translation>
-    </message>
-    <message>
-        <source>Specify corners type
-[str|round|bevels]</source>
-        <translation type="vanished">コーナータイプを指定する
-[str|round|bevels(ベベル)]</translation>
-    </message>
-    <message>
-        <source>Specify corner bevel length (x,y)</source>
-        <translation type="vanished">角の斜面の長さ(x、y)を指定する</translation>
-    </message>
-    <message>
-        <source>Specify corner radius</source>
-        <translation type="vanished">角の半径を指定する</translation>
-    </message>
-    <message>
-        <source>Specify edges mode
-[both|hor|vert]</source>
-        <translation type="vanished">エッジモードを指定する
-【ブースト|ホール|ベルト】</translation>
-    </message>
-</context>
-<context>
     <name>LC_AbstractActionWithPreview</name>
     <message>
         <location filename="../src/actions/drawing/lc_abstractactionwithpreview.cpp" line="644"/>
         <source> is not divided as it is locked.</source>
         <translation> はロックされているため分割されません。</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/lc_abstractactionwithpreview.cpp" line="652"/>
+        <source> is not divided as it is part of another entity.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/lc_abstractactionwithpreview.cpp" line="652"/>
@@ -436,7 +262,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinate.cpp" line="211"/>
         <source>Specify leader end point</source>
-        <translation>リーダーの終点を指定</translation>
+        <translation>引出線の終点を指定</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinate.cpp" line="211"/>
@@ -468,73 +294,6 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimstyleapply.cpp" line="167"/>
         <source>Do not apply style override</source>
         <translation>スタイルの上書きを適用しない</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawArc2POptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Height of the arc (the distanсe between chord and top arc point)</source>
-        <translation type="vanished">アークの高さ(コードと上部のアークポイント間の分散)</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="vanished">高さ:</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">カウンター時計回り</translation>
-    </message>
-    <message>
-        <source>Pick angle from the drawing</source>
-        <translation type="vanished">デッサンから角度を選ぶ</translation>
-    </message>
-    <message>
-        <source>Radius of arc</source>
-        <translation type="vanished">アークの半径</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">半径:</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">時計回り</translation>
-    </message>
-    <message>
-        <source>Central angle of the arc</source>
-        <translation type="vanished">アークの中央角度</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Length of the arc</source>
-        <translation type="vanished">アークの長さ</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">長さ:</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">デッサンからの半径を選んで下さい</translation>
-    </message>
-    <message>
-        <source>Pick height from drawing</source>
-        <translation type="vanished">図面からの高さを選ぶ</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">図面から長さを選ぶ</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
     </message>
 </context>
 <context>
@@ -749,10 +508,6 @@ This block cannot be inserted.</source>
 <context>
     <name>LC_ActionDrawBoundingBox</name>
     <message>
-        <source>Select entities for bounding box (Enter to complete)</source>
-        <translation type="vanished">境界ボックスのエンティティティティを選択(入力完了)</translation>
-    </message>
-    <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_bounding_box.cpp" line="162"/>
         <source>Select entities for bounding box</source>
         <translation>外接矩形の対象図形を選択</translation>
@@ -807,31 +562,6 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_center_mark.cpp" line="397"/>
         <source>Select circle, arc or ellipse</source>
         <translation>円、円弧、または楕円を選択</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawCircle2PR</name>
-    <message>
-        <source>radius=%1 is too small for points selected
-distance between points=%2 is larger than diameter=%3</source>
-        <translation type="vanished">半径= %1 は選択されたポイントに対して小さすぎる
-ポイントの間の距離= %2 は、直径= %3 より大きい</translation>
-    </message>
-    <message>
-        <source>Select from two possible circle centers</source>
-        <translation type="vanished">指定した2点を通る円の中心を選択する</translation>
-    </message>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">最初の点を指定</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">次の点を指定</translation>
-    </message>
-    <message>
-        <source>Select circle center</source>
-        <translation type="vanished">円の中心を選択</translation>
     </message>
 </context>
 <context>
@@ -1080,18 +810,11 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
 </context>
 <context>
-    <name>LC_ActionDrawCross</name>
-    <message>
-        <source>Select circle, arc or ellipse</source>
-        <translation type="vanished">円、アークまたは楕円を選択します</translation>
-    </message>
-</context>
-<context>
     <name>LC_ActionDrawDimBaseline</name>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="416"/>
         <source>Select base linear/aligned dimension</source>
-        <translation>基準となる直線/平行寸法を選択</translation>
+        <translation>基準となる長さ寸法/平行寸法を選択</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="416"/>
@@ -1130,10 +853,6 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/curve/lc_actiondrawdual.cpp" line="63"/>
         <source>Select Center</source>
         <translation>中心を選択</translation>
-    </message>
-    <message>
-        <source>No center specified.</source>
-        <translation type="vanished">センター指定なし.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/curve/lc_actiondrawdual.cpp" line="68"/>
@@ -1353,7 +1072,7 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="502"/>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="505"/>
         <source>free</source>
-        <translation>フリーハンド</translation>
+        <translation>自由</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="488"/>
@@ -1445,6 +1164,78 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
 </context>
 <context>
+    <name>LC_ActionDrawLineDirect</name>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="350"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="510"/>
+        <source>Cannot open: draw at least one wall segment first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="371"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="551"/>
+        <source>Cannot place window: draw at least one wall segment first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="390"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="716"/>
+        <source>Cannot place door: draw at least one wall segment first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation type="unfinished">元に戻せません: 履歴の先頭に達しました</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
+        <source>Specify first point</source>
+        <translation type="unfinished">始点を指定</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
+        <source>Specify next point or type distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="797"/>
+        <source>Type opening width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="800"/>
+        <source>Click to choose marker side</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="803"/>
+        <source>Type window width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="806"/>
+        <source>Click to choose window direction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="809"/>
+        <source>Type door width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="812"/>
+        <source>Move to the swing side and desired hinge, then click</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
+        <source>Click near hinge end</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>LC_ActionDrawLineFreehand</name>
     <message>
         <location filename="../src/actions/drawing/draw/curve/lc_action_draw_line_freehand.cpp" line="121"/>
@@ -1525,154 +1316,6 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel_through.cpp" line="234"/>
         <source>Not a valid expression</source>
         <translation>有効な式ではありません</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePoints</name>
-    <message>
-        <source>Specify First Point</source>
-        <translation type="vanished">最初のポイントを指定する</translation>
-    </message>
-    <message>
-        <source>Specify Second Point
-or [number|x|y|angle|p|edges|distance]</source>
-        <translation type="vanished">セカンドポイントを指定する
-または[番号]|x|y|angle|p|edges|distance(ディスタンス)</translation>
-    </message>
-    <message>
-        <source>Specify Second Point
-or [number]</source>
-        <translation type="vanished">セカンドポイントを指定する
-または [番号]</translation>
-    </message>
-    <message>
-        <source>Specify line direction
-[x|y|angle|p|distance]</source>
-        <translation type="vanished">ライン方向を指定する
-[x|y|angle|p|ディスタンス]</translation>
-    </message>
-    <message>
-        <source>Specify line direction angle
-or [x|y|p|number|edges|distance]</source>
-        <translation type="vanished">ライン方向角度を指定する
-または [x]|y|p|number|edges|distance の一覧</translation>
-    </message>
-    <message>
-        <source>Specify edge points mode
-[none|start|end|both|distance]</source>
-        <translation type="vanished">エッジポイントモードを指定する
-[none]|start|end|both|distance(ゼロ)</translation>
-    </message>
-    <message>
-        <source>Specify fixed distance between points
-or[x|y|p|number|edges]</source>
-        <translation type="vanished">ポイント間の固定距離を指定する
-または[x]|y|p|number|edges</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="vanished">ツイート</translation>
-    </message>
-    <message>
-        <source>Back</source>
-        <translation type="vanished">バックナンバー</translation>
-    </message>
-    <message>
-        <source>Specify distance (%1)
-or [%2]</source>
-        <translation type="vanished">距離を指定する (%1)
-または [%2]</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="vanished">お問い合わせ</translation>
-    </message>
-    <message>
-        <source>Specify  distance (angle %1 deg)
-or [%2]</source>
-        <translation type="vanished">距離を指定する(角%1 deg)
-または [%2]</translation>
-    </message>
-    <message>
-        <source>Specify points count</source>
-        <translation type="vanished">ポイント数を指定する</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePolygon4</name>
-    <message>
-        <source>Specify second corner</source>
-        <translation type="vanished">第二角を指定する</translation>
-    </message>
-    <message>
-        <source>Specify second tangent</source>
-        <translation type="vanished">第二のtangentを指定する</translation>
-    </message>
-    <message>
-        <source>Specify first corner</source>
-        <translation type="vanished">最初の角を指定する</translation>
-    </message>
-    <message>
-        <source>Specify first tangent</source>
-        <translation type="vanished">ファーストタンジェントを指定する</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePolygonBase</name>
-    <message>
-        <source>Not a valid number. Try 1..9999</source>
-        <translation type="vanished">有効な数字ではありません。 試用版 1..9999</translation>
-    </message>
-    <message>
-        <source>Invalid value of rounding radius</source>
-        <translation type="vanished">円形の半径の無効な価値</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">有効な式ではない</translation>
-    </message>
-    <message>
-        <source>Enter number:</source>
-        <translation type="vanished">番号を入力してください:</translation>
-    </message>
-    <message>
-        <source>Enter rounding radius:</source>
-        <translation type="vanished">円形の半径を書き入れて下さい:</translation>
-    </message>
-    <message>
-        <source>Specify center</source>
-        <translation type="vanished">センターの指定</translation>
-    </message>
-    <message>
-        <source>To be created:</source>
-        <translation type="vanished">作成する:</translation>
-    </message>
-    <message>
-        <source>Center:</source>
-        <translation type="vanished">センター:</translation>
-    </message>
-    <message>
-        <source>Start angle:</source>
-        <translation type="vanished">開始角度:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">半径:</translation>
-    </message>
-    <message>
-        <source>Radius Inner:</source>
-        <translation type="vanished">半径の内部:</translation>
-    </message>
-    <message>
-        <source>Polygon</source>
-        <translation type="vanished">ポリゴン</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePolygonCenTan</name>
-    <message>
-        <source>Specify a tangent</source>
-        <translation type="vanished">タンジェントを指定する</translation>
     </message>
 </context>
 <context>
@@ -1762,7 +1405,7 @@ or [%2]</source>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="196"/>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="400"/>
         <source>free</source>
-        <translation>フリーハンド</translation>
+        <translation>自由</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="214"/>
@@ -1919,29 +1562,6 @@ or [%2]</source>
     </message>
 </context>
 <context>
-    <name>LC_ActionDrawMidLine</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">有効な式ではない</translation>
-    </message>
-    <message>
-        <source>Select first entity</source>
-        <translation type="vanished">最初のエンティティティを選択</translation>
-    </message>
-    <message>
-        <source>Select second entity</source>
-        <translation type="vanished">第二の組織を選択</translation>
-    </message>
-    <message>
-        <source>Alternate endpoints</source>
-        <translation type="vanished">代替エンドポイント</translation>
-    </message>
-    <message>
-        <source>Enter offset value</source>
-        <translation type="vanished">オフセット値を入力してください</translation>
-    </message>
-</context>
-<context>
     <name>LC_ActionDrawParabola4Points</name>
     <message>
         <location filename="../src/actions/drawing/draw/curve/lc_actiondrawparabola4points.cpp" line="190"/>
@@ -2063,7 +1683,7 @@ or [%2]</source>
         <source>Specify Second Point
 or [number|x|y|angle|p|edges|distance]</source>
         <translation>2番目の点を指定
-または [数値|x|y|角度|p|端点|距離]</translation>
+または [number|x|y|角度|p|edges|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="586"/>
@@ -2077,28 +1697,28 @@ or [number]</source>
         <source>Specify line direction
 [x|y|angle|p|distance]</source>
         <translation>線の方向を指定
-[x|y|角度|p|距離]</translation>
+[x|y|角度|p|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="593"/>
         <source>Specify line direction angle
 or [x|y|p|number|edges|distance]</source>
         <translation>線の方向角度を指定
-または [x|y|p|数値|端点|距離]</translation>
+または [x|y|p|number|edges|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="596"/>
         <source>Specify edge points mode
 [none|start|end|both|distance]</source>
         <translation>端点モードを指定
-[なし|始点|終点|両方|距離]</translation>
+[none|start|end|both|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="599"/>
         <source>Specify fixed distance between points
-or[x|y|p|number|edges]</source>
-        <translation>点間の固定距離を指定
-または [x|y|p|数値|端点]</translation>
+or [x|y|p|number|edges]</source>
+        <translation type="unfinished">点間の固定距離を指定
+または [x|y|p|number|edges]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="610"/>
@@ -2127,10 +1747,9 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="620"/>
-        <source>Specify  distance (angle %1 deg)
+        <source>Specify distance (angle %1 deg)
 or [%2]</source>
-        <translation>距離を指定 (角度 %1度)
-または [%2]</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="625"/>
@@ -2290,13 +1909,13 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_1point.cpp" line="396"/>
-        <source>Specify size (width, height))</source>
-        <translation>サイズを指定 (幅, 高さ)</translation>
+        <source>Specify size (width, height)</source>
+        <translation type="unfinished">サイズを指定 (幅, 高さ)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_1point.cpp" line="399"/>
         <source>Specify reference point [topl|top|topr|left|middle|right|bottoml|bottom|bottomr]</source>
-        <translation>基準点を指定 [左上|上|右上|左|中央|右|左下|下|右下]</translation>
+        <translation>基準点を指定 [topl|top|topr|left|middle|right|bottoml|bottom|bottomr]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_1point.cpp" line="402"/>
@@ -2324,12 +1943,12 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_2points.cpp" line="310"/>
         <source>Specify point 1 snap [corner|mid-vert|mid-hor|middle]</source>
-        <translation>点1のスナップ [角|垂直中点|水平中点|中央]</translation>
+        <translation>点1のスナップ [corner|mid-vert|mid-hor|middle]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_2points.cpp" line="313"/>
         <source>Specify point 2 snap [corner|mid-vert|mid-hor|middle]</source>
-        <translation>点2のスナップ [角|垂直中点|水平中点|中央]</translation>
+        <translation>点2のスナップ [corner|mid-vert|mid-hor|middle]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_2points.cpp" line="316"/>
@@ -2362,8 +1981,8 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_3points.cpp" line="622"/>
-        <source>Specify start point)</source>
-        <translation>始点を指定</translation>
+        <source>Specify start point</source>
+        <translation type="unfinished">始点を指定</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_3points.cpp" line="625"/>
@@ -2448,7 +2067,7 @@ or [%2]</source>
         <source>Specify corners type
 [str|round|bevels]</source>
         <translation>角のタイプを指定
-[直角|丸み|面取り]</translation>
+[str|round|bevels]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_abstract.cpp" line="452"/>
@@ -2465,7 +2084,7 @@ or [%2]</source>
         <source>Specify edges mode
 [both|hor|vert]</source>
         <translation>辺のモードを指定
-[両方|水平|垂直]</translation>
+[both|hor|vert]</translation>
     </message>
 </context>
 <context>
@@ -2499,6 +2118,11 @@ or [%2]</source>
 <context>
     <name>LC_ActionDrawSpline</name>
     <message>
+        <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="150"/>
+        <source>Cannot finalize spline: at least %1 control points required.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="240"/>
         <source>Specify first control point</source>
         <translation>最初の制御点を指定</translation>
@@ -2512,6 +2136,11 @@ or [%2]</source>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="255"/>
         <source>Specify next control point</source>
         <translation>次の制御点を指定</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="273"/>
+        <source>Cannot close spline: at least %1 control points required.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="309"/>
@@ -2655,7 +2284,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="338"/>
         <source>Zoom &amp;Panning</source>
-        <translation>パン拡大(&amp;P)</translation>
+        <translation>パン(&amp;P)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="246"/>
@@ -2791,7 +2420,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="221"/>
         <source>Snake (Y)</source>
-        <translation>スネーク (X)</translation>
+        <translation>スネーク (Y)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="198"/>
@@ -2831,7 +2460,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="227"/>
         <source>Slice/Divide Line</source>
-        <translation>切り取り線/分割線</translation>
+        <translation>線をスライス/分割</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="228"/>
@@ -2841,7 +2470,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="236"/>
         <source>Line of Points</source>
-        <translation>点線</translation>
+        <translation>点列</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="261"/>
@@ -3007,7 +2636,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="350"/>
         <source>&amp;Linear</source>
-        <translation>線形寸法(&amp;L)</translation>
+        <translation>長さ寸法(&amp;L)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="352"/>
@@ -3272,12 +2901,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="358"/>
         <source>&amp;Baseline</source>
-        <translation>基準寸法(&amp;B)</translation>
+        <translation>並列寸法(&amp;B)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="359"/>
         <source>&amp;Continue</source>
-        <translation>連続寸法(&amp;C)</translation>
+        <translation>直列寸法(&amp;C)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="398"/>
@@ -3698,6 +3327,11 @@ or [%2]</source>
         <translation>図形のレイヤー印刷切替</translation>
     </message>
     <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="222"/>
+        <source>Draw Fast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="225"/>
         <source>Centerline</source>
         <translation>中心線</translation>
@@ -3770,7 +3404,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="363"/>
         <source>Feature Control Frame</source>
-        <translation>特徴管理枠</translation>
+        <translation>公差記入枠</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="364"/>
@@ -3791,10 +3425,6 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="432"/>
         <source>Prompt</source>
         <translation>プロンプト</translation>
-    </message>
-    <message>
-        <source>Snap on grid</source>
-        <translation type="vanished">グリッド上のスナップ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="449"/>
@@ -3945,6 +3575,11 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="566"/>
         <source>Free Snap</source>
         <translation>フリースナップ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="568"/>
+        <source>Polar Snap</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="584"/>
@@ -4120,12 +3755,6 @@ or [%2]</source>
         <translation>すべて選択解除(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="910"/>
-        <source>Ctrl+K</source>
-        <translatorcomment>キー操作は翻訳しない</translatorcomment>
-        <translation>Ctrl+K</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="745"/>
         <source>Invert Selection</source>
         <translation>選択反転</translation>
@@ -4242,13 +3871,6 @@ or [%2]</source>
         <translation>グリッド(&amp;G)</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="927"/>
-        <source>Ctrl+G</source>
-        <comment>Toggle Grid</comment>
-        <translatorcomment>キー操作は翻訳しない</translatorcomment>
-        <translation>Ctrl+G</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="603"/>
         <source>&amp;Draft</source>
         <translation>ドラフトモード(&amp;D)</translation>
@@ -4259,36 +3881,9 @@ or [%2]</source>
         <translation>ステータスバー(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="930"/>
-        <source>Ctrl+I</source>
-        <comment>Hide Statusbar</comment>
-        <translatorcomment>キー操作は翻訳しない</translatorcomment>
-        <translation>Ctrl+I</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="715"/>
         <source>Focus on &amp;Command Line</source>
         <translation>コマンドラインにフォーカス(&amp;C)</translation>
-    </message>
-    <message>
-        <source>Left</source>
-        <translation type="vanished">左</translation>
-    </message>
-    <message>
-        <source>Right</source>
-        <translation type="vanished">右</translation>
-    </message>
-    <message>
-        <source>Top</source>
-        <translation type="vanished">上</translation>
-    </message>
-    <message>
-        <source>Bottom</source>
-        <translation type="vanished">下</translation>
-    </message>
-    <message>
-        <source>Floating</source>
-        <translation type="vanished">フローティング</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="655"/>
@@ -4404,6 +3999,11 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="575"/>
         <source>Move to Top</source>
         <translation>最前面に移動</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="683"/>
+        <source>Open Legacy LibreCAD DXF (UTF-8)...</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="693"/>
@@ -4546,12 +4146,6 @@ or [%2]</source>
         <translation>選択ポインタ(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="929"/>
-        <source>Ctrl+D</source>
-        <comment>Toggle Draft Mode</comment>
-        <translation>Ctrl+D</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="194"/>
         <source>Pol&amp;ygon (Cen,Tan)</source>
         <translation>多角形 (中心,接線)(&amp;Y)</translation>
@@ -4631,6 +4225,11 @@ or [%2]</source>
         <source>Save A&amp;ll...</source>
         <translation>すべて保存(&amp;L)...</translation>
     </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="392"/>
+        <source>Batch Trim</source>
+        <translation>一括トリム</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionFileExportMakerCam</name>
@@ -4638,6 +4237,13 @@ or [%2]</source>
         <location filename="../src/actions/file/lc_actionfileexportmakercam.cpp" line="97"/>
         <source>Export as</source>
         <translation>エクスポート形式</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/file/lc_actionfileexportmakercam.cpp" line="112"/>
+        <source>Cannot write the file
+%1
+Please check the filename and permissions.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4685,14 +4291,15 @@ or [%2]</source>
         <source>Angle: %1
 Complementary: %2
 Supplementary: %3
-Alternative: %4
+Explementary angle: %4
 Start Edge Point: (%5 , %6)
 Intersection Point :(%7, %8)
 End Edge Point: (%9 , %10)</source>
+        <extracomment>%2 completes a right angle with %1; %3 a straight angle; %4 a full turn. Preserve the numbered placeholders.</extracomment>
         <translation>角度: %1
 余角: %2
 補角: %3
-対頂角: %4
+共役角: %4
 始点(辺上): (%5, %6)
 交点: (%7, %8)
 終点(辺上): (%9, %10)</translation>
@@ -4711,17 +4318,20 @@ End Edge Point: (%9 , %10)</source>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="209"/>
         <source>Complementary:</source>
+        <extracomment>Complementary angle: right angle minus the measured angle (pi/2 - angle).</extracomment>
         <translation>余角:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="210"/>
         <source>Supplementary:</source>
+        <extracomment>Supplementary angle: straight angle minus the measured angle (pi - angle).</extracomment>
         <translation>補角:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="211"/>
-        <source>Alternative: </source>
-        <translation>対頂角: </translation>
+        <source>Explementary angle: </source>
+        <extracomment>Completes one full turn with the measured angle (2*pi - angle).</extracomment>
+        <translation>共役角: </translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="213"/>
@@ -4918,19 +4528,22 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="161"/>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="319"/>
         <source>Complementary:</source>
+        <extracomment>Complementary angle: right angle minus the measured angle (pi/2 - angle).</extracomment>
         <translation>余角:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="162"/>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="320"/>
         <source>Supplementary:</source>
+        <extracomment>Supplementary angle: straight angle minus the measured angle (pi - angle).</extracomment>
         <translation>補角:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="163"/>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="321"/>
-        <source>Alternative: </source>
-        <translation>対頂角: </translation>
+        <source>Explementary angle: </source>
+        <extracomment>Completes one full turn with the measured angle (2*pi - angle).</extracomment>
+        <translation>共役角: </translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="164"/>
@@ -5261,10 +4874,6 @@ Point: (%8 , %9)</source>
         <translation>位置合わせする図形を選択</translation>
     </message>
     <message>
-        <source>Select entities to align (Enter to complete)</source>
-        <translation type="vanished">整列するエンティティティティを選択(入力完了)</translation>
-    </message>
-    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align.cpp" line="277"/>
         <source>Select and align</source>
         <translation>選択して位置合わせ</translation>
@@ -5296,10 +4905,6 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="120"/>
         <source>Scale:</source>
         <translation>倍率:</translation>
-    </message>
-    <message>
-        <source>Select to align (Enter to complete)</source>
-        <translation type="vanished">選択する 整列 (入力 完了)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="244"/>
@@ -5500,6 +5105,11 @@ Point: (%8 , %9)</source>
 </context>
 <context>
     <name>LC_ActionModifyBreakDivide</name>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="181"/>
+        <source>The selected segment is the whole entity - with &quot;Remove selected&quot; off there is nothing to remove.</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="151"/>
         <source>Invalid entity selected - no segments between intersections to break/divide.</source>
@@ -5887,6 +5497,11 @@ Point: (%8 , %9)</source>
         <translation>コピーを作成</translation>
     </message>
     <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="218"/>
+        <source>Finish</source>
+        <translation type="unfinished">完了</translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="216"/>
         <source>Select to move</source>
         <translation>移動するために選択</translation>
@@ -5972,6 +5587,135 @@ Point: (%8 , %9)</source>
 <context>
     <name>LC_ActionModifyOffset</name>
     <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="109"/>
+        <source>hidden or locked</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="111"/>
+        <source>the current layer is missing, frozen or locked</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="113"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="128"/>
+        <source>nothing is left at this distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="115"/>
+        <source>too complex to preview; a click offsets it in full</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="115"/>
+        <source>the offset is too complex</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="117"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="152"/>
+        <source>it cannot be offset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="136"/>
+        <source>it has no length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="138"/>
+        <source>it is unbounded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="140"/>
+        <source>it has elliptic segments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="142"/>
+        <source>its offset would cross itself, which polylines do not support yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="144"/>
+        <source>it runs over itself</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="146"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="171"/>
+        <source>the distance is not valid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="148"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="157"/>
+        <source>the point does not show which side to offset to</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="154"/>
+        <source>it does not lie in the drawing plane</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="159"/>
+        <source>the curve does not move, or has a point where its direction cannot be found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="161"/>
+        <source>the curve has a gap or a corner the offset cannot join</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="164"/>
+        <source>the distance meets the curve&apos;s radius of curvature where that cannot be resolved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="166"/>
+        <source>the offset touches itself where it cannot be trimmed reliably</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="169"/>
+        <source>the offset cannot be fitted within the tolerance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="174"/>
+        <source>the offset could not be made</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="258"/>
+        <source>%1 of %2 selected entities could not be offset: %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="264"/>
+        <source>Only %1 of %2 copies fit, since nothing is left at a larger distance; the original was kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="269"/>
+        <source>%1 selected entities got fewer than %2 copies, since nothing is left at a larger distance; their originals were kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="275"/>
+        <source>Only %1 of %2 copies were made: %3; the original was kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="281"/>
+        <source>%1 selected entities got fewer than %2 copies: %3; their originals were kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="144"/>
         <source>Offset</source>
         <translation>オフセット</translation>
@@ -5982,20 +5726,25 @@ Point: (%8 , %9)</source>
         <translation>距離:</translation>
     </message>
     <message>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="237"/>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="244"/>
-        <source>Specify direction of offset</source>
-        <translation>オフセットの方向を指定</translation>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="436"/>
+        <source>Not a valid expression</source>
+        <translation type="unfinished">有効な式ではありません</translation>
     </message>
     <message>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="240"/>
-        <source>Specify reference point for direction of offset</source>
-        <translation>オフセット方向の基準点を指定</translation>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="523"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="531"/>
+        <source>Specify direction of offset, or enter distance &lt;%1&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="253"/>
-        <source>Select line, polyline, ellipse, circle or arc to create offset</source>
-        <translation>オフセットを作成する線、ポリライン、楕円、円、または円弧を選択</translation>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="527"/>
+        <source>Specify reference point for direction of offset, or enter distance &lt;%1&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="540"/>
+        <source>Select entities to offset</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="254"/>
@@ -6180,7 +5929,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_round.cpp" line="225"/>
         <source>Round</source>
-        <translation>丸</translation>
+        <translation>フィレット</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_round.cpp" line="226"/>
@@ -6290,13 +6039,6 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="430"/>
         <source>Scale immediately after selection</source>
         <translation>選択後すぐに拡大/縮小</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionModifySelectionBase</name>
-    <message>
-        <source>No entity selected!</source>
-        <translation type="vanished">組織は選択しません!</translation>
     </message>
 </context>
 <context>
@@ -6419,6 +6161,44 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim_amount.cpp" line="267"/>
         <source>Select line/arc to trim OR enter length value:</source>
         <translation>トリムする線/円弧を選択、または長さの値を入力:</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionModifyTrimBatch</name>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="127"/>
+        <source>Removed</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="127"/>
+        <source>Trim Batch</source>
+        <translation>一括トリム</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="169"/>
+        <source>Trimmed %1 entities, removed %2 pieces (%3 undetermined kept)</source>
+        <translation>トリムしたエンティティ: %1、削除した部分: %2（残す側を判定できないため %3 個を保持）</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="212"/>
+        <source>Select entities to trim</source>
+        <translation>トリムするエンティティを選択</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="218"/>
+        <source>Select limiting entity</source>
+        <translation>境界エンティティを選択</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="221"/>
+        <source>Specify the side to keep</source>
+        <translation>残す側を指定</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="84"/>
+        <source>None of the selected entities crosses the limit</source>
+        <translation>選択したエンティティは境界エンティティと交差していません</translation>
     </message>
 </context>
 <context>
@@ -7273,18 +7053,6 @@ Point: (%8 , %9)</source>
         <translation>指定されたファイルを読み取れません - ファイルが存在し、読み取り権限があることを確認してください。</translation>
     </message>
     <message>
-        <source>Shortcuts mappings were not imported.
- Provided file does exists, however it does not contain LibreCAD shortcuts mapping.</source>
-        <translation type="vanished">ショートカットマッピングはインポートできませんでした。
-提供ファイルは存在しますが、LibreCAD ショートカットマッピングは含まれていません.</translation>
-    </message>
-    <message>
-        <source>Shortcuts mappings were not imported. 
-XML parsing error occurred during file processing.</source>
-        <translation type="vanished">ショートカットマッピングはインポートできませんでした。
-ファイル処理中にXML解析エラーが発生しました.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="206"/>
         <source>Shortcuts mappings were saved successfully.</source>
         <translation>ショートカットの割り当てを正常に保存しました。</translation>
@@ -7293,12 +7061,6 @@ XML parsing error occurred during file processing.</source>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="210"/>
         <source>Can&apos;t write to provided file - please check that it is allowed to write to it.</source>
         <translation>指定されたファイルに書き込めません - 書き込み権限があることを確認してください。</translation>
-    </message>
-    <message>
-        <source>Shortcuts mappings were not imported. 
-Some error occurred during XML generation.</source>
-        <translation type="vanished">ショートカットマッピングはインポートできませんでした。
-XML生成時にエラーが発生しました.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="189"/>
@@ -8700,74 +8462,6 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_CircleByArcOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>If checked, original arc will be removed</source>
-        <translation type="vanished">チェックすると、元のアークが削除されます</translation>
-    </message>
-    <message>
-        <source>Replace arc</source>
-        <translation type="vanished">アーク置換</translation>
-    </message>
-    <message>
-        <source>Layer to which created circle should be placed</source>
-        <translation type="vanished">作成した円が配置されるレイヤー</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>layer</comment>
-        <translation type="vanished">アクティブ</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>layer</comment>
-        <translation type="vanished">オリジナル</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>pen</comment>
-        <translation type="vanished">アクティブ</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>pen</comment>
-        <translation type="vanished">オリジナル</translation>
-    </message>
-    <message>
-        <source>Original Resolved</source>
-        <comment>pen</comment>
-        <translation type="vanished">元の解決</translation>
-    </message>
-    <message>
-        <source>Pick offset value from drawing</source>
-        <translation type="vanished">描画からオフセット値を選ぶ</translation>
-    </message>
-    <message>
-        <source>Pen:</source>
-        <translation type="vanished">ペン:</translation>
-    </message>
-    <message>
-        <source>Pen to apply to created circle</source>
-        <translation type="vanished">作成した円に適用するペン</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">層:</translation>
-    </message>
-    <message>
-        <source>Delta of circle&apos;s radius to arc&apos;s radius</source>
-        <translation type="vanished">円の半径のデルタはアークの半径に</translation>
-    </message>
-    <message>
-        <source>Radius Shift:</source>
-        <translation type="vanished">半径のシフト:</translation>
-    </message>
-</context>
-<context>
     <name>LC_CircleByArcOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_filler.cpp" line="32"/>
@@ -9065,76 +8759,6 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_CrossOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>X:</source>
-        <translation type="vanished">X:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Type</source>
-        <translation type="vanished">タイプ:</translation>
-    </message>
-    <message>
-        <source>Horizontal dimension of cross</source>
-        <translation type="vanished">十字の横次元</translation>
-    </message>
-    <message>
-        <source>Pick X value from drawing</source>
-        <translation type="vanished">描画からX値を選ぶ</translation>
-    </message>
-    <message>
-        <source>Defines how to apply dimensions of cross</source>
-        <translation type="vanished">クロスの寸法を適用する方法を定義する</translation>
-    </message>
-    <message>
-        <source>Extension</source>
-        <translation type="vanished">エクステンション</translation>
-    </message>
-    <message>
-        <source>Total Length</source>
-        <translation type="vanished">全長</translation>
-    </message>
-    <message>
-        <source>Percent</source>
-        <translation type="vanished">パーセント</translation>
-    </message>
-    <message>
-        <source>Pick Y value from drawing</source>
-        <translation type="vanished">図面からY値を選ぶ</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>Vertical dimension of the cross</source>
-        <translation type="vanished">十字の縦次元</translation>
-    </message>
-    <message>
-        <source>Rotation angle for cross around center</source>
-        <translation type="vanished">中心の横断のための回転角度</translation>
-    </message>
-    <message>
-        <source>Y:</source>
-        <translation type="vanished">ツイート</translation>
-    </message>
-</context>
-<context>
-    <name>LC_CustomToolbar</name>
-    <message>
-        <source>Add or Remove Action</source>
-        <translation type="vanished">アクションの追加または削除</translation>
-    </message>
-</context>
-<context>
     <name>LC_DeviceOptions</name>
     <message>
         <location filename="../src/ui/dialogs/settings/options_device/lc_deviceoptions.ui" line="14"/>
@@ -9257,7 +8881,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/lib/engine/document/dimstyles/lc_dimarrowregistry.cpp" line="219"/>
         <source>Architecture Tick</source>
-        <translation>建築用チェックマーク</translation>
+        <translation>建築用ティック</translation>
     </message>
 </context>
 <context>
@@ -9265,7 +8889,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/lc_dimstyleitem.cpp" line="91"/>
         <source>Linear</source>
-        <translation>線形</translation>
+        <translation>長さ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/lc_dimstyleitem.cpp" line="95"/>
@@ -9495,45 +9119,6 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_DlgDimOrdinate</name>
-    <message>
-        <source>Ordinate Dimension</source>
-        <translation type="vanished">オリジン次元</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Layer of dimension</source>
-        <translation type="vanished">次元の層</translation>
-    </message>
-    <message>
-        <source>Pen attributes</source>
-        <translation type="vanished">ペン属性</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="vanished">ジオメトリ</translation>
-    </message>
-    <message>
-        <source>Ordinate</source>
-        <translation type="vanished">オリジン</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="vanished">X</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="vanished">Y</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
-    </message>
-</context>
-<context>
     <name>LC_DlgDimStyleManager</name>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="14"/>
@@ -9589,17 +9174,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="101"/>
         <source>Specifies a distance to extend the dimension line past the extension line when you use oblique, architectural, tick, integral, and no marks for arrowheads. (DIMDLE system variable)</source>
-        <translation>矢印に斜線、建築用チェックマーク、インテグラル、なしなどを使用する場合に、寸法補助線を超えて寸法線を延長する距離を指定します。 (システム変数 DIMDLE)</translation>
+        <translation>矢印に斜線、建築用ティック、インテグラル、なしなどを使用する場合に、寸法補助線を超えて寸法線を延長する距離を指定します。 (システム変数 DIMDLE)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="162"/>
         <source>Baseline spacing:</source>
-        <translation>基準寸法間隔:</translation>
-    </message>
-    <message>
-        <source>Sets the spacing between the dimension lines of a baseline dimension. Enter a distance. For information about baseline dimensions, see DIMBASELINE. (DIMDLI system variable)
-</source>
-        <translation type="vanished">ベースライン寸法の寸法線の間隔を設定します。 距離を入力してください。 ベースライン寸法に関する情報は、DIMBASELINEを参照してください。 (DIMDLIシステム変数)</translation>
+        <translation>並列寸法の寸法線間隔:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="191"/>
@@ -9674,7 +9254,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="375"/>
         <source>Offset from origin:</source>
-        <translation>原点からのオフセット:</translation>
+        <translation>起点からのオフセット:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="404"/>
@@ -9689,7 +9269,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="388"/>
         <source>Sets the total length of the extension lines starting from the dimension line toward the dimension origin. (DIMFXL system variable)</source>
-        <translation>寸法線から寸法原点に向かう寸法補助線の全長を設定します。 (システム変数 DIMFXL)</translation>
+        <translation>寸法線から寸法の起点に向かう寸法補助線の全長を設定します。 (システム変数 DIMFXL)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="345"/>
@@ -9740,12 +9320,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="443"/>
         <source>Linear jog dimension</source>
-        <translation>線形寸法の折り返し</translation>
+        <translation>長さ寸法の折り曲げ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="449"/>
         <source>Jog height factor:</source>
-        <translation>折り返し高さ倍率:</translation>
+        <translation>折り曲げ高さ倍率:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="463"/>
@@ -9755,17 +9335,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="473"/>
         <source>Radius jog dimension</source>
-        <translation>半径寸法の折り返し</translation>
+        <translation>折り曲げ半径寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="479"/>
         <source>Jog angle:</source>
-        <translation>折り返し角度:</translation>
+        <translation>折り曲げ角度:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="486"/>
         <source>Determines the angle of the transverse segment of the dimension line in a jogged radius dimension. (DIMJOGANG system variable)</source>
-        <translation>折り返し半径寸法における寸法線の横断セグメントの角度を決定します。 (システム変数 DIMJOGANG)</translation>
+        <translation>折り曲げ半径寸法における寸法線の横断セグメントの角度を決定します。 (システム変数 DIMJOGANG)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="505"/>
@@ -9820,7 +9400,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="532"/>
         <source>Tick Size:</source>
-        <translation>チェックマークサイズ:</translation>
+        <translation>ティックサイズ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="598"/>
@@ -10026,7 +9606,7 @@ Are you sure you are going to discard changes?</source>
         <source>Sets the spacing between the dimension lines of a baseline dimension. Enter a distance. For information about baseline dimensions, see DIMBASELINE. (DIMDLI system variable)
 
 </source>
-        <translation>基準寸法の寸法線間の間隔を設定します。距離を入力してください。基準寸法の詳細については DIMBASELINE を参照してください。 (システム変数 DIMDLI)
+        <translation>並列寸法の寸法線間の間隔を設定します。距離を入力してください。並列寸法の詳細については DIMBASELINE を参照してください。 (システム変数 DIMDLI)
 
 </translation>
     </message>
@@ -10034,7 +9614,7 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="577"/>
         <source>Specifies the size of oblique strokes drawn instead of arrowheads for linear, radius, and diameter dimensioning. If = 0 – draws arrowheads.
 &gt;0 – Draws oblique strokes instead of arrowheads (DIMTSZ variable). </source>
-        <translation>線形、半径、直径寸法で矢印の代わりに描画される斜線のサイズを指定します。=0の場合は矢印を描画します。
+        <translation>長さ、半径、直径寸法で矢印の代わりに描画される斜線のサイズを指定します。=0の場合は矢印を描画します。
 &gt;0の場合は矢印の代わりに斜線を描画します (システム変数 DIMTSZ)。 </translation>
     </message>
     <message>
@@ -10157,7 +9737,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1086"/>
         <source>Fit</source>
-        <translation>調整</translation>
+        <translation>フィット</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1092"/>
@@ -10248,7 +9828,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1234"/>
         <source>Fit Options</source>
-        <translation>調整オプション</translation>
+        <translation>フィットオプション</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1240"/>
@@ -10278,12 +9858,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1270"/>
         <source>Moves either the text or the arrowheads outside the extension lines based on the best fit (DIMATFIT system variable).</source>
-        <translation>最適な調整に基づいて、テキストまたは矢印のいずれかを補助線の外側に移動します (システム変数 DIMATFIT)。</translation>
+        <translation>最適フィットに基づいて、テキストまたは矢印のいずれかを補助線の外側に移動します (システム変数 DIMATFIT)。</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1273"/>
         <source>Either text or arrows (best fit)</source>
-        <translation>テキストまたは矢印 (最適調整)</translation>
+        <translation>テキストまたは矢印 (最適フィット)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1280"/>
@@ -10387,7 +9967,7 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1418"/>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1994"/>
         <source>Linear Dimensions</source>
-        <translation>線形寸法</translation>
+        <translation>長さ寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1431"/>
@@ -10402,7 +9982,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1450"/>
         <source>Sets a scale factor for linear dimension measurements. It is recommended that you do not change this value from the default value of 1.00. (DIMLFAC system variable)</source>
-        <translation>線形寸法の測定値に対する尺度係数を設定します。デフォルト値の 1.00 から変更しないことをお勧めします。 (システム変数 DIMLFAC)</translation>
+        <translation>長さ寸法の測定値に対する尺度係数を設定します。デフォルト値の 1.00 から変更しないことをお勧めします。 (システム変数 DIMLFAC)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1460"/>
@@ -10850,6 +10430,21 @@ Are you sure you are going to discard changes?</source>
         <translation>寸法</translation>
     </message>
     <message>
+        <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="175"/>
+        <source>Measured value:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="182"/>
+        <source>Unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="183"/>
+        <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="209"/>
         <source>Layer</source>
         <translation>レイヤー</translation>
@@ -11015,7 +10610,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="152"/>
         <source>Linear Dimension</source>
-        <translation>線形寸法</translation>
+        <translation>長さ寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="163"/>
@@ -11030,7 +10625,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="175"/>
         <source>Arc Dimension</source>
-        <translation>円弧寸法</translation>
+        <translation>弧長寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="181"/>
@@ -11247,10 +10842,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="259"/>
         <source>Hatch Properties</source>
         <translation>ハッチングのプロパティ</translation>
-    </message>
-    <message>
-        <source>Properties?</source>
-        <translation type="vanished">プロパティ?</translation>
     </message>
 </context>
 <context>
@@ -11642,7 +11233,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="120"/>
         <source>Hatch</source>
-        <translation>ハッチ</translation>
+        <translation>ハッチング</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="121"/>
@@ -11652,7 +11243,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="122"/>
         <source>Dimension Linear</source>
-        <translation>線形寸法</translation>
+        <translation>長さ寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="123"/>
@@ -11677,7 +11268,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="127"/>
         <source>Dimension Arc</source>
-        <translation>円弧寸法</translation>
+        <translation>弧長寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="128"/>
@@ -11700,9 +11291,9 @@ Are you sure you are going to discard changes?</source>
         <translation>注意: メニューの割り当ては無視されます。「パン」用に予約されています。</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="240"/>
-        <source>NNOTE: Menu assignment will be ignored. It is reserved for &apos;Select Contour&apos;.</source>
-        <translation>注意: メニューの割り当ては無視されます。「輪郭選択」用に予約されています。</translation>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="242"/>
+        <source>NOTE: Menu assignment will be ignored. It is reserved for &apos;Select Contour&apos;.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="243"/>
@@ -11710,9 +11301,9 @@ Are you sure you are going to discard changes?</source>
         <translation>注意: この組み合わせはデフォルトのコンテキストメニュー用に予約されており、その呼び出しを妨げる可能性があります！</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="246"/>
-        <source>NOTE: This combination is reserved for Pan! Menu assignment will be ignored</source>
-        <translation>注意: この組み合わせは「パン」用に予約されています！メニューの割り当ては無視されます</translation>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="248"/>
+        <source>NOTE: This combination is reserved for Pan! Menu assignment will be ignored.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="251"/>
@@ -11773,10 +11364,6 @@ Are you sure you are going to discard changes?</source>
         <translation>UCS 詳細列</translation>
     </message>
     <message>
-        <source>If checked, type of grid for saved view will be shown</source>
-        <translation type="vanished">チェックすると、保存したビューのグリッドの種類が表示されます</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="88"/>
         <source>Grid Type icon column</source>
         <translation>グリッドタイプアイコン列</translation>
@@ -11785,18 +11372,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="58"/>
         <source>Type icon column</source>
         <translation>タイプアイコン列</translation>
-    </message>
-    <message>
-        <source>If checked, the column with details of view&apos;s coordinate system will be show</source>
-        <translation type="vanished">チェックすると、ビューの座標系の詳細を持つ列が表示されます</translation>
-    </message>
-    <message>
-        <source>Tooltip with view details for table items</source>
-        <translation type="vanished">テーブル項目のビューの詳細を表示するツールチップ</translation>
-    </message>
-    <message>
-        <source>If checked, the column with details of view&apos;s coordinate system will be show.</source>
-        <translation type="vanished">チェックされている場合、ビューの座標系の詳細を含む列が表示されます。</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="75"/>
@@ -11839,10 +11414,6 @@ Are you sure you are going to discard changes?</source>
         <translation>チェックすると、ビュー詳細列がテーブルに表示されます。</translation>
     </message>
     <message>
-        <source>VIew Details column</source>
-        <translation type="vanished">VIew 詳細欄</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="141"/>
         <source>Operations</source>
         <translation>操作</translation>
@@ -11858,17 +11429,9 @@ Are you sure you are going to discard changes?</source>
         <translation>テーブル項目のシングルクリックでビューを復元</translation>
     </message>
     <message>
-        <source>On double-click on table item</source>
-        <translation type="vanished">テーブル項目のダブルクリック</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="154"/>
         <source>Defines which action should be performed on double click on view item of the table.</source>
         <translation>テーブルのビュー項目をダブルクリックしたときの動作を定義します。</translation>
-    </message>
-    <message>
-        <source>Defines which action should be performed on double click on view item of the table. </source>
-        <translation type="vanished">テーブルのビュー項目をダブルクリックして実行するアクションを定義します.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="158"/>
@@ -11896,10 +11459,6 @@ Are you sure you are going to discard changes?</source>
         <translation>有効にすると、ビューテーブル項目のクリックでビューが復元されます。それ以外の場合は、明示的にビューを復元する必要があります。</translation>
     </message>
     <message>
-        <source>Restore view on single click by table item</source>
-        <translation type="vanished">テーブル項目でシングルクリックでビューを復元</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="95"/>
         <source>If show, tooltip with additional information about view will be shown for table item.</source>
         <translation>表示すると、ビューに関する追加情報のツールチップがテーブル項目に表示されます。</translation>
@@ -11908,10 +11467,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="36"/>
         <source>If checked and during creation the view with entered name already exists, it will be updated by new position. Otherwise, unique name of new view will be required.</source>
         <translation>チェックして作成時に同じ名前のビューが既に存在する場合、新しい位置で更新されます。それ以外の場合は、新しいビューに一意の名前が必要です。</translation>
-    </message>
-    <message>
-        <source>If selected, confirmation dialog will be shown on removal of the view. Otherwise, view will be removed silently. </source>
-        <translation type="vanished">選択した場合は、ビューの削除時に確認ダイアログが表示されます。 それ以外の場合は、ビューは静かに削除されます.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="29"/>
@@ -11970,7 +11525,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="39"/>
         <source>Linear Dimensions</source>
-        <translation>線形寸法</translation>
+        <translation>長さ寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="44"/>
@@ -12210,17 +11765,6 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_DlgParabola</name>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
-    </message>
-    <message>
-        <source>Parabola control points cannot be collinear</source>
-        <translation type="vanished">パラボラの制御ポイントは、コリナーにすることはできません</translation>
-    </message>
-</context>
-<context>
     <name>LC_DlgPropertySheetWidgetOptions</name>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="14"/>
@@ -12290,7 +11834,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="85"/>
         <source>Linear and angular units settings for the drawing</source>
-        <translation>図面の線形および角度単位の設定</translation>
+        <translation>図面の長さおよび角度単位の設定</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="88"/>
@@ -12633,18 +12177,11 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_DlgSplinePoints</name>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
-    </message>
-</context>
-<context>
     <name>LC_DlgTolerance</name>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="14"/>
         <source>Feature Control Frame</source>
-        <translation>特徴管理枠</translation>
+        <translation>公差記入枠</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="26"/>
@@ -12721,17 +12258,9 @@ Are you sure you are going to discard changes?</source>
         <translation>チェックすると、UCS に関する追加情報を含むツールチップがテーブル項目に表示されます。</translation>
     </message>
     <message>
-        <source>Toolip with UCS details for table items</source>
-        <translation type="vanished">テーブル項目の UCS の細部との Toolip</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="39"/>
         <source>Type icon column</source>
         <translation>タイプアイコン列</translation>
-    </message>
-    <message>
-        <source>If checked, column with details of UCS origin and angle will be shown in the table</source>
-        <translation type="vanished">チェックをすれば、UCSの起源および角度の細部のコラムはテーブルで示されます</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="49"/>
@@ -12747,10 +12276,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="89"/>
         <source>Editing</source>
         <translation>編集</translation>
-    </message>
-    <message>
-        <source>If selected, confirmation dialog will be shown on removal of the view. Otherwise, view will be removed silently. </source>
-        <translation type="vanished">選択した場合は、ビューの削除時に確認ダイアログが表示されます。 それ以外の場合は、ビューは静かに削除されます.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="29"/>
@@ -12771,10 +12296,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="56"/>
         <source>If checked, the column with type of grid for UCS will be shown.</source>
         <translation>チェックすると、UCS のグリッドタイプ列が表示されます。</translation>
-    </message>
-    <message>
-        <source>If selected, confirmation dialog will be shown on removal of the view. Otherwise, view will be removed silently.</source>
-        <translation type="vanished">選択されている場合、ビューを削除する際に確認ダイアログが表示されます。それ以外の場合は、ビューがサイレントに削除されます。</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="98"/>
@@ -12842,26 +12363,6 @@ Are you sure you are going to discard changes?</source>
         <translation>UCS ハイライト表示時の UCS マーカーの点滅回数を定義します。</translation>
     </message>
     <message>
-        <source>Defines which action should be performed on double click on the item of the table. </source>
-        <translation type="vanished">テーブルの項目をダブルクリックして実行するアクションを定義します.</translation>
-    </message>
-    <message>
-        <source>Restore UCS on single click by table item</source>
-        <translation type="vanished">UCSをテーブルアイテムでワンクリックで復元</translation>
-    </message>
-    <message>
-        <source>If checked, the column with icon for type of UCS will be shown in the table. </source>
-        <translation type="vanished">チェックすると、UCSの型アイコンの列が表に表示されます.</translation>
-    </message>
-    <message>
-        <source>If checked, the column with type of grid for UCS will be shown</source>
-        <translation type="vanished">チェックすると、UCSのグリッドの種類を持つ列が表示されます</translation>
-    </message>
-    <message>
-        <source>Defines how drawing&apos;s view window should be adjusted after UCS is applied</source>
-        <translation type="vanished">UCSが適用された後に描画のビューウィンドウを調整する方法を定義します</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="197"/>
         <source>On double-click on table item</source>
         <translation>テーブル項目のダブルクリック時</translation>
@@ -12917,10 +12418,6 @@ Are you sure you are going to discard changes?</source>
         <translation>UCS ハイライト</translation>
     </message>
     <message>
-        <source>Defines delay between UCS marker blinks</source>
-        <translation type="vanished">UCSマーカーブリンク間の遅延を定義する</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="216"/>
         <source> ms</source>
         <translation> ミリ秒</translation>
@@ -12934,10 +12431,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="242"/>
         <source>Blink Delay:</source>
         <translation>点滅間隔:</translation>
-    </message>
-    <message>
-        <source>Defines amount of blinks of UCS marker for UCS highlighting</source>
-        <translation type="vanished">UCS ハイライト用 UCS マーカーの点滅量を定義する</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="252"/>
@@ -13006,7 +12499,7 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.cpp" line="97"/>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.cpp" line="113"/>
         <source>Ortho</source>
-        <translation>正面</translation>
+        <translation>直交</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.cpp" line="100"/>
@@ -13328,48 +12821,30 @@ Are you sure you are going to discard changes?</source>
 <context>
     <name>LC_DocumentsStorage</name>
     <message>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="113"/>
+        <source>The original legacy DXF is protected. Choose a different name for the recovered drawing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="121"/>
+        <source>LibreCAD cannot save &quot;%1&quot; in its own format. Choose a name to save the drawing as.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="148"/>
         <source>Unnamed</source>
         <translation>無題</translation>
     </message>
-</context>
-<context>
-    <name>LC_DrawBoundingBoxOptions</name>
     <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="281"/>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="380"/>
+        <source>The original legacy DXF is protected. Save the recovered drawing to a different file.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Offset:</source>
-        <translation type="vanished">オフセット:</translation>
-    </message>
-    <message>
-        <source>If checked, bounding box for the entire selection will be created. Otherwise, it will be created for individual entities. </source>
-        <translation type="vanished">チェックすると、選択全体に境界ボックスが作成されます。 それ以外の場合は、個々の組織のために作成されます.</translation>
-    </message>
-    <message>
-        <source>Selection As Group</source>
-        <translation type="vanished">選定グループ</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">図面からオフセットを選ぶ</translation>
-    </message>
-    <message>
-        <source>If selected, only corner points will be drawn for bounding box. Otherwise, edge lines will be drawn.</source>
-        <translation type="vanished">選択した場合、境界ボックスにコーナーポイントのみが描画されます。 それ以外の場合は、エッジラインが描画されます.</translation>
-    </message>
-    <message>
-        <source>Corner points only</source>
-        <translation type="vanished">コーナーポイントのみ</translation>
-    </message>
-    <message>
-        <source>If selected, bounding box is drawn as polyline</source>
-        <translation type="vanished">選択した場合、バウンディングボックスはポリラインとして描画されます</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">ポリライン</translation>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="446"/>
+        <source>Skipped a backup that would replace the protected original legacy DXF.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -13466,86 +12941,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="93"/>
         <source>Pick offset from drawing</source>
         <translation>図面からオフセットをピック</translation>
-    </message>
-</context>
-<context>
-    <name>LC_DuplicateOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Vertical offset of duplicate from original entity</source>
-        <translation type="vanished">元の団体からの重複の縦のオフセット</translation>
-    </message>
-    <message>
-        <source>Horizontal offset of duplicate from original entity</source>
-        <translation type="vanished">元の実体からの重複の横のオフセット</translation>
-    </message>
-    <message>
-        <source>Pick offset by X from drawing</source>
-        <translation type="vanished">描画からXでオフセットを選ぶ</translation>
-    </message>
-    <message>
-        <source>Pen:</source>
-        <translation type="vanished">ペン:</translation>
-    </message>
-    <message>
-        <source>If checked, duplicate will be positioned in original&apos;s coordinates</source>
-        <translation type="vanished">チェックすると、元の座標で重複が配置されます</translation>
-    </message>
-    <message>
-        <source>In Place</source>
-        <translation type="vanished">開催場所</translation>
-    </message>
-    <message>
-        <source>Pick offset by Y from drawing</source>
-        <translation type="vanished">デッサンからのYによってオフセットを選ぶ</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">層:</translation>
-    </message>
-    <message>
-        <source>Pen to apply to created duplicate</source>
-        <translation type="vanished">作成した重複を作成するために適用するペン</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>pen</comment>
-        <translation type="vanished">アクティブ</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>pen</comment>
-        <translation type="vanished">オリジナル</translation>
-    </message>
-    <message>
-        <source>Original Resolved</source>
-        <comment>pen</comment>
-        <translation type="vanished">元の解決</translation>
-    </message>
-    <message>
-        <source>Layer to which duplicate should be placed</source>
-        <translation type="vanished">重複が配置されるレイヤー</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>layer</comment>
-        <translation type="vanished">アクティブ</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>layer</comment>
-        <translation type="vanished">オリジナル</translation>
-    </message>
-    <message>
-        <source>Offset Y:</source>
-        <translation type="vanished">オフセットY:</translation>
-    </message>
-    <message>
-        <source>Offset X:</source>
-        <translation type="vanished">オフセットX:</translation>
     </message>
 </context>
 <context>
@@ -13727,69 +13122,6 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_Ellipse1PointOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Minor Radius:</source>
-        <translation type="vanished">最低の半径:</translation>
-    </message>
-    <message>
-        <source>Value of angle for major radius</source>
-        <translation type="vanished">主要な半径のための角度の価値</translation>
-    </message>
-    <message>
-        <source>If checked, angle for major radius may be specified</source>
-        <translation type="vanished">チェックすると、大半の角度が指定される</translation>
-    </message>
-    <message>
-        <source>Base Angle:</source>
-        <translation type="vanished">基礎角度:</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">カウンター時計回り</translation>
-    </message>
-    <message>
-        <source>Pick major actions from drawing</source>
-        <translation type="vanished">描画から大きなアクションを選ぶ</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>If checked, major radius angle is specified by mouse</source>
-        <translation type="vanished">チェックすると、マウスで大きな半径の角度が指定されます</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">無料</translation>
-    </message>
-    <message>
-        <source>Length of major radius of ellipse</source>
-        <translation type="vanished">楕円の主要な半径の長さ</translation>
-    </message>
-    <message>
-        <source>Pick minor radius from drawing</source>
-        <translation type="vanished">デッサンからマイナーな半径を選ぶ</translation>
-    </message>
-    <message>
-        <source>Major Radius:</source>
-        <translation type="vanished">主要な半径:</translation>
-    </message>
-    <message>
-        <source>Length of minor radius of ellipse</source>
-        <translation type="vanished">楕円のマイナー半径の長さ</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">時計回り</translation>
-    </message>
-</context>
-<context>
     <name>LC_Ellipse1PointOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1_point_options_filler.cpp" line="31"/>
@@ -13928,21 +13260,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1point_options_widget.ui" line="199"/>
         <source>Pick angle from drawing</source>
         <translation>図面から角度をピック</translation>
-    </message>
-</context>
-<context>
-    <name>LC_EllipseArcOptions</name>
-    <message>
-        <source>Arc Options</source>
-        <translation type="vanished">アークオプション</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">時計回り</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">カウンター時計回り</translation>
     </message>
 </context>
 <context>
@@ -14186,7 +13503,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="92"/>
         <source>Dimension Linear</source>
-        <translation>線形寸法</translation>
+        <translation>長さ寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="93"/>
@@ -14211,12 +13528,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="97"/>
         <source>Dimension Arc</source>
-        <translation>円弧寸法</translation>
+        <translation>弧長寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="98"/>
         <source>Hatch</source>
-        <translation>ハッチ</translation>
+        <translation>ハッチング</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="99"/>
@@ -14363,8 +13680,8 @@ Are you sure you are going to discard changes?</source>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="100"/>
-        <source>Strech selection</source>
-        <translation>選択をストレッチ</translation>
+        <source>Stretch selection</source>
+        <translation type="unfinished">選択をストレッチ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="103"/>
@@ -14487,6 +13804,11 @@ Are you sure you are going to discard changes?</source>
         <source>Width of entity pen line</source>
         <translation>図形のペン線幅</translation>
     </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.h" line="330"/>
+        <source>Unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>LC_ExportLayersService</name>
@@ -14505,11 +13827,6 @@ Are you sure you are going to discard changes?</source>
 <context>
     <name>LC_ExportToImageService</name>
     <message>
-        <location filename="../src/ui/dialogs/file/export/image/lc_exporttoimageservice.cpp" line="52"/>
-        <source>Exporting drawing...</source>
-        <translation>図面をエクスポート中...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/file/export/image/lc_exporttoimageservice.cpp" line="59"/>
         <source>Exported: %1</source>
         <translation>エクスポートしました: %1</translation>
@@ -14518,6 +13835,23 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/file/export/image/lc_exporttoimageservice.cpp" line="62"/>
         <source>Export failed!</source>
         <translation>エクスポートに失敗しました!</translation>
+    </message>
+</context>
+<context>
+    <name>LC_HatchDensity</name>
+    <message numerus="yes">
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="87"/>
+        <source>%n hatch(es) exceed the hatch pattern limit and are shown as fills.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="95"/>
+        <source>R12 export: %n hatch(es) are too dense; their pattern is not written and they will look empty in the file.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -14833,30 +14167,6 @@ Are you sure you are going to discard changes?</source>
         <source>Eccentricity:</source>
         <translation>離心率:</translation>
     </message>
-    <message>
-        <source>Invalid hyperbola definition</source>
-        <translation type="vanished">無効なハイパーボラ定義</translation>
-    </message>
-    <message>
-        <source>Foci must be distinct</source>
-        <translation type="vanished">フォシは明確でなければなりません</translation>
-    </message>
-    <message>
-        <source>Invalid center coordinates</source>
-        <translation type="vanished">無効な中心の座標</translation>
-    </message>
-    <message>
-        <source>Major radius must be positive</source>
-        <translation type="vanished">主要な半径は肯定的でなければなりません</translation>
-    </message>
-    <message>
-        <source>Invalid rotation angle</source>
-        <translation type="vanished">無効な回転角度</translation>
-    </message>
-    <message>
-        <source>Ratio or minor radius must be positive</source>
-        <translation type="vanished">比率かマイナーな半径は肯定的でなければなりません</translation>
-    </message>
 </context>
 <context>
     <name>LC_ImageOptionsFiller</name>
@@ -15028,10 +14338,6 @@ Are you sure you are going to discard changes?</source>
         <translation>幅:</translation>
     </message>
     <message>
-        <source>Width of image</source>
-        <translation type="vanished">画像の幅</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="138"/>
         <source>Pick width value from drawing</source>
         <translation>図面から幅をピック</translation>
@@ -15042,21 +14348,9 @@ Are you sure you are going to discard changes?</source>
         <translation>高さ:</translation>
     </message>
     <message>
-        <source>Height of image</source>
-        <translation type="vanished">画像の高さ</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="219"/>
         <source>Pick height value from the drawing</source>
         <translation>図面から高さをピック</translation>
-    </message>
-    <message>
-        <source>Scale:</source>
-        <translation type="vanished">スケール:</translation>
-    </message>
-    <message>
-        <source>Scaling factor</source>
-        <translation type="vanished">スケーリング係数</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="77"/>
@@ -15068,10 +14362,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="152"/>
         <source>Angle:</source>
         <translation>角度:</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">回転角度</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="198"/>
@@ -15103,22 +14393,6 @@ Are you sure you are going to discard changes?</source>
         <source>Select an image file</source>
         <translation>画像ファイルを選択</translation>
     </message>
-    <message>
-        <source>Size (px):</source>
-        <translation type="vanished">サイズ(px):</translation>
-    </message>
-    <message>
-        <source>Size of image in pixels</source>
-        <translation type="vanished">ピクセル内の画像のサイズ</translation>
-    </message>
-    <message>
-        <source>DPI</source>
-        <translation type="vanished">DPIについて</translation>
-    </message>
-    <message>
-        <source>Resolution (dots per inch)</source>
-        <translation type="vanished">決断(インチごとの点)</translation>
-    </message>
 </context>
 <context>
     <name>LC_IndexedPropertiesProviderBase</name>
@@ -15131,21 +14405,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_indexed_propertiesprovider_base.h" line="132"/>
         <source>Y</source>
         <translation>Y</translation>
-    </message>
-</context>
-<context>
-    <name>LC_InfoDist2Options</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>If checked, the point will be always inside selected entity</source>
-        <translation type="vanished">チェックすると、選択したエンティティティティの中でポイントは常に表示されます</translation>
-    </message>
-    <message>
-        <source>Snap On Entity</source>
-        <translation type="vanished">エンティティでスナップ</translation>
     </message>
 </context>
 <context>
@@ -15523,14 +14782,6 @@ Are you sure you are going to discard changes?</source>
         <translation>レイヤーの内部名を階層名に分割するために使用される区切り文字</translation>
     </message>
     <message>
-        <source>Layer Level Name Separator</source>
-        <translation type="vanished">層のレベルの名前の分離器</translation>
-    </message>
-    <message>
-        <source>Secondary Layer Suffixes</source>
-        <translation type="vanished">セカンダリーレイヤーサフィックス</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="188"/>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="799"/>
         <source>Dimensional</source>
@@ -15561,10 +14812,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="247"/>
         <source>Suffix of layer&apos;s name that defines that layer is for alternative position.</source>
         <translation>レイヤーが代替位置用であることを定義するレイヤー名の接尾辞。</translation>
-    </message>
-    <message>
-        <source>Duplicating Name</source>
-        <translation type="vanished">Duplicating 名前</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="61"/>
@@ -15707,17 +14954,9 @@ Are you sure you are going to discard changes?</source>
         <translation>各種色設定</translation>
     </message>
     <message>
-        <source>Colors</source>
-        <translation type="vanished">カラー</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="470"/>
         <source>Background color for selected items in layers tree.</source>
         <translation>レイヤーツリーで選択された項目の背景色。</translation>
-    </message>
-    <message>
-        <source>Color for separator lines in layers tree view</source>
-        <translation type="vanished">層のツリービューの分離器ラインのための色</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="420"/>
@@ -15756,10 +14995,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="581"/>
         <source>Virtual layer background color</source>
         <translation>仮想レイヤーの背景色</translation>
-    </message>
-    <message>
-        <source>Threeview items separator grid</source>
-        <translation type="vanished">3ビューアイテム分離器グリッド</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="503"/>
@@ -15815,10 +15050,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.cpp" line="71"/>
         <source>Alternative Position Layer</source>
         <translation>代替位置レイヤー</translation>
-    </message>
-    <message>
-        <source>grid</source>
-        <translation type="vanished">グリッド</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.cpp" line="103"/>
@@ -16039,6 +15270,11 @@ Please specify a different value.</source>
         <translation>レイヤーの図形を選択(&amp;S)</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="774"/>
+        <source>Restore Model/Paper Space Entity Visibility...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="726"/>
         <source>&amp;Create Layer Copy</source>
         <translation>レイヤーコピーを作成(&amp;C)</translation>
@@ -16117,6 +15353,18 @@ Please specify a different value.</source>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="760"/>
         <source>&amp;Find And Remove Empty Layers</source>
         <translation>空のレイヤーを検索して削除(&amp;F)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1802"/>
+        <source>Make %1 individually invisible model/paper-space entities on layer &quot;%2&quot; visible?
+
+This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entities that were intentionally hidden.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1807"/>
+        <source>Restore Entity Visibility</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -16305,118 +15553,6 @@ Please specify a different value.</source>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.cpp" line="70"/>
         <source>Free</source>
         <translation>自由</translation>
-    </message>
-</context>
-<context>
-    <name>LC_LineAngleRelOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>If checked, the length of line is defined by mouse position instead of setting</source>
-        <translation type="vanished">チェックすると、行の長さは設定ではなくマウスの位置で定義されます</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">無料</translation>
-    </message>
-    <message>
-        <source>Pick snap distance from drawing</source>
-        <translation type="vanished">描画からスナップ距離をピック</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>Offset of tick snap point from intersection point</source>
-        <translation type="vanished">交差点からのティックスナップポイントのオフセット</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">図面から長さを選ぶ</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">図面からオフセットを選ぶ</translation>
-    </message>
-    <message>
-        <source>If checked, original entity will be divided by intersection point.</source>
-        <translation type="vanished">チェックをすれば、元のエンティティティティは交差点で分けられます.</translation>
-    </message>
-    <message>
-        <source>Divide</source>
-        <translation type="vanished">ダイバーシティ</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">オフセット:</translation>
-    </message>
-    <message>
-        <source>Distance of intersection point from specified line snap point</source>
-        <translation type="vanished">指定された線のスナップポイントからの交差点の間隔</translation>
-    </message>
-    <message>
-        <source>Defines which part of created line will be snapped to intersection point</source>
-        <translation type="vanished">作成した行の一部が交差点にスナップされるかを定義する</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">スタート</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">ミドル</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">リリース</translation>
-    </message>
-    <message>
-        <source>Tick Snap:</source>
-        <translation type="vanished">ティックスナップ:</translation>
-    </message>
-    <message>
-        <source>Line Snap:</source>
-        <translation type="vanished">ラインスナップ:</translation>
-    </message>
-    <message>
-        <source>Length of line</source>
-        <translation type="vanished">ラインの長さ</translation>
-    </message>
-    <message>
-        <source>If checked, angle is relative to angle of selected entity</source>
-        <translation type="vanished">チェックした場合、角度は選択したエンティティティの角度に相対的です</translation>
-    </message>
-    <message>
-        <source>Rel</source>
-        <translation type="vanished">ログイン</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">長さ:</translation>
-    </message>
-    <message>
-        <source>Snap point for position of intersection point between created line and source entity (within original line)</source>
-        <translation type="vanished">生成されたラインとソースのエンティティティ間の交差点の位置のためのスナップポイント(元のラインで)</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <comment>linesnap</comment>
-        <translation type="vanished">無料</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Snap Distance:</source>
-        <translation type="vanished">スナップの間隔:</translation>
-    </message>
-    <message>
-        <source>Angle of line</source>
-        <translation type="vanished">ラインの角度</translation>
     </message>
 </context>
 <context>
@@ -16726,93 +15862,6 @@ Please specify a different value.</source>
         <location filename="../src/ui/action_options/line/lc_line_bisector_options_widget.ui" line="103"/>
         <source>Number of bisectors to create</source>
         <translation>作成する二等分線の本数</translation>
-    </message>
-</context>
-<context>
-    <name>LC_LineFromPointToLineOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Size:</source>
-        <translation type="vanished">サイズ:</translation>
-    </message>
-    <message>
-        <source>End offset:</source>
-        <translation type="vanished">端のオフセット:</translation>
-    </message>
-    <message>
-        <source>Offset for created line from intersection point</source>
-        <translation type="vanished">交差点から作ったラインのオフセット</translation>
-    </message>
-    <message>
-        <source>Snap point for created line</source>
-        <translation type="vanished">作成したラインのスナップポイント</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">スタート</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">ミドル</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">リリース</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">長さ:</translation>
-    </message>
-    <message>
-        <source>Fixed length of created line</source>
-        <translation type="vanished">作成された行の固定長さ</translation>
-    </message>
-    <message>
-        <source>Snap:</source>
-        <translation type="vanished">スナップ:</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">図面から長さを選ぶ</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">図面からオフセットを選ぶ</translation>
-    </message>
-    <message>
-        <source>Defines whether created line should be created to intersection point or should have fixed length</source>
-        <translation type="vanished">作成した行が交差点に作成されるか、固定長を持っているかを定義する</translation>
-    </message>
-    <message>
-        <source>To Intersection</source>
-        <translation type="vanished">交差点へ</translation>
-    </message>
-    <message>
-        <source>Fixed Length</source>
-        <translation type="vanished">固定長さ</translation>
-    </message>
-    <message>
-        <source>If checked, created line will be orthogonal to selected line</source>
-        <translation type="vanished">チェックされた行が選択された行に整形される場合</translation>
-    </message>
-    <message>
-        <source>Orthogonal</source>
-        <translation type="vanished">矯正歯科</translation>
-    </message>
-    <message>
-        <source>Angle between original line and created one</source>
-        <translation type="vanished">元のライン間の角度および作成される1</translation>
     </message>
 </context>
 <context>
@@ -17198,81 +16247,6 @@ Please specify a different value.</source>
     </message>
 </context>
 <context>
-    <name>LC_LineJoinOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>If checked, polyline will be created instead of individual lines</source>
-        <translation type="vanished">チェックすると、個々の行ではなくポリラインが生成されます</translation>
-    </message>
-    <message>
-        <source>Create Polyline</source>
-        <translation type="vanished">ポリラインを作成する</translation>
-    </message>
-    <message>
-        <source>Policy for the line was selected second</source>
-        <translation type="vanished">ラインの方針が2つ選ばれました</translation>
-    </message>
-    <message>
-        <source>Extend/Trim</source>
-        <translation type="vanished">延長/トリム</translation>
-    </message>
-    <message>
-        <source>Add segment</source>
-        <translation type="vanished">セグメントの追加</translation>
-    </message>
-    <message>
-        <source>No change</source>
-        <translation type="vanished">変更なし</translation>
-    </message>
-    <message>
-        <source>Line 1:</source>
-        <translation type="vanished">ライン1:</translation>
-    </message>
-    <message>
-        <source>Line 2:</source>
-        <translation type="vanished">ライン2:</translation>
-    </message>
-    <message>
-        <source>Policy for joining line that was selected first</source>
-        <translation type="vanished">最初に選ばれた行のポリシー</translation>
-    </message>
-    <message>
-        <source>Defines how pen should be applied to created entities</source>
-        <translation type="vanished">ペンが生成されたエンティティティに適用されるべきかを定義する</translation>
-    </message>
-    <message>
-        <source>Active Pen</source>
-        <translation type="vanished">活動的なペン</translation>
-    </message>
-    <message>
-        <source>Line 1</source>
-        <translation type="vanished">ライン 1</translation>
-    </message>
-    <message>
-        <source>Line 2</source>
-        <translation type="vanished">ライン2</translation>
-    </message>
-    <message>
-        <source>Both lines</source>
-        <translation type="vanished">両線</translation>
-    </message>
-    <message>
-        <source>Attributes:</source>
-        <translation type="vanished">属性:</translation>
-    </message>
-    <message>
-        <source>If checked, original lines will be removed</source>
-        <translation type="vanished">チェックをすれば、元のラインは取除きます</translation>
-    </message>
-    <message>
-        <source>Remove originals</source>
-        <translation type="vanished">オリジナル削除</translation>
-    </message>
-</context>
-<context>
     <name>LC_LineJoinOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="35"/>
@@ -17654,85 +16628,6 @@ Please specify a different value.</source>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_widget.ui" line="121"/>
         <source>Within</source>
         <translation>範囲内</translation>
-    </message>
-</context>
-<context>
-    <name>LC_LinePointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Controls how points on the edges (start/end points) should be created.</source>
-        <translation type="vanished">エッジのポイント(開始/終了ポイント)を生成する方法を制御します.</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation type="vanished">なし</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">両方とも</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">スタート</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">リリース</translation>
-    </message>
-    <message>
-        <source>Pick distance from drawing</source>
-        <translation type="vanished">図面からの距離を選ぶ</translation>
-    </message>
-    <message>
-        <source>Number of points to create</source>
-        <translation type="vanished">作成するポイントの数</translation>
-    </message>
-    <message>
-        <source>Edge Points:</source>
-        <translation type="vanished">エッジポイント:</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>Specifies whether all points should fit between start/end points of line or whether the length of line is calculated based on number of points and distance between points.</source>
-        <translation type="vanished">すべてのポイントがラインの開始点/終了点間、またはポイント間のポイントと距離に基づいて行の長さが計算されるかどうかを指定します.</translation>
-    </message>
-    <message>
-        <source>Fit Line</source>
-        <translation type="vanished">フィットライン</translation>
-    </message>
-    <message>
-        <source>Distance between points.</source>
-        <translation type="vanished">ポイント間の間隔.</translation>
-    </message>
-    <message>
-        <source>If checked, line of points will be drawn with specified angle</source>
-        <translation type="vanished">チェックすると、ポイントの線は指定された角度で描画されます</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Number of points:</source>
-        <translation type="vanished">ポイント数:</translation>
-    </message>
-    <message>
-        <source>If checked, fixed specified distance between points will be used. Otherwise, distance will be calculated.</source>
-        <translation type="vanished">チェックするとポイント間の固定指定距離が使用されます。 それ以外の場合は、距離を計算します.</translation>
-    </message>
-    <message>
-        <source>Fixed Distance</source>
-        <translation type="vanished">固定間隔</translation>
-    </message>
-    <message>
-        <source>Angle of line</source>
-        <translation type="vanished">ラインの角度</translation>
     </message>
 </context>
 <context>
@@ -18914,7 +17809,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="29"/>
         <source>Dimension Arc</source>
-        <translation>円弧寸法</translation>
+        <translation>弧長寸法</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="34"/>
@@ -19023,11 +17918,6 @@ Please specify a different value.</source>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
         <source>Center mark</source>
         <translation>中心マーク</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
-        <source>Specified type of center mark on dimension (DIMCEN variable)</source>
-        <translation>寸法の中心マークのタイプを指定します (システム変数 DIMCEN)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="211"/>
@@ -19242,7 +18132,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="319"/>
         <source>Specifies offset of extension lines from the origin points (DIMEXO variable)</source>
-        <translation>原点からの寸法補助線のオフセットを指定します (システム変数 DIMEXO)</translation>
+        <translation>起点からの寸法補助線のオフセットを指定します (システム変数 DIMEXO)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="327"/>
@@ -19258,11 +18148,6 @@ Please specify a different value.</source>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="332"/>
         <source>Text color</source>
         <translation>テキスト色</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="332"/>
-        <source>Specifies the color of the dimension of the text (DIMCLRT variable)</source>
-        <translation>寸法テキストの色を指定します (システム変数 DIMCLRT)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="336"/>
@@ -19300,11 +18185,6 @@ Please specify a different value.</source>
         <translation>テキスト水平位置</translation>
     </message>
     <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="353"/>
-        <source>Specified horizontal dimension text position (DIMJUST variable)</source>
-        <translation>寸法テキストの水平位置を指定します (システム変数 DIMJUST)</translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="354"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="365"/>
         <source>Centered</source>
@@ -19334,11 +18214,6 @@ Please specify a different value.</source>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="364"/>
         <source>Text pos vert</source>
         <translation>テキスト垂直位置</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="364"/>
-        <source>Specified vertical dimension text position (DIMTAD variable)</source>
-        <translation>寸法テキストの垂直位置を指定します (システム変数 DIMTAD)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="366"/>
@@ -19406,16 +18281,6 @@ Please specify a different value.</source>
         <translation>円弧長記号</translation>
     </message>
     <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="397"/>
-        <source>Specifies placement of the arch length dimension symbol (DIMARCSYM variable)</source>
-        <translation>円弧長寸法記号の配置を指定します (システム変数 DIMARCSYM)</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="398"/>
-        <source>Preceeding dimension text</source>
-        <translation>寸法テキストの前</translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="399"/>
         <source>Above dimension text</source>
         <translation>寸法テキストの上</translation>
@@ -19462,11 +18327,6 @@ Please specify a different value.</source>
         <translation>テキスト上書き</translation>
     </message>
     <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="433"/>
-        <source>Specified the text string of dimension (overrides Measurement string)</source>
-        <translation>寸法のテキスト文字列を指定します (測定文字列を上書き)</translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="442"/>
         <source>Dim line forced</source>
         <translation>寸法線強制</translation>
@@ -19499,7 +18359,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="495"/>
         <source>Fit</source>
-        <translation>調整</translation>
+        <translation>フィット</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="495"/>
@@ -19509,7 +18369,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="497"/>
         <source>Best Fit</source>
-        <translation>最適調整</translation>
+        <translation>最適フィット</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="498"/>
@@ -19542,9 +18402,44 @@ Please specify a different value.</source>
         <translation>寸法補助線の内側の寸法テキストの位置を設定します (システム変数 DIMTIX)</translation>
     </message>
     <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
+        <source>Specifies type of center mark on dimension (DIMCEN variable)</source>
+        <translation type="unfinished">寸法の中心マークのタイプを指定します (システム変数 DIMCEN)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="332"/>
+        <source>Specifies the color of the dimension text (DIMCLRT variable)</source>
+        <translation type="unfinished">寸法テキストの色を指定します (システム変数 DIMCLRT)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="353"/>
+        <source>Specifies horizontal dimension text position (DIMJUST variable)</source>
+        <translation type="unfinished">寸法テキストの水平位置を指定します (システム変数 DIMJUST)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="364"/>
+        <source>Specifies vertical dimension text position (DIMTAD variable)</source>
+        <translation type="unfinished">寸法テキストの垂直位置を指定します (システム変数 DIMTAD)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="397"/>
+        <source>Specifies placement of the arc length dimension symbol (DIMARCSYM variable)</source>
+        <translation type="unfinished">円弧長寸法記号の配置を指定します (システム変数 DIMARCSYM)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="398"/>
+        <source>Preceding dimension text</source>
+        <translation type="unfinished">寸法テキストの前</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="433"/>
+        <source>Specifies the text string of dimension (overrides Measurement string)</source>
+        <translation type="unfinished">寸法のテキスト文字列を指定します (測定文字列を上書き)</translation>
+    </message>
+    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="507"/>
-        <source>Place bettween if has room</source>
-        <translation>スペースがあれば間に配置</translation>
+        <source>Place between if has room</source>
+        <translation type="unfinished">スペースがあれば間に配置</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="508"/>
@@ -19629,12 +18524,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="557"/>
         <source>Dim scale linear</source>
-        <translation>寸法線形尺度</translation>
+        <translation>長さ寸法の尺度</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="557"/>
         <source>Specifies global scale factor for linear dimensions (DIMLFAC variable)</source>
-        <translation>線形寸法の全体尺度係数を指定します (システム変数 DIMLFAC)</translation>
+        <translation>長さ寸法の全体尺度係数を指定します (システム変数 DIMLFAC)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="573"/>
@@ -19644,7 +18539,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="573"/>
         <source>Specifies units format for linear dimensions (DIMLUNIT variable)</source>
-        <translation>線形寸法の単位形式を指定します (システム変数 DIMLUNIT)</translation>
+        <translation>長さ寸法の単位形式を指定します (システム変数 DIMLUNIT)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="574"/>
@@ -20185,8 +19080,8 @@ Please specify a different value.</source>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="966"/>
-        <source>Sets suppression of zero inches for alterate units tolerance values in dimension (DIMALTTZ variable)</source>
-        <translation>寸法の代替単位公差値の0インチ抑制を設定します (システム変数 DIMALTTZ)</translation>
+        <source>Sets suppression of zero inches for alternate units tolerance values in dimension (DIMALTTZ variable)</source>
+        <translation type="unfinished">寸法の代替単位公差値の0インチ抑制を設定します (システム変数 DIMALTTZ)</translation>
     </message>
 </context>
 <context>
@@ -20222,7 +19117,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="30"/>
         <source>Dimension Linear</source>
-        <translation>線形寸法</translation>
+        <translation>長さ寸法</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="36"/>
@@ -20316,13 +19211,13 @@ Please specify a different value.</source>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
-        <source>Obligue</source>
-        <translation>斜め</translation>
+        <source>Oblique</source>
+        <translation type="unfinished">斜め</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
-        <source>Dimension obligue angle</source>
-        <translation>寸法斜め角度</translation>
+        <source>Dimension oblique angle</source>
+        <translation type="unfinished">寸法斜め角度</translation>
     </message>
 </context>
 <context>
@@ -20439,8 +19334,8 @@ Please specify a different value.</source>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="71"/>
-        <source>Andle of horizontal direction for this dimension</source>
-        <translation>この寸法の水平方向の角度</translation>
+        <source>Angle of horizontal direction for this dimension</source>
+        <translation type="unfinished">この寸法の水平方向の角度</translation>
     </message>
 </context>
 <context>
@@ -20641,7 +19536,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="29"/>
         <source>Hatch</source>
-        <translation>ハッチ</translation>
+        <translation>ハッチング</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="34"/>
@@ -20736,6 +19631,11 @@ Please specify a different value.</source>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="47"/>
         <source>Focus 2 X</source>
         <translation>焦点2 X</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="43"/>
+        <source>Y coordinate for first focus point</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="47"/>
@@ -21282,8 +20182,8 @@ Please specify a different value.</source>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="47"/>
-        <source>Name of the text style)</source>
-        <translation>テキストスタイル名</translation>
+        <source>Name of the text style</source>
+        <translation type="unfinished">テキストスタイル名</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="51"/>
@@ -21878,8 +20778,8 @@ Please specify a different value.</source>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="62"/>
-        <source>Name of the text style)</source>
-        <translation>テキストスタイル名</translation>
+        <source>Name of the text style</source>
+        <translation type="unfinished">テキストスタイル名</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="66"/>
@@ -21920,7 +20820,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="72"/>
         <source>Fit</source>
-        <translation>調整</translation>
+        <translation>フィット</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="77"/>
@@ -21978,434 +20878,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_tolerance.cpp" line="29"/>
         <source>Tolerance Frame</source>
-        <translation>公差枠</translation>
-    </message>
-</context>
-<context>
-    <name>LC_MenuFactory</name>
-    <message>
-        <source>&amp;Help</source>
-        <translation type="vanished">&amp;ヘルプ</translation>
-    </message>
-    <message>
-        <source>On&amp;line Docs</source>
-        <translation type="vanished">On&amp;line ドキュメント</translation>
-    </message>
-    <message>
-        <source>&amp;Wiki</source>
-        <translation type="vanished">アンドウィキ</translation>
-    </message>
-    <message>
-        <source>User&apos;s &amp;Manual</source>
-        <translation type="vanished">ユーザー&amp;マニュアル</translation>
-    </message>
-    <message>
-        <source>&amp;Commands</source>
-        <translation type="vanished">&amp;コマンド</translation>
-    </message>
-    <message>
-        <source>&amp;Style Sheets</source>
-        <translation type="vanished">&amp;Styleシート</translation>
-    </message>
-    <message>
-        <source>Wid&amp;gets</source>
-        <translation type="vanished">ウィジェット</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation type="vanished">お問い合わせ</translation>
-    </message>
-    <message>
-        <source>&amp;Forum</source>
-        <translation type="vanished">&amp;フォーラム</translation>
-    </message>
-    <message>
-        <source>Zulip &amp;Chat</source>
-        <translation type="vanished">ジリップ&amp;チャット</translation>
-    </message>
-    <message>
-        <source>&amp;Submit Error</source>
-        <translation type="vanished">&amp;Submit エラー</translation>
-    </message>
-    <message>
-        <source>&amp;Request Feature</source>
-        <translation type="vanished">&amp;Requestの特徴</translation>
-    </message>
-    <message>
-        <source>&amp;Releases Page</source>
-        <translation type="vanished">&amp;リリースページ</translation>
-    </message>
-    <message>
-        <source>&amp;Donate</source>
-        <translation type="vanished">&amp;Donateについて</translation>
-    </message>
-    <message>
-        <source>&amp;Line</source>
-        <translation type="vanished">&amp;ライン</translation>
-    </message>
-    <message>
-        <source>Poin&amp;t</source>
-        <translation type="vanished">ポイン&amp;t</translation>
-    </message>
-    <message>
-        <source>&amp;Circle</source>
-        <translation type="vanished">&amp;サイクル</translation>
-    </message>
-    <message>
-        <source>&amp;Arc</source>
-        <translation type="vanished">・ ログイン</translation>
-    </message>
-    <message>
-        <source>Poly&amp;gon</source>
-        <translation type="vanished">ポリゴン</translation>
-    </message>
-    <message>
-        <source>Splin&amp;e</source>
-        <translation type="vanished">スプリン&amp;e</translation>
-    </message>
-    <message>
-        <source>Ellip&amp;se</source>
-        <translation type="vanished">エリプ&amp;se</translation>
-    </message>
-    <message>
-        <source>&amp;Polyline</source>
-        <translation type="vanished">&amp;ポリライン</translation>
-    </message>
-    <message>
-        <source>&amp;Other</source>
-        <translation type="vanished">・その他</translation>
-    </message>
-    <message>
-        <source>&amp;Draw</source>
-        <translation type="vanished">ドローイング</translation>
-    </message>
-    <message>
-        <source>&amp;Ellipse</source>
-        <translation type="vanished">&amp;エリス</translation>
-    </message>
-    <message>
-        <source>Ot&amp;her</source>
-        <translation type="vanished">オット・アンド・ヘル</translation>
-    </message>
-    <message>
-        <source>&amp;Modify</source>
-        <translation type="vanished">&amp;修正</translation>
-    </message>
-    <message>
-        <source>&amp;Order</source>
-        <translation type="vanished">&amp;オーダー</translation>
-    </message>
-    <message>
-        <source>&amp;Dimensions</source>
-        <translation type="vanished">&amp;寸法</translation>
-    </message>
-    <message>
-        <source>&amp;Info</source>
-        <translation type="vanished">インフォメーション</translation>
-    </message>
-    <message>
-        <source>&amp;Tools</source>
-        <translation type="vanished">&amp;ツール</translation>
-    </message>
-    <message>
-        <source>&amp;Select</source>
-        <translation type="vanished">選択する</translation>
-    </message>
-    <message>
-        <source>Dime&amp;nsion</source>
-        <translation type="vanished">ダイム&amp;nsion</translation>
-    </message>
-    <message>
-        <source>&amp;File</source>
-        <translation type="vanished">ファイル</translation>
-    </message>
-    <message>
-        <source>Recent Files</source>
-        <translation type="vanished">最近のファイル</translation>
-    </message>
-    <message>
-        <source>Import</source>
-        <translation type="vanished">インポート</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">エクスポート</translation>
-    </message>
-    <message>
-        <source>&amp;Options</source>
-        <translation type="vanished">・オプション</translation>
-    </message>
-    <message>
-        <source>&amp;Edit</source>
-        <translation type="vanished">&amp;編集</translation>
-    </message>
-    <message>
-        <source>&amp;View</source>
-        <translation type="vanished">&amp;ビュー</translation>
-    </message>
-    <message>
-        <source>&amp;Views Restore</source>
-        <translation type="vanished">&amp;Viewsの復元</translation>
-    </message>
-    <message>
-        <source>Pl&amp;ugins</source>
-        <translation type="vanished">Pl&amp;uginsの特長</translation>
-    </message>
-    <message>
-        <source>&amp;Workspace</source>
-        <translation type="vanished">ワークスペース</translation>
-    </message>
-    <message>
-        <source>Dock Areas</source>
-        <translation type="vanished">ドックエリア</translation>
-    </message>
-    <message>
-        <source>CAD Wid&amp;gets</source>
-        <translation type="vanished">CADウィジェット</translation>
-    </message>
-    <message>
-        <source>&amp;Drawings</source>
-        <translation type="vanished">&amp;引き出し</translation>
-    </message>
-    <message>
-        <source>Context</source>
-        <translation type="vanished">コンテンツ</translation>
-    </message>
-    <message>
-        <source>Toolbars</source>
-        <translation type="vanished">ツールバー</translation>
-    </message>
-    <message>
-        <source>Widgets</source>
-        <translation type="vanished">ウィジェット</translation>
-    </message>
-    <message>
-        <source>CAD Widgets</source>
-        <translation type="vanished">CADウィジェット</translation>
-    </message>
-    <message>
-        <source>CAD Toolbars</source>
-        <translation type="vanished">CADツールバー</translation>
-    </message>
-    <message>
-        <source>Select</source>
-        <translation type="vanished">選択する</translation>
-    </message>
-    <message>
-        <source>Recent</source>
-        <translation type="vanished">最近の投稿</translation>
-    </message>
-    <message>
-        <source>Modify</source>
-        <translation type="vanished">変更する</translation>
-    </message>
-    <message>
-        <source>Modify More</source>
-        <translation type="vanished">もっと修正</translation>
-    </message>
-    <message>
-        <source>Draw</source>
-        <translation type="vanished">ドロー</translation>
-    </message>
-    <message>
-        <source>Line</source>
-        <translation type="vanished">ライン</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">ポリライン</translation>
-    </message>
-    <message>
-        <source>Point</source>
-        <translation type="vanished">ポイント</translation>
-    </message>
-    <message>
-        <source>Circle</source>
-        <translation type="vanished">サークル</translation>
-    </message>
-    <message>
-        <source>Arc</source>
-        <translation type="vanished">ログイン</translation>
-    </message>
-    <message>
-        <source>Polygon</source>
-        <translation type="vanished">ポリゴン</translation>
-    </message>
-    <message>
-        <source>Polyline/Spline</source>
-        <translation type="vanished">ポリライン/スプライン</translation>
-    </message>
-    <message>
-        <source>Ellipse</source>
-        <translation type="vanished">エリス</translation>
-    </message>
-    <message>
-        <source>Other</source>
-        <translation type="vanished">その他</translation>
-    </message>
-    <message>
-        <source>Add Dimensions</source>
-        <translation type="vanished">寸法の追加</translation>
-    </message>
-    <message>
-        <source>Align</source>
-        <translation type="vanished">ログイン</translation>
-    </message>
-    <message>
-        <source>Draw Order</source>
-        <translation type="vanished">注文を引く</translation>
-    </message>
-    <message>
-        <source>Layers</source>
-        <translation type="vanished">レイヤー</translation>
-    </message>
-    <message>
-        <source>Info</source>
-        <translation type="vanished">インフォメーション</translation>
-    </message>
-    <message>
-        <source>Edit</source>
-        <translation type="vanished">編集</translation>
-    </message>
-    <message>
-        <source>Options</source>
-        <translation type="vanished">オプション</translation>
-    </message>
-    <message>
-        <source>&amp;Named Views</source>
-        <translation type="vanished">&amp;Named ビュー</translation>
-    </message>
-    <message>
-        <source>Edit Properties</source>
-        <translation type="vanished">プロパティの編集</translation>
-    </message>
-    <message>
-        <source>Modify Generic</source>
-        <translation type="vanished">ジェネリックの修正</translation>
-    </message>
-    <message>
-        <source>Modify Line</source>
-        <translation type="vanished">改行ライン</translation>
-    </message>
-    <message>
-        <source>Draw Line</source>
-        <translation type="vanished">ドローライン</translation>
-    </message>
-    <message>
-        <source>Draw Circle</source>
-        <translation type="vanished">ドロップサークル</translation>
-    </message>
-    <message>
-        <source>Draw Other</source>
-        <translation type="vanished">引く その他</translation>
-    </message>
-    <message>
-        <source>Modify Circle</source>
-        <translation type="vanished">サークルの変更</translation>
-    </message>
-    <message>
-        <source>Modify Arc</source>
-        <translation type="vanished">アークを変更する</translation>
-    </message>
-    <message>
-        <source>Modify Polyline</source>
-        <translation type="vanished">ポリラインの変更</translation>
-    </message>
-    <message>
-        <source>Modify Spline</source>
-        <translation type="vanished">Splineの修正</translation>
-    </message>
-    <message>
-        <source>Modify Spline Points</source>
-        <translation type="vanished">スプラインポイントの変更</translation>
-    </message>
-    <message>
-        <source>Modify Text</source>
-        <translation type="vanished">テキストの変更</translation>
-    </message>
-    <message>
-        <source>Modify MText</source>
-        <translation type="vanished">MTextの変更</translation>
-    </message>
-    <message>
-        <source>Edit Block</source>
-        <translation type="vanished">編集ブロック</translation>
-    </message>
-    <message>
-        <source>Order</source>
-        <translation type="vanished">注文方法</translation>
-    </message>
-    <message>
-        <source>&amp;Toolbars</source>
-        <translation type="vanished">ツールバー</translation>
-    </message>
-    <message>
-        <source>&amp;CAD Toolbars</source>
-        <translation type="vanished">&amp;CADツールバー</translation>
-    </message>
-    <message>
-        <source>&amp;Workspaces</source>
-        <translation type="vanished">&amp;ワークスペース</translation>
-    </message>
-    <message>
-        <source>Ta&amp;b mode</source>
-        <translation type="vanished">Ta&amp;bモード</translation>
-    </message>
-    <message>
-        <source>&amp;Window mode</source>
-        <translation type="vanished">&amp;Windowモード</translation>
-    </message>
-    <message>
-        <source>&amp;Layout</source>
-        <translation type="vanished">&amp;レイアウト</translation>
-    </message>
-    <message>
-        <source>Rounded</source>
-        <translation type="vanished">ラウンド</translation>
-    </message>
-    <message>
-        <source>Triangular</source>
-        <translation type="vanished">トライアングル</translation>
-    </message>
-    <message>
-        <source>North</source>
-        <translation type="vanished">ノース</translation>
-    </message>
-    <message>
-        <source>South</source>
-        <translation type="vanished">サウス</translation>
-    </message>
-    <message>
-        <source>East</source>
-        <translation type="vanished">トピックス</translation>
-    </message>
-    <message>
-        <source>West</source>
-        <translation type="vanished">ウエスト</translation>
-    </message>
-    <message>
-        <source>&amp;Arrange</source>
-        <translation type="vanished">&amp;アレンジ</translation>
-    </message>
-    <message>
-        <source>&amp;Maximized</source>
-        <translation type="vanished">&amp;最大化</translation>
-    </message>
-    <message>
-        <source>&amp;Cascade</source>
-        <translation type="vanished">&amp;カスケード</translation>
-    </message>
-    <message>
-        <source>&amp;Tile</source>
-        <translation type="vanished">&amp;タイル</translation>
-    </message>
-    <message>
-        <source>Tile &amp;Vertically</source>
-        <translation type="vanished">タイル&amp;垂直</translation>
-    </message>
-    <message>
-        <source>Tile &amp;Horizontally</source>
-        <translation type="vanished">タイル&amp;水平方向</translation>
+        <translation>公差記入枠</translation>
     </message>
 </context>
 <context>
@@ -22570,6 +21043,16 @@ Please specify a different value.</source>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="543"/>
         <source>Modify Generic</source>
         <translation>全般修正</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="573"/>
+        <source>Copy value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="578"/>
+        <source>Copy formatted</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="583"/>
@@ -23024,21 +21507,6 @@ Please specify a different value.</source>
     </message>
 </context>
 <context>
-    <name>LC_MidLineOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">オフセット:</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">図面からオフセットを選ぶ</translation>
-    </message>
-</context>
-<context>
     <name>LC_MirrorOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="31"/>
@@ -23175,197 +21643,6 @@ Please specify a different value.</source>
     </message>
 </context>
 <context>
-    <name>LC_ModifyAlignRefOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones. </source>
-        <translation type="vanished">チェックすると、ミラー化されたエンティティティティのために現在の属性が使用されます。そうでなければ - 元の属性.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">現在の属性を使用する</translation>
-    </message>
-    <message>
-        <source>If unchecked, original entities will be removed, otherwise they will survive.</source>
-        <translation type="vanished">チェックされていない場合、元のエンティティティティは削除されます。そうしないと生き残ります.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">オリジナルをキープ</translation>
-    </message>
-    <message>
-        <source>If checked, mirrored entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">チェックすると、現在のレイヤーにミラー化されたエンティティティが配置されます。そうしないと、元のレイヤーに置かれます.</translation>
-    </message>
-    <message>
-        <source>User Current Layer</source>
-        <translation type="vanished">ユーザーの現在の層</translation>
-    </message>
-    <message>
-        <source>If checked, entities will be scaled if necessary. Otherwise, they will be just positioned and rotated.</source>
-        <translation type="vanished">チェックすると、必要に応じてエンティティティティがスケールされます。 さもなければ、彼らはちょうど配置され、回転されます.</translation>
-    </message>
-    <message>
-        <source>Scale</source>
-        <translation type="vanished">スケール</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyBreakDivideOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>If checked, segements between intersection points will be removed. If unchecked - the entitiy will be divided in intersection points. </source>
-        <translation type="vanished">チェックをすると、交差点の隙間を外します。 チェックされていない場合 - entitiy は交差点のポイントに分割されます.</translation>
-    </message>
-    <message>
-        <source>Remove Segments</source>
-        <translation type="vanished">セグメントを削除</translation>
-    </message>
-    <message>
-        <source>If checked, selected segment will be removed. Otherwise, selected segment will survive and remaining segments will be removed. </source>
-        <translation type="vanished">チェックすると選択したセグメントが削除されます。 それ以外の場合は、選択したセグメントが有効になり、残りのセグメントは削除されます.</translation>
-    </message>
-    <message>
-        <source>Remove Selected</source>
-        <translation type="vanished">選択解除</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyGapOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Snap Distance:</source>
-        <translation type="vanished">スナップの間隔:</translation>
-    </message>
-    <message>
-        <source>Snap point of gap to line snap point</source>
-        <translation type="vanished">ラインスナップポイントへのギャップのスナップポイント</translation>
-    </message>
-    <message>
-        <source>Line Snap:</source>
-        <translation type="vanished">ラインスナップ:</translation>
-    </message>
-    <message>
-        <source>Gap Size:</source>
-        <translation type="vanished">ギャップのサイズ:</translation>
-    </message>
-    <message>
-        <source>Snap point for gap on the line</source>
-        <translation type="vanished">ライン上のギャップのためのスナップポイント</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">無料</translation>
-    </message>
-    <message>
-        <source>Gap Snap:</source>
-        <translation type="vanished">ギャップのスナップ:</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <comment>gap</comment>
-        <translation type="vanished">スタート</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <comment>gap</comment>
-        <translation type="vanished">ミドル</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <comment>gap</comment>
-        <translation type="vanished">リリース</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <comment>snap</comment>
-        <translation type="vanished">無料</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <comment>snap</comment>
-        <translation type="vanished">スタート</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <comment>snap</comment>
-        <translation type="vanished">ミドル</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <comment>snap</comment>
-        <translation type="vanished">リリース</translation>
-    </message>
-    <message>
-        <source>PIck gap size from drawing</source>
-        <translation type="vanished">デッサンからのPIckのギャップのサイズ</translation>
-    </message>
-    <message>
-        <source>Distance from snap point</source>
-        <translation type="vanished">スナップポイントからの距離</translation>
-    </message>
-    <message>
-        <source>Pick snap distance from drawing</source>
-        <translation type="vanished">描画からスナップ距離をピック</translation>
-    </message>
-    <message>
-        <source>Size of the gap, if not free</source>
-        <translation type="vanished">ギャップのサイズ、自由でなければ</translation>
-    </message>
-    <message>
-        <source>If cheched, the size of the gap is determined by mouse</source>
-        <translation type="vanished">噛むと、隙間の大きさがマウスで決定される</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyMirrorOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>If checked, mirror will be performed by selected line entity.</source>
-        <translation type="vanished">チェックすると、選択したラインエンティティティティティがミラーで行います.</translation>
-    </message>
-    <message>
-        <source>Mirror to selected line</source>
-        <translation type="vanished">選択されたラインへのミラー</translation>
-    </message>
-    <message>
-        <source>If unchecked, original entities will be removed, otherwise they will survive.</source>
-        <translation type="vanished">チェックされていない場合、元のエンティティティティは削除されます。そうしないと生き残ります.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">オリジナルをキープ</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones. </source>
-        <translation type="vanished">チェックすると、ミラー化されたエンティティティティのために現在の属性が使用されます。そうでなければ - 元の属性.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">現在の属性を使用する</translation>
-    </message>
-    <message>
-        <source>If checked, mirrored entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">チェックすると、現在のレイヤーにミラー化されたエンティティティが配置されます。そうしないと、元のレイヤーに置かれます.</translation>
-    </message>
-    <message>
-        <source>User Current Layer</source>
-        <translation type="vanished">ユーザーの現在の層</translation>
-    </message>
-</context>
-<context>
     <name>LC_ModifyMirrorOptionsWidget</name>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="14"/>
@@ -23411,234 +21688,6 @@ Please specify a different value.</source>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="85"/>
         <source>User Current Layer</source>
         <translation>現在のレイヤーを使用</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyRotateOptions</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">回転オプションの移動</translation>
-    </message>
-    <message>
-        <source>Free selection of factor should be performed by mouse if checked.</source>
-        <translation type="vanished">チェックをすれば、因子の自由な選択はマウスによって行われるべきです.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">無料</translation>
-    </message>
-    <message>
-        <source>If checked, new enties will be placed on current layer, otherwise they will be in original layers.</source>
-        <translation type="vanished">チェックすると、現在のレイヤーに新しいエンティが配置されます。それ以外の場合は元のレイヤーになります.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">現在の層を使用して下さい</translation>
-    </message>
-    <message>
-        <source>If absolute, reference point will be rotated but entity will be rotated by second angle only, otherwise angles will summ up</source>
-        <translation type="vanished">絶対的であれば、参照ポイントは回転しますが、エンティティティティは2番目の角度だけで回転します。そうしないと角度はまとめられます</translation>
-    </message>
-    <message>
-        <source>Absolute</source>
-        <translation type="vanished">絶対</translation>
-    </message>
-    <message>
-        <source>Angle to rotate entity around rotation center point</source>
-        <translation type="vanished">回転中心ポイントのまわりのエンティティティを回す角度</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, othewise original ones will be used. </source>
-        <translation type="vanished">チェックすると、生成されたエンティティティティに現在の属性が適用され、同様に元の属性が使用されます.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">現在の属性を使用する</translation>
-    </message>
-    <message>
-        <source>If checked, second rotation is around reference point</source>
-        <translation type="vanished">チェックすると、2番目の回転は参照ポイントの周りにあります</translation>
-    </message>
-    <message>
-        <source>Rotate twice</source>
-        <translation type="vanished">2回回転</translation>
-    </message>
-    <message>
-        <source>Angle for additional rotation around refrence point</source>
-        <translation type="vanished">補強ポイントのまわりの付加的な回転のための角度</translation>
-    </message>
-    <message>
-        <source>Pick rotation angle from drawing</source>
-        <translation type="vanished">描画から回転角度を選ぶ</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will be survive, otherwise they will be removed.</source>
-        <translation type="vanished">チェックすると、元のエンティティティティが生き残ります。そうしないと削除されます.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">オリジナルをキープ</translation>
-    </message>
-    <message>
-        <source>Multiple copies will be created if checked.</source>
-        <translation type="vanished">チェックをすれば複数のコピーが作成されます.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">複数のコピ</translation>
-    </message>
-    <message>
-        <source>Rotation Angle:</source>
-        <translation type="vanished">回転角度:</translation>
-    </message>
-    <message>
-        <source>Specifies whether angle is defined by entered value or by mouse position</source>
-        <translation type="vanished">入力値またはマウス位置で角度を定義するかどうかを指定します</translation>
-    </message>
-    <message>
-        <source>Pick second rotation angle from drawing</source>
-        <translation type="vanished">描画から2番目の回転角度を選ぶ</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">コピー数</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyScaleOptions</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">回転オプションの移動</translation>
-    </message>
-    <message>
-        <source>Y:</source>
-        <translation type="vanished">ツイート</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created.</source>
-        <translation type="vanished">チェックすると、複数のコピーが作成されます.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">複数のコピ</translation>
-    </message>
-    <message>
-        <source>X:</source>
-        <translation type="vanished">X:</translation>
-    </message>
-    <message>
-        <source>If checked, the same scaling factor for X and Y axis will be applied.</source>
-        <translation type="vanished">チェックすると、X軸とY軸の同じスケーリング係数が適用されます.</translation>
-    </message>
-    <message>
-        <source>Isotropic</source>
-        <translation type="vanished">イソトロピック</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="vanished">チェックすると、元のエンティティティティが存続します。そうしないと削除されます.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">オリジナルをキープ</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">コピー数</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation type="vanished">チェックすると、生成されたエンティティティティに現在の属性が適用され、それ以外の場合は元の属性が使用されます.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">現在の属性を使用する</translation>
-    </message>
-    <message>
-        <source>Scale factor for Y axis</source>
-        <translation type="vanished">Y軸のスケール係数</translation>
-    </message>
-    <message>
-        <source>Scale Factor:</source>
-        <translation type="vanished">スケールの要因:</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed to current layer. Otherwise, they will be placed to original layers. </source>
-        <translation type="vanished">チェックすると、生成されたエンティティティティが現在のレイヤーに配置されます。 それ以外の場合は、元のレイヤーに配置されます.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">現在の層を使用して下さい</translation>
-    </message>
-    <message>
-        <source>If checked, factor will be freely selected by mouse. Otherwise, specified values of factors will be used.</source>
-        <translation type="vanished">チェックすると、マウスで要素を自由に選択します。 それ以外の場合、要素の指定された値が使用されます.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">無料</translation>
-    </message>
-    <message>
-        <source>Scale factor for X axis</source>
-        <translation type="vanished">X軸のスケール係数</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyStretchOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="vanished">チェックすると、元のエンティティティティが存続します。そうしないと削除されます.</translation>
-    </message>
-    <message>
-        <source>Keep originals</source>
-        <translation type="vanished">オリジナルをキープ</translation>
-    </message>
-</context>
-<context>
-    <name>LC_MoveOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed to current layer. Otherwise, they will be placed into original layers. </source>
-        <translation type="vanished">チェックすると、生成されたエンティティティティが現在のレイヤーに配置されます。 それ以外の場合は、元のレイヤーに配置されます.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">現在の層を使用して下さい</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">コピー数</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, owtherwise original ones will be used. </source>
-        <translation type="vanished">チェックすると、生成されたエンティティティティに現在の属性が適用され、代わりに元の属性が使用されます.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">現在の属性を使用する</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="vanished">チェックすると、元のエンティティティティが存続します。そうしないと削除されます.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">オリジナルをキープ</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">チェックすると、複数のコピーが作成されます.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">複数のコピ</translation>
     </message>
 </context>
 <context>
@@ -23956,14 +22005,6 @@ Please specify a different value.</source>
         <translation>...</translation>
     </message>
     <message>
-        <source>Filtering views by name</source>
-        <translation type="vanished">名前によるビューのフィルタリング</translation>
-    </message>
-    <message>
-        <source>Filter...</source>
-        <translation type="vanished">フィルター...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewslistwidget.ui" line="55"/>
         <source>Settings</source>
         <translation>設定</translation>
@@ -24112,7 +22153,7 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="302"/>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="314"/>
         <source>Ortho</source>
-        <translation>正面</translation>
+        <translation>直交</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="304"/>
@@ -24396,45 +22437,6 @@ Warning: this action can NOT be undone!</source>
         <source>Control Points</source>
         <translation>制御点</translation>
     </message>
-    <message>
-        <source>Parabola control points cannot be collinear</source>
-        <translation type="vanished">パラボラの制御ポイントは、コリナーにすることはできません</translation>
-    </message>
-</context>
-<context>
-    <name>LC_PasteToPointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>If selected, the point entity used as insertion point will be deleted after paste operation. Otherwise, it will survive.</source>
-        <translation type="vanished">選択した場合には、貼り付け操作後にインサートポイントとして使用されるポイントエンティティティティティが削除されます。 そうでなければ、それは生き残ります.</translation>
-    </message>
-    <message>
-        <source>Remove point</source>
-        <translation type="vanished">ポイントを削除</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">スケール要因</translation>
-    </message>
-    <message>
-        <source>Scale factor for pasted entities</source>
-        <translation type="vanished">過去のエンティティティのスケール要因</translation>
-    </message>
-    <message>
-        <source>Rotation angle for pasted entities</source>
-        <translation type="vanished">過去のエンティティティのための回転角度</translation>
-    </message>
 </context>
 <context>
     <name>LC_PasteToPointsOptionsFiller</name>
@@ -24510,89 +22512,6 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/action_options/edit/lc_paste_to_points_options_widget.ui" line="143"/>
         <source>Pick angle from drawing</source>
         <translation>図面から角度をピック</translation>
-    </message>
-</context>
-<context>
-    <name>LC_PasteTransformOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Rotation angle for pasted entities</source>
-        <translation type="vanished">過去のエンティティティのための回転角度</translation>
-    </message>
-    <message>
-        <source>Spacing between entities insertion points in rows. </source>
-        <translation type="vanished">列内のエンティティティティティティティティポイントの間隔.</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Pick array spacing by X from drawing</source>
-        <translation type="vanished">描画からXで配列の間隔を選ぶ</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">スケール要因</translation>
-    </message>
-    <message>
-        <source>Pick array angle from drawing</source>
-        <translation type="vanished">デッサンからの配列の角度を選ぶ</translation>
-    </message>
-    <message>
-        <source>Rotation angle for array.</source>
-        <translation type="vanished">配列の回転角度.</translation>
-    </message>
-    <message>
-        <source>Array rows number.</source>
-        <translation type="vanished">配列行番号.</translation>
-    </message>
-    <message>
-        <source>Pick array spacing by Y from drawing</source>
-        <translation type="vanished">描画からYによる配列の間隔をピック</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>If checked, the same rotation angle is used for each individual paste and whole array. Otherwise, different angles are used. </source>
-        <translation type="vanished">チェックすると、個々のペーストと全配列に同じ回転角度が使用されます。 それ以外の場合、異なる角度が使用されます.</translation>
-    </message>
-    <message>
-        <source>Same Angles</source>
-        <translation type="vanished">同じ角度</translation>
-    </message>
-    <message>
-        <source>Spacing:</source>
-        <translation type="vanished">間隔:</translation>
-    </message>
-    <message>
-        <source>Array columns number.</source>
-        <translation type="vanished">配列の列番号.</translation>
-    </message>
-    <message>
-        <source>If checked, arrays of copies will be created on paste.</source>
-        <translation type="vanished">チェックすると、コピーの配列がペースト上に作成されます.</translation>
-    </message>
-    <message>
-        <source>Array</source>
-        <translation type="vanished">アレイ</translation>
-    </message>
-    <message>
-        <source>Array Angle:</source>
-        <translation type="vanished">配列の角度:</translation>
-    </message>
-    <message>
-        <source>Scale factor for pasted entities</source>
-        <translation type="vanished">過去のエンティティティのスケール要因</translation>
-    </message>
-    <message>
-        <source>Spacing between insertion points of entities in columns.</source>
-        <translation type="vanished">列内のエンティティの挿入ポイント間の間隔。</translation>
     </message>
 </context>
 <context>
@@ -24988,6 +22907,26 @@ Warning: this action can NOT be undone!</source>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="310"/>
+        <source>Hidden</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="311"/>
+        <source>Hidden (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="312"/>
+        <source>Hidden (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="313"/>
+        <source>Hidden (large)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="310"/>
         <source>Dash Dot</source>
         <translation>一点鎖線</translation>
     </message>
@@ -25045,6 +22984,26 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="321"/>
         <source>Center (large)</source>
         <translation>中心線 (大)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="326"/>
+        <source>Phantom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="327"/>
+        <source>Phantom (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="328"/>
+        <source>Phantom (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="329"/>
+        <source>Phantom (large)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="322"/>
@@ -25214,17 +23173,9 @@ Warning: this action can NOT be undone!</source>
         <translation>線幅名</translation>
     </message>
     <message>
-        <source>Colors</source>
-        <translation type="vanished">カラー</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="66"/>
         <source>Background color for pen element currently edited in pen&apos;s table</source>
         <translation>ペンテーブルで現在編集中のペン要素の背景色</translation>
-    </message>
-    <message>
-        <source>Color of grid for pens list</source>
-        <translation type="vanished">ペンリスト用のグリッドの色</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="32"/>
@@ -25246,10 +23197,6 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="79"/>
         <source>Entire table row is bold for active pen</source>
         <translation>アクティブペンのテーブル行全体を太字にする</translation>
-    </message>
-    <message>
-        <source>Grid Color:</source>
-        <translation type="vanished">格子色:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="96"/>
@@ -25342,17 +23289,9 @@ Warning: this action can NOT be undone!</source>
         <translation>可能な場合は自然名</translation>
     </message>
     <message>
-        <source>If selected, additional messages will be show as part of pen related operations</source>
-        <translation type="vanished">選択した場合には、ペン関連の操作の一部として追加メッセージが表示されます</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="280"/>
         <source>Show info message if no entities may be selected by pen</source>
         <translation>ペンで選択できる図形がない場合に情報メッセージを表示</translation>
-    </message>
-    <message>
-        <source>On double click on table item</source>
-        <translation type="vanished">テーブル項目のダブルクリック</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="162"/>
@@ -25577,11 +23516,13 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
 
 再起動せずにエディタでペンを保存した場合、パレットの現在のペンが新しいファイルに保存され、既存の内容が上書きされることに注意してください。</translation>
     </message>
+</context>
+<context>
+    <name>LC_PluginInvoker</name>
     <message>
-        <source>Location of pens file is changed, please restart the application so new pens file will be used.
-Please note that if you&apos;ll save pen via editor without restart, current pens from palette will be saved in the new file and therefore existing content of it will be overridden.</source>
-        <translation type="vanished">ペンのファイルの場所が変更されました。アプリケーションを再起動して、新しいペンのファイルを使用してください。
-エディターでペンのファイルを保存すると、再起動せずに現在のパレットのペンが新しいファイルに保存され、既存の内容が上書きされることに注意してください。</translation>
+        <location filename="../src/plugins/lc_plugininvoker.cpp" line="113"/>
+        <source>Could not load plugin %1: %2</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -25628,37 +23569,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_point.ui" line="103"/>
         <source>Pick position from the drawing</source>
         <translation>図面から位置をピック</translation>
-    </message>
-</context>
-<context>
-    <name>LC_PointsLatticeOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Number of points by lattice Y direction (count of lattice rows)</source>
-        <translation type="vanished">格子Y方向によるポイント数(格子行のカウント)</translation>
-    </message>
-    <message>
-        <source>Rows Count:</source>
-        <translation type="vanished">列数:</translation>
-    </message>
-    <message>
-        <source>Columns Count:</source>
-        <translation type="vanished">列数:</translation>
-    </message>
-    <message>
-        <source>Number of points by X lattice direction (count of lattice columns)</source>
-        <translation type="vanished">X格子方向によるポイント数(格子列のカウント)</translation>
-    </message>
-    <message>
-        <source>If selected, last point of lattice will be adjusted accoriding to position of first point, so lattice will be rect or quadrangle</source>
-        <translation type="vanished">選択した場合、ラティスの最後のポイントは、最初のポイントの位置に調整されますので、ラティスは、リベットまたは四角になります</translation>
-    </message>
-    <message>
-        <source>Adjust last point to first</source>
-        <translation type="vanished">最後のポイントを最初に調節して下さい</translation>
     </message>
 </context>
 <context>
@@ -26769,6 +24679,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>円弧の終点</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="85"/>
+        <source>Angle Length</source>
+        <translation type="unfinished">角度長</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="81"/>
         <source>Arc Length</source>
         <translation>円弧長</translation>
@@ -26777,12 +24692,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="81"/>
         <source>Total angle of arc</source>
         <translation>円弧の全角度</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="87"/>
-        <source>Circumference</source>
-        <comment>arc</comment>
-        <translation>円周</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="87"/>
@@ -26915,9 +24824,49 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>接円 (2図形+1点)</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="149"/>
-        <source>Create tangental circle by 2 entitites and 1 point</source>
-        <translation>2つの図形と1点で接円を作成</translation>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="153"/>
+        <source>Create tangental circle by 2 entities and 1 point</source>
+        <translation type="unfinished">2つの図形と1点で接円を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="158"/>
+        <source>Create tangental circle by 2 entities and radius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
+        <source>Break or divide the arc by intersection points</source>
+        <translation type="unfinished">交点で円弧を切断または分割</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="182"/>
+        <source>Create ellipse inscribed</source>
+        <translation type="unfinished">内接楕円を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="187"/>
+        <source>Create diametric dimension for arc</source>
+        <translation type="unfinished">円弧の直径寸法を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="188"/>
+        <source>Create radial dimension for arc</source>
+        <translation type="unfinished">円弧の半径寸法を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="191"/>
+        <source>Creation of dimension, ordinate or arc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="192"/>
+        <source>Create ordinate dimension for arc</source>
+        <translation type="unfinished">円弧の座標寸法を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="193"/>
+        <source>Create arc dimension</source>
+        <translation type="unfinished">弧長寸法を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="152"/>
@@ -26938,11 +24887,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="154"/>
         <source>Tangent Circle (2 E, R)</source>
         <translation>接円 (2図形+半径)</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="154"/>
-        <source>Create tangental circle by 2 points and radius</source>
-        <translation>2点と半径で接円を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="157"/>
@@ -26972,6 +24916,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>2つの円/円弧に接する線を作成</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="166"/>
+        <source>Creation of orthogonal lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="163"/>
         <source>Orthogonal</source>
         <translation>直交</translation>
@@ -26990,6 +24939,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="164"/>
         <source>Create arc tangental line orthogonal to line</source>
         <translation>線に直交する接線円弧を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="171"/>
+        <source>Creation of line with relative angle or fillet</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="168"/>
@@ -27032,11 +24986,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>分割/切断</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="174"/>
-        <source>Break or divide the arc by intesection points</source>
-        <translation>交点で円弧を切断または分割</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="177"/>
         <source>Creation of ellipse or bounding box</source>
         <translation>楕円または外接矩形の作成</translation>
@@ -27045,11 +24994,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
         <source>Ellipse inscribed</source>
         <translation>内接楕円</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
-        <source>Create elipse inscribed</source>
-        <translation>内接楕円を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="179"/>
@@ -27072,24 +25016,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>直径寸法</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="183"/>
-        <source>Create of diametric dimension for arc</source>
-        <translation>円弧の直径寸法を作成</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="184"/>
         <source>Dim Radial</source>
         <translation>半径寸法</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="184"/>
-        <source>Create of radial dimension for arc</source>
-        <translation>円弧の半径寸法を作成</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="187"/>
-        <source>Creation of dimension, angular or ordinate</source>
-        <translation>寸法 (角度/座標)の作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="188"/>
@@ -27097,19 +25026,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>座標寸法</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="188"/>
-        <source>Create of ordinate dimension for arc</source>
-        <translation>円弧の座標寸法を作成</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="189"/>
         <source>Dim Arc</source>
-        <translation>円弧寸法</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="189"/>
-        <source>Create of arc dimension</source>
-        <translation>円弧寸法を作成</translation>
+        <translation>弧長寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="199"/>
@@ -27300,18 +25219,43 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="83"/>
-        <source>Create tangental circle 2 points</source>
-        <translation>2点で接円を作成</translation>
+        <source>Create tangental circle by 2 points</source>
+        <translation type="unfinished">2点で接円を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
+        <source>Create tangental circle by 2 entities and 1 point</source>
+        <translation type="unfinished">2つの図形と1点で接円を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="89"/>
+        <source>Create tangental circle by 2 entities and radius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="104"/>
+        <source>Break or divide the circle by intersection points</source>
+        <translation type="unfinished">交点で円を切断または分割</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="107"/>
+        <source>Creation of line with relative angle or fillet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
+        <source>Create ellipse inscribed</source>
+        <translation type="unfinished">内接楕円を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="122"/>
+        <source>Creation of ordinate dimension or leader</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
         <source>Tangent Circle (2 E, 1 P)</source>
         <translation>接円 (2図形+1点)</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
-        <source>Create tangental circle by 2 entitites and 1 point</source>
-        <translation>2つの図形と1点で接円を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="87"/>
@@ -27332,11 +25276,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="89"/>
         <source>Tangent Circle (2 E, R)</source>
         <translation>接円 (2図形+半径)</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="89"/>
-        <source>Create tangental circle by 2 points and radius</source>
-        <translation>2点と半径で接円を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="92"/>
@@ -27364,6 +25303,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="94"/>
         <source>Create line tangental to two circles</source>
         <translation>2つの円に接する線を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="97"/>
+        <source>Creation of orthogonal lines</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="98"/>
@@ -27406,11 +25350,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>分割/切断</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="104"/>
-        <source>Break or divide the circle by intesection points</source>
-        <translation>交点で円を切断または分割</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="108"/>
         <source>Relative</source>
         <translation>相対座標</translation>
@@ -27439,11 +25378,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
         <source>Ellipse inscribed</source>
         <translation>内接楕円</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
-        <source>Create elipse inscribed</source>
-        <translation>内接楕円を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="114"/>
@@ -27479,11 +25413,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="119"/>
         <source>Create radial dimension for circle</source>
         <translation>円の半径寸法を作成</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="122"/>
-        <source>Creation of dimension, angular or ordinate</source>
-        <translation>寸法 (角度/座標)の作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="123"/>
@@ -27556,22 +25485,22 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="54"/>
         <source>Continue and baseline</source>
-        <translation>連続寸法と基準寸法</translation>
+        <translation>直列寸法と並列寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="55"/>
         <source>Continue</source>
-        <translation>連続寸法</translation>
+        <translation>直列寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="55"/>
         <source>Continues aligned dimension</source>
-        <translation>平行寸法を連続作成</translation>
+        <translation>平行寸法から直列寸法を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="56"/>
         <source>Baseline</source>
-        <translation>ベースライン</translation>
+        <translation>並列寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="56"/>
@@ -27672,7 +25601,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_arc.cpp" line="29"/>
         <source>Center point of arc dimension</source>
-        <translation>円弧寸法の中心点</translation>
+        <translation>弧長寸法の中心点</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_arc.cpp" line="42"/>
@@ -27723,11 +25652,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>寸法にスタイルの上書きがある場合にクリアします</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="127"/>
-        <source>Manage styles..</source>
-        <translation>スタイル管理..</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="128"/>
         <source>Invokes dimension styles management UI</source>
         <translation>寸法スタイル管理UIを起動</translation>
@@ -27766,11 +25690,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="235"/>
         <source>Lines and Arrows</source>
         <translation>線と矢印</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="236"/>
-        <source>Dimensions lines and arrows setup</source>
-        <translation>寸法線と矢印の設定</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="265"/>
@@ -27823,11 +25742,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
         <source>Center mark</source>
         <translation>中心マーク</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
-        <source>Specified type of center mark on dimension (DIMCEN variable)</source>
-        <translation>寸法の中心マークのタイプを指定します (システム変数 DIMCEN)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="360"/>
@@ -28027,7 +25941,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="566"/>
         <source>Specifies offset of extension lines from the origin points (DIMEXO variable)</source>
-        <translation>原点からの寸法補助線のオフセットを指定します (システム変数 DIMEXO)</translation>
+        <translation>起点からの寸法補助線のオフセットを指定します (システム変数 DIMEXO)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="575"/>
@@ -28054,11 +25968,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
         <source>Text color</source>
         <translation>テキスト色</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
-        <source>Specifies the color of the dimension of the text (DIMCLRT variable)</source>
-        <translation>寸法テキストの色を指定します (システム変数 DIMCLRT)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="601"/>
@@ -28122,11 +26031,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>テキスト水平位置</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="641"/>
-        <source>Specified horizontal dimension text position (DIMJUST variable)</source>
-        <translation>寸法テキストの水平位置を指定します (システム変数 DIMJUST)</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="652"/>
         <source>Above</source>
         <translation>上</translation>
@@ -28150,11 +26054,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="659"/>
         <source>Text pos vert</source>
         <translation>テキスト垂直位置</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="659"/>
-        <source>Specified vertical dimension text position (DIMTAD variable)</source>
-        <translation>寸法テキストの垂直位置を指定します (システム変数 DIMTAD)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="667"/>
@@ -28187,11 +26086,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>寸法テキストの位置を指定</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="699"/>
-        <source>Preceeding dimension text</source>
-        <translation>寸法テキストの前</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="700"/>
         <source>Above dimension text</source>
         <translation>寸法テキストの上</translation>
@@ -28200,11 +26094,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="707"/>
         <source>Arc length symbol</source>
         <translation>円弧長記号</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="708"/>
-        <source>Specifies placement of the arch length dimension symbol (DIMARCSYM variable)</source>
-        <translation>円弧長寸法記号の配置を指定します (システム変数 DIMARCSYM)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="719"/>
@@ -28237,35 +26126,20 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>テキストの方向を指定します (システム変数 DIMTXTDIRECTION)</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
-        <source>Text measurement</source>
-        <translation>テキスト測定値</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
-        <source>Specified dimension measurement value</source>
-        <translation>寸法の測定値を指定</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="754"/>
         <source>Text override</source>
         <translation>テキスト上書き</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="755"/>
-        <source>Specified the text string of dimension (overrides Measurement string)</source>
-        <translation>寸法のテキスト文字列を指定します (測定文字列を上書き)</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="764"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="816"/>
         <source>Fit</source>
-        <translation>調整</translation>
+        <translation>フィット</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="764"/>
         <source>Fit settings</source>
-        <translation>調整設定</translation>
+        <translation>フィット設定</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="769"/>
@@ -28300,7 +26174,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="811"/>
         <source>Best Fit</source>
-        <translation>最適調整</translation>
+        <translation>最適フィット</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="811"/>
@@ -28323,9 +26197,64 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>寸法補助線間の空間にテキストと矢印を収めるためにどの要素を移動するかを決定します (システム変数 DIMATFIT)</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="881"/>
-        <source>Place bettween if has room</source>
-        <translation>スペースがあれば間に配置</translation>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="127"/>
+        <source>Manage styles...</source>
+        <translation type="unfinished">スタイル管理..</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="236"/>
+        <source>Dimension lines and arrows setup</source>
+        <translation type="unfinished">寸法線と矢印の設定</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
+        <source>Specifies type of center mark on dimension (DIMCEN variable)</source>
+        <translation type="unfinished">寸法の中心マークのタイプを指定します (システム変数 DIMCEN)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
+        <source>Specifies the color of the dimension text (DIMCLRT variable)</source>
+        <translation type="unfinished">寸法テキストの色を指定します (システム変数 DIMCLRT)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="641"/>
+        <source>Specifies horizontal dimension text position (DIMJUST variable)</source>
+        <translation type="unfinished">寸法テキストの水平位置を指定します (システム変数 DIMJUST)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="659"/>
+        <source>Specifies vertical dimension text position (DIMTAD variable)</source>
+        <translation type="unfinished">寸法テキストの垂直位置を指定します (システム変数 DIMTAD)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="699"/>
+        <source>Preceding dimension text</source>
+        <translation type="unfinished">寸法テキストの前</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="708"/>
+        <source>Specifies placement of the arc length dimension symbol (DIMARCSYM variable)</source>
+        <translation type="unfinished">円弧長寸法記号の配置を指定します (システム変数 DIMARCSYM)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
+        <source>Measured value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="740"/>
+        <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="746"/>
+        <source>Specifies the text string of dimension (overrides Measurement string)</source>
+        <translation type="unfinished">寸法のテキスト文字列を指定します (測定文字列を上書き)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="872"/>
+        <source>Place between if has room</source>
+        <translation type="unfinished">スペースがあれば間に配置</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="882"/>
@@ -28430,12 +26359,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1045"/>
         <source>Dim scale linear</source>
-        <translation>寸法線形尺度</translation>
+        <translation>長さ寸法の尺度</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1046"/>
         <source>Specifies global scale factor for linear dimensions (DIMLFAC variable)</source>
-        <translation>線形寸法の全体尺度係数を指定します (システム変数 DIMLFAC)</translation>
+        <translation>長さ寸法の全体尺度係数を指定します (システム変数 DIMLFAC)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1057"/>
@@ -28445,7 +26374,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1058"/>
         <source>Specifies sub-units scale factor for all applicable linear dimensions</source>
-        <translation>該当するすべての線形寸法の補助単位尺度係数を指定</translation>
+        <translation>該当するすべての長さ寸法の補助単位尺度係数を指定</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1070"/>
@@ -28455,7 +26384,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1070"/>
         <source>Specifies units format for linear dimensions (DIMLUNIT variable)</source>
-        <translation>線形寸法の単位形式を指定します (システム変数 DIMLUNIT)</translation>
+        <translation>長さ寸法の単位形式を指定します (システム変数 DIMLUNIT)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1096"/>
@@ -28860,9 +26789,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>代替単位公差0インチ抑制</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1620"/>
-        <source>Sets suppression of zero inches for alterate units tolerance values in dimension (DIMALTTZ variable)</source>
-        <translation>寸法の代替単位公差値の0インチ抑制を設定します (システム変数 DIMALTTZ)</translation>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1593"/>
+        <source>Sets suppression of zero inches for alternate units tolerance values in dimension (DIMALTTZ variable)</source>
+        <translation type="unfinished">寸法の代替単位公差値の0インチ抑制を設定します (システム変数 DIMALTTZ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1781"/>
@@ -29040,27 +26969,27 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="67"/>
         <source>Continue and baseline</source>
-        <translation>連続寸法と基準寸法</translation>
+        <translation>直列寸法と並列寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="68"/>
         <source>Continue</source>
-        <translation>連続寸法</translation>
+        <translation>直列寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="68"/>
         <source>Continues linear dimension</source>
-        <translation>線形寸法を連続作成</translation>
+        <translation>長さ寸法から直列寸法を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="69"/>
         <source>Baseline</source>
-        <translation>ベースライン</translation>
+        <translation>並列寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="69"/>
         <source>Uses linear dimension as base line and creates other dimensions</source>
-        <translation>線形寸法を基準として他の寸法を作成</translation>
+        <translation>長さ寸法を基準として他の寸法を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="79"/>
@@ -29337,9 +27266,24 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="120"/>
+        <source>Creation of orthogonal lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="120"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="125"/>
         <source>Creation of line tangental to ellipse</source>
         <translation>楕円に接する線の作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="127"/>
+        <source>Create line tangental for two entities</source>
+        <translation type="unfinished">2つの図形に接する線を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="130"/>
+        <source>Creation of line with relative angle or fillet</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="121"/>
@@ -29375,16 +27319,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="127"/>
         <source>Tangent (C,C)</source>
         <translation>接線 (円,円)</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="127"/>
-        <source>Create line tangental for two entitiers</source>
-        <translation>2つの図形に接する線を作成</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="130"/>
-        <source>Creation of line with relative angle</source>
-        <translation>相対角度の線の作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="131"/>
@@ -29496,8 +27430,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="112"/>
-        <source>Defines which time of grid should be drawn</source>
-        <translation>どのタイプのグリッドを描画するかを定義</translation>
+        <source>Defines which type of grid should be drawn</source>
+        <translation type="unfinished">どのタイプのグリッドを描画するかを定義</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="122"/>
@@ -29948,8 +27882,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="176"/>
-        <source>Set ucs that corresponds to selected ordinate dimension</source>
-        <translation>選択した座標寸法に対応する UCS を設定</translation>
+        <source>Set UCS that corresponds to selected ordinate dimension</source>
+        <translation type="unfinished">選択した座標寸法に対応する UCS を設定</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="177"/>
@@ -30022,22 +27956,32 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="98"/>
         <source>Linear</source>
-        <translation>線形</translation>
+        <translation>長さ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="98"/>
         <source>Format of linear units used in drawing</source>
-        <translation>図面で使用される線形単位の形式</translation>
+        <translation>図面で使用される長さ単位の形式</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="114"/>
         <source>Linear precision</source>
-        <translation>線形精度</translation>
+        <translation>長さ精度</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="115"/>
-        <source>Precision of linear units units used in drawing</source>
-        <translation>図面で使用される線形単位の精度</translation>
+        <source>Precision of linear units used in drawing</source>
+        <translation type="unfinished">図面で使用される長さ単位の精度</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="137"/>
+        <source>Angles clockwise</source>
+        <translation type="unfinished">角度の向き (時計回り)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="138"/>
+        <source>Direction of angles. If counterclockwise, 90 degrees is north, for clockwise - 90 degrees is south</source>
+        <translation type="unfinished">角度の方向。反時計回りの場合90度は北、時計回りの場合90度は南</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="130"/>
@@ -30047,17 +27991,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="130"/>
         <source>Primary linear units used by drawing</source>
-        <translation>図面で使用される主線形単位</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="137"/>
-        <source>Angles clockwize</source>
-        <translation>角度の向き (時計回り)</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="138"/>
-        <source>Direction of angles. If counterclockwize, 90 degrees is north, for clockwise - 90 degrees is south</source>
-        <translation>角度の方向。反時計回りの場合90度は北、時計回りの場合90度は南</translation>
+        <translation>図面で使用される主な長さ単位</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="155"/>
@@ -30193,6 +28127,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>ステータスバー</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="108"/>
+        <source>Defines whether status bar is shown or not</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="118"/>
         <source>Save workspace...</source>
         <translation>ワークスペース保存...</translation>
@@ -30259,6 +28198,16 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="67"/>
         <source>Area of hatch</source>
         <translation>ハッチングの面積</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="78"/>
+        <source>Pattern lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="79"/>
+        <source>Whether the pattern lines were generated</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -30370,8 +28319,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="104"/>
-        <source>Ecentricity of hyperbola</source>
-        <translation>双曲線の離心率</translation>
+        <source>Eccentricity of hyperbola</source>
+        <translation type="unfinished">双曲線の離心率</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="110"/>
@@ -30722,8 +28671,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="64"/>
-        <source>Vertext of leader with given index</source>
-        <translation>指定されたインデックスの引出線の頂点</translation>
+        <source>Vertex of leader with given index</source>
+        <translation type="unfinished">指定されたインデックスの引出線の頂点</translation>
     </message>
 </context>
 <context>
@@ -30818,6 +28767,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="100"/>
         <source>Line Join</source>
         <translation>線の結合</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="99"/>
+        <source>Lengthen or shorten the line by a given distance</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="100"/>
@@ -30931,23 +28885,48 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="145"/>
-        <source>Create line orhtogonal to this line</source>
-        <translation>この線に直交する線を作成</translation>
+        <source>Create line orthogonal to this line</source>
+        <translation type="unfinished">この線に直交する線を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="146"/>
+        <source>Create line with relative angle to this line</source>
+        <translation type="unfinished">この線に対して相対角度の線を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="149"/>
+        <source>Creation of line from point or tangental orthogonal</source>
+        <translation type="unfinished">点からの線または接線直交の作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="155"/>
+        <source>Create circle tangental by 2 points</source>
+        <translation type="unfinished">2点で接円を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="156"/>
+        <source>Create circle tangental by 2 entities and 1 point</source>
+        <translation type="unfinished">2つの図形と1点で接円を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
+        <source>Create ellipse inscribed</source>
+        <translation type="unfinished">内接楕円を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
+        <source>Create bounding box for line</source>
+        <translation type="unfinished">線の外接矩形を作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
+        <source>Break or divide the line by intersection points</source>
+        <translation type="unfinished">交点で線を切断または分割</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="146"/>
         <source>Relative Angle</source>
         <translation>相対角度</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="146"/>
-        <source>Create line with related angle to this line</source>
-        <translation>この線に対して相対角度の線を作成</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="149"/>
-        <source>Creation line from point or tangental orthogonal</source>
-        <translation>点からの線または接線直交の作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="150"/>
@@ -30981,19 +28960,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>接円 (2点)</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="155"/>
-        <source>Create circle tangental 2 points</source>
-        <translation>2点で接円を作成</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="156"/>
         <source>Tangential Circle (2 E, 1 P)</source>
         <translation>接円 (2図形+1点)</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="156"/>
-        <source>Create circle tangental by 2 entitites and 1 point</source>
-        <translation>2つの図形と1点で接円を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="160"/>
@@ -31007,13 +28976,13 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="161"/>
-        <source>Tangential Cicle (2 E, R)</source>
-        <translation>接円 (2図形+半径)</translation>
+        <source>Create circle tangental by 2 entities and radius</source>
+        <translation>2つの図形と半径で接円を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="161"/>
-        <source>Create circle tangental by 2 entities and radius</source>
-        <translation>2つの図形と半径で接円を作成</translation>
+        <source>Tangential Circle (2 E, R)</source>
+        <translation type="unfinished">接円 (2図形+半径)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="164"/>
@@ -31026,19 +28995,9 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>内接楕円</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
-        <source>Create elipse inscribed</source>
-        <translation>内接楕円を作成</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
         <source>Bounding box</source>
         <translation>外接矩形</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
-        <source>Create of bounding box for line</source>
-        <translation>線の外接矩形を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="169"/>
@@ -31058,7 +29017,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="171"/>
         <source>Round</source>
-        <translation>丸</translation>
+        <translation>フィレット</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="171"/>
@@ -31084,11 +29043,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
         <source>Break/Divide</source>
         <translation>分割/切断</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
-        <source>Break or divide the line by intesection points</source>
-        <translation>交点で線を切断または分割</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="178"/>
@@ -31118,7 +29072,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="183"/>
         <source>Creation of dimension, aligned or linear</source>
-        <translation>寸法 (整列/線形)の作成</translation>
+        <translation>寸法 (平行/長さ)の作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="184"/>
@@ -31133,12 +29087,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="185"/>
         <source>Dim Linear</source>
-        <translation>線形寸法</translation>
+        <translation>長さ寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="185"/>
         <source>Create linear dimension for line</source>
-        <translation>線の線形寸法を作成</translation>
+        <translation>線の長さ寸法を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="188"/>
@@ -31579,6 +29533,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>頂点</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="60"/>
+        <source>Vertex of polyline with given index</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="71"/>
         <source>Length</source>
         <translation>長さ</translation>
@@ -31736,18 +29695,18 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="120"/>
-        <source>Creates equidistnat polyline</source>
-        <translation>等距ポリラインを作成</translation>
+        <source>Creates equidistant polyline</source>
+        <translation type="unfinished">等距ポリラインを作成</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
+        <source>Revert direction of polyline, swapping start and end points</source>
+        <translation type="unfinished">ポリラインの方向を反転 (始点と終点を入れ替え)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
         <source>Revert direction</source>
         <translation>方向反転</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
-        <source>Reverst direction of polyline, swapping start and end points</source>
-        <translation>ポリラインの方向を反転 (始点と終点を入れ替え)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="123"/>
@@ -31962,8 +29921,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="145"/>
-        <source>Exploding spline and creating rounding box</source>
-        <translation>スプラインの分解と外接矩形の作成</translation>
+        <source>Exploding spline and creating bounding box</source>
+        <translation type="unfinished">スプラインの分解と外接矩形の作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="146"/>
@@ -31977,13 +29936,13 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="147"/>
-        <source>Rounding box</source>
-        <translation>外接矩形</translation>
+        <source>Create bounding box around spline</source>
+        <translation>スプラインの外接矩形を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="147"/>
-        <source>Create bounding box around spline</source>
-        <translation>スプラインの外接矩形を作成</translation>
+        <source>Bounding box</source>
+        <translation type="unfinished">外接矩形</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="158"/>
@@ -32155,8 +30114,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="114"/>
-        <source>Tangent and rounding box</source>
-        <translation>接線と外接矩形</translation>
+        <source>Tangent and bounding box</source>
+        <translation type="unfinished">接線と外接矩形</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="115"/>
@@ -32170,13 +30129,13 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="116"/>
-        <source>Rounding box</source>
-        <translation>外接矩形</translation>
+        <source>Create bounding box around spline</source>
+        <translation>スプラインの外接矩形を作成</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="116"/>
-        <source>Create bounding box around spline</source>
-        <translation>スプラインの外接矩形を作成</translation>
+        <source>Bounding box</source>
+        <translation type="unfinished">外接矩形</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="127"/>
@@ -32255,7 +30214,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="58"/>
         <source>Fit</source>
-        <translation>調整</translation>
+        <translation>フィット</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="65"/>
@@ -32294,8 +30253,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="83"/>
-        <source>Content text of MText</source>
-        <translation>複数行テキストの内容</translation>
+        <source>Content of the text</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="89"/>
@@ -32925,10 +30884,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>直径</translation>
     </message>
     <message>
-        <source>Circumference</source>
-        <translation type="vanished">サーキュムフェレンス</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="615"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="633"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="740"/>
@@ -33295,7 +31250,7 @@ Layer: </source>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1057"/>
         <source>Fit</source>
-        <translation>調整</translation>
+        <translation>フィット</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1071"/>
@@ -33458,6 +31413,11 @@ Layer: </source>
         <translation>制御点を使用</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1396"/>
+        <source>Pattern lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1505"/>
         <source>[Override]</source>
         <translation>[オーバーライド]</translation>
@@ -33567,7 +31527,7 @@ Layer: </source>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1409"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1428"/>
         <source>DIMARC</source>
-        <translation>円弧寸法</translation>
+        <translation>弧長寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1415"/>
@@ -33609,7 +31569,7 @@ Layer: </source>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1520"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1537"/>
         <source>DIMLINEAR</source>
-        <translation>線形寸法</translation>
+        <translation>長さ寸法</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1524"/>
@@ -33874,6 +31834,11 @@ p, li { white-space: pre-wrap; }
         <translation>座標を収集(&amp;C)</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="701"/>
+        <source>Layer &quot;%1&quot; is locked: unlock it to edit its entities.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="786"/>
         <source>No data - select entity of coordinates first...</source>
         <translation>データなし - 最初に座標を取得する図形を選択してください...</translation>
@@ -33915,10 +31880,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="75"/>
         <source>Entity Info</source>
         <translation>図形情報</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, more detailed information about lines and arcs that are part of polyline will be show in Entity Info widget.&lt;br/&gt;Otherwise, only information about vertexes/bulges will be displayed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt; 選択すると、ポリラインの一部であるラインとアークに関する詳細情報がEntity Info ウィジェットに表示されます。&lt;br/&gt; それ以外の場合は、vertexes/bulges に関する情報のみが表示されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="81"/>
@@ -33969,205 +31930,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.cpp" line="44"/>
         <source>Points highlight pen</source>
         <translation>点ハイライトペン</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Rectangle1PointOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Edges:</source>
-        <translation type="vanished">エッジ:</translation>
-    </message>
-    <message>
-        <source>If checked, specifies that snap point should be shifted by radius of corners.</source>
-        <translation type="vanished">チェックすると、角の半径でスナップポイントがシフトされるべきだと指定します.</translation>
-    </message>
-    <message>
-        <source>Snap shift</source>
-        <translation type="vanished">スナップシフト</translation>
-    </message>
-    <message>
-        <source>Length of bevel corner for Y direction. </source>
-        <translation type="vanished">Y方向の斜角の長さ.</translation>
-    </message>
-    <message>
-        <source>Defines which edges of rectangle should be drawn (so it is possible to create just two parallel lines instead of rectangle)</source>
-        <translation type="vanished">長方形のエッジが描画されるべきを定義します(矩形ではなく2つの平行線を作成することも可能です)</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">両方とも</translation>
-    </message>
-    <message>
-        <source>Vertical</source>
-        <translation type="vanished">プロフィール</translation>
-    </message>
-    <message>
-        <source>Horizontal</source>
-        <translation type="vanished">ツイート</translation>
-    </message>
-    <message>
-        <source>Width of rectangle</source>
-        <translation type="vanished">長方形の幅</translation>
-    </message>
-    <message>
-        <source>Controls how corners of rectangle should be drawn.</source>
-        <translation type="vanished">長方形の角を描画する方法を制御します.</translation>
-    </message>
-    <message>
-        <source>Straight</source>
-        <translation type="vanished">ストレート</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">ラウンド</translation>
-    </message>
-    <message>
-        <source>Bevel</source>
-        <translation type="vanished">ベベル</translation>
-    </message>
-    <message>
-        <source>If checked, rectangle will be rotated on specified angle.</source>
-        <translation type="vanished">チェックすると、指定された角度で矩形が回転します.</translation>
-    </message>
-    <message>
-        <source>Base Angle:</source>
-        <translation type="vanished">基礎角度:</translation>
-    </message>
-    <message>
-        <source>If checked, specified height and width of rectangle defines distance between centers of arcs for rounding corners. Otherwise, these values defines outer size of the rectangle.</source>
-        <translation type="vanished">チェックした場合、指定された高さと長方形の幅は、角を丸めるためのアークのセンター間の距離を定義します。 それ以外の場合、これらの値は長方形の外のサイズを定義します.</translation>
-    </message>
-    <message>
-        <source>Size inner</source>
-        <translation type="vanished">サイズ 内部</translation>
-    </message>
-    <message>
-        <source>Length Y:</source>
-        <translation type="vanished">長さ Y:</translation>
-    </message>
-    <message>
-        <source>If checked, rectangle will be created as polyline instead of individual segments.</source>
-        <translation type="vanished">チェックすると、個々のセグメントの代わりに、長方形がポリラインとして作成されます.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">ポリライン</translation>
-    </message>
-    <message>
-        <source>Snap:</source>
-        <translation type="vanished">スナップ:</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="vanished">高さ:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">半径:</translation>
-    </message>
-    <message>
-        <source>Length of bevel corner for X direction. </source>
-        <translation type="vanished">X方向の斜角の長さ.</translation>
-    </message>
-    <message>
-        <source>Length X:</source>
-        <translation type="vanished">長さ X:</translation>
-    </message>
-    <message>
-        <source>Height of rectangle</source>
-        <translation type="vanished">長方形の高さ</translation>
-    </message>
-    <message>
-        <source>Radius of rounded corners.</source>
-        <translation type="vanished">丸角の半径.</translation>
-    </message>
-    <message>
-        <source>Point of rectangle wich will be placed to insertion point.</source>
-        <translation type="vanished">矩形ウィッチのポイントを差し込みます.</translation>
-    </message>
-    <message>
-        <source>Top-left</source>
-        <translation type="vanished">トップ左</translation>
-    </message>
-    <message>
-        <source>Top</source>
-        <translation type="vanished">トップページ</translation>
-    </message>
-    <message>
-        <source>Top-right</source>
-        <translation type="vanished">トップページ</translation>
-    </message>
-    <message>
-        <source>Left</source>
-        <translation type="vanished">ふりがな</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">ミドル</translation>
-    </message>
-    <message>
-        <source>Right</source>
-        <translation type="vanished">アクセス</translation>
-    </message>
-    <message>
-        <source>Bottom-left</source>
-        <translation type="vanished">ボトム左</translation>
-    </message>
-    <message>
-        <source>Bottom</source>
-        <translation type="vanished">ボトム</translation>
-    </message>
-    <message>
-        <source>Bottom-right</source>
-        <translation type="vanished">ボトムライト</translation>
-    </message>
-    <message>
-        <source>Pick rotation angle from drawing</source>
-        <translation type="vanished">描画から回転角度を選ぶ</translation>
-    </message>
-    <message>
-        <source>Pick radius of rounded corners from drawing.</source>
-        <translation type="vanished">丸みのある角の半径を描きます.</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">回転角度</translation>
-    </message>
-    <message>
-        <source>Pick height of rectangle from drawing</source>
-        <translation type="vanished">デッサンからの長方形の高さを選ぶ</translation>
-    </message>
-    <message>
-        <source>Pick width of rectangle from drawing</source>
-        <translation type="vanished">描画から長方形の幅を選ぶ</translation>
-    </message>
-    <message>
-        <source>Width:</source>
-        <translation type="vanished">幅:</translation>
-    </message>
-    <message>
-        <source>Corners:</source>
-        <translation type="vanished">コーナー:</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel corner for X direction from drawing.</source>
-        <translation type="vanished">描画からX方向のベベルコーナーの長さを選択します.</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel corner for Y direction from drawing.</source>
-        <translation type="vanished">描画からY方向のベベルコーナーの長さを選択します.</translation>
-    </message>
-    <message>
-        <source>If checked, angle will be specified by mouse position. Otherwise, specified value will be used.</source>
-        <translation type="vanished">チェックすると、マウスの位置で角度が指定されます。 それ以外の場合は、指定された値が使用されます.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">無料</translation>
     </message>
 </context>
 <context>
@@ -34428,7 +32190,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="245"/>
         <source>Round</source>
-        <translation>丸</translation>
+        <translation>フィレット</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="250"/>
@@ -34534,153 +32296,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="459"/>
         <source>Pick length of bevel corner for Y direction from drawing.</source>
         <translation>図面から Y方向の面取り長さをピック。</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Rectangle2PointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Defines which edges of rectangle should be drawn (so it is possible to create just two parallel lines instead of rectangle)</source>
-        <translation type="vanished">長方形のエッジが描画されるべきを定義します(矩形ではなく2つの平行線を作成することも可能です)</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">両方とも</translation>
-    </message>
-    <message>
-        <source>Vertical</source>
-        <translation type="vanished">プロフィール</translation>
-    </message>
-    <message>
-        <source>Horizontal</source>
-        <translation type="vanished">ツイート</translation>
-    </message>
-    <message>
-        <source>Defines which point of rectangle should be placed into start point position.</source>
-        <translation type="vanished">矩形が始点位置に配置されるべきポイントを定義します.</translation>
-    </message>
-    <message>
-        <source>Corner</source>
-        <translation type="vanished">コーナー</translation>
-    </message>
-    <message>
-        <source>Mid-Vertical</source>
-        <translation type="vanished">ミッドプロファイル</translation>
-    </message>
-    <message>
-        <source>Mid-Horizontal</source>
-        <translation type="vanished">ミッドホライゾンタル</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">ミドル</translation>
-    </message>
-    <message>
-        <source>Pick rectangle rotation angle from drawing</source>
-        <translation type="vanished">デッサンからの長方形の回転角度を選んで下さい</translation>
-    </message>
-    <message>
-        <source>Pick radius of rounded corners from drawing. </source>
-        <translation type="vanished">丸みのある角の半径を描きます.</translation>
-    </message>
-    <message>
-        <source>Corners:</source>
-        <translation type="vanished">コーナー:</translation>
-    </message>
-    <message>
-        <source>Defines which point of rectangle should be placed into end point position. </source>
-        <translation type="vanished">矩形の位置を終点位置に配置すべき点を定義します.</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in X direction from drawing.</source>
-        <translation type="vanished">描画からX方向の斜面の長さを選択します.</translation>
-    </message>
-    <message>
-        <source>Edges:</source>
-        <translation type="vanished">エッジ:</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in Y direction from drawing. </source>
-        <translation type="vanished">描画からY方向の斜面の長さを選択します.</translation>
-    </message>
-    <message>
-        <source>Start Snap:</source>
-        <translation type="vanished">スナップを始めて下さい:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in Y direction. </source>
-        <translation type="vanished">Y方向の斜面の長さ.</translation>
-    </message>
-    <message>
-        <source>If checked, specifies that snap points should be shifted by radius of corners.</source>
-        <translation type="vanished">チェックすると、スナップポイントが角の半径でシフトされるべきであることを指定します.</translation>
-    </message>
-    <message>
-        <source>Snap shift</source>
-        <translation type="vanished">スナップシフト</translation>
-    </message>
-    <message>
-        <source>Length X:</source>
-        <translation type="vanished">長さ X:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">半径:</translation>
-    </message>
-    <message>
-        <source>If checked, allows to specify rotation angle for rectangle.</source>
-        <translation type="vanished">チェックすると、矩形に回転角度を指定できます.</translation>
-    </message>
-    <message>
-        <source>Base Angle:</source>
-        <translation type="vanished">基礎角度:</translation>
-    </message>
-    <message>
-        <source>Rectangle rotation angle.</source>
-        <translation type="vanished">長方形の回転角度.</translation>
-    </message>
-    <message>
-        <source>End Snap:</source>
-        <translation type="vanished">端のスナップ:</translation>
-    </message>
-    <message>
-        <source>Defines how corners of rectangle should be drawn. </source>
-        <translation type="vanished">長方形の角を描画する方法を定義します.</translation>
-    </message>
-    <message>
-        <source>Straight</source>
-        <translation type="vanished">ストレート</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">ラウンド</translation>
-    </message>
-    <message>
-        <source>Bevel</source>
-        <translation type="vanished">ベベル</translation>
-    </message>
-    <message>
-        <source>Radius of rounded corners. </source>
-        <translation type="vanished">丸角の半径.</translation>
-    </message>
-    <message>
-        <source>Length Y:</source>
-        <translation type="vanished">長さ Y:</translation>
-    </message>
-    <message>
-        <source>If checked, the entire rectangle will be drawn as polyline.</source>
-        <translation type="vanished">チェックすると、四角全体をポリラインとして描画します.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">ポリライン</translation>
-    </message>
-    <message>
-        <source>Length of bevel in X direction.</source>
-        <translation type="vanished">X方向の斜面の長さ.</translation>
     </message>
 </context>
 <context>
@@ -34815,7 +32430,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="78"/>
         <source>Round</source>
-        <translation>丸</translation>
+        <translation>フィレット</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="83"/>
@@ -34941,145 +32556,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="361"/>
         <source>Pick length of bevel in Y direction from drawing. </source>
         <translation>図面から Y方向の面取り長さをピック。 </translation>
-    </message>
-</context>
-<context>
-    <name>LC_Rectangle3PointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Inner angle of quadrangle.</source>
-        <translation type="vanished">四角形の内側の角度.</translation>
-    </message>
-    <message>
-        <source>If checked, inner angle of quadrangle will be fixed to specified value.</source>
-        <translation type="vanished">チェックすると、四角形の内側の角度は指定された値に固定されます.</translation>
-    </message>
-    <message>
-        <source>Fixed Inner Angle:</source>
-        <translation type="vanished">固定内部の角度:</translation>
-    </message>
-    <message>
-        <source>Base angle of rectangle. </source>
-        <translation type="vanished">長方形のベースアングル.</translation>
-    </message>
-    <message>
-        <source>Length X:</source>
-        <translation type="vanished">長さ X:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in X direction.</source>
-        <translation type="vanished">X方向の斜面の長さ.</translation>
-    </message>
-    <message>
-        <source>Defines how corners should be drawn for rectangle. </source>
-        <translation type="vanished">角の角を描画する方法を定義します.</translation>
-    </message>
-    <message>
-        <source>Straight</source>
-        <translation type="vanished">ストレート</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">ラウンド</translation>
-    </message>
-    <message>
-        <source>Bevel</source>
-        <translation type="vanished">ベベル</translation>
-    </message>
-    <message>
-        <source>Corners:</source>
-        <translation type="vanished">コーナー:</translation>
-    </message>
-    <message>
-        <source>If checked, specifies that snap points should be shifted by radius of corners.</source>
-        <translation type="vanished">チェックすると、スナップポイントが角の半径でシフトされるべきであることを指定します.</translation>
-    </message>
-    <message>
-        <source>Snap shift</source>
-        <translation type="vanished">スナップシフト</translation>
-    </message>
-    <message>
-        <source>Length Y:</source>
-        <translation type="vanished">長さ Y:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in Y direction. </source>
-        <translation type="vanished">Y方向の斜面の長さ.</translation>
-    </message>
-    <message>
-        <source>Radius of rounded corners.</source>
-        <translation type="vanished">丸角の半径.</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">半径:</translation>
-    </message>
-    <message>
-        <source>If checked, the shape will be created as polyline. </source>
-        <translation type="vanished">チェックすると、形状はポリラインとして作成されます.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">ポリライン</translation>
-    </message>
-    <message>
-        <source>Pick inner angle of quadrangle from drawing.</source>
-        <translation type="vanished">デッサンからの四角形の内側の角度を選んで下さい.</translation>
-    </message>
-    <message>
-        <source>Edges:</source>
-        <translation type="vanished">エッジ:</translation>
-    </message>
-    <message>
-        <source>Pick radius of rounded corners from drawing.</source>
-        <translation type="vanished">丸みのある角の半径を描きます.</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in X direction from drawing.</source>
-        <translation type="vanished">描画からX方向の斜面の長さを選択します.</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in Y direction from drawing.</source>
-        <translation type="vanished">描画からY方向の斜面の長さを選択します.</translation>
-    </message>
-    <message>
-        <source>Defines which edges of rectangle should be drawn (so it is possible to create just two parallel lines instead of rectangle)</source>
-        <translation type="vanished">長方形のエッジが描画されるべきを定義します(矩形ではなく2つの平行線を作成することも可能です)</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">両方とも</translation>
-    </message>
-    <message>
-        <source>Vertical</source>
-        <translation type="vanished">プロフィール</translation>
-    </message>
-    <message>
-        <source>Horizontal</source>
-        <translation type="vanished">ツイート</translation>
-    </message>
-    <message>
-        <source>Pick base angle of rectangle from drawing</source>
-        <translation type="vanished">描画から長方形のベースアングルを選ぶ</translation>
-    </message>
-    <message>
-        <source>If checked, rectangle will be rotated to specified base angle.  Otherwise, base angle will be defined by angle between first and second points of rectangle.</source>
-        <translation type="vanished">チェックすると、指定したベースアングルに矩形が回転します。 さもなければ、ベースアングルは長方形の第1と第2の角度で定義されます.</translation>
-    </message>
-    <message>
-        <source>Fixed Base Angle:</source>
-        <translation type="vanished">固定基礎角度:</translation>
-    </message>
-    <message>
-        <source>If checked, quadrangle will be created instead of rectangle.</source>
-        <translation type="vanished">チェックすると、四角形は長方形の代わりに作成されます.</translation>
-    </message>
-    <message>
-        <source>Quadrangle</source>
-        <translation type="vanished">クォーダーアングル</translation>
     </message>
 </context>
 <context>
@@ -35270,7 +32746,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="377"/>
         <source>Round</source>
-        <translation>丸</translation>
+        <translation>フィレット</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="382"/>
@@ -35353,7 +32829,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="57"/>
         <source>Round</source>
-        <translation>丸</translation>
+        <translation>フィレット</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="58"/>
@@ -35728,100 +33204,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="328"/>
         <source>Relative zero:</source>
         <translation>相対ゼロ点:</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ReleaseChecker</name>
-    <message>
-        <source>Sorry, some network error occurred during checking for new version.</source>
-        <translation type="vanished">申し訳ありません、新しいバージョンのチェック中にネットワークエラーが発生しました.</translation>
-    </message>
-    <message>
-        <source>Unable to parse response from the server</source>
-        <translation type="vanished">サーバからの応答を解析できない</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Rotate2Options</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">回転オプションの移動</translation>
-    </message>
-    <message>
-        <source>Specifies whetether copies will be inserted to current or original layer</source>
-        <translation type="vanished">Whetetherのコピーを現在のか元の層に差し込みます指定して下さい</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">現在の層を使用して下さい</translation>
-    </message>
-    <message>
-        <source>Adjust secondary angle so the sum of angles (relative rotation angle) is 0. With such setting entity will be moved but not rotated.</source>
-        <translation type="vanished">2次角度を調整して、角度の合計（相対回転角度）が0になるようにします。この設定では、エンティティは移動しますが、回転はしません。</translation>
-    </message>
-    <message>
-        <source>Angles mirrored</source>
-        <translation type="vanished">映される角度</translation>
-    </message>
-    <message>
-        <source>Pick primary angle from drawing</source>
-        <translation type="vanished">デッサンからの第一次角度を選ぶ</translation>
-    </message>
-    <message>
-        <source>Defines whether current or original drawing attributes will be applied</source>
-        <translation type="vanished">現行または元の描画属性が適用されるかどうかを定義する</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">現在の属性を使用する</translation>
-    </message>
-    <message>
-        <source>Pick secondary angle from drawing</source>
-        <translation type="vanished">デッサンからの二次角度を選ぶ</translation>
-    </message>
-    <message>
-        <source>Angle for rotation over absolute reference point</source>
-        <translation type="vanished">絶対参照ポイント上の回転のための角度</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">チェックすると、複数のコピーが作成されます.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">複数のコピ</translation>
-    </message>
-    <message>
-        <source>Number of copies to create</source>
-        <translation type="vanished">作成するコピーの数</translation>
-    </message>
-    <message>
-        <source>Secondary Angle:</source>
-        <translation type="vanished">二次角度:</translation>
-    </message>
-    <message>
-        <source>If checked, the same angle will be used for all copies. Otherwise, it will be increased proportionally to copy number. </source>
-        <translation type="vanished">チェックすると、全てのコピーに同じ角度が使用されます。 それ以外の場合は、コピー番号に比例して増加します.</translation>
-    </message>
-    <message>
-        <source>Same secondary angle for copies</source>
-        <translation type="vanished">コピーのための同じ二次角度</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed. </source>
-        <translation type="vanished">チェックすると、元のエンティティティティが存続します。そうしないと削除されます.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">オリジナルをキープ</translation>
-    </message>
-    <message>
-        <source>Primary Angle:</source>
-        <translation type="vanished">第一次角度:</translation>
-    </message>
-    <message>
-        <source>Angle to rotate over secondary reference point</source>
-        <translation type="vanished">二次参照ポイントを上回る角度</translation>
     </message>
 </context>
 <context>
@@ -36594,7 +33976,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="109"/>
         <source>Hatch</source>
-        <translation>ハッチ</translation>
+        <translation>ハッチング</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="116"/>
@@ -36813,141 +34195,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/test/lc_simpletests.cpp" line="78"/>
         <source>Insert Image</source>
         <translation>画像挿入</translation>
-    </message>
-</context>
-<context>
-    <name>LC_SliceDivideOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Start Circle Angle:</source>
-        <translation type="vanished">円の角度を始めて下さい:</translation>
-    </message>
-    <message>
-        <source>Start angle for circle from which ticks will start. </source>
-        <translation type="vanished">ダニが始まる円の角度からスタートします.</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">オフセット:</translation>
-    </message>
-    <message>
-        <source>Offset of tick snap point to intersection point. </source>
-        <translation type="vanished">ティックスナップポイントのオフセットを交差点に.</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Pick distance from drawing</source>
-        <translation type="vanished">図面からの距離を選ぶ</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">距離:</translation>
-    </message>
-    <message>
-        <source>Distance between ticks.</source>
-        <translation type="vanished">ダニ間の間隔.</translation>
-    </message>
-    <message>
-        <source>If checked, selected entity will be divided by tick intersection points. </source>
-        <translation type="vanished">チェックすると、選択したエンティティティティは、ティック交差点のポイントで分割されます.</translation>
-    </message>
-    <message>
-        <source>Divide</source>
-        <translation type="vanished">ダイバーシティ</translation>
-    </message>
-    <message>
-        <source>Pick tick offset from drawing</source>
-        <translation type="vanished">デッサンからダニのオフセットを選んで下さい</translation>
-    </message>
-    <message>
-        <source>Length of tick.</source>
-        <translation type="vanished">ダニの長さ.</translation>
-    </message>
-    <message>
-        <source>Pick tick angle from drawing</source>
-        <translation type="vanished">デッサンからのダニの角度を選んで下さい</translation>
-    </message>
-    <message>
-        <source>Tick snap:</source>
-        <translation type="vanished">ティックスナップ:</translation>
-    </message>
-    <message>
-        <source>Pick tick length from drawing</source>
-        <translation type="vanished">デッサンからダニの長さを選ぶ</translation>
-    </message>
-    <message>
-        <source>PIck start circle angle from drawing</source>
-        <translation type="vanished">PIckはデッサンからの円の角度を始めます</translation>
-    </message>
-    <message>
-        <source>Angle between tick and selected entity.</source>
-        <translation type="vanished">ダニと選択したエンティティティ間の角度.</translation>
-    </message>
-    <message>
-        <source>If checked, tick angle is related to selected entity, otherwise it is absolute angle.</source>
-        <translation type="vanished">チェックした場合、チェック角度は選択したエンティティティに関連しています。そうしないと絶対的な角度です.</translation>
-    </message>
-    <message>
-        <source>Rel</source>
-        <translation type="vanished">ログイン</translation>
-    </message>
-    <message>
-        <source>Tick Length:</source>
-        <translation type="vanished">ティック長さ:</translation>
-    </message>
-    <message>
-        <source>Defines which point of tick should be placed to intersection point with selected entity.</source>
-        <translation type="vanished">選択されたエンティティティを持つ交差点にチェックポイントを置くべきポイントを定義します.</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">スタート</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">ミドル</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">リリース</translation>
-    </message>
-    <message>
-        <source>If checked, specified fixed distance between ticks will be used. Otherwise, distance will be calculated based on entity length and ticks count. </source>
-        <translation type="vanished">チェックをすると、ティック間の固定距離が使用されます。 それ以外の場合は、エンティティティティティの長さとティック数に基づいて距離を計算します.</translation>
-    </message>
-    <message>
-        <source>Fixed </source>
-        <translation type="vanished">固定式</translation>
-    </message>
-    <message>
-        <source>Count of ticks between edges of selected entity.</source>
-        <translation type="vanished">選択したエンティティティのエッジ間のティック数.</translation>
-    </message>
-    <message>
-        <source>Count:</source>
-        <translation type="vanished">カウント:</translation>
-    </message>
-    <message>
-        <source>Devines how ticks on entity edges should be placed. </source>
-        <translation type="vanished">エンティティティエンティティティエンズエッジのティックの配置方法を決めます.</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation type="vanished">なし</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">両方とも</translation>
-    </message>
-    <message>
-        <source>Edge Tick:</source>
-        <translation type="vanished">エッジティック:</translation>
     </message>
 </context>
 <context>
@@ -37270,57 +34517,6 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
-    <name>LC_SplineExplodeOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Defines the number of line segments to be generated for each spline-fit spline-fit polyline</source>
-        <translation type="vanished">各スプラインフィットスプラインフィットポリラインで生成される行セグメントの数を定義します</translation>
-    </message>
-    <message>
-        <source>If unchecked, original spline will be removed, otherwise it will survive.</source>
-        <translation type="vanished">チェックされていない場合、元のスプラインは削除されます。そうしないと生き残ります.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">オリジナルをキープ</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for created entities, otherwise - original ones. </source>
-        <translation type="vanished">チェックすると、生成されたエンティティティティエントに現在の属性が使用されます。そうしないと - 元の属性です.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">現在の属性を使用する</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">チェックすると、生成されたエンティティティティが現在のレイヤーに配置されます。そうしないと、元のレイヤーに置かれます.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">現在の層を使用して下さい</translation>
-    </message>
-    <message>
-        <source>If checked, it is possible to specify custom amount of line segments. Otherwise, the value from settings for current drawing will be used.</source>
-        <translation type="vanished">チェックすると、カスタムラインセグメントの量を指定できます。 それ以外の場合、現在の描画の設定からの値が使用されます.</translation>
-    </message>
-    <message>
-        <source>Custom Segments Count</source>
-        <translation type="vanished">カスタムセグメントカウント</translation>
-    </message>
-    <message>
-        <source>If checked, line segments will be part of polyline. Otherwise, they will be individual lines</source>
-        <translation type="vanished">チェックすると、ラインセグメントはポリラインの一部になります。 それ以外の場合、それらは個々の行になります</translation>
-    </message>
-    <message>
-        <source>To Polyline</source>
-        <translation type="vanished">ポリラインへ</translation>
-    </message>
-</context>
-<context>
     <name>LC_SplineExplodeOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="33"/>
@@ -37444,65 +34640,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_widget.ui" line="96"/>
         <source>To Polyline</source>
         <translation>ポリラインに</translation>
-    </message>
-</context>
-<context>
-    <name>LC_SplineFromPolylineOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">チェックすると、生成されたエンティティティティが現在のレイヤーに配置されます。そうしないと、元のレイヤーに置かれます.</translation>
-    </message>
-    <message>
-        <source>User Current Layer</source>
-        <translation type="vanished">ユーザーの現在の層</translation>
-    </message>
-    <message>
-        <source>Amount of middle points of polyline segment that will be added to spline. </source>
-        <translation type="vanished">スプラインに追加されるポリラインセグメントの中間点数.</translation>
-    </message>
-    <message>
-        <source>Defines degree of the spline</source>
-        <translation type="vanished">スプラインの度を定義する</translation>
-    </message>
-    <message>
-        <source>If unchecked, original polyline will be removed, otherwise it will survive.</source>
-        <translation type="vanished">チェックを外せば、元のポリラインは取除かれます、そうでなければ生き残ります.</translation>
-    </message>
-    <message>
-        <source>Degree:</source>
-        <translation type="vanished">学位:</translation>
-    </message>
-    <message>
-        <source>If checked, polyline vertexes are considered as spline points and spline by points will be created. Otherwise, they are considered as control points and ordinary spline will be created.</source>
-        <translation type="vanished">チェックすると、ポリラインの頂点がスプライン点とみなされ、通過点スプラインが作成されます。チェックなしの場合、制御点とみなされ、通常のスプラインが作成されます。</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">オリジナルをキープ</translation>
-    </message>
-    <message>
-        <source>Mid points:</source>
-        <translation type="vanished">中間点:</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for created entities, otherwise - original ones. </source>
-        <translation type="vanished">チェックすると、生成されたエンティティティティエントに現在の属性が使用されます。そうしないと - 元の属性です.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">現在の属性を使用する</translation>
-    </message>
-    <message>
-        <source>If checked, polyline vertexes are considered as spline points and spline by points will be created. Otherwise, they are considered as control points and orinary spline will be created.</source>
-        <translation type="vanished">チェックした場合、ポリライン vertexe はスプライン ポイントとして考慮され、ポイントによってスプラインが作成されます。 そうでなければ、それらは制御ポイントとして考慮され、元のスプラインは作成されます.</translation>
-    </message>
-    <message>
-        <source>Vertexes are spline points</source>
-        <translation type="vanished">頂点はスプラインポイント</translation>
     </message>
 </context>
 <context>
@@ -37759,10 +34896,6 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>LC_SplinePropertiesEditingWidget</name>
     <message>
-        <source>Form</source>
-        <translation type="vanished">選択する</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="14"/>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="17"/>
         <source>Spline Properties Editor</source>
@@ -37910,69 +35043,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="83"/>
         <source>Degree used to approximate spline</source>
         <translation>スプラインの近似に使用する次数</translation>
-    </message>
-</context>
-<context>
-    <name>LC_StarOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>If checked, symmetric star will be created.</source>
-        <translation type="vanished">チェックすると、対称スターが作成されます.</translation>
-    </message>
-    <message>
-        <source>Symmetric</source>
-        <translation type="vanished">シンメトリクス</translation>
-    </message>
-    <message>
-        <source>Radius for inner edges.</source>
-        <translation type="vanished">内部の端のための半径.</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">番号:</translation>
-    </message>
-    <message>
-        <source>Pick outer radius from drawing</source>
-        <translation type="vanished">図面から外側の半径を選ぶ</translation>
-    </message>
-    <message>
-        <source>Pick inner radius from drawing</source>
-        <translation type="vanished">デッサンから内部の半径を選んで下さい</translation>
-    </message>
-    <message>
-        <source>Number of rays.</source>
-        <translation type="vanished">線の数.</translation>
-    </message>
-    <message>
-        <source>If checked, outer edges will be rounded. </source>
-        <translation type="vanished">チェックすると、外側のエッジが丸めになります.</translation>
-    </message>
-    <message>
-        <source>Radius Outer</source>
-        <translation type="vanished">半径 外</translation>
-    </message>
-    <message>
-        <source>If checked, inner edges will be rounded. </source>
-        <translation type="vanished">チェックすると、内側のエッジが丸められます.</translation>
-    </message>
-    <message>
-        <source>Radius Inner</source>
-        <translation type="vanished">半径の内部</translation>
-    </message>
-    <message>
-        <source>If checked, the star will be drawn as polyline. </source>
-        <translation type="vanished">チェックすると、星はポリラインとして描画されます.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">ポリライン</translation>
-    </message>
-    <message>
-        <source>Radius for outer rays (edges).</source>
-        <translation type="vanished">アウターレイ(エッジ)用半径.</translation>
     </message>
 </context>
 <context>
@@ -38378,7 +35448,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.cpp" line="58"/>
         <source>Fit</source>
-        <translation>調整</translation>
+        <translation>フィット</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_textpropertieseditingwidget.cpp" line="59"/>
@@ -38747,7 +35817,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="241"/>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="253"/>
         <source>Ortho</source>
-        <translation>正面</translation>
+        <translation>直交</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="243"/>
@@ -38863,14 +35933,6 @@ p, li { white-space: pre-wrap; }
         <translation>設定</translation>
     </message>
     <message>
-        <source>Filtering user coordinates by name</source>
-        <translation type="vanished">ユーザーが名前で座標をフィルタリングする</translation>
-    </message>
-    <message>
-        <source>Filter...</source>
-        <translation type="vanished">フィルター...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistwidget.cpp" line="230"/>
         <source>&lt;No name&gt;</source>
         <translation>&lt;名前なし&gt;</translation>
@@ -38970,33 +36032,6 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistwidget.cpp" line="581"/>
         <source>Remove A&amp;ll UCSs</source>
         <translation>全 UCS 削除(&amp;l)</translation>
-    </message>
-</context>
-<context>
-    <name>LC_UCSSetOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">フォーム</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Angle X-axis of new coordinate system</source>
-        <translation type="vanished">新しい座標系の角度X軸</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>Specifies whether X-Axis angle is defined by entered value or by mouse position</source>
-        <translation type="vanished">X-Axis の角度が入力された値かマウスの位置によって定義されるかどうか指定します</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">無料</translation>
     </message>
 </context>
 <context>
@@ -39612,33 +36647,6 @@ Warning: this action can NOT be undone!</source>
     </message>
 </context>
 <context>
-    <name>PolylineEquidistantOptions</name>
-    <message>
-        <source>Line Relative Angle Options</source>
-        <translation type="vanished">線分相対角度オプション</translation>
-    </message>
-    <message>
-        <source>Spacing:</source>
-        <translation type="vanished">間隔:</translation>
-    </message>
-    <message>
-        <source>Distance from original polyline</source>
-        <translation type="vanished">元のポリラインからの距離</translation>
-    </message>
-    <message>
-        <source>Copies:</source>
-        <translation type="vanished">複写:</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">コピー数</translation>
-    </message>
-    <message>
-        <source>Pick spacing from drawing</source>
-        <translation type="vanished">図面から選ぶ</translation>
-    </message>
-</context>
-<context>
     <name>QC_ActionGetEnt</name>
     <message>
         <location filename="../src/plugins/intern/qc_actiongetent.cpp" line="38"/>
@@ -39676,11 +36684,6 @@ Warning: this action can NOT be undone!</source>
 <context>
     <name>QC_ApplicationWindow</name>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="839"/>
-        <source>Creating new file...</source>
-        <translation>新規ファイルを作成中...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="771"/>
         <source>Block &apos;%1&apos;</source>
         <translatorcomment>AutoCADにあわせて「ブロック」と訳すことにした</translatorcomment>
@@ -39711,16 +36714,6 @@ Please check the permissions.</source>
         <translation>ドキュメントを読み込みました: </translation>
     </message>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1068"/>
-        <source>Opening aborted</source>
-        <translation>開く処理が中止されました</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="265"/>
-        <source>Saving drawing...</source>
-        <translation>図面を保存中...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="276"/>
         <source>Saved drawing: %1</source>
         <translation>図面を保存しました: %1</translation>
@@ -39731,11 +36724,6 @@ Please check the permissions.</source>
         <translation>
             <numerusform>%1 を読み込みました — モデル空間は空です。ブロックドック内の %n 個のブロックにジオメトリが含まれています。</numerusform>
         </translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1230"/>
-        <source>Auto-saving drawing...</source>
-        <translation>図面を自動保存中...</translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1240"/>
@@ -39754,24 +36742,9 @@ Auto-save disabled.</source>
 自動保存を無効にしました。</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1398"/>
-        <source>Printing...</source>
-        <translation>印刷中...</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1402"/>
-        <source>Printing complete</source>
-        <translation>印刷完了</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="232"/>
         <source>Print preview for %1</source>
         <translation>%1 の印刷プレビュー</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1501"/>
-        <source>Exiting application...</source>
-        <translation>アプリケーションを終了中...</translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1075"/>
@@ -39823,19 +36796,14 @@ Please check its existence and permissions.</source>
         <translation>ファイル &apos;%1&apos; が存在しません。開く処理を中止しました</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1867"/>
-        <source>Opening recent file...</source>
-        <translation>最近使用したファイルを開いています...</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="265"/>
-        <source>Saving drawing: %1</source>
-        <translation>図面を保存中: %1</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="271"/>
         <source>Save cancelled</source>
         <translation>保存をキャンセルしました</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="952"/>
+        <source>Saved drawing: %1. Left out: %2</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="406"/>
@@ -39856,6 +36824,46 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="412"/>
         <source>Save %1 &amp;as...</source>
         <translation>%1 を名前を付けて保存(&amp;A)...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1633"/>
+        <source>Use this only for known old LibreCAD R12–R2004 DXF files that contain UTF-8 text but declare the ANSI_1252 code page. This is not automatic encoding detection.
+
+The original opens in a separate document. Mixed encodings and raw metadata are not guaranteed to recover correctly. Review the result, then use Save As to save a corrected copy instead of replacing the original.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1640"/>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1777"/>
+        <source>Legacy LibreCAD DXF recovery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1648"/>
+        <source>Open Legacy LibreCAD DXF (UTF-8)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1649"/>
+        <source>DXF drawings (*.dxf *.DXF)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1774"/>
+        <source>Legacy LibreCAD UTF-8 recovery opens DXF files only. Use ordinary Open for DWG and other formats.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1847"/>
+        <source>Loaded with legacy LibreCAD UTF-8 recovery: %1. Use Save As to save a corrected copy. Mixed encodings and raw metadata are not guaranteed to recover correctly.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1851"/>
+        <source> Modelspace is empty; %n block(s) in the Blocks dock contain geometry.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1206"/>
@@ -39890,12 +36898,6 @@ Please check its existence and permissions.</source>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
         <translation>スペースキー: スナップモードを一時的にフリースナップに設定</translation>
     </message>
-    <message>
-        <location filename="../src/ui/qg_actionhandler.cpp" line="196"/>
-        <source>escape</source>
-        <comment>escape, go back from action steps</comment>
-        <translation>エスケープ</translation>
-    </message>
 </context>
 <context>
     <name>QG_ActiveLayerName</name>
@@ -39913,6 +36915,16 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/components/status_bar/qg_activelayername.ui" line="80"/>
         <source>Current Layer</source>
         <translation>現在のレイヤー</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/status_bar/qg_activelayername.cpp" line="90"/>
+        <source>The current layer is hidden: what is drawn on it is not shown until the layer is shown.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/status_bar/qg_activelayername.cpp" line="93"/>
+        <source>The current layer is locked, as no other layer is unlocked: it cannot be selected or modified.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -39935,16 +36947,20 @@ Please check its existence and permissions.</source>
         <translation>ブロックの名前</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/entity/qg_blockdialog.cpp" line="77"/>
-        <source>Renaming Block</source>
-        <translatorcomment>AutoCADにあわせて「ブロック」と訳すことにした</translatorcomment>
-        <translation>ブロック名称変更</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_blockdialog.cpp" line="78"/>
         <source>Could not name block. A block named &quot;%1&quot; already exists.</source>
         <translatorcomment>AutoCADにあわせて「ブロック」と訳すことにした</translatorcomment>
         <translation>ブロックに名前を付けられませんでした。&quot;%1&quot; という名前のブロックが既に存在します。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="354"/>
+        <source>Add Block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="390"/>
+        <source>Rename Block</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -40003,6 +37019,11 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="123"/>
         <source>Magenta</source>
         <translation>マゼンタ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="316"/>
+        <source>Select Color</source>
+        <translation type="unfinished">色を選択</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="112"/>
@@ -40139,12 +37160,6 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandwidget.ui" line="102"/>
         <source>Command history and output</source>
         <translation>コマンド履歴と出力</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandwidget.cpp" line="260"/>
-        <source>escape</source>
-        <comment>escape, go back from action steps</comment>
-        <translation>エスケープ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandwidget.ui" line="54"/>
@@ -40321,81 +37336,6 @@ Please check its existence and permissions.</source>
     </message>
 </context>
 <context>
-    <name>QG_DlgArc</name>
-    <message>
-        <source>Arc</source>
-        <translation type="vanished">ログイン</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Layer of arc</source>
-        <translation type="vanished">円弧のレイヤー</translation>
-    </message>
-    <message>
-        <source>Pen attributes</source>
-        <translation type="vanished">ペン属性</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="vanished">ジオメトリ</translation>
-    </message>
-    <message>
-        <source>X Coordinate of arc&apos;s center</source>
-        <translation type="vanished">アークの中心のX座標</translation>
-    </message>
-    <message>
-        <source>Y Coordinate of arc&apos;s center</source>
-        <translation type="vanished">アークの中心のY座標</translation>
-    </message>
-    <message>
-        <source>Defines whether arc is reversed (clockwise)</source>
-        <translation type="vanished">アークが逆転しているかどうかを定義します(時計回り)</translation>
-    </message>
-    <message>
-        <source>Reversed</source>
-        <translation type="vanished">逆転</translation>
-    </message>
-    <message>
-        <source>Center (y):</source>
-        <translation type="vanished">センター(y):</translation>
-    </message>
-    <message>
-        <source>Radius of arc</source>
-        <translation type="vanished">アークの半径</translation>
-    </message>
-    <message>
-        <source>Start Angle:</source>
-        <translation type="vanished">開始角度:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">半径:</translation>
-    </message>
-    <message>
-        <source>Starting angle of arc</source>
-        <translation type="vanished">アークの開始角度</translation>
-    </message>
-    <message>
-        <source>End angle of arc</source>
-        <translation type="vanished">アークの端の角度</translation>
-    </message>
-    <message>
-        <source>End Angle:</source>
-        <translation type="vanished">端の角度:</translation>
-    </message>
-    <message>
-        <source>Center (x):</source>
-        <translation type="vanished">中心(x):</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
-    </message>
-</context>
-<context>
     <name>QG_DlgAttributes</name>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.ui" line="26"/>
@@ -40433,198 +37373,6 @@ This recursively modifies all entities of the Block itself.</source>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.cpp" line="61"/>
         <source>Pen</source>
         <translation>ペン</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgCircle</name>
-    <message>
-        <source>Circle</source>
-        <translation type="vanished">サークル</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="vanished">ジオメトリ</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">半径:</translation>
-    </message>
-    <message>
-        <source>Radius of circle</source>
-        <translation type="vanished">円の半径</translation>
-    </message>
-    <message>
-        <source>Center (y):</source>
-        <translation type="vanished">センター(y):</translation>
-    </message>
-    <message>
-        <source>Y Coordinate of circle&apos;s center</source>
-        <translation type="vanished">Y 円の中心の座標</translation>
-    </message>
-    <message>
-        <source>Center (x):</source>
-        <translation type="vanished">中心(x):</translation>
-    </message>
-    <message>
-        <source>X Coordinate of circle&apos;s center</source>
-        <translation type="vanished">円の中心のX座標</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgDimLinear</name>
-    <message>
-        <source>Linear Dimension</source>
-        <translation type="vanished">線形次元</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Layer of dimension</source>
-        <translation type="vanished">次元の層</translation>
-    </message>
-    <message>
-        <source>Pen attributes</source>
-        <translation type="vanished">ペン属性</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="vanished">ジオメトリ</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Rotation angle of dimension</source>
-        <translation type="vanished">次元の回転角度</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgDimension</name>
-    <message>
-        <source>Dimension</source>
-        <translation type="vanished">ディメンション:</translation>
-    </message>
-    <message>
-        <source>Layer of dimension</source>
-        <translation type="vanished">次元の層</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Pen attributes</source>
-        <translation type="vanished">ペン属性</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgEllipse</name>
-    <message>
-        <source>Ellipse</source>
-        <translation type="vanished">エリス</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Layer of ellipse</source>
-        <translation type="vanished">楕円のレイヤー</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="vanished">ジオメトリ</translation>
-    </message>
-    <message>
-        <source>Rotation angle for the major axis of ellipse, degrees</source>
-        <translation type="vanished">楕円、度の主要な軸のための回転角度</translation>
-    </message>
-    <message>
-        <source>Defines whether arc is reversed</source>
-        <translation type="vanished">アークが逆転しているかどうかを定義する</translation>
-    </message>
-    <message>
-        <source>Reversed</source>
-        <translation type="vanished">逆転</translation>
-    </message>
-    <message>
-        <source>Center (y):</source>
-        <translation type="vanished">センター(y):</translation>
-    </message>
-    <message>
-        <source>End angle of elliptic arc, degrees</source>
-        <translation type="vanished">楕円アークの端角、度</translation>
-    </message>
-    <message>
-        <source>Y Coordinate of arc&apos;s center</source>
-        <translation type="vanished">アークの中心のY座標</translation>
-    </message>
-    <message>
-        <source>Radius of major axis of ellipse</source>
-        <translation type="vanished">楕円の主要な軸の半径</translation>
-    </message>
-    <message>
-        <source>in degrees</source>
-        <translation type="vanished">度単位</translation>
-    </message>
-    <message>
-        <source>Start Angle(°):</source>
-        <translation type="vanished">開始角度(°):</translation>
-    </message>
-    <message>
-        <source>Rotation(°):</source>
-        <translation type="vanished">回転(°):</translation>
-    </message>
-    <message>
-        <source>Radius of minor axis of the ellipse</source>
-        <translation type="vanished">楕円のマイナー軸の半径</translation>
-    </message>
-    <message>
-        <source>End Angle(°):</source>
-        <translation type="vanished">端の角度(°):</translation>
-    </message>
-    <message>
-        <source>Start angle of elliptic arc, degrees</source>
-        <translation type="vanished">楕円アークの開始角度、度</translation>
-    </message>
-    <message>
-        <source>Major:</source>
-        <translation type="vanished">メジャー:</translation>
-    </message>
-    <message>
-        <source>Minor:</source>
-        <translation type="vanished">マイナー:</translation>
-    </message>
-    <message>
-        <source>X Coordinate of ellipse&apos;s center</source>
-        <translation type="vanished">楕円の中心のX座標</translation>
-    </message>
-    <message>
-        <source>Center (x):</source>
-        <translation type="vanished">中心(x):</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
     </message>
 </context>
 <context>
@@ -40699,104 +37447,10 @@ This recursively modifies all entities of the Block itself.</source>
         <source>Hatched area</source>
         <translation>ハッチング領域</translation>
     </message>
-</context>
-<context>
-    <name>QG_DlgImage</name>
     <message>
-        <source>Image</source>
-        <translation type="vanished">サイトマップ</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Layer of image</source>
-        <translation type="vanished">画像のレイヤー</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="vanished">ジオメトリ</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="vanished">高さ:</translation>
-    </message>
-    <message>
-        <source>Width of image</source>
-        <translation type="vanished">画像の幅</translation>
-    </message>
-    <message>
-        <source>insert (y):</source>
-        <translation type="vanished">挿入 (y):</translation>
-    </message>
-    <message>
-        <source>X coordinate of insertion point</source>
-        <translation type="vanished">インサートポイントのX座標</translation>
-    </message>
-    <message>
-        <source>Resolution (dots per inch)</source>
-        <translation type="vanished">決断(インチごとの点)</translation>
-    </message>
-    <message>
-        <source>Path to image file</source>
-        <translation type="vanished">画像ファイルへのパス</translation>
-    </message>
-    <message>
-        <source>Scaling factor</source>
-        <translation type="vanished">スケーリング係数</translation>
-    </message>
-    <message>
-        <source>Size (px):</source>
-        <translation type="vanished">サイズ(px):</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">回転角度</translation>
-    </message>
-    <message>
-        <source>Y coordinate of insertion point</source>
-        <translation type="vanished">インサートポイントのY座標</translation>
-    </message>
-    <message>
-        <source>path:</source>
-        <translation type="vanished">パス:</translation>
-    </message>
-    <message>
-        <source>insert (x):</source>
-        <translation type="vanished">挿入 (x):</translation>
-    </message>
-    <message>
-        <source>Scale:</source>
-        <translation type="vanished">スケール:</translation>
-    </message>
-    <message>
-        <source>Size of image in pixels</source>
-        <translation type="vanished">ピクセル内の画像のサイズ</translation>
-    </message>
-    <message>
-        <source>DPI</source>
-        <translation type="vanished">DPIについて</translation>
-    </message>
-    <message>
-        <source>Width:</source>
-        <translation type="vanished">幅:</translation>
-    </message>
-    <message>
-        <source>Height of image</source>
-        <translation type="vanished">画像の高さ</translation>
-    </message>
-    <message>
-        <source>Select an image file</source>
-        <translation type="vanished">画像ファイルの選択</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.cpp" line="213"/>
+        <source>Preview: </source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -40822,167 +37476,9 @@ This recursively modifies all entities of the Block itself.</source>
         <translation>GUI言語:</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:large; font-weight:700;&quot;&gt;Welcome to LibreCAD&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Please choose the unit you want to use for new drawings and your preferred language for Ui and Command.&lt;br/&gt;&lt;/p&gt;&lt;p&gt;You can changes these settings later.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:large; font-weight:700;&quot;&gt;LibreCADへようこそ&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;新しい図面で使用する単位と、UIおよびコマンドで使用する言語を選択してください。&lt;br/&gt;&lt;/p&gt;&lt;p&gt;これらの設定は後で変更できます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/main/qg_dlginitial.ui" line="187"/>
         <source>Command Language:</source>
         <translation>コマンド言語:</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgInsert</name>
-    <message>
-        <source>Insert</source>
-        <translation type="vanished">挿入</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Layer of insert</source>
-        <translation type="vanished">挿入ブロックのレイヤー</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="vanished">ジオメトリ</translation>
-    </message>
-    <message>
-        <source>Insertion point (y):</source>
-        <translation type="vanished">インサートポイント(y):</translation>
-    </message>
-    <message>
-        <source>Insertion point (x):</source>
-        <translation type="vanished">インサートポイント(x):</translation>
-    </message>
-    <message>
-        <source>Amount of rows for copies</source>
-        <translation type="vanished">コピー用の行数</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">回転角度</translation>
-    </message>
-    <message>
-        <source>Spacing between columns</source>
-        <translation type="vanished">コラム間の間隔</translation>
-    </message>
-    <message>
-        <source>Scaling factor by X axis</source>
-        <translation type="vanished">X軸によるスケーリング係数</translation>
-    </message>
-    <message>
-        <source>X coordinate of insertion point</source>
-        <translation type="vanished">インサートポイントのX座標</translation>
-    </message>
-    <message>
-        <source>Spacing between rows</source>
-        <translation type="vanished">行間の間隔</translation>
-    </message>
-    <message>
-        <source>Amount of columns for copies</source>
-        <translation type="vanished">コピーの列数</translation>
-    </message>
-    <message>
-        <source>Scaling factor by Y axis</source>
-        <translation type="vanished">Y軸によるスケーリング係数</translation>
-    </message>
-    <message>
-        <source>Scale Y:</source>
-        <translation type="vanished">スケールY:</translation>
-    </message>
-    <message>
-        <source>Rows:</source>
-        <translation type="vanished">列:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Y coordinate of insertion point</source>
-        <translation type="vanished">インサートポイントのY座標</translation>
-    </message>
-    <message>
-        <source>Row Spacing:</source>
-        <translation type="vanished">列の間隔:</translation>
-    </message>
-    <message>
-        <source>Columns:</source>
-        <translation type="vanished">コラム:</translation>
-    </message>
-    <message>
-        <source>Scale X:</source>
-        <translation type="vanished">スケールX:</translation>
-    </message>
-    <message>
-        <source>Column Spacing:</source>
-        <translation type="vanished">コラムの間隔:</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgLine</name>
-    <message>
-        <source>Line</source>
-        <translation type="vanished">直線</translation>
-    </message>
-    <message>
-        <source>ID: </source>
-        <translation type="vanished">ID: </translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Layer of line</source>
-        <translation type="vanished">直線のレイヤー</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="vanished">ジオメトリ</translation>
-    </message>
-    <message>
-        <source>End point (x):</source>
-        <translation type="vanished">終点(x):</translation>
-    </message>
-    <message>
-        <source>Ending point X coordinate</source>
-        <translation type="vanished">終了点 X座標</translation>
-    </message>
-    <message>
-        <source>Ending point Y coordinate</source>
-        <translation type="vanished">終了点 Y座標</translation>
-    </message>
-    <message>
-        <source>End point (y):</source>
-        <translation type="vanished">終点(y):</translation>
-    </message>
-    <message>
-        <source>Start point (y):</source>
-        <translation type="vanished">開始ポイント(y):</translation>
-    </message>
-    <message>
-        <source>Starting point Y coordinate</source>
-        <translation type="vanished">開始点 Y座標</translation>
-    </message>
-    <message>
-        <source>Start point (x):</source>
-        <translation type="vanished">開始ポイント(x):</translation>
-    </message>
-    <message>
-        <source>Starting point X coordinate</source>
-        <translation type="vanished">開始点 X座標</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
     </message>
 </context>
 <context>
@@ -41153,10 +37649,6 @@ This recursively modifies all entities of the Block itself.</source>
         <translation>記号を挿入</translation>
     </message>
     <message>
-        <source>Symbol insertion</source>
-        <translation type="vanished">シンボルインサート</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="881"/>
         <source>Degree (°)</source>
         <translation>度 (°)</translation>
@@ -41205,10 +37697,6 @@ This recursively modifies all entities of the Block itself.</source>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="929"/>
         <source>Pound (£)</source>
         <translation>ポンド (£)</translation>
-    </message>
-    <message>
-        <source>Yen (¥)</source>
-        <translation type="vanished">日本円 (¥)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="872"/>
@@ -41847,115 +38335,6 @@ This recursively modifies all entities of the Block itself.</source>
     </message>
 </context>
 <context>
-    <name>QG_DlgMirror</name>
-    <message>
-        <source>Mirroring Options</source>
-        <translation type="vanished">鏡面オプション</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">複写回数</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">原本削除(&amp;D)</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">原本保持(&amp;K)</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">現在属性を使用(&amp;a)</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">現在のレイヤーを使用(&amp;l)</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgMove</name>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">複写回数</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">原本削除(&amp;D)</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">原本保持(&amp;K)</translation>
-    </message>
-    <message>
-        <source>&amp;Multiple Copies</source>
-        <translation type="vanished">複数複写(&amp;M)</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">現在属性使用(&amp;a)</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">現在のレイヤーを使用(&amp;l)</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-    <message>
-        <source>Move/Copy Options</source>
-        <translation type="vanished">移動/コピー オプション</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgMoveRotate</name>
-    <message>
-        <source>Move/Rotate Options</source>
-        <translation type="vanished">移動回転オプション</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">複写回数</translation>
-    </message>
-    <message>
-        <source>&amp;Angle (a):</source>
-        <translation type="vanished">角度&amp;A(a):</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">現在属性使用(&amp;a)</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">現在のレイヤーを使用(&amp;l)</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">原本削除(&amp;D)</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">原本保持(&amp;K)</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">複数のコピ</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-    <message>
-        <source>Ctrl+S</source>
-        <translation type="vanished">Ctrl+S</translation>
-    </message>
-</context>
-<context>
     <name>QG_DlgOptionsDrawing</name>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="359"/>
@@ -42020,7 +38399,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="455"/>
         <source>linear</source>
-        <translation>線形</translation>
+        <translation>長さ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="551"/>
@@ -42580,7 +38959,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1106"/>
         <source>Linear units:</source>
-        <translation>線形単位:</translation>
+        <translation>長さ単位:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1122"/>
@@ -42602,7 +38981,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1282"/>
         <source>Linear zeros:</source>
-        <translation>線形ゼロ:</translation>
+        <translation>長さの0省略:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1319"/>
@@ -42643,7 +39022,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1550"/>
         <source>Angular zeros:</source>
-        <translation>角度ゼロ:</translation>
+        <translation>角度の0省略:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1564"/>
@@ -42663,7 +39042,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1600"/>
         <source>Linear precision:</source>
-        <translation>線形精度:</translation>
+        <translation>長さ精度:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1619"/>
@@ -42673,12 +39052,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1629"/>
         <source>Aligned</source>
-        <translation>両端揃え</translation>
+        <translation>寸法線に合わせる</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Offset from origin point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;原点からのオフセットです。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;起点からのオフセットです。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1707"/>
@@ -42688,7 +39067,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1727"/>
         <source>Extension lines</source>
-        <translation>延長線</translation>
+        <translation>寸法補助線</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1734"/>
@@ -43033,7 +39412,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1771"/>
         <source>fixed extension line length</source>
-        <translation>延長線固定長</translation>
+        <translation>寸法補助線の固定長</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="2176"/>
@@ -44806,10 +41185,6 @@ This recursively modifies all entities of the Block itself.</source>
         <translation>相対原点マーカー</translation>
     </message>
     <message>
-        <source>Behavior</source>
-        <translation type="vanished">行動規範</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1021"/>
         <source>Type of grid to be drawn</source>
         <translation>描画するグリッドの種類</translation>
@@ -44951,6 +41326,16 @@ This recursively modifies all entities of the Block itself.</source>
         <translation>エンティティ別に個別メニュー</translation>
     </message>
     <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
+        <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
+        <source>Show drawing extents on scrollbars</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="376"/>
         <source>Overlay selection box boundary line type (normal mode)</source>
         <translation>オーバーレイ選択ボックス境界線種 (通常モード)</translation>
@@ -44984,6 +41369,26 @@ This recursively modifies all entities of the Block itself.</source>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2034"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
         <translation> 「グリッドにスナップ」が有効な場合にグリッド線にスナップ</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
+        <source>If selected, toolbar angle snap only snaps when the cursor is near the configured angle step.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2060"/>
+        <source>Soft Angle Snap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
+        <source>Soft Snap sensitivity:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2074"/>
+        <source>Maximum angular distance from the angle step before toolbar angle snap is applied.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2044"/>
@@ -45298,38 +41703,6 @@ This recursively modifies all entities of the Block itself.</source>
         <translation>図面の自動保存</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4935"/>
-        <source>#</source>
-        <translation>#</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4940"/>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5009"/>
-        <source>~</source>
-        <translation>~</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4945"/>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5019"/>
-        <source>_</source>
-        <translation>_</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4950"/>
-        <source>__</source>
-        <translation>__</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4955"/>
-        <source>lcauto_</source>
-        <translation>lcauto_</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4960"/>
-        <source>autosaved_</source>
-        <translation>autosaved_</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4984"/>
         <source>Auto-save file name prefix:</source>
         <translation>自動保存ファイル名プレフィックス:</translation>
@@ -45340,34 +41713,9 @@ This recursively modifies all entities of the Block itself.</source>
         <translation>バックアップファイル名サフィックス:</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5014"/>
-        <source>$$</source>
-        <translation>$$</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5024"/>
-        <source>_backup</source>
-        <translation>_backup</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5029"/>
-        <source>_bak</source>
-        <translation>_bak</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5034"/>
-        <source>.bak</source>
-        <translation>.bak</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5039"/>
-        <source>.backup</source>
-        <translation>.backup</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5044"/>
-        <source>.lcb</source>
-        <translation>.lcb</translation>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
+        <source>Hide backup and autosave files</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
@@ -45413,6 +41761,71 @@ This recursively modifies all entities of the Block itself.</source>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5556"/>
         <source>Promote command in Cmd widget</source>
         <translation>Cmd ウィジェットでコマンドを表示</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
+        <source>Draw Fast Defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5641"/>
+        <source>Opening marker depth:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
+        <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>
+        <source>Window offset width:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5677"/>
+        <source>Distance between the wall line and the inner window line in Draw Fast window mode (&apos;w&apos; / &apos;window&apos; command).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5699"/>
+        <source>Door thickness:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5706"/>
+        <source>Thickness of the door slab in Draw Fast door mode. Set to 0 for a single-line door leaf.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5728"/>
+        <source>Door swing angle:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5735"/>
+        <source>Arc sweep angle for the door swing in Draw Fast door mode. 90 degrees draws a quarter-circle; 45 degrees draws a shallower arc.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5752"/>
+        <source>Door design:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5759"/>
+        <source>Door symbol style. &apos;Swing only&apos; draws the leaf and arc. &apos;Swing with opening line&apos; also draws a straight line across the full door opening.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5763"/>
+        <source>Swing only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5768"/>
+        <source>Swing with opening line</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5573"/>
@@ -45727,7 +42140,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5983"/>
         <source>Path to folder with hatch patterns</source>
-        <translation>ハッチパターンフォルダーへのパス</translation>
+        <translation>ハッチングパターンフォルダーへのパス</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5941"/>
@@ -45790,7 +42203,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.cpp" line="1329"/>
         <source>Select Hatch Patterns Folder</source>
-        <translation>ハッチパターンフォルダーを選択</translation>
+        <translation>ハッチングパターンフォルダーを選択</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.cpp" line="1336"/>
@@ -46030,287 +42443,6 @@ so default step value required for baking</source>
     </message>
 </context>
 <context>
-    <name>QG_DlgOptionsVariables</name>
-    <message>
-        <source>Drawing Variables</source>
-        <translation type="vanished">図面変数</translation>
-    </message>
-    <message>
-        <source>Variable</source>
-        <translation type="vanished">変数</translation>
-    </message>
-    <message>
-        <source>Code</source>
-        <translation type="vanished">コードコード</translation>
-    </message>
-    <message>
-        <source>Value</source>
-        <translation type="vanished">バリュー</translation>
-    </message>
-    <message>
-        <source>&amp;OK</source>
-        <translation type="vanished">OK(&amp;O)</translation>
-    </message>
-    <message>
-        <source>Alt+O</source>
-        <translation type="vanished">Alt+O</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="vanished">キャンセル</translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation type="vanished">Esc</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgPoint</name>
-    <message>
-        <source>Point</source>
-        <translation type="vanished">ポイント</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Layer of point</source>
-        <translation type="vanished">点のレイヤー</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="vanished">ジオメトリ</translation>
-    </message>
-    <message>
-        <source>Position (y):</source>
-        <translation type="vanished">位置(y):</translation>
-    </message>
-    <message>
-        <source>Position of point by Y coordinate</source>
-        <translation type="vanished">Y座標によるポイントの位置</translation>
-    </message>
-    <message>
-        <source>Position (x):</source>
-        <translation type="vanished">位置(x):</translation>
-    </message>
-    <message>
-        <source>Position of point by X coordinate</source>
-        <translation type="vanished">X座標によるポイントの位置</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgPolyline</name>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">ポリライン</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Layer of polyline</source>
-        <translation type="vanished">ポリラインのレイヤー</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="vanished">ジオメトリ</translation>
-    </message>
-    <message>
-        <source>Defines whether polyline is closed contour</source>
-        <translation type="vanished">ポリラインが閉じた輪郭かどうかを定義する</translation>
-    </message>
-    <message>
-        <source>Closed</source>
-        <translation type="vanished">閉じる</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgRotate</name>
-    <message>
-        <source>Rotation Options</source>
-        <translation type="vanished">回転オプション</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">複写回数</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">原本削除(&amp;D)</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">原本保持(&amp;K)</translation>
-    </message>
-    <message>
-        <source>&amp;Multiple Copies:</source>
-        <translation type="vanished">複数複写(&amp;M):</translation>
-    </message>
-    <message>
-        <source>&amp;Angle (a):</source>
-        <translation type="vanished">角度&amp;A(a):</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">現在属性使用(&amp;a)</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">現在のレイヤーを使用(&amp;l)</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgRotate2</name>
-    <message>
-        <source>Rotate Two Options</source>
-        <translation type="vanished">回転２オプション</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">複写回数</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">原本削除(&amp;D)</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">原本保持(&amp;K)</translation>
-    </message>
-    <message>
-        <source>&amp;Multiple Copies</source>
-        <translation type="vanished">複数複写(&amp;M)</translation>
-    </message>
-    <message>
-        <source>Angle (&amp;a):</source>
-        <translation type="vanished">角度(&amp;a):</translation>
-    </message>
-    <message>
-        <source>Angle (&amp;b):</source>
-        <translation type="vanished">角度(&amp;b):</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">現在属性使用(&amp;a)</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">現在のレイヤーを使用(&amp;l)</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgScale</name>
-    <message>
-        <source>Scaling Options</source>
-        <translation type="vanished">スケールオプション</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">複写回数</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">現在属性使用(&amp;a)</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">現在のレイヤーを使用(&amp;l)</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Find the scaling ratios around the center by a reference point and a target point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt; 参照ポイントとターゲットポイントで中心の周りのスケーリング比を見つけます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">原本削除(&amp;D)</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">原本保持(&amp;K)</translation>
-    </message>
-    <message>
-        <source>&amp;Multiple Copies</source>
-        <translation type="vanished">複数複写(&amp;M)</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-    <message>
-        <source>Scale by the same factor at both x- and y- directions</source>
-        <translation type="vanished">x方向、y方向とも同じ縮尺</translation>
-    </message>
-    <message>
-        <source>Isotropic Scaling</source>
-        <translation type="vanished">等角投影図の縮尺</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="vanished">X</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="vanished">Y</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgSpline</name>
-    <message>
-        <source>Spline</source>
-        <translation type="vanished">スプライン</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">レイヤー:</translation>
-    </message>
-    <message>
-        <source>Layer of spline</source>
-        <translation type="vanished">スプラインのレイヤー</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="vanished">ジオメトリ</translation>
-    </message>
-    <message>
-        <source>Degree:</source>
-        <translation type="vanished">次数:</translation>
-    </message>
-    <message>
-        <source>Defines whether spline defines closed contour</source>
-        <translation type="vanished">Spline が閉じた輪郭を定義するかどうかを定義する</translation>
-    </message>
-    <message>
-        <source>Closed</source>
-        <translation type="vanished">閉じる</translation>
-    </message>
-    <message>
-        <source>Degree used to approximate spline</source>
-        <translation type="vanished">スプラインを近似するのに使用される程度</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="vanished">ペン</translation>
-    </message>
-</context>
-<context>
     <name>QG_DlgText</name>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="20"/>
@@ -46453,13 +42585,29 @@ so default step value required for baking</source>
         <translation>挿入するテキスト</translation>
     </message>
     <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="151"/>
+        <source>Text Direction</source>
+        <translation type="unfinished">テキスト方向</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="155"/>
+        <source>Auto</source>
+        <translation type="unfinished">自動</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="161"/>
+        <source>Left to Right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="166"/>
+        <source>Right to Left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="197"/>
         <source>Layer of text</source>
         <translation>テキストのレイヤー</translation>
-    </message>
-    <message>
-        <source>Obligue of text</source>
-        <translation type="vanished">テキストの曖昧さ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="261"/>
@@ -47087,10 +43235,6 @@ so default step value required for baking</source>
         <translation>ポンド (£)</translation>
     </message>
     <message>
-        <source>Yen (¥)</source>
-        <translation type="vanished">日本円 (¥)</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="1007"/>
         <source>Times (×)</source>
         <translation>乗算 (×)</translation>
@@ -47114,10 +43258,6 @@ so default step value required for baking</source>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="268"/>
         <source>Angle:</source>
         <translation>角度:</translation>
-    </message>
-    <message>
-        <source>Oblique:</source>
-        <translation type="vanished">傾き:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="317"/>
@@ -47155,7 +43295,7 @@ so default step value required for baking</source>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="547"/>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="550"/>
         <source>Fit</source>
-        <translation>調整</translation>
+        <translation>フィット</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="938"/>
@@ -47165,7 +43305,7 @@ so default step value required for baking</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="502"/>
         <source>A&amp;ligned</source>
-        <translation>整列(&amp;L)</translation>
+        <translation>両端揃え(&amp;L)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="633"/>
@@ -47234,6 +43374,21 @@ so default step value required for baking</source>
         <translation>図面交換 DXF 2007 %1</translation>
     </message>
     <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="148"/>
+        <source>Drawing Exchange DXF 2018 %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="149"/>
+        <source>Drawing Exchange DXF 2013 %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="150"/>
+        <source>Drawing Exchange DXF 2010 %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="134"/>
         <source>Drawing Exchange DXF 2004 %1</source>
         <translation>図面交換 DXF 2004 %1</translation>
@@ -47242,6 +43397,11 @@ so default step value required for baking</source>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="136"/>
         <source>Drawing Exchange DXF R14 %1</source>
         <translation>図面交換 DXF R14 %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="164"/>
+        <source>ESRI Shapefile %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="149"/>
@@ -47275,6 +43435,101 @@ so default step value required for baking</source>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="248"/>
         <source>Untitled</source>
         <translation>無題</translation>
+    </message>
+</context>
+<context>
+    <name>QG_GraphicView</name>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1352"/>
+        <source>View X %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1353"/>
+        <source>View Y %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1358"/>
+        <source>The drawing is empty · %1</source>
+        <comment>scrollbar tooltip: %1 is the view&apos;s range</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1365"/>
+        <source>Drawing X %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1366"/>
+        <source>Drawing Y %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1372"/>
+        <source>less than 0.1 view widths</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1372"/>
+        <source>less than 0.1 view heights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1376"/>
+        <source>≈%1 view widths</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1376"/>
+        <source>≈%1 view heights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1381"/>
+        <source>view spans the drawing&apos;s X range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1381"/>
+        <source>view spans the drawing&apos;s Y range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1384"/>
+        <source>drawing&apos;s X range is in view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1384"/>
+        <source>drawing&apos;s Y range is in view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1388"/>
+        <source>drawing&apos;s X range is %1 to the left (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1389"/>
+        <source>drawing&apos;s Y range is %1 down (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1394"/>
+        <source>drawing&apos;s X range is %1 to the right (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1395"/>
+        <source>drawing&apos;s Y range is %1 up (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1399"/>
+        <source>%1 · %2 · %3</source>
+        <comment>scrollbar tooltip: the drawing&apos;s range, the view&apos;s range, where the drawing is</comment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -47490,6 +43745,26 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="98"/>
+        <source>Hidden</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="99"/>
+        <source>Hidden (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="100"/>
+        <source>Hidden (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="101"/>
+        <source>Hidden (large)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="98"/>
         <source>Dash Dot</source>
         <translation>一点鎖線</translation>
     </message>
@@ -47532,6 +43807,26 @@ The contents of a Construction Layer should not appear in printout.</source>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="109"/>
         <source>Center (large)</source>
         <translation>中心線 (大)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="114"/>
+        <source>Phantom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="115"/>
+        <source>Phantom (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="116"/>
+        <source>Phantom (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="117"/>
+        <source>Phantom (large)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="110"/>
@@ -47639,21 +43934,6 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
-    <name>QG_PrintPreviewOptions</name>
-    <message>
-        <source>Invalid scale provided</source>
-        <translation type="vanished">提供される無効なスケール</translation>
-    </message>
-    <message>
-        <source>Paper scale factor larger than max print ratio</source>
-        <translation type="vanished">ペーパースケールの要因 最高の印刷物の比率より大きい</translation>
-    </message>
-    <message>
-        <source>Paper scale factor smaller than min print ratio</source>
-        <translation type="vanished">紙スケールの要因は最低の印刷物の比率より小さいです</translation>
-    </message>
-</context>
-<context>
     <name>QG_RecentFiles</name>
     <message>
         <location filename="../src/ui/main/support/qg_recentfiles.cpp" line="183"/>
@@ -47720,58 +44000,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/components/toolbars/qg_snaptoolbar.cpp" line="227"/>
         <source>World</source>
         <translation>ワールド</translation>
-    </message>
-    <message>
-        <source>Snap</source>
-        <translation type="vanished">スナップ</translation>
-    </message>
-    <message>
-        <source>Snap to Endpoints</source>
-        <translation type="vanished">端点にスナップ</translation>
-    </message>
-    <message>
-        <source>Snap to equidistant points of entity</source>
-        <translation type="vanished">エンティティの等分点にスナップ</translation>
-    </message>
-    <message>
-        <source>Snap to center points</source>
-        <translation type="vanished">中心点にスナップ</translation>
-    </message>
-    <message>
-        <source>Snap to intersections automatically</source>
-        <translation type="vanished">交点に自動スナップ</translation>
-    </message>
-    <message>
-        <source>Snap to closest point on entity</source>
-        <translation type="vanished">エンティティの最近点にスナップ</translation>
-    </message>
-    <message>
-        <source>Snap to point with given distance to endpoint</source>
-        <translation type="vanished">端点から指定距離の点にスナップ</translation>
-    </message>
-    <message>
-        <source>Snap to intersections manually</source>
-        <translation type="vanished">交点に手動スナップ</translation>
-    </message>
-    <message>
-        <source>Snap to grid</source>
-        <translation type="vanished">グリッドにスナップ</translation>
-    </message>
-    <message>
-        <source>Restrict Horizontally</source>
-        <translation type="vanished">水平に制限</translation>
-    </message>
-    <message>
-        <source>Restrict Vertically</source>
-        <translation type="vanished">垂直に制限</translation>
-    </message>
-    <message>
-        <source>Move relative Zero</source>
-        <translation type="vanished">相対ゼロを移動</translation>
-    </message>
-    <message>
-        <source>Lock relative Zero</source>
-        <translation type="vanished">相対ゼロをロック</translation>
     </message>
 </context>
 <context>
@@ -47974,12 +44202,6 @@ Please specify a different value.</source>
         <translation>空のレイヤーを削除</translation>
     </message>
     <message>
-        <source>Layer(s) without entities found, yet they are filtered and not visible.
-Clear filtering mask and repeat.</source>
-        <translation type="vanished">組織が見つからずにレイヤーをフィルタリングして表示しません。
-マスクを取り除き、繰り返します.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="963"/>
         <source>Layer(s) without entities found, yet they are filtered and not visible.
 
@@ -48047,14 +44269,6 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 はいの場合 — &quot;レイヤー別&quot; ペンを持つ図形は新しいレイヤーでも以前と同様に表示され、値は解決されたペンに置き換えられます。
 
 いいえの場合 — &quot;レイヤー別&quot; の値はそのまま残り、ターゲットレイヤーのペンがそのような図形のペンを定義します。</translation>
-    </message>
-    <message>
-        <source>Replace &quot;By Layer&quot; value to source layers values?
-If Yes - entities with &quot;By Layer&quot; pens will look on new layer exactly as on previous layers and &quot;By Layer&quot; value will be replaced by resolved pens.
-If No - &quot;By Layer&quot; values remains and so pen of target layer will define pen for such entities.</source>
-        <translation type="vanished">「レイヤー別」の値を、元のレイヤーの値に置き換えますか？
-「はい」の場合、新しいレイヤーで「レイヤー別」のペンを持つエンティティは、以前のレイヤーと同じように表示され、「レイヤー別」の値は解決されたペンに置き換えられます。
-「いいえ」の場合、「レイヤー別」の値はそのままになり、ターゲットレイヤーのペンが、そのようなエンティティのペンを定義します。</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1805"/>
@@ -48169,6 +44383,11 @@ Please specify a different value.</source>
 Do you want to replace it?</source>
         <translation>%1 は既に存在します。
 置き換えますか？</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="496"/>
+        <source>ESRI Shapefile %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="500"/>
@@ -48717,10 +44936,6 @@ Do you want to replace it?</source>
         <translation>TIFF画像</translation>
     </message>
     <message>
-        <source>Old Drawing Exchange %1</source>
-        <translation type="vanished">古い図面を入れ替え %1</translation>
-    </message>
-    <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1003"/>
         <source>no DXF/DWG error</source>
         <comment>RS_FilterDXFRW</comment>
@@ -48755,11 +44970,6 @@ Do you want to replace it?</source>
         <source>error reading DXF/DWG file header</source>
         <comment>RS_FilterDXFRW</comment>
         <translation>DXF/DWGファイルヘッダー読み取りエラー</translation>
-    </message>
-    <message>
-        <source>error reading DXF/DWG header dara</source>
-        <comment>RS_FilterDXFRW</comment>
-        <translation type="vanished">エラー読み込み DXF/DWG ヘッダー dara</translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1024"/>
@@ -48810,10 +45020,6 @@ Do you want to replace it?</source>
         <translation>DXF/DWGコード読み取りエラー</translation>
     </message>
     <message>
-        <source>Opened dwg file version %1.</source>
-        <translation type="vanished">開いたDWGファイルのバージョン: %1.</translation>
-    </message>
-    <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1022"/>
         <source>error reading DXF/DWG header data</source>
         <comment>RS_FilterDXFRW</comment>
@@ -48838,6 +45044,20 @@ Do you want to replace it?</source>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1127"/>
         <source>entities</source>
         <translation>エンティティ</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="4365"/>
+        <source>DWG load: the block table lists %n block record(s) that the file does not contain (erased). They were skipped.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="4373"/>
+        <source>DWG load: %n entity(ies) belonged to block records that no longer exist (erased) and were skipped.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1151"/>
@@ -48877,6 +45097,24 @@ Do you want to replace it?</source>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1654"/>
         <source>XREF load failed for block &quot;%1&quot;: %2</source>
         <translation>ブロック &quot;%1&quot; の XREF 読み込みに失敗しました: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="17114"/>
+        <source>%1 object(s) read from another DXF version, which this version cannot hold</source>
+        <comment>RS_FilterDXFRW</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="17123"/>
+        <source>annotation scale or column data of %1 multi-line attribute(s)</source>
+        <comment>RS_FilterDXFRW</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="17130"/>
+        <source>%1 object(s) DWG cannot hold</source>
+        <comment>RS_FilterDXFRW</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="12410"/>
@@ -48944,30 +45182,6 @@ Do you want to replace it?</source>
         <translation>(%2, %3) と (%4, %5) の間にギャップ=%1 があるためハッチングに失敗しました</translation>
     </message>
     <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="85"/>
-        <source>DWG support is not complete!</source>
-        <translation>DWGサポートは完全ではありません！</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="87"/>
-        <source>If this file fails to open try an older DWG format</source>
-        <translation>このファイルが開けない場合は、古いDWG形式を試してください</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="88"/>
-        <source>or try to find a converter to make it a DXF file.</source>
-        <translation>または、DXFファイルに変換するコンバータを見つけてください。</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="91"/>
-        <source>Information</source>
-        <translation>情報</translation>
-    </message>
-    <message>
-        <source>DWG support is not complete; if this file fails to open try an older DWG format or convert it to DXF.</source>
-        <translation type="vanished">DWG サポートは完全ではありません。このファイルが開けない場合は、古い DWG 形式を試すか、DXF に変換してください。</translation>
-    </message>
-    <message>
         <location filename="../src/lib/fileio/rs_fileio.cpp" line="104"/>
         <source>Error</source>
         <comment>fileImport</comment>
@@ -49001,6 +45215,12 @@ Do you want to replace it?</source>
         <location filename="../src/lib/fileio/rs_fileio.cpp" line="125"/>
         <source>Warning</source>
         <translation>警告</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/fileio/rs_fileio.cpp" line="218"/>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="11655"/>
+        <source>The original legacy DXF is protected. Save the recovered drawing to a different file.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="12453"/>
@@ -49064,7 +45284,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="494"/>
         <source>free</source>
         <comment>draw freehand line</comment>
-        <translation>フリーハンド</translation>
+        <translation>自由</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="496"/>
@@ -49286,7 +45506,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1081"/>
         <source>zoompan</source>
         <comment>zoom - pan</comment>
-        <translation>パン拡大</translation>
+        <translation>パン</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1082"/>
@@ -49377,7 +45597,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="654"/>
         <source>dimlinear</source>
         <comment>dimension - linear</comment>
-        <translation>線形寸法</translation>
+        <translation>長さ寸法</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="655"/>
@@ -49491,13 +45711,13 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="719"/>
         <source>mv</source>
         <comment>modify - move (copy)</comment>
-        <translation>移動/コピー</translation>
+        <translation>mv</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="790"/>
         <source>bev</source>
         <comment>modify - bevel</comment>
-        <translation>面取り</translation>
+        <translation>bev</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="791"/>
@@ -49509,7 +45729,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="797"/>
         <source>fi</source>
         <comment>modify - fillet</comment>
-        <translation>フィレット</translation>
+        <translation>fi</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="805"/>
@@ -49527,55 +45747,55 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="737"/>
         <source>mi</source>
         <comment>modify -  mirror</comment>
-        <translation>ミラー</translation>
+        <translation>mi</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="756"/>
         <source>rev</source>
         <comment>modify -  revert direction</comment>
-        <translation>方向反転</translation>
+        <translation>rev</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="725"/>
         <source>ro</source>
         <comment>modify - rotate</comment>
-        <translation>回転</translation>
+        <translation>ro</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="731"/>
         <source>sz</source>
         <comment>modify - scale</comment>
-        <translation>拡大/縮小</translation>
+        <translation>sz</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="762"/>
         <source>tm</source>
         <comment>modify - trim (extend)</comment>
-        <translation>トリム</translation>
+        <translation>tm</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="769"/>
         <source>tm2</source>
         <comment>modify - multi trim (extend)</comment>
-        <translation>複数トリム</translation>
+        <translation>tm2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="775"/>
         <source>le</source>
         <comment>modify - lengthen</comment>
-        <translation>延長</translation>
+        <translation>le</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="813"/>
         <source>ss</source>
         <comment>modify - stretch</comment>
-        <translation>ストレッチ</translation>
+        <translation>ss</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="845"/>
         <source>er</source>
         <comment>modify - delete (erase)</comment>
-        <translation>削除</translation>
+        <translation>er</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="846"/>
@@ -49587,7 +45807,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="839"/>
         <source>xp</source>
         <comment>explode block/polyline into entities</comment>
-        <translation>分解</translation>
+        <translation>xp</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="83"/>
@@ -49751,7 +45971,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="826"/>
         <source>attr</source>
         <comment>modify attribute</comment>
-        <translation>属性</translation>
+        <translation>attr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="827"/>
@@ -49763,7 +45983,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="819"/>
         <source>prop</source>
         <comment>modify properties</comment>
-        <translation>プロパティ</translation>
+        <translation>prop</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="200"/>
@@ -49787,7 +46007,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="855"/>
         <source>dist</source>
         <comment>distance point to point</comment>
-        <translation>距離計測</translation>
+        <translation>dist</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="856"/>
@@ -49799,7 +46019,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="870"/>
         <source>ang</source>
         <comment>measure angle</comment>
-        <translation>角度計測</translation>
+        <translation>ang</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1089"/>
@@ -49827,7 +46047,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1096"/>
         <source>columnspacing</source>
-        <translation>列間隔</translation>
+        <translation>columnspacing</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1098"/>
@@ -49838,12 +46058,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1099"/>
         <source>length</source>
-        <translation>長さ</translation>
+        <translation>length</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1102"/>
         <source>number</source>
-        <translation>数</translation>
+        <translation>number</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1103"/>
@@ -49854,12 +46074,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1104"/>
         <source>rows</source>
-        <translation>行</translation>
+        <translation>rows</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1105"/>
         <source>rowspacing</source>
-        <translation>行間隔</translation>
+        <translation>rowspacing</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1106"/>
@@ -49870,13 +46090,13 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1107"/>
         <source>trim</source>
-        <translation>トリム</translation>
+        <translation>trim</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1197"/>
         <source>ang</source>
         <comment>angle</comment>
-        <translation>角度計測</translation>
+        <translation>ang</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1198"/>
@@ -50049,13 +46269,13 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1251"/>
         <source>rev</source>
         <comment>reversed</comment>
-        <translation>方向反転</translation>
+        <translation>rev</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1253"/>
         <source>row</source>
         <comment>row</comment>
-        <translation>行</translation>
+        <translation>row</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1255"/>
@@ -50244,23 +46464,6 @@ Do you want to replace it?</source>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="142"/>
         <source>You must input a distance first.</source>
         <translation>まず距離を入力する必要があります。</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="275"/>
-        <source>cal </source>
-        <comment>command to trigger cli calculator</comment>
-        <translation>cal </translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="276"/>
-        <source>calculate </source>
-        <comment>command to trigger cli calculator</comment>
-        <translation>calculate </translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="311"/>
-        <source>cal</source>
-        <translation>cal</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="317"/>
@@ -50523,11 +46726,6 @@ Do you want to replace it?</source>
         <translation>mpoint</translation>
     </message>
     <message>
-        <source>criclebyarc</source>
-        <comment>draw circle by arc</comment>
-        <translation type="vanished">クリクルバイアーク</translation>
-    </message>
-    <message>
         <location filename="../src/cmd/lc_commandItems.h" line="218"/>
         <source>cba</source>
         <comment>draw circle by arc</comment>
@@ -50597,7 +46795,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="252"/>
         <source>breakdivide</source>
         <comment>break or divide entity</comment>
-        <translation>分割/切断</translation>
+        <translation>分割切断</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="253"/>
@@ -50628,6 +46826,18 @@ Do you want to replace it?</source>
         <source>parallel</source>
         <comment>create parallel</comment>
         <translation>平行線</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="145"/>
+        <source>dfast</source>
+        <comment>draw fast</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="146"/>
+        <source>df</source>
+        <comment>draw fast</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="266"/>
@@ -50669,7 +46879,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="287"/>
         <source>linetancp</source>
         <comment>tangent point and circle</comment>
-        <translation>接線 (点と円)</translation>
+        <translation>点円接線</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="288"/>
@@ -50681,7 +46891,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="294"/>
         <source>linetan2c</source>
         <comment>tangent two circles</comment>
-        <translation>接線 (2円)</translation>
+        <translation>2円接線</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="295"/>
@@ -50693,7 +46903,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="300"/>
         <source>linetancper</source>
         <comment>tangent line and circle</comment>
-        <translation>接線 (線と円)</translation>
+        <translation>直交接線</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="301"/>
@@ -50729,7 +46939,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="319"/>
         <source>polygoncencor</source>
         <comment>polygon centre point</comment>
-        <translation>多角形 (中心・頂点)</translation>
+        <translation>多角形中心頂点</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="320"/>
@@ -50753,7 +46963,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="327"/>
         <source>polygoncentan</source>
         <comment>polygon centre vertex</comment>
-        <translation>多角形 (中心・接線)</translation>
+        <translation>多角形中心接線</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="328"/>
@@ -50807,7 +47017,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="363"/>
         <source>circle2pr</source>
         <comment>circle 2 points radius</comment>
-        <translation>2点・半径円</translation>
+        <translation>2点半径円</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="364"/>
@@ -50831,7 +47041,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="376"/>
         <source>circlecr</source>
         <comment>circle point radius</comment>
-        <translation>中心・半径円</translation>
+        <translation>中心半径円</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="377"/>
@@ -50849,7 +47059,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="384"/>
         <source>circletan2cp</source>
         <comment>circle 2 tangent point</comment>
-        <translation>接線円 (2接線1点)</translation>
+        <translation>接円2図形1点</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="385"/>
@@ -50861,7 +47071,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="390"/>
         <source>circletan2p</source>
         <comment>circle tangent 2 points</comment>
-        <translation>接線円 (2接線1点)</translation>
+        <translation>接円1図形2点</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="391"/>
@@ -50873,7 +47083,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="396"/>
         <source>circletan2cr</source>
         <comment>circle 2 tangent radius</comment>
-        <translation>接線円 (2円・半径)</translation>
+        <translation>接円2図形半径</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="397"/>
@@ -50897,7 +47107,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="413"/>
         <source>arc</source>
         <comment>arc point radius</comment>
-        <translation>円弧 (中心・半径)</translation>
+        <translation>円弧</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="414"/>
@@ -51053,7 +47263,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="503"/>
         <source>ellipsec2p</source>
         <comment>ellipse axis</comment>
-        <translation>楕円 (軸)</translation>
+        <translation>楕円</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="504"/>
@@ -51077,7 +47287,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="514"/>
         <source>ellipse3p</source>
         <comment>ellipse foci</comment>
-        <translation>楕円 (焦点)</translation>
+        <translation>焦点楕円</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="515"/>
@@ -51101,7 +47311,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="526"/>
         <source>ellipsec3p</source>
         <comment>ellipse center 3 point</comment>
-        <translation>楕円 (中心・3点)</translation>
+        <translation>中心3点楕円</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="527"/>
@@ -51161,7 +47371,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="572"/>
         <source>plineapp</source>
         <comment>pl append node</comment>
-        <translation>ノード追加 (末尾)</translation>
+        <translation>ノード末尾追加</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="573"/>
@@ -51344,16 +47554,34 @@ Do you want to replace it?</source>
         <translation>移動</translation>
     </message>
     <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="751"/>
+        <source>rotate</source>
+        <comment>modify - rotate</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/cmd/lc_commandItems.h" line="724"/>
         <source>modrotate</source>
         <comment>modify - rotate</comment>
         <translation>回転</translation>
     </message>
     <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="758"/>
+        <source>scale</source>
+        <comment>modify - scale</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/cmd/lc_commandItems.h" line="730"/>
         <source>modscale</source>
         <comment>modify - scale</comment>
-        <translation>拡大/縮小</translation>
+        <translation>拡大縮小</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="765"/>
+        <source>mirror</source>
+        <comment>modify -  mirror</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="736"/>
@@ -51365,7 +47593,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="742"/>
         <source>modmovrot</source>
         <comment>modify - move rotate</comment>
-        <translation>移動・回転</translation>
+        <translation>移動回転</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="743"/>
@@ -51377,7 +47605,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="748"/>
         <source>mod2rot</source>
         <comment>modify - rotate2</comment>
-        <translation>2要素間回転</translation>
+        <translation>2参照回転</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="749"/>
@@ -51396,6 +47624,12 @@ Do you want to replace it?</source>
         <source>md</source>
         <comment>modify -  revert direction</comment>
         <translation>md</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="791"/>
+        <source>trim</source>
+        <comment>modify - trim (extend)</comment>
+        <translation type="unfinished">トリム</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="761"/>
@@ -51458,10 +47692,22 @@ Do you want to replace it?</source>
         <translation>fillet</translation>
     </message>
     <message>
-        <location filename="../src/cmd/lc_commandItems.h" line="799"/>
+        <location filename="../src/cmd/lc_commandItems.h" line="813"/>
+        <source>o</source>
+        <comment>modify - offset</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="820"/>
         <source>bevel</source>
-        <comment>modify - fillet</comment>
-        <translation>bevel</translation>
+        <comment>modify - bevel</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="821"/>
+        <source>chamfer</source>
+        <comment>modify - bevel</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="804"/>
@@ -51500,6 +47746,12 @@ Do you want to replace it?</source>
         <translation>xt</translation>
     </message>
     <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="870"/>
+        <source>explode</source>
+        <comment>explode block/polyline into entities</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/cmd/lc_commandItems.h" line="838"/>
         <source>modexplode</source>
         <comment>explode block/polyline into entities</comment>
@@ -51527,7 +47779,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="861"/>
         <source>infodistep</source>
         <comment>distance entity to point</comment>
-        <translation>エンティティ-点間距離</translation>
+        <translation>図形点間距離</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="862"/>
@@ -51671,7 +47923,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1094"/>
         <location filename="../src/cmd/lc_commandItems.h" line="1204"/>
         <source>chordlen</source>
-        <translation>chordlen</translation>
+        <translation>弦長</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1097"/>
@@ -51683,13 +47935,13 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1100"/>
         <source>length1</source>
         <comment>bevel/fillet length1</comment>
-        <translation>長さ1</translation>
+        <translation>length1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1101"/>
         <source>length2</source>
         <comment>bevel/fillet length2</comment>
-        <translation>長さ2</translation>
+        <translation>length2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1110"/>
@@ -51714,12 +47966,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1114"/>
         <source>start</source>
-        <translation>開始</translation>
+        <translation>start</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1117"/>
         <source>offset</source>
-        <translation>オフセット</translation>
+        <translation>offset</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1118"/>
@@ -51734,12 +47986,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1122"/>
         <source>width</source>
-        <translation>幅</translation>
+        <translation>width</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1123"/>
         <source>height</source>
-        <translation>高さ</translation>
+        <translation>height</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1124"/>
@@ -51749,7 +48001,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1125"/>
         <source>size</source>
-        <translation>サイズ</translation>
+        <translation>size</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1126"/>
@@ -51795,7 +48047,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1135"/>
         <source>top</source>
-        <translation>上</translation>
+        <translation>top</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1136"/>
@@ -51805,17 +48057,17 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1137"/>
         <source>left</source>
-        <translation>左</translation>
+        <translation>left</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1138"/>
         <source>middle</source>
-        <translation>中央</translation>
+        <translation>middle</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1139"/>
         <source>right</source>
-        <translation>右</translation>
+        <translation>right</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1140"/>
@@ -51825,7 +48077,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1141"/>
         <source>bottom</source>
-        <translation>下</translation>
+        <translation>bottom</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1142"/>
@@ -51930,17 +48182,17 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1167"/>
         <source>both</source>
-        <translation>両方</translation>
+        <translation>both</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1168"/>
         <source>none</source>
-        <translation>なし</translation>
+        <translation>none</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1169"/>
         <source>fit</source>
-        <translation>フィット</translation>
+        <translation>fit</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1170"/>
@@ -51960,17 +48212,17 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1173"/>
         <source>distance</source>
-        <translation>距離</translation>
+        <translation>distance</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1176"/>
         <source>radiant</source>
-        <translation>放射線</translation>
+        <translation>radiant</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1177"/>
         <source>active</source>
-        <translation>アクティブ</translation>
+        <translation>active</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1178"/>
@@ -51980,7 +48232,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1179"/>
         <source>fixed</source>
-        <translation>固定</translation>
+        <translation>fixed</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1182"/>
@@ -51995,7 +48247,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1184"/>
         <source>snap</source>
-        <translation>スナップ</translation>
+        <translation>snap</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1185"/>
@@ -52055,26 +48307,6 @@ Do you want to replace it?</source>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="85"/>
         <source>usage: </source>
         <translation>使用方法: </translation>
-    </message>
-    <message>
-        <source> [options] &lt;dxf_files&gt;</source>
-        <translation type="vanished">[options] [オプション] &lt;dxf files&gt;</translation>
-    </message>
-    <message>
-        <source> *.dxf</source>
-        <translation type="vanished">*.dxfの</translation>
-    </message>
-    <message>
-        <source>-- print all dxf files to pdf files with the same names.</source>
-        <translation type="vanished">-- 同じ名前の pdf ファイルにすべての dxf ファイルを印刷して下さい.</translation>
-    </message>
-    <message>
-        <source> -o some.pdf *.dxf</source>
-        <translation type="vanished">-o いくつかの.pdf *.dxf</translation>
-    </message>
-    <message>
-        <source>-- print all dxf files to &apos;some.pdf&apos; file.</source>
-        <translation type="vanished">-- &apos;some.pdf&apos; ファイルにすべての dxf ファイルを印刷します.</translation>
     </message>
     <message>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="86"/>
@@ -52152,16 +48384,6 @@ Do you want to replace it?</source>
         <translation>入力 %1 ファイル</translation>
     </message>
     <message>
-        <source>Paper size (Width x Height) in mm.</source>
-        <comment>WxH</comment>
-        <translation type="vanished">用紙サイズ(幅×高さ)mm.</translation>
-    </message>
-    <message>
-        <source>Output resolution (DPI).</source>
-        <comment>integer</comment>
-        <translation type="vanished">出力決断(DPI).</translation>
-    </message>
-    <message>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="129"/>
         <source>Output scale. E.g.: 0.01 (for 1:100 scale).</source>
         <translation>出力尺度。例: 0.01 (1:100尺度の場合)。</translation>
@@ -52194,27 +48416,19 @@ Do you want to replace it?</source>
         <translation>出力先ディレクトリ。</translation>
     </message>
     <message>
-        <location filename="../src/main/console_dxf2dwg.cpp" line="177"/>
-        <source>DXF output version: r12, r14, r2000, r2004, r2007 (default), r2018.</source>
-        <translation>DXF 出力バージョン: r12, r14, r2000, r2004, r2007 (デフォルト), r2018。</translation>
+        <location filename="../src/main/console_dxf2dwg.cpp" line="230"/>
+        <source>DXF output version: r12, r14, r2000, r2004, r2007 (default), r2010, r2013, r2018.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/main/console_dxf2dwg.cpp" line="183"/>
-        <source>DWG output version: r2000 (default), r2004, r2010, r2013, r2018.</source>
-        <translation>DWG 出力バージョン: r2000 (デフォルト), r2004, r2010, r2013, r2018。</translation>
+        <location filename="../src/main/console_dxf2dwg.cpp" line="236"/>
+        <source>DWG output version: r2000 (default), r2004, r2007, r2010, r2013, r2018.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/main/console_dxf2dwg.cpp" line="189"/>
         <source>Input %1 file(s).</source>
         <translation>入力 %1 ファイル。</translation>
-    </message>
-    <message>
-        <source>&lt;dxf_files&gt;</source>
-        <translation type="vanished">&lt;dxf files&gt;</translation>
-    </message>
-    <message>
-        <source>Input DXF file(s)</source>
-        <translation type="vanished">入力DXFファイル(s)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandwidget.cpp" line="56"/>
@@ -52245,7 +48459,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="39"/>
         <source>/CustomColor%1</source>
-        <translation>/カスタムカラー%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="40"/>
@@ -52309,12 +48523,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/lib/engine/document/patterns/rs_patternlist.cpp" line="66"/>
         <source>Hatch:: no pattern found. Please set pattern path in application preferences</source>
-        <translation>ハッチ:: パターンが見つかりません。アプリケーション設定でパターンパスを設定してください</translation>
+        <translation>ハッチング:: パターンが見つかりません。アプリケーション設定でパターンパスを設定してください</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/document/patterns/rs_patternlist.cpp" line="93"/>
         <source>Hatch:: loading pattern failed: %1</source>
-        <translation>ハッチ:: パターン読み込み失敗: %1</translation>
+        <translation>ハッチング:: パターン読み込み失敗: %1</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_widthbox.cpp" line="42"/>
@@ -52452,6 +48666,36 @@ Do you want to replace it?</source>
         <translation>WCS</translation>
     </message>
     <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="130"/>
+        <source>There is no layer &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="146"/>
+        <source>Layer &quot;%1&quot; is locked: unlock it to make it the current layer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="163"/>
+        <source>Layer &quot;%1&quot; is locked, so it cannot stay the current layer: &quot;%2&quot; is the current layer now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="168"/>
+        <source>Layer &quot;%1&quot; was not locked: it is the current layer, and no other layer is unlocked to take its place.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="357"/>
+        <source>Layer &quot;%1&quot; is being removed, so &quot;%2&quot; is the current layer now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="418"/>
+        <source>Layer &quot;0&quot; can never be removed.</source>
+        <translation type="unfinished">レイヤー &quot;0&quot; は削除できません。</translation>
+    </message>
+    <message>
         <location filename="../src/lib/engine/document/rs_graphic.cpp" line="668"/>
         <source>Invalid printing scale %1. Cannot fit print preview to page</source>
         <translation>無効な印刷スケール %1。印刷プレビューをページに収めることができません</translation>
@@ -52465,6 +48709,23 @@ Do you want to replace it?</source>
         <location filename="../src/lib/printing/lc_printing.cpp" line="165"/>
         <source>PDF files (*.pdf);;All files (*.*)</source>
         <translation>PDF ファイル (*.pdf);;すべてのファイル (*.*)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="375"/>
+        <source>Cannot start printing on %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="376"/>
+        <source>Cannot write the file
+%1
+Please check the filename and permissions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="379"/>
+        <source>Print</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="432"/>
@@ -52570,7 +48831,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="512"/>
         <source>Hatch</source>
-        <translation>ハッチ</translation>
+        <translation>ハッチング</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="516"/>
@@ -52580,7 +48841,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="520"/>
         <source>Dim. Linear</source>
-        <translation>寸法 線形</translation>
+        <translation>寸法 長さ</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="524"/>
@@ -52600,7 +48861,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="536"/>
         <source>Dim. Arc</source>
-        <translation>寸法 円弧</translation>
+        <translation>寸法 弧長</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="540"/>
@@ -52623,20 +48884,62 @@ Do you want to replace it?</source>
         <translation>[オーバーライド]</translation>
     </message>
     <message>
-        <source>Draft</source>
-        <translation type="vanished">下書き</translation>
-    </message>
-    <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="86"/>
         <source>%2 - command for &quot;%1&quot;</source>
         <translation>%2 - &quot;%1&quot; のコマンド</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/layers/rs_layerlist.cpp" line="346"/>
+        <source>Layer &quot;%1&quot; was not removed: it is the current layer. Make another layer current to remove it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/layers/rs_layerlist.cpp" line="354"/>
+        <source>Layer &quot;%1&quot; was not removed: it is the current layer, and no other layer is unlocked to take its place.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/layers/rs_layerlist.cpp" line="517"/>
+        <source>The current layer cannot be locked: no other layer is unlocked to take its place.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/undo/lc_undosection.cpp" line="130"/>
+        <source>Layer &quot;%1&quot; is the current layer and it is locked: unlock it, or add a layer that is not locked, to draw.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filtershp.cpp" line="493"/>
+        <source>Cannot open shapefile %1 (missing or corrupt .shx?)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filtershp.cpp" line="623"/>
+        <source>Shapefile %1 contained %2 records but none were readable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="811"/>
+        <source>trimbatch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="812"/>
+        <source>tb</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="813"/>
+        <source>mtrim</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
     <message>
-        <source>Select to create block (Enter to complete)</source>
-        <translation type="vanished">ブロックを作成するために選択する(完了するために入力)</translation>
+        <location filename="../src/actions/dock_widgets/block/rs_actionblockscreate.cpp" line="61"/>
+        <source>Create Block</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/block/rs_actionblockscreate.cpp" line="105"/>
@@ -52652,66 +48955,6 @@ Do you want to replace it?</source>
         <location filename="../src/actions/dock_widgets/block/rs_actionblockscreate.cpp" line="111"/>
         <source>Specify reference point</source>
         <translation>基準点を指定</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionBlocksExplode</name>
-    <message>
-        <source>Select to explode container (Enter to complete)</source>
-        <translation type="vanished">コンテナを爆発させる選択(完了するために入力)</translation>
-    </message>
-    <message>
-        <source>Select and explode</source>
-        <translation type="vanished">選択と爆発</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionBlocksInsert</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">参照点定義</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">角度入力:</translation>
-    </message>
-    <message>
-        <source>Enter factor:</source>
-        <translation type="vanished">倍率:</translation>
-    </message>
-    <message>
-        <source>Enter columns:</source>
-        <translation type="vanished">列数:</translation>
-    </message>
-    <message>
-        <source>Enter rows:</source>
-        <translation type="vanished">行数:</translation>
-    </message>
-    <message>
-        <source>Enter column spacing:</source>
-        <translation type="vanished">列幅:</translation>
-    </message>
-    <message>
-        <source>Enter row spacing:</source>
-        <translation type="vanished">行間:</translation>
-    </message>
-    <message>
-        <source>Block cannot contain an insert of itself.</source>
-        <translation type="vanished">ブロックはインサート自体を含まない.</translation>
-    </message>
-    <message>
-        <source> has nested insert of current block in:
-</source>
-        <translation type="vanished">現在のブロックのネストインサート:</translation>
-    </message>
-    <message>
-        <source>
-This block cannot be inserted.</source>
-        <translation type="vanished">このブロックはインサートできません.</translation>
     </message>
 </context>
 <context>
@@ -52964,270 +49207,6 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionDrawArc</name>
-    <message>
-        <source>Length of chord should be non-zero</source>
-        <translation type="vanished">弦の長さはゼロであるべきです</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Not a valid chord length</source>
-        <translation type="vanished">弦の長さが有効でありません</translation>
-    </message>
-    <message>
-        <source>Specify center</source>
-        <translation type="vanished">中心指定</translation>
-    </message>
-    <message>
-        <source>Specify start point</source>
-        <translation type="vanished">スタートポイントを指定する</translation>
-    </message>
-    <message>
-        <source>Alternative Arc</source>
-        <translation type="vanished">代替アーク</translation>
-    </message>
-    <message>
-        <source>Specify chord length (negative for alt point):</source>
-        <translation type="vanished">Chordの長さ(altポイントの必須)を指定します</translation>
-    </message>
-    <message>
-        <source>Use alternative arc point</source>
-        <translation type="vanished">代替アークポイントを使用する</translation>
-    </message>
-    <message>
-        <source>Specify radius</source>
-        <translation type="vanished">半径指定</translation>
-    </message>
-    <message>
-        <source>Specify start angle:</source>
-        <translation type="vanished">開始角度指定:</translation>
-    </message>
-    <message>
-        <source>Specify end angle or [angle/chordlen]</source>
-        <translation type="vanished">端の角度か[角度/コードレン]を指定する</translation>
-    </message>
-    <message>
-        <source>Specify included angle:</source>
-        <translation type="vanished">内角指定:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawArc3P</name>
-    <message>
-        <source>Invalid arc data.</source>
-        <translation type="vanished">有効でない円弧データ。</translation>
-    </message>
-    <message>
-        <source>Specify third point</source>
-        <translation type="vanished">第3ポイントを指定する</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">二点目指示</translation>
-    </message>
-    <message>
-        <source>Specify startpoint or [center]</source>
-        <translation type="vanished">始点[または中心]を指定</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawArcTangential</name>
-    <message>
-        <source>Specify base entity</source>
-        <translation type="vanished">基準図形要素指示</translation>
-    </message>
-    <message>
-        <source>Alternate arc</source>
-        <translation type="vanished">代替アーク</translation>
-    </message>
-    <message>
-        <source>Alternate Arc</source>
-        <translation type="vanished">代替アーク</translation>
-    </message>
-    <message>
-        <source>Specify end angle</source>
-        <translation type="vanished">終了角度指示</translation>
-    </message>
-    <message>
-        <source>Specify end point</source>
-        <translation type="vanished">終点指示</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircle</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Specify center</source>
-        <translation type="vanished">中心指定</translation>
-    </message>
-    <message>
-        <source>Specify point on circle</source>
-        <translation type="vanished">円のポイントを指定する</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircle2P</name>
-    <message>
-        <source>Invalid Circle data.</source>
-        <translation type="vanished">有効でない円データ。</translation>
-    </message>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">１点目指示</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">２点目指示</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircle3P</name>
-    <message>
-        <source>Invalid circle data.</source>
-        <translation type="vanished">有効でない円データ。</translation>
-    </message>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">１点目指示</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">２点目指示</translation>
-    </message>
-    <message>
-        <source>Specify third point</source>
-        <translation type="vanished">３点目指示</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleCR</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Specify circle center</source>
-        <translation type="vanished">中心指示</translation>
-    </message>
-    <message>
-        <source>Specify circle radius</source>
-        <translation type="vanished">半径指示</translation>
-    </message>
-    <message>
-        <source>radius=%1 is invalid (expression)</source>
-        <translation type="vanished">radius=%1 は無効です (expression)</translation>
-    </message>
-    <message>
-        <source>radius=%1 is invalid (negative)</source>
-        <translation type="vanished">radius=%1 は無効です (必須)</translation>
-    </message>
-    <message>
-        <source>radius=%1 is invalid (zero)</source>
-        <translation type="vanished">radius=%1 は無効です (ゼロ)</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleInscribe</name>
-    <message>
-        <source>Specify the first line</source>
-        <translation type="vanished">最初の線を指定</translation>
-    </message>
-    <message>
-        <source>Specify the second line</source>
-        <translation type="vanished">2本目の線を指定</translation>
-    </message>
-    <message>
-        <source>Specify the third line</source>
-        <translation type="vanished">3本目の線を指定</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan1_2P</name>
-    <message>
-        <source>Specify the first point on the tangent circle</source>
-        <translation type="vanished">最初の接する円を指定</translation>
-    </message>
-    <message>
-        <source>Specify the second point on the tangent circle</source>
-        <translation type="vanished">次の接する円を指定</translation>
-    </message>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">接する円の中心を指定</translation>
-    </message>
-    <message>
-        <source>Specify a line/arc/circle</source>
-        <translation type="vanished">線/弧/円を指定</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan2</name>
-    <message>
-        <source>Specify the first line/arc/circle</source>
-        <translation type="vanished">最初の線/弧/円を指定</translation>
-    </message>
-    <message>
-        <source>Specify the second line/arc/circle</source>
-        <translation type="vanished">２つ目の線/弧/円を指定</translation>
-    </message>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">接する円の中心を選択</translation>
-    </message>
-    <message>
-        <source>No common tangential circle for radius &apos;%1&apos;</source>
-        <translation type="vanished">半径 &apos;%1&apos; のための共通の有形円無し</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan2_1P</name>
-    <message>
-        <source>Specify a line/arc/circle</source>
-        <translation type="vanished">線/弧/円を指定</translation>
-    </message>
-    <message>
-        <source>Specify the another line/arc/circle</source>
-        <translation type="vanished">別の行/アーク/円を指定します</translation>
-    </message>
-    <message>
-        <source>Specify a point on the tangent circle</source>
-        <translation type="vanished">接する円を指定</translation>
-    </message>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">接する円の中心を指定</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan3</name>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">接する円の中心を指定</translation>
-    </message>
-    <message>
-        <source>Specify the first line/arc/circle</source>
-        <translation type="vanished">最初の線/弧/円を指定</translation>
-    </message>
-    <message>
-        <source>No common tangential circle for selected entities</source>
-        <translation type="vanished">選択されたエンティティティのための共通の有形円無し</translation>
-    </message>
-    <message>
-        <source>Specify the second line/arc/circle</source>
-        <translation type="vanished">２つ目の線/弧/円を指定</translation>
-    </message>
-    <message>
-        <source>Specify the third line/arc/circle</source>
-        <translation type="vanished">３つ目の線/弧/円を指定</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionDrawEllipse4Points</name>
     <message>
         <location filename="../src/actions/drawing/draw/ellipse/rs_actiondrawellipse4points.cpp" line="282"/>
@@ -53386,6 +49365,13 @@ This block cannot be inserted.</source>
         <source>Hatch created successfully.</source>
         <translation>ハッチングが正常に作成されました。</translation>
     </message>
+    <message numerus="yes">
+        <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="134"/>
+        <source>Hatch has %n duplicate boundary loop(s); duplicates cancel each other and leave that area empty.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="134"/>
         <source>Hatch Error: Invalid contour found!</source>
@@ -53422,125 +49408,9 @@ This block cannot be inserted.</source>
         <translation>ハッチング対象を選択</translation>
     </message>
     <message>
-        <source>Select to hatch (Enter to complete)</source>
-        <translation type="vanished">選択する 孵化器 (完了するために入力)</translation>
-    </message>
-    <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="185"/>
         <source>Hatch immediately after selection</source>
         <translation>選択後すぐにハッチング</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawImage</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">参照点指示</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">角度入力:</translation>
-    </message>
-    <message>
-        <source>Enter factor:</source>
-        <translation type="vanished">倍率入力:</translation>
-    </message>
-    <message>
-        <source>Enter dpi:</source>
-        <translation type="vanished">DPI入力:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLine</name>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">１点目指示</translation>
-    </message>
-    <message>
-        <source>Specify next point or [%1]</source>
-        <translation type="vanished">次点又は[%1]指示</translation>
-    </message>
-    <message>
-        <source>Specify next point</source>
-        <translation type="vanished">次点指示</translation>
-    </message>
-    <message>
-        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
-        <translation type="vanished">線分を閉じることができない：要素をまだ十分に定義していなかったか、またはすでに閉まっていた。</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Begin of history reached</source>
-        <translation type="vanished">禁止:歴史の始まり</translation>
-    </message>
-    <message>
-        <source>Cannot redo: End of history reached</source>
-        <translation type="vanished">できません。: 歴史の最後に到達</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineAngle</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Specify position</source>
-        <translation type="vanished">位置指示</translation>
-    </message>
-    <message>
-        <source>Alternate Direction</source>
-        <translation type="vanished">任意方向</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">角度入力:</translation>
-    </message>
-    <message>
-        <source>Enter length:</source>
-        <translation type="vanished">長さ入力:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineBisector</name>
-    <message>
-        <source> entities will be created</source>
-        <translation type="vanished">組織が作成される</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Select first line</source>
-        <translation type="vanished">１つ目の線分</translation>
-    </message>
-    <message>
-        <source>Select second line</source>
-        <translation type="vanished">２つ目の線分</translation>
-    </message>
-    <message>
-        <source>Enter bisector length:</source>
-        <translation type="vanished">角の２等分線長さ入力:</translation>
-    </message>
-    <message>
-        <source>Enter number of bisectors:</source>
-        <translation type="vanished">角の２等分線の数:</translation>
-    </message>
-    <message>
-        <source>Number sector lines not in range: </source>
-        <comment>number of bisector to create must be in [1, 200]</comment>
-        <translation type="vanished">番号のセクターラインが範囲内にない:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineFree</name>
-    <message>
-        <source>Click and drag to draw a line</source>
-        <translation type="vanished">クリックして作図線を引く</translation>
     </message>
 </context>
 <context>
@@ -53573,74 +49443,6 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/draw/line/rs_actiondrawlineorthtan.cpp" line="260"/>
         <source>Select circle, arc or ellipse</source>
         <translation>円、円弧、または楕円を選択</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineParallel</name>
-    <message>
-        <source>Specify Distance &lt;%1&gt; or select entity or [%2]</source>
-        <translation type="vanished">距離&lt;%1&gt;、図形選択、[%2]指示</translation>
-    </message>
-    <message>
-        <source> entities will be created</source>
-        <translation type="vanished">組織が作成される</translation>
-    </message>
-    <message>
-        <source>Enter number:</source>
-        <translation type="vanished">数値入力:</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Not a valid number. Try 1..99</source>
-        <translation type="vanished">有効な数値ではありません。1..99まで</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineParallelThrough</name>
-    <message>
-        <source>Select entity</source>
-        <translation type="vanished">図形選択</translation>
-    </message>
-    <message>
-        <source>Specify through point</source>
-        <translation type="vanished">通過点指示</translation>
-    </message>
-    <message>
-        <source> entities will be created</source>
-        <translation type="vanished">組織が作成される</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">数値:</translation>
-    </message>
-    <message>
-        <source>Not a valid number. Try 1..99</source>
-        <translation type="vanished">有効な数値ではありません。1..99まで</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLinePolygonCenCor</name>
-    <message>
-        <source>Specify a corner</source>
-        <translation type="vanished">コーナー指示</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLinePolygonCorCor</name>
-    <message>
-        <source>Specify first corner</source>
-        <translation type="vanished">１つ目のコーナー指示</translation>
-    </message>
-    <message>
-        <source>Specify second corner</source>
-        <translation type="vanished">２つ目のコーナー指示</translation>
     </message>
 </context>
 <context>
@@ -53682,29 +49484,6 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionDrawLineRelAngle</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Select base entity</source>
-        <translation type="vanished">基準図形選択</translation>
-    </message>
-    <message>
-        <source>Specify angle</source>
-        <translation type="vanished">角度を指定する</translation>
-    </message>
-    <message>
-        <source>Specify length</source>
-        <translation type="vanished">長さを指定する</translation>
-    </message>
-    <message>
-        <source>Specify position</source>
-        <translation type="vanished">位置指示</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionDrawLineTangent1</name>
     <message>
         <location filename="../src/actions/drawing/draw/line/rs_actiondrawlinetangent1.cpp" line="199"/>
@@ -53742,17 +49521,6 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionDrawMText</name>
-    <message>
-        <source>Specify insertion point</source>
-        <translation type="vanished">挿入点指示</translation>
-    </message>
-    <message>
-        <source>Enter text:</source>
-        <translation type="vanished">文字列入力:</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionDrawPoint</name>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_point.cpp" line="88"/>
@@ -53761,108 +49529,7 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionDrawPolyline</name>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">最初のポイントを指示</translation>
-    </message>
-    <message>
-        <source>Alternative Arc</source>
-        <translation type="vanished">代替アーク</translation>
-    </message>
-    <message>
-        <source>Specify next point</source>
-        <translation type="vanished">次のポイントを指示</translation>
-    </message>
-    <message>
-        <source>Specify next point or [%1]</source>
-        <translation type="vanished">次のポイント または [%1] を指示</translation>
-    </message>
-    <message>
-        <source>Cannot close sequence of lines: Not enough entities defined yet.</source>
-        <translation type="vanished">線分を閉じることができません: 図形の定義が不足。</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="vanished">取り消しができません: 要素が定義されていません。</translation>
-    </message>
-    <message>
-        <source>Enter the end point x</source>
-        <translation type="vanished">終点 x を入力してください</translation>
-    </message>
-    <message>
-        <source>Enter number of polylines</source>
-        <translation type="vanished">ポリラインの数を入力してください</translation>
-    </message>
-    <message>
-        <source>Enter an equation, f(x)</source>
-        <translation type="vanished">式、f(x) を入力してください</translation>
-    </message>
-    <message>
-        <source>x</source>
-        <translation type="vanished">ツイート</translation>
-    </message>
-    <message>
-        <source>Enter the start point x</source>
-        <translation type="vanished">スタートポイントxを入力</translation>
-    </message>
-    <message>
-        <source>The entered x is invalid.</source>
-        <translation type="vanished">入力されたxは無効です.</translation>
-    </message>
-    <message>
-        <source>The step size entered is invalid.</source>
-        <translation type="vanished">入力したステップサイズは無効です.</translation>
-    </message>
-    <message>
-        <source>The value x entered is invalid.</source>
-        <translation type="vanished">入力した値は無効です.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawSpline</name>
-    <message>
-        <source>Specify first control point</source>
-        <translation type="vanished">１つ目の制御点指示</translation>
-    </message>
-    <message>
-        <source>Specify next control point or [%1]</source>
-        <translation type="vanished">次の制御点指示か[%1]</translation>
-    </message>
-    <message>
-        <source>Specify next control point</source>
-        <translation type="vanished">次の制御点指示</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="vanished">取り消しできません:作図されていません。</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawText</name>
-    <message>
-        <source>Text: </source>
-        <translation type="vanished">テキスト:</translation>
-    </message>
-    <message>
-        <source>Specify insertion point</source>
-        <translation type="vanished">挿入点指示</translation>
-    </message>
-    <message>
-        <source>Enter text:</source>
-        <translation type="vanished">文字列入力:</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">２点目を指示</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionEditCopyPaste</name>
-    <message>
-        <source>Select to cut (Enter to complete)</source>
-        <translation type="vanished">カットを選択(入力完了)</translation>
-    </message>
     <message>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="175"/>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="180"/>
@@ -53881,10 +49548,6 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="180"/>
         <source>Cut right after selection</source>
         <translation>選択後すぐに切り取り</translation>
-    </message>
-    <message>
-        <source>Select to copy (Enter to complete)</source>
-        <translation type="vanished">コピーを選択(入力完了)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="174"/>
@@ -53925,24 +49588,6 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionEditPaste</name>
-    <message>
-        <source>Set paste reference point</source>
-        <translation type="vanished">ペースト参照ポイントの設定</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionEditUndo</name>
-    <message>
-        <source>Nothing to undo!</source>
-        <translation type="vanished">取り消ししない!</translation>
-    </message>
-    <message>
-        <source>Nothing to redo!</source>
-        <translation type="vanished">やり直ししない!</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionInfoAngle</name>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="148"/>
@@ -53965,12 +49610,13 @@ This block cannot be inserted.</source>
         <source>Angle: %1
 Complementary: %2
 Supplementary: %3
-Alternative: %4
+Explementary angle: %4
 </source>
+        <extracomment>%2 completes a right angle with %1; %3 a straight angle; %4 a full turn. Preserve the numbered placeholders.</extracomment>
         <translation>角度: %1
 余角: %2
 補角: %3
-対頂角: %4
+共役角: %4
 </translation>
     </message>
     <message>
@@ -53978,13 +49624,14 @@ Alternative: %4
         <source>Angle: %1
 Complementary: %2
 Supplementary: %3
-Alternative: %4
+Explementary angle: %4
 Intersection: (%5 , %6)
 Intersection :@(%7, %8)</source>
+        <extracomment>%2 completes a right angle with %1; %3 a straight angle; %4 a full turn. Preserve the numbered placeholders.</extracomment>
         <translation>角度: %1
 余角: %2
 補角: %3
-対頂角: %4
+共役角: %4
 交点: (%5, %6)
 交点: @(%7, %8)</translation>
     </message>
@@ -54009,19 +49656,22 @@ Intersection :@(%7, %8)</source>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="273"/>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="290"/>
         <source>Complementary:</source>
+        <extracomment>Complementary angle: right angle minus the measured angle (pi/2 - angle).</extracomment>
         <translation>余角:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="274"/>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="291"/>
         <source>Supplementary:</source>
+        <extracomment>Supplementary angle: straight angle minus the measured angle (pi - angle).</extracomment>
         <translation>補角:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="274"/>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="291"/>
-        <source>Alternative: </source>
-        <translation>対頂角: </translation>
+        <source>Explementary angle: </source>
+        <extracomment>Completes one full turn with the measured angle (2*pi - angle).</extracomment>
+        <translation>共役角: </translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="275"/>
@@ -54161,57 +49811,6 @@ End: (%8 , %9)</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionInfoDist2</name>
-    <message>
-        <source>Distance: %1
-Cartesian: (%2 , %3)
-Polar: (%4 &lt; %5)
-Point On Entity: (%6 , %7)
-Point: (%8 , %9)</source>
-        <translation type="vanished">距離: %1
-カルテシア語:(%2、%3)
-極: (%4 &lt;%5)
-ポイントオンエンティティティ: (%6 , %7)
-ポイント: (%8 , %9)</translation>
-    </message>
-    <message>
-        <source>Specify entity</source>
-        <translation type="vanished">図形を指示</translation>
-    </message>
-    <message>
-        <source>Do not snap to child entities in container</source>
-        <translation type="vanished">コンテナ内の子のエンティティティティにスナップしないでください</translation>
-    </message>
-    <message>
-        <source>Relative point is on entity</source>
-        <translation type="vanished">相対的なポイントは企業にあります</translation>
-    </message>
-    <message>
-        <source>Info</source>
-        <translation type="vanished">インフォメーション</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">距離:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>From:</source>
-        <translation type="vanished">から:</translation>
-    </message>
-    <message>
-        <source>To:</source>
-        <translation type="vanished">に:</translation>
-    </message>
-    <message>
-        <source>Specify point</source>
-        <translation type="vanished">点を指示</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionInfoInside</name>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoinside.cpp" line="57"/>
@@ -54257,10 +49856,6 @@ Point: (%8 , %9)</source>
         <translation>全長計測対象を選択</translation>
     </message>
     <message>
-        <source>Select to measure total length (Enter to complete)</source>
-        <translation type="vanished">総長さを測定するために選択して下さい(完了するために入ります)</translation>
-    </message>
-    <message>
         <location filename="../src/actions/drawing/info/rs_actioninfototallength.cpp" line="74"/>
         <source>Select contour</source>
         <translation>輪郭を選択</translation>
@@ -54292,917 +49887,6 @@ Point: (%8 , %9)</source>
         <location filename="../src/lib/actions/rs_actioninterface.cpp" line="640"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionLibraryInsert</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">参照点指示</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">角度入力:</translation>
-    </message>
-    <message>
-        <source>Enter factor:</source>
-        <translation type="vanished">倍率入力:</translation>
-    </message>
-    <message>
-        <source>Cannot open file &apos;%1&apos;</source>
-        <translation type="vanished">ファイル&apos;%1&apos; を開けません</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyAttributes</name>
-    <message>
-        <source>Select to modify attributes (Enter to complete)</source>
-        <translation type="vanished">属性の修正を選択(入力完了)</translation>
-    </message>
-    <message>
-        <source>Modify attributes immediately after selecting</source>
-        <translation type="vanished">選択直後に属性を変更する</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">輪郭を選択</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyBevel</name>
-    <message>
-        <source>Selected lines are parallel</source>
-        <translation type="vanished">選択されたラインは平行です</translation>
-    </message>
-    <message>
-        <source>Selected lines are not children of the same polyline</source>
-        <translation type="vanished">選択されたラインは同じポリラインの子供ではないです</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">トリム</translation>
-    </message>
-    <message>
-        <source>Intersection:</source>
-        <translation type="vanished">セクション:</translation>
-    </message>
-    <message>
-        <source>Point 1:</source>
-        <translation type="vanished">ポイント1:</translation>
-    </message>
-    <message>
-        <source>Point 2:</source>
-        <translation type="vanished">ポイント2:</translation>
-    </message>
-    <message>
-        <source>Invalid entity selected (non-trimmable).</source>
-        <translation type="vanished">選択した無効なエンティティティティ(非有利).</translation>
-    </message>
-    <message>
-        <source>Invalid entity selected (non-atomic).</source>
-        <translation type="vanished">選択された無効な組織(非アトミック).</translation>
-    </message>
-    <message>
-        <source>Invalid entity selected (non-trimmable with first entity).</source>
-        <translation type="vanished">選択された無効なエンティティティティ(最初のエンティティティと非有利).</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Select first entity</source>
-        <translation type="vanished">１つ目の図形選択</translation>
-    </message>
-    <message>
-        <source>Select second entity</source>
-        <translation type="vanished">２つ目の図形選択</translation>
-    </message>
-    <message>
-        <source>Enter length 1:</source>
-        <translation type="vanished">長さ 1を入力:</translation>
-    </message>
-    <message>
-        <source>Enter length 2:</source>
-        <translation type="vanished">長さ 2を入力:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyCut</name>
-    <message>
-        <source>Divide</source>
-        <translation type="vanished">ダイバーシティ</translation>
-    </message>
-    <message>
-        <source>At:</source>
-        <translation type="vanished">で:</translation>
-    </message>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">図形が見つかりません。</translation>
-    </message>
-    <message>
-        <source>Cutting point may not be entity&apos;s endpoint.</source>
-        <translation type="vanished">切断ポイントは、エンティティティティのエンドポイントではない場合があります.</translation>
-    </message>
-    <message>
-        <source>Specify entity to cut</source>
-        <translation type="vanished">切断する要素を選択</translation>
-    </message>
-    <message>
-        <source>Specify cutting point</source>
-        <translation type="vanished">切断点を指示</translation>
-    </message>
-    <message>
-        <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
-        <translation type="vanished">要素は、直線、弧、円、楕円、補間スプライン.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyDelete</name>
-    <message>
-        <source>Select to delete (Enter to complete)</source>
-        <translation type="vanished">削除を選択(入力完了)</translation>
-    </message>
-    <message>
-        <source>Delete immediately after selection</source>
-        <translation type="vanished">選択直後に削除する</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">輪郭を選択</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyDeleteFree</name>
-    <message>
-        <source>Specify first break point on a polyline</source>
-        <translation type="vanished">ポリライン上の１点目を指示</translation>
-    </message>
-    <message>
-        <source>Specify second break point on the same polyline</source>
-        <translation type="vanished">ポリライン上の２点目を指示</translation>
-    </message>
-    <message>
-        <source>Entities not in the same polyline.</source>
-        <translation type="vanished">図形群は同一ポリラインにありません。</translation>
-    </message>
-    <message>
-        <source>Parent of second entity is not a polyline</source>
-        <translation type="vanished">二番目の図形の親はポリラインではありません</translation>
-    </message>
-    <message>
-        <source>Parent of first entity is not a polyline</source>
-        <translation type="vanished">最初の要素の親はポリラインではありません</translation>
-    </message>
-    <message>
-        <source>Parent of second entity is nullptr</source>
-        <translation type="vanished">２番目の要素の親は nullptr</translation>
-    </message>
-    <message>
-        <source>One of the chosen entities is nullptr</source>
-        <translation type="vanished">選択要素の一つが nullptr</translation>
-    </message>
-    <message>
-        <source>Parent of first entity is nullptr</source>
-        <translation type="vanished">最初の要素の親は nullptr</translation>
-    </message>
-    <message>
-        <source>First entity is nullptr</source>
-        <translation type="vanished">最初の要素は nullptr</translation>
-    </message>
-    <message>
-        <source>Second entity is nullptr</source>
-        <translation type="vanished">２番目の要素は nullptr</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyDeleteQuick</name>
-    <message>
-        <source>Pick entity to delete</source>
-        <translation type="vanished">削除するエンティティを選択</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyEntity</name>
-    <message>
-        <source>Click on entity to modify</source>
-        <translation type="vanished">組織をクリックして変更する</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyExplodeText</name>
-    <message>
-        <source>Select to explode text (Enter to complete)</source>
-        <translation type="vanished">テキストを抜粋する(入力完了)</translation>
-    </message>
-    <message>
-        <source>Explode immediately after selection</source>
-        <translation type="vanished">選択直後に爆発</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyMirror</name>
-    <message>
-        <source>Mirror</source>
-        <translation type="vanished">ミラー</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Angle (alt):</source>
-        <translation type="vanished">角度(alt):</translation>
-    </message>
-    <message>
-        <source>Line From:</source>
-        <translation type="vanished">ラインから:</translation>
-    </message>
-    <message>
-        <source>Line To:</source>
-        <translation type="vanished">ラインへの:</translation>
-    </message>
-    <message>
-        <source>Select to mirror (Enter to complete)</source>
-        <translation type="vanished">ミラーを選択(入力完了)</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">輪郭を選択</translation>
-    </message>
-    <message>
-        <source>Specify mirror line</source>
-        <translation type="vanished">ミラーラインを指定する</translation>
-    </message>
-    <message>
-        <source>Flip Vertically</source>
-        <translation type="vanished">縦にフリップ</translation>
-    </message>
-    <message>
-        <source>Flip Horizontally</source>
-        <translation type="vanished">横にフリップ</translation>
-    </message>
-    <message>
-        <source>Specify first point of mirror line</source>
-        <translation type="vanished">対称軸の一点目指示</translation>
-    </message>
-    <message>
-        <source>Specify second point of mirror line</source>
-        <translation type="vanished">対称軸の二点目指示</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyMove</name>
-    <message>
-        <source>Moving Offset</source>
-        <translation type="vanished">移動オフセット</translation>
-    </message>
-    <message>
-        <source>Copy Offset</source>
-        <translation type="vanished">コピーオフセット</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">参照点を指示</translation>
-    </message>
-    <message>
-        <source>Create a Copy</source>
-        <translation type="vanished">コピーを作成する</translation>
-    </message>
-    <message>
-        <source>Select to move (Enter to complete)</source>
-        <translation type="vanished">移動を選択(入力完了)</translation>
-    </message>
-    <message>
-        <source>Move immediately after selection</source>
-        <translation type="vanished">選択後すぐに移動</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">輪郭を選択</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">目的点を指示</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyMoveRotate</name>
-    <message>
-        <source>Moving with rotation</source>
-        <translation type="vanished">回転で移動</translation>
-    </message>
-    <message>
-        <source>Source:</source>
-        <translation type="vanished">ソース:</translation>
-    </message>
-    <message>
-        <source>Target:</source>
-        <translation type="vanished">ターゲット:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">オフセット:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">参照点を指示</translation>
-    </message>
-    <message>
-        <source>Select to move and rotate  (Enter to complete)</source>
-        <translation type="vanished">移動と回転を選択(完了するために入力)</translation>
-    </message>
-    <message>
-        <source>Move and rotate immediately after selection</source>
-        <translation type="vanished">選択後すぐに移動し、回して下さい</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">輪郭を選択</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">目的点を指示</translation>
-    </message>
-    <message>
-        <source>Enter rotation angle:</source>
-        <translation type="vanished">回転角度入力:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyOffset</name>
-    <message>
-        <source>Offset</source>
-        <translation type="vanished">オフセット</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">距離:</translation>
-    </message>
-    <message>
-        <source>Specify direction of offset</source>
-        <translation type="vanished">オフセットの方向を指定</translation>
-    </message>
-    <message>
-        <source>Specify reference point for direction of offset</source>
-        <translation type="vanished">オフセットの方向の参照ポイントを指定する</translation>
-    </message>
-    <message>
-        <source>Select line, polyline, circle, arc or ellipse to create offset (Enter to complete)</source>
-        <translation type="vanished">オフセットを作成する直線、ポリライン、円、弧または楕円を選択してください（Enter で完了）</translation>
-    </message>
-    <message>
-        <source>Select line, polyline, circle or arc to create offset (Enter to complete)</source>
-        <translation type="vanished">ライン、ポリライン、円、またはアークを選択して、オフセットを作成します</translation>
-    </message>
-    <message>
-        <source>Offset immediately after selection</source>
-        <translation type="vanished">選択の後ですぐにオフセット</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">輪郭を選択</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRevertDirection</name>
-    <message>
-        <source>Select to revert direction (Enter to complete)</source>
-        <translation type="vanished">方向を逆転させる選択(完了するために入力して下さい)</translation>
-    </message>
-    <message>
-        <source>Revert immediately after selection</source>
-        <translation type="vanished">選択の後ですぐに逆転して下さい</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">輪郭を選択</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRotate</name>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">参照点を指示</translation>
-    </message>
-    <message>
-        <source>Rotation</source>
-        <translation type="vanished">ローテーション</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Source Point:</source>
-        <translation type="vanished">源ポイント:</translation>
-    </message>
-    <message>
-        <source>Target Point:</source>
-        <translation type="vanished">ターゲット ポイント:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">オフセット:</translation>
-    </message>
-    <message>
-        <source>Reference Point:</source>
-        <translation type="vanished">参照ポイント:</translation>
-    </message>
-    <message>
-        <source>Center Point:</source>
-        <translation type="vanished">センターポイント:</translation>
-    </message>
-    <message>
-        <source>Second Angle:</source>
-        <translation type="vanished">第二の角度:</translation>
-    </message>
-    <message>
-        <source>Select to rotate (Enter to complete)</source>
-        <translation type="vanished">選択する 回転する (入力 完了する)</translation>
-    </message>
-    <message>
-        <source>Rotate immediately after selection</source>
-        <translation type="vanished">選択の後ですぐに回して下さい</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">輪郭を選択</translation>
-    </message>
-    <message>
-        <source>Snap to center of selection</source>
-        <translation type="vanished">選択の中心に急いで下さい</translation>
-    </message>
-    <message>
-        <source>Specify rotation center</source>
-        <translation type="vanished">回転の中心を指定</translation>
-    </message>
-    <message>
-        <source>Specify target point to rotate to</source>
-        <translation type="vanished">回転の目標点を指定</translation>
-    </message>
-    <message>
-        <source>Specify target point for rotation around reference point</source>
-        <translation type="vanished">参照ポイントの周りの回転のためのターゲットポイントを指定する</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRotate2</name>
-    <message>
-        <source>Rotating Twice</source>
-        <translation type="vanished">回転 Twice</translation>
-    </message>
-    <message>
-        <source>Center 1:</source>
-        <translation type="vanished">センター1:</translation>
-    </message>
-    <message>
-        <source>Angle 1:</source>
-        <translation type="vanished">角度1:</translation>
-    </message>
-    <message>
-        <source>Center 2:</source>
-        <translation type="vanished">センター2:</translation>
-    </message>
-    <message>
-        <source>Angle 2:</source>
-        <translation type="vanished">角度 2:</translation>
-    </message>
-    <message>
-        <source>Select for two axis rotation  (Enter to complete)</source>
-        <translation type="vanished">2軸回転を選択(入力完了)</translation>
-    </message>
-    <message>
-        <source>Rotate 2 Axis immediately after selection</source>
-        <translation type="vanished">選択の後ですぐに2軸を回して下さい</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">輪郭を選択</translation>
-    </message>
-    <message>
-        <source>Specify absolute reference point</source>
-        <translation type="vanished">絶対参照点指示</translation>
-    </message>
-    <message>
-        <source>Specify relative reference point</source>
-        <translation type="vanished">相対参照点指示</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRound</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">ラウンド</translation>
-    </message>
-    <message>
-        <source>Point 1:</source>
-        <translation type="vanished">ポイント1:</translation>
-    </message>
-    <message>
-        <source>Point 2:</source>
-        <translation type="vanished">ポイント2:</translation>
-    </message>
-    <message>
-        <source>Specify second entity</source>
-        <translation type="vanished">二番目の図形指示</translation>
-    </message>
-    <message>
-        <source>Enter radius:</source>
-        <translation type="vanished">半径入力:</translation>
-    </message>
-    <message>
-        <source>Specify first entity or enter radius &lt;%1&gt;</source>
-        <translation type="vanished">最初にエンティティを指定するか、半径 &lt;%1&gt; を入力してください</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyScale</name>
-    <message>
-        <source>Scale</source>
-        <translation type="vanished">スケール</translation>
-    </message>
-    <message>
-        <source>Center:</source>
-        <translation type="vanished">センター:</translation>
-    </message>
-    <message>
-        <source>Source Point:</source>
-        <translation type="vanished">源ポイント:</translation>
-    </message>
-    <message>
-        <source>Target Point:</source>
-        <translation type="vanished">ターゲット ポイント:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">オフセット:</translation>
-    </message>
-    <message>
-        <source>Scale by X:</source>
-        <translation type="vanished">Xでスケール:</translation>
-    </message>
-    <message>
-        <source>Scale by Y:</source>
-        <translation type="vanished">Yによるスケール:</translation>
-    </message>
-    <message>
-        <source>Specify scale center</source>
-        <translation type="vanished">スケール センターを指定する</translation>
-    </message>
-    <message>
-        <source>Snap to center of selection</source>
-        <translation type="vanished">選択の中心に急いで下さい</translation>
-    </message>
-    <message>
-        <source>Specify source point</source>
-        <translation type="vanished">ソースポイントを指定する</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">ターゲットポイントを指定する</translation>
-    </message>
-    <message>
-        <source>Free snap</source>
-        <translation type="vanished">無料スナップ</translation>
-    </message>
-    <message>
-        <source>Select to scale  (Enter to complete)</source>
-        <translation type="vanished">スケールを選択(入力完了)</translation>
-    </message>
-    <message>
-        <source>Scale immediately after selection</source>
-        <translation type="vanished">選択直後のスケール</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">輪郭を選択</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyStretch</name>
-    <message>
-        <source>Specify first corner</source>
-        <translation type="vanished">１つ目のコーナー指示</translation>
-    </message>
-    <message>
-        <source>Specify second corner</source>
-        <translation type="vanished">２つ目のコーナー指示</translation>
-    </message>
-    <message>
-        <source>Stretch</source>
-        <translation type="vanished">ストレッチ</translation>
-    </message>
-    <message>
-        <source>Start Corner:</source>
-        <translation type="vanished">スタートコーナー:</translation>
-    </message>
-    <message>
-        <source>End Corner:</source>
-        <translation type="vanished">エンド コーナー:</translation>
-    </message>
-    <message>
-        <source>Reference Point:</source>
-        <translation type="vanished">参照ポイント:</translation>
-    </message>
-    <message>
-        <source>Target Point:</source>
-        <translation type="vanished">ターゲット ポイント:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">オフセット:</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">参照点を指示</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">目的点を指示</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyTrim</name>
-    <message>
-        <source>Select first trim entity</source>
-        <translation type="vanished">最初のトリムする要素を選択</translation>
-    </message>
-    <message>
-        <source>Select limiting entity</source>
-        <translation type="vanished">範囲図形選択</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">トリム</translation>
-    </message>
-    <message>
-        <source>Trim Two</source>
-        <translation type="vanished">トリム2</translation>
-    </message>
-    <message>
-        <source>Intersection:</source>
-        <translation type="vanished">セクション:</translation>
-    </message>
-    <message>
-        <source>Intersection 2:</source>
-        <translation type="vanished">断面 2:</translation>
-    </message>
-    <message>
-        <source>Select second trim entity</source>
-        <translation type="vanished">２つ目のトリムする要素を選択</translation>
-    </message>
-    <message>
-        <source>Select entity to trim</source>
-        <translation type="vanished">トリムのための要素を選択</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyTrimAmount</name>
-    <message>
-        <source>No entity found.</source>
-        <translation type="vanished">組織が見つかりません.</translation>
-    </message>
-    <message>
-        <source>The chosen Entity is not an atomic entity or cannot be trimmed.</source>
-        <translation type="vanished">選ばれた図形は基本図形でないか切除できないものです。</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">表記に誤り</translation>
-    </message>
-    <message>
-        <source>Select line/arc to trim OR enter length value:</source>
-        <translation type="vanished">行/アークを選択して、または長さの値を入力するかを選択します</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionOrder</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">図形が見つかりません。</translation>
-    </message>
-    <message>
-        <source>Choose entities (Enter to Complete)</source>
-        <translation type="vanished">組織を選択(完全入力)</translation>
-    </message>
-    <message>
-        <source>Order immediately after selection</source>
-        <translation type="vanished">選択の後ですぐに発注して下さい</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">輪郭を選択</translation>
-    </message>
-    <message>
-        <source>Choose entity for order</source>
-        <translation type="vanished">配置する図形を選択</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineAdd</name>
-    <message>
-        <source>Specify polyline to add nodes</source>
-        <translation type="vanished">ノードを挿入するポリラインを指示</translation>
-    </message>
-    <message>
-        <source>Specify adding node&apos;s point</source>
-        <translation type="vanished">挿入するノード位置を指示</translation>
-    </message>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">図形が見つかりません。</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">図形はポリラインではありません。</translation>
-    </message>
-    <message>
-        <source>Adding point is invalid.</source>
-        <translation type="vanished">指示位置が無効です。</translation>
-    </message>
-    <message>
-        <source>Adding point is not on entity.</source>
-        <translation type="vanished">追加点が図形上にありません。</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineAppend</name>
-    <message>
-        <source>Click somewhere near the beginning or end of existing polyline.</source>
-        <translation type="vanished">ポリライン図形の開始または終了点の近傍を指示.</translation>
-    </message>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">図形が見つかりません。</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">図形はポリラインではありません。</translation>
-    </message>
-    <message>
-        <source>Specify the polyline somewhere near the beginning or end point</source>
-        <translation type="vanished">最初または終点の近くでどこかにポリラインを指定</translation>
-    </message>
-    <message>
-        <source>Can not append nodes in a closed polyline.</source>
-        <translation type="vanished">閉じられたポリラインのノードを追加できない.</translation>
-    </message>
-    <message>
-        <source>Enter number of polylines</source>
-        <translation type="vanished">ポリラインの数を入力してください</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="vanished">取り消しできません:作図されていません。</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineDel</name>
-    <message>
-        <source>Specify polyline to delete node</source>
-        <translation type="vanished">ノードを削除するポリラインを指示</translation>
-    </message>
-    <message>
-        <source>Specify deleting node&apos;s point</source>
-        <translation type="vanished">削除するノード位置を指示</translation>
-    </message>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">図形が見つかりません。</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">図形はポリラインではありません。</translation>
-    </message>
-    <message>
-        <source>Deleting point is invalid.</source>
-        <translation type="vanished">削除位置が無効.</translation>
-    </message>
-    <message>
-        <source>Deleting point is not on entity.</source>
-        <translation type="vanished">削除位置が図形上にありません。</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineDelBetween</name>
-    <message>
-        <source>Specify polyline to delete between two nodes</source>
-        <translation type="vanished">二ノード間を削除するポリラインを指示</translation>
-    </message>
-    <message>
-        <source>Specify first node</source>
-        <translation type="vanished">最初のノードを指示</translation>
-    </message>
-    <message>
-        <source>Specify second node</source>
-        <translation type="vanished">二番目のノードを指示</translation>
-    </message>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">図形が見つかりません。</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">図形はポリラインではありません。</translation>
-    </message>
-    <message>
-        <source>Deleting point is not on entity.</source>
-        <translation type="vanished">削除位置が図形上にありません。</translation>
-    </message>
-    <message>
-        <source>Deleting point is invalid.</source>
-        <translation type="vanished">削除位置が無効.</translation>
-    </message>
-    <message>
-        <source>No polyline found.</source>
-        <translation type="vanished">ポリラインが見つかりません.</translation>
-    </message>
-    <message>
-        <source>At least two segments of polyline should be between selected points.</source>
-        <translation type="vanished">ポリラインの少なくとも2つのセグメントは、選択した点間でなければなりません.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineEquidistant</name>
-    <message>
-        <source>Choose the original polyline</source>
-        <translation type="vanished">ポリライン図形を指示</translation>
-    </message>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">図形が見つかりません。</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">図形はポリラインではありません。</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineSegment</name>
-    <message>
-        <source>Choose one of the segments on the original polyline</source>
-        <translation type="vanished">元ポリライン図形のセグメントの一つを選択</translation>
-    </message>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">図形が見つかりません。</translation>
-    </message>
-    <message>
-        <source>Entity can not be a closed polyline.</source>
-        <translation type="vanished">要素は閉じたポリラインではない.</translation>
-    </message>
-    <message>
-        <source>Polyline created</source>
-        <translation type="vanished">新規ポリライン</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineTrim</name>
-    <message>
-        <source>First segment should be on selected polyline.</source>
-        <translation type="vanished">最初のセグメントは、選択したポリラインにする必要があります.</translation>
-    </message>
-    <message>
-        <source>Second segment should be on selected polyline and not equal to first one.</source>
-        <translation type="vanished">第二のセグメントは、選択されたポリライン上と最初の1に等しいべきではありません.</translation>
-    </message>
-    <message>
-        <source>Specify polyline to trim</source>
-        <translation type="vanished">部分削除するポリラインを指示</translation>
-    </message>
-    <message>
-        <source>Specify first segment</source>
-        <translation type="vanished">最初のセグメントを指示</translation>
-    </message>
-    <message>
-        <source>Specify second segment</source>
-        <translation type="vanished">二番目のセグメントを指示</translation>
-    </message>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">図形が見つかりません。</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">図形はポリラインではありません。</translation>
     </message>
 </context>
 <context>
@@ -55279,113 +49963,11 @@ Point: (%8 , %9)</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionSelect</name>
-    <message>
-        <source>No entity selected!</source>
-        <translation type="vanished">組織は選択しません!</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionSelectBase</name>
     <message>
         <location filename="../src/lib/actions/rs_actionselectbase.h" line="51"/>
         <source> (Enter or CTRL+LMB click to complete)</source>
         <translation> (Enter または CTRL+左クリックで完了)</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectContour</name>
-    <message>
-        <source>Entity must be an Atomic Entity.</source>
-        <translation type="vanished">図形は基本図形。</translation>
-    </message>
-    <message>
-        <source>Specify entity to select</source>
-        <translation type="vanished">選択するエンティティティを指定</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectIntersected</name>
-    <message>
-        <source>Choose first point of intersection line</source>
-        <translation type="vanished">交差線分の一点目指示</translation>
-    </message>
-    <message>
-        <source>Select intersecting entity</source>
-        <translation type="vanished">交差するエンティティティティティを選択</translation>
-    </message>
-    <message>
-        <source>Select child entities</source>
-        <translation type="vanished">子の組織を選択</translation>
-    </message>
-    <message>
-        <source>Choose second point of intersection line</source>
-        <translation type="vanished">交差線分の二点目指示</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectLayer</name>
-    <message>
-        <source>Specify entity with desired layer</source>
-        <translation type="vanished">目的のレイヤーでエンティティティを指定</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectSingle</name>
-    <message>
-        <source>Specify entity to select</source>
-        <translation type="vanished">選択するエンティティティを指定</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">輪郭を選択</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectWindow</name>
-    <message>
-        <source>De-Selecting</source>
-        <translation type="vanished">選択解除</translation>
-    </message>
-    <message>
-        <source>Selecting</source>
-        <translation type="vanished">選択する</translation>
-    </message>
-    <message>
-        <source> entities </source>
-        <translation type="vanished">コンテンツ</translation>
-    </message>
-    <message>
-        <source>that intersect with box</source>
-        <translation type="vanished">箱と交差する</translation>
-    </message>
-    <message>
-        <source>that are within box</source>
-        <translation type="vanished">それは箱の中にあります</translation>
-    </message>
-    <message>
-        <source>Choose second edge</source>
-        <translation type="vanished">２番目の端点指示</translation>
-    </message>
-    <message>
-        <source>Select Intersecting</source>
-        <translation type="vanished">インターセッティングを選択</translation>
-    </message>
-    <message>
-        <source>De-select entities</source>
-        <translation type="vanished">組織を選択解除</translation>
-    </message>
-    <message>
-        <source>Select entities</source>
-        <translation type="vanished">組織を選択</translation>
-    </message>
-    <message>
-        <source>De-select intersecting</source>
-        <translation type="vanished">インターセッティングを選択解除</translation>
-    </message>
-    <message>
-        <source>Click and drag for the selection window</source>
-        <translation type="vanished">ドラッグして範囲を選択</translation>
     </message>
 </context>
 <context>
@@ -55427,12 +50009,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/zoom/rs_actionzoompan.cpp" line="109"/>
         <source>Click and drag to pan zoom</source>
-        <translation>クリック＆ドラッグでパン拡大</translation>
+        <translation>クリック＆ドラッグでパン</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/zoom/rs_actionzoompan.cpp" line="112"/>
         <source>Zoom panning</source>
-        <translation>パン拡大</translation>
+        <translation>パン</translation>
     </message>
 </context>
 <context>
@@ -55693,158 +50275,6 @@ Point: (%8 , %9)</source>
     </message>
 </context>
 <context>
-    <name>Ui_ArcOptions</name>
-    <message>
-        <source>Arc Options</source>
-        <translation type="vanished">円弧オプション</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">反時計回り</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">時計回り</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_ArcTangentialOptions</name>
-    <message>
-        <source>Tangential Arc Options</source>
-        <translation type="vanished">接線円弧オプション</translation>
-    </message>
-    <message>
-        <source>If selected, tangental arc with specified radius will be created</source>
-        <translation type="vanished">選択した場合、指定された半径のタンタルアークが作成されます</translation>
-    </message>
-    <message>
-        <source>Radius of the tangential arc</source>
-        <translation type="vanished">接線の弧の半径</translation>
-    </message>
-    <message>
-        <source>If selected, arc with specified angle will be created</source>
-        <translation type="vanished">選択した場合、指定された角度のアークが作成されます</translation>
-    </message>
-    <message>
-        <source>Total subtending angle of the tangential arc</source>
-        <translation type="vanished">接する円の全体の角度</translation>
-    </message>
-    <message>
-        <source>Pick radius form drawing</source>
-        <translation type="vanished">ピック半径形状図</translation>
-    </message>
-    <message>
-        <source>Radius</source>
-        <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="vanished">半径</translation>
-    </message>
-    <message>
-        <source>Angle</source>
-        <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="vanished">角度</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_BevelOptions</name>
-    <message>
-        <source>Bevel Options</source>
-        <translation type="vanished">Ｃ面取りオプション</translation>
-    </message>
-    <message>
-        <source>Check to trim both entities to the bevel</source>
-        <translation type="vanished">Ｃ面取りする両図形をチェック</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">トリム</translation>
-    </message>
-    <message>
-        <source>Length 1:</source>
-        <translation type="vanished">長さ 1:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in X direction.</source>
-        <translation type="vanished">X方向の斜面の長さ.</translation>
-    </message>
-    <message>
-        <source>Pick first length form drawing</source>
-        <translation type="vanished">最初に長さの形態のデッサンを選ぶ</translation>
-    </message>
-    <message>
-        <source>Length 2:</source>
-        <translation type="vanished">長さ 2:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in Y direction. </source>
-        <translation type="vanished">Y方向の斜面の長さ.</translation>
-    </message>
-    <message>
-        <source>Pick second length form drawing</source>
-        <translation type="vanished">第2の長さの形態のデッサンを選ぶ</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_CircleOptions</name>
-    <message>
-        <source>Circle Options</source>
-        <translation type="vanished">円オプション</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">半径:</translation>
-    </message>
-    <message>
-        <source>Radius of circle</source>
-        <translation type="vanished">円の半径</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">デッサンからの半径を選んで下さい</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_CircleTan2Options</name>
-    <message>
-        <source>Circle Tangential2 Options</source>
-        <translation type="vanished">円の接線は２つのオプション</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the tangential circle to draw&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;線に接した円の半径&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">半径:</translation>
-    </message>
-    <message>
-        <source>Radius of tangential circle</source>
-        <translation type="vanished">接線の円の半径</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">デッサンからの半径を選んで下さい</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_DimLinearOptions</name>
-    <message>
-        <source>Linear Dimension Options</source>
-        <translation type="vanished">線形寸法オプション</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Angle of dimension</source>
-        <translation type="vanished">寸法の角度</translation>
-    </message>
-</context>
-<context>
     <name>Ui_DimOptions</name>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="32"/>
@@ -55956,7 +50386,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="346"/>
         <source>Distance between dimensions in baseline</source>
-        <translation>ベースライン寸法間の距離</translation>
+        <translation>並列寸法の寸法線間隔</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="353"/>
@@ -55981,854 +50411,11 @@ Point: (%8 , %9)</source>
     </message>
 </context>
 <context>
-    <name>Ui_ImageOptions</name>
-    <message>
-        <source>Insert Options</source>
-        <translation type="vanished">挿入オプション</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Rotation Angle</source>
-        <translation type="vanished">回転角度</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>Scale Factor:</source>
-        <translation type="vanished">スケールの要因:</translation>
-    </message>
-    <message>
-        <source>DPI:</source>
-        <translation type="vanished">DPI:</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">倍率</translation>
-    </message>
-    <message>
-        <source>DPI of Image</source>
-        <translation type="vanished">画像のDPI</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_InsertOptions</name>
-    <message>
-        <source>Insert Options</source>
-        <translation type="vanished">挿入オプション</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Rotation Angle</source>
-        <translation type="vanished">回転角度</translation>
-    </message>
-    <message>
-        <source>Factor:</source>
-        <translation type="vanished">倍率:</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">倍率</translation>
-    </message>
-    <message>
-        <source>Array:</source>
-        <translation type="vanished">配列:</translation>
-    </message>
-    <message>
-        <source>Number of Columns</source>
-        <translation type="vanished">列数</translation>
-    </message>
-    <message>
-        <source>Number of Rows</source>
-        <translation type="vanished">行数</translation>
-    </message>
-    <message>
-        <source>Pick row spacing from drawing</source>
-        <translation type="vanished">描画から行の間隔を選ぶ</translation>
-    </message>
-    <message>
-        <source>Pick column spacing from drawing</source>
-        <translation type="vanished">デッサンからのコラムの間隔を選ぶ</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>Spacing:</source>
-        <translation type="vanished">間隔:</translation>
-    </message>
-    <message>
-        <source>Column Spacing</source>
-        <translation type="vanished">列間隔</translation>
-    </message>
-    <message>
-        <source>Row Spacing</source>
-        <translation type="vanished">行間</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LibraryInsertOptions</name>
-    <message>
-        <source>Library Insert Options</source>
-        <translation type="vanished">ライブラリ挿入オプション</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Rotation Angle</source>
-        <translation type="vanished">回転角度</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>Factor:</source>
-        <translation type="vanished">倍率:</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">倍率</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineAngleOptions</name>
-    <message>
-        <source>Line Angle Options</source>
-        <translation type="vanished">線分角度オプション</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Point on created line that will be placed into insertion point</source>
-        <translation type="vanished">生成された行のポイントは、インサートポイントに配置されます</translation>
-    </message>
-    <message>
-        <source>Line angle</source>
-        <translation type="vanished">線分角度</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">長さ:</translation>
-    </message>
-    <message>
-        <source>Length of line</source>
-        <translation type="vanished">線分長さ</translation>
-    </message>
-    <message>
-        <source>Snap Point:</source>
-        <translation type="vanished">点スナップ:</translation>
-    </message>
-    <message>
-        <source>Pick line angle from drawing</source>
-        <translation type="vanished">デッサンからのピック ラインの角度</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">始点</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">中点</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">終点</translation>
-    </message>
-    <message>
-        <source>PIck line length from drawing</source>
-        <translation type="vanished">デッサンからの PIck ライン長さ</translation>
-    </message>
-    <message>
-        <source>If selected, line will be orhotogonal to axis of angles basis. Otherwise - to screen axis</source>
-        <translation type="vanished">選択すると、線は角度の軸線に直角します。 さもなければ - 軸線を選別する</translation>
-    </message>
-    <message>
-        <source>To Angles Basis</source>
-        <translation type="vanished">バシスを角度に</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineBisectorOptions</name>
-    <message>
-        <source>Line Bisector Options</source>
-        <translation type="vanished">２等分線オプション</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">長さ:</translation>
-    </message>
-    <message>
-        <source>Length of bisector</source>
-        <translation type="vanished">２等分線の周長</translation>
-    </message>
-    <message>
-        <source>Pick line length from drawing</source>
-        <translation type="vanished">デッサンからライン長さを選ぶ</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">数値:</translation>
-    </message>
-    <message>
-        <source>Number of bisectors to create</source>
-        <translation type="vanished">作成する２等分線の数</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineOptions</name>
-    <message>
-        <source>Line Options</source>
-        <translation type="vanished">線分オプション</translation>
-    </message>
-    <message>
-        <source>Form a closed contour from lines drawn</source>
-        <translation type="vanished">引かれた線を閉じる</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="vanished">閉じる</translation>
-    </message>
-    <message>
-        <source>Undo the last line drawing</source>
-        <translation type="vanished">最後に書かれた線を取り消す</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">取り消し</translation>
-    </message>
-    <message>
-        <source>Redo the last line drawing</source>
-        <translation type="vanished">取り消した線を再描画</translation>
-    </message>
-    <message>
-        <source>Redo</source>
-        <translation type="vanished">やり直し</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineOptionsRel</name>
-    <message>
-        <source>Line Options</source>
-        <translation type="vanished">ラインオプション</translation>
-    </message>
-    <message>
-        <source>Direction:</source>
-        <translation type="vanished">方向:</translation>
-    </message>
-    <message>
-        <source>Creates polyline from line segments</source>
-        <translation type="vanished">ラインセグメントからポリラインを作成する</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">ポリライン</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>Vertical line</source>
-        <translation type="vanished">縦ライン</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="vanished">お問い合わせ</translation>
-    </message>
-    <message>
-        <source>Line by specified angle</source>
-        <translation type="vanished">指定した角度で行</translation>
-    </message>
-    <message>
-        <source>Angle</source>
-        <translation type="vanished">アングル</translation>
-    </message>
-    <message>
-        <source>Horizontal line</source>
-        <translation type="vanished">水平線</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="vanished">ツイート</translation>
-    </message>
-    <message>
-        <source>If checked, angle is relative to previous segment</source>
-        <extracomment>Angle is relative to previous segment</extracomment>
-        <translation type="vanished">チェックした場合、角度は前のセグメントに相対的</translation>
-    </message>
-    <message>
-        <source>Rel</source>
-        <translation type="vanished">ログイン</translation>
-    </message>
-    <message>
-        <source>Undo the last line drawing</source>
-        <translation type="vanished">最後の行のデッサンをUndo</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">ログイン</translation>
-    </message>
-    <message>
-        <source>Form a closed contour from lines drawn</source>
-        <translation type="vanished">線が引かれたから閉じた輪郭を形作って下さい</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="vanished">ふりがな</translation>
-    </message>
-    <message>
-        <source>Redo the last line drawing</source>
-        <translation type="vanished">最後の行の描画をRedo</translation>
-    </message>
-    <message>
-        <source>Redo</source>
-        <translation type="vanished">ログイン</translation>
-    </message>
-    <message>
-        <source>Angle of line</source>
-        <translation type="vanished">ラインの角度</translation>
-    </message>
-    <message>
-        <source>Line to arbitrary point</source>
-        <translation type="vanished">任意ポイントへのライン</translation>
-    </message>
-    <message>
-        <source>Point</source>
-        <translation type="vanished">ポイント</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineParallelOptions</name>
-    <message>
-        <source>Line Parallel Options</source>
-        <translation type="vanished">平行線分オプション</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">距離:</translation>
-    </message>
-    <message>
-        <source>Distance to original entity</source>
-        <translation type="vanished">基準図形への距離</translation>
-    </message>
-    <message>
-        <source>Pick distance from drawing</source>
-        <translation type="vanished">図面からの距離を選ぶ</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">数値:</translation>
-    </message>
-    <message>
-        <source>Number of parallels to create</source>
-        <translation type="vanished">作成する平行線分の数</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineParallelThroughOptions</name>
-    <message>
-        <source>Line Parallel Through Options</source>
-        <translation type="vanished">平行線分通過オプション</translation>
-    </message>
-    <message>
-        <source>If checked, parallels will be created on both sides of entity</source>
-        <translation type="vanished">チェックをすると、両端に並列が作成されます</translation>
-    </message>
-    <message>
-        <source>Symmetric</source>
-        <translation type="vanished">シンメトリクス</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">数値:</translation>
-    </message>
-    <message>
-        <source>Number of parallels to create</source>
-        <translation type="vanished">作成する平行線分の数</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LinePolygon2Options</name>
-    <message>
-        <source>Polygon Options</source>
-        <translation type="vanished">多角形オプション</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">数:</translation>
-    </message>
-    <message>
-        <source>Number of edges</source>
-        <translation type="vanished">辺の数</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LinePolygonOptions</name>
-    <message>
-        <source>Polygon Options</source>
-        <translation type="vanished">多角形オプション</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">数値:</translation>
-    </message>
-    <message>
-        <source>If checked, vertexes of polygon will be rounded. </source>
-        <translation type="vanished">チェックすると、ポリゴンのvertexeが丸められます.</translation>
-    </message>
-    <message>
-        <source>Radius</source>
-        <translation type="vanished">ラディウス</translation>
-    </message>
-    <message>
-        <source>If checked, the polygon will be drawn as polyline. Otherwise, individual entities will be created. </source>
-        <translation type="vanished">チェックするとポリゴンはポリラインとして描画されます。 それ以外の場合は、個々のエンティティティティが作成されます.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">ポリライン</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">デッサンからの半径を選んで下さい</translation>
-    </message>
-    <message>
-        <source>Number of edges</source>
-        <translation type="vanished">辺の数</translation>
-    </message>
-    <message>
-        <source>Rounding radius for vertex bevel.</source>
-        <translation type="vanished">頂点の斜面のための円形の半径.</translation>
-    </message>
-    <message>
-        <source>If selected, reference points are for vertexes of polygon. Otherwise, they are for middle point of edges. </source>
-        <translation type="vanished">選択した場合、参照ポイントはポリゴンのvertexes 用です。 そうでなければ、それらは端の中間点のためです.</translation>
-    </message>
-    <message>
-        <source>Vertex to Vertex</source>
-        <translation type="vanished">VertexからVertexへ</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineRelAngleOptions</name>
-    <message>
-        <source>Line Relative Angle Options</source>
-        <translation type="vanished">線分相対角度オプション</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Line angle</source>
-        <translation type="vanished">線分角度</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">長さ:</translation>
-    </message>
-    <message>
-        <source>Length of line</source>
-        <translation type="vanished">線分長さ</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">図面から長さを選ぶ</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_MTextOptions</name>
-    <message>
-        <source>Text Options</source>
-        <translation type="vanished">テキストオプション</translation>
-    </message>
-    <message>
-        <source>Text:</source>
-        <translation type="vanished">テキスト:</translation>
-    </message>
-    <message>
-        <source>Text to insert</source>
-        <translation type="vanished">テキストを差し込む</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">回転角度</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_ModifyOffsetOptions</name>
-    <message>
-        <source>Modify Offset Options</source>
-        <translation type="vanished">オフセットオプションの修正</translation>
-    </message>
-    <message>
-        <source>Distance for offset from original entity</source>
-        <translation type="vanished">元の団体からのオフセットのための間隔</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed into current layer, otherwise they will be in original layers.</source>
-        <translation type="vanished">チェックすると、生成されたエンティティティティが現在のレイヤーに配置され、それ以外の場合は元のレイヤーになります.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">現在の層を使用して下さい</translation>
-    </message>
-    <message>
-        <source>Number of copies.</source>
-        <translation type="vanished">コピー数.</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed. </source>
-        <translation type="vanished">チェックすると、元のエンティティティティが存続します。そうしないと削除されます.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">オリジナルをキープ</translation>
-    </message>
-    <message>
-        <source>If checked, fixes of distance of offset will be used, otherwise it will be defined by mouse.</source>
-        <translation type="vanished">チェックすると、オフセットの間隔の固定が使用されます。そうしないとマウスで定義されます.</translation>
-    </message>
-    <message>
-        <source>Fixed Distance</source>
-        <translation type="vanished">固定間隔</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation type="vanished">チェックすると、生成されたエンティティティティに現在の属性が適用され、それ以外の場合は元の属性が使用されます.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">現在の属性を使用する</translation>
-    </message>
-    <message>
-        <source>Pick distance from the drawing</source>
-        <translation type="vanished">図面からの距離を選ぶ</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">チェックすると、複数のコピーが作成されます.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">複数のコピ</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_MoveRotateOptions</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">移動回転オプション</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation type="vanished">チェックすると、生成されたエンティティティティに現在の属性が適用され、それ以外の場合は元の属性が使用されます.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">現在の属性を使用する</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">チェックすると、複数のコピーが作成されます.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">複数のコピ</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>If checked, all copies will be rotated by the same agle. Otherwise, angle will be proportional to number of each copy. </source>
-        <translation type="vanished">チェックすると、すべてのコピーは同じ角度で回転します。 それ以外の場合は、各コピーの数に角度が比例します.</translation>
-    </message>
-    <message>
-        <source>Same angle for copies</source>
-        <translation type="vanished">コピーのための同じ角度</translation>
-    </message>
-    <message>
-        <source>Rotation angle. </source>
-        <translation type="vanished">回転角度.</translation>
-    </message>
-    <message>
-        <source>Number of copies.</source>
-        <translation type="vanished">コピー数.</translation>
-    </message>
-    <message>
-        <source>If checked, rotation angle is defined by mouse. Otherwise, specified value is used.</source>
-        <translation type="vanished">チェックすると、マウスで回転角度を定義します。 それ以外の場合、指定された値が使用されます.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">無料</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed into current layer, otherwise the will be in original layers. </source>
-        <translation type="vanished">チェックすると、生成されたエンティティティティが現在のレイヤーに配置され、それ以外の場合は元のレイヤーになります.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">現在の層を使用して下さい</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed. </source>
-        <translation type="vanished">チェックすると、元のエンティティティティが存続します。そうしないと削除されます.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">オリジナルをキープ</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_PolylineOptions</name>
-    <message>
-        <source>Polyline Options</source>
-        <translation type="vanished">ポリラインオプション</translation>
-    </message>
-    <message>
-        <source>Connects ends of the polyline so closed contour is created</source>
-        <translation type="vanished">ポリラインの端を接続するので、閉じた輪郭が作成されます</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="vanished">閉じる</translation>
-    </message>
-    <message>
-        <source>Undo for previous vertex</source>
-        <translation type="vanished">前の頂点のためのUndo</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">取り消し</translation>
-    </message>
-    <message>
-        <source>Segment Type:</source>
-        <translation type="vanished">区分のタイプ:</translation>
-    </message>
-    <message>
-        <source>Defines which segment of polyline should be created</source>
-        <translation type="vanished">ポリラインのセグメントを作成する</translation>
-    </message>
-    <message>
-        <source>Line</source>
-        <translation type="vanished">直線</translation>
-    </message>
-    <message>
-        <source>Tangential</source>
-        <translation type="vanished">タンジェント</translation>
-    </message>
-    <message>
-        <source>Tan Radius</source>
-        <translation type="vanished">タンジェント 半径</translation>
-    </message>
-    <message>
-        <source>Tan Angle</source>
-        <translation type="vanished">タンアングル</translation>
-    </message>
-    <message>
-        <source>Angle</source>
-        <translation type="vanished">角度</translation>
-    </message>
-    <message>
-        <source>Tangential arc</source>
-        <translation type="vanished">タンジェンシャルアーク</translation>
-    </message>
-    <message>
-        <source>Tangental arc with fixed radius</source>
-        <translation type="vanished">固定半径のタンジェントアーク</translation>
-    </message>
-    <message>
-        <source>Tangental arc with fixed angle</source>
-        <translation type="vanished">固定角度のタンジェントアーク</translation>
-    </message>
-    <message>
-        <source>Arc with angle</source>
-        <translation type="vanished">角度のアーク</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">半径:</translation>
-    </message>
-    <message>
-        <source>Radius of arc</source>
-        <translation type="vanished">アークの半径</translation>
-    </message>
-    <message>
-        <source>Pick radius form drawing</source>
-        <translation type="vanished">ピック半径形状図</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Angle of arc</source>
-        <translation type="vanished">アークの角度</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-    <message>
-        <source>Counter Clockwise</source>
-        <translation type="vanished">反時計回り</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">時計回り</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_PrintPreviewOptions</name>
-    <message>
-        <source>Print Preview Options</source>
-        <translation type="vanished">印刷プレビューオプション</translation>
-    </message>
-    <message>
-        <source>Landscape Orientation</source>
-        <translation type="vanished">景観オリエンテーション</translation>
-    </message>
-    <message>
-        <source>Drawing Settings</source>
-        <translation type="vanished">図面設定</translation>
-    </message>
-    <message>
-        <source>Scale:</source>
-        <translation type="vanished">スケール:</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;printed size : drawing size&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;printed size : 図面サイズ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Print Scale is locked to the current value&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;印刷倍率は現在の値に固定する&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>fixed</source>
-        <translation type="vanished">自動合わせ</translation>
-    </message>
-    <message>
-        <source>Toggle Black / White mode</source>
-        <translation type="vanished">白黒反転切り替え</translation>
-    </message>
-    <message>
-        <source>Landscape Orientation of paper</source>
-        <translation type="vanished">ペーパーの風景のオリエンテーション</translation>
-    </message>
-    <message>
-        <source>Portrait Orientation of paper</source>
-        <translation type="vanished">紙の肖像画のオリエンテーション</translation>
-    </message>
-    <message>
-        <source>Apply Print Scale to line width</source>
-        <translation type="vanished">プリントスケールをライン幅に適用</translation>
-    </message>
-    <message>
-        <source>Page in center of drawing</source>
-        <translation type="vanished">デッサンの中心のページ</translation>
-    </message>
-    <message>
-        <source>Zoom to Print Area</source>
-        <translation type="vanished">プリントエリアへのズーム</translation>
-    </message>
-    <message>
-        <source>Fit to 1 Page</source>
-        <translation type="vanished">1ページまで</translation>
-    </message>
-    <message>
-        <source>If enabled, paper space will include specified amount of pages organized in columns and rows</source>
-        <translation type="vanished">有効にすると、列と行に整理されたページが指定された量がペーパースペースに含まれます</translation>
-    </message>
-    <message>
-        <source>Tiled Print</source>
-        <translation type="vanished">タイルプリント</translation>
-    </message>
-    <message>
-        <source>Pages Rows::</source>
-        <translation type="vanished">ページの列::</translation>
-    </message>
-    <message>
-        <source>Amount of pages columns</source>
-        <translation type="vanished">ページ列の量</translation>
-    </message>
-    <message>
-        <source>Pages Columns:</source>
-        <translation type="vanished">ページ列:</translation>
-    </message>
-    <message>
-        <source>Amount of pages rows</source>
-        <translation type="vanished">ページの行数</translation>
-    </message>
-    <message>
-        <source>Calculate number of pages needed to contain the drawing</source>
-        <translation type="vanished">図面を含むために必要なページ数を計算する</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_RoundOptions</name>
-    <message>
-        <source>Round Options</source>
-        <translation type="vanished">丸み面取りオプション</translation>
-    </message>
-    <message>
-        <source>Check to trim both edges to the rounding</source>
-        <translation type="vanished">丸み面取りするコーナ線分をチェック</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">トリム</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">半径:</translation>
-    </message>
-    <message>
-        <source>Rounding radius</source>
-        <translation type="vanished">円形の半径</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">デッサンからの半径を選んで下さい</translation>
-    </message>
-</context>
-<context>
     <name>Ui_SnapDistOptions</name>
     <message>
         <location filename="../src/ui/action_options/snap/qg_snapdistoptions.ui" line="32"/>
         <source>Snap Distance Options</source>
-        <translation>中点スナップオプション</translation>
+        <translation>距離スナップオプション</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/snap/qg_snapdistoptions.ui" line="50"/>
@@ -56864,97 +50451,5 @@ Point: (%8 , %9)</source>
         <translation>等分割点の数</translation>
     </message>
 </context>
-<context>
-    <name>Ui_SplineOptions</name>
-    <message>
-        <source>Spline Options</source>
-        <translation type="vanished">スプラインオプション</translation>
-    </message>
-    <message>
-        <source>Degree:</source>
-        <translation type="vanished">度:</translation>
-    </message>
-    <message>
-        <source>Spline&apos;s degree used for approximation between points</source>
-        <translation type="vanished">点間の近似に使用されるスプラインの度</translation>
-    </message>
-    <message>
-        <source>If selected, closed spline is created</source>
-        <translation type="vanished">選択した場合、クローズドスプラインが作成されます</translation>
-    </message>
-    <message>
-        <source>Closed</source>
-        <translation type="vanished">閉じる</translation>
-    </message>
-    <message>
-        <source>Undo previous point</source>
-        <translation type="vanished">前のポイント</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">取り消し</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_TextOptions</name>
-    <message>
-        <source>Text Options</source>
-        <translation type="vanished">テキストオプション</translation>
-    </message>
-    <message>
-        <source>Text:</source>
-        <translation type="vanished">テキスト:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">角度:</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">回転角度</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">デッサンからのピックアングル</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_TrimAmountOptions</name>
-    <message>
-        <source>Trim Amount Options</source>
-        <translation type="vanished">調節量オプション</translation>
-    </message>
-    <message>
-        <source>Distance. Negative values for trimming, positive values for extending.</source>
-        <translation type="vanished">距離。負の値はトリミング、正の値は伸長。負の符号は最終的な総長さのトリミング時に無視される。</translation>
-    </message>
-    <message>
-        <source>Total</source>
-        <translation type="vanished">合計:</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">長さ:</translation>
-    </message>
-    <message>
-        <source>Distance. Negative values for trimming, positive values for extending. Negative sign is ignored when trimming to final total length.</source>
-        <translation type="vanished">距離。負の値はトリミング、正の値は伸長。負の符号は最終的な総長さのトリミング時に無視される。</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">図面から長さを選ぶ</translation>
-    </message>
-    <message>
-        <source>If checked, trim/extension is performed for both sides of line.</source>
-        <translation type="vanished">チェックすると、行の両側にトリム/拡張子が実行されます.</translation>
-    </message>
-    <message>
-        <source>Symmetric</source>
-        <translation type="vanished">シンメトリクス</translation>
-    </message>
-    <message>
-        <source>The input length is used as total length after trimming, instead of length increase</source>
-        <translation type="vanished">入力された値を全体の長さとする、増加はしない</translation>
-    </message>
-</context>
+
 </TS>

@@ -39,150 +39,11 @@
     </message>
 </context>
 <context>
-    <name>CustomToolbarCreator</name>
-    <message>
-        <source>Frame</source>
-        <translation type="obsolete">சட்டகம்</translation>
-    </message>
-    <message>
-        <source>&gt;</source>
-        <translation type="obsolete">&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;</source>
-        <translation type="obsolete">&lt;</translation>
-    </message>
-    <message>
-        <source>Save</source>
-        <translation type="obsolete">சேமி</translation>
-    </message>
-</context>
-<context>
-    <name>CustomWidgetCreator</name>
-    <message>
-        <source>Frame</source>
-        <translation type="obsolete">சட்டகம்</translation>
-    </message>
-    <message>
-        <source>Save</source>
-        <translation type="obsolete">சேமி</translation>
-    </message>
-</context>
-<context>
-    <name>DlgParabola</name>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">வடிவியல்</translation>
-    </message>
-    <message>
-        <source>Control Points</source>
-        <translation type="obsolete">கட்டுப்பாட்டு புள்ளிகள்</translation>
-    </message>
-</context>
-<context>
-    <name>DlgSplinePoints</name>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">வடிவியல்</translation>
-    </message>
-    <message>
-        <source>If selected, spline points are used</source>
-        <translation type="obsolete">தேர்ந்தெடுக்கப்பட்டால், ஸ்ப்லைன் புள்ளிகள் பயன்படுத்தப்படும்</translation>
-    </message>
-    <message>
-        <source>Spline Points</source>
-        <translation type="obsolete">ஸ்ப்லைன் புள்ளிகள்</translation>
-    </message>
-    <message>
-        <source>If selected, control points are used</source>
-        <translation type="obsolete">தேர்ந்தெடுக்கப்பட்டால், கட்டுப்பாட்டு புள்ளிகள் பயன்படுத்தப்படும்</translation>
-    </message>
-    <message>
-        <source>Control Points</source>
-        <translation type="obsolete">கட்டுப்பாட்டு புள்ளிகள்</translation>
-    </message>
-</context>
-<context>
     <name>LC_AbstractActionDrawLine</name>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_abstractactiondrawline.cpp" line="64"/>
         <source>Start point may set in distance or point state only</source>
         <translation>தொடக்க புள்ளியை தூரம் அல்லது புள்ளி நிலையில் மட்டுமே அமைக்க முடியும்</translation>
-    </message>
-</context>
-<context>
-    <name>LC_AbstractActionDrawRectangle</name>
-    <message>
-        <source>To be created:</source>
-        <translation type="vanished">உருவாக்க வேண்டியது:</translation>
-    </message>
-    <message>
-        <source>Rectangle</source>
-        <translation type="vanished">செவ்வகம்</translation>
-    </message>
-    <message>
-        <source>Width:</source>
-        <translation type="vanished">அகலம்:</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="vanished">உயரம்:</translation>
-    </message>
-    <message>
-        <source>Center:</source>
-        <translation type="vanished">நடுக்கம்:</translation>
-    </message>
-    <message>
-        <source>Invalid Angle</source>
-        <translation type="vanished">தவறான கோணம்</translation>
-    </message>
-    <message>
-        <source>Invalid radius</source>
-        <translation type="vanished">தவறான ஆரம்</translation>
-    </message>
-    <message>
-        <source>Invalid value</source>
-        <translation type="vanished">தவறான மதிப்பு</translation>
-    </message>
-    <message>
-        <source>Specify insertion point</source>
-        <translation type="vanished">செருகும் புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify angle</source>
-        <translation type="vanished">கோணத்தை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify size (width, height)</source>
-        <translation type="vanished">அளவை குறிப்பிடவும் (அகலம், உயரம்)</translation>
-    </message>
-    <message>
-        <source>Specify corners type
-[str|round|bevels]</source>
-        <translation type="vanished">மூலைகளின் வகையை குறிப்பிடவும்
-[நேரான|வளைவு|சாய்வு]</translation>
-    </message>
-    <message>
-        <source>Specify corner bevel length (x,y)</source>
-        <translation type="vanished">மூலை சாய்வு நீளத்தை குறிப்பிடவும் (x,y)</translation>
-    </message>
-    <message>
-        <source>Specify corner radius</source>
-        <translation type="vanished">மூலை ஆரத்தை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify edges mode
-[both|hor|vert]</source>
-        <translation type="vanished">விளிம்பு பயன்முறையை குறிப்பிடவும்
-[இரண்டும்|கிடைமட்ட|செங்குத்து]</translation>
     </message>
 </context>
 <context>
@@ -194,8 +55,13 @@
     </message>
     <message>
         <location filename="../src/actions/drawing/lc_abstractactionwithpreview.cpp" line="652"/>
+        <source> is not divided as it is part of another entity.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/lc_abstractactionwithpreview.cpp" line="652"/>
         <source> is not divided as it is part of polyline. Expand polyline first.</source>
-        <translation>பலகோட்டின் பகுதியாக இருப்பதால் பிரிக்க முடியாது. முதலில் பலகோட்டை விரிவாக்கவும்.</translation>
+        <translation> பாலிலைனின் பகுதியாக இருப்பதால் பிரிக்க முடியாது. முதலில் பாலிலைனை விரிவாக்கவும்.</translation>
     </message>
 </context>
 <context>
@@ -302,7 +168,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_block_explode.cpp" line="63"/>
         <source>Select and explode</source>
-        <translation type="unfinished">தேர்ந்தெடுத்து வெடிக்கவும்</translation>
+        <translation type="unfinished">தேர்ந்தெடுத்து கூறுகளாகப் பிரிக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -325,7 +191,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actioncircledimbase.cpp" line="215"/>
         <source>Free angle</source>
-        <translation>சுதந்திர கோணம்</translation>
+        <translation>கட்டற்ற கோணம்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actioncircledimbase.cpp" line="218"/>
@@ -356,12 +222,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimlinearbase.cpp" line="310"/>
         <source>Specify first extension line origin</source>
-        <translation>முதல் நீட்டிப்புக் கோட்டின் தோற்றத்தை குறிப்பிடவும்</translation>
+        <translation>முதல் நீட்டிப்புக் கோட்டின் தொடக்கப் புள்ளியைக் குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimlinearbase.cpp" line="300"/>
         <source>Specify second extension line origin</source>
-        <translation>இரண்டாவது நீட்டிப்புக் கோட்டின் தோற்றத்தை குறிப்பிடவும்</translation>
+        <translation>இரண்டாவது நீட்டிப்புக் கோட்டின் தொடக்கப் புள்ளியைக் குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimlinearbase.cpp" line="304"/>
@@ -371,7 +237,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimlinearbase.cpp" line="304"/>
         <source>Snap to Adjacent Dim</source>
-        <translation>அருகிலுள்ள பரிமாணத்திற்கு ஒட்டு</translation>
+        <translation>அருகிலுள்ள பரிமாணத்திற்கு ஸ்னாப் செய்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimlinearbase.cpp" line="319"/>
@@ -394,12 +260,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinate.cpp" line="211"/>
         <source>Specify leader end point</source>
-        <translation>முன்னோடி முடிவுப் புள்ளியை குறிப்பிடவும்</translation>
+        <translation>லீடர் முடிவுப் புள்ளியைக் குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinate.cpp" line="211"/>
         <source>Change Ordinate</source>
-        <translation>ஒருங்கிணைப்பை மாற்றவும்</translation>
+        <translation>ஆர்டினேட்டை மாற்றவும்</translation>
     </message>
 </context>
 <context>
@@ -426,73 +292,6 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimstyleapply.cpp" line="167"/>
         <source>Do not apply style override</source>
         <translation>பாணி மேலெழுதலை பயன்படுத்த வேண்டாம்</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawArc2POptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">படிவம்</translation>
-    </message>
-    <message>
-        <source>Height of the arc (the distanсe between chord and top arc point)</source>
-        <translation type="vanished">வளைவின் உயரம் (கோடு மற்றும் மேல் வளைவு புள்ளிக்கு இடையிலான தூரம்)</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="vanished">உயரம்:</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">எதிர்திசை</translation>
-    </message>
-    <message>
-        <source>Pick angle from the drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Radius of arc</source>
-        <translation type="vanished">வளைவின் ஆரம்</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">ஆரம்:</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">சுற்றுமுகம்</translation>
-    </message>
-    <message>
-        <source>Central angle of the arc</source>
-        <translation type="vanished">வளைவின் மையக் கோணம்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Length of the arc</source>
-        <translation type="vanished">வளைவின் நீளம்</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">நீளம்:</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து ஆரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick height from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து உயரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து நீளத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -590,7 +389,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="75"/>
         <source>Invalid arc data.</source>
-        <translation type="unfinished">தவறான ஆர்க் தரவு.</translation>
+        <translation type="unfinished">தவறான வளைவு தரவு.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="233"/>
@@ -652,7 +451,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="549"/>
         <source>Specify end angle or [angle/chordlen]</source>
-        <translation type="unfinished">இறுதி கோணம் அல்லது [கோணம்/ஆர்க் நீளம்] ஆகியவற்றைக் குறிப்பிடவும்</translation>
+        <translation type="unfinished">இறுதி கோணம் அல்லது [கோணம்/நாண்நீளம்] ஆகியவற்றைக் குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="549"/>
@@ -668,12 +467,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="555"/>
         <source>Specify chord length (negative for alt point):</source>
-        <translation type="unfinished">ஆர்க் நீளத்தைக் குறிப்பிடவும் (மாற்று புள்ளிக்கு எதிர்மறையாக இருக்க வேண்டும்):</translation>
+        <translation type="unfinished">நாண் நீளத்தைக் குறிப்பிடவும் (மாற்றுப் புள்ளிக்கு எதிர்மறை):</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="555"/>
         <source>Use alternative arc point</source>
-        <translation type="unfinished">மாற்று ஆர்க் புள்ளியைப் பயன்படுத்தவும்</translation>
+        <translation type="unfinished">மாற்று வளைவுப் புள்ளியைப் பயன்படுத்தவும்</translation>
     </message>
 </context>
 <context>
@@ -681,7 +480,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_tangential.cpp" line="292"/>
         <source>Specify base entity</source>
-        <translation type="unfinished">அடிப்படை உருப்படியை குறிப்பிடவும்</translation>
+        <translation type="unfinished">அடிப்படை பொருளை குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_tangential.cpp" line="296"/>
@@ -691,7 +490,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_tangential.cpp" line="296"/>
         <source>Alternate arc</source>
-        <translation type="unfinished">மாற்று வில்</translation>
+        <translation type="unfinished">மாற்று வளைவு</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_tangential.cpp" line="299"/>
@@ -701,15 +500,11 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_tangential.cpp" line="299"/>
         <source>Alternate Arc</source>
-        <translation type="unfinished">மாற்று வில்</translation>
+        <translation type="unfinished">மாற்று வளைவு</translation>
     </message>
 </context>
 <context>
     <name>LC_ActionDrawBoundingBox</name>
-    <message>
-        <source>Select entities for bounding box (Enter to complete)</source>
-        <translation type="vanished">வரம்பு பெட்டிக்கான பொருட்களைத் தேர்ந்தெடுக்கவும் (முடிக்க Enter அழுத்தவும்)</translation>
-    </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_bounding_box.cpp" line="162"/>
         <source>Select entities for bounding box</source>
@@ -728,7 +523,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_bounding_box.cpp" line="98"/>
         <source>Note: Bounding box was created for world coordinate system.</source>
-        <translation>குறிப்பு: உலக ஒருங்கிணைப்பு அமைப்பிற்காக வரம்பு பெட்டி உருவாக்கப்பட்டது.</translation>
+        <translation>குறிப்பு: உலக ஆயத்தொலைவு அமைப்பிற்காக வரம்பு பெட்டி உருவாக்கப்பட்டது.</translation>
     </message>
 </context>
 <context>
@@ -765,31 +560,6 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_center_mark.cpp" line="397"/>
         <source>Select circle, arc or ellipse</source>
         <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawCircle2PR</name>
-    <message>
-        <source>radius=%1 is too small for points selected
-distance between points=%2 is larger than diameter=%3</source>
-        <translation type="vanished">ஆரம்=%1 தேர்ந்தெடுக்கப்பட்ட புள்ளிகளுக்கு மிகச் சிறியது
-புள்ளிகளுக்கிடையிலான தூரம்=%2 விட்டத்தை விட பெரியது=%3</translation>
-    </message>
-    <message>
-        <source>Select from two possible circle centers</source>
-        <translation type="vanished">இரண்டு சாத்தியமான வட்ட மையங்களிலிருந்து தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">முதல் புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">இரண்டாவது புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Select circle center</source>
-        <translation type="vanished">வட்ட மையத்தைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -973,7 +743,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_tangental_2entities_1point.cpp" line="341"/>
         <source>Specify the another line/arc/circle</source>
-        <translation type="unfinished">மற்றொரு கோடு/வில்/வட்டத்தைக் குறிப்பிடவும்</translation>
+        <translation type="unfinished">மற்றொரு கோடு/வளைவு/வட்டத்தைக் குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_tangental_2entities_1point.cpp" line="344"/>
@@ -1038,13 +808,6 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
 </context>
 <context>
-    <name>LC_ActionDrawCross</name>
-    <message>
-        <source>Select circle, arc or ellipse</source>
-        <translation type="vanished">வட்டம், வளைவு அல்லது நீள்வட்டத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
     <name>LC_ActionDrawDimBaseline</name>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="416"/>
@@ -1059,7 +822,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="419"/>
         <source>Specify second extension line origin</source>
-        <translation>இரண்டாவது நீட்டிப்புக் கோட்டின் தோற்றத்தை குறிப்பிடவும்</translation>
+        <translation>இரண்டாவது நீட்டிப்புக் கோட்டின் தொடக்கப் புள்ளியைக் குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="419"/>
@@ -1074,7 +837,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="422"/>
         <source>Snap to Adjacent Dim</source>
-        <translation>அருகிலுள்ள பரிமாணத்திற்கு ஒட்டு</translation>
+        <translation>அருகிலுள்ள பரிமாணத்திற்கு ஸ்னாப் செய்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="425"/>
@@ -1088,10 +851,6 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/curve/lc_actiondrawdual.cpp" line="63"/>
         <source>Select Center</source>
         <translation>மையத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>No center specified.</source>
-        <translation type="vanished">மையம் குறிப்பிடப்படவில்லை.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/curve/lc_actiondrawdual.cpp" line="68"/>
@@ -1292,7 +1051,7 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="502"/>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="505"/>
         <source>line</source>
-        <translation type="unfinished">வரி</translation>
+        <translation type="unfinished">கோடு</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="406"/>
@@ -1311,7 +1070,7 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="502"/>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="505"/>
         <source>free</source>
-        <translation type="unfinished">இலவசம்</translation>
+        <translation type="unfinished">கட்டற்ற</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_angle.cpp" line="488"/>
@@ -1367,7 +1126,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="149"/>
         <source> entities will be created</source>
-        <translation type="unfinished">உருவாக்கப்படும் கூறுகள்</translation>
+        <translation type="unfinished"> உருவாக்கப்படும் பொருள்கள்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="232"/>
@@ -1394,12 +1153,84 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="288"/>
         <source>Enter bisector length:</source>
-        <translation type="unfinished">இருசமக் கோட்டின் நீளத்தை உள்ளிடவும்:</translation>
+        <translation type="unfinished">இருசமவெட்டியின் நீளத்தை உள்ளிடவும்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_bisector.cpp" line="291"/>
         <source>Enter number of bisectors:</source>
-        <translation type="unfinished">இருசமக் கோடுகளின் எண்ணிக்கையை உள்ளிடவும்:</translation>
+        <translation type="unfinished">இருசமவெட்டிகளின் எண்ணிக்கையை உள்ளிடவும்:</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawLineDirect</name>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="350"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="510"/>
+        <source>Cannot open: draw at least one wall segment first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="371"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="551"/>
+        <source>Cannot place window: draw at least one wall segment first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="390"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="716"/>
+        <source>Cannot place door: draw at least one wall segment first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation type="unfinished">பின்வாங்க முடியாது: வரலாற்றின் தொடக்கம் அடைந்தது</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
+        <source>Specify first point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
+        <source>Specify next point or type distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="797"/>
+        <source>Type opening width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="800"/>
+        <source>Click to choose marker side</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="803"/>
+        <source>Type window width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="806"/>
+        <source>Click to choose window direction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="809"/>
+        <source>Type door width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="812"/>
+        <source>Move to the swing side and desired hinge, then click</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
+        <source>Click near hinge end</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1428,7 +1259,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel.cpp" line="130"/>
         <source> entities will be created</source>
-        <translation type="unfinished">உருவாக்கப்படும் கூறுகள்</translation>
+        <translation type="unfinished"> உருவாக்கப்படும் பொருள்கள்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel.cpp" line="156"/>
@@ -1457,7 +1288,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel_through.cpp" line="128"/>
         <source> entities will be created</source>
-        <translation type="unfinished">உருவாக்கப்படும் கூறுகள்</translation>
+        <translation type="unfinished"> உருவாக்கப்படும் பொருள்கள்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel_through.cpp" line="193"/>
@@ -1483,154 +1314,6 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel_through.cpp" line="234"/>
         <source>Not a valid expression</source>
         <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePoints</name>
-    <message>
-        <source>Specify First Point</source>
-        <translation type="vanished">முதல் புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify Second Point
-or [number|x|y|angle|p|edges|distance]</source>
-        <translation type="vanished">இரண்டாவது புள்ளியை குறிப்பிடவும்
-அல்லது [எண்|x|y|கோணம்|p|விளிம்புகள்|தூரம்]</translation>
-    </message>
-    <message>
-        <source>Specify Second Point
-or [number]</source>
-        <translation type="vanished">இரண்டாவது புள்ளியை குறிப்பிடவும்
-அல்லது [எண்]</translation>
-    </message>
-    <message>
-        <source>Specify line direction
-[x|y|angle|p|distance]</source>
-        <translation type="vanished">கோட்டின் திசையை குறிப்பிடவும்
-[x|y|கோணம்|p|தூரம்]</translation>
-    </message>
-    <message>
-        <source>Specify line direction angle
-or [x|y|p|number|edges|distance]</source>
-        <translation type="vanished">கோட்டின் திசை கோணத்தை குறிப்பிடவும்
-அல்லது [x|y|p|எண்|விளிம்புகள்|தூரம்]</translation>
-    </message>
-    <message>
-        <source>Specify edge points mode
-[none|start|end|both|distance]</source>
-        <translation type="vanished">விளிம்பு புள்ளிகள் பயன்முறையை குறிப்பிடவும்
-[எதுவுமில்லை|தொடக்க|முடிவு|இரண்டும்|தூரம்]</translation>
-    </message>
-    <message>
-        <source>Specify fixed distance between points
-or[x|y|p|number|edges]</source>
-        <translation type="vanished">புள்ளிகளுக்கிடையே நிலையான தூரத்தை குறிப்பிடவும்
-அல்லது[x|y|p|எண்|விளிம்புகள்]</translation>
-    </message>
-    <message>
-        <source>Specify distance (%1)
-or [%2]</source>
-        <translation type="vanished">தூரத்தை குறிப்பிடவும் (%1)
-அல்லது [%2]</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="vanished">X</translation>
-    </message>
-    <message>
-        <source>Back</source>
-        <translation type="vanished">பின்வாங்கு</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="vanished">Y</translation>
-    </message>
-    <message>
-        <source>Specify  distance (angle %1 deg)
-or [%2]</source>
-        <translation type="vanished">தூரத்தை குறிப்பிடவும் (கோணம் %1 பாகை)
-அல்லது [%2]</translation>
-    </message>
-    <message>
-        <source>Specify points count</source>
-        <translation type="vanished">புள்ளிகளின் எண்ணிக்கையை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePolygon4</name>
-    <message>
-        <source>Specify second corner</source>
-        <translation type="vanished">இரண்டாவது மூலையை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify second tangent</source>
-        <translation type="vanished">இரண்டாவது தொடுகோட்டை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify first corner</source>
-        <translation type="vanished">முதல் மூலையை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify first tangent</source>
-        <translation type="vanished">முதல் தொடுகோட்டை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePolygonBase</name>
-    <message>
-        <source>Not a valid number. Try 1..9999</source>
-        <translation type="vanished">செல்லுபடியாகும் எண் அல்ல. 1..9999 ஐ முயற்சிக்கவும்</translation>
-    </message>
-    <message>
-        <source>Invalid value of rounding radius</source>
-        <translation type="vanished">வட்டமாக்கல் ஆரத்தின் தவறான மதிப்பு</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லுபடியாகும் வெளிப்பாடு அல்ல</translation>
-    </message>
-    <message>
-        <source>Enter number:</source>
-        <translation type="vanished">எண்ணை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Enter rounding radius:</source>
-        <translation type="vanished">வட்டமாக்கல் ஆரத்தை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Specify center</source>
-        <translation type="vanished">மையத்தை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>To be created:</source>
-        <translation type="vanished">உருவாக்க வேண்டியது:</translation>
-    </message>
-    <message>
-        <source>Center:</source>
-        <translation type="vanished">மையம்:</translation>
-    </message>
-    <message>
-        <source>Start angle:</source>
-        <translation type="vanished">தொடக்க கோணம்:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">ஆரம்:</translation>
-    </message>
-    <message>
-        <source>Radius Inner:</source>
-        <translation type="vanished">உள் ஆரம்:</translation>
-    </message>
-    <message>
-        <source>Polygon</source>
-        <translation type="vanished">பலகோணம்</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePolygonCenTan</name>
-    <message>
-        <source>Specify a tangent</source>
-        <translation type="vanished">ஒரு தொடுகோட்டை குறிப்பிடவும்</translation>
     </message>
 </context>
 <context>
@@ -1696,7 +1379,7 @@ or [%2]</source>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="180"/>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="400"/>
         <source>line</source>
-        <translation type="unfinished">வரி</translation>
+        <translation type="unfinished">கோடு</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="184"/>
@@ -1720,7 +1403,7 @@ or [%2]</source>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="196"/>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="400"/>
         <source>free</source>
-        <translation type="unfinished">இலவசம்</translation>
+        <translation type="unfinished">கட்டற்ற</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_line_radiant.cpp" line="214"/>
@@ -1877,29 +1560,6 @@ or [%2]</source>
     </message>
 </context>
 <context>
-    <name>LC_ActionDrawMidLine</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லுபடியாகும் வெளிப்பாடு அல்ல</translation>
-    </message>
-    <message>
-        <source>Select first entity</source>
-        <translation type="vanished">முதல் பொருளைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Select second entity</source>
-        <translation type="vanished">இரண்டாவது பொருளைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Alternate endpoints</source>
-        <translation type="vanished">மாற்று முனைகள்</translation>
-    </message>
-    <message>
-        <source>Enter offset value</source>
-        <translation type="vanished">விலக்கல் மதிப்பை உள்ளிடவும்</translation>
-    </message>
-</context>
-<context>
     <name>LC_ActionDrawParabola4Points</name>
     <message>
         <location filename="../src/actions/drawing/draw/curve/lc_actiondrawparabola4points.cpp" line="190"/>
@@ -2021,7 +1681,7 @@ or [%2]</source>
         <source>Specify Second Point
 or [number|x|y|angle|p|edges|distance]</source>
         <translation type="unfinished">இரண்டாவது புள்ளியை குறிப்பிடவும்
-அல்லது [எண்|x|y|கோணம்|p|விளிம்புகள்|தூரம்]</translation>
+அல்லது [number|x|y|கோணம்|p|edges|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="586"/>
@@ -2035,28 +1695,28 @@ or [number]</source>
         <source>Specify line direction
 [x|y|angle|p|distance]</source>
         <translation type="unfinished">கோட்டின் திசையை குறிப்பிடவும்
-[x|y|கோணம்|p|தூரம்]</translation>
+[x|y|கோணம்|p|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="593"/>
         <source>Specify line direction angle
 or [x|y|p|number|edges|distance]</source>
         <translation type="unfinished">கோட்டின் திசை கோணத்தை குறிப்பிடவும்
-அல்லது [x|y|p|எண்|விளிம்புகள்|தூரம்]</translation>
+அல்லது [x|y|p|number|edges|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="596"/>
         <source>Specify edge points mode
 [none|start|end|both|distance]</source>
         <translation type="unfinished">விளிம்பு புள்ளிகள் பயன்முறையை குறிப்பிடவும்
-[எதுவுமில்லை|தொடக்க|முடிவு|இரண்டும்|தூரம்]</translation>
+[none|start|end|both|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="599"/>
         <source>Specify fixed distance between points
-or[x|y|p|number|edges]</source>
-        <translation type="unfinished">புள்ளிகளுக்கிடையே நிலையான தூரத்தை குறிப்பிடவும்
-அல்லது[x|y|p|எண்|விளிம்புகள்]</translation>
+or [x|y|p|number|edges]</source>
+        <translation type="unfinished">புள்ளிகளுக்கு இடையிலான நிலையான தூரத்தை குறிப்பிடவும்
+அல்லது [x|y|p|number|edges]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="610"/>
@@ -2085,10 +1745,9 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="620"/>
-        <source>Specify  distance (angle %1 deg)
+        <source>Specify distance (angle %1 deg)
 or [%2]</source>
-        <translation type="unfinished">தூரத்தை குறிப்பிடவும் (கோணம் %1 பாகை)
-அல்லது [%2]</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="625"/>
@@ -2226,7 +1885,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="821"/>
         <source>Cannot close sequence of lines: Not enough entities defined yet.</source>
-        <translation type="unfinished">கோடுகளின் வரிசையை முடிக்க முடியவில்லை: போதுமான கூறுகள் இன்னும் வரையறுக்கப்படவில்லை.</translation>
+        <translation type="unfinished">கோடுகளின் வரிசையை முடிக்க முடியவில்லை: போதுமான பொருள்கள் இன்னும் வரையறுக்கப்படவில்லை.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="844"/>
@@ -2248,13 +1907,13 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_1point.cpp" line="396"/>
-        <source>Specify size (width, height))</source>
-        <translation>அளவை குறிப்பிடவும் (அகலம், உயரம்))</translation>
+        <source>Specify size (width, height)</source>
+        <translation type="unfinished">அளவை குறிப்பிடவும் (அகலம், உயரம்)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_1point.cpp" line="399"/>
         <source>Specify reference point [topl|top|topr|left|middle|right|bottoml|bottom|bottomr]</source>
-        <translation>குறிப்பு புள்ளியை குறிப்பிடவும் [மேல் இடது|மேல்|மேல் வலது|இடது|நடு|வலது|கீழ் இடது|கீழ்|கீழ் வலது]</translation>
+        <translation>குறிப்பு புள்ளியை குறிப்பிடவும் [topl|top|topr|left|middle|right|bottoml|bottom|bottomr]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_1point.cpp" line="402"/>
@@ -2282,12 +1941,12 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_2points.cpp" line="310"/>
         <source>Specify point 1 snap [corner|mid-vert|mid-hor|middle]</source>
-        <translation>புள்ளி 1 ஒட்டை குறிப்பிடவும் [மூலை|நடு செங்குத்து|நடு கிடைமட்ட|நடு]</translation>
+        <translation>புள்ளி 1 ஸ்னாப்பை குறிப்பிடவும் [corner|mid-vert|mid-hor|middle]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_2points.cpp" line="313"/>
         <source>Specify point 2 snap [corner|mid-vert|mid-hor|middle]</source>
-        <translation>புள்ளி 2 ஒட்டை குறிப்பிடவும் [மூலை|நடு செங்குத்து|நடு கிடைமட்ட|நடு]</translation>
+        <translation>புள்ளி 2 ஸ்னாப்பை குறிப்பிடவும் [corner|mid-vert|mid-hor|middle]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_2points.cpp" line="316"/>
@@ -2320,8 +1979,8 @@ or [%2]</source>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_3points.cpp" line="622"/>
-        <source>Specify start point)</source>
-        <translation>தொடக்க புள்ளியை குறிப்பிடவும்)</translation>
+        <source>Specify start point</source>
+        <translation type="unfinished">தொடக்க புள்ளியைக் குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_3points.cpp" line="625"/>
@@ -2406,7 +2065,7 @@ or [%2]</source>
         <source>Specify corners type
 [str|round|bevels]</source>
         <translation type="unfinished">மூலைகளின் வகையை குறிப்பிடவும்
-[நேரான|வளைவு|சாய்வு]</translation>
+[str|round|bevels]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_abstract.cpp" line="452"/>
@@ -2423,7 +2082,7 @@ or [%2]</source>
         <source>Specify edges mode
 [both|hor|vert]</source>
         <translation type="unfinished">விளிம்பு பயன்முறையை குறிப்பிடவும்
-[இரண்டும்|கிடைமட்ட|செங்குத்து]</translation>
+[both|hor|vert]</translation>
     </message>
 </context>
 <context>
@@ -2457,6 +2116,11 @@ or [%2]</source>
 <context>
     <name>LC_ActionDrawSpline</name>
     <message>
+        <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="150"/>
+        <source>Cannot finalize spline: at least %1 control points required.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="240"/>
         <source>Specify first control point</source>
         <translation type="unfinished"></translation>
@@ -2469,6 +2133,11 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="255"/>
         <source>Specify next control point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="273"/>
+        <source>Cannot close spline: at least %1 control points required.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2613,7 +2282,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="338"/>
         <source>Zoom &amp;Panning</source>
-        <translation>பெரிதாக்கம் &amp;பன்னிங்</translation>
+        <translation>பார்வையை &amp;நகர்த்து</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="246"/>
@@ -2699,7 +2368,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="213"/>
         <source>Bisector</source>
-        <translation>இருபாகுப் பிரிப்பி</translation>
+        <translation>இருசமவெட்டி</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="214"/>
@@ -2724,7 +2393,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="218"/>
         <source>Relative angle</source>
-        <translation>உறவு கோணம்</translation>
+        <translation>சார்பு கோணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="193"/>
@@ -2875,12 +2544,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="299"/>
         <source>&amp;Append spline point</source>
-        <translation>&amp;பிணைப்பு புள்ளியை இணைக்கவும்</translation>
+        <translation>&amp;ஸ்ப்லைன் புள்ளியை இணைக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="301"/>
         <source>&amp;Insert spline points</source>
-        <translation>&amp;பிணைப்பு புள்ளிகளைச் செருகவும்</translation>
+        <translation>&amp;ஸ்ப்லைன் புள்ளிகளைச் செருகவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="312"/>
@@ -2915,17 +2584,17 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="297"/>
         <source>&amp;Spline</source>
-        <translation>&amp;பிணைப்பு</translation>
+        <translation>&amp;ஸ்ப்லைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="298"/>
         <source>&amp;Spline through points</source>
-        <translation>&amp;புள்ளிகள் வழியாக பிணைப்பு</translation>
+        <translation>&amp;புள்ளிகள் வழியாக ஸ்ப்லைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="323"/>
         <source>&amp;Polyline</source>
-        <translation>&amp;பலகோடு</translation>
+        <translation>&amp;பாலிலைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="324"/>
@@ -2955,12 +2624,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="329"/>
         <source>Create &amp;Equidistant Polylines</source>
-        <translation>&amp;சமதூர பலகோடுகளை உருவாக்கவும்</translation>
+        <translation>&amp;சமதூர பாலிலைன்களை உருவாக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="331"/>
         <source>Polyline Arcs to Chords</source>
-        <translation>பலகோடு வளைவுகளை நாண்களாக</translation>
+        <translation>பாலிலைன் வளைவுகளை நாண்களாக</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="339"/>
@@ -3015,12 +2684,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="357"/>
         <source>&amp;Leader</source>
-        <translation>&amp;முன்னோடி</translation>
+        <translation>&amp;லீடர்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="378"/>
         <source>&amp;Attributes</source>
-        <translation>&amp;பண்புகள்</translation>
+        <translation>&amp;பண்புக்கூறுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="379"/>
@@ -3173,6 +2842,11 @@ or [%2]</source>
         <translation>அச்சு முன்&amp;பார்வை</translation>
     </message>
     <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="683"/>
+        <source>Open Legacy LibreCAD DXF (UTF-8)...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="693"/>
         <source>Left Dock Area</source>
         <translation type="unfinished"></translation>
@@ -3315,12 +2989,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="395"/>
         <source>&amp;Fillet</source>
-        <translation>&amp;வளைவு</translation>
+        <translation>&amp;ஃபில்லெட்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="396"/>
         <source>&amp;Explode Text into Letters</source>
-        <translation>&amp;உரையை எழுத்துக்களாக வெடிக்கச் செய்</translation>
+        <translation>&amp;உரையை எழுத்துக்களாகப் பிரி</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="583"/>
@@ -3455,17 +3129,17 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="300"/>
         <source>&amp;Remove spline points</source>
-        <translation>&amp;பிணைப்பு புள்ளிகளை நீக்கு</translation>
+        <translation>&amp;ஸ்ப்லைன் புள்ளிகளை நீக்கு</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="302"/>
         <source>&amp;Explode spline to lines</source>
-        <translation>&amp;பிணைப்பை கோடுகளாக வெடிக்கச் செய்</translation>
+        <translation>&amp;ஸ்ப்லைனை கோடுகளாகப் பிரி</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="303"/>
         <source>&amp;Spline from polyline</source>
-        <translation>&amp;பலகோட்டிலிருந்து பிணைப்பு</translation>
+        <translation>&amp;பாலிலைனிலிருந்து ஸ்ப்லைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="304"/>
@@ -3485,12 +3159,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="330"/>
         <source>Polyline from Existing &amp;Segments</source>
-        <translation>இருக்கும் &amp;பகுதிகளிலிருந்து பலகோடு</translation>
+        <translation>இருக்கும் &amp;பகுதிகளிலிருந்து பாலிலைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="332"/>
         <source>Polyline Change Segment Type</source>
-        <translation>பலகோடு பகுதி வகையை மாற்று</translation>
+        <translation>பாலிலைன் பகுதி வகையை மாற்று</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="343"/>
@@ -3586,7 +3260,7 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="78"/>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="430"/>
         <source>Snap</source>
-        <translation>ஒட்டு</translation>
+        <translation>ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="57"/>
@@ -3621,12 +3295,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="60"/>
         <source>Spline</source>
-        <translation>பிணைப்பு</translation>
+        <translation>ஸ்ப்லைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="60"/>
         <source>Spline drawing commands</source>
-        <translation>பிணைப்பு வரைதல் கட்டளைகள்</translation>
+        <translation>ஸ்ப்லைன் வரைதல் கட்டளைகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="61"/>
@@ -3752,22 +3426,22 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="73"/>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="73"/>
         <source>Relative Zero</source>
-        <translation>உறவு பூஜ்யம்</translation>
+        <translation>சார்பு பூஜ்ஜியம்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="74"/>
         <source>Polyline</source>
-        <translation>பலகோடு</translation>
+        <translation>பாலிலைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="74"/>
         <source>Polyline drawing commands</source>
-        <translation>பலகோடு வரைதல் கட்டளைகள்</translation>
+        <translation>பாலிலைன் வரைதல் கட்டளைகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="75"/>
         <source>PenTB</source>
-        <translation>பேனாTB</translation>
+        <translation>பேனா கருவிப்பட்டை</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="75"/>
@@ -3782,7 +3456,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="76"/>
         <source>Snap restrictions</source>
-        <translation>ஒட்டு கட்டுப்பாடுகள்</translation>
+        <translation>ஸ்னாப் கட்டுப்பாடுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="77"/>
@@ -3797,17 +3471,17 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="78"/>
         <source>Snapping operations</source>
-        <translation>ஒட்டு செயல்பாடுகள்</translation>
+        <translation>ஸ்னாப் செயல்பாடுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="79"/>
         <source>Snap Extras</source>
-        <translation>கூடுதல் ஒட்டுகள்</translation>
+        <translation>கூடுதல் ஸ்னாப்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="79"/>
         <source>Additional Snaps</source>
-        <translation>கூடுதல் ஒட்டுகள்</translation>
+        <translation>கூடுதல் ஸ்னாப்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="80"/>
@@ -3926,6 +3600,11 @@ or [%2]</source>
         <translation>பொருளின் அடுக்கு அச்சிடுதலை மாற்று</translation>
     </message>
     <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="222"/>
+        <source>Draw Fast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="225"/>
         <source>Centerline</source>
         <translation>மையக்கோடு</translation>
@@ -3983,17 +3662,17 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="360"/>
         <source>&amp;Ordinate</source>
-        <translation>&amp;ஒருங்கிணைப்பு</translation>
+        <translation>&amp;ஆர்டினேட்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="361"/>
         <source>Select Ordinates by base</source>
-        <translation>அடிப்படையால் ஒருங்கிணைப்புகளைத் தேர்ந்தெடு</translation>
+        <translation>அடிப்படையால் ஆர்டினேட் பரிமாணங்களைத் தேர்ந்தெடு</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="362"/>
         <source>Ordinates Re-base</source>
-        <translation>ஒருங்கிணைப்புகளை மீட்டமை</translation>
+        <translation>ஆர்டினேட் அடிப்படையை மாற்று</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="363"/>
@@ -4013,7 +3692,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="431"/>
         <source>Relative</source>
-        <translation>உறவு</translation>
+        <translation>சார்பு</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="432"/>
@@ -4021,43 +3700,39 @@ or [%2]</source>
         <translation>தூண்டல்</translation>
     </message>
     <message>
-        <source>Snap on grid</source>
-        <translation type="vanished">கட்டத்தில் ஒட்டு</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="449"/>
         <source>Snap Middle Manual</source>
-        <translation>நடு ஒட்டு கைமுறை</translation>
+        <translation>நடு ஸ்னாப் (கைமுறை)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="455"/>
         <source>Snap on Endpoints</source>
-        <translation>முனைகளில் ஒட்டு</translation>
+        <translation>முனைப் புள்ளிகளில் ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="456"/>
         <source>Snap on Entity</source>
-        <translation>உருவில் பொருத்து</translation>
+        <translation>பொருளில் ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="457"/>
         <source>Snap Center</source>
-        <translation>மையத்தில் பொருத்து</translation>
+        <translation>மையத்தில் ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="458"/>
         <source>Snap Middle</source>
-        <translation>நடுவில் பொருத்து</translation>
+        <translation>நடுவில் ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="459"/>
         <source>Snap Distance</source>
-        <translation>தூரத்தில் பொருத்து</translation>
+        <translation>தூரத்தில் ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="460"/>
         <source>Snap Intersection</source>
-        <translation>வெட்டும் புள்ளியில் பொருத்து</translation>
+        <translation>வெட்டுப்புள்ளியில் ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="525"/>
@@ -4127,7 +3802,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="566"/>
         <source>Free Snap</source>
-        <translation>இலவச ஸ்னாப்</translation>
+        <translation>கட்டற்ற ஸ்னாப்</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="568"/>
+        <source>Polar Snap</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="582"/>
@@ -4157,7 +3837,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="590"/>
         <source>Collect &amp;Coordinates</source>
-        <translation>ஒருங்கிணைப்புகளை சேகரிக்கவும்</translation>
+        <translation>&amp;ஆயத்தொலைவுகளைச் சேகரிக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="591"/>
@@ -4177,7 +3857,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="607"/>
         <source>&amp;Orthogonal Grid</source>
-        <translation>&amp;செங்குத்து கட்டம்</translation>
+        <translation>&amp;செங்கோணக் கட்டம்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="608"/>
@@ -4272,7 +3952,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="397"/>
         <source>Ex&amp;plode</source>
-        <translation>&amp;விரிவுபடுத்து</translation>
+        <translation>&amp;கூறுகளாகப் பிரி</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="654"/>
@@ -4290,11 +3970,6 @@ or [%2]</source>
         <translation>எல்லாவற்றையும் நீக்கு</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="910"/>
-        <source>Ctrl+K</source>
-        <translation>Ctrl+K</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="745"/>
         <source>Invert Selection</source>
         <translation>தேர்வை மாற்றுக</translation>
@@ -4307,12 +3982,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="720"/>
         <source>Zoom &amp;In</source>
-        <translation>அதிகப்படுத்து</translation>
+        <translation>&amp;பெரிதாக்கு</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="721"/>
         <source>Zoom &amp;Out</source>
-        <translation>குறைத்து</translation>
+        <translation>&amp;சிறிதாக்கு</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="722"/>
@@ -4382,7 +4057,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="677"/>
         <source>&amp;Block</source>
-        <translation>தடு</translation>
+        <translation>&amp;தொகுதி</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="601"/>
@@ -4395,12 +4070,6 @@ or [%2]</source>
         <translation>கட்டம்</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="927"/>
-        <source>Ctrl+G</source>
-        <comment>Toggle Grid</comment>
-        <translation>Ctrl+G</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="603"/>
         <source>&amp;Draft</source>
         <translation>வரைவு</translation>
@@ -4411,12 +4080,6 @@ or [%2]</source>
         <translation>நிலை பட்டை</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="930"/>
-        <source>Ctrl+I</source>
-        <comment>Hide Statusbar</comment>
-        <translation>Ctrl+I</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="715"/>
         <source>Focus on &amp;Command Line</source>
         <translation>கட்டளை வரியில் கவனம் செலுத்து</translation>
@@ -4425,26 +4088,6 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="655"/>
         <source>Widget Options</source>
         <translation>விட்ஜெட் விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Left</source>
-        <translation type="vanished">இடது</translation>
-    </message>
-    <message>
-        <source>Right</source>
-        <translation type="vanished">வலது</translation>
-    </message>
-    <message>
-        <source>Top</source>
-        <translation type="vanished">மேல்</translation>
-    </message>
-    <message>
-        <source>Bottom</source>
-        <translation type="vanished">கீழ்</translation>
-    </message>
-    <message>
-        <source>Floating</source>
-        <translation type="vanished">மிதக்கும்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="658"/>
@@ -4469,7 +4112,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="391"/>
         <source>O&amp;ffset</source>
-        <translation>இடைவெளி</translation>
+        <translation>&amp;ஆஃப்செட்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="783"/>
@@ -4495,12 +4138,6 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="754"/>
         <source>&amp;Selection Pointer</source>
         <translation>தேர்வு &amp;சுட்டி</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="929"/>
-        <source>Ctrl+D</source>
-        <comment>Toggle Draft Mode</comment>
-        <translation>Ctrl+D</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="194"/>
@@ -4577,6 +4214,11 @@ or [%2]</source>
         <source>Save A&amp;ll...</source>
         <translation>அனைத்தையும் சேமி...</translation>
     </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="392"/>
+        <source>Batch Trim</source>
+        <translation>பல பொருட்களை வெட்டுதல்</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionFileExportMakerCam</name>
@@ -4584,6 +4226,13 @@ or [%2]</source>
         <location filename="../src/actions/file/lc_actionfileexportmakercam.cpp" line="97"/>
         <source>Export as</source>
         <translation>ஆக ஏற்றுமதி செய்</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/file/lc_actionfileexportmakercam.cpp" line="112"/>
+        <source>Cannot write the file
+%1
+Please check the filename and permissions.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4629,21 +4278,23 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="209"/>
         <source>Complementary:</source>
-        <translation>நிரப்பு:</translation>
+        <extracomment>Complementary angle: right angle minus the measured angle (pi/2 - angle).</extracomment>
+        <translation>நிரப்புக் கோணம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="55"/>
         <source>Angle: %1
 Complementary: %2
 Supplementary: %3
-Alternative: %4
+Explementary angle: %4
 Start Edge Point: (%5 , %6)
 Intersection Point :(%7, %8)
 End Edge Point: (%9 , %10)</source>
+        <extracomment>%2 completes a right angle with %1; %3 a straight angle; %4 a full turn. Preserve the numbered placeholders.</extracomment>
         <translation>கோணம்: %1
-நிரப்பு: %2
-துணை: %3
-மாற்று: %4
+நிரப்புக் கோணம்: %2
+மிகைநிரப்புக் கோணம்: %3
+முழுச் சுற்று − கோணம்: %4
 தொடக்க விளிம்பு புள்ளி: (%5 , %6)
 வெட்டும் புள்ளி: (%7, %8)
 முடிவு விளிம்பு புள்ளி: (%9 , %10)</translation>
@@ -4662,12 +4313,14 @@ End Edge Point: (%9 , %10)</source>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="210"/>
         <source>Supplementary:</source>
-        <translation>துணை:</translation>
+        <extracomment>Supplementary angle: straight angle minus the measured angle (pi - angle).</extracomment>
+        <translation>மிகைநிரப்புக் கோணம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="211"/>
-        <source>Alternative: </source>
-        <translation>மாற்று:</translation>
+        <source>Explementary angle: </source>
+        <extracomment>Completes one full turn with the measured angle (2*pi - angle).</extracomment>
+        <translation>முழுச் சுற்று − கோணம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="213"/>
@@ -4707,18 +4360,18 @@ Point: (%8 , %9)</source>
         <translation type="unfinished">தூரம்: %1
 கார்ட்டீசியன்: (%2 , %3)
 துருவ: (%4 &lt; %5)
-உருவில் உள்ள புள்ளி: (%6 , %7)
+பொருளில் உள்ள புள்ளி: (%6 , %7)
 புள்ளி: (%8 , %9)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_action_info_dist_point_to_entity.cpp" line="301"/>
         <source>Specify entity</source>
-        <translation type="unfinished">உருவைக் குறிப்பிடவும்</translation>
+        <translation type="unfinished">பொருளைக் குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_action_info_dist_point_to_entity.cpp" line="301"/>
         <source>Do not snap to child entities in container</source>
-        <translation type="unfinished">கண்டெய்னரில் உள்ள துணை உருவுகளில் ஒட்ட வேண்டாம்</translation>
+        <translation type="unfinished">கண்டெய்னரில் உள்ள துணைப் பொருள்களில் ஸ்னாப் செய்ய வேண்டாம்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_action_info_dist_point_to_entity.cpp" line="305"/>
@@ -4729,7 +4382,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/info/lc_action_info_dist_point_to_entity.cpp" line="305"/>
         <source>Relative point is on entity</source>
-        <translation type="unfinished">தொடர்புடைய புள்ளி உருவில் உள்ளது</translation>
+        <translation type="unfinished">தொடர்புடைய புள்ளி பொருளில் உள்ளது</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_action_info_dist_point_to_entity.cpp" line="333"/>
@@ -4825,7 +4478,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfopoint.cpp" line="123"/>
         <source>Select position for coordinates</source>
-        <translation>ஒருங்கிணைப்புகளுக்கான நிலையைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>ஆயத்தொலைவுகளுக்கான நிலையைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -4833,12 +4486,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfoproperties.cpp" line="172"/>
         <source>Select entity</source>
-        <translation>உருப்படி ஒன்றைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>ஒரு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfoproperties.cpp" line="172"/>
         <source>Select child entities</source>
-        <translation>துணை உருப்படிகளைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>துணை பொருள்களைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -4864,19 +4517,22 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="161"/>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="319"/>
         <source>Complementary:</source>
-        <translation>நிரப்பு:</translation>
+        <extracomment>Complementary angle: right angle minus the measured angle (pi/2 - angle).</extracomment>
+        <translation>நிரப்புக் கோணம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="162"/>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="320"/>
         <source>Supplementary:</source>
-        <translation>துணை:</translation>
+        <extracomment>Supplementary angle: straight angle minus the measured angle (pi - angle).</extracomment>
+        <translation>மிகைநிரப்புக் கோணம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="163"/>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="321"/>
-        <source>Alternative: </source>
-        <translation>மாற்று:</translation>
+        <source>Explementary angle: </source>
+        <extracomment>Completes one full turn with the measured angle (2*pi - angle).</extracomment>
+        <translation>முழுச் சுற்று − கோணம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="164"/>
@@ -4887,12 +4543,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="165"/>
         <source>Line 1 Angle:</source>
-        <translation>வரி 1 கோணம்:</translation>
+        <translation>கோடு 1 கோணம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="166"/>
         <source>Line 2 Angle:</source>
-        <translation>வரி 2 கோணம்:</translation>
+        <translation>கோடு 2 கோணம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="288"/>
@@ -4902,12 +4558,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="288"/>
         <source>Select first line/Pick Supplementary</source>
-        <translation>முதல் வரியைத் தேர்ந்தெடுக்கவும் / நிரப்பு வரியைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>முதல் கோட்டைத் தேர்ந்தெடுக்கவும் / மிகைநிரப்புக் கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="288"/>
         <source>Pick from line</source>
-        <translation>வரியிலிருந்து தேர்ந்தெடுக்கவும்</translation>
+        <translation>கோட்டிலிருந்து தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="292"/>
@@ -4933,7 +4589,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="300"/>
         <source>Specify second line</source>
-        <translation>இரண்டாவது வரியைக் குறிப்பிடவும்</translation>
+        <translation>இரண்டாவது கோட்டைக் குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="300"/>
@@ -5045,7 +4701,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickdistance.cpp" line="292"/>
         <source>Entity geometry length</source>
-        <translation>உருவத்தின் நீளம்</translation>
+        <translation>பொருளின் நீளம்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickdistance.cpp" line="292"/>
@@ -5063,7 +4719,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickposition.cpp" line="75"/>
         <source>Pick Coordinates</source>
-        <translation>ஒருங்கிணைப்புகளைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>ஆயத்தொலைவுகளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickposition.cpp" line="76"/>
@@ -5093,7 +4749,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickposition.cpp" line="152"/>
         <source>Pick coordinates from the drawing</source>
-        <translation>வரைபடத்திலிருந்து ஒருங்கிணைப்புகளைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>வரைபடத்திலிருந்து ஆயத்தொலைவுகளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickposition.cpp" line="153"/>
@@ -5154,7 +4810,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align.cpp" line="150"/>
         <source>Entity</source>
-        <translation>உரு</translation>
+        <translation>பொருள்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align.cpp" line="154"/>
@@ -5174,12 +4830,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align.cpp" line="181"/>
         <source>Offset:</source>
-        <translation>இடைவெளி:</translation>
+        <translation>விலகல்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align.cpp" line="245"/>
         <source>Coordinate is accepted only for Align to &quot;Position&quot;</source>
-        <translation>&quot;இடம்&quot; என்பதற்கு ஏற்ப சீரமைக்க மட்டுமே ஒருங்கிணைப்பு ஏற்றுக்கொள்ளப்படும்</translation>
+        <translation>&quot;இடம்&quot; என்பதற்கு ஏற்ப சீரமைக்க மட்டுமே ஆயத்தொலைவு ஏற்றுக்கொள்ளப்படும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align.cpp" line="261"/>
@@ -5207,10 +4863,6 @@ Point: (%8 , %9)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Select entities to align (Enter to complete)</source>
-        <translation type="vanished">சீரமைக்க வேண்டிய பொருட்களைத் தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்)</translation>
-    </message>
-    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align.cpp" line="277"/>
         <source>Select and align</source>
         <translation>தேர்ந்தெடுத்து சீரமைக்கவும்</translation>
@@ -5231,7 +4883,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="118"/>
         <source>Offset:</source>
-        <translation>இடைவெளி:</translation>
+        <translation>விலகல்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="119"/>
@@ -5242,10 +4894,6 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="120"/>
         <source>Scale:</source>
         <translation>அளவு:</translation>
-    </message>
-    <message>
-        <source>Select to align (Enter to complete)</source>
-        <translation type="vanished">சீரமைக்க தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="244"/>
@@ -5288,12 +4936,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_single.cpp" line="54"/>
         <source>Align action at the moment supports only World Coordinates system, and may not be invoked if User Coordinate System is active.</source>
-        <translation>இந்த நேரத்தில் சீரமைவு செயல்பாடு உலக ஒருங்கிணைப்பு அமைப்பை மட்டுமே ஆதரிக்கிறது, மேலும் பயனர் ஒருங்கிணைப்பு அமைப்பு செயலில் இருந்தால் அதை இயக்க முடியாது.</translation>
+        <translation>இந்த நேரத்தில் சீரமைவு செயல்பாடு உலக ஆயத்தொலைவு அமைப்பை மட்டுமே ஆதரிக்கிறது, மேலும் பயனர் ஆயத்தொலைவு அமைப்பு செயலில் இருந்தால் அதை இயக்க முடியாது.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_single.cpp" line="115"/>
         <source>Offset:</source>
-        <translation>இடைவெளி:</translation>
+        <translation>விலகல்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_single.cpp" line="201"/>
@@ -5303,7 +4951,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_single.cpp" line="204"/>
         <source>Entity</source>
-        <translation>உரு</translation>
+        <translation>பொருள்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_single.cpp" line="208"/>
@@ -5338,12 +4986,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_single.cpp" line="289"/>
         <source>Finish alignment after selection</source>
-        <translation>[&apos;தேர்ந்தெடுத்த பிறகு சீரமைப்பை முடிக்கவும்&apos;]</translation>
+        <translation>தேர்ந்தெடுத்த பிறகு சீரமைப்பை முடிக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_single.cpp" line="378"/>
         <source>Coordinate is accepted only for Align to &quot;Position&quot;</source>
-        <translation>&quot;இடம்&quot; என்பதற்கு ஏற்ப சீரமைக்க மட்டுமே ஒருங்கிணைப்பு ஏற்றுக்கொள்ளப்படும்</translation>
+        <translation>&quot;இடம்&quot; என்பதற்கு ஏற்ப சீரமைக்க மட்டுமே ஆயத்தொலைவு ஏற்றுக்கொள்ளப்படும்</translation>
     </message>
 </context>
 <context>
@@ -5361,7 +5009,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_attributes.cpp" line="72"/>
         <source>Modify attributes immediately after selecting</source>
-        <translation type="unfinished">தேர்ந்தெடுத்த பிறகு உடனடியாக அம்சங்களை மாற்றியமைக்கவும்</translation>
+        <translation type="unfinished">தேர்ந்தெடுத்த பிறகு உடனடியாக பண்புக்கூறுகளை மாற்றியமைக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -5405,7 +5053,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="257"/>
         <source>Selected lines are not children of the same polyline</source>
-        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்ட கோடுகள் ஒரே பலகோணத்தின் குழந்தைகளாக இல்லை</translation>
+        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்ட கோடுகள் ஒரே பாலிலைனின் பகுதிகள் அல்ல</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="261"/>
@@ -5447,9 +5095,14 @@ Point: (%8 , %9)</source>
 <context>
     <name>LC_ActionModifyBreakDivide</name>
     <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="181"/>
+        <source>The selected segment is the whole entity - with &quot;Remove selected&quot; off there is nothing to remove.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="151"/>
         <source>Invalid entity selected - no segments between intersections to break/divide.</source>
-        <translation>தவறான பொருள் தேர்ந்தெடுக்கப்பட்டது - குறுக்கீடுகளுக்கு இடையில் பிரிக்கவோ அல்லது பிரிக்கவோ எந்தப் பகுதிகளும் இல்லை.</translation>
+        <translation>தவறான பொருள் தேர்ந்தெடுக்கப்பட்டது - உடைக்க/பிரிக்க வெட்டுப்புள்ளிகளுக்கு இடையில் பகுதிகள் இல்லை.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="248"/>
@@ -5523,7 +5176,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_cut.cpp" line="125"/>
         <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
-        <translation type="unfinished">பொருள் ஒரு கோடு, வில், வட்டம், நீள்வட்டம் அல்லது இடைச்செருகல் ஸ்ப்லைன் ஆக இருக்க வேண்டும்.</translation>
+        <translation type="unfinished">பொருள் ஒரு கோடு, வளைவு, வட்டம், நீள்வட்டம் அல்லது இடைச்செருகல் ஸ்ப்லைன் ஆக இருக்க வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_cut.cpp" line="134"/>
@@ -5564,12 +5217,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="79"/>
         <source>Entities not in the same polyline.</source>
-        <translation type="unfinished">பொருள்கள் ஒரே பலகோணத்தில் இல்லை.</translation>
+        <translation type="unfinished">பொருள்கள் ஒரே பாலிலைனில் இல்லை.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="83"/>
         <source>Parent of second entity is not a polyline</source>
-        <translation type="unfinished">இரண்டாவது பொருளின் பெற்றோர் ஒரு பலகோடு அல்ல</translation>
+        <translation type="unfinished">இரண்டாவது பொருளின் பெற்றோர் ஒரு பாலிலைன் அல்ல</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="87"/>
@@ -5584,7 +5237,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="109"/>
         <source>Parent of first entity is not a polyline</source>
-        <translation type="unfinished">முதல் பொருளின் பெற்றோர் ஒரு பலகோடு அல்ல</translation>
+        <translation type="unfinished">முதல் பொருளின் பெற்றோர் ஒரு பாலிலைன் அல்ல</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="113"/>
@@ -5604,12 +5257,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="145"/>
         <source>Specify first break point on a polyline</source>
-        <translation type="unfinished">ஒரு பலகோணத்தில் முதல் வெட்டுப் புள்ளியைக் குறிப்பிடவும்.</translation>
+        <translation type="unfinished">ஒரு பாலிலைனில் முதல் உடைப்புப் புள்ளியைக் குறிப்பிடவும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="148"/>
         <source>Specify second break point on the same polyline</source>
-        <translation type="unfinished">அதே பலகோணத்தில் இரண்டாவது வெட்டுப் புள்ளியைக் குறிப்பிடவும்.</translation>
+        <translation type="unfinished">அதே பாலிலைனில் இரண்டாவது உடைப்புப் புள்ளியைக் குறிப்பிடவும்.</translation>
     </message>
 </context>
 <context>
@@ -5724,22 +5377,22 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="215"/>
         <source>Lines already intersects, can&apos;t merge</source>
-        <translation>வரிகள் ஏற்கனவே ஒன்றுடன் ஒன்று வெட்டிக் கொண்டிருக்கின்றன, அதனால் இணைக்க முடியாது.</translation>
+        <translation>கோடுகள் ஏற்கனவே ஒன்றுடன் ஒன்று வெட்டிக் கொண்டிருக்கின்றன, அதனால் இணைக்க முடியாது.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="836"/>
         <source>Select first line</source>
-        <translation>முதலில் ஒரு வரியைத் தேர்ந்தெடுக்கவும்.</translation>
+        <translation>முதல் கோட்டைத் தேர்ந்தெடுக்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="839"/>
         <source>Select second line</source>
-        <translation>இரண்டாவது வரியைத் தேர்ந்தெடுக்கவும்.</translation>
+        <translation>இரண்டாவது கோட்டைத் தேர்ந்தெடுக்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="842"/>
         <source>Select part of first line that should remain after trim</source>
-        <translation>வெட்டப்பட்ட பிறகு இருக்க வேண்டிய முதல் வரியின் பகுதியைத் தேர்ந்தெடுக்கவும்.</translation>
+        <translation>வெட்டப்பட்ட பிறகு இருக்க வேண்டிய முதல் கோட்டின் பகுதியைத் தேர்ந்தெடுக்கவும்.</translation>
     </message>
 </context>
 <context>
@@ -5833,6 +5486,11 @@ Point: (%8 , %9)</source>
         <translation type="unfinished">ஒரு நகலை உருவாக்கவும்</translation>
     </message>
     <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="218"/>
+        <source>Finish</source>
+        <translation type="unfinished">முடிவு</translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="216"/>
         <source>Select to move</source>
         <translation type="unfinished"></translation>
@@ -5918,6 +5576,135 @@ Point: (%8 , %9)</source>
 <context>
     <name>LC_ActionModifyOffset</name>
     <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="109"/>
+        <source>hidden or locked</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="111"/>
+        <source>the current layer is missing, frozen or locked</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="113"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="128"/>
+        <source>nothing is left at this distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="115"/>
+        <source>too complex to preview; a click offsets it in full</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="115"/>
+        <source>the offset is too complex</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="117"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="152"/>
+        <source>it cannot be offset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="136"/>
+        <source>it has no length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="138"/>
+        <source>it is unbounded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="140"/>
+        <source>it has elliptic segments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="142"/>
+        <source>its offset would cross itself, which polylines do not support yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="144"/>
+        <source>it runs over itself</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="146"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="171"/>
+        <source>the distance is not valid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="148"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="157"/>
+        <source>the point does not show which side to offset to</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="154"/>
+        <source>it does not lie in the drawing plane</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="159"/>
+        <source>the curve does not move, or has a point where its direction cannot be found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="161"/>
+        <source>the curve has a gap or a corner the offset cannot join</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="164"/>
+        <source>the distance meets the curve&apos;s radius of curvature where that cannot be resolved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="166"/>
+        <source>the offset touches itself where it cannot be trimmed reliably</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="169"/>
+        <source>the offset cannot be fitted within the tolerance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="174"/>
+        <source>the offset could not be made</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="258"/>
+        <source>%1 of %2 selected entities could not be offset: %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="264"/>
+        <source>Only %1 of %2 copies fit, since nothing is left at a larger distance; the original was kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="269"/>
+        <source>%1 selected entities got fewer than %2 copies, since nothing is left at a larger distance; their originals were kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="275"/>
+        <source>Only %1 of %2 copies were made: %3; the original was kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="281"/>
+        <source>%1 selected entities got fewer than %2 copies: %3; their originals were kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="144"/>
         <source>Offset</source>
         <translation type="unfinished"></translation>
@@ -5928,19 +5715,24 @@ Point: (%8 , %9)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="237"/>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="244"/>
-        <source>Specify direction of offset</source>
-        <translation type="unfinished">இடைவெளியின் திசையை குறிப்பிடவும்</translation>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="436"/>
+        <source>Not a valid expression</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="240"/>
-        <source>Specify reference point for direction of offset</source>
-        <translation type="unfinished">இடைவெளியின் திசைக்கான குறிப்பு புள்ளியை குறிப்பிடவும்</translation>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="523"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="531"/>
+        <source>Specify direction of offset, or enter distance &lt;%1&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="253"/>
-        <source>Select line, polyline, ellipse, circle or arc to create offset</source>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="527"/>
+        <source>Specify reference point for direction of offset, or enter distance &lt;%1&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="540"/>
+        <source>Select entities to offset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5951,7 +5743,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="254"/>
         <source>Offset immediately after selection</source>
-        <translation type="unfinished">தேர்ந்தெடுத்த உடனேயே இடைவெளியை உருவாக்கவும்</translation>
+        <translation type="unfinished">தேர்ந்தெடுத்த உடனேயே ஆஃப்செட் செய்யவும்</translation>
     </message>
 </context>
 <context>
@@ -6050,7 +5842,7 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="708"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="711"/>
         <source>Snap to center of selection</source>
-        <translation type="unfinished">தேர்வின் மையத்திற்கு ஒட்டு</translation>
+        <translation type="unfinished">தேர்வின் மையத்திற்கு ஸ்னாப் செய்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="711"/>
@@ -6118,7 +5910,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate_twice.cpp" line="224"/>
         <source>Specify relative reference point</source>
-        <translation type="unfinished">உறவு குறிப்பு புள்ளியை குறிப்பிடவும்</translation>
+        <translation type="unfinished">சார்பு குறிப்புப் புள்ளியைக் குறிப்பிடவும்</translation>
     </message>
 </context>
 <context>
@@ -6205,7 +5997,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="413"/>
         <source>Snap to center of selection</source>
-        <translation type="unfinished">தேர்வின் மையத்திற்கு ஒட்டு</translation>
+        <translation type="unfinished">தேர்வின் மையத்திற்கு ஸ்னாப் செய்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="417"/>
@@ -6220,7 +6012,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="420"/>
         <source>Free snap</source>
-        <translation type="unfinished">சுதந்திர ஒட்டு</translation>
+        <translation type="unfinished">கட்டற்ற ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="429"/>
@@ -6236,13 +6028,6 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="430"/>
         <source>Scale immediately after selection</source>
         <translation type="unfinished">தேர்வுக்குப் பின் உடனடியாக அளவு மாற்று</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionModifySelectionBase</name>
-    <message>
-        <source>No entity selected!</source>
-        <translation type="vanished">எந்தவொரு பொருளும் தேர்ந்தெடுக்கப்படவில்லை!</translation>
     </message>
 </context>
 <context>
@@ -6321,7 +6106,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim.cpp" line="133"/>
         <source>Intersection 2:</source>
-        <translation type="unfinished">குறுக்கீடு 2:</translation>
+        <translation type="unfinished">வெட்டுப்புள்ளி 2:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim.cpp" line="217"/>
@@ -6368,16 +6153,54 @@ Point: (%8 , %9)</source>
     </message>
 </context>
 <context>
+    <name>LC_ActionModifyTrimBatch</name>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="127"/>
+        <source>Removed</source>
+        <translation>நீக்கப்பட்டவை</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="127"/>
+        <source>Trim Batch</source>
+        <translation>பல பொருட்களை வெட்டுதல்</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="169"/>
+        <source>Trimmed %1 entities, removed %2 pieces (%3 undetermined kept)</source>
+        <translation>வெட்டிய பொருட்கள்: %1, நீக்கிய பகுதிகள்: %2 (பக்கத்தைத் தீர்மானிக்க முடியாததால் %3 பகுதிகள் வைக்கப்பட்டன)</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="212"/>
+        <source>Select entities to trim</source>
+        <translation>வெட்ட வேண்டிய பொருட்களைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="218"/>
+        <source>Select limiting entity</source>
+        <translation>வரம்பு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="221"/>
+        <source>Specify the side to keep</source>
+        <translation>வைக்க வேண்டிய பக்கத்தைக் குறிப்பிடவும்</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="84"/>
+        <source>None of the selected entities crosses the limit</source>
+        <translation>தேர்ந்தெடுத்த பொருட்களில் எதுவும் எல்லைப் பொருளை வெட்டவில்லை</translation>
+    </message>
+</context>
+<context>
     <name>LC_ActionOptionsPropertiesFillerBase</name>
     <message>
         <location filename="../src/ui/action_options/lc_action_options_properties_filler_base.cpp" line="294"/>
         <source>Snap Distance</source>
-        <translation type="unfinished">தூரத்தில் பொருத்து</translation>
+        <translation type="unfinished">தூரத்தில் ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/lc_action_options_properties_filler_base.cpp" line="294"/>
         <source>Distance of snap point from initially resolved snap point</source>
-        <translation type="unfinished">முதலில் தீர்க்கப்பட்ட ஒட்டு புள்ளியிலிருந்து ஒட்டு புள்ளியின் தூரம்</translation>
+        <translation type="unfinished">முதலில் தீர்க்கப்பட்ட ஸ்னாப் புள்ளியிலிருந்து ஸ்னாப் புள்ளியின் தூரம்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/lc_action_options_properties_filler_base.cpp" line="308"/>
@@ -6441,12 +6264,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/pen/lc_actionpenapply.cpp" line="183"/>
         <source>Specify entity to pick the pen</source>
-        <translation>பென் பயன்படுத்த வேண்டிய பொருளைக் குறிப்பிடவும்.</translation>
+        <translation>பேனாவைத் தேர்ந்தெடுக்க வேண்டிய பொருளைக் குறிப்பிடவும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pen/lc_actionpenapply.cpp" line="186"/>
         <source>Specify entity to apply pen</source>
-        <translation>பென் பயன்படுத்த வேண்டிய பொருளைக் குறிப்பிடவும்.</translation>
+        <translation>பேனாவைப் பயன்படுத்த வேண்டிய பொருளைக் குறிப்பிடவும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pen/lc_actionpenapply.cpp" line="186"/>
@@ -6459,7 +6282,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/pen/lc_actionpenpick.cpp" line="87"/>
         <source>Specify entity to pick the pen</source>
-        <translation>பென்ஸைத் தேர்ந்தெடுக்க வேண்டிய பொருளைக் குறிப்பிடவும்</translation>
+        <translation>பேனாவைத் தேர்ந்தெடுக்க வேண்டிய பொருளைக் குறிப்பிடவும்</translation>
     </message>
 </context>
 <context>
@@ -6473,7 +6296,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_add.cpp" line="113"/>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished">பொருள் பலகோடாக இருக்க வேண்டும்.</translation>
+        <translation type="unfinished">பொருள் பாலிலைனாக இருக்க வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_add.cpp" line="142"/>
@@ -6488,7 +6311,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_add.cpp" line="180"/>
         <source>Specify polyline to add nodes</source>
-        <translation type="unfinished">முனைகளைச் சேர்க்க பலகோட்டை குறிப்பிடவும்</translation>
+        <translation type="unfinished">முனைகளைச் சேர்க்க பாலிலைனை குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_add.cpp" line="183"/>
@@ -6506,17 +6329,17 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_append.cpp" line="128"/>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished">பொருள் பலகோடாக இருக்க வேண்டும்.</translation>
+        <translation type="unfinished">பொருள் பாலிலைனாக இருக்க வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_append.cpp" line="132"/>
         <source>Can not append nodes in a closed polyline.</source>
-        <translation type="unfinished">மூடிய பலகோட்டில் முனைகளை இணைக்க முடியாது.</translation>
+        <translation type="unfinished">மூடிய பாலிலைனில் முனைகளை இணைக்க முடியாது.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_append.cpp" line="171"/>
         <source>Click somewhere near the beginning or end of existing polyline.</source>
-        <translation type="unfinished">இருக்கும் பலகோட்டின் தொடக்கம் அல்லது முடிவுக்கு அருகில் எங்காவது கிளிக் செய்யவும்.</translation>
+        <translation type="unfinished">இருக்கும் பாலிலைனின் தொடக்கம் அல்லது முடிவுக்கு அருகில் எங்காவது கிளிக் செய்யவும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_append.cpp" line="294"/>
@@ -6526,7 +6349,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_append.cpp" line="309"/>
         <source>Specify the polyline somewhere near the beginning or end point</source>
-        <translation type="unfinished">பலகோட்டை தொடக்கம் அல்லது முடிவுப் புள்ளிக்கு அருகில் குறிப்பிடவும்</translation>
+        <translation type="unfinished">பாலிலைனை தொடக்கம் அல்லது முடிவுப் புள்ளிக்கு அருகில் குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_append.cpp" line="329"/>
@@ -6539,7 +6362,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_arcs_to_lines.cpp" line="116"/>
         <source>Specify polyline with arc segments</source>
-        <translation>வளைவுப் பகுதிகளைக் கொண்ட பலகோணத்தைக் குறிப்பிடவும்</translation>
+        <translation>வளைவுப் பகுதிகளைக் கொண்ட பாலிலைனைக் குறிப்பிடவும்</translation>
     </message>
 </context>
 <context>
@@ -6552,12 +6375,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_change_segment_type.cpp" line="242"/>
         <source>Select polyline to modify</source>
-        <translation>மாற்ற வேண்டிய பலகோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>மாற்ற வேண்டிய பாலிலைனைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_change_segment_type.cpp" line="246"/>
         <source>Select segment of polyline to modify</source>
-        <translation>மாற்ற வேண்டிய பலகோணத்தின் ஒரு பகுதியைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>மாற்ற வேண்டிய பாலிலைனின் பகுதியைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_change_segment_type.cpp" line="250"/>
@@ -6576,7 +6399,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node.cpp" line="107"/>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished">பொருள் பலகோடாக இருக்க வேண்டும்.</translation>
+        <translation type="unfinished">பொருள் பாலிலைனாக இருக்க வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node.cpp" line="132"/>
@@ -6591,7 +6414,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node.cpp" line="155"/>
         <source>Specify polyline to delete node</source>
-        <translation type="unfinished">முனையை நீக்க பலகோட்டை குறிப்பிடவும்</translation>
+        <translation type="unfinished">முனையை நீக்க பாலிலைனை குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node.cpp" line="158"/>
@@ -6610,7 +6433,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="131"/>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished">பொருள் பலகோடாக இருக்க வேண்டும்.</translation>
+        <translation type="unfinished">பொருள் பாலிலைனாக இருக்க வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="159"/>
@@ -6627,17 +6450,17 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="174"/>
         <source>No polyline found.</source>
-        <translation type="unfinished">பலகோடு கிடைக்கவில்லை.</translation>
+        <translation type="unfinished">பாலிலைன் கிடைக்கவில்லை.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="195"/>
         <source>At least two segments of polyline should be between selected points.</source>
-        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்ட புள்ளிகளுக்கு இடையில் குறைந்தது இரண்டு பலகோடு பகுதிகள் இருக்க வேண்டும்.</translation>
+        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்ட புள்ளிகளுக்கு இடையில் குறைந்தது இரண்டு பாலிலைன் பகுதிகள் இருக்க வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="213"/>
         <source>Specify polyline to delete between two nodes</source>
-        <translation type="unfinished">இரண்டு முனைகளுக்கு இடையில் நீக்க பலகோட்டை குறிப்பிடவும்</translation>
+        <translation type="unfinished">இரண்டு முனைகளுக்கு இடையில் நீக்க பாலிலைனை குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="216"/>
@@ -6660,12 +6483,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_equidistant.cpp" line="338"/>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished">பொருள் பலகோடாக இருக்க வேண்டும்.</translation>
+        <translation type="unfinished">பொருள் பாலிலைனாக இருக்க வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_equidistant.cpp" line="403"/>
         <source>Choose the original polyline</source>
-        <translation type="unfinished">அசல் பலகோட்டைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation type="unfinished">அசல் பாலிலைனைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -6674,7 +6497,7 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_from_segment.cpp" line="62"/>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_from_segment.cpp" line="82"/>
         <source>Polyline created</source>
-        <translation type="unfinished">பலகோடு உருவாக்கப்பட்டது</translation>
+        <translation type="unfinished">பாலிலைன் உருவாக்கப்பட்டது</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_from_segment.cpp" line="326"/>
@@ -6684,12 +6507,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_from_segment.cpp" line="329"/>
         <source>Entity can not be a closed polyline.</source>
-        <translation type="unfinished">பொருள் மூடிய பலகோடாக இருக்க முடியாது.</translation>
+        <translation type="unfinished">பொருள் மூடிய பாலிலைனாக இருக்க முடியாது.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_from_segment.cpp" line="352"/>
         <source>Choose one of the segments on the original polyline</source>
-        <translation type="unfinished">அசல் பலகோட்டில் உள்ள பகுதிகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation type="unfinished">அசல் பாலிலைனில் உள்ள பகுதிகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -6702,22 +6525,22 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_trim.cpp" line="118"/>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished">பொருள் பலகோடாக இருக்க வேண்டும்.</translation>
+        <translation type="unfinished">பொருள் பாலிலைனாக இருக்க வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_trim.cpp" line="143"/>
         <source>First segment should be on selected polyline.</source>
-        <translation type="unfinished">முதல் பகுதி தேர்ந்தெடுக்கப்பட்ட பலகோட்டில் இருக்க வேண்டும்.</translation>
+        <translation type="unfinished">முதல் பகுதி தேர்ந்தெடுக்கப்பட்ட பாலிலைனில் இருக்க வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_trim.cpp" line="155"/>
         <source>Second segment should be on selected polyline and not equal to first one.</source>
-        <translation type="unfinished">இரண்டாவது பகுதி தேர்ந்தெடுக்கப்பட்ட பலகோட்டில் இருக்க வேண்டும் மற்றும் முதல் ஒன்றுக்கு சமமாக இருக்கக் கூடாது.</translation>
+        <translation type="unfinished">இரண்டாவது பகுதி தேர்ந்தெடுக்கப்பட்ட பாலிலைனில் இருக்க வேண்டும் மற்றும் முதல் ஒன்றுக்கு சமமாக இருக்கக் கூடாது.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_trim.cpp" line="188"/>
         <source>Specify polyline to trim</source>
-        <translation type="unfinished">வெட்ட வேண்டிய பலகோட்டை குறிப்பிடவும்</translation>
+        <translation type="unfinished">வெட்ட வேண்டிய பாலிலைனை குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_trim.cpp" line="191"/>
@@ -6765,17 +6588,17 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/lc_actionpreselectionawarebase.cpp" line="246"/>
         <source>Select/Deselect entities</source>
-        <translation>உருப்படிகளைத் தேர்ந்தெடுக்கவும் / தேர்ந்தெடுக்காமல் நீக்கவும்</translation>
+        <translation>பொருள்களைத் தேர்ந்தெடுக்கவும் / தேர்ந்தெடுக்காமல் நீக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/lc_actionpreselectionawarebase.cpp" line="246"/>
         <source>Select Intersecting</source>
-        <translation>வெட்டும் உருப்படிகளைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>வெட்டும் பொருள்களைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/lc_actionpreselectionawarebase.cpp" line="276"/>
         <source>No valid entities selected, select them first</source>
-        <translation>எந்த சரியான உருப்படிகளும் தேர்ந்தெடுக்கப்படவில்லை, முதலில் அவற்றை தேர்ந்தெடுக்கவும்</translation>
+        <translation>எந்த சரியான பொருள்களும் தேர்ந்தெடுக்கப்படவில்லை, முதலில் அவற்றை தேர்ந்தெடுக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -6783,12 +6606,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_spline_remove_points.cpp" line="197"/>
         <source>Select spline or spline points entity</source>
-        <translation>ஸ்ப்லைன் அல்லது ஸ்ப்லைன் புள்ளிகள் உருப்படியைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>ஸ்ப்லைன் அல்லது ஸ்ப்லைன் புள்ளிகள் பொருளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_spline_remove_points.cpp" line="201"/>
         <source>Select control point of entity</source>
-        <translation>உருப்படியின் கட்டுப்பாட்டு புள்ளியைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>பொருளின் கட்டுப்பாட்டு புள்ளியைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -6835,7 +6658,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/selection/lc_action_select_intersected.cpp" line="191"/>
         <source>Choose first point of intersection line</source>
-        <translation type="unfinished">குறுக்கீட்டுக் கோட்டின் முதல் புள்ளியைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation type="unfinished">வெட்டும் கோட்டின் முதல் புள்ளியைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/selection/lc_action_select_intersected.cpp" line="192"/>
@@ -6850,7 +6673,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/selection/lc_action_select_intersected.cpp" line="195"/>
         <source>Choose second point of intersection line</source>
-        <translation type="unfinished">குறுக்கீட்டுக் கோட்டின் இரண்டாவது புள்ளியைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation type="unfinished">வெட்டும் கோட்டின் இரண்டாவது புள்ளியைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -7219,18 +7042,6 @@ Point: (%8 , %9)</source>
         <translation>வழங்கப்பட்ட கோப்பைப் படிக்க முடியவில்லை - அது உள்ளதா மற்றும் அதிலிருந்து படிக்க அனுமதி உள்ளதா என்பதைச் சரிபார்க்கவும்.</translation>
     </message>
     <message>
-        <source>Shortcuts mappings were not imported.
- Provided file does exists, however it does not contain LibreCAD shortcuts mapping.</source>
-        <translation type="vanished">குறுக்குவழி மேப்பிங் இறக்குமதி செய்யப்படவில்லை.
- வழங்கப்பட்ட கோப்பு உள்ளது, இருப்பினும் அதில் LibreCAD குறுக்குவழி மேப்பிங் இல்லை.</translation>
-    </message>
-    <message>
-        <source>Shortcuts mappings were not imported. 
-XML parsing error occurred during file processing.</source>
-        <translation type="vanished">குறுக்குவழி மேப்பிங் இறக்குமதி செய்யப்படவில்லை. 
- கோப்பை செயலாக்கும்போது XML பாகுபடுத்தல் பிழை ஏற்பட்டது.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="206"/>
         <source>Shortcuts mappings were saved successfully.</source>
         <translation>குறுக்குவழி மேப்பிங் வெற்றிகரமாக சேமிக்கப்பட்டது.</translation>
@@ -7239,12 +7050,6 @@ XML parsing error occurred during file processing.</source>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="210"/>
         <source>Can&apos;t write to provided file - please check that it is allowed to write to it.</source>
         <translation>கொடுக்கப்பட்ட கோப்பில் எழுத முடியவில்லை - அதில் எழுத அனுமதி உள்ளதா என்று சரிபார்க்கவும்.</translation>
-    </message>
-    <message>
-        <source>Shortcuts mappings were not imported. 
-Some error occurred during XML generation.</source>
-        <translation type="vanished">குறுக்குவழி மேப்பிங் இறக்குமதி செய்யப்படவில்லை. 
-XML உருவாக்கும்போது சில பிழைகள் ஏற்பட்டன.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="189"/>
@@ -7400,7 +7205,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_filler.cpp" line="34"/>
         <source>If checked, entities will be scaled if necessary. Otherwise, they will be just positioned and rotated.</source>
-        <translation type="unfinished">இந்த பெட்டி தேர்வு செய்யப்பட்டால், தேவைப்பட்டால் கூறுகள் அளவிடப்படும். இல்லையெனில், அவை வெறுமனே நிலைநிறுத்தப்பட்டு சுழற்றப்படும்.</translation>
+        <translation type="unfinished">இந்த பெட்டி தேர்வு செய்யப்பட்டால், தேவைப்பட்டால் பொருள்கள் அளவிடப்படும். இல்லையெனில், அவை வெறுமனே நிலைநிறுத்தப்பட்டு சுழற்றப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_filler.cpp" line="42"/>
@@ -7473,7 +7278,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_widget.ui" line="76"/>
         <source>If checked, entities will be scaled if necessary. Otherwise, they will be just positioned and rotated.</source>
-        <translation type="unfinished">இந்த பெட்டி தேர்வு செய்யப்பட்டால், தேவைப்பட்டால் கூறுகள் அளவிடப்படும். இல்லையெனில், அவை வெறுமனே நிலைநிறுத்தப்பட்டு சுழற்றப்படும்.</translation>
+        <translation type="unfinished">இந்த பெட்டி தேர்வு செய்யப்பட்டால், தேவைப்பட்டால் பொருள்கள் அளவிடப்படும். இல்லையெனில், அவை வெறுமனே நிலைநிறுத்தப்பட்டு சுழற்றப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_ref_options_widget.ui" line="79"/>
@@ -7606,7 +7411,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_widget.ui" line="157"/>
         <source>Defines the way of selected entities alignment.</source>
-        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்ட உருவங்களின் சீரமைவு முறையை வரையறுக்கிறது.</translation>
+        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்ட பொருள்களின் சீரமைவு முறையை வரையறுக்கிறது.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_widget.ui" line="161"/>
@@ -7636,7 +7441,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_widget.ui" line="240"/>
         <source>Center entities horizontally</source>
-        <translation type="unfinished">உருவங்களை கிடைமட்டமாக மையத்தில் வைக்கவும்</translation>
+        <translation type="unfinished">பொருள்களை கிடைமட்டமாக மையத்தில் வைக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_single_options_widget.ui" line="260"/>
@@ -7664,7 +7469,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/components/status_bar/lc_anglesbasiswidget.ui" line="96"/>
         <source>Zero base angle relative to the current user coordinate system. 0.0 is 3pm.</source>
-        <translation>தற்போதைய பயனர் ஒருங்கிணைப்பு அமைப்புடன் தொடர்புடைய பூஜ்ஜிய அடிப்படை கோணம். 0.0 என்பது மதியம் 3 மணி.</translation>
+        <translation>தற்போதைய பயனர் ஆயத்தொலைவு அமைப்புடன் தொடர்புடைய பூஜ்ஜிய அடிப்படை கோணம். 0.0 என்பது மதியம் 3 மணி.</translation>
     </message>
     <message>
         <location filename="../src/ui/components/status_bar/lc_anglesbasiswidget.ui" line="105"/>
@@ -7748,7 +7553,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2points_options_widget.ui" line="61"/>
         <source>Height of the arc (the distanсe between chord and top arc point)</source>
-        <translation type="unfinished">வளைவின் உயரம் (கோடு மற்றும் மேல் வளைவு புள்ளிக்கு இடையிலான தூரம்)</translation>
+        <translation type="unfinished">வளைவின் உயரம் (நாண் மற்றும் மேல் வளைவுப் புள்ளிக்கு இடையிலான தூரம்)</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2points_options_widget.ui" line="64"/>
@@ -7920,7 +7725,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="87"/>
         <source>X Coordinate of arc&apos;s center</source>
-        <translation>வட்டத்தின் மையத்தின் X ஆயத்தொலைவு</translation>
+        <translation>வளைவின் மையத்தின் X ஆயத்தொலைவு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="112"/>
@@ -7935,7 +7740,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="153"/>
         <source>Y Coordinate of arc&apos;s center</source>
-        <translation>வட்டத்தின் மையத்தின் Y ஆயத்தொலைவு</translation>
+        <translation>வளைவின் மையத்தின் Y ஆயத்தொலைவு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="172"/>
@@ -7945,7 +7750,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="194"/>
         <source>Radius of arc</source>
-        <translation>வட்டத்தின் ஆரம்</translation>
+        <translation>வளைவின் ஆரம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="201"/>
@@ -7960,7 +7765,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="249"/>
         <source>Diameter of arc</source>
-        <translation>வட்டத்தின் விட்டம்</translation>
+        <translation>வளைவின் விட்டம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="256"/>
@@ -7970,17 +7775,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="282"/>
         <source>Arc Length:</source>
-        <translation>வட்டத்தின் நீளம்:</translation>
+        <translation>வளைவின் நீளம்:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="304"/>
         <source>Length of the arc</source>
-        <translation>வட்டத்தின் நீளம்</translation>
+        <translation>வளைவின் நீளம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="311"/>
         <source>Pick arc length value from the drawing</source>
-        <translation>வரைபடத்திலிருந்து வட்டத்தின் நீள மதிப்பைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>வரைபடத்திலிருந்து வளைவின் நீள மதிப்பைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="337"/>
@@ -7990,7 +7795,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="359"/>
         <source>Sweep angle of the arc (degrees)</source>
-        <translation>வட்டத்தின் சுழற்சி கோணம் (டிகிரி)</translation>
+        <translation>வளைவின் சுழற்சி கோணம் (டிகிரி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="366"/>
@@ -8000,17 +7805,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="392"/>
         <source>Bulge:</source>
-        <translation>வளைவு:</translation>
+        <translation>புடைப்பு:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="414"/>
         <source>Bulge (sagitta) of the arc</source>
-        <translation>வட்டத்தின் வளைவு (சகிட்டா)</translation>
+        <translation>வளைவின் புடைப்பு (சகிட்டா)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="421"/>
         <source>Pick bulge value from the drawing</source>
-        <translation>வரைபடத்திலிருந்து வளைவு மதிப்பைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>வரைபடத்திலிருந்து புடைப்பு மதிப்பைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="447"/>
@@ -8020,7 +7825,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="469"/>
         <source>Starting angle of arc</source>
-        <translation>வட்டத்தின் தொடக்கக் கோணம்</translation>
+        <translation>வளைவின் தொடக்கக் கோணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="476"/>
@@ -8036,12 +7841,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="524"/>
         <source>End angle of arc</source>
-        <translation>வட்டத்தின் இறுதி கோணம்</translation>
+        <translation>வளைவின் இறுதி கோணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="567"/>
         <source>Defines whether arc is reversed (clockwise)</source>
-        <translation>வட்டம் தலைகீழாக (வலது திசையில்) இருக்க வேண்டுமா என்பதை வரையறுக்கிறது</translation>
+        <translation>வளைவு தலைகீழாக (கடிகாரத் திசையில்) உள்ளதா என்பதை வரையறுக்கிறது</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="570"/>
@@ -8639,74 +8444,6 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_CircleByArcOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>If checked, original arc will be removed</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், அசல் வளைவு நீக்கப்படும்</translation>
-    </message>
-    <message>
-        <source>Replace arc</source>
-        <translation type="vanished">வளைவை மாற்றவும்</translation>
-    </message>
-    <message>
-        <source>Layer to which created circle should be placed</source>
-        <translation type="vanished">உருவாக்கப்பட்ட வட்டம் வைக்கப்பட வேண்டிய அடுக்கு</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>layer</comment>
-        <translation type="vanished">செயலில் உள்ளது</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>layer</comment>
-        <translation type="vanished">அசல்</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>pen</comment>
-        <translation type="vanished">செயலில் உள்ளது</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>pen</comment>
-        <translation type="vanished">மூல</translation>
-    </message>
-    <message>
-        <source>Original Resolved</source>
-        <comment>pen</comment>
-        <translation type="vanished">மூல தீர்வு</translation>
-    </message>
-    <message>
-        <source>Pick offset value from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து ஆஃப்செட் மதிப்பைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pen:</source>
-        <translation type="vanished">பேனா:</translation>
-    </message>
-    <message>
-        <source>Pen to apply to created circle</source>
-        <translation type="vanished">உருவாக்கப்பட்ட வட்டத்திற்குப் பயன்படுத்த வேண்டிய பேனா</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Delta of circle&apos;s radius to arc&apos;s radius</source>
-        <translation type="vanished">வட்டத்தின் ஆரம் மற்றும் வளைவின் ஆரம் ஆகியவற்றின் டெல்டா</translation>
-    </message>
-    <message>
-        <source>Radius Shift:</source>
-        <translation type="vanished">ஆரம் மாற்றம்:</translation>
-    </message>
-</context>
-<context>
     <name>LC_CircleByArcOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_filler.cpp" line="32"/>
@@ -9004,69 +8741,6 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_CrossOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">படிவம்</translation>
-    </message>
-    <message>
-        <source>X:</source>
-        <translation type="vanished">X:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Type</source>
-        <translation type="vanished">வகை</translation>
-    </message>
-    <message>
-        <source>Horizontal dimension of cross</source>
-        <translation type="vanished">குறுக்கின் கிடைமட்ட அளவு</translation>
-    </message>
-    <message>
-        <source>Pick X value from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து X மதிப்பைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Defines how to apply dimensions of cross</source>
-        <translation type="vanished">குறுக்கின் அளவுகளை எவ்வாறு பயன்படுத்துவது என்பதை இது வரையறுக்கிறது</translation>
-    </message>
-    <message>
-        <source>Extension</source>
-        <translation type="vanished">நீட்சி</translation>
-    </message>
-    <message>
-        <source>Total Length</source>
-        <translation type="vanished">மொத்த நீளம்</translation>
-    </message>
-    <message>
-        <source>Percent</source>
-        <translation type="vanished">சதவீதம்</translation>
-    </message>
-    <message>
-        <source>Pick Y value from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து Y மதிப்பைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Vertical dimension of the cross</source>
-        <translation type="vanished">குறுக்கின் செங்குத்து அளவு</translation>
-    </message>
-    <message>
-        <source>Rotation angle for cross around center</source>
-        <translation type="vanished">மையத்தைச் சுற்றி குறுக்கின் சுழற்சி கோணம்</translation>
-    </message>
-    <message>
-        <source>Y:</source>
-        <translation type="vanished">Y:</translation>
-    </message>
-</context>
-<context>
     <name>LC_DeviceOptions</name>
     <message>
         <location filename="../src/ui/dialogs/settings/options_device/lc_deviceoptions.ui" line="14"/>
@@ -9222,7 +8896,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/lc_dimstyleitem.cpp" line="111"/>
         <source>Leader and Tolerance</source>
-        <translation>தலைப்பு மற்றும் சகிப்புத்தன்மை</translation>
+        <translation>லீடர் மற்றும் அனுமதி வரம்பு</translation>
     </message>
 </context>
 <context>
@@ -9245,12 +8919,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/support/lc_dimstylepreviewpanel.ui" line="76"/>
         <source>Zoom Out</source>
-        <translation>அதிகமாக்கு</translation>
+        <translation>சிறிதாக்கு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/support/lc_dimstylepreviewpanel.ui" line="90"/>
         <source>Zoom Pan</source>
-        <translation>அதிகமாக்கி நகர்த்து</translation>
+        <translation>பார்வையை நகர்த்து</translation>
     </message>
 </context>
 <context>
@@ -9258,42 +8932,42 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="104"/>
         <source>Dimension Styles Export Error</source>
-        <translation>அளவீட்டு பாணி ஏற்றுமதி பிழை</translation>
+        <translation>பரிமாண பாணி ஏற்றுமதி பிழை</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="105"/>
         <source>Can&apos;t open provided file for writing - check that provided location is writable. Dimension styles were not exported.</source>
-        <translation>கொடுக்கப்பட்ட கோப்பை எழுத திறக்க முடியவில்லை - கொடுக்கப்பட்ட இடம் எழுதக்கூடியதாக உள்ளதா என்று சரிபார்க்கவும். அளவீட்டு பாணிகள் ஏற்றுமதி செய்யப்படவில்லை.</translation>
+        <translation>கொடுக்கப்பட்ட கோப்பை எழுத திறக்க முடியவில்லை - கொடுக்கப்பட்ட இடம் எழுதக்கூடியதாக உள்ளதா என்று சரிபார்க்கவும். பரிமாண பாணிகள் ஏற்றுமதி செய்யப்படவில்லை.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="114"/>
         <source>Dimension Styles Export</source>
-        <translation>அளவீட்டு பாணி ஏற்றுமதி</translation>
+        <translation>பரிமாண பாணி ஏற்றுமதி</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="114"/>
         <source>Dimensions Styles were exported.</source>
-        <translation>அளவீட்டு பாணிகள் ஏற்றுமதி செய்யப்பட்டன.</translation>
+        <translation>பரிமாண பாணிகள் ஏற்றுமதி செய்யப்பட்டன.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="125"/>
         <source>Dimension Styles Import Error</source>
-        <translation>அளவீட்டு பாணி இறக்குமதி பிழை</translation>
+        <translation>பரிமாண பாணி இறக்குமதி பிழை</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="127"/>
         <source>Can&apos;t open provided file for reading. Dimension styles were not imported.</source>
-        <translation>கொடுக்கப்பட்ட கோப்பை படிக்க திறக்க முடியவில்லை. அளவீட்டு பாணிகள் இறக்குமதி செய்யப்படவில்லை.</translation>
+        <translation>கொடுக்கப்பட்ட கோப்பை படிக்க திறக்க முடியவில்லை. பரிமாண பாணிகள் இறக்குமதி செய்யப்படவில்லை.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="133"/>
         <source>Unexpected error during dimension styles parsing. Message:</source>
-        <translation>அளவீட்டு பாணிகளைப் பகுப்பாய்வு செய்யும் போது எதிர்பாராத பிழை ஏற்பட்டது. செய்தி:</translation>
+        <translation>பரிமாண பாணிகளைப் பகுப்பாய்வு செய்யும் போது எதிர்பாராத பிழை ஏற்பட்டது. செய்தி:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="137"/>
         <source>Unexpected format of file, it does not contains LibreCAD dimension styles.</source>
-        <translation>கோப்பின் எதிர்பாராத வடிவம், இதில் LibreCAD அளவீட்டு பாணிகள் இல்லை.</translation>
+        <translation>கோப்பின் எதிர்பாராத வடிவம், இதில் LibreCAD பரிமாண பாணிகள் இல்லை.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="143"/>
@@ -9427,45 +9101,6 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_DlgDimOrdinate</name>
-    <message>
-        <source>Ordinate Dimension</source>
-        <translation type="obsolete">ஆர்டினேட் பரிமாணம்</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Layer of dimension</source>
-        <translation type="obsolete">பரிமாணத்தின் அடுக்கு</translation>
-    </message>
-    <message>
-        <source>Pen attributes</source>
-        <translation type="obsolete">பேனா பண்புகள்</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">வடிவியல்</translation>
-    </message>
-    <message>
-        <source>Ordinate</source>
-        <translation type="obsolete">ஆர்டினேட்</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="obsolete">X</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="obsolete">Y</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
-    </message>
-</context>
-<context>
     <name>LC_DlgDimStyleManager</name>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="14"/>
@@ -9475,12 +9110,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="43"/>
         <source>Lines</source>
-        <translation>வரிகள்</translation>
+        <translation>கோடுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="55"/>
         <source>Dimension Lines</source>
-        <translation>அளவீட்டு வரிகள்</translation>
+        <translation>பரிமாணக் கோடுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="74"/>
@@ -9491,7 +9126,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="124"/>
         <source>Displays and sets the color for the dimension line (DIMCLRD system variable).</source>
-        <translation>அளவீட்டு வரியின் நிறத்தை காண்பித்து அமைக்கிறது (DIMCLRD கணினி மாறி).</translation>
+        <translation>பரிமாணக் கோட்டின் நிறத்தை காண்பித்து அமைக்கிறது (DIMCLRD கணினி மாறி).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="81"/>
@@ -9501,7 +9136,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="67"/>
         <source>Sets the linetype of the dimension line. (DIMLTYPE system variable)</source>
-        <translation>அளவீட்டு கோட்டின் கோட்டு வகையை அமைக்கிறது. (DIMLTYPE அமைப்பு மாறி)</translation>
+        <translation>பரிமாணக் கோட்டின் கோட்டு வகையை அமைக்கிறது. (DIMLTYPE அமைப்பு மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="88"/>
@@ -9511,7 +9146,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="137"/>
         <source>Sets the lineweight of the dimension line. (DIMLWD system variable)</source>
-        <translation>அளவீட்டு கோட்டின் கோட்டு தடிமனை அமைக்கிறது. (DIMLWD அமைப்பு மாறி)</translation>
+        <translation>பரிமாணக் கோட்டின் கோட்டு தடிமனை அமைக்கிறது. (DIMLWD அமைப்பு மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="111"/>
@@ -9521,7 +9156,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="101"/>
         <source>Specifies a distance to extend the dimension line past the extension line when you use oblique, architectural, tick, integral, and no marks for arrowheads. (DIMDLE system variable)</source>
-        <translation>சாய்வான, கட்டிடக்கலை, டிக், ஒருங்கிணைந்த மற்றும் அம்புக்குறிக்கு எந்த அடையாளமும் இல்லாத அளவீட்டு குறிகளாகப் பயன்படுத்தும்போது, நீட்டிப்புக் கோட்டிற்கு அப்பால் அளவீட்டு கோட்டை எவ்வளவு தூரம் நீட்டிக்க வேண்டும் என்பதைக் குறிப்பிடுகிறது. (DIMDLE அமைப்பு மாறி)</translation>
+        <translation>சாய்வான, கட்டிடக்கலை, டிக், ஒருங்கிணைந்த மற்றும் அம்புக்குறிக்கு எந்த அடையாளமும் இல்லாத அம்புக்குறிகளாகப் பயன்படுத்தும்போது, நீட்டிப்புக் கோட்டிற்கு அப்பால் பரிமாணக் கோட்டை எவ்வளவு தூரம் நீட்டிக்க வேண்டும் என்பதைக் குறிப்பிடுகிறது. (DIMDLE அமைப்பு மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="162"/>
@@ -9529,19 +9164,14 @@ Are you sure you are going to discard changes?</source>
         <translation>அடிப்படை இடைவெளி:</translation>
     </message>
     <message>
-        <source>Sets the spacing between the dimension lines of a baseline dimension. Enter a distance. For information about baseline dimensions, see DIMBASELINE. (DIMDLI system variable)
-</source>
-        <translation type="vanished">அடிப்படை அளவீட்டின் அளவீட்டு கோடுகளுக்கு இடையிலான இடைவெளியை அமைக்கிறது. ஒரு தூரத்தை உள்ளிடவும். அடிப்படை அளவீடுகள் பற்றிய தகவலுக்கு, DIMBASELINE ஐப் பார்க்கவும். (DIMDLI அமைப்பு மாறி)</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="191"/>
         <source>Suppresses display of first dimension line (DIMSD1 system variable)</source>
-        <translation>முதல் அளவீட்டு கோட்டின் காட்சிப்படுத்தலைத் தடுக்கிறது (DIMSD1 அமைப்பு மாறி)</translation>
+        <translation>முதல் பரிமாணக் கோட்டின் காட்சிப்படுத்தலைத் தடுக்கிறது (DIMSD1 அமைப்பு மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="194"/>
         <source>Suppress Dim line 1 and arrow</source>
-        <translation>அளவீட்டு கோடு 1 மற்றும் அம்புக்குறியை மறை</translation>
+        <translation>பரிமாணக் கோடு 1 மற்றும் அம்புக்குறியை மறை</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="175"/>
@@ -9596,12 +9226,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="368"/>
         <source>Extend beyond dim lines:</source>
-        <translation>அளவீட்டு கோடுகளுக்கு அப்பால் நீட்டித்தல்:</translation>
+        <translation>பரிமாணக் கோடுகளுக்கு அப்பால் நீட்டித்தல்:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="285"/>
         <source>Specifies a distance to extend the extension lines above the dimension line. (DIMEXE system variable)</source>
-        <translation>நீட்டிப்புக் கோடுகளை அளவீட்டுக் கோட்டிற்கு மேலே எவ்வளவு தூரம் நீட்டிக்க வேண்டும் என்பதைக் குறிப்பிடுகிறது. (DIMEXE அமைப்பு மாறி)</translation>
+        <translation>நீட்டிப்புக் கோடுகளை பரிமாணக் கோட்டிற்கு மேலே எவ்வளவு தூரம் நீட்டிக்க வேண்டும் என்பதைக் குறிப்பிடுகிறது. (DIMEXE அமைப்பு மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="375"/>
@@ -9611,7 +9241,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="404"/>
         <source>Sets the distance to offset the extension lines from the points on the drawing that define the dimension. (DIMEXO system variable)</source>
-        <translation>அளவீட்டை வரையறுக்கும் வரைபடத்தின் புள்ளிகளிலிருந்து நீட்டிப்புக் கோடுகளை எவ்வளவு தூரம் விலக்க வேண்டும் என்பதைக் குறிப்பிடுகிறது. (DIMEXO அமைப்பு மாறி)</translation>
+        <translation>பரிமாணத்தை வரையறுக்கும் வரைபடத்தின் புள்ளிகளிலிருந்து நீட்டிப்புக் கோடுகளை எவ்வளவு தூரம் விலக்க வேண்டும் என்பதைக் குறிப்பிடுகிறது. (DIMEXO அமைப்பு மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="223"/>
@@ -9621,7 +9251,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="388"/>
         <source>Sets the total length of the extension lines starting from the dimension line toward the dimension origin. (DIMFXL system variable)</source>
-        <translation>அளவீட்டுக் கோட்டிலிருந்து தொடங்கி, அளவீட்டின் ஆரம்பம் வரை நீட்டிப்புக் கோடுகளின் மொத்த நீளத்தைக் குறிப்பிடுகிறது. (DIMFXL அமைப்பு மாறி)</translation>
+        <translation>பரிமாணக் கோட்டிலிருந்து தொடங்கி, பரிமாணத்தின் தொடக்கப் புள்ளி வரை நீட்டிப்புக் கோடுகளின் மொத்த நீளத்தைக் குறிப்பிடுகிறது. (DIMFXL அமைப்பு மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="345"/>
@@ -9712,27 +9342,27 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="539"/>
         <source>Sets the arrowhead for the leader line. (DIMLDRBLK system variable)</source>
-        <translation>தலைப்பு வரியின் அம்புக்குறியை அமைக்கிறது. (DIMLDRBLK அமைப்பு மாறி)</translation>
+        <translation>லீடர் கோட்டின் அம்புக்குறியை அமைக்கிறது. (DIMLDRBLK அமைப்பு மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="511"/>
         <source>Leader:</source>
-        <translation>தலைப்பு:</translation>
+        <translation>லீடர்:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="518"/>
         <source>Sets the arrowhead for the first dimension line. When you change the first arrowhead type, the second arrowhead automatically changes to match it. (DIMBLK1 system variable)</source>
-        <translation>முதல் பரிமாண வரியின் அம்புக்குறியை அமைக்கிறது. முதல் அம்புக்குறி வகையை மாற்றும்போது, இரண்டாவது அம்புக்குறி தானாகவே அதற்கேற்ப மாறும். (DIMBLK1 அமைப்பு மாறி)</translation>
+        <translation>முதல் பரிமாணக் கோட்டின் அம்புக்குறியை அமைக்கிறது. முதல் அம்புக்குறி வகையை மாற்றும்போது, இரண்டாவது அம்புக்குறி தானாகவே அதற்கேற்ப மாறும். (DIMBLK1 அமைப்பு மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="588"/>
         <source>Sets the arrowhead for the second dimension line. (DIMBLK2 system variable)</source>
-        <translation>இரண்டாவது பரிமாண வரியின் அம்புக்குறியை அமைக்கிறது. (DIMBLK2 அமைப்பு மாறி)</translation>
+        <translation>இரண்டாவது பரிமாணக் கோட்டின் அம்புக்குறியை அமைக்கிறது. (DIMBLK2 அமைப்பு மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="570"/>
         <source>Use the same arrowhead for dimension line</source>
-        <translation>பரிமாண வரிக்கு ஒரே அம்புக்குறியைப் பயன்படுத்தவும்</translation>
+        <translation>பரிமாணக் கோட்டிற்கு ஒரே அம்புக்குறியைப் பயன்படுத்தவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="546"/>
@@ -9870,7 +9500,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="788"/>
         <source>Sets the color for the text background in dimensions (DIMTFILLCLR system variable)</source>
-        <translation>அளவீடுகளில் உள்ள உரை பின்னணியின் நிறத்தை அமைக்கிறது (DIMTFILLCLR அமைப்பு மாறி).</translation>
+        <translation>பரிமாணங்களில் உள்ள உரை பின்னணியின் நிறத்தை அமைக்கிறது (DIMTFILLCLR அமைப்பு மாறி).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="795"/>
@@ -9885,7 +9515,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="809"/>
         <source>Sets the scale of fractions relative to dimension text. (DIMTFAC system variable)</source>
-        <translation>அளவீட்டு உரையுடன் ஒப்பிடும்போது பின்னங்களின் அளவை அமைக்கிறது. (DIMTFAC அமைப்பு மாறி).</translation>
+        <translation>பரிமாண உரையுடன் ஒப்பிடும்போது பின்னங்களின் அளவை அமைக்கிறது. (DIMTFAC அமைப்பு மாறி).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="822"/>
@@ -9895,12 +9525,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="829"/>
         <source>Sets the height of the current dimension text style. (DIMTXT system variable)</source>
-        <translation>தற்போதைய அளவீட்டு உரை பாணியின் உயரத்தை அமைக்கிறது. (DIMTXT அமைப்பு மாறி).</translation>
+        <translation>தற்போதைய பரிமாண உரை பாணியின் உயரத்தை அமைக்கிறது. (DIMTXT அமைப்பு மாறி).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="842"/>
         <source>Sets the color for the dimension text (DIMCLRT system variable)</source>
-        <translation>அளவீட்டு உரைக்கான நிறத்தை அமைக்கிறது (DIMCLRT அமைப்பு மாறி).</translation>
+        <translation>பரிமாண உரைக்கான நிறத்தை அமைக்கிறது (DIMCLRT அமைப்பு மாறி).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="849"/>
@@ -10047,7 +9677,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1007"/>
         <source>Controls the vertical placement of dimension text in relation to the dimension line. (DIMTAD system variable)</source>
-        <translation>அளவீட்டுக் கோட்டிற்கு ஏற்ப அளவீட்டு உரையின் செங்குத்து நிலையை இது கட்டுப்படுத்துகிறது. (DIMTAD மாறி)</translation>
+        <translation>பரிமாணக் கோட்டிற்கு ஏற்ப பரிமாண உரையின் செங்குத்து நிலையை இது கட்டுப்படுத்துகிறது. (DIMTAD மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1016"/>
@@ -10337,12 +9967,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1460"/>
         <source>Applies the measurement scale factor only to dimensions created in layout viewports. </source>
-        <translation>அமைப்பு காட்சிப் பலகங்களில் உருவாக்கப்பட்ட பரிமாணங்களுக்கு மட்டுமே அளவீட்டு அளவுகோல் காரணியைப் பயன்படுத்துகிறது.</translation>
+        <translation>தளவமைப்பு காட்சிப் பலகங்களில் உருவாக்கப்பட்ட பரிமாணங்களுக்கு மட்டுமே அளவீட்டு அளவுகோல் காரணியைப் பயன்படுத்துகிறது. </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1463"/>
         <source>Apply to layout dimensions only</source>
-        <translation>அமைப்பு பரிமாணங்களுக்கு மட்டும் பயன்படுத்து</translation>
+        <translation>தளவமைப்பு பரிமாணங்களுக்கு மட்டும் பயன்படுத்து</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1473"/>
@@ -10352,7 +9982,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1480"/>
         <source>Round off:</source>
-        <translation>வட்டமாக்கு:</translation>
+        <translation>முழுமையாக்கல்:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1487"/>
@@ -10482,7 +10112,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1680"/>
         <source>Includes a suffix to the dimension value sub unit. You can enter text or use control codes to display special symbols.</source>
-        <translation>அளவீட்டு மதிப்பின் துணை அலகுக்கு ஒரு பின்னோட்டை சேர்க்கிறது. சிறப்பு சின்னங்களைக் காண்பிக்க நீங்கள் உரையை உள்ளிடலாம் அல்லது கட்டுப்பாட்டு குறியீடுகளைப் பயன்படுத்தலாம்.</translation>
+        <translation>பரிமாண மதிப்பின் துணை அலகுக்கு ஒரு பின்னோட்டை சேர்க்கிறது. சிறப்பு சின்னங்களைக் காண்பிக்க நீங்கள் உரையை உள்ளிடலாம் அல்லது கட்டுப்பாட்டு குறியீடுகளைப் பயன்படுத்தலாம்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1707"/>
@@ -10492,7 +10122,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1726"/>
         <source>Adds alternate measurement units to dimension text. Sets the DIMALT system variable to 1.</source>
-        <translation>அளவீட்டு உரையில் மாற்று அளவீட்டு அலகுகளைச் சேர்க்கிறது. DIMALT அமைப்பு மாறியை 1 ஆக அமைக்கிறது.</translation>
+        <translation>பரிமாண உரையில் மாற்று அளவீட்டு அலகுகளைச் சேர்க்கிறது. DIMALT அமைப்பு மாறியை 1 ஆக அமைக்கிறது.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1729"/>
@@ -10507,7 +10137,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1762"/>
         <source>Specifies the multiplier used as the conversion factor between primary and alternate units.For example, to convert inches to millimeters, enter 25.4. The value has no effect on angular dimensions, and it is not applied to the rounding value or the plus or minus tolerance values. (DIMALTF system variable)</source>
-        <translation>முதன்மை மற்றும் மாற்று அலகுகளுக்கு இடையே மாற்றும் காரணியாகப் பயன்படுத்தப்படும் பெருக்கியைக் குறிப்பிடுகிறது. எடுத்துக்காட்டாக, அங்குலங்களை மில்லிமீட்டர்களாக மாற்ற, 25.4 ஐ உள்ளிடவும். இந்த மதிப்பு கோண அளவீடுகளில் எந்த விளைவையும் ஏற்படுத்தாது, மேலும் இது வட்டமிடும் மதிப்பு அல்லது பிளஸ் அல்லது மைனஸ் சகிப்புத்தன்மை மதிப்புகளுக்கும் பயன்படுத்தப்படாது. (DIMALTF சிஸ்டம் மாறி)</translation>
+        <translation>முதன்மை மற்றும் மாற்று அலகுகளுக்கு இடையே மாற்றும் காரணியாகப் பயன்படுத்தப்படும் பெருக்கியைக் குறிப்பிடுகிறது. எடுத்துக்காட்டாக, அங்குலங்களை மில்லிமீட்டர்களாக மாற்ற, 25.4 ஐ உள்ளிடவும். இந்த மதிப்பு கோணப் பரிமாணங்களில் எந்த விளைவையும் ஏற்படுத்தாது, மேலும் இது முழுமையாக்கல் மதிப்பு அல்லது பிளஸ் அல்லது மைனஸ் அனுமதி வரம்பு மதிப்புகளுக்கும் பயன்படுத்தப்படாது. (DIMALTF சிஸ்டம் மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1772"/>
@@ -10557,7 +10187,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1845"/>
         <source>Round distances to:</source>
-        <translation>வட்ட தூரங்களை இவ்வாறு மாற்றவும்:</translation>
+        <translation>தூரங்களை முழுமையாக்க வேண்டிய மதிப்பு:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1858"/>
@@ -10587,17 +10217,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1958"/>
         <source>Includes a suffix in the alternate dimension text. You can enter text or use control codes to display special symbols. For example, entering the text cm results in dimension text similar to that shown in the illustration. When you enter a suffix, it overrides any default suffixes. (DIMAPOST system variable)</source>
-        <translation>மாற்று அளவீட்டு உரையில் ஒரு பின்னொட்டைச் சேர்க்கிறது. உரையை உள்ளிடலாம் அல்லது சிறப்பு சின்னங்களைக் காண்பிக்க கட்டுப்பாட்டு குறியீடுகளைப் பயன்படுத்தலாம். எடுத்துக்காட்டாக, &apos;செ.மீ&apos; என்று உள்ளிடுவது, படத்தில் காட்டப்பட்டுள்ளதைப் போன்ற அளவீட்டு உரையை உருவாக்கும். நீங்கள் ஒரு பின்னொட்டை உள்ளிடும்போது, அது எந்த இயல்புநிலை பின்னொட்டையும் மீறுகிறது. (DIMAPOST அமைப்பு மாறி)</translation>
+        <translation>மாற்று பரிமாண உரையில் ஒரு பின்னொட்டைச் சேர்க்கிறது. உரையை உள்ளிடலாம் அல்லது சிறப்பு சின்னங்களைக் காண்பிக்க கட்டுப்பாட்டு குறியீடுகளைப் பயன்படுத்தலாம். எடுத்துக்காட்டாக, &apos;செ.மீ&apos; என்று உள்ளிடுவது, படத்தில் காட்டப்பட்டுள்ளதைப் போன்ற பரிமாண உரையை உருவாக்கும். நீங்கள் ஒரு பின்னொட்டை உள்ளிடும்போது, அது எந்த இயல்புநிலை பின்னொட்டையும் மீறுகிறது. (DIMAPOST அமைப்பு மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1982"/>
         <source>Tolerances</source>
-        <translation>சகிப்புத்தன்மை</translation>
+        <translation>அனுமதி வரம்புகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2000"/>
         <source>Sets the minimum or lower tolerance value. (DIMTM system variable)</source>
-        <translation>குறைந்தபட்ச அல்லது குறைந்த சகிப்புத்தன்மை மதிப்பை அமைக்கிறது. (DIMTM சிஸ்டம் மாறி)</translation>
+        <translation>குறைந்தபட்ச அல்லது குறைந்த அனுமதி வரம்பு மதிப்பை அமைக்கிறது. (DIMTM சிஸ்டம் மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2016"/>
@@ -10622,7 +10252,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2059"/>
         <source>Sets the method for calculating the tolerance. (DIMTOL system variable)</source>
-        <translation>சகிப்புத்தன்மையை கணக்கிடுவதற்கான முறையை அமைக்கிறது. (DIMTOL சிஸ்டம் மாறி)</translation>
+        <translation>அனுமதி வரம்பை கணக்கிடுவதற்கான முறையை அமைக்கிறது. (DIMTOL சிஸ்டம் மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2068"/>
@@ -10647,7 +10277,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2091"/>
         <source>Controls text justification for symmetrical and deviation tolerances (DIMTOLJ system variable).</source>
-        <translation>சமச்சீர் மற்றும் விலகல் சகிப்புத்தன்மைக்கான உரையின் சீரமைவைக் கட்டுப்படுத்துகிறது (DIMTOLJ அமைப்பு மாறி).</translation>
+        <translation>சமச்சீர் மற்றும் விலகல் அனுமதி வரம்புகளுக்கான உரையின் சீரமைவைக் கட்டுப்படுத்துகிறது (DIMTOLJ அமைப்பு மாறி).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2095"/>
@@ -10682,7 +10312,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2141"/>
         <source>Sets the maximum or upper tolerance value. When you select Symmetrical in Method, this value is used for the tolerance. (DIMTP system variable)</source>
-        <translation>அதிகபட்ச அல்லது மேல் சகிப்புத்தன்மை மதிப்பை அமைக்கிறது. நீங்கள் முறைமையில் சமச்சீர் என்பதைத் தேர்ந்தெடுக்கும்போது, இந்த மதிப்பு சகிப்புத்தன்மைக்கு பயன்படுத்தப்படும். (DIMTP அமைப்பு மாறி)</translation>
+        <translation>அதிகபட்ச அல்லது மேல் அனுமதி வரம்பு மதிப்பை அமைக்கிறது. நீங்கள் முறைமையில் சமச்சீர் என்பதைத் தேர்ந்தெடுக்கும்போது, இந்த மதிப்பு அனுமதி வரம்புக்கு பயன்படுத்தப்படும். (DIMTP அமைப்பு மாறி)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2151"/>
@@ -10697,7 +10327,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2165"/>
         <source>Sets the current height for the tolerance text. The ratio of the tolerance height to the main dimension text height is calculated and stored in the DIMTFAC system variable.</source>
-        <translation>சகிப்புத்தன்மை உரையின் தற்போதைய உயரத்தை அமைக்கிறது. சகிப்புத்தன்மை உயரம் மற்றும் முக்கிய பரிமாண உரை உயரத்தின் விகிதம் கணக்கிடப்பட்டு DIMTFAC என்ற சிஸ்டம் மாறிக்குள் சேமிக்கப்படுகிறது.</translation>
+        <translation>அனுமதி வரம்பு உரையின் தற்போதைய உயரத்தை அமைக்கிறது. அனுமதி வரம்பு உயரம் மற்றும் முக்கிய பரிமாண உரை உயரத்தின் விகிதம் கணக்கிடப்பட்டு DIMTFAC என்ற சிஸ்டம் மாறிக்குள் சேமிக்கப்படுகிறது.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2175"/>
@@ -10707,7 +10337,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2182"/>
         <source>Tolerance Adjustment</source>
-        <translation>சகிப்புத்தன்மை சரிசெய்தல்</translation>
+        <translation>அனுமதி வரம்பு சரிசெய்தல்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2188"/>
@@ -10732,7 +10362,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2214"/>
         <source>Alternate Unit Tolerance</source>
-        <translation>மாற்று அலகு சகிப்புத்தன்மை</translation>
+        <translation>மாற்று அலகு அனுமதி வரம்பு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2227"/>
@@ -10777,7 +10407,22 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="14"/>
         <source>Dimension</source>
-        <translation>அளவு</translation>
+        <translation>பரிமாணம்</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="175"/>
+        <source>Measured value:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="182"/>
+        <source>Unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="183"/>
+        <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="209"/>
@@ -10792,17 +10437,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="260"/>
         <source>Apply style to dimension</source>
-        <translation>அளவுருவுக்கு பாணியைப் பயன்படுத்து</translation>
+        <translation>பரிமாணத்திற்கு பாணியைப் பயன்படுத்து</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="274"/>
         <source>Select dimension style</source>
-        <translation>அளவுரு பாணியைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>பரிமாண பாணியைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="301"/>
         <source>Override entity&apos;s style</source>
-        <translation>உருவத்தின் பாணியை மாற்றவும்</translation>
+        <translation>பொருளின் பாணியை மாற்றவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="318"/>
@@ -11111,7 +10756,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="181"/>
         <source>Line Properties</source>
-        <translation>வரி பண்புகள்</translation>
+        <translation>கோட்டுப் பண்புகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="187"/>
@@ -11177,10 +10822,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="259"/>
         <source>Hatch Properties</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Properties?</source>
-        <translation type="vanished">பண்புகள்?</translation>
     </message>
 </context>
 <context>
@@ -11537,7 +11178,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="113"/>
         <source>Polyline</source>
-        <translation>பல கோடுகள்</translation>
+        <translation>பாலிலைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="114"/>
@@ -11572,7 +11213,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="120"/>
         <source>Hatch</source>
-        <translation>கோடுகள்</translation>
+        <translation>ஹேட்ச்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="121"/>
@@ -11602,27 +11243,27 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="126"/>
         <source>Dimension Ordinate</source>
-        <translation>செங்குத்து பரிமாணம்</translation>
+        <translation>ஆர்டினேட் பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="127"/>
         <source>Dimension Arc</source>
-        <translation>பரிமாண வளைவு</translation>
+        <translation>வளைவு பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="128"/>
         <source>Leader</source>
-        <translation>தலைவர்</translation>
+        <translation>லீடர்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="231"/>
         <source>NOTE: Menu assignment will be ignored. It is reserved for &apos;Entity Properties&apos;.</source>
-        <translation>குறிப்பு: மெனு ஒதுக்கீடு புறக்கணிக்கப்படும். இது &apos;உருப்படி பண்புகள்&apos; என்பதற்கு ஒதுக்கப்பட்டுள்ளது.</translation>
+        <translation>குறிப்பு: மெனு ஒதுக்கீடு புறக்கணிக்கப்படும். இது &apos;பொருள் பண்புகள்&apos; என்பதற்கு ஒதுக்கப்பட்டுள்ளது.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="234"/>
         <source>NOTE: Menu assignment will be ignored. It is reserved for &apos;Entity Select&apos;.</source>
-        <translation>குறிப்பு: மெனு ஒதுக்கீடு புறக்கணிக்கப்படும். இது &apos;உருப்படி தேர்வு&apos; என்பதற்கு ஒதுக்கப்பட்டுள்ளது.</translation>
+        <translation>குறிப்பு: மெனு ஒதுக்கீடு புறக்கணிக்கப்படும். இது &apos;பொருள் தேர்வு&apos; என்பதற்கு ஒதுக்கப்பட்டுள்ளது.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="237"/>
@@ -11630,9 +11271,9 @@ Are you sure you are going to discard changes?</source>
         <translation>குறிப்பு: மெனு ஒதுக்கீடு புறக்கணிக்கப்படும். இது &apos;நகர்த்து&apos; என்பதற்கு ஒதுக்கப்பட்டுள்ளது.</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="240"/>
-        <source>NNOTE: Menu assignment will be ignored. It is reserved for &apos;Select Contour&apos;.</source>
-        <translation>குறிப்பு: மெனு ஒதுக்கீடு புறக்கணிக்கப்படும். இது &apos;வளைவு தேர்வு&apos; என்பதற்கு ஒதுக்கப்பட்டுள்ளது.</translation>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="242"/>
+        <source>NOTE: Menu assignment will be ignored. It is reserved for &apos;Select Contour&apos;.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="243"/>
@@ -11640,9 +11281,9 @@ Are you sure you are going to discard changes?</source>
         <translation>குறிப்பு: இந்த கலவை இயல்புநிலை சூழல் மெனுவுக்கு ஒதுக்கப்பட்டுள்ளது, மேலும் இது அதை செயல்படுத்துவதைத் தடுக்கலாம்!</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="246"/>
-        <source>NOTE: This combination is reserved for Pan! Menu assignment will be ignored</source>
-        <translation>குறிப்பு: இந்த கலவை &apos;நகர்த்து&apos; என்பதற்கு ஒதுக்கப்பட்டுள்ளது! மெனு ஒதுக்கீடு புறக்கணிக்கப்படும்.</translation>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="248"/>
+        <source>NOTE: This combination is reserved for Pan! Menu assignment will be ignored.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="251"/>
@@ -11738,14 +11379,6 @@ Are you sure you are going to discard changes?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Tooltip with view details for table items</source>
-        <translation type="vanished">அட்டவணை உருப்படிகளுக்கான காட்சி விவரங்களுடன் கூடிய கருவி உதவிக்குறிப்பு</translation>
-    </message>
-    <message>
-        <source>If checked, the column with details of view&apos;s coordinate system will be show.</source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டால், காட்சி ஒருங்கிணைப்பு அமைப்பின் விவரங்களைக் கொண்ட நெடுவரிசை காட்டப்படும்.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="85"/>
         <source>If checked, type of grid for saved view will be shown.</source>
         <translation>இந்த பெட்டி சரிபார்க்கப்பட்டால், சேமிக்கப்பட்ட காட்சியின் கட்டத்தின் வகை காட்டப்படும்.</translation>
@@ -11758,7 +11391,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="115"/>
         <source>If checked, the column with icon for type of coordinate system for the view will be shown.</source>
-        <translation>இந்த பெட்டி சரிபார்க்கப்பட்டால், காட்சியின் ஒருங்கிணைப்பு அமைப்பின் வகையின் ஐகானைக் கொண்ட நெடுவரிசை காட்டப்படும்.</translation>
+        <translation>இந்த பெட்டி சரிபார்க்கப்பட்டால், காட்சியின் ஆயத்தொலைவு அமைப்பின் வகையின் ஐகானைக் கொண்ட நெடுவரிசை காட்டப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="118"/>
@@ -11771,17 +11404,9 @@ Are you sure you are going to discard changes?</source>
         <translation>இந்த பெட்டி சரிபார்க்கப்பட்டால், காட்சியின் விவரங்களைக் கொண்ட நெடுவரிசை அட்டவணையில் காட்டப்படும்.</translation>
     </message>
     <message>
-        <source>VIew Details column</source>
-        <translation type="vanished">காட்சி விவரங்கள் நெடுவரிசை</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="141"/>
         <source>Operations</source>
         <translation>செயல்பாடுகள்</translation>
-    </message>
-    <message>
-        <source>On double-click on table item</source>
-        <translation type="vanished">அட்டவணை உருப்படியில் இருமுறை கிளிக் செய்தால்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="154"/>
@@ -11812,10 +11437,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="194"/>
         <source>If enabled, click on the view table item will restore view. Otherwise, view should be restored explicitly.</source>
         <translation>இது இயக்கப்பட்டிருந்தால், காட்சி அட்டவணையில் உள்ள உருப்படியைக் கிளிக் செய்தால் காட்சி மீட்டமைக்கப்படும். இல்லையெனில், காட்சியை வெளிப்படையாக மீட்டெடுக்க வேண்டும்.</translation>
-    </message>
-    <message>
-        <source>Restore view on single click by table item</source>
-        <translation type="vanished">அட்டவணை உருப்படியின் மூலம் ஒரு கிளிக்கில் காட்சியை மீட்டமை</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="95"/>
@@ -11899,17 +11520,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="54"/>
         <source>Diameter Dimensions</source>
-        <translation>வட்டத்தின் அளவுகள்</translation>
+        <translation>விட்டப் பரிமாணங்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="59"/>
         <source>Ordinate Dimensions</source>
-        <translation>செங்குத்து அளவுகள்</translation>
+        <translation>ஆர்டினேட் பரிமாணங்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="64"/>
         <source>Leader And Tolerances</source>
-        <translation>தலைப்பு மற்றும் சகிப்புத்தன்மை</translation>
+        <translation>லீடர் மற்றும் அனுமதி வரம்புகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="95"/>
@@ -12121,17 +11742,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/creators/lc_dlg_new_widget.cpp" line="70"/>
         <source>Name is not unique. Please enter unique name.</source>
         <translation>பெயர் தனித்துவமாக இல்லை. தனித்துவமான பெயரை உள்ளிடவும்.</translation>
-    </message>
-</context>
-<context>
-    <name>LC_DlgParabola</name>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
-    </message>
-    <message>
-        <source>Parabola control points cannot be collinear</source>
-        <translation type="obsolete">பரவளையத்தின் கட்டுப்பாட்டு புள்ளிகள் ஒரே நேர்கோட்டில் இருக்கக்கூடாது</translation>
     </message>
 </context>
 <context>
@@ -12547,13 +12157,6 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_DlgSplinePoints</name>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
-    </message>
-</context>
-<context>
     <name>LC_DlgTolerance</name>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="14"/>
@@ -12568,7 +12171,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="45"/>
         <source>Pen attributes</source>
-        <translation>பேனா பண்புகள்</translation>
+        <translation>பேனா பண்புக்கூறுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="58"/>
@@ -12588,7 +12191,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="127"/>
         <source>Stated Tolerance</source>
-        <translation>குறிப்பிடப்பட்ட சகிப்புத்தன்மை</translation>
+        <translation>குறிப்பிடப்பட்ட அனுமதி வரம்பு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="133"/>
@@ -12677,16 +12280,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="46"/>
         <source>If checked, column with details of UCS origin and angle will be shown in the table.</source>
-        <translation>சரிபார்க்கப்பட்டால், UCS தோற்றம் மற்றும் கோணத்தின் விவரங்களைக் கொண்ட நெடுவரிசை அட்டவணையில் காட்டப்படும்.</translation>
+        <translation>சரிபார்க்கப்பட்டால், UCS ஆதிப்புள்ளி மற்றும் கோண விவரங்களைக் கொண்ட நெடுவரிசை அட்டவணையில் காட்டப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="56"/>
         <source>If checked, the column with type of grid for UCS will be shown.</source>
         <translation>சரிபார்க்கப்பட்டால், UCS க்கான கட்டத்தின் வகையைக் கொண்ட நெடுவரிசை காட்டப்படும்.</translation>
-    </message>
-    <message>
-        <source>If selected, confirmation dialog will be shown on removal of the view. Otherwise, view will be removed silently.</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்டால், காட்சியைக் நீக்கும்போது உறுதிப்படுத்தல் உரையாடல் காட்டப்படும். இல்லையெனில், காட்சி அமைதியாக நீக்கப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="98"/>
@@ -12731,7 +12330,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="153"/>
         <source>If enabled, click on the table item will apply coordinates system. Otherwise, coordinates system should be applied explicitly.</source>
-        <translation>இது இயக்கப்பட்டிருந்தால், அட்டவணையில் கிளிக் செய்வது ஒருங்கிணைப்பு அமைப்பைப் பயன்படுத்தும். இல்லையெனில், ஒருங்கிணைப்பு அமைப்பு வெளிப்படையாகப் பயன்படுத்தப்பட வேண்டும்.</translation>
+        <translation>இது இயக்கப்பட்டிருந்தால், அட்டவணையில் கிளிக் செய்வது ஆயத்தொலைவு அமைப்பைப் பயன்படுத்தும். இல்லையெனில், ஆயத்தொலைவு அமைப்பு வெளிப்படையாகப் பயன்படுத்தப்பட வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="156"/>
@@ -12752,10 +12351,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="249"/>
         <source>Defines amount of blinks of UCS marker for UCS highlighting.</source>
         <translation>யு.சி.எஸ் குறிப்பான்களின் ஒளிரும் எண்ணிக்கையை இது வரையறுக்கிறது.</translation>
-    </message>
-    <message>
-        <source>Restore UCS on single click by table item</source>
-        <translation type="vanished">அட்டவணையில் ஒரு முறை கிளிக் செய்வதன் மூலம் யு.சி.எஸ் மீட்டமைக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="197"/>
@@ -12858,7 +12453,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.ui" line="69"/>
         <source>Origin:</source>
-        <translation>ஆரம்பம்:</translation>
+        <translation>ஆதிப்புள்ளி:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.ui" line="88"/>
@@ -13206,48 +12801,30 @@ Are you sure you are going to discard changes?</source>
 <context>
     <name>LC_DocumentsStorage</name>
     <message>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="113"/>
+        <source>The original legacy DXF is protected. Choose a different name for the recovered drawing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="121"/>
+        <source>LibreCAD cannot save &quot;%1&quot; in its own format. Choose a name to save the drawing as.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="148"/>
         <source>Unnamed</source>
         <translation>பெயரிடப்படாதது</translation>
     </message>
-</context>
-<context>
-    <name>LC_DrawBoundingBoxOptions</name>
     <message>
-        <source>Form</source>
-        <translation type="vanished">படிவம்</translation>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="281"/>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="380"/>
+        <source>The original legacy DXF is protected. Save the recovered drawing to a different file.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Offset:</source>
-        <translation type="vanished">இடைவெளி:</translation>
-    </message>
-    <message>
-        <source>If checked, bounding box for the entire selection will be created. Otherwise, it will be created for individual entities. </source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், முழுத் தேர்வுக்கும் ஒரு எல்லை பெட்டி உருவாக்கப்படும். இல்லையெனில், ஒவ்வொரு தனிப்பட்ட பொருளுக்கும் உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Selection As Group</source>
-        <translation type="vanished">தேர்வை குழுவாகக் கருது</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து இடைவெளியைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>If selected, only corner points will be drawn for bounding box. Otherwise, edge lines will be drawn.</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்டால், எல்லை பெட்டிக்கான மூலை புள்ளிகள் மட்டுமே வரையப்படும். இல்லையெனில், விளிம்பு கோடுகள் வரையப்படும்.</translation>
-    </message>
-    <message>
-        <source>Corner points only</source>
-        <translation type="vanished">மூலை புள்ளிகள் மட்டும்</translation>
-    </message>
-    <message>
-        <source>If selected, bounding box is drawn as polyline</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்டால், எல்லை பெட்டி ஒரு பலகோட்டு கோடாக வரையப்படும்</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">பலகோட்டு கோடு</translation>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="446"/>
+        <source>Skipped a backup that would replace the protected original legacy DXF.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -13280,7 +12857,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="42"/>
         <source>If selected, bounding box is drawn as polyline</source>
-        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்டால், எல்லை பெட்டி ஒரு பலகோட்டு கோடாக வரையப்படும்</translation>
+        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்டால், எல்லை பெட்டி ஒரு பாலிலைனாக வரையப்படும்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="48"/>
@@ -13323,7 +12900,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="63"/>
         <source>If selected, bounding box is drawn as polyline</source>
-        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்டால், எல்லை பெட்டி ஒரு பலகோட்டு கோடாக வரையப்படும்</translation>
+        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்டால், எல்லை பெட்டி ஒரு பாலிலைனாக வரையப்படும்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="69"/>
@@ -13347,86 +12924,6 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_DuplicateOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>Vertical offset of duplicate from original entity</source>
-        <translation type="vanished">அசல் பொருளில் இருந்து நகல் பொருளின் செங்குத்து இடைவெளி</translation>
-    </message>
-    <message>
-        <source>Horizontal offset of duplicate from original entity</source>
-        <translation type="vanished">அசல் பொருளில் இருந்து நகல் பொருளின் கிடைமட்ட இடைவெளி</translation>
-    </message>
-    <message>
-        <source>Pick offset by X from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து X இடைவெளியை தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pen:</source>
-        <translation type="vanished">பேனா:</translation>
-    </message>
-    <message>
-        <source>If checked, duplicate will be positioned in original&apos;s coordinates</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், நகல் அசல் பொருளின் ஒருங்கிணைப்புகளில் வைக்கப்படும்</translation>
-    </message>
-    <message>
-        <source>In Place</source>
-        <translation type="vanished">இடத்தில்</translation>
-    </message>
-    <message>
-        <source>Pick offset by Y from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து Y தூரத்தில் நகர்த்தவும்</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Pen to apply to created duplicate</source>
-        <translation type="vanished">உருவாக்கப்பட்ட நகலுக்கு பயன்படுத்த வேண்டிய பேனா</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>pen</comment>
-        <translation type="vanished">செயலில் உள்ளது</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>pen</comment>
-        <translation type="vanished">மூல</translation>
-    </message>
-    <message>
-        <source>Original Resolved</source>
-        <comment>pen</comment>
-        <translation type="vanished">மூல தீர்வு</translation>
-    </message>
-    <message>
-        <source>Layer to which duplicate should be placed</source>
-        <translation type="vanished">நகல் வைக்கப்பட வேண்டிய அடுக்கு</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>layer</comment>
-        <translation type="vanished">செயலில் உள்ளது</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>layer</comment>
-        <translation type="vanished">மூல</translation>
-    </message>
-    <message>
-        <source>Offset Y:</source>
-        <translation type="vanished">Y திசைவிலகல்:</translation>
-    </message>
-    <message>
-        <source>Offset X:</source>
-        <translation type="vanished">X திசைவிலகல்:</translation>
-    </message>
-</context>
-<context>
     <name>LC_DuplicateOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="32"/>
@@ -13436,7 +12933,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="32"/>
         <source>If checked, duplicate will be positioned in original&apos;s coordinates</source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், நகல் அசல் பொருளின் ஒருங்கிணைப்புகளில் வைக்கப்படும்</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், நகல் அசல் பொருளின் ஆயத்தொலைவுகளில் வைக்கப்படும்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="40"/>
@@ -13591,7 +13088,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_widget.ui" line="171"/>
         <source>If checked, duplicate will be positioned in original&apos;s coordinates</source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், நகல் அசல் பொருளின் ஒருங்கிணைப்புகளில் வைக்கப்படும்</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், நகல் அசல் பொருளின் ஆயத்தொலைவுகளில் வைக்கப்படும்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_widget.ui" line="174"/>
@@ -13602,69 +13099,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_widget.ui" line="181"/>
         <source>Pick offset by Y from drawing</source>
         <translation type="unfinished">வரைபடத்திலிருந்து Y தூரத்தில் நகர்த்தவும்</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Ellipse1PointOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>Minor Radius:</source>
-        <translation type="vanished">சிறிய ஆரம்:</translation>
-    </message>
-    <message>
-        <source>Value of angle for major radius</source>
-        <translation type="vanished">பெரிய ஆரத்திற்கான கோணத்தின் மதிப்பு</translation>
-    </message>
-    <message>
-        <source>If checked, angle for major radius may be specified</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், பெரிய ஆரத்திற்கான கோணத்தை குறிப்பிடலாம்</translation>
-    </message>
-    <message>
-        <source>Base Angle:</source>
-        <translation type="vanished">அடிப்படை கோணம்:</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">எதிர் கடிகார திசை</translation>
-    </message>
-    <message>
-        <source>Pick major actions from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து முக்கிய செயல்களைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>If checked, major radius angle is specified by mouse</source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், சுட்டியின் மூலம் பெரிய ஆரத்தின் கோணம் குறிப்பிடப்படும்.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">இலவசம்</translation>
-    </message>
-    <message>
-        <source>Length of major radius of ellipse</source>
-        <translation type="vanished">நீள்வட்டத்தின் பெரிய ஆரத்தின் நீளம்</translation>
-    </message>
-    <message>
-        <source>Pick minor radius from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து சிறிய ஆரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Major Radius:</source>
-        <translation type="vanished">பெரிய ஆரம்:</translation>
-    </message>
-    <message>
-        <source>Length of minor radius of ellipse</source>
-        <translation type="vanished">நீள்வட்டத்தின் சிறிய ஆரத்தின் நீளம்</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">வலஞ்சுழியாக</translation>
     </message>
 </context>
 <context>
@@ -13809,21 +13243,6 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_EllipseArcOptions</name>
-    <message>
-        <source>Arc Options</source>
-        <translation type="vanished">வட்ட வில் விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">வலஞ்சுழியாக</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">எதிர்-வலஞ்சுழியாக</translation>
-    </message>
-</context>
-<context>
     <name>LC_EllipseArcOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/curve/lc_ellipse_arc_options_filler.cpp" line="33"/>
@@ -13889,7 +13308,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_ellipse.ui" line="141"/>
         <source>Y Coordinate of arc&apos;s center</source>
-        <translation>வட்டத்தின் மையத்தின் Y ஆயத்தொலைவு</translation>
+        <translation>வளைவின் மையத்தின் Y ஆயத்தொலைவு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_ellipse.ui" line="154"/>
@@ -14069,7 +13488,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="93"/>
         <source>Dimension Ordinate</source>
-        <translation type="unfinished">செங்குத்து பரிமாணம்</translation>
+        <translation type="unfinished">ஆர்டினேட் பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="94"/>
@@ -14089,7 +13508,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="97"/>
         <source>Dimension Arc</source>
-        <translation type="unfinished">பரிமாண வளைவு</translation>
+        <translation type="unfinished">வளைவு பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="98"/>
@@ -14241,7 +13660,7 @@ Are you sure you are going to discard changes?</source>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="100"/>
-        <source>Strech selection</source>
+        <source>Stretch selection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -14365,6 +13784,11 @@ Are you sure you are going to discard changes?</source>
         <source>Width of entity pen line</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.h" line="330"/>
+        <source>Unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>LC_ExportLayersService</name>
@@ -14383,11 +13807,6 @@ Are you sure you are going to discard changes?</source>
 <context>
     <name>LC_ExportToImageService</name>
     <message>
-        <location filename="../src/ui/dialogs/file/export/image/lc_exporttoimageservice.cpp" line="52"/>
-        <source>Exporting drawing...</source>
-        <translation>வரைபடத்தை ஏற்றுமதி செய்கிறது...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/file/export/image/lc_exporttoimageservice.cpp" line="59"/>
         <source>Exported: %1</source>
         <translation>ஏற்றுமதி செய்யப்பட்டது: %1</translation>
@@ -14396,6 +13815,25 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/file/export/image/lc_exporttoimageservice.cpp" line="62"/>
         <source>Export failed!</source>
         <translation>ஏற்றுமதி தோல்வியடைந்தது!</translation>
+    </message>
+</context>
+<context>
+    <name>LC_HatchDensity</name>
+    <message numerus="yes">
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="87"/>
+        <source>%n hatch(es) exceed the hatch pattern limit and are shown as fills.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="95"/>
+        <source>R12 export: %n hatch(es) are too dense; their pattern is not written and they will look empty in the file.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -14711,30 +14149,6 @@ Are you sure you are going to discard changes?</source>
         <source>Eccentricity:</source>
         <translation>மையவிலகல்:</translation>
     </message>
-    <message>
-        <source>Invalid hyperbola definition</source>
-        <translation type="vanished">செல்லாத அதிபரவளைய வரையறை</translation>
-    </message>
-    <message>
-        <source>Foci must be distinct</source>
-        <translation type="vanished">குவியங்கள் வேறுபட்டதாக இருக்க வேண்டும்</translation>
-    </message>
-    <message>
-        <source>Invalid center coordinates</source>
-        <translation type="vanished">செல்லாத மைய ஆயத்தொலைவுகள்</translation>
-    </message>
-    <message>
-        <source>Major radius must be positive</source>
-        <translation type="vanished">பெரிய ஆரம் நேர்மறையாக இருக்க வேண்டும்</translation>
-    </message>
-    <message>
-        <source>Invalid rotation angle</source>
-        <translation type="vanished">செல்லாத சுழற்சி கோணம்</translation>
-    </message>
-    <message>
-        <source>Ratio or minor radius must be positive</source>
-        <translation type="vanished">விகிதம் அல்லது சிறிய ஆரம் நேர்மறையாக இருக்க வேண்டும்</translation>
-    </message>
 </context>
 <context>
     <name>LC_ImageOptionsFiller</name>
@@ -14827,7 +14241,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="57"/>
         <source>Scale X:</source>
-        <translation type="unfinished">அச்சு X:</translation>
+        <translation type="unfinished">அளவு X:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="70"/>
@@ -14883,7 +14297,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="273"/>
         <source>Scale Y:</source>
-        <translation type="unfinished">அச்சு Y:</translation>
+        <translation type="unfinished">அளவு Y:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="298"/>
@@ -14906,10 +14320,6 @@ Are you sure you are going to discard changes?</source>
         <translation>அகலம்:</translation>
     </message>
     <message>
-        <source>Width of image</source>
-        <translation type="vanished">படத்தின் அகலம்</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="138"/>
         <source>Pick width value from drawing</source>
         <translation>வரைபடத்திலிருந்து அகல மதிப்பைத் தேர்ந்தெடுக்கவும்</translation>
@@ -14920,21 +14330,9 @@ Are you sure you are going to discard changes?</source>
         <translation>உயரம்:</translation>
     </message>
     <message>
-        <source>Height of image</source>
-        <translation type="vanished">படத்தின் உயரம்</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="219"/>
         <source>Pick height value from the drawing</source>
         <translation>வரைபடத்திலிருந்து உயர மதிப்பைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Scale:</source>
-        <translation type="vanished">அளவு:</translation>
-    </message>
-    <message>
-        <source>Scaling factor</source>
-        <translation type="vanished">அளவிடுதல் காரணி</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="77"/>
@@ -14946,10 +14344,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="152"/>
         <source>Angle:</source>
         <translation>கோணம்:</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">சுழற்சி கோணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="198"/>
@@ -14981,22 +14375,6 @@ Are you sure you are going to discard changes?</source>
         <source>Select an image file</source>
         <translation>படக் கோப்பைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
-    <message>
-        <source>Size (px):</source>
-        <translation type="vanished">அளவு (px):</translation>
-    </message>
-    <message>
-        <source>Size of image in pixels</source>
-        <translation type="vanished">படத்தின் அளவு பிக்சல்களில்</translation>
-    </message>
-    <message>
-        <source>DPI</source>
-        <translation type="vanished">DPI</translation>
-    </message>
-    <message>
-        <source>Resolution (dots per inch)</source>
-        <translation type="vanished">தீர்மானம் (ஒரு அங்குலத்திற்கு புள்ளிகள்)</translation>
-    </message>
 </context>
 <context>
     <name>LC_IndexedPropertiesProviderBase</name>
@@ -15012,26 +14390,11 @@ Are you sure you are going to discard changes?</source>
     </message>
 </context>
 <context>
-    <name>LC_InfoDist2Options</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">படிவம்</translation>
-    </message>
-    <message>
-        <source>If checked, the point will be always inside selected entity</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், புள்ளி எப்போதும் தேர்ந்தெடுக்கப்பட்ட பொருளுக்குள் இருக்கும்</translation>
-    </message>
-    <message>
-        <source>Snap On Entity</source>
-        <translation type="vanished">பொருளில் ஒட்டு</translation>
-    </message>
-</context>
-<context>
     <name>LC_InfoDistPointToEntityOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/info/lc_info_dist_point_to_entity_options_filler.cpp" line="33"/>
         <source>Snap On Entity</source>
-        <translation type="unfinished">பொருளில் ஒட்டு</translation>
+        <translation type="unfinished">பொருளில் ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/info/lc_info_dist_point_to_entity_options_filler.cpp" line="33"/>
@@ -15054,7 +14417,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/action_options/info/lc_info_dist_point_to_entity_options_widget.ui" line="35"/>
         <source>Snap On Entity</source>
-        <translation type="unfinished">பொருளில் ஒட்டு</translation>
+        <translation type="unfinished">பொருளில் ஸ்னாப்</translation>
     </message>
 </context>
 <context>
@@ -15110,7 +14473,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_insert.ui" line="118"/>
         <source>Scale X:</source>
-        <translation>அச்சு X:</translation>
+        <translation>அளவு X:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_insert.ui" line="137"/>
@@ -15120,12 +14483,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_insert.ui" line="144"/>
         <source>Pick scale by X value from drawing</source>
-        <translation>வரைபடத்திலிருந்து அச்சு X மதிப்பைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>வரைபடத்திலிருந்து X அளவு மதிப்பைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_insert.ui" line="158"/>
         <source>Scale Y:</source>
-        <translation>அச்சு Y:</translation>
+        <translation>அளவு Y:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_insert.ui" line="177"/>
@@ -15135,7 +14498,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_insert.ui" line="184"/>
         <source>Pick scale Y value from drawing</source>
-        <translation>வரைபடத்திலிருந்து அச்சு Y மதிப்பைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>வரைபடத்திலிருந்து Y அளவு மதிப்பைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_insert.ui" line="198"/>
@@ -15401,14 +14764,6 @@ Are you sure you are going to discard changes?</source>
         <translation>அடுக்கின் உள் பெயரை படிநிலை பெயர்களாகப் பிரிக்கப் பயன்படுத்தப்படும் பிரிப்பான்</translation>
     </message>
     <message>
-        <source>Layer Level Name Separator</source>
-        <translation type="vanished">அடுக்கு நிலை பெயர் பிரிப்பான்</translation>
-    </message>
-    <message>
-        <source>Secondary Layer Suffixes</source>
-        <translation type="vanished">இரண்டாம் நிலை அடுக்கு பின்னொட்டுகள்</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="188"/>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="799"/>
         <source>Dimensional</source>
@@ -15439,10 +14794,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="247"/>
         <source>Suffix of layer&apos;s name that defines that layer is for alternative position.</source>
         <translation>அடுக்கு பெயரில், அந்த அடுக்கு மாற்று நிலை அடுக்கு என்பதைக் குறிக்கும் பின்னொட்டு.</translation>
-    </message>
-    <message>
-        <source>Duplicating Name</source>
-        <translation type="vanished">பெயர் நகல்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="61"/>
@@ -15585,17 +14936,9 @@ Are you sure you are going to discard changes?</source>
         <translation>பல்வேறு நிற அமைப்புகள்</translation>
     </message>
     <message>
-        <source>Colors</source>
-        <translation type="vanished">வண்ணங்கள்</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="470"/>
         <source>Background color for selected items in layers tree.</source>
         <translation>அடுக்கு மரத்தில் தேர்ந்தெடுக்கப்பட்ட உருப்படிகளுக்கான பின்னணி நிறம்.</translation>
-    </message>
-    <message>
-        <source>Color for separator lines in layers tree view</source>
-        <translation type="vanished">லேயர் மரக் காட்சியில் உள்ள பிரிப்பு கோடுகளுக்கான நிறம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="420"/>
@@ -15634,10 +14977,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="581"/>
         <source>Virtual layer background color</source>
         <translation>மெய்நிகர் அடுக்கின் பின்னணி நிறம்</translation>
-    </message>
-    <message>
-        <source>Threeview items separator grid</source>
-        <translation type="vanished">மூன்று காட்சி உருப்படிகளின் பிரிப்பான் கட்டம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="503"/>
@@ -15693,10 +15032,6 @@ Are you sure you are going to discard changes?</source>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.cpp" line="71"/>
         <source>Alternative Position Layer</source>
         <translation>மாற்று நிலை அடுக்கு</translation>
-    </message>
-    <message>
-        <source>grid</source>
-        <translation type="vanished">வலை</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.cpp" line="103"/>
@@ -15821,7 +15156,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="279"/>
         <source>Modify layer attributes / rename</source>
-        <translation>அடுக்கு பண்புகளை மாற்றியமை / மறுபெயரிடு</translation>
+        <translation>அடுக்கு பண்புக்கூறுகளை மாற்றியமை / மறுபெயரிடு</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="286"/>
@@ -15861,7 +15196,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="668"/>
         <source>&amp;Edit Layer &amp;Attributes</source>
-        <translation>அடுக்கின் &amp;பண்புகளைத் திருத்து</translation>
+        <translation>அடுக்கின் &amp;பண்புக்கூறுகளைத் திருத்து</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="670"/>
@@ -15915,6 +15250,11 @@ Please specify a different value.</source>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="723"/>
         <source>&amp;Select Layer&apos;s Entities</source>
         <translation>அடுக்கின் பொருட்களைத் தேர்ந்தெடு</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="774"/>
+        <source>Restore Model/Paper Space Entity Visibility...</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="726"/>
@@ -15995,6 +15335,18 @@ Please specify a different value.</source>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="760"/>
         <source>&amp;Find And Remove Empty Layers</source>
         <translation>வெற்று அடுக்குகளைக் கண்டுபிடித்து நீக்கு</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1802"/>
+        <source>Make %1 individually invisible model/paper-space entities on layer &quot;%2&quot; visible?
+
+This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entities that were intentionally hidden.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1807"/>
+        <source>Restore Entity Visibility</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -16102,7 +15454,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.ui" line="81"/>
         <source>Snap Point:</source>
-        <translation type="unfinished">ஒட்டு புள்ளி:</translation>
+        <translation type="unfinished">ஸ்னாப் புள்ளி:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_options_widget.ui" line="113"/>
@@ -16186,118 +15538,6 @@ Please specify a different value.</source>
     </message>
 </context>
 <context>
-    <name>LC_LineAngleRelOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">படிவம்</translation>
-    </message>
-    <message>
-        <source>If checked, the length of line is defined by mouse position instead of setting</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், கோட்டின் நீளம் அமைப்பிற்கு பதிலாக சுட்டியின் நிலையால் வரையறுக்கப்படுகிறது</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">இலவசம்</translation>
-    </message>
-    <message>
-        <source>Pick snap distance from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து ஸ்னாப் தூரத்தை தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தை தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Offset of tick snap point from intersection point</source>
-        <translation type="vanished">சந்திப்பு புள்ளியிலிருந்து டிக் ஸ்னாப் புள்ளியின் ஆஃப்செட்</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து நீளத்தை தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து ஆஃப்செட்டைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>If checked, original entity will be divided by intersection point.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், அசல் பொருள் குறுக்குவெட்டுப் புள்ளியால் பிரிக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Divide</source>
-        <translation type="vanished">பிரி</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">ஆஃப்செட்:</translation>
-    </message>
-    <message>
-        <source>Distance of intersection point from specified line snap point</source>
-        <translation type="vanished">குறிப்பிட்ட கோடு ஸ்னாப் புள்ளியிலிருந்து குறுக்குவெட்டுப் புள்ளியின் தூரம்</translation>
-    </message>
-    <message>
-        <source>Defines which part of created line will be snapped to intersection point</source>
-        <translation type="vanished">உருவாக்கப்பட்ட கோட்டின் எந்தப் பகுதி குறுக்குவெட்டுப் புள்ளியில் ஸ்னாப் செய்யப்படும் என்பதை இது வரையறுக்கிறது</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">ஆரம்பம்</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">நடு</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">முடிவு</translation>
-    </message>
-    <message>
-        <source>Tick Snap:</source>
-        <translation type="vanished">டிக் ஸ்னாப்:</translation>
-    </message>
-    <message>
-        <source>Line Snap:</source>
-        <translation type="vanished">வரி கோடு பிடிப்பு:</translation>
-    </message>
-    <message>
-        <source>Length of line</source>
-        <translation type="vanished">கோட்டின் நீளம்</translation>
-    </message>
-    <message>
-        <source>If checked, angle is relative to angle of selected entity</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், கோணம் தேர்ந்தெடுக்கப்பட்ட பொருளின் கோணத்திற்கு ஏற்ப இருக்கும்</translation>
-    </message>
-    <message>
-        <source>Rel</source>
-        <translation type="vanished">உறவினர்</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">நீளம்:</translation>
-    </message>
-    <message>
-        <source>Snap point for position of intersection point between created line and source entity (within original line)</source>
-        <translation type="vanished">உருவாக்கப்பட்ட கோடு மற்றும் மூலப் பொருளுக்கு இடையே உள்ள வெட்டும் புள்ளியின் நிலையைக் குறிக்கும் புள்ளி (மூலக் கோட்டிற்குள்)</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <comment>linesnap</comment>
-        <translation type="vanished">கட்டற்ற</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Snap Distance:</source>
-        <translation type="vanished">பிடிப்பு தூரம்:</translation>
-    </message>
-    <message>
-        <source>Angle of line</source>
-        <translation type="vanished">கோட்டின் கோணம்</translation>
-    </message>
-</context>
-<context>
     <name>LC_LineAngleRelOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="32"/>
@@ -16332,7 +15572,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="52"/>
         <source>Relative angle</source>
-        <translation type="unfinished">உறவு கோணம்</translation>
+        <translation type="unfinished">சார்பு கோணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="52"/>
@@ -16375,7 +15615,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
         <source>Snap Distance</source>
-        <translation type="unfinished">தூரத்தில் பொருத்து</translation>
+        <translation type="unfinished">தூரத்தில் ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="95"/>
@@ -16560,7 +15800,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_bisector_options_filler.cpp" line="32"/>
         <source>Length of bisector</source>
-        <translation type="unfinished">இருபாகுப் பிரிப்பியின் நீளம்</translation>
+        <translation type="unfinished">இருசமவெட்டியின் நீளம்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_bisector_options_filler.cpp" line="38"/>
@@ -16570,7 +15810,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_bisector_options_filler.cpp" line="38"/>
         <source>Number of bisectors to create</source>
-        <translation type="unfinished">உருவாக்க வேண்டிய இருபாகுப் பிரிப்பிகளின் எண்ணிக்கை</translation>
+        <translation type="unfinished">உருவாக்க வேண்டிய இருசமவெட்டிகளின் எண்ணிக்கை</translation>
     </message>
 </context>
 <context>
@@ -16578,7 +15818,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_bisector_options_widget.ui" line="32"/>
         <source>Line Bisector Options</source>
-        <translation type="unfinished">கோடு இருபாகுப் பிரிப்பி விருப்பங்கள்</translation>
+        <translation type="unfinished">கோட்டு இருசமவெட்டி விருப்பங்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_bisector_options_widget.ui" line="56"/>
@@ -16588,7 +15828,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_bisector_options_widget.ui" line="72"/>
         <source>Length of bisector</source>
-        <translation type="unfinished">இருபாகுப் பிரிப்பியின் நீளம்</translation>
+        <translation type="unfinished">இருசமவெட்டியின் நீளம்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_bisector_options_widget.ui" line="79"/>
@@ -16603,94 +15843,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_bisector_options_widget.ui" line="103"/>
         <source>Number of bisectors to create</source>
-        <translation type="unfinished">உருவாக்க வேண்டிய இருபாகுப் பிரிப்பிகளின் எண்ணிக்கை</translation>
-    </message>
-</context>
-<context>
-    <name>LC_LineFromPointToLineOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">படிவம்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Size:</source>
-        <translation type="vanished">அளவு:</translation>
-    </message>
-    <message>
-        <source>End offset:</source>
-        <translation type="vanished">இறுதி நகர்வு:</translation>
-    </message>
-    <message>
-        <source>Offset for created line from intersection point</source>
-        <translation type="vanished">வெட்டும் புள்ளியிலிருந்து உருவாக்கப்பட்ட கோட்டிற்கான நகர்வு</translation>
-    </message>
-    <message>
-        <source>Snap point for created line</source>
-        <translation type="vanished">உருவாக்கப்பட்ட கோட்டிற்கான ஸ்னாப் புள்ளி</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">ஆரம்பம்</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">நடு</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">இறுதி</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">நீளம்:</translation>
-    </message>
-    <message>
-        <source>Fixed length of created line</source>
-        <translation type="vanished">உருவாக்கப்பட்ட கோட்டின் நிலையான நீளம்</translation>
-    </message>
-    <message>
-        <source>Snap:</source>
-        <translation type="vanished">சமன் செய்தல்:</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து நீளத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து விலகலைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Defines whether created line should be created to intersection point or should have fixed length</source>
-        <translation type="vanished">உருவாக்கப்பட்ட கோடு வெட்டும் புள்ளியில் உருவாக்கப்பட வேண்டுமா அல்லது நிலையான நீளம் கொண்டதாக இருக்க வேண்டுமா என்பதை இது வரையறுக்கிறது</translation>
-    </message>
-    <message>
-        <source>To Intersection</source>
-        <translation type="vanished">வெட்டும் புள்ளிக்கு</translation>
-    </message>
-    <message>
-        <source>Fixed Length</source>
-        <translation type="vanished">நிலையான நீளம்</translation>
-    </message>
-    <message>
-        <source>If checked, created line will be orthogonal to selected line</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், உருவாக்கப்பட்ட கோடு தேர்ந்தெடுக்கப்பட்ட கோட்டிற்கு செங்குத்தாக இருக்கும்</translation>
-    </message>
-    <message>
-        <source>Orthogonal</source>
-        <translation type="vanished">செங்குத்து</translation>
-    </message>
-    <message>
-        <source>Angle between original line and created one</source>
-        <translation type="vanished">மூலக் கோடு மற்றும் உருவாக்கப்பட்ட கோடு ஆகியவற்றுக்கு இடையேயான கோணம்</translation>
+        <translation type="unfinished">உருவாக்க வேண்டிய இருசமவெட்டிகளின் எண்ணிக்கை</translation>
     </message>
 </context>
 <context>
@@ -16909,7 +16062,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="38"/>
         <source>Size of the gap, if not free</source>
-        <translation type="unfinished">இடைவெளி அளவு, இலவசமாக இல்லாவிட்டால்</translation>
+        <translation type="unfinished">இடைவெளி அளவு, கட்டற்றதாக இல்லாவிட்டால்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="49"/>
@@ -16942,7 +16095,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="56"/>
         <source>Snap point for gap on the line</source>
-        <translation type="unfinished">கோட்டில் இடைவெளியின் முனைப்புள்ளி</translation>
+        <translation type="unfinished">கோட்டில் இடைவெளிக்கான ஸ்னாப் புள்ளி</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="63"/>
@@ -16962,7 +16115,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="80"/>
         <source>Snap point of gap to line snap point</source>
-        <translation type="unfinished">இடைவெளியின் முனைப்புள்ளியை, கோட்டின் முனைப்புள்ளியுடன் இணைக்கவும்</translation>
+        <translation type="unfinished">இடைவெளியின் ஸ்னாப் புள்ளியை கோட்டின் ஸ்னாப் புள்ளியுடன் பொருத்து</translation>
     </message>
 </context>
 <context>
@@ -16975,7 +16128,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="32"/>
         <source>Snap point of gap to line snap point</source>
-        <translation type="unfinished">இடைவெளியின் முனைப்புள்ளியை, கோட்டின் முனைப்புள்ளியுடன் இணைக்கவும்</translation>
+        <translation type="unfinished">இடைவெளியின் ஸ்னாப் புள்ளியை கோட்டின் ஸ்னாப் புள்ளியுடன் பொருத்து</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="36"/>
@@ -17003,12 +16156,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="61"/>
         <source>Gap Snap:</source>
-        <translation type="unfinished">இடைவெளி இணைப்பு:</translation>
+        <translation type="unfinished">இடைவெளி ஸ்னாப்:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="68"/>
         <source>Snap point for gap on the line</source>
-        <translation type="unfinished">கோட்டில் இடைவெளியின் முனைப்புள்ளி</translation>
+        <translation type="unfinished">கோட்டில் இடைவெளிக்கான ஸ்னாப் புள்ளி</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="72"/>
@@ -17042,7 +16195,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="134"/>
         <source>Size of the gap, if not free</source>
-        <translation type="unfinished">இடைவெளி அளவு, இலவசமாக இல்லாவிட்டால்</translation>
+        <translation type="unfinished">இடைவெளி அளவு, கட்டற்றதாக இல்லாவிட்டால்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="141"/>
@@ -17073,81 +16226,6 @@ Please specify a different value.</source>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="191"/>
         <source>Pick snap distance from drawing</source>
         <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>LC_LineJoinOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>If checked, polyline will be created instead of individual lines</source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டால், தனித்தனி கோடுகளுக்கு பதிலாக ஒரு பலகோடு உருவாக்கப்படும்</translation>
-    </message>
-    <message>
-        <source>Create Polyline</source>
-        <translation type="vanished">பலகோடு உருவாக்கு</translation>
-    </message>
-    <message>
-        <source>Policy for the line was selected second</source>
-        <translation type="vanished">கோட்டிற்கான கொள்கை இரண்டாவது முறையாகத் தேர்ந்தெடுக்கப்பட்டது</translation>
-    </message>
-    <message>
-        <source>Extend/Trim</source>
-        <translation type="vanished">நீட்டி/சுருக்கு</translation>
-    </message>
-    <message>
-        <source>Add segment</source>
-        <translation type="vanished">பகுதியைச் சேர்</translation>
-    </message>
-    <message>
-        <source>No change</source>
-        <translation type="vanished">மாற்றம் இல்லை</translation>
-    </message>
-    <message>
-        <source>Line 1:</source>
-        <translation type="vanished">கோடு 1:</translation>
-    </message>
-    <message>
-        <source>Line 2:</source>
-        <translation type="vanished">கோடு 2:</translation>
-    </message>
-    <message>
-        <source>Policy for joining line that was selected first</source>
-        <translation type="vanished">முதலில் தேர்ந்தெடுக்கப்பட்ட கோடுகளை இணைப்பதற்கான கொள்கை</translation>
-    </message>
-    <message>
-        <source>Defines how pen should be applied to created entities</source>
-        <translation type="vanished">உருவாக்கப்பட்ட பொருட்களுக்கு பேனா எவ்வாறு பயன்படுத்தப்பட வேண்டும் என்பதை வரையறுக்கிறது</translation>
-    </message>
-    <message>
-        <source>Active Pen</source>
-        <translation type="vanished">செயலில் உள்ள பேனா</translation>
-    </message>
-    <message>
-        <source>Line 1</source>
-        <translation type="vanished">கோடு 1</translation>
-    </message>
-    <message>
-        <source>Line 2</source>
-        <translation type="vanished">கோடு 2</translation>
-    </message>
-    <message>
-        <source>Both lines</source>
-        <translation type="vanished">இரண்டு கோடுகளும்</translation>
-    </message>
-    <message>
-        <source>Attributes:</source>
-        <translation type="vanished">பண்புகள்:</translation>
-    </message>
-    <message>
-        <source>If checked, original lines will be removed</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், அசல் கோடுகள் நீக்கப்படும்</translation>
-    </message>
-    <message>
-        <source>Remove originals</source>
-        <translation type="vanished">அசல் கோடுகளை நீக்கு</translation>
     </message>
 </context>
 <context>
@@ -17217,7 +16295,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="78"/>
         <source>If checked, polyline will be created instead of individual lines</source>
-        <translation type="unfinished">இந்த பெட்டி சரிபார்க்கப்பட்டால், தனித்தனி கோடுகளுக்கு பதிலாக ஒரு பலகோடு உருவாக்கப்படும்</translation>
+        <translation type="unfinished">இந்த பெட்டி சரிபார்க்கப்பட்டால், தனித்தனி கோடுகளுக்கு பதிலாக ஒரு பாலிலைன் உருவாக்கப்படும்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="89"/>
@@ -17240,12 +16318,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="38"/>
         <source>If checked, polyline will be created instead of individual lines</source>
-        <translation type="unfinished">இந்த பெட்டி சரிபார்க்கப்பட்டால், தனித்தனி கோடுகளுக்கு பதிலாக ஒரு பலகோடு உருவாக்கப்படும்</translation>
+        <translation type="unfinished">இந்த பெட்டி சரிபார்க்கப்பட்டால், தனித்தனி கோடுகளுக்கு பதிலாக ஒரு பாலிலைன் உருவாக்கப்படும்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="41"/>
         <source>Create Polyline</source>
-        <translation type="unfinished">பலகோடு உருவாக்கு</translation>
+        <translation type="unfinished">பாலிலைன் உருவாக்கு</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="66"/>
@@ -17313,7 +16391,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="187"/>
         <source>Attributes:</source>
-        <translation type="unfinished">பண்புகள்:</translation>
+        <translation type="unfinished">பண்புக்கூறுகள்:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="207"/>
@@ -17535,85 +16613,6 @@ Please specify a different value.</source>
     </message>
 </context>
 <context>
-    <name>LC_LinePointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">படிவம்</translation>
-    </message>
-    <message>
-        <source>Controls how points on the edges (start/end points) should be created.</source>
-        <translation type="vanished">வரிகளின் விளிம்புகளில் (ஆரம்ப/இறுதி புள்ளிகள்) புள்ளிகள் எவ்வாறு உருவாக்கப்பட வேண்டும் என்பதைக் கட்டுப்படுத்துகிறது.</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation type="vanished">எதுவுமில்லை</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">இரண்டும்</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">ஆரம்பம்</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">இறுதி</translation>
-    </message>
-    <message>
-        <source>Pick distance from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து தூரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Number of points to create</source>
-        <translation type="vanished">உருவாக்க வேண்டிய புள்ளிகளின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>Edge Points:</source>
-        <translation type="vanished">விளிம்பு புள்ளிகள்:</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Specifies whether all points should fit between start/end points of line or whether the length of line is calculated based on number of points and distance between points.</source>
-        <translation type="vanished">அனைத்து புள்ளிகளும் வரியின் ஆரம்பம்/இறுதி புள்ளிகளுக்கு இடையில் பொருந்துமா அல்லது வரியின் நீளம் புள்ளிகளின் எண்ணிக்கை மற்றும் புள்ளிகளுக்கு இடையிலான தூரத்தின் அடிப்படையில் கணக்கிடப்படுமா என்பதை இது குறிப்பிடுகிறது.</translation>
-    </message>
-    <message>
-        <source>Fit Line</source>
-        <translation type="vanished">கோடுகளைச் சரிசெய்தல்</translation>
-    </message>
-    <message>
-        <source>Distance between points.</source>
-        <translation type="vanished">புள்ளிகளுக்கு இடையிலான தூரம்.</translation>
-    </message>
-    <message>
-        <source>If checked, line of points will be drawn with specified angle</source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், புள்ளிகளின் கோடு குறிப்பிட்ட கோணத்துடன் வரையப்படும்.</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Number of points:</source>
-        <translation type="vanished">புள்ளிகளின் எண்ணிக்கை:</translation>
-    </message>
-    <message>
-        <source>If checked, fixed specified distance between points will be used. Otherwise, distance will be calculated.</source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், புள்ளிகளுக்கு இடையே நிலையான குறிப்பிட்ட தூரம் பயன்படுத்தப்படும். இல்லையெனில், தூரம் கணக்கிடப்படும்.</translation>
-    </message>
-    <message>
-        <source>Fixed Distance</source>
-        <translation type="vanished">நிலையான தூரம்</translation>
-    </message>
-    <message>
-        <source>Angle of line</source>
-        <translation type="vanished">கோட்டின் கோணம்</translation>
-    </message>
-</context>
-<context>
     <name>LC_LinePointsOptionsWidget</name>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_widget.ui" line="20"/>
@@ -17658,7 +16657,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_widget.ui" line="115"/>
         <source>Specifies whether all points should fit between start/end points of line or whether the length of line is calculated based on number of points and distance between points.</source>
-        <translation type="unfinished">அனைத்து புள்ளிகளும் வரியின் ஆரம்பம்/இறுதி புள்ளிகளுக்கு இடையில் பொருந்துமா அல்லது வரியின் நீளம் புள்ளிகளின் எண்ணிக்கை மற்றும் புள்ளிகளுக்கு இடையிலான தூரத்தின் அடிப்படையில் கணக்கிடப்படுமா என்பதை இது குறிப்பிடுகிறது.</translation>
+        <translation type="unfinished">அனைத்து புள்ளிகளும் கோட்டின் ஆரம்பம்/இறுதி புள்ளிகளுக்கு இடையில் பொருந்துமா அல்லது கோட்டின் நீளம் புள்ளிகளின் எண்ணிக்கை மற்றும் புள்ளிகளுக்கு இடையிலான தூரத்தின் அடிப்படையில் கணக்கிடப்படுமா என்பதை இது குறிப்பிடுகிறது.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/point/lc_points_line_options_widget.ui" line="118"/>
@@ -18058,12 +17057,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="57"/>
         <source>Relative angle</source>
-        <translation type="unfinished">உறவு கோணம்</translation>
+        <translation type="unfinished">சார்பு கோணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="57"/>
         <source>If checked, angle is relative to previous segment</source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், கோணம் முந்தைய பகுதியுடன் உறவுடையது</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், கோணம் முந்தைய பகுதியுடன் சார்புடையது</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="64"/>
@@ -18083,7 +17082,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="65"/>
         <source>Creates polyline from line segments</source>
-        <translation type="unfinished">கோடு பகுதிகளிலிருந்து பலகோட்டை உருவாக்குகிறது</translation>
+        <translation type="unfinished">கோடு பகுதிகளிலிருந்து பாலிலைனை உருவாக்குகிறது</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="72"/>
@@ -18203,7 +17202,7 @@ Please specify a different value.</source>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="311"/>
         <source>If checked, angle is relative to previous segment</source>
         <extracomment>Angle is relative to previous segment</extracomment>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், கோணம் முந்தைய பகுதியுடன் உறவுடையது</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், கோணம் முந்தைய பகுதியுடன் சார்புடையது</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="314"/>
@@ -18213,7 +17212,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="321"/>
         <source>Creates polyline from line segments</source>
-        <translation type="unfinished">கோடு பகுதிகளிலிருந்து பலகோட்டை உருவாக்குகிறது</translation>
+        <translation type="unfinished">கோடு பகுதிகளிலிருந்து பாலிலைனை உருவாக்குகிறது</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="324"/>
@@ -18435,7 +17434,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="50"/>
         <source>Diameter of arc</source>
-        <translation type="unfinished">வட்டத்தின் விட்டம்</translation>
+        <translation type="unfinished">வளைவின் விட்டம்</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="54"/>
@@ -18536,12 +17535,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="90"/>
         <source>End angle of arc</source>
-        <translation type="unfinished">வட்டத்தின் இறுதி கோணம்</translation>
+        <translation type="unfinished">வளைவின் இறுதி கோணம்</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="94"/>
         <source>Bulge</source>
-        <translation type="unfinished">வளைவு</translation>
+        <translation type="unfinished">புடைப்பு</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="94"/>
@@ -18792,7 +17791,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="29"/>
         <source>Dimension Arc</source>
-        <translation type="unfinished">பரிமாண வளைவு</translation>
+        <translation type="unfinished">வளைவு பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="34"/>
@@ -18900,11 +17899,6 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
         <source>Center mark</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
-        <source>Specified type of center mark on dimension (DIMCEN variable)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19138,11 +18132,6 @@ Please specify a different value.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="332"/>
-        <source>Specifies the color of the dimension of the text (DIMCLRT variable)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="336"/>
         <source>Text height</source>
         <translation type="unfinished"></translation>
@@ -19178,11 +18167,6 @@ Please specify a different value.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="353"/>
-        <source>Specified horizontal dimension text position (DIMJUST variable)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="354"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="365"/>
         <source>Centered</source>
@@ -19211,11 +18195,6 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="364"/>
         <source>Text pos vert</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="364"/>
-        <source>Specified vertical dimension text position (DIMTAD variable)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19284,16 +18263,6 @@ Please specify a different value.</source>
         <translation type="unfinished">வளைவு நீளக் குறியீடு</translation>
     </message>
     <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="397"/>
-        <source>Specifies placement of the arch length dimension symbol (DIMARCSYM variable)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="398"/>
-        <source>Preceeding dimension text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="399"/>
         <source>Above dimension text</source>
         <translation type="unfinished">பரிமாண உரையின் மேல்</translation>
@@ -19337,11 +18306,6 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="433"/>
         <source>Text override</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="433"/>
-        <source>Specified the text string of dimension (overrides Measurement string)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19420,8 +18384,43 @@ Please specify a different value.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
+        <source>Specifies type of center mark on dimension (DIMCEN variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="332"/>
+        <source>Specifies the color of the dimension text (DIMCLRT variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="353"/>
+        <source>Specifies horizontal dimension text position (DIMJUST variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="364"/>
+        <source>Specifies vertical dimension text position (DIMTAD variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="397"/>
+        <source>Specifies placement of the arc length dimension symbol (DIMARCSYM variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="398"/>
+        <source>Preceding dimension text</source>
+        <translation type="unfinished">பரிமாண உரையின் முன்</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="433"/>
+        <source>Specifies the text string of dimension (overrides Measurement string)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="507"/>
-        <source>Place bettween if has room</source>
+        <source>Place between if has room</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20063,7 +19062,7 @@ Please specify a different value.</source>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="966"/>
-        <source>Sets suppression of zero inches for alterate units tolerance values in dimension (DIMALTTZ variable)</source>
+        <source>Sets suppression of zero inches for alternate units tolerance values in dimension (DIMALTTZ variable)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -20194,12 +19193,12 @@ Please specify a different value.</source>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
-        <source>Obligue</source>
-        <translation type="unfinished"></translation>
+        <source>Oblique</source>
+        <translation type="unfinished">சாய்வான</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
-        <source>Dimension obligue angle</source>
+        <source>Dimension oblique angle</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -20208,7 +19207,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="29"/>
         <source>Dimension Ordinate</source>
-        <translation type="unfinished">செங்குத்து பரிமாணம்</translation>
+        <translation type="unfinished">ஆர்டினேட் பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="35"/>
@@ -20317,7 +19316,7 @@ Please specify a different value.</source>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="71"/>
-        <source>Andle of horizontal direction for this dimension</source>
+        <source>Angle of horizontal direction for this dimension</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -20511,7 +19510,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="93"/>
         <source>End angle of arc</source>
-        <translation type="unfinished">வட்டத்தின் இறுதி கோணம்</translation>
+        <translation type="unfinished">வளைவின் இறுதி கோணம்</translation>
     </message>
 </context>
 <context>
@@ -20613,6 +19612,11 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="47"/>
         <source>Focus 2 X</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="43"/>
+        <source>Y coordinate for first focus point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -21160,7 +20164,7 @@ Please specify a different value.</source>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="47"/>
-        <source>Name of the text style)</source>
+        <source>Name of the text style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -21756,7 +20760,7 @@ Please specify a different value.</source>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="62"/>
-        <source>Name of the text style)</source>
+        <source>Name of the text style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -21860,433 +20864,6 @@ Please specify a different value.</source>
     </message>
 </context>
 <context>
-    <name>LC_MenuFactory</name>
-    <message>
-        <source>&amp;Help</source>
-        <translation type="vanished">உதவி</translation>
-    </message>
-    <message>
-        <source>On&amp;line Docs</source>
-        <translation type="vanished">இணைய ஆவணங்கள்</translation>
-    </message>
-    <message>
-        <source>&amp;Wiki</source>
-        <translation type="vanished">விக்கி</translation>
-    </message>
-    <message>
-        <source>User&apos;s &amp;Manual</source>
-        <translation type="vanished">பயனர் கையேடு</translation>
-    </message>
-    <message>
-        <source>&amp;Commands</source>
-        <translation type="vanished">கட்டளைகள்</translation>
-    </message>
-    <message>
-        <source>&amp;Style Sheets</source>
-        <translation type="vanished">பாணி தாள்கள்</translation>
-    </message>
-    <message>
-        <source>Wid&amp;gets</source>
-        <translation type="vanished">விட்ஜெட்கள்</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation type="vanished">பற்றி</translation>
-    </message>
-    <message>
-        <source>&amp;Forum</source>
-        <translation type="vanished">மன்றம்</translation>
-    </message>
-    <message>
-        <source>Zulip &amp;Chat</source>
-        <translation type="vanished">சுலிப் அரட்டை</translation>
-    </message>
-    <message>
-        <source>&amp;Submit Error</source>
-        <translation type="vanished">சமர்ப்பிக்கும்போது ஏற்பட்ட பிழை</translation>
-    </message>
-    <message>
-        <source>&amp;Request Feature</source>
-        <translation type="vanished">ஒரு அம்சத்திற்கான கோரிக்கை</translation>
-    </message>
-    <message>
-        <source>&amp;Releases Page</source>
-        <translation type="vanished">வெளியீடுகள் பக்கம்</translation>
-    </message>
-    <message>
-        <source>&amp;Donate</source>
-        <translation type="vanished">நன்கொடை</translation>
-    </message>
-    <message>
-        <source>&amp;Line</source>
-        <translation type="vanished">வரி</translation>
-    </message>
-    <message>
-        <source>Poin&amp;t</source>
-        <translation type="vanished">புள்ளி</translation>
-    </message>
-    <message>
-        <source>&amp;Circle</source>
-        <translation type="vanished">வட்டம்</translation>
-    </message>
-    <message>
-        <source>&amp;Arc</source>
-        <translation type="vanished">வில்</translation>
-    </message>
-    <message>
-        <source>Poly&amp;gon</source>
-        <translation type="vanished">பல கோணம்</translation>
-    </message>
-    <message>
-        <source>Splin&amp;e</source>
-        <translation type="vanished">வளைவு</translation>
-    </message>
-    <message>
-        <source>Ellip&amp;se</source>
-        <translation type="vanished">நீள்வட்டம்</translation>
-    </message>
-    <message>
-        <source>&amp;Polyline</source>
-        <translation type="vanished">பல கோடுகள்</translation>
-    </message>
-    <message>
-        <source>&amp;Other</source>
-        <translation type="vanished">மற்றவை</translation>
-    </message>
-    <message>
-        <source>&amp;Draw</source>
-        <translation type="vanished">வரை</translation>
-    </message>
-    <message>
-        <source>&amp;Ellipse</source>
-        <translation type="vanished">நீள்வட்டம்</translation>
-    </message>
-    <message>
-        <source>Ot&amp;her</source>
-        <translation type="vanished">மற்றவை</translation>
-    </message>
-    <message>
-        <source>&amp;Modify</source>
-        <translation type="vanished">மாற்று</translation>
-    </message>
-    <message>
-        <source>&amp;Order</source>
-        <translation type="vanished">வரிசைப்படுத்து</translation>
-    </message>
-    <message>
-        <source>&amp;Dimensions</source>
-        <translation type="vanished">அளவுகள்</translation>
-    </message>
-    <message>
-        <source>&amp;Info</source>
-        <translation type="vanished">தகவல்</translation>
-    </message>
-    <message>
-        <source>&amp;Tools</source>
-        <translation type="vanished">&amp;கருவிகள்</translation>
-    </message>
-    <message>
-        <source>&amp;Select</source>
-        <translation type="vanished">&amp;தேர்ந்தெடு</translation>
-    </message>
-    <message>
-        <source>Dime&amp;nsion</source>
-        <translation type="vanished">அள&amp;வு</translation>
-    </message>
-    <message>
-        <source>&amp;File</source>
-        <translation type="vanished">&amp;கோப்பு</translation>
-    </message>
-    <message>
-        <source>Recent Files</source>
-        <translation type="vanished">சமீபத்திய கோப்புகள்</translation>
-    </message>
-    <message>
-        <source>Import</source>
-        <translation type="vanished">இறக்குமதி</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">ஏற்றுமதி</translation>
-    </message>
-    <message>
-        <source>&amp;Options</source>
-        <translation type="vanished">&amp;விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>&amp;Edit</source>
-        <translation type="vanished">&amp;திருத்து</translation>
-    </message>
-    <message>
-        <source>&amp;View</source>
-        <translation type="vanished">&amp;காட்சி</translation>
-    </message>
-    <message>
-        <source>&amp;Views Restore</source>
-        <translation type="vanished">&amp;காட்சிகள் மீட்டமை</translation>
-    </message>
-    <message>
-        <source>Pl&amp;ugins</source>
-        <translation type="vanished">&amp;செருகுநிரல்கள்</translation>
-    </message>
-    <message>
-        <source>&amp;Workspace</source>
-        <translation type="vanished">&amp;பணித்தளம்</translation>
-    </message>
-    <message>
-        <source>Dock Areas</source>
-        <translation type="vanished">டாக்கிங் பகுதிகள்</translation>
-    </message>
-    <message>
-        <source>CAD Wid&amp;gets</source>
-        <translation type="vanished">CAD விட்ஜெட்கள்</translation>
-    </message>
-    <message>
-        <source>&amp;Drawings</source>
-        <translation type="vanished">&amp;வரைபடங்கள்</translation>
-    </message>
-    <message>
-        <source>Context</source>
-        <translation type="vanished">சூழல்</translation>
-    </message>
-    <message>
-        <source>Toolbars</source>
-        <translation type="vanished">கருவிப்பட்டைகள்</translation>
-    </message>
-    <message>
-        <source>Widgets</source>
-        <translation type="vanished">விட்ஜெட்கள்</translation>
-    </message>
-    <message>
-        <source>CAD Widgets</source>
-        <translation type="vanished">CAD விட்ஜெட்கள்</translation>
-    </message>
-    <message>
-        <source>CAD Toolbars</source>
-        <translation type="vanished">CAD கருவிப்பட்டைகள்</translation>
-    </message>
-    <message>
-        <source>Select</source>
-        <translation type="vanished">தேர்ந்தெடு</translation>
-    </message>
-    <message>
-        <source>Recent</source>
-        <translation type="vanished">சமீபத்தியவை</translation>
-    </message>
-    <message>
-        <source>Modify</source>
-        <translation type="vanished">மாற்று</translation>
-    </message>
-    <message>
-        <source>Modify More</source>
-        <translation type="vanished">மேலும் மாற்றுக</translation>
-    </message>
-    <message>
-        <source>Draw</source>
-        <translation type="vanished">வரை</translation>
-    </message>
-    <message>
-        <source>Line</source>
-        <translation type="vanished">கோடு</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">பல கோடுகள்</translation>
-    </message>
-    <message>
-        <source>Point</source>
-        <translation type="vanished">புள்ளி</translation>
-    </message>
-    <message>
-        <source>Circle</source>
-        <translation type="vanished">வட்டம்</translation>
-    </message>
-    <message>
-        <source>Arc</source>
-        <translation type="vanished">வளைவு</translation>
-    </message>
-    <message>
-        <source>Polygon</source>
-        <translation type="vanished">பல கோணம்</translation>
-    </message>
-    <message>
-        <source>Polyline/Spline</source>
-        <translation type="vanished">பல கோடு/வளைவு</translation>
-    </message>
-    <message>
-        <source>Ellipse</source>
-        <translation type="vanished">நீள்வட்டம்</translation>
-    </message>
-    <message>
-        <source>Other</source>
-        <translation type="vanished">மற்றவை</translation>
-    </message>
-    <message>
-        <source>Add Dimensions</source>
-        <translation type="vanished">அளவுகளைச் சேர்</translation>
-    </message>
-    <message>
-        <source>Align</source>
-        <translation type="vanished">சீரமை</translation>
-    </message>
-    <message>
-        <source>Draw Order</source>
-        <translation type="vanished">வரைதல் வரிசை</translation>
-    </message>
-    <message>
-        <source>Layers</source>
-        <translation type="vanished">அடுக்குகள்</translation>
-    </message>
-    <message>
-        <source>Info</source>
-        <translation type="vanished">தகவல்</translation>
-    </message>
-    <message>
-        <source>Edit</source>
-        <translation type="vanished">திருத்து</translation>
-    </message>
-    <message>
-        <source>Options</source>
-        <translation type="vanished">விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>&amp;Named Views</source>
-        <translation type="vanished">பெயரிடப்பட்ட காட்சிகள்</translation>
-    </message>
-    <message>
-        <source>Edit Properties</source>
-        <translation type="vanished">பண்புகளைத் திருத்து</translation>
-    </message>
-    <message>
-        <source>Modify Generic</source>
-        <translation type="vanished">பொதுவானதை மாற்றுக</translation>
-    </message>
-    <message>
-        <source>Modify Line</source>
-        <translation type="vanished">கோட்டை மாற்றுக</translation>
-    </message>
-    <message>
-        <source>Draw Line</source>
-        <translation type="vanished">கோடு வரையவும்</translation>
-    </message>
-    <message>
-        <source>Draw Circle</source>
-        <translation type="vanished">வட்டத்தை வரையவும்</translation>
-    </message>
-    <message>
-        <source>Draw Other</source>
-        <translation type="vanished">மற்றொன்றை வரையவும்</translation>
-    </message>
-    <message>
-        <source>Modify Circle</source>
-        <translation type="vanished">வட்டத்தை மாற்றுக</translation>
-    </message>
-    <message>
-        <source>Modify Arc</source>
-        <translation type="vanished">வளைவை மாற்றவும்</translation>
-    </message>
-    <message>
-        <source>Modify Polyline</source>
-        <translation type="vanished">பாலிலைன் மாற்றவும்</translation>
-    </message>
-    <message>
-        <source>Modify Spline</source>
-        <translation type="vanished">ஸ்ப்லைன் மாற்றவும்</translation>
-    </message>
-    <message>
-        <source>Modify Spline Points</source>
-        <translation type="vanished">ஸ்ப்லைன் புள்ளிகளை மாற்றவும்</translation>
-    </message>
-    <message>
-        <source>Modify Text</source>
-        <translation type="vanished">உரையை மாற்றவும்</translation>
-    </message>
-    <message>
-        <source>Modify MText</source>
-        <translation type="vanished">எம்டெக்ஸ்டை மாற்றவும்</translation>
-    </message>
-    <message>
-        <source>Edit Block</source>
-        <translation type="vanished">தொகுதியைத் திருத்தவும்</translation>
-    </message>
-    <message>
-        <source>Order</source>
-        <translation type="vanished">வரிசை</translation>
-    </message>
-    <message>
-        <source>&amp;Toolbars</source>
-        <translation type="vanished">&amp;கருவிப்பட்டைகள்</translation>
-    </message>
-    <message>
-        <source>&amp;CAD Toolbars</source>
-        <translation type="vanished">&amp;CAD கருவிப்பட்டைகள்</translation>
-    </message>
-    <message>
-        <source>&amp;Workspaces</source>
-        <translation type="vanished">&amp;பணி இடங்கள்</translation>
-    </message>
-    <message>
-        <source>Ta&amp;b mode</source>
-        <translation type="vanished">&amp;அடுக்கு முறை</translation>
-    </message>
-    <message>
-        <source>&amp;Window mode</source>
-        <translation type="vanished">&amp;சாளர முறை</translation>
-    </message>
-    <message>
-        <source>&amp;Layout</source>
-        <translation type="vanished">&amp;அமைப்பு</translation>
-    </message>
-    <message>
-        <source>Rounded</source>
-        <translation type="vanished">வட்டமானது</translation>
-    </message>
-    <message>
-        <source>Triangular</source>
-        <translation type="vanished">முக்கோணமானது</translation>
-    </message>
-    <message>
-        <source>North</source>
-        <translation type="vanished">வடக்கு</translation>
-    </message>
-    <message>
-        <source>South</source>
-        <translation type="vanished">தெற்கு</translation>
-    </message>
-    <message>
-        <source>East</source>
-        <translation type="vanished">கிழக்கு</translation>
-    </message>
-    <message>
-        <source>West</source>
-        <translation type="vanished">மேற்கு</translation>
-    </message>
-    <message>
-        <source>&amp;Arrange</source>
-        <translation type="vanished">வரிசைப்படுத்து</translation>
-    </message>
-    <message>
-        <source>&amp;Maximized</source>
-        <translation type="vanished">முழுத்திரை</translation>
-    </message>
-    <message>
-        <source>&amp;Cascade</source>
-        <translation type="vanished">வரிசையாக அடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>&amp;Tile</source>
-        <translation type="vanished">சதுர வடிவில் அடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Tile &amp;Vertically</source>
-        <translation type="vanished">செங்குத்தாக அடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Tile &amp;Horizontally</source>
-        <translation type="vanished">கிடைமட்டமாக அடுக்கவும்</translation>
-    </message>
-</context>
-<context>
     <name>LC_MenuFactoryBase</name>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_base.cpp" line="55"/>
@@ -22345,7 +20922,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="162"/>
         <source>Polyline/Spline</source>
-        <translation type="unfinished">பல கோடு/வளைவு</translation>
+        <translation type="unfinished">பாலிலைன்/ஸ்ப்லைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="173"/>
@@ -22364,7 +20941,7 @@ Please specify a different value.</source>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="750"/>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="800"/>
         <source>Add Dimensions</source>
-        <translation type="unfinished">அளவுகளைச் சேர்</translation>
+        <translation type="unfinished">பரிமாணங்களைச் சேர்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="213"/>
@@ -22448,6 +21025,16 @@ Please specify a different value.</source>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="543"/>
         <source>Modify Generic</source>
         <translation type="unfinished">பொதுவானதை மாற்றுக</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="573"/>
+        <source>Copy value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="578"/>
+        <source>Copy formatted</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="583"/>
@@ -22616,7 +21203,7 @@ Please specify a different value.</source>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="212"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="246"/>
         <source>&amp;Line</source>
-        <translation type="unfinished">வரி</translation>
+        <translation type="unfinished">&amp;கோடு</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="178"/>
@@ -22651,7 +21238,7 @@ Please specify a different value.</source>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="219"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="254"/>
         <source>Splin&amp;e</source>
-        <translation type="unfinished">வளைவு</translation>
+        <translation type="unfinished">&amp;ஸ்ப்லைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="198"/>
@@ -22702,7 +21289,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="234"/>
         <source>&amp;Dimensions</source>
-        <translation type="unfinished">அளவுகள்</translation>
+        <translation type="unfinished">&amp;பரிமாணங்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="238"/>
@@ -22718,7 +21305,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="263"/>
         <source>Dime&amp;nsion</source>
-        <translation type="unfinished">அள&amp;வு</translation>
+        <translation type="unfinished">பரி&amp;மாணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="276"/>
@@ -22813,7 +21400,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="598"/>
         <source>&amp;Layout</source>
-        <translation type="unfinished">&amp;அமைப்பு</translation>
+        <translation type="unfinished">&amp;தளவமைப்பு</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="602"/>
@@ -22902,21 +21489,6 @@ Please specify a different value.</source>
     </message>
 </context>
 <context>
-    <name>LC_MidLineOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">படிவம்</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">இடைவெளி:</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து இடைவெளியைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
     <name>LC_MirrorOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_filler.cpp" line="31"/>
@@ -22979,7 +21551,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_widget.ui" line="93"/>
         <source>Center entities horizontally</source>
-        <translation>உருவங்களை கிடைமட்டமாக மையத்தில் வைக்கவும்</translation>
+        <translation>பொருள்களை கிடைமட்டமாக மையத்தில் வைக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_widget.ui" line="113"/>
@@ -22999,12 +21571,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_widget.ui" line="150"/>
         <source>Defines the way of selected entities alignment.</source>
-        <translation>தேர்ந்தெடுக்கப்பட்ட உருவங்களின் சீரமைவு முறையை வரையறுக்கிறது.</translation>
+        <translation>தேர்ந்தெடுக்கப்பட்ட பொருள்களின் சீரமைவு முறையை வரையறுக்கிறது.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_widget.ui" line="154"/>
         <source>Entity</source>
-        <translation>உருவம்</translation>
+        <translation>பொருள்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_align_options_widget.ui" line="159"/>
@@ -23053,197 +21625,6 @@ Please specify a different value.</source>
     </message>
 </context>
 <context>
-    <name>LC_ModifyAlignRefOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், தற்போதைய பண்புகள் பிரதிபலிக்கும் உறுப்புகளுக்குப் பயன்படுத்தப்படும், இல்லையெனில் - அசல் பண்புகள் பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">தற்போதைய பண்புகளைப் பயன்படுத்தவும்</translation>
-    </message>
-    <message>
-        <source>If unchecked, original entities will be removed, otherwise they will survive.</source>
-        <translation type="vanished">இந்த பெட்டி தேர்வு செய்யப்படாவிட்டால், அசல் கூறுகள் நீக்கப்படும், இல்லையெனில் அவை அப்படியே இருக்கும்.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">அசல் கூறுகளை அப்படியே வைக்கவும்</translation>
-    </message>
-    <message>
-        <source>If checked, mirrored entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">இந்த பெட்டி தேர்வு செய்யப்பட்டால், பிரதிபலித்த கூறுகள் தற்போதைய அடுக்கில் வைக்கப்படும், இல்லையெனில் அவை அசல் அடுக்குகளில் வைக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>User Current Layer</source>
-        <translation type="vanished">தற்போதைய அடுக்கைப் பயன்படுத்தவும்</translation>
-    </message>
-    <message>
-        <source>If checked, entities will be scaled if necessary. Otherwise, they will be just positioned and rotated.</source>
-        <translation type="vanished">இந்த பெட்டி தேர்வு செய்யப்பட்டால், தேவைப்பட்டால் கூறுகள் அளவிடப்படும். இல்லையெனில், அவை வெறுமனே நிலைநிறுத்தப்பட்டு சுழற்றப்படும்.</translation>
-    </message>
-    <message>
-        <source>Scale</source>
-        <translation type="vanished">அளவிடு</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyBreakDivideOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>If checked, segements between intersection points will be removed. If unchecked - the entitiy will be divided in intersection points. </source>
-        <translation type="vanished">இந்த பெட்டி தேர்வு செய்யப்பட்டால், குறுக்குவெட்டு புள்ளிகளுக்கு இடையே உள்ள பிரிவுகள் நீக்கப்படும். தேர்வு செய்யப்படாவிட்டால், கூறு குறுக்குவெட்டு புள்ளிகளில் பிரிக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Remove Segments</source>
-        <translation type="vanished">பிரிவுகளை நீக்கு</translation>
-    </message>
-    <message>
-        <source>If checked, selected segment will be removed. Otherwise, selected segment will survive and remaining segments will be removed. </source>
-        <translation type="vanished">இந்த பெட்டி தேர்வு செய்யப்பட்டால், தேர்ந்தெடுக்கப்பட்ட பிரிவு நீக்கப்படும். இல்லையெனில், தேர்ந்தெடுக்கப்பட்ட பிரிவு அப்படியே இருக்கும், மீதமுள்ள பிரிவுகள் நீக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Remove Selected</source>
-        <translation type="vanished">தேர்ந்தெடுத்ததை நீக்கு</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyGapOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>Snap Distance:</source>
-        <translation type="vanished">இடைவெளி தூரம்:</translation>
-    </message>
-    <message>
-        <source>Snap point of gap to line snap point</source>
-        <translation type="vanished">இடைவெளியின் முனைப்புள்ளியை, கோட்டின் முனைப்புள்ளியுடன் இணைக்கவும்</translation>
-    </message>
-    <message>
-        <source>Line Snap:</source>
-        <translation type="vanished">கோடு இணைப்பு:</translation>
-    </message>
-    <message>
-        <source>Gap Size:</source>
-        <translation type="vanished">இடைவெளி அளவு:</translation>
-    </message>
-    <message>
-        <source>Snap point for gap on the line</source>
-        <translation type="vanished">கோட்டில் இடைவெளியின் முனைப்புள்ளி</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">இலவசம்</translation>
-    </message>
-    <message>
-        <source>Gap Snap:</source>
-        <translation type="vanished">இடைவெளி இணைப்பு:</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <comment>gap</comment>
-        <translation type="vanished">தொடங்கு</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <comment>gap</comment>
-        <translation type="vanished">நடு</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <comment>gap</comment>
-        <translation type="vanished">முடிவு</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <comment>snap</comment>
-        <translation type="vanished">இலவசம்</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <comment>snap</comment>
-        <translation type="vanished">ஆரம்பம்</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <comment>snap</comment>
-        <translation type="vanished">நடு</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <comment>snap</comment>
-        <translation type="vanished">முடிவு</translation>
-    </message>
-    <message>
-        <source>PIck gap size from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து இடைவெளி அளவைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Distance from snap point</source>
-        <translation type="vanished">ஸ்னாப் புள்ளியிலிருந்து தூரம்</translation>
-    </message>
-    <message>
-        <source>Pick snap distance from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து ஸ்னாப் தூரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Size of the gap, if not free</source>
-        <translation type="vanished">இடைவெளி அளவு, இலவசமாக இல்லாவிட்டால்</translation>
-    </message>
-    <message>
-        <source>If cheched, the size of the gap is determined by mouse</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், இடைவெளியின் அளவு சுட்டியால் தீர்மானிக்கப்படும்.</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyMirrorOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>If checked, mirror will be performed by selected line entity.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், தேர்ந்தெடுக்கப்பட்ட கோட்டு உறுப்பைப் பயன்படுத்தி பிரதிபலிப்பு செய்யப்படும்.</translation>
-    </message>
-    <message>
-        <source>Mirror to selected line</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்ட கோட்டிற்கு பிரதிபலிப்பு</translation>
-    </message>
-    <message>
-        <source>If unchecked, original entities will be removed, otherwise they will survive.</source>
-        <translation type="vanished">சரிபார்க்கப்படாவிட்டால், அசல் கூறுகள் நீக்கப்படும், இல்லையெனில் அவை அப்படியே இருக்கும்.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">அசல் கூறுகளை அப்படியே வைத்திரு</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், பிரதிபலிப்பு செய்யப்பட்ட கூறுகளுக்கு தற்போதைய பண்புகள் பயன்படுத்தப்படும், இல்லையெனில் அசல் பண்புகள் பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">தற்போதைய பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>If checked, mirrored entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், பிரதிபலிப்பு செய்யப்பட்ட கூறுகள் தற்போதைய அடுக்கில் வைக்கப்படும், இல்லையெனில் அவை அசல் அடுக்குகளில் வைக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>User Current Layer</source>
-        <translation type="vanished">தற்போதைய அடுக்கைப் பயன்படுத்து</translation>
-    </message>
-</context>
-<context>
     <name>LC_ModifyMirrorOptionsWidget</name>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="14"/>
@@ -23289,234 +21670,6 @@ Please specify a different value.</source>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="85"/>
         <source>User Current Layer</source>
         <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyRotateOptions</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">சுழற்சி விருப்பங்களை நகர்த்து</translation>
-    </message>
-    <message>
-        <source>Free selection of factor should be performed by mouse if checked.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், சுழற்சி காரணியை மவுஸ் மூலம் சுதந்திரமாகத் தேர்ந்தெடுக்கலாம்.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">சுதந்திரம்</translation>
-    </message>
-    <message>
-        <source>If checked, new enties will be placed on current layer, otherwise they will be in original layers.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், புதிய உருப்படிகள் தற்போதைய அடுக்கில் வைக்கப்படும், இல்லையெனில் அவை அசல் அடுக்குகளில் இருக்கும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">தற்போதைய அடுக்கைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>If absolute, reference point will be rotated but entity will be rotated by second angle only, otherwise angles will summ up</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், குறிப்பு புள்ளி சுழற்றப்படும், ஆனால் உருப்படி இரண்டாவது கோணத்தால் மட்டுமே சுழற்றப்படும், இல்லையெனில் கோணங்கள் கூட்டப்படும்.</translation>
-    </message>
-    <message>
-        <source>Absolute</source>
-        <translation type="vanished">முழுமையானது</translation>
-    </message>
-    <message>
-        <source>Angle to rotate entity around rotation center point</source>
-        <translation type="vanished">சுழற்சி மையப் புள்ளியைச் சுற்றி உருப்படியை சுழற்ற வேண்டிய கோணம்</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, othewise original ones will be used. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், தற்போதைய பண்புகள் உருவாக்கப்பட்ட உருப்படிகளுக்குப் பயன்படுத்தப்படும், இல்லையெனில் அசல் பண்புகள் பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">தற்போதைய பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>If checked, second rotation is around reference point</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், இரண்டாவது சுழற்சி குறிப்பு புள்ளியைச் சுற்றி இருக்கும்</translation>
-    </message>
-    <message>
-        <source>Rotate twice</source>
-        <translation type="vanished">இரண்டு முறை சுழற்று</translation>
-    </message>
-    <message>
-        <source>Angle for additional rotation around refrence point</source>
-        <translation type="vanished">குறிப்பு புள்ளியைச் சுற்றி கூடுதல் சுழற்சிக்கான கோணம்</translation>
-    </message>
-    <message>
-        <source>Pick rotation angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து சுழற்சி கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will be survive, otherwise they will be removed.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், அசல் கூறுகள் அப்படியே இருக்கும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">அசல் கூறுகளை அப்படியே வைத்திரு</translation>
-    </message>
-    <message>
-        <source>Multiple copies will be created if checked.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், பல நகல்கள் உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">பல நகல்கள்</translation>
-    </message>
-    <message>
-        <source>Rotation Angle:</source>
-        <translation type="vanished">சுழற்சி கோணம்:</translation>
-    </message>
-    <message>
-        <source>Specifies whether angle is defined by entered value or by mouse position</source>
-        <translation type="vanished">கோணம் உள்ளிடப்பட்ட மதிப்பு அல்லது சுட்டி நிலையால் தீர்மானிக்கப்படுகிறதா என்பதை இது குறிப்பிடுகிறது</translation>
-    </message>
-    <message>
-        <source>Pick second rotation angle from drawing</source>
-        <translation type="vanished">வரைபடத்தில் இருந்து இரண்டாவது சுழற்சி கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">நகல்களின் எண்ணிக்கை</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyScaleOptions</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">நகர்த்து சுழற்சி விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Y:</source>
-        <translation type="vanished">Y:</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், பல நகல்கள் உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">பல நகல்கள்</translation>
-    </message>
-    <message>
-        <source>X:</source>
-        <translation type="vanished">X:</translation>
-    </message>
-    <message>
-        <source>If checked, the same scaling factor for X and Y axis will be applied.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், X மற்றும் Y அச்சுகளுக்கு ஒரே அளவிடுதல் காரணி பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Isotropic</source>
-        <translation type="vanished">சமச்சீர்</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், அசல் கூறுகள் அப்படியே இருக்கும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">அசல் வடிவத்தை அப்படியே வைத்திரு</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">நகல்களின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation type="vanished">இந்த பெட்டி தேர்வு செய்யப்பட்டால், உருவாக்கப்பட்ட பொருட்களுக்கு தற்போதைய பண்புகள் பயன்படுத்தப்படும், இல்லையெனில் அசல் பண்புகள் பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">தற்போதைய பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>Scale factor for Y axis</source>
-        <translation type="vanished">Y அச்சிற்கான அளவுகோல் காரணி</translation>
-    </message>
-    <message>
-        <source>Scale Factor:</source>
-        <translation type="vanished">அளவுகோல் காரணி:</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed to current layer. Otherwise, they will be placed to original layers. </source>
-        <translation type="vanished">இந்த பெட்டி தேர்வு செய்யப்பட்டால், உருவாக்கப்பட்ட பொருட்கள் தற்போதைய அடுக்கில் வைக்கப்படும். இல்லையெனில், அவை அசல் அடுக்குகளில் வைக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">தற்போதைய அடுக்கைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>If checked, factor will be freely selected by mouse. Otherwise, specified values of factors will be used.</source>
-        <translation type="vanished">இந்த பெட்டி தேர்வு செய்யப்பட்டால், காரணி மவுஸைப் பயன்படுத்தி சுதந்திரமாகத் தேர்ந்தெடுக்கப்படும். இல்லையெனில், குறிப்பிடப்பட்ட காரணி மதிப்புகள் பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">சுதந்திரமாக</translation>
-    </message>
-    <message>
-        <source>Scale factor for X axis</source>
-        <translation type="vanished">X அச்சிற்கான அளவுகோல் காரணி</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyStretchOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், அசல் கூறுகள் அப்படியே இருக்கும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Keep originals</source>
-        <translation type="vanished">அசல் கூறுகளை அப்படியே வைத்திரு</translation>
-    </message>
-</context>
-<context>
-    <name>LC_MoveOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed to current layer. Otherwise, they will be placed into original layers. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், உருவாக்கப்பட்ட கூறுகள் தற்போதைய அடுக்கில் வைக்கப்படும். இல்லையெனில், அவை அசல் அடுக்குகளில் வைக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">தற்போதைய அடுக்கைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">நகல்களின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, owtherwise original ones will be used. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், தற்போதைய பண்புகள் உருவாக்கப்பட்ட கூறுகளுக்குப் பயன்படுத்தப்படும், இல்லையெனில் அசல் பண்புகள் பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">தற்போதைய பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், அசல் கூறுகள் அப்படியே இருக்கும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">அசல் கூறுகளை அப்படியே வைத்திரு</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், பல நகல்கள் உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">பல நகல்கள்</translation>
     </message>
 </context>
 <context>
@@ -23597,7 +21750,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_widget.ui" line="68"/>
         <source>If checked, current attributes will be applied to created entities, owtherwise original ones will be used. </source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், தற்போதைய பண்புகள் உருவாக்கப்பட்ட கூறுகளுக்குப் பயன்படுத்தப்படும், இல்லையெனில் அசல் பண்புகள் பயன்படுத்தப்படும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், தற்போதைய பண்புக்கூறுகள் உருவாக்கப்பட்ட பொருள்களுக்குப் பயன்படுத்தப்படும், இல்லையெனில் அசல் பண்புக்கூறுகள் பயன்படுத்தப்படும். </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_widget.ui" line="71"/>
@@ -23607,7 +21760,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_widget.ui" line="78"/>
         <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், அசல் கூறுகள் அப்படியே இருக்கும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், அசல் பொருள்கள் அப்படியே இருக்கும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_move_options_widget.ui" line="81"/>
@@ -23834,14 +21987,6 @@ Please specify a different value.</source>
         <translation>LC_NamedViewsListWidget</translation>
     </message>
     <message>
-        <source>Filtering views by name</source>
-        <translation type="vanished">பெயரின் அடிப்படையில் காட்சிகளை வடிகட்டுதல்</translation>
-    </message>
-    <message>
-        <source>Filter...</source>
-        <translation type="vanished">வடிகட்டு...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewslistwidget.ui" line="55"/>
         <source>Settings</source>
         <translation>அமைப்புகள்</translation>
@@ -23990,7 +22135,7 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="302"/>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="314"/>
         <source>Ortho</source>
-        <translation>செங்குத்து</translation>
+        <translation>ஆர்த்தோ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="304"/>
@@ -24057,12 +22202,12 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="400"/>
         <source>UCS Origin X: </source>
-        <translation>UCS தோற்றத்தின் X:</translation>
+        <translation>UCS ஆதிப்புள்ளி X: </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="400"/>
         <source>UCS Origin Y: </source>
-        <translation>UCS தோற்றத்தின் Y:</translation>
+        <translation>UCS ஆதிப்புள்ளி Y: </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="401"/>
@@ -24274,45 +22419,6 @@ Warning: this action can NOT be undone!</source>
         <source>Control Points</source>
         <translation>கட்டுப்பாட்டு புள்ளிகள்</translation>
     </message>
-    <message>
-        <source>Parabola control points cannot be collinear</source>
-        <translation type="vanished">பரவளையத்தின் கட்டுப்பாட்டு புள்ளிகள் ஒரே நேர்கோட்டில் இருக்கக்கூடாது</translation>
-    </message>
-</context>
-<context>
-    <name>LC_PasteToPointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">படிவம்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>If selected, the point entity used as insertion point will be deleted after paste operation. Otherwise, it will survive.</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்டால், ஒட்டும்போது செருகும் புள்ளியாகப் பயன்படுத்தப்படும் புள்ளி நீக்கப்படும். இல்லையெனில், அது அப்படியே இருக்கும்.</translation>
-    </message>
-    <message>
-        <source>Remove point</source>
-        <translation type="vanished">புள்ளியை நீக்கு</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">அளவு காரணி</translation>
-    </message>
-    <message>
-        <source>Scale factor for pasted entities</source>
-        <translation type="vanished">ஒட்டப்பட்ட பொருட்களுக்கான அளவு காரணி</translation>
-    </message>
-    <message>
-        <source>Rotation angle for pasted entities</source>
-        <translation type="vanished">ஒட்டப்பட்ட பொருட்களுக்கான சுழற்சி கோணம்</translation>
-    </message>
 </context>
 <context>
     <name>LC_PasteToPointsOptionsFiller</name>
@@ -24388,89 +22494,6 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/action_options/edit/lc_paste_to_points_options_widget.ui" line="143"/>
         <source>Pick angle from drawing</source>
         <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>LC_PasteTransformOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>Rotation angle for pasted entities</source>
-        <translation type="vanished">ஒட்டப்பட்ட பொருட்களுக்கான சுழற்சி கோணம்</translation>
-    </message>
-    <message>
-        <source>Spacing between entities insertion points in rows. </source>
-        <translation type="vanished">வரிசைகளில் உள்ள பொருட்களின் செருகும் புள்ளிகளுக்கு இடையிலான இடைவெளி.</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Pick array spacing by X from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து X-ஐப் பயன்படுத்தி வரிசை இடைவெளியைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">அளவு காரணி</translation>
-    </message>
-    <message>
-        <source>Pick array angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து வரிசை கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Rotation angle for array.</source>
-        <translation type="vanished">அணிக்கு சுழற்சி கோணம்.</translation>
-    </message>
-    <message>
-        <source>Array rows number.</source>
-        <translation type="vanished">அணியின் வரிசைகளின் எண்ணிக்கை.</translation>
-    </message>
-    <message>
-        <source>Pick array spacing by Y from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து Y அச்சில் அணியின் இடைவெளியைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>If checked, the same rotation angle is used for each individual paste and whole array. Otherwise, different angles are used. </source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், ஒவ்வொரு ஒட்டுதலுக்கும் மற்றும் முழு அணிக்கும் ஒரே சுழற்சி கோணம் பயன்படுத்தப்படும். இல்லையெனில், வெவ்வேறு கோணங்கள் பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Same Angles</source>
-        <translation type="vanished">ஒரே கோணங்கள்</translation>
-    </message>
-    <message>
-        <source>Spacing:</source>
-        <translation type="vanished">இடைவெளி:</translation>
-    </message>
-    <message>
-        <source>Array columns number.</source>
-        <translation type="vanished">அணியின் நிரல்களின் எண்ணிக்கை.</translation>
-    </message>
-    <message>
-        <source>If checked, arrays of copies will be created on paste.</source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், ஒட்டுதலின்போது நகல்களின் அணிகள் உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Array</source>
-        <translation type="vanished">அணி</translation>
-    </message>
-    <message>
-        <source>Array Angle:</source>
-        <translation type="vanished">வரிசை கோணம்:</translation>
-    </message>
-    <message>
-        <source>Scale factor for pasted entities</source>
-        <translation type="vanished">ஒட்டப்பட்ட பொருட்களுக்கான அளவுகோல் காரணி</translation>
-    </message>
-    <message>
-        <source>Spacing between insertion points of entities in columns.</source>
-        <translation type="vanished">நிரல்களில் உள்ள பொருட்களின் செருகும் புள்ளிகளுக்கு இடையிலான இடைவெளி.</translation>
     </message>
 </context>
 <context>
@@ -24866,6 +22889,26 @@ Warning: this action can NOT be undone!</source>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="310"/>
+        <source>Hidden</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="311"/>
+        <source>Hidden (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="312"/>
+        <source>Hidden (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="313"/>
+        <source>Hidden (large)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="310"/>
         <source>Dash Dot</source>
         <translation>கோடு புள்ளி</translation>
     </message>
@@ -24923,6 +22966,26 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="321"/>
         <source>Center (large)</source>
         <translation>மையம் (பெரியது)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="326"/>
+        <source>Phantom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="327"/>
+        <source>Phantom (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="328"/>
+        <source>Phantom (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="329"/>
+        <source>Phantom (large)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="322"/>
@@ -25092,17 +23155,9 @@ Warning: this action can NOT be undone!</source>
         <translation>கோட்டு அகலத்தின் பெயர்</translation>
     </message>
     <message>
-        <source>Colors</source>
-        <translation type="vanished">நிறங்கள்</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="66"/>
         <source>Background color for pen element currently edited in pen&apos;s table</source>
-        <translation>தற்போது பென் அட்டவணையில் திருத்தப்படும் பென் உறுப்புக்கான பின்னணி நிறம்</translation>
-    </message>
-    <message>
-        <source>Color of grid for pens list</source>
-        <translation type="vanished">பென் பட்டியலுக்கான கட்டத்தின் நிறம்</translation>
+        <translation>தற்போது பேனா அட்டவணையில் திருத்தப்படும் பேனா உறுப்புக்கான பின்னணி நிறம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="32"/>
@@ -25113,7 +23168,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="46"/>
         <source>Active Pen Background:</source>
-        <translation>செயலில் உள்ள பென் பின்னணி:</translation>
+        <translation>செயலில் உள்ள பேனா பின்னணி:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="76"/>
@@ -25124,10 +23179,6 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="79"/>
         <source>Entire table row is bold for active pen</source>
         <translation>செயலில் உள்ள பேனாவுக்கான முழு அட்டவணை வரிசையும் தடித்ததாக இருக்கும்</translation>
-    </message>
-    <message>
-        <source>Grid Color:</source>
-        <translation type="vanished">கட்ட நிறம்:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="96"/>
@@ -25220,17 +23271,9 @@ Warning: this action can NOT be undone!</source>
         <translation>முடிந்தவரை இயல்பான பெயரைப் பயன்படுத்தவும்</translation>
     </message>
     <message>
-        <source>If selected, additional messages will be show as part of pen related operations</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்டால், பேனா தொடர்பான செயல்பாடுகளின் ஒரு பகுதியாக கூடுதல் செய்திகள் காட்டப்படும்</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="280"/>
         <source>Show info message if no entities may be selected by pen</source>
         <translation>பேனா மூலம் தேர்ந்தெடுக்கக்கூடிய எந்தவொரு பொருளும் இல்லையென்றால், தகவல் செய்தியைக் காட்டவும்</translation>
-    </message>
-    <message>
-        <source>On double click on table item</source>
-        <translation type="vanished">அட்டவணை உருப்படியில் இருமுறை கிளிக் செய்தால்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="162"/>
@@ -25245,7 +23288,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.cpp" line="53"/>
         <source>Select entities by attributes pen</source>
-        <translation>பண்புகளின் அடிப்படையில் பொருட்களைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>பண்புக்கூறு பேனாவின் அடிப்படையில் பொருள்களைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.cpp" line="54"/>
@@ -25268,7 +23311,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="66"/>
         <source>Fill Pen Editor by Entity Attributes</source>
-        <translation>பொருளின் பண்புகளைப் பயன்படுத்தி நிரப்பு பேனா எடிட்டரை நிரப்பவும்</translation>
+        <translation>பொருளின் பண்புக்கூறுகளைக் கொண்டு பேனா எடிட்டரை நிரப்பவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="83"/>
@@ -25278,7 +23321,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="100"/>
         <source>Select Entities By Pen Attributes</source>
-        <translation>பேனா பண்புகளின் அடிப்படையில் பொருட்களைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>பேனா பண்புக்கூறுகளின் அடிப்படையில் பொருட்களைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="120"/>
@@ -25419,12 +23462,12 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="306"/>
         <source>&amp;Select Entities With Attributes Pen</source>
-        <translation>அтрибуட் பேனாவுடன் உள்ள உருப்படிகளைத் தேர்ந்தெடு</translation>
+        <translation>&amp;பண்புக்கூறு பேனாவுடன் உள்ள பொருள்களைத் தேர்ந்தெடு</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="308"/>
         <source>&amp;Select Entities With Drawing Pen</source>
-        <translation>வரைதல் பேனாவுடன் உள்ள உருப்படிகளைத் தேர்ந்தெடு</translation>
+        <translation>&amp;வரைதல் பேனாவுடன் உள்ள பொருள்களைத் தேர்ந்தெடு</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="312"/>
@@ -25444,7 +23487,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="430"/>
         <source>Pen palette</source>
-        <translation>பென் பாலிட்</translation>
+        <translation>பேனா பாலிட்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="431"/>
@@ -25453,11 +23496,13 @@ Warning: this action can NOT be undone!</source>
 Please note that if you&apos;ll save pen via editor without restart, current pens from palette will be saved in the new file and therefore existing content of it will be overridden.</source>
         <translation type="unfinished"></translation>
     </message>
+</context>
+<context>
+    <name>LC_PluginInvoker</name>
     <message>
-        <source>Location of pens file is changed, please restart the application so new pens file will be used.
-Please note that if you&apos;ll save pen via editor without restart, current pens from palette will be saved in the new file and therefore existing content of it will be overridden.</source>
-        <translation type="vanished">பேனா கோப்பின் இருப்பிடம் மாற்றப்பட்டுள்ளது, புதிய பேனா கோப்பைப் பயன்படுத்த பயன்பாட்டை மறுதொடக்கம் செய்யவும்.
-பேனாவை எடிட்டர் மூலம் மறுதொடக்கம் இல்லாமல் சேமித்தால், தற்போதைய பேனாக்கள் புதிய கோப்பில் சேமிக்கப்படும், இதனால் அதன் ஏற்கனவே உள்ள உள்ளடக்கம் மேலெழுதப்படும் என்பதை நினைவில் கொள்ளவும்.</translation>
+        <location filename="../src/plugins/lc_plugininvoker.cpp" line="113"/>
+        <source>Could not load plugin %1: %2</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -25504,37 +23549,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_point.ui" line="103"/>
         <source>Pick position from the drawing</source>
         <translation>வரைபடத்திலிருந்து நிலையைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>LC_PointsLatticeOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">படிவம்</translation>
-    </message>
-    <message>
-        <source>Number of points by lattice Y direction (count of lattice rows)</source>
-        <translation type="vanished">லட்டீஸ் Y திசையில் உள்ள புள்ளிகளின் எண்ணிக்கை (லட்டீஸ் வரிசைகளின் எண்ணிக்கை)</translation>
-    </message>
-    <message>
-        <source>Rows Count:</source>
-        <translation type="vanished">வரிசைகளின் எண்ணிக்கை:</translation>
-    </message>
-    <message>
-        <source>Columns Count:</source>
-        <translation type="vanished">நிரல்களின் எண்ணிக்கை:</translation>
-    </message>
-    <message>
-        <source>Number of points by X lattice direction (count of lattice columns)</source>
-        <translation type="vanished">X லட்டீஸ் திசையில் உள்ள புள்ளிகளின் எண்ணிக்கை (லட்டீஸ் நிரல்களின் எண்ணிக்கை)</translation>
-    </message>
-    <message>
-        <source>If selected, last point of lattice will be adjusted accoriding to position of first point, so lattice will be rect or quadrangle</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்டால், லட்டீஸின் கடைசி புள்ளி, முதல் புள்ளியின் நிலைக்கு ஏற்ப சரிசெய்யப்படும், இதனால் லட்டீஸ் ஒரு செவ்வகம் அல்லது நாற்கரமாக இருக்கும்</translation>
-    </message>
-    <message>
-        <source>Adjust last point to first</source>
-        <translation type="vanished">கடைசி புள்ளியை முதல் புள்ளியுடன் சரிசெய்</translation>
     </message>
 </context>
 <context>
@@ -25791,7 +23805,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_widget.ui" line="126"/>
         <source>If checked, the polygon will be drawn as polyline. Otherwise, individual entities will be created. </source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், பலகோணம் பலகோடாக வரையப்படும். இல்லையெனில், தனிப்பட்ட பொருட்கள் உருவாக்கப்படும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், பலகோணம் பாலிலைனாக வரையப்படும். இல்லையெனில், தனிப்பட்ட பொருட்கள் உருவாக்கப்படும். </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_widget.ui" line="129"/>
@@ -25971,12 +23985,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="32"/>
         <source>Polyline Options</source>
-        <translation type="unfinished">பலகோடு விருப்பங்கள்</translation>
+        <translation type="unfinished">பாலிலைன் விருப்பங்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="53"/>
         <source>Connects ends of the polyline so closed contour is created</source>
-        <translation type="unfinished">பலகோட்டின் முனைகளை இணைத்து மூடிய வெளிப்புறத்தை உருவாக்குகிறது</translation>
+        <translation type="unfinished">பாலிலைனின் முனைகளை இணைத்து மூடிய வெளிப்புறத்தை உருவாக்குகிறது</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="56"/>
@@ -26592,7 +24606,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="46"/>
         <source>Diameter of arc</source>
-        <translation type="unfinished">வட்டத்தின் விட்டம்</translation>
+        <translation type="unfinished">வளைவின் விட்டம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="52"/>
@@ -26622,7 +24636,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="65"/>
         <source>End angle of arc</source>
-        <translation type="unfinished">வட்டத்தின் இறுதி கோணம்</translation>
+        <translation type="unfinished">வளைவின் இறுதி கோணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="73"/>
@@ -26645,20 +24659,19 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="85"/>
+        <source>Angle Length</source>
+        <translation type="unfinished">கோண நீளம்</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="81"/>
         <source>Arc Length</source>
-        <translation type="unfinished">ஆர்க் நீளம்</translation>
+        <translation type="unfinished">வளைவு நீளம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="81"/>
         <source>Total angle of arc</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="87"/>
-        <source>Circumference</source>
-        <comment>arc</comment>
-        <translation type="unfinished">சுற்றளவு</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="87"/>
@@ -26668,7 +24681,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="94"/>
         <source>Chord Length</source>
-        <translation type="unfinished">சாய்வு நீளம்</translation>
+        <translation type="unfinished">நாண் நீளம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="94"/>
@@ -26688,7 +24701,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="106"/>
         <source>Bulge</source>
-        <translation type="unfinished">வளைவு</translation>
+        <translation type="unfinished">புடைப்பு</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="106"/>
@@ -26791,8 +24804,48 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="149"/>
-        <source>Create tangental circle by 2 entitites and 1 point</source>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="153"/>
+        <source>Create tangental circle by 2 entities and 1 point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="158"/>
+        <source>Create tangental circle by 2 entities and radius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
+        <source>Break or divide the arc by intersection points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="182"/>
+        <source>Create ellipse inscribed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="187"/>
+        <source>Create diametric dimension for arc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="188"/>
+        <source>Create radial dimension for arc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="191"/>
+        <source>Creation of dimension, ordinate or arc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="192"/>
+        <source>Create ordinate dimension for arc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="193"/>
+        <source>Create arc dimension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -26813,11 +24866,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="154"/>
         <source>Tangent Circle (2 E, R)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="154"/>
-        <source>Create tangental circle by 2 points and radius</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -26848,6 +24896,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="166"/>
+        <source>Creation of orthogonal lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="163"/>
         <source>Orthogonal</source>
         <translation type="unfinished"></translation>
@@ -26868,9 +24921,14 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="171"/>
+        <source>Creation of line with relative angle or fillet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="168"/>
         <source>Relative angle</source>
-        <translation type="unfinished">உறவு கோணம்</translation>
+        <translation type="unfinished">சார்பு கோணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="168"/>
@@ -26908,11 +24966,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished">வெட்டு/பிரி</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="174"/>
-        <source>Break or divide the arc by intesection points</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="177"/>
         <source>Creation of ellipse or bounding box</source>
         <translation type="unfinished"></translation>
@@ -26920,11 +24973,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
         <source>Ellipse inscribed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
-        <source>Create elipse inscribed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -26948,23 +24996,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="183"/>
-        <source>Create of diametric dimension for arc</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="184"/>
         <source>Dim Radial</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="184"/>
-        <source>Create of radial dimension for arc</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="187"/>
-        <source>Creation of dimension, angular or ordinate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -26973,18 +25006,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="188"/>
-        <source>Create of ordinate dimension for arc</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="189"/>
         <source>Dim Arc</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="189"/>
-        <source>Create of arc dimension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27176,17 +25199,42 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="83"/>
-        <source>Create tangental circle 2 points</source>
+        <source>Create tangental circle by 2 points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
+        <source>Create tangental circle by 2 entities and 1 point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="89"/>
+        <source>Create tangental circle by 2 entities and radius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="104"/>
+        <source>Break or divide the circle by intersection points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="107"/>
+        <source>Creation of line with relative angle or fillet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
+        <source>Create ellipse inscribed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="122"/>
+        <source>Creation of ordinate dimension or leader</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
         <source>Tangent Circle (2 E, 1 P)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
-        <source>Create tangental circle by 2 entitites and 1 point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27207,11 +25255,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="89"/>
         <source>Tangent Circle (2 E, R)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="89"/>
-        <source>Create tangental circle by 2 points and radius</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27239,6 +25282,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="94"/>
         <source>Create line tangental to two circles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="97"/>
+        <source>Creation of orthogonal lines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27282,11 +25330,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished">வெட்டு/பிரி</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="104"/>
-        <source>Break or divide the circle by intesection points</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="108"/>
         <source>Relative</source>
         <translation type="unfinished"></translation>
@@ -27314,11 +25357,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
         <source>Ellipse inscribed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
-        <source>Create elipse inscribed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27354,11 +25392,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="119"/>
         <source>Create radial dimension for circle</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="122"/>
-        <source>Creation of dimension, angular or ordinate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27599,11 +25632,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="127"/>
-        <source>Manage styles..</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="128"/>
         <source>Invokes dimension styles management UI</source>
         <translation type="unfinished"></translation>
@@ -27641,11 +25669,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="235"/>
         <source>Lines and Arrows</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="236"/>
-        <source>Dimensions lines and arrows setup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27698,11 +25721,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
         <source>Center mark</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
-        <source>Specified type of center mark on dimension (DIMCEN variable)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27932,11 +25950,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
-        <source>Specifies the color of the dimension of the text (DIMCLRT variable)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="601"/>
         <source>Text height</source>
         <translation type="unfinished"></translation>
@@ -27998,11 +26011,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="641"/>
-        <source>Specified horizontal dimension text position (DIMJUST variable)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="652"/>
         <source>Above</source>
         <translation type="unfinished">மேலே</translation>
@@ -28025,11 +26033,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="659"/>
         <source>Text pos vert</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="659"/>
-        <source>Specified vertical dimension text position (DIMTAD variable)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -28063,11 +26066,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="699"/>
-        <source>Preceeding dimension text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="700"/>
         <source>Above dimension text</source>
         <translation type="unfinished">பரிமாண உரையின் மேல்</translation>
@@ -28076,11 +26074,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="707"/>
         <source>Arc length symbol</source>
         <translation type="unfinished">வளைவு நீளக் குறியீடு</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="708"/>
-        <source>Specifies placement of the arch length dimension symbol (DIMARCSYM variable)</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="719"/>
@@ -28113,23 +26106,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
-        <source>Text measurement</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
-        <source>Specified dimension measurement value</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="754"/>
         <source>Text override</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="755"/>
-        <source>Specified the text string of dimension (overrides Measurement string)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -28199,8 +26177,63 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="881"/>
-        <source>Place bettween if has room</source>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="127"/>
+        <source>Manage styles...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="236"/>
+        <source>Dimension lines and arrows setup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
+        <source>Specifies type of center mark on dimension (DIMCEN variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
+        <source>Specifies the color of the dimension text (DIMCLRT variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="641"/>
+        <source>Specifies horizontal dimension text position (DIMJUST variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="659"/>
+        <source>Specifies vertical dimension text position (DIMTAD variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="699"/>
+        <source>Preceding dimension text</source>
+        <translation type="unfinished">பரிமாண உரையின் முன்</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="708"/>
+        <source>Specifies placement of the arc length dimension symbol (DIMARCSYM variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
+        <source>Measured value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="740"/>
+        <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="746"/>
+        <source>Specifies the text string of dimension (overrides Measurement string)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="872"/>
+        <source>Place between if has room</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -28526,7 +26559,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1350"/>
         <source>Tolerances</source>
-        <translation type="unfinished">சகிப்புத்தன்மை</translation>
+        <translation type="unfinished">அனுமதி வரம்புகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1350"/>
@@ -28736,8 +26769,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1620"/>
-        <source>Sets suppression of zero inches for alterate units tolerance values in dimension (DIMALTTZ variable)</source>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1593"/>
+        <source>Sets suppression of zero inches for alternate units tolerance values in dimension (DIMALTTZ variable)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -29213,8 +27246,23 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="120"/>
+        <source>Creation of orthogonal lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="120"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="125"/>
         <source>Creation of line tangental to ellipse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="127"/>
+        <source>Create line tangental for two entities</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="130"/>
+        <source>Creation of line with relative angle or fillet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -29251,16 +27299,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="127"/>
         <source>Tangent (C,C)</source>
         <translation type="unfinished">தொடுகோடு (C,C)</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="127"/>
-        <source>Create line tangental for two entitiers</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="130"/>
-        <source>Creation of line with relative angle</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="131"/>
@@ -29372,7 +27410,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="112"/>
-        <source>Defines which time of grid should be drawn</source>
+        <source>Defines which type of grid should be drawn</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -29824,7 +27862,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="176"/>
-        <source>Set ucs that corresponds to selected ordinate dimension</source>
+        <source>Set UCS that corresponds to selected ordinate dimension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -29912,7 +27950,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="115"/>
-        <source>Precision of linear units units used in drawing</source>
+        <source>Precision of linear units used in drawing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="137"/>
+        <source>Angles clockwise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="138"/>
+        <source>Direction of angles. If counterclockwise, 90 degrees is north, for clockwise - 90 degrees is south</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -29923,16 +27971,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="130"/>
         <source>Primary linear units used by drawing</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="137"/>
-        <source>Angles clockwize</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="138"/>
-        <source>Direction of angles. If counterclockwize, 90 degrees is north, for clockwise - 90 degrees is south</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -30069,6 +28107,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished">நிலை பட்டை</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="108"/>
+        <source>Defines whether status bar is shown or not</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="118"/>
         <source>Save workspace...</source>
         <translation type="unfinished"></translation>
@@ -30134,6 +28177,16 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="67"/>
         <source>Area of hatch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="78"/>
+        <source>Pattern lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="79"/>
+        <source>Whether the pattern lines were generated</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -30246,7 +28299,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="104"/>
-        <source>Ecentricity of hyperbola</source>
+        <source>Eccentricity of hyperbola</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -30598,7 +28651,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="64"/>
-        <source>Vertext of leader with given index</source>
+        <source>Vertex of leader with given index</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -30696,6 +28749,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished">கோடு இணைப்பு</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="99"/>
+        <source>Lengthen or shorten the line by a given distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="100"/>
         <source>Join two lines</source>
         <translation type="unfinished"></translation>
@@ -30788,7 +28846,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="141"/>
         <source>Bisector</source>
-        <translation type="unfinished">இருபாகுப் பிரிப்பி</translation>
+        <translation type="unfinished">இருசமவெட்டி</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="141"/>
@@ -30807,22 +28865,47 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="145"/>
-        <source>Create line orhtogonal to this line</source>
+        <source>Create line orthogonal to this line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="146"/>
+        <source>Create line with relative angle to this line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="149"/>
+        <source>Creation of line from point or tangental orthogonal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="155"/>
+        <source>Create circle tangental by 2 points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="156"/>
+        <source>Create circle tangental by 2 entities and 1 point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
+        <source>Create ellipse inscribed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
+        <source>Create bounding box for line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
+        <source>Break or divide the line by intersection points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="146"/>
         <source>Relative Angle</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="146"/>
-        <source>Create line with related angle to this line</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="149"/>
-        <source>Creation line from point or tangental orthogonal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -30857,18 +28940,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="155"/>
-        <source>Create circle tangental 2 points</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="156"/>
         <source>Tangential Circle (2 E, 1 P)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="156"/>
-        <source>Create circle tangental by 2 entitites and 1 point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -30883,12 +28956,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="161"/>
-        <source>Tangential Cicle (2 E, R)</source>
+        <source>Create circle tangental by 2 entities and radius</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="161"/>
-        <source>Create circle tangental by 2 entities and radius</source>
+        <source>Tangential Circle (2 E, R)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -30902,18 +28975,8 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
-        <source>Create elipse inscribed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
-        <source>Create of bounding box for line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -30960,11 +29023,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
         <source>Break/Divide</source>
         <translation type="unfinished">வெட்டு/பிரி</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
-        <source>Break or divide the line by intesection points</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="178"/>
@@ -31455,6 +29513,11 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation type="unfinished">உச்சி</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="60"/>
+        <source>Vertex of polyline with given index</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="71"/>
         <source>Length</source>
         <translation type="unfinished">நீளம்</translation>
@@ -31612,17 +29675,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="120"/>
-        <source>Creates equidistnat polyline</source>
+        <source>Creates equidistant polyline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
+        <source>Revert direction of polyline, swapping start and end points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
-        <source>Reverst direction of polyline, swapping start and end points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -31838,7 +29901,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="145"/>
-        <source>Exploding spline and creating rounding box</source>
+        <source>Exploding spline and creating bounding box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -31853,12 +29916,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="147"/>
-        <source>Rounding box</source>
+        <source>Create bounding box around spline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="147"/>
-        <source>Create bounding box around spline</source>
+        <source>Bounding box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -32031,7 +30094,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="114"/>
-        <source>Tangent and rounding box</source>
+        <source>Tangent and bounding box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -32046,12 +30109,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="116"/>
-        <source>Rounding box</source>
+        <source>Create bounding box around spline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="116"/>
-        <source>Create bounding box around spline</source>
+        <source>Bounding box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -32170,7 +30233,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="83"/>
-        <source>Content text of MText</source>
+        <source>Content of the text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -32552,13 +30615,13 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="643"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="670"/>
         <source>ARC</source>
-        <translation>வில்</translation>
+        <translation>வளைவு</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="724"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="747"/>
         <source>ELLIPSE ARC</source>
-        <translation>நீள்வட்ட வில்</translation>
+        <translation>நீள்வட்ட வளைவு</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="741"/>
@@ -32576,7 +30639,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="856"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="869"/>
         <source>POLYLINE</source>
-        <translation>பல கோடுகள்</translation>
+        <translation>பாலிலைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="666"/>
@@ -32801,10 +30864,6 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <translation>விட்டம்</translation>
     </message>
     <message>
-        <source>Circumference</source>
-        <translation type="vanished">சுற்றளவு</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="615"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="633"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="740"/>
@@ -32818,7 +30877,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="659"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="694"/>
         <source>Chord Length</source>
-        <translation>சாய்வு நீளம்</translation>
+        <translation>நாண் நீளம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="660"/>
@@ -32882,7 +30941,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="698"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="896"/>
         <source>Bulge</source>
-        <translation>வளைவு</translation>
+        <translation>புடைப்பு</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="717"/>
@@ -33223,7 +31282,7 @@ Layer: </source>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1129"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1160"/>
         <source>Lines</source>
-        <translation>வரிகள்</translation>
+        <translation>கோடுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1142"/>
@@ -33334,6 +31393,11 @@ Layer: </source>
         <translation>கட்டுப்பாட்டு புள்ளிகளைப் பயன்படுத்து</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1396"/>
+        <source>Pattern lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1505"/>
         <source>[Override]</source>
         <translation>[Override] [மேலெழுதல்]</translation>
@@ -33394,7 +31458,7 @@ Layer: </source>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1359"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1375"/>
         <source>HATCH</source>
-        <translation>ஹாட்ச்</translation>
+        <translation>ஹேட்ச்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1360"/>
@@ -33449,7 +31513,7 @@ Layer: </source>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1415"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1434"/>
         <source>Arc Length</source>
-        <translation>ஆர்க் நீளம்</translation>
+        <translation>வளைவு நீளம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1446"/>
@@ -33530,7 +31594,7 @@ Layer: </source>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1553"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1565"/>
         <source>Origin Point</source>
-        <translation>ஆரம்ப புள்ளி</translation>
+        <translation>ஆதிப்புள்ளி</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1554"/>
@@ -33542,7 +31606,7 @@ Layer: </source>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1556"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1569"/>
         <source>Leader End Point</source>
-        <translation>தலைப்பு முடிவு புள்ளி</translation>
+        <translation>லீடர் முடிவுப் புள்ளி</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1526"/>
@@ -33646,17 +31710,17 @@ Layer: </source>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.ui" line="134"/>
         <source>Collect Coordinates</source>
-        <translation>ஒருங்கிணைப்புகளைச் சேகரிக்கவும்</translation>
+        <translation>ஆயத்தொலைவுகளைச் சேகரிக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.ui" line="151"/>
         <source>Coordinates:</source>
-        <translation>ஒருங்கிணைப்புகள்:</translation>
+        <translation>ஆயத்தொலைவுகள்:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.ui" line="170"/>
         <source>Mode to display collected coordinates</source>
-        <translation>சேகரிக்கப்பட்ட ஒருங்கிணைப்புகளைக் காண்பிப்பதற்கான முறை</translation>
+        <translation>சேகரிக்கப்பட்ட ஆயத்தொலைவுகளைக் காண்பிப்பதற்கான முறை</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.ui" line="174"/>
@@ -33713,12 +31777,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="369"/>
         <source>&amp;Remove Coordinate</source>
-        <translation>ஒருங்கிணைப்பை நீக்கவும்</translation>
+        <translation>&amp;ஆயத்தொலைவை நீக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="372"/>
         <source>&amp;Insert Coordinates</source>
-        <translation>ஒருங்கிணைப்புகளைச் செருகவும்</translation>
+        <translation>&amp;ஆயத்தொலைவுகளைச் செருகவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="392"/>
@@ -33728,7 +31792,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="393"/>
         <source>&amp;Select Entity</source>
-        <translation>&amp;உருப்படி ஒன்றைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>&amp;ஒரு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="396"/>
@@ -33743,12 +31807,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="399"/>
         <source>&amp;Collect Coordinates</source>
-        <translation>&amp;ஒருங்கிணைப்புகளைச் சேகரிக்கவும்</translation>
+        <translation>&amp;ஆயத்தொலைவுகளைச் சேகரிக்கவும்</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="701"/>
+        <source>Layer &quot;%1&quot; is locked: unlock it to edit its entities.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="786"/>
         <source>No data - select entity of coordinates first...</source>
-        <translation>தரவு இல்லை - முதலில் ஒருங்கிணைப்புகளின் உருப்படி ஒன்றைத் தேர்ந்தெடுக்கவும்...</translation>
+        <translation>தரவு இல்லை - முதலில் ஆயத்தொலைவுகளைக் கொண்ட பொருளைத் தேர்ந்தெடுக்கவும்...</translation>
     </message>
 </context>
 <context>
@@ -33761,17 +31830,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="30"/>
         <source>Collected Coordinates</source>
-        <translation>சேகரிக்கப்பட்ட ஒருங்கிணைப்புகள்</translation>
+        <translation>சேகரிக்கப்பட்ட ஆயத்தொலைவுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="36"/>
         <source>If selected, the distance and angle between adjacent points will be shown together with coordinates.</source>
-        <translation>தேர்ந்தெடுக்கப்பட்டால், அடுத்தடுத்த புள்ளிகளுக்கு இடையிலான தூரம் மற்றும் கோணம் ஒருங்கிணைப்புகளுடன் சேர்த்து காட்டப்படும்.</translation>
+        <translation>தேர்ந்தெடுக்கப்பட்டால், அடுத்தடுத்த புள்ளிகளுக்கு இடையிலான தூரம் மற்றும் கோணம் ஆயத்தொலைவுகளுடன் சேர்த்து காட்டப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="39"/>
         <source>Display distance and angle to point in addition to coordinates</source>
-        <translation>ஒருங்கிணைப்புகளுடன் கூடுதலாக புள்ளியின் தூரம் மற்றும் கோணத்தைக் காட்டு</translation>
+        <translation>ஆயத்தொலைவுகளுடன் கூடுதலாக புள்ளியின் தூரம் மற்றும் கோணத்தைக் காட்டு</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="46"/>
@@ -33786,11 +31855,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="75"/>
         <source>Entity Info</source>
-        <translation>உருப்படி தகவல்</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, more detailed information about lines and arcs that are part of polyline will be show in Entity Info widget.&lt;br/&gt;Otherwise, only information about vertexes/bulges will be displayed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;தேர்ந்தெடுக்கப்பட்டால், பலகோணத்தின் ஒரு பகுதியாக இருக்கும் கோடுகள் மற்றும் வளைவுகள் பற்றிய கூடுதல் விரிவான தகவல்கள் &apos;உருப்படி தகவல்&apos; விட்ஜெட்டில் காட்டப்படும்.&lt;br/&gt;இல்லையெனில், உச்சி/வளைவுகள் பற்றிய தகவல்கள் மட்டுமே காட்டப்படும்.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>பொருள் தகவல்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="81"/>
@@ -33800,32 +31865,32 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="84"/>
         <source>Include polyline child entities information to vertexes</source>
-        <translation>பலகோணத்தின் துணை உருப்படிகளின் தகவலை உச்சிகளில் சேர்க்கவும்</translation>
+        <translation>பாலிலைனின் துணைப் பொருள்களின் தகவலை உச்சிகளில் சேர்க்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="91"/>
         <source>If selected, coordinates of boundary box area for the entity will be also shown</source>
-        <translation>தேர்ந்தெடுக்கப்பட்டால், உருப்படிக்கான எல்லை பெட்டி பகுதியின் ஆயத்தொலைவுகளும் காட்டப்படும்</translation>
+        <translation>தேர்ந்தெடுக்கப்பட்டால், பொருளுக்கான எல்லை பெட்டி பகுதியின் ஆயத்தொலைவுகளும் காட்டப்படும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="94"/>
         <source>Display entity boundaries (Min, Max) coordinates</source>
-        <translation>உருப்படியின் எல்லைகள் (குறைந்தபட்சம், அதிகபட்சம்) ஆயத்தொலைவுகளைக் காண்பி</translation>
+        <translation>பொருளின் எல்லைகள் (குறைந்தபட்சம், அதிகபட்சம்) ஆயத்தொலைவுகளைக் காண்பி</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="104"/>
         <source>Entity Selection</source>
-        <translation>உருப்படி தேர்வு</translation>
+        <translation>பொருள் தேர்வு</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="116"/>
         <source>Entity under cursor will be examined only if CTRL is pressed and no active action</source>
-        <translation>CTRL அழுத்தி, எந்த செயலும் செயல்படுத்தப்படாமல் இருந்தால் மட்டுமே சுட்டியின் கீழ் உள்ள உருப்படி ஆராயப்படும்</translation>
+        <translation>CTRL அழுத்தி, எந்த செயலும் செயல்படுத்தப்படாமல் இருந்தால் மட்டுமே சுட்டியின் கீழ் உள்ள பொருள் ஆராயப்படும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="119"/>
         <source>Select entity under cursor if not active action and CTRL is pressed</source>
-        <translation>எந்த செயலும் செயல்படுத்தப்படாமல், CTRL அழுத்தி இருந்தால் சுட்டியின் கீழ் உள்ள உருப்படியைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>எந்த செயலும் செயல்படுத்தப்படாமல், CTRL அழுத்தி இருந்தால் சுட்டியின் கீழ் உள்ள பொருளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="126"/>
@@ -33841,205 +31906,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.cpp" line="44"/>
         <source>Points highlight pen</source>
         <translation>புள்ளிகளை சிறப்பித்துக் காட்டும் பேனா.</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Rectangle1PointOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>Edges:</source>
-        <translation type="vanished">விளிம்புகள்:</translation>
-    </message>
-    <message>
-        <source>If checked, specifies that snap point should be shifted by radius of corners.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், ஸ்னாப் புள்ளி மூலைகளின் ஆரத்தால் மாற்றியமைக்கப்பட வேண்டும் என்று குறிப்பிடுகிறது.</translation>
-    </message>
-    <message>
-        <source>Snap shift</source>
-        <translation type="vanished">ஸ்னாப் மாற்றம்</translation>
-    </message>
-    <message>
-        <source>Length of bevel corner for Y direction. </source>
-        <translation type="vanished">Y திசையில் பெவல் மூலையின் நீளம்.</translation>
-    </message>
-    <message>
-        <source>Defines which edges of rectangle should be drawn (so it is possible to create just two parallel lines instead of rectangle)</source>
-        <translation type="vanished">செவ்வகத்தின் எந்த விளிம்புகள் வரையப்பட வேண்டும் என்பதை இது வரையறுக்கிறது (இதனால் செவ்வகத்திற்கு பதிலாக இரண்டு இணையான கோடுகளை உருவாக்க முடியும்).</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">இரண்டும்</translation>
-    </message>
-    <message>
-        <source>Vertical</source>
-        <translation type="vanished">செங்குத்து</translation>
-    </message>
-    <message>
-        <source>Horizontal</source>
-        <translation type="vanished">கிடைமட்ட</translation>
-    </message>
-    <message>
-        <source>Width of rectangle</source>
-        <translation type="vanished">செவ்வகத்தின் அகலம்</translation>
-    </message>
-    <message>
-        <source>Controls how corners of rectangle should be drawn.</source>
-        <translation type="vanished">செவ்வகத்தின் மூலைகள் எவ்வாறு வரையப்பட வேண்டும் என்பதைக் கட்டுப்படுத்துகிறது.</translation>
-    </message>
-    <message>
-        <source>Straight</source>
-        <translation type="vanished">நேராக</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">வட்டமாக</translation>
-    </message>
-    <message>
-        <source>Bevel</source>
-        <translation type="vanished">சாய்வாக</translation>
-    </message>
-    <message>
-        <source>If checked, rectangle will be rotated on specified angle.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், செவ்வகம் குறிப்பிட்ட கோணத்தில் சுழற்றப்படும்.</translation>
-    </message>
-    <message>
-        <source>Base Angle:</source>
-        <translation type="vanished">அடிப்படை கோணம்:</translation>
-    </message>
-    <message>
-        <source>If checked, specified height and width of rectangle defines distance between centers of arcs for rounding corners. Otherwise, these values defines outer size of the rectangle.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், குறிப்பிடப்பட்ட உயரம் மற்றும் செவ்வகத்தின் அகலம், மூலைகளை வட்டமாக்குவதற்கான வளைவுகளின் மையங்களுக்கு இடையிலான தூரத்தை வரையறுக்கிறது. இல்லையெனில், இந்த மதிப்புகள் செவ்வகத்தின் வெளிப்புற அளவை வரையறுக்கும்.</translation>
-    </message>
-    <message>
-        <source>Size inner</source>
-        <translation type="vanished">உள்ளே இருக்கும் அளவு</translation>
-    </message>
-    <message>
-        <source>Length Y:</source>
-        <translation type="vanished">Y நீளம்:</translation>
-    </message>
-    <message>
-        <source>If checked, rectangle will be created as polyline instead of individual segments.</source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டால், செவ்வகம் தனிப்பட்ட பிரிவுகளுக்கு பதிலாக ஒரு பலகோணமாக உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">பல கோடு</translation>
-    </message>
-    <message>
-        <source>Snap:</source>
-        <translation type="vanished">சமநிலை:</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="vanished">உயரம்:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">ஆரம்:</translation>
-    </message>
-    <message>
-        <source>Length of bevel corner for X direction. </source>
-        <translation type="vanished">X திசையில் உள்ள சாய்வு மூலைகளின் நீளம்.</translation>
-    </message>
-    <message>
-        <source>Length X:</source>
-        <translation type="vanished">X நீளம்:</translation>
-    </message>
-    <message>
-        <source>Height of rectangle</source>
-        <translation type="vanished">செவ்வகத்தின் உயரம்</translation>
-    </message>
-    <message>
-        <source>Radius of rounded corners.</source>
-        <translation type="vanished">வட்டமான மூலைகளின் ஆரம்.</translation>
-    </message>
-    <message>
-        <source>Point of rectangle wich will be placed to insertion point.</source>
-        <translation type="vanished">செருகும் புள்ளியில் வைக்கப்படும் செவ்வகத்தின் புள்ளி.</translation>
-    </message>
-    <message>
-        <source>Top-left</source>
-        <translation type="vanished">மேல்-இடது</translation>
-    </message>
-    <message>
-        <source>Top</source>
-        <translation type="vanished">மேல்</translation>
-    </message>
-    <message>
-        <source>Top-right</source>
-        <translation type="vanished">மேல்-வலது</translation>
-    </message>
-    <message>
-        <source>Left</source>
-        <translation type="vanished">இடது</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">நடு</translation>
-    </message>
-    <message>
-        <source>Right</source>
-        <translation type="vanished">வலது</translation>
-    </message>
-    <message>
-        <source>Bottom-left</source>
-        <translation type="vanished">கீழ்-இடது</translation>
-    </message>
-    <message>
-        <source>Bottom</source>
-        <translation type="vanished">கீழ்</translation>
-    </message>
-    <message>
-        <source>Bottom-right</source>
-        <translation type="vanished">கீழ்-வலது</translation>
-    </message>
-    <message>
-        <source>Pick rotation angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து சுழற்சி கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick radius of rounded corners from drawing.</source>
-        <translation type="vanished">வரைபடத்திலிருந்து வட்டமான மூலைகளின் ஆரத்தைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">சுழற்சி கோணம்</translation>
-    </message>
-    <message>
-        <source>Pick height of rectangle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து செவ்வகத்தின் உயரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick width of rectangle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து செவ்வகத்தின் அகலத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Width:</source>
-        <translation type="vanished">அகலம்:</translation>
-    </message>
-    <message>
-        <source>Corners:</source>
-        <translation type="vanished">மூலைகள்:</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel corner for X direction from drawing.</source>
-        <translation type="vanished">X திசையில் உள்ள சாய்வான மூலைகளின் நீளத்தை வரைபடத்திலிருந்து தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel corner for Y direction from drawing.</source>
-        <translation type="vanished">Y திசையில் உள்ள சாய்வான மூலைகளின் நீளத்தை வரைபடத்திலிருந்து தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>If checked, angle will be specified by mouse position. Otherwise, specified value will be used.</source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், கோணம் சுட்டியின் நிலையால் குறிப்பிடப்படும். இல்லையெனில், குறிப்பிடப்பட்ட மதிப்பு பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">இலவசம்</translation>
     </message>
 </context>
 <context>
@@ -34175,7 +32041,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="46"/>
         <source>If checked, rectangle will be created as polyline instead of individual segments.</source>
-        <translation type="unfinished">இந்த பெட்டி சரிபார்க்கப்பட்டால், செவ்வகம் தனிப்பட்ட பிரிவுகளுக்கு பதிலாக ஒரு பலகோணமாக உருவாக்கப்படும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், செவ்வகம் தனித்தனி பிரிவுகளுக்கு பதிலாக பாலிலைனாக உருவாக்கப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="49"/>
@@ -34409,153 +32275,6 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
-    <name>LC_Rectangle2PointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>Defines which edges of rectangle should be drawn (so it is possible to create just two parallel lines instead of rectangle)</source>
-        <translation type="vanished">செவ்வகத்தின் எந்த விளிம்புகள் வரையப்பட வேண்டும் என்பதை இது வரையறுக்கிறது (இதனால் செவ்வகத்திற்கு பதிலாக இரண்டு இணையான கோடுகளை மட்டுமே உருவாக்க முடியும்).</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">இரண்டும்</translation>
-    </message>
-    <message>
-        <source>Vertical</source>
-        <translation type="vanished">செங்குத்து</translation>
-    </message>
-    <message>
-        <source>Horizontal</source>
-        <translation type="vanished">கிடைமட்டம்</translation>
-    </message>
-    <message>
-        <source>Defines which point of rectangle should be placed into start point position.</source>
-        <translation type="vanished">செவ்வகத்தின் எந்த புள்ளி தொடக்க புள்ளியின் நிலையில் வைக்கப்பட வேண்டும் என்பதை இது வரையறுக்கிறது.</translation>
-    </message>
-    <message>
-        <source>Corner</source>
-        <translation type="vanished">மூலை</translation>
-    </message>
-    <message>
-        <source>Mid-Vertical</source>
-        <translation type="vanished">நடு-செங்குத்து</translation>
-    </message>
-    <message>
-        <source>Mid-Horizontal</source>
-        <translation type="vanished">செங்குத்து மையப்புள்ளி</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">மையம்</translation>
-    </message>
-    <message>
-        <source>Pick rectangle rotation angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து செவ்வகத்தின் சுழற்சி கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick radius of rounded corners from drawing. </source>
-        <translation type="vanished">வரைபடத்திலிருந்து வட்டமான மூலைகளின் ஆரத்தைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>Corners:</source>
-        <translation type="vanished">மூலைகள்:</translation>
-    </message>
-    <message>
-        <source>Defines which point of rectangle should be placed into end point position. </source>
-        <translation type="vanished">செவ்வகத்தின் எந்தப் புள்ளியை இறுதிப் புள்ளியாக வைக்க வேண்டும் என்பதை இது வரையறுக்கிறது.</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in X direction from drawing.</source>
-        <translation type="vanished">வரைபடத்திலிருந்து X திசையில் உள்ள பெவல் நீளத்தைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>Edges:</source>
-        <translation type="vanished">விளிம்புகள்:</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in Y direction from drawing. </source>
-        <translation type="vanished">வரைபடத்திலிருந்து Y திசையில் உள்ள பெவல் நீளத்தைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>Start Snap:</source>
-        <translation type="vanished">ஆரம்ப ஸ்னாப்:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in Y direction. </source>
-        <translation type="vanished">Y திசையில் உள்ள பெவல் நீளம்.</translation>
-    </message>
-    <message>
-        <source>If checked, specifies that snap points should be shifted by radius of corners.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், ஸ்னாப் புள்ளிகள் மூலைகளின் ஆரம் மூலம் மாற்றப்பட வேண்டும் என்று குறிப்பிடுகிறது.</translation>
-    </message>
-    <message>
-        <source>Snap shift</source>
-        <translation type="vanished">ஸ்னாப் மாற்றம்</translation>
-    </message>
-    <message>
-        <source>Length X:</source>
-        <translation type="vanished">நீளம் X:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">ஆரம்:</translation>
-    </message>
-    <message>
-        <source>If checked, allows to specify rotation angle for rectangle.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், செவ்வகத்திற்கான சுழற்சி கோணத்தைக் குறிப்பிட அனுமதிக்கிறது.</translation>
-    </message>
-    <message>
-        <source>Base Angle:</source>
-        <translation type="vanished">அடிப்படை கோணம்:</translation>
-    </message>
-    <message>
-        <source>Rectangle rotation angle.</source>
-        <translation type="vanished">செவ்வகத்தின் சுழற்சி கோணம்.</translation>
-    </message>
-    <message>
-        <source>End Snap:</source>
-        <translation type="vanished">இறுதி ஸ்னாப்:</translation>
-    </message>
-    <message>
-        <source>Defines how corners of rectangle should be drawn. </source>
-        <translation type="vanished">செவ்வகத்தின் மூலைகள் எவ்வாறு வரையப்பட வேண்டும் என்பதை வரையறுக்கிறது.</translation>
-    </message>
-    <message>
-        <source>Straight</source>
-        <translation type="vanished">நேராக</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">வட்டமாக</translation>
-    </message>
-    <message>
-        <source>Bevel</source>
-        <translation type="vanished">சாய்வாக</translation>
-    </message>
-    <message>
-        <source>Radius of rounded corners. </source>
-        <translation type="vanished">வட்டமான மூலைகளின் ஆரம்.</translation>
-    </message>
-    <message>
-        <source>Length Y:</source>
-        <translation type="vanished">நீளம் Y:</translation>
-    </message>
-    <message>
-        <source>If checked, the entire rectangle will be drawn as polyline.</source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டால், முழு செவ்வகமும் ஒரு பலகோணமாக வரையப்படும்.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">பல கோடு</translation>
-    </message>
-    <message>
-        <source>Length of bevel in X direction.</source>
-        <translation type="vanished">X திசையில் சாய்வின் நீளம்.</translation>
-    </message>
-</context>
-<context>
     <name>LC_Rectangle2PointsOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="36"/>
@@ -34667,7 +32386,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="59"/>
         <source>If checked, the entire rectangle will be drawn as polyline.</source>
-        <translation type="unfinished">இந்த பெட்டி சரிபார்க்கப்பட்டால், முழு செவ்வகமும் ஒரு பலகோணமாக வரையப்படும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், முழு செவ்வகமும் ஒரு பாலிலைனாக வரையப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="62"/>
@@ -34816,145 +32535,6 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
-    <name>LC_Rectangle3PointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>Inner angle of quadrangle.</source>
-        <translation type="vanished">நாற்கரத்தின் உள் கோணம்.</translation>
-    </message>
-    <message>
-        <source>If checked, inner angle of quadrangle will be fixed to specified value.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், நாற்கரத்தின் உள் கோணம் குறிப்பிட்ட மதிப்புக்கு சரிசெய்யப்படும்.</translation>
-    </message>
-    <message>
-        <source>Fixed Inner Angle:</source>
-        <translation type="vanished">சரிசெய்யப்பட்ட உள் கோணம்:</translation>
-    </message>
-    <message>
-        <source>Base angle of rectangle. </source>
-        <translation type="vanished">செவ்வகத்தின் அடிப்படை கோணம்.</translation>
-    </message>
-    <message>
-        <source>Length X:</source>
-        <translation type="vanished">நீளம் X:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in X direction.</source>
-        <translation type="vanished">X திசையில் சாய்வின் நீளம்.</translation>
-    </message>
-    <message>
-        <source>Defines how corners should be drawn for rectangle. </source>
-        <translation type="vanished">செவ்வகத்தின் மூலைகள் எவ்வாறு வரையப்பட வேண்டும் என்பதை இது வரையறுக்கிறது.</translation>
-    </message>
-    <message>
-        <source>Straight</source>
-        <translation type="vanished">நேராக</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">வட்டமாக</translation>
-    </message>
-    <message>
-        <source>Bevel</source>
-        <translation type="vanished">சாய்வாக</translation>
-    </message>
-    <message>
-        <source>Corners:</source>
-        <translation type="vanished">மூலைகள்:</translation>
-    </message>
-    <message>
-        <source>If checked, specifies that snap points should be shifted by radius of corners.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், ஸ்னாப் புள்ளிகள் மூலைகளின் ஆரத்தால் மாற்றப்பட வேண்டும் என்று குறிப்பிடுகிறது.</translation>
-    </message>
-    <message>
-        <source>Snap shift</source>
-        <translation type="vanished">ஸ்னாப் மாற்றம்</translation>
-    </message>
-    <message>
-        <source>Length Y:</source>
-        <translation type="vanished">நீளம் Y:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in Y direction. </source>
-        <translation type="vanished">Y திசையில் உள்ள பெவல் நீளம்.</translation>
-    </message>
-    <message>
-        <source>Radius of rounded corners.</source>
-        <translation type="vanished">வட்டமான மூலைகளின் ஆரம்.</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">ஆரம்:</translation>
-    </message>
-    <message>
-        <source>If checked, the shape will be created as polyline. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், வடிவம் ஒரு பலகோணமாக உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">பல கோடு</translation>
-    </message>
-    <message>
-        <source>Pick inner angle of quadrangle from drawing.</source>
-        <translation type="vanished">வரைபடத்திலிருந்து நாற்கரத்தின் உள் கோணத்தைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>Edges:</source>
-        <translation type="vanished">விளிம்புகள்:</translation>
-    </message>
-    <message>
-        <source>Pick radius of rounded corners from drawing.</source>
-        <translation type="vanished">வரைபடத்திலிருந்து வட்டமான மூலைகளின் ஆரத்தைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in X direction from drawing.</source>
-        <translation type="vanished">வரைபடத்திலிருந்து X திசையில் உள்ள பெவல் நீளத்தைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in Y direction from drawing.</source>
-        <translation type="vanished">வரைபடத்திலிருந்து Y திசையில் உள்ள பெவல் நீளத்தைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>Defines which edges of rectangle should be drawn (so it is possible to create just two parallel lines instead of rectangle)</source>
-        <translation type="vanished">செவ்வகத்தின் எந்த விளிம்புகள் வரையப்பட வேண்டும் என்பதை இது வரையறுக்கிறது (இதனால் செவ்வகத்திற்கு பதிலாக இரண்டு இணையான கோடுகளை மட்டுமே உருவாக்க முடியும்).</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">இரண்டும்</translation>
-    </message>
-    <message>
-        <source>Vertical</source>
-        <translation type="vanished">செங்குத்து</translation>
-    </message>
-    <message>
-        <source>Horizontal</source>
-        <translation type="vanished">கிடைமட்ட</translation>
-    </message>
-    <message>
-        <source>Pick base angle of rectangle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து செவ்வகத்தின் அடிப்படை கோணத்தைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>If checked, rectangle will be rotated to specified base angle.  Otherwise, base angle will be defined by angle between first and second points of rectangle.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், செவ்வகம் குறிப்பிட்ட அடிப்படை கோணத்திற்கு சுழற்றப்படும். இல்லையெனில், செவ்வகத்தின் முதல் மற்றும் இரண்டாவது புள்ளிகளுக்கு இடையிலான கோணத்தால் அடிப்படை கோணம் வரையறுக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Fixed Base Angle:</source>
-        <translation type="vanished">நிலையான அடிப்படை கோணம்:</translation>
-    </message>
-    <message>
-        <source>If checked, quadrangle will be created instead of rectangle.</source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், செவ்வகத்திற்கு பதிலாக நாற்கரம் உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Quadrangle</source>
-        <translation type="vanished">நாற்கரம்</translation>
-    </message>
-</context>
-<context>
     <name>LC_Rectangle3PointsOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3_points_options_filler.cpp" line="31"/>
@@ -35027,7 +32607,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="32"/>
         <source>If checked, the shape will be created as polyline. </source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், வடிவம் ஒரு பலகோணமாக உருவாக்கப்படும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், வடிவம் ஒரு பாலிலைனாக உருவாக்கப்படும். </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="35"/>
@@ -35603,100 +33183,6 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
-    <name>LC_ReleaseChecker</name>
-    <message>
-        <source>Sorry, some network error occurred during checking for new version.</source>
-        <translation type="vanished">மன்னிக்கவும், புதிய பதிப்பைச் சரிபார்க்கும்போது சில நெட்வொர்க் பிழை ஏற்பட்டது.</translation>
-    </message>
-    <message>
-        <source>Unable to parse response from the server</source>
-        <translation type="vanished">சேவையகத்திலிருந்து பெறப்பட்ட பதிலைப் பாகுபடுத்த முடியவில்லை</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Rotate2Options</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">சுழற்று விருப்பங்களை நகர்த்து</translation>
-    </message>
-    <message>
-        <source>Specifies whetether copies will be inserted to current or original layer</source>
-        <translation type="vanished">நகல்கள் தற்போதைய அடுக்கில் அல்லது அசல் அடுக்கில் செருகப்பட வேண்டுமா என்பதை இது குறிப்பிடுகிறது</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">தற்போதைய அடுக்கைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>Adjust secondary angle so the sum of angles (relative rotation angle) is 0. With such setting entity will be moved but not rotated.</source>
-        <translation type="vanished">இரண்டாம் கோணத்தை சரிசெய்து, கோணங்களின் கூட்டுத்தொகை (ஒப்பீட்டு சுழற்சி கோணம்) 0 ஆக இருக்குமாறு செய்யுங்கள். இந்த அமைப்பில், உருப்படி நகர்த்தப்படும், ஆனால் சுழற்றப்படாது.</translation>
-    </message>
-    <message>
-        <source>Angles mirrored</source>
-        <translation type="vanished">கோணங்கள் பிரதிபலிக்கப்பட்டன</translation>
-    </message>
-    <message>
-        <source>Pick primary angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து முதன்மை கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Defines whether current or original drawing attributes will be applied</source>
-        <translation type="vanished">தற்போதைய அல்லது அசல் வரைபட பண்புகளைப் பயன்படுத்த வேண்டுமா என்பதை இது வரையறுக்கிறது</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">தற்போதைய பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>Pick secondary angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து இரண்டாம் கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Angle for rotation over absolute reference point</source>
-        <translation type="vanished">முழுமையான குறிப்பு புள்ளியில் சுழற்சிக்கான கோணம்</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், பல நகல்கள் உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">பல நகல்கள்</translation>
-    </message>
-    <message>
-        <source>Number of copies to create</source>
-        <translation type="vanished">உருவாக்க வேண்டிய நகல்களின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>Secondary Angle:</source>
-        <translation type="vanished">இரண்டாம் கோணம்:</translation>
-    </message>
-    <message>
-        <source>If checked, the same angle will be used for all copies. Otherwise, it will be increased proportionally to copy number. </source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், அனைத்து நகல்களுக்கும் ஒரே கோணம் பயன்படுத்தப்படும். இல்லையெனில், நகல்களின் எண்ணிக்கைக்கு ஏற்ப அது விகிதாசாரமாக அதிகரிக்கும்.</translation>
-    </message>
-    <message>
-        <source>Same secondary angle for copies</source>
-        <translation type="vanished">நகல்களுக்கு ஒரே இரண்டாம் கோணம்</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed. </source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், அசல் கூறுகள் அப்படியே இருக்கும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">அசல் கூறுகளை அப்படியே வைத்திரு</translation>
-    </message>
-    <message>
-        <source>Primary Angle:</source>
-        <translation type="vanished">முதன்மை கோணம்:</translation>
-    </message>
-    <message>
-        <source>Angle to rotate over secondary reference point</source>
-        <translation type="vanished">இரண்டாம் குறிப்பு புள்ளியின் மீது சுழற்ற வேண்டிய கோணம்</translation>
-    </message>
-</context>
-<context>
     <name>LC_Rotate2OptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_filler.cpp" line="34"/>
@@ -35789,7 +33275,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_widget.ui" line="50"/>
         <source>Adjust secondary angle so the sum of angles (relative rotation angle) is 0. With such setting entity will be moved but not rotated.</source>
-        <translation type="unfinished">இரண்டாம் கோணத்தை சரிசெய்து, கோணங்களின் கூட்டுத்தொகை (ஒப்பீட்டு சுழற்சி கோணம்) 0 ஆக இருக்குமாறு செய்யுங்கள். இந்த அமைப்பில், உருப்படி நகர்த்தப்படும், ஆனால் சுழற்றப்படாது.</translation>
+        <translation type="unfinished">இரண்டாம் கோணத்தை சரிசெய்து, கோணங்களின் கூட்டுத்தொகை (ஒப்பீட்டு சுழற்சி கோணம்) 0 ஆக இருக்குமாறு செய்யுங்கள். இந்த அமைப்பில், பொருள் நகர்த்தப்படும், ஆனால் சுழற்றப்படாது.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_widget.ui" line="53"/>
@@ -35869,7 +33355,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_widget.ui" line="228"/>
         <source>Defines whether current or original drawing attributes will be applied</source>
-        <translation type="unfinished">தற்போதைய அல்லது அசல் வரைபட பண்புகளைப் பயன்படுத்த வேண்டுமா என்பதை இது வரையறுக்கிறது</translation>
+        <translation type="unfinished">தற்போதைய அல்லது அசல் வரைபட பண்புக்கூறுகளைப் பயன்படுத்த வேண்டுமா என்பதை இது வரையறுக்கிறது</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_2_options_widget.ui" line="231"/>
@@ -35912,7 +33398,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="49"/>
         <source>Angle to rotate entity around rotation center point</source>
-        <translation type="unfinished">சுழற்சி மையப் புள்ளியைச் சுற்றி உருப்படியை சுழற்ற வேண்டிய கோணம்</translation>
+        <translation type="unfinished">சுழற்சி மையப் புள்ளியைச் சுற்றி பொருளை சுழற்ற வேண்டிய கோணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="60"/>
@@ -35962,7 +33448,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="98"/>
         <source>If absolute, reference point will be rotated but entity will be rotated by second angle only, otherwise angles will summ up</source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், குறிப்பு புள்ளி சுழற்றப்படும், ஆனால் உருப்படி இரண்டாவது கோணத்தால் மட்டுமே சுழற்றப்படும், இல்லையெனில் கோணங்கள் கூட்டப்படும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், குறிப்பு புள்ளி சுழற்றப்படும், ஆனால் பொருள் இரண்டாவது கோணத்தால் மட்டுமே சுழற்றப்படும், இல்லையெனில் கோணங்கள் கூட்டப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_filler.cpp" line="107"/>
@@ -36030,7 +33516,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="89"/>
         <source>If checked, current attributes will be applied to created entities, othewise original ones will be used. </source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், தற்போதைய பண்புகள் உருவாக்கப்பட்ட உருப்படிகளுக்குப் பயன்படுத்தப்படும், இல்லையெனில் அசல் பண்புகள் பயன்படுத்தப்படும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், தற்போதைய பண்புக்கூறுகள் உருவாக்கப்பட்ட பொருள்களுக்குப் பயன்படுத்தப்படும், இல்லையெனில் அசல் பண்புக்கூறுகள் பயன்படுத்தப்படும். </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="92"/>
@@ -36040,7 +33526,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="118"/>
         <source>Angle to rotate entity around rotation center point</source>
-        <translation type="unfinished">சுழற்சி மையப் புள்ளியைச் சுற்றி உருப்படியை சுழற்ற வேண்டிய கோணம்</translation>
+        <translation type="unfinished">சுழற்சி மையப் புள்ளியைச் சுற்றி பொருளை சுழற்ற வேண்டிய கோணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="141"/>
@@ -36060,7 +33546,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="165"/>
         <source>If absolute, reference point will be rotated but entity will be rotated by second angle only, otherwise angles will summ up</source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், குறிப்பு புள்ளி சுழற்றப்படும், ஆனால் உருப்படி இரண்டாவது கோணத்தால் மட்டுமே சுழற்றப்படும், இல்லையெனில் கோணங்கள் கூட்டப்படும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், குறிப்பு புள்ளி சுழற்றப்படும், ஆனால் பொருள் இரண்டாவது கோணத்தால் மட்டுமே சுழற்றப்படும், இல்லையெனில் கோணங்கள் கூட்டப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="168"/>
@@ -36075,7 +33561,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="189"/>
         <source>If checked, original entities will be survive, otherwise they will be removed.</source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், அசல் கூறுகள் அப்படியே இருக்கும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், அசல் பொருள்கள் அப்படியே இருக்கும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_rotate_options_widget.ui" line="192"/>
@@ -36328,7 +33814,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_widget.ui" line="73"/>
         <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், அசல் கூறுகள் அப்படியே இருக்கும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், அசல் பொருள்கள் அப்படியே இருக்கும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_scale_options_widget.ui" line="76"/>
@@ -36456,7 +33942,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="95"/>
         <source>Entity type</source>
-        <translation>உருப்படி வகை</translation>
+        <translation>பொருள் வகை</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="102"/>
@@ -36466,7 +33952,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="109"/>
         <source>Hatch</source>
-        <translation>ஹாட்ச்</translation>
+        <translation>ஹேட்ச்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="116"/>
@@ -36688,141 +34174,6 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
-    <name>LC_SliceDivideOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>Start Circle Angle:</source>
-        <translation type="vanished">வட்டத்தின் தொடக்கக் கோணம்:</translation>
-    </message>
-    <message>
-        <source>Start angle for circle from which ticks will start. </source>
-        <translation type="vanished">வட்டத்திலிருந்து டிக் குறிகள் தொடங்கும் தொடக்கக் கோணம்.</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">இடைவெளி:</translation>
-    </message>
-    <message>
-        <source>Offset of tick snap point to intersection point. </source>
-        <translation type="vanished">டிக் ஸ்னாப் புள்ளியின் இடைவெளி, வெட்டும் புள்ளிக்கு.</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Pick distance from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து தூரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">தூரம்:</translation>
-    </message>
-    <message>
-        <source>Distance between ticks.</source>
-        <translation type="vanished">குறியீடுகளுக்கு இடையிலான தூரம்.</translation>
-    </message>
-    <message>
-        <source>If checked, selected entity will be divided by tick intersection points. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், தேர்ந்தெடுக்கப்பட்ட பொருள் குறியீடு வெட்டும் புள்ளிகளால் பிரிக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Divide</source>
-        <translation type="vanished">பிரி</translation>
-    </message>
-    <message>
-        <source>Pick tick offset from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து குறியீடு இடைவெளியைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Length of tick.</source>
-        <translation type="vanished">குறியீட்டின் நீளம்.</translation>
-    </message>
-    <message>
-        <source>Pick tick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து குறியீடு கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Tick snap:</source>
-        <translation type="vanished">குறியீடு ஸ்னாப்:</translation>
-    </message>
-    <message>
-        <source>Pick tick length from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து குறியீடு நீளத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>PIck start circle angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து தொடக்க வட்டக் கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Angle between tick and selected entity.</source>
-        <translation type="vanished">குறியீடு மற்றும் தேர்ந்தெடுக்கப்பட்ட பொருளுக்கு இடையிலான கோணம்.</translation>
-    </message>
-    <message>
-        <source>If checked, tick angle is related to selected entity, otherwise it is absolute angle.</source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், டிக் கோணம் தேர்ந்தெடுக்கப்பட்ட பொருளுடன் தொடர்புடையதாக இருக்கும், இல்லையெனில் அது முழுமையான கோணமாக இருக்கும்.</translation>
-    </message>
-    <message>
-        <source>Rel</source>
-        <translation type="vanished">தொடர்புடையது</translation>
-    </message>
-    <message>
-        <source>Tick Length:</source>
-        <translation type="vanished">டிக் நீளம்:</translation>
-    </message>
-    <message>
-        <source>Defines which point of tick should be placed to intersection point with selected entity.</source>
-        <translation type="vanished">டிக் எந்தப் புள்ளியைத் தேர்ந்தெடுத்த பொருளுடன் வெட்டும் புள்ளியில் வைக்க வேண்டும் என்பதை இது வரையறுக்கிறது.</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">ஆரம்பம்</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">நடு</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">முடிவு</translation>
-    </message>
-    <message>
-        <source>If checked, specified fixed distance between ticks will be used. Otherwise, distance will be calculated based on entity length and ticks count. </source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், டிக்ஸ்களுக்கு இடையே குறிப்பிடப்பட்ட நிலையான தூரம் பயன்படுத்தப்படும். இல்லையெனில், தூரம் தேர்ந்தெடுக்கப்பட்ட பொருளின் நீளம் மற்றும் டிக்ஸ்களின் எண்ணிக்கையின் அடிப்படையில் கணக்கிடப்படும்.</translation>
-    </message>
-    <message>
-        <source>Fixed </source>
-        <translation type="vanished">நிலையானது</translation>
-    </message>
-    <message>
-        <source>Count of ticks between edges of selected entity.</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்ட பொருளின் விளிம்புகளுக்கு இடையே உள்ள டிக்ஸ்களின் எண்ணிக்கை.</translation>
-    </message>
-    <message>
-        <source>Count:</source>
-        <translation type="vanished">எண்ணிக்கை:</translation>
-    </message>
-    <message>
-        <source>Devines how ticks on entity edges should be placed. </source>
-        <translation type="vanished">உருவின் விளிம்புகளில் உள்ள குறிகாட்டிகள் எவ்வாறு வைக்கப்பட வேண்டும் என்பதை இது வரையறுக்கிறது.</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation type="vanished">எதுவுமில்லை</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">இரண்டும்</translation>
-    </message>
-    <message>
-        <source>Edge Tick:</source>
-        <translation type="vanished">விளிம்பு குறியீடு:</translation>
-    </message>
-</context>
-<context>
     <name>LC_SliceDivideOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
@@ -36873,7 +34224,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="82"/>
         <source>Relative angle</source>
-        <translation type="unfinished">உறவு கோணம்</translation>
+        <translation type="unfinished">சார்பு கோணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="83"/>
@@ -37142,57 +34493,6 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
-    <name>LC_SplineExplodeOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">படிவம்</translation>
-    </message>
-    <message>
-        <source>Defines the number of line segments to be generated for each spline-fit spline-fit polyline</source>
-        <translation type="vanished">ஒவ்வொரு ஸ்ப்லைன் பொருத்தம் பலகோணத்திற்கும் உருவாக்கப்பட வேண்டிய கோட்டுப் பிரிவுகளின் எண்ணிக்கையை இது வரையறுக்கிறது.</translation>
-    </message>
-    <message>
-        <source>If unchecked, original spline will be removed, otherwise it will survive.</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்படவில்லை எனில், அசல் ஸ்ப்லைன் நீக்கப்படும், இல்லையெனில் அது அப்படியே இருக்கும்.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">அசல் ஸ்ப்லைனை அப்படியே வைத்திரு</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for created entities, otherwise - original ones. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், உருவாக்கப்பட்ட பொருள்களுக்கு தற்போதைய பண்புகள் பயன்படுத்தப்படும், இல்லையெனில் - அசல் பண்புகள் பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">தற்போதைய பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், உருவாக்கப்பட்ட பொருள்கள் தற்போதைய அடுக்கில் வைக்கப்படும், இல்லையெனில் அவை அசல் அடுக்குகளில் வைக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">தற்போதைய அடுக்கைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>If checked, it is possible to specify custom amount of line segments. Otherwise, the value from settings for current drawing will be used.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், கோட்டுப் பிரிவுகளின் தனிப்பயன் எண்ணிக்கையை குறிப்பிட முடியும். இல்லையெனில், தற்போதைய வரைபடத்திற்கான அமைப்புகளிலிருந்து மதிப்பு பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Custom Segments Count</source>
-        <translation type="vanished">தனிப்பயன் பிரிவுகளின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>If checked, line segments will be part of polyline. Otherwise, they will be individual lines</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், கோட்டுப் பிரிவுகள் பலகோணக் கோட்டின் ஒரு பகுதியாக இருக்கும். இல்லையெனில், அவை தனித்தனி கோடுகளாக இருக்கும்.</translation>
-    </message>
-    <message>
-        <source>To Polyline</source>
-        <translation type="vanished">பலகோணக் கோடாக</translation>
-    </message>
-</context>
-<context>
     <name>LC_SplineExplodeOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="33"/>
@@ -37222,7 +34522,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="50"/>
         <source>If checked, line segments will be part of polyline. Otherwise, they will be individual lines</source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், கோட்டுப் பிரிவுகள் பலகோணக் கோட்டின் ஒரு பகுதியாக இருக்கும். இல்லையெனில், அவை தனித்தனி கோடுகளாக இருக்கும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், கோட்டுப் பிரிவுகள் பாலிலைனின் ஒரு பகுதியாக இருக்கும். இல்லையெனில், அவை தனித்தனி கோடுகளாக இருக்கும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="57"/>
@@ -37310,67 +34610,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_widget.ui" line="93"/>
         <source>If checked, line segments will be part of polyline. Otherwise, they will be individual lines</source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், கோட்டுப் பிரிவுகள் பலகோணக் கோட்டின் ஒரு பகுதியாக இருக்கும். இல்லையெனில், அவை தனித்தனி கோடுகளாக இருக்கும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், கோட்டுப் பிரிவுகள் பாலிலைனின் ஒரு பகுதியாக இருக்கும். இல்லையெனில், அவை தனித்தனி கோடுகளாக இருக்கும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_widget.ui" line="96"/>
         <source>To Polyline</source>
-        <translation type="unfinished">பலகோணக் கோடாக</translation>
-    </message>
-</context>
-<context>
-    <name>LC_SplineFromPolylineOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">வடிவம்</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், உருவாக்கப்பட்ட பொருள்கள் தற்போதைய அடுக்கில் வைக்கப்படும், இல்லையெனில் அவை அசல் அடுக்குகளில் வைக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>User Current Layer</source>
-        <translation type="vanished">பயனர் தற்போதைய அடுக்கு</translation>
-    </message>
-    <message>
-        <source>Amount of middle points of polyline segment that will be added to spline. </source>
-        <translation type="vanished">ஸ்ப்லைனில் சேர்க்கப்படும் பாலிலைன் பிரிவின் நடுப்புள்ளிகளின் எண்ணிக்கை.</translation>
-    </message>
-    <message>
-        <source>Defines degree of the spline</source>
-        <translation type="vanished">ஸ்ப்லைனின் அளவை வரையறுக்கிறது</translation>
-    </message>
-    <message>
-        <source>If unchecked, original polyline will be removed, otherwise it will survive.</source>
-        <translation type="vanished">சரிபார்க்கப்படாவிட்டால், அசல் பாலிலைன் நீக்கப்படும், இல்லையெனில் அது அப்படியே இருக்கும்.</translation>
-    </message>
-    <message>
-        <source>Degree:</source>
-        <translation type="vanished">அளவு:</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">அசல் வடிவத்தை அப்படியே வைத்திரு</translation>
-    </message>
-    <message>
-        <source>Mid points:</source>
-        <translation type="vanished">நடுப்புள்ளிகள்:</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for created entities, otherwise - original ones. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், உருவாக்கப்பட்ட பொருள்களுக்கு தற்போதைய பண்புகள் பயன்படுத்தப்படும், இல்லையெனில் அசல் பண்புகள் பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">தற்போதைய பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>If checked, polyline vertexes are considered as spline points and spline by points will be created. Otherwise, they are considered as control points and orinary spline will be created.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், பாலிலைன் உச்சிகள் ஸ்ப்லைன் புள்ளிகளாகக் கருதப்பட்டு, புள்ளிகள் மூலம் ஸ்ப்லைன் உருவாக்கப்படும். இல்லையெனில், அவை கட்டுப்பாட்டு புள்ளிகளாகக் கருதப்பட்டு சாதாரண ஸ்ப்லைன் உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Vertexes are spline points</source>
-        <translation type="vanished">உச்சிகள் ஸ்ப்லைன் புள்ளிகள்</translation>
+        <translation type="unfinished">பாலிலைனாக</translation>
     </message>
 </context>
 <context>
@@ -37383,7 +34628,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="31"/>
         <source>Defines degree of the spline</source>
-        <translation type="unfinished">ஸ்ப்லைனின் அளவை வரையறுக்கிறது</translation>
+        <translation type="unfinished">ஸ்ப்லைனின் படியை வரையறுக்கிறது</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_filler.cpp" line="38"/>
@@ -37461,7 +34706,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_widget.ui" line="55"/>
         <source>Defines degree of the spline</source>
-        <translation type="unfinished">ஸ்ப்லைனின் அளவை வரையறுக்கிறது</translation>
+        <translation type="unfinished">ஸ்ப்லைனின் படியை வரையறுக்கிறது</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_widget.ui" line="68"/>
@@ -37514,7 +34759,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_filler.cpp" line="33"/>
         <source>Defines degree of the spline</source>
-        <translation type="unfinished">ஸ்ப்லைனின் அளவை வரையறுக்கிறது</translation>
+        <translation type="unfinished">ஸ்ப்லைனின் படியை வரையறுக்கிறது</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_filler.cpp" line="40"/>
@@ -37524,7 +34769,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_filler.cpp" line="40"/>
         <source>If selected, closed spline is created</source>
-        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்டால், மூடிய பிணைப்பு உருவாக்கப்படும்</translation>
+        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்டால், மூடிய ஸ்ப்லைன் உருவாக்கப்படும்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_filler.cpp" line="46"/>
@@ -37547,7 +34792,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_widget.ui" line="32"/>
         <source>Spline Options</source>
-        <translation type="unfinished">பிணைப்பு விருப்பங்கள்</translation>
+        <translation type="unfinished">ஸ்ப்லைன் விருப்பங்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_widget.ui" line="56"/>
@@ -37557,12 +34802,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_widget.ui" line="72"/>
         <source>Spline&apos;s degree used for approximation between points</source>
-        <translation type="unfinished">புள்ளிகளுக்கு இடையிலான தோராயத்திற்கு பயன்படுத்தப்படும் பிணைப்பின் படி</translation>
+        <translation type="unfinished">புள்ளிகளுக்கு இடையிலான தோராயத்திற்கு பயன்படுத்தப்படும் ஸ்ப்லைனின் படி</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_widget.ui" line="94"/>
         <source>If selected, closed spline is created</source>
-        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்டால், மூடிய பிணைப்பு உருவாக்கப்படும்</translation>
+        <translation type="unfinished">தேர்ந்தெடுக்கப்பட்டால், மூடிய ஸ்ப்லைன் உருவாக்கப்படும்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_options_widget.ui" line="97"/>
@@ -37635,7 +34880,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="20"/>
         <source>Edit properties of a spline entity, including degree, closed state, control points, and knot vector</source>
-        <translation>ஒரு ஸ்ப்லைன் பொருளின் பண்புகளைத் திருத்துக: இதில், அதன் படி, மூடிய நிலை, கட்டுப்பாட்டு புள்ளிகள் மற்றும் முடிச்சு திசையன் ஆகியவை அடங்கும்.</translation>
+        <translation>ஒரு ஸ்ப்லைன் பொருளின் பண்புகளைத் திருத்துக: இதில், அதன் படி, மூடிய நிலை, கட்டுப்பாட்டுப் புள்ளிகள் மற்றும் கணு திசையன் ஆகியவை அடங்கும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="47"/>
@@ -37685,17 +34930,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="177"/>
         <source>Control points with coordinates and weights</source>
-        <translation>ஒருங்கிணைப்பு புள்ளிகள், அவற்றின் ஆயத்தொலைவுகள் மற்றும் எடைகளுடன்</translation>
+        <translation>கட்டுப்பாட்டுப் புள்ளிகள், அவற்றின் ஆயத்தொலைவுகள் மற்றும் எடைகளுடன்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="180"/>
         <source>Control Points Table</source>
-        <translation>ஒருங்கிணைப்பு புள்ளிகள் அட்டவணை</translation>
+        <translation>கட்டுப்பாட்டுப் புள்ளிகள் அட்டவணை</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="183"/>
         <source>Edit control points coordinates and weights for the spline</source>
-        <translation>வளைவின் ஒருங்கிணைப்பு புள்ளிகளின் ஆயத்தொலைவுகள் மற்றும் எடைகளைத் திருத்து</translation>
+        <translation>ஸ்ப்லைனின் கட்டுப்பாட்டுப் புள்ளிகளின் ஆயத்தொலைவுகள் மற்றும் எடைகளைத் திருத்து</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="196"/>
@@ -37731,7 +34976,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="261"/>
         <source>Edit knot values for the spline (must be non-decreasing)</source>
-        <translation>வளைவின் கணு மதிப்புகளைத் திருத்து (குறைந்து கொண்டே போகும் வரிசையில் இருக்க வேண்டும்)</translation>
+        <translation>ஸ்ப்லைனின் கணு மதிப்புகளைத் திருத்து (குறையாத வரிசையில் இருக்க வேண்டும்)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="276"/>
@@ -37773,70 +35018,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="83"/>
         <source>Degree used to approximate spline</source>
-        <translation>ஸ்ப்லைனை தோராயமாக்கப் பயன்படுத்தப்படும் அளவு</translation>
-    </message>
-</context>
-<context>
-    <name>LC_StarOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">படிவம்</translation>
-    </message>
-    <message>
-        <source>If checked, symmetric star will be created.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், சமச்சீர் நட்சத்திரம் உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Symmetric</source>
-        <translation type="vanished">சமச்சீர்</translation>
-    </message>
-    <message>
-        <source>Radius for inner edges.</source>
-        <translation type="vanished">உள் விளிம்புகளுக்கான ஆரம்.</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">எண்ணிக்கை:</translation>
-    </message>
-    <message>
-        <source>Pick outer radius from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து வெளிப்புற ஆரத்தை தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick inner radius from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து உள் ஆரத்தை தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Number of rays.</source>
-        <translation type="vanished">கதிர்களின் எண்ணிக்கை.</translation>
-    </message>
-    <message>
-        <source>If checked, outer edges will be rounded. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், வெளிப்புற விளிம்புகள் வளைவாக இருக்கும்.</translation>
-    </message>
-    <message>
-        <source>Radius Outer</source>
-        <translation type="vanished">ஆரம் வெளிப்புறம்</translation>
-    </message>
-    <message>
-        <source>If checked, inner edges will be rounded. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், உள் விளிம்புகள் வளைவாக இருக்கும்.</translation>
-    </message>
-    <message>
-        <source>Radius Inner</source>
-        <translation type="vanished">ஆரம் உள்</translation>
-    </message>
-    <message>
-        <source>If checked, the star will be drawn as polyline. </source>
-        <translation type="vanished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், நட்சத்திரம் ஒரு பலகோட்டு கோடாக வரையப்படும்.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">பலகோட்டு கோடு</translation>
-    </message>
-    <message>
-        <source>Radius for outer rays (edges).</source>
-        <translation type="vanished">வெளிப்புற கதிர்களுக்கான ஆரம் (விளிம்புகள்).</translation>
+        <translation>ஸ்ப்லைனை தோராயமாக்கப் பயன்படுத்தப்படும் படி</translation>
     </message>
 </context>
 <context>
@@ -37942,7 +35124,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_widget.ui" line="82"/>
         <source>If checked, the star will be drawn as polyline. </source>
-        <translation type="unfinished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், நட்சத்திரம் ஒரு பலகோட்டு கோடாக வரையப்படும்.</translation>
+        <translation type="unfinished">இந்த பெட்டி சரிபார்க்கப்பட்டிருந்தால், நட்சத்திரம் ஒரு பாலிலைனாக வரையப்படும். </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_widget.ui" line="85"/>
@@ -38013,7 +35195,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_stretch_options_widget.ui" line="32"/>
         <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="unfinished">சரிபார்க்கப்பட்டால், அசல் கூறுகள் அப்படியே இருக்கும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
+        <translation type="unfinished">சரிபார்க்கப்பட்டால், அசல் பொருள்கள் அப்படியே இருக்கும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_stretch_options_widget.ui" line="35"/>
@@ -38352,7 +35534,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="331"/>
         <source>Arc</source>
-        <translation>ஆர்க்</translation>
+        <translation>வளைவு</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="332"/>
@@ -38378,7 +35560,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="336"/>
         <source>Dimension</source>
-        <translation>அளவு</translation>
+        <translation>பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="337"/>
@@ -38405,7 +35587,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="360"/>
         <source>Lines</source>
-        <translation>வரிகள்</translation>
+        <translation>கோடுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="361"/>
@@ -38440,12 +35622,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="367"/>
         <source>PolyLines</source>
-        <translation>பாலி கோடுகள்</translation>
+        <translation>பாலிலைன்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="369"/>
         <source>Dimensions</source>
-        <translation>அளவுகள்</translation>
+        <translation>பரிமாணங்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="372"/>
@@ -38611,7 +35793,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="241"/>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="253"/>
         <source>Ortho</source>
-        <translation>செங்குத்து</translation>
+        <translation>ஆர்த்தோ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="243"/>
@@ -38641,12 +35823,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="329"/>
         <source>Origin X: </source>
-        <translation>ஆரம்ப X:</translation>
+        <translation>ஆதிப்புள்ளி X: </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="330"/>
         <source>Origin Y: </source>
-        <translation>ஆரம்ப Y:</translation>
+        <translation>ஆதிப்புள்ளி Y: </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="331"/>
@@ -38694,7 +35876,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistwidget.ui" line="107"/>
         <source>Preview of coordinate system origin and angle.</source>
-        <translation>ஆயத்தொலைவு அமைப்பு, ஆரம்பம் மற்றும் கோணத்தின் முன்னோட்டம்.</translation>
+        <translation>ஆயத்தொலைவு அமைப்பின் ஆதிப்புள்ளி மற்றும் கோணத்தின் முன்னோட்டம்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistwidget.ui" line="121"/>
@@ -38725,14 +35907,6 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistwidget.ui" line="162"/>
         <source>Settings</source>
         <translation>அமைப்புகள்</translation>
-    </message>
-    <message>
-        <source>Filtering user coordinates by name</source>
-        <translation type="vanished">பெயரின் மூலம் பயனர் ஆயத்தொலைவுகளை வடிகட்டுகிறது</translation>
-    </message>
-    <message>
-        <source>Filter...</source>
-        <translation type="vanished">வடிகட்டி...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistwidget.cpp" line="230"/>
@@ -38837,33 +36011,6 @@ Warning: this action can NOT be undone!</source>
     </message>
 </context>
 <context>
-    <name>LC_UCSSetOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">படிவம்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Angle X-axis of new coordinate system</source>
-        <translation type="vanished">புதிய ஆயத்தொகுப்பு அமைப்பின் X-அச்சு கோணம்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Specifies whether X-Axis angle is defined by entered value or by mouse position</source>
-        <translation type="vanished">எக்ஸ்-அச்சு கோணம் உள்ளிடப்பட்ட மதிப்பு அல்லது சுட்டியின் நிலையால் வரையறுக்கப்படுகிறதா என்பதை இது குறிப்பிடுகிறது.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">இலவசம்</translation>
-    </message>
-</context>
-<context>
     <name>LC_UCSStateWidget</name>
     <message>
         <location filename="../src/ui/components/status_bar/lc_ucsstatewidget.ui" line="14"/>
@@ -38889,7 +36036,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/components/status_bar/lc_ucsstatewidget.ui" line="115"/>
         <source>Position of origin and angle of current UCS&apos;s in world coordinates.</source>
-        <translation>ஆரம்பத்தின் நிலை மற்றும் உலக ஆயத்தொலைவுகளில் தற்போதைய UCS இன் கோணம்.</translation>
+        <translation>உலக ஆயத்தொலைவுகளில் தற்போதைய UCS இன் ஆதிப்புள்ளியின் நிலை மற்றும் கோணம்.</translation>
     </message>
 </context>
 <context>
@@ -38954,12 +36101,12 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="137"/>
         <source>Polyline</source>
-        <translation>பல கோடுகள்</translation>
+        <translation>பாலிலைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="139"/>
         <source>Dimension</source>
-        <translation>அளவு</translation>
+        <translation>பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="140"/>
@@ -39001,7 +36148,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="224"/>
         <source>User Coordinate Systems</source>
-        <translation>பயனர் ஒருங்கிணைப்பு அமைப்புகள்</translation>
+        <translation>பயனர் ஆயத்தொலைவு அமைப்புகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="224"/>
@@ -39051,7 +36198,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="249"/>
         <source>Entity Info</source>
-        <translation>உருப்படி தகவல்</translation>
+        <translation>பொருள் தகவல்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="201"/>
@@ -39066,7 +36213,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="134"/>
         <source>Arc</source>
-        <translation>வில்</translation>
+        <translation>வளைவு</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="135"/>
@@ -39087,7 +36234,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="536"/>
         <source>Coordinates</source>
-        <translation>ஒருங்கிணைப்புகள்</translation>
+        <translation>ஆயத்தொலைவுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="537"/>
@@ -39476,33 +36623,6 @@ Warning: this action can NOT be undone!</source>
     </message>
 </context>
 <context>
-    <name>PolylineEquidistantOptions</name>
-    <message>
-        <source>Line Relative Angle Options</source>
-        <translation type="vanished">கோட்டுச் சார்பு கோண விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Spacing:</source>
-        <translation type="vanished">இடைவெளி:</translation>
-    </message>
-    <message>
-        <source>Distance from original polyline</source>
-        <translation type="vanished">மூலக் கோட்டிலிருந்து உள்ள தூரம்</translation>
-    </message>
-    <message>
-        <source>Copies:</source>
-        <translation type="vanished">நகல்கள்:</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">நகல்களின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>Pick spacing from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து இடைவெளியைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
     <name>QC_ActionGetEnt</name>
     <message>
         <location filename="../src/plugins/intern/qc_actiongetent.cpp" line="38"/>
@@ -39540,11 +36660,6 @@ Warning: this action can NOT be undone!</source>
 <context>
     <name>QC_ApplicationWindow</name>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="839"/>
-        <source>Creating new file...</source>
-        <translation>புதிய கோப்பை உருவாக்குகிறது...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="775"/>
         <source>unnamed document %1</source>
         <translation>பெயரிடப்படாத ஆவணம் %1</translation>
@@ -39553,21 +36668,6 @@ Warning: this action can NOT be undone!</source>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1140"/>
         <source>Loaded document: </source>
         <translation>ஏற்றப்பட்ட ஆவணம்:</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1068"/>
-        <source>Opening aborted</source>
-        <translation>திறப்பது ரத்து செய்யப்பட்டது</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1398"/>
-        <source>Printing...</source>
-        <translation>அச்சிடுகிறது...</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1501"/>
-        <source>Exiting application...</source>
-        <translation>பயன்பாட்டிலிருந்து வெளியேறுகிறது...</translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="232"/>
@@ -39580,19 +36680,9 @@ Warning: this action can NOT be undone!</source>
         <translation>புதிய வரைபடம் உருவாக்கப்பட்டது.</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="265"/>
-        <source>Saving drawing...</source>
-        <translation>வரைபடத்தை சேமிக்கிறது...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="276"/>
         <source>Saved drawing: %1</source>
         <translation>வரைபடம் சேமிக்கப்பட்டது: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1402"/>
-        <source>Printing complete</source>
-        <translation>அச்சிடுதல் முடிந்தது</translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="771"/>
@@ -39607,11 +36697,6 @@ Please check the permissions.</source>
         <translation>கோப்பைத் திறக்க முடியவில்லை
 %1
 அனுமதிகளைச் சரிபார்க்கவும்.</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1230"/>
-        <source>Auto-saving drawing...</source>
-        <translation>வரைபடத்தை தானாகச் சேமிக்கிறது...</translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1240"/>
@@ -39679,19 +36764,14 @@ Please check its existence and permissions.</source>
         <translation>கோப்பு &apos;%1&apos; இல்லை. திறப்பது ரத்து செய்யப்பட்டது</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1867"/>
-        <source>Opening recent file...</source>
-        <translation>சமீபத்திய கோப்பைத் திறக்கிறது...</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="265"/>
-        <source>Saving drawing: %1</source>
-        <translation>வரைபடத்தைச் சேமிக்கிறது: %1</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="271"/>
         <source>Save cancelled</source>
         <translation>சேமிப்பு ரத்து செய்யப்பட்டது</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="952"/>
+        <source>Saved drawing: %1. Left out: %2</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="406"/>
@@ -39712,6 +36792,47 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="412"/>
         <source>Save %1 &amp;as...</source>
         <translation>%1 ஐ இவ்வாறு &amp;சேமி...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1633"/>
+        <source>Use this only for known old LibreCAD R12–R2004 DXF files that contain UTF-8 text but declare the ANSI_1252 code page. This is not automatic encoding detection.
+
+The original opens in a separate document. Mixed encodings and raw metadata are not guaranteed to recover correctly. Review the result, then use Save As to save a corrected copy instead of replacing the original.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1640"/>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1777"/>
+        <source>Legacy LibreCAD DXF recovery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1648"/>
+        <source>Open Legacy LibreCAD DXF (UTF-8)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1649"/>
+        <source>DXF drawings (*.dxf *.DXF)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1774"/>
+        <source>Legacy LibreCAD UTF-8 recovery opens DXF files only. Use ordinary Open for DWG and other formats.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1847"/>
+        <source>Loaded with legacy LibreCAD UTF-8 recovery: %1. Use Save As to save a corrected copy. Mixed encodings and raw metadata are not guaranteed to recover correctly.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1851"/>
+        <source> Modelspace is empty; %n block(s) in the Blocks dock contain geometry.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1134"/>
@@ -39754,12 +36875,6 @@ Please check its existence and permissions.</source>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../src/ui/qg_actionhandler.cpp" line="196"/>
-        <source>escape</source>
-        <comment>escape, go back from action steps</comment>
-        <translation>தப்பி</translation>
-    </message>
 </context>
 <context>
     <name>QG_ActiveLayerName</name>
@@ -39777,6 +36892,16 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/components/status_bar/qg_activelayername.ui" line="80"/>
         <source>Current Layer</source>
         <translation>தற்போதைய அடுக்கு</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/status_bar/qg_activelayername.cpp" line="90"/>
+        <source>The current layer is hidden: what is drawn on it is not shown until the layer is shown.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/status_bar/qg_activelayername.cpp" line="93"/>
+        <source>The current layer is locked, as no other layer is unlocked: it cannot be selected or modified.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -39797,14 +36922,19 @@ Please check its existence and permissions.</source>
         <translation>தொகுதியின் பெயர்</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/entity/qg_blockdialog.cpp" line="77"/>
-        <source>Renaming Block</source>
-        <translation>தொகுதியை மறுபெயரிடுதல்</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_blockdialog.cpp" line="78"/>
         <source>Could not name block. A block named &quot;%1&quot; already exists.</source>
         <translation>தொகுதிக்கு பெயர் கொடுக்க முடியவில்லை. &apos;%1&apos; என்ற பெயரில் ஏற்கனவே ஒரு தொகுதி உள்ளது.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="354"/>
+        <source>Add Block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="390"/>
+        <source>Rename Block</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -39862,6 +36992,11 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="123"/>
         <source>Magenta</source>
         <translation>மெஜந்தா</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="316"/>
+        <source>Select Color</source>
+        <translation type="unfinished">நிறத்தைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="112"/>
@@ -40000,12 +37135,6 @@ Please check its existence and permissions.</source>
         <translation>கட்டளை வரலாறு மற்றும் வெளியீடு</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandwidget.cpp" line="260"/>
-        <source>escape</source>
-        <comment>escape, go back from action steps</comment>
-        <translation>தப்பி</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandwidget.ui" line="54"/>
         <source>...</source>
         <translation>...</translation>
@@ -40046,12 +37175,12 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/components/status_bar/qg_coordinatewidget.ui" line="140"/>
         <location filename="../src/ui/components/status_bar/qg_coordinatewidget.ui" line="153"/>
         <source>Coordinates</source>
-        <translation>ஒருங்கிணைப்புகள்</translation>
+        <translation>ஆயத்தொலைவுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/status_bar/qg_coordinatewidget.ui" line="70"/>
         <source>Absolute Coordinates (Cartesian)</source>
-        <translation>முழுமையான ஒருங்கிணைப்புகள் (கார்டீசியன்)</translation>
+        <translation>முழுமையான ஆயத்தொலைவுகள் (கார்டீசியன்)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/status_bar/qg_coordinatewidget.ui" line="89"/>
@@ -40180,74 +37309,11 @@ Please check its existence and permissions.</source>
     </message>
 </context>
 <context>
-    <name>QG_DlgArc</name>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Pen attributes</source>
-        <translation type="obsolete">பேனா பண்புகள்</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">வடிவியல்</translation>
-    </message>
-    <message>
-        <source>X Coordinate of arc&apos;s center</source>
-        <translation type="obsolete">வட்டத்தின் மையத்தின் X ஆயத்தொலைவு</translation>
-    </message>
-    <message>
-        <source>Y Coordinate of arc&apos;s center</source>
-        <translation type="obsolete">வட்டத்தின் மையத்தின் Y ஆயத்தொலைவு</translation>
-    </message>
-    <message>
-        <source>Defines whether arc is reversed (clockwise)</source>
-        <translation type="obsolete">வட்டம் தலைகீழாக (வலது திசையில்) இருக்க வேண்டுமா என்பதை வரையறுக்கிறது</translation>
-    </message>
-    <message>
-        <source>Reversed</source>
-        <translation type="obsolete">தலைகீழாக</translation>
-    </message>
-    <message>
-        <source>Center (y):</source>
-        <translation type="obsolete">மையம் (y):</translation>
-    </message>
-    <message>
-        <source>Start Angle:</source>
-        <translation type="obsolete">தொடக்கக் கோணம்:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="obsolete">ஆரம்:</translation>
-    </message>
-    <message>
-        <source>Starting angle of arc</source>
-        <translation type="obsolete">வட்டத்தின் தொடக்கக் கோணம்</translation>
-    </message>
-    <message>
-        <source>End angle of arc</source>
-        <translation type="obsolete">வட்டத்தின் இறுதி கோணம்</translation>
-    </message>
-    <message>
-        <source>End Angle:</source>
-        <translation type="obsolete">முடிவு கோணம்:</translation>
-    </message>
-    <message>
-        <source>Center (x):</source>
-        <translation type="obsolete">மையம் (x):</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
-    </message>
-</context>
-<context>
     <name>QG_DlgAttributes</name>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.ui" line="26"/>
         <source>Attributes</source>
-        <translation>பண்புகள்</translation>
+        <translation>பண்புக்கூறுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.ui" line="44"/>
@@ -40262,19 +37328,19 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.ui" line="69"/>
         <source>Pen attributes</source>
-        <translation>பேனா பண்புகள்</translation>
+        <translation>பேனா பண்புக்கூறுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.ui" line="76"/>
         <source>Apply attributes also to all sub-entities of selected INSERT.
 This recursively modifies all entities of the Block itself.</source>
-        <translation>தேர்ந்தெடுக்கப்பட்ட இன்செர்ட்டின் அனைத்து துணை கூறுகளுக்கும் பண்புகளைப் பயன்படுத்துங்கள்.
-இது பிளாக்கின் அனைத்து கூறுகளையும் மீண்டும் மீண்டும் மாற்றும்.</translation>
+        <translation>தேர்ந்தெடுக்கப்பட்ட இன்செர்ட்டின் அனைத்து துணை பொருள்களுக்கும் பண்புக்கூறுகளைப் பயன்படுத்துங்கள்.
+இது தொகுதியின் அனைத்து பொருள்களையும் மீண்டும் மீண்டும் மாற்றும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.ui" line="80"/>
         <source>Apply attributes Block-deep</source>
-        <translation>பிளாக் ஆழத்தில் பண்புகளைப் பயன்படுத்து</translation>
+        <translation>தொகுதி ஆழம் வரை பண்புக்கூறுகளைப் பயன்படுத்து</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.cpp" line="61"/>
@@ -40283,195 +37349,11 @@ This recursively modifies all entities of the Block itself.</source>
     </message>
 </context>
 <context>
-    <name>QG_DlgCircle</name>
-    <message>
-        <source>Circle</source>
-        <translation type="obsolete">வட்டம்</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">வடிவியல்</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="obsolete">ஆரம்:</translation>
-    </message>
-    <message>
-        <source>Radius of circle</source>
-        <translation type="obsolete">வட்டத்தின் ஆரம்</translation>
-    </message>
-    <message>
-        <source>Center (y):</source>
-        <translation type="obsolete">மையம் (y):</translation>
-    </message>
-    <message>
-        <source>Y Coordinate of circle&apos;s center</source>
-        <translation type="obsolete">வட்டத்தின் மையத்தின் Y ஆயத்தொலைவு</translation>
-    </message>
-    <message>
-        <source>Center (x):</source>
-        <translation type="obsolete">மையம் (x):</translation>
-    </message>
-    <message>
-        <source>X Coordinate of circle&apos;s center</source>
-        <translation type="obsolete">வட்டத்தின் மையத்தின் X ஆயத்தொலைவு</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgDimLinear</name>
-    <message>
-        <source>Linear Dimension</source>
-        <translation type="obsolete">நேரியல் பரிமாணம்</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Layer of dimension</source>
-        <translation type="obsolete">பரிமாணத்தின் அடுக்கு</translation>
-    </message>
-    <message>
-        <source>Pen attributes</source>
-        <translation type="obsolete">பேனா பண்புகள்</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">வடிவியல்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="obsolete">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Rotation angle of dimension</source>
-        <translation type="obsolete">பரிமாணத்தின் சுழற்சி கோணம்</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgDimension</name>
-    <message>
-        <source>Layer of dimension</source>
-        <translation type="obsolete">பரிமாணத்தின் அடுக்கு</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Pen attributes</source>
-        <translation type="obsolete">பேனா பண்புகள்</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgEllipse</name>
-    <message>
-        <source>Ellipse</source>
-        <translation type="obsolete">நீள்வட்டம்</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">வடிவியல்</translation>
-    </message>
-    <message>
-        <source>Rotation angle for the major axis of ellipse, degrees</source>
-        <translation type="obsolete">நீள்வட்டத்தின் பெரிய அச்சிற்கான சுழற்சி கோணம், டிகிரியில்</translation>
-    </message>
-    <message>
-        <source>Defines whether arc is reversed</source>
-        <translation type="obsolete">வளைவு தலைகீழாக உள்ளதா என்பதை வரையறுக்கிறது</translation>
-    </message>
-    <message>
-        <source>Reversed</source>
-        <translation type="obsolete">தலைகீழாக</translation>
-    </message>
-    <message>
-        <source>Center (y):</source>
-        <translation type="obsolete">மையம் (y):</translation>
-    </message>
-    <message>
-        <source>End angle of elliptic arc, degrees</source>
-        <translation type="obsolete">நீள்வட்ட வளைவின் முடிவு கோணம், டிகிரி</translation>
-    </message>
-    <message>
-        <source>Y Coordinate of arc&apos;s center</source>
-        <translation type="obsolete">வட்டத்தின் மையத்தின் Y ஆயத்தொலைவு</translation>
-    </message>
-    <message>
-        <source>Radius of major axis of ellipse</source>
-        <translation type="obsolete">நீள்வட்டத்தின் முக்கிய அச்சின் ஆரம்</translation>
-    </message>
-    <message>
-        <source>in degrees</source>
-        <translation type="obsolete">டிகிரியில்</translation>
-    </message>
-    <message>
-        <source>Start Angle(°):</source>
-        <translation type="obsolete">ஆரம்ப கோணம்(°):</translation>
-    </message>
-    <message>
-        <source>Rotation(°):</source>
-        <translation type="obsolete">சுழற்சி(°):</translation>
-    </message>
-    <message>
-        <source>Radius of minor axis of the ellipse</source>
-        <translation type="obsolete">நீள்வட்டத்தின் சிறிய அச்சின் ஆரம்</translation>
-    </message>
-    <message>
-        <source>End Angle(°):</source>
-        <translation type="obsolete">முடிவு கோணம் (°):</translation>
-    </message>
-    <message>
-        <source>Start angle of elliptic arc, degrees</source>
-        <translation type="obsolete">நீள்வட்ட வளைவின் ஆரம்ப கோணம், டிகிரியில்</translation>
-    </message>
-    <message>
-        <source>Major:</source>
-        <translation type="obsolete">முக்கிய:</translation>
-    </message>
-    <message>
-        <source>Minor:</source>
-        <translation type="obsolete">சிறு:</translation>
-    </message>
-    <message>
-        <source>X Coordinate of ellipse&apos;s center</source>
-        <translation type="obsolete">நீள்வட்டத்தின் மையத்தின் X ஆயத்தொலைவு</translation>
-    </message>
-    <message>
-        <source>Center (x):</source>
-        <translation type="obsolete">மையம் (x):</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
-    </message>
-</context>
-<context>
     <name>QG_DlgHatch</name>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="14"/>
         <source>Choose Hatch Attributes</source>
-        <translation>ஹேட்ச் பண்புகளைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>ஹேட்ச் பண்புக்கூறுகளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="22"/>
@@ -40521,7 +37403,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="101"/>
         <source>If enabled, preview of hatch pattern will be shown below</source>
-        <translation>இது இயக்கப்பட்டிருந்தால், ஹாட்ச் வடிவத்தின் முன்னோட்டம் கீழே காட்டப்படும்</translation>
+        <translation>இது இயக்கப்பட்டிருந்தால், ஹேட்ச் வடிவத்தின் முன்னோட்டம் கீழே காட்டப்படும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="104"/>
@@ -40536,82 +37418,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="124"/>
         <source>Hatched area</source>
-        <translation>ஹாட்ச் செய்யப்பட்ட பகுதி</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgImage</name>
-    <message>
-        <source>Image</source>
-        <translation type="obsolete">படம்</translation>
+        <translation>ஹேட்ச் செய்யப்பட்ட பகுதி</translation>
     </message>
     <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">வடிவியல்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="obsolete">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="obsolete">உயரம்:</translation>
-    </message>
-    <message>
-        <source>Width of image</source>
-        <translation type="obsolete">படத்தின் அகலம்</translation>
-    </message>
-    <message>
-        <source>X coordinate of insertion point</source>
-        <translation type="obsolete">செருகும் புள்ளியின் X ஆயத்தொலைவு</translation>
-    </message>
-    <message>
-        <source>Resolution (dots per inch)</source>
-        <translation type="obsolete">தீர்மானம் (ஒரு அங்குலத்திற்கு புள்ளிகள்)</translation>
-    </message>
-    <message>
-        <source>Path to image file</source>
-        <translation type="obsolete">படக் கோப்பிற்கான பாதை</translation>
-    </message>
-    <message>
-        <source>Scaling factor</source>
-        <translation type="obsolete">அளவிடுதல் காரணி</translation>
-    </message>
-    <message>
-        <source>Size (px):</source>
-        <translation type="obsolete">அளவு (px):</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="obsolete">சுழற்சி கோணம்</translation>
-    </message>
-    <message>
-        <source>Scale:</source>
-        <translation type="obsolete">அளவு:</translation>
-    </message>
-    <message>
-        <source>Size of image in pixels</source>
-        <translation type="obsolete">படத்தின் அளவு பிக்சல்களில்</translation>
-    </message>
-    <message>
-        <source>Width:</source>
-        <translation type="obsolete">அகலம்:</translation>
-    </message>
-    <message>
-        <source>Height of image</source>
-        <translation type="obsolete">படத்தின் உயரம்</translation>
-    </message>
-    <message>
-        <source>Select an image file</source>
-        <translation type="obsolete">படக் கோப்பைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.cpp" line="213"/>
+        <source>Preview: </source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -40637,151 +37449,9 @@ This recursively modifies all entities of the Block itself.</source>
         <translation>GUI மொழி:</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:large; font-weight:700;&quot;&gt;Welcome to LibreCAD&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Please choose the unit you want to use for new drawings and your preferred language for Ui and Command.&lt;br/&gt;&lt;/p&gt;&lt;p&gt;You can changes these settings later.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:large; font-weight:700;&quot;&gt;LibreCAD-க்கு வருக&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;புதிய வரைபடங்களுக்கு நீங்கள் பயன்படுத்த விரும்பும் அலகு மற்றும் UI மற்றும் கட்டளைகளுக்கான உங்கள் விருப்பமான மொழியைத் தேர்ந்தெடுக்கவும்.&lt;br/&gt;&lt;/p&gt;&lt;p&gt;இந்த அமைப்புகளை நீங்கள் பின்னர் மாற்றலாம்.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/main/qg_dlginitial.ui" line="187"/>
         <source>Command Language:</source>
         <translation>கட்டளை மொழி:</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgInsert</name>
-    <message>
-        <source>Insert</source>
-        <translation type="obsolete">செருகு</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">வடிவியல்</translation>
-    </message>
-    <message>
-        <source>Insertion point (y):</source>
-        <translation type="obsolete">செருகும் புள்ளி (y):</translation>
-    </message>
-    <message>
-        <source>Insertion point (x):</source>
-        <translation type="obsolete">செருகும் புள்ளி (x):</translation>
-    </message>
-    <message>
-        <source>Amount of rows for copies</source>
-        <translation type="obsolete">நகல்களுக்கான வரிசைகளின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="obsolete">சுழற்சி கோணம்</translation>
-    </message>
-    <message>
-        <source>Spacing between columns</source>
-        <translation type="obsolete">நிரல்களுக்கு இடையேயான இடைவெளி</translation>
-    </message>
-    <message>
-        <source>Scaling factor by X axis</source>
-        <translation type="obsolete">அச்சு X இல் அளவிடுதல் காரணி</translation>
-    </message>
-    <message>
-        <source>X coordinate of insertion point</source>
-        <translation type="obsolete">செருகும் புள்ளியின் X ஆயத்தொலைவு</translation>
-    </message>
-    <message>
-        <source>Spacing between rows</source>
-        <translation type="obsolete">வரிசைகளுக்கு இடையிலான இடைவெளி</translation>
-    </message>
-    <message>
-        <source>Amount of columns for copies</source>
-        <translation type="obsolete">நகல்களுக்கான நிரல்களின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>Scaling factor by Y axis</source>
-        <translation type="obsolete">அச்சு Y இல் அளவிடுதல் காரணி</translation>
-    </message>
-    <message>
-        <source>Scale Y:</source>
-        <translation type="obsolete">அச்சு Y:</translation>
-    </message>
-    <message>
-        <source>Rows:</source>
-        <translation type="obsolete">வரிசைகள்:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="obsolete">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Row Spacing:</source>
-        <translation type="obsolete">வரி இடைவெளி:</translation>
-    </message>
-    <message>
-        <source>Columns:</source>
-        <translation type="obsolete">நிரல்கள்:</translation>
-    </message>
-    <message>
-        <source>Scale X:</source>
-        <translation type="obsolete">அச்சு X:</translation>
-    </message>
-    <message>
-        <source>Column Spacing:</source>
-        <translation type="obsolete">நிரல் இடைவெளி:</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgLine</name>
-    <message>
-        <source>Line</source>
-        <translation type="obsolete">கோடு</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">வடிவியல்</translation>
-    </message>
-    <message>
-        <source>End point (x):</source>
-        <translation type="obsolete">இறுதி புள்ளி (x):</translation>
-    </message>
-    <message>
-        <source>Ending point X coordinate</source>
-        <translation type="obsolete">இறுதி புள்ளி X ஆயத்தொலைவு</translation>
-    </message>
-    <message>
-        <source>Ending point Y coordinate</source>
-        <translation type="obsolete">இறுதி புள்ளி Y ஆயத்தொலைவு</translation>
-    </message>
-    <message>
-        <source>End point (y):</source>
-        <translation type="obsolete">இறுதி புள்ளி (y):</translation>
-    </message>
-    <message>
-        <source>Start point (y):</source>
-        <translation type="obsolete">ஆரம்ப புள்ளி (y):</translation>
-    </message>
-    <message>
-        <source>Starting point Y coordinate</source>
-        <translation type="obsolete">ஆரம்ப புள்ளி Y ஆயத்தொலைவு</translation>
-    </message>
-    <message>
-        <source>Start point (x):</source>
-        <translation type="obsolete">ஆரம்ப புள்ளி (x):</translation>
-    </message>
-    <message>
-        <source>Starting point X coordinate</source>
-        <translation type="obsolete">ஆரம்ப புள்ளி X ஆயத்தொலைவு</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
     </message>
 </context>
 <context>
@@ -40952,10 +37622,6 @@ This recursively modifies all entities of the Block itself.</source>
         <translation>குறியீட்டைச் செருகவும்</translation>
     </message>
     <message>
-        <source>Symbol insertion</source>
-        <translation type="vanished">குறியீடு செருகல்</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="881"/>
         <source>Degree (°)</source>
         <translation>டிகிரி (°)</translation>
@@ -41004,10 +37670,6 @@ This recursively modifies all entities of the Block itself.</source>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="929"/>
         <source>Pound (£)</source>
         <translation>பவுண்டு (£)</translation>
-    </message>
-    <message>
-        <source>Yen (¥)</source>
-        <translation type="vanished">யென் (¥)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="872"/>
@@ -41122,7 +37784,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="1068"/>
         <source>[0700-074F] Syriac</source>
-        <translation>[0700-074F] சிரியா</translation>
+        <translation>[0700-074F] சிரியாக்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="1073"/>
@@ -41177,12 +37839,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="1123"/>
         <source>[0D80-0DFF] Sinhala</source>
-        <translation>[0D80-0DFF] சிங்கலம்</translation>
+        <translation>[0D80-0DFF] சிங்களம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="1128"/>
         <source>[0E00-0E7F] Thai</source>
-        <translation>[0E00-0E7F] தை</translation>
+        <translation>[0E00-0E7F] தாய்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="1133"/>
@@ -41417,7 +38079,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="1363"/>
         <source>[30A0-30FF] Katakana</source>
-        <translation>[30A0-30FF] கatakனா</translation>
+        <translation>[30A0-30FF] கட்டகனா</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="1368"/>
@@ -41643,115 +38305,6 @@ This recursively modifies all entities of the Block itself.</source>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.cpp" line="250"/>
         <source>Pen</source>
         <translation>பேனா</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgMirror</name>
-    <message>
-        <source>Mirroring Options</source>
-        <translation type="vanished">பிரதிபலிப்பு விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">நகல்களின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">மூலத்தை &amp;நீக்கு</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">மூலத்தை &amp;வைத்திரு</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">தற்போதைய &amp;பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">தற்போதைய &amp;அடுக்குப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgMove</name>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">நகல்களின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">மூலத்தை &amp;நீக்கு</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">மூலத்தை &amp;வைத்திரு</translation>
-    </message>
-    <message>
-        <source>&amp;Multiple Copies</source>
-        <translation type="vanished">&amp;பல நகல்கள்</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">தற்போதைய &amp;பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">தற்போதைய அடுக்கைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-    <message>
-        <source>Move/Copy Options</source>
-        <translation type="vanished">நகர்த்து/நகல் விருப்பங்கள்</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgMoveRotate</name>
-    <message>
-        <source>Move/Rotate Options</source>
-        <translation type="vanished">நகர்த்து/சுழற்று விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">நகல்களின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>&amp;Angle (a):</source>
-        <translation type="vanished">கோணம் (a):</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">தற்போதைய பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">தற்போதைய அடுக்கைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">அசல் நகலை நீக்கு</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">அசல் நகலை வைத்திரு</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">பல நகல்கள்</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-    <message>
-        <source>Ctrl+S</source>
-        <translation type="vanished">Ctrl+S</translation>
     </message>
 </context>
 <context>
@@ -42077,7 +38630,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1049"/>
         <source>&amp;Dimensions</source>
-        <translation>அளவுகள்</translation>
+        <translation>&amp;பரிமாணங்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="735"/>
@@ -42117,7 +38670,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="2007"/>
         <source>&amp;Splines and Lines</source>
-        <translation>வளைவுகள் மற்றும் கோடுகள்</translation>
+        <translation>&amp;ஸ்ப்லைன்கள் மற்றும் கோடுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="2013"/>
@@ -42150,12 +38703,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="791"/>
         <source>Use orthogonal grid</source>
-        <translation>செங்குத்து கட்டத்தைப் பயன்படுத்து</translation>
+        <translation>செங்கோணக் கட்டத்தைப் பயன்படுத்து</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="794"/>
         <source>Orthogonal Grid</source>
-        <translation>செங்குத்து கட்டம்</translation>
+        <translation>செங்கோணக் கட்டம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1220"/>
@@ -42165,7 +38718,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1289"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dimension Tick size. Set it to 0 will disable the dimension tick. Dimension arrow won&apos;t be drawn when dimension tick is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;அளவீட்டு அடையாளத்தின் அளவு. இதை 0 ஆக அமைத்தால், அளவீட்டு அடையாளம் முடக்கப்படும். அளவீட்டு அடையாளம் இயக்கப்பட்டிருந்தால், அளவீட்டு அம்பு வரையப்படாது.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;பரிமாண டிக் குறியின் அளவு. இதை 0 ஆக அமைத்தால், பரிமாண டிக் குறி முடக்கப்படும். பரிமாண டிக் குறி இயக்கப்பட்டிருந்தால், பரிமாண அம்பு வரையப்படாது.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1634"/>
@@ -42245,7 +38798,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="576"/>
         <source>Zero base angle relative to the current user coordinate system. Affects polar coordinates input, snap to angle. 0.0 is 3pm.</source>
-        <translation>தற்போதைய பயனர் ஒருங்கிணைப்பு அமைப்புக்கு ஏற்ப பூஜ்ஜிய அடிப்படை கோணம். இது துருவ ஆயத்தொலைவுகளின் உள்ளீடு மற்றும் கோணத்தில் ஸ்னாப் செய்வதை பாதிக்கிறது. 0.0 என்பது 3 மணி.</translation>
+        <translation>தற்போதைய பயனர் ஆயத்தொலைவு அமைப்புக்கு ஏற்ப பூஜ்ஜிய அடிப்படை கோணம். இது துருவ ஆயத்தொலைவுகளின் உள்ளீடு மற்றும் கோணத்தில் ஸ்னாப் செய்வதை பாதிக்கிறது. 0.0 என்பது 3 மணி.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="586"/>
@@ -42421,12 +38974,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1444"/>
         <source>Length to enlarge over dimension line</source>
-        <translation>அளவீட்டு கோட்டின் மேல் நீளத்தை பெரிதாக்கு</translation>
+        <translation>பரிமாணக் கோட்டின் மேல் நீளத்தை பெரிதாக்கு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1469"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dimension arrow size. &lt;a name=&quot;result_box&quot;/&gt;without effect when tick size &lt;a name=&quot;result_box&quot;/&gt;is other than 0&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;அளவீட்டு அம்புக்குறியின் அளவு. &lt;a name=&quot;result_box&quot;/&gt; குறி அளவு &lt;a name=&quot;result_box&quot;/&gt; 0 ஆக இல்லாவிட்டால், இது எந்த விளைவையும் ஏற்படுத்தாது&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;பரிமாண அம்புக்குறியின் அளவு. &lt;a name=&quot;result_box&quot;/&gt; குறி அளவு &lt;a name=&quot;result_box&quot;/&gt; 0 ஆக இல்லாவிட்டால், இது எந்த விளைவையும் ஏற்படுத்தாது&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1523"/>
@@ -42437,7 +38990,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1543"/>
         <source>Dimension lines, arrows &amp; ticks</source>
-        <translation>அளவீட்டு கோடுகள், அம்புக்குறிகள் &amp; குறிகள்</translation>
+        <translation>பரிமாணக் கோடுகள், அம்புக்குறிகள் &amp; குறிகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1550"/>
@@ -42457,7 +39010,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1587"/>
         <source>Offset:</source>
-        <translation>இடைவெளி:</translation>
+        <translation>விலகல்:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1600"/>
@@ -42467,7 +39020,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1619"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignment &lt;a name=&quot;result_box&quot;/&gt;relative to the dimension line.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;அளவீட்டு கோட்டிற்கு ஏற்ப உரையின் சீரமைப்பு.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;பரிமாணக் கோட்டிற்கு ஏற்ப உரையின் சீரமைப்பு.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1629"/>
@@ -42477,7 +39030,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1675"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Offset from origin point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ஆரம்ப புள்ளியிலிருந்து இடைவெளி.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;தொடக்கப் புள்ளியிலிருந்து விலகல்.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1707"/>
@@ -42497,7 +39050,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1798"/>
         <source>Dimensions</source>
-        <translation>அளவுகள்</translation>
+        <translation>பரிமாணங்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1810"/>
@@ -42527,7 +39080,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1877"/>
         <source>Marks style as active one. Active style will be used during creation of dimensions.</source>
-        <translation>இந்த பாணியை செயலில் உள்ளதாகக் குறிக்கிறது. அளவுகளை உருவாக்கும்போது செயலில் உள்ள பாணி பயன்படுத்தப்படும்.</translation>
+        <translation>இந்த பாணியை செயலில் உள்ளதாகக் குறிக்கிறது. பரிமாணங்களை உருவாக்கும்போது செயலில் உள்ள பாணி பயன்படுத்தப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1904"/>
@@ -42584,7 +39137,7 @@ This recursively modifies all entities of the Block itself.</source>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="2091"/>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="2125"/>
         <source>Round</source>
-        <translation>வட்டம்</translation>
+        <translation>வட்டமான</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="2101"/>
@@ -42599,7 +39152,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="2116"/>
         <source>Mode of lines joining in polylines or paths</source>
-        <translation>பல கோடுகள் அல்லது பாதைகளில் கோடுகள் இணைக்கப்படும் முறை</translation>
+        <translation>பாலிலைன்கள் அல்லது பாதைகளில் கோடுகள் இணைக்கப்படும் முறை</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="2135"/>
@@ -42942,7 +39495,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5966"/>
         <source>Hatch Patterns:</source>
-        <translation>ஹாட்ச் வடிவங்கள்:</translation>
+        <translation>ஹேட்ச் வடிவங்கள்:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5990"/>
@@ -43090,12 +39643,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6307"/>
         <source>Line length:</source>
-        <translation>வரி நீளம்:</translation>
+        <translation>கோட்டின் நீளம்:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5147"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Temporarily toggle free snapping when the spacebar is pressed and the command window is activated&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;விண்வெளிப் பட்டனை அழுத்தும்போதும், கட்டளை சாளரம் செயல்படுத்தப்படும்போதும் தற்காலிகமாக இலவச ஸ்னாப்பிங்கை இயக்கவும்&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;இடைவெளி விசை அழுத்தப்பட்டு கட்டளை சாளரம் செயலில் இருக்கும்போது கட்டற்ற ஸ்னாப்பிங்கைத் தற்காலிகமாக மாற்று&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5277"/>
@@ -43110,7 +39663,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5205"/>
         <source>Orthogonal Grid</source>
-        <translation>செங்குத்து கட்டம்</translation>
+        <translation>செங்கோணக் கட்டம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5287"/>
@@ -43188,7 +39741,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6221"/>
         <source>If selected, the angle of the line interpolation segment is calculated to ensure that resulting sagitta (height of arc segment) is less than specified.</source>
-        <translation>தேர்ந்தெடுக்கப்பட்டால், கோடு இடைச்செருகல் பிரிவின் கோணம் கணக்கிடப்பட்டு, இதன் விளைவாக வரும் சாகிட்டா (வில் பிரிவின் உயரம்) குறிப்பிட்ட அளவை விட குறைவாக இருப்பதை உறுதி செய்கிறது.</translation>
+        <translation>தேர்ந்தெடுக்கப்பட்டால், கோடு இடைச்செருகல் பிரிவின் கோணம் கணக்கிடப்பட்டு, இதன் விளைவாக வரும் சாகிட்டா (வளைவுப் பிரிவின் உயரம்) குறிப்பிட்ட அளவை விட குறைவாக இருப்பதை உறுதி செய்கிறது.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6288"/>
@@ -43303,7 +39856,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5636"/>
         <source>Layout</source>
-        <translation>அமைப்பு</translation>
+        <translation>தளவமைப்பு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5652"/>
@@ -43318,7 +39871,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1810"/>
         <source>Hide cursor when snapping</source>
-        <translation>இணைக்கும்போது கர்சரை மறை</translation>
+        <translation>ஸ்னாப் செய்யும்போது கர்சரை மறை</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5739"/>
@@ -43397,7 +39950,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.cpp" line="1329"/>
         <source>Select Hatch Patterns Folder</source>
-        <translation>ஹாட்ச் பேட்டர்ன்கள் கோப்புறையைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>ஹேட்ச் பேட்டர்ன்கள் கோப்புறையைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.cpp" line="1336"/>
@@ -43422,7 +39975,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4753"/>
         <source>N&amp;umber of preview entities:</source>
-        <translation>முன்னோட்டக் கூறுகளின் எண்ணிக்கை:</translation>
+        <translation>&amp;முன்னோட்டப் பொருள்களின் எண்ணிக்கை:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5473"/>
@@ -43462,17 +40015,17 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1571"/>
         <source>Snap</source>
-        <translation>இணைப்பு</translation>
+        <translation>ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1606"/>
         <source>If checked, snap indicator will be shown</source>
-        <translation>சரிபார்க்கப்பட்டால், இணைப்பு காட்டி காட்டப்படும்</translation>
+        <translation>சரிபார்க்கப்பட்டால், ஸ்னாப் காட்டி காட்டப்படும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1766"/>
         <source>Type of snap lines indicator</source>
-        <translation>இணைப்பு கோடுகளின் காட்டி வகை</translation>
+        <translation>ஸ்னாப் கோடுகளின் காட்டி வகை</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1773"/>
@@ -43493,12 +40046,12 @@ This recursively modifies all entities of the Block itself.</source>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1609"/>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1619"/>
         <source>Snap Indicator lines</source>
-        <translation>இணைப்பு காட்டி கோடுகள்</translation>
+        <translation>ஸ்னாப் காட்டி கோடுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1583"/>
         <source>Color for snap lines indicator</source>
-        <translation>இணைப்பு கோடுகளின் காட்டி நிறம்</translation>
+        <translation>ஸ்னாப் கோடுகளின் காட்டி நிறம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="280"/>
@@ -43672,27 +40225,27 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="745"/>
         <source>Entity Handle</source>
-        <translation>உருவக் கைப்பிடி</translation>
+        <translation>பொருள் கைப்பிடி</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="888"/>
         <source>Size of square that is highlights entities reference points (endpoints etc.)</source>
-        <translation>உருவின் குறிப்பு புள்ளிகளை (முனைகள் போன்றவை) எடுத்துக்காட்டும் சதுரத்தின் அளவு.</translation>
+        <translation>பொருளின் குறிப்பு புள்ளிகளை (முனைகள் போன்றவை) எடுத்துக்காட்டும் சதுரத்தின் அளவு.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="809"/>
         <source>Color of end handle for entity</source>
-        <translation>உருவின் முனை கைப்பிடியின் நிறம்.</translation>
+        <translation>பொருளின் முனை கைப்பிடியின் நிறம்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="771"/>
         <source>Color for start handle of entity</source>
-        <translation>உருவத்தின் தொடக்க கைப்பிடிக்கான நிறம்</translation>
+        <translation>பொருளின் தொடக்க கைப்பிடிக்கான நிறம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="854"/>
         <source>Color of non-endpoint handle of entity</source>
-        <translation>உருவத்தின் முனை அல்லாத கைப்பிடிக்கான நிறம்</translation>
+        <translation>பொருளின் முனை அல்லாத கைப்பிடிக்கான நிறம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="847"/>
@@ -43702,12 +40255,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="933"/>
         <source>If enabled, entity handles are highlighted on hover (requires &quot;highlight entities on hover&quot; to be enabled)</source>
-        <translation>இது இயக்கப்பட்டிருந்தால், உருவத்தின் கைப்பிடிகள் சுட்டியில் வைக்கும்போது சிறப்பித்துக் காட்டப்படும் (&quot;சுட்டியில் வைக்கும்போது உருவங்களை சிறப்பித்துக் காட்டு&quot; விருப்பம் இயக்கப்பட்டிருக்க வேண்டும்)</translation>
+        <translation>இது இயக்கப்பட்டிருந்தால், பொருளின் கைப்பிடிகள் சுட்டியில் வைக்கும்போது சிறப்பித்துக் காட்டப்படும் (&quot;சுட்டியில் வைக்கும்போது பொருள்களை சிறப்பித்துக் காட்டு&quot; விருப்பம் இயக்கப்பட்டிருக்க வேண்டும்)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="939"/>
         <source>Show entity handles on mouse hover</source>
-        <translation>சுட்டியில் வைக்கும்போது உருவத்தின் கைப்பிடிகளைக் காட்டு</translation>
+        <translation>சுட்டியில் வைக்கும்போது பொருளின் கைப்பிடிகளைக் காட்டு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="268"/>
@@ -43891,19 +40444,19 @@ This recursively modifies all entities of the Block itself.</source>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1284"/>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1388"/>
         <source>Line Type: </source>
-        <translation>வரி வகை:</translation>
+        <translation>கோட்டு வகை: </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1291"/>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1395"/>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1543"/>
         <source>Line Width:</source>
-        <translation>வரி அகலம்:</translation>
+        <translation>கோட்டு அகலம்:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1298"/>
         <source>Color for Meta Grid lines if grid drawn by points</source>
-        <translation>புள்ளிகளால் வரையப்பட்ட கட்டத்தில் உள்ள மெட்டா கட்ட வரிகளுக்கான நிறம்</translation>
+        <translation>புள்ளிகளால் வரையப்பட்ட கட்டத்தில் உள்ள மெட்டா கட்டக் கோடுகளுக்கான நிறம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1316"/>
@@ -43914,32 +40467,32 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1353"/>
         <source>Lines Grid</source>
-        <translation>வரிக் கட்டம்</translation>
+        <translation>கோட்டுக் கட்டம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1462"/>
         <source>Width of grid lines</source>
-        <translation>கட்ட வரிகளின் அகலம்</translation>
+        <translation>கட்டக் கோடுகளின் அகலம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1478"/>
         <source>Line type for grid lines</source>
-        <translation>கட்ட வரிகளுக்கான வரி வகை</translation>
+        <translation>கட்டக் கோடுகளுக்கான கோட்டு வகை</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1485"/>
         <source>Color for grid lines</source>
-        <translation>கட்ட வரிகளுக்கான நிறம்</translation>
+        <translation>கட்டக் கோடுகளுக்கான நிறம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1365"/>
         <source>Type of Meta Grid lines if grid is drawn by lines</source>
-        <translation>வரிகளால் வரையப்பட்ட கட்டத்தில் உள்ள மெட்டா கட்ட வரிகளின் வகை</translation>
+        <translation>கோடுகளால் வரையப்பட்ட கட்டத்தில் உள்ள மெட்டா கட்டக் கோடுகளின் வகை</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1372"/>
         <source>Width of Meta Grid lines if grid is drawn by lines</source>
-        <translation>வரிகளால் வரையப்பட்ட கட்டத்தில் உள்ள மெட்டா கட்ட வரிகளின் அகலம்</translation>
+        <translation>கோடுகளால் வரையப்பட்ட கட்டத்தில் உள்ள மெட்டா கட்டக் கோடுகளின் அகலம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1402"/>
@@ -44098,7 +40651,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1036"/>
         <source>Lines</source>
-        <translation>வரிகள்</translation>
+        <translation>கோடுகள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="982"/>
@@ -44277,12 +40830,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6401"/>
         <source>Arc Radius:</source>
-        <translation>வில் ஆரம்:</translation>
+        <translation>வளைவு ஆரம்:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6346"/>
         <source>If screen radius of arc is less than value, arc is drawn as point</source>
-        <translation>வில்லை திரை ஆரம், இந்த மதிப்பை விட குறைவாக இருந்தால், வில் ஒரு புள்ளியாக வரையப்படும்.</translation>
+        <translation>வளைவின் திரை ஆரம் இந்த மதிப்பை விட குறைவாக இருந்தால், வளைவு ஒரு புள்ளியாக வரையப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6408"/>
@@ -44388,12 +40941,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1827"/>
         <source>If checked, &quot;Snap To Grid&quot; is ignored if grid is not drawn.</source>
-        <translation>இந்த பெட்டி சரிபார்க்கப்பட்டால், கட்டம் வரையப்படாவிட்டால், &quot;கட்டத்திற்குப் பொருத்து&quot; அம்சம் புறக்கணிக்கப்படும்.</translation>
+        <translation>இந்த பெட்டி சரிபார்க்கப்பட்டால், கட்டம் வரையப்படாவிட்டால், &quot;கட்டத்திற்கு ஸ்னாப்&quot; அம்சம் புறக்கணிக்கப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1830"/>
         <source>Ignore &quot;Snap to Grid&quot; if grid is not drawn</source>
-        <translation>கட்டம் வரையப்படாவிட்டால், &quot;கட்டத்திற்குப் பொருத்து&quot; அம்சத்தை புறக்கணிக்கவும்</translation>
+        <translation>கட்டம் வரையப்படாவிட்டால், &quot;கட்டத்திற்கு ஸ்னாப்&quot; அம்சத்தை புறக்கணிக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3114"/>
@@ -44428,7 +40981,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2755"/>
         <source>Show properties for entity that is edited by handles</source>
-        <translation>கையாளுதல்களால் திருத்தப்படும் பொருளின் பண்புகளைக் காட்டு.</translation>
+        <translation>கைப்பிடிகளால் திருத்தப்படும் பொருளின் பண்புகளைக் காட்டு.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2765"/>
@@ -44669,18 +41222,18 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3529"/>
         <source>Font that should be used for drawing name of axis in coordinate system zero.</source>
-        <translation>ஒருங்கிணைப்பு அமைப்பின் பூஜ்ஜியத்தில் அச்சின் பெயரை வரைவதற்கு பயன்படுத்தப்பட வேண்டிய எழுத்துரு.</translation>
+        <translation>ஆயத்தொலைவு அமைப்பின் பூஜ்ஜியத்தில் அச்சின் பெயரை வரைவதற்கு பயன்படுத்தப்பட வேண்டிய எழுத்துரு.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="716"/>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3552"/>
         <source>Font size that should be used for drawing name of axis in coordinate system zero.</source>
-        <translation>ஒருங்கிணைப்பு அமைப்பின் பூஜ்ஜியத்தில் அச்சின் பெயரை வரைவதற்கு பயன்படுத்தப்பட வேண்டிய எழுத்துரு அளவு.</translation>
+        <translation>ஆயத்தொலைவு அமைப்பின் பூஜ்ஜியத்தில் அச்சின் பெயரை வரைவதற்கு பயன்படுத்தப்பட வேண்டிய எழுத்துரு அளவு.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3588"/>
         <source>If selected, marker for coodinate system will be shown in zero point of current user coordinates system. </source>
-        <translation>தேர்ந்தெடுக்கப்பட்டால், தற்போதைய பயனர் ஒருங்கிணைப்பு அமைப்பின் பூஜ்ஜிய புள்ளியில் ஒருங்கிணைப்பு அமைப்புக்கான குறிப்பான் காட்டப்படும்.</translation>
+        <translation>தேர்ந்தெடுக்கப்பட்டால், தற்போதைய பயனர் ஆயத்தொலைவு அமைப்பின் பூஜ்ஜிய புள்ளியில் ஆயத்தொலைவு அமைப்புக்கான குறிப்பான் காட்டப்படும். </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="675"/>
@@ -44700,7 +41253,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3509"/>
         <source>Coordinates Zero Marker</source>
-        <translation>ஒருங்கிணைப்பு பூஜ்ஜிய குறிப்பான்.</translation>
+        <translation>ஆயத்தொலைவு பூஜ்ஜிய குறிப்பான்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3522"/>
@@ -44710,12 +41263,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3536"/>
         <source>Size of axis of coordinate system&apos;s zero marker</source>
-        <translation>ஒருங்கிணைப்பு அமைப்பின் பூஜ்ஜிய குறிப்பானின் அச்சின் அளவு.</translation>
+        <translation>ஆயத்தொலைவு அமைப்பின் பூஜ்ஜிய குறிப்பானின் அச்சின் அளவு.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3578"/>
         <source>If selected and view is in user coordinate system, the marker for coodinate system will be shown in zero point of world coordinates system. </source>
-        <translation>தேர்ந்தெடுக்கப்பட்டால் மற்றும் காட்சி பயனர் ஒருங்கிணைப்பு அமைப்பில் இருந்தால், ஒருங்கிணைப்பு அமைப்புக்கான குறிப்பான் உலக ஒருங்கிணைப்பு அமைப்பின் பூஜ்ஜிய புள்ளியில் காட்டப்படும்.</translation>
+        <translation>தேர்ந்தெடுக்கப்பட்டால் மற்றும் காட்சி பயனர் ஆயத்தொலைவு அமைப்பில் இருந்தால், ஆயத்தொலைவு அமைப்புக்கான குறிப்பான் உலக ஆயத்தொலைவு அமைப்பின் பூஜ்ஜிய புள்ளியில் காட்டப்படும். </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3581"/>
@@ -44735,7 +41288,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3147"/>
         <source>Coordinate System</source>
-        <translation>ஒருங்கிணைப்பு அமைப்பு</translation>
+        <translation>ஆயத்தொலைவு அமைப்பு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3171"/>
@@ -44766,10 +41319,6 @@ This recursively modifies all entities of the Block itself.</source>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3601"/>
         <source>Relative Zero Marker</source>
         <translation>ஒப்பீட்டு பூஜ்ஜிய குறிப்பான்</translation>
-    </message>
-    <message>
-        <source>Behavior</source>
-        <translation type="vanished">நடத்தை</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1021"/>
@@ -44804,7 +41353,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1905"/>
         <source>Snap on Entity &quot;Free snap&quot; distance switch:</source>
-        <translation>எண்டிட்டி ஸ்னாப்பில் &quot;இலவச ஸ்னாப்&quot; தூர சுவிட்ச்:</translation>
+        <translation>பொருள் ஸ்னாப்பில் &quot;கட்டற்ற ஸ்னாப்&quot; தூர சுவிட்ச்:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1912"/>
@@ -44855,7 +41404,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3206"/>
         <source>If enabled, angles basis marker will be shown in the orign of coordinates system</source>
-        <translation>இது இயக்கப்பட்டிருந்தால், கோண அடிப்படை குறிப்பான் ஒருங்கிணைப்பு அமைப்பின் தோற்றத்தில் காட்டப்படும்.</translation>
+        <translation>இது இயக்கப்பட்டிருந்தால், கோண அடிப்படை குறிப்பான் ஆயத்தொலைவு அமைப்பின் ஆதிப்புள்ளியில் காட்டப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3256"/>
@@ -44913,6 +41462,16 @@ This recursively modifies all entities of the Block itself.</source>
         <translation>ஒவ்வொரு பொருளுக்கும் தனி மெனு</translation>
     </message>
     <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
+        <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
+        <source>Show drawing extents on scrollbars</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="376"/>
         <source>Overlay selection box boundary line type (normal mode)</source>
         <translation type="unfinished"></translation>
@@ -44945,6 +41504,26 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2034"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
+        <source>If selected, toolbar angle snap only snaps when the cursor is near the configured angle step.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2060"/>
+        <source>Soft Angle Snap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
+        <source>Soft Snap sensitivity:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2074"/>
+        <source>Maximum angular distance from the angle step before toolbar angle snap is applied.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -45260,38 +41839,6 @@ This recursively modifies all entities of the Block itself.</source>
         <translation>வரைபடங்களை தானாக சேமி</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4935"/>
-        <source>#</source>
-        <translation>#</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4940"/>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5009"/>
-        <source>~</source>
-        <translation>~</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4945"/>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5019"/>
-        <source>_</source>
-        <translation>QG_DlgOptionsGeneral</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4950"/>
-        <source>__</source>
-        <translation>QG_DlgOptionsGeneral</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4955"/>
-        <source>lcauto_</source>
-        <translation>தானாக மொழி அமைத்தல்</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4960"/>
-        <source>autosaved_</source>
-        <translation>தானாக சேமிக்கப்பட்டது</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4984"/>
         <source>Auto-save file name prefix:</source>
         <translation>தானாக சேமிக்கும் கோப்பு பெயர் முன்னொட்டு:</translation>
@@ -45302,34 +41849,9 @@ This recursively modifies all entities of the Block itself.</source>
         <translation>காப்பு கோப்பு பெயர் பின்னோட்டு:</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5014"/>
-        <source>$$</source>
-        <translation>$$</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5024"/>
-        <source>_backup</source>
-        <translation>_காப்பு</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5029"/>
-        <source>_bak</source>
-        <translation>_bak</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5034"/>
-        <source>.bak</source>
-        <translation>.bak</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5039"/>
-        <source>.backup</source>
-        <translation>.backup</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5044"/>
-        <source>.lcb</source>
-        <translation>.lcb</translation>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
+        <source>Hide backup and autosave files</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
@@ -45374,6 +41896,71 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5556"/>
         <source>Promote command in Cmd widget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
+        <source>Draw Fast Defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5641"/>
+        <source>Opening marker depth:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
+        <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>
+        <source>Window offset width:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5677"/>
+        <source>Distance between the wall line and the inner window line in Draw Fast window mode (&apos;w&apos; / &apos;window&apos; command).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5699"/>
+        <source>Door thickness:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5706"/>
+        <source>Thickness of the door slab in Draw Fast door mode. Set to 0 for a single-line door leaf.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5728"/>
+        <source>Door swing angle:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5735"/>
+        <source>Arc sweep angle for the door swing in Draw Fast door mode. 90 degrees draws a quarter-circle; 45 degrees draws a shallower arc.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5752"/>
+        <source>Door design:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5759"/>
+        <source>Door symbol style. &apos;Swing only&apos; draws the leaf and arc. &apos;Swing with opening line&apos; also draws a straight line across the full door opening.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5763"/>
+        <source>Swing only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5768"/>
+        <source>Swing with opening line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -45559,7 +42146,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6263"/>
         <source>Maximal distance betwen arc and segment interpolation line</source>
-        <translation>வில் மற்றும் பிரிவு இடைச்செருகல் கோட்டிற்கு இடையே உள்ள அதிகபட்ச தூரம்</translation>
+        <translation>வளைவு மற்றும் பிரிவு இடைச்செருகல் கோட்டிற்கு இடையே உள்ள அதிகபட்ச தூரம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6291"/>
@@ -45569,12 +42156,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2996"/>
         <source>If set and user coordinate system is active, absolute coodinate in world coordinate system will be also shown.</source>
-        <translation>இது அமைக்கப்பட்டிருந்தால் மற்றும் பயனர் ஒருங்கிணைப்பு அமைப்பு செயல்படும்போது, உலக ஒருங்கிணைப்பு அமைப்பில் உள்ள முழுமையான ஒருங்கிணைப்பும் காட்டப்படும்.</translation>
+        <translation>இது அமைக்கப்பட்டிருந்தால் மற்றும் பயனர் ஆயத்தொலைவு அமைப்பு செயல்படும்போது, உலக ஆயத்தொலைவு அமைப்பில் உள்ள முழுமையான ஆயத்தொலைவும் காட்டப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3002"/>
         <source>Show world coordinates if in user coordinate system</source>
-        <translation>பயனர் ஒருங்கிணைப்பு அமைப்பில் இருக்கும்போது உலக ஒருங்கிணைப்புகளைக் காட்டவும்</translation>
+        <translation>பயனர் ஆயத்தொலைவு அமைப்பில் இருக்கும்போது உலக ஆயத்தொலைவுகளைக் காட்டவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5480"/>
@@ -45604,7 +42191,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5221"/>
         <source>Zero base angle relative to the current user coordinate system. Affects polar coordinates input, snap to angle. 0.0 is 3pm.</source>
-        <translation>தற்போதைய பயனர் ஒருங்கிணைப்பு அமைப்புக்கு ஏற்ப பூஜ்ஜிய அடிப்படை கோணம். இது துருவ ஆயத்தொலை உள்ளீடு மற்றும் கோணத்தில் ஸ்னாப் செய்வதை பாதிக்கிறது. 0.0 என்பது பிற்பகல் 3 மணி.</translation>
+        <translation>தற்போதைய பயனர் ஆயத்தொலைவு அமைப்புக்கு ஏற்ப பூஜ்ஜிய அடிப்படை கோணம். இது துருவ ஆயத்தொலை உள்ளீடு மற்றும் கோணத்தில் ஸ்னாப் செய்வதை பாதிக்கிறது. 0.0 என்பது பிற்பகல் 3 மணி.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5260"/>
@@ -45638,7 +42225,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5633"/>
         <source>Restores program geometry/layout to original state</source>
-        <translation>நிரலின் வடிவியல்/அமைப்பு அதன் அசல் நிலைக்கு மீட்டமைக்கப்படுகிறது</translation>
+        <translation>நிரலின் வடிவியல்/தளவமைப்பு அதன் அசல் நிலைக்கு மீட்டமைக்கப்படுகிறது</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5649"/>
@@ -45674,7 +42261,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5150"/>
         <source>Toggle free snap mode when SPACE BAR is pressed</source>
-        <translation>விசைப்பலகையில் உள்ள SPACE BAR அழுத்தப்படும்போது, ​​இலவச ஸ்னாப் பயன்முறையை இயக்கவும்</translation>
+        <translation>விசைப்பலகையில் உள்ள SPACE BAR அழுத்தப்படும்போது, கட்டற்ற ஸ்னாப் பயன்முறையை மாற்றவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5068"/>
@@ -45816,235 +42403,6 @@ so default step value required for baking</source>
         <location filename="../src/ui/dialogs/file/export/makercam/qg_dlgoptionsmakercam.cpp" line="45"/>
         <source>Whether to export points</source>
         <translation>புள்ளிகளை ஏற்றுமதி செய்ய வேண்டுமா?</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgOptionsVariables</name>
-    <message>
-        <source>Code</source>
-        <translation type="obsolete">குறியீடு</translation>
-    </message>
-    <message>
-        <source>Value</source>
-        <translation type="obsolete">மதிப்பு</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="obsolete">ரத்து செய்</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgPoint</name>
-    <message>
-        <source>Point</source>
-        <translation type="obsolete">புள்ளி</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">வடிவியல்</translation>
-    </message>
-    <message>
-        <source>Position (y):</source>
-        <translation type="obsolete">நிலை (y):</translation>
-    </message>
-    <message>
-        <source>Position of point by Y coordinate</source>
-        <translation type="obsolete">Y ஆயத்தொலைவு மூலம் புள்ளியின் நிலை</translation>
-    </message>
-    <message>
-        <source>Position (x):</source>
-        <translation type="obsolete">நிலை (x):</translation>
-    </message>
-    <message>
-        <source>Position of point by X coordinate</source>
-        <translation type="obsolete">X ஆயத்தொலைவு மூலம் புள்ளியின் நிலை</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgPolyline</name>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">வடிவியல்</translation>
-    </message>
-    <message>
-        <source>Defines whether polyline is closed contour</source>
-        <translation type="obsolete">பாலிலைன் ஒரு மூடிய கோடாக இருக்கிறதா என்பதை வரையறுக்கிறது</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgRotate</name>
-    <message>
-        <source>Rotation Options</source>
-        <translation type="vanished">சுழற்சி விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">நகல்களின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">அசல் நகலை நீக்கு</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">அசல் நகலை வைத்துக்கொள்</translation>
-    </message>
-    <message>
-        <source>&amp;Multiple Copies:</source>
-        <translation type="vanished">பல நகல்கள்:</translation>
-    </message>
-    <message>
-        <source>&amp;Angle (a):</source>
-        <translation type="vanished">கோணம் (a):</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">தற்போதைய பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">தற்போதைய அடுக்கைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgRotate2</name>
-    <message>
-        <source>Rotate Two Options</source>
-        <translation type="vanished">இரண்டு விருப்பங்களை சுழற்று</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">நகல்களின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">&amp;அசல் நகலை நீக்கு</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">&amp;அசல் நகலை வைத்துக்கொள்</translation>
-    </message>
-    <message>
-        <source>&amp;Multiple Copies</source>
-        <translation type="vanished">&amp;பல நகல்கள்</translation>
-    </message>
-    <message>
-        <source>Angle (&amp;a):</source>
-        <translation type="vanished">கோணம் (&amp;a):</translation>
-    </message>
-    <message>
-        <source>Angle (&amp;b):</source>
-        <translation type="vanished">கோணம் (&amp;b):</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">தற்போதைய &amp;பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">தற்போதைய &amp;அடுக்குப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgScale</name>
-    <message>
-        <source>Scaling Options</source>
-        <translation type="vanished">அளவிடுதல் விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">நகல்களின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">தற்போதைய &amp;பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">தற்போதைய &amp;அடுக்குப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Find the scaling ratios around the center by a reference point and a target point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;மையத்தைச் சுற்றி ஒரு குறிப்புப் புள்ளி மற்றும் இலக்கு புள்ளியைப் பயன்படுத்தி அளவிடுதல் விகிதங்களைக் கண்டறியவும்.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">&amp;அசல் நகலை நீக்கு</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">&amp;அசல் நகலை வைத்துக்கொள்</translation>
-    </message>
-    <message>
-        <source>&amp;Multiple Copies</source>
-        <translation type="vanished">&amp;பல நகல்கள்</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-    <message>
-        <source>Scale by the same factor at both x- and y- directions</source>
-        <translation type="vanished">x மற்றும் y திசைகளில் ஒரே காரணியைப் பயன்படுத்தி அளவிடு</translation>
-    </message>
-    <message>
-        <source>Isotropic Scaling</source>
-        <translation type="vanished">சமச்சீர் அளவிடுதல்</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="vanished">X</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="vanished">Y</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgSpline</name>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">அடுக்கு:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">வடிவியல்</translation>
-    </message>
-    <message>
-        <source>Defines whether spline defines closed contour</source>
-        <translation type="obsolete">ஸ்ப்லைன் ஒரு மூடிய வடிவத்தை வரையறுக்கிறதா என்பதை இது வரையறுக்கிறது</translation>
-    </message>
-    <message>
-        <source>Degree used to approximate spline</source>
-        <translation type="obsolete">ஸ்ப்லைனை தோராயமாக்கப் பயன்படுத்தப்படும் அளவு</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">பேனா</translation>
     </message>
 </context>
 <context>
@@ -46195,10 +42553,6 @@ so default step value required for baking</source>
         <translation>பவுண்டு (£)</translation>
     </message>
     <message>
-        <source>Yen (¥)</source>
-        <translation type="vanished">யென் (¥)</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="1007"/>
         <source>Times (×)</source>
         <translation>பெருக்கல் (×)</translation>
@@ -46239,13 +42593,29 @@ so default step value required for baking</source>
         <translation>உள்ளிட வேண்டிய உரை</translation>
     </message>
     <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="151"/>
+        <source>Text Direction</source>
+        <translation type="unfinished">உரை திசை</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="155"/>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="161"/>
+        <source>Left to Right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="166"/>
+        <source>Right to Left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="197"/>
         <source>Layer of text</source>
         <translation>உரையின் அடுக்கு</translation>
-    </message>
-    <message>
-        <source>Obligue of text</source>
-        <translation type="vanished">உரையின் சாய்வு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="261"/>
@@ -46355,7 +42725,7 @@ so default step value required for baking</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="1110"/>
         <source>[0700-074F] Syriac</source>
-        <translation>[0700-074F] சிரியா</translation>
+        <translation>[0700-074F] சிரியாக்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="1115"/>
@@ -46410,12 +42780,12 @@ so default step value required for baking</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="1165"/>
         <source>[0D80-0DFF] Sinhala</source>
-        <translation>[0D80-0DFF] சிங்கலம்</translation>
+        <translation>[0D80-0DFF] சிங்களம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="1170"/>
         <source>[0E00-0E7F] Thai</source>
-        <translation>[0E00-0E7F] தை</translation>
+        <translation>[0E00-0E7F] தாய்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="1175"/>
@@ -46650,7 +43020,7 @@ so default step value required for baking</source>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="1405"/>
         <source>[30A0-30FF] Katakana</source>
-        <translation>[30A0-30FF] கatakana</translation>
+        <translation>[30A0-30FF] கட்டகனா</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="1410"/>
@@ -46853,10 +43223,6 @@ so default step value required for baking</source>
         <translation>கோணம்:</translation>
     </message>
     <message>
-        <source>Oblique:</source>
-        <translation type="vanished">சாய்வு:</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="317"/>
         <source>Width factor:</source>
         <translation>அகல காரணி:</translation>
@@ -46971,6 +43337,21 @@ so default step value required for baking</source>
         <translation>வரைபட பரிமாற்றம் DXF 2007 %1</translation>
     </message>
     <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="148"/>
+        <source>Drawing Exchange DXF 2018 %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="149"/>
+        <source>Drawing Exchange DXF 2013 %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="150"/>
+        <source>Drawing Exchange DXF 2010 %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="134"/>
         <source>Drawing Exchange DXF 2004 %1</source>
         <translation>வரைபட பரிமாற்றம் DXF 2004 %1</translation>
@@ -46979,6 +43360,11 @@ so default step value required for baking</source>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="136"/>
         <source>Drawing Exchange DXF R14 %1</source>
         <translation>வரைபட பரிமாற்றம் DXF R14 %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="164"/>
+        <source>ESRI Shapefile %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="149"/>
@@ -47011,6 +43397,101 @@ so default step value required for baking</source>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="248"/>
         <source>Untitled</source>
         <translation>பெயரிடப்படாதது</translation>
+    </message>
+</context>
+<context>
+    <name>QG_GraphicView</name>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1352"/>
+        <source>View X %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1353"/>
+        <source>View Y %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1358"/>
+        <source>The drawing is empty · %1</source>
+        <comment>scrollbar tooltip: %1 is the view&apos;s range</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1365"/>
+        <source>Drawing X %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1366"/>
+        <source>Drawing Y %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1372"/>
+        <source>less than 0.1 view widths</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1372"/>
+        <source>less than 0.1 view heights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1376"/>
+        <source>≈%1 view widths</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1376"/>
+        <source>≈%1 view heights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1381"/>
+        <source>view spans the drawing&apos;s X range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1381"/>
+        <source>view spans the drawing&apos;s Y range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1384"/>
+        <source>drawing&apos;s X range is in view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1384"/>
+        <source>drawing&apos;s Y range is in view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1388"/>
+        <source>drawing&apos;s X range is %1 to the left (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1389"/>
+        <source>drawing&apos;s Y range is %1 down (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1394"/>
+        <source>drawing&apos;s X range is %1 to the right (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1395"/>
+        <source>drawing&apos;s Y range is %1 up (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1399"/>
+        <source>%1 · %2 · %3</source>
+        <comment>scrollbar tooltip: the drawing&apos;s range, the view&apos;s range, where the drawing is</comment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -47225,6 +43706,26 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="98"/>
+        <source>Hidden</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="99"/>
+        <source>Hidden (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="100"/>
+        <source>Hidden (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="101"/>
+        <source>Hidden (large)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="98"/>
         <source>Dash Dot</source>
         <translation>கோடு-புள்ளி</translation>
     </message>
@@ -47267,6 +43768,26 @@ The contents of a Construction Layer should not appear in printout.</source>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="109"/>
         <source>Center (large)</source>
         <translation>மையம் (பெரியது)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="114"/>
+        <source>Phantom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="115"/>
+        <source>Phantom (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="116"/>
+        <source>Phantom (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="117"/>
+        <source>Phantom (large)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="110"/>
@@ -47370,21 +43891,6 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
-    <name>QG_PrintPreviewOptions</name>
-    <message>
-        <source>Invalid scale provided</source>
-        <translation type="vanished">தவறான அளவு வழங்கப்பட்டது</translation>
-    </message>
-    <message>
-        <source>Paper scale factor larger than max print ratio</source>
-        <translation type="vanished">அதிகபட்ச அச்சிடும் விகிதத்தை விட பெரிய காகித அளவு காரணி</translation>
-    </message>
-    <message>
-        <source>Paper scale factor smaller than min print ratio</source>
-        <translation type="vanished">குறைந்தபட்ச அச்சிடும் விகிதத்தை விட சிறிய காகித அளவு காரணி</translation>
-    </message>
-</context>
-<context>
     <name>QG_RecentFiles</name>
     <message>
         <location filename="../src/ui/main/support/qg_recentfiles.cpp" line="183"/>
@@ -47440,7 +43946,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/components/toolbars/qg_snaptoolbar.cpp" line="227"/>
         <source>Coordinate system: %1</source>
-        <translation>ஒருங்கிணைப்பு அமைப்பு: %1</translation>
+        <translation>ஆயத்தொலைவு அமைப்பு: %1</translation>
     </message>
     <message>
         <location filename="../src/ui/components/toolbars/qg_snaptoolbar.cpp" line="227"/>
@@ -47536,7 +44042,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="407"/>
         <source>Block &quot;%1&quot; and all its entities will be removed.</source>
-        <translation>&quot;%1&quot; என்ற தொகுதி மற்றும் அதிலுள்ள அனைத்து கூறுகளும் நீக்கப்படும்.</translation>
+        <translation>&quot;%1&quot; என்ற தொகுதி மற்றும் அதிலுள்ள அனைத்து பொருள்களும் நீக்கப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/qg_layerdialog.cpp" line="83"/>
@@ -47607,7 +44113,7 @@ This action can NOT be undone.</source>
     <message>
         <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="465"/>
         <source>Listed blocks and all their entities will be removed.</source>
-        <translation>பட்டியலிடப்பட்ட தொகுதிகள் மற்றும் அவற்றில் உள்ள அனைத்து கூறுகளும் நீக்கப்படும்.</translation>
+        <translation>பட்டியலிடப்பட்ட தொகுதிகள் மற்றும் அவற்றில் உள்ள அனைத்து பொருள்களும் நீக்கப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="467"/>
@@ -47651,12 +44157,6 @@ Please specify a different value.</source>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="972"/>
         <source>Remove empty layers</source>
         <translation>வெற்று அடுக்குகளை நீக்கு</translation>
-    </message>
-    <message>
-        <source>Layer(s) without entities found, yet they are filtered and not visible.
-Clear filtering mask and repeat.</source>
-        <translation type="vanished">உருப்படிகள் இல்லாத அடுக்கு(கள்) காணப்பட்டது, ஆனால் அவை வடிகட்டப்பட்டு தெரியவில்லை.
-வடிகட்டி முகமூடியை அழித்து மீண்டும் செய்யவும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="963"/>
@@ -47722,14 +44222,6 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Replace &quot;By Layer&quot; value to source layers values?
-If Yes - entities with &quot;By Layer&quot; pens will look on new layer exactly as on previous layers and &quot;By Layer&quot; value will be replaced by resolved pens.
-If No - &quot;By Layer&quot; values remains and so pen of target layer will define pen for such entities.</source>
-        <translation type="vanished">&quot;அடுக்கு மூலம்&quot; மதிப்பை மூல அடுக்குகளின் மதிப்புகளுடன் மாற்றவா?
-ஆம் எனில் - &quot;அடுக்கு மூலம்&quot; பேனாக்களைக் கொண்ட கூறுகள் புதிய அடுக்கில் முன்பு இருந்த அடுக்குகளில் இருந்ததைப் போலவே தோன்றும், மேலும் &quot;அடுக்கு மூலம்&quot; மதிப்பு தீர்க்கப்பட்ட பேனாக்களால் மாற்றப்படும்.
-இல்லை எனில் - &quot;அடுக்கு மூலம்&quot; மதிப்புகள் அப்படியே இருக்கும், இதனால் இலக்கு அடுக்கின் பேனா, அத்தகைய கூறுகளுக்கான பேனாவை வரையறுக்கும்.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1805"/>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1863"/>
         <source>Layer DialogEx</source>
@@ -47745,12 +44237,12 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1402"/>
         <source>Remove pen</source>
-        <translation>பென்னை நீக்கு</translation>
+        <translation>பேனாவை நீக்கு</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1404"/>
         <source>Pen will be removed from palette, drawing entities will not be affected.</source>
-        <translation>பென் வண்ணத் தட்டிலிருந்து நீக்கப்படும், வரைதல் கூறுகள் பாதிக்கப்படாது.</translation>
+        <translation>பேனா வண்ணத் தட்டிலிருந்து நீக்கப்படும், வரைதல் பொருள்கள் பாதிக்கப்படாது.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1406"/>
@@ -47761,17 +44253,17 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1408"/>
         <source>Pen for removal:</source>
-        <translation>நீக்க வேண்டிய பென்:</translation>
+        <translation>நீக்க வேண்டிய பேனா:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1424"/>
         <source>Remove pens</source>
-        <translation>பென்களை நீக்கு</translation>
+        <translation>பேனாக்களை நீக்கு</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1426"/>
         <source>Pens will be removed from palette, drawing entities will not be affected.</source>
-        <translation>பென்கள் வண்ணத் தட்டிலிருந்து நீக்கப்படும், வரைதல் கூறுகள் பாதிக்கப்படாது.</translation>
+        <translation>பேனாக்கள் வண்ணத் தட்டிலிருந்து நீக்கப்படும், வரைதல் பொருள்கள் பாதிக்கப்படாது.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1430"/>
@@ -47781,7 +44273,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1451"/>
         <source>Select Entities </source>
-        <translation>உருப்படிகளைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>பொருள்களைத் தேர்ந்தெடுக்கவும் </translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1453"/>
@@ -47805,17 +44297,17 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1456"/>
         <source>Please use different pen attributes.</source>
-        <translation>தயவுசெய்து வேறு பேனா பண்புகளைப் பயன்படுத்தவும்.</translation>
+        <translation>தயவுசெய்து வேறு பேனா பண்புக்கூறுகளைப் பயன்படுத்தவும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1466"/>
         <source>Set pen by entity</source>
-        <translation>உருப்படி மூலம் பேனாவை அமைக்கவும்</translation>
+        <translation>பொருள் மூலம் பேனாவை அமைக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1467"/>
         <source>Please select only one entity to pick pen setting.</source>
-        <translation>பேனா அமைப்பைத் தேர்ந்தெடுக்க ஒரு உருப்படியை மட்டும் தேர்ந்தெடுக்கவும்.</translation>
+        <translation>பேனா அமைப்பைத் தேர்ந்தெடுக்க ஒரு பொருளை மட்டும் தேர்ந்தெடுக்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1477"/>
@@ -47842,6 +44334,11 @@ Please specify a different value.</source>
 Do you want to replace it?</source>
         <translation>%1 ஏற்கனவே உள்ளது.
 அதை மாற்ற விரும்புகிறீர்களா?</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="496"/>
+        <source>ESRI Shapefile %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="500"/>
@@ -48047,10 +44544,6 @@ Do you want to replace it?</source>
         <translation>குறிப்பிடப்பட்ட படக் கோப்பு வடிவம்</translation>
     </message>
     <message>
-        <source>Old Drawing Exchange %1</source>
-        <translation type="vanished">பழைய வரைபட பரிமாற்றம் %1</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="471"/>
         <source>dwg Drawing %1</source>
         <translation>dwg வரைபடம் %1</translation>
@@ -48081,7 +44574,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="97"/>
         <source>line</source>
         <comment>draw line</comment>
-        <translation>வரி</translation>
+        <translation>கோடு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="96"/>
@@ -48111,7 +44604,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="494"/>
         <source>free</source>
         <comment>draw freehand line</comment>
-        <translation>இலவசம்</translation>
+        <translation>கட்டற்ற</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="496"/>
@@ -48159,19 +44652,19 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="281"/>
         <source>bi</source>
         <comment>angle bisector</comment>
-        <translation>பி</translation>
+        <translation>bi</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="289"/>
         <source>tanpc</source>
         <comment>tangent point and circle</comment>
-        <translation>டான்பிசி</translation>
+        <translation>tanpc</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="308"/>
         <source>ortho</source>
         <comment>perpendicular line</comment>
-        <translation>செங்குத்து</translation>
+        <translation>ஆர்த்தோ</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="144"/>
@@ -48183,13 +44676,13 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="340"/>
         <source>polygon2v</source>
         <comment>polygon by 2 vertices</comment>
-        <translation>இரண்டு முனை பல்கோணம்</translation>
+        <translation>polygon2v</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="342"/>
         <source>poly2</source>
         <comment>polygon by 2 vertices</comment>
-        <translation>பல்கோணம்</translation>
+        <translation>poly2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="349"/>
@@ -48201,13 +44694,13 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="350"/>
         <source>ci</source>
         <comment>draw circle</comment>
-        <translation>சி</translation>
+        <translation>ci</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="357"/>
         <source>c2</source>
         <comment>circle 2 points</comment>
-        <translation>சி2</translation>
+        <translation>c2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="370"/>
@@ -48231,7 +44724,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="532"/>
         <source>ellipseinscribed</source>
         <comment>inscribed ellipse</comment>
-        <translation>நீள்வட்டத்திற்குள்</translation>
+        <translation>ellipseinscribed</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="533"/>
@@ -48249,7 +44742,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="897"/>
         <source>hatch</source>
         <comment>draw hatch</comment>
-        <translation>கோடுகள்</translation>
+        <translation>ஹேட்ச்</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="898"/>
@@ -48279,79 +44772,79 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="892"/>
         <source>txt</source>
         <comment>draw text</comment>
-        <translation>உரை</translation>
+        <translation>txt</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1043"/>
         <source>regen</source>
         <comment>zoom - redraw</comment>
-        <translation>மீண்டும் உருவாக்கு</translation>
+        <translation>மீளுருவாக்கு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1044"/>
         <source>redraw</source>
         <comment>zoom - redraw</comment>
-        <translation>மீண்டும் வரை</translation>
+        <translation>மறுவரை</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1045"/>
         <source>rg</source>
         <comment>zoom - redraw</comment>
-        <translation>ஆர்ஜி</translation>
+        <translation>rg</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1046"/>
         <source>zr</source>
         <comment>zoom - redraw</comment>
-        <translation>ZR</translation>
+        <translation>zr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1075"/>
         <source>zoomwindow</source>
         <comment>zoom - window</comment>
-        <translation>சாளரத்தை பெரிதாக்கு</translation>
+        <translation>zoomwindow</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1076"/>
         <source>zw</source>
         <comment>zoom - window</comment>
-        <translation>ZW</translation>
+        <translation>zw</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1063"/>
         <source>zoomauto</source>
         <comment>zoom - auto</comment>
-        <translation>தானாக பெரிதாக்கு</translation>
+        <translation>zoomauto</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1064"/>
         <source>za</source>
         <comment>zoom - auto</comment>
-        <translation>ZA</translation>
+        <translation>za</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1081"/>
         <source>zoompan</source>
         <comment>zoom - pan</comment>
-        <translation>ஜூம் மற்றும் பான்</translation>
+        <translation>zoompan</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1082"/>
         <source>zp</source>
         <comment>zoom - pan</comment>
-        <translation>ஜூம் மற்றும் பான்</translation>
+        <translation>zp</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1069"/>
         <source>zoomprevious</source>
         <comment>zoom - previous</comment>
-        <translation>முந்தைய ஜூம்</translation>
+        <translation>zoomprevious</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1070"/>
         <source>zv</source>
         <comment>zoom - previous</comment>
-        <translation>ஜூம்</translation>
+        <translation>zv</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1012"/>
@@ -48363,32 +44856,32 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1014"/>
         <source>k</source>
         <comment>kill all actions</comment>
-        <translation>நிறுத்து</translation>
+        <translation>k</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1019"/>
         <source>undo</source>
         <comment>undo cycle</comment>
-        <translation>செயலைத் திரும்பப் பெறு</translation>
+        <translation>செயல்தவிர்</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1021"/>
         <location filename="../src/cmd/lc_commandItems.h" line="1265"/>
         <source>u</source>
         <comment>undo cycle</comment>
-        <translation>செயலைத் திரும்பப் பெறு</translation>
+        <translation>u</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1026"/>
         <source>redo</source>
         <comment>redo cycle</comment>
-        <translation>மீண்டும் செய்</translation>
+        <translation>மீண்டும்செய்</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1028"/>
         <source>r</source>
         <comment>redo cycle</comment>
-        <translation>மீண்டும் செய்</translation>
+        <translation>r</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="648"/>
@@ -48454,109 +44947,109 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="692"/>
         <source>dimdiametric</source>
         <comment>dimension - diametric</comment>
-        <translation>டைமென்ஷனல்</translation>
+        <translation>dimdiametric</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="690"/>
         <source>dimdiameter</source>
         <comment>dimension - diametric</comment>
-        <translation>டைமென்ஷன்</translation>
+        <translation>dimdiameter</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="691"/>
         <source>dd</source>
         <comment>dimension - diametric</comment>
-        <translation>டிடி</translation>
+        <translation>dd</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="704"/>
         <source>dimleader</source>
         <comment>dimension - leader</comment>
-        <translation>டைமென்ஷன் லீடர்</translation>
+        <translation>dimleader</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="705"/>
         <source>ld</source>
         <comment>dimension - leader</comment>
-        <translation>எல்.டி</translation>
+        <translation>ld</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="710"/>
         <source>dimregen</source>
         <comment>dimension - regenerate</comment>
-        <translation>டைமென்ஷன் ரீஜென்</translation>
+        <translation>dimregen</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="985"/>
         <source>restrictnothing</source>
         <comment>restrict - nothing</comment>
-        <translation>எந்த கட்டுப்பாடும் இல்லை</translation>
+        <translation>கட்டுப்பாடில்லை</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="986"/>
         <source>rn</source>
         <comment>restrict - nothing</comment>
-        <translation>ஆர்.என்</translation>
+        <translation>rn</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="991"/>
         <source>restrictorthogonal</source>
         <comment>restrict - orthogonal</comment>
-        <translation>செங்குத்து கட்டுப்பாடு</translation>
+        <translation>செங்கோணக்கட்டுப்பாடு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="992"/>
         <source>rr</source>
         <comment>restrict - orthogonal</comment>
-        <translation>ஆர்.ஆர்</translation>
+        <translation>rr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="997"/>
         <source>restricthorizontal</source>
         <comment>restrict - horizontal</comment>
-        <translation>கிடைமட்ட இயக்கத்தை கட்டுப்படுத்து</translation>
+        <translation>கிடைமட்டக்கட்டுப்பாடு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="998"/>
         <source>rh</source>
         <comment>restrict - horizontal</comment>
-        <translation>கி. இயக்கம்</translation>
+        <translation>rh</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1003"/>
         <source>restrictvertical</source>
         <comment>restrict - vertical</comment>
-        <translation>செங்குத்து இயக்கத்தை கட்டுப்படுத்து</translation>
+        <translation>செங்குத்துக்கட்டுப்பாடு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1004"/>
         <source>rv</source>
         <comment>restrict - vertical</comment>
-        <translation>செ. இயக்கம்</translation>
+        <translation>rv</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="719"/>
         <source>mv</source>
         <comment>modify - move (copy)</comment>
-        <translation>நகர்த்து</translation>
+        <translation>mv</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="790"/>
         <source>bev</source>
         <comment>modify - bevel</comment>
-        <translation>கீழே நகர்த்து</translation>
+        <translation>bev</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="791"/>
         <source>ch</source>
         <comment>modify - bevel</comment>
-        <translation>மாற்று</translation>
+        <translation>ch</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="797"/>
         <source>fi</source>
         <comment>modify - fillet</comment>
-        <translation>நிறைவு</translation>
+        <translation>fi</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="805"/>
@@ -48568,7 +45061,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="806"/>
         <source>div</source>
         <comment>modify - divide (cut)</comment>
-        <translation>பிரி</translation>
+        <translation>div</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="737"/>
@@ -48634,7 +45127,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="839"/>
         <source>xp</source>
         <comment>explode block/polyline into entities</comment>
-        <translation>எக்ஸ்பி</translation>
+        <translation>xp</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="918"/>
@@ -48646,7 +45139,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="920"/>
         <source>os</source>
         <comment>snap - free</comment>
-        <translation>ஓஎஸ்</translation>
+        <translation>os</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="925"/>
@@ -48658,7 +45151,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="926"/>
         <source>sc</source>
         <comment>snap - center</comment>
-        <translation>எஸ்சி</translation>
+        <translation>sc</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="931"/>
@@ -48670,7 +45163,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="932"/>
         <source>sd</source>
         <comment>snap - distance to endpoints</comment>
-        <translation>எஸ்டி</translation>
+        <translation>sd</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="937"/>
@@ -48682,13 +45175,13 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="938"/>
         <source>se</source>
         <comment>snap - end points</comment>
-        <translation>எஸ்சி</translation>
+        <translation>se</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="943"/>
         <source>snapgrid</source>
         <comment>snap - grid</comment>
-        <translation>ஸ்னாப் கிரிட்</translation>
+        <translation>ஸ்னாப்கிரிட்</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="944"/>
@@ -48700,7 +45193,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="949"/>
         <source>snapintersection</source>
         <comment>snap - intersection</comment>
-        <translation>இடைவெளியில் பொருத்து</translation>
+        <translation>வெட்டுப்புள்ளியில்பொருத்து</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="950"/>
@@ -48712,7 +45205,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="955"/>
         <source>snapmiddle</source>
         <comment>snap - middle points</comment>
-        <translation>நடுவில் பொருத்து</translation>
+        <translation>நடுவில்பொருத்து</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="956"/>
@@ -48724,7 +45217,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="961"/>
         <source>snaponentity</source>
         <comment>snap - on entity</comment>
-        <translation>உருவில் பொருத்து</translation>
+        <translation>உருவில்பொருத்து</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="962"/>
@@ -48742,7 +45235,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="979"/>
         <source>setrelativezero</source>
         <comment>set relative zero position</comment>
-        <translation>சார்பு பூஜ்ஜியத்தை அமை</translation>
+        <translation>setrelativezero</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="980"/>
@@ -48754,43 +45247,43 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="615"/>
         <source>selectall</source>
         <comment>Select all entities</comment>
-        <translation>எல்லாவற்றையும் தேர்ந்தெடுக்கவும்</translation>
+        <translation>selectall</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="616"/>
         <source>sa</source>
         <comment>Select all entities</comment>
-        <translation>எ</translation>
+        <translation>sa</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="621"/>
         <source>deselectall</source>
         <comment>deselect all entities</comment>
-        <translation>எல்லாவற்றையும் நீக்கவும்</translation>
+        <translation>deselectall</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="623"/>
         <source>tn</source>
         <comment>deselect all entities</comment>
-        <translation>எ</translation>
+        <translation>tn</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="826"/>
         <source>attr</source>
         <comment>modify attribute</comment>
-        <translation>பண்பு</translation>
+        <translation>attr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="827"/>
         <source>ma</source>
         <comment>modify attribute</comment>
-        <translation>ப</translation>
+        <translation>ma</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="819"/>
         <source>prop</source>
         <comment>modify properties</comment>
-        <translation>பண்பு</translation>
+        <translation>prop</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="83"/>
@@ -48800,7 +45293,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="84"/>
         <source>cnly</source>
-        <translation>அ</translation>
+        <translation>cnly</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="88"/>
@@ -48874,7 +45367,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1096"/>
         <source>columnspacing</source>
-        <translation>நிரல் இடைவெளி</translation>
+        <translation>columnspacing</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1098"/>
@@ -48885,12 +45378,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1099"/>
         <source>length</source>
-        <translation>நீளம்</translation>
+        <translation>length</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1102"/>
         <source>number</source>
-        <translation>எண்</translation>
+        <translation>number</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1103"/>
@@ -48901,35 +45394,35 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1104"/>
         <source>rows</source>
-        <translation>வரிசைகள்</translation>
+        <translation>rows</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1105"/>
         <source>rowspacing</source>
-        <translation>வரிசை இடைவெளி</translation>
+        <translation>rowspacing</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1106"/>
         <location filename="../src/cmd/lc_commandItems.h" line="1261"/>
         <source>through</source>
-        <translation>மூலம்</translation>
+        <translation>வழியாக</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1107"/>
         <source>trim</source>
-        <translation>அகற்று</translation>
+        <translation>trim</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1197"/>
         <source>ang</source>
         <comment>angle</comment>
-        <translation>கோணம்</translation>
+        <translation>ang</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1198"/>
         <source>an</source>
         <comment>angle</comment>
-        <translation>ஒரு</translation>
+        <translation>an</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1200"/>
@@ -48940,61 +45433,61 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1201"/>
         <source>cen</source>
         <comment>center</comment>
-        <translation>சென்</translation>
+        <translation>cen</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1202"/>
         <source>ce</source>
         <comment>center</comment>
-        <translation>செ</translation>
+        <translation>ce</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1209"/>
         <source>c</source>
         <comment>close</comment>
-        <translation>சி</translation>
+        <translation>c</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1212"/>
         <source>cols</source>
         <comment>columns</comment>
-        <translation>நிரல்கள்</translation>
+        <translation>cols</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1213"/>
         <source>co</source>
         <comment>columns</comment>
-        <translation>கோ</translation>
+        <translation>co</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1215"/>
         <source>columnspacing</source>
         <comment>columnspacing for inserts</comment>
-        <translation>நிரல் இடைவெளி</translation>
+        <translation>நிரல்இடைவெளி</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1216"/>
         <source>colspacing</source>
         <comment>columnspacing for inserts</comment>
-        <translation>நிரல் இடைவெளி</translation>
+        <translation>colspacing</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1217"/>
         <source>cs</source>
         <comment>columnspacing for inserts</comment>
-        <translation>சிஎஸ்</translation>
+        <translation>cs</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1220"/>
         <source>fact</source>
         <comment>factor</comment>
-        <translation>உண்மை</translation>
+        <translation>fact</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1221"/>
         <source>f</source>
         <comment>factor</comment>
-        <translation>எஃப்</translation>
+        <translation>f</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1227"/>
@@ -49017,13 +45510,13 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1231"/>
         <source>len</source>
         <comment>length</comment>
-        <translation>நீளம்</translation>
+        <translation>len</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1232"/>
         <source>l</source>
         <comment>length</comment>
-        <translation>நீ</translation>
+        <translation>l</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1234"/>
@@ -49035,13 +45528,13 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1235"/>
         <source>len1</source>
         <comment>length1</comment>
-        <translation>நீளம்1</translation>
+        <translation>len1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1236"/>
         <source>l1</source>
         <comment>length1</comment>
-        <translation>நீ1</translation>
+        <translation>l1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1238"/>
@@ -49053,7 +45546,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1239"/>
         <source>len2</source>
         <comment>length2</comment>
-        <translation>நீளம்2</translation>
+        <translation>len2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1240"/>
@@ -49071,7 +45564,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1243"/>
         <source>num</source>
         <comment>number</comment>
-        <translation>எண்</translation>
+        <translation>num</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1244"/>
@@ -49096,7 +45589,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1251"/>
         <source>rev</source>
         <comment>reversed</comment>
-        <translation>தலைகீழாக</translation>
+        <translation>rev</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1253"/>
@@ -49108,7 +45601,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1255"/>
         <source>rowspacing</source>
         <comment>rowspacing for inserts</comment>
-        <translation>வரிசை இடைவெளி</translation>
+        <translation>வரிசைஇடைவெளி</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1256"/>
@@ -49136,12 +45629,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1264"/>
         <source>undo</source>
-        <translation>செயலைத் திரும்பப் பெறு</translation>
+        <translation>செயல்தவிர்</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1267"/>
         <source>redo</source>
-        <translation>செயலை மீண்டும் செய்</translation>
+        <translation>மீண்டும்செய்</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1270"/>
@@ -49157,12 +45650,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1276"/>
         <source>paperoffset</source>
-        <translation>தாள் நகர்வு</translation>
+        <translation>தாள்நகர்வு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1277"/>
         <source>graphoffset</source>
-        <translation>வரைபட நகர்வு</translation>
+        <translation>வரைபடநகர்வு</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="271"/>
@@ -49218,7 +45711,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1274"/>
         <source>blackwhite</source>
-        <translation>கருப்பு வெள்ளை</translation>
+        <translation>கருப்புவெள்ளை</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1275"/>
@@ -49229,19 +45722,19 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="807"/>
         <source>di</source>
         <comment>modify - divide (cut)</comment>
-        <translation>டி</translation>
+        <translation>di</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="768"/>
         <source>t2</source>
         <comment>modify - multi trim (extend)</comment>
-        <translation>டி2</translation>
+        <translation>t2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="820"/>
         <source>mp</source>
         <comment>modify properties</comment>
-        <translation>எம்பி</translation>
+        <translation>mp</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_widget_creator.cpp" line="97"/>
@@ -49277,23 +45770,6 @@ Do you want to replace it?</source>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="142"/>
         <source>You must input a distance first.</source>
         <translation>முதலில் ஒரு தூரத்தை உள்ளிடவும்.</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="275"/>
-        <source>cal </source>
-        <comment>command to trigger cli calculator</comment>
-        <translation>கணி</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="276"/>
-        <source>calculate </source>
-        <comment>command to trigger cli calculator</comment>
-        <translation>கணக்கிடு</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="311"/>
-        <source>cal</source>
-        <translation>கணி</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="317"/>
@@ -49391,61 +45867,61 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="130"/>
         <source>linehor</source>
         <comment>horizontal line</comment>
-        <translation>கிடைமட்டக் கோடு</translation>
+        <translation>கிடைமட்டக்கோடு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="131"/>
         <source>lh</source>
         <comment>horizontal line</comment>
-        <translation>கி.கோ</translation>
+        <translation>lh</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="136"/>
         <source>linever</source>
         <comment>vertical line</comment>
-        <translation>செங்குத்துக் கோடு</translation>
+        <translation>செங்குத்துக்கோடு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="137"/>
         <source>lv</source>
         <comment>vertical line</comment>
-        <translation>செ.கோ</translation>
+        <translation>lv</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="142"/>
         <source>linerec</source>
         <comment>draw rectangle</comment>
-        <translation>செவ்வகக் கோடு</translation>
+        <translation>செவ்வகக்கோடு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="143"/>
         <source>re</source>
         <comment>draw rectangle</comment>
-        <translation>செ.கோ</translation>
+        <translation>re</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="149"/>
         <source>rect1</source>
         <comment>draw rectangle (1 Point)</comment>
-        <translation>செவ்வகம் 1</translation>
+        <translation>செவ்வகம்1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="150"/>
         <source>re1</source>
         <comment>draw rectangle (1 Point)</comment>
-        <translation>செ.1</translation>
+        <translation>re1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="155"/>
         <source>rect2</source>
         <comment>draw rectangle (2 Points)</comment>
-        <translation>செவ்வகம் 2</translation>
+        <translation>செவ்வகம்2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="156"/>
         <source>re2</source>
         <comment>draw rectangle (2 Points)</comment>
-        <translation>செ.2</translation>
+        <translation>re2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="161"/>
@@ -49457,7 +45933,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="162"/>
         <source>re3</source>
         <comment>draw rectangle (3 Points)</comment>
-        <translation>செ3</translation>
+        <translation>re3</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="167"/>
@@ -49469,19 +45945,19 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="168"/>
         <source>sll</source>
         <comment>slice/divide line</comment>
-        <translation>து</translation>
+        <translation>sll</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="173"/>
         <source>slicec</source>
         <comment>slice/divide circle/arc</comment>
-        <translation>துண்டுகாண்</translation>
+        <translation>slicec</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="174"/>
         <source>slc</source>
         <comment>slice/divide circle/arc</comment>
-        <translation>துகாண்</translation>
+        <translation>slc</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="179"/>
@@ -49493,7 +45969,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="180"/>
         <source>st</source>
         <comment>draw star</comment>
-        <translation>ந</translation>
+        <translation>st</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="185"/>
@@ -49505,43 +45981,43 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="186"/>
         <source>cx</source>
         <comment>draw cross for circle</comment>
-        <translation>கு</translation>
+        <translation>cx</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="190"/>
         <source>bbox</source>
         <comment>draw bound box</comment>
-        <translation>சதுர பெட்டி</translation>
+        <translation>எல்லைப்பெட்டி</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="191"/>
         <source>bb</source>
         <comment>draw bound box</comment>
-        <translation>ச.பெ.</translation>
+        <translation>bb</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="195"/>
         <source>midline</source>
         <comment>draw middle line</comment>
-        <translation>நடுக் கோடு</translation>
+        <translation>நடுக்கோடு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="196"/>
         <source>ml</source>
         <comment>draw mid line</comment>
-        <translation>ந.கோ.</translation>
+        <translation>ml</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="206"/>
         <source>linepoints</source>
         <comment>draw line of points</comment>
-        <translation>கோட்டுப் புள்ளிகள்</translation>
+        <translation>கோட்டுப்புள்ளிகள்</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="207"/>
         <source>lpoints</source>
         <comment>draw line of points</comment>
-        <translation>கோ.பு.</translation>
+        <translation>lpoints</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="211"/>
@@ -49553,18 +46029,13 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="212"/>
         <source>mpoint</source>
         <comment>draw middle of points</comment>
-        <translation>ந.பு.</translation>
-    </message>
-    <message>
-        <source>criclebyarc</source>
-        <comment>draw circle by arc</comment>
-        <translation type="vanished">வட்டத்தை வில் மூலம் வரையவும்</translation>
+        <translation>mpoint</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="218"/>
         <source>cba</source>
         <comment>draw circle by arc</comment>
-        <translation>வ.வி.</translation>
+        <translation>cba</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="223"/>
@@ -49576,7 +46047,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="224"/>
         <source>dup</source>
         <comment>duplicate entity</comment>
-        <translation>நகல்</translation>
+        <translation>dup</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="229"/>
@@ -49588,7 +46059,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="230"/>
         <source>al</source>
         <comment>align entities</comment>
-        <translation>சீ</translation>
+        <translation>al</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="235"/>
@@ -49600,31 +46071,31 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="236"/>
         <source>al1</source>
         <comment>align entities</comment>
-        <translation>சீ1</translation>
+        <translation>al1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="240"/>
         <source>alignref</source>
         <comment>align references</comment>
-        <translation>சீரமை குறிப்பு</translation>
+        <translation>alignref</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="241"/>
         <source>alr</source>
         <comment>align references</comment>
-        <translation>சீகு</translation>
+        <translation>alr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="246"/>
         <source>linejoin</source>
         <comment>lines join</comment>
-        <translation>கோட்டு இணைப்பு</translation>
+        <translation>கோட்டிணைப்பு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="247"/>
         <source>lj</source>
         <comment>lines join</comment>
-        <translation>கோஇ</translation>
+        <translation>lj</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="252"/>
@@ -49636,25 +46107,25 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="253"/>
         <source>bd</source>
         <comment>break or divide entity</comment>
-        <translation>பிடி</translation>
+        <translation>bd</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="258"/>
         <source>gapline</source>
         <comment>line gap</comment>
-        <translation>இடைவெளி வரி</translation>
+        <translation>இடைவெளிக்கோடு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="259"/>
         <source>gl</source>
         <comment>line gap</comment>
-        <translation>ஜிஎல்</translation>
+        <translation>gl</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="264"/>
         <source>linepar</source>
         <comment>create parallel</comment>
-        <translation>வரிப்பார்</translation>
+        <translation>linepar</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="265"/>
@@ -49663,28 +46134,40 @@ Do you want to replace it?</source>
         <translation>இணையாக</translation>
     </message>
     <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="145"/>
+        <source>dfast</source>
+        <comment>draw fast</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="146"/>
+        <source>df</source>
+        <comment>draw fast</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/cmd/lc_commandItems.h" line="266"/>
         <source>lineoff</source>
         <comment>create parallel</comment>
-        <translation>வரி ஆஃப்</translation>
+        <translation>lineoff</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="267"/>
         <source>pa</source>
         <comment>create parallel</comment>
-        <translation>பிஏ</translation>
+        <translation>pa</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="268"/>
         <source>ll</source>
         <comment>create parallel</comment>
-        <translation>எல்எல்</translation>
+        <translation>ll</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="273"/>
         <source>lineparthro</source>
         <comment>parallel through point</comment>
-        <translation>வரிப்பார் த்ரோ</translation>
+        <translation>புள்ளிவழிஇணைகோடு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="274"/>
@@ -49732,7 +46215,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="301"/>
         <source>or</source>
         <comment>tangent line and circle</comment>
-        <translation>அல்லது</translation>
+        <translation>or</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="306"/>
@@ -49750,61 +46233,61 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="313"/>
         <source>linerelang</source>
         <comment>relative line</comment>
-        <translation>லைனர் மொழி</translation>
+        <translation>கோடுசார்புகோணம்</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="314"/>
         <source>lr</source>
         <comment>relative line</comment>
-        <translation>எல்ஆர்</translation>
+        <translation>lr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="319"/>
         <source>polygoncencor</source>
         <comment>polygon centre point</comment>
-        <translation>பாலிஹோன் சென்சார்</translation>
+        <translation>பலகோணமையமூலை</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="320"/>
         <source>pp</source>
         <comment>polygon centre point</comment>
-        <translation>பிபி</translation>
+        <translation>pp</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="321"/>
         <source>polycp</source>
         <comment>polygon centre point</comment>
-        <translation>பாலிசிபி</translation>
+        <translation>polycp</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="322"/>
         <source>pcp</source>
         <comment>polygon centre point</comment>
-        <translation>பிசிபி</translation>
+        <translation>pcp</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="327"/>
         <source>polygoncentan</source>
         <comment>polygon centre vertex</comment>
-        <translation>பாலிஹோன் சென்டான்</translation>
+        <translation>polygoncentan</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="328"/>
         <source>pv</source>
         <comment>polygon centre vertex</comment>
-        <translation>பிவி</translation>
+        <translation>pv</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="329"/>
         <source>polyct</source>
         <comment>polygon centre vertex</comment>
-        <translation>பாலிசிடி</translation>
+        <translation>polyct</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="334"/>
         <source>polygonvv</source>
         <comment>polygon vertex vertex</comment>
-        <translation>பாலிஹோன்விவி</translation>
+        <translation>polygonvv</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="335"/>
@@ -49930,19 +46413,19 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="413"/>
         <source>arc</source>
         <comment>arc point radius</comment>
-        <translation>வில்</translation>
+        <translation>வளைவு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="414"/>
         <source>ar</source>
         <comment>arc point radius</comment>
-        <translation>ஆர்</translation>
+        <translation>ar</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="415"/>
         <source>a</source>
         <comment>arc point radius</comment>
-        <translation>ஏ</translation>
+        <translation>a</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="420"/>
@@ -49954,7 +46437,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="421"/>
         <source>a3</source>
         <comment>draw 3pt arc</comment>
-        <translation>ஏ3</translation>
+        <translation>a3</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="426"/>
@@ -49966,7 +46449,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="427"/>
         <source>at</source>
         <comment>arc tangent</comment>
-        <translation>இல்</translation>
+        <translation>at</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="432"/>
@@ -49978,7 +46461,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="433"/>
         <source>a2r</source>
         <comment>draw 2pt arc radius</comment>
-        <translation>ஏ2ஆர்</translation>
+        <translation>a2r</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="438"/>
@@ -50062,25 +46545,25 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="483"/>
         <source>pl4</source>
         <comment>Parabola 4 points</comment>
-        <translation>பிஎல்4</translation>
+        <translation>pl4</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="488"/>
         <source>parabolafd</source>
         <comment>Parabola focus directrix</comment>
-        <translation>பரபோலாஎஃப்.டி</translation>
+        <translation>parabolafd</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="489"/>
         <source>plfd</source>
         <comment>Parabola focus directrix</comment>
-        <translation>பிஎல்எஃப்.டி</translation>
+        <translation>plfd</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="495"/>
         <source>fh</source>
         <comment>draw freehand line</comment>
-        <translation>எஃப்.எச்</translation>
+        <translation>fh</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="503"/>
@@ -50092,7 +46575,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="504"/>
         <source>ea</source>
         <comment>ellipse axis</comment>
-        <translation>ஈஏ</translation>
+        <translation>ea</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="508"/>
@@ -50104,7 +46587,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="509"/>
         <source>ea1</source>
         <comment>ellipse 1 point</comment>
-        <translation>ஈஏ1</translation>
+        <translation>ea1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="514"/>
@@ -50116,7 +46599,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="515"/>
         <source>ef</source>
         <comment>ellipse foci</comment>
-        <translation>இல்லை</translation>
+        <translation>ef</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="520"/>
@@ -50128,139 +46611,139 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="521"/>
         <source>e4</source>
         <comment>ellipse 4 point</comment>
-        <translation>இ4</translation>
+        <translation>e4</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="526"/>
         <source>ellipsec3p</source>
         <comment>ellipse center 3 point</comment>
-        <translation>நீள்வட்டம்3புள்ளி</translation>
+        <translation>ellipsec3p</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="527"/>
         <source>e3</source>
         <comment>ellipse center 3 point</comment>
-        <translation>இ3</translation>
+        <translation>e3</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="547"/>
         <source>angleline</source>
         <comment>draw angle from line</comment>
-        <translation>கோணக் கோடு</translation>
+        <translation>கோணக்கோடு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="548"/>
         <source>aline</source>
         <comment>draw angle from line</comment>
-        <translation>கோடு</translation>
+        <translation>aline</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="553"/>
         <source>rortoline</source>
         <comment>draw orthogonal</comment>
-        <translation>சுழற்சி கோடு</translation>
+        <translation>செங்கோணக்கோடு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="554"/>
         <source>rort</source>
         <comment>draw orthogonal</comment>
-        <translation>சுழற்சி</translation>
+        <translation>rort</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="559"/>
         <source>point2line</source>
         <comment>draw line from point to line</comment>
-        <translation>புள்ளிக்கும் கோட்டிற்கும் இடையே</translation>
+        <translation>point2line</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="560"/>
         <source>p2l</source>
         <comment>draw line from point to line</comment>
-        <translation>புள்ளி-கோடு</translation>
+        <translation>p2l</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="566"/>
         <source>plineadd</source>
         <comment>pl add node</comment>
-        <translation>கோடு சேர்</translation>
+        <translation>plineadd</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="567"/>
         <source>pi</source>
         <comment>pl add node</comment>
-        <translation>புள்ளி</translation>
+        <translation>pi</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="572"/>
         <source>plineapp</source>
         <comment>pl append node</comment>
-        <translation>கோடு சேர்</translation>
+        <translation>plineapp</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="573"/>
         <source>pn</source>
         <comment>pl append node</comment>
-        <translation>புள்ளி</translation>
+        <translation>pn</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="578"/>
         <source>plinedel</source>
         <comment>pl delete node</comment>
-        <translation>கோடு நீக்கு</translation>
+        <translation>plinedel</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="579"/>
         <source>pd</source>
         <comment>pl delete node</comment>
-        <translation>நீக்கு</translation>
+        <translation>pd</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="584"/>
         <source>plinedeltwn</source>
         <comment>pl del between nodes</comment>
-        <translation>தேர்ந்தெடுக்கப்பட்ட கோடு நீக்கு</translation>
+        <translation>plinedeltwn</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="585"/>
         <source>pr</source>
         <comment>pl del between nodes</comment>
-        <translation>புள்ளி</translation>
+        <translation>pr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="590"/>
         <source>plinetrm</source>
         <comment>pl trim segments</comment>
-        <translation>பிளைன்டெர்ம்</translation>
+        <translation>plinetrm</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="591"/>
         <source>pt</source>
         <comment>pl trim segments</comment>
-        <translation>பி.டி</translation>
+        <translation>pt</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="596"/>
         <source>plinepar</source>
         <comment>pl equidistant</comment>
-        <translation>பிளைன் பாரம்</translation>
+        <translation>சமதூரபாலிலைன்</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="597"/>
         <source>pe</source>
         <comment>pl equidistant</comment>
-        <translation>பி.இ</translation>
+        <translation>pe</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="602"/>
         <source>plinejoin</source>
         <comment>pl join</comment>
-        <translation>பிளைன்ஜாயின்</translation>
+        <translation>plinejoin</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="603"/>
         <source>pj</source>
         <comment>pl join</comment>
-        <translation>பி.ஜே</translation>
+        <translation>pj</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="608"/>
@@ -50272,25 +46755,25 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="609"/>
         <source>du</source>
         <comment>create dual geometries</comment>
-        <translation>டு</translation>
+        <translation>du</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="622"/>
         <source>sx</source>
         <comment>deselect all entities</comment>
-        <translation>எஸ்.எக்ஸ்</translation>
+        <translation>sx</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="628"/>
         <source>invertselect</source>
         <comment>invert select</comment>
-        <translation>தேர்வை மாற்றுக</translation>
+        <translation>invertselect</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="629"/>
         <source>is</source>
         <comment>invert select</comment>
-        <translation>இது</translation>
+        <translation>is</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="633"/>
@@ -50320,139 +46803,163 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="649"/>
         <source>ds</source>
         <comment>dimension - aligned</comment>
-        <translation>டிஎஸ்</translation>
+        <translation>ds</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="660"/>
         <source>dimord</source>
         <comment>dimension - ordinate</comment>
-        <translation>டிமோர்ட்</translation>
+        <translation>dimord</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="661"/>
         <source>do</source>
         <comment>dimension - ordinate</comment>
-        <translation>செய்</translation>
+        <translation>do</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="665"/>
         <source>dimordrebase</source>
         <comment>dimension - ordinate</comment>
-        <translation>டிமோர்ரெபேஸ்</translation>
+        <translation>dimordrebase</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="666"/>
         <source>dor</source>
         <comment>dimension - ordinate</comment>
-        <translation>டோர்</translation>
+        <translation>dor</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="683"/>
         <source>dimradius</source>
         <comment>dimension - radial</comment>
-        <translation>டிமரேடியஸ்</translation>
+        <translation>dimradius</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="685"/>
         <source>dr</source>
         <comment>dimension - radial</comment>
-        <translation>டிஆர்</translation>
+        <translation>dr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="698"/>
         <source>da</source>
         <comment>dimension - angular</comment>
-        <translation>டா</translation>
+        <translation>da</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="711"/>
         <source>dg</source>
         <comment>dimension - regenerate</comment>
-        <translation>டிஜி</translation>
+        <translation>dg</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="718"/>
         <source>modmove</source>
         <comment>modify - move (copy)</comment>
-        <translation>மாற்றியமைத்து நகர்த்து</translation>
+        <translation>நகர்த்து</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="751"/>
+        <source>rotate</source>
+        <comment>modify - rotate</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="724"/>
         <source>modrotate</source>
         <comment>modify - rotate</comment>
-        <translation>மாற்றியமைத்து சுழற்று</translation>
+        <translation>சுழற்று</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="758"/>
+        <source>scale</source>
+        <comment>modify - scale</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="730"/>
         <source>modscale</source>
         <comment>modify - scale</comment>
-        <translation>மாற்றியமைத்து அளவிடு</translation>
+        <translation>அளவுமாற்று</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="765"/>
+        <source>mirror</source>
+        <comment>modify -  mirror</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="736"/>
         <source>modmirror</source>
         <comment>modify -  mirror</comment>
-        <translation>மாற்றியமைத்து பிரதிபலி</translation>
+        <translation>பிரதிபலி</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="742"/>
         <source>modmovrot</source>
         <comment>modify - move rotate</comment>
-        <translation>மாற்றியமைத்து நகர்த்தி சுழற்று</translation>
+        <translation>நகர்த்திசுழற்று</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="743"/>
         <source>mr</source>
         <comment>modify - move rotate</comment>
-        <translation>மா</translation>
+        <translation>mr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="748"/>
         <source>mod2rot</source>
         <comment>modify - rotate2</comment>
-        <translation>மாற்றியமைத்து சுழற்று</translation>
+        <translation>mod2rot</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="749"/>
         <source>r2</source>
         <comment>modify - rotate2</comment>
-        <translation>சுழற்று</translation>
+        <translation>r2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="754"/>
         <source>modrevert</source>
         <comment>modify -  revert direction</comment>
-        <translation>மாற்றியமைப்பைத் திரும்பப் பெறு</translation>
+        <translation>திசைதிருப்பு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="755"/>
         <source>md</source>
         <comment>modify -  revert direction</comment>
-        <translation>மா</translation>
+        <translation>md</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="791"/>
+        <source>trim</source>
+        <comment>modify - trim (extend)</comment>
+        <translation type="unfinished">டிரிம்</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="761"/>
         <source>modtrim</source>
         <comment>modify - trim (extend)</comment>
-        <translation>மாடுட்ரிம்</translation>
+        <translation>modtrim</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="767"/>
         <source>modtrim2</source>
         <comment>modify - multi trim (extend)</comment>
-        <translation>மாடுட்ரிம்2</translation>
+        <translation>modtrim2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="774"/>
         <source>modlengthen</source>
         <comment>modify - lengthen</comment>
-        <translation>மாடுலெங்தன்</translation>
+        <translation>modlengthen</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="780"/>
         <source>modoffset</source>
         <comment>modify - offset</comment>
-        <translation>மாடுஆஃப்செட்</translation>
+        <translation>modoffset</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="781"/>
@@ -50464,25 +46971,25 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="783"/>
         <source>mo</source>
         <comment>modify - offset</comment>
-        <translation>மோ</translation>
+        <translation>mo</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="784"/>
         <source>moff</source>
         <comment>modify - offset</comment>
-        <translation>மாஃப்</translation>
+        <translation>moff</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="789"/>
         <source>modbevel</source>
         <comment>modify - bevel</comment>
-        <translation>மாடுபெவெல்</translation>
+        <translation>modbevel</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="796"/>
         <source>modfillet</source>
         <comment>modify - fillet</comment>
-        <translation>மாடுஃபில்லெட்</translation>
+        <translation>modfillet</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="798"/>
@@ -50491,184 +46998,202 @@ Do you want to replace it?</source>
         <translation>ஃபில்லெட்</translation>
     </message>
     <message>
-        <location filename="../src/cmd/lc_commandItems.h" line="799"/>
+        <location filename="../src/cmd/lc_commandItems.h" line="813"/>
+        <source>o</source>
+        <comment>modify - offset</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="820"/>
         <source>bevel</source>
-        <comment>modify - fillet</comment>
-        <translation>சாய்வு</translation>
+        <comment>modify - bevel</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="821"/>
+        <source>chamfer</source>
+        <comment>modify - bevel</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="804"/>
         <source>moddivide</source>
         <comment>modify - divide (cut)</comment>
-        <translation>மாடுடிவைடு</translation>
+        <translation>moddivide</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="812"/>
         <source>modstretch</source>
         <comment>modify - stretch</comment>
-        <translation>மாடுஸ்ட்ரெட்ச்</translation>
+        <translation>நீட்டு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="818"/>
         <source>modproperties</source>
         <comment>modify properties</comment>
-        <translation>மாடுப்ராப்பர்டீஸ்</translation>
+        <translation>பண்புகள்</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="825"/>
         <source>modattr</source>
         <comment>modify attribute</comment>
-        <translation>மாடுஅட்ரி</translation>
+        <translation>பண்புக்கூறு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="832"/>
         <source>modexpltext</source>
         <comment>explode text strings</comment>
-        <translation>மாடுஎக்ஸ்ப்ளோடெக்ஸ்ட்</translation>
+        <translation>modexpltext</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="833"/>
         <source>xt</source>
         <comment>explode text strings</comment>
-        <translation>எக்ஸ்டி</translation>
+        <translation>xt</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="870"/>
+        <source>explode</source>
+        <comment>explode block/polyline into entities</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="838"/>
         <source>modexplode</source>
         <comment>explode block/polyline into entities</comment>
-        <translation>மாடுஎக்ஸ்ப்ளோட்</translation>
+        <translation>modexplode</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="844"/>
         <source>moddelete</source>
         <comment>modify - delete (erase)</comment>
-        <translation>மாடுடெலீட்</translation>
+        <translation>நீக்கு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="853"/>
         <source>infodistance</source>
         <comment>distance point to point</comment>
-        <translation>இன்ஃபோடிஸ்டன்ஸ்</translation>
+        <translation>infodistance</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="854"/>
         <source>id</source>
         <comment>distance point to point</comment>
-        <translation>ஐடி</translation>
+        <translation>id</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="861"/>
         <source>infodistep</source>
         <comment>distance entity to point</comment>
-        <translation>தகவல் படி</translation>
+        <translation>பொருள்புள்ளிதூரம்</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="862"/>
         <source>ii</source>
         <comment>distance entity to point</comment>
-        <translation>ஐஐ</translation>
+        <translation>ii</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="863"/>
         <source>dep</source>
         <comment>distance entity to point</comment>
-        <translation>சார்பு</translation>
+        <translation>dep</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="868"/>
         <source>infoangle</source>
         <comment>measure angle</comment>
-        <translation>தகவல் கோணம்</translation>
+        <translation>infoangle</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="869"/>
         <source>ia</source>
         <comment>measure angle</comment>
-        <translation>ஐஏ</translation>
+        <translation>ia</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="875"/>
         <source>infoarea</source>
         <comment>measure area</comment>
-        <translation>தகவல் பகுதி</translation>
+        <translation>infoarea</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="876"/>
         <source>aa</source>
         <comment>measure area</comment>
-        <translation>ஏஏ</translation>
+        <translation>aa</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="884"/>
         <source>mt</source>
         <comment>draw mtext</comment>
-        <translation>எம்டி</translation>
+        <translation>mt</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="891"/>
         <source>tx</source>
         <comment>draw text</comment>
-        <translation>டிஎக்ஸ்</translation>
+        <translation>tx</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="919"/>
         <source>so</source>
         <comment>snap - free</comment>
-        <translation>எனவே</translation>
+        <translation>so</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="970"/>
         <source>snapmiddlemanual</source>
         <comment>snap middle manual</comment>
-        <translation>நடுவில் கைமுறையாக ஸ்னாப்</translation>
+        <translation>snapmiddlemanual</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="971"/>
         <source>snapmanual</source>
         <comment>snap middle manual</comment>
-        <translation>கைமுறையாக ஸ்னாப்</translation>
+        <translation>snapmanual</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="972"/>
         <source>smm</source>
         <comment>snap middle manual</comment>
-        <translation>எஸ்.எம்.எம்</translation>
+        <translation>smm</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1013"/>
         <source>ki</source>
         <comment>kill all actions</comment>
-        <translation>கி</translation>
+        <translation>ki</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1020"/>
         <source>un</source>
         <comment>undo cycle</comment>
-        <translation>அன்</translation>
+        <translation>un</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1027"/>
         <source>rd</source>
         <comment>redo cycle</comment>
-        <translation>ஆர்.டி</translation>
+        <translation>rd</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1035"/>
         <source>drawpref</source>
         <comment>drawing preferences</comment>
-        <translation>வரைதல் விருப்பம்</translation>
+        <translation>drawpref</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1036"/>
         <source>dp</source>
         <comment>drawing preferences</comment>
-        <translation>டி.பி</translation>
+        <translation>dp</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1051"/>
         <source>zoomin</source>
         <comment>zoom - in</comment>
-        <translation>அதிகமாக பெரிதாக்கு</translation>
+        <translation>பெரிதாக்கு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1052"/>
@@ -50680,7 +47205,7 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1057"/>
         <source>zoomout</source>
         <comment>zoom - out</comment>
-        <translation>அதிகமாக காட்டு</translation>
+        <translation>சிறிதாக்கு</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1058"/>
@@ -50692,19 +47217,19 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1090"/>
         <location filename="../src/cmd/lc_commandItems.h" line="1195"/>
         <source>angle1</source>
-        <translation>கோணம் 1</translation>
+        <translation>கோணம்1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1091"/>
         <location filename="../src/cmd/lc_commandItems.h" line="1196"/>
         <source>angle2</source>
-        <translation>கோணம் 2</translation>
+        <translation>கோணம்2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1094"/>
         <location filename="../src/cmd/lc_commandItems.h" line="1204"/>
         <source>chordlen</source>
-        <translation>சரணின் நீளம்</translation>
+        <translation>நாண்நீளம்</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1097"/>
@@ -50716,13 +47241,13 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1100"/>
         <source>length1</source>
         <comment>bevel/fillet length1</comment>
-        <translation>நீளம் 1</translation>
+        <translation>length1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1101"/>
         <source>length2</source>
         <comment>bevel/fillet length2</comment>
-        <translation>நீளம் 2</translation>
+        <translation>length2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1110"/>
@@ -50742,258 +47267,258 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1113"/>
         <source>anglerel</source>
-        <translation>கோண உறவு</translation>
+        <translation>anglerel</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1114"/>
         <source>start</source>
-        <translation>தொடங்கு</translation>
+        <translation>start</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1117"/>
         <source>offset</source>
-        <translation>இடைவெளி</translation>
+        <translation>offset</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1118"/>
         <source>linesnap</source>
-        <translation>வரிசை சீரமைப்பு</translation>
+        <translation>linesnap</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1119"/>
         <source>ticksnap</source>
-        <translation>அடையாள சீரமைப்பு</translation>
+        <translation>ticksnap</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1122"/>
         <source>width</source>
-        <translation>அகலம்</translation>
+        <translation>width</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1123"/>
         <source>height</source>
-        <translation>உயரம்</translation>
+        <translation>height</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1124"/>
         <source>pos</source>
-        <translation>நிலை</translation>
+        <translation>pos</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1125"/>
         <source>size</source>
-        <translation>அளவு</translation>
+        <translation>size</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1126"/>
         <location filename="../src/cmd/lc_commandItems.h" line="1132"/>
         <source>bevels</source>
-        <translation>சாய்வுகள்</translation>
+        <translation>bevels</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1127"/>
         <source>nopoly</source>
-        <translation>பாலி இல்லை</translation>
+        <translation>nopoly</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1128"/>
         <source>usepoly</source>
-        <translation>பாலி பயன்படுத்தவும்</translation>
+        <translation>usepoly</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1129"/>
         <source>corners</source>
-        <translation>மூலைகள்</translation>
+        <translation>corners</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1130"/>
         <source>str</source>
-        <translation>சரம்</translation>
+        <translation>str</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1131"/>
         <source>round</source>
-        <translation>வட்டமாக்கு</translation>
+        <translation>round</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1133"/>
         <source>snap1</source>
-        <translation>ஸ்னாப்1</translation>
+        <translation>snap1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1134"/>
         <source>topl</source>
-        <translation>மேல்</translation>
+        <translation>topl</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1135"/>
         <source>top</source>
-        <translation>மேல்</translation>
+        <translation>top</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1136"/>
         <source>topr</source>
-        <translation>மேல்</translation>
+        <translation>topr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1137"/>
         <source>left</source>
-        <translation>இடது</translation>
+        <translation>left</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1138"/>
         <source>middle</source>
-        <translation>நடு</translation>
+        <translation>middle</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1139"/>
         <source>right</source>
-        <translation>வலது</translation>
+        <translation>right</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1140"/>
         <source>bottoml</source>
-        <translation>கீழ் இடது</translation>
+        <translation>bottoml</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1141"/>
         <source>bottom</source>
-        <translation>கீழ்</translation>
+        <translation>bottom</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1142"/>
         <source>bottomr</source>
-        <translation>கீழ் வலது</translation>
+        <translation>bottomr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1143"/>
         <source>snapcorner</source>
-        <translation>மூலைக்கு பொருத்து</translation>
+        <translation>snapcorner</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1144"/>
         <source>snapshift</source>
-        <translation>நகர்த்து</translation>
+        <translation>snapshift</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1145"/>
         <source>sizein</source>
-        <translation>அளவு</translation>
+        <translation>sizein</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1146"/>
         <source>sizeout</source>
-        <translation>அளவு</translation>
+        <translation>sizeout</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1147"/>
         <source>hor</source>
-        <translation>கிடைமட்ட</translation>
+        <translation>hor</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1148"/>
         <source>vert</source>
-        <translation>செங்குத்து</translation>
+        <translation>vert</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1151"/>
         <source>snap2</source>
-        <translation>சமநிலை 2</translation>
+        <translation>snap2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1152"/>
         <source>corner</source>
-        <translation>மூலை</translation>
+        <translation>corner</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1153"/>
         <source>mid-vert</source>
-        <translation>நடு-செங்குத்து</translation>
+        <translation>mid-vert</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1154"/>
         <source>mid-hor</source>
-        <translation>நடு-கிடைமட்ட</translation>
+        <translation>mid-hor</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1156"/>
         <source>quad</source>
-        <translation>சதுரம்</translation>
+        <translation>quad</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1157"/>
         <source>noquad</source>
-        <translation>சதுரம் இல்லை</translation>
+        <translation>noquad</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1158"/>
         <source>angle_inner</source>
-        <translation>உள் கோணம்</translation>
+        <translation>angle_inner</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1161"/>
         <source>edges</source>
-        <translation>விளிம்புகள்</translation>
+        <translation>edges</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1162"/>
         <source>edge-none</source>
-        <translation>விளிம்பு இல்லை</translation>
+        <translation>edge-none</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1163"/>
         <source>edge-both</source>
-        <translation>இரண்டு விளிம்புகளும்</translation>
+        <translation>edge-both</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1164"/>
         <source>edge-start</source>
-        <translation>ஆரம்ப விளிம்பு</translation>
+        <translation>edge-start</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1165"/>
         <source>edge-end</source>
-        <translation>இறுதி விளிம்பு</translation>
+        <translation>edge-end</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1166"/>
         <source>end</source>
-        <translation>இறுதி</translation>
+        <translation>end</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1167"/>
         <source>both</source>
-        <translation>இரண்டும்</translation>
+        <translation>both</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1168"/>
         <source>none</source>
-        <translation>எதுவுமில்லை</translation>
+        <translation>none</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1169"/>
         <source>fit</source>
-        <translation>பொருத்து</translation>
+        <translation>fit</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1170"/>
         <source>nofit</source>
-        <translation>பொருந்தவில்லை</translation>
+        <translation>nofit</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1171"/>
         <source>dist_fixed</source>
-        <translation>நிலையான தூரம்</translation>
+        <translation>dist_fixed</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1172"/>
         <source>dist_flex</source>
-        <translation>நெகிழ்வான தூரம்</translation>
+        <translation>dist_flex</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1173"/>
         <source>distance</source>
-        <translation>தூரம்</translation>
+        <translation>distance</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1176"/>
@@ -51013,17 +47538,17 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1179"/>
         <source>fixed</source>
-        <translation type="unfinished">நிலையான</translation>
+        <translation type="unfinished">fixed</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1182"/>
         <source>sym</source>
-        <translation>சமச்சீர்</translation>
+        <translation>sym</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1183"/>
         <source>nosym</source>
-        <translation>சமச்சீரற்றது</translation>
+        <translation>nosym</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1184"/>
@@ -51052,25 +47577,25 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/lc_commandItems.h" line="1206"/>
         <source>cl</source>
         <comment>chordlen</comment>
-        <translation>கி</translation>
+        <translation>cl</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1224"/>
         <source>eqn</source>
         <comment>equation</comment>
-        <translation>சமன்பாடு</translation>
+        <translation>eqn</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1225"/>
         <source>eq</source>
         <comment>equation</comment>
-        <translation>சம</translation>
+        <translation>eq</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1268"/>
         <source>r</source>
         <comment>redo redo cycle</comment>
-        <translation>ஆர்</translation>
+        <translation>r</translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterinterface.h" line="93"/>
@@ -51082,26 +47607,6 @@ Do you want to replace it?</source>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="85"/>
         <source>usage: </source>
         <translation>பயன்பாடு:</translation>
-    </message>
-    <message>
-        <source> [options] &lt;dxf_files&gt;</source>
-        <translation type="vanished">[options] [விருப்பங்கள்] &lt;dxf_கோப்புகள்&gt;</translation>
-    </message>
-    <message>
-        <source> *.dxf</source>
-        <translation type="vanished">*.dxf</translation>
-    </message>
-    <message>
-        <source>-- print all dxf files to pdf files with the same names.</source>
-        <translation type="vanished">அனைத்து dxf கோப்புகளையும் அதே பெயரில் pdf கோப்புகளாக அச்சிடுகிறது.</translation>
-    </message>
-    <message>
-        <source> -o some.pdf *.dxf</source>
-        <translation type="vanished">-o some.pdf *.dxf</translation>
-    </message>
-    <message>
-        <source>-- print all dxf files to &apos;some.pdf&apos; file.</source>
-        <translation type="vanished">அனைத்து dxf கோப்புகளையும் &apos;some.pdf&apos; கோப்பில் அச்சிடுகிறது.</translation>
     </message>
     <message>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="86"/>
@@ -51179,16 +47684,6 @@ Do you want to replace it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Paper size (Width x Height) in mm.</source>
-        <comment>WxH</comment>
-        <translation type="vanished">தாளின் அளவு (அகலம் x உயரம்) மி.மீ-இல்.</translation>
-    </message>
-    <message>
-        <source>Output resolution (DPI).</source>
-        <comment>integer</comment>
-        <translation type="vanished">வெளியீட்டுத் தெளிவுத்திறன் (டிபிஐ).</translation>
-    </message>
-    <message>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="129"/>
         <source>Output scale. E.g.: 0.01 (for 1:100 scale).</source>
         <translation>வெளியீட்டு அளவு. எ.கா.: 0.01 (1:100 அளவிற்கு).</translation>
@@ -51221,27 +47716,19 @@ Do you want to replace it?</source>
         <translation>இலக்கு வெளியீட்டு அடைவு.</translation>
     </message>
     <message>
-        <location filename="../src/main/console_dxf2dwg.cpp" line="177"/>
-        <source>DXF output version: r12, r14, r2000, r2004, r2007 (default), r2018.</source>
+        <location filename="../src/main/console_dxf2dwg.cpp" line="230"/>
+        <source>DXF output version: r12, r14, r2000, r2004, r2007 (default), r2010, r2013, r2018.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/main/console_dxf2dwg.cpp" line="183"/>
-        <source>DWG output version: r2000 (default), r2004, r2010, r2013, r2018.</source>
+        <location filename="../src/main/console_dxf2dwg.cpp" line="236"/>
+        <source>DWG output version: r2000 (default), r2004, r2007, r2010, r2013, r2018.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/main/console_dxf2dwg.cpp" line="189"/>
         <source>Input %1 file(s).</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>&lt;dxf_files&gt;</source>
-        <translation type="vanished">&lt;dxf_files&gt;</translation>
-    </message>
-    <message>
-        <source>Input DXF file(s)</source>
-        <translation type="vanished">உள்ளீட்டு DXF கோப்பு(கள்)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandwidget.cpp" line="56"/>
@@ -51272,7 +47759,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="39"/>
         <source>/CustomColor%1</source>
-        <translation>/தனிப்பயன் நிறம்%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="40"/>
@@ -51304,12 +47791,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/lib/actions/lc_modifiersinfo.h" line="30"/>
         <source>Free Snap</source>
-        <translation>இலவச ஸ்னாப்</translation>
+        <translation>கட்டற்ற ஸ்னாப்</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/lc_modifiersinfo.h" line="31"/>
         <source>Use Mirrored Angle</source>
-        <translation>மிரர் ஆங்கிளைப் பயன்படுத்து</translation>
+        <translation>பிரதிபலித்த கோணத்தைப் பயன்படுத்து</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/lc_modifiersinfo.h" line="32"/>
@@ -51684,26 +48171,6 @@ Do you want to replace it?</source>
         <translation>ஆர்க் ஈ</translation>
     </message>
     <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="85"/>
-        <source>DWG support is not complete!</source>
-        <translation>DWG ஆதரவு இன்னும் முழுமையடையவில்லை!</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="87"/>
-        <source>If this file fails to open try an older DWG format</source>
-        <translation>இந்தக் கோப்பைத் திறக்க முடியவில்லை என்றால், பழைய DWG வடிவமைப்பை முயற்சிக்கவும்</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="88"/>
-        <source>or try to find a converter to make it a DXF file.</source>
-        <translation>அல்லது அதை DXF கோப்பாக மாற்றும் மாற்றியைக் கண்டுபிடிக்கவும்.</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="91"/>
-        <source>Information</source>
-        <translation>தகவல்</translation>
-    </message>
-    <message>
         <location filename="../src/lib/fileio/rs_fileio.cpp" line="104"/>
         <source>Error</source>
         <comment>fileImport</comment>
@@ -51719,7 +48186,7 @@ Do you want to replace it?</source>
         <location filename="../src/lib/fileio/rs_fileio.cpp" line="119"/>
         <source>Anyhow, there are some entities identified.</source>
         <comment>dwgImport</comment>
-        <translation>எப்படியிருந்தாலும், சில கூறுகள் அடையாளம் காணப்பட்டுள்ளன.</translation>
+        <translation>எப்படியிருந்தாலும், சில பொருள்கள் அடையாளம் காணப்பட்டுள்ளன.</translation>
     </message>
     <message>
         <location filename="../src/lib/fileio/rs_fileio.cpp" line="120"/>
@@ -51737,6 +48204,12 @@ Do you want to replace it?</source>
         <location filename="../src/lib/fileio/rs_fileio.cpp" line="125"/>
         <source>Warning</source>
         <translation>எச்சரிக்கை</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/fileio/rs_fileio.cpp" line="218"/>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="11655"/>
+        <source>The original legacy DXF is protected. Save the recovered drawing to a different file.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1003"/>
@@ -51775,11 +48248,6 @@ Do you want to replace it?</source>
         <translation>DXF/DWG கோப்பு தலைப்பைப் படிப்பதில் பிழை</translation>
     </message>
     <message>
-        <source>error reading DXF/DWG header dara</source>
-        <comment>RS_FilterDXFRW</comment>
-        <translation type="vanished">DXF/DWG தலைப்பு தரவைப் படிப்பதில் பிழை</translation>
-    </message>
-    <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1024"/>
         <source>error reading DXF/DWG object map</source>
         <comment>RS_FilterDXFRW</comment>
@@ -51807,7 +48275,7 @@ Do you want to replace it?</source>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1032"/>
         <source>error reading DXF/DWG entities</source>
         <comment>RS_FilterDXFRW</comment>
-        <translation>DXF/DWG நிறுவனங்களைப் படிப்பதில் பிழை</translation>
+        <translation>DXF/DWG பொருள்களைப் படிப்பதில் பிழை</translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1034"/>
@@ -51826,10 +48294,6 @@ Do you want to replace it?</source>
         <source>error reading DXF/DWG code</source>
         <comment>RS_FilterDXFRW</comment>
         <translation>DXF/DWG குறியீட்டைப் படிப்பதில் பிழை</translation>
-    </message>
-    <message>
-        <source>Opened dwg file version %1.</source>
-        <translation type="vanished">dwg கோப்பு பதிப்பு %1 திறக்கப்பட்டது.</translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1022"/>
@@ -51856,6 +48320,22 @@ Do you want to replace it?</source>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1127"/>
         <source>entities</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="4365"/>
+        <source>DWG load: the block table lists %n block record(s) that the file does not contain (erased). They were skipped.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="4373"/>
+        <source>DWG load: %n entity(ies) belonged to block records that no longer exist (erased) and were skipped.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1151"/>
@@ -51896,6 +48376,24 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1654"/>
         <source>XREF load failed for block &quot;%1&quot;: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="17114"/>
+        <source>%1 object(s) read from another DXF version, which this version cannot hold</source>
+        <comment>RS_FilterDXFRW</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="17123"/>
+        <source>annotation scale or column data of %1 multi-line attribute(s)</source>
+        <comment>RS_FilterDXFRW</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="17130"/>
+        <source>%1 object(s) DWG cannot hold</source>
+        <comment>RS_FilterDXFRW</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -51956,7 +48454,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="12456"/>
         <source>error reading entities in dwg file</source>
-        <translation>dwg கோப்பில் உள்ள கூறுகளை படிப்பதில் பிழை</translation>
+        <translation>dwg கோப்பில் உள்ள பொருள்களை படிப்பதில் பிழை</translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="12459"/>
@@ -52099,6 +48597,36 @@ Do you want to replace it?</source>
         <translation>WCS</translation>
     </message>
     <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="130"/>
+        <source>There is no layer &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="146"/>
+        <source>Layer &quot;%1&quot; is locked: unlock it to make it the current layer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="163"/>
+        <source>Layer &quot;%1&quot; is locked, so it cannot stay the current layer: &quot;%2&quot; is the current layer now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="168"/>
+        <source>Layer &quot;%1&quot; was not locked: it is the current layer, and no other layer is unlocked to take its place.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="357"/>
+        <source>Layer &quot;%1&quot; is being removed, so &quot;%2&quot; is the current layer now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="418"/>
+        <source>Layer &quot;0&quot; can never be removed.</source>
+        <translation type="unfinished">&quot;0&quot; என்ற அடுக்கை நீக்க முடியாது.</translation>
+    </message>
+    <message>
         <location filename="../src/lib/engine/document/rs_graphic.cpp" line="668"/>
         <source>Invalid printing scale %1. Cannot fit print preview to page</source>
         <translation>தவறான அச்சிடும் அளவு %1. அச்சிடும் மாதிரியை பக்கத்தில் பொருத்த முடியாது.</translation>
@@ -52112,6 +48640,23 @@ Do you want to replace it?</source>
         <location filename="../src/lib/printing/lc_printing.cpp" line="165"/>
         <source>PDF files (*.pdf);;All files (*.*)</source>
         <translation>PDF கோப்புகள் (*.pdf);;எல்லா கோப்புகளும் (*.*)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="375"/>
+        <source>Cannot start printing on %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="376"/>
+        <source>Cannot write the file
+%1
+Please check the filename and permissions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="379"/>
+        <source>Print</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="432"/>
@@ -52177,22 +48722,22 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="480"/>
         <source>Arc</source>
-        <translation>வில்</translation>
+        <translation>வளைவு</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="484"/>
         <source>Polyline</source>
-        <translation>பல கோடுகள்</translation>
+        <translation>பாலிலைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="488"/>
         <source>Spline</source>
-        <translation>வளைவு</translation>
+        <translation>ஸ்ப்லைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="492"/>
         <source>Spline by Points</source>
-        <translation>புள்ளிகளால் வரையப்பட்ட வளைவு</translation>
+        <translation>புள்ளிகள் வழியாக ஸ்ப்லைன்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="496"/>
@@ -52217,7 +48762,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="512"/>
         <source>Hatch</source>
-        <translation>ஹாட்ச்</translation>
+        <translation>ஹேட்ச்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="516"/>
@@ -52227,37 +48772,37 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="520"/>
         <source>Dim. Linear</source>
-        <translation>நேர்கோட்டு அளவு</translation>
+        <translation>நேர்கோட்டு பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="524"/>
         <source>Dim. Aligned</source>
-        <translation>சீரமைக்கப்பட்ட அளவு</translation>
+        <translation>சீரமைக்கப்பட்ட பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="528"/>
         <source>Dim. Diametric</source>
-        <translation>விட்டம் சார்ந்த அளவு</translation>
+        <translation>விட்டம் சார்ந்த பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="532"/>
         <source>Dim. Radial</source>
-        <translation>ஆரம் சார்ந்த அளவு</translation>
+        <translation>ஆரம் சார்ந்த பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="536"/>
         <source>Dim. Arc</source>
-        <translation>வளைவு அளவு</translation>
+        <translation>வளைவு பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="540"/>
         <source>Dim. Ordinate</source>
-        <translation>ஆர்டினேட் அளவு</translation>
+        <translation>ஆர்டினேட் பரிமாணம்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="544"/>
         <source>Leader</source>
-        <translation>தலைமை</translation>
+        <translation>லீடர்</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="552"/>
@@ -52274,12 +48819,58 @@ Do you want to replace it?</source>
         <source>%2 - command for &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/lib/engine/document/layers/rs_layerlist.cpp" line="346"/>
+        <source>Layer &quot;%1&quot; was not removed: it is the current layer. Make another layer current to remove it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/layers/rs_layerlist.cpp" line="354"/>
+        <source>Layer &quot;%1&quot; was not removed: it is the current layer, and no other layer is unlocked to take its place.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/layers/rs_layerlist.cpp" line="517"/>
+        <source>The current layer cannot be locked: no other layer is unlocked to take its place.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/undo/lc_undosection.cpp" line="130"/>
+        <source>Layer &quot;%1&quot; is the current layer and it is locked: unlock it, or add a layer that is not locked, to draw.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filtershp.cpp" line="493"/>
+        <source>Cannot open shapefile %1 (missing or corrupt .shx?)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filtershp.cpp" line="623"/>
+        <source>Shapefile %1 contained %2 records but none were readable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="811"/>
+        <source>trimbatch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="812"/>
+        <source>tb</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="813"/>
+        <source>mtrim</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
     <message>
-        <source>Select to create block (Enter to complete)</source>
-        <translation type="vanished">தொகுதியை உருவாக்கத் தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்)</translation>
+        <location filename="../src/actions/dock_widgets/block/rs_actionblockscreate.cpp" line="61"/>
+        <source>Create Block</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/block/rs_actionblockscreate.cpp" line="105"/>
@@ -52295,66 +48886,6 @@ Do you want to replace it?</source>
         <location filename="../src/actions/dock_widgets/block/rs_actionblockscreate.cpp" line="111"/>
         <source>Specify reference point</source>
         <translation>குறிப்பு புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionBlocksExplode</name>
-    <message>
-        <source>Select to explode container (Enter to complete)</source>
-        <translation type="vanished">கண்டெய்னரை வெடிக்கத் தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்)</translation>
-    </message>
-    <message>
-        <source>Select and explode</source>
-        <translation type="vanished">தேர்ந்தெடுத்து வெடிக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionBlocksInsert</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லுபடியாகும் வெளிப்பாடு அல்ல</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">குறிப்பு புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">கோணத்தை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Enter factor:</source>
-        <translation type="vanished">காரணியை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Enter columns:</source>
-        <translation type="vanished">நிரல்களை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Enter rows:</source>
-        <translation type="vanished">வரிசைகளை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Enter column spacing:</source>
-        <translation type="vanished">நிரல் இடைவெளியை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Enter row spacing:</source>
-        <translation type="vanished">வரிசை இடைவெளியை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Block cannot contain an insert of itself.</source>
-        <translation type="vanished">தற்போதைய தொகுதியின் உட்புறத்தில் ஒரு தொகுதியைச் செருக முடியாது.</translation>
-    </message>
-    <message>
-        <source> has nested insert of current block in:
-</source>
-        <translation type="vanished">தற்போதைய தொகுதியின் உட்புறத்தில் செருகப்பட்ட தொகுதி:</translation>
-    </message>
-    <message>
-        <source>
-This block cannot be inserted.</source>
-        <translation type="vanished">இந்த தொகுதியைச் செருக முடியாது.</translation>
     </message>
 </context>
 <context>
@@ -52380,17 +48911,17 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="577"/>
         <source> entities </source>
-        <translation>உருப்படிகள்</translation>
+        <translation> பொருள்கள் </translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="578"/>
         <source>that intersect with box</source>
-        <translation>பெட்டியுடன் குறுக்கிடும் உருப்படிகள்</translation>
+        <translation>பெட்டியுடன் குறுக்கிடும் பொருள்கள்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="578"/>
         <source>that are within box</source>
-        <translation>பெட்டிக்குள் இருக்கும் உருப்படிகள்</translation>
+        <translation>பெட்டிக்குள் இருக்கும் பொருள்கள்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="622"/>
@@ -52452,7 +48983,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="637"/>
         <source>Chord Length:</source>
-        <translation>சாய்வு நீளம்:</translation>
+        <translation>நாண் நீளம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="638"/>
@@ -52487,7 +49018,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="1005"/>
         <source>Lengthen Chord</source>
-        <translation>சங்கதியை நீட்டி</translation>
+        <translation>நாணை நீட்டு</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="1008"/>
@@ -52522,12 +49053,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="1023"/>
         <source>Select/Deselect entities</source>
-        <translation>உருப்படிகளைத் தேர்ந்தெடுக்கவும்/தேர்ந்தெடுக்காமல் இருக்கவும்</translation>
+        <translation>பொருள்களைத் தேர்ந்தெடுக்கவும்/தேர்ந்தெடுக்காமல் இருக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="1023"/>
         <source>Select Intersecting</source>
-        <translation>வெட்டும் உருப்படிகளைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>வெட்டும் பொருள்களைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="1023"/>
@@ -52597,276 +49128,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/rs_actiondimlinear.cpp" line="224"/>
         <source>Specify dimension line location</source>
-        <translation>அளவீட்டு கோட்டின் இருப்பிடத்தை குறிப்பிடவும்</translation>
+        <translation>பரிமாணக் கோட்டின் இருப்பிடத்தை குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/rs_actiondimlinear.cpp" line="224"/>
         <source>Snap to Adjacent Dim</source>
-        <translation>அருகிலுள்ள அளவுக்கு ஸ்னாப் செய்யவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawArc</name>
-    <message>
-        <source>Length of chord should be non-zero</source>
-        <translation type="vanished">நாண் நீளம் பூஜ்ஜியமாக இருக்கக்கூடாது</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லுபடியாகாத கோவை</translation>
-    </message>
-    <message>
-        <source>Not a valid chord length</source>
-        <translation type="vanished">செல்லுபடியாகாத நாண் நீளம்</translation>
-    </message>
-    <message>
-        <source>Specify center</source>
-        <translation type="vanished">மையத்தை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify radius</source>
-        <translation type="vanished">ஆரம் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify start point</source>
-        <translation type="vanished">ஆரம்ப புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify start angle:</source>
-        <translation type="vanished">ஆரம்ப கோணத்தைக் குறிப்பிடவும்:</translation>
-    </message>
-    <message>
-        <source>Specify end angle or [angle/chordlen]</source>
-        <translation type="vanished">இறுதி கோணம் அல்லது [கோணம்/ஆர்க் நீளம்] ஆகியவற்றைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Alternative Arc</source>
-        <translation type="vanished">மாற்று ஆர்க்</translation>
-    </message>
-    <message>
-        <source>Specify included angle:</source>
-        <translation type="vanished">உள்ளடக்கப்பட்ட கோணத்தைக் குறிப்பிடவும்:</translation>
-    </message>
-    <message>
-        <source>Specify chord length (negative for alt point):</source>
-        <translation type="vanished">ஆர்க் நீளத்தைக் குறிப்பிடவும் (மாற்று புள்ளிக்கு எதிர்மறையாக இருக்க வேண்டும்):</translation>
-    </message>
-    <message>
-        <source>Use alternative arc point</source>
-        <translation type="vanished">மாற்று ஆர்க் புள்ளியைப் பயன்படுத்தவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawArc3P</name>
-    <message>
-        <source>Invalid arc data.</source>
-        <translation type="vanished">தவறான ஆர்க் தரவு.</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">இரண்டாவது புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify third point</source>
-        <translation type="vanished">மூன்றாவது புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify startpoint or [center]</source>
-        <translation type="vanished">தொடக்கப் புள்ளியை அல்லது [மையத்தை] குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawArcTangential</name>
-    <message>
-        <source>Specify base entity</source>
-        <translation type="vanished">அடிப்படை உருப்படியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify end angle</source>
-        <translation type="vanished">முடிவு கோணத்தை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Alternate arc</source>
-        <translation type="vanished">மாற்று வில்</translation>
-    </message>
-    <message>
-        <source>Specify end point</source>
-        <translation type="vanished">முடிவு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Alternate Arc</source>
-        <translation type="vanished">மாற்று வில்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircle</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லாத கோவை</translation>
-    </message>
-    <message>
-        <source>Specify center</source>
-        <translation type="vanished">மையத்தை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify point on circle</source>
-        <translation type="vanished">வட்டத்தின் மீதுள்ள புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircle2P</name>
-    <message>
-        <source>Invalid Circle data.</source>
-        <translation type="vanished">செல்லாத வட்டத் தரவு.</translation>
-    </message>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">முதல் புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">இரண்டாவது புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircle3P</name>
-    <message>
-        <source>Invalid circle data.</source>
-        <translation type="vanished">செல்லாத வட்டத் தரவு.</translation>
-    </message>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">முதல் புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">இரண்டாவது புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify third point</source>
-        <translation type="vanished">மூன்றாவது புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleCR</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லாத கோவை</translation>
-    </message>
-    <message>
-        <source>Specify circle center</source>
-        <translation type="vanished">வட்டத்தின் மையத்தைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify circle radius</source>
-        <translation type="vanished">வட்டத்தின் ஆரத்தைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>radius=%1 is invalid (expression)</source>
-        <translation type="vanished">ஆரம்=%1 செல்லாது (கோவை)</translation>
-    </message>
-    <message>
-        <source>radius=%1 is invalid (negative)</source>
-        <translation type="vanished">ஆரம் %1 தவறானது (எதிர்மறை)</translation>
-    </message>
-    <message>
-        <source>radius=%1 is invalid (zero)</source>
-        <translation type="vanished">ஆரம் %1 தவறானது (பூஜ்ஜியம்)</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleInscribe</name>
-    <message>
-        <source>Specify the first line</source>
-        <translation type="vanished">முதல் கோட்டை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify the second line</source>
-        <translation type="vanished">இரண்டாவது கோட்டை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify the third line</source>
-        <translation type="vanished">மூன்றாவது கோட்டை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan1_2P</name>
-    <message>
-        <source>Specify the first point on the tangent circle</source>
-        <translation type="vanished">தொடு வட்டத்தின் முதல் புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify the second point on the tangent circle</source>
-        <translation type="vanished">தொடு வட்டத்தின் இரண்டாவது புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">தொடு வட்டத்தின் மையத்தை தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Specify a line/arc/circle</source>
-        <translation type="vanished">ஒரு கோடு/வளைவு/வட்டத்தை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan2</name>
-    <message>
-        <source>Specify the first line/arc/circle</source>
-        <translation type="vanished">முதல் கோடு/வளைவு/வட்டத்தை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify the second line/arc/circle</source>
-        <translation type="vanished">இரண்டாவது கோடு/வில்/வட்டத்தை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">தொடு வட்டத்தின் மையத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>No common tangential circle for radius &apos;%1&apos;</source>
-        <translation type="vanished">&apos;%1&apos; ஆரத்திற்கான பொதுவான தொடு வட்டம் இல்லை</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan2_1P</name>
-    <message>
-        <source>Specify a line/arc/circle</source>
-        <translation type="vanished">ஒரு கோடு/வில்/வட்டத்தைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify the another line/arc/circle</source>
-        <translation type="vanished">மற்றொரு கோடு/வில்/வட்டத்தைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify a point on the tangent circle</source>
-        <translation type="vanished">தொடு வட்டத்தின் மீது ஒரு புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">தொடு வட்டத்தின் மையத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan3</name>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">தொடு வட்டத்தின் மையத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Specify the first line/arc/circle</source>
-        <translation type="vanished">முதல் கோடு/வில்/வட்டத்தைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>No common tangential circle for selected entities</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்ட பொருள்களுக்கு பொதுவான தொடு வட்டம் இல்லை</translation>
-    </message>
-    <message>
-        <source>Specify the second line/arc/circle</source>
-        <translation type="vanished">இரண்டாவது கோடு/வளைவு/வட்டத்தைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify the third line/arc/circle</source>
-        <translation type="vanished">மூன்றாவது கோடு/வளைவு/வட்டத்தைக் குறிப்பிடவும்</translation>
+        <translation>அருகிலுள்ள பரிமாணத்திற்கு ஸ்னாப் செய்யவும்</translation>
     </message>
 </context>
 <context>
@@ -53021,12 +49288,20 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="160"/>
         <source>Invalid hatch area. Please check that the entities chosen form one or more closed contours.</source>
-        <translation>தவறான ஹேட்ச் பகுதி. தேர்ந்தெடுக்கப்பட்ட கூறுகள் ஒன்று அல்லது அதற்கு மேற்பட்ட மூடிய கோடுகளை உருவாக்குகின்றனவா என்பதைச் சரிபார்க்கவும்.</translation>
+        <translation>தவறான ஹேட்ச் பகுதி. தேர்ந்தெடுக்கப்பட்ட பொருள்கள் ஒன்று அல்லது அதற்கு மேற்பட்ட மூடிய கோடுகளை உருவாக்குகின்றனவா என்பதைச் சரிபார்க்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="131"/>
         <source>Hatch created successfully.</source>
         <translation>ஹேட்ச் வெற்றிகரமாக உருவாக்கப்பட்டது.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="134"/>
+        <source>Hatch has %n duplicate boundary loop(s); duplicates cancel each other and leave that area empty.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="134"/>
@@ -53064,125 +49339,9 @@ This block cannot be inserted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Select to hatch (Enter to complete)</source>
-        <translation type="vanished">ஹேட்ச் செய்ய தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்)</translation>
-    </message>
-    <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="185"/>
         <source>Hatch immediately after selection</source>
         <translation>தேர்ந்தெடுத்த பிறகு உடனடியாக ஹேட்ச் செய்யவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawImage</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">இது சரியான வெளிப்பாடு அல்ல</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">குறிப்பு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">கோணத்தை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Enter factor:</source>
-        <translation type="vanished">காரணியை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Enter dpi:</source>
-        <translation type="vanished">டிபிஐ-ஐ உள்ளிடவும்:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLine</name>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">முதல் புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify next point or [%1]</source>
-        <translation type="vanished">அடுத்த புள்ளியைக் குறிப்பிடவும் அல்லது [%1]</translation>
-    </message>
-    <message>
-        <source>Specify next point</source>
-        <translation type="vanished">அடுத்த புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
-        <translation type="vanished">கோடுகளின் வரிசையை முடிக்க முடியாது: போதுமான உறுப்புகள் இன்னும் வரையறுக்கப்படவில்லை, அல்லது ஏற்கனவே முடிக்கப்பட்டது.</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Begin of history reached</source>
-        <translation type="vanished">செயலைத் திரும்பப் பெற முடியாது: வரலாற்றின் ஆரம்பம் எட்டப்பட்டது</translation>
-    </message>
-    <message>
-        <source>Cannot redo: End of history reached</source>
-        <translation type="vanished">செயலை மீண்டும் செய்ய முடியாது: வரலாற்றின் முடிவு எட்டப்பட்டது</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineAngle</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லுபடியாகும் வெளிப்பாடு அல்ல</translation>
-    </message>
-    <message>
-        <source>Specify position</source>
-        <translation type="vanished">நிலையை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Alternate Direction</source>
-        <translation type="vanished">மாற்று திசை</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">கோணத்தை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Enter length:</source>
-        <translation type="vanished">நீளத்தை உள்ளிடவும்:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineBisector</name>
-    <message>
-        <source> entities will be created</source>
-        <translation type="vanished">உருவாக்கப்படும் கூறுகள்</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லுபடியாகும் வெளிப்பாடு அல்ல</translation>
-    </message>
-    <message>
-        <source>Select first line</source>
-        <translation type="vanished">முதல் கோட்டைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Select second line</source>
-        <translation type="vanished">இரண்டாவது கோட்டைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Enter bisector length:</source>
-        <translation type="vanished">இருசமக் கோட்டின் நீளத்தை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Enter number of bisectors:</source>
-        <translation type="vanished">இருசமக் கோடுகளின் எண்ணிக்கையை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Number sector lines not in range: </source>
-        <comment>number of bisector to create must be in [1, 200]</comment>
-        <translation type="vanished">ரேடியல் கோடு வரம்பிற்குள் இல்லை:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineFree</name>
-    <message>
-        <source>Click and drag to draw a line</source>
-        <translation type="vanished">கோடு வரைய கிளிக் செய்து இழுக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -53214,75 +49373,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/rs_actiondrawlineorthtan.cpp" line="260"/>
         <source>Select circle, arc or ellipse</source>
-        <translation>வட்டம், வில் அல்லது நீள்வட்டத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineParallel</name>
-    <message>
-        <source> entities will be created</source>
-        <translation type="vanished">உருவாக்கப்படும் கூறுகள்</translation>
-    </message>
-    <message>
-        <source>Specify Distance &lt;%1&gt; or select entity or [%2]</source>
-        <translation type="vanished">தூரம் &lt;%1&gt; ஐக் குறிப்பிடவும் அல்லது ஒரு உறுப்பைத் தேர்ந்தெடுக்கவும் அல்லது [%2]</translation>
-    </message>
-    <message>
-        <source>Enter number:</source>
-        <translation type="vanished">எண்ணை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லாத கோவை</translation>
-    </message>
-    <message>
-        <source>Not a valid number. Try 1..99</source>
-        <translation type="vanished">செல்லாத எண். 1 முதல் 99 வரை முயற்சிக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineParallelThrough</name>
-    <message>
-        <source> entities will be created</source>
-        <translation type="vanished">உருவாக்கப்படும் கூறுகள்</translation>
-    </message>
-    <message>
-        <source>Select entity</source>
-        <translation type="vanished">கூறைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Specify through point</source>
-        <translation type="vanished">செல்லும் புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">எண்:</translation>
-    </message>
-    <message>
-        <source>Not a valid number. Try 1..99</source>
-        <translation type="vanished">செல்லாத எண். 1 முதல் 99 வரை முயற்சிக்கவும்</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லாத கோவை</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLinePolygonCenCor</name>
-    <message>
-        <source>Specify a corner</source>
-        <translation type="vanished">ஒரு மூலையை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLinePolygonCorCor</name>
-    <message>
-        <source>Specify first corner</source>
-        <translation type="vanished">முதல் மூலையை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify second corner</source>
-        <translation type="vanished">இரண்டாவது மூலையை குறிப்பிடவும்</translation>
+        <translation>வட்டம், வளைவு அல்லது நீள்வட்டத்தைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -53324,29 +49415,6 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionDrawLineRelAngle</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லாத கோவை</translation>
-    </message>
-    <message>
-        <source>Select base entity</source>
-        <translation type="vanished">அடிப்படை பொருளைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Specify position</source>
-        <translation type="vanished">நிலையை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify angle</source>
-        <translation type="vanished">கோணத்தை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify length</source>
-        <translation type="vanished">நீளத்தை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionDrawLineTangent1</name>
     <message>
         <location filename="../src/actions/drawing/draw/line/rs_actiondrawlinetangent1.cpp" line="199"/>
@@ -53362,7 +49430,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/rs_actiondrawlinetangent1.cpp" line="206"/>
         <source>Select circle, arc or ellipse</source>
-        <translation>வட்டம், வில் அல்லது நீள்வட்டத்தைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>வட்டம், வளைவு அல்லது நீள்வட்டத்தைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -53384,17 +49452,6 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionDrawMText</name>
-    <message>
-        <source>Specify insertion point</source>
-        <translation type="vanished">செருகும் புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Enter text:</source>
-        <translation type="vanished">உரையை உள்ளிடவும்:</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionDrawPoint</name>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_point.cpp" line="88"/>
@@ -53403,115 +49460,14 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionDrawPolyline</name>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">முதல் புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Alternative Arc</source>
-        <translation type="vanished">மாற்று வளைவு</translation>
-    </message>
-    <message>
-        <source>Specify next point or [%1]</source>
-        <translation type="vanished">அடுத்த புள்ளியைக் குறிப்பிடவும் அல்லது [%1]</translation>
-    </message>
-    <message>
-        <source>Specify next point</source>
-        <translation type="vanished">அடுத்த புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Cannot close sequence of lines: Not enough entities defined yet.</source>
-        <translation type="vanished">கோடுகளின் வரிசையை முடிக்க முடியவில்லை: போதுமான கூறுகள் இன்னும் வரையறுக்கப்படவில்லை.</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="vanished">செயலைத் திரும்பப் பெற முடியவில்லை: போதுமான கூறுகள் இன்னும் வரையறுக்கப்படவில்லை.</translation>
-    </message>
-    <message>
-        <source>Enter the end point x</source>
-        <translation type="vanished">முடிவுப் புள்ளியின் x-ஐ உள்ளிடவும்</translation>
-    </message>
-    <message>
-        <source>Enter number of polylines</source>
-        <translation type="vanished">பாலிலைன்களின் எண்ணிக்கையை உள்ளிடவும்</translation>
-    </message>
-    <message>
-        <source>Enter an equation, f(x)</source>
-        <translation type="vanished">f(x) என்ற சமன்பாட்டை உள்ளிடவும்</translation>
-    </message>
-    <message>
-        <source>x</source>
-        <translation type="vanished">x</translation>
-    </message>
-    <message>
-        <source>Enter the start point x</source>
-        <translation type="vanished">ஆரம்ப புள்ளியின் x மதிப்பை உள்ளிடவும்</translation>
-    </message>
-    <message>
-        <source>The entered x is invalid.</source>
-        <translation type="vanished">உள்ளிடப்பட்ட x மதிப்பு தவறானது.</translation>
-    </message>
-    <message>
-        <source>The step size entered is invalid.</source>
-        <translation type="vanished">உள்ளிடப்பட்ட படி அளவு தவறானது.</translation>
-    </message>
-    <message>
-        <source>The value x entered is invalid.</source>
-        <translation type="vanished">உள்ளிடப்பட்ட x மதிப்பு தவறானது.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawSpline</name>
-    <message>
-        <source>Specify first control point</source>
-        <translation type="vanished">முதல் கட்டுப்பாட்டு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify next control point or [%1]</source>
-        <translation type="vanished">அடுத்த கட்டுப்பாட்டு புள்ளியை அல்லது [%1] ஐ குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify next control point</source>
-        <translation type="vanished">அடுத்த கட்டுப்பாட்டு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="vanished">செயலைத் திரும்பப் பெற முடியாது: போதுமான அளவு கூறுகள் வரையறுக்கப்படவில்லை.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawText</name>
-    <message>
-        <source>Text: </source>
-        <translation type="vanished">உரை:</translation>
-    </message>
-    <message>
-        <source>Specify insertion point</source>
-        <translation type="vanished">செருகும் புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Enter text:</source>
-        <translation type="vanished">உரையை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">இரண்டாவது புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionEditCopyPaste</name>
-    <message>
-        <source>Select to cut (Enter to complete)</source>
-        <translation type="vanished">வெட்டத் தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்)</translation>
-    </message>
     <message>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="175"/>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="180"/>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="185"/>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="190"/>
         <source>Select contour</source>
-        <translation>வளைவைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>வெளிப்புறத்தைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="175"/>
@@ -53523,10 +49479,6 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="180"/>
         <source>Cut right after selection</source>
         <translation>தேர்ந்தெடுத்த உடனேயே வெட்டவும்</translation>
-    </message>
-    <message>
-        <source>Select to copy (Enter to complete)</source>
-        <translation type="vanished">நகலெடுக்கத் தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="174"/>
@@ -53567,42 +49519,33 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionEditUndo</name>
-    <message>
-        <source>Nothing to undo!</source>
-        <translation type="vanished">செயல்படுத்த எதுவும் இல்லை!</translation>
-    </message>
-    <message>
-        <source>Nothing to redo!</source>
-        <translation type="vanished">மீண்டும் செய்ய எதுவும் இல்லை!</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionInfoAngle</name>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="96"/>
         <source>Angle: %1
 Complementary: %2
 Supplementary: %3
-Alternative: %4
+Explementary angle: %4
 </source>
+        <extracomment>%2 completes a right angle with %1; %3 a straight angle; %4 a full turn. Preserve the numbered placeholders.</extracomment>
         <translation>கோணம்: %1
-நிரப்பு கோணம்: %2
-துணை கோணம்: %3
-மாற்று கோணம்: %4</translation>
+நிரப்புக் கோணம்: %2
+மிகைநிரப்புக் கோணம்: %3
+முழுச் சுற்று − கோணம்: %4</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="139"/>
         <source>Angle: %1
 Complementary: %2
 Supplementary: %3
-Alternative: %4
+Explementary angle: %4
 Intersection: (%5 , %6)
 Intersection :@(%7, %8)</source>
+        <extracomment>%2 completes a right angle with %1; %3 a straight angle; %4 a full turn. Preserve the numbered placeholders.</extracomment>
         <translation>கோணம்: %1
-நிரப்பு கோணம்: %2
-துணை கோணம்: %3
-மாற்று கோணம்: %4
+நிரப்புக் கோணம்: %2
+மிகைநிரப்புக் கோணம்: %3
+முழுச் சுற்று − கோணம்: %4
 வெட்டும் புள்ளி: (%5 , %6)
 வெட்டும் புள்ளி: @(%7, %8)</translation>
     </message>
@@ -53620,17 +49563,17 @@ Intersection :@(%7, %8)</source>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="251"/>
         <source>Single Line Mode</source>
-        <translation>ஒற்றை வரி முறை</translation>
+        <translation>ஒற்றைக் கோடு முறை</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="254"/>
         <source>Specify second line</source>
-        <translation>இரண்டாவது வரியைக் குறிப்பிடவும்</translation>
+        <translation>இரண்டாவது கோட்டைக் குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="254"/>
         <source>Restart with first line selection</source>
-        <translation>முதல் வரியைத் தேர்ந்தெடுத்து மீண்டும் தொடங்கவும்</translation>
+        <translation>முதல் கோட்டைத் தேர்ந்தெடுத்து மீண்டும் தொடங்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="273"/>
@@ -53648,39 +49591,42 @@ Intersection :@(%7, %8)</source>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="273"/>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="290"/>
         <source>Complementary:</source>
-        <translation>நிரப்பு:</translation>
+        <extracomment>Complementary angle: right angle minus the measured angle (pi/2 - angle).</extracomment>
+        <translation>நிரப்புக் கோணம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="274"/>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="291"/>
         <source>Supplementary:</source>
-        <translation>துணை:</translation>
+        <extracomment>Supplementary angle: straight angle minus the measured angle (pi - angle).</extracomment>
+        <translation>மிகைநிரப்புக் கோணம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="274"/>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="291"/>
-        <source>Alternative: </source>
-        <translation>மாற்று:</translation>
+        <source>Explementary angle: </source>
+        <extracomment>Completes one full turn with the measured angle (2*pi - angle).</extracomment>
+        <translation>முழுச் சுற்று − கோணம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="275"/>
         <source>Line From:</source>
-        <translation>வரி தொடக்கம்:</translation>
+        <translation>கோட்டின் தொடக்கம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="275"/>
         <source>Line To:</source>
-        <translation>வரி முடிவு:</translation>
+        <translation>கோட்டின் முடிவு:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="276"/>
         <source>Line Angle 1:</source>
-        <translation>வரி கோணம் 1:</translation>
+        <translation>கோட்டுக் கோணம் 1:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="276"/>
         <source>Line Angle 2:</source>
-        <translation>வரி கோணம் 2:</translation>
+        <translation>கோட்டுக் கோணம் 2:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="292"/>
@@ -53690,12 +49636,12 @@ Intersection :@(%7, %8)</source>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="292"/>
         <source>Line 1 Angle:</source>
-        <translation>வரி 1 கோணம்:</translation>
+        <translation>கோடு 1 கோணம்:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="292"/>
         <source>Line 2 Angle:</source>
-        <translation>வரி 2 கோணம்:</translation>
+        <translation>கோடு 2 கோணம்:</translation>
     </message>
 </context>
 <context>
@@ -53795,57 +49741,6 @@ End: (%8 , %9)</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionInfoDist2</name>
-    <message>
-        <source>Distance: %1
-Cartesian: (%2 , %3)
-Polar: (%4 &lt; %5)
-Point On Entity: (%6 , %7)
-Point: (%8 , %9)</source>
-        <translation type="vanished">தூரம்: %1
-கார்ட்டீசியன்: (%2 , %3)
-துருவ: (%4 &lt; %5)
-உருவில் உள்ள புள்ளி: (%6 , %7)
-புள்ளி: (%8 , %9)</translation>
-    </message>
-    <message>
-        <source>Specify entity</source>
-        <translation type="vanished">உருவைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Do not snap to child entities in container</source>
-        <translation type="vanished">கண்டெய்னரில் உள்ள துணை உருவுகளில் ஒட்ட வேண்டாம்</translation>
-    </message>
-    <message>
-        <source>Relative point is on entity</source>
-        <translation type="vanished">தொடர்புடைய புள்ளி உருவில் உள்ளது</translation>
-    </message>
-    <message>
-        <source>Specify point</source>
-        <translation type="vanished">புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Info</source>
-        <translation type="vanished">தகவல்</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">தூரம்:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>From:</source>
-        <translation type="vanished">இருந்து:</translation>
-    </message>
-    <message>
-        <source>To:</source>
-        <translation type="vanished">க்கு:</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionInfoInside</name>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoinside.cpp" line="57"/>
@@ -53868,12 +49763,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfototallength.cpp" line="52"/>
         <source>Total Length of selected entities: %1</source>
-        <translation>தேர்ந்தெடுக்கப்பட்ட உருப்படிகளின் மொத்த நீளம்: %1</translation>
+        <translation>தேர்ந்தெடுக்கப்பட்ட பொருள்களின் மொத்த நீளம்: %1</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfototallength.cpp" line="55"/>
         <source>At least one of the selected entities cannot be measured.</source>
-        <translation>தேர்ந்தெடுக்கப்பட்ட உருப்படிகளில் ஒன்று அல்லது அதற்கு மேற்பட்டவற்றின் நீளத்தை அளவிட முடியாது.</translation>
+        <translation>தேர்ந்தெடுக்கப்பட்ட பொருள்களில் ஒன்று அல்லது அதற்கு மேற்பட்டவற்றின் நீளத்தை அளவிட முடியாது.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfototallength.cpp" line="64"/>
@@ -53889,10 +49784,6 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/info/rs_actioninfototallength.cpp" line="73"/>
         <source>Select to measure total length</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select to measure total length (Enter to complete)</source>
-        <translation type="vanished">மொத்த நீளத்தை அளவிட தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfototallength.cpp" line="74"/>
@@ -53929,906 +49820,6 @@ Point: (%8 , %9)</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionLibraryInsert</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லுபடியாகும் வெளிப்பாடு அல்ல</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">குறிப்பு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">கோணத்தை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Enter factor:</source>
-        <translation type="vanished">காரணியை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Cannot open file &apos;%1&apos;</source>
-        <translation type="vanished">&apos;%1&apos; கோப்பை திறக்க முடியவில்லை</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyAttributes</name>
-    <message>
-        <source>Select to modify attributes (Enter to complete)</source>
-        <translation type="vanished">அம்சங்களை மாற்றியமைக்க தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்)</translation>
-    </message>
-    <message>
-        <source>Modify attributes immediately after selecting</source>
-        <translation type="vanished">தேர்ந்தெடுத்த பிறகு உடனடியாக அம்சங்களை மாற்றியமைக்கவும்</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">வடிவத்தை தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyBevel</name>
-    <message>
-        <source>Selected lines are parallel</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்ட கோடுகள் இணையாக உள்ளன</translation>
-    </message>
-    <message>
-        <source>Selected lines are not children of the same polyline</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்ட கோடுகள் ஒரே பலகோணத்தின் குழந்தைகளாக இல்லை</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">வெட்டு</translation>
-    </message>
-    <message>
-        <source>Intersection:</source>
-        <translation type="vanished">வெட்டும் புள்ளி:</translation>
-    </message>
-    <message>
-        <source>Point 1:</source>
-        <translation type="vanished">புள்ளி 1:</translation>
-    </message>
-    <message>
-        <source>Point 2:</source>
-        <translation type="vanished">புள்ளி 2:</translation>
-    </message>
-    <message>
-        <source>Invalid entity selected (non-trimmable).</source>
-        <translation type="vanished">செல்லாத பொருள் தேர்ந்தெடுக்கப்பட்டது (வெட்ட முடியாதது).</translation>
-    </message>
-    <message>
-        <source>Invalid entity selected (non-atomic).</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்ட பொருள் செல்லுபடியாகவில்லை (அணு அல்லாதது).</translation>
-    </message>
-    <message>
-        <source>Invalid entity selected (non-trimmable with first entity).</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்ட பொருள் செல்லுபடியாகவில்லை (முதல் பொருளுடன் வெட்ட முடியாதது).</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">இது சரியான வெளிப்பாடு அல்ல.</translation>
-    </message>
-    <message>
-        <source>Select first entity</source>
-        <translation type="vanished">முதலில் ஒரு பொருளைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>Select second entity</source>
-        <translation type="vanished">இரண்டாவது பொருளைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-    <message>
-        <source>Enter length 1:</source>
-        <translation type="vanished">நீளம் 1-ஐ உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Enter length 2:</source>
-        <translation type="vanished">நீளம் 2-ஐ உள்ளிடவும்:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyCut</name>
-    <message>
-        <source>Divide</source>
-        <translation type="vanished">பிரி</translation>
-    </message>
-    <message>
-        <source>At:</source>
-        <translation type="vanished">இங்கு:</translation>
-    </message>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">எந்த பொருளும் கிடைக்கவில்லை.</translation>
-    </message>
-    <message>
-        <source>Cutting point may not be entity&apos;s endpoint.</source>
-        <translation type="vanished">வெட்டும் புள்ளி, ஒரு பொருளின் இறுதிப் புள்ளியாக இருக்கக்கூடாது.</translation>
-    </message>
-    <message>
-        <source>Specify entity to cut</source>
-        <translation type="vanished">வெட்ட வேண்டிய பொருளைக் குறிப்பிடவும்.</translation>
-    </message>
-    <message>
-        <source>Specify cutting point</source>
-        <translation type="vanished">வெட்டும் புள்ளியைக் குறிப்பிடவும்.</translation>
-    </message>
-    <message>
-        <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
-        <translation type="vanished">பொருள் ஒரு கோடு, வில், வட்டம், நீள்வட்டம் அல்லது இடைச்செருகல் ஸ்ப்லைன் ஆக இருக்க வேண்டும்.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyDelete</name>
-    <message>
-        <source>Select to delete (Enter to complete)</source>
-        <translation type="vanished">நீக்க தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்).</translation>
-    </message>
-    <message>
-        <source>Delete immediately after selection</source>
-        <translation type="vanished">தேர்ந்தெடுத்த பிறகு உடனடியாக நீக்கவும்.</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">வளைவு கோட்டைத் தேர்ந்தெடுக்கவும்.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyDeleteFree</name>
-    <message>
-        <source>Specify first break point on a polyline</source>
-        <translation type="vanished">ஒரு பலகோணத்தில் முதல் வெட்டுப் புள்ளியைக் குறிப்பிடவும்.</translation>
-    </message>
-    <message>
-        <source>Specify second break point on the same polyline</source>
-        <translation type="vanished">அதே பலகோணத்தில் இரண்டாவது வெட்டுப் புள்ளியைக் குறிப்பிடவும்.</translation>
-    </message>
-    <message>
-        <source>Entities not in the same polyline.</source>
-        <translation type="vanished">பொருள்கள் ஒரே பலகோணத்தில் இல்லை.</translation>
-    </message>
-    <message>
-        <source>Parent of second entity is not a polyline</source>
-        <translation type="vanished">இரண்டாவது பொருளின் பெற்றோர் ஒரு பலகோடு அல்ல</translation>
-    </message>
-    <message>
-        <source>Parent of first entity is not a polyline</source>
-        <translation type="vanished">முதல் பொருளின் பெற்றோர் ஒரு பலகோடு அல்ல</translation>
-    </message>
-    <message>
-        <source>Parent of second entity is nullptr</source>
-        <translation type="vanished">இரண்டாவது பொருளின் பெற்றோர் null ஆகும்</translation>
-    </message>
-    <message>
-        <source>One of the chosen entities is nullptr</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்ட பொருட்களில் ஒன்று null ஆகும்</translation>
-    </message>
-    <message>
-        <source>Parent of first entity is nullptr</source>
-        <translation type="vanished">முதல் பொருளின் பெற்றோர் null ஆகும்</translation>
-    </message>
-    <message>
-        <source>First entity is nullptr</source>
-        <translation type="vanished">முதல் பொருள் null ஆகும்</translation>
-    </message>
-    <message>
-        <source>Second entity is nullptr</source>
-        <translation type="vanished">இரண்டாவது பொருள் null ஆகும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyEntity</name>
-    <message>
-        <source>Click on entity to modify</source>
-        <translation type="vanished">மாற்றியமைக்க பொருளின் மீது கிளிக் செய்யவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyExplodeText</name>
-    <message>
-        <source>Select to explode text (Enter to complete)</source>
-        <translation type="vanished">உரையை பிரிக்க தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்)</translation>
-    </message>
-    <message>
-        <source>Explode immediately after selection</source>
-        <translation type="vanished">தேர்ந்தெடுத்தவுடன் உடனடியாக பிரிக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyMirror</name>
-    <message>
-        <source>Mirror</source>
-        <translation type="vanished">கண்ணாடி பிம்பம்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Angle (alt):</source>
-        <translation type="vanished">கோணம் (மாற்று):</translation>
-    </message>
-    <message>
-        <source>Line From:</source>
-        <translation type="vanished">கோடு ஆரம்பம்:</translation>
-    </message>
-    <message>
-        <source>Line To:</source>
-        <translation type="vanished">கோடு முடிவு:</translation>
-    </message>
-    <message>
-        <source>Select to mirror (Enter to complete)</source>
-        <translation type="vanished">கண்ணாடி பிம்பத்திற்கு தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்)</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">வடிவத்தை தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Specify mirror line</source>
-        <translation type="vanished">கண்ணாடி பிம்பக் கோட்டை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Flip Vertically</source>
-        <translation type="vanished">செங்குத்தாக புரட்டவும்</translation>
-    </message>
-    <message>
-        <source>Flip Horizontally</source>
-        <translation type="vanished">கிடைமட்டமாக புரட்டவும்</translation>
-    </message>
-    <message>
-        <source>Specify first point of mirror line</source>
-        <translation type="vanished">கண்ணாடி கோட்டின் முதல் புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify second point of mirror line</source>
-        <translation type="vanished">கண்ணாடி கோட்டின் இரண்டாவது புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyMove</name>
-    <message>
-        <source>Moving Offset</source>
-        <translation type="vanished">நகர்த்தும் தூரம்</translation>
-    </message>
-    <message>
-        <source>Copy Offset</source>
-        <translation type="vanished">நகலெடுக்கும் தூரம்</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">குறிப்பு புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Create a Copy</source>
-        <translation type="vanished">ஒரு நகலை உருவாக்கவும்</translation>
-    </message>
-    <message>
-        <source>Select to move (Enter to complete)</source>
-        <translation type="vanished">நகர்த்த தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்)</translation>
-    </message>
-    <message>
-        <source>Move immediately after selection</source>
-        <translation type="vanished">தேர்ந்தெடுத்தவுடன் உடனடியாக நகர்த்தவும்</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">வடிவத்தை தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">இலக்கு புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyMoveRotate</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லாத வெளிப்பாடு</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">குறிப்பு புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Select to move and rotate  (Enter to complete)</source>
-        <translation type="vanished">நகர்த்துவதற்கும் சுழற்றுவதற்கும் தேர்ந்தெடுக்கவும் (முடிக்க Enter ஐ அழுத்தவும்)</translation>
-    </message>
-    <message>
-        <source>Move and rotate immediately after selection</source>
-        <translation type="vanished">தேர்ந்தெடுத்தவுடன் உடனடியாக நகர்த்தி சுழற்றவும்</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">வடிவத்தை தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">இலக்கு புள்ளியைக் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Moving with rotation</source>
-        <translation type="vanished">சுழற்சியுடன் நகர்த்துகிறது</translation>
-    </message>
-    <message>
-        <source>Source:</source>
-        <translation type="vanished">மூலம்:</translation>
-    </message>
-    <message>
-        <source>Target:</source>
-        <translation type="vanished">இலக்கு:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">இடைவெளி:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Enter rotation angle:</source>
-        <translation type="vanished">சுழற்சி கோணத்தை உள்ளிடவும்:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyOffset</name>
-    <message>
-        <source>Offset</source>
-        <translation type="vanished">இடைவெளி</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">தூரம்:</translation>
-    </message>
-    <message>
-        <source>Specify direction of offset</source>
-        <translation type="vanished">இடைவெளியின் திசையை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify reference point for direction of offset</source>
-        <translation type="vanished">இடைவெளியின் திசைக்கான குறிப்பு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Select line, polyline, circle or arc to create offset (Enter to complete)</source>
-        <translation type="vanished">இடைவெளியை உருவாக்க ஒரு கோடு, பல கோடுகள், வட்டம் அல்லது வளைவைத் தேர்ந்தெடுக்கவும் (முடிக்க உள்ளிடவும்)</translation>
-    </message>
-    <message>
-        <source>Offset immediately after selection</source>
-        <translation type="vanished">தேர்ந்தெடுத்த உடனேயே இடைவெளியை உருவாக்கவும்</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">வடிவத்தை தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRevertDirection</name>
-    <message>
-        <source>Select to revert direction (Enter to complete)</source>
-        <translation type="vanished">திசையை மாற்றியமைக்க தேர்ந்தெடுக்கவும் (முடிக்க உள்ளிடவும்)</translation>
-    </message>
-    <message>
-        <source>Revert immediately after selection</source>
-        <translation type="vanished">தேர்ந்தெடுத்த பிறகு உடனடியாக மாற்றவும்</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">வடிவத்தை தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRotate</name>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">குறிப்பு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Select to rotate (Enter to complete)</source>
-        <translation type="vanished">சுழற்ற தேர்ந்தெடுக்கவும் (முடிக்க Enter அழுத்தவும்)</translation>
-    </message>
-    <message>
-        <source>Rotation</source>
-        <translation type="vanished">சுழற்சி</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Source Point:</source>
-        <translation type="vanished">மூல புள்ளி:</translation>
-    </message>
-    <message>
-        <source>Target Point:</source>
-        <translation type="vanished">இலக்கு புள்ளி:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">விலக்கல்:</translation>
-    </message>
-    <message>
-        <source>Reference Point:</source>
-        <translation type="vanished">குறிப்பு புள்ளி:</translation>
-    </message>
-    <message>
-        <source>Center Point:</source>
-        <translation type="vanished">மையப் புள்ளி:</translation>
-    </message>
-    <message>
-        <source>Second Angle:</source>
-        <translation type="vanished">இரண்டாவது கோணம்:</translation>
-    </message>
-    <message>
-        <source>Rotate immediately after selection</source>
-        <translation type="vanished">தேர்வுக்குப் பின் உடனடியாக சுழற்றவும்</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">வெளிப்புறத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Snap to center of selection</source>
-        <translation type="vanished">தேர்வின் மையத்திற்கு ஒட்டு</translation>
-    </message>
-    <message>
-        <source>Specify rotation center</source>
-        <translation type="vanished">சுழற்சி மையத்தை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify target point to rotate to</source>
-        <translation type="vanished">சுழற்றுவதற்கான இலக்கு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify target point for rotation around reference point</source>
-        <translation type="vanished">குறிப்பு புள்ளியைச் சுற்றி சுழற்சிக்கான இலக்கு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRotate2</name>
-    <message>
-        <source>Rotating Twice</source>
-        <translation type="vanished">இரண்டு முறை சுழற்றுதல்</translation>
-    </message>
-    <message>
-        <source>Center 1:</source>
-        <translation type="vanished">மையம் 1:</translation>
-    </message>
-    <message>
-        <source>Angle 1:</source>
-        <translation type="vanished">கோணம் 1:</translation>
-    </message>
-    <message>
-        <source>Center 2:</source>
-        <translation type="vanished">மையம் 2:</translation>
-    </message>
-    <message>
-        <source>Angle 2:</source>
-        <translation type="vanished">கோணம் 2:</translation>
-    </message>
-    <message>
-        <source>Select for two axis rotation  (Enter to complete)</source>
-        <translation type="vanished">இரண்டு அச்சு சுழற்சிக்கு தேர்ந்தெடுக்கவும் (முடிக்க Enter அழுத்தவும்)</translation>
-    </message>
-    <message>
-        <source>Rotate 2 Axis immediately after selection</source>
-        <translation type="vanished">தேர்வுக்குப் பின் உடனடியாக 2 அச்சு சுழற்றவும்</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">வெளிப்புறத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Specify absolute reference point</source>
-        <translation type="vanished">தனிப்பட்ட குறிப்பு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify relative reference point</source>
-        <translation type="vanished">உறவு குறிப்பு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRound</name>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">வட்டமாக்கு</translation>
-    </message>
-    <message>
-        <source>Point 1:</source>
-        <translation type="vanished">புள்ளி 1:</translation>
-    </message>
-    <message>
-        <source>Point 2:</source>
-        <translation type="vanished">புள்ளி 2:</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லுபடியாகும் வெளிப்பாடு அல்ல</translation>
-    </message>
-    <message>
-        <source>Specify second entity</source>
-        <translation type="vanished">இரண்டாவது பொருளை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Enter radius:</source>
-        <translation type="vanished">ஆரத்தை உள்ளிடவும்:</translation>
-    </message>
-    <message>
-        <source>Specify first entity or enter radius &lt;%1&gt;</source>
-        <translation type="vanished">முதல் பொருளை குறிப்பிடவும் அல்லது ஆரத்தை உள்ளிடவும் &lt;%1&gt;</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyScale</name>
-    <message>
-        <source>Scale</source>
-        <translation type="vanished">அளவு மாற்று</translation>
-    </message>
-    <message>
-        <source>Center:</source>
-        <translation type="vanished">மையம்:</translation>
-    </message>
-    <message>
-        <source>Source Point:</source>
-        <translation type="vanished">மூல புள்ளி:</translation>
-    </message>
-    <message>
-        <source>Target Point:</source>
-        <translation type="vanished">இலக்கு புள்ளி:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">விலக்கல்:</translation>
-    </message>
-    <message>
-        <source>Scale by X:</source>
-        <translation type="vanished">X ஆல் அளவு மாற்று:</translation>
-    </message>
-    <message>
-        <source>Scale by Y:</source>
-        <translation type="vanished">Y ஆல் அளவு மாற்று:</translation>
-    </message>
-    <message>
-        <source>Specify scale center</source>
-        <translation type="vanished">அளவு மாற்று மையத்தை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Snap to center of selection</source>
-        <translation type="vanished">தேர்வின் மையத்திற்கு ஒட்டு</translation>
-    </message>
-    <message>
-        <source>Specify source point</source>
-        <translation type="vanished">மூல புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">இலக்கு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Free snap</source>
-        <translation type="vanished">சுதந்திர ஒட்டு</translation>
-    </message>
-    <message>
-        <source>Select to scale  (Enter to complete)</source>
-        <translation type="vanished">அளவு மாற்ற தேர்ந்தெடுக்கவும் (முடிக்க Enter அழுத்தவும்)</translation>
-    </message>
-    <message>
-        <source>Scale immediately after selection</source>
-        <translation type="vanished">தேர்வுக்குப் பின் உடனடியாக அளவு மாற்று</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">வெளிப்புறத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyStretch</name>
-    <message>
-        <source>Stretch</source>
-        <translation type="vanished">நீட்டு</translation>
-    </message>
-    <message>
-        <source>Start Corner:</source>
-        <translation type="vanished">தொடக்க மூலை:</translation>
-    </message>
-    <message>
-        <source>End Corner:</source>
-        <translation type="vanished">முடிவு மூலை:</translation>
-    </message>
-    <message>
-        <source>Reference Point:</source>
-        <translation type="vanished">குறிப்பு புள்ளி:</translation>
-    </message>
-    <message>
-        <source>Target Point:</source>
-        <translation type="vanished">இலக்கு புள்ளி:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">விலக்கல்:</translation>
-    </message>
-    <message>
-        <source>Specify first corner</source>
-        <translation type="vanished">முதல் மூலையை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify second corner</source>
-        <translation type="vanished">இரண்டாவது மூலையை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">குறிப்பு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">இலக்கு புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyTrim</name>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">வெட்டு</translation>
-    </message>
-    <message>
-        <source>Trim Two</source>
-        <translation type="vanished">இரண்டை வெட்டு</translation>
-    </message>
-    <message>
-        <source>Intersection:</source>
-        <translation type="vanished">குறுக்கீடு:</translation>
-    </message>
-    <message>
-        <source>Intersection 2:</source>
-        <translation type="vanished">குறுக்கீடு 2:</translation>
-    </message>
-    <message>
-        <source>Select first trim entity</source>
-        <translation type="vanished">முதல் வெட்டு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Select limiting entity</source>
-        <translation type="vanished">வரம்பு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Select second trim entity</source>
-        <translation type="vanished">இரண்டாவது வெட்டு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Select entity to trim</source>
-        <translation type="vanished">வெட்ட வேண்டிய பொருளைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyTrimAmount</name>
-    <message>
-        <source>No entity found.</source>
-        <translation type="vanished">பொருள் கிடைக்கவில்லை.</translation>
-    </message>
-    <message>
-        <source>The chosen Entity is not an atomic entity or cannot be trimmed.</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்ட பொருள் அணு பொருள் அல்ல அல்லது வெட்ட முடியாது.</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">செல்லுபடியாகும் வெளிப்பாடு அல்ல</translation>
-    </message>
-    <message>
-        <source>Select line/arc to trim OR enter length value:</source>
-        <translation type="vanished">வெட்ட வேண்டிய கோடு/வளைவைத் தேர்ந்தெடுக்கவும் அல்லது நீள மதிப்பை உள்ளிடவும்:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionOrder</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">பொருள் கிடைக்கவில்லை.</translation>
-    </message>
-    <message>
-        <source>Choose entities (Enter to Complete)</source>
-        <translation type="vanished">பொருட்களைத் தேர்ந்தெடுக்கவும் (முடிக்க Enter அழுத்தவும்)</translation>
-    </message>
-    <message>
-        <source>Order immediately after selection</source>
-        <translation type="vanished">தேர்வுக்குப் பின் உடனடியாக வரிசைப்படுத்து</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">வெளிப்புறத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Choose entity for order</source>
-        <translation type="vanished">வரிசைப்படுத்த பொருளைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineAdd</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">பொருள் கிடைக்கவில்லை.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">பொருள் பலகோடாக இருக்க வேண்டும்.</translation>
-    </message>
-    <message>
-        <source>Adding point is invalid.</source>
-        <translation type="vanished">சேர்க்கும் புள்ளி செல்லாது.</translation>
-    </message>
-    <message>
-        <source>Adding point is not on entity.</source>
-        <translation type="vanished">சேர்க்கும் புள்ளி பொருளில் இல்லை.</translation>
-    </message>
-    <message>
-        <source>Specify polyline to add nodes</source>
-        <translation type="vanished">முனைகளைச் சேர்க்க பலகோட்டை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify adding node&apos;s point</source>
-        <translation type="vanished">சேர்க்கும் முனையின் புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineAppend</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">பொருள் கிடைக்கவில்லை.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">பொருள் பலகோடாக இருக்க வேண்டும்.</translation>
-    </message>
-    <message>
-        <source>Click somewhere near the beginning or end of existing polyline.</source>
-        <translation type="vanished">இருக்கும் பலகோட்டின் தொடக்கம் அல்லது முடிவுக்கு அருகில் எங்காவது கிளிக் செய்யவும்.</translation>
-    </message>
-    <message>
-        <source>Enter number of polylines</source>
-        <translation type="vanished">பலகோடுகளின் எண்ணிக்கையை உள்ளிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify the polyline somewhere near the beginning or end point</source>
-        <translation type="vanished">பலகோட்டை தொடக்கம் அல்லது முடிவுப் புள்ளிக்கு அருகில் குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Can not append nodes in a closed polyline.</source>
-        <translation type="vanished">மூடிய பலகோட்டில் முனைகளை இணைக்க முடியாது.</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="vanished">பின்வாங்க முடியாது: இன்னும் போதுமான பொருட்கள் வரையறுக்கப்படவில்லை.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineDel</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">பொருள் கிடைக்கவில்லை.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">பொருள் பலகோடாக இருக்க வேண்டும்.</translation>
-    </message>
-    <message>
-        <source>Specify polyline to delete node</source>
-        <translation type="vanished">முனையை நீக்க பலகோட்டை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify deleting node&apos;s point</source>
-        <translation type="vanished">நீக்கும் முனையின் புள்ளியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Deleting point is invalid.</source>
-        <translation type="vanished">நீக்கும் புள்ளி செல்லாது.</translation>
-    </message>
-    <message>
-        <source>Deleting point is not on entity.</source>
-        <translation type="vanished">நீக்கும் புள்ளி பொருளில் இல்லை.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineDelBetween</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">பொருள் கிடைக்கவில்லை.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">பொருள் பலகோடாக இருக்க வேண்டும்.</translation>
-    </message>
-    <message>
-        <source>Deleting point is not on entity.</source>
-        <translation type="vanished">நீக்கும் புள்ளி பொருளில் இல்லை.</translation>
-    </message>
-    <message>
-        <source>No polyline found.</source>
-        <translation type="vanished">பலகோடு கிடைக்கவில்லை.</translation>
-    </message>
-    <message>
-        <source>At least two segments of polyline should be between selected points.</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்ட புள்ளிகளுக்கு இடையில் குறைந்தது இரண்டு பலகோடு பகுதிகள் இருக்க வேண்டும்.</translation>
-    </message>
-    <message>
-        <source>Specify polyline to delete between two nodes</source>
-        <translation type="vanished">இரண்டு முனைகளுக்கு இடையில் நீக்க பலகோட்டை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify first node</source>
-        <translation type="vanished">முதல் முனையை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify second node</source>
-        <translation type="vanished">இரண்டாவது முனையை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Deleting point is invalid.</source>
-        <translation type="vanished">நீக்கும் புள்ளி செல்லாது.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineEquidistant</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">பொருள் கிடைக்கவில்லை.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">பொருள் பலகோடாக இருக்க வேண்டும்.</translation>
-    </message>
-    <message>
-        <source>Choose the original polyline</source>
-        <translation type="vanished">அசல் பலகோட்டைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineSegment</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">பொருள் கிடைக்கவில்லை.</translation>
-    </message>
-    <message>
-        <source>Choose one of the segments on the original polyline</source>
-        <translation type="vanished">அசல் பலகோட்டில் உள்ள பகுதிகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Entity can not be a closed polyline.</source>
-        <translation type="vanished">பொருள் மூடிய பலகோடாக இருக்க முடியாது.</translation>
-    </message>
-    <message>
-        <source>Polyline created</source>
-        <translation type="vanished">பலகோடு உருவாக்கப்பட்டது</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineTrim</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">பொருள் கிடைக்கவில்லை.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">பொருள் பலகோடாக இருக்க வேண்டும்.</translation>
-    </message>
-    <message>
-        <source>First segment should be on selected polyline.</source>
-        <translation type="vanished">முதல் பகுதி தேர்ந்தெடுக்கப்பட்ட பலகோட்டில் இருக்க வேண்டும்.</translation>
-    </message>
-    <message>
-        <source>Second segment should be on selected polyline and not equal to first one.</source>
-        <translation type="vanished">இரண்டாவது பகுதி தேர்ந்தெடுக்கப்பட்ட பலகோட்டில் இருக்க வேண்டும் மற்றும் முதல் ஒன்றுக்கு சமமாக இருக்கக் கூடாது.</translation>
-    </message>
-    <message>
-        <source>Specify polyline to trim</source>
-        <translation type="vanished">வெட்ட வேண்டிய பலகோட்டை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify first segment</source>
-        <translation type="vanished">முதல் பகுதியை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Specify second segment</source>
-        <translation type="vanished">இரண்டாவது பகுதியை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionPrintPreview</name>
     <message>
         <location filename="../src/actions/print_preview/rs_actionprintpreview.cpp" line="333"/>
@@ -54838,27 +49829,27 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/print_preview/rs_actionprintpreview.cpp" line="210"/>
         <source>Printout offset in paper coordinates by (%1, %2)</source>
-        <translation>காகித ஒருங்கிணைப்புகளில் அச்சு விலக்கல் (%1, %2)</translation>
+        <translation>காகித ஆயத்தொலைவுகளில் அச்சு விலக்கல் (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/actions/print_preview/rs_actionprintpreview.cpp" line="215"/>
         <source>Printout offset in graph coordinates by (%1, %2)</source>
-        <translation>வரைபட ஒருங்கிணைப்புகளில் அச்சு விலக்கல் (%1, %2)</translation>
+        <translation>வரைபட ஆயத்தொலைவுகளில் அச்சு விலக்கல் (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/actions/print_preview/rs_actionprintpreview.cpp" line="240"/>
         <source>Printout offset in graph coordinates</source>
-        <translation>வரைபட ஒருங்கிணைப்புகளில் அச்சு விலக்கல்</translation>
+        <translation>வரைபட ஆயத்தொலைவுகளில் அச்சு விலக்கல்</translation>
     </message>
     <message>
         <location filename="../src/actions/print_preview/rs_actionprintpreview.cpp" line="245"/>
         <source>Printout offset in paper coordinates</source>
-        <translation>காகித ஒருங்கிணைப்புகளில் அச்சு விலக்கல்</translation>
+        <translation>காகித ஆயத்தொலைவுகளில் அச்சு விலக்கல்</translation>
     </message>
     <message>
         <location filename="../src/actions/print_preview/rs_actionprintpreview.cpp" line="278"/>
         <source>: select printout offset coordinates</source>
-        <translation>: அச்சு விலக்கல் ஒருங்கிணைப்புகளைத் தேர்ந்தெடுக்கவும்</translation>
+        <translation>: அச்சு விலக்கல் ஆயத்தொலைவுகளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/print_preview/rs_actionprintpreview.cpp" line="278"/>
@@ -54888,7 +49879,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/print_preview/rs_actionprintpreview.cpp" line="253"/>
         <source>Printout offset ignores relative zero. Ignoring &apos;@&apos;</source>
-        <translation>அச்சு விலக்கல் உறவு பூஜ்யத்தை புறக்கணிக்கிறது. &apos;@&apos; ஐ புறக்கணிக்கிறது</translation>
+        <translation>அச்சு விலக்கல் சார்பு பூஜ்ஜியத்தை புறக்கணிக்கிறது. &apos;@&apos; ஐ புறக்கணிக்கிறது</translation>
     </message>
     <message>
         <location filename="../src/actions/print_preview/rs_actionprintpreview.cpp" line="230"/>
@@ -54902,13 +49893,6 @@ Point: (%8 , %9)</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionSelect</name>
-    <message>
-        <source>No entity selected!</source>
-        <translation type="obsolete">எந்தவொரு பொருளும் தேர்ந்தெடுக்கப்படவில்லை!</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionSelectBase</name>
     <message>
         <location filename="../src/lib/actions/rs_actionselectbase.h" line="51"/>
@@ -54917,106 +49901,11 @@ Point: (%8 , %9)</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionSelectContour</name>
-    <message>
-        <source>Entity must be an Atomic Entity.</source>
-        <translation type="vanished">பொருள் அணு பொருளாக இருக்க வேண்டும்.</translation>
-    </message>
-    <message>
-        <source>Specify entity to select</source>
-        <translation type="vanished">தேர்ந்தெடுக்க பொருளை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectIntersected</name>
-    <message>
-        <source>Choose first point of intersection line</source>
-        <translation type="vanished">குறுக்கீட்டுக் கோட்டின் முதல் புள்ளியைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Select intersecting entity</source>
-        <translation type="vanished">குறுக்கிடும் பொருளைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Select child entities</source>
-        <translation type="vanished">குழந்தை பொருட்களைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Choose second point of intersection line</source>
-        <translation type="vanished">குறுக்கீட்டுக் கோட்டின் இரண்டாவது புள்ளியைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectLayer</name>
-    <message>
-        <source>Specify entity with desired layer</source>
-        <translation type="vanished">விரும்பிய அடுக்குடன் பொருளை குறிப்பிடவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectSingle</name>
-    <message>
-        <source>Specify entity to select</source>
-        <translation type="vanished">தேர்ந்தெடுக்க பொருளை குறிப்பிடவும்</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">வெளிப்புறத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectWindow</name>
-    <message>
-        <source>De-Selecting</source>
-        <translation type="vanished">தேர்வுநீக்குதல்</translation>
-    </message>
-    <message>
-        <source>Selecting</source>
-        <translation type="vanished">தேர்ந்தெடுத்தல்</translation>
-    </message>
-    <message>
-        <source> entities </source>
-        <translation type="vanished">பொருட்கள்</translation>
-    </message>
-    <message>
-        <source>that intersect with box</source>
-        <translation type="vanished">பெட்டியுடன் குறுக்கிடும்</translation>
-    </message>
-    <message>
-        <source>that are within box</source>
-        <translation type="vanished">பெட்டிக்குள் உள்ள</translation>
-    </message>
-    <message>
-        <source>Choose second edge</source>
-        <translation type="vanished">இரண்டாவது விளிம்பைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Select Intersecting</source>
-        <translation type="vanished">குறுக்கிடும் பொருட்களைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>De-select entities</source>
-        <translation type="vanished">பொருட்களைத் தேர்வுநீக்கவும்</translation>
-    </message>
-    <message>
-        <source>Select entities</source>
-        <translation type="vanished">பொருட்களைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>De-select intersecting</source>
-        <translation type="vanished">குறுக்கிடும் பொருட்களைத் தேர்வுநீக்கவும்</translation>
-    </message>
-    <message>
-        <source>Click and drag for the selection window</source>
-        <translation type="vanished">தேர்வு சாளரத்திற்கு கிளிக் செய்து இழுக்கவும்</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionSetRelativeZero</name>
     <message>
         <location filename="../src/actions/drawing/rel_zero/rs_actionsetrelativezero.cpp" line="72"/>
         <source>Set relative Zero</source>
-        <translation>உறவு பூஜ்யத்தை அமைக்கவும்</translation>
+        <translation>சார்பு பூஜ்ஜியத்தை அமைக்கவும்</translation>
     </message>
 </context>
 <context>
@@ -55050,12 +49939,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/zoom/rs_actionzoompan.cpp" line="109"/>
         <source>Click and drag to pan zoom</source>
-        <translation>பெரிதாக்க பன்னிங் செய்ய கிளிக் செய்து இழுக்கவும்</translation>
+        <translation>பார்வையை நகர்த்த கிளிக் செய்து இழுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/zoom/rs_actionzoompan.cpp" line="112"/>
         <source>Zoom panning</source>
-        <translation>பெரிதாக்க பன்னிங்</translation>
+        <translation>பார்வையை நகர்த்துதல்</translation>
     </message>
 </context>
 <context>
@@ -55106,7 +49995,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1347"/>
         <source>Intersection</source>
-        <translation>குறுக்கீடு</translation>
+        <translation>வெட்டுப்புள்ளி</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1349"/>
@@ -55131,7 +50020,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1357"/>
         <source>Angle Relative</source>
-        <translation>உறவு கோணம்</translation>
+        <translation>சார்பு கோணம்</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1359"/>
@@ -55316,150 +50205,6 @@ Point: (%8 , %9)</source>
     </message>
 </context>
 <context>
-    <name>Ui_ArcOptions</name>
-    <message>
-        <source>Arc Options</source>
-        <translation type="vanished">வளைவு விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">எதிர்திசை</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">சுற்றுமுகம்</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_ArcTangentialOptions</name>
-    <message>
-        <source>Tangential Arc Options</source>
-        <translation type="vanished">தொடுகோடு வளைவு விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>If selected, tangental arc with specified radius will be created</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்டால், குறிப்பிட்ட ஆரத்துடன் தொடுகோடு வளைவு உருவாக்கப்படும்</translation>
-    </message>
-    <message>
-        <source>Radius of the tangential arc</source>
-        <translation type="vanished">தொடுகோடு வளைவின் ஆரம்</translation>
-    </message>
-    <message>
-        <source>If selected, arc with specified angle will be created</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்டால், குறிப்பிட்ட கோணத்துடன் வளைவு உருவாக்கப்படும்</translation>
-    </message>
-    <message>
-        <source>Total subtending angle of the tangential arc</source>
-        <translation type="vanished">தொடுகோடு வளைவின் மொத்த உள் கோணம்</translation>
-    </message>
-    <message>
-        <source>Pick radius form drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து ஆரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Radius</source>
-        <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="vanished">ஆரம்</translation>
-    </message>
-    <message>
-        <source>Angle</source>
-        <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="vanished">கோணம்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_BevelOptions</name>
-    <message>
-        <source>Bevel Options</source>
-        <translation type="vanished">சாய்வு விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Check to trim both entities to the bevel</source>
-        <translation type="vanished">இரண்டு பொருட்களையும் சாய்வுக்கு வெட்ட சரிபார்க்கவும்</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">வெட்டு</translation>
-    </message>
-    <message>
-        <source>Length 1:</source>
-        <translation type="vanished">நீளம் 1:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in X direction.</source>
-        <translation type="vanished">X திசையில் சாய்வின் நீளம்.</translation>
-    </message>
-    <message>
-        <source>Pick first length form drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து முதல் நீளத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Length 2:</source>
-        <translation type="vanished">நீளம் 2:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in Y direction. </source>
-        <translation type="vanished">Y திசையில் சாய்வின் நீளம்.</translation>
-    </message>
-    <message>
-        <source>Pick second length form drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து இரண்டாவது நீளத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_CircleOptions</name>
-    <message>
-        <source>Circle Options</source>
-        <translation type="vanished">வட்ட விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">ஆரம்:</translation>
-    </message>
-    <message>
-        <source>Radius of circle</source>
-        <translation type="vanished">வட்டத்தின் ஆரம்</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து ஆரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_CircleTan2Options</name>
-    <message>
-        <source>Circle Tangential2 Options</source>
-        <translation type="vanished">வட்ட தொடுகோடு2 விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the tangential circle to draw&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;வரைய வேண்டிய தொடுகோடு வட்டத்தின் ஆரம்&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">ஆரம்:</translation>
-    </message>
-    <message>
-        <source>Radius of tangential circle</source>
-        <translation type="vanished">தொடுகோடு வட்டத்தின் ஆரம்</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து ஆரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_DimLinearOptions</name>
-    <message>
-        <source>Angle:</source>
-        <translation type="obsolete">கோணம்:</translation>
-    </message>
-</context>
-<context>
     <name>Ui_DimOptions</name>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="32"/>
@@ -55535,12 +50280,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="188"/>
         <source>Tolerance - Upper Limit</source>
-        <translation>தாங்கல் - மேல் வரம்பு</translation>
+        <translation>அனுமதி வரம்பு - மேல் வரம்பு</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="218"/>
         <source>Tolerance - Lower Limit</source>
-        <translation>தாங்கல் - கீழ் வரம்பு</translation>
+        <translation>அனுமதி வரம்பு - கீழ் வரம்பு</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="243"/>
@@ -55582,7 +50327,7 @@ Point: (%8 , %9)</source>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="356"/>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="386"/>
         <source>Free</source>
-        <translation>சுதந்திரம்</translation>
+        <translation>கட்டற்ற</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="376"/>
@@ -55596,860 +50341,21 @@ Point: (%8 , %9)</source>
     </message>
 </context>
 <context>
-    <name>Ui_ImageOptions</name>
-    <message>
-        <source>Insert Options</source>
-        <translation type="vanished">செருகல் விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Rotation Angle</source>
-        <translation type="vanished">சுழற்சி கோணம்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Scale Factor:</source>
-        <translation type="vanished">அளவு காரணி:</translation>
-    </message>
-    <message>
-        <source>DPI:</source>
-        <translation type="vanished">DPI:</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">அளவு காரணி</translation>
-    </message>
-    <message>
-        <source>DPI of Image</source>
-        <translation type="vanished">படத்தின் DPI</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_InsertOptions</name>
-    <message>
-        <source>Insert Options</source>
-        <translation type="vanished">செருகல் விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Rotation Angle</source>
-        <translation type="vanished">சுழற்சி கோணம்</translation>
-    </message>
-    <message>
-        <source>Factor:</source>
-        <translation type="vanished">காரணி:</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">அளவு காரணி</translation>
-    </message>
-    <message>
-        <source>Array:</source>
-        <translation type="vanished">வரிசை:</translation>
-    </message>
-    <message>
-        <source>Number of Columns</source>
-        <translation type="vanished">நெடுவரிசைகளின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>Number of Rows</source>
-        <translation type="vanished">வரிசைகளின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>Pick row spacing from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து வரிசை இடைவெளியைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick column spacing from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து நெடுவரிசை இடைவெளியைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Spacing:</source>
-        <translation type="vanished">இடைவெளி:</translation>
-    </message>
-    <message>
-        <source>Column Spacing</source>
-        <translation type="vanished">நெடுவரிசை இடைவெளி</translation>
-    </message>
-    <message>
-        <source>Row Spacing</source>
-        <translation type="vanished">வரிசை இடைவெளி</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LibraryInsertOptions</name>
-    <message>
-        <source>Library Insert Options</source>
-        <translation type="vanished">நூலக செருகல் விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Rotation Angle</source>
-        <translation type="vanished">சுழற்சி கோணம்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Factor:</source>
-        <translation type="vanished">காரணி:</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">அளவு காரணி</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineAngleOptions</name>
-    <message>
-        <source>Line Angle Options</source>
-        <translation type="vanished">கோடு கோண விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Point on created line that will be placed into insertion point</source>
-        <translation type="vanished">உருவாக்கப்பட்ட கோட்டில் செருகும் புள்ளியில் வைக்கப்படும் புள்ளி</translation>
-    </message>
-    <message>
-        <source>Line angle</source>
-        <translation type="vanished">கோடு கோணம்</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">நீளம்:</translation>
-    </message>
-    <message>
-        <source>Length of line</source>
-        <translation type="vanished">கோட்டின் நீளம்</translation>
-    </message>
-    <message>
-        <source>Snap Point:</source>
-        <translation type="vanished">ஒட்டு புள்ளி:</translation>
-    </message>
-    <message>
-        <source>Pick line angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோடு கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">தொடக்கம்</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">நடு</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">முடிவு</translation>
-    </message>
-    <message>
-        <source>PIck line length from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோடு நீளத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>If selected, line will be orhotogonal to axis of angles basis. Otherwise - to screen axis</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்டால், கோடு கோண அடிப்படையின் அச்சுக்கு லம்பமாக இருக்கும். இல்லையெனில் - திரை அச்சுக்கு</translation>
-    </message>
-    <message>
-        <source>To Angles Basis</source>
-        <translation type="vanished">கோண அடிப்படைக்கு</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineBisectorOptions</name>
-    <message>
-        <source>Line Bisector Options</source>
-        <translation type="vanished">கோடு இருபாகுப் பிரிப்பி விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">நீளம்:</translation>
-    </message>
-    <message>
-        <source>Length of bisector</source>
-        <translation type="vanished">இருபாகுப் பிரிப்பியின் நீளம்</translation>
-    </message>
-    <message>
-        <source>Pick line length from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோடு நீளத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">எண்ணிக்கை:</translation>
-    </message>
-    <message>
-        <source>Number of bisectors to create</source>
-        <translation type="vanished">உருவாக்க வேண்டிய இருபாகுப் பிரிப்பிகளின் எண்ணிக்கை</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineOptions</name>
-    <message>
-        <source>Line Options</source>
-        <translation type="vanished">கோடு விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Form a closed contour from lines drawn</source>
-        <translation type="vanished">வரையப்பட்ட கோடுகளிலிருந்து மூடிய வெளிப்புறத்தை உருவாக்கவும்</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="vanished">மூடு</translation>
-    </message>
-    <message>
-        <source>Undo the last line drawing</source>
-        <translation type="vanished">கடைசி கோடு வரைதலை பின்வாங்கவும்</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">பின்வாங்கு</translation>
-    </message>
-    <message>
-        <source>Redo the last line drawing</source>
-        <translation type="vanished">கடைசி கோடு வரைதலை மீண்டும் செய்யவும்</translation>
-    </message>
-    <message>
-        <source>Redo</source>
-        <translation type="vanished">மீண்டும் செய்</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineOptionsRel</name>
-    <message>
-        <source>Line Options</source>
-        <translation type="vanished">கோடு விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Direction:</source>
-        <translation type="vanished">திசை:</translation>
-    </message>
-    <message>
-        <source>Creates polyline from line segments</source>
-        <translation type="vanished">கோடு பகுதிகளிலிருந்து பலகோட்டை உருவாக்குகிறது</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">பலகோடு</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Vertical line</source>
-        <translation type="vanished">செங்குத்துக் கோடு</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="vanished">Y</translation>
-    </message>
-    <message>
-        <source>Line by specified angle</source>
-        <translation type="vanished">குறிப்பிட்ட கோணத்தால் கோடு</translation>
-    </message>
-    <message>
-        <source>Angle</source>
-        <translation type="vanished">கோணம்</translation>
-    </message>
-    <message>
-        <source>Horizontal line</source>
-        <translation type="vanished">கிடைமட்டக் கோடு</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="vanished">X</translation>
-    </message>
-    <message>
-        <source>If checked, angle is relative to previous segment</source>
-        <extracomment>Angle is relative to previous segment</extracomment>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், கோணம் முந்தைய பகுதியுடன் உறவுடையது</translation>
-    </message>
-    <message>
-        <source>Rel</source>
-        <translation type="vanished">உறவு</translation>
-    </message>
-    <message>
-        <source>Undo the last line drawing</source>
-        <translation type="vanished">கடைசி கோடு வரைதலை பின்வாங்கவும்</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">பின்வாங்கு</translation>
-    </message>
-    <message>
-        <source>Form a closed contour from lines drawn</source>
-        <translation type="vanished">வரையப்பட்ட கோடுகளிலிருந்து மூடிய வெளிப்புறத்தை உருவாக்கவும்</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="vanished">மூடு</translation>
-    </message>
-    <message>
-        <source>Redo the last line drawing</source>
-        <translation type="vanished">கடைசி கோடு வரைதலை மீண்டும் செய்யவும்</translation>
-    </message>
-    <message>
-        <source>Redo</source>
-        <translation type="vanished">மீண்டும் செய்</translation>
-    </message>
-    <message>
-        <source>Angle of line</source>
-        <translation type="vanished">கோட்டின் கோணம்</translation>
-    </message>
-    <message>
-        <source>Line to arbitrary point</source>
-        <translation type="vanished">தன்னிச்சையான புள்ளிக்கு கோடு</translation>
-    </message>
-    <message>
-        <source>Point</source>
-        <translation type="vanished">புள்ளி</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineParallelOptions</name>
-    <message>
-        <source>Line Parallel Options</source>
-        <translation type="vanished">இணை கோடு விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">தூரம்:</translation>
-    </message>
-    <message>
-        <source>Distance to original entity</source>
-        <translation type="vanished">அசல் பொருளுக்கு தூரம்</translation>
-    </message>
-    <message>
-        <source>Pick distance from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து தூரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">எண்ணிக்கை:</translation>
-    </message>
-    <message>
-        <source>Number of parallels to create</source>
-        <translation type="vanished">உருவாக்க வேண்டிய இணைகளின் எண்ணிக்கை</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineParallelThroughOptions</name>
-    <message>
-        <source>Line Parallel Through Options</source>
-        <translation type="vanished">புள்ளி வழியாக இணை கோடு விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>If checked, parallels will be created on both sides of entity</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், பொருளின் இருபக்கங்களிலும் இணைகள் உருவாக்கப்படும்</translation>
-    </message>
-    <message>
-        <source>Symmetric</source>
-        <translation type="vanished">சமச்சீர்</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">எண்ணிக்கை:</translation>
-    </message>
-    <message>
-        <source>Number of parallels to create</source>
-        <translation type="vanished">உருவாக்க வேண்டிய இணைகளின் எண்ணிக்கை</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LinePolygon2Options</name>
-    <message>
-        <source>Polygon Options</source>
-        <translation type="obsolete">பலகோண விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Number of edges</source>
-        <translation type="obsolete">விளிம்புகளின் எண்ணிக்கை</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LinePolygonOptions</name>
-    <message>
-        <source>Polygon Options</source>
-        <translation type="vanished">பலகோண விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">எண்ணிக்கை:</translation>
-    </message>
-    <message>
-        <source>If checked, vertexes of polygon will be rounded. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், பலகோணத்தின் உச்சிகள் வட்டமாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Radius</source>
-        <translation type="vanished">ஆரம்</translation>
-    </message>
-    <message>
-        <source>If checked, the polygon will be drawn as polyline. Otherwise, individual entities will be created. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், பலகோணம் பலகோடாக வரையப்படும். இல்லையெனில், தனிப்பட்ட பொருட்கள் உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">பலகோடு</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து ஆரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Number of edges</source>
-        <translation type="vanished">விளிம்புகளின் எண்ணிக்கை</translation>
-    </message>
-    <message>
-        <source>Rounding radius for vertex bevel.</source>
-        <translation type="vanished">உச்சி சாய்வுக்கான வட்டமாக்கல் ஆரம்.</translation>
-    </message>
-    <message>
-        <source>If selected, reference points are for vertexes of polygon. Otherwise, they are for middle point of edges. </source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்டால், குறிப்பு புள்ளிகள் பலகோணத்தின் உச்சிகளுக்கு. இல்லையெனில், விளிம்புகளின் நடு புள்ளிகளுக்கு.</translation>
-    </message>
-    <message>
-        <source>Vertex to Vertex</source>
-        <translation type="vanished">உச்சி முதல் உச்சி</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineRelAngleOptions</name>
-    <message>
-        <source>Line Relative Angle Options</source>
-        <translation type="vanished">கோடு உறவு கோண விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Line angle</source>
-        <translation type="vanished">கோடு கோணம்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">நீளம்:</translation>
-    </message>
-    <message>
-        <source>Length of line</source>
-        <translation type="vanished">கோட்டின் நீளம்</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து நீளத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_MTextOptions</name>
-    <message>
-        <source>Text Options</source>
-        <translation type="vanished">உரை விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Text:</source>
-        <translation type="vanished">உரை:</translation>
-    </message>
-    <message>
-        <source>Text to insert</source>
-        <translation type="vanished">செருக வேண்டிய உரை</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">சுழற்சி கோணம்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_ModifyOffsetOptions</name>
-    <message>
-        <source>Modify Offset Options</source>
-        <translation type="vanished">மாற்ற விலக்கல் விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Distance for offset from original entity</source>
-        <translation type="vanished">அசல் பொருளிலிருந்து விலக்கலுக்கான தூரம்</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed into current layer, otherwise they will be in original layers.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், உருவாக்கப்பட்ட பொருட்கள் தற்போதைய அடுக்கில் வைக்கப்படும், இல்லையெனில் அவை அசல் அடுக்குகளில் இருக்கும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">தற்போதைய அடுக்கைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>Number of copies.</source>
-        <translation type="vanished">நகல்களின் எண்ணிக்கை.</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், அசல் பொருட்கள் தக்கவைக்கப்படும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">அசல்களைத் தக்கவைக்கவும்</translation>
-    </message>
-    <message>
-        <source>If checked, fixes of distance of offset will be used, otherwise it will be defined by mouse.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், விலக்கலின் தூரத்தின் நிலையான மதிப்புகள் பயன்படுத்தப்படும், இல்லையெனில் அது சுட்டியால் வரையறுக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Fixed Distance</source>
-        <translation type="vanished">நிலையான தூரம்</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், தற்போதைய பண்புகள் உருவாக்கப்பட்ட பொருட்களுக்கு பயன்படுத்தப்படும், இல்லையெனில் அசல் பண்புகள் பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">தற்போதைய பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>Pick distance from the drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து தூரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், பல நகல்கள் உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">பல நகல்கள்</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_MoveRotateOptions</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">நகர்த்து சுழற்று விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், தற்போதைய பண்புகள் உருவாக்கப்பட்ட பொருட்களுக்கு பயன்படுத்தப்படும், இல்லையெனில் அசல் பண்புகள் பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">தற்போதைய பண்புகளைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், பல நகல்கள் உருவாக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">பல நகல்கள்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>If checked, all copies will be rotated by the same agle. Otherwise, angle will be proportional to number of each copy. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், அனைத்து நகல்களும் அதே கோணத்தால் சுழற்றப்படும். இல்லையெனில், கோணம் ஒவ்வொரு நகலின் எண்ணிக்கைக்கு ஏற்ப இருக்கும்.</translation>
-    </message>
-    <message>
-        <source>Same angle for copies</source>
-        <translation type="vanished">நகல்களுக்கு அதே கோணம்</translation>
-    </message>
-    <message>
-        <source>Rotation angle. </source>
-        <translation type="vanished">சுழற்சி கோணம்.</translation>
-    </message>
-    <message>
-        <source>Number of copies.</source>
-        <translation type="vanished">நகல்களின் எண்ணிக்கை.</translation>
-    </message>
-    <message>
-        <source>If checked, rotation angle is defined by mouse. Otherwise, specified value is used.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், சுழற்சி கோணம் சுட்டியால் வரையறுக்கப்படும். இல்லையெனில், குறிப்பிட்ட மதிப்பு பயன்படுத்தப்படும்.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">சுதந்திரம்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed into current layer, otherwise the will be in original layers. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், உருவாக்கப்பட்ட பொருட்கள் தற்போதைய அடுக்கில் வைக்கப்படும், இல்லையெனில் அவை அசல் அடுக்குகளில் இருக்கும்.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">தற்போதைய அடுக்கைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed. </source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், அசல் பொருட்கள் தக்கவைக்கப்படும், இல்லையெனில் அவை நீக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">அசல்களைத் தக்கவைக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_PolylineOptions</name>
-    <message>
-        <source>Polyline Options</source>
-        <translation type="vanished">பலகோடு விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Connects ends of the polyline so closed contour is created</source>
-        <translation type="vanished">பலகோட்டின் முனைகளை இணைத்து மூடிய வெளிப்புறத்தை உருவாக்குகிறது</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="vanished">மூடு</translation>
-    </message>
-    <message>
-        <source>Undo for previous vertex</source>
-        <translation type="vanished">முந்தைய உச்சிக்கு பின்வாங்கு</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">பின்வாங்கு</translation>
-    </message>
-    <message>
-        <source>Segment Type:</source>
-        <translation type="vanished">பகுதி வகை:</translation>
-    </message>
-    <message>
-        <source>Defines which segment of polyline should be created</source>
-        <translation type="vanished">பலகோட்டின் எந்த பகுதியை உருவாக்க வேண்டும் என வரையறுக்கிறது</translation>
-    </message>
-    <message>
-        <source>Line</source>
-        <translation type="vanished">கோடு</translation>
-    </message>
-    <message>
-        <source>Tangential</source>
-        <translation type="vanished">தொடுகோடு</translation>
-    </message>
-    <message>
-        <source>Tan Radius</source>
-        <translation type="vanished">தொடுகோடு ஆரம்</translation>
-    </message>
-    <message>
-        <source>Tan Angle</source>
-        <translation type="vanished">தொடுகோடு கோணம்</translation>
-    </message>
-    <message>
-        <source>Angle</source>
-        <translation type="vanished">கோணம்</translation>
-    </message>
-    <message>
-        <source>Tangential arc</source>
-        <translation type="vanished">தொடுகோடு வளைவு</translation>
-    </message>
-    <message>
-        <source>Tangental arc with fixed radius</source>
-        <translation type="vanished">நிலையான ஆரத்துடன் தொடுகோடு வளைவு</translation>
-    </message>
-    <message>
-        <source>Tangental arc with fixed angle</source>
-        <translation type="vanished">நிலையான கோணத்துடன் தொடுகோடு வளைவு</translation>
-    </message>
-    <message>
-        <source>Arc with angle</source>
-        <translation type="vanished">கோணத்துடன் வளைவு</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">ஆரம்:</translation>
-    </message>
-    <message>
-        <source>Radius of arc</source>
-        <translation type="vanished">வளைவின் ஆரம்</translation>
-    </message>
-    <message>
-        <source>Pick radius form drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து ஆரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Angle of arc</source>
-        <translation type="vanished">வளைவின் கோணம்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>Counter Clockwise</source>
-        <translation type="vanished">எதிர்திசை</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">சுற்றுமுகம்</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_PrintPreviewOptions</name>
-    <message>
-        <source>Print Preview Options</source>
-        <translation type="vanished">அச்சு முன்பார்வை விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Landscape Orientation</source>
-        <translation type="vanished">நிலப்பரப்பு திசை</translation>
-    </message>
-    <message>
-        <source>Drawing Settings</source>
-        <translation type="vanished">வரைபட அமைப்புகள்</translation>
-    </message>
-    <message>
-        <source>Scale:</source>
-        <translation type="vanished">அளவு:</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;printed size : drawing size&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;அச்சு அளவு : வரைபட அளவு&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Print Scale is locked to the current value&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;அச்சு அளவு தற்போதைய மதிப்பில் பூட்டப்பட்டுள்ளது&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>fixed</source>
-        <translation type="vanished">நிலையான</translation>
-    </message>
-    <message>
-        <source>Toggle Black / White mode</source>
-        <translation type="vanished">கருப்பு / வெள்ளை பயன்முறையை மாற்று</translation>
-    </message>
-    <message>
-        <source>Apply Print Scale to line width</source>
-        <translation type="vanished">கோடு அகலத்திற்கு அச்சு அளவைப் பயன்படுத்து</translation>
-    </message>
-    <message>
-        <source>Landscape Orientation of paper</source>
-        <translation type="vanished">காகிதத்தின் நிலப்பரப்பு திசை</translation>
-    </message>
-    <message>
-        <source>Portrait Orientation of paper</source>
-        <translation type="vanished">காகிதத்தின் நேர்த்தி திசை</translation>
-    </message>
-    <message>
-        <source>Page in center of drawing</source>
-        <translation type="vanished">வரைபடத்தின் மையத்தில் பக்கம்</translation>
-    </message>
-    <message>
-        <source>Zoom to Print Area</source>
-        <translation type="vanished">அச்சு பகுதிக்கு பெரிதாக்கு</translation>
-    </message>
-    <message>
-        <source>Fit to 1 Page</source>
-        <translation type="vanished">1 பக்கத்திற்கு பொருத்து</translation>
-    </message>
-    <message>
-        <source>If enabled, paper space will include specified amount of pages organized in columns and rows</source>
-        <translation type="vanished">இயக்கப்பட்டால், காகித இடம் நெடுவரிசைகள் மற்றும் வரிசைகளில் ஒழுங்கமைக்கப்பட்ட குறிப்பிட்ட அளவு பக்கங்களை உள்ளடக்கும்</translation>
-    </message>
-    <message>
-        <source>Tiled Print</source>
-        <translation type="vanished">ஓடு அச்சு</translation>
-    </message>
-    <message>
-        <source>Pages Rows::</source>
-        <translation type="vanished">பக்க வரிசைகள்::</translation>
-    </message>
-    <message>
-        <source>Amount of pages columns</source>
-        <translation type="vanished">பக்க நெடுவரிசைகளின் அளவு</translation>
-    </message>
-    <message>
-        <source>Pages Columns:</source>
-        <translation type="vanished">பக்க நெடுவரிசைகள்:</translation>
-    </message>
-    <message>
-        <source>Amount of pages rows</source>
-        <translation type="vanished">பக்க வரிசைகளின் அளவு</translation>
-    </message>
-    <message>
-        <source>Calculate number of pages needed to contain the drawing</source>
-        <translation type="vanished">வரைபடத்தை கொண்டிருக்க தேவையான பக்கங்களின் எண்ணிக்கையை கணக்கிடு</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_RoundOptions</name>
-    <message>
-        <source>Round Options</source>
-        <translation type="vanished">வட்டமாக்கல் விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Check to trim both edges to the rounding</source>
-        <translation type="vanished">இரண்டு விளிம்புகளையும் வட்டமாக்கலுக்கு வெட்ட சரிபார்க்கவும்</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">வெட்டு</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">ஆரம்:</translation>
-    </message>
-    <message>
-        <source>Rounding radius</source>
-        <translation type="vanished">வட்டமாக்கல் ஆரம்</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து ஆரத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
     <name>Ui_SnapDistOptions</name>
     <message>
         <location filename="../src/ui/action_options/snap/qg_snapdistoptions.ui" line="32"/>
         <source>Snap Distance Options</source>
-        <translation>ஒட்டு தூர விருப்பங்கள்</translation>
+        <translation>ஸ்னாப் தூர விருப்பங்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/snap/qg_snapdistoptions.ui" line="50"/>
         <source>Snap Distance:</source>
-        <translation>ஒட்டு தூரம்:</translation>
+        <translation>ஸ்னாப் தூரம்:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/snap/qg_snapdistoptions.ui" line="60"/>
         <source>Distance of snap point from initially resolved snap point</source>
-        <translation>முதலில் தீர்க்கப்பட்ட ஒட்டு புள்ளியிலிருந்து ஒட்டு புள்ளியின் தூரம்</translation>
+        <translation>முதலில் தீர்க்கப்பட்ட ஸ்னாப் புள்ளியிலிருந்து ஸ்னாப் புள்ளியின் தூரம்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/snap/qg_snapdistoptions.ui" line="67"/>
@@ -56462,12 +50368,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/action_options/snap/qg_snapmiddleoptions.ui" line="35"/>
         <source>Snap Distance Options</source>
-        <translation>ஒட்டு தூர விருப்பங்கள்</translation>
+        <translation>ஸ்னாப் தூர விருப்பங்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/snap/qg_snapmiddleoptions.ui" line="59"/>
         <source>Snap Middle Points:</source>
-        <translation>நடு புள்ளிகளை ஒட்டு:</translation>
+        <translation>நடுப் புள்ளிகளில் ஸ்னாப்:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/snap/qg_snapmiddleoptions.ui" line="81"/>
@@ -56475,97 +50381,5 @@ Point: (%8 , %9)</source>
         <translation>சமதூர பிரிவு புள்ளிகளின் எண்ணிக்கை</translation>
     </message>
 </context>
-<context>
-    <name>Ui_SplineOptions</name>
-    <message>
-        <source>Spline Options</source>
-        <translation type="vanished">பிணைப்பு விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Degree:</source>
-        <translation type="vanished">படி:</translation>
-    </message>
-    <message>
-        <source>Spline&apos;s degree used for approximation between points</source>
-        <translation type="vanished">புள்ளிகளுக்கு இடையிலான தோராயத்திற்கு பயன்படுத்தப்படும் பிணைப்பின் படி</translation>
-    </message>
-    <message>
-        <source>If selected, closed spline is created</source>
-        <translation type="vanished">தேர்ந்தெடுக்கப்பட்டால், மூடிய பிணைப்பு உருவாக்கப்படும்</translation>
-    </message>
-    <message>
-        <source>Closed</source>
-        <translation type="vanished">மூடிய</translation>
-    </message>
-    <message>
-        <source>Undo previous point</source>
-        <translation type="vanished">முந்தைய புள்ளியை பின்வாங்கு</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">பின்வாங்கு</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_TextOptions</name>
-    <message>
-        <source>Text Options</source>
-        <translation type="vanished">உரை விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Text:</source>
-        <translation type="vanished">உரை:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">கோணம்:</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">சுழற்சி கோணம்</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து கோணத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_TrimAmountOptions</name>
-    <message>
-        <source>Trim Amount Options</source>
-        <translation type="vanished">வெட்டு அளவு விருப்பங்கள்</translation>
-    </message>
-    <message>
-        <source>Distance. Negative values for trimming, positive values for extending.</source>
-        <translation type="vanished">தூரம். வெட்டுவதற்கு எதிர்மறை மதிப்புகள், நீட்டுவதற்கு நேர்மறை மதிப்புகள்.</translation>
-    </message>
-    <message>
-        <source>Total</source>
-        <translation type="vanished">மொத்தம்</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">நீளம்:</translation>
-    </message>
-    <message>
-        <source>Distance. Negative values for trimming, positive values for extending. Negative sign is ignored when trimming to final total length.</source>
-        <translation type="vanished">தூரம். வெட்டுவதற்கு எதிர்மறை மதிப்புகள், நீட்டுவதற்கு நேர்மறை மதிப்புகள். இறுதி மொத்த நீளத்திற்கு வெட்டும்போது எதிர்மறை அடையாளம் புறக்கணிக்கப்படும்.</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">வரைபடத்திலிருந்து நீளத்தைத் தேர்ந்தெடுக்கவும்</translation>
-    </message>
-    <message>
-        <source>If checked, trim/extension is performed for both sides of line.</source>
-        <translation type="vanished">சரிபார்க்கப்பட்டால், கோட்டின் இருபக்கங்களுக்கும் வெட்டு/நீட்டம் செய்யப்படும்.</translation>
-    </message>
-    <message>
-        <source>Symmetric</source>
-        <translation type="vanished">சமச்சீர்</translation>
-    </message>
-    <message>
-        <source>The input length is used as total length after trimming, instead of length increase</source>
-        <translation type="vanished">உள்ளீட்டு நீளம் நீளம் அதிகரிப்பதற்கு பதிலாக வெட்டுக்குப் பின் மொத்த நீளமாகப் பயன்படுத்தப்படும்</translation>
-    </message>
-</context>
+
 </TS>

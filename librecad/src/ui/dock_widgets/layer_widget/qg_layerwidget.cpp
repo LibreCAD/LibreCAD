@@ -42,7 +42,6 @@
 #include "lc_flexlayout.h"
 #include "lc_mouse_tracking_table_view.h"
 #include "lc_tableitem_delegate_base.h"
-#include "qc_applicationwindow.h"
 #include "qg_actionhandler.h"
 #include "rs_debug.h"
 #include "rs_entitycontainer.h"
@@ -82,6 +81,7 @@ QModelIndex QG_LayerModel::index (const int row, const int column, const QModelI
 
 void QG_LayerModel::setLayerList(const RS_LayerList* ll) {
     beginResetModel();
+    m_layers = ll;
     m_listLayer.clear();
     if (ll == nullptr) {
         endResetModel();
@@ -97,6 +97,14 @@ void QG_LayerModel::setLayerList(const RS_LayerList* ll) {
 
     //called to force redraw
     endResetModel();
+}
+
+/**
+ * @return false if the lock icon of the layer is to be disabled: it is the current layer, and
+ * no other layer is unlocked to take its place (RS_LayerList::canToggleLock())
+ */
+bool QG_LayerModel::isLockAvailable(const RS_Layer* layer) const {
+    return m_layers == nullptr || layer == nullptr || m_layers->canToggleLock(layer);
 }
 
 RS_Layer *QG_LayerModel::getLayer(const int row) const {
@@ -156,6 +164,11 @@ QVariant QG_LayerModel::data( const QModelIndex & index, const int role ) const{
         case Qt::DisplayRole:
             if (COLUMN_NAME == col) {
                 return layer->getName();
+            }
+            break;
+        case Qt::ToolTipRole:
+            if (COLUMN_LOCKED == col && !isLockAvailable(layer)) {
+                return RS_LayerList::lockUnavailableText();
             }
             break;
         case Qt::BackgroundRole:
@@ -352,7 +365,11 @@ void QG_LayerWidget::updateFiltering(){
 void QG_LayerWidget::layerAdded(RS_Layer* layer){
     updateWidget();   // 1st apply the new layer to the view
     updateFiltering();
-    activateLayer(layer);
+    // a layer added hidden (pasted, or brought in by a library insert) does not become current:
+    // what is drawn or pasted next would not be seen
+    if (layer != nullptr && !layer->isFrozen()) {
+        activateLayer(layer);
+    }
     updateWidget();   // update again, if new layer is last row, the height was wrong
 }
 
@@ -398,6 +415,7 @@ void QG_LayerWidget::updateWidget() {
     m_layerModel->setLayerList(m_layerList); // allow a null layerList; this clears the widget
     m_layerView->resizeRowsToContents();
     m_layerView->verticalScrollBar()->setValue(yPos);
+    updateLockActions();
 
     if (m_layerList == nullptr) {
         RS_DEBUG->print(RS_Debug::D_NOTICE, "QG_LayerWidget::update: nullptr layerList");
@@ -492,9 +510,6 @@ void QG_LayerWidget::activateLayer(RS_Layer* layer, const bool updateScroll) con
         m_layerView->verticalScrollBar()->setValue(yPos);
     }
 
-    //update active layer name in mainwindow status bar
-    QC_ApplicationWindow::getAppWindow()->slotUpdateActiveLayer();
-
     RS_DEBUG->print("QG_LayerWidget::activateLayer() end");
 }
 
@@ -512,7 +527,7 @@ void QG_LayerWidget::slotActivated(const QModelIndex& layerIdx /*const QString& 
     }
 
     if (layerIdx.column() == QG_LayerModel::COLUMN_NAME) {
-        m_graphic->activateLayer(lay, true);
+        m_graphic->activateChosenLayer(lay);
         return;
     }
 
@@ -521,7 +536,13 @@ void QG_LayerWidget::slotActivated(const QModelIndex& layerIdx /*const QString& 
             m_actionHandler->setCurrentAction(RS2::ActionLayersToggleView, lay);
             break;
         case QG_LayerModel::COLUMN_LOCKED:
-            m_actionHandler->setCurrentAction(RS2::ActionLayersToggleLock, lay);
+            if (m_layerList->canToggleLock(lay)) {
+                m_actionHandler->setCurrentAction(RS2::ActionLayersToggleLock, lay);
+            }
+            else if (m_graphic != nullptr) {
+                // the icon is disabled: say why
+                m_graphic->reportLockUnavailable();
+            }
             break;
         case QG_LayerModel::COLUMN_PRINT:
             m_actionHandler->setCurrentAction(RS2::ActionLayersTogglePrint, lay);
@@ -559,6 +580,26 @@ void QG_LayerWidget::slotSelectionChanged(
             selectionModel->select(QItemSelection(index, index), QItemSelectionModel::Deselect);
         }
     }
+    updateLockActions();
+}
+
+/**
+ * Lock all layers and Toggle layer lock (the toolbar, the menus, this widget's buttons and menu) are
+ * enabled when they would lock or unlock a layer: locking the current layer, which is all that
+ * is left to lock when no other layer is unlocked, is refused (RS_LayerList::canLockAll(),
+ * canToggleLockOfSelection()). Called whenever what they depend on may have changed: the layers, the
+ * current layer, the selected layers, the filter that decides which layers this widget lists.
+ */
+void QG_LayerWidget::updateLockActions() const {
+    if (m_layerList == nullptr || m_actionGroupManager == nullptr) {
+        return;
+    }
+    if (QAction* lockAll = m_actionGroupManager->getActionByType(RS2::ActionLayersLockAll)) {
+        lockAll->setEnabled(m_layerList->canLockAll());
+    }
+    if (QAction* toggleLock = m_actionGroupManager->getActionByType(RS2::ActionLayersToggleLock)) {
+        toggleLock->setEnabled(m_layerList->canToggleLockOfSelection());
+    }
 }
 
 
@@ -584,6 +625,7 @@ void QG_LayerWidget::slotUpdateLayerList() {
     }
 
     restoreSelections();
+    updateLockActions();
 }
 
 void QG_LayerWidget::addMenuItem(QMenu* contextMenu, const RS2::ActionType actionType) const {
@@ -591,6 +633,46 @@ void QG_LayerWidget::addMenuItem(QMenu* contextMenu, const RS2::ActionType actio
     if (action != nullptr) {
         contextMenu->QWidget::addAction(action);
     }
+}
+
+/**
+ * Adds Edit Layer for that layer, which need not be the active one that the toolbar button edits.
+ * The entry is the shared action when there is no such layer.
+ */
+void QG_LayerWidget::addEditMenuItem(QMenu* contextMenu, RS_Layer* layer) const {
+    const QAction* shared = m_actionGroupManager->getActionByType(RS2::ActionLayersEdit);
+    if (layer == nullptr || shared == nullptr) {
+        addMenuItem(contextMenu, RS2::ActionLayersEdit);
+        return;
+    }
+    QAction* edit = contextMenu->addAction(shared->icon(), shared->text());
+    edit->setIconVisibleInMenu(shared->isIconVisibleInMenu());
+    edit->setEnabled(shared->isEnabled());
+    connect(edit, &QAction::triggered, this, [this, layer] {
+        m_actionHandler->setCurrentAction(RS2::ActionLayersEdit, layer);
+    });
+}
+
+/**
+ * @return the layer of the row that was right-clicked, or of the current row when the menu was asked
+ *         for by the keyboard; nullptr outside the rows, and for a row that the filter hides.
+ */
+RS_Layer* QG_LayerWidget::layerOfContextMenu(const QContextMenuEvent* e) const {
+    QModelIndex index;
+    if (e->reason() == QContextMenuEvent::Keyboard) {
+        index = m_layerView->currentIndex();
+    }
+    else {
+        // above the rows, over the buttons, indexAt() would find a row that is scrolled out of sight
+        const QPoint pos = m_layerView->viewport()->mapFromGlobal(e->globalPos());
+        if (m_layerView->viewport()->rect().contains(pos)) {
+            index = m_layerView->indexAt(pos);
+        }
+    }
+    if (!index.isValid() || m_layerView->isRowHidden(index.row())) {
+        return nullptr;
+    }
+    return m_layerModel->getLayer(index.row());
 }
 
 QLayout* QG_LayerWidget::getTopLevelLayout() const {
@@ -612,11 +694,26 @@ void QG_LayerWidget::contextMenuEvent(QContextMenuEvent *e) {
     addMenuItem(menu, RS2::ActionLayersToggleLock);
     addMenuItem(menu, RS2::ActionLayersTogglePrint);
     addMenuItem(menu, RS2::ActionLayersToggleConstruction);
-    addMenuItem(menu, RS2::ActionLayersRemove);
+    // layer 0 is never removed: no entry when it is all that the action would act on
+    bool removable = false;
+    bool anySelected = false;
+    for (const RS_Layer* layer : *m_layerList) {
+        if (layer->isVisibleInLayerList() && layer->isSelectedInLayerList()) {
+            anySelected = true;
+            removable = removable || layer->getName() != "0";
+        }
+    }
+    if (!anySelected) {
+        const RS_Layer* active = m_layerList->getActive();
+        removable = active != nullptr && active->getName() != "0";
+    }
+    if (removable) {
+        addMenuItem(menu, RS2::ActionLayersRemove);
+    }
     menu->addSeparator();
     // Single layer actions:
     addMenuItem(menu, RS2::ActionLayersAdd);
-    addMenuItem(menu, RS2::ActionLayersEdit);
+    addEditMenuItem(menu, layerOfContextMenu(e));
     menu->addSeparator();
     addMenuItem(menu, RS2::ActionLayersExportSelected);
     addMenuItem(menu, RS2::ActionLayersExportVisible);

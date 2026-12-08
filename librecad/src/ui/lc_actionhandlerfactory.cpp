@@ -113,6 +113,7 @@
 #include "lc_action_modify_stretch.h"
 #include "lc_action_modify_trim.h"
 #include "lc_action_modify_trim_amount.h"
+#include "lc_action_modify_trim_batch.h"
 #include "lc_action_polyline_add.h"
 #include "lc_action_polyline_append.h"
 #include "lc_action_polyline_arcs_to_lines.h"
@@ -750,6 +751,9 @@ namespace InnerFactory{
             case RS2::ActionModifyTrimAmount: {
                 return new LC_ActionModifyTrimAmount(ctx);
             }
+            case RS2::ActionModifyTrimBatch: {
+                return new LC_ActionModifyTrimBatch(ctx);
+            }
             case RS2::ActionModifyCut: {
                 return new LC_ActionModifyCut(ctx);
             }
@@ -859,7 +863,11 @@ namespace InnerFactory{
                 return new RS_ActionLayersRemove(ctx);
             }
             case RS2::ActionLayersEdit: {
-                return new RS_ActionLayersEdit(ctx);
+                const auto a_layer = obtainLayer(ctx, data);
+                if (a_layer != nullptr) {
+                    return new RS_ActionLayersEdit(ctx, a_layer);
+                }
+                break;
             }
             case RS2::ActionLayersToggleView: {
                 const auto a_layer = obtainLayer(ctx, data);

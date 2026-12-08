@@ -1264,13 +1264,6 @@ void QC_ApplicationWindow::slotEnableActions(const bool enable) const {
     enableAction("EditRedo", enable && m_redoEnable);
 }
 
-// fixme - sand - rework, think about changed to signal from the widget?
-void QC_ApplicationWindow::slotUpdateActiveLayer() const {
-    if (m_layerWidget != nullptr && m_activeLayerNameWidget != nullptr) {
-        m_activeLayerNameWidget->activeLayerChanged(m_layerWidget->getActiveName());
-    }
-}
-
 /**
  * Initializes the global application settings from the
  * config file (unix, mac) or registry (windows).
@@ -1967,9 +1960,17 @@ void QC_ApplicationWindow::notifyCurrentDrawingOptionsChanged() {
     m_ucsListWidget->reload();
     m_namedViewsWidget->reload();
     graphicView->loadSettings();
+    m_penToolBar->refreshLineTypes(graphic->getLineTypeList());
     graphic->update();
     graphicView->redraw();
     graphicView->repaint();
+}
+
+void QC_ApplicationWindow::refreshDrawingLineTypes(const RS_Graphic& graphic) const {
+    const auto* graphicView = getCurrentGraphicView();
+    if (graphicView != nullptr && graphicView->getGraphic(true) == &graphic) {
+        m_penToolBar->refreshLineTypes(graphic.getLineTypeList());
+    }
 }
 
 void QC_ApplicationWindow::changeDrawingOptions(const int tabToShowIndex) {
@@ -2881,6 +2882,10 @@ void QC_ApplicationWindow::updateActionsAndWidgetsForPrintPreview(const bool pri
         if (a->isEnabled() != enable) {
             a->setEnabled(enable);
         }
+    }
+    if (enable) {
+        // enabling the layer actions above overrode the lock actions the layer list had disabled
+        m_layerWidget->updateLockActions();
     }
     enableWidgetList(enable, {
                          m_coordinateWidget,

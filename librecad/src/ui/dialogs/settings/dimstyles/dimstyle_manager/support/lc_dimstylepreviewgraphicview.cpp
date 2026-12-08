@@ -23,13 +23,17 @@
 
 #include "lc_dimstylepreviewgraphicview.h"
 
+#include <cmath>
+
 #include <QList>
 #include <QMouseEvent>
 
+#include "dxf_format.h"
 #include "lc_defaultactioncontext.h"
 #include "lc_eventhandler.h"
 #include "lc_graphicviewport.h"
 #include "lc_graphicviewrenderer.h"
+#include "lc_linetype.h"
 #include "qc_applicationwindow.h"
 #include "qg_actionhandler.h"
 #include "rs_actioninterface.h"
@@ -78,6 +82,21 @@ LC_DimStylePreviewGraphicView::~LC_DimStylePreviewGraphicView() {
 }
 
 LC_DimStylePreviewGraphicView* LC_DimStylePreviewGraphicView::createAndSetupView(QWidget* parent, LC_PreviewGraphic* graphic, const RS_Graphic* originalGraphic, const bool showInWCS) {
+
+    // The drawing's definitions take precedence over the sample's, including
+    // built-in names whose dash patterns the drawing redefines.
+    for (unsigned i = 0; i < originalGraphic->countLineTypes(); ++i) {
+        const LC_LineType& source = *originalGraphic->lineTypeAt(i);
+        if (LC_LineType* existing = graphic->findLineType(source.name)) {
+            *existing = source;
+        }
+        else {
+            graphic->addLineType(new LC_LineType(source));
+        }
+    }
+    const double scale = originalGraphic->getVariableDouble("$LTSCALE", 1.0);
+    const double effectiveScale = std::isfinite(scale) && scale > 0.0 ? scale : 1.0;
+    graphic->addVariable("$LTSCALE", effectiveScale, DXF_FORMAT_GC_LTScale);
 
     graphic->setAnglesBase(originalGraphic->getAnglesBase());
     graphic->setAnglesCounterClockwise(originalGraphic->areAnglesCounterClockWise());

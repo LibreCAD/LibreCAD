@@ -71,15 +71,6 @@ Ok to accept and start alignment.</source>
         <translation>انقر على الخيارات لتعيين/إلغاء التعيين، وانقر على &quot;موافق&quot; لقبول البدء في المحاذاة.</translation>
     </message>
     <message>
-        <source>If &apos;Keep original objects&apos; is checked,
-Align will copy rather than move the selected objects.
-If &apos;Specify base points first&apos; is checked,
-Align will prompt for the alignment points in the order
-first base, second base, first target, second target.</source>
-        <translation type="vanished">إذا تم تحديد &quot;الحفاظ على الكائنات الأصلية&quot;، فستقوم المحاذاة بنسخ الكائنات المحددة بدلاً من نقلها.
-إذا تم تحديد &quot;تحديد النقاط الأساسية أولاً&quot;، فستطلب المحاذاة تحديد نقاط المحاذاة بالترتيب التالي: النقطة الأساسية الأولى، النقطة الأساسية الثانية، النقطة الهدف الأولى، النقطة الهدف الثانية.</translation>
-    </message>
-    <message>
         <location filename="../align/align.cpp" line="79"/>
         <source>first base point:</source>
         <translation>أول نقطة أساس:</translation>
@@ -298,7 +289,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="170"/>
         <source>SOLID</source>
-        <translation>مجسّم</translation>
+        <translation>مصمت</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="174"/>
@@ -318,7 +309,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="184"/>
         <source>INSERT</source>
-        <translation>أدخل</translation>
+        <translation>إدراج</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="187"/>
@@ -353,7 +344,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="212"/>
         <source>POLYLINE</source>
-        <translation>متعدّد خطوط</translation>
+        <translation>خط متعدد</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="213"/>
@@ -383,27 +374,27 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="232"/>
         <source>SPLINE</source>
-        <translation>شريحة</translation>
+        <translation>منحنى شريحي</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="235"/>
         <source>SPLINEPOINTS</source>
-        <translation>نقاط المنحنى</translation>
+        <translation>منحنى شريحي بالنقاط</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="238"/>
         <source>HATCH</source>
-        <translation>تظليل</translation>
+        <translation>تهشير</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="241"/>
         <source>DIMLEADER</source>
-        <translation>قطر</translation>
+        <translation>خط إشارة</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="244"/>
         <source>DIMALIGNED</source>
-        <translation>محاذاة الأبعاد</translation>
+        <translation>بعد محاذى</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="247"/>
@@ -413,7 +404,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../list/list.cpp" line="250"/>
         <source>DIMRADIAL</source>
-        <translation>نصف قطر الأبعاد</translation>
+        <translation>بعد نصف قطري</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="253"/>
@@ -657,12 +648,12 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="358"/>
         <source>The file %1 not exist</source>
-        <translation>الملف 1٪ غير موجود</translation>
+        <translation>الملف %1 غير موجود</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="363"/>
         <source>Can&apos;t open the file %1</source>
-        <translation>لا يمكن فتح الملف 1٪ </translation>
+        <translation>لا يمكن فتح الملف %1</translation>
     </message>
 </context>
 <context>
@@ -767,13 +758,13 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../divide/divide.cpp" line="494"/>
         <source>ARC</source>
-        <translation>تقسيم</translation>
+        <translation>قوس</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="495"/>
         <location filename="../divide/divide.cpp" line="514"/>
         <source>center point</source>
-        <translation>نقطة المنتصف</translation>
+        <translation>نقطة المركز</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="501"/>

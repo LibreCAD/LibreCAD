@@ -39,162 +39,11 @@
     </message>
 </context>
 <context>
-    <name>CustomToolbarCreator</name>
-    <message>
-        <source>Frame</source>
-        <translation type="obsolete">Markoa</translation>
-    </message>
-    <message>
-        <source>&gt;</source>
-        <translation type="obsolete">&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;</source>
-        <translation type="obsolete">&lt;</translation>
-    </message>
-    <message>
-        <source>Save</source>
-        <translation type="obsolete">Gorde</translation>
-    </message>
-</context>
-<context>
-    <name>CustomWidgetCreator</name>
-    <message>
-        <source>Frame</source>
-        <translation type="obsolete">Markoa</translation>
-    </message>
-    <message>
-        <source>Save</source>
-        <translation type="obsolete">Gorde</translation>
-    </message>
-</context>
-<context>
-    <name>DlgParabola</name>
-    <message>
-        <source>Parabola</source>
-        <translation type="obsolete">Parabola</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">Geometria</translation>
-    </message>
-    <message>
-        <source>Points on Spline</source>
-        <translation type="obsolete">Puntuak Splinen</translation>
-    </message>
-    <message>
-        <source>Control Points</source>
-        <translation type="obsolete">Kontrol-puntuak</translation>
-    </message>
-</context>
-<context>
-    <name>DlgSplinePoints</name>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">Geometria</translation>
-    </message>
-    <message>
-        <source>If selected, spline points are used</source>
-        <translation type="obsolete">Hautatuta badago, spline puntuak erabiltzen dira</translation>
-    </message>
-    <message>
-        <source>Spline Points</source>
-        <translation type="obsolete">Spline puntuak</translation>
-    </message>
-    <message>
-        <source>If selected, control points are used</source>
-        <translation type="obsolete">Hautatuta badago, kontrol-puntuak erabiltzen dira</translation>
-    </message>
-    <message>
-        <source>Control Points</source>
-        <translation type="obsolete">Kontrol-puntuak</translation>
-    </message>
-    <message>
-        <source>Points on Spline</source>
-        <translation type="obsolete">Puntuak Splinen</translation>
-    </message>
-</context>
-<context>
     <name>LC_AbstractActionDrawLine</name>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_abstractactiondrawline.cpp" line="64"/>
         <source>Start point may set in distance or point state only</source>
         <translation>Hasierako puntua distantzian edo puntu-egoeran bakarrik ezar daiteke</translation>
-    </message>
-</context>
-<context>
-    <name>LC_AbstractActionDrawRectangle</name>
-    <message>
-        <source>To be created:</source>
-        <translation type="vanished">Sortzeko:</translation>
-    </message>
-    <message>
-        <source>Rectangle</source>
-        <translation type="vanished">Laukizuzena</translation>
-    </message>
-    <message>
-        <source>Width:</source>
-        <translation type="vanished">Zabalera:</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="vanished">Altuera:</translation>
-    </message>
-    <message>
-        <source>Center:</source>
-        <translation type="vanished">Zentrua:</translation>
-    </message>
-    <message>
-        <source>Invalid Angle</source>
-        <translation type="vanished">Angelu baliogabea</translation>
-    </message>
-    <message>
-        <source>Invalid radius</source>
-        <translation type="vanished">Erradio baliogabea</translation>
-    </message>
-    <message>
-        <source>Invalid value</source>
-        <translation type="vanished">Balio baliogabea</translation>
-    </message>
-    <message>
-        <source>Specify insertion point</source>
-        <translation type="vanished">Zehaztu txertatze-puntua</translation>
-    </message>
-    <message>
-        <source>Specify angle</source>
-        <translation type="vanished">Zehaztu angelua</translation>
-    </message>
-    <message>
-        <source>Specify size (width, height)</source>
-        <translation type="vanished">Zehaztu tamaina (zabalera, altuera)</translation>
-    </message>
-    <message>
-        <source>Specify corners type
-[str|round|bevels]</source>
-        <translation type="vanished">Zehaztu ertz mota
-[str|round|bevels]</translation>
-    </message>
-    <message>
-        <source>Specify corner bevel length (x,y)</source>
-        <translation type="vanished">Zehaztu ertzaren luzera (x,y)</translation>
-    </message>
-    <message>
-        <source>Specify corner radius</source>
-        <translation type="vanished">Zehaztu ertzaren erradioa</translation>
-    </message>
-    <message>
-        <source>Specify edges mode
-[both|hor|vert]</source>
-        <translation type="vanished">Zehaztu ertzen modua
-[Biak|hor|vert]</translation>
     </message>
 </context>
 <context>
@@ -206,8 +55,13 @@
     </message>
     <message>
         <location filename="../src/actions/drawing/lc_abstractactionwithpreview.cpp" line="652"/>
+        <source> is not divided as it is part of another entity.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/lc_abstractactionwithpreview.cpp" line="652"/>
         <source> is not divided as it is part of polyline. Expand polyline first.</source>
-        <translation>ez dago banatua, polilerroaren parte baita. Zabaldu polilerroa lehenik.</translation>
+        <translation> ez da zatitu, polilinea baten zati delako. Deskonposatu polilinea lehenik.</translation>
     </message>
 </context>
 <context>
@@ -227,7 +81,8 @@
         <location filename="../src/actions/dock_widgets/block/lc_action_block_insert.cpp" line="97"/>
         <source>
 This block cannot be inserted.</source>
-        <translation type="unfinished">Ezin da bloke hau sartu.</translation>
+        <translation type="unfinished">
+Ezin da bloke hau txertatu.</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/block/lc_action_block_insert.cpp" line="226"/>
@@ -314,7 +169,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_block_explode.cpp" line="63"/>
         <source>Select and explode</source>
-        <translation type="unfinished">Hautatu eta lehertu</translation>
+        <translation type="unfinished">Hautatu eta deskonposatu</translation>
     </message>
 </context>
 <context>
@@ -347,7 +202,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actioncircledimbase.cpp" line="221"/>
         <source>Enter dimension text:</source>
-        <translation>Sartu dimentsioaren testua:</translation>
+        <translation>Sartu kotaren testua:</translation>
     </message>
 </context>
 <context>
@@ -360,7 +215,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimarc.cpp" line="191"/>
         <source>Specify dimension arc location</source>
-        <translation>Zehaztu dimentsio-arkuaren kokapena</translation>
+        <translation>Zehaztu kota-arkuaren kokapena</translation>
     </message>
 </context>
 <context>
@@ -378,22 +233,22 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimlinearbase.cpp" line="304"/>
         <source>Specify dimension line location</source>
-        <translation>Zehaztu dimentsio-lerroaren kokalekua</translation>
+        <translation>Zehaztu kota-lerroaren kokalekua</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimlinearbase.cpp" line="304"/>
         <source>Snap to Adjacent Dim</source>
-        <translation>Atxiki ondoko Dim-i</translation>
+        <translation>Atxiki ondoko kotari</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimlinearbase.cpp" line="319"/>
         <source>Enter dimension text:</source>
-        <translation>Sartu dimentsioaren testua:</translation>
+        <translation>Sartu kotaren testua:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimlinearbase.cpp" line="322"/>
         <source>Enter dimension line angle:</source>
-        <translation>Sartu dimentsioaren angelua:</translation>
+        <translation>Sartu kota-lerroaren angelua:</translation>
     </message>
 </context>
 <context>
@@ -406,12 +261,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinate.cpp" line="211"/>
         <source>Specify leader end point</source>
-        <translation>Zehaztu amaierako puntua</translation>
+        <translation>Zehaztu gida-lerroaren amaiera-puntua</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinate.cpp" line="211"/>
         <source>Change Ordinate</source>
-        <translation>Aldatu Ordinata</translation>
+        <translation>Aldatu ordenatua</translation>
     </message>
 </context>
 <context>
@@ -427,84 +282,17 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimstyleapply.cpp" line="164"/>
         <source>Specify dimension to pick the style</source>
-        <translation>Zehaztu estiloa aukeratzeko neurria</translation>
+        <translation>Zehaztu estiloa hartzeko kota</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimstyleapply.cpp" line="167"/>
         <source>Specify dimension to apply style</source>
-        <translation>Zehaztu estiloa aplikatzeko neurria</translation>
+        <translation>Zehaztu estiloa aplikatzeko kota</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimstyleapply.cpp" line="167"/>
         <source>Do not apply style override</source>
         <translation>Ez aplikatu estiloa gainjarri</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawArc2POptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Height of the arc (the distanсe between chord and top arc point)</source>
-        <translation type="vanished">Arkuaren altuera (akordearen eta goiko arkuaren puntuaren arteko distantzia)</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="vanished">Altuera:</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">Counterclockwise</translation>
-    </message>
-    <message>
-        <source>Pick angle from the drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Radius of arc</source>
-        <translation type="vanished">Arkuaren erradioa</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Erradioa:</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">Erlojuaren noranzkoan</translation>
-    </message>
-    <message>
-        <source>Central angle of the arc</source>
-        <translation type="vanished">Arkuaren erdiko angelua</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Length of the arc</source>
-        <translation type="vanished">Arkuaren luzera</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Luzera:</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">Aukeratu erradioa marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick height from drawing</source>
-        <translation type="vanished">Aukeratu altuera marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">Hartu luzera marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
     </message>
 </context>
 <context>
@@ -625,7 +413,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="293"/>
         <source>Length of chord should be non-zero</source>
-        <translation type="unfinished">Akordearen luzera ez da zero izango</translation>
+        <translation type="unfinished">Kordaren luzera ezin da zero izan</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="435"/>
@@ -639,7 +427,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="510"/>
         <source>Not a valid chord length</source>
-        <translation type="unfinished">Ez da baliozko akordearen luzera</translation>
+        <translation type="unfinished">Ez da baliozko kordaren luzera</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="535"/>
@@ -664,7 +452,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="549"/>
         <source>Specify end angle or [angle/chordlen]</source>
-        <translation type="unfinished">Zehaztu amaierako angelua edo [angelua/kordlenoa]</translation>
+        <translation type="unfinished">Zehaztu amaierako angelua edo [angelua/kordaluzera]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="549"/>
@@ -680,7 +468,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="555"/>
         <source>Specify chord length (negative for alt point):</source>
-        <translation type="unfinished">Adierazi akordearen luzera (puntuaren negatiboa):</translation>
+        <translation type="unfinished">Adierazi kordaren luzera (negatiboa beste punturako):</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_center_point_param.cpp" line="555"/>
@@ -718,10 +506,6 @@ This block cannot be inserted.</source>
 </context>
 <context>
     <name>LC_ActionDrawBoundingBox</name>
-    <message>
-        <source>Select entities for bounding box (Enter to complete)</source>
-        <translation type="vanished">Hautatu entitateak muga-laukian (Sartu osatzeko)</translation>
-    </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/misc/lc_action_draw_bounding_box.cpp" line="162"/>
         <source>Select entities for bounding box</source>
@@ -780,30 +564,6 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>LC_ActionDrawCircle2PR</name>
-    <message>
-        <source>radius=%1 is too small for points selected
-distance between points=%2 is larger than diameter=%3</source>
-        <translation type="vanished">%1 erradioa txikiegia da aukeratutako puntuentzat%2 puntuen arteko distantzia %3 diametroa baino haundiagoa da</translation>
-    </message>
-    <message>
-        <source>Select from two possible circle centers</source>
-        <translation type="vanished">Aukeratu zirkuluaren balizko bi puntuen artean</translation>
-    </message>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">Lehen puntua adierazi</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">Bigarren puntua aukeratu</translation>
-    </message>
-    <message>
-        <source>Select circle center</source>
-        <translation type="vanished">Zirkuluaren zentrua aukeratu</translation>
-    </message>
-</context>
-<context>
     <name>LC_ActionDrawCircle2Points</name>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points.cpp" line="68"/>
@@ -847,7 +607,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/circle/lc_action_draw_circle_2points_radius.cpp" line="219"/>
         <source>Select circle center</source>
-        <translation type="unfinished">Zirkuluaren zentrua aukeratu</translation>
+        <translation type="unfinished">Hautatu zirkuluaren zentroa</translation>
     </message>
 </context>
 <context>
@@ -1048,18 +808,11 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
 </context>
 <context>
-    <name>LC_ActionDrawCross</name>
-    <message>
-        <source>Select circle, arc or ellipse</source>
-        <translation type="vanished">Hautatu zirkulua, arkua edo elipsia</translation>
-    </message>
-</context>
-<context>
     <name>LC_ActionDrawDimBaseline</name>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="416"/>
         <source>Select base linear/aligned dimension</source>
-        <translation>Hautatu oinarrizko dimentsio lineala/lerrokatua</translation>
+        <translation>Hautatu oinarri-kota lineala/lerrokatua</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="416"/>
@@ -1079,17 +832,17 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="422"/>
         <source>Specify dimension line location</source>
-        <translation>Zehaztu dimentsio-lerroaren kokalekua</translation>
+        <translation>Zehaztu kota-lerroaren kokalekua</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="422"/>
         <source>Snap to Adjacent Dim</source>
-        <translation>Atxiki ondoko Dim-i</translation>
+        <translation>Atxiki ondoko kotari</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawdimbaseline.cpp" line="425"/>
         <source>Enter dimension text:</source>
-        <translation>Sartu dimentsioaren testua:</translation>
+        <translation>Sartu kotaren testua:</translation>
     </message>
 </context>
 <context>
@@ -1100,13 +853,9 @@ distance between points=%2 is larger than diameter=%3</source>
         <translation>Hautatu zentroa</translation>
     </message>
     <message>
-        <source>No center specified.</source>
-        <translation type="vanished">Ez da zentrorik zehaztu.</translation>
-    </message>
-    <message>
         <location filename="../src/actions/drawing/draw/curve/lc_actiondrawdual.cpp" line="68"/>
         <source>No entities selected. Dual creation cancelled.</source>
-        <translation>Ez da erakunderik hautatu. Sorkuntza bikoitza bertan behera utzi da.</translation>
+        <translation>Ez da entitaterik hautatu. Sorkuntza bikoitza bertan behera utzi da.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/curve/lc_actiondrawdual.cpp" line="122"/>
@@ -1413,6 +1162,78 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
 </context>
 <context>
+    <name>LC_ActionDrawLineDirect</name>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="350"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="510"/>
+        <source>Cannot open: draw at least one wall segment first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="371"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="551"/>
+        <source>Cannot place window: draw at least one wall segment first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="390"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="716"/>
+        <source>Cannot place door: draw at least one wall segment first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
+        <source>Cannot undo: Begin of history reached</source>
+        <translation type="unfinished">Ezin da desegin: historiaren hasiera iritsi da</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
+        <source>Specify first point</source>
+        <translation type="unfinished">Zehaztu lehen puntua</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
+        <source>Specify next point or type distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="797"/>
+        <source>Type opening width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="800"/>
+        <source>Click to choose marker side</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="803"/>
+        <source>Type window width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="806"/>
+        <source>Click to choose window direction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="809"/>
+        <source>Type door width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="812"/>
+        <source>Move to the swing side and desired hinge, then click</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
+        <source>Click near hinge end</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>LC_ActionDrawLineFreehand</name>
     <message>
         <location filename="../src/actions/drawing/draw/curve/lc_action_draw_line_freehand.cpp" line="121"/>
@@ -1493,154 +1314,6 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_parallel_through.cpp" line="234"/>
         <source>Not a valid expression</source>
         <translation type="unfinished">Ez da baliozko adierazpena</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePoints</name>
-    <message>
-        <source>Specify First Point</source>
-        <translation type="vanished">Zehaztu lehen puntua</translation>
-    </message>
-    <message>
-        <source>Specify Second Point
-or [number|x|y|angle|p|edges|distance]</source>
-        <translation type="vanished">Zehaztu bigarren puntua
-edo [x|y|angle|p|edges|distantzia]</translation>
-    </message>
-    <message>
-        <source>Specify Second Point
-or [number]</source>
-        <translation type="vanished">Zehaztu bigarren puntua
-edo [zenbakia]</translation>
-    </message>
-    <message>
-        <source>Specify line direction
-[x|y|angle|p|distance]</source>
-        <translation type="vanished">Zehaztu lerroaren norabidea
-[x|y|angle|p|distantzia]</translation>
-    </message>
-    <message>
-        <source>Specify line direction angle
-or [x|y|p|number|edges|distance]</source>
-        <translation type="vanished">Zehaztu lerro-zuzen angelua
-edo [x|y|p|number|edges|distantzia]</translation>
-    </message>
-    <message>
-        <source>Specify edge points mode
-[none|start|end|both|distance]</source>
-        <translation type="vanished">Zehaztu ertz-puntuen modua
-[bat ere ez|hasiera|biak|distantzia]</translation>
-    </message>
-    <message>
-        <source>Specify fixed distance between points
-or[x|y|p|number|edges]</source>
-        <translation type="vanished">Zehaztu puntuen arteko distantzia finkoa
-edo [x|y|p|number|edges]</translation>
-    </message>
-    <message>
-        <source>Back</source>
-        <translation type="vanished">Atzera</translation>
-    </message>
-    <message>
-        <source>Specify distance (%1)
-or [%2]</source>
-        <translation type="vanished">Zehaztu distantzia (%1)
-edo [%2]</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="vanished">X</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="vanished">Y</translation>
-    </message>
-    <message>
-        <source>Specify  distance (angle %1 deg)
-or [%2]</source>
-        <translation type="vanished">Zehaztu distantzia (%1 deg angelua)
-edo [%2]</translation>
-    </message>
-    <message>
-        <source>Specify points count</source>
-        <translation type="vanished">Zehaztu puntu kopurua</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePolygon4</name>
-    <message>
-        <source>Specify second corner</source>
-        <translation type="vanished">Zehaztu bigarren ertza</translation>
-    </message>
-    <message>
-        <source>Specify second tangent</source>
-        <translation type="vanished">Zehaztu bigarren tangentea</translation>
-    </message>
-    <message>
-        <source>Specify first corner</source>
-        <translation type="vanished">Zehaztu lehen ertza</translation>
-    </message>
-    <message>
-        <source>Specify first tangent</source>
-        <translation type="vanished">Zehaztu lehen tangentea</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePolygonBase</name>
-    <message>
-        <source>Not a valid number. Try 1..9999</source>
-        <translation type="vanished">Ez da baliozko zenbakia. Saiatu 1.9999</translation>
-    </message>
-    <message>
-        <source>Invalid value of rounding radius</source>
-        <translation type="vanished">Biraketaren erradioaren balio baliogabea</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Enter number:</source>
-        <translation type="vanished">Sartu zenbakia:</translation>
-    </message>
-    <message>
-        <source>Enter rounding radius:</source>
-        <translation type="vanished">Sartu zirkuluaren erradioa:</translation>
-    </message>
-    <message>
-        <source>Specify center</source>
-        <translation type="vanished">Zehaztu zentroa</translation>
-    </message>
-    <message>
-        <source>To be created:</source>
-        <translation type="vanished">Sortzeko:</translation>
-    </message>
-    <message>
-        <source>Center:</source>
-        <translation type="vanished">Zentrua:</translation>
-    </message>
-    <message>
-        <source>Start angle:</source>
-        <translation type="vanished">Hasierako angelua:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Erradioa:</translation>
-    </message>
-    <message>
-        <source>Radius Inner:</source>
-        <translation type="vanished">Barrua:</translation>
-    </message>
-    <message>
-        <source>Polygon</source>
-        <translation type="vanished">Polygon</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionDrawLinePolygonCenTan</name>
-    <message>
-        <source>Specify a tangent</source>
-        <translation type="vanished">Zehaztu ukitzailea</translation>
     </message>
 </context>
 <context>
@@ -1887,29 +1560,6 @@ edo [%2]</translation>
     </message>
 </context>
 <context>
-    <name>LC_ActionDrawMidLine</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Select first entity</source>
-        <translation type="vanished">Hautatu lehen entitatea</translation>
-    </message>
-    <message>
-        <source>Select second entity</source>
-        <translation type="vanished">Hautatu bigarren entitatea</translation>
-    </message>
-    <message>
-        <source>Alternate endpoints</source>
-        <translation type="vanished">Bestelako amaiera-puntuak</translation>
-    </message>
-    <message>
-        <source>Enter offset value</source>
-        <translation type="vanished">Sartu desplazamenduaren balioa</translation>
-    </message>
-</context>
-<context>
     <name>LC_ActionDrawParabola4Points</name>
     <message>
         <location filename="../src/actions/drawing/draw/curve/lc_actiondrawparabola4points.cpp" line="190"/>
@@ -2031,7 +1681,7 @@ edo [%2]</translation>
         <source>Specify Second Point
 or [number|x|y|angle|p|edges|distance]</source>
         <translation type="unfinished">Zehaztu bigarren puntua
-edo [x|y|angle|p|edges|distantzia]</translation>
+edo [number|x|y|angelua|p|edges|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="586"/>
@@ -2045,26 +1695,26 @@ edo [zenbakia]</translation>
         <source>Specify line direction
 [x|y|angle|p|distance]</source>
         <translation type="unfinished">Zehaztu lerroaren norabidea
-[x|y|angle|p|distantzia]</translation>
+[x|y|angelua|p|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="593"/>
         <source>Specify line direction angle
 or [x|y|p|number|edges|distance]</source>
-        <translation type="unfinished">Zehaztu lerro-zuzen angelua
-edo [x|y|p|number|edges|distantzia]</translation>
+        <translation type="unfinished">Zehaztu lerroaren norabide-angelua
+edo [x|y|p|number|edges|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="596"/>
         <source>Specify edge points mode
 [none|start|end|both|distance]</source>
         <translation type="unfinished">Zehaztu ertz-puntuen modua
-[bat ere ez|hasiera|biak|distantzia]</translation>
+[none|start|end|both|distance]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="599"/>
         <source>Specify fixed distance between points
-or[x|y|p|number|edges]</source>
+or [x|y|p|number|edges]</source>
         <translation type="unfinished">Zehaztu puntuen arteko distantzia finkoa
 edo [x|y|p|number|edges]</translation>
     </message>
@@ -2095,10 +1745,9 @@ edo [%2]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="620"/>
-        <source>Specify  distance (angle %1 deg)
+        <source>Specify distance (angle %1 deg)
 or [%2]</source>
-        <translation type="unfinished">Zehaztu distantzia (%1 deg angelua)
-edo [%2]</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_points_line.cpp" line="625"/>
@@ -2146,12 +1795,12 @@ edo [%2]</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_base.cpp" line="290"/>
         <source>Polygon</source>
-        <translation type="unfinished">Polygon</translation>
+        <translation type="unfinished">Poligonoa</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_base.cpp" line="291"/>
         <source>Center:</source>
-        <translation type="unfinished">Zentrua:</translation>
+        <translation type="unfinished">Zentroa:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_polygon_base.cpp" line="292"/>
@@ -2181,7 +1830,7 @@ edo [%2]</translation>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="439"/>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="606"/>
         <source>Enter number of polylines</source>
-        <translation type="unfinished">Sartu polilerro kopurua</translation>
+        <translation type="unfinished">Sartu polilinea kopurua</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_draw_polyline.cpp" line="564"/>
@@ -2258,13 +1907,13 @@ edo [%2]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_1point.cpp" line="396"/>
-        <source>Specify size (width, height))</source>
-        <translation>Zehaztu tamaina (zabalera, altuera)</translation>
+        <source>Specify size (width, height)</source>
+        <translation type="unfinished">Zehaztu tamaina (zabalera, altuera)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_1point.cpp" line="399"/>
         <source>Specify reference point [topl|top|topr|left|middle|right|bottoml|bottom|bottomr]</source>
-        <translation>Zehaztu erreferentzia-puntua [goialdea|ezkerrera|erdia|eskuina|behea|behea|behea|behealdea|behea]</translation>
+        <translation>Zehaztu erreferentzia-puntua [topl|top|topr|left|middle|right|bottoml|bottom|bottomr]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_1point.cpp" line="402"/>
@@ -2292,12 +1941,12 @@ edo [%2]</translation>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_2points.cpp" line="310"/>
         <source>Specify point 1 snap [corner|mid-vert|mid-hor|middle]</source>
-        <translation>Zehaztu 1. puntuaren bat-batekoa [ezker-erdia|erdia|erdia|erdia]</translation>
+        <translation>Zehaztu 1. puntuaren atxikitzea [corner|mid-vert|mid-hor|middle]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_2points.cpp" line="313"/>
         <source>Specify point 2 snap [corner|mid-vert|mid-hor|middle]</source>
-        <translation>Zehaztu 2. puntuaren bat-batekoa [ezker-erdia|erdia|erdia|erdia]</translation>
+        <translation>Zehaztu 2. puntuaren atxikitzea [corner|mid-vert|mid-hor|middle]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_2points.cpp" line="316"/>
@@ -2330,8 +1979,8 @@ edo [%2]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_3points.cpp" line="622"/>
-        <source>Specify start point)</source>
-        <translation>Zehaztu hasierako puntua)</translation>
+        <source>Specify start point</source>
+        <translation type="unfinished">Zehaztu hasierako puntua</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_3points.cpp" line="625"/>
@@ -2379,7 +2028,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_abstract.cpp" line="195"/>
         <source>Center:</source>
-        <translation type="unfinished">Zentrua:</translation>
+        <translation type="unfinished">Zentroa:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_abstract.cpp" line="224"/>
@@ -2415,13 +2064,13 @@ edo [%2]</translation>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_abstract.cpp" line="449"/>
         <source>Specify corners type
 [str|round|bevels]</source>
-        <translation type="unfinished">Zehaztu ertz mota
+        <translation type="unfinished">Zehaztu izkinen mota
 [str|round|bevels]</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_abstract.cpp" line="452"/>
         <source>Specify corner bevel length (x,y)</source>
-        <translation type="unfinished">Zehaztu ertzaren luzera (x,y)</translation>
+        <translation type="unfinished">Zehaztu izkinaren alakaren luzera (x,y)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_abstract.cpp" line="455"/>
@@ -2433,7 +2082,7 @@ edo [%2]</translation>
         <source>Specify edges mode
 [both|hor|vert]</source>
         <translation type="unfinished">Zehaztu ertzen modua
-[Biak|hor|vert]</translation>
+[both|hor|vert]</translation>
     </message>
 </context>
 <context>
@@ -2467,6 +2116,11 @@ edo [%2]</translation>
 <context>
     <name>LC_ActionDrawSpline</name>
     <message>
+        <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="150"/>
+        <source>Cannot finalize spline: at least %1 control points required.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="240"/>
         <source>Specify first control point</source>
         <translation type="unfinished"></translation>
@@ -2479,6 +2133,11 @@ edo [%2]</translation>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="255"/>
         <source>Specify next control point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="273"/>
+        <source>Cannot close spline: at least %1 control points required.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2536,7 +2195,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_star.cpp" line="652"/>
         <source>Set center point</source>
-        <translation>Ezarri erdiko puntua</translation>
+        <translation>Ezarri zentro-puntua</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polygon/lc_action_draw_star.cpp" line="655"/>
@@ -2623,7 +2282,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="338"/>
         <source>Zoom &amp;Panning</source>
-        <translation>Zoom eta panela</translation>
+        <translation>Zooma eta &amp;bista mugitzea</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="246"/>
@@ -2704,7 +2363,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="192"/>
         <source>Rectangle</source>
-        <translation>Karratua</translation>
+        <translation>Laukizuzena</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="213"/>
@@ -2714,17 +2373,17 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="214"/>
         <source>Tangent (P,C)</source>
-        <translation>Tantengea</translation>
+        <translation>Tangentea (P,Z)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="215"/>
         <source>Tangent (C,C)</source>
-        <translation>Tangentea</translation>
+        <translation>Tangentea (Z,Z)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="216"/>
         <source>Tangent &amp;Orthogonal</source>
-        <translation>Tangetea &amp;Ortotogonala</translation>
+        <translation>Tangente &amp;ortogonala</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="217"/>
@@ -2814,7 +2473,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="261"/>
         <source>Center, &amp;Point</source>
-        <translation>Zentrua, &amp;Puntua</translation>
+        <translation>Zentroa, &amp;Puntua</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="262"/>
@@ -2824,7 +2483,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="263"/>
         <source>Center, &amp;Radius</source>
-        <translation>Zentrua, &amp;Erradioa</translation>
+        <translation>Zentroa, &amp;Erradioa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="264"/>
@@ -2860,7 +2519,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="278"/>
         <source>&amp;Center, Point, Angles</source>
-        <translation>&amp;Zentrua, Puntua, Angeluak</translation>
+        <translation>&amp;Zentroa, Puntua, Angeluak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="281"/>
@@ -2895,7 +2554,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="316"/>
         <source>Ellipse Center and &amp;3 Points</source>
-        <translation>Elipse Zentrua eta &amp;3 Puntu</translation>
+        <translation>Elipsea: zentroa eta &amp;3 puntu</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="317"/>
@@ -2940,7 +2599,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="328"/>
         <source>&amp;Trim segments</source>
-        <translation>&amp;Segmentuak ebaki</translation>
+        <translation>&amp;Moztu segmentuak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="329"/>
@@ -2960,12 +2619,12 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="341"/>
         <source>&amp;Hatch</source>
-        <translation>&amp;Hatch</translation>
+        <translation>&amp;Marradura</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="342"/>
         <source>Insert &amp;Image</source>
-        <translation>Sartu &amp;Irudia</translation>
+        <translation>Txertatu &amp;irudia</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="349"/>
@@ -3000,7 +2659,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="357"/>
         <source>&amp;Leader</source>
-        <translation>&amp;Leader</translation>
+        <translation>&amp;Gida-lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="378"/>
@@ -3040,7 +2699,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="331"/>
         <source>Polyline Arcs to Chords</source>
-        <translation>Arku polilineoak koruetara</translation>
+        <translation>Polilinearen arkuak kordetara</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="383"/>
@@ -3080,17 +2739,17 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="393"/>
         <source>&amp;Stretch</source>
-        <translation>&amp;Hedatu</translation>
+        <translation>&amp;Tiratu</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="394"/>
         <source>&amp;Bevel</source>
-        <translation>&amp;Bevel</translation>
+        <translation>&amp;Alaka</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="395"/>
         <source>&amp;Fillet</source>
-        <translation>&amp;Zatika moztu</translation>
+        <translation>&amp;Biribildu</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="396"/>
@@ -3170,7 +2829,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="280"/>
         <source>&amp;Center, Point, Arc Angle</source>
-        <translation>Zentroa, puntua, arko-angelua</translation>
+        <translation>&amp;Zentroa, puntua, arku-angelua</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="282"/>
@@ -3200,12 +2859,12 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="302"/>
         <source>&amp;Explode spline to lines</source>
-        <translation>&amp;Explode spline lerroetara</translation>
+        <translation>&amp;Deskonposatu spline-a lerrotan</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="303"/>
         <source>&amp;Spline from polyline</source>
-        <translation>&amp;Luzatu polilerroa</translation>
+        <translation>&amp;Spline polilineatik</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="304"/>
@@ -3225,12 +2884,12 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="330"/>
         <source>Polyline from Existing &amp;Segments</source>
-        <translation>Poligonoa existitzen diren eta segmentuetatik</translation>
+        <translation>Polilinea lehendik dauden &amp;segmentuetatik</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="332"/>
         <source>Polyline Change Segment Type</source>
-        <translation>Polilerroa aldatu segmentu mota</translation>
+        <translation>Polilinea: aldatu segmentu-mota</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="343"/>
@@ -3240,7 +2899,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="358"/>
         <source>&amp;Baseline</source>
-        <translation>&amp;Baseline</translation>
+        <translation>&amp;Oinarri-lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="359"/>
@@ -3250,7 +2909,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="398"/>
         <source>Break/Divide</source>
-        <translation>Break/Divide</translation>
+        <translation>Eten/Zatitu</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="399"/>
@@ -3285,27 +2944,27 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="410"/>
         <source>Update Current Pen by Active Layer&apos; Pen</source>
-        <translation>Eguneratu uneko arkatza geruza aktiboaren arkatzaren arabera</translation>
+        <translation>Eguneratu uneko luma geruza aktiboaren lumaren arabera</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="416"/>
         <source>&amp;Pick Pen From Entity</source>
-        <translation>&amp;Pick Pen entitatetik</translation>
+        <translation>&amp;Hartu luma entitatetik</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="417"/>
         <source>&amp;Pick Pen From Entity (Resolved)</source>
-        <translation>&amp;Pick Pen From Entity (bereiztuta)</translation>
+        <translation>&amp;Hartu luma entitatetik (ebatzita)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="418"/>
         <source>Apply Pen to Entity</source>
-        <translation>Aplikatu Pen entitateari</translation>
+        <translation>Aplikatu luma entitateari</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="419"/>
         <source>Copy Pen</source>
-        <translation>Kopiatu boligrafoa</translation>
+        <translation>Kopiatu luma</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="425"/>
@@ -3401,12 +3060,12 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="64"/>
         <source>Dimension</source>
-        <translation>Neurria</translation>
+        <translation>Kota</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="64"/>
         <source>Dimensions creation commands</source>
-        <translation>Dimentsioak sortzeko komandoak</translation>
+        <translation>Kotak sortzeko komandoak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="65"/>
@@ -3451,7 +3110,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="69"/>
         <source>Polygon</source>
-        <translation>Polygon</translation>
+        <translation>Poligonoa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="69"/>
@@ -3497,12 +3156,12 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="74"/>
         <source>Polyline</source>
-        <translation>Polilerroa</translation>
+        <translation>Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="74"/>
         <source>Polyline drawing commands</source>
-        <translation>Polilerroa marrazteko komandoak</translation>
+        <translation>Polilinea marrazteko komandoak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="75"/>
@@ -3512,7 +3171,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="75"/>
         <source>Pen related operations</source>
-        <translation>Pen-ekin lotutako eragiketak</translation>
+        <translation>Lumarekin lotutako eragiketak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="76"/>
@@ -3542,7 +3201,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="79"/>
         <source>Snap Extras</source>
-        <translation>Atxiki estrak</translation>
+        <translation>Atxikitze gehigarriak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="79"/>
@@ -3666,14 +3325,19 @@ edo [%2]</translation>
         <translation>Aldatu entitatearen geruzaren inprimaketa</translation>
     </message>
     <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="222"/>
+        <source>Draw Fast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="225"/>
         <source>Centerline</source>
-        <translation>Zentratua</translation>
+        <translation>Ardatz-lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="226"/>
         <source>Center Mark</source>
-        <translation>Zentratu marka</translation>
+        <translation>Zentro-marka</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="229"/>
@@ -3698,7 +3362,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="269"/>
         <source>Tangential 2 Entities, Radius</source>
-        <translation>Tangential 2 Entitateak, Radius</translation>
+        <translation>2 entitateri tangentea, erradioa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="270"/>
@@ -3708,7 +3372,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="271"/>
         <source>Tangential &amp;3 Entities</source>
-        <translation>&amp;3 entitateak</translation>
+        <translation>&amp;3 entitateri tangentea</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="288"/>
@@ -3723,17 +3387,17 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="360"/>
         <source>&amp;Ordinate</source>
-        <translation>&amp;Ordinatu</translation>
+        <translation>&amp;Ordenatua</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="361"/>
         <source>Select Ordinates by base</source>
-        <translation>Hautatu Ordinatoak oinarriaren arabera</translation>
+        <translation>Hautatu ordenatuak oinarriaren arabera</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="362"/>
         <source>Ordinates Re-base</source>
-        <translation>Ordinates Rebase</translation>
+        <translation>Aldatu ordenatuen oinarria</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="363"/>
@@ -3761,13 +3425,9 @@ edo [%2]</translation>
         <translation>Gonbitea</translation>
     </message>
     <message>
-        <source>Snap on grid</source>
-        <translation type="vanished">Atxiki sareta</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="449"/>
         <source>Snap Middle Manual</source>
-        <translation>Atxikitu erdiko eskuliburua</translation>
+        <translation>Atxikitu erdian eskuz</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="455"/>
@@ -3782,7 +3442,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="457"/>
         <source>Snap Center</source>
-        <translation>Eragin-zentroa</translation>
+        <translation>Atxikitu zentroan</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="458"/>
@@ -3792,12 +3452,12 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="459"/>
         <source>Snap Distance</source>
-        <translation>Atxikitu distantzia</translation>
+        <translation>Atxikitu distantzian</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="460"/>
         <source>Snap Intersection</source>
-        <translation>Ebakidura</translation>
+        <translation>Atxikitu ebakiduran</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="466"/>
@@ -3877,7 +3537,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="540"/>
         <source>Set UCS By Ordinate Dimension</source>
-        <translation>Ezarri UCS Neurriaren arabera</translation>
+        <translation>Ezarri UCS kota ordenatuaren arabera</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="546"/>
@@ -3907,7 +3567,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="565"/>
         <source>Exclusive Snap Mode</source>
-        <translation>Snap modu esklusiboa</translation>
+        <translation>Atxikitze modu esklusiboa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="566"/>
@@ -3915,9 +3575,14 @@ edo [%2]</translation>
         <translation>Atxikitze librea</translation>
     </message>
     <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="568"/>
+        <source>Polar Snap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="584"/>
         <source>Distance &amp;Entity to Point</source>
-        <translation>Distantzia eta sarrera punturaino</translation>
+        <translation>Distantzia &amp;entitatetik puntura</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="585"/>
@@ -3937,7 +3602,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="590"/>
         <source>Collect &amp;Coordinates</source>
-        <translation>Bildu &amp; koordenatuak</translation>
+        <translation>Bildu &amp;koordenatuak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="591"/>
@@ -3972,7 +3637,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="609"/>
         <source>&amp;Isometric Top Grid</source>
-        <translation>&amp;Isometria, goiko sare</translation>
+        <translation>&amp;Goiko sareta isometrikoa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="610"/>
@@ -4042,12 +3707,12 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="642"/>
         <source>&amp;Insert Block</source>
-        <translation>&amp;Blokea Sartu</translation>
+        <translation>&amp;Txertatu blokea</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="643"/>
         <source>Toggle Block &amp;Visibility</source>
-        <translation>Blokeatu &amp;ikuskizuna</translation>
+        <translation>Aldatu blokearen &amp;ikusgaitasuna</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="644"/>
@@ -4067,7 +3732,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="650"/>
         <source>Current &amp;Drawing Preferences</source>
-        <translation>Uneko &amp;Irudiko Lehentasunak</translation>
+        <translation>Uneko &amp;marrazkiaren hobespenak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="743"/>
@@ -4078,11 +3743,6 @@ edo [%2]</translation>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="744"/>
         <source>Deselect &amp;all</source>
         <translation>Aukeratutako guztiak &amp;kendu</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="910"/>
-        <source>Ctrl+K</source>
-        <translation>Ctrl+K</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="745"/>
@@ -4197,13 +3857,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="602"/>
         <source>&amp;Grid</source>
-        <translation>&amp;Sarea</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="927"/>
-        <source>Ctrl+G</source>
-        <comment>Toggle Grid</comment>
-        <translation>Ctrl+G</translation>
+        <translation>&amp;Sareta</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="603"/>
@@ -4216,12 +3870,6 @@ edo [%2]</translation>
         <translation>&amp;Statusbar</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="930"/>
-        <source>Ctrl+I</source>
-        <comment>Hide Statusbar</comment>
-        <translation>Ctrl+I</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="715"/>
         <source>Focus on &amp;Command Line</source>
         <translation>Fokua &amp;komando-lerroan</translation>
@@ -4230,26 +3878,6 @@ edo [%2]</translation>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="655"/>
         <source>Widget Options</source>
         <translation>Widget Aukerak</translation>
-    </message>
-    <message>
-        <source>Left</source>
-        <translation type="vanished">Ezkerra</translation>
-    </message>
-    <message>
-        <source>Right</source>
-        <translation type="vanished">Eskuma</translation>
-    </message>
-    <message>
-        <source>Top</source>
-        <translation type="vanished">Gora</translation>
-    </message>
-    <message>
-        <source>Bottom</source>
-        <translation type="vanished">Behera</translation>
-    </message>
-    <message>
-        <source>Floating</source>
-        <translation type="vanished">Floating</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="658"/>
@@ -4284,7 +3912,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="391"/>
         <source>O&amp;ffset</source>
-        <translation>O&amp;ffset</translation>
+        <translation>&amp;Desplazamendua</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="433"/>
@@ -4360,6 +3988,11 @@ edo [%2]</translation>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="575"/>
         <source>Move to Top</source>
         <translation>Eraman gora</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="683"/>
+        <source>Open Legacy LibreCAD DXF (UTF-8)...</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="693"/>
@@ -4444,12 +4077,12 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="759"/>
         <source>Regenerate Dimensions</source>
-        <translation>Dimentsioak birgeneratu</translation>
+        <translation>Birsortu kotak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="762"/>
         <source>&amp;Dimension Styles</source>
-        <translation>&amp;Dimension estiloak</translation>
+        <translation>&amp;Kota-estiloak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="772"/>
@@ -4502,15 +4135,9 @@ edo [%2]</translation>
         <translation>&amp;Hautapen-adierazlea</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="929"/>
-        <source>Ctrl+D</source>
-        <comment>Toggle Draft Mode</comment>
-        <translation>Ktrl+D</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="194"/>
         <source>Pol&amp;ygon (Cen,Tan)</source>
-        <translation>Pol&amp;igonoa (Zentroa, Ukendu)</translation>
+        <translation>Pol&amp;igonoa (Zentroa, Ukitzailea)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="356"/>
@@ -4587,6 +4214,11 @@ edo [%2]</translation>
         <source>Save A&amp;ll...</source>
         <translation>Gorde guztiak...</translation>
     </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="392"/>
+        <source>Batch Trim</source>
+        <translation>Hainbat entitate moztu</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionFileExportMakerCam</name>
@@ -4594,6 +4226,13 @@ edo [%2]</translation>
         <location filename="../src/actions/file/lc_actionfileexportmakercam.cpp" line="97"/>
         <source>Export as</source>
         <translation>Esportatu honela</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/file/lc_actionfileexportmakercam.cpp" line="112"/>
+        <source>Cannot write the file
+%1
+Please check the filename and permissions.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4606,7 +4245,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="147"/>
         <source>Select second (intersection) point of angle</source>
-        <translation>Hautatu bigarren angelua (tartea)</translation>
+        <translation>Hautatu angeluaren bigarren puntua (ebakidura-puntua)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="151"/>
@@ -4641,17 +4280,18 @@ edo [%2]</translation>
         <source>Angle: %1
 Complementary: %2
 Supplementary: %3
-Alternative: %4
+Explementary angle: %4
 Start Edge Point: (%5 , %6)
 Intersection Point :(%7, %8)
 End Edge Point: (%9 , %10)</source>
+        <extracomment>%2 completes a right angle with %1; %3 a straight angle; %4 a full turn. Preserve the numbered placeholders.</extracomment>
         <translation>Angelua: %1
-Betegarria: %2
-Gehigarria: %3
-Alternatiba: %4
-Hasi ertz-puntua: (%5, %6)
-Intersection Point:(%7, %8)
-End Edge Point: (%9, %10)</translation>
+Angelu osagarria: %2
+Angelu betegarria: %3
+Bira osoa − angelua: %4
+Hasierako ertz-puntua: (%5, %6)
+Ebakidura-puntua: (%7, %8)
+Amaierako ertz-puntua: (%9, %10)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="151"/>
@@ -4667,22 +4307,25 @@ End Edge Point: (%9, %10)</translation>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="209"/>
         <source>Complementary:</source>
-        <translation>Betegarria:</translation>
+        <extracomment>Complementary angle: right angle minus the measured angle (pi/2 - angle).</extracomment>
+        <translation>Angelu osagarria:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="210"/>
         <source>Supplementary:</source>
-        <translation>Gehigarria:</translation>
+        <extracomment>Supplementary angle: straight angle minus the measured angle (pi - angle).</extracomment>
+        <translation>Angelu betegarria:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="211"/>
-        <source>Alternative: </source>
-        <translation>Alternatiba:</translation>
+        <source>Explementary angle: </source>
+        <extracomment>Completes one full turn with the measured angle (2*pi - angle).</extracomment>
+        <translation>Bira osoa − angelua:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="213"/>
         <source>Intersection:</source>
-        <translation>Intersekzioa:</translation>
+        <translation>Ebakidura:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfo3pointsangle.cpp" line="215"/>
@@ -4728,7 +4371,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/info/lc_action_info_dist_point_to_entity.cpp" line="301"/>
         <source>Do not snap to child entities in container</source>
-        <translation type="unfinished">Ez atxiki edukiontziko ume-erakundeei</translation>
+        <translation type="unfinished">Ez atxiki edukiontziko ume-entitateei</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_action_info_dist_point_to_entity.cpp" line="305"/>
@@ -4874,25 +4517,28 @@ Puntua: (%8, %9)</translation>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="161"/>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="319"/>
         <source>Complementary:</source>
-        <translation>Betegarria:</translation>
+        <extracomment>Complementary angle: right angle minus the measured angle (pi/2 - angle).</extracomment>
+        <translation>Angelu osagarria:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="162"/>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="320"/>
         <source>Supplementary:</source>
-        <translation>Gehigarria:</translation>
+        <extracomment>Supplementary angle: straight angle minus the measured angle (pi - angle).</extracomment>
+        <translation>Angelu betegarria:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="163"/>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="321"/>
-        <source>Alternative: </source>
-        <translation>Alternatiba:</translation>
+        <source>Explementary angle: </source>
+        <extracomment>Completes one full turn with the measured angle (2*pi - angle).</extracomment>
+        <translation>Bira osoa − angelua:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="164"/>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="323"/>
         <source>Intersection:</source>
-        <translation>Intersekzioa:</translation>
+        <translation>Ebakidura:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="165"/>
@@ -4922,7 +4568,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="292"/>
         <source>Select second (intersection) point of angle</source>
-        <translation>Hautatu bigarren angelua (tartea)</translation>
+        <translation>Hautatu angeluaren bigarren puntua (ebakidura-puntua)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pick/lc_actioninteractivepickangle.cpp" line="292"/>
@@ -5217,10 +4863,6 @@ Puntua: (%8, %9)</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Select entities to align (Enter to complete)</source>
-        <translation type="vanished">Hautatu lerrokatu beharreko entitateak (Sartu osatzeko)</translation>
-    </message>
-    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align.cpp" line="277"/>
         <source>Select and align</source>
         <translation>Hautatu eta lerrokatu</translation>
@@ -5252,10 +4894,6 @@ Puntua: (%8, %9)</translation>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="120"/>
         <source>Scale:</source>
         <translation>Eskala:</translation>
-    </message>
-    <message>
-        <source>Select to align (Enter to complete)</source>
-        <translation type="vanished">Hautatu lerrokatzeko (Sartu osatzeko)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="244"/>
@@ -5379,12 +5017,12 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="182"/>
         <source>Trim</source>
-        <translation type="unfinished">Trim</translation>
+        <translation type="unfinished">Moztu</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="183"/>
         <source>Intersection:</source>
-        <translation type="unfinished">Intersekzioa:</translation>
+        <translation type="unfinished">Ebakidura:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="184"/>
@@ -5399,7 +5037,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="233"/>
         <source>Invalid entity selected (non-trimmable).</source>
-        <translation type="unfinished">Baliogabeko entitatea hautatuta (ez-trimmable).</translation>
+        <translation type="unfinished">Entitate baliogabea hautatu da (ezin da moztu).</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="236"/>
@@ -5415,7 +5053,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="257"/>
         <source>Selected lines are not children of the same polyline</source>
-        <translation type="unfinished">Hautatutako lerroak ez dira polilerro bereko umeak</translation>
+        <translation type="unfinished">Hautatutako lerroak ez dira polilinea bereko umeak</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_bevel.cpp" line="261"/>
@@ -5457,6 +5095,11 @@ Puntua: (%8, %9)</translation>
 <context>
     <name>LC_ActionModifyBreakDivide</name>
     <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="181"/>
+        <source>The selected segment is the whole entity - with &quot;Remove selected&quot; off there is nothing to remove.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="151"/>
         <source>Invalid entity selected - no segments between intersections to break/divide.</source>
         <translation>Hautatutako entitate baliogabea - ebakiduraren arteko segmenturik ez apurtu/divide egiteko.</translation>
@@ -5464,7 +5107,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="248"/>
         <source>Break/Divide Line</source>
-        <translation>Lerbiatu/Zabaltu lerroa</translation>
+        <translation>Eten/Zatitu lerroa</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="249"/>
@@ -5500,7 +5143,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="468"/>
         <source>Break/Divide Arc</source>
-        <translation>Lerbiatu/Zabaltu arkoa</translation>
+        <translation>Eten/Zatitu arkua</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_break_divide.cpp" line="520"/>
@@ -5528,12 +5171,12 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_cut.cpp" line="121"/>
         <source>No Entity found.</source>
-        <translation type="unfinished">Ez da erakunderik aurkitu.</translation>
+        <translation type="unfinished">Ez da entitaterik aurkitu.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_cut.cpp" line="125"/>
         <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
-        <translation type="unfinished">Entitateak lerro, arku, zirkulu, elipse edo interpolazio-lerro bat izan behar du.</translation>
+        <translation type="unfinished">Entitateak lerro, arku, zirkulu, elipse edo interpolazio-spline bat izan behar du.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_cut.cpp" line="134"/>
@@ -5574,12 +5217,12 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="79"/>
         <source>Entities not in the same polyline.</source>
-        <translation type="unfinished">Polilerro berean ez dauden entitateak.</translation>
+        <translation type="unfinished">Polilinea berean ez dauden entitateak.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="83"/>
         <source>Parent of second entity is not a polyline</source>
-        <translation type="unfinished">Bigarren entitatearen gurasoa ez da polilerroa</translation>
+        <translation type="unfinished">Bigarren entitatearen gurasoa ez da polilinea</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="87"/>
@@ -5589,12 +5232,12 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="91"/>
         <source>One of the chosen entities is nullptr</source>
-        <translation type="unfinished">Aukeratutako erakundeetako bat nullptr da</translation>
+        <translation type="unfinished">Aukeratutako entitateetako bat nullptr da</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="109"/>
         <source>Parent of first entity is not a polyline</source>
-        <translation type="unfinished">Lehen entitatearen gurasoa ez da polilerroa</translation>
+        <translation type="unfinished">Lehen entitatearen gurasoa ez da polilinea</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="113"/>
@@ -5614,7 +5257,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="145"/>
         <source>Specify first break point on a polyline</source>
-        <translation type="unfinished">Zehaztu polilerroko lehen eten-puntua</translation>
+        <translation type="unfinished">Zehaztu polilineako lehen eten-puntua</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_delete_free.cpp" line="148"/>
@@ -5664,7 +5307,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_explode_text.cpp" line="54"/>
         <source>Explode immediately after selection</source>
-        <translation type="unfinished">Lehertu hautapenaren ondoren</translation>
+        <translation type="unfinished">Deskonposatu hautapenaren ondoren berehala</translation>
     </message>
 </context>
 <context>
@@ -5718,7 +5361,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="135"/>
         <source>Intersection:</source>
-        <translation>Intersekzioa:</translation>
+        <translation>Ebakidura:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="188"/>
@@ -5749,7 +5392,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_line_join.cpp" line="842"/>
         <source>Select part of first line that should remain after trim</source>
-        <translation>Hautatu trimaren ondoren geratu beharko litzatekeen lehen lerroaren zatia</translation>
+        <translation>Hautatu moztu ondoren geratu behar den lehen lerroaren zatia</translation>
     </message>
 </context>
 <context>
@@ -5843,6 +5486,11 @@ Puntua: (%8, %9)</translation>
         <translation type="unfinished">Sortu kopia bat</translation>
     </message>
     <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="218"/>
+        <source>Finish</source>
+        <translation type="unfinished">Amaitu</translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_move.cpp" line="216"/>
         <source>Select to move</source>
         <translation type="unfinished"></translation>
@@ -5928,6 +5576,135 @@ Puntua: (%8, %9)</translation>
 <context>
     <name>LC_ActionModifyOffset</name>
     <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="109"/>
+        <source>hidden or locked</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="111"/>
+        <source>the current layer is missing, frozen or locked</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="113"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="128"/>
+        <source>nothing is left at this distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="115"/>
+        <source>too complex to preview; a click offsets it in full</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="115"/>
+        <source>the offset is too complex</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="117"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="152"/>
+        <source>it cannot be offset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="136"/>
+        <source>it has no length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="138"/>
+        <source>it is unbounded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="140"/>
+        <source>it has elliptic segments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="142"/>
+        <source>its offset would cross itself, which polylines do not support yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="144"/>
+        <source>it runs over itself</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="146"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="171"/>
+        <source>the distance is not valid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="148"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="157"/>
+        <source>the point does not show which side to offset to</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="154"/>
+        <source>it does not lie in the drawing plane</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="159"/>
+        <source>the curve does not move, or has a point where its direction cannot be found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="161"/>
+        <source>the curve has a gap or a corner the offset cannot join</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="164"/>
+        <source>the distance meets the curve&apos;s radius of curvature where that cannot be resolved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="166"/>
+        <source>the offset touches itself where it cannot be trimmed reliably</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="169"/>
+        <source>the offset cannot be fitted within the tolerance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="174"/>
+        <source>the offset could not be made</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="258"/>
+        <source>%1 of %2 selected entities could not be offset: %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="264"/>
+        <source>Only %1 of %2 copies fit, since nothing is left at a larger distance; the original was kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="269"/>
+        <source>%1 selected entities got fewer than %2 copies, since nothing is left at a larger distance; their originals were kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="275"/>
+        <source>Only %1 of %2 copies were made: %3; the original was kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="281"/>
+        <source>%1 selected entities got fewer than %2 copies: %3; their originals were kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="144"/>
         <source>Offset</source>
         <translation type="unfinished">Desplazamendua</translation>
@@ -5938,19 +5715,24 @@ Puntua: (%8, %9)</translation>
         <translation type="unfinished">Distantzia:</translation>
     </message>
     <message>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="237"/>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="244"/>
-        <source>Specify direction of offset</source>
-        <translation type="unfinished">Zehaztu desplazamenduaren norabidea</translation>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="436"/>
+        <source>Not a valid expression</source>
+        <translation type="unfinished">Ez da baliozko adierazpena</translation>
     </message>
     <message>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="240"/>
-        <source>Specify reference point for direction of offset</source>
-        <translation type="unfinished">Zehaztu desplazamendurako erreferentzia-puntua</translation>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="523"/>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="531"/>
+        <source>Specify direction of offset, or enter distance &lt;%1&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="253"/>
-        <source>Select line, polyline, ellipse, circle or arc to create offset</source>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="527"/>
+        <source>Specify reference point for direction of offset, or enter distance &lt;%1&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="540"/>
+        <source>Select entities to offset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6009,7 +5791,7 @@ Puntua: (%8, %9)</translation>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="204"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="211"/>
         <source>Center Point:</source>
-        <translation type="unfinished">Zentru-puntua:</translation>
+        <translation type="unfinished">Zentro-puntua:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_rotate.cpp" line="205"/>
@@ -6180,7 +5962,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="224"/>
         <source>Center:</source>
-        <translation type="unfinished">Zentrua:</translation>
+        <translation type="unfinished">Zentroa:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="225"/>
@@ -6230,7 +6012,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="420"/>
         <source>Free snap</source>
-        <translation type="unfinished">Libreki</translation>
+        <translation type="unfinished">Atxikitze librea</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="429"/>
@@ -6246,13 +6028,6 @@ Puntua: (%8, %9)</translation>
         <location filename="../src/actions/drawing/modify/lc_action_modify_scale.cpp" line="430"/>
         <source>Scale immediately after selection</source>
         <translation type="unfinished">Eskalatu hautapenaren ondoren</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ActionModifySelectionBase</name>
-    <message>
-        <source>No entity selected!</source>
-        <translation type="vanished">Ez da entitaterik hautatu!</translation>
     </message>
 </context>
 <context>
@@ -6316,27 +6091,27 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim.cpp" line="130"/>
         <source>Trim Two</source>
-        <translation type="unfinished">Bi</translation>
+        <translation type="unfinished">Moztu bi</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim.cpp" line="130"/>
         <source>Trim</source>
-        <translation type="unfinished">Trim</translation>
+        <translation type="unfinished">Moztu</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim.cpp" line="131"/>
         <source>Intersection:</source>
-        <translation type="unfinished">Intersekzioa:</translation>
+        <translation type="unfinished">Ebakidura:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim.cpp" line="133"/>
         <source>Intersection 2:</source>
-        <translation type="unfinished">2. atala:</translation>
+        <translation type="unfinished">2. ebakidura:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim.cpp" line="217"/>
         <source>Select first trim entity</source>
-        <translation type="unfinished">Hautatu lehen trim entitatea</translation>
+        <translation type="unfinished">Hautatu mozteko lehen entitatea</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim.cpp" line="220"/>
@@ -6351,7 +6126,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim.cpp" line="228"/>
         <source>Select entity to trim</source>
-        <translation type="unfinished">Hautatu entitatea trimatzeko</translation>
+        <translation type="unfinished">Hautatu moztu beharreko entitatea</translation>
     </message>
 </context>
 <context>
@@ -6359,7 +6134,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim_amount.cpp" line="200"/>
         <source>No entity found.</source>
-        <translation type="unfinished">Ez da inor aurkitu.</translation>
+        <translation type="unfinished">Ez da entitaterik aurkitu.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_trim_amount.cpp" line="207"/>
@@ -6378,16 +6153,54 @@ Puntua: (%8, %9)</translation>
     </message>
 </context>
 <context>
+    <name>LC_ActionModifyTrimBatch</name>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="127"/>
+        <source>Removed</source>
+        <translation>Ezabatuta</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="127"/>
+        <source>Trim Batch</source>
+        <translation>Hainbat entitate moztu</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="169"/>
+        <source>Trimmed %1 entities, removed %2 pieces (%3 undetermined kept)</source>
+        <translation>Moztutako entitateak: %1; ezabatutako zatiak: %2 (%3 mantendu dira aldea zehazterik ez zegoelako)</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="212"/>
+        <source>Select entities to trim</source>
+        <translation>Hautatu moztu beharreko entitateak</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="218"/>
+        <source>Select limiting entity</source>
+        <translation>Hautatu entitate mugatzailea</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="221"/>
+        <source>Specify the side to keep</source>
+        <translation>Adierazi mantendu beharreko aldea</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_trim_batch.cpp" line="84"/>
+        <source>None of the selected entities crosses the limit</source>
+        <translation>Hautatutako entitateetako batek ere ez du muga-objektua ebakitzen</translation>
+    </message>
+</context>
+<context>
     <name>LC_ActionOptionsPropertiesFillerBase</name>
     <message>
         <location filename="../src/ui/action_options/lc_action_options_properties_filler_base.cpp" line="294"/>
         <source>Snap Distance</source>
-        <translation type="unfinished">Atxikitu distantzia</translation>
+        <translation type="unfinished">Atxikitu distantzian</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/lc_action_options_properties_filler_base.cpp" line="294"/>
         <source>Distance of snap point from initially resolved snap point</source>
-        <translation type="unfinished">Hasiera batean ebatzitako puntuaren distantzia</translation>
+        <translation type="unfinished">Atxikitze-puntuaren distantzia hasieran ebatzitako atxikitze-puntutik</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/lc_action_options_properties_filler_base.cpp" line="308"/>
@@ -6405,7 +6218,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_order.cpp" line="115"/>
         <source>No Entity found.</source>
-        <translation type="unfinished">Ez da erakunderik aurkitu.</translation>
+        <translation type="unfinished">Ez da entitaterik aurkitu.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_order.cpp" line="132"/>
@@ -6425,7 +6238,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_order.cpp" line="137"/>
         <source>Choose entity for order</source>
-        <translation type="unfinished">Aukeratu erakundea ordenarako</translation>
+        <translation type="unfinished">Aukeratu entitatea ordenarako</translation>
     </message>
 </context>
 <context>
@@ -6451,7 +6264,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/pen/lc_actionpenapply.cpp" line="183"/>
         <source>Specify entity to pick the pen</source>
-        <translation>Zehaztu arkatza hartzeko entitatea</translation>
+        <translation>Zehaztu luma hartzeko entitatea</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/pen/lc_actionpenapply.cpp" line="186"/>
@@ -6461,7 +6274,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/pen/lc_actionpenapply.cpp" line="186"/>
         <source>Apply Resolved Pen</source>
-        <translation>Aplikatu Ebatzitako Pen</translation>
+        <translation>Aplikatu luma ebatzia</translation>
     </message>
 </context>
 <context>
@@ -6469,7 +6282,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/pen/lc_actionpenpick.cpp" line="87"/>
         <source>Specify entity to pick the pen</source>
-        <translation>Zehaztu arkatza hartzeko entitatea</translation>
+        <translation>Zehaztu luma hartzeko entitatea</translation>
     </message>
 </context>
 <context>
@@ -6478,12 +6291,12 @@ Puntua: (%8, %9)</translation>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_add.cpp" line="111"/>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_add.cpp" line="135"/>
         <source>No Entity found.</source>
-        <translation type="unfinished">Ez da erakunderik aurkitu.</translation>
+        <translation type="unfinished">Ez da entitaterik aurkitu.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_add.cpp" line="113"/>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished">Entitateak polilerroa izan behar du.</translation>
+        <translation type="unfinished">Entitateak polilinea izan behar du.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_add.cpp" line="142"/>
@@ -6498,7 +6311,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_add.cpp" line="180"/>
         <source>Specify polyline to add nodes</source>
-        <translation type="unfinished">Zehaztu polilerroa nodoak gehitzeko</translation>
+        <translation type="unfinished">Zehaztu polilinea nodoak gehitzeko</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_add.cpp" line="183"/>
@@ -6511,32 +6324,32 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_append.cpp" line="124"/>
         <source>No Entity found.</source>
-        <translation type="unfinished">Ez da erakunderik aurkitu.</translation>
+        <translation type="unfinished">Ez da entitaterik aurkitu.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_append.cpp" line="128"/>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished">Entitateak polilerroa izan behar du.</translation>
+        <translation type="unfinished">Entitateak polilinea izan behar du.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_append.cpp" line="132"/>
         <source>Can not append nodes in a closed polyline.</source>
-        <translation type="unfinished">Ezin dira nodoak erantsi poligono itxi batean.</translation>
+        <translation type="unfinished">Ezin zaio nodorik erantsi polilinea itxi bati.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_append.cpp" line="171"/>
         <source>Click somewhere near the beginning or end of existing polyline.</source>
-        <translation type="unfinished">Egin klik existitzen den polilerroaren hasiera edo amaieratik gertu.</translation>
+        <translation type="unfinished">Egin klik existitzen den polilinearen hasiera edo amaieratik gertu.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_append.cpp" line="294"/>
         <source>Enter number of polylines</source>
-        <translation type="unfinished">Sartu polilerro kopurua</translation>
+        <translation type="unfinished">Sartu polilinea kopurua</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_append.cpp" line="309"/>
         <source>Specify the polyline somewhere near the beginning or end point</source>
-        <translation type="unfinished">Zehaztu poligonoa hasiera edo amaiera puntutik gertu</translation>
+        <translation type="unfinished">Zehaztu polilinea hasiera- edo amaiera-puntutik gertu</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_append.cpp" line="329"/>
@@ -6549,7 +6362,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_arcs_to_lines.cpp" line="116"/>
         <source>Specify polyline with arc segments</source>
-        <translation>Zehaztu poligonoa arku-segmentuekin</translation>
+        <translation>Zehaztu polilinea arku-segmentuekin</translation>
     </message>
 </context>
 <context>
@@ -6562,12 +6375,12 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_change_segment_type.cpp" line="242"/>
         <source>Select polyline to modify</source>
-        <translation>Hautatu polilerroa aldatzeko</translation>
+        <translation>Hautatu polilinea aldatzeko</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_change_segment_type.cpp" line="246"/>
         <source>Select segment of polyline to modify</source>
-        <translation>Hautatu polilerroaren segmentua aldatzeko</translation>
+        <translation>Hautatu polilinearen segmentua aldatzeko</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_change_segment_type.cpp" line="250"/>
@@ -6581,12 +6394,12 @@ Puntua: (%8, %9)</translation>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node.cpp" line="105"/>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node.cpp" line="125"/>
         <source>No Entity found.</source>
-        <translation type="unfinished">Ez da erakunderik aurkitu.</translation>
+        <translation type="unfinished">Ez da entitaterik aurkitu.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node.cpp" line="107"/>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished">Entitateak polilerroa izan behar du.</translation>
+        <translation type="unfinished">Entitateak polilinea izan behar du.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node.cpp" line="132"/>
@@ -6601,7 +6414,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node.cpp" line="155"/>
         <source>Specify polyline to delete node</source>
-        <translation type="unfinished">Zehaztu nodoa ezabatzeko polilerroa</translation>
+        <translation type="unfinished">Zehaztu nodoa ezabatzeko polilinea</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node.cpp" line="158"/>
@@ -6615,12 +6428,12 @@ Puntua: (%8, %9)</translation>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="128"/>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="150"/>
         <source>No Entity found.</source>
-        <translation type="unfinished">Ez da erakunderik aurkitu.</translation>
+        <translation type="unfinished">Ez da entitaterik aurkitu.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="131"/>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished">Entitateak polilerroa izan behar du.</translation>
+        <translation type="unfinished">Entitateak polilinea izan behar du.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="159"/>
@@ -6637,7 +6450,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="174"/>
         <source>No polyline found.</source>
-        <translation type="unfinished">Ez da polilerroa aurkitu.</translation>
+        <translation type="unfinished">Ez da polilinea aurkitu.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="195"/>
@@ -6647,7 +6460,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="213"/>
         <source>Specify polyline to delete between two nodes</source>
-        <translation type="unfinished">Zehaztu polilerroa bi nodoren artean ezabatzeko</translation>
+        <translation type="unfinished">Zehaztu polilinea bi nodoren artean ezabatzeko</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_delete_node_between.cpp" line="216"/>
@@ -6665,17 +6478,17 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_equidistant.cpp" line="335"/>
         <source>No Entity found.</source>
-        <translation type="unfinished">Ez da erakunderik aurkitu.</translation>
+        <translation type="unfinished">Ez da entitaterik aurkitu.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_equidistant.cpp" line="338"/>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished">Entitateak polilerroa izan behar du.</translation>
+        <translation type="unfinished">Entitateak polilinea izan behar du.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_equidistant.cpp" line="403"/>
         <source>Choose the original polyline</source>
-        <translation type="unfinished">Aukeratu jatorrizko polilerroa</translation>
+        <translation type="unfinished">Aukeratu jatorrizko polilinea</translation>
     </message>
 </context>
 <context>
@@ -6684,22 +6497,22 @@ Puntua: (%8, %9)</translation>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_from_segment.cpp" line="62"/>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_from_segment.cpp" line="82"/>
         <source>Polyline created</source>
-        <translation type="unfinished">Sortutako polilerroa</translation>
+        <translation type="unfinished">Polilinea sortu da</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_from_segment.cpp" line="326"/>
         <source>No Entity found.</source>
-        <translation type="unfinished">Ez da erakunderik aurkitu.</translation>
+        <translation type="unfinished">Ez da entitaterik aurkitu.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_from_segment.cpp" line="329"/>
         <source>Entity can not be a closed polyline.</source>
-        <translation type="unfinished">Entitatea ezin da polilerro itxia izan.</translation>
+        <translation type="unfinished">Entitatea ezin da polilinea itxia izan.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_from_segment.cpp" line="352"/>
         <source>Choose one of the segments on the original polyline</source>
-        <translation type="unfinished">Aukeratu jatorrizko polilerroko segmentuetako bat</translation>
+        <translation type="unfinished">Aukeratu jatorrizko polilineako segmentuetako bat</translation>
     </message>
 </context>
 <context>
@@ -6707,17 +6520,17 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_trim.cpp" line="116"/>
         <source>No Entity found.</source>
-        <translation type="unfinished">Ez da erakunderik aurkitu.</translation>
+        <translation type="unfinished">Ez da entitaterik aurkitu.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_trim.cpp" line="118"/>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished">Entitateak polilerroa izan behar du.</translation>
+        <translation type="unfinished">Entitateak polilinea izan behar du.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_trim.cpp" line="143"/>
         <source>First segment should be on selected polyline.</source>
-        <translation type="unfinished">Lehen segmentuak hautatutako polilerroa izan behar du.</translation>
+        <translation type="unfinished">Lehen segmentuak hautatutako polilinean egon behar du.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_trim.cpp" line="155"/>
@@ -6727,7 +6540,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_trim.cpp" line="188"/>
         <source>Specify polyline to trim</source>
-        <translation type="unfinished">Zehaztu polilerroa trimera</translation>
+        <translation type="unfinished">Zehaztu moztu beharreko polilinea</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/polyline/lc_action_polyline_trim.cpp" line="191"/>
@@ -6785,7 +6598,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/lib/actions/lc_actionpreselectionawarebase.cpp" line="276"/>
         <source>No valid entities selected, select them first</source>
-        <translation>Ez da baliozko erakunderik hautatu, hautatu lehenbizi</translation>
+        <translation>Ez da baliozko entitaterik hautatu, hautatu lehenbizi</translation>
     </message>
 </context>
 <context>
@@ -6819,7 +6632,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actionselectdimordinatesameorigin.cpp" line="80"/>
         <source>Select reference ordinate dimension</source>
-        <translation>Hautatu erreferentziaren dimentsio koordinatua</translation>
+        <translation>Hautatu erreferentziako kota ordenatua</translation>
     </message>
 </context>
 <context>
@@ -6998,7 +6811,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_spline_add_point.cpp" line="214"/>
         <source>Insert AFTER selected point</source>
-        <translation>Txertatu AFTER hautatutako puntua</translation>
+        <translation>Txertatu hautatutako puntuaren ONDOREN</translation>
     </message>
 </context>
 <context>
@@ -7032,7 +6845,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_spline_from_polyline.cpp" line="162"/>
         <source>Select polyline to create spline or spline points</source>
-        <translation>Hautatu polilerroa spline edo spline puntuak sortzeko</translation>
+        <translation>Hautatu polilinea spline-a edo spline-puntuak sortzeko</translation>
     </message>
 </context>
 <context>
@@ -7040,7 +6853,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_spline_remove_between.cpp" line="42"/>
         <source>Not enough points remains for the spline</source>
-        <translation>Ez da nahikoa puntu geratzen lerrorako</translation>
+        <translation>Ez da nahikoa puntu geratzen splinerako</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_spline_remove_between.cpp" line="228"/>
@@ -7068,7 +6881,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucsbydimordinate.cpp" line="62"/>
         <source>Select ordinate dimension to set UCS</source>
-        <translation>Hautatu neurri koordinatua UCS ezartzeko</translation>
+        <translation>Hautatu kota ordenatua UCS ezartzeko</translation>
     </message>
 </context>
 <context>
@@ -7229,18 +7042,6 @@ Puntua: (%8, %9)</translation>
         <translation>Ezin da emandako fitxategia irakurri, egiaztatu existitzen dela eta irakurtzeko baimena duela.</translation>
     </message>
     <message>
-        <source>Shortcuts mappings were not imported.
- Provided file does exists, however it does not contain LibreCAD shortcuts mapping.</source>
-        <translation type="vanished">Laster-teklak ez dira inportatu.
-Fitxategi bat badago, baina ez du LibreCAD lasterbideak mapatzen.</translation>
-    </message>
-    <message>
-        <source>Shortcuts mappings were not imported. 
-XML parsing error occurred during file processing.</source>
-        <translation type="vanished">Laster-teklak ez dira inportatu.
-XML analisi-errorea gertatu da fitxategia prozesatzean.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="206"/>
         <source>Shortcuts mappings were saved successfully.</source>
         <translation>Laster-markak ongi gorde dira.</translation>
@@ -7249,12 +7050,6 @@ XML analisi-errorea gertatu da fitxategia prozesatzean.</translation>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="210"/>
         <source>Can&apos;t write to provided file - please check that it is allowed to write to it.</source>
         <translation>Ezin da fitxategi batean idatzi, egiaztatu idatz daitekeela.</translation>
-    </message>
-    <message>
-        <source>Shortcuts mappings were not imported. 
-Some error occurred during XML generation.</source>
-        <translation type="vanished">Laster-teklak ez dira inportatu.
-Erroreren bat gertatu da XML sortzean.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="189"/>
@@ -7758,7 +7553,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2points_options_widget.ui" line="61"/>
         <source>Height of the arc (the distanсe between chord and top arc point)</source>
-        <translation type="unfinished">Arkuaren altuera (akordearen eta goiko arkuaren puntuaren arteko distantzia)</translation>
+        <translation type="unfinished">Arkuaren altuera (kordaren eta arkuaren goiko puntuaren arteko distantzia)</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2points_options_widget.ui" line="64"/>
@@ -7798,7 +7593,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2points_options_widget.ui" line="127"/>
         <source>Counterclockwise</source>
-        <translation type="unfinished">Counterclockwise</translation>
+        <translation type="unfinished">Erlojuaren orratzen aurkako noranzkoan</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_2points_options_widget.ui" line="144"/>
@@ -7907,7 +7702,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_arc_center_point_param_options_widget.ui" line="85"/>
         <source>Counterclockwise</source>
-        <translation type="unfinished">Counterclockwise</translation>
+        <translation type="unfinished">Erlojuaren orratzen aurkako noranzkoan</translation>
     </message>
 </context>
 <context>
@@ -7925,7 +7720,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="65"/>
         <source>Center (x):</source>
-        <translation>Zentrua (x):</translation>
+        <translation>Zentroa (x):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="87"/>
@@ -7940,7 +7735,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="131"/>
         <source>Center (y):</source>
-        <translation>Zentrua (y):</translation>
+        <translation>Zentroa (y):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_arc.ui" line="153"/>
@@ -8157,12 +7952,12 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_bevel_options_filler.cpp" line="31"/>
         <source>Trim</source>
-        <translation type="unfinished">Trim</translation>
+        <translation type="unfinished">Moztu</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_bevel_options_filler.cpp" line="31"/>
         <source>Check to trim both entities to the bevel</source>
-        <translation type="unfinished">Egiaztatu bi entitateak belaontzira botatzea</translation>
+        <translation type="unfinished">Markatu bi entitateak alakaraino mozteko</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_bevel_options_filler.cpp" line="37"/>
@@ -8195,12 +7990,12 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_bevel_options_widget.ui" line="59"/>
         <source>Check to trim both entities to the bevel</source>
-        <translation type="unfinished">Egiaztatu bi entitateak belaontzira botatzea</translation>
+        <translation type="unfinished">Markatu bi entitateak alakaraino mozteko</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_bevel_options_widget.ui" line="62"/>
         <source>Trim</source>
-        <translation type="unfinished">Trim</translation>
+        <translation type="unfinished">Moztu</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_bevel_options_widget.ui" line="85"/>
@@ -8649,74 +8444,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     </message>
 </context>
 <context>
-    <name>LC_CircleByArcOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>If checked, original arc will be removed</source>
-        <translation type="vanished">Hautatzen bada, jatorrizko arkua kenduko da</translation>
-    </message>
-    <message>
-        <source>Replace arc</source>
-        <translation type="vanished">Ordeztu arkua</translation>
-    </message>
-    <message>
-        <source>Layer to which created circle should be placed</source>
-        <translation type="vanished">Sortutako zirkuluaren geruza jarri behar da</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>layer</comment>
-        <translation type="vanished">Aktibo</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>layer</comment>
-        <translation type="vanished">Jatorrizkoa</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>pen</comment>
-        <translation type="vanished">Aktibo</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>pen</comment>
-        <translation type="vanished">Jatorrizkoa</translation>
-    </message>
-    <message>
-        <source>Original Resolved</source>
-        <comment>pen</comment>
-        <translation type="vanished">Jatorrizko ebazpena</translation>
-    </message>
-    <message>
-        <source>Pick offset value from drawing</source>
-        <translation type="vanished">Aukeratu marrazkiaren desplazamendu-balioa</translation>
-    </message>
-    <message>
-        <source>Pen:</source>
-        <translation type="vanished">Pen:</translation>
-    </message>
-    <message>
-        <source>Pen to apply to created circle</source>
-        <translation type="vanished">Sortutako zirkuluari aplikatzekoa</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">Geruza:</translation>
-    </message>
-    <message>
-        <source>Delta of circle&apos;s radius to arc&apos;s radius</source>
-        <translation type="vanished">Zirkuluaren erradioa arkuaren erradioaren delta</translation>
-    </message>
-    <message>
-        <source>Radius Shift:</source>
-        <translation type="vanished">Erradio-desplazamendua:</translation>
-    </message>
-</context>
-<context>
     <name>LC_CircleByArcOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_filler.cpp" line="32"/>
@@ -8786,7 +8513,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_widget.ui" line="32"/>
         <source>Pen:</source>
-        <translation type="unfinished">Pen:</translation>
+        <translation type="unfinished">Luma:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_widget.ui" line="39"/>
@@ -8818,7 +8545,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_widget.ui" line="102"/>
         <source>Pen to apply to created circle</source>
-        <translation type="unfinished">Sortutako zirkuluari aplikatzekoa</translation>
+        <translation type="unfinished">Sortutako zirkuluari aplikatzeko luma</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/circle/lc_circle_by_arc_options_widget.ui" line="106"/>
@@ -8910,7 +8637,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_circle.ui" line="47"/>
         <source>Center (x):</source>
-        <translation>Zentrua (x):</translation>
+        <translation>Zentroa (x):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_circle.ui" line="63"/>
@@ -8925,7 +8652,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_circle.ui" line="95"/>
         <source>Center (y):</source>
-        <translation>Zentrua (y):</translation>
+        <translation>Zentroa (y):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_circle.ui" line="111"/>
@@ -9014,69 +8741,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     </message>
 </context>
 <context>
-    <name>LC_CrossOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>X:</source>
-        <translation type="vanished">X:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Type</source>
-        <translation type="vanished">Mota</translation>
-    </message>
-    <message>
-        <source>Horizontal dimension of cross</source>
-        <translation type="vanished">Gurutzearen dimentsio horizontala</translation>
-    </message>
-    <message>
-        <source>Pick X value from drawing</source>
-        <translation type="vanished">Hartu X balioa marrazkitik</translation>
-    </message>
-    <message>
-        <source>Defines how to apply dimensions of cross</source>
-        <translation type="vanished">Gurutzearen dimentsioak nola aplikatu zehazten du</translation>
-    </message>
-    <message>
-        <source>Extension</source>
-        <translation type="vanished">Luzapena</translation>
-    </message>
-    <message>
-        <source>Total Length</source>
-        <translation type="vanished">Luzera guztira</translation>
-    </message>
-    <message>
-        <source>Percent</source>
-        <translation type="vanished">Ehunekoa</translation>
-    </message>
-    <message>
-        <source>Pick Y value from drawing</source>
-        <translation type="vanished">Aukeratu Y balioa marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Vertical dimension of the cross</source>
-        <translation type="vanished">Gurutzearen dimentsio bertikala</translation>
-    </message>
-    <message>
-        <source>Rotation angle for cross around center</source>
-        <translation type="vanished">Erdian zehar gurutzatzeko angelua</translation>
-    </message>
-    <message>
-        <source>Y:</source>
-        <translation type="vanished">Y:</translation>
-    </message>
-</context>
-<context>
     <name>LC_DeviceOptions</name>
     <message>
         <location filename="../src/ui/dialogs/settings/options_device/lc_deviceoptions.ui" line="14"/>
@@ -9109,7 +8773,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/lib/engine/document/dimstyles/lc_dimarrowregistry.cpp" line="201"/>
         <source>Dot</source>
-        <translation>Dot</translation>
+        <translation>Puntua</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/document/dimstyles/lc_dimarrowregistry.cpp" line="202"/>
@@ -9164,7 +8828,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/lib/engine/document/dimstyles/lc_dimarrowregistry.cpp" line="212"/>
         <source>Oblique</source>
-        <translation>Oblique</translation>
+        <translation>Zeiharra</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/document/dimstyles/lc_dimarrowregistry.cpp" line="213"/>
@@ -9212,7 +8876,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/lc_dimstyleitem.cpp" line="95"/>
         <source>Angular</source>
-        <translation>Angular</translation>
+        <translation>Angeluarra</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/lc_dimstyleitem.cpp" line="99"/>
@@ -9227,12 +8891,12 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/lc_dimstyleitem.cpp" line="107"/>
         <source>Ordinate</source>
-        <translation>Ordinate</translation>
+        <translation>Ordenatua</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/lc_dimstyleitem.cpp" line="111"/>
         <source>Leader and Tolerance</source>
-        <translation>Liderra eta tolerantzia</translation>
+        <translation>Gida-lerroa eta perdoia</translation>
     </message>
 </context>
 <context>
@@ -9268,73 +8932,73 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="104"/>
         <source>Dimension Styles Export Error</source>
-        <translation>Dimentsio-estiloak esportatzeko errore</translation>
+        <translation>Kota-estiloak esportatzeko errorea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="105"/>
         <source>Can&apos;t open provided file for writing - check that provided location is writable. Dimension styles were not exported.</source>
-        <translation>Ezin da emandako fitxategia idazteko ireki. Egiaztatu kokalekua idazgarria dela. Neurri-estiloak ez ziren esportatu.</translation>
+        <translation>Ezin da emandako fitxategia idazteko ireki. Egiaztatu kokalekua idazgarria dela. Kota-estiloak ez ziren esportatu.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="114"/>
         <source>Dimension Styles Export</source>
-        <translation>Dimentsio-estiloak esportatzea</translation>
+        <translation>Kota-estiloak esportatzea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="114"/>
         <source>Dimensions Styles were exported.</source>
-        <translation>Dimentsioen estiloak esportatu egin ziren.</translation>
+        <translation>Kota-estiloak esportatu ziren.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="125"/>
         <source>Dimension Styles Import Error</source>
-        <translation>Dimentsio-estiloak inportatzeko errore</translation>
+        <translation>Kota-estiloak inportatzeko errorea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="127"/>
         <source>Can&apos;t open provided file for reading. Dimension styles were not imported.</source>
-        <translation>Ezin da irakurtzeko emandako fitxategia ireki. Neurri-estiloak ez dira inportatu.</translation>
+        <translation>Ezin da irakurtzeko emandako fitxategia ireki. Kota-estiloak ez dira inportatu.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="133"/>
         <source>Unexpected error during dimension styles parsing. Message:</source>
-        <translation>Ustekabeko errorea dimentsio-estiloen analisian. Mezua:</translation>
+        <translation>Ustekabeko errorea kota-estiloen analisian. Mezua:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="137"/>
         <source>Unexpected format of file, it does not contains LibreCAD dimension styles.</source>
-        <translation>Ustekabeko formatua, ez dauka LibreCAD dimentsio-estilorik.</translation>
+        <translation>Ustekabeko formatua, ez dauka LibreCAD kota-estilorik.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="143"/>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="175"/>
         <source>Dimension Styles Import</source>
-        <translation>Dimentsio-estiloak inportatzea</translation>
+        <translation>Kota-estiloak inportatzea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="143"/>
         <source>No dimension styles to import.</source>
-        <translation>Inportatzeko neurri-estilorik ez.</translation>
+        <translation>Inportatzeko kota-estilorik ez.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="175"/>
         <source>Dimension styles were imported.</source>
-        <translation>Neurri-estiloak inportatu ziren.</translation>
+        <translation>Kota-estiloak inportatu ziren.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="183"/>
         <source>Import Dimension Styles</source>
-        <translation>Inportatu dimentsio-estiloak</translation>
+        <translation>Inportatu kota-estiloak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="183"/>
         <source>Export Dimension Styles</source>
-        <translation>Esportatu dimentsio-estiloak</translation>
+        <translation>Esportatu kota-estiloak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dimstylesexporter.cpp" line="184"/>
         <source>LibreCAD dimension styles file (*.%1)</source>
-        <translation>LibreCAD dimentsio-estiloen fitxategia (*.%1)</translation>
+        <translation>LibreCAD kota-estiloen fitxategia (*.%1)</translation>
     </message>
 </context>
 <context>
@@ -9437,45 +9101,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     </message>
 </context>
 <context>
-    <name>LC_DlgDimOrdinate</name>
-    <message>
-        <source>Ordinate Dimension</source>
-        <translation type="obsolete">Koordenatuen dimentsioa</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Layer of dimension</source>
-        <translation type="obsolete">Dimentsioaren geruza</translation>
-    </message>
-    <message>
-        <source>Pen attributes</source>
-        <translation type="obsolete">Pen atributuak</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">Geometria</translation>
-    </message>
-    <message>
-        <source>Ordinate</source>
-        <translation type="obsolete">Ordinate</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="obsolete">X</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="obsolete">Y</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
-    </message>
-</context>
-<context>
     <name>LC_DlgDimStyleManager</name>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="14"/>
@@ -9490,7 +9115,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="55"/>
         <source>Dimension Lines</source>
-        <translation>Dimentsio-lerroak</translation>
+        <translation>Kota-lerroak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="74"/>
@@ -9501,7 +9126,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="124"/>
         <source>Displays and sets the color for the dimension line (DIMCLRD system variable).</source>
-        <translation>Dimentsio-lerroaren kolorea bistaratu eta ezartzen du (DIMCLRD sistemaren aldagaia).</translation>
+        <translation>Kota-lerroaren kolorea bistaratu eta ezartzen du (DIMCLRD sistemaren aldagaia).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="81"/>
@@ -9511,17 +9136,17 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="67"/>
         <source>Sets the linetype of the dimension line. (DIMLTYPE system variable)</source>
-        <translation>Dimentsioaren lerro mota ezartzen du. (DIMLTYPE sistemaren aldagaia)</translation>
+        <translation>Kota-lerroaren lerro-mota ezartzen du. (DIMLTYPE sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="88"/>
         <source>Linewidth:</source>
-        <translation>Linea-zabalera:</translation>
+        <translation>Lerro-lodiera:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="137"/>
         <source>Sets the lineweight of the dimension line. (DIMLWD system variable)</source>
-        <translation>Dimentsio-lerroaren pisua ezartzen du. (DIMLWD sistemaren aldagaia)</translation>
+        <translation>Kota-lerroaren lodiera ezartzen du. (DIMLWD sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="111"/>
@@ -9531,7 +9156,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="101"/>
         <source>Specifies a distance to extend the dimension line past the extension line when you use oblique, architectural, tick, integral, and no marks for arrowheads. (DIMDLE system variable)</source>
-        <translation>Distantzia bat zehazten du dimentsio-lerroa hedapen-lerrotik harago zabaltzeko, zeiharra, arkitektura, tick, integrala eta gezi-buruentzat markarik ez erabiltzean. (DIMDLE sistemaren aldagaia)</translation>
+        <translation>Distantzia bat zehazten du kota-lerroa hedapen-lerrotik haratago luzatzeko, gezi-buruen ordez marka zeiharra, arkitektura-marka, integrala edo markarik ez erabiltzean. (DIMDLE sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="162"/>
@@ -9539,29 +9164,24 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <translation>Oinarrizko tartea:</translation>
     </message>
     <message>
-        <source>Sets the spacing between the dimension lines of a baseline dimension. Enter a distance. For information about baseline dimensions, see DIMBASELINE. (DIMDLI system variable)
-</source>
-        <translation type="vanished">Dimentsio-lerroen arteko tartea ezartzen du. Sartu distantzia bat. Oinarrizko dimentsioei buruzko informazioa lortzeko, ikus DIMBASELINE. (DIMDLI sistemaren aldagaia)</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="191"/>
         <source>Suppresses display of first dimension line (DIMSD1 system variable)</source>
-        <translation>Lehen dimentsioko lerroa bistaratzen du (DIMSD1 sistemaren aldagaia)</translation>
+        <translation>Lehen kota-lerroa ezkutatzen du (DIMSD1 sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="194"/>
         <source>Suppress Dim line 1 and arrow</source>
-        <translation>Suppress Dim 1. lerroa eta gezia</translation>
+        <translation>Ezkutatu 1. kota-lerroa eta gezia</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="175"/>
         <source>Suppresses display of second dimension line (DIMSD2 system variable)</source>
-        <translation>Bigarren dimentsioko lerroa bistaratzen du (DIMSD2 sistema-aldagaia)</translation>
+        <translation>Bigarren kota-lerroa ezkutatzen du (DIMSD2 sistema-aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="178"/>
         <source>Suppress Dim line 2 and arrow</source>
-        <translation>Suppress Dim 2. lerroa eta gezia</translation>
+        <translation>Ezkutatu 2. kota-lerroa eta gezia</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="204"/>
@@ -9596,32 +9216,32 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="331"/>
         <source>Lineweight:</source>
-        <translation>Pisu lineala:</translation>
+        <translation>Lerro-lodiera:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="236"/>
         <source>Sets the lineweight of the extension line. (DIMLWE system variable)</source>
-        <translation>Hedapen-lerroaren pisua ezartzen du. (DIMLWE sistemaren aldagaia)</translation>
+        <translation>Hedapen-lerroaren lodiera ezartzen du. (DIMLWE sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="368"/>
         <source>Extend beyond dim lines:</source>
-        <translation>Lerro lausoetatik haratago:</translation>
+        <translation>Luzatu kota-lerroetatik haratago:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="285"/>
         <source>Specifies a distance to extend the extension lines above the dimension line. (DIMEXE system variable)</source>
-        <translation>Distantzia bat zehazten du hedapen-lerroak dimentsio-lerroaren gainetik zabaltzeko. (DIMEXE sistemaren aldagaia)</translation>
+        <translation>Distantzia bat zehazten du hedapen-lerroak kota-lerroaren gainetik luzatzeko. (DIMEXE sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="375"/>
         <source>Offset from origin:</source>
-        <translation>Jatorrizko desplazamendua:</translation>
+        <translation>Desplazamendua jatorritik:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="404"/>
         <source>Sets the distance to offset the extension lines from the points on the drawing that define the dimension. (DIMEXO system variable)</source>
-        <translation>Dimentsioa definitzen duten marrazkiko puntuetatik hedapen-lerroak konpentsatzeko distantzia ezartzen du. (DIMEXO sistemaren aldagaia)</translation>
+        <translation>Kota definitzen duten marrazkiko puntuetatik hedapen-lerroak desplazatzeko distantzia ezartzen du. (DIMEXO sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="223"/>
@@ -9631,7 +9251,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="388"/>
         <source>Sets the total length of the extension lines starting from the dimension line toward the dimension origin. (DIMFXL system variable)</source>
-        <translation>Dimentsio-lerrotik hasi eta dimentsioaren jatorrirantz doazen hedapen-lerroen luzera osoa ezartzen du. (DIMFXL sistemaren aldagaia)</translation>
+        <translation>Kota-lerrotik hasi eta kotaren jatorrirantz doazen hedapen-lerroen luzera osoa ezartzen du. (DIMFXL sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="345"/>
@@ -9682,12 +9302,12 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="443"/>
         <source>Linear jog dimension</source>
-        <translation>Dimentsio lineala</translation>
+        <translation>Kota lineal okertua</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="449"/>
         <source>Jog height factor:</source>
-        <translation>Jokoaren altuera-faktorea:</translation>
+        <translation>Okerduraren altuera-faktorea:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="463"/>
@@ -9697,7 +9317,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="473"/>
         <source>Radius jog dimension</source>
-        <translation>Radius jog dimentsioa</translation>
+        <translation>Erradio-kota okertua</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="479"/>
@@ -9707,7 +9327,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="486"/>
         <source>Determines the angle of the transverse segment of the dimension line in a jogged radius dimension. (DIMJOGANG system variable)</source>
-        <translation>Dimentsio-lerroaren zeharkako segmentuaren angelua zehazten du, dimentsio zorrotz batean. (DIMJOGANG sistema-aldagaia)</translation>
+        <translation>Kota-lerroaren zeharkako segmentuaren angelua zehazten du, erradio-kota okertu batean. (DIMJOGANG sistema-aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="505"/>
@@ -9722,27 +9342,27 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="539"/>
         <source>Sets the arrowhead for the leader line. (DIMLDRBLK system variable)</source>
-        <translation>Gezi-burua ezartzen du liderraren lerrorako. (DIMLDRBLK sistemaren aldagaia)</translation>
+        <translation>Gida-lerroaren gezi-burua ezartzen du. (DIMLDRBLK sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="511"/>
         <source>Leader:</source>
-        <translation>Liderra:</translation>
+        <translation>Gida-lerroa:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="518"/>
         <source>Sets the arrowhead for the first dimension line. When you change the first arrowhead type, the second arrowhead automatically changes to match it. (DIMBLK1 system variable)</source>
-        <translation>Gezi-burua lehen dimentsioko lerrorako ezartzen du. Lehen gezi-buru mota aldatzen duzunean, bigarren gezi-burua automatikoki aldatzen da bat etortzeko. (DIMBLK1 sistemaren aldagaia)</translation>
+        <translation>Gezi-burua ezartzen du lehen kota-lerrorako. Lehen gezi-buru mota aldatzen duzunean, bigarren gezi-burua automatikoki aldatzen da bat etortzeko. (DIMBLK1 sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="588"/>
         <source>Sets the arrowhead for the second dimension line. (DIMBLK2 system variable)</source>
-        <translation>Gezi-burua bigarren dimentsioko lerrorako ezartzen du. (DIMBLK2 sistemaren aldagaia)</translation>
+        <translation>Gezi-burua ezartzen du bigarren kota-lerrorako. (DIMBLK2 sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="570"/>
         <source>Use the same arrowhead for dimension line</source>
-        <translation>Erabili gezi-buru bera dimentsio-lerrorako</translation>
+        <translation>Erabili gezi-buru bera kota-lerrorako</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="546"/>
@@ -9767,7 +9387,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="598"/>
         <source>Dimension break</source>
-        <translation>Dimentsioen haustura</translation>
+        <translation>Koten haustura</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="604"/>
@@ -9794,22 +9414,22 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="640"/>
         <source>Places arc length symbols before the dimension text. (DIMARCSYM system variable)</source>
-        <translation>Arkuaren luzeraren sinboloak dimentsioaren testuaren aurrean kokatzen ditu. (DIMARCSYM sistemaren aldagaia)</translation>
+        <translation>Arkuaren luzeraren sinboloak kotaren testuaren aurrean kokatzen ditu. (DIMARCSYM sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="643"/>
         <source>Preceding dimension text</source>
-        <translation>Dimentsioaren aurreko testua</translation>
+        <translation>Kotaren testuaren aurretik</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="650"/>
         <source>Places arc length symbols above the dimension text. (DIMARCSYM system variable)</source>
-        <translation>Arkuaren luzeraren ikurrak dimentsioaren testuaren gainean jartzen ditu. (DIMARCSYM sistemaren aldagaia)</translation>
+        <translation>Arkuaren luzeraren ikurrak kotaren testuaren gainean jartzen ditu. (DIMARCSYM sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="653"/>
         <source>Above dimension text</source>
-        <translation>Dimentsioaren gainetik</translation>
+        <translation>Kotaren testuaren gainetik</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="663"/>
@@ -9819,7 +9439,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="669"/>
         <source>Creates no center mark or centerline. The value is stored as 0 in the DIMCEN system variable.</source>
-        <translation>Ez du erdiko markarik edo erdiko lerrorik sortzen. Balioa 0 gisa gordetzen da DIMCEN sistemaren aldagaian.</translation>
+        <translation>Ez du zentro-markarik edo ardatz-lerrorik sortzen. Balioa 0 gisa gordetzen da DIMCEN sistemaren aldagaian.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="679"/>
@@ -9834,7 +9454,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="689"/>
         <source>Creates a centerline. The size of the centerline is stored as a negative value in the DIMCEN system variable.</source>
-        <translation>Zentratua sortzen du. Zentro-lerroaren tamaina balio negatibo gisa gordetzen da DIMCEN sistemaren aldagaian.</translation>
+        <translation>Ardatz-lerroa sortzen du. Ardatz-lerroaren tamaina balio negatibo gisa gordetzen da DIMCEN sistemaren aldagaian.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="692"/>
@@ -9849,7 +9469,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="706"/>
         <source>Displays and sets the size of the center mark or centerline. (DIMCEN system variable)</source>
-        <translation>Erdigunearen edo erdiko lerroaren tamaina erakusten eta ezartzen du. (DIMCEN sistemaren aldagaia)</translation>
+        <translation>Zentro-markaren edo ardatz-lerroaren tamaina erakusten eta ezartzen du. (DIMCEN sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="746"/>
@@ -9880,7 +9500,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="788"/>
         <source>Sets the color for the text background in dimensions (DIMTFILLCLR system variable)</source>
-        <translation>Testuaren atzeko planoaren kolorea ezartzen du dimentsioetan (DIMTFILLC sistemaren aldagaia)</translation>
+        <translation>Testuaren atzeko planoaren kolorea ezartzen du kotetan (DIMTFILLCLR sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="795"/>
@@ -9895,7 +9515,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="809"/>
         <source>Sets the scale of fractions relative to dimension text. (DIMTFAC system variable)</source>
-        <translation>Dimentsio-testuarekiko frakzio-eskala ezartzen du. (DIMTFAC sistemaren aldagaia)</translation>
+        <translation>Kota-testuarekiko frakzio-eskala ezartzen du. (DIMTFAC sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="822"/>
@@ -9905,12 +9525,12 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="829"/>
         <source>Sets the height of the current dimension text style. (DIMTXT system variable)</source>
-        <translation>Uneko dimentsioko testuaren estiloaren altuera ezartzen du. (DIMTXT sistemaren aldagaia)</translation>
+        <translation>Uneko kota-testuaren estiloaren altuera ezartzen du. (DIMTXT sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="842"/>
         <source>Sets the color for the dimension text (DIMCLRT system variable)</source>
-        <translation>Dimentsioaren testuaren kolorea ezartzen du (DIMCLRT sistemaren aldagaia)</translation>
+        <translation>Kotaren testuaren kolorea ezartzen du (DIMCLRT sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="849"/>
@@ -9925,7 +9545,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="859"/>
         <source>Displays a rectangular frame around the dimension text. This option changes the value stored in the DIMGAP system variable to a negative value.</source>
-        <translation>Dimentsioaren testuaren inguruan marko laukizuzen bat bistaratzen du. Aukera honek DIMGAP sistemaren aldagaian gordetako balioa balio negatibo bihurtzen du.</translation>
+        <translation>Kotaren testuaren inguruan marko laukizuzen bat bistaratzen du. Aukera honek DIMGAP sistemaren aldagaian gordetako balioa balio negatibo bihurtzen du.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="862"/>
@@ -9951,17 +9571,17 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="901"/>
         <source>Aligns text with the dimension line (DIMTIH and DIMTOH system variables).</source>
-        <translation>Testua dimentsio-lerroarekin lerrokatzen du (DIMTIH eta DIMTOH sistemaren aldagaiak).</translation>
+        <translation>Testua kota-lerroarekin lerrokatzen du (DIMTIH eta DIMTOH sistemaren aldagaiak).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="911"/>
         <source>Aligns text with the dimension line when text is inside the extension lines, but aligns it horizontally when text is outside the extension lines (DIMTIH and DIMTOH system variables).</source>
-        <translation>Testua dimentsio-lerroarekin lerrokatzen du testua hedapen-lerroen barruan dagoenean, baina horizontalki lerrokatzen du testua hedapen-lerroetatik kanpo dagoenean (DIMTH eta DIMTOH sistema-aldagaiak).</translation>
+        <translation>Testua kota-lerroarekin lerrokatzen du testua hedapen-lerroen barruan dagoenean, baina horizontalki lerrokatzen du testua hedapen-lerroetatik kanpo dagoenean (DIMTIH eta DIMTOH sistemaren aldagaiak).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="904"/>
         <source>Aligned with dimension line</source>
-        <translation>Dimentsio-lerroarekin lerrokatuta</translation>
+        <translation>Kota-lerroarekin lerrokatuta</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="150"/>
@@ -9974,8 +9594,8 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="577"/>
         <source>Specifies the size of oblique strokes drawn instead of arrowheads for linear, radius, and diameter dimensioning. If = 0 – draws arrowheads.
 &gt;0 – Draws oblique strokes instead of arrowheads (DIMTSZ variable). </source>
-        <translation>Trazu zeiharren tamaina zehazten du, gezi-buruen ordez, dimentsio lineal, erradio eta diametrorako. = 0 bada, gezi-buruak marrazten ditu.
-&gt;0 - Trazu zeiharrak marrazten ditu gezi-buruen ordez (DIMTSZ aldagaia).</translation>
+        <translation>Gezi-buruen ordez marrazten diren trazu zeiharren tamaina zehazten du kotatze lineal, erradial eta diametraletan. = 0 bada, gezi-buruak marrazten ditu.
+&gt;0 - Trazu zeiharrak marrazten ditu gezi-buruen ordez (DIMTSZ aldagaia). </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="914"/>
@@ -9991,7 +9611,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="930"/>
         <source>Controls the dimension text viewing direction. (DIMTXTDIRECTION system variable)</source>
-        <translation>Dimentsioaren testua ikusteko norabidea kontrolatzen du. (DIMTXTDIRECTION sistemaren aldagaia)</translation>
+        <translation>Kotaren testua ikusteko norabidea kontrolatzen du. (DIMTXTDIRECTION sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="934"/>
@@ -10006,7 +9626,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="947"/>
         <source>Offset from dim line:</source>
-        <translation>Lerro ilunetik desbideratzen da:</translation>
+        <translation>Desplazamendua kota-lerrotik:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="954"/>
@@ -10016,7 +9636,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="961"/>
         <source>Controls the horizontal placement of dimension text along the dimension line, in relation to the extension lines. (DIMJUST system variable)</source>
-        <translation>Dimentsio-lerroan zehar dimentsio-testuaren kokapen horizontala kontrolatzen du, hedapen-lerroei dagokienez. (DIMJUST sistemaren aldagaia)</translation>
+        <translation>Kota-lerroan zehar kota-testuaren kokapen horizontala kontrolatzen du, hedapen-lerroei dagokienez. (DIMJUST sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="965"/>
@@ -10057,7 +9677,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1007"/>
         <source>Controls the vertical placement of dimension text in relation to the dimension line. (DIMTAD system variable)</source>
-        <translation>Dimentsio-lerroarekiko testuaren kokapen bertikala kontrolatzen du. (DIMTAD sistemaren aldagaia)</translation>
+        <translation>Kota-lerroarekiko testuaren kokapen bertikala kontrolatzen du. (DIMTAD sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1016"/>
@@ -10082,7 +9702,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1039"/>
         <source>Vertical position of text above or below dimension line if vertical placement (DIMTAD) is not &quot;Centered&quot; (DIMTVP variable).</source>
-        <translation>Dimentsio-lerroaren gaineko edo azpiko testuaren posizio bertikala, kokapen bertikala (DIMTAD) ez bada &quot;Zentratua&quot; (DIMTVP aldagaia).</translation>
+        <translation>Kota-lerroaren gaineko edo azpiko testuaren posizio bertikala, kokapen bertikala (DIMTAD) ez bada &quot;Zentratua&quot; (DIMTVP aldagaia).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1052"/>
@@ -10092,7 +9712,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1059"/>
         <source>Sets the current text gap, which is the distance around the dimension text when the dimension line is broken to accommodate the dimension text (DIMGAP system variable).</source>
-        <translation>Uneko testu-hutsunea ezartzen du, dimentsioaren testuaren inguruko distantzia, dimentsio-lerroa hautsita dagoenean, dimentsio-testua egokitzeko (DIMGAP sistemaren aldagaia).</translation>
+        <translation>Uneko testu-hutsunea ezartzen du, hau da, kotaren testuaren inguruko distantzia, kota-lerroa kota-testua kokatzeko eteten denean (DIMGAP sistemaren aldagaia).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1086"/>
@@ -10117,12 +9737,12 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1108"/>
         <source>Draws dimension lines between the measured points even when the arrowheads are placed outside the measured points. (DIMTOFL system variable)</source>
-        <translation>Neurtutako puntuen arteko dimentsio-lerroak marrazten ditu, nahiz eta gezi-buruak neurtutako puntuetatik kanpo kokatu. (DIMTOFL sistemaren aldagaia)</translation>
+        <translation>Neurtutako puntuen arteko kota-lerroak marrazten ditu, nahiz eta gezi-buruak neurtutako puntuetatik kanpo kokatu. (DIMTOFL sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1111"/>
         <source>Draw dim line betwen ext lines</source>
-        <translation>Marraztu lerro motelak</translation>
+        <translation>Marraztu kota-lerroa hedapen-lerroen artean</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1121"/>
@@ -10133,7 +9753,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1127"/>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1137"/>
         <source>Sets a scale for all dimension style settings that specify size, distance, or spacing, including text and arrowhead sizes. This scale does not change dimension measurement values. (DIMSCALE system variable)</source>
-        <translation>Tamaina, distantzia edo tartea zehazten duten dimentsio-estiloen ezarpen guztietarako eskala ezartzen du, testu eta gezi-buruen tamainak barne. Eskala honek ez ditu neurrien neurketa-balioak aldatzen. (DIMSCALE sistemaren aldagaia)</translation>
+        <translation>Tamaina, distantzia edo tartea zehazten duten kota-estiloen ezarpen guztietarako eskala ezartzen du, testu eta gezi-buruen tamainak barne. Eskala honek ez ditu koten neurketa-balioak aldatzen. (DIMSCALE sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1130"/>
@@ -10153,7 +9773,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1175"/>
         <source>If selected, moves the dimension line whenever dimension text is moved. (DIMTMOVE system variable)</source>
-        <translation>Hautatuta badago, dimentsio-lerroa mugitzen du dimentsio-testua mugitzen den bakoitzean. (DIMTMOVE sistemaren aldagaia)</translation>
+        <translation>Hautatuta badago, kota-lerroa mugitzen du kota-testua mugitzen den bakoitzean. (DIMTMOVE sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1178"/>
@@ -10163,12 +9783,12 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1185"/>
         <source>If selected, dimension lines are not moved when text is moved. If text is moved away from the dimension line, a leader line is created connecting the text to the dimension line. The leader line is omitted when text is too close to the dimension line. (DIMTMOVE system variable)</source>
-        <translation>Hautatuta badago, dimentsio-lerroak ez dira mugituko testua lekuz aldatzean. Testua dimentsio-lerrotik urruntzen bada, lider-lerro bat sortuko da testua dimentsio-lerrora konektatuz. Liderraren lerroa ez da ezabatzen testua dimentsio-lerrotik oso hurbil dagoenean. (DIMTMOVE sistemaren aldagaia)</translation>
+        <translation>Hautatuta badago, kota-lerroak ez dira mugituko testua lekuz aldatzean. Testua kota-lerrotik urruntzen bada, gida-lerro bat sortuko da testua kota-lerroarekin lotzeko. Gida-lerroa ez da sortzen testua kota-lerrotik oso hurbil dagoenean. (DIMTMOVE sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1188"/>
         <source>Over dimension line, with leader</source>
-        <translation>Dimentsioen lerroan, liderrarekin</translation>
+        <translation>Kota-lerroaren gainean, gida-lerroarekin</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1195"/>
@@ -10178,12 +9798,12 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1202"/>
         <source>If selected, dimension lines are not moved when text is moved. Text that is moved away from the dimension line is not connected to the dimension line with a leader. (DIMTMOVE system variable)</source>
-        <translation>Hautatuta badago, dimentsio-lerroak ez dira mugituko testua lekuz aldatzean. Dimentsio-lerrotik urrun dagoen testua ez dago lider batekin lotuta. (DIMTMOVE sistemaren aldagaia)</translation>
+        <translation>Hautatuta badago, kota-lerroak ez dira mugituko testua lekuz aldatzean. Kota-lerrotik urruntzen den testua ez da gida-lerro baten bidez kota-lerroarekin lotzen. (DIMTMOVE sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1205"/>
         <source>Over dimension line, without leader</source>
-        <translation>Dimentsioen lerroan, liderrik gabe</translation>
+        <translation>Kota-lerroaren gainean, gida-lerrorik gabe</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1234"/>
@@ -10258,7 +9878,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1333"/>
         <source>Angular Dimensions</source>
-        <translation>Dimentsio angeluarrak</translation>
+        <translation>Kota angeluarrak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1339"/>
@@ -10290,7 +9910,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2019"/>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2243"/>
         <source>Leading</source>
-        <translation>Liderra</translation>
+        <translation>Aurreko zeroak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1362"/>
@@ -10316,7 +9936,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1382"/>
         <source>Sets the number of decimal places for angular dimensions. DIMADEC system variable)</source>
-        <translation>Dimentsio angeluarretarako hamartarren kopurua ezartzen du. DIMADEC sistemaren aldagaia)</translation>
+        <translation>Kota angeluarretarako hamartarren kopurua ezartzen du. DIMADEC sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1389"/>
@@ -10327,7 +9947,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1418"/>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1994"/>
         <source>Linear Dimensions</source>
-        <translation>Dimentsio linealak</translation>
+        <translation>Kota linealak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1431"/>
@@ -10342,17 +9962,17 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1450"/>
         <source>Sets a scale factor for linear dimension measurements. It is recommended that you do not change this value from the default value of 1.00. (DIMLFAC system variable)</source>
-        <translation>Dimentsio linealeko neurketen eskala-faktorea ezartzen du. Balio hau 1.00 balio lehenetsitik ez aldatzea gomendatzen da. (DIMLFAC sistemaren aldagaia)</translation>
+        <translation>Kota linealeko neurketen eskala-faktorea ezartzen du. Balio hau 1.00 balio lehenetsitik ez aldatzea gomendatzen da. (DIMLFAC sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1460"/>
         <source>Applies the measurement scale factor only to dimensions created in layout viewports. </source>
-        <translation>Neurketen eskala-faktorea diseinuaren ikuspegietan sortutako dimentsioei bakarrik aplikatzen die.</translation>
+        <translation>Neurketen eskala-faktorea aurkezpeneko bista-leihoetan sortutako kotei bakarrik aplikatzen die. </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1463"/>
         <source>Apply to layout dimensions only</source>
-        <translation>Aplikatu diseinuaren dimentsioei soilik</translation>
+        <translation>Aplikatu aurkezpeneko kotei soilik</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1473"/>
@@ -10362,7 +9982,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1480"/>
         <source>Round off:</source>
-        <translation>Itzali:</translation>
+        <translation>Biribiltzea:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1487"/>
@@ -10372,12 +9992,12 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1500"/>
         <source>Includes a suffix that you specify in the dimension text. (DIMPOST system variable)</source>
-        <translation>Dimentsioaren testuan zehaztutako atzizki bat dauka. (DIMPOST sistemaren aldagaia)</translation>
+        <translation>Kotaren testuan zehaztutako atzizki bat dauka. (DIMPOST sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1507"/>
         <source>Sets the current units format for all dimension types except Angular. (DIMLUNIT system variable)</source>
-        <translation>Dimentsio mota guztietarako uneko unitateen formatua ezartzen du, Angular izan ezik. (DIMLUNIT sistemaren aldagaia)</translation>
+        <translation>Uneko unitateen formatua ezartzen du kota mota guztietarako, angeluarretarako izan ezik. (DIMLUNIT sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1514"/>
@@ -10403,17 +10023,17 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1538"/>
         <source>Sets nearest rounding value for dimension measurements for all dimension types except Angular. (DIMRND system variable)</source>
-        <translation>Dimentsio mota guztietako neurrietarako balio borobilena ezartzen du, Angular izan ezik. (DIMRND sistemaren aldagaia)</translation>
+        <translation>Koten neurketetarako biribiltze-balioa ezartzen du kota mota guztietan, angeluarretan izan ezik. (DIMRND sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1548"/>
         <source>Displays and sets the number of decimal places in the dimension text. (DIMDEC system variable)</source>
-        <translation>Dimentsioaren testuaren hamartarren kopurua bistaratzen eta ezartzen du. (DIMDEC sistemaren aldagaia)</translation>
+        <translation>Kotaren testuaren hamartarren kopurua bistaratzen eta ezartzen du. (DIMDEC sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1561"/>
         <source>Includes a prefix that you specify in the dimension text. (DIMPOST system variable)</source>
-        <translation>Dimentsioaren testuan zehazten duzun aurrizki bat dauka. (DIMPOST sistemaren aldagaia)</translation>
+        <translation>Kotaren testuan zehazten duzun aurrizki bat dauka. (DIMPOST sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1575"/>
@@ -10445,12 +10065,12 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1617"/>
         <source>Suppresses trailing zeros in all decimal dimensions. (DIMZIN system variable)</source>
-        <translation>Kendu zeroak dimentsio hamartar guztietan. (DIMZIN sistemaren aldagaia)</translation>
+        <translation>Amaierako zeroak kentzen ditu kota hamartar guztietan. (DIMZIN sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1627"/>
         <source> Suppresses the inches portion of a feet-and-inches dimension when the distance is an integral number of feet (DIMZIN system variable)</source>
-        <translation>Oin eta hazbeteko dimentsioaren hazbeteak kentzen ditu distantzia oin kopuru oso bat denean (DIMZIN sistemaren aldagaia)</translation>
+        <translation> Oin eta hazbeteko kotaren hazbeteak kentzen ditu distantzia oin kopuru oso bat denean (DIMZIN sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1630"/>
@@ -10463,7 +10083,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1637"/>
         <source>Suppresses the feet portion of a feet-and-inches dimension when the distance is less than one foot.  (DIMZIN system variable)</source>
-        <translation>Oin eta hazbeteko neurriaren zati bat kentzen du distantzia oin bat baino txikiagoa denean. (DIMZIN sistemaren aldagaia)</translation>
+        <translation>Oin eta hazbeteko kotaren oin-zatia kentzen du distantzia oin bat baino txikiagoa denean. (DIMZIN sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1640"/>
@@ -10476,7 +10096,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1647"/>
         <source>Suppresses leading zeros in all decimal dimensions (DIMZIN system variable)</source>
-        <translation>Zero nagusiak kentzen ditu dimentsio hamartar guztietan (DIMZIN sistemaren aldagaia)</translation>
+        <translation>Aurreko zeroak kentzen ditu kota hamartar guztietan (DIMZIN sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1657"/>
@@ -10492,7 +10112,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1680"/>
         <source>Includes a suffix to the dimension value sub unit. You can enter text or use control codes to display special symbols.</source>
-        <translation>Dimentsio-balioen azpiunitatearen atzizki bat dauka. Testua sar dezakezu edo kontrol-kodeak erabil ditzakezu ikur bereziak bistaratzeko.</translation>
+        <translation>Kota-balioen azpiunitatearen atzizki bat dauka. Testua sar dezakezu edo kontrol-kodeak erabil ditzakezu ikur bereziak bistaratzeko.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1707"/>
@@ -10502,7 +10122,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1726"/>
         <source>Adds alternate measurement units to dimension text. Sets the DIMALT system variable to 1.</source>
-        <translation>Neurri-unitateak gehitzen dizkio dimentsio-testuari. DIMALT sistemako aldagaia 1.era ezartzen du.</translation>
+        <translation>Neurketa-unitate alternatiboak gehitzen dizkio kota-testuari. DIMALT sistemaren aldagaia 1 balioan ezartzen du.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1729"/>
@@ -10517,7 +10137,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1762"/>
         <source>Specifies the multiplier used as the conversion factor between primary and alternate units.For example, to convert inches to millimeters, enter 25.4. The value has no effect on angular dimensions, and it is not applied to the rounding value or the plus or minus tolerance values. (DIMALTF system variable)</source>
-        <translation>Lehen mailako eta ordezko unitateen arteko bihurketa-faktore gisa erabiltzen den biderkatzailea zehazten du. Adibidez, hazbeteak milimetro bihurtzeko, sartu 25,4. Balioak ez du eraginik dimentsio angeluarretan, eta ez da aplikatzen biribiltze-balioari edo plus edo minus tolerantzia-balioei. (DIMALTF sistemaren aldagaia)</translation>
+        <translation>Lehen mailako eta ordezko unitateen arteko bihurketa-faktore gisa erabiltzen den biderkatzailea zehazten du. Adibidez, hazbeteak milimetro bihurtzeko, sartu 25,4. Balioak ez du eraginik kota angeluarretan, eta ez zaie aplikatzen ez biribiltze-balioari ez perdoi positibo edo negatiboen balioei. (DIMALTF sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1772"/>
@@ -10527,7 +10147,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1779"/>
         <source>Sets rounding rules for alternate units for all dimension types except Angular. If you enter a value of 0.25, all alternate measurements are rounded to the nearest 0.25 unit. If you enter a value of 1.0, all dimension measurements are rounded to the nearest integer. The number of digits displayed after the decimal point depends on the Precision setting. (DIMALTRND system variable)</source>
-        <translation>Inguratzeko arauak ezartzen ditu dimentsio mota guztietarako, Angular izan ezik. 0,25eko balioa sartzen baduzu, beste neurri guztiak 0,25 unitate hurbilenera biribiltzen dira. 1.0 balioan sartzen baduzu, neurri guztiak hurbileneko osoko zenbakira biribiltzen dira. Puntu dezimalaren ondoren bistaratutako digitu kopurua Doitasun ezarpenaren araberakoa da. (DIMALTRND sistemaren aldagaia)</translation>
+        <translation>Unitate alternatiboen biribiltze-arauak ezartzen ditu kota mota guztietarako, angeluarretarako izan ezik. 0,25eko balioa sartzen baduzu, neurketa alternatibo guztiak 0,25 unitate hurbilenera biribiltzen dira. 1.0 balioa sartzen baduzu, koten neurketa guztiak zenbaki oso hurbilenera biribiltzen dira. Puntu dezimalaren ondoren bistaratutako digitu kopurua Doitasun ezarpenaren araberakoa da. (DIMALTRND sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1789"/>
@@ -10542,7 +10162,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1802"/>
         <source>Places alternate units after the primary units in dimension text.</source>
-        <translation>Lekuek unitate ezberdinak aldatzen dituzte unitate nagusien ondoren dimentsio-testuan.</translation>
+        <translation>Unitate alternatiboak unitate nagusien ondoren jartzen ditu kota-testuan.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1805"/>
@@ -10552,7 +10172,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1812"/>
         <source>Places alternate units below the primary units in dimension text.</source>
-        <translation>Lekuek unitate primarioen azpitik unitateak aldatzen dituzte dimentsio-testuan.</translation>
+        <translation>Unitate alternatiboak unitate nagusien azpian jartzen ditu kota-testuan.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1815"/>
@@ -10562,7 +10182,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1831"/>
         <source>Includes a prefix in the alternate dimension text. You can enter text or use control codes to display special symbols. For example, entering the control code %%c displays the diameter symbol. (DIMAPOST system variable)</source>
-        <translation>Aurrizki bat dauka beste dimentsioko testuan. Testua sar dezakezu edo kontrol-kodeak erabil ditzakezu ikur bereziak bistaratzeko. Adibidez, %%c kontrol-kodean sartzeak diametroaren ikurra erakusten du. (DIMAPOST sistemaren aldagaia)</translation>
+        <translation>Aurrizki bat dauka kota-testu alternatiboan. Testua sar dezakezu edo kontrol-kodeak erabil ditzakezu ikur bereziak bistaratzeko. Adibidez, %%c kontrol-kodea sartzeak diametroaren ikurra erakusten du. (DIMAPOST sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1845"/>
@@ -10572,22 +10192,22 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1858"/>
         <source>Suppresses leading zeros in all decimal dimensions. For example, 0.5000 becomes .5000.</source>
-        <translation>Zero nagusiak kentzen ditu dimentsio hamartar guztietan. Adibidez, 0.5000 .5000 bihurtzen da.</translation>
+        <translation>Aurreko zeroak kentzen ditu kota hamartar guztietan. Adibidez, 0.5000 .5000 bihurtzen da.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1888"/>
         <source>Suppresses trailing zeros in all decimal dimensions. For example, 12.5000 becomes 12.5, and 30.0000 becomes 30 (DIMALTZ system variable).</source>
-        <translation>Kendu zeroak dimentsio hamartar guztietan. Adibidez, 12.5000 12.5 bihurtzen da, eta 30.0000 30 (DIMALTZ sistema-aldagaia).</translation>
+        <translation>Amaierako zeroak kentzen ditu kota hamartar guztietan. Adibidez, 12.5000 12.5 bihurtzen da, eta 30.0000 30 (DIMALTZ sistema-aldagaia).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1915"/>
         <source>Suppresses the feet portion of a feet-and-inches dimension when the distance is less than 1 foot. For example, 0&apos;-6 1/2&quot; becomes 6 1/2&quot; (DIMALTZ system variable)</source>
-        <translation>Oin eta hazbeteko neurriaren zati bat kentzen du distantzia 1 oin baino txikiagoa denean. Adibidez, 0&apos;-6 1/2&quot; 6 1/2 bihurtzen da (DIMALTZ sistemaren aldagaia)</translation>
+        <translation>Oin eta hazbeteko kotaren oin-zatia kentzen du distantzia 1 oin baino txikiagoa denean. Adibidez, 0&apos;-6 1/2&quot; 6 1/2&quot; bihurtzen da (DIMALTZ sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1925"/>
         <source>Suppresses the inches portion of a feet-and-inches dimension when the distance is an integral number of feet. For example, 1&apos;-0&quot; becomes 1&apos;. (DIMALTZ system variable)</source>
-        <translation>Oin eta hazbeteko dimentsioaren hazbeteak kentzen ditu distantzia oin-kopuru oso bat denean. Adibidez, 1&apos;-0&quot; 1&apos; bihurtzen da</translation>
+        <translation>Oin eta hazbeteko kotaren hazbeteak kentzen ditu distantzia oin-kopuru oso bat denean. Adibidez, 1&apos;-0&quot; 1&apos; bihurtzen da. (DIMALTZ sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1938"/>
@@ -10597,42 +10217,42 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1958"/>
         <source>Includes a suffix in the alternate dimension text. You can enter text or use control codes to display special symbols. For example, entering the text cm results in dimension text similar to that shown in the illustration. When you enter a suffix, it overrides any default suffixes. (DIMAPOST system variable)</source>
-        <translation>Atzizki bat dauka beste dimentsioko testuan. Testua sar dezakezu edo kontrol-kodeak erabil ditzakezu ikur bereziak bistaratzeko. Adibidez, testu- cm-an sartzeak ilustrazioan erakusten denaren antzeko neurri-testua ematen du. Atzizki bat sartzen duzunean, atzizki lehenetsi guztiak gainditzen ditu. (DIMAPOST sistemaren aldagaia)</translation>
+        <translation>Atzizki bat dauka kota-testu alternatiboan. Testua sar dezakezu edo kontrol-kodeak erabil ditzakezu ikur bereziak bistaratzeko. Adibidez, cm testua sartzeak ilustrazioan erakusten denaren antzeko kota-testua ematen du. Atzizki bat sartzen duzunean, atzizki lehenetsi guztiak gainidazten ditu. (DIMAPOST sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="1982"/>
         <source>Tolerances</source>
-        <translation>Tolerantzia</translation>
+        <translation>Perdoiak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2000"/>
         <source>Sets the minimum or lower tolerance value. (DIMTM system variable)</source>
-        <translation>Tolerantziaren gutxieneko edo beheko balioa ezartzen du. (DIMTM sistemaren aldagaia)</translation>
+        <translation>Perdoiaren gutxieneko edo beheko balioa ezartzen du. (DIMTM sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2016"/>
         <source>Suppresses leading zeros in all decimal dimensions (DIMTZIN system variable).</source>
-        <translation>Zeroak hamartar dimentsio guztietan (DIMTZIN sistemaren aldagaia).</translation>
+        <translation>Aurreko zeroak kentzen ditu kota hamartar guztietan (DIMTZIN sistemaren aldagaia).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2026"/>
         <source>Suppresses trailing zeros in all decimal dimensions (DIMTZIN system variable).</source>
-        <translation>Kendu zeroak dimentsio hamartar guztietan (DIMTZIN sistemaren aldagaia).</translation>
+        <translation>Amaierako zeroak kentzen ditu kota hamartar guztietan (DIMTZIN sistemaren aldagaia).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2036"/>
         <source>Suppresses the feet portion of a feet-and-inches dimension when the distance is less than 1 foot (DIMTZIN system variable). </source>
-        <translation>Oin eta hazbeteko neurriaren zati bat kentzen du distantzia 1 oin baino txikiagoa denean (DIMTZIN sistemaren aldagaia).</translation>
+        <translation>Oin eta hazbeteko kotaren oin-zatia kentzen du distantzia 1 oin baino txikiagoa denean (DIMTZIN sistemaren aldagaia). </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2046"/>
         <source>Suppresses the inches portion of a feet-and-inches dimension when the distance is an integral number of feet (DIMTZIN system variable). </source>
-        <translation>Oin eta hazbeteko dimentsioaren hazbeteak kentzen ditu distantzia oin kopuru oso bat denean (DIMTZIN sistemaren aldagaia).</translation>
+        <translation>Oin eta hazbeteko kotaren hazbeteak kentzen ditu distantzia oin kopuru oso bat denean (DIMTZIN sistemaren aldagaia). </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2059"/>
         <source>Sets the method for calculating the tolerance. (DIMTOL system variable)</source>
-        <translation>Tolerantzia kalkulatzeko metodoa ezartzen du. (DIMTOL sistemaren aldagaia)</translation>
+        <translation>Perdoia kalkulatzeko metodoa ezartzen du. (DIMTOL sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2068"/>
@@ -10657,7 +10277,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2091"/>
         <source>Controls text justification for symmetrical and deviation tolerances (DIMTOLJ system variable).</source>
-        <translation>Testuaren justifikazioa kontrolatzen du tolerantzia simetriko eta desbideratzerako (DIMTOLJ sistemaren aldagaia).</translation>
+        <translation>Perdoi simetrikoen eta desbideratze-perdoien testu-justifikazioa kontrolatzen du (DIMTOLJ sistemaren aldagaia).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2095"/>
@@ -10692,7 +10312,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2141"/>
         <source>Sets the maximum or upper tolerance value. When you select Symmetrical in Method, this value is used for the tolerance. (DIMTP system variable)</source>
-        <translation>Tolerantziaren balio maximoa edo goikoa ezartzen du. Metodoaren simetrikoa hautatzen duzunean, balio hau tolerantziarako erabiltzen da. (DIMTP sistemaren aldagaia)</translation>
+        <translation>Perdoiaren balio maximoa edo goikoa ezartzen du. Metodoan Simetrikoa hautatzen duzunean, balio hau erabiltzen da perdoirako. (DIMTP sistemaren aldagaia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2151"/>
@@ -10707,7 +10327,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2165"/>
         <source>Sets the current height for the tolerance text. The ratio of the tolerance height to the main dimension text height is calculated and stored in the DIMTFAC system variable.</source>
-        <translation>Tolerantziaren testuaren uneko altuera ezartzen du. Dimentsio nagusiko testuaren altuerarekiko tolerantzia-altueraren erlazioa DIMTFAC sistemaren aldagaian kalkulatu eta gordetzen da.</translation>
+        <translation>Perdoiaren testuaren uneko altuera ezartzen du. Perdoiaren altueraren eta kota nagusiko testuaren altueraren arteko erlazioa DIMTFAC sistemaren aldagaian kalkulatu eta gordetzen da.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2175"/>
@@ -10717,7 +10337,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2182"/>
         <source>Tolerance Adjustment</source>
-        <translation>Tolerantzia doitzea</translation>
+        <translation>Perdoiaren doikuntza</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2188"/>
@@ -10742,7 +10362,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2214"/>
         <source>Alternate Unit Tolerance</source>
-        <translation>Bestelako unitate tolerantzia</translation>
+        <translation>Ordezko unitateen perdoia</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2227"/>
@@ -10752,22 +10372,22 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2240"/>
         <source>Suppresses leading zeros in all decimal dimensions (DIMALTTZ system variable). </source>
-        <translation>Zero nagusiak kentzen ditu dimentsio hamartar guztietan (DIMALTTZ sistemaren aldagaia).</translation>
+        <translation>Aurreko zeroak kentzen ditu kota hamartar guztietan (DIMALTTZ sistemaren aldagaia). </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2250"/>
         <source>Suppresses trailing zeros in all decimal dimensions (DIMALTTZ system variable).</source>
-        <translation>Huts egiten du zeroen atzetik dimentsio hamartar guztietan (DIMALTTZ sistemaren aldagaia).</translation>
+        <translation>Amaierako zeroak kentzen ditu kota hamartar guztietan (DIMALTTZ sistemaren aldagaia).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2260"/>
         <source>Suppresses the feet portion of a feet-and-inches dimension when the distance is less than 1 foot (DIMALTTZ system variable).</source>
-        <translation>Oin eta hazbeteko neurriaren zati bat kentzen du distantzia 1 oin baino txikiagoa denean (DIMALTTZ sistemaren aldagaia).</translation>
+        <translation>Oin eta hazbeteko kotaren oin-zatia kentzen du distantzia 1 oin baino txikiagoa denean (DIMALTTZ sistemaren aldagaia).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.ui" line="2270"/>
         <source>Suppresses the inches portion of a feet-and-inches dimension when the distance is an integral number of feet (DIMALTTZ system variable).</source>
-        <translation>Oin eta hazbeteko dimentsioaren hazbeteak kentzen ditu distantzia oin kopuru oso bat denean (DIMALTTZ sistemaren aldagaia).</translation>
+        <translation>Oin eta hazbeteko kotaren hazbeteak kentzen ditu distantzia oin kopuru oso bat denean (DIMALTTZ sistemaren aldagaia).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/dimstyle_manager/lc_dlgdimstylemanager.cpp" line="354"/>
@@ -10787,7 +10407,22 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="14"/>
         <source>Dimension</source>
-        <translation>Neurria</translation>
+        <translation>Kota</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="175"/>
+        <source>Measured value:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="182"/>
+        <source>Unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="183"/>
+        <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="209"/>
@@ -10802,12 +10437,12 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="260"/>
         <source>Apply style to dimension</source>
-        <translation>Aplikatu estiloa dimentsioari</translation>
+        <translation>Aplikatu estiloa kotari</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="274"/>
         <source>Select dimension style</source>
-        <translation>Hautatu dimentsioen estiloa</translation>
+        <translation>Hautatu kota-estiloa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="301"/>
@@ -10832,7 +10467,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="360"/>
         <source>Set style as active one. Active style is applied to newly created dimensions.</source>
-        <translation>Ezarri estiloa aktibo gisa. Estilo aktiboa sortu berri diren dimentsioei aplikatzen zaie.</translation>
+        <translation>Ezarri estiloa aktibo gisa. Estilo aktiboa sortu berri diren kotei aplikatzen zaie.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="374"/>
@@ -10864,7 +10499,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="432"/>
         <source>Active style that is applied when new dimension is created.</source>
-        <translation>Dimentsio berria sortzen denean aplikatzen den estilo aktiboa.</translation>
+        <translation>Kota berria sortzen denean aplikatzen den estilo aktiboa.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="445"/>
@@ -10904,7 +10539,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="415"/>
         <source>Name of style for this dimension entity</source>
-        <translation>Dimentsio-erakunde honen estiloaren izena</translation>
+        <translation>Kota-entitate honen estiloaren izena</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="470"/>
@@ -10930,12 +10565,12 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="145"/>
         <source>Rotation angle of dimension</source>
-        <translation>Dimentsioaren biraketa-angelua</translation>
+        <translation>Kotaren biraketa-angelua</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="66"/>
         <source>Ordinate</source>
-        <translation>Ordinate</translation>
+        <translation>Ordenatua</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="76"/>
@@ -10950,42 +10585,42 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="139"/>
         <source>Ordinate Dimension</source>
-        <translation>Koordenatuen dimentsioa</translation>
+        <translation>Kota ordenatua</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="152"/>
         <source>Linear Dimension</source>
-        <translation>Dimentsio lineala</translation>
+        <translation>Kota lineala</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="163"/>
         <source>Aligned Dimension</source>
-        <translation>Neurria</translation>
+        <translation>Kota lerrokatua</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="169"/>
         <source>Angular Dimension</source>
-        <translation>Dimentsio angeluarra</translation>
+        <translation>Kota angeluarra</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="175"/>
         <source>Arc Dimension</source>
-        <translation>Arkuaren dimentsioa</translation>
+        <translation>Arku-kota</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="181"/>
         <source>Diametric Dimension</source>
-        <translation>Dimentsio diametrikoa</translation>
+        <translation>Kota diametrikoa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="187"/>
         <source>Radial Dimension</source>
-        <translation>Dimentsio erradiala</translation>
+        <translation>Kota erradiala</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="210"/>
         <source>Pen</source>
-        <translation>Pen</translation>
+        <translation>Luma</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="411"/>
@@ -11006,17 +10641,17 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="465"/>
         <source>New Dimension Style Override - </source>
-        <translation>Dimentsio-estilo berria Override -</translation>
+        <translation>Kota-estiloaren gainidazketa berria - </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="515"/>
         <source>Edit Dimension Style Override - </source>
-        <translation>Editatu dimentsioaren estiloa Override -</translation>
+        <translation>Editatu kota-estiloaren gainidazketa - </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="527"/>
         <source>View Dimension Style - </source>
-        <translation>Ikusi dimentsioaren estiloa -</translation>
+        <translation>Ikusi kota-estiloa - </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.cpp" line="580"/>
@@ -11111,7 +10746,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="148"/>
         <source>Pen</source>
-        <translation>Pen</translation>
+        <translation>Luma</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="175"/>
@@ -11146,7 +10781,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="211"/>
         <source>Polyline Properties</source>
-        <translation>Polilerroa</translation>
+        <translation>Polilinearen propietateak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="217"/>
@@ -11187,10 +10822,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dialogs/entity/lc_dlg_entityproperties.cpp" line="259"/>
         <source>Hatch Properties</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Properties?</source>
-        <translation type="vanished">Propietateak?</translation>
     </message>
 </context>
 <context>
@@ -11547,7 +11178,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="113"/>
         <source>Polyline</source>
-        <translation>Polilerroa</translation>
+        <translation>Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="114"/>
@@ -11582,7 +11213,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="120"/>
         <source>Hatch</source>
-        <translation>Hatch</translation>
+        <translation>Marradura</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="121"/>
@@ -11592,37 +11223,37 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="122"/>
         <source>Dimension Linear</source>
-        <translation>Dimentsio lineala</translation>
+        <translation>Kota lineala</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="123"/>
         <source>Dimension Aligned</source>
-        <translation>Neurria lerrokatuta</translation>
+        <translation>Kota lerrokatua</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="124"/>
         <source>Dimension Diametric</source>
-        <translation>Dimentsio Diametrikoa</translation>
+        <translation>Kota diametrikoa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="125"/>
         <source>Dimension Radial</source>
-        <translation>Dimentsio erradiala</translation>
+        <translation>Kota erradiala</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="126"/>
         <source>Dimension Ordinate</source>
-        <translation>Neurri-antolamendua</translation>
+        <translation>Kota ordenatua</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="127"/>
         <source>Dimension Arc</source>
-        <translation>Dimentsio-arkua</translation>
+        <translation>Arku-kota</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="128"/>
         <source>Leader</source>
-        <translation>Liderra</translation>
+        <translation>Gida-lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="231"/>
@@ -11640,9 +11271,9 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <translation>OHARRA: menu-esleipenari ezikusi egingo zaio. &quot;Pan&quot;entzat gordeta dago.</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="240"/>
-        <source>NNOTE: Menu assignment will be ignored. It is reserved for &apos;Select Contour&apos;.</source>
-        <translation>NNOTE: Menu-esleipenari ezikusi egingo zaio. &quot;Hautatu Contour&quot;erako gordeta dago.</translation>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="242"/>
+        <source>NOTE: Menu assignment will be ignored. It is reserved for &apos;Select Contour&apos;.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="243"/>
@@ -11650,9 +11281,9 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <translation>OHARRA: Konbinazio hau testuinguruko menu lehenetsirako gordeta dago, eta ez du deirik egingo!</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="246"/>
-        <source>NOTE: This combination is reserved for Pan! Menu assignment will be ignored</source>
-        <translation>OHARRA: konbinazio hau Panentzat gordeta dago! Menu-esleipenari ezikusi egingo zaio</translation>
+        <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="248"/>
+        <source>NOTE: This combination is reserved for Pan! Menu assignment will be ignored.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_menu_assigner.cpp" line="251"/>
@@ -11713,10 +11344,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <translation>UCS xehetasunen zutabea</translation>
     </message>
     <message>
-        <source>If checked, type of grid for saved view will be shown</source>
-        <translation type="vanished">Hautatzen bada, gordetako ikuspegirako sareta mota erakutsiko da</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="88"/>
         <source>Grid Type icon column</source>
         <translation>Sareta Mota ikonoaren zutabea</translation>
@@ -11727,18 +11354,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <translation>Ikono-motaren zutabea</translation>
     </message>
     <message>
-        <source>If checked, the column with details of view&apos;s coordinate system will be show</source>
-        <translation type="vanished">Hautatzen bada, ikuspegiaren koordenatu-sistemaren xehetasunak dituen zutabea erakutsiko da</translation>
-    </message>
-    <message>
-        <source>Tooltip with view details for table items</source>
-        <translation type="vanished">Taulako elementuen ikuspegi-xehetasunen azalpen-testua</translation>
-    </message>
-    <message>
-        <source>If checked, the column with details of view&apos;s coordinate system will be show.</source>
-        <translation type="vanished">Hautatzen bada, ikuspegiaren koordenatu-sistemaren xehetasunak erakusten duen zutabea agertuko da.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="75"/>
         <source>If checked, the column with details of view&apos;s coordinate system will be shown.</source>
         <translation type="unfinished"></translation>
@@ -11746,7 +11361,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="85"/>
         <source>If checked, type of grid for saved view will be shown.</source>
-        <translation>Hautatzen bada, gordetako ikuspegiaren sare-mota erakutsiko da.</translation>
+        <translation>Hautatzen bada, gordetako ikuspegiaren sareta-mota erakutsiko da.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="55"/>
@@ -11779,10 +11394,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <translation>Aktibatzen bada, xehetasunak dituen zutabea azalduko da taulan.</translation>
     </message>
     <message>
-        <source>VIew Details column</source>
-        <translation type="vanished">Xehetasunen zutabea</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="141"/>
         <source>Operations</source>
         <translation>Eragiketak</translation>
@@ -11798,17 +11409,9 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>On double-click on table item</source>
-        <translation type="vanished">Egin klik bikoitza taula-elementuan</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="154"/>
         <source>Defines which action should be performed on double click on view item of the table.</source>
         <translation>Definitzen du taulako ikuspegi-elementuan egin klik bikoitz eginez gero zer ekintza egin behar den.</translation>
-    </message>
-    <message>
-        <source>Defines which action should be performed on double click on view item of the table. </source>
-        <translation type="vanished">Taulako elementuaren gainean klik bikoitza egitean zein ekintza egin behar den zehazten du.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="158"/>
@@ -11836,10 +11439,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <translation>Gaitzen bada, egin klik ikuspegi-mahaiko elementuan ikuspegia berrezartzeko. Bestela, ikuspegia esplizituki berrezarri beharko litzateke.</translation>
     </message>
     <message>
-        <source>Restore view on single click by table item</source>
-        <translation type="vanished">Leheneratu ikuspegia klik bakar batean taula-elementuan</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="95"/>
         <source>If show, tooltip with additional information about view will be shown for table item.</source>
         <translation>Erakutsiz gero, ikuspegiari buruzko informazio gehigarria emango da taulako elementuan.</translation>
@@ -11848,10 +11447,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="36"/>
         <source>If checked and during creation the view with entered name already exists, it will be updated by new position. Otherwise, unique name of new view will be required.</source>
         <translation>Egiaztatuta badago eta sortzean izena duen ikuspegia badago, posizio berriak eguneratuko du. Bestela, ikuspegi berriaren izen esklusiboa beharko da.</translation>
-    </message>
-    <message>
-        <source>If selected, confirmation dialog will be shown on removal of the view. Otherwise, view will be removed silently. </source>
-        <translation type="vanished">Hautatuta badago, berrespenaren elkarrizketa-koadroa erakutsiko da ikuspegia kentzean. Bestela, ikuspegia isilean kenduko da.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_dlgnamedviewslistoptions.ui" line="29"/>
@@ -11890,7 +11485,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.cpp" line="142"/>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.cpp" line="146"/>
         <source>New Dimension Style</source>
-        <translation>Dimentsio-estilo berria</translation>
+        <translation>Kota-estilo berria</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="20"/>
@@ -11900,42 +11495,42 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="30"/>
         <source>Defines which type of dimensions are controlled by this style.</source>
-        <translation>Estilo honek zein dimentsio mota kontrolatzen duen zehazten du.</translation>
+        <translation>Estilo honek zein kota mota kontrolatzen duen zehazten du.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="34"/>
         <source>All Dimensions</source>
-        <translation>Dimentsio guztiak</translation>
+        <translation>Kota guztiak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="39"/>
         <source>Linear Dimensions</source>
-        <translation>Dimentsio linealak</translation>
+        <translation>Kota linealak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="44"/>
         <source>Angular Dimensions</source>
-        <translation>Dimentsio angeluarrak</translation>
+        <translation>Kota angeluarrak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="49"/>
         <source>Radius Dimensions</source>
-        <translation>Erradioaren dimentsioak</translation>
+        <translation>Erradio-kotak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="54"/>
         <source>Diameter Dimensions</source>
-        <translation>Diametroaren neurriak</translation>
+        <translation>Diametro-kotak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="59"/>
         <source>Ordinate Dimensions</source>
-        <translation>Ordinatuko neurriak</translation>
+        <translation>Kota ordenatuak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="64"/>
         <source>Leader And Tolerances</source>
-        <translation>Liderra eta tolerantzia</translation>
+        <translation>Gida-lerroa eta perdoiak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="95"/>
@@ -11945,7 +11540,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="105"/>
         <source>Existing dimension style which new style is based on</source>
-        <translation>Existitzen den dimentsio-estiloa, estilo berrian oinarrituta dagoena</translation>
+        <translation>Estilo berria oinarritzen den lehendik dagoen kota-estiloa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="112"/>
@@ -11955,7 +11550,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.ui" line="128"/>
         <source>Name of new dimension style</source>
-        <translation>Dimentsio-estilo berriaren izena</translation>
+        <translation>Kota-estilo berriaren izena</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.cpp" line="142"/>
@@ -11965,7 +11560,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/lc_dlgnewdimstyle.cpp" line="146"/>
         <source>Provided name of dimension style (%1) is not unique! Please enter another one.</source>
-        <translation>Dimentsio-estiloaren izena (%1) ez da bakarra! Sartu beste bat.</translation>
+        <translation>Kota-estiloaren izena (%1) ez da bakarra! Sartu beste bat.</translation>
     </message>
 </context>
 <context>
@@ -12150,17 +11745,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     </message>
 </context>
 <context>
-    <name>LC_DlgParabola</name>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
-    </message>
-    <message>
-        <source>Parabola control points cannot be collinear</source>
-        <translation type="obsolete">Parabola kontrol-puntuak ezin dira paraleloak izan</translation>
-    </message>
-</context>
-<context>
     <name>LC_DlgPropertySheetWidgetOptions</name>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="14"/>
@@ -12285,7 +11869,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="138"/>
         <source>Active Pen</source>
-        <translation type="unfinished">Arkatza aktibo</translation>
+        <translation type="unfinished">Luma aktiboa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="145"/>
@@ -12573,13 +12157,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     </message>
 </context>
 <context>
-    <name>LC_DlgSplinePoints</name>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
-    </message>
-</context>
-<context>
     <name>LC_DlgTolerance</name>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="14"/>
@@ -12589,12 +12166,12 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="26"/>
         <source>Layer of dimension</source>
-        <translation>Dimentsioaren geruza</translation>
+        <translation>Kotaren geruza</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="45"/>
         <source>Pen attributes</source>
-        <translation>Pen atributuak</translation>
+        <translation>Lumaren atributuak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="58"/>
@@ -12614,7 +12191,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="127"/>
         <source>Stated Tolerance</source>
-        <translation>Estatuaren tolerantzia</translation>
+        <translation>Adierazitako perdoia</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.ui" line="133"/>
@@ -12640,7 +12217,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_tolerance.cpp" line="76"/>
         <source>Pen</source>
-        <translation>Pen</translation>
+        <translation>Luma</translation>
     </message>
 </context>
 <context>
@@ -12661,17 +12238,9 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <translation>Hautatuz gero, UCSri buruzko argibidea erakutsiko da taulako elementurako.</translation>
     </message>
     <message>
-        <source>Toolip with UCS details for table items</source>
-        <translation type="vanished">Toolip UCS xehetasunekin taulako elementuetarako</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="39"/>
         <source>Type icon column</source>
         <translation>Ikono-motaren zutabea</translation>
-    </message>
-    <message>
-        <source>If checked, column with details of UCS origin and angle will be shown in the table</source>
-        <translation type="vanished">Hautatzen bada, UCS jatorriaren eta angeluaren xehetasunak dituen zutabea azalduko da taulan</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="49"/>
@@ -12687,10 +12256,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="89"/>
         <source>Editing</source>
         <translation>Edizioa</translation>
-    </message>
-    <message>
-        <source>If selected, confirmation dialog will be shown on removal of the view. Otherwise, view will be removed silently. </source>
-        <translation type="vanished">Hautatuta badago, berrespenaren elkarrizketa-koadroa erakutsiko da ikuspegia kentzean. Bestela, ikuspegia isilean kenduko da.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="29"/>
@@ -12710,11 +12275,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="56"/>
         <source>If checked, the column with type of grid for UCS will be shown.</source>
-        <translation>Hautatzen bada, taulan UCS-ren sare-mota erakusten duen zutabea agertuko da.</translation>
-    </message>
-    <message>
-        <source>If selected, confirmation dialog will be shown on removal of the view. Otherwise, view will be removed silently.</source>
-        <translation type="vanished">Hautatzen bada, baieztapen-elkarrizketa bat erakutsiko da ikuspegia kentzean. Bestela, ikuspegia isil-isilik kentzen da.</translation>
+        <translation>Hautatzen bada, taulan UCS-ren sareta-mota erakusten duen zutabea agertuko da.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="98"/>
@@ -12782,26 +12343,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <translation>Definitzen du UES markaren keinu kopurua UES-a nabarmendu ahal izateko.</translation>
     </message>
     <message>
-        <source>Defines which action should be performed on double click on the item of the table. </source>
-        <translation type="vanished">Taulako elementuan klik bikoitza egitean zein ekintza egin behar den zehazten du.</translation>
-    </message>
-    <message>
-        <source>Restore UCS on single click by table item</source>
-        <translation type="vanished">Berrezarri UCS klik bakar batean taulako elementuaren arabera</translation>
-    </message>
-    <message>
-        <source>If checked, the column with icon for type of UCS will be shown in the table. </source>
-        <translation type="vanished">Aktibatzen bada, UCS motako ikonoa duen zutabea azalduko da taulan.</translation>
-    </message>
-    <message>
-        <source>If checked, the column with type of grid for UCS will be shown</source>
-        <translation type="vanished">Aktibatzen bada, UCSentzako sareta mota duen zutabea erakutsiko da</translation>
-    </message>
-    <message>
-        <source>Defines how drawing&apos;s view window should be adjusted after UCS is applied</source>
-        <translation type="vanished">Marrazkiaren ikuspegiaren leihoa nola doitu behar den definitzen du UCS aplikatu ondoren</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="197"/>
         <source>On double-click on table item</source>
         <translation>Egin klik bikoitza taula-elementuan</translation>
@@ -12857,10 +12398,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <translation>UCS nabarmentzea</translation>
     </message>
     <message>
-        <source>Defines delay between UCS marker blinks</source>
-        <translation type="vanished">UCS markatzailearen arteko atzerapena definitzen du</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="216"/>
         <source> ms</source>
         <translation>ms</translation>
@@ -12874,10 +12411,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="242"/>
         <source>Blink Delay:</source>
         <translation>Blink-en atzerapena:</translation>
-    </message>
-    <message>
-        <source>Defines amount of blinks of UCS marker for UCS highlighting</source>
-        <translation type="vanished">UCS markatzailearen keinu kopurua zehazten du UCS nabarmentzeko</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucslistoptions.ui" line="252"/>
@@ -12946,7 +12479,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.cpp" line="97"/>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.cpp" line="113"/>
         <source>Ortho</source>
-        <translation>Ortodontzia</translation>
+        <translation>Ortogonala</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_dlgucsproperties.cpp" line="100"/>
@@ -13268,48 +12801,30 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
 <context>
     <name>LC_DocumentsStorage</name>
     <message>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="113"/>
+        <source>The original legacy DXF is protected. Choose a different name for the recovered drawing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="121"/>
+        <source>LibreCAD cannot save &quot;%1&quot; in its own format. Choose a name to save the drawing as.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="148"/>
         <source>Unnamed</source>
         <translation>Izengabea</translation>
     </message>
-</context>
-<context>
-    <name>LC_DrawBoundingBoxOptions</name>
     <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="281"/>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="380"/>
+        <source>The original legacy DXF is protected. Save the recovered drawing to a different file.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Offset:</source>
-        <translation type="vanished">Desplazamendua:</translation>
-    </message>
-    <message>
-        <source>If checked, bounding box for the entire selection will be created. Otherwise, it will be created for individual entities. </source>
-        <translation type="vanished">Aktibatzen bada, hautapenaren koadroa sortuko da. Bestela, entitate indibidualentzat sortuko da.</translation>
-    </message>
-    <message>
-        <source>Selection As Group</source>
-        <translation type="vanished">Hautapena talde gisa</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">Hartu desplazamendua marrazkitik</translation>
-    </message>
-    <message>
-        <source>If selected, only corner points will be drawn for bounding box. Otherwise, edge lines will be drawn.</source>
-        <translation type="vanished">Hautatuta badago, ertz-puntuak bakarrik marraztuko dira muga-laukian. Bestela, ertz-lerroak marraztuko dira.</translation>
-    </message>
-    <message>
-        <source>Corner points only</source>
-        <translation type="vanished">Izkina-puntuak soilik</translation>
-    </message>
-    <message>
-        <source>If selected, bounding box is drawn as polyline</source>
-        <translation type="vanished">Hautatuta badago, muga-koadroa polimarra gisa marraztuko da</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">Polilerroa</translation>
+        <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="446"/>
+        <source>Skipped a backup that would replace the protected original legacy DXF.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -13337,7 +12852,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="42"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_filler.cpp" line="42"/>
@@ -13390,7 +12905,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="69"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="76"/>
@@ -13406,86 +12921,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/action_options/misc/lc_draw_bounding_box_options_widget.ui" line="93"/>
         <source>Pick offset from drawing</source>
         <translation type="unfinished">Hartu desplazamendua marrazkitik</translation>
-    </message>
-</context>
-<context>
-    <name>LC_DuplicateOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Vertical offset of duplicate from original entity</source>
-        <translation type="vanished">Jatorrizko entitatetik bikoiztutako desplazamendu bertikala</translation>
-    </message>
-    <message>
-        <source>Horizontal offset of duplicate from original entity</source>
-        <translation type="vanished">Jatorrizko entitatetik bikoiztutako desplazamendu horizontala</translation>
-    </message>
-    <message>
-        <source>Pick offset by X from drawing</source>
-        <translation type="vanished">Hartu desplazamendua X-en marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pen:</source>
-        <translation type="vanished">Pen:</translation>
-    </message>
-    <message>
-        <source>If checked, duplicate will be positioned in original&apos;s coordinates</source>
-        <translation type="vanished">Aktibatzen bada, bikoiztua jatorrizko koordenatuetan kokatuko da</translation>
-    </message>
-    <message>
-        <source>In Place</source>
-        <translation type="vanished">Leku batean</translation>
-    </message>
-    <message>
-        <source>Pick offset by Y from drawing</source>
-        <translation type="vanished">Hartu desplazamendua Yk marrazkitik</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="vanished">Geruza:</translation>
-    </message>
-    <message>
-        <source>Pen to apply to created duplicate</source>
-        <translation type="vanished">Sortutako bikoiztutakoari aplikatzekoa</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>pen</comment>
-        <translation type="vanished">Aktibo</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>pen</comment>
-        <translation type="vanished">Jatorrizkoa</translation>
-    </message>
-    <message>
-        <source>Original Resolved</source>
-        <comment>pen</comment>
-        <translation type="vanished">Jatorrizko ebazpena</translation>
-    </message>
-    <message>
-        <source>Layer to which duplicate should be placed</source>
-        <translation type="vanished">Bikoiztutako geruza jarri behar da</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <comment>layer</comment>
-        <translation type="vanished">Aktibo</translation>
-    </message>
-    <message>
-        <source>Original</source>
-        <comment>layer</comment>
-        <translation type="vanished">Jatorrizkoa</translation>
-    </message>
-    <message>
-        <source>Offset Y:</source>
-        <translation type="vanished">Y desplazamendua:</translation>
-    </message>
-    <message>
-        <source>Offset X:</source>
-        <translation type="vanished">X desplazamendua:</translation>
     </message>
 </context>
 <context>
@@ -13543,7 +12978,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="65"/>
         <source>Pen to apply to created duplicate</source>
-        <translation type="unfinished">Sortutako bikoiztutakoari aplikatzekoa</translation>
+        <translation type="unfinished">Sortutako bikoiztuari aplikatzeko luma</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_filler.cpp" line="77"/>
@@ -13600,7 +13035,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_widget.ui" line="69"/>
         <source>Pen to apply to created duplicate</source>
-        <translation type="unfinished">Sortutako bikoiztutakoari aplikatzekoa</translation>
+        <translation type="unfinished">Sortutako bikoiztuari aplikatzeko luma</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_widget.ui" line="73"/>
@@ -13643,7 +13078,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_widget.ui" line="157"/>
         <source>Pen:</source>
-        <translation type="unfinished">Pen:</translation>
+        <translation type="unfinished">Luma:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_widget.ui" line="164"/>
@@ -13664,69 +13099,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/action_options/modify/lc_duplicate_options_widget.ui" line="181"/>
         <source>Pick offset by Y from drawing</source>
         <translation type="unfinished">Hartu desplazamendua Yk marrazkitik</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Ellipse1PointOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Minor Radius:</source>
-        <translation type="vanished">Erradio txikia:</translation>
-    </message>
-    <message>
-        <source>Value of angle for major radius</source>
-        <translation type="vanished">Angeluaren balioa erradio nagusirako</translation>
-    </message>
-    <message>
-        <source>If checked, angle for major radius may be specified</source>
-        <translation type="vanished">Aktibatzen bada, erradioaren angelua zehaztu daiteke</translation>
-    </message>
-    <message>
-        <source>Base Angle:</source>
-        <translation type="vanished">Oinarrizko angelua:</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">Counterclockwise</translation>
-    </message>
-    <message>
-        <source>Pick major actions from drawing</source>
-        <translation type="vanished">Aukeratu marrazkiaren ekintza nagusiak</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>If checked, major radius angle is specified by mouse</source>
-        <translation type="vanished">Aktibatzen bada, erradioaren angelu nagusia saguak zehazten du</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Libre</translation>
-    </message>
-    <message>
-        <source>Length of major radius of ellipse</source>
-        <translation type="vanished">Elipsearen erradio handiaren luzera</translation>
-    </message>
-    <message>
-        <source>Pick minor radius from drawing</source>
-        <translation type="vanished">Aukeratu erradio txikia marrazkitik</translation>
-    </message>
-    <message>
-        <source>Major Radius:</source>
-        <translation type="vanished">Erradio nagusia:</translation>
-    </message>
-    <message>
-        <source>Length of minor radius of ellipse</source>
-        <translation type="vanished">Elipsearen erradio txikiko luzera</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">Erlojuaren noranzkoan</translation>
     </message>
 </context>
 <context>
@@ -13842,7 +13214,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1point_options_widget.ui" line="136"/>
         <source>Counterclockwise</source>
-        <translation type="unfinished">Counterclockwise</translation>
+        <translation type="unfinished">Erlojuaren orratzen aurkako noranzkoan</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1point_options_widget.ui" line="150"/>
@@ -13868,21 +13240,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/action_options/ellipse/lc_ellipse_1point_options_widget.ui" line="199"/>
         <source>Pick angle from drawing</source>
         <translation type="unfinished">Aukeratu angelua marrazkitik</translation>
-    </message>
-</context>
-<context>
-    <name>LC_EllipseArcOptions</name>
-    <message>
-        <source>Arc Options</source>
-        <translation type="vanished">Arku-aukerak</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">Erlojuaren noranzkoan</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">Counterclockwise</translation>
     </message>
 </context>
 <context>
@@ -13913,7 +13270,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/action_options/curve/lc_ellipse_arc_options_widget.ui" line="85"/>
         <source>Counterclockwise</source>
-        <translation type="unfinished">Counterclockwise</translation>
+        <translation type="unfinished">Erlojuaren orratzen aurkako noranzkoan</translation>
     </message>
 </context>
 <context>
@@ -13931,7 +13288,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_ellipse.ui" line="59"/>
         <source>Center (x):</source>
-        <translation>Zentrua (x):</translation>
+        <translation>Zentroa (x):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_ellipse.ui" line="81"/>
@@ -13946,7 +13303,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_ellipse.ui" line="119"/>
         <source>Center (y):</source>
-        <translation>Zentrua (y):</translation>
+        <translation>Zentroa (y):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_ellipse.ui" line="141"/>
@@ -14076,7 +13433,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="82"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="83"/>
@@ -14121,17 +13478,17 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="91"/>
         <source>Dimension Aligned</source>
-        <translation type="unfinished">Neurria lerrokatuta</translation>
+        <translation type="unfinished">Kota lerrokatua</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="92"/>
         <source>Dimension Linear</source>
-        <translation type="unfinished">Dimentsio lineala</translation>
+        <translation type="unfinished">Kota lineala</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="93"/>
         <source>Dimension Ordinate</source>
-        <translation type="unfinished">Neurri-antolamendua</translation>
+        <translation type="unfinished">Kota ordenatua</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="94"/>
@@ -14141,27 +13498,27 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="95"/>
         <source>Dimension Radial</source>
-        <translation type="unfinished">Dimentsio erradiala</translation>
+        <translation type="unfinished">Kota erradiala</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="96"/>
         <source>Dimension Diametric</source>
-        <translation type="unfinished">Dimentsio Diametrikoa</translation>
+        <translation type="unfinished">Kota diametrikoa</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="97"/>
         <source>Dimension Arc</source>
-        <translation type="unfinished">Dimentsio-arkua</translation>
+        <translation type="unfinished">Arku-kota</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="98"/>
         <source>Hatch</source>
-        <translation type="unfinished">Hatch</translation>
+        <translation type="unfinished">Marradura</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="99"/>
         <source>Leader</source>
-        <translation type="unfinished">Liderra</translation>
+        <translation type="unfinished">Gida-lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/components/utils/lc_entitymetauiutils.cpp" line="100"/>
@@ -14303,7 +13660,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="100"/>
-        <source>Strech selection</source>
+        <source>Stretch selection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -14420,11 +13777,16 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="245"/>
         <source>Line Width</source>
-        <translation type="unfinished">Marra-zabalera</translation>
+        <translation type="unfinished">Lerro-lodiera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.cpp" line="245"/>
         <source>Width of entity pen line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.h" line="330"/>
+        <source>Unavailable</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -14445,11 +13807,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
 <context>
     <name>LC_ExportToImageService</name>
     <message>
-        <location filename="../src/ui/dialogs/file/export/image/lc_exporttoimageservice.cpp" line="52"/>
-        <source>Exporting drawing...</source>
-        <translation>Marrazkia esportatzen...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/file/export/image/lc_exporttoimageservice.cpp" line="59"/>
         <source>Exported: %1</source>
         <translation>Esportatuta: %1</translation>
@@ -14458,6 +13815,25 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dialogs/file/export/image/lc_exporttoimageservice.cpp" line="62"/>
         <source>Export failed!</source>
         <translation>Huts egin du esportatzean!</translation>
+    </message>
+</context>
+<context>
+    <name>LC_HatchDensity</name>
+    <message numerus="yes">
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="87"/>
+        <source>%n hatch(es) exceed the hatch pattern limit and are shown as fills.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="95"/>
+        <source>R12 export: %n hatch(es) are too dense; their pattern is not written and they will look empty in the file.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -14746,7 +14122,7 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_hyperbola.ui" line="160"/>
         <source>Foci &amp; Point on Curve (Alternative Editing)</source>
-        <translation>Foci &amp; Point on Curve</translation>
+        <translation>Fokuak eta kurbako puntua (edizio alternatiboa)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_hyperbola.ui" line="166"/>
@@ -14772,30 +14148,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_hyperbola.ui" line="235"/>
         <source>Eccentricity:</source>
         <translation>Ekzentrikotasuna:</translation>
-    </message>
-    <message>
-        <source>Invalid hyperbola definition</source>
-        <translation type="vanished">Hiperbola definizio baliogabea</translation>
-    </message>
-    <message>
-        <source>Foci must be distinct</source>
-        <translation type="vanished">Focik desberdina izan behar du</translation>
-    </message>
-    <message>
-        <source>Invalid center coordinates</source>
-        <translation type="vanished">Zentruaren koordenatu baliogabeak</translation>
-    </message>
-    <message>
-        <source>Major radius must be positive</source>
-        <translation type="vanished">Erradio nagusia positiboa izan behar da</translation>
-    </message>
-    <message>
-        <source>Invalid rotation angle</source>
-        <translation type="vanished">Biraketaren angelu baliogabea</translation>
-    </message>
-    <message>
-        <source>Ratio or minor radius must be positive</source>
-        <translation type="vanished">Erradio txikia positiboa izan behar du</translation>
     </message>
 </context>
 <context>
@@ -14968,10 +14320,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <translation>Zabalera:</translation>
     </message>
     <message>
-        <source>Width of image</source>
-        <translation type="vanished">Irudiaren zabalera</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="138"/>
         <source>Pick width value from drawing</source>
         <translation>Hartu marrazteko zabaleraren balioa</translation>
@@ -14982,21 +14330,9 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <translation>Altuera:</translation>
     </message>
     <message>
-        <source>Height of image</source>
-        <translation type="vanished">Irudiaren altuera</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="219"/>
         <source>Pick height value from the drawing</source>
         <translation>Aukeratu marrazkiaren altuera-balioa</translation>
-    </message>
-    <message>
-        <source>Scale:</source>
-        <translation type="vanished">Eskala:</translation>
-    </message>
-    <message>
-        <source>Scaling factor</source>
-        <translation type="vanished">Eskalatze-faktorea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="77"/>
@@ -15008,10 +14344,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="152"/>
         <source>Angle:</source>
         <translation>Angelua:</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">Biratze-angelua</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_image.ui" line="198"/>
@@ -15043,22 +14375,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <source>Select an image file</source>
         <translation>Hautatu irudi-fitxategia</translation>
     </message>
-    <message>
-        <source>Size (px):</source>
-        <translation type="vanished">Tamaina (px):</translation>
-    </message>
-    <message>
-        <source>Size of image in pixels</source>
-        <translation type="vanished">Irudiaren tamaina (pixeletan)</translation>
-    </message>
-    <message>
-        <source>DPI</source>
-        <translation type="vanished">DPI</translation>
-    </message>
-    <message>
-        <source>Resolution (dots per inch)</source>
-        <translation type="vanished">Bereizmena (puntu hazbeteko)</translation>
-    </message>
 </context>
 <context>
     <name>LC_IndexedPropertiesProviderBase</name>
@@ -15071,21 +14387,6 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_indexed_propertiesprovider_base.h" line="132"/>
         <source>Y</source>
         <translation type="unfinished">Y</translation>
-    </message>
-</context>
-<context>
-    <name>LC_InfoDist2Options</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>If checked, the point will be always inside selected entity</source>
-        <translation type="vanished">Hautatzen bada, puntua beti egongo da hautatutako entitatearen barruan</translation>
-    </message>
-    <message>
-        <source>Snap On Entity</source>
-        <translation type="vanished">Atxikitu entitateari</translation>
     </message>
 </context>
 <context>
@@ -15374,7 +14675,7 @@ Eraikuntza-geruza baten edukia ez litzateke inprimatu behar.</translation>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layerdialog_ex.cpp" line="183"/>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layerdialog_ex.cpp" line="221"/>
         <source>Default Pen</source>
-        <translation>Arkatz lehenetsia</translation>
+        <translation>Luma lehenetsia</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layerdialog_ex.cpp" line="200"/>
@@ -15463,14 +14764,6 @@ Eraikuntza-geruza baten edukia ez litzateke inprimatu behar.</translation>
         <translation>Bereizlea geruzaren barne-izena izen hierarkikoetan zatitzeko erabiltzen da</translation>
     </message>
     <message>
-        <source>Layer Level Name Separator</source>
-        <translation type="vanished">Geruza-mailaren izena Bereizlea</translation>
-    </message>
-    <message>
-        <source>Secondary Layer Suffixes</source>
-        <translation type="vanished">Bigarren mailako geruza-buffixak</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="188"/>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="799"/>
         <source>Dimensional</source>
@@ -15501,10 +14794,6 @@ Eraikuntza-geruza baten edukia ez litzateke inprimatu behar.</translation>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="247"/>
         <source>Suffix of layer&apos;s name that defines that layer is for alternative position.</source>
         <translation>Geruzaren izenaren atzizkia, geruza ordezko posiziokoa dela definitzen duena.</translation>
-    </message>
-    <message>
-        <source>Duplicating Name</source>
-        <translation type="vanished">Izena bikoizten</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="61"/>
@@ -15647,17 +14936,9 @@ Eraikuntza-geruza baten edukia ez litzateke inprimatu behar.</translation>
         <translation>Hainbat koloreren ezarpenak</translation>
     </message>
     <message>
-        <source>Colors</source>
-        <translation type="vanished">Koloreak</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="470"/>
         <source>Background color for selected items in layers tree.</source>
         <translation>Atzeko planoaren kolorea geruzen zuhaitzean hautatutako elementuentzat.</translation>
-    </message>
-    <message>
-        <source>Color for separator lines in layers tree view</source>
-        <translation type="vanished">Marra bereizleen kolorea geruzen zuhaitz-ikuspegian</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="420"/>
@@ -15698,10 +14979,6 @@ Eraikuntza-geruza baten edukia ez litzateke inprimatu behar.</translation>
         <translation>Geruza birtualaren atzeko planoaren kolorea</translation>
     </message>
     <message>
-        <source>Threeview items separator grid</source>
-        <translation type="vanished">Hiru ikuspegiko elementuak sareta bereizlea</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="503"/>
         <source>Selected items background color</source>
         <translation>Hautatutako elementuen atzeko planoaren kolorea</translation>
@@ -15729,12 +15006,12 @@ Eraikuntza-geruza baten edukia ez litzateke inprimatu behar.</translation>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="599"/>
         <source>Pens that will be set for newly created layers of different types.</source>
-        <translation>Sortu berri diren geruza ezberdinetarako ezarritako arkatzak.</translation>
+        <translation>Mota desberdinetako geruza berrietarako ezarriko diren lumak.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.ui" line="602"/>
         <source>Default Pens</source>
-        <translation>Arkatz lehenetsiak</translation>
+        <translation>Luma lehenetsiak</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.cpp" line="68"/>
@@ -15755,10 +15032,6 @@ Eraikuntza-geruza baten edukia ez litzateke inprimatu behar.</translation>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.cpp" line="71"/>
         <source>Alternative Position Layer</source>
         <translation>Ordezko posizioko geruza</translation>
-    </message>
-    <message>
-        <source>grid</source>
-        <translation type="vanished">sareta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreeoptionsdialog.cpp" line="103"/>
@@ -15979,6 +15252,11 @@ Zehaztu beste balio bat.</translation>
         <translation>&amp;Hautatu geruzaren entitateak</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="774"/>
+        <source>Restore Model/Paper Space Entity Visibility...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="726"/>
         <source>&amp;Create Layer Copy</source>
         <translation>&amp;Sortu geruzaren kopia</translation>
@@ -16057,6 +15335,18 @@ Zehaztu beste balio bat.</translation>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="760"/>
         <source>&amp;Find And Remove Empty Layers</source>
         <translation>Bi&amp;latu eta kendu geruza hutsak</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1802"/>
+        <source>Make %1 individually invisible model/paper-space entities on layer &quot;%2&quot; visible?
+
+This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entities that were intentionally hidden.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1807"/>
+        <source>Restore Entity Visibility</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -16248,118 +15538,6 @@ Zehaztu beste balio bat.</translation>
     </message>
 </context>
 <context>
-    <name>LC_LineAngleRelOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>If checked, the length of line is defined by mouse position instead of setting</source>
-        <translation type="vanished">Aktibatzen bada, lerroaren luzera saguaren posizioak definitzen du ezarri ordez</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Libre</translation>
-    </message>
-    <message>
-        <source>Pick snap distance from drawing</source>
-        <translation type="vanished">Hartu distantzia bat marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Offset of tick snap point from intersection point</source>
-        <translation type="vanished">Ebakidura-puntutik puntu-puntu bateko puntu-puntuaren desplazamendua</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">Hartu luzera marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">Hartu desplazamendua marrazkitik</translation>
-    </message>
-    <message>
-        <source>If checked, original entity will be divided by intersection point.</source>
-        <translation type="vanished">Aktibatzen bada, jatorrizko entitatea ebaki-puntuaren bidez zatituko da.</translation>
-    </message>
-    <message>
-        <source>Divide</source>
-        <translation type="vanished">Zatitu</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Desplazamendua:</translation>
-    </message>
-    <message>
-        <source>Distance of intersection point from specified line snap point</source>
-        <translation type="vanished">Ebakidura-puntuaren distantzia zehaztutako lerroaren atxikitzeko puntutik</translation>
-    </message>
-    <message>
-        <source>Defines which part of created line will be snapped to intersection point</source>
-        <translation type="vanished">Sortutako lerroaren zein zati moztuko den ebakitzeko puntura</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">Hasi</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">Erdialdean</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">Amaiera</translation>
-    </message>
-    <message>
-        <source>Tick Snap:</source>
-        <translation type="vanished">Markatu angeluetan:</translation>
-    </message>
-    <message>
-        <source>Line Snap:</source>
-        <translation type="vanished">Atxikitze-lerroa:</translation>
-    </message>
-    <message>
-        <source>Length of line</source>
-        <translation type="vanished">Lerroaren luzera</translation>
-    </message>
-    <message>
-        <source>If checked, angle is relative to angle of selected entity</source>
-        <translation type="vanished">Aktibatzen bada, angelua hautatutako entitatearen angeluarekiko erlatiboa da</translation>
-    </message>
-    <message>
-        <source>Rel</source>
-        <translation type="vanished">Rel</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Luzera:</translation>
-    </message>
-    <message>
-        <source>Snap point for position of intersection point between created line and source entity (within original line)</source>
-        <translation type="vanished">Sortutako lerroaren eta iturburuaren arteko ebakidura-puntuaren posizioa (jatorrizko lerroan)</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <comment>linesnap</comment>
-        <translation type="vanished">Libre</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Snap Distance:</source>
-        <translation type="vanished">Atxikitze distantzia:</translation>
-    </message>
-    <message>
-        <source>Angle of line</source>
-        <translation type="vanished">Lerroaren angelua</translation>
-    </message>
-</context>
-<context>
     <name>LC_LineAngleRelOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="32"/>
@@ -16437,7 +15615,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
         <source>Snap Distance</source>
-        <translation type="unfinished">Atxikitu distantzia</translation>
+        <translation type="unfinished">Atxikitu distantzian</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="95"/>
@@ -16447,7 +15625,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="95"/>
         <source>Defines which part of created line will be snapped to intersection point</source>
-        <translation type="unfinished">Sortutako lerroaren zein zati moztuko den ebakitzeko puntura</translation>
+        <translation type="unfinished">Sortutako lerroaren zein zati atxikiko den ebakidura-puntura zehazten du</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="102"/>
@@ -16457,7 +15635,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="102"/>
         <source>Offset of tick snap point from intersection point</source>
-        <translation type="unfinished">Ebakidura-puntutik puntu-puntu bateko puntu-puntuaren desplazamendua</translation>
+        <translation type="unfinished">Markaren atxikitze-puntuaren desplazamendua ebakidura-puntutik</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="108"/>
@@ -16574,12 +15752,12 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="212"/>
         <source>Pick snap distance from drawing</source>
-        <translation type="unfinished">Hartu distantzia bat marrazkitik</translation>
+        <translation type="unfinished">Hartu atxikitze-distantzia marrazkitik</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="226"/>
         <source>Tick Snap:</source>
-        <translation type="unfinished">Markatu angeluetan:</translation>
+        <translation type="unfinished">Markaren atxikitzea:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="233"/>
@@ -16589,12 +15767,12 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="265"/>
         <source>Offset of tick snap point from intersection point</source>
-        <translation type="unfinished">Ebakidura-puntutik puntu-puntu bateko puntu-puntuaren desplazamendua</translation>
+        <translation type="unfinished">Markaren atxikitze-puntuaren desplazamendua ebakidura-puntutik</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="272"/>
         <source>Defines which part of created line will be snapped to intersection point</source>
-        <translation type="unfinished">Sortutako lerroaren zein zati moztuko den ebakitzeko puntura</translation>
+        <translation type="unfinished">Sortutako lerroaren zein zati atxikiko den ebakidura-puntura zehazten du</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_widget.ui" line="294"/>
@@ -16669,93 +15847,6 @@ Zehaztu beste balio bat.</translation>
     </message>
 </context>
 <context>
-    <name>LC_LineFromPointToLineOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Size:</source>
-        <translation type="vanished">Tamaina:</translation>
-    </message>
-    <message>
-        <source>End offset:</source>
-        <translation type="vanished">Desplazamendua:</translation>
-    </message>
-    <message>
-        <source>Offset for created line from intersection point</source>
-        <translation type="vanished">Sortutako lerroa ebakitze-puntutik</translation>
-    </message>
-    <message>
-        <source>Snap point for created line</source>
-        <translation type="vanished">Sortutako lerroaren atxikitze-puntua</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">Hasi</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">Erdialdean</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">Amaiera</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Luzera:</translation>
-    </message>
-    <message>
-        <source>Fixed length of created line</source>
-        <translation type="vanished">Sortutako lerroaren luzera finkoa</translation>
-    </message>
-    <message>
-        <source>Snap:</source>
-        <translation type="vanished">Atxikitu:</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">Hartu luzera marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">Hartu desplazamendua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Defines whether created line should be created to intersection point or should have fixed length</source>
-        <translation type="vanished">Sortutako lerroa ebakitzeko edo luzera finkoa izateko sortu behar den zehazten du</translation>
-    </message>
-    <message>
-        <source>To Intersection</source>
-        <translation type="vanished">Intersekziora</translation>
-    </message>
-    <message>
-        <source>Fixed Length</source>
-        <translation type="vanished">Luzera finkoa</translation>
-    </message>
-    <message>
-        <source>If checked, created line will be orthogonal to selected line</source>
-        <translation type="vanished">Hautatzen bada, sortutako lerroa ortogonala izango da hautatutako lerroarentzat</translation>
-    </message>
-    <message>
-        <source>Orthogonal</source>
-        <translation type="vanished">Ortogonala</translation>
-    </message>
-    <message>
-        <source>Angle between original line and created one</source>
-        <translation type="vanished">Jatorrizko lerroaren eta sortutakoaren arteko angelua</translation>
-    </message>
-</context>
-<context>
     <name>LC_LineFromPointToLineOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="34"/>
@@ -16780,7 +15871,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="48"/>
         <source>To Intersection</source>
-        <translation type="unfinished">Intersekziora</translation>
+        <translation type="unfinished">Ebakidurara</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="49"/>
@@ -16805,7 +15896,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="66"/>
         <source>Offset for created line from intersection point</source>
-        <translation type="unfinished">Sortutako lerroa ebakitze-puntutik</translation>
+        <translation type="unfinished">Sortutako lerroaren desplazamendua ebakidura-puntutik</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_filler.cpp" line="73"/>
@@ -16913,7 +16004,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="259"/>
         <source>Offset for created line from intersection point</source>
-        <translation type="unfinished">Sortutako lerroa ebakitze-puntutik</translation>
+        <translation type="unfinished">Sortutako lerroaren desplazamendua ebakidura-puntutik</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="266"/>
@@ -16933,7 +16024,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="322"/>
         <source>To Intersection</source>
-        <translation type="unfinished">Intersekziora</translation>
+        <translation type="unfinished">Ebakidurara</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_from_point_to_line_options_widget.ui" line="327"/>
@@ -17014,7 +16105,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="63"/>
         <source>Distance from snap point</source>
-        <translation type="unfinished">Distantzia momentutik</translation>
+        <translation type="unfinished">Distantzia atxikitze-puntutik</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_filler.cpp" line="80"/>
@@ -17065,7 +16156,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="61"/>
         <source>Gap Snap:</source>
-        <translation type="unfinished">Markatu tarteetan:</translation>
+        <translation type="unfinished">Tartearen atxikitzea:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="68"/>
@@ -17124,7 +16215,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="177"/>
         <source>Distance from snap point</source>
-        <translation type="unfinished">Distantzia momentutik</translation>
+        <translation type="unfinished">Distantzia atxikitze-puntutik</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="184"/>
@@ -17134,82 +16225,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_gap_options_widget.ui" line="191"/>
         <source>Pick snap distance from drawing</source>
-        <translation type="unfinished">Hartu distantzia bat marrazkitik</translation>
-    </message>
-</context>
-<context>
-    <name>LC_LineJoinOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>If checked, polyline will be created instead of individual lines</source>
-        <translation type="vanished">Hautatzen bada, polilerroa sortuko da lerro indibidualen ordez</translation>
-    </message>
-    <message>
-        <source>Create Polyline</source>
-        <translation type="vanished">Sortu polilerroa</translation>
-    </message>
-    <message>
-        <source>Policy for the line was selected second</source>
-        <translation type="vanished">Lerroko politika bigarren hautatu da</translation>
-    </message>
-    <message>
-        <source>Extend/Trim</source>
-        <translation type="vanished">Zabaldu/Trim</translation>
-    </message>
-    <message>
-        <source>Add segment</source>
-        <translation type="vanished">Gehitu segmentua</translation>
-    </message>
-    <message>
-        <source>No change</source>
-        <translation type="vanished">Aldaketarik ez</translation>
-    </message>
-    <message>
-        <source>Line 1:</source>
-        <translation type="vanished">1. lerroa:</translation>
-    </message>
-    <message>
-        <source>Line 2:</source>
-        <translation type="vanished">2. lerroa:</translation>
-    </message>
-    <message>
-        <source>Policy for joining line that was selected first</source>
-        <translation type="vanished">Hautatutako lerroa elkartzeko politika</translation>
-    </message>
-    <message>
-        <source>Defines how pen should be applied to created entities</source>
-        <translation type="vanished">Sortutako entitateei luma nola aplikatu behar zaien definitzen du</translation>
-    </message>
-    <message>
-        <source>Active Pen</source>
-        <translation type="vanished">Arkatza aktibo</translation>
-    </message>
-    <message>
-        <source>Line 1</source>
-        <translation type="vanished">1. lerroa</translation>
-    </message>
-    <message>
-        <source>Line 2</source>
-        <translation type="vanished">2. linea</translation>
-    </message>
-    <message>
-        <source>Both lines</source>
-        <translation type="vanished">Bi lerroak</translation>
-    </message>
-    <message>
-        <source>Attributes:</source>
-        <translation type="vanished">Atributuak:</translation>
-    </message>
-    <message>
-        <source>If checked, original lines will be removed</source>
-        <translation type="vanished">Hautatzen bada, jatorrizko lerroak kenduko dira</translation>
-    </message>
-    <message>
-        <source>Remove originals</source>
-        <translation type="vanished">Kendu jatorrizkoak</translation>
+        <translation type="unfinished">Hartu atxikitze-distantzia marrazkitik</translation>
     </message>
 </context>
 <context>
@@ -17217,7 +16233,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="35"/>
         <source>Extend/Trim</source>
-        <translation type="unfinished">Zabaldu/Trim</translation>
+        <translation type="unfinished">Luzatu/Moztu</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="36"/>
@@ -17254,7 +16270,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="58"/>
         <source>Active Pen</source>
-        <translation type="unfinished">Arkatza aktibo</translation>
+        <translation type="unfinished">Luma aktiboa</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="61"/>
@@ -17274,12 +16290,12 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="78"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="78"/>
         <source>If checked, polyline will be created instead of individual lines</source>
-        <translation type="unfinished">Hautatzen bada, polilerroa sortuko da lerro indibidualen ordez</translation>
+        <translation type="unfinished">Hautatzen bada, polilinea sortuko da lerro indibidualen ordez</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_filler.cpp" line="89"/>
@@ -17302,12 +16318,12 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="38"/>
         <source>If checked, polyline will be created instead of individual lines</source>
-        <translation type="unfinished">Hautatzen bada, polilerroa sortuko da lerro indibidualen ordez</translation>
+        <translation type="unfinished">Hautatzen bada, polilinea sortuko da lerro indibidualen ordez</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="41"/>
         <source>Create Polyline</source>
-        <translation type="unfinished">Sortu polilerroa</translation>
+        <translation type="unfinished">Sortu polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="66"/>
@@ -17318,7 +16334,7 @@ Zehaztu beste balio bat.</translation>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="70"/>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="124"/>
         <source>Extend/Trim</source>
-        <translation type="unfinished">Zabaldu/Trim</translation>
+        <translation type="unfinished">Luzatu/Moztu</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="75"/>
@@ -17355,7 +16371,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="164"/>
         <source>Active Pen</source>
-        <translation type="unfinished">Arkatza aktibo</translation>
+        <translation type="unfinished">Luma aktiboa</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_line_join_options_widget.ui" line="169"/>
@@ -17594,85 +16610,6 @@ Zehaztu beste balio bat.</translation>
         <location filename="../src/ui/action_options/line/lc_line_parallel_through_options_widget.ui" line="121"/>
         <source>Within</source>
         <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>LC_LinePointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Controls how points on the edges (start/end points) should be created.</source>
-        <translation type="vanished">Ertzetako puntuak nola sortu behar diren kontrolatzen du.</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation type="vanished">Bat ere ez</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">Biak</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">Hasi</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">Amaiera</translation>
-    </message>
-    <message>
-        <source>Pick distance from drawing</source>
-        <translation type="vanished">Hartu distantzia marrazkitik</translation>
-    </message>
-    <message>
-        <source>Number of points to create</source>
-        <translation type="vanished">Puntu kopurua sortzeko</translation>
-    </message>
-    <message>
-        <source>Edge Points:</source>
-        <translation type="vanished">Ertzaren puntuak:</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Specifies whether all points should fit between start/end points of line or whether the length of line is calculated based on number of points and distance between points.</source>
-        <translation type="vanished">Puntu guztiak lerroaren hasierako/amaierako puntuen artean edo lerroaren luzera puntuen eta puntuen arteko distantziaren arabera kalkulatzen den zehazten du.</translation>
-    </message>
-    <message>
-        <source>Fit Line</source>
-        <translation type="vanished">Doitu lerroa</translation>
-    </message>
-    <message>
-        <source>Distance between points.</source>
-        <translation type="vanished">Puntuen arteko distantzia.</translation>
-    </message>
-    <message>
-        <source>If checked, line of points will be drawn with specified angle</source>
-        <translation type="vanished">Aktibatzen bada, puntu-lerroa angelu zehatz batekin marraztuko da</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Number of points:</source>
-        <translation type="vanished">Puntu kopurua:</translation>
-    </message>
-    <message>
-        <source>If checked, fixed specified distance between points will be used. Otherwise, distance will be calculated.</source>
-        <translation type="vanished">Hautatzen bada, puntuen arteko distantzia zehaztua erabiliko da. Bestela, distantzia kalkulatuko da.</translation>
-    </message>
-    <message>
-        <source>Fixed Distance</source>
-        <translation type="vanished">Distantzia finkoa</translation>
-    </message>
-    <message>
-        <source>Angle of line</source>
-        <translation type="vanished">Lerroaren angelua</translation>
     </message>
 </context>
 <context>
@@ -18140,12 +17077,12 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="64"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="65"/>
         <source>Creates polyline from line segments</source>
-        <translation type="unfinished">Lerro-segmentuetatik polilerroa sortzen du</translation>
+        <translation type="unfinished">Lerro-segmentuetatik polilinea sortzen du</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_filler.cpp" line="72"/>
@@ -18275,12 +17212,12 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="321"/>
         <source>Creates polyline from line segments</source>
-        <translation type="unfinished">Lerro-segmentuetatik polilerroa sortzen du</translation>
+        <translation type="unfinished">Lerro-segmentuetatik polilinea sortzen du</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="324"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_line_snake_options_widget.ui" line="331"/>
@@ -18646,7 +17583,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="57"/>
         <source>Line Width</source>
-        <translation type="unfinished">Marra-zabalera</translation>
+        <translation type="unfinished">Lerro-lodiera</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_base.h" line="57"/>
@@ -18745,7 +17682,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="54"/>
         <source>Area</source>
-        <translation type="unfinished">Area</translation>
+        <translation type="unfinished">Azalera</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_circle.cpp" line="54"/>
@@ -18758,7 +17695,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="29"/>
         <source>Dimension Aligned</source>
-        <translation type="unfinished">Neurria lerrokatuta</translation>
+        <translation type="unfinished">Kota lerrokatua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimaligned.cpp" line="35"/>
@@ -18854,7 +17791,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="29"/>
         <source>Dimension Arc</source>
-        <translation type="unfinished">Dimentsio-arkua</translation>
+        <translation type="unfinished">Arku-kota</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="34"/>
@@ -18962,11 +17899,6 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
         <source>Center mark</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
-        <source>Specified type of center mark on dimension (DIMCEN variable)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19200,11 +18132,6 @@ Zehaztu beste balio bat.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="332"/>
-        <source>Specifies the color of the dimension of the text (DIMCLRT variable)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="336"/>
         <source>Text height</source>
         <translation type="unfinished"></translation>
@@ -19240,11 +18167,6 @@ Zehaztu beste balio bat.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="353"/>
-        <source>Specified horizontal dimension text position (DIMJUST variable)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="354"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="365"/>
         <source>Centered</source>
@@ -19273,11 +18195,6 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="364"/>
         <source>Text pos vert</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="364"/>
-        <source>Specified vertical dimension text position (DIMTAD variable)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19346,19 +18263,9 @@ Zehaztu beste balio bat.</translation>
         <translation type="unfinished">Arku luzeraren ikurra</translation>
     </message>
     <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="397"/>
-        <source>Specifies placement of the arch length dimension symbol (DIMARCSYM variable)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="398"/>
-        <source>Preceeding dimension text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="399"/>
         <source>Above dimension text</source>
-        <translation type="unfinished">Dimentsioaren gainetik</translation>
+        <translation type="unfinished">Kotaren testuaren gainetik</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="400"/>
@@ -19399,11 +18306,6 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="433"/>
         <source>Text override</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="433"/>
-        <source>Specified the text string of dimension (overrides Measurement string)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -19482,8 +18384,43 @@ Zehaztu beste balio bat.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="210"/>
+        <source>Specifies type of center mark on dimension (DIMCEN variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="332"/>
+        <source>Specifies the color of the dimension text (DIMCLRT variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="353"/>
+        <source>Specifies horizontal dimension text position (DIMJUST variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="364"/>
+        <source>Specifies vertical dimension text position (DIMTAD variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="397"/>
+        <source>Specifies placement of the arc length dimension symbol (DIMARCSYM variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="398"/>
+        <source>Preceding dimension text</source>
+        <translation type="unfinished">Kotaren testuaren aurretik</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="433"/>
+        <source>Specifies the text string of dimension (overrides Measurement string)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="507"/>
-        <source>Place bettween if has room</source>
+        <source>Place between if has room</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20125,7 +19062,7 @@ Zehaztu beste balio bat.</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="966"/>
-        <source>Sets suppression of zero inches for alterate units tolerance values in dimension (DIMALTTZ variable)</source>
+        <source>Sets suppression of zero inches for alternate units tolerance values in dimension (DIMALTTZ variable)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -20134,7 +19071,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimdiametric.cpp" line="29"/>
         <source>Dimension Diametric</source>
-        <translation type="unfinished">Dimentsio Diametrikoa</translation>
+        <translation type="unfinished">Kota diametrikoa</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimdiametric.cpp" line="34"/>
@@ -20162,7 +19099,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="30"/>
         <source>Dimension Linear</source>
-        <translation type="unfinished">Dimentsio lineala</translation>
+        <translation type="unfinished">Kota lineala</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="36"/>
@@ -20256,12 +19193,12 @@ Zehaztu beste balio bat.</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
-        <source>Obligue</source>
-        <translation type="unfinished"></translation>
+        <source>Oblique</source>
+        <translation type="unfinished">Zeiharra</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
-        <source>Dimension obligue angle</source>
+        <source>Dimension oblique angle</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -20270,7 +19207,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="29"/>
         <source>Dimension Ordinate</source>
-        <translation type="unfinished">Neurri-antolamendua</translation>
+        <translation type="unfinished">Kota ordenatua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="35"/>
@@ -20295,7 +19232,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="43"/>
         <source>Ordinate</source>
-        <translation type="unfinished">Ordinate</translation>
+        <translation type="unfinished">Ordenatua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="43"/>
@@ -20379,7 +19316,7 @@ Zehaztu beste balio bat.</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="71"/>
-        <source>Andle of horizontal direction for this dimension</source>
+        <source>Angle of horizontal direction for this dimension</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -20388,7 +19325,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimradial.cpp" line="29"/>
         <source>Dimension Radial</source>
-        <translation type="unfinished">Dimentsio erradiala</translation>
+        <translation type="unfinished">Kota erradiala</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimradial.cpp" line="34"/>
@@ -20493,7 +19430,7 @@ Zehaztu beste balio bat.</translation>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="61"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="61"/>
         <source>Area</source>
-        <translation type="unfinished">Area</translation>
+        <translation type="unfinished">Azalera</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="65"/>
@@ -20581,7 +19518,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="29"/>
         <source>Hatch</source>
-        <translation type="unfinished">Hatch</translation>
+        <translation type="unfinished">Marradura</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="34"/>
@@ -20675,6 +19612,11 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="47"/>
         <source>Focus 2 X</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="43"/>
+        <source>Y coordinate for first focus point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20813,7 +19755,7 @@ Zehaztu beste balio bat.</translation>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="102"/>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="102"/>
         <source>Area</source>
-        <translation type="unfinished">Area</translation>
+        <translation type="unfinished">Azalera</translation>
     </message>
 </context>
 <context>
@@ -21037,7 +19979,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_leader.cpp" line="29"/>
         <source>Leader</source>
-        <translation type="unfinished">Liderra</translation>
+        <translation type="unfinished">Gida-lerroa</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_leader.cpp" line="33"/>
@@ -21222,7 +20164,7 @@ Zehaztu beste balio bat.</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="47"/>
-        <source>Name of the text style)</source>
+        <source>Name of the text style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -21273,7 +20215,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="65"/>
         <source>Center</source>
-        <translation type="unfinished">Zentratu</translation>
+        <translation type="unfinished">Zentratuta</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="66"/>
@@ -21475,7 +20417,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="29"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="33"/>
@@ -21588,7 +20530,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="35"/>
         <source>Degree</source>
-        <translation type="unfinished">Graduatzailea</translation>
+        <translation type="unfinished">Gradua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="35"/>
@@ -21818,7 +20760,7 @@ Zehaztu beste balio bat.</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="62"/>
-        <source>Name of the text style)</source>
+        <source>Name of the text style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -21839,7 +20781,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="68"/>
         <source>Center</source>
-        <translation type="unfinished">Zentratu</translation>
+        <translation type="unfinished">Zentratuta</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="69"/>
@@ -21875,7 +20817,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="78"/>
         <source>Baseline</source>
-        <translation type="unfinished">Baseline</translation>
+        <translation type="unfinished">Oinarri-lerroa</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="79"/>
@@ -21922,433 +20864,6 @@ Zehaztu beste balio bat.</translation>
     </message>
 </context>
 <context>
-    <name>LC_MenuFactory</name>
-    <message>
-        <source>&amp;Help</source>
-        <translation type="vanished">&amp;Laguntza</translation>
-    </message>
-    <message>
-        <source>On&amp;line Docs</source>
-        <translation type="vanished">Lineako dokumentazioa</translation>
-    </message>
-    <message>
-        <source>&amp;Wiki</source>
-        <translation type="vanished">&amp;Wiki</translation>
-    </message>
-    <message>
-        <source>User&apos;s &amp;Manual</source>
-        <translation type="vanished">Erabiltzailearen &amp;eskuzkoa</translation>
-    </message>
-    <message>
-        <source>&amp;Commands</source>
-        <translation type="vanished">&amp;Komandoak</translation>
-    </message>
-    <message>
-        <source>&amp;Style Sheets</source>
-        <translation type="vanished">Orri &amp; soilak</translation>
-    </message>
-    <message>
-        <source>Wid&amp;gets</source>
-        <translation type="vanished">Wid &amp;gets</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation type="vanished">Honi buruz</translation>
-    </message>
-    <message>
-        <source>&amp;Forum</source>
-        <translation type="vanished">&amp;Forum</translation>
-    </message>
-    <message>
-        <source>Zulip &amp;Chat</source>
-        <translation type="vanished">Zulip txata</translation>
-    </message>
-    <message>
-        <source>&amp;Submit Error</source>
-        <translation type="vanished">&amp;Submit errorea</translation>
-    </message>
-    <message>
-        <source>&amp;Request Feature</source>
-        <translation type="vanished">&amp;Eskatu ezaugarria</translation>
-    </message>
-    <message>
-        <source>&amp;Releases Page</source>
-        <translation type="vanished">Orria</translation>
-    </message>
-    <message>
-        <source>&amp;Donate</source>
-        <translation type="vanished">&amp;Donate</translation>
-    </message>
-    <message>
-        <source>&amp;Line</source>
-        <translation type="vanished">&amp;Linea</translation>
-    </message>
-    <message>
-        <source>Poin&amp;t</source>
-        <translation type="vanished">Poin&amp;t</translation>
-    </message>
-    <message>
-        <source>&amp;Circle</source>
-        <translation type="vanished">&amp;Circle</translation>
-    </message>
-    <message>
-        <source>&amp;Arc</source>
-        <translation type="vanished">&amp; Arkua</translation>
-    </message>
-    <message>
-        <source>Poly&amp;gon</source>
-        <translation type="vanished">Poly&amp;gon</translation>
-    </message>
-    <message>
-        <source>Splin&amp;e</source>
-        <translation type="vanished">Splin &amp;e</translation>
-    </message>
-    <message>
-        <source>Ellip&amp;se</source>
-        <translation type="vanished">Ellip &amp;se</translation>
-    </message>
-    <message>
-        <source>&amp;Polyline</source>
-        <translation type="vanished">&amp;Polyline</translation>
-    </message>
-    <message>
-        <source>&amp;Other</source>
-        <translation type="vanished">&amp; Bestelakoak</translation>
-    </message>
-    <message>
-        <source>&amp;Draw</source>
-        <translation type="vanished">&amp;Draw</translation>
-    </message>
-    <message>
-        <source>&amp;Ellipse</source>
-        <translation type="vanished">&amp; Elipsea</translation>
-    </message>
-    <message>
-        <source>Ot&amp;her</source>
-        <translation type="vanished">Ot&amp;her</translation>
-    </message>
-    <message>
-        <source>&amp;Modify</source>
-        <translation type="vanished">&amp;Aldatu</translation>
-    </message>
-    <message>
-        <source>&amp;Order</source>
-        <translation type="vanished">&amp;Order</translation>
-    </message>
-    <message>
-        <source>&amp;Dimensions</source>
-        <translation type="vanished">&amp;Dimensions</translation>
-    </message>
-    <message>
-        <source>&amp;Info</source>
-        <translation type="vanished">&amp;Info</translation>
-    </message>
-    <message>
-        <source>&amp;Tools</source>
-        <translation type="vanished">Tresnak</translation>
-    </message>
-    <message>
-        <source>&amp;Select</source>
-        <translation type="vanished">&amp;Hautatu</translation>
-    </message>
-    <message>
-        <source>Dime&amp;nsion</source>
-        <translation type="vanished">Dime &amp;nsion</translation>
-    </message>
-    <message>
-        <source>&amp;File</source>
-        <translation type="vanished">&amp;Fitxategia</translation>
-    </message>
-    <message>
-        <source>Recent Files</source>
-        <translation type="vanished">Azken fitxategiak</translation>
-    </message>
-    <message>
-        <source>Import</source>
-        <translation type="vanished">Inportatu</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <translation type="vanished">Esportatu</translation>
-    </message>
-    <message>
-        <source>&amp;Options</source>
-        <translation type="vanished">&amp;Aukerak</translation>
-    </message>
-    <message>
-        <source>&amp;Edit</source>
-        <translation type="vanished">&amp;Editatu</translation>
-    </message>
-    <message>
-        <source>&amp;View</source>
-        <translation type="vanished">&amp;Ikusi</translation>
-    </message>
-    <message>
-        <source>&amp;Views Restore</source>
-        <translation type="vanished">Berrezarri &amp; ikuspegiak</translation>
-    </message>
-    <message>
-        <source>Pl&amp;ugins</source>
-        <translation type="vanished">Pl&amp;ugins</translation>
-    </message>
-    <message>
-        <source>&amp;Workspace</source>
-        <translation type="vanished">&amp;Lan-lekua</translation>
-    </message>
-    <message>
-        <source>Dock Areas</source>
-        <translation type="vanished">Atrakagarriko areak</translation>
-    </message>
-    <message>
-        <source>CAD Wid&amp;gets</source>
-        <translation type="vanished">CAD Wid &amp;gets</translation>
-    </message>
-    <message>
-        <source>&amp;Drawings</source>
-        <translation type="vanished">&amp;Drawings</translation>
-    </message>
-    <message>
-        <source>Context</source>
-        <translation type="vanished">Testuingurua</translation>
-    </message>
-    <message>
-        <source>Toolbars</source>
-        <translation type="vanished">Tresna-barrak</translation>
-    </message>
-    <message>
-        <source>Widgets</source>
-        <translation type="vanished">Trepetak</translation>
-    </message>
-    <message>
-        <source>CAD Widgets</source>
-        <translation type="vanished">CAD trepetak</translation>
-    </message>
-    <message>
-        <source>CAD Toolbars</source>
-        <translation type="vanished">CAD tresna-barrak</translation>
-    </message>
-    <message>
-        <source>Select</source>
-        <translation type="vanished">Hautatu</translation>
-    </message>
-    <message>
-        <source>Recent</source>
-        <translation type="vanished">Oraintsukoa</translation>
-    </message>
-    <message>
-        <source>Modify</source>
-        <translation type="vanished">Aldatu</translation>
-    </message>
-    <message>
-        <source>Modify More</source>
-        <translation type="vanished">Aldatu gehiago</translation>
-    </message>
-    <message>
-        <source>Draw</source>
-        <translation type="vanished">Marraztu</translation>
-    </message>
-    <message>
-        <source>Line</source>
-        <translation type="vanished">Lerroa</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">Polilerroa</translation>
-    </message>
-    <message>
-        <source>Point</source>
-        <translation type="vanished">Puntua</translation>
-    </message>
-    <message>
-        <source>Circle</source>
-        <translation type="vanished">Zirkulua</translation>
-    </message>
-    <message>
-        <source>Arc</source>
-        <translation type="vanished">Arkua</translation>
-    </message>
-    <message>
-        <source>Polygon</source>
-        <translation type="vanished">Polygon</translation>
-    </message>
-    <message>
-        <source>Polyline/Spline</source>
-        <translation type="vanished">Polilerroa/Spline</translation>
-    </message>
-    <message>
-        <source>Ellipse</source>
-        <translation type="vanished">Elipsea</translation>
-    </message>
-    <message>
-        <source>Other</source>
-        <translation type="vanished">Bestelakoak</translation>
-    </message>
-    <message>
-        <source>Add Dimensions</source>
-        <translation type="vanished">Gehitu neurriak</translation>
-    </message>
-    <message>
-        <source>Align</source>
-        <translation type="vanished">Lerrokatu</translation>
-    </message>
-    <message>
-        <source>Draw Order</source>
-        <translation type="vanished">Marraztu ordena</translation>
-    </message>
-    <message>
-        <source>Layers</source>
-        <translation type="vanished">Geruzak</translation>
-    </message>
-    <message>
-        <source>Info</source>
-        <translation type="vanished">Informazioa</translation>
-    </message>
-    <message>
-        <source>Edit</source>
-        <translation type="vanished">Editatu</translation>
-    </message>
-    <message>
-        <source>Options</source>
-        <translation type="vanished">Aukerak</translation>
-    </message>
-    <message>
-        <source>&amp;Named Views</source>
-        <translation type="vanished">Izendatutako ikuspegiak</translation>
-    </message>
-    <message>
-        <source>Edit Properties</source>
-        <translation type="vanished">Editatu propietateak</translation>
-    </message>
-    <message>
-        <source>Modify Generic</source>
-        <translation type="vanished">Aldatu generikoa</translation>
-    </message>
-    <message>
-        <source>Modify Line</source>
-        <translation type="vanished">Aldatu lerroa</translation>
-    </message>
-    <message>
-        <source>Draw Line</source>
-        <translation type="vanished">Marraztu lerroa</translation>
-    </message>
-    <message>
-        <source>Draw Circle</source>
-        <translation type="vanished">Marraztu zirkulua</translation>
-    </message>
-    <message>
-        <source>Draw Other</source>
-        <translation type="vanished">Marraztu beste</translation>
-    </message>
-    <message>
-        <source>Modify Circle</source>
-        <translation type="vanished">Aldatu zirkulua</translation>
-    </message>
-    <message>
-        <source>Modify Arc</source>
-        <translation type="vanished">Aldatu arkua</translation>
-    </message>
-    <message>
-        <source>Modify Polyline</source>
-        <translation type="vanished">Aldatu polilerroa</translation>
-    </message>
-    <message>
-        <source>Modify Spline</source>
-        <translation type="vanished">Aldatu Spline</translation>
-    </message>
-    <message>
-        <source>Modify Spline Points</source>
-        <translation type="vanished">Aldatu Spline puntuak</translation>
-    </message>
-    <message>
-        <source>Modify Text</source>
-        <translation type="vanished">Aldatu testua</translation>
-    </message>
-    <message>
-        <source>Modify MText</source>
-        <translation type="vanished">Aldatu MText</translation>
-    </message>
-    <message>
-        <source>Edit Block</source>
-        <translation type="vanished">Editatu blokea</translation>
-    </message>
-    <message>
-        <source>Order</source>
-        <translation type="vanished">Ordena</translation>
-    </message>
-    <message>
-        <source>&amp;Toolbars</source>
-        <translation type="vanished">&amp;Tresna-barrak</translation>
-    </message>
-    <message>
-        <source>&amp;CAD Toolbars</source>
-        <translation type="vanished">&amp;CAD tresna-barrak</translation>
-    </message>
-    <message>
-        <source>&amp;Workspaces</source>
-        <translation type="vanished">&amp; Laneko areak</translation>
-    </message>
-    <message>
-        <source>Ta&amp;b mode</source>
-        <translation type="vanished">Ta&amp;b modua</translation>
-    </message>
-    <message>
-        <source>&amp;Window mode</source>
-        <translation type="vanished">Leiho modua</translation>
-    </message>
-    <message>
-        <source>&amp;Layout</source>
-        <translation type="vanished">&amp;Layout</translation>
-    </message>
-    <message>
-        <source>Rounded</source>
-        <translation type="vanished">Biribilduta</translation>
-    </message>
-    <message>
-        <source>Triangular</source>
-        <translation type="vanished">Triangeluarra</translation>
-    </message>
-    <message>
-        <source>North</source>
-        <translation type="vanished">Iparraldea</translation>
-    </message>
-    <message>
-        <source>South</source>
-        <translation type="vanished">Hegoaldea</translation>
-    </message>
-    <message>
-        <source>East</source>
-        <translation type="vanished">Ekialdea</translation>
-    </message>
-    <message>
-        <source>West</source>
-        <translation type="vanished">Mendebaldea</translation>
-    </message>
-    <message>
-        <source>&amp;Arrange</source>
-        <translation type="vanished">&amp;Arrange</translation>
-    </message>
-    <message>
-        <source>&amp;Maximized</source>
-        <translation type="vanished">&amp;Gehienez</translation>
-    </message>
-    <message>
-        <source>&amp;Cascade</source>
-        <translation type="vanished">&amp;Cascade</translation>
-    </message>
-    <message>
-        <source>&amp;Tile</source>
-        <translation type="vanished">&amp;Tile</translation>
-    </message>
-    <message>
-        <source>Tile &amp;Vertically</source>
-        <translation type="vanished">Lerrokatuta bertikalki</translation>
-    </message>
-    <message>
-        <source>Tile &amp;Horizontally</source>
-        <translation type="vanished">Lerrokatuta horizontalki</translation>
-    </message>
-</context>
-<context>
     <name>LC_MenuFactoryBase</name>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_base.cpp" line="55"/>
@@ -22382,7 +20897,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="143"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="147"/>
@@ -22402,12 +20917,12 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="159"/>
         <source>Polygon</source>
-        <translation type="unfinished">Polygon</translation>
+        <translation type="unfinished">Poligonoa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="162"/>
         <source>Polyline/Spline</source>
-        <translation type="unfinished">Polilerroa/Spline</translation>
+        <translation type="unfinished">Polilinea/Spline</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="173"/>
@@ -22426,7 +20941,7 @@ Zehaztu beste balio bat.</translation>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="750"/>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="800"/>
         <source>Add Dimensions</source>
-        <translation type="unfinished">Gehitu neurriak</translation>
+        <translation type="unfinished">Gehitu kotak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="213"/>
@@ -22512,6 +21027,16 @@ Zehaztu beste balio bat.</translation>
         <translation type="unfinished">Aldatu generikoa</translation>
     </message>
     <message>
+        <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="573"/>
+        <source>Copy value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="578"/>
+        <source>Copy formatted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="583"/>
         <source>Modify Line</source>
         <translation type="unfinished">Aldatu lerroa</translation>
@@ -22555,7 +21080,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="763"/>
         <source>Modify Polyline</source>
-        <translation type="unfinished">Aldatu polilerroa</translation>
+        <translation type="unfinished">Aldatu polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="815"/>
@@ -22678,76 +21203,76 @@ Zehaztu beste balio bat.</translation>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="212"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="246"/>
         <source>&amp;Line</source>
-        <translation type="unfinished">&amp;Linea</translation>
+        <translation type="unfinished">&amp;Lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="178"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="213"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="247"/>
         <source>Poin&amp;t</source>
-        <translation type="unfinished">Poin&amp;t</translation>
+        <translation type="unfinished">Pun&amp;tua</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="182"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="214"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="248"/>
         <source>&amp;Circle</source>
-        <translation type="unfinished">&amp;Circle</translation>
+        <translation type="unfinished">&amp;Zirkulua</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="186"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="215"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="250"/>
         <source>&amp;Arc</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Arkua</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="190"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="217"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="252"/>
         <source>Poly&amp;gon</source>
-        <translation type="unfinished">Poly&amp;gon</translation>
+        <translation type="unfinished">Poli&amp;gonoa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="194"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="219"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="254"/>
         <source>Splin&amp;e</source>
-        <translation type="unfinished">Splin &amp;e</translation>
+        <translation type="unfinished">Splin&amp;e</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="198"/>
         <source>Ellip&amp;se</source>
-        <translation type="unfinished">Ellip &amp;se</translation>
+        <translation type="unfinished">Elip&amp;sea</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="202"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="221"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="258"/>
         <source>&amp;Polyline</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="206"/>
         <source>&amp;Other</source>
-        <translation type="unfinished">&amp; Bestelakoak</translation>
+        <translation type="unfinished">&amp;Bestelakoak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="211"/>
         <source>&amp;Draw</source>
-        <translation type="unfinished">&amp;Draw</translation>
+        <translation type="unfinished">&amp;Marraztu</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="220"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="256"/>
         <source>&amp;Ellipse</source>
-        <translation type="unfinished">&amp; Elipsea</translation>
+        <translation type="unfinished">&amp;Elipsea</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="223"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="265"/>
         <source>Ot&amp;her</source>
-        <translation type="unfinished">Ot&amp;her</translation>
+        <translation type="unfinished">Bes&amp;te batzuk</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="228"/>
@@ -22759,18 +21284,18 @@ Zehaztu beste balio bat.</translation>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="230"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="270"/>
         <source>&amp;Order</source>
-        <translation type="unfinished">&amp;Order</translation>
+        <translation type="unfinished">&amp;Ordena</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="234"/>
         <source>&amp;Dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Kotak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="238"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="269"/>
         <source>&amp;Info</source>
-        <translation type="unfinished">&amp;Info</translation>
+        <translation type="unfinished">&amp;Informazioa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="244"/>
@@ -22780,7 +21305,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="263"/>
         <source>Dime&amp;nsion</source>
-        <translation type="unfinished">Dime &amp;nsion</translation>
+        <translation type="unfinished">&amp;Kota</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="276"/>
@@ -22875,7 +21400,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="598"/>
         <source>&amp;Layout</source>
-        <translation type="unfinished">&amp;Layout</translation>
+        <translation type="unfinished">&amp;Diseinua</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="602"/>
@@ -22961,21 +21486,6 @@ Zehaztu beste balio bat.</translation>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="729"/>
         <source>CAD Toolbars</source>
         <translation type="unfinished">CAD tresna-barrak</translation>
-    </message>
-</context>
-<context>
-    <name>LC_MidLineOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Desplazamendua:</translation>
-    </message>
-    <message>
-        <source>Pick offset from drawing</source>
-        <translation type="vanished">Hartu desplazamendua marrazkitik</translation>
     </message>
 </context>
 <context>
@@ -23115,197 +21625,6 @@ Zehaztu beste balio bat.</translation>
     </message>
 </context>
 <context>
-    <name>LC_ModifyAlignRefOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones. </source>
-        <translation type="vanished">Aktibatzen bada, uneko atributuak ispiludun entitateentzat erabiliko dira, bestela, jatorrizkoak.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">Erabili uneko atributuak</translation>
-    </message>
-    <message>
-        <source>If unchecked, original entities will be removed, otherwise they will survive.</source>
-        <translation type="vanished">Egiaztatu gabe, jatorrizko entitateak ezabatuko dira, bestela bizirik aterako dira.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">Mantendu jatorrizkoak</translation>
-    </message>
-    <message>
-        <source>If checked, mirrored entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">Aktibatzen bada, objektu ispiludunak uneko geruzan jarriko dira, bestela jatorrizko geruzetan jarriko dira.</translation>
-    </message>
-    <message>
-        <source>User Current Layer</source>
-        <translation type="vanished">Erabiltzailearen uneko geruza</translation>
-    </message>
-    <message>
-        <source>If checked, entities will be scaled if necessary. Otherwise, they will be just positioned and rotated.</source>
-        <translation type="vanished">Aktibatzen bada, entitateak eskalatuko dira, beharrezkoa bada. Bestela, kokatu eta biratu egingo dira.</translation>
-    </message>
-    <message>
-        <source>Scale</source>
-        <translation type="vanished">Eskala</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyBreakDivideOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>If checked, segements between intersection points will be removed. If unchecked - the entitiy will be divided in intersection points. </source>
-        <translation type="vanished">Aktibatzen bada, ebaki-puntuen arteko bereizketak ezabatuko dira. Egiaztatu ezean, sarrera ebaki-puntuetan banatuko da.</translation>
-    </message>
-    <message>
-        <source>Remove Segments</source>
-        <translation type="vanished">Kendu segmentuak</translation>
-    </message>
-    <message>
-        <source>If checked, selected segment will be removed. Otherwise, selected segment will survive and remaining segments will be removed. </source>
-        <translation type="vanished">Hautatzen bada, hautatutako segmentua ezabatuko da. Bestela, hautatutako segmentuak bizirik iraungo du eta gainerako segmentuak ezabatuko dira.</translation>
-    </message>
-    <message>
-        <source>Remove Selected</source>
-        <translation type="vanished">Kendu hautatutakoa</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyGapOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Snap Distance:</source>
-        <translation type="vanished">Atxikitze distantzia:</translation>
-    </message>
-    <message>
-        <source>Snap point of gap to line snap point</source>
-        <translation type="vanished">Atxikitze-puntua lerroaren atxikitzeko puntura</translation>
-    </message>
-    <message>
-        <source>Line Snap:</source>
-        <translation type="vanished">Atxikitze-lerroa:</translation>
-    </message>
-    <message>
-        <source>Gap Size:</source>
-        <translation type="vanished">Gap tamaina:</translation>
-    </message>
-    <message>
-        <source>Snap point for gap on the line</source>
-        <translation type="vanished">Atxiki puntua marrako tarterako</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Libre</translation>
-    </message>
-    <message>
-        <source>Gap Snap:</source>
-        <translation type="vanished">Markatu tarteetan:</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <comment>gap</comment>
-        <translation type="vanished">Hasi</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <comment>gap</comment>
-        <translation type="vanished">Erdialdean</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <comment>gap</comment>
-        <translation type="vanished">Amaiera</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <comment>snap</comment>
-        <translation type="vanished">Libre</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <comment>snap</comment>
-        <translation type="vanished">Hasi</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <comment>snap</comment>
-        <translation type="vanished">Erdialdean</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <comment>snap</comment>
-        <translation type="vanished">Amaiera</translation>
-    </message>
-    <message>
-        <source>PIck gap size from drawing</source>
-        <translation type="vanished">Zuloaren tamaina marrazteko</translation>
-    </message>
-    <message>
-        <source>Distance from snap point</source>
-        <translation type="vanished">Distantzia momentutik</translation>
-    </message>
-    <message>
-        <source>Pick snap distance from drawing</source>
-        <translation type="vanished">Hartu distantzia bat marrazkitik</translation>
-    </message>
-    <message>
-        <source>Size of the gap, if not free</source>
-        <translation type="vanished">Hutsunearen tamaina, aske ez bada</translation>
-    </message>
-    <message>
-        <source>If cheched, the size of the gap is determined by mouse</source>
-        <translation type="vanished">Sartzen bada, tartearen tamaina saguak zehazten du</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyMirrorOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>If checked, mirror will be performed by selected line entity.</source>
-        <translation type="vanished">Aktibatzen bada, hautatutako lerro-erakundeak ispilua egingo du.</translation>
-    </message>
-    <message>
-        <source>Mirror to selected line</source>
-        <translation type="vanished">Ispilua hautatutako lerrora</translation>
-    </message>
-    <message>
-        <source>If unchecked, original entities will be removed, otherwise they will survive.</source>
-        <translation type="vanished">Egiaztatu gabe, jatorrizko entitateak ezabatuko dira, bestela bizirik aterako dira.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">Mantendu jatorrizkoak</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for mirrored entities, otherwise - original ones. </source>
-        <translation type="vanished">Aktibatzen bada, uneko atributuak ispiludun entitateentzat erabiliko dira, bestela, jatorrizkoak.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">Erabili uneko atributuak</translation>
-    </message>
-    <message>
-        <source>If checked, mirrored entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">Aktibatzen bada, objektu ispiludunak uneko geruzan jarriko dira, bestela jatorrizko geruzetan jarriko dira.</translation>
-    </message>
-    <message>
-        <source>User Current Layer</source>
-        <translation type="vanished">Erabiltzailearen uneko geruza</translation>
-    </message>
-</context>
-<context>
     <name>LC_ModifyMirrorOptionsWidget</name>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="14"/>
@@ -23315,7 +21634,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="32"/>
         <source>If checked, mirror will be performed by selected line entity.</source>
-        <translation type="unfinished">Aktibatzen bada, hautatutako lerro-erakundeak ispilua egingo du.</translation>
+        <translation type="unfinished">Aktibatzen bada, ispilatzea hautatutako lerro-entitatearekiko egingo da.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="35"/>
@@ -23351,234 +21670,6 @@ Zehaztu beste balio bat.</translation>
         <location filename="../src/ui/action_options/modify/lc_mirror_options_widget.ui" line="85"/>
         <source>User Current Layer</source>
         <translation type="unfinished">Erabili uneko geruza</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyRotateOptions</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">Biratu aukerak</translation>
-    </message>
-    <message>
-        <source>Free selection of factor should be performed by mouse if checked.</source>
-        <translation type="vanished">Hautapen librea saguak egin beharko luke, egiaztatuz gero.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Libre</translation>
-    </message>
-    <message>
-        <source>If checked, new enties will be placed on current layer, otherwise they will be in original layers.</source>
-        <translation type="vanished">Hautatzen bada, enties berriak uneko geruzan jarriko dira, bestela jatorrizko geruzetan egongo dira.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">Erabili uneko geruza</translation>
-    </message>
-    <message>
-        <source>If absolute, reference point will be rotated but entity will be rotated by second angle only, otherwise angles will summ up</source>
-        <translation type="vanished">Absolutua bada, erreferentzia-puntua biratuko da, baina entitatea bigarren angeluaren bidez bakarrik biratuko da, bestela angeluak batuko dira</translation>
-    </message>
-    <message>
-        <source>Absolute</source>
-        <translation type="vanished">Absolutua</translation>
-    </message>
-    <message>
-        <source>Angle to rotate entity around rotation center point</source>
-        <translation type="vanished">Angelua biraketa zentroaren inguruan</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, othewise original ones will be used. </source>
-        <translation type="vanished">Aktibatzen bada, uneko atributuak sortuko zaizkie entitate sortzaileei, othewise originalak erabiliko dira.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">Erabili uneko atributuak</translation>
-    </message>
-    <message>
-        <source>If checked, second rotation is around reference point</source>
-        <translation type="vanished">Hautatzen bada, bigarren biraketa erreferentzia-puntuaren inguruan dago</translation>
-    </message>
-    <message>
-        <source>Rotate twice</source>
-        <translation type="vanished">Biratu bi aldiz</translation>
-    </message>
-    <message>
-        <source>Angle for additional rotation around refrence point</source>
-        <translation type="vanished">Errefrakzio-puntuaren inguruko biraketa gehigarriaren angelua</translation>
-    </message>
-    <message>
-        <source>Pick rotation angle from drawing</source>
-        <translation type="vanished">Aukeratu biraketaren angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will be survive, otherwise they will be removed.</source>
-        <translation type="vanished">Aktibatzen bada, jatorrizko entitateak bizirik aterako dira, bestela ezabatu egingo dira.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">Mantendu jatorrizkoak</translation>
-    </message>
-    <message>
-        <source>Multiple copies will be created if checked.</source>
-        <translation type="vanished">Kopia anitz sortuko dira, egiaztatuz gero.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">Kopia anizkoitzak</translation>
-    </message>
-    <message>
-        <source>Rotation Angle:</source>
-        <translation type="vanished">Biratze-angelua:</translation>
-    </message>
-    <message>
-        <source>Specifies whether angle is defined by entered value or by mouse position</source>
-        <translation type="vanished">Angelua sartutako balioak edo saguaren posizioak definitzen duen zehazten du</translation>
-    </message>
-    <message>
-        <source>Pick second rotation angle from drawing</source>
-        <translation type="vanished">Aukeratu bigarren biraketa-angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Kopia kopurua</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyScaleOptions</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">Biratu aukerak</translation>
-    </message>
-    <message>
-        <source>Y:</source>
-        <translation type="vanished">Y:</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created.</source>
-        <translation type="vanished">Aktibatzen bada, hainbat kopia sortuko dira.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">Kopia anizkoitzak</translation>
-    </message>
-    <message>
-        <source>X:</source>
-        <translation type="vanished">X:</translation>
-    </message>
-    <message>
-        <source>If checked, the same scaling factor for X and Y axis will be applied.</source>
-        <translation type="vanished">Hautatzen bada, X eta Y ardatzen eskalatze-faktore bera aplikatuko da.</translation>
-    </message>
-    <message>
-        <source>Isotropic</source>
-        <translation type="vanished">Isotropikoa</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="vanished">Aktibatzen bada, jatorrizko entitateek bizirik iraungo dute, bestela ezabatu egingo dira.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">Mantendu jatorrizkoak</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Kopia kopurua</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation type="vanished">Aktibatzen bada, uneko atributuak sortuko zaizkie entitateei, bestela jatorrizkoak erabiliko dira.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">Erabili uneko atributuak</translation>
-    </message>
-    <message>
-        <source>Scale factor for Y axis</source>
-        <translation type="vanished">Y ardatzaren eskala-faktorea</translation>
-    </message>
-    <message>
-        <source>Scale Factor:</source>
-        <translation type="vanished">Eskala-faktorea:</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed to current layer. Otherwise, they will be placed to original layers. </source>
-        <translation type="vanished">Aktibatzen bada, sortutako entitateak uneko geruzan kokatuko dira. Bestela, jatorrizko geruzetan jarriko dira.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">Erabili uneko geruza</translation>
-    </message>
-    <message>
-        <source>If checked, factor will be freely selected by mouse. Otherwise, specified values of factors will be used.</source>
-        <translation type="vanished">Hautatzen bada, faktorea saguak hautatuko du. Bestela, faktoreen balio zehatzak erabiliko dira.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Libre</translation>
-    </message>
-    <message>
-        <source>Scale factor for X axis</source>
-        <translation type="vanished">X ardatzaren eskala-faktorea</translation>
-    </message>
-</context>
-<context>
-    <name>LC_ModifyStretchOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="vanished">Aktibatzen bada, jatorrizko entitateek bizirik iraungo dute, bestela ezabatu egingo dira.</translation>
-    </message>
-    <message>
-        <source>Keep originals</source>
-        <translation type="vanished">Mantendu jatorrizkoak</translation>
-    </message>
-</context>
-<context>
-    <name>LC_MoveOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed to current layer. Otherwise, they will be placed into original layers. </source>
-        <translation type="vanished">Aktibatzen bada, sortutako entitateak uneko geruzan kokatuko dira. Bestela, jatorrizko geruzetan jarriko dira.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">Erabili uneko geruza</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Kopia kopurua</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, owtherwise original ones will be used. </source>
-        <translation type="vanished">Aktibatzen bada, uneko atributuak sortuko zaizkie entitate sortzaileei, jatorrizkoak erabiliko dira.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">Erabili uneko atributuak</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed.</source>
-        <translation type="vanished">Aktibatzen bada, jatorrizko entitateek bizirik iraungo dute, bestela ezabatu egingo dira.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">Mantendu jatorrizkoak</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">Aktibatzen bada, hainbat kopia sortuko dira.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">Kopia anizkoitzak</translation>
     </message>
 </context>
 <context>
@@ -23896,14 +21987,6 @@ Zehaztu beste balio bat.</translation>
         <translation>...</translation>
     </message>
     <message>
-        <source>Filtering views by name</source>
-        <translation type="vanished">Iragazi ikuspegiak izenaren arabera</translation>
-    </message>
-    <message>
-        <source>Filter...</source>
-        <translation type="vanished">Iragazkia...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewslistwidget.ui" line="55"/>
         <source>Settings</source>
         <translation>Ezarpenak</translation>
@@ -24053,7 +22136,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="302"/>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="314"/>
         <source>Ortho</source>
-        <translation>Ortodontzia</translation>
+        <translation>Ortogonala</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/views_list/lc_namedviewsmodel.cpp" line="304"/>
@@ -24337,45 +22420,6 @@ Abisua: ekintza hau ezin da desegin!</translation>
         <source>Control Points</source>
         <translation>Kontrol-puntuak</translation>
     </message>
-    <message>
-        <source>Parabola control points cannot be collinear</source>
-        <translation type="vanished">Parabola kontrol-puntuak ezin dira paraleloak izan</translation>
-    </message>
-</context>
-<context>
-    <name>LC_PasteToPointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>If selected, the point entity used as insertion point will be deleted after paste operation. Otherwise, it will survive.</source>
-        <translation type="vanished">Hautatuta badago, txertatze-puntu gisa erabiltzen den puntua ezabatu egingo da itsas eragiketaren ondoren. Bestela, bizirik aterako da.</translation>
-    </message>
-    <message>
-        <source>Remove point</source>
-        <translation type="vanished">Kendu puntua</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">Eskala-faktorea</translation>
-    </message>
-    <message>
-        <source>Scale factor for pasted entities</source>
-        <translation type="vanished">Igarotako erakundeen eskala-faktorea</translation>
-    </message>
-    <message>
-        <source>Rotation angle for pasted entities</source>
-        <translation type="vanished">Biratze-angelua itsatsiriko entitateentzat</translation>
-    </message>
 </context>
 <context>
     <name>LC_PasteToPointsOptionsFiller</name>
@@ -24397,7 +22441,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_to_points_options_filler.cpp" line="37"/>
         <source>Scale factor for pasted entities</source>
-        <translation type="unfinished">Igarotako erakundeen eskala-faktorea</translation>
+        <translation type="unfinished">Itsatsitako entitateen eskala-faktorea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_to_points_options_filler.cpp" line="45"/>
@@ -24445,95 +22489,12 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_to_points_options_widget.ui" line="136"/>
         <source>Scale factor for pasted entities</source>
-        <translation type="unfinished">Igarotako erakundeen eskala-faktorea</translation>
+        <translation type="unfinished">Itsatsitako entitateen eskala-faktorea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_to_points_options_widget.ui" line="143"/>
         <source>Pick angle from drawing</source>
         <translation type="unfinished">Aukeratu angelua marrazkitik</translation>
-    </message>
-</context>
-<context>
-    <name>LC_PasteTransformOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Rotation angle for pasted entities</source>
-        <translation type="vanished">Biratze-angelua itsatsiriko entitateentzat</translation>
-    </message>
-    <message>
-        <source>Spacing between entities insertion points in rows. </source>
-        <translation type="vanished">Entitateak txertatzeko puntuen arteko tartea errenkadetan.</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Pick array spacing by X from drawing</source>
-        <translation type="vanished">Aukeratu matrizeen tartea X-en marrazkitik</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">Eskala-faktorea</translation>
-    </message>
-    <message>
-        <source>Pick array angle from drawing</source>
-        <translation type="vanished">Hautatu matrizearen angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Rotation angle for array.</source>
-        <translation type="vanished">Biratze-angelua matrizerako.</translation>
-    </message>
-    <message>
-        <source>Array rows number.</source>
-        <translation type="vanished">Array errenkaden zenbakia.</translation>
-    </message>
-    <message>
-        <source>Pick array spacing by Y from drawing</source>
-        <translation type="vanished">Aukeratu Y-ren matrize-tartea marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>If checked, the same rotation angle is used for each individual paste and whole array. Otherwise, different angles are used. </source>
-        <translation type="vanished">Aktibatzen bada, biraketa-angelu bera erabiltzen da banan-banan itsasteko eta matrize osorako. Bestela, angelu desberdinak erabiltzen dira.</translation>
-    </message>
-    <message>
-        <source>Same Angles</source>
-        <translation type="vanished">Angelu berak</translation>
-    </message>
-    <message>
-        <source>Spacing:</source>
-        <translation type="vanished">Tartea:</translation>
-    </message>
-    <message>
-        <source>Array columns number.</source>
-        <translation type="vanished">Array zutabeen zenbakia.</translation>
-    </message>
-    <message>
-        <source>If checked, arrays of copies will be created on paste.</source>
-        <translation type="vanished">Aktibatzen bada, kopia sorta bat sortuko da itsatsi ondoren.</translation>
-    </message>
-    <message>
-        <source>Array</source>
-        <translation type="vanished">Array-a</translation>
-    </message>
-    <message>
-        <source>Array Angle:</source>
-        <translation type="vanished">Array-angelua:</translation>
-    </message>
-    <message>
-        <source>Scale factor for pasted entities</source>
-        <translation type="vanished">Igarotako erakundeen eskala-faktorea</translation>
-    </message>
-    <message>
-        <source>Spacing between insertion points of entities in columns.</source>
-        <translation type="vanished">Zutabeetan entitateak txertatzeko puntuen arteko tartea.</translation>
     </message>
 </context>
 <context>
@@ -24556,7 +22517,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="36"/>
         <source>Scale factor for pasted entities</source>
-        <translation type="unfinished">Igarotako erakundeen eskala-faktorea</translation>
+        <translation type="unfinished">Itsatsitako entitateen eskala-faktorea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_filler.cpp" line="42"/>
@@ -24684,7 +22645,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_widget.ui" line="193"/>
         <source>Scale factor for pasted entities</source>
-        <translation type="unfinished">Igarotako erakundeen eskala-faktorea</translation>
+        <translation type="unfinished">Itsatsitako entitateen eskala-faktorea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/edit/lc_paste_transform_options_widget.ui" line="200"/>
@@ -24835,7 +22796,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="282"/>
         <source>0.80mm</source>
-        <translation>0,0mm</translation>
+        <translation>0.80mm</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="283"/>
@@ -24880,7 +22841,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="300"/>
         <source>No Pen</source>
-        <translation>Penik ez</translation>
+        <translation>Lumarik ez</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="301"/>
@@ -24890,42 +22851,62 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="302"/>
         <source>Dot</source>
-        <translation>Dot</translation>
+        <translation>Puntua</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="303"/>
         <source>Dot (tiny)</source>
-        <translation>Puntua (txikia)</translation>
+        <translation>Puntua (oso txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="304"/>
         <source>Dot (small)</source>
-        <translation>Dot (txikia)</translation>
+        <translation>Puntua (txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="305"/>
         <source>Dot (large)</source>
-        <translation>Dot (handia)</translation>
+        <translation>Puntua (handia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="306"/>
         <source>Dash</source>
-        <translation>Dash</translation>
+        <translation>Marra</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="307"/>
         <source>Dash (tiny)</source>
-        <translation>Marra (txikia)</translation>
+        <translation>Marra (oso txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="308"/>
         <source>Dash (small)</source>
-        <translation>Marratxoa (txikia)</translation>
+        <translation>Marra (txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="309"/>
         <source>Dash (large)</source>
         <translation>Marra (handia)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="310"/>
+        <source>Hidden</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="311"/>
+        <source>Hidden (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="312"/>
+        <source>Hidden (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="313"/>
+        <source>Hidden (large)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="310"/>
@@ -24935,27 +22916,27 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="311"/>
         <source>Dash Dot (tiny)</source>
-        <translation>Marra-puntua (txikia)</translation>
+        <translation>Marra-puntua (oso txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="312"/>
         <source>Dash Dot (small)</source>
-        <translation>Marratxoa (txikia)</translation>
+        <translation>Marra-puntua (txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="313"/>
         <source>Dash Dot (large)</source>
-        <translation>Marratxoa (handia)</translation>
+        <translation>Marra-puntua (handia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="314"/>
         <source>Divide</source>
-        <translation>Zatitu</translation>
+        <translation>Zatiketa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="315"/>
         <source>Divide (tiny)</source>
-        <translation>Zatiketa (oraindik)</translation>
+        <translation>Zatiketa (oso txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="316"/>
@@ -24970,22 +22951,42 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="318"/>
         <source>Center</source>
-        <translation>Zentratu</translation>
+        <translation>Zentroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="319"/>
         <source>Center (tiny)</source>
-        <translation>Erdialdea (tiny)</translation>
+        <translation>Zentroa (oso txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="320"/>
         <source>Center (small)</source>
-        <translation>Zentratua (txikia)</translation>
+        <translation>Zentroa (txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="321"/>
         <source>Center (large)</source>
-        <translation>Erdialdea (handia)</translation>
+        <translation>Zentroa (handia)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="326"/>
+        <source>Phantom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="327"/>
+        <source>Phantom (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="328"/>
+        <source>Phantom (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="329"/>
+        <source>Phantom (large)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="322"/>
@@ -24995,7 +22996,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="323"/>
         <source>Border (tiny)</source>
-        <translation>Ertza (tiny)</translation>
+        <translation>Ertza (oso txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_peninforegistry.cpp" line="324"/>
@@ -25103,7 +23104,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettemodel.cpp" line="230"/>
         <source>Line Width:</source>
-        <translation>Lerroaren zabalera:</translation>
+        <translation>Lerro-lodiera:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettemodel.cpp" line="233"/>
@@ -25117,7 +23118,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="20"/>
         <source>Pen Palette Settings</source>
-        <translation>Pen paleta ezarpenak</translation>
+        <translation>Luma-paletaren ezarpenak</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="187"/>
@@ -25147,25 +23148,17 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="221"/>
         <source>Line Width Icon</source>
-        <translation>Lerro-zabaleraren ikonoa</translation>
+        <translation>Lerro-lodieraren ikonoa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="228"/>
         <source>Line Width Name</source>
-        <translation>Marra-zabaleraren izena</translation>
-    </message>
-    <message>
-        <source>Colors</source>
-        <translation type="vanished">Koloreak</translation>
+        <translation>Lerro-lodieraren izena</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="66"/>
         <source>Background color for pen element currently edited in pen&apos;s table</source>
         <translation>Luma-elementuaren atzeko planoaren kolorea luma-taulan editatua</translation>
-    </message>
-    <message>
-        <source>Color of grid for pens list</source>
-        <translation type="vanished">Saretaren kolorea boligrafoen zerrendarako</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="32"/>
@@ -25176,21 +23169,17 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="46"/>
         <source>Active Pen Background:</source>
-        <translation>Atzeko plano aktiboa:</translation>
+        <translation>Luma aktiboaren atzeko planoa:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="76"/>
         <source>If set, bold font is used for all elements of active pen item (otherwise, only for name)</source>
-        <translation>Ezarrita badago, letra-tipo lodia erabiltzen da boligrafo aktiboaren elementu guztietan (bestela, izena bakarrik)</translation>
+        <translation>Ezarrita badago, letra lodia erabiltzen da luma aktiboaren elementu guztietan (bestela, izenean soilik)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="79"/>
         <source>Entire table row is bold for active pen</source>
-        <translation>Mahaiaren errenkada osoa ausarta da luma aktiboarentzat</translation>
-    </message>
-    <message>
-        <source>Grid Color:</source>
-        <translation type="vanished">Saretaren kolorea:</translation>
+        <translation>Taulako errenkada osoa letra lodiz agertzen da luma aktiboarentzat</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="96"/>
@@ -25200,7 +23189,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="86"/>
         <source>Color of pen item that is matched by filter</source>
-        <translation>Iragazkiarekin bat datorren boligrafo-elementuaren kolorea</translation>
+        <translation>Iragazkiarekin bat datorren luma-elementuaren kolorea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="155"/>
@@ -25215,7 +23204,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="297"/>
         <source>If set, filter will igore the case of pen&apos;s name</source>
-        <translation>Ezarriz gero, iragazkia igo egingo da lumaren izenaren kasuan</translation>
+        <translation>Ezarrita badago, iragazkiak ez ditu maiuskulak eta minuskulak bereiziko lumaren izenean</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="300"/>
@@ -25283,22 +23272,14 @@ Abisua: ekintza hau ezin da desegin!</translation>
         <translation>Izen naturala posible denean</translation>
     </message>
     <message>
-        <source>If selected, additional messages will be show as part of pen related operations</source>
-        <translation type="vanished">Hautatuta badago, mezu gehigarriak erakutsiko dira boligrafoarekin lotutako eragiketen barruan</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="280"/>
         <source>Show info message if no entities may be selected by pen</source>
-        <translation>Erakutsi informazio-mezua boligrafoak entitaterik hautatu ezin badu</translation>
-    </message>
-    <message>
-        <source>On double click on table item</source>
-        <translation type="vanished">Egin klik bikoitza taulako elementuan</translation>
+        <translation>Erakutsi informazio-mezua lumaren arabera entitaterik hautatu ezin bada</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.ui" line="162"/>
         <source>Defines how the program to react on double click on pen item in table</source>
-        <translation>Programak taulako boligrafo-elementuan klik bikoitza egitean nola erreakzionatzen duen definitzen du</translation>
+        <translation>Programak taulako luma-elementuan klik bikoitza egitean nola erreakzionatzen duen definitzen du</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.cpp" line="52"/>
@@ -25313,7 +23294,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpaletteoptionsdialog.cpp" line="54"/>
         <source>Select entities by drawing pen</source>
-        <translation>Hautatu entitateak luma marraztuz</translation>
+        <translation>Hautatu entitateak marrazki-lumaren arabera</translation>
     </message>
 </context>
 <context>
@@ -25321,27 +23302,27 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="20"/>
         <source>Pen Palette</source>
-        <translation>Pen paleta</translation>
+        <translation>Luma-paleta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="49"/>
         <source>Fill Pen Editor by Entity Drawing Pen</source>
-        <translation>Bete arkatzaren editorea entitatearen marrazkiaren arabera</translation>
+        <translation>Bete luma-editorea entitatearen marrazki-lumarekin</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="66"/>
         <source>Fill Pen Editor by Entity Attributes</source>
-        <translation>Bete arkatzaren editorea entitatearen atributuen arabera</translation>
+        <translation>Bete luma-editorea entitatearen atributuekin</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="83"/>
         <source>Select Entities By Drawing Pen</source>
-        <translation>Hautatu entitateak arkatza marraztuz</translation>
+        <translation>Hautatu entitateak marrazki-lumaren arabera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="100"/>
         <source>Select Entities By Pen Attributes</source>
-        <translation>Hautatu entitateak Pen atributuen arabera</translation>
+        <translation>Hautatu entitateak lumaren atributuen arabera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="120"/>
@@ -25352,17 +23333,17 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="137"/>
         <source>Apply Pen To Selection</source>
-        <translation>Aplikatu arkatza hautapenari</translation>
+        <translation>Aplikatu luma hautapenari</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="154"/>
         <source>Fill Editor Pen by Current Pen</source>
-        <translation>Bete editorearen arkatza uneko arkatzaren arabera</translation>
+        <translation>Bete editoreko luma uneko lumarekin</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="171"/>
         <source>Apply Editor Pen As Current Pen</source>
-        <translation>Aplikatu editorea Pen uneko arkatz gisa</translation>
+        <translation>Aplikatu editoreko luma uneko luma gisa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="174"/>
@@ -25372,12 +23353,12 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="188"/>
         <source>Update Current Pen by Active Layer&apos; Pen</source>
-        <translation>Eguneratu uneko arkatza geruza aktiboaren arkatzaren arabera</translation>
+        <translation>Eguneratu uneko luma geruza aktiboaren lumaren arabera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="205"/>
         <source>Fill Pen Editor from Active Layer&apos;s Pen</source>
-        <translation>Bete arkatzaren editorea geruza aktiboaren arkatzaren arabera</translation>
+        <translation>Bete luma-editorea geruza aktiboaren lumarekin</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="208"/>
@@ -25387,7 +23368,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="222"/>
         <source>Apply Editor Pen to Active Layer Pen</source>
-        <translation>Aplikatu editorearen arkatza geruza aktiboaren arkatzari</translation>
+        <translation>Aplikatu editoreko luma geruza aktiboaren lumari</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="225"/>
@@ -25402,7 +23383,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="242"/>
         <source>Delete Pen</source>
-        <translation>Ezabatu</translation>
+        <translation>Ezabatu luma</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="339"/>
@@ -25427,7 +23408,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="402"/>
         <source>Pen Name:</source>
-        <translation>Izena:</translation>
+        <translation>Lumaren izena:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="436"/>
@@ -25447,7 +23428,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="518"/>
         <source>Filtering pens by name</source>
-        <translation>Izenez arkatzak iragaztea</translation>
+        <translation>Lumak izenaren arabera iragaztea</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="521"/>
@@ -25457,7 +23438,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="550"/>
         <source>If checked, matched pens are highlighted, otherwise non-matching pens are hidden.</source>
-        <translation>Aktibatzen bada, bat datozen boligrafoak nabarmendu egiten dira, bestela ez datoz bat.</translation>
+        <translation>Aktibatzen bada, bat datozen lumak nabarmentzen dira; bestela, bat ez datozenak ezkutatzen dira.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.ui" line="553"/>
@@ -25467,22 +23448,22 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="303"/>
         <source>&amp;Apply Pen To Selection</source>
-        <translation>&amp;Aplikatu arkatza hautapenera</translation>
+        <translation>&amp;Aplikatu luma hautapenari</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="304"/>
         <source>&amp;Set As Current Pen</source>
-        <translation>Ezarri uneko arkatz gisa</translation>
+        <translation>&amp;Ezarri uneko luma gisa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="305"/>
         <source>&amp;Apply Pen To Active Layer</source>
-        <translation>&amp;Aplikatu arkatza geruza aktiboan</translation>
+        <translation>&amp;Aplikatu luma geruza aktiboari</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="306"/>
         <source>&amp;Select Entities With Attributes Pen</source>
-        <translation>&amp;Hautatu entitateak atributuekin Pen</translation>
+        <translation>&amp;Hautatu entitateak atributuen lumaren arabera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="308"/>
@@ -25492,22 +23473,22 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="312"/>
         <source>&amp;Edit Pen</source>
-        <translation>&amp;Editatu Pen</translation>
+        <translation>&amp;Editatu luma</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="313"/>
         <source>&amp;Remove Pen</source>
-        <translation>&amp;Kendu</translation>
+        <translation>&amp;Kendu luma</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="317"/>
         <source>&amp;Remove Pens</source>
-        <translation>&amp;Kendu arkatzak</translation>
+        <translation>&amp;Kendu lumak</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="430"/>
         <source>Pen palette</source>
-        <translation>Pen paleta</translation>
+        <translation>Luma-paleta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="431"/>
@@ -25516,11 +23497,13 @@ Abisua: ekintza hau ezin da desegin!</translation>
 Please note that if you&apos;ll save pen via editor without restart, current pens from palette will be saved in the new file and therefore existing content of it will be overridden.</source>
         <translation type="unfinished"></translation>
     </message>
+</context>
+<context>
+    <name>LC_PluginInvoker</name>
     <message>
-        <source>Location of pens file is changed, please restart the application so new pens file will be used.
-Please note that if you&apos;ll save pen via editor without restart, current pens from palette will be saved in the new file and therefore existing content of it will be overridden.</source>
-        <translation type="vanished">Arkatzen fitxategiaren kokapena aldatu da, beraz, berrabiarazi aplikazioa, fitxategi berria erabili ahal izateko.
-Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako arkatza gorde egingo da fitxategi berrian, eta, beraz, fitxategiaren edukiera ordezkatuko da.</translation>
+        <location filename="../src/plugins/lc_plugininvoker.cpp" line="113"/>
+        <source>Could not load plugin %1: %2</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -25567,37 +23550,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_point.ui" line="103"/>
         <source>Pick position from the drawing</source>
         <translation>Aukeratu kokapena marrazkitik</translation>
-    </message>
-</context>
-<context>
-    <name>LC_PointsLatticeOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Number of points by lattice Y direction (count of lattice rows)</source>
-        <translation type="vanished">Puntu kopurua Y norabidearen arabera (lattizko errenkaden kopurua)</translation>
-    </message>
-    <message>
-        <source>Rows Count:</source>
-        <translation type="vanished">Errenkada kopurua:</translation>
-    </message>
-    <message>
-        <source>Columns Count:</source>
-        <translation type="vanished">Zutabe kopurua:</translation>
-    </message>
-    <message>
-        <source>Number of points by X lattice direction (count of lattice columns)</source>
-        <translation type="vanished">Puntu kopurua X lattice norabidearen arabera (lattice zutabe kopurua)</translation>
-    </message>
-    <message>
-        <source>If selected, last point of lattice will be adjusted accoriding to position of first point, so lattice will be rect or quadrangle</source>
-        <translation type="vanished">Hautatuta badago, lehenengo puntuaren posizioaren azken puntua doituko da, beraz, latticea laukizuzena edo laukizuzena izango da</translation>
-    </message>
-    <message>
-        <source>Adjust last point to first</source>
-        <translation type="vanished">Doitu azken puntua lehenera</translation>
     </message>
 </context>
 <context>
@@ -25781,7 +23733,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="37"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_filler.cpp" line="37"/>
@@ -25849,17 +23801,17 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_widget.ui" line="119"/>
         <source>Rounding radius for vertex bevel.</source>
-        <translation type="unfinished">Biribiltzeko erradioa erpin-sortarako.</translation>
+        <translation type="unfinished">Erpineko alakaren biribiltze-erradioa.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_widget.ui" line="126"/>
         <source>If checked, the polygon will be drawn as polyline. Otherwise, individual entities will be created. </source>
-        <translation type="unfinished">Hautatzen bada, poligonoa polilerro gisa marraztuko da. Bestela, entitate indibidualak sortuko dira.</translation>
+        <translation type="unfinished">Hautatzen bada, poligonoa polilinea gisa marraztuko da. Bestela, entitate indibidualak sortuko dira. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_widget.ui" line="129"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_polygon_options_widget.ui" line="143"/>
@@ -26034,12 +23986,12 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="32"/>
         <source>Polyline Options</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinearen aukerak</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="53"/>
         <source>Connects ends of the polyline so closed contour is created</source>
-        <translation type="unfinished">Polilinearen amaierak sortzen dira, hain itxitako ingurunea</translation>
+        <translation type="unfinished">Polilinearen muturrak lotzen ditu, kontorno itxia sor dadin</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="56"/>
@@ -26074,12 +24026,12 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="120"/>
         <source>Tangental arc with fixed radius</source>
-        <translation type="unfinished">Tangental arkua erradio finkoarekin</translation>
+        <translation type="unfinished">Arku tangentea erradio finkoarekin</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="140"/>
         <source>Tangental arc with fixed angle</source>
-        <translation type="unfinished">Tangental arkua angelu finkoarekin</translation>
+        <translation type="unfinished">Arku tangentea angelu finkoarekin</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polyline/lc_polyline_options_widget.ui" line="160"/>
@@ -26142,7 +24094,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_polyline.ui" line="69"/>
         <source>Defines whether polyline is closed contour</source>
-        <translation>Polilerroa itxita dagoen ala ez zehazten du</translation>
+        <translation>Polilinea itxita dagoen ala ez zehazten du</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_polyline.ui" line="72"/>
@@ -26230,7 +24182,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="72"/>
         <source>Apply Print Scale to line width</source>
-        <translation type="unfinished">Aplikatu inprimatzeko eskala marra-zabaleran</translation>
+        <translation type="unfinished">Aplikatu inprimatze-eskala lerro-lodierari</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_filler.cpp" line="78"/>
@@ -26373,7 +24325,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_widget.ui" line="105"/>
         <source>Apply Print Scale to line width</source>
-        <translation type="unfinished">Aplikatu inprimatzeko eskala marra-zabaleran</translation>
+        <translation type="unfinished">Aplikatu inprimatze-eskala lerro-lodierari</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/print_preview/lc_print_preview_options_widget.ui" line="134"/>
@@ -26506,7 +24458,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_hyperbola.cpp" line="124"/>
         <source>Invalid center coordinates</source>
-        <translation type="unfinished">Zentruaren koordenatu baliogabeak</translation>
+        <translation type="unfinished">Zentroaren koordenatu baliogabeak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_hyperbola.cpp" line="128"/>
@@ -26537,7 +24489,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="44"/>
         <source>Active Pen</source>
-        <translation type="unfinished">Arkatza aktibo</translation>
+        <translation type="unfinished">Luma aktiboa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="44"/>
@@ -26557,7 +24509,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="80"/>
         <source>Line Width</source>
-        <translation type="unfinished">Marra-zabalera</translation>
+        <translation type="unfinished">Lerro-lodiera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_active_pen.cpp" line="80"/>
@@ -26630,7 +24582,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="34"/>
         <source>Center</source>
-        <translation type="unfinished">Zentratu</translation>
+        <translation type="unfinished">Zentroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="34"/>
@@ -26708,6 +24660,11 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="85"/>
+        <source>Angle Length</source>
+        <translation type="unfinished">Angeluaren luzera</translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="81"/>
         <source>Arc Length</source>
         <translation type="unfinished">Arkuaren luzera</translation>
@@ -26719,19 +24676,13 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="87"/>
-        <source>Circumference</source>
-        <comment>arc</comment>
-        <translation type="unfinished">Zirkunferentzia</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="87"/>
         <source>Total linear length of arc</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="94"/>
         <source>Chord Length</source>
-        <translation type="unfinished">Koruaren luzera</translation>
+        <translation type="unfinished">Kordaren luzera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="94"/>
@@ -26826,7 +24777,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="144"/>
         <source>Trim</source>
-        <translation type="unfinished">Trim</translation>
+        <translation type="unfinished">Moztu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="144"/>
@@ -26854,8 +24805,48 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="149"/>
-        <source>Create tangental circle by 2 entitites and 1 point</source>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="153"/>
+        <source>Create tangental circle by 2 entities and 1 point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="158"/>
+        <source>Create tangental circle by 2 entities and radius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
+        <source>Break or divide the arc by intersection points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="182"/>
+        <source>Create ellipse inscribed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="187"/>
+        <source>Create diametric dimension for arc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="188"/>
+        <source>Create radial dimension for arc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="191"/>
+        <source>Creation of dimension, ordinate or arc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="192"/>
+        <source>Create ordinate dimension for arc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="193"/>
+        <source>Create arc dimension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -26879,11 +24870,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="154"/>
-        <source>Create tangental circle by 2 points and radius</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="157"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="162"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="167"/>
@@ -26893,7 +24879,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="158"/>
         <source>Tangent (P,C)</source>
-        <translation type="unfinished">Tantengea</translation>
+        <translation type="unfinished">Tangentea (P,Z)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="158"/>
@@ -26903,11 +24889,16 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="159"/>
         <source>Tangent (C,C)</source>
-        <translation type="unfinished">Tangentea</translation>
+        <translation type="unfinished">Tangentea (Z,Z)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="159"/>
         <source>Create line tangental for two circles/arcs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="166"/>
+        <source>Creation of orthogonal lines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -26928,6 +24919,11 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="164"/>
         <source>Create arc tangental line orthogonal to line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="171"/>
+        <source>Creation of line with relative angle or fillet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -26968,12 +24964,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="174"/>
         <source>Break/Divide</source>
-        <translation type="unfinished">Break/Divide</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="174"/>
-        <source>Break or divide the arc by intesection points</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eten/Zatitu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="177"/>
@@ -26983,11 +24974,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
         <source>Ellipse inscribed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
-        <source>Create elipse inscribed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27011,23 +24997,8 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="183"/>
-        <source>Create of diametric dimension for arc</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="184"/>
         <source>Dim Radial</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="184"/>
-        <source>Create of radial dimension for arc</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="187"/>
-        <source>Creation of dimension, angular or ordinate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27036,18 +25007,8 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="188"/>
-        <source>Create of ordinate dimension for arc</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="189"/>
         <source>Dim Arc</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="189"/>
-        <source>Create of arc dimension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27129,7 +25090,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="31"/>
         <source>Center</source>
-        <translation type="unfinished">Zentratu</translation>
+        <translation type="unfinished">Zentroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="31"/>
@@ -27170,7 +25131,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="56"/>
         <source>Area</source>
-        <translation type="unfinished">Area</translation>
+        <translation type="unfinished">Azalera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="56"/>
@@ -27220,7 +25181,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="79"/>
         <source>Trim</source>
-        <translation type="unfinished">Trim</translation>
+        <translation type="unfinished">Moztu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="79"/>
@@ -27239,17 +25200,42 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="83"/>
-        <source>Create tangental circle 2 points</source>
+        <source>Create tangental circle by 2 points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
+        <source>Create tangental circle by 2 entities and 1 point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="89"/>
+        <source>Create tangental circle by 2 entities and radius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="104"/>
+        <source>Break or divide the circle by intersection points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="107"/>
+        <source>Creation of line with relative angle or fillet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
+        <source>Create ellipse inscribed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="122"/>
+        <source>Creation of ordinate dimension or leader</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
         <source>Tangent Circle (2 E, 1 P)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
-        <source>Create tangental circle by 2 entitites and 1 point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27273,11 +25259,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="89"/>
-        <source>Create tangental circle by 2 points and radius</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="92"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="97"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="107"/>
@@ -27287,7 +25268,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="93"/>
         <source>Tangent (P,C)</source>
-        <translation type="unfinished">Tantengea</translation>
+        <translation type="unfinished">Tangentea (P,Z)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="93"/>
@@ -27297,11 +25278,16 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="94"/>
         <source>Tangent (C,C)</source>
-        <translation type="unfinished">Tangentea</translation>
+        <translation type="unfinished">Tangentea (Z,Z)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="94"/>
         <source>Create line tangental to two circles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="97"/>
+        <source>Creation of orthogonal lines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27342,12 +25328,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="104"/>
         <source>Break/Divide</source>
-        <translation type="unfinished">Break/Divide</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="104"/>
-        <source>Break or divide the circle by intesection points</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eten/Zatitu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="108"/>
@@ -27377,11 +25358,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
         <source>Ellipse inscribed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
-        <source>Create elipse inscribed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27420,11 +25396,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="122"/>
-        <source>Creation of dimension, angular or ordinate</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="123"/>
         <source>Dim Ordinate</source>
         <translation type="unfinished"></translation>
@@ -27437,7 +25408,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="124"/>
         <source>Leader</source>
-        <translation type="unfinished">Liderra</translation>
+        <translation type="unfinished">Gida-lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="124"/>
@@ -27510,7 +25481,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="56"/>
         <source>Baseline</source>
-        <translation type="unfinished">Baseline</translation>
+        <translation type="unfinished">Oinarri-lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="56"/>
@@ -27662,11 +25633,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="127"/>
-        <source>Manage styles..</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="128"/>
         <source>Invokes dimension styles management UI</source>
         <translation type="unfinished"></translation>
@@ -27704,11 +25670,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="235"/>
         <source>Lines and Arrows</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="236"/>
-        <source>Dimensions lines and arrows setup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27761,11 +25722,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
         <source>Center mark</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
-        <source>Specified type of center mark on dimension (DIMCEN variable)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -27995,11 +25951,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
-        <source>Specifies the color of the dimension of the text (DIMCLRT variable)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="601"/>
         <source>Text height</source>
         <translation type="unfinished"></translation>
@@ -28061,11 +26012,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="641"/>
-        <source>Specified horizontal dimension text position (DIMJUST variable)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="652"/>
         <source>Above</source>
         <translation type="unfinished">Goian</translation>
@@ -28088,11 +26034,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="659"/>
         <source>Text pos vert</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="659"/>
-        <source>Specified vertical dimension text position (DIMTAD variable)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -28126,24 +26067,14 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="699"/>
-        <source>Preceeding dimension text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="700"/>
         <source>Above dimension text</source>
-        <translation type="unfinished">Dimentsioaren gainetik</translation>
+        <translation type="unfinished">Kotaren testuaren gainetik</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="707"/>
         <source>Arc length symbol</source>
         <translation type="unfinished">Arku luzeraren ikurra</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="708"/>
-        <source>Specifies placement of the arch length dimension symbol (DIMARCSYM variable)</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="719"/>
@@ -28176,23 +26107,8 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
-        <source>Text measurement</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
-        <source>Specified dimension measurement value</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="754"/>
         <source>Text override</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="755"/>
-        <source>Specified the text string of dimension (overrides Measurement string)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -28262,8 +26178,63 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="881"/>
-        <source>Place bettween if has room</source>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="127"/>
+        <source>Manage styles...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="236"/>
+        <source>Dimension lines and arrows setup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="334"/>
+        <source>Specifies type of center mark on dimension (DIMCEN variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="586"/>
+        <source>Specifies the color of the dimension text (DIMCLRT variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="641"/>
+        <source>Specifies horizontal dimension text position (DIMJUST variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="659"/>
+        <source>Specifies vertical dimension text position (DIMTAD variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="699"/>
+        <source>Preceding dimension text</source>
+        <translation type="unfinished">Kotaren testuaren aurretik</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="708"/>
+        <source>Specifies placement of the arc length dimension symbol (DIMARCSYM variable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
+        <source>Measured value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="740"/>
+        <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="746"/>
+        <source>Specifies the text string of dimension (overrides Measurement string)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="872"/>
+        <source>Place between if has room</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -28589,7 +26560,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1350"/>
         <source>Tolerances</source>
-        <translation type="unfinished">Tolerantzia</translation>
+        <translation type="unfinished">Perdoiak</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1350"/>
@@ -28799,8 +26770,8 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1620"/>
-        <source>Sets suppression of zero inches for alterate units tolerance values in dimension (DIMALTTZ variable)</source>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="1593"/>
+        <source>Sets suppression of zero inches for alternate units tolerance values in dimension (DIMALTTZ variable)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -28994,7 +26965,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="69"/>
         <source>Baseline</source>
-        <translation type="unfinished">Baseline</translation>
+        <translation type="unfinished">Oinarri-lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="69"/>
@@ -29166,7 +27137,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="33"/>
         <source>Center</source>
-        <translation type="unfinished">Zentratu</translation>
+        <translation type="unfinished">Zentroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="33"/>
@@ -29247,7 +27218,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="101"/>
         <source>Area</source>
-        <translation type="unfinished">Area</translation>
+        <translation type="unfinished">Azalera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="101"/>
@@ -29276,8 +27247,23 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="120"/>
+        <source>Creation of orthogonal lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="120"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="125"/>
         <source>Creation of line tangental to ellipse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="127"/>
+        <source>Create line tangental for two entities</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="130"/>
+        <source>Creation of line with relative angle or fillet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -29303,7 +27289,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="126"/>
         <source>Tangent (P,C)</source>
-        <translation type="unfinished">Tantengea</translation>
+        <translation type="unfinished">Tangentea (P,Z)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="126"/>
@@ -29313,17 +27299,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="127"/>
         <source>Tangent (C,C)</source>
-        <translation type="unfinished">Tangentea</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="127"/>
-        <source>Create line tangental for two entitiers</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="130"/>
-        <source>Creation of line with relative angle</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tangentea (Z,Z)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_ellipse.cpp" line="131"/>
@@ -29421,7 +27397,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="71"/>
         <source>Isometric Right</source>
-        <translation type="unfinished">Eskubide isometrikoa</translation>
+        <translation type="unfinished">Eskuin isometrikoa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="72"/>
@@ -29435,7 +27411,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="112"/>
-        <source>Defines which time of grid should be drawn</source>
+        <source>Defines which type of grid should be drawn</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -29520,7 +27496,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="122"/>
         <source>Line Width</source>
-        <translation type="unfinished">Marra-zabalera</translation>
+        <translation type="unfinished">Lerro-lodiera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="122"/>
@@ -29828,7 +27804,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="104"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="120"/>
         <source>Ortho</source>
-        <translation type="unfinished">Ortodontzia</translation>
+        <translation type="unfinished">Ortogonala</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="108"/>
@@ -29838,7 +27814,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="112"/>
         <source>Isometric Right</source>
-        <translation type="unfinished">Eskubide isometrikoa</translation>
+        <translation type="unfinished">Eskuin isometrikoa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="116"/>
@@ -29887,7 +27863,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_ucs.cpp" line="176"/>
-        <source>Set ucs that corresponds to selected ordinate dimension</source>
+        <source>Set UCS that corresponds to selected ordinate dimension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -29975,7 +27951,17 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="115"/>
-        <source>Precision of linear units units used in drawing</source>
+        <source>Precision of linear units used in drawing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="137"/>
+        <source>Angles clockwise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="138"/>
+        <source>Direction of angles. If counterclockwise, 90 degrees is north, for clockwise - 90 degrees is south</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -29986,16 +27972,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="130"/>
         <source>Primary linear units used by drawing</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="137"/>
-        <source>Angles clockwize</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="138"/>
-        <source>Direction of angles. If counterclockwize, 90 degrees is north, for clockwise - 90 degrees is south</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -30132,6 +28108,11 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished">Statusbar</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="108"/>
+        <source>Defines whether status bar is shown or not</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_workspace.cpp" line="118"/>
         <source>Save workspace...</source>
         <translation type="unfinished"></translation>
@@ -30192,11 +28173,21 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="67"/>
         <source>Area</source>
-        <translation type="unfinished">Area</translation>
+        <translation type="unfinished">Azalera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="67"/>
         <source>Area of hatch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="78"/>
+        <source>Pattern lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="79"/>
+        <source>Whether the pattern lines were generated</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -30205,7 +28196,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="31"/>
         <source>Center</source>
-        <translation type="unfinished">Zentratu</translation>
+        <translation type="unfinished">Zentroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="31"/>
@@ -30309,7 +28300,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="104"/>
-        <source>Ecentricity of hyperbola</source>
+        <source>Eccentricity of hyperbola</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -30326,7 +28317,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="117"/>
         <source>Area</source>
-        <translation type="unfinished">Area</translation>
+        <translation type="unfinished">Azalera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hyperbola.cpp" line="117"/>
@@ -30657,11 +28648,11 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="64"/>
         <source>Vertex</source>
-        <translation type="unfinished">Vertex</translation>
+        <translation type="unfinished">Erpina</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_leader.cpp" line="64"/>
-        <source>Vertext of leader with given index</source>
+        <source>Vertex of leader with given index</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -30759,6 +28750,11 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished">Elkartu</translation>
     </message>
     <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="99"/>
+        <source>Lengthen or shorten the line by a given distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="100"/>
         <source>Join two lines</source>
         <translation type="unfinished"></translation>
@@ -30771,7 +28767,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="104"/>
         <source>Trim</source>
-        <translation type="unfinished">Trim</translation>
+        <translation type="unfinished">Moztu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="104"/>
@@ -30781,7 +28777,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="105"/>
         <source>Trim Two</source>
-        <translation type="unfinished">Bi</translation>
+        <translation type="unfinished">Moztu bi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="105"/>
@@ -30870,22 +28866,47 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="145"/>
-        <source>Create line orhtogonal to this line</source>
+        <source>Create line orthogonal to this line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="146"/>
+        <source>Create line with relative angle to this line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="149"/>
+        <source>Creation of line from point or tangental orthogonal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="155"/>
+        <source>Create circle tangental by 2 points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="156"/>
+        <source>Create circle tangental by 2 entities and 1 point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
+        <source>Create ellipse inscribed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
+        <source>Create bounding box for line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
+        <source>Break or divide the line by intersection points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="146"/>
         <source>Relative Angle</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="146"/>
-        <source>Create line with related angle to this line</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="149"/>
-        <source>Creation line from point or tangental orthogonal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -30920,18 +28941,8 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="155"/>
-        <source>Create circle tangental 2 points</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="156"/>
         <source>Tangential Circle (2 E, 1 P)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="156"/>
-        <source>Create circle tangental by 2 entitites and 1 point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -30946,12 +28957,12 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="161"/>
-        <source>Tangential Cicle (2 E, R)</source>
+        <source>Create circle tangental by 2 entities and radius</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="161"/>
-        <source>Create circle tangental by 2 entities and radius</source>
+        <source>Tangential Circle (2 E, R)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -30965,18 +28976,8 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
-        <source>Create elipse inscribed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
         <source>Bounding box</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
-        <source>Create of bounding box for line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -30987,7 +28988,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="170"/>
         <source>Bevel</source>
-        <translation type="unfinished">Bevel</translation>
+        <translation type="unfinished">Alaka</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="170"/>
@@ -31022,12 +29023,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
         <source>Break/Divide</source>
-        <translation type="unfinished">Break/Divide</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
-        <source>Break or divide the line by intesection points</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eten/Zatitu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="178"/>
@@ -31037,7 +29033,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="179"/>
         <source>Centerline</source>
-        <translation type="unfinished">Zentratua</translation>
+        <translation type="unfinished">Ardatz-lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="179"/>
@@ -31190,7 +29186,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="74"/>
         <source>Center</source>
-        <translation type="unfinished">Zentratu</translation>
+        <translation type="unfinished">Zentratuta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_mtext.cpp" line="75"/>
@@ -31348,7 +29344,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="39"/>
         <source>Vertex</source>
-        <translation type="unfinished">Vertex</translation>
+        <translation type="unfinished">Erpina</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_parabola.cpp" line="39"/>
@@ -31515,7 +29511,12 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="60"/>
         <source>Vertex</source>
-        <translation type="unfinished">Vertex</translation>
+        <translation type="unfinished">Erpina</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="60"/>
+        <source>Vertex of polyline with given index</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="71"/>
@@ -31675,17 +29676,17 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="120"/>
-        <source>Creates equidistnat polyline</source>
+        <source>Creates equidistant polyline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
+        <source>Revert direction of polyline, swapping start and end points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
-        <source>Reverst direction of polyline, swapping start and end points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -31772,7 +29773,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="38"/>
         <source>Degree</source>
-        <translation type="unfinished">Graduatzailea</translation>
+        <translation type="unfinished">Gradua</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="38"/>
@@ -31901,7 +29902,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="145"/>
-        <source>Exploding spline and creating rounding box</source>
+        <source>Exploding spline and creating bounding box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -31916,12 +29917,12 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="147"/>
-        <source>Rounding box</source>
+        <source>Create bounding box around spline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_spline.cpp" line="147"/>
-        <source>Create bounding box around spline</source>
+        <source>Bounding box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -32094,13 +30095,13 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="114"/>
-        <source>Tangent and rounding box</source>
+        <source>Tangent and bounding box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="115"/>
         <source>Tangent (P,C)</source>
-        <translation type="unfinished">Tantengea</translation>
+        <translation type="unfinished">Tangentea (P,Z)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="115"/>
@@ -32109,12 +30110,12 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="116"/>
-        <source>Rounding box</source>
+        <source>Create bounding box around spline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_splinepoints.cpp" line="116"/>
-        <source>Create bounding box around spline</source>
+        <source>Bounding box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -32173,7 +30174,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="54"/>
         <source>Center</source>
-        <translation type="unfinished">Zentratu</translation>
+        <translation type="unfinished">Zentratuta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="55"/>
@@ -32199,7 +30200,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="65"/>
         <source>Baseline</source>
-        <translation type="unfinished">Baseline</translation>
+        <translation type="unfinished">Oinarri-lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="66"/>
@@ -32233,7 +30234,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_text.cpp" line="83"/>
-        <source>Content text of MText</source>
+        <source>Content of the text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -32591,7 +30592,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="264"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="413"/>
         <source>CONSTRUCTION</source>
-        <translation>ERAKUNDEA</translation>
+        <translation>ERAIKUNTZA</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="267"/>
@@ -32621,7 +30622,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="724"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="747"/>
         <source>ELLIPSE ARC</source>
-        <translation>ELIPSE ARKOA</translation>
+        <translation>ELIPSE-ARKUA</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="741"/>
@@ -32763,7 +30764,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="548"/>
         <source>Line Width</source>
-        <translation>Marra-zabalera</translation>
+        <translation>Lerro-lodiera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="550"/>
@@ -32842,7 +30843,7 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1416"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1435"/>
         <source>Center</source>
-        <translation>Zentratu</translation>
+        <translation>Zentroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="612"/>
@@ -32864,10 +30865,6 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <translation>Diametroa</translation>
     </message>
     <message>
-        <source>Circumference</source>
-        <translation type="vanished">Zirkunferentzia</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="615"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="633"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="740"/>
@@ -32875,13 +30872,13 @@ Kontuan izan, editorearen bidez arkatza gorde eta berrabiarazi gabe, paletako ar
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="836"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1365"/>
         <source>Area</source>
-        <translation>Area</translation>
+        <translation>Azalera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="659"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="694"/>
         <source>Chord Length</source>
-        <translation>Koruaren luzera</translation>
+        <translation>Kordaren luzera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="660"/>
@@ -33239,7 +31236,7 @@ Geruza: </translation>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1071"/>
         <source>Baseline</source>
-        <translation>Baseline</translation>
+        <translation>Oinarri-lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1073"/>
@@ -33376,7 +31373,7 @@ Geruza: </translation>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1258"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1275"/>
         <source>Degree</source>
-        <translation>Graduatzailea</translation>
+        <translation>Gradua</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1259"/>
@@ -33395,6 +31392,11 @@ Geruza: </translation>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1312"/>
         <source>Use Control Points</source>
         <translation>Erabili kontrol-puntuak</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1396"/>
+        <source>Pattern lines</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1505"/>
@@ -33440,7 +31442,7 @@ Geruza: </translation>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1331"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1347"/>
         <source>Vertex</source>
-        <translation>Vertex</translation>
+        <translation>Erpina</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1332"/>
@@ -33575,19 +31577,19 @@ Geruza: </translation>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1528"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1545"/>
         <source>Oblique</source>
-        <translation>Oblique</translation>
+        <translation>Zeiharra</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1549"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1562"/>
         <source>DIMORDINATE</source>
-        <translation>DIMORDINATEA</translation>
+        <translation>DIMORDINATE</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1552"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1567"/>
         <source>Ordinate</source>
-        <translation>Ordinate</translation>
+        <translation>Ordenatua</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1553"/>
@@ -33605,7 +31607,7 @@ Geruza: </translation>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1556"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1569"/>
         <source>Leader End Point</source>
-        <translation>Lideraren Muturreko Puntu</translation>
+        <translation>Gida-lerroaren amaiera-puntua</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1526"/>
@@ -33753,11 +31755,11 @@ Geruza: </translation>
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;MS Shell Dlg 2&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-/W3C/DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
-p, li { zuriunea: aurreitzulbira; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; letra-familia: &apos;MS Shell Dlg 2&apos;; letra-tamaina: 8pt; letra-pisua:400; letra-estiloa:normal;&apos;&gt;
-&lt;p style=&quot;-qt-paragraph-type: hutsik; marjina-top:0px; marjina-behea:0px; marjina-ezkerrekoa:0px; marjina-right:0px; -qt-bloke-indent:0px;&quot;&gt;&lt;br /&gt;&lt;p&gt;gorputza&lt;/html&gt;</translation>
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;MS Shell Dlg 2&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="345"/>
@@ -33810,7 +31812,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="399"/>
         <source>&amp;Collect Coordinates</source>
-        <translation>Koordenatuak</translation>
+        <translation>&amp;Bildu koordenatuak</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="701"/>
+        <source>Layer &quot;%1&quot; is locked: unlock it to edit its entities.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidget.cpp" line="786"/>
@@ -33856,10 +31863,6 @@ p, li { zuriunea: aurreitzulbira; }
         <translation>Entitatearen informazioa</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, more detailed information about lines and arcs that are part of polyline will be show in Entity Info widget.&lt;br/&gt;Otherwise, only information about vertexes/bulges will be displayed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt; Hautatuta badago, polilerroko lerro eta arkuei buruzko informazio zehatzagoa Entitatearen Informazioaren trepetan agertuko da.&lt;br/&gt; Bestela, vertexes/bulges buruzko informazioa bakarrik bistaratuko da.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="81"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, more detailed information about lines and arcs that are part of polyline will be shown in Entity Info widget.&lt;br/&gt;Otherwise, only information about vertexes/bulges will be displayed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
@@ -33867,7 +31870,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="84"/>
         <source>Include polyline child entities information to vertexes</source>
-        <translation>Sartu entitate polilineoen informazioavertexe-etan</translation>
+        <translation>Gehitu polilinearen ume-entitateen informazioa erpinei</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.ui" line="91"/>
@@ -33907,206 +31910,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfowidgetoptionsdialog.cpp" line="44"/>
         <source>Points highlight pen</source>
-        <translation>Puntuak nabarmendu</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Rectangle1PointOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Edges:</source>
-        <translation type="vanished">Ertzak:</translation>
-    </message>
-    <message>
-        <source>If checked, specifies that snap point should be shifted by radius of corners.</source>
-        <translation type="vanished">Aktibatzen bada, zehazten du izpi-puntua ertzen erradioaren arabera aldatu behar dela.</translation>
-    </message>
-    <message>
-        <source>Snap shift</source>
-        <translation type="vanished">Atxikitu desplazamendua</translation>
-    </message>
-    <message>
-        <source>Length of bevel corner for Y direction. </source>
-        <translation type="vanished">Izkina luzea Y norabidean.</translation>
-    </message>
-    <message>
-        <source>Defines which edges of rectangle should be drawn (so it is possible to create just two parallel lines instead of rectangle)</source>
-        <translation type="vanished">Laukizuzenaren zein ertz marraztu behar diren definitzen du (zuzendu ordez bi lerro paralelo bakarrik sor daitezke)</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">Biak</translation>
-    </message>
-    <message>
-        <source>Vertical</source>
-        <translation type="vanished">Bertikala</translation>
-    </message>
-    <message>
-        <source>Horizontal</source>
-        <translation type="vanished">Horizontala</translation>
-    </message>
-    <message>
-        <source>Width of rectangle</source>
-        <translation type="vanished">Laukizuzenaren zabalera</translation>
-    </message>
-    <message>
-        <source>Controls how corners of rectangle should be drawn.</source>
-        <translation type="vanished">Laukizuzenaren ertzak nola marraztu behar diren kontrolatzen du.</translation>
-    </message>
-    <message>
-        <source>Straight</source>
-        <translation type="vanished">Zuzena</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">Biribildu</translation>
-    </message>
-    <message>
-        <source>Bevel</source>
-        <translation type="vanished">Bevel</translation>
-    </message>
-    <message>
-        <source>If checked, rectangle will be rotated on specified angle.</source>
-        <translation type="vanished">Hautatzen bada, laukizuzena biratuko da zehaztutako angeluan.</translation>
-    </message>
-    <message>
-        <source>Base Angle:</source>
-        <translation type="vanished">Oinarrizko angelua:</translation>
-    </message>
-    <message>
-        <source>If checked, specified height and width of rectangle defines distance between centers of arcs for rounding corners. Otherwise, these values defines outer size of the rectangle.</source>
-        <translation type="vanished">Aktibatzen bada, laukizuzenaren altuerak eta zabalerak arku-zentruen arteko distantzia definitzen du biribiltzeko izkinetarako. Bestela, balio hauek laukizuzenaren kanpoko tamaina definitzen dute.</translation>
-    </message>
-    <message>
-        <source>Size inner</source>
-        <translation type="vanished">Tamaina barnekoa</translation>
-    </message>
-    <message>
-        <source>Length Y:</source>
-        <translation type="vanished">Y luzera:</translation>
-    </message>
-    <message>
-        <source>If checked, rectangle will be created as polyline instead of individual segments.</source>
-        <translation type="vanished">Hautatzen bada, laukizuzena polilerro gisa sortuko da, segmentu indibidualen ordez.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">Polilerroa</translation>
-    </message>
-    <message>
-        <source>Snap:</source>
-        <translation type="vanished">Atxikitu:</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="vanished">Altuera:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Erradioa:</translation>
-    </message>
-    <message>
-        <source>Length of bevel corner for X direction. </source>
-        <translation type="vanished">X norabiderako bihurgunearen luzera.</translation>
-    </message>
-    <message>
-        <source>Length X:</source>
-        <translation type="vanished">X luzera:</translation>
-    </message>
-    <message>
-        <source>Height of rectangle</source>
-        <translation type="vanished">Laukizuzenaren altuera</translation>
-    </message>
-    <message>
-        <source>Radius of rounded corners.</source>
-        <translation type="vanished">Izkina borobilen erradioa.</translation>
-    </message>
-    <message>
-        <source>Point of rectangle wich will be placed to insertion point.</source>
-        <translation type="vanished">Puntu laukizuzena txertatze-puntuan kokatuko da.</translation>
-    </message>
-    <message>
-        <source>Top-left</source>
-        <translation type="vanished">Goiko ezkerrekoa</translation>
-    </message>
-    <message>
-        <source>Top</source>
-        <translation type="vanished">Goian</translation>
-    </message>
-    <message>
-        <source>Top-right</source>
-        <translation type="vanished">Goian eskuinean</translation>
-    </message>
-    <message>
-        <source>Left</source>
-        <translation type="vanished">Ezkerra</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">Erdialdean</translation>
-    </message>
-    <message>
-        <source>Right</source>
-        <translation type="vanished">Eskuinean</translation>
-    </message>
-    <message>
-        <source>Bottom-left</source>
-        <translation type="vanished">Behean ezkerrean</translation>
-    </message>
-    <message>
-        <source>Bottom</source>
-        <translation type="vanished">Behean</translation>
-    </message>
-    <message>
-        <source>Bottom-right</source>
-        <translation type="vanished">Behean eskuinean</translation>
-    </message>
-    <message>
-        <source>Pick rotation angle from drawing</source>
-        <translation type="vanished">Aukeratu biraketaren angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick radius of rounded corners from drawing.</source>
-        <translation type="vanished">Aukeratu ertz borobilen erradioa marrazkitik.</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">Biratze-angelua</translation>
-    </message>
-    <message>
-        <source>Pick height of rectangle from drawing</source>
-        <translation type="vanished">Hartu laukizuzenaren altuera marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick width of rectangle from drawing</source>
-        <translation type="vanished">Hartu laukizuzenaren zabalera marrazkitik</translation>
-    </message>
-    <message>
-        <source>Width:</source>
-        <translation type="vanished">Zabalera:</translation>
-    </message>
-    <message>
-        <source>Corners:</source>
-        <translation type="vanished">Izkina:</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel corner for X direction from drawing.</source>
-        <translation type="vanished">Aukeratu ertzaren luzera X norabidean, marrazkitik.</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel corner for Y direction from drawing.</source>
-        <translation type="vanished">Hartu ertzaren luzera Y norabidean, marrazkitik.</translation>
-    </message>
-    <message>
-        <source>If checked, angle will be specified by mouse position. Otherwise, specified value will be used.</source>
-        <translation type="vanished">Hautatzen bada, angelua saguaren posizioaren arabera zehaztuko da. Bestela, zehaztutako balioa erabiliko da.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Libre</translation>
+        <translation>Puntuak nabarmentzeko luma</translation>
     </message>
 </context>
 <context>
@@ -34219,7 +32023,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="83"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1_point_options_filler.cpp" line="83"/>
@@ -34242,12 +32046,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="46"/>
         <source>If checked, rectangle will be created as polyline instead of individual segments.</source>
-        <translation type="unfinished">Hautatzen bada, laukizuzena polilerro gisa sortuko da, segmentu indibidualen ordez.</translation>
+        <translation type="unfinished">Hautatzen bada, laukizuzena polilinea gisa sortuko da, segmentu indibidualen ordez.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="49"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="56"/>
@@ -34312,7 +32116,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="146"/>
         <source>Length of bevel corner for X direction. </source>
-        <translation type="unfinished">X norabiderako bihurgunearen luzera.</translation>
+        <translation type="unfinished">Izkinako alakaren luzera X norabidean. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="160"/>
@@ -34352,7 +32156,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="229"/>
         <source>Length of bevel corner for Y direction. </source>
-        <translation type="unfinished">Izkina luzea Y norabidean.</translation>
+        <translation type="unfinished">Izkinako alakaren luzera Y norabidean. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="236"/>
@@ -34372,12 +32176,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="250"/>
         <source>Bevel</source>
-        <translation type="unfinished">Bevel</translation>
+        <translation type="unfinished">Alaka</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="258"/>
         <source>If checked, specified height and width of rectangle defines distance between centers of arcs for rounding corners. Otherwise, these values defines outer size of the rectangle.</source>
-        <translation type="unfinished">Aktibatzen bada, laukizuzenaren altuerak eta zabalerak arku-zentruen arteko distantzia definitzen du biribiltzeko izkinetarako. Bestela, balio hauek laukizuzenaren kanpoko tamaina definitzen dute.</translation>
+        <translation type="unfinished">Aktibatzen bada, laukizuzenaren altuerak eta zabalerak izkinak biribiltzeko arkuen zentroen arteko distantzia definitzen dute. Bestela, balio horiek laukizuzenaren kanpoko tamaina definitzen dute.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="261"/>
@@ -34437,12 +32241,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="388"/>
         <source>If checked, specifies that snap point should be shifted by radius of corners.</source>
-        <translation type="unfinished">Aktibatzen bada, zehazten du izpi-puntua ertzen erradioaren arabera aldatu behar dela.</translation>
+        <translation type="unfinished">Aktibatzen bada, zehazten du atxikitze-puntua ertzen erradioaren arabera aldatu behar dela.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="391"/>
         <source>Snap shift</source>
-        <translation type="unfinished">Atxikitu desplazamendua</translation>
+        <translation type="unfinished">Atxikitze-desplazamendua</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="405"/>
@@ -34467,159 +32271,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="445"/>
         <source>Pick length of bevel corner for X direction from drawing.</source>
-        <translation type="unfinished">Aukeratu ertzaren luzera X norabidean, marrazkitik.</translation>
+        <translation type="unfinished">Hartu izkinako alakaren luzera X norabidean, marrazkitik.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_1point_options_widget.ui" line="459"/>
         <source>Pick length of bevel corner for Y direction from drawing.</source>
-        <translation type="unfinished">Hartu ertzaren luzera Y norabidean, marrazkitik.</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Rectangle2PointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Defines which edges of rectangle should be drawn (so it is possible to create just two parallel lines instead of rectangle)</source>
-        <translation type="vanished">Laukizuzenaren zein ertz marraztu behar diren definitzen du (zuzendu ordez bi lerro paralelo bakarrik sor daitezke)</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">Biak</translation>
-    </message>
-    <message>
-        <source>Vertical</source>
-        <translation type="vanished">Bertikala</translation>
-    </message>
-    <message>
-        <source>Horizontal</source>
-        <translation type="vanished">Horizontala</translation>
-    </message>
-    <message>
-        <source>Defines which point of rectangle should be placed into start point position.</source>
-        <translation type="vanished">Hasierako puntuaren posizioan zein puntutan kokatu behar den zehazten du.</translation>
-    </message>
-    <message>
-        <source>Corner</source>
-        <translation type="vanished">Corner</translation>
-    </message>
-    <message>
-        <source>Mid-Vertical</source>
-        <translation type="vanished">Erdi-bertikala</translation>
-    </message>
-    <message>
-        <source>Mid-Horizontal</source>
-        <translation type="vanished">Erdi-horizontala</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">Erdialdean</translation>
-    </message>
-    <message>
-        <source>Pick rectangle rotation angle from drawing</source>
-        <translation type="vanished">Aukeratu laukizuzenaren biraketa angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick radius of rounded corners from drawing. </source>
-        <translation type="vanished">Aukeratu ertz borobilen erradioa marrazkitik.</translation>
-    </message>
-    <message>
-        <source>Corners:</source>
-        <translation type="vanished">Izkina:</translation>
-    </message>
-    <message>
-        <source>Defines which point of rectangle should be placed into end point position. </source>
-        <translation type="vanished">Laukizuzenaren zein puntu kokatu behar den zehazten du.</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in X direction from drawing.</source>
-        <translation type="vanished">Hartu oihalaren luzera X norabidean, marrazkitik.</translation>
-    </message>
-    <message>
-        <source>Edges:</source>
-        <translation type="vanished">Ertzak:</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in Y direction from drawing. </source>
-        <translation type="vanished">Hartu oihalaren luzera Y norabidean, marrazkitik.</translation>
-    </message>
-    <message>
-        <source>Start Snap:</source>
-        <translation type="vanished">Hasi pantaila:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in Y direction. </source>
-        <translation type="vanished">Alakaren luzera Y norabidean.</translation>
-    </message>
-    <message>
-        <source>If checked, specifies that snap points should be shifted by radius of corners.</source>
-        <translation type="vanished">Aktibatzen bada, zehazten du kaptura-puntuak ertzen erradioaren arabera aldatu behar direla.</translation>
-    </message>
-    <message>
-        <source>Snap shift</source>
-        <translation type="vanished">Atxikitu desplazamendua</translation>
-    </message>
-    <message>
-        <source>Length X:</source>
-        <translation type="vanished">X luzera:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Erradioa:</translation>
-    </message>
-    <message>
-        <source>If checked, allows to specify rotation angle for rectangle.</source>
-        <translation type="vanished">Aktibatzen bada, laukizuzenaren biraketa-angelua zehaztu daiteke.</translation>
-    </message>
-    <message>
-        <source>Base Angle:</source>
-        <translation type="vanished">Oinarrizko angelua:</translation>
-    </message>
-    <message>
-        <source>Rectangle rotation angle.</source>
-        <translation type="vanished">Biraketaren angelu angelu angeluzuzena.</translation>
-    </message>
-    <message>
-        <source>End Snap:</source>
-        <translation type="vanished">Bukaerako lotura:</translation>
-    </message>
-    <message>
-        <source>Defines how corners of rectangle should be drawn. </source>
-        <translation type="vanished">Laukizuzenaren ertzak nola marraztu behar diren zehazten du.</translation>
-    </message>
-    <message>
-        <source>Straight</source>
-        <translation type="vanished">Zuzena</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">Biribildu</translation>
-    </message>
-    <message>
-        <source>Bevel</source>
-        <translation type="vanished">Bevel</translation>
-    </message>
-    <message>
-        <source>Radius of rounded corners. </source>
-        <translation type="vanished">Izkina borobilen erradioa.</translation>
-    </message>
-    <message>
-        <source>Length Y:</source>
-        <translation type="vanished">Y luzera:</translation>
-    </message>
-    <message>
-        <source>If checked, the entire rectangle will be drawn as polyline.</source>
-        <translation type="vanished">Hautatzen bada, laukizuzen osoa polilinea gisa marraztuko da.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">Polilerroa</translation>
-    </message>
-    <message>
-        <source>Length of bevel in X direction.</source>
-        <translation type="vanished">Alakaren luzera X norabidean.</translation>
+        <translation type="unfinished">Hartu izkinako alakaren luzera Y norabidean, marrazkitik.</translation>
     </message>
 </context>
 <context>
@@ -34627,7 +32284,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="36"/>
         <source>Corner</source>
-        <translation type="unfinished">Corner</translation>
+        <translation type="unfinished">Izkina</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="37"/>
@@ -34687,7 +32344,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="68"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_filler.cpp" line="68"/>
@@ -34711,7 +32368,7 @@ p, li { zuriunea: aurreitzulbira; }
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="36"/>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="201"/>
         <source>Corner</source>
-        <translation type="unfinished">Corner</translation>
+        <translation type="unfinished">Izkina</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="41"/>
@@ -34739,7 +32396,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="62"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="69"/>
@@ -34759,12 +32416,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="83"/>
         <source>Bevel</source>
-        <translation type="unfinished">Bevel</translation>
+        <translation type="unfinished">Alaka</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="91"/>
         <source>Start Snap:</source>
-        <translation type="unfinished">Hasi pantaila:</translation>
+        <translation type="unfinished">Hasierako atxikitzea:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="105"/>
@@ -34829,7 +32486,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="280"/>
         <source>Pick length of bevel in X direction from drawing.</source>
-        <translation type="unfinished">Hartu oihalaren luzera X norabidean, marrazkitik.</translation>
+        <translation type="unfinished">Hartu alakaren luzera X norabidean, marrazkitik.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="294"/>
@@ -34854,12 +32511,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="318"/>
         <source>If checked, specifies that snap points should be shifted by radius of corners.</source>
-        <translation type="unfinished">Aktibatzen bada, zehazten du kaptura-puntuak ertzen erradioaren arabera aldatu behar direla.</translation>
+        <translation type="unfinished">Aktibatzen bada, atxikitze-puntuak izkinen erradioaren arabera desplazatu behar direla zehazten du.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="321"/>
         <source>Snap shift</source>
-        <translation type="unfinished">Atxikitu desplazamendua</translation>
+        <translation type="unfinished">Atxikitze-desplazamendua</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="340"/>
@@ -34869,7 +32526,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="347"/>
         <source>End Snap:</source>
-        <translation type="unfinished">Bukaerako lotura:</translation>
+        <translation type="unfinished">Amaierako atxikitzea:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="354"/>
@@ -34879,146 +32536,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_2points_options_widget.ui" line="361"/>
         <source>Pick length of bevel in Y direction from drawing. </source>
-        <translation type="unfinished">Hartu oihalaren luzera Y norabidean, marrazkitik.</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Rectangle3PointsOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Inner angle of quadrangle.</source>
-        <translation type="vanished">Koadranoaren barneko angelua.</translation>
-    </message>
-    <message>
-        <source>If checked, inner angle of quadrangle will be fixed to specified value.</source>
-        <translation type="vanished">Hautatzen bada, koadranoaren barneko angelua zehaztuko da.</translation>
-    </message>
-    <message>
-        <source>Fixed Inner Angle:</source>
-        <translation type="vanished">Barneko angelu finkoa:</translation>
-    </message>
-    <message>
-        <source>Base angle of rectangle. </source>
-        <translation type="vanished">Laukizuzenaren oinarrizko angelua.</translation>
-    </message>
-    <message>
-        <source>Length X:</source>
-        <translation type="vanished">X luzera:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in X direction.</source>
-        <translation type="vanished">Alakaren luzera X norabidean.</translation>
-    </message>
-    <message>
-        <source>Defines how corners should be drawn for rectangle. </source>
-        <translation type="vanished">Izkina laukizuzenerako nola marraztu behar den zehazten du.</translation>
-    </message>
-    <message>
-        <source>Straight</source>
-        <translation type="vanished">Zuzena</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">Biribildu</translation>
-    </message>
-    <message>
-        <source>Bevel</source>
-        <translation type="vanished">Bevel</translation>
-    </message>
-    <message>
-        <source>Corners:</source>
-        <translation type="vanished">Izkina:</translation>
-    </message>
-    <message>
-        <source>If checked, specifies that snap points should be shifted by radius of corners.</source>
-        <translation type="vanished">Aktibatzen bada, zehazten du kaptura-puntuak ertzen erradioaren arabera aldatu behar direla.</translation>
-    </message>
-    <message>
-        <source>Snap shift</source>
-        <translation type="vanished">Atxikitu desplazamendua</translation>
-    </message>
-    <message>
-        <source>Length Y:</source>
-        <translation type="vanished">Y luzera:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in Y direction. </source>
-        <translation type="vanished">Alakaren luzera Y norabidean.</translation>
-    </message>
-    <message>
-        <source>Radius of rounded corners.</source>
-        <translation type="vanished">Izkina borobilen erradioa.</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Erradioa:</translation>
-    </message>
-    <message>
-        <source>If checked, the shape will be created as polyline. </source>
-        <translation type="vanished">Hautatzen bada, forma polilinea gisa sortuko da.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">Polilerroa</translation>
-    </message>
-    <message>
-        <source>Pick inner angle of quadrangle from drawing.</source>
-        <translation type="vanished">Hartu koadranoaren barneko angelua marrazkitik.</translation>
-    </message>
-    <message>
-        <source>Edges:</source>
-        <translation type="vanished">Ertzak:</translation>
-    </message>
-    <message>
-        <source>Pick radius of rounded corners from drawing.</source>
-        <translation type="vanished">Aukeratu ertz borobilen erradioa marrazkitik.</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in X direction from drawing.</source>
-        <translation type="vanished">Hartu oihalaren luzera X norabidean, marrazkitik.</translation>
-    </message>
-    <message>
-        <source>Pick length of bevel in Y direction from drawing.</source>
-        <translation type="vanished">Hartu oihalaren luzera Y norabidean, marrazkitik.</translation>
-    </message>
-    <message>
-        <source>Defines which edges of rectangle should be drawn (so it is possible to create just two parallel lines instead of rectangle)</source>
-        <translation type="vanished">Laukizuzenaren zein ertz marraztu behar diren definitzen du (zuzendu ordez bi lerro paralelo bakarrik sor daitezke)</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">Biak</translation>
-    </message>
-    <message>
-        <source>Vertical</source>
-        <translation type="vanished">Bertikala</translation>
-    </message>
-    <message>
-        <source>Horizontal</source>
-        <translation type="vanished">Horizontala</translation>
-    </message>
-    <message>
-        <source>Pick base angle of rectangle from drawing</source>
-        <translation type="vanished">Hartu laukizuzenaren oinarrizko angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>If checked, rectangle will be rotated to specified base angle.  Otherwise, base angle will be defined by angle between first and second points of rectangle.</source>
-        <translation type="vanished">Aktibatzen bada, laukizuzena oinarri-angelu jakin batera biratuko da. Bestela, oinarrizko angelua angeluaren bidez definituko da lehenengo eta bigarren puntuen artean.</translation>
-    </message>
-    <message>
-        <source>Fixed Base Angle:</source>
-        <translation type="vanished">Oinarri-angelu finkoa:</translation>
-    </message>
-    <message>
-        <source>If checked, quadrangle will be created instead of rectangle.</source>
-        <translation type="vanished">Aktibatzen bada, laukizuzenaren ordez koadrangle sortuko da.</translation>
-    </message>
-    <message>
-        <source>Quadrangle</source>
-        <translation type="vanished">Quadrangle</translation>
+        <translation type="unfinished">Hartu alakaren luzera Y norabidean, marrazkitik. </translation>
     </message>
 </context>
 <context>
@@ -35076,7 +32594,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3_points_options_filler.cpp" line="64"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3_points_options_filler.cpp" line="64"/>
@@ -35099,7 +32617,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="35"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="86"/>
@@ -35154,12 +32672,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="248"/>
         <source>If checked, specifies that snap points should be shifted by radius of corners.</source>
-        <translation type="unfinished">Aktibatzen bada, zehazten du kaptura-puntuak ertzen erradioaren arabera aldatu behar direla.</translation>
+        <translation type="unfinished">Aktibatzen bada, atxikitze-puntuak izkinen erradioaren arabera desplazatu behar direla zehazten du.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="251"/>
         <source>Snap shift</source>
-        <translation type="unfinished">Atxikitu desplazamendua</translation>
+        <translation type="unfinished">Atxikitze-desplazamendua</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="258"/>
@@ -35214,7 +32732,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="382"/>
         <source>Bevel</source>
-        <translation type="unfinished">Bevel</translation>
+        <translation type="unfinished">Alaka</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="390"/>
@@ -35224,12 +32742,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="397"/>
         <source>Pick length of bevel in X direction from drawing.</source>
-        <translation type="unfinished">Hartu oihalaren luzera X norabidean, marrazkitik.</translation>
+        <translation type="unfinished">Hartu alakaren luzera X norabidean, marrazkitik.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="411"/>
         <source>Pick length of bevel in Y direction from drawing.</source>
-        <translation type="unfinished">Hartu oihalaren luzera Y norabidean, marrazkitik.</translation>
+        <translation type="unfinished">Hartu alakaren luzera Y norabidean, marrazkitik.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_3points_options_widget.ui" line="428"/>
@@ -35297,7 +32815,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="58"/>
         <source>Bevel</source>
-        <translation type="unfinished">Bevel</translation>
+        <translation type="unfinished">Alaka</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="62"/>
@@ -35327,7 +32845,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="86"/>
         <source>If checked, specifies that snap point should be shifted by radius of corners.</source>
-        <translation type="unfinished">Aktibatzen bada, zehazten du izpi-puntua ertzen erradioaren arabera aldatu behar dela.</translation>
+        <translation type="unfinished">Aktibatzen bada, zehazten du atxikitze-puntua ertzen erradioaren arabera aldatu behar dela.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/rect/lc_rectangle_abstract_options_filler.cpp" line="97"/>
@@ -35667,100 +33185,6 @@ p, li { zuriunea: aurreitzulbira; }
         <location filename="../src/ui/components/relative_position_assistant/lc_relative_position_editing_widget.cpp" line="328"/>
         <source>Relative zero:</source>
         <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>LC_ReleaseChecker</name>
-    <message>
-        <source>Sorry, some network error occurred during checking for new version.</source>
-        <translation type="vanished">Barkatu, sareko erroreren bat gertatu da bertsio berria egiaztatzean.</translation>
-    </message>
-    <message>
-        <source>Unable to parse response from the server</source>
-        <translation type="vanished">Ezin da zerbitzariaren erantzuna analizatu</translation>
-    </message>
-</context>
-<context>
-    <name>LC_Rotate2Options</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">Biratu aukerak</translation>
-    </message>
-    <message>
-        <source>Specifies whetether copies will be inserted to current or original layer</source>
-        <translation type="vanished">Whetether kopiak uneko edo jatorrizko geruzan txertatuko direla zehazten du</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">Erabili uneko geruza</translation>
-    </message>
-    <message>
-        <source>Adjust secondary angle so the sum of angles (relative rotation angle) is 0. With such setting entity will be moved but not rotated.</source>
-        <translation type="vanished">Egokitu bigarren mailako angelua, beraz, angeluen batura (biraketa-angelua) 0 da. Horrelako entitatea mugitu egingo da, baina ez da biratuko.</translation>
-    </message>
-    <message>
-        <source>Angles mirrored</source>
-        <translation type="vanished">Angeluak ispiluetan</translation>
-    </message>
-    <message>
-        <source>Pick primary angle from drawing</source>
-        <translation type="vanished">Hautatu marrazkiaren angelu nagusia</translation>
-    </message>
-    <message>
-        <source>Defines whether current or original drawing attributes will be applied</source>
-        <translation type="vanished">Uneko edo jatorrizko marrazkiaren atributuak aplikatuko diren zehazten du</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">Erabili uneko atributuak</translation>
-    </message>
-    <message>
-        <source>Pick secondary angle from drawing</source>
-        <translation type="vanished">Hautatu bigarren mailako angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Angle for rotation over absolute reference point</source>
-        <translation type="vanished">Angelua erreferentzia-puntu absolutuaren gainean biratzeko</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">Aktibatzen bada, hainbat kopia sortuko dira.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">Kopia anizkoitzak</translation>
-    </message>
-    <message>
-        <source>Number of copies to create</source>
-        <translation type="vanished">Sortu beharreko kopia kopurua</translation>
-    </message>
-    <message>
-        <source>Secondary Angle:</source>
-        <translation type="vanished">Bigarren mailako angelua:</translation>
-    </message>
-    <message>
-        <source>If checked, the same angle will be used for all copies. Otherwise, it will be increased proportionally to copy number. </source>
-        <translation type="vanished">Egiaztatuz gero, angelu bera erabiliko da kopia guztietan. Bestela, proportzionalki handituko da zenbakiaren kopia.</translation>
-    </message>
-    <message>
-        <source>Same secondary angle for copies</source>
-        <translation type="vanished">Bigarren mailako angelu bera kopientzat</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed. </source>
-        <translation type="vanished">Aktibatzen bada, jatorrizko entitateek bizirik iraungo dute, bestela ezabatu egingo dira.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">Mantendu jatorrizkoak</translation>
-    </message>
-    <message>
-        <source>Primary Angle:</source>
-        <translation type="vanished">Angelu nagusia:</translation>
-    </message>
-    <message>
-        <source>Angle to rotate over secondary reference point</source>
-        <translation type="vanished">Angelua bigarren mailako erreferentzia-puntuaren gainean biratuko da</translation>
     </message>
 </context>
 <context>
@@ -36226,7 +33650,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_filler.cpp" line="31"/>
         <source>Trim</source>
-        <translation type="unfinished">Trim</translation>
+        <translation type="unfinished">Moztu</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_filler.cpp" line="31"/>
@@ -36259,7 +33683,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_widget.ui" line="62"/>
         <source>Trim</source>
-        <translation type="unfinished">Trim</translation>
+        <translation type="unfinished">Moztu</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_round_options_widget.ui" line="85"/>
@@ -36483,7 +33907,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="39"/>
         <source>Dimension</source>
-        <translation>Neurria</translation>
+        <translation>Kota</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="46"/>
@@ -36508,7 +33932,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="74"/>
         <source>Polyline</source>
-        <translation>Polilerroa</translation>
+        <translation>Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="81"/>
@@ -36518,7 +33942,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="88"/>
         <source>MText</source>
-        <translation>MText</translation>
+        <translation>MTestua</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="95"/>
@@ -36533,7 +33957,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="109"/>
         <source>Hatch</source>
-        <translation>Hatch</translation>
+        <translation>Marradura</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/selection/lc_selectwindowoptions.ui" line="116"/>
@@ -36751,142 +34175,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/test/lc_simpletests.cpp" line="78"/>
         <source>Insert Image</source>
-        <translation>Irudia sartu</translation>
-    </message>
-</context>
-<context>
-    <name>LC_SliceDivideOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Start Circle Angle:</source>
-        <translation type="vanished">Hasi zirkuluaren angelua:</translation>
-    </message>
-    <message>
-        <source>Start angle for circle from which ticks will start. </source>
-        <translation type="vanished">Hasi angelua tik-ak hasiko diren zirkulurako.</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Desplazamendua:</translation>
-    </message>
-    <message>
-        <source>Offset of tick snap point to intersection point. </source>
-        <translation type="vanished">Puntua ebakitzeko puntuaren desplazamendua.</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Pick distance from drawing</source>
-        <translation type="vanished">Hartu distantzia marrazkitik</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">Distantzia:</translation>
-    </message>
-    <message>
-        <source>Distance between ticks.</source>
-        <translation type="vanished">Marka arteko distantzia.</translation>
-    </message>
-    <message>
-        <source>If checked, selected entity will be divided by tick intersection points. </source>
-        <translation type="vanished">Aktibatzen bada, hautatutako entitatea ebaki-puntuen bidez zatituko da.</translation>
-    </message>
-    <message>
-        <source>Divide</source>
-        <translation type="vanished">Zatitu</translation>
-    </message>
-    <message>
-        <source>Pick tick offset from drawing</source>
-        <translation type="vanished">Hartu tik-tak desplazamendua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Length of tick.</source>
-        <translation type="vanished">Marka-luzera.</translation>
-    </message>
-    <message>
-        <source>Pick tick angle from drawing</source>
-        <translation type="vanished">Hartu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Tick snap:</source>
-        <translation type="vanished">Marka-egokitzea:</translation>
-    </message>
-    <message>
-        <source>Pick tick length from drawing</source>
-        <translation type="vanished">Hartu marra-luzera marrazkitik</translation>
-    </message>
-    <message>
-        <source>PIck start circle angle from drawing</source>
-        <translation type="vanished">Hasi zirkuluaren angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Angle between tick and selected entity.</source>
-        <translation type="vanished">Markatu eta hautatutako entitatearen arteko angelua.</translation>
-    </message>
-    <message>
-        <source>If checked, tick angle is related to selected entity, otherwise it is absolute angle.</source>
-        <translation type="vanished">Aktibatzen bada, angelua hautatutako entitatearekin lotuta dago, bestela angelu absolutua da.</translation>
-    </message>
-    <message>
-        <source>Rel</source>
-        <translation type="vanished">Rel</translation>
-    </message>
-    <message>
-        <source>Tick Length:</source>
-        <translation type="vanished">Probaren luzera:</translation>
-    </message>
-    <message>
-        <source>Defines which point of tick should be placed to intersection point with selected entity.</source>
-        <translation type="vanished">Hautatutako entitatearekin ebakitzeko puntua zein puntutan jarri behar den zehazten du.</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">Hasi</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">Erdialdean</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">Amaiera</translation>
-    </message>
-    <message>
-        <source>If checked, specified fixed distance between ticks will be used. Otherwise, distance will be calculated based on entity length and ticks count. </source>
-        <translation type="vanished">Aktibatzen bada, tiketen arteko distantzia finkoa erabiliko da. Bestela, distantzia entitatearen luzeraren arabera kalkulatuko da eta marka kopurua.</translation>
-    </message>
-    <message>
-        <source>Fixed </source>
-        <translation type="vanished">Finkoa</translation>
-    </message>
-    <message>
-        <source>Count of ticks between edges of selected entity.</source>
-        <translation type="vanished">Markatu kopurua hautatutako entitatearen ertzen artean.</translation>
-    </message>
-    <message>
-        <source>Count:</source>
-        <translation type="vanished">Zenbat:</translation>
-    </message>
-    <message>
-        <source>Devines how ticks on entity edges should be placed. </source>
-        <translation type="vanished">Entitatearen ertzetako markak nola jarri behar diren erakusten du.</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation type="vanished">Bat ere ez</translation>
-    </message>
-    <message>
-        <source>Both</source>
-        <translation type="vanished">Biak</translation>
-    </message>
-    <message>
-        <source>Edge Tick:</source>
-        <translation type="vanished">Marka-ertza:</translation>
+        <translation>Txertatu irudia</translation>
     </message>
 </context>
 <context>
@@ -37107,7 +34396,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="203"/>
         <source>Pick tick offset from drawing</source>
-        <translation type="unfinished">Hartu tik-tak desplazamendua marrazkitik</translation>
+        <translation type="unfinished">Hartu markaren desplazamendua marrazkitik</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="229"/>
@@ -37132,17 +34421,17 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="284"/>
         <source>Offset of tick snap point to intersection point. </source>
-        <translation type="unfinished">Puntua ebakitzeko puntuaren desplazamendua.</translation>
+        <translation type="unfinished">Markaren atxikitze-puntuaren desplazamendua ebakidura-puntuarekiko. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="291"/>
         <source>Tick snap:</source>
-        <translation type="unfinished">Marka-egokitzea:</translation>
+        <translation type="unfinished">Marka-atxikitzea:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="298"/>
         <source>Tick Length:</source>
-        <translation type="unfinished">Probaren luzera:</translation>
+        <translation type="unfinished">Markaren luzera:</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_widget.ui" line="312"/>
@@ -37209,57 +34498,6 @@ p, li { zuriunea: aurreitzulbira; }
     </message>
 </context>
 <context>
-    <name>LC_SplineExplodeOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Defines the number of line segments to be generated for each spline-fit spline-fit polyline</source>
-        <translation type="vanished">Lerro-segmentuen kopurua definitzen du spline-fit polilerro bakoitzeko sortzeko</translation>
-    </message>
-    <message>
-        <source>If unchecked, original spline will be removed, otherwise it will survive.</source>
-        <translation type="vanished">Egiaztatu gabe, jatorrizko splinea kenduko da, bestela bizirik aterako da.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">Mantendu jatorrizkoak</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for created entities, otherwise - original ones. </source>
-        <translation type="vanished">Aktibatzen bada, uneko atributuak sortuko dira, bestela, jatorrizkoak.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">Erabili uneko atributuak</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">Aktibatzen bada, sortutako entitateak uneko geruzan jarriko dira, bestela jatorrizko geruzetan jarriko dira.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">Erabili uneko geruza</translation>
-    </message>
-    <message>
-        <source>If checked, it is possible to specify custom amount of line segments. Otherwise, the value from settings for current drawing will be used.</source>
-        <translation type="vanished">Aktibatzen bada, lerro-segmentuen kopuru pertsonalizatua zehaztu daiteke. Bestela, uneko marrazkiaren ezarpenen balioa erabiliko da.</translation>
-    </message>
-    <message>
-        <source>Custom Segments Count</source>
-        <translation type="vanished">Segmentu pertsonalizatuen kopurua</translation>
-    </message>
-    <message>
-        <source>If checked, line segments will be part of polyline. Otherwise, they will be individual lines</source>
-        <translation type="vanished">Aktibatzen bada, lerro-segmentuak polilerroa izango dira. Bestela lerro indibidualak izango dira</translation>
-    </message>
-    <message>
-        <source>To Polyline</source>
-        <translation type="vanished">Polilerroa</translation>
-    </message>
-</context>
-<context>
     <name>LC_SplineExplodeOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="33"/>
@@ -37289,7 +34527,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="50"/>
         <source>If checked, line segments will be part of polyline. Otherwise, they will be individual lines</source>
-        <translation type="unfinished">Aktibatzen bada, lerro-segmentuak polilerroa izango dira. Bestela lerro indibidualak izango dira</translation>
+        <translation type="unfinished">Aktibatzen bada, lerro-segmentuak polilinearen parte izango dira. Bestela, lerro indibidualak izango dira</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_filler.cpp" line="57"/>
@@ -37377,67 +34615,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_widget.ui" line="93"/>
         <source>If checked, line segments will be part of polyline. Otherwise, they will be individual lines</source>
-        <translation type="unfinished">Aktibatzen bada, lerro-segmentuak polilerroa izango dira. Bestela lerro indibidualak izango dira</translation>
+        <translation type="unfinished">Aktibatzen bada, lerro-segmentuak polilinearen parte izango dira. Bestela, lerro indibidualak izango dira</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_explode_options_widget.ui" line="96"/>
         <source>To Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
-    </message>
-</context>
-<context>
-    <name>LC_SplineFromPolylineOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed on current layer, otherwise they will be placed into original layers.</source>
-        <translation type="vanished">Aktibatzen bada, sortutako entitateak uneko geruzan jarriko dira, bestela jatorrizko geruzetan jarriko dira.</translation>
-    </message>
-    <message>
-        <source>User Current Layer</source>
-        <translation type="vanished">Erabiltzailearen uneko geruza</translation>
-    </message>
-    <message>
-        <source>Amount of middle points of polyline segment that will be added to spline. </source>
-        <translation type="vanished">Spline-ri gehituko zaizkion erdiko segmentuen kopurua.</translation>
-    </message>
-    <message>
-        <source>Defines degree of the spline</source>
-        <translation type="vanished">Esplinearen gradua definitzen du</translation>
-    </message>
-    <message>
-        <source>If unchecked, original polyline will be removed, otherwise it will survive.</source>
-        <translation type="vanished">Egiaztatu gabe, jatorrizko polilerroa kenduko da, bestela bizirik aterako da.</translation>
-    </message>
-    <message>
-        <source>Degree:</source>
-        <translation type="vanished">Gradua:</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">Mantendu jatorrizkoak</translation>
-    </message>
-    <message>
-        <source>Mid points:</source>
-        <translation type="vanished">Erdiko puntuak:</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be used for created entities, otherwise - original ones. </source>
-        <translation type="vanished">Aktibatzen bada, uneko atributuak sortuko dira, bestela, jatorrizkoak.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">Erabili uneko atributuak</translation>
-    </message>
-    <message>
-        <source>If checked, polyline vertexes are considered as spline points and spline by points will be created. Otherwise, they are considered as control points and orinary spline will be created.</source>
-        <translation type="vanished">Aktibatzen bada, polilerroa puntutzat hartzen da eta puntuz marratua sortuko da. Bestela, kontrol-puntutzat hartzen dira, eta jatorrizko splinea sortuko da.</translation>
-    </message>
-    <message>
-        <source>Vertexes are spline points</source>
-        <translation type="vanished">Vertexeak spline puntuak dira</translation>
+        <translation type="unfinished">Polilineara</translation>
     </message>
 </context>
 <context>
@@ -37533,7 +34716,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_widget.ui" line="68"/>
         <source>If unchecked, original polyline will be removed, otherwise it will survive.</source>
-        <translation type="unfinished">Egiaztatu gabe, jatorrizko polilerroa kenduko da, bestela bizirik aterako da.</translation>
+        <translation type="unfinished">Aktibatuta ez badago, jatorrizko polilinea kendu egingo da; bestela, mantendu egingo da.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/spline/lc_spline_from_polyline_options_widget.ui" line="71"/>
@@ -37694,10 +34877,6 @@ p, li { zuriunea: aurreitzulbira; }
 <context>
     <name>LC_SplinePropertiesEditingWidget</name>
     <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="14"/>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.ui" line="17"/>
         <source>Spline Properties Editor</source>
@@ -37848,69 +35027,6 @@ p, li { zuriunea: aurreitzulbira; }
     </message>
 </context>
 <context>
-    <name>LC_StarOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>If checked, symmetric star will be created.</source>
-        <translation type="vanished">Hautatzen bada, izar simetriko bat sortuko da.</translation>
-    </message>
-    <message>
-        <source>Symmetric</source>
-        <translation type="vanished">Simetrikoa</translation>
-    </message>
-    <message>
-        <source>Radius for inner edges.</source>
-        <translation type="vanished">Erradioa barneko ertzetarako.</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">Zenbakia:</translation>
-    </message>
-    <message>
-        <source>Pick outer radius from drawing</source>
-        <translation type="vanished">Aukeratu kanpoko erradioa marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick inner radius from drawing</source>
-        <translation type="vanished">Aukeratu barneko erradioa marrazkitik</translation>
-    </message>
-    <message>
-        <source>Number of rays.</source>
-        <translation type="vanished">Izpien kopurua.</translation>
-    </message>
-    <message>
-        <source>If checked, outer edges will be rounded. </source>
-        <translation type="vanished">Hautatzen bada, kanpoko ertzak biribilduko dira.</translation>
-    </message>
-    <message>
-        <source>Radius Outer</source>
-        <translation type="vanished">Kanpoko erradioa</translation>
-    </message>
-    <message>
-        <source>If checked, inner edges will be rounded. </source>
-        <translation type="vanished">Aktibatzen bada, barneko ertzak biribilduko dira.</translation>
-    </message>
-    <message>
-        <source>Radius Inner</source>
-        <translation type="vanished">Barneko erradioa</translation>
-    </message>
-    <message>
-        <source>If checked, the star will be drawn as polyline. </source>
-        <translation type="vanished">Aktibatzen bada, izarra polilerroa bezala marraztuko da.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">Polilerroa</translation>
-    </message>
-    <message>
-        <source>Radius for outer rays (edges).</source>
-        <translation type="vanished">Erradioa kanpoko izpientzat (edges).</translation>
-    </message>
-</context>
-<context>
     <name>LC_StarOptionsFiller</name>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_filler.cpp" line="31"/>
@@ -38013,12 +35129,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_widget.ui" line="82"/>
         <source>If checked, the star will be drawn as polyline. </source>
-        <translation type="unfinished">Aktibatzen bada, izarra polilerroa bezala marraztuko da.</translation>
+        <translation type="unfinished">Aktibatzen bada, izarra polilinea gisa marraztuko da. </translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_widget.ui" line="85"/>
         <source>Polyline</source>
-        <translation type="unfinished">Polilerroa</translation>
+        <translation type="unfinished">Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/polygon/lc_star_options_widget.ui" line="92"/>
@@ -38331,7 +35447,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="53"/>
         <source>Pen</source>
-        <translation>Pen</translation>
+        <translation>Luma</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="69"/>
@@ -38341,7 +35457,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="75"/>
         <source>Snap Selection</source>
-        <translation>Atxikitu hautapena</translation>
+        <translation>Atxikitze-hautapena</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="86"/>
@@ -38413,7 +35529,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="329"/>
         <source>Polygon</source>
-        <translation>Polygon</translation>
+        <translation>Poligonoa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="330"/>
@@ -38438,7 +35554,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="334"/>
         <source>Polyline</source>
-        <translation>Polilerroa</translation>
+        <translation>Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="335"/>
@@ -38449,7 +35565,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="336"/>
         <source>Dimension</source>
-        <translation>Neurria</translation>
+        <translation>Kota</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="337"/>
@@ -38501,7 +35617,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="364"/>
         <source>Splines</source>
-        <translation>Splines</translation>
+        <translation>Spline-ak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="366"/>
@@ -38511,12 +35627,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="367"/>
         <source>PolyLines</source>
-        <translation>Polilerroa</translation>
+        <translation>Polilineak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="369"/>
         <source>Dimensions</source>
-        <translation>Dimentsioak</translation>
+        <translation>Kotak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="372"/>
@@ -38549,7 +35665,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_filler.cpp" line="31"/>
         <source>The input length is used as total length after trimming, instead of length increase</source>
-        <translation type="unfinished">Jarritako luzera luzera osoa bezala erabiliko da, luzera luzatu ordez.</translation>
+        <translation type="unfinished">Sartutako luzera moztu ondoko luzera osotzat erabiltzen da, ez luzera-gehikuntzatzat.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_filler.cpp" line="37"/>
@@ -38564,12 +35680,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_filler.cpp" line="43"/>
         <source>Trim</source>
-        <translation type="unfinished">Trim</translation>
+        <translation type="unfinished">Moztu</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_filler.cpp" line="43"/>
         <source>If checked, trim/extension is performed for both sides of line.</source>
-        <translation type="unfinished">Aktibatzen bada, marraren bi aldeetarako trim/extensioa egiten da.</translation>
+        <translation type="unfinished">Aktibatzen bada, lerroaren bi aldeetan egiten da moztea/luzatzea.</translation>
     </message>
 </context>
 <context>
@@ -38577,7 +35693,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_widget.ui" line="20"/>
         <source>Trim Amount Options</source>
-        <translation type="unfinished">Moztu Aukerak</translation>
+        <translation type="unfinished">Mozte-kopuruaren aukerak</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_widget.ui" line="23"/>
@@ -38587,7 +35703,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_widget.ui" line="50"/>
         <source>The input length is used as total length after trimming, instead of length increase</source>
-        <translation type="unfinished">Jarritako luzera luzera osoa bezala erabiliko da, luzera luzatu ordez.</translation>
+        <translation type="unfinished">Sartutako luzera moztu ondoko luzera osotzat erabiltzen da, ez luzera-gehikuntzatzat.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_widget.ui" line="53"/>
@@ -38602,7 +35718,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_widget.ui" line="97"/>
         <source>Distance. Negative values for trimming, positive values for extending. Negative sign is ignored when trimming to final total length.</source>
-        <translation type="unfinished">Distantzia: Balio negatiboak mozteko, positiboak luzatzeko. Balio negatikoak alde batera utziko dira mozterako orduan.</translation>
+        <translation type="unfinished">Distantzia. Balio negatiboak mozteko, positiboak luzatzeko. Zeinu negatiboa ez da kontuan hartzen azken luzera osora moztean.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_widget.ui" line="110"/>
@@ -38612,7 +35728,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_widget.ui" line="137"/>
         <source>If checked, trim/extension is performed for both sides of line.</source>
-        <translation type="unfinished">Aktibatzen bada, marraren bi aldeetarako trim/extensioa egiten da.</translation>
+        <translation type="unfinished">Aktibatzen bada, lerroaren bi aldeetan egiten da moztea/luzatzea.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/modify/lc_trim_amount_options_widget.ui" line="140"/>
@@ -38682,7 +35798,7 @@ p, li { zuriunea: aurreitzulbira; }
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="241"/>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="253"/>
         <source>Ortho</source>
-        <translation>Ortodontzia</translation>
+        <translation>Ortogonala</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistmodel.cpp" line="243"/>
@@ -38775,7 +35891,7 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistwidget.ui" line="80"/>
         <source>Set UCS by ordinate dimension</source>
-        <translation>Ezarri UCS neurri koordinatuaren arabera</translation>
+        <translation>Ezarri UCS kota ordenatuaren arabera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistwidget.ui" line="66"/>
@@ -38796,14 +35912,6 @@ p, li { zuriunea: aurreitzulbira; }
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistwidget.ui" line="162"/>
         <source>Settings</source>
         <translation>Ezarpenak</translation>
-    </message>
-    <message>
-        <source>Filtering user coordinates by name</source>
-        <translation type="vanished">Erabiltzailearen koordenatuak izenaren arabera iragaztea</translation>
-    </message>
-    <message>
-        <source>Filter...</source>
-        <translation type="vanished">Iragazkia...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/ucs_list/lc_ucslistwidget.cpp" line="230"/>
@@ -38909,33 +36017,6 @@ Abisua: ekintza hau ezin da desegin!</translation>
     </message>
 </context>
 <context>
-    <name>LC_UCSSetOptions</name>
-    <message>
-        <source>Form</source>
-        <translation type="vanished">Forma</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Angle X-axis of new coordinate system</source>
-        <translation type="vanished">Koordenatu-sistema berriaren X ardatzaren angelua</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Specifies whether X-Axis angle is defined by entered value or by mouse position</source>
-        <translation type="vanished">X-Axis angelua sartutako balioak edo saguaren posizioak definitzen duen zehazten du</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Libre</translation>
-    </message>
-</context>
-<context>
     <name>LC_UCSStateWidget</name>
     <message>
         <location filename="../src/ui/components/status_bar/lc_ucsstatewidget.ui" line="14"/>
@@ -38995,7 +36076,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="132"/>
         <source>Polygon</source>
-        <translation>Polygon</translation>
+        <translation>Poligonoa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="133"/>
@@ -39010,12 +36091,12 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="137"/>
         <source>Polyline</source>
-        <translation>Polilerroa</translation>
+        <translation>Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="139"/>
         <source>Dimension</source>
-        <translation>Neurria</translation>
+        <translation>Kota</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="140"/>
@@ -39066,12 +36147,12 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="174"/>
         <source>Pens Palette</source>
-        <translation>Pens paleta</translation>
+        <translation>Luma-paleta</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="174"/>
         <source>Pens</source>
-        <translation>Pens</translation>
+        <translation>Lumak</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="188"/>
@@ -39138,7 +36219,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="428"/>
         <source>Pen Wizard</source>
-        <translation>Arrautz-sorratzailea</translation>
+        <translation>Luma-laguntzailea</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="428"/>
@@ -39194,7 +36275,7 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="547"/>
         <source>Current size of Grid/MetaGrid. Click to change grid size.</source>
-        <translation>Grid/MetaGrid-en uneko tamaina. Egin klik sareta tamaina aldatzeko.</translation>
+        <translation>Sareta/metasaretaren uneko tamaina. Egin klik saretaren tamaina aldatzeko.</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_widgetfactory.cpp" line="141"/>
@@ -39548,33 +36629,6 @@ Abisua: ekintza hau ezin da desegin!</translation>
     </message>
 </context>
 <context>
-    <name>PolylineEquidistantOptions</name>
-    <message>
-        <source>Line Relative Angle Options</source>
-        <translation type="vanished">Poliliniaren distantzia berdineko aukerak</translation>
-    </message>
-    <message>
-        <source>Spacing:</source>
-        <translation type="vanished">Spacing:</translation>
-    </message>
-    <message>
-        <source>Distance from original polyline</source>
-        <translation type="vanished">Jatorrizko polilineatik distantzia</translation>
-    </message>
-    <message>
-        <source>Copies:</source>
-        <translation type="vanished">Kopiak:</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Kopia kopurua</translation>
-    </message>
-    <message>
-        <source>Pick spacing from drawing</source>
-        <translation type="vanished">Hartu tartea marrazkitik</translation>
-    </message>
-</context>
-<context>
     <name>QC_ActionGetEnt</name>
     <message>
         <location filename="../src/plugins/intern/qc_actiongetent.cpp" line="38"/>
@@ -39612,11 +36666,6 @@ Abisua: ekintza hau ezin da desegin!</translation>
 <context>
     <name>QC_ApplicationWindow</name>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="839"/>
-        <source>Creating new file...</source>
-        <translation>Fitxategi berri bat sortzen...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="775"/>
         <source>unnamed document %1</source>
         <translation>izengabeko fitxategia %1</translation>
@@ -39627,21 +36676,6 @@ Abisua: ekintza hau ezin da desegin!</translation>
         <translation>Fitxategia kargatzen:</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1068"/>
-        <source>Opening aborted</source>
-        <translation>Eragiketa bertan behera utzia</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1398"/>
-        <source>Printing...</source>
-        <translation>Inprimatzen...</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1501"/>
-        <source>Exiting application...</source>
-        <translation>Aplikaziotik aterazen...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="232"/>
         <source>Print preview for %1</source>
         <translation>%1 Inprimatzeko aurrebista </translation>
@@ -39649,22 +36683,12 @@ Abisua: ekintza hau ezin da desegin!</translation>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="862"/>
         <source>New Drawing created.</source>
-        <translation>Irudi berria sortua</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="265"/>
-        <source>Saving drawing...</source>
-        <translation>Irudia gordetzen...</translation>
+        <translation>Marrazki berria sortu da.</translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="276"/>
         <source>Saved drawing: %1</source>
-        <translation>Irudia gordeta: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1402"/>
-        <source>Printing complete</source>
-        <translation>Inprimaketa bukatua</translation>
+        <translation>Marrazkia gordeta: %1</translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="771"/>
@@ -39681,14 +36705,9 @@ Please check the permissions.</source>
 Baimenak ikusi.</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1230"/>
-        <source>Auto-saving drawing...</source>
-        <translation>Irudia automatikoki gordetzen...</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1240"/>
         <source>Auto-saved drawing</source>
-        <translation>Irudia automatikoki gordea</translation>
+        <translation>Marrazkia automatikoki gorde da</translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1248"/>
@@ -39734,7 +36753,7 @@ Baimenak ikusi.
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="242"/>
         <source>Draft Mode</source>
-        <translation>Draft Modua</translation>
+        <translation>Zirriborro modua</translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1089"/>
@@ -39751,19 +36770,14 @@ Ikus ea dagoen eta baimenak.</translation>
         <translation>Ez dago &apos;%1&apos; fitxategirik.</translation>
     </message>
     <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1867"/>
-        <source>Opening recent file...</source>
-        <translation>Duela gutxiko fitxategia irekitzen...</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="265"/>
-        <source>Saving drawing: %1</source>
-        <translation>Marrazkia gordetzen: %1</translation>
-    </message>
-    <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="271"/>
         <source>Save cancelled</source>
         <translation>Gordetzea bertan behera utzi da</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="952"/>
+        <source>Saved drawing: %1. Left out: %2</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="406"/>
@@ -39784,6 +36798,47 @@ Ikus ea dagoen eta baimenak.</translation>
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="412"/>
         <source>Save %1 &amp;as...</source>
         <translation>Gorde %1 &amp;honela...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1633"/>
+        <source>Use this only for known old LibreCAD R12–R2004 DXF files that contain UTF-8 text but declare the ANSI_1252 code page. This is not automatic encoding detection.
+
+The original opens in a separate document. Mixed encodings and raw metadata are not guaranteed to recover correctly. Review the result, then use Save As to save a corrected copy instead of replacing the original.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1640"/>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1777"/>
+        <source>Legacy LibreCAD DXF recovery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1648"/>
+        <source>Open Legacy LibreCAD DXF (UTF-8)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1649"/>
+        <source>DXF drawings (*.dxf *.DXF)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1774"/>
+        <source>Legacy LibreCAD UTF-8 recovery opens DXF files only. Use ordinary Open for DWG and other formats.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1847"/>
+        <source>Loaded with legacy LibreCAD UTF-8 recovery: %1. Use Save As to save a corrected copy. Mixed encodings and raw metadata are not guaranteed to recover correctly.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1851"/>
+        <source> Modelspace is empty; %n block(s) in the Blocks dock contain geometry.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/ui/main/qc_applicationwindow.cpp" line="1134"/>
@@ -39826,12 +36881,6 @@ Ikus ea dagoen eta baimenak.</translation>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../src/ui/qg_actionhandler.cpp" line="196"/>
-        <source>escape</source>
-        <comment>escape, go back from action steps</comment>
-        <translation>atzera</translation>
-    </message>
 </context>
 <context>
     <name>QG_ActiveLayerName</name>
@@ -39849,6 +36898,16 @@ Ikus ea dagoen eta baimenak.</translation>
         <location filename="../src/ui/components/status_bar/qg_activelayername.ui" line="80"/>
         <source>Current Layer</source>
         <translation>Uneko Geruza</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/status_bar/qg_activelayername.cpp" line="90"/>
+        <source>The current layer is hidden: what is drawn on it is not shown until the layer is shown.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/status_bar/qg_activelayername.cpp" line="93"/>
+        <source>The current layer is locked, as no other layer is unlocked: it cannot be selected or modified.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -39869,14 +36928,19 @@ Ikus ea dagoen eta baimenak.</translation>
         <translation>Blokearen izena</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/entity/qg_blockdialog.cpp" line="77"/>
-        <source>Renaming Block</source>
-        <translation>Blokeari izen berria jartzen</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_blockdialog.cpp" line="78"/>
         <source>Could not name block. A block named &quot;%1&quot; already exists.</source>
         <translation>Ezin blokea berrinzendatu. &quot;%1&quot; deritzon blokea badago jada.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="354"/>
+        <source>Add Block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="390"/>
+        <source>Rename Block</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -39934,6 +36998,11 @@ Ikus ea dagoen eta baimenak.</translation>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="123"/>
         <source>Magenta</source>
         <translation>Magenta</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="316"/>
+        <source>Select Color</source>
+        <translation type="unfinished">Hautatu kolorea</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="112"/>
@@ -40072,12 +37141,6 @@ Ikus ea dagoen eta baimenak.</translation>
         <translation>Erabilitako komanduen zerrenda eta irteerak</translation>
     </message>
     <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandwidget.cpp" line="260"/>
-        <source>escape</source>
-        <comment>escape, go back from action steps</comment>
-        <translation>atzera</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandwidget.ui" line="54"/>
         <source>...</source>
         <translation>...</translation>
@@ -40170,7 +37233,7 @@ Ikus ea dagoen eta baimenak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dimensionlabeleditor.ui" line="94"/>
         <source>Symbol before dimensional text</source>
-        <translation>Ikurra testu dimentsionalaren aurretik</translation>
+        <translation>Ikurra kota-testuaren aurretik</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dimensionlabeleditor.ui" line="62"/>
@@ -40185,7 +37248,7 @@ Ikus ea dagoen eta baimenak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dimensionlabeleditor.ui" line="124"/>
         <source>Insert:</source>
-        <translation>Sartu:</translation>
+        <translation>Txertatu:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dimensionlabeleditor.ui" line="69"/>
@@ -40195,7 +37258,7 @@ Ikus ea dagoen eta baimenak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dimensionlabeleditor.ui" line="187"/>
         <source>Format of the dimension text, &lt;&gt; can be used as a placeholder for the dimension measurement value</source>
-        <translation>Dimentsioaren testuaren formatua, &lt;&gt; dimentsioaren neurketa-balioaren leku-marka gisa erabil daiteke</translation>
+        <translation>Kotaren testuaren formatua, &lt;&gt; kotaren neurketa-balioaren leku-marka gisa erabil daiteke</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dimensionlabeleditor.ui" line="200"/>
@@ -40252,77 +37315,6 @@ Ikus ea dagoen eta baimenak.</translation>
     </message>
 </context>
 <context>
-    <name>QG_DlgArc</name>
-    <message>
-        <source>Arc</source>
-        <translation type="obsolete">Arkua</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Pen attributes</source>
-        <translation type="obsolete">Pen atributuak</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">Geometria</translation>
-    </message>
-    <message>
-        <source>X Coordinate of arc&apos;s center</source>
-        <translation type="obsolete">Arkuaren zentroaren X koordenatua</translation>
-    </message>
-    <message>
-        <source>Y Coordinate of arc&apos;s center</source>
-        <translation type="obsolete">Arkuaren zentroaren Y koordenatua</translation>
-    </message>
-    <message>
-        <source>Defines whether arc is reversed (clockwise)</source>
-        <translation type="obsolete">Arkua alderantziz dagoen ala ez zehazten du (erlojuaren norantzan)</translation>
-    </message>
-    <message>
-        <source>Reversed</source>
-        <translation type="obsolete">Alderantzizkoa</translation>
-    </message>
-    <message>
-        <source>Center (y):</source>
-        <translation type="obsolete">Zentrua (y):</translation>
-    </message>
-    <message>
-        <source>Radius of arc</source>
-        <translation type="obsolete">Arkuaren erradioa</translation>
-    </message>
-    <message>
-        <source>Start Angle:</source>
-        <translation type="obsolete">Hasierako angelua:</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="obsolete">Erradioa:</translation>
-    </message>
-    <message>
-        <source>Starting angle of arc</source>
-        <translation type="obsolete">Arkuaren hasierako angelua</translation>
-    </message>
-    <message>
-        <source>End angle of arc</source>
-        <translation type="obsolete">Arkuaren amaierako angelua</translation>
-    </message>
-    <message>
-        <source>End Angle:</source>
-        <translation type="obsolete">Angeluaren amaiera:</translation>
-    </message>
-    <message>
-        <source>Center (x):</source>
-        <translation type="obsolete">Zentrua (x):</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
-    </message>
-</context>
-<context>
     <name>QG_DlgAttributes</name>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.ui" line="26"/>
@@ -40342,14 +37334,14 @@ Ikus ea dagoen eta baimenak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.ui" line="69"/>
         <source>Pen attributes</source>
-        <translation>Pen atributuak</translation>
+        <translation>Lumaren atributuak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.ui" line="76"/>
         <source>Apply attributes also to all sub-entities of selected INSERT.
 This recursively modifies all entities of the Block itself.</source>
-        <translation>Aplikatu atributuak hautatutako INSERTen azpi-erakunde guztiei ere.
-Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
+        <translation>Aplikatu atributuak hautatutako txertaketaren (INSERT) azpi-entitate guztiei ere.
+Honek errekurtsiboki aldatzen ditu blokearen beraren entitate guztiak.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.ui" line="80"/>
@@ -40359,195 +37351,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_attributes.cpp" line="61"/>
         <source>Pen</source>
-        <translation>Pen</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgCircle</name>
-    <message>
-        <source>Circle</source>
-        <translation type="obsolete">Zirkulua</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">Geometria</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="obsolete">Erradioa:</translation>
-    </message>
-    <message>
-        <source>Radius of circle</source>
-        <translation type="obsolete">Zirkuluaren erradioa</translation>
-    </message>
-    <message>
-        <source>Center (y):</source>
-        <translation type="obsolete">Zentrua (y):</translation>
-    </message>
-    <message>
-        <source>Y Coordinate of circle&apos;s center</source>
-        <translation type="obsolete">Zirkuluaren zentroaren Y koordenatua</translation>
-    </message>
-    <message>
-        <source>Center (x):</source>
-        <translation type="obsolete">Zentrua (x):</translation>
-    </message>
-    <message>
-        <source>X Coordinate of circle&apos;s center</source>
-        <translation type="obsolete">Zirkuluaren zentroaren X koordenatua</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgDimLinear</name>
-    <message>
-        <source>Linear Dimension</source>
-        <translation type="obsolete">Dimentsio lineala</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Layer of dimension</source>
-        <translation type="obsolete">Dimentsioaren geruza</translation>
-    </message>
-    <message>
-        <source>Pen attributes</source>
-        <translation type="obsolete">Pen atributuak</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">Geometria</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="obsolete">Angelua:</translation>
-    </message>
-    <message>
-        <source>Rotation angle of dimension</source>
-        <translation type="obsolete">Dimentsioaren biraketa-angelua</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgDimension</name>
-    <message>
-        <source>Dimension</source>
-        <translation type="obsolete">Neurria</translation>
-    </message>
-    <message>
-        <source>Layer of dimension</source>
-        <translation type="obsolete">Dimentsioaren geruza</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Pen attributes</source>
-        <translation type="obsolete">Pen atributuak</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgEllipse</name>
-    <message>
-        <source>Ellipse</source>
-        <translation type="obsolete">Elipsea</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">Geometria</translation>
-    </message>
-    <message>
-        <source>Rotation angle for the major axis of ellipse, degrees</source>
-        <translation type="obsolete">Elipsearen ardatz nagusiaren biraketa-angelua, graduak</translation>
-    </message>
-    <message>
-        <source>Defines whether arc is reversed</source>
-        <translation type="obsolete">Arkua alderantziz dagoen ala ez zehazten du</translation>
-    </message>
-    <message>
-        <source>Reversed</source>
-        <translation type="obsolete">Alderantzizkoa</translation>
-    </message>
-    <message>
-        <source>Center (y):</source>
-        <translation type="obsolete">Zentrua (y):</translation>
-    </message>
-    <message>
-        <source>End angle of elliptic arc, degrees</source>
-        <translation type="obsolete">Arku eliptikoaren azken angelua, graduak</translation>
-    </message>
-    <message>
-        <source>Y Coordinate of arc&apos;s center</source>
-        <translation type="obsolete">Arkuaren zentroaren Y koordenatua</translation>
-    </message>
-    <message>
-        <source>Radius of major axis of ellipse</source>
-        <translation type="obsolete">Elipsearen ardatz nagusiaren erradioa</translation>
-    </message>
-    <message>
-        <source>in degrees</source>
-        <translation type="obsolete">gradutan</translation>
-    </message>
-    <message>
-        <source>Start Angle(°):</source>
-        <translation type="obsolete">Hasierako angelua (°):</translation>
-    </message>
-    <message>
-        <source>Rotation(°):</source>
-        <translation type="obsolete">Biraketa(°):</translation>
-    </message>
-    <message>
-        <source>Radius of minor axis of the ellipse</source>
-        <translation type="obsolete">Elipsearen ardatz txikiko erradioa</translation>
-    </message>
-    <message>
-        <source>End Angle(°):</source>
-        <translation type="obsolete">Amaierako angelua (°):</translation>
-    </message>
-    <message>
-        <source>Start angle of elliptic arc, degrees</source>
-        <translation type="obsolete">Hasierako arku eliptikoaren angelua, graduak</translation>
-    </message>
-    <message>
-        <source>Major:</source>
-        <translation type="obsolete">Nagusia:</translation>
-    </message>
-    <message>
-        <source>Minor:</source>
-        <translation type="obsolete">Txikia:</translation>
-    </message>
-    <message>
-        <source>X Coordinate of ellipse&apos;s center</source>
-        <translation type="obsolete">Elipsearen zentroaren X koordenatua</translation>
-    </message>
-    <message>
-        <source>Center (x):</source>
-        <translation type="obsolete">Zentrua (x):</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
+        <translation>Luma</translation>
     </message>
 </context>
 <context>
@@ -40555,7 +37359,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="14"/>
         <source>Choose Hatch Attributes</source>
-        <translation>Gerizaren Atributuak Aukeratu</translation>
+        <translation>Aukeratu marraduraren atributuak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="22"/>
@@ -40565,7 +37369,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="28"/>
         <source>Scale factor for hatch pattern</source>
-        <translation>Eskala-faktorea hatch eredurako</translation>
+        <translation>Marradura-ereduaren eskala-faktorea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="35"/>
@@ -40580,12 +37384,12 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="55"/>
         <source>Rotation angle for the hatch</source>
-        <translation>Atrakziorako biraketa-angelua</translation>
+        <translation>Marraduraren biraketa-angelua</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="62"/>
         <source>If checked, solid will will be used instead of pattern hatch</source>
-        <translation>Aktibatzen bada, solidoa erabiliko da ereduaren hatch-aren ordez</translation>
+        <translation>Aktibatzen bada, betegarri solidoa erabiliko da eredudun marraduraren ordez</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="65"/>
@@ -40595,7 +37399,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="72"/>
         <source>Pattern of hatch</source>
-        <translation>Hatch-aren eredua</translation>
+        <translation>Marraduraren eredua</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="95"/>
@@ -40615,95 +37419,17 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="117"/>
         <source>Area</source>
-        <translation>Area</translation>
+        <translation>Azalera</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.ui" line="124"/>
         <source>Hatched area</source>
-        <translation>Hatzatutako eremua</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgImage</name>
-    <message>
-        <source>Image</source>
-        <translation type="obsolete">Irudia</translation>
+        <translation>Marratutako eremua</translation>
     </message>
     <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">Geometria</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="obsolete">Angelua:</translation>
-    </message>
-    <message>
-        <source>Height:</source>
-        <translation type="obsolete">Altuera:</translation>
-    </message>
-    <message>
-        <source>Width of image</source>
-        <translation type="obsolete">Irudiaren zabalera</translation>
-    </message>
-    <message>
-        <source>X coordinate of insertion point</source>
-        <translation type="obsolete">Txertatzeko puntuaren X koordenatua</translation>
-    </message>
-    <message>
-        <source>Resolution (dots per inch)</source>
-        <translation type="obsolete">Bereizmena (puntu hazbeteko)</translation>
-    </message>
-    <message>
-        <source>Path to image file</source>
-        <translation type="obsolete">Bide-izena irudi-fitxategira</translation>
-    </message>
-    <message>
-        <source>Scaling factor</source>
-        <translation type="obsolete">Eskalatze-faktorea</translation>
-    </message>
-    <message>
-        <source>Size (px):</source>
-        <translation type="obsolete">Tamaina (px):</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="obsolete">Biratze-angelua</translation>
-    </message>
-    <message>
-        <source>Y coordinate of insertion point</source>
-        <translation type="obsolete">Txertatzeko puntuaren Y koordenatua</translation>
-    </message>
-    <message>
-        <source>Scale:</source>
-        <translation type="obsolete">Eskala:</translation>
-    </message>
-    <message>
-        <source>Size of image in pixels</source>
-        <translation type="obsolete">Irudiaren tamaina (pixeletan)</translation>
-    </message>
-    <message>
-        <source>DPI</source>
-        <translation type="obsolete">DPI</translation>
-    </message>
-    <message>
-        <source>Width:</source>
-        <translation type="obsolete">Zabalera:</translation>
-    </message>
-    <message>
-        <source>Height of image</source>
-        <translation type="obsolete">Irudiaren altuera</translation>
-    </message>
-    <message>
-        <source>Select an image file</source>
-        <translation type="obsolete">Hautatu irudi-fitxategia</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_hatch.cpp" line="213"/>
+        <source>Preview: </source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -40729,155 +37455,9 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
         <translation>Menuaren hizkuntza:</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:large; font-weight:700;&quot;&gt;Welcome to LibreCAD&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Please choose the unit you want to use for new drawings and your preferred language for Ui and Command.&lt;br/&gt;&lt;/p&gt;&lt;p&gt;You can changes these settings later.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:large; font-weight:700;&quot;&gt;Ongi etorri LibreCADera&lt;/span&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Mesedez, aukeratu marrazki berrientzat erabili nahi duzun unitatea eta UI eta komandoetarako nahi duzun hizkuntza.&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Ezarpen hauek geroago alda ditzakezu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/main/qg_dlginitial.ui" line="187"/>
         <source>Command Language:</source>
         <translation>Komandoen Hizkuntza:</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgInsert</name>
-    <message>
-        <source>Insert</source>
-        <translation type="obsolete">Txertatu</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">Geometria</translation>
-    </message>
-    <message>
-        <source>Insertion point (y):</source>
-        <translation type="obsolete">Txertatu puntua (y):</translation>
-    </message>
-    <message>
-        <source>Insertion point (x):</source>
-        <translation type="obsolete">Txertatu puntua (x):</translation>
-    </message>
-    <message>
-        <source>Amount of rows for copies</source>
-        <translation type="obsolete">Kopiarako errenkaden kopurua</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="obsolete">Biratze-angelua</translation>
-    </message>
-    <message>
-        <source>Spacing between columns</source>
-        <translation type="obsolete">Zutabeen arteko tartea</translation>
-    </message>
-    <message>
-        <source>Scaling factor by X axis</source>
-        <translation type="obsolete">Eskala-faktorea X ardatzaren arabera</translation>
-    </message>
-    <message>
-        <source>X coordinate of insertion point</source>
-        <translation type="obsolete">Txertatzeko puntuaren X koordenatua</translation>
-    </message>
-    <message>
-        <source>Spacing between rows</source>
-        <translation type="obsolete">Errenkaden arteko tartea</translation>
-    </message>
-    <message>
-        <source>Amount of columns for copies</source>
-        <translation type="obsolete">Zutabe kopurua kopietarako</translation>
-    </message>
-    <message>
-        <source>Scaling factor by Y axis</source>
-        <translation type="obsolete">Eskala-faktorea Y ardatzaren arabera</translation>
-    </message>
-    <message>
-        <source>Scale Y:</source>
-        <translation type="obsolete">Y eskala:</translation>
-    </message>
-    <message>
-        <source>Rows:</source>
-        <translation type="obsolete">Errenkadak:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="obsolete">Angelua:</translation>
-    </message>
-    <message>
-        <source>Y coordinate of insertion point</source>
-        <translation type="obsolete">Txertatzeko puntuaren Y koordenatua</translation>
-    </message>
-    <message>
-        <source>Row Spacing:</source>
-        <translation type="obsolete">Errenkada-tartea:</translation>
-    </message>
-    <message>
-        <source>Columns:</source>
-        <translation type="obsolete">Zutabeak:</translation>
-    </message>
-    <message>
-        <source>Scale X:</source>
-        <translation type="obsolete">X eskala:</translation>
-    </message>
-    <message>
-        <source>Column Spacing:</source>
-        <translation type="obsolete">Zutabe-tartea:</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgLine</name>
-    <message>
-        <source>Line</source>
-        <translation type="obsolete">Lerroa</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">Geometria</translation>
-    </message>
-    <message>
-        <source>End point (x):</source>
-        <translation type="obsolete">Amaiera-puntua (x):</translation>
-    </message>
-    <message>
-        <source>Ending point X coordinate</source>
-        <translation type="obsolete">X puntuaren koordenatua</translation>
-    </message>
-    <message>
-        <source>Ending point Y coordinate</source>
-        <translation type="obsolete">Y puntuaren koordenatua</translation>
-    </message>
-    <message>
-        <source>End point (y):</source>
-        <translation type="obsolete">Amaiera-puntua (y):</translation>
-    </message>
-    <message>
-        <source>Start point (y):</source>
-        <translation type="obsolete">Hasierako puntua (y):</translation>
-    </message>
-    <message>
-        <source>Starting point Y coordinate</source>
-        <translation type="obsolete">Hasierako puntua Y koordenatua</translation>
-    </message>
-    <message>
-        <source>Start point (x):</source>
-        <translation type="obsolete">Hasierako puntua (x):</translation>
-    </message>
-    <message>
-        <source>Starting point X coordinate</source>
-        <translation type="obsolete">Hasierako puntuaren X koordenatua</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
     </message>
 </context>
 <context>
@@ -41045,11 +37625,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="860"/>
         <source>Insert Symbol</source>
-        <translation>Sinboloa sartu</translation>
-    </message>
-    <message>
-        <source>Symbol insertion</source>
-        <translation type="vanished">Ikurrak txertatzea</translation>
+        <translation>Txertatu ikurra</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="881"/>
@@ -41102,10 +37678,6 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
         <translation>Libera (£)</translation>
     </message>
     <message>
-        <source>Yen (¥)</source>
-        <translation type="vanished">Yen (¥)</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="872"/>
         <source>Symbol to insert</source>
         <translation>Txertatzeko ikurra</translation>
@@ -41133,7 +37705,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="961"/>
         <source>Insert Unicode</source>
-        <translation>Sartu Unicode</translation>
+        <translation>Txertatu Unicode karakterea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="967"/>
@@ -41698,7 +38270,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="1583"/>
         <source>Selected character preview. Click to insert to text.</source>
-        <translation>Hautatutako karaktereen aurrebista. Egin klik testua sartzeko.</translation>
+        <translation>Hautatutako karakterearen aurrebista. Egin klik testuan txertatzeko.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.ui" line="876"/>
@@ -41738,116 +38310,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_mtext.cpp" line="250"/>
         <source>Pen</source>
-        <translation>Pen</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgMirror</name>
-    <message>
-        <source>Mirroring Options</source>
-        <translation type="vanished">Simetria Aukerak</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Kopia kourua</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">&amp;Jatorrizkoa ezabatu</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">&amp;Jatorrizkoa Mantendu</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">Uneko &amp;atributuak erabili</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">Uneko &amp;geruza erabili</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgMove</name>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Kopia kopurua</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">Jatorrizkoa &amp;ezabatu</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">Jatorrizkoa &amp;Mantendu</translation>
-    </message>
-    <message>
-        <source>&amp;Multiple Copies</source>
-        <translation type="vanished">Kopia &amp;Anitzak</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">Uneko &amp;atributuak erabili</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">Uneko &amp;geruza erabili</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-    <message>
-        <source>Move/Copy Options</source>
-        <translation type="vanished">Mugitu/Kopiatu Aukerak</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgMoveRotate</name>
-    <message>
-        <source>Move/Rotate Options</source>
-        <translation type="vanished">Mugitu/Biratu Aukerak</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Kopia kopurua</translation>
-    </message>
-    <message>
-        <source>&amp;Angle (a):</source>
-        <translation type="vanished">&amp;Angelua (a):</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">Uneko &amp;atributuak erabili</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">Uneko &amp;geruza erabili</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">&amp;Jatorrizkoa ezabatu</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">&amp;Jatorrizkoa Mantendu</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">Kopia anizkoitzak</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-    <message>
-        <source>Ctrl+S</source>
-        <translation type="vanished">Ctrl+S</translation>
+        <translation>Luma</translation>
     </message>
 </context>
 <context>
@@ -42026,17 +38489,17 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="627"/>
         <source>Dimension style editing - </source>
-        <translation>Dimentsio-estiloa editatzea -</translation>
+        <translation>Kota-estiloa editatzea - </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="651"/>
         <source>Rename Dimension Style</source>
-        <translation>Aldatu dimentsioaren estiloa</translation>
+        <translation>Aldatu kota-estiloaren izena</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="652"/>
         <source>Enter new unique name of dimension style (was &quot;%1&quot;):</source>
-        <translation>Sartu dimentsio-estiloaren izen berezi berria (&apos;%1&apos; zen):</translation>
+        <translation>Sartu kota-estiloaren izen berezi berria (&apos;%1&apos; zen):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="671"/>
@@ -42044,27 +38507,27 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="692"/>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="699"/>
         <source>Removing Dimension Style</source>
-        <translation>Dimentsio-estiloa kentzen</translation>
+        <translation>Kota-estiloa kentzen</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="672"/>
         <source>Can&apos;t delete last dimension style. At least one should be present! </source>
-        <translation>Ezin da azken dimentsioaren estiloa ezabatu. Gutxienez bat egon beharko litzateke!</translation>
+        <translation>Ezin da azken kota-estiloa ezabatu. Gutxienez bat egon behar da! </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="685"/>
         <source>Can&apos;t delete dimension style as it&apos;s children is used in drawing. Only unused style may be deleted.</source>
-        <translation>Ezin da dimentsio-estiloa ezabatu, marrazteko erabiltzen baitira haurrak. Erabili gabeko estiloa bakarrik ezaba daiteke.</translation>
+        <translation>Ezin da kota-estiloa ezabatu, haren haur-estiloak marrazkian erabiltzen baitira. Erabili gabeko estiloak bakarrik ezaba daitezke.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="693"/>
         <source>Are you sure you want to remove the dimension style &quot;%1&quot; together with child styles?</source>
-        <translation>Ziur zaude &quot;%1&quot; dimentsio-estiloa haur-estiloekin batera kendu nahi duzula?</translation>
+        <translation>Ziur zaude &quot;%1&quot; kota-estiloa haur-estiloekin batera kendu nahi duzula?</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="700"/>
         <source>Are you sure you want to remove the dimension style &quot;%1&quot;?</source>
-        <translation>Ziur zaude &quot;%1&quot; dimentsio-estiloa kendu nahi duzula?</translation>
+        <translation>Ziur zaude &quot;%1&quot; kota-estiloa kendu nahi duzula?</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.cpp" line="936"/>
@@ -42123,7 +38586,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="14"/>
         <source>Drawing Preferences</source>
-        <translation>Irudiaren Lehenespenak</translation>
+        <translation>Marrazkiaren hobespenak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="34"/>
@@ -42148,7 +38611,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="365"/>
         <source>&amp;Main drawing unit:</source>
-        <translation>&amp;Irudiaren unitatea:</translation>
+        <translation>Marrazkiaren unitate &amp;nagusia:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="414"/>
@@ -42208,17 +38671,17 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="723"/>
         <source>&amp;Grid</source>
-        <translation>&amp;Grid</translation>
+        <translation>&amp;Sareta</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="2007"/>
         <source>&amp;Splines and Lines</source>
-        <translation>Lerroak eta lerroak</translation>
+        <translation>&amp;Splineak eta lerroak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="2013"/>
         <source>Splines</source>
-        <translation>Splines</translation>
+        <translation>Spline-ak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="2056"/>
@@ -42261,7 +38724,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1289"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dimension Tick size. Set it to 0 will disable the dimension tick. Dimension arrow won&apos;t be drawn when dimension tick is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt; Neurriaren tamaina. Ezarri 0 balioarekin dimentsioaren marka desgaituko du. Dimentsio-gezia ez da marratuko dimentsio-marka gaituta dagoenean.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kota-markaren tamaina. 0 ezartzeak kota-marka desgaitzen du. Kota-gezia ez da marraztuko kota-marka gaituta dagoenean.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1634"/>
@@ -42276,12 +38739,12 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1142"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt; Dimentsio-balio guztiak biderkatzeko eskala.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kota-balio guztiak biderkatzeko eskala.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1351"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension geometries.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Eskala dimentsioen geometria guztiak biderkatzeko.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Koten geometria guztiak biderkatzeko eskala.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1058"/>
@@ -42361,12 +38824,12 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="637"/>
         <source>Counterclockwise, 90 degrees is north.</source>
-        <translation>90 gradu iparraldera.</translation>
+        <translation>Erlojuaren orratzen aurkako noranzkoan; 90 graduak iparraldea adierazten du.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="666"/>
         <source>Clockwise, 90 degrees is sourth.</source>
-        <translation>Erlojuaren noranzkoan, 90 gradu lehor dago.</translation>
+        <translation>Erlojuaren orratzen noranzkoan; 90 graduak hegoaldea adierazten du.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="753"/>
@@ -42376,12 +38839,12 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="756"/>
         <source>Isometric Right</source>
-        <translation>Eskubide isometrikoa</translation>
+        <translation>Eskuin isometrikoa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="775"/>
         <source>Left isometric grid</source>
-        <translation>Ezkerreko sare isometrikoa</translation>
+        <translation>Ezkerreko sareta isometrikoa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="778"/>
@@ -42416,7 +38879,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="865"/>
         <source>Unitless Grid:</source>
-        <translation>Haririk gabeko sareta:</translation>
+        <translation>Unitaterik gabeko sareta:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="872"/>
@@ -42435,7 +38898,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="886"/>
         <source>Draw Meta Grid:</source>
-        <translation>Marraztu meta-sarea:</translation>
+        <translation>Marraztu meta-sareta:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="917"/>
@@ -42455,7 +38918,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1038"/>
         <source>Select or enter values for grid spacing (they will affect Grid drawing and Snap to Grid):</source>
-        <translation>Hautatu edo sartu sareta-tartearen balioak (saretaren marrazkiari eragingo diote eta sarera atxiki):</translation>
+        <translation>Hautatu edo sartu sareta-tartearen balioak (saretaren marrazketari eta saretara atxikitzeari eragingo diote):</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1066"/>
@@ -42465,7 +38928,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1071"/>
         <source>&apos;,&apos; (Comma)</source>
-        <translation>translation 1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1079"/>
@@ -42517,12 +38980,12 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1444"/>
         <source>Length to enlarge over dimension line</source>
-        <translation>Dimentsio-lerroaren luzera handitzeko</translation>
+        <translation>Kota-lerroaz haratago luzatzeko luzera</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1469"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dimension arrow size. &lt;a name=&quot;result_box&quot;/&gt;without effect when tick size &lt;a name=&quot;result_box&quot;/&gt;is other than 0&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt; Dimentsio-geziaren tamaina. &lt;a name=&quot;result box&quot;/&gt; efekturik gabe &lt;izen bat=&quot;result box&quot;/&gt; 0&lt;/p&gt;&lt;/body&gt;&lt;/html&gt; ez denean</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kota-geziaren tamaina. &lt;a name=&quot;result_box&quot;/&gt;Ez du eraginik marka-tamaina &lt;a name=&quot;result_box&quot;/&gt;0 ez denean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1523"/>
@@ -42533,7 +38996,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1543"/>
         <source>Dimension lines, arrows &amp; ticks</source>
-        <translation>Dimentsio-lerroak, geziak eta markak</translation>
+        <translation>Kota-lerroak, geziak eta markak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1550"/>
@@ -42563,7 +39026,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1619"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignment &lt;a name=&quot;result_box&quot;/&gt;relative to the dimension line.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt; Testuaren lerrokatzea &lt;a name=&quot;result box&quot;/&gt;moldatze-lerroarekiko erlatiboa.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Testuaren lerrokatzea &lt;a name=&quot;result_box&quot;/&gt;kota-lerroarekiko.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1629"/>
@@ -42593,7 +39056,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1798"/>
         <source>Dimensions</source>
-        <translation>Dimentsioak</translation>
+        <translation>Kotak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1810"/>
@@ -42623,7 +39086,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1877"/>
         <source>Marks style as active one. Active style will be used during creation of dimensions.</source>
-        <translation>Estilo aktiboa markatzen du. Estilo aktiboa erabiliko da dimentsioak sortzean.</translation>
+        <translation>Estilo aktiboa markatzen du. Estilo aktiboa erabiliko da kotak sortzean.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_drawing/qg_dlgoptionsdrawing.ui" line="1904"/>
@@ -43038,7 +39501,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5966"/>
         <source>Hatch Patterns:</source>
-        <translation>Hatch ereduak:</translation>
+        <translation>Marradura-ereduak:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5990"/>
@@ -43094,12 +39557,12 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1201"/>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1523"/>
         <source>G&amp;rid Color:</source>
-        <translation>G&amp;rid kolorea:</translation>
+        <translation>Sa&amp;retaren kolorea:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="985"/>
         <source>A&amp;utomatically scale grid</source>
-        <translation>Eskala-sarea</translation>
+        <translation>Eskalatu sareta a&amp;utomatikoki</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.cpp" line="1123"/>
@@ -43144,7 +39607,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="872"/>
         <source>&amp;Handle Color:</source>
-        <translation>&amp;Eskuaren kolorea:</translation>
+        <translation>&amp;Heldulekuaren kolorea:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="751"/>
@@ -43191,12 +39654,12 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5147"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Temporarily toggle free snapping when the spacebar is pressed and the command window is activated&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt; Denbora-tartea sakatzen denean eta komando-leihoa aktibatzen denean &apos;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Txandakatu aldi baterako atxikitze librea espazio-barra sakatzen denean eta komando-leihoa aktibatuta dagoenean&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5277"/>
         <source>Left  Isometric Grid</source>
-        <translation>Ezkerreko sare isometrikoa</translation>
+        <translation>Ezkerreko sareta isometrikoa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5267"/>
@@ -43217,7 +39680,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1255"/>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1359"/>
         <source>Meta-grid</source>
-        <translation>Metagrid</translation>
+        <translation>Meta-sareta</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="689"/>
@@ -43239,7 +39702,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="975"/>
         <source>Draw meta-grid</source>
-        <translation>Marraztu meta-sarea</translation>
+        <translation>Marraztu meta-sareta</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="965"/>
@@ -43259,7 +39722,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4882"/>
         <source>Preview&apos;s explanatory entity&apos;s Color:</source>
-        <translation>Aurrebista-erakundearen kolorea:</translation>
+        <translation>Aurrebistako azalpen-entitatearen kolorea:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3725"/>
@@ -43269,7 +39732,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3779"/>
         <source>Highlight with screen linewidth in &quot;Draft&quot; mode</source>
-        <translation>Nabarmendu pantailako marraduna &quot;Draft&quot; moduan</translation>
+        <translation>Nabarmendu pantailako lerro-lodierarekin &quot;Zirriborro&quot; moduan</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3799"/>
@@ -43334,7 +39797,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5376"/>
         <source>If checked, new drawing will be created with grid disabled</source>
-        <translation>Hautatzen bada, marradura berria sortuko da sareta desgaituta dagoelarik</translation>
+        <translation>Hautatzen bada, marrazki berria sareta desgaituta sortuko da</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5379"/>
@@ -43493,7 +39956,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.cpp" line="1329"/>
         <source>Select Hatch Patterns Folder</source>
-        <translation>Hautatu Hatch ereduen karpeta</translation>
+        <translation>Hautatu marradura-ereduen karpeta</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.cpp" line="1336"/>
@@ -43518,7 +39981,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4753"/>
         <source>N&amp;umber of preview entities:</source>
-        <translation>Aurrebista-erakundeen N&amp;umber:</translation>
+        <translation>Aurrebistako entitateen &amp;kopurua:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5473"/>
@@ -43563,7 +40026,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1606"/>
         <source>If checked, snap indicator will be shown</source>
-        <translation>Aktibatzen bada, kaptura-adierazlea erakutsiko da</translation>
+        <translation>Aktibatzen bada, atxikitze-adierazlea erakutsiko da</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1766"/>
@@ -43643,22 +40106,22 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1736"/>
         <source>Type of line to draw snap indicator</source>
-        <translation>Lerro-mota kaptura-adierazlea marrazteko</translation>
+        <translation>Atxikitze-adierazlea marrazteko lerro-mota</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1743"/>
         <source>Line Width</source>
-        <translation>Marra-zabalera</translation>
+        <translation>Lerro-lodiera</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1750"/>
         <source>Width of line for snap indicator</source>
-        <translation>Lerroaren zabalera kaptura-adierazlearentzat</translation>
+        <translation>Atxikitze-adierazlearen lerroaren zabalera</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1726"/>
         <source>If checked, a shap for snap will be drawn</source>
-        <translation>Aktibatzen bada, kapturarako xake bat marraztuko da</translation>
+        <translation>Aktibatzen bada, atxikitze-forma bat marraztuko da</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1729"/>
@@ -43668,7 +40131,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1656"/>
         <source>Type of snap indicator shape</source>
-        <translation>Snap-adierazlearen forma mota</translation>
+        <translation>Atxikitze-adierazlearen formaren mota</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1663"/>
@@ -43688,27 +40151,27 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1678"/>
         <source>Gap</source>
-        <translation>Gap</translation>
+        <translation>Tartea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1626"/>
         <source>Snap Indicator Color:</source>
-        <translation>Atxikitzailearen kolorea:</translation>
+        <translation>Atxikitze-adierazlearen kolorea:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1633"/>
         <source>Color for snap indicator shape</source>
-        <translation>Kolorea kaptura-adierazlearen formarako</translation>
+        <translation>Atxikitze-adierazlearen formaren kolorea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1967"/>
         <source>Angle snap single step</source>
-        <translation>Angelua urrats bakarra</translation>
+        <translation>Angelu-atxikitzearen urrats bakarra</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1974"/>
         <source>Angle between steps for Angle Snap (which is usually by corresponding actions if SHIFT is pressed)</source>
-        <translation>Angelua urratsen artean Angle Snap-erako (hau da, SHIFT sakatzen bada, dagozkion ekintzen bidez)</translation>
+        <translation>Urratsen arteko angelua angelu-atxikitzerako (normalean dagozkion ekintzek erabiltzen dute SHIFT sakatuta dagoenean)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1978"/>
@@ -43758,22 +40221,22 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1817"/>
         <source>If checked, snap options (middle, distance) will be shown in snap toolbar instead of tool properties toolbar</source>
-        <translation>Aktibatzen bada, kaptura-aukerak (erdi-tartea, distantzia) tresna-barraren ordez tresna-propietateetan erakutsiko dira</translation>
+        <translation>Aktibatzen bada, atxikitze-aukerak (erdia, distantzia) atxikitze-tresna-barran erakutsiko dira, tresna-propietateen tresna-barran erakutsi beharrean</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1820"/>
         <source>Show snap options in Snap Selection Toolbar</source>
-        <translation>Erakutsi aukerak Snap Selection tresna-barran</translation>
+        <translation>Erakutsi atxikitze-aukerak atxikitze-hautapenaren tresna-barran</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="745"/>
         <source>Entity Handle</source>
-        <translation>Entitatearen kudeatzailea</translation>
+        <translation>Entitatearen heldulekua</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="888"/>
         <source>Size of square that is highlights entities reference points (endpoints etc.)</source>
-        <translation>Entitateen erreferentzia-puntuak nabarmentzen dituen karratuaren tamaina (helburuak, etab.)</translation>
+        <translation>Entitateen erreferentzia-puntuak nabarmentzen dituen karratuaren tamaina (amaiera-puntuak, etab.)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="809"/>
@@ -43783,7 +40246,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="771"/>
         <source>Color for start handle of entity</source>
-        <translation>Entitatearen hasierako kudeaketaren kolorea</translation>
+        <translation>Entitatearen hasierako heldulekuaren kolorea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="854"/>
@@ -43798,7 +40261,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="933"/>
         <source>If enabled, entity handles are highlighted on hover (requires &quot;highlight entities on hover&quot; to be enabled)</source>
-        <translation>Gaitzen bada, entitate-heldulekuak nabarmendu egiten dira hover-ean (erakunde &quot;altu argiak&quot; gaitu behar dira)</translation>
+        <translation>Gaitzen bada, entitate-heldulekuak nabarmendu egiten dira sagua gainetik pasatzean (&quot;nabarmendu entitateak sagua gainetik pasatzean&quot; gaituta egon behar du)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="939"/>
@@ -43994,7 +40457,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1395"/>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1543"/>
         <source>Line Width:</source>
-        <translation>Lerroaren zabalera:</translation>
+        <translation>Lerro-lodiera:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1298"/>
@@ -44005,7 +40468,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1316"/>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1420"/>
         <source>&amp;Meta-grid Color:</source>
-        <translation>&amp;Meta-sarearen kolorea:</translation>
+        <translation>&amp;Meta-saretaren kolorea:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1353"/>
@@ -44035,12 +40498,12 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1372"/>
         <source>Width of Meta Grid lines if grid is drawn by lines</source>
-        <translation>Meta sareta-lerroen zabalera sareta lerroz marratuta badago</translation>
+        <translation>Meta-saretaren lerroen zabalera, sareta lerroz marrazten bada</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1402"/>
         <source>Color of Meta Grid if grid drawn by lines</source>
-        <translation>Meta-saretaren kolorea marraz marra marra marraz marraturiko sareta bada</translation>
+        <translation>Meta-saretaren kolorea, sareta lerroz marrazten bada</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3272"/>
@@ -44164,7 +40627,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1057"/>
         <source>Unitless grid</source>
-        <translation>Haririk gabeko sareta</translation>
+        <translation>Unitaterik gabeko sareta</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1005"/>
@@ -44179,7 +40642,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1044"/>
         <source>If checked, Meta Grid lines will be drawn on top of grid. Simple grid is faster yet is less visually lean.</source>
-        <translation>Aktibatzen bada, Meta Grid lerroak sareta gainean marraztuko dira. Sareta sinplea bizkorragoa da, baina ez da hain bisuala.</translation>
+        <translation>Aktibatzen bada, metasaretaren lerroak saretaren gainean marraztuko dira. Sareta sinplea bizkorragoa da, baina bisualki ez da hain argia.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1096"/>
@@ -44204,22 +40667,22 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1077"/>
         <source>&amp;Grid type:</source>
-        <translation>&amp;Grid mota:</translation>
+        <translation>&amp;Sareta mota:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="972"/>
         <source>If checked, metagrid will be drawn as part of grid drawing.</source>
-        <translation>Aktibatzen bada, metagrid sareta marrazkiaren zati gisa marraztuko da.</translation>
+        <translation>Aktibatzen bada, meta-sareta saretaren marrazkiaren zati gisa marraztuko da.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="995"/>
         <source>If unchecked, vertical line will not be drawn for &quot;Top&quot; isometric view</source>
-        <translation>Kontrolik gabe, marra bertikala ez da marratuko ikuspegi isometriko baterako</translation>
+        <translation>Aktibatuta ez badago, ez da lerro bertikala marraztuko &quot;Goiko&quot; ikuspegi isometrikorako</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="998"/>
         <source>Draw vertical lines for &quot;Top&quot; isometric grid</source>
-        <translation>Marraztu marra bertikalak sare isometrikoan</translation>
+        <translation>Marraztu lerro bertikalak &quot;Goiko&quot; sareta isometrikoan</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3700"/>
@@ -44273,7 +40736,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4859"/>
         <source>Color for preview reference entities</source>
-        <translation>Aurrebistako erreferentzia-erakundeen kolorea</translation>
+        <translation>Aurrebistako erreferentzia-entitateen kolorea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3719"/>
@@ -44293,12 +40756,12 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3758"/>
         <source>Color for highlighted entities</source>
-        <translation>Nabarmendutako erakundeen kolorea</translation>
+        <translation>Nabarmendutako entitateen kolorea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3776"/>
         <source>If selected, entity will be highlighted in &quot;Draft&quot; mode using entity&apos;s linewidth instead of 1px</source>
-        <translation>Hautatuta badago, entitatea &quot;Draft&quot; moduan nabarmenduko da entitatearen lerroa erabiliz, 1px-en ordez</translation>
+        <translation>Hautatuta badago, entitatea &quot;Zirriborro&quot; moduan nabarmenduko da entitatearen lerro-lodiera erabiliz, 1px-en ordez</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3881"/>
@@ -44313,7 +40776,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4726"/>
         <source>Show operation&apos;s preview explanatory entities </source>
-        <translation>Erakutsi eragiketaren aurrebistaren azalpen-erakundeak</translation>
+        <translation>Erakutsi eragiketaren aurrebistako azalpen-entitateak </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3827"/>
@@ -44484,12 +40947,12 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1827"/>
         <source>If checked, &quot;Snap To Grid&quot; is ignored if grid is not drawn.</source>
-        <translation>Aktibatzen bada, &quot;Snap to Grid&quot; ez zaio jaramonik egingo sareta marrazten ez bada.</translation>
+        <translation>Aktibatzen bada, &quot;Atxikitu saretara&quot; ez da kontuan hartuko sareta marrazten ez bada.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1830"/>
         <source>Ignore &quot;Snap to Grid&quot; if grid is not drawn</source>
-        <translation>Ez ikusi egin &quot;Snap to Grid&quot; sareta marrazten ez bada</translation>
+        <translation>Ez ikusi egin &quot;Atxikitu saretara&quot; sareta marrazten ez bada</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3114"/>
@@ -44524,7 +40987,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2755"/>
         <source>Show properties for entity that is edited by handles</source>
-        <translation>Erakutsi kudeatzaileak editatutako entitatearen propietateak</translation>
+        <translation>Erakutsi heldulekuekin editatutako entitatearen propietateak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2765"/>
@@ -44539,7 +41002,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2794"/>
         <source>If checked, relative distance and angle from relative zero point to snap point will be shown.</source>
-        <translation>Aktibatzen bada, distantzia erlatiboa eta angelua erakutsiko dira zero puntutik kaptura-puntura.</translation>
+        <translation>Aktibatzen bada, zero erlatiboko puntutik atxikitze-punturainoko distantzia erlatiboa eta angelua erakutsiko dira.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2797"/>
@@ -44730,7 +41193,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1934"/>
         <source>Angle Snap</source>
-        <translation>Angelu-lotura</translation>
+        <translation>Angelu-atxikitzea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1993"/>
@@ -44776,7 +41239,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3588"/>
         <source>If selected, marker for coodinate system will be shown in zero point of current user coordinates system. </source>
-        <translation>Hautatuta badago, sistema koodinatuaren markatzailea zero puntutan erakutsiko da uneko erabiltzailearen koordenatu-sisteman.</translation>
+        <translation>Hautatuta badago, koordenatu-sistemaren markatzailea uneko erabiltzailearen koordenatu-sistemaren zero puntuan erakutsiko da. </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="675"/>
@@ -44796,7 +41259,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3509"/>
         <source>Coordinates Zero Marker</source>
-        <translation>Koordenatuak zero markatzailea</translation>
+        <translation>Koordenatuen zeroaren markatzailea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3522"/>
@@ -44811,7 +41274,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3578"/>
         <source>If selected and view is in user coordinate system, the marker for coodinate system will be shown in zero point of world coordinates system. </source>
-        <translation>Hautatutako eta ikuspegia erabiltzailearen koordenatu-sisteman badago, sistema koodinatuaren markatzailea munduko koordenatuen zero puntutan erakutsiko da.</translation>
+        <translation>Hautatuta badago eta ikuspegia erabiltzailearen koordenatu-sisteman badago, koordenatu-sistemaren markatzailea munduko koordenatu-sistemaren zero puntuan erakutsiko da. </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3581"/>
@@ -44846,7 +41309,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3216"/>
         <source>Base Angle Ray Color:</source>
-        <translation>Oinarri-angeluaren Ray kolorea:</translation>
+        <translation>Oinarri-angeluaren izpiaren kolorea:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3249"/>
@@ -44864,10 +41327,6 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
         <translation>Zero markatzaile erlatiboa</translation>
     </message>
     <message>
-        <source>Behavior</source>
-        <translation type="vanished">Portaera</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1021"/>
         <source>Type of grid to be drawn</source>
         <translation>Sareta mota marrazteko</translation>
@@ -44875,7 +41334,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1146"/>
         <source>Decimal meta-grid every:</source>
-        <translation>Meta-sare hamartarra:</translation>
+        <translation>Meta-sareta hamartarra, zenbatero:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1153"/>
@@ -44885,12 +41344,12 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1940"/>
         <source>Radius of arc within angle snap mark.</source>
-        <translation>Arku-erradioa angelu-markan.</translation>
+        <translation>Angelu-atxikitzearen markako arkuaren erradioa.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1577"/>
         <source>Snap Marker</source>
-        <translation>Atxikitu markatzailea</translation>
+        <translation>Atxikitze-markatzailea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1853"/>
@@ -44900,7 +41359,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1905"/>
         <source>Snap on Entity &quot;Free snap&quot; distance switch:</source>
-        <translation>Atxikitu Entitatearen &quot;txikitze librea&quot; distantzia-aldaketa:</translation>
+        <translation>&quot;Atxikitu entitateari&quot; eta &quot;Atxikitze librea&quot; arteko aldaketa-distantzia:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1912"/>
@@ -44920,22 +41379,22 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1898"/>
         <source>Min grid cell snap factor:</source>
-        <translation>Gelaxken kaptura-faktorea:</translation>
+        <translation>Saretako gelaxkaren atxikitze-faktore minimoa:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1872"/>
         <source>Snap distance (in pixels) for catching entities.</source>
-        <translation>Atxikitu distantzia (pixeletan) entitateak harrapatzeko.</translation>
+        <translation>Entitateak harrapatzeko atxikitze-distantzia (pixeletan).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1875"/>
         <source>Catch entities Snap Distance:</source>
-        <translation>Harrapatu entitateak Snap Distance:</translation>
+        <translation>Entitateak harrapatzeko atxikitze-distantzia:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1882"/>
         <source>Grid cell factor used for snap to grid.</source>
-        <translation>Sareta-zelula-faktorea sarera atxikitzeko erabiltzen da.</translation>
+        <translation>Saretara atxikitzeko erabiltzen den sareta-gelaxkaren faktorea.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3153"/>
@@ -44956,7 +41415,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3256"/>
         <source>Color of the ray that displays zero angle position</source>
-        <translation>Erradiografiaren kolorea, angeluaren zero posizioa erakusten duena</translation>
+        <translation>Angelu zeroaren posizioa erakusten duen izpiaren kolorea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5101"/>
@@ -45009,6 +41468,16 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
         <translation>Menu bereizia entitateko</translation>
     </message>
     <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
+        <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
+        <source>Show drawing extents on scrollbars</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="376"/>
         <source>Overlay selection box boundary line type (normal mode)</source>
         <translation type="unfinished"></translation>
@@ -45041,6 +41510,26 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2034"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
+        <source>If selected, toolbar angle snap only snaps when the cursor is near the configured angle step.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2060"/>
+        <source>Soft Angle Snap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
+        <source>Soft Snap sensitivity:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2074"/>
+        <source>Maximum angular distance from the angle step before toolbar angle snap is applied.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -45356,38 +41845,6 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
         <translation>Gorde automatikoki marrazkiak</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4935"/>
-        <source>#</source>
-        <translation>#</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4940"/>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5009"/>
-        <source>~</source>
-        <translation>~</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4945"/>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5019"/>
-        <source>_</source>
-        <translation>_</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4950"/>
-        <source>__</source>
-        <translation>__</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4955"/>
-        <source>lcauto_</source>
-        <translation>lcauto</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4960"/>
-        <source>autosaved_</source>
-        <translation>autosaved</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4984"/>
         <source>Auto-save file name prefix:</source>
         <translation>Gorde automatikoki fitxategi-izenaren aurrizkia:</translation>
@@ -45398,34 +41855,9 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
         <translation>Babeskopiaren fitxategi-izenaren atzizkia:</translation>
     </message>
     <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5014"/>
-        <source>$$</source>
-        <translation>dolar</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5024"/>
-        <source>_backup</source>
-        <translation>atzerapena</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5029"/>
-        <source>_bak</source>
-        <translation>bakea</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5034"/>
-        <source>.bak</source>
-        <translation>.bak</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5039"/>
-        <source>.backup</source>
-        <translation>atzerapena</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5044"/>
-        <source>.lcb</source>
-        <translation>.lcb</translation>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
+        <source>Hide backup and autosave files</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
@@ -45470,6 +41902,71 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5556"/>
         <source>Promote command in Cmd widget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
+        <source>Draw Fast Defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5641"/>
+        <source>Opening marker depth:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
+        <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>
+        <source>Window offset width:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5677"/>
+        <source>Distance between the wall line and the inner window line in Draw Fast window mode (&apos;w&apos; / &apos;window&apos; command).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5699"/>
+        <source>Door thickness:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5706"/>
+        <source>Thickness of the door slab in Draw Fast door mode. Set to 0 for a single-line door leaf.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5728"/>
+        <source>Door swing angle:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5735"/>
+        <source>Arc sweep angle for the door swing in Draw Fast door mode. 90 degrees draws a quarter-circle; 45 degrees draws a shallower arc.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5752"/>
+        <source>Door design:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5759"/>
+        <source>Door symbol style. &apos;Swing only&apos; draws the leaf and arc. &apos;Swing with opening line&apos; also draws a straight line across the full door opening.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5763"/>
+        <source>Swing only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5768"/>
+        <source>Swing with opening line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -45565,7 +42062,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6195"/>
         <source>If checked, archs are drawn using line segments interpolation.  This sliminates drawing artefacts near to endpoints, yet may result drawing of less smooth arcs.  No drawing errors near endpoints on large zooms.</source>
-        <translation>Aktibatzen bada, arkuak marratzen dira lerro-segmentuen interpolazioa erabiliz. Artefaktu argal hauek amaierako puntuetatik hurbil marrazten dituzte, baina arku leunak gutxiago ateratzen dituzte. Ez dago akatsik zoom handietako amaierako puntuetatik hurbil.</translation>
+        <translation>Aktibatzen bada, arkuak lerro-segmentuen interpolazioaren bidez marrazten dira.  Horrek muturretatik hurbileko marrazketa-akatsak ezabatzen ditu, baina arkuak ez dira hain leunak izan daitezke.  Zoom handietan ez dago marrazketa-akatsik muturretatik hurbil.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6205"/>
@@ -45600,7 +42097,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6160"/>
         <source>If enabled, during pan operation TEXT and MTEXT objects will be drawn schematically</source>
-        <translation>Gaituta badago, TEXT eta MTEXT objektuak eskematikoki marraztuko dira</translation>
+        <translation>Gaituta badago, bista mugitzean TEXT eta MTEXT objektuak eskematikoki marraztuko dira</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6186"/>
@@ -45665,7 +42162,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2996"/>
         <source>If set and user coordinate system is active, absolute coodinate in world coordinate system will be also shown.</source>
-        <translation>Ezarritako eta erabiltzaileen koordenatu-sistema aktibo badago, munduko koordenatu-sistemako koordinazio absolutua ere erakutsiko da.</translation>
+        <translation>Ezarrita badago eta erabiltzailearen koordenatu-sistema aktibo badago, munduko koordenatu-sistemako koordenatu absolutua ere erakutsiko da.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="3002"/>
@@ -45710,12 +42207,12 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5327"/>
         <source>Counterclockwise, 90 degrees is north.</source>
-        <translation>90 gradu iparraldera.</translation>
+        <translation>Erlojuaren orratzen aurkako noranzkoan; 90 graduak iparraldea adierazten du.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5356"/>
         <source>Clockwise, 90 degrees is sourth.</source>
-        <translation>Erlojuaren noranzkoan, 90 gradu lehor dago.</translation>
+        <translation>Erlojuaren orratzen noranzkoan; 90 graduak hegoaldea adierazten du.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5948"/>
@@ -45750,7 +42247,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5983"/>
         <source>Path to folder with hatch patterns</source>
-        <translation>Bidea eskotekin karpetara</translation>
+        <translation>Marradura-ereduen karpetaren bide-izena</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5941"/>
@@ -45770,7 +42267,7 @@ Honek errekurtsiboki aldatzen ditu blokearen entitate guztiak.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5150"/>
         <source>Toggle free snap mode when SPACE BAR is pressed</source>
-        <translation>Txandakatu pantaila libreko modua SPACE BAR sakatutakoan</translation>
+        <translation>Txandakatu atxikitze libreko modua ESPAZIO-BARRA sakatzean</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5068"/>
@@ -45923,247 +42420,6 @@ beraz, labean egiteko behar den urrats-balio lehenetsia</translation>
     </message>
 </context>
 <context>
-    <name>QG_DlgOptionsVariables</name>
-    <message>
-        <source>Code</source>
-        <translation type="obsolete">Kodea</translation>
-    </message>
-    <message>
-        <source>Value</source>
-        <translation type="obsolete">Balioa</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation type="obsolete">Utzi</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgPoint</name>
-    <message>
-        <source>Point</source>
-        <translation type="obsolete">Puntua</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">Geometria</translation>
-    </message>
-    <message>
-        <source>Position (y):</source>
-        <translation type="obsolete">Posizioa (y):</translation>
-    </message>
-    <message>
-        <source>Position of point by Y coordinate</source>
-        <translation type="obsolete">Puntuaren posizioa Y koordenatuaren arabera</translation>
-    </message>
-    <message>
-        <source>Position (x):</source>
-        <translation type="obsolete">Posizioa (x):</translation>
-    </message>
-    <message>
-        <source>Position of point by X coordinate</source>
-        <translation type="obsolete">Puntuaren posizioa X koordenatuaren arabera</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgPolyline</name>
-    <message>
-        <source>Polyline</source>
-        <translation type="obsolete">Polilerroa</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">Geometria</translation>
-    </message>
-    <message>
-        <source>Defines whether polyline is closed contour</source>
-        <translation type="obsolete">Polilerroa itxita dagoen ala ez zehazten du</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgRotate</name>
-    <message>
-        <source>Rotation Options</source>
-        <translation type="vanished">Biraketaren aukerak</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Kopia kopurua</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">&amp;Ezabatu jatorrizkoa</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">&amp; Mantendu jatorrizkoa</translation>
-    </message>
-    <message>
-        <source>&amp;Multiple Copies:</source>
-        <translation type="vanished">Kopia anitzak:</translation>
-    </message>
-    <message>
-        <source>&amp;Angle (a):</source>
-        <translation type="vanished">&amp;Angelua (a):</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">Erabili uneko &amp; atributuak</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">Erabili uneko &amp; geruza</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgRotate2</name>
-    <message>
-        <source>Rotate Two Options</source>
-        <translation type="vanished">Biratu bi aukerak</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Kopia kopurua</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">&amp;Ezabatu jatorrizkoa</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">&amp; Mantendu jatorrizkoa</translation>
-    </message>
-    <message>
-        <source>&amp;Multiple Copies</source>
-        <translation type="vanished">Kopia anitzak</translation>
-    </message>
-    <message>
-        <source>Angle (&amp;a):</source>
-        <translation type="vanished">Angelua (&amp;a):</translation>
-    </message>
-    <message>
-        <source>Angle (&amp;b):</source>
-        <translation type="vanished">Angelua (&amp;b):</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">Erabili uneko &amp; atributuak</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">Erabili uneko &amp; geruza</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgScale</name>
-    <message>
-        <source>Scaling Options</source>
-        <translation type="vanished">Eskalatzeko aukerak</translation>
-    </message>
-    <message>
-        <source>Number of copies</source>
-        <translation type="vanished">Kopia kopurua</translation>
-    </message>
-    <message>
-        <source>Use current &amp;attributes</source>
-        <translation type="vanished">Erabili uneko &amp; atributuak</translation>
-    </message>
-    <message>
-        <source>Use current &amp;layer</source>
-        <translation type="vanished">Erabili uneko &amp; geruza</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Find the scaling ratios around the center by a reference point and a target point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt; Bilatu erdiko eskala-erlazioak erreferentzia-puntu baten eta helburu-puntu baten bidez.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&amp;Delete Original</source>
-        <translation type="vanished">&amp;Ezabatu jatorrizkoa</translation>
-    </message>
-    <message>
-        <source>&amp;Keep Original</source>
-        <translation type="vanished">&amp; Mantendu jatorrizkoa</translation>
-    </message>
-    <message>
-        <source>&amp;Multiple Copies</source>
-        <translation type="vanished">Kopia anitzak</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="vanished">...</translation>
-    </message>
-    <message>
-        <source>Scale by the same factor at both x- and y- directions</source>
-        <translation type="vanished">Eskalatu faktore beraren arabera x eta y norabideetan</translation>
-    </message>
-    <message>
-        <source>Isotropic Scaling</source>
-        <translation type="vanished">Eskala isotropikoa</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="vanished">X</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="vanished">Y</translation>
-    </message>
-</context>
-<context>
-    <name>QG_DlgSpline</name>
-    <message>
-        <source>Spline</source>
-        <translation type="obsolete">Spline</translation>
-    </message>
-    <message>
-        <source>Layer:</source>
-        <translation type="obsolete">Geruza:</translation>
-    </message>
-    <message>
-        <source>Geometry</source>
-        <translation type="obsolete">Geometria</translation>
-    </message>
-    <message>
-        <source>Degree:</source>
-        <translation type="obsolete">Gradua:</translation>
-    </message>
-    <message>
-        <source>Defines whether spline defines closed contour</source>
-        <translation type="obsolete">Splinek amaiera itxia definitzen duen ala ez zehazten du</translation>
-    </message>
-    <message>
-        <source>Degree used to approximate spline</source>
-        <translation type="obsolete">Spline gutxi gorabeherako gradua</translation>
-    </message>
-    <message>
-        <source>Pen</source>
-        <translation type="obsolete">Pen</translation>
-    </message>
-</context>
-<context>
     <name>QG_DlgText</name>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="20"/>
@@ -46311,10 +42567,6 @@ beraz, labean egiteko behar den urrats-balio lehenetsia</translation>
         <translation>Libera (£)</translation>
     </message>
     <message>
-        <source>Yen (¥)</source>
-        <translation type="vanished">Yen ())</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="1007"/>
         <source>Times (×)</source>
         <translation>Garaiak (x)</translation>
@@ -46337,7 +42589,7 @@ beraz, labean egiteko behar den urrats-balio lehenetsia</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="1616"/>
         <source>Selected character preview. Click to insert to text.</source>
-        <translation>Hautatutako karaktereen aurrebista. Egin klik testua sartzeko.</translation>
+        <translation>Hautatutako karakterearen aurrebista. Egin klik testuan txertatzeko.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="1626"/>
@@ -46355,13 +42607,29 @@ beraz, labean egiteko behar den urrats-balio lehenetsia</translation>
         <translation>Txertatzeko testua</translation>
     </message>
     <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="151"/>
+        <source>Text Direction</source>
+        <translation type="unfinished">Testuaren norabidea</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="155"/>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="161"/>
+        <source>Left to Right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="166"/>
+        <source>Right to Left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="197"/>
         <source>Layer of text</source>
         <translation>Testuaren geruza</translation>
-    </message>
-    <message>
-        <source>Obligue of text</source>
-        <translation type="vanished">Testuaren lizuna</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="261"/>
@@ -46969,10 +43237,6 @@ beraz, labean egiteko behar den urrats-balio lehenetsia</translation>
         <translation>Angelua:</translation>
     </message>
     <message>
-        <source>Oblique:</source>
-        <translation type="vanished">Oblikoa:</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.ui" line="317"/>
         <source>Width factor:</source>
         <translation>Zabalera-faktorea:</translation>
@@ -47028,7 +43292,7 @@ beraz, labean egiteko behar den urrats-balio lehenetsia</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/qg_dlg_text.cpp" line="213"/>
         <source>Pen</source>
-        <translation>Pen</translation>
+        <translation>Luma</translation>
     </message>
 </context>
 <context>
@@ -47049,22 +43313,22 @@ beraz, labean egiteko behar den urrats-balio lehenetsia</translation>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="135"/>
         <source>Drawing Exchange DXF 2000 %1</source>
-        <translation>Exchange DXF 2000 %1 marrazten</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="137"/>
         <source>Drawing Exchange DXF R12 %1</source>
-        <translation>Exchange DXF R12 %1 marrazten</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="140"/>
         <source>LFF Font %1</source>
-        <translation>LFF %1 letra-tipoa</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="144"/>
         <source>QCad Font %1</source>
-        <translation>QCad %1 letra-tipoa</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="145"/>
@@ -47074,7 +43338,7 @@ beraz, labean egiteko behar den urrats-balio lehenetsia</translation>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="138"/>
         <source>Drawing Exchange %1</source>
-        <translation>%1 trukea marrazten</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="146"/>
@@ -47084,7 +43348,22 @@ beraz, labean egiteko behar den urrats-balio lehenetsia</translation>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="133"/>
         <source>Drawing Exchange DXF 2007 %1</source>
-        <translation>Exchange DXF 2007 %1 marrazten</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="148"/>
+        <source>Drawing Exchange DXF 2018 %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="149"/>
+        <source>Drawing Exchange DXF 2013 %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="150"/>
+        <source>Drawing Exchange DXF 2010 %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="134"/>
@@ -47094,7 +43373,12 @@ beraz, labean egiteko behar den urrats-balio lehenetsia</translation>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="136"/>
         <source>Drawing Exchange DXF R14 %1</source>
-        <translation>Exchange DXF R14 %1 marrazten</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="164"/>
+        <source>ESRI Shapefile %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="149"/>
@@ -47127,6 +43411,101 @@ beraz, labean egiteko behar den urrats-balio lehenetsia</translation>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="248"/>
         <source>Untitled</source>
         <translation>Izengabea</translation>
+    </message>
+</context>
+<context>
+    <name>QG_GraphicView</name>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1352"/>
+        <source>View X %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1353"/>
+        <source>View Y %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1358"/>
+        <source>The drawing is empty · %1</source>
+        <comment>scrollbar tooltip: %1 is the view&apos;s range</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1365"/>
+        <source>Drawing X %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1366"/>
+        <source>Drawing Y %1..%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1372"/>
+        <source>less than 0.1 view widths</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1372"/>
+        <source>less than 0.1 view heights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1376"/>
+        <source>≈%1 view widths</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1376"/>
+        <source>≈%1 view heights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1381"/>
+        <source>view spans the drawing&apos;s X range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1381"/>
+        <source>view spans the drawing&apos;s Y range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1384"/>
+        <source>drawing&apos;s X range is in view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1384"/>
+        <source>drawing&apos;s Y range is in view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1388"/>
+        <source>drawing&apos;s X range is %1 to the left (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1389"/>
+        <source>drawing&apos;s Y range is %1 down (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1394"/>
+        <source>drawing&apos;s X range is %1 to the right (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1395"/>
+        <source>drawing&apos;s Y range is %1 up (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/view/qg_graphicview.cpp" line="1399"/>
+        <source>%1 · %2 · %3</source>
+        <comment>scrollbar tooltip: the drawing&apos;s range, the view&apos;s range, where the drawing is</comment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -47235,7 +43614,7 @@ beraz, labean egiteko behar den urrats-balio lehenetsia</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/qg_layerdialog.cpp" line="63"/>
         <source>Default Pen</source>
-        <translation>Arkatz lehenetsia</translation>
+        <translation>Luma lehenetsia</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/qg_layerdialog.ui" line="29"/>
@@ -47302,7 +43681,7 @@ Eraikuntza-geruza baten edukia ez litzateke inprimatu behar.</translation>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="87"/>
         <source>No Pen</source>
-        <translation>Penik ez</translation>
+        <translation>Lumarik ez</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="89"/>
@@ -47312,27 +43691,27 @@ Eraikuntza-geruza baten edukia ez litzateke inprimatu behar.</translation>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="90"/>
         <source>Dot</source>
-        <translation>Dot</translation>
+        <translation>Puntua</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="92"/>
         <source>Dot (small)</source>
-        <translation>Dot (txikia)</translation>
+        <translation>Puntua (txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="93"/>
         <source>Dot (large)</source>
-        <translation>Dot (handia)</translation>
+        <translation>Puntua (handia)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="94"/>
         <source>Dash</source>
-        <translation>Dash</translation>
+        <translation>Marra</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="96"/>
         <source>Dash (small)</source>
-        <translation>Marratxoa (txikia)</translation>
+        <translation>Marra (txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="97"/>
@@ -47341,23 +43720,43 @@ Eraikuntza-geruza baten edukia ez litzateke inprimatu behar.</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="98"/>
+        <source>Hidden</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="99"/>
+        <source>Hidden (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="100"/>
+        <source>Hidden (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="101"/>
+        <source>Hidden (large)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="98"/>
         <source>Dash Dot</source>
-        <translation>Marra-puntuatua</translation>
+        <translation>Marra-puntua</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="100"/>
         <source>Dash Dot (small)</source>
-        <translation>Marratxoa (txikia)</translation>
+        <translation>Marra-puntua (txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="101"/>
         <source>Dash Dot (large)</source>
-        <translation>Marratxoa (handia)</translation>
+        <translation>Marra-puntua (handia)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="102"/>
         <source>Divide</source>
-        <translation>Zatitu</translation>
+        <translation>Zatiketa</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="104"/>
@@ -47372,17 +43771,37 @@ Eraikuntza-geruza baten edukia ez litzateke inprimatu behar.</translation>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="106"/>
         <source>Center</source>
-        <translation>Zentratu</translation>
+        <translation>Zentroa</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="108"/>
         <source>Center (small)</source>
-        <translation>Zentratua (txikia)</translation>
+        <translation>Zentroa (txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="109"/>
         <source>Center (large)</source>
-        <translation>Erdialdea (handia)</translation>
+        <translation>Zentroa (handia)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="114"/>
+        <source>Phantom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="115"/>
+        <source>Phantom (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="116"/>
+        <source>Phantom (small)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="117"/>
+        <source>Phantom (large)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="110"/>
@@ -47407,32 +43826,32 @@ Eraikuntza-geruza baten edukia ez litzateke inprimatu behar.</translation>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="91"/>
         <source>Dot (tiny)</source>
-        <translation>Puntua (txikia)</translation>
+        <translation>Puntua (oso txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="95"/>
         <source>Dash (tiny)</source>
-        <translation>Marra (txikia)</translation>
+        <translation>Marra (oso txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="99"/>
         <source>Dash Dot (tiny)</source>
-        <translation>Marra-puntuatua (txikia)</translation>
+        <translation>Marra-puntua (oso txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="103"/>
         <source>Divide (tiny)</source>
-        <translation>Zatiketa (oraindik)</translation>
+        <translation>Zatiketa (oso txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="107"/>
         <source>Center (tiny)</source>
-        <translation>Erdialdea (tiny)</translation>
+        <translation>Zentroa (oso txikia)</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_linetypebox.cpp" line="111"/>
         <source>Border (tiny)</source>
-        <translation>Ertza (tiny)</translation>
+        <translation>Ertza (oso txikia)</translation>
     </message>
 </context>
 <context>
@@ -47454,11 +43873,11 @@ Eraikuntza-geruza baten edukia ez litzateke inprimatu behar.</translation>
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Ubuntu&apos;; font-size:11pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Helvetica&apos;; font-size:9pt;&quot;&gt;Hint about left/right mouse button actions&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-/W3C/DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
-p, li { zuriunea: aurreitzulbira; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; letra-familia: &apos;Ubuntu&apos;; letra-tamaina:11pt; letra-pisua:400; letra-estiloa:normala;&gt;
-&lt;p style=&quot; marjina-top:0px; marjina-behea:0px; marjina-ezkerra:0px; marjina-eskuina:0px; -qt-bloke-indent:0; testua:0px;&quot;&gt;&lt;span style=&quot; letra-familia: &apos;Helvetica&apos;; letra-tamaina:9pt;&gt; Saguaren ezkerreko/eskuineko botoien ekintzak&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Ubuntu&apos;; font-size:11pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Helvetica&apos;; font-size:9pt;&quot;&gt;Saguaren ezkerreko/eskuineko botoien ekintzei buruzko aholkua&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/components/status_bar/qg_mousewidget.ui" line="304"/>
@@ -47481,27 +43900,12 @@ p, li { zuriunea: aurreitzulbira; }
     <message>
         <location filename="../src/ui/components/toolbars/qg_pentoolbar.cpp" line="42"/>
         <source>Line width</source>
-        <translation>Lerroaren zabalera</translation>
+        <translation>Lerro-lodiera</translation>
     </message>
     <message>
         <location filename="../src/ui/components/toolbars/qg_pentoolbar.cpp" line="45"/>
         <source>Line type</source>
         <translation>Lerro mota</translation>
-    </message>
-</context>
-<context>
-    <name>QG_PrintPreviewOptions</name>
-    <message>
-        <source>Invalid scale provided</source>
-        <translation type="vanished">Eskala baliogabea eman da</translation>
-    </message>
-    <message>
-        <source>Paper scale factor larger than max print ratio</source>
-        <translation type="vanished">Paper-eskalaren faktorea gehienezko inprimatze-erlazioa baino handiagoa</translation>
-    </message>
-    <message>
-        <source>Paper scale factor smaller than min print ratio</source>
-        <translation type="vanished">Paper-eskalaren faktorea txikiagoa da inprimatze-erlazioa baino</translation>
     </message>
 </context>
 <context>
@@ -47572,10 +43976,6 @@ p, li { zuriunea: aurreitzulbira; }
         <source>World</source>
         <translation>Mundua</translation>
     </message>
-    <message>
-        <source>Snap</source>
-        <translation type="obsolete">Atxikitu</translation>
-    </message>
 </context>
 <context>
     <name>QG_WidgetPen</name>
@@ -47583,7 +43983,7 @@ p, li { zuriunea: aurreitzulbira; }
         <location filename="../src/ui/components/pen/qg_widgetpen.ui" line="26"/>
         <location filename="../src/ui/components/pen/qg_widgetpen.ui" line="53"/>
         <source>Pen</source>
-        <translation>Pen</translation>
+        <translation>Luma</translation>
     </message>
     <message>
         <location filename="../src/ui/components/pen/qg_widgetpen.ui" line="97"/>
@@ -47777,12 +44177,6 @@ Zehaztu beste balio bat.</translation>
         <translation>Kendu geruza hutsak</translation>
     </message>
     <message>
-        <source>Layer(s) without entities found, yet they are filtered and not visible.
-Clear filtering mask and repeat.</source>
-        <translation type="vanished">Objekturik gabeko geruzak, hala ere, iragazten dira eta ez dira ikusten.
-Garbitu iragazki-maskara eta errepikatu.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="963"/>
         <source>Layer(s) without entities found, yet they are filtered and not visible.
 
@@ -47846,14 +44240,6 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Replace &quot;By Layer&quot; value to source layers values?
-If Yes - entities with &quot;By Layer&quot; pens will look on new layer exactly as on previous layers and &quot;By Layer&quot; value will be replaced by resolved pens.
-If No - &quot;By Layer&quot; values remains and so pen of target layer will define pen for such entities.</source>
-        <translation type="vanished">Ordezko &quot;Geruzaren arabera&quot; balioa iturburu-geruzen balioekin?
-Bai aukeratuz gero, &quot;Geruzaren arabera&quot; boligrafoak dituzten entitateek geruza berrian aurreko geruzetan bezala izango dute itxura, eta &quot;Geruzaren arabera&quot; balioa balio ebatzien bidez ordezkatuko da.
-Ez aukeratuz gero, &quot;Geruzaren arabera&quot; balioak mantenduko dira, eta, beraz, helburuko geruzaren boligrafoak entitate horien boligrafoa definituko du.</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1805"/>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1863"/>
         <source>Layer DialogEx</source>
@@ -47874,7 +44260,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1404"/>
         <source>Pen will be removed from palette, drawing entities will not be affected.</source>
-        <translation>Pena paletatik kenduko da, marrazki-erakundeak ez dira kaltetuko.</translation>
+        <translation>Luma paletatik kenduko da; marrazkiko entitateei ez die eragingo.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1406"/>
@@ -47890,12 +44276,12 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1424"/>
         <source>Remove pens</source>
-        <translation>Kendu boligrafoak</translation>
+        <translation>Kendu lumak</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1426"/>
         <source>Pens will be removed from palette, drawing entities will not be affected.</source>
-        <translation>Panelak paletatik kenduko dira, marrazki-erakundeak ez dira kaltetuko.</translation>
+        <translation>Lumak paletatik kenduko dira; marrazkiko entitateei ez die eragingo.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1430"/>
@@ -47910,7 +44296,7 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1453"/>
         <source>There are no entities that matches pen on visible layers.</source>
-        <translation>Ez dago geruza ikusgaietan arkatzarekin bat datorren entitaterik.</translation>
+        <translation>Ez dago geruza ikusgaietan lumarekin bat datorren entitaterik.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1454"/>
@@ -47929,27 +44315,27 @@ Zehaztu beste balio bat.</translation>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1456"/>
         <source>Please use different pen attributes.</source>
-        <translation>Erabili arkatzaren atributu desberdinak.</translation>
+        <translation>Erabili lumaren beste atributu batzuk.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1466"/>
         <source>Set pen by entity</source>
-        <translation>Ezarri arkatza entitatearen arabera</translation>
+        <translation>Ezarri luma entitatearen arabera</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1467"/>
         <source>Please select only one entity to pick pen setting.</source>
-        <translation>Hautatu entitate bat arkatzaren ezarpena hautatzeko.</translation>
+        <translation>Hautatu entitate bakar bat lumaren ezarpena hartzeko.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1477"/>
         <source>Saving Pens Data</source>
-        <translation>Pens datuak gordetzen</translation>
+        <translation>Lumen datuak gordetzen</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/pen_palette/lc_penpalettewidget.cpp" line="1478"/>
         <source>Unable to save pens data to specified pens file. Would you like to specify correct path to the file?</source>
-        <translation>Ezin da arkatzen datuak gorde zehaztutako pens fitxategian. Fitxategirako bide zuzena zehaztu nahi duzu?</translation>
+        <translation>Ezin dira lumen datuak gorde zehaztutako lumen fitxategian. Fitxategirako bide zuzena zehaztu nahi duzu?</translation>
     </message>
 </context>
 <context>
@@ -47966,6 +44352,11 @@ Zehaztu beste balio bat.</translation>
 Do you want to replace it?</source>
         <translation>%1 badago lehendik ere.
 Ordeztea nahi duzu?</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="496"/>
+        <source>ESRI Shapefile %1</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="500"/>
@@ -48030,7 +44421,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="468"/>
         <source>Drawing Exchange %1</source>
-        <translation>%1 trukea marrazten</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="473"/>
@@ -48040,7 +44431,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="475"/>
         <source>Font %1</source>
-        <translation>%1 letra-tipoa</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/qg_dialogfactory.cpp" line="517"/>
@@ -48103,7 +44494,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="474"/>
         <source>LFF Font %1</source>
-        <translation>LFF %1 letra-tipoa</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="476"/>
@@ -48171,10 +44562,6 @@ Ordeztea nahi duzu?</translation>
         <translation>Etiketadun irudi-formatua</translation>
     </message>
     <message>
-        <source>Old Drawing Exchange %1</source>
-        <translation type="vanished">Marrazki-truke zaharra %1</translation>
-    </message>
-    <message>
         <location filename="../src/ui/dialogs/file/qg_filedialog.cpp" line="471"/>
         <source>dwg Drawing %1</source>
         <translation>dwg Marrazkia %1</translation>
@@ -48199,7 +44586,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="904"/>
         <source>po</source>
         <comment>draw point</comment>
-        <translation>pospolo</translation>
+        <translation>po</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="97"/>
@@ -48211,7 +44598,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="96"/>
         <source>li</source>
         <comment>draw line</comment>
-        <translation>limosna</translation>
+        <translation>li</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="98"/>
@@ -48223,7 +44610,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="541"/>
         <source>polyline</source>
         <comment>draw polyline</comment>
-        <translation>polilerroa</translation>
+        <translation>polilinea</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="542"/>
@@ -48313,7 +44700,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="342"/>
         <source>poly2</source>
         <comment>polygon by 2 vertices</comment>
-        <translation>poli2</translation>
+        <translation>poly2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="349"/>
@@ -48355,7 +44742,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="532"/>
         <source>ellipseinscribed</source>
         <comment>inscribed ellipse</comment>
-        <translation>elipseina</translation>
+        <translation>ellipseinscribed</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="533"/>
@@ -48373,7 +44760,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="897"/>
         <source>hatch</source>
         <comment>draw hatch</comment>
-        <translation>hatch</translation>
+        <translation>marradura</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="898"/>
@@ -48415,7 +44802,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1044"/>
         <source>redraw</source>
         <comment>zoom - redraw</comment>
-        <translation>berrantolaketa</translation>
+        <translation>birmarraztu</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1045"/>
@@ -48433,7 +44820,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1075"/>
         <source>zoomwindow</source>
         <comment>zoom - window</comment>
-        <translation>zoom-leihoa</translation>
+        <translation>zoomwindow</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1076"/>
@@ -48445,13 +44832,13 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1063"/>
         <source>zoomauto</source>
         <comment>zoom - auto</comment>
-        <translation>zoom automatikoa</translation>
+        <translation>zoomauto</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1064"/>
         <source>za</source>
         <comment>zoom - auto</comment>
-        <translation>zapatua</translation>
+        <translation>za</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1081"/>
@@ -48469,7 +44856,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1069"/>
         <source>zoomprevious</source>
         <comment>zoom - previous</comment>
-        <translation>zoom-previous</translation>
+        <translation>zoomprevious</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1070"/>
@@ -48518,13 +44905,13 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="648"/>
         <source>dimaligned</source>
         <comment>dimension - aligned</comment>
-        <translation>ilunduta</translation>
+        <translation>dimlerrokatua</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="671"/>
         <source>dimhorizontal</source>
         <comment>dimension - horizontal</comment>
-        <translation>lausotze horizontala</translation>
+        <translation>dimhorizontala</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="672"/>
@@ -48536,7 +44923,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="677"/>
         <source>dimvertical</source>
         <comment>dimension - vertical</comment>
-        <translation>lausoa</translation>
+        <translation>dimbertikala</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="678"/>
@@ -48548,7 +44935,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="654"/>
         <source>dimlinear</source>
         <comment>dimension - linear</comment>
-        <translation>lineala</translation>
+        <translation>dimlineala</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="655"/>
@@ -48596,7 +44983,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="704"/>
         <source>dimleader</source>
         <comment>dimension - leader</comment>
-        <translation>lausotzailea</translation>
+        <translation>dimgida</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="705"/>
@@ -48614,7 +45001,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="985"/>
         <source>restrictnothing</source>
         <comment>restrict - nothing</comment>
-        <translation>murriztapena</translation>
+        <translation>restrictnothing</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="986"/>
@@ -48638,7 +45025,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="997"/>
         <source>restricthorizontal</source>
         <comment>restrict - horizontal</comment>
-        <translation>murriztea</translation>
+        <translation>restricthorizontal</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="998"/>
@@ -48650,7 +45037,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1003"/>
         <source>restrictvertical</source>
         <comment>restrict - vertical</comment>
-        <translation>murriztailea</translation>
+        <translation>restrictvertical</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1004"/>
@@ -48674,19 +45061,19 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="791"/>
         <source>ch</source>
         <comment>modify - bevel</comment>
-        <translation>k</translation>
+        <translation>ch</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="797"/>
         <source>fi</source>
         <comment>modify - fillet</comment>
-        <translation>fideo</translation>
+        <translation>fi</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="805"/>
         <source>cut</source>
         <comment>modify - divide (cut)</comment>
-        <translation>moztuta</translation>
+        <translation>zatitu</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="806"/>
@@ -48734,13 +45121,13 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="775"/>
         <source>le</source>
         <comment>modify - lengthen</comment>
-        <translation>les</translation>
+        <translation>le</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="813"/>
         <source>ss</source>
         <comment>modify - stretch</comment>
-        <translation>s</translation>
+        <translation>ss</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="845"/>
@@ -48770,7 +45157,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="920"/>
         <source>os</source>
         <comment>snap - free</comment>
-        <translation>ostikoka</translation>
+        <translation>os</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="925"/>
@@ -48782,7 +45169,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="926"/>
         <source>sc</source>
         <comment>snap - center</comment>
-        <translation>k</translation>
+        <translation>sc</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="931"/>
@@ -48806,7 +45193,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="938"/>
         <source>se</source>
         <comment>snap - end points</comment>
-        <translation>sedentarioa</translation>
+        <translation>se</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="943"/>
@@ -48842,7 +45229,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="956"/>
         <source>sm</source>
         <comment>snap - middle points</comment>
-        <translation>sms</translation>
+        <translation>sm</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="961"/>
@@ -48866,7 +45253,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="979"/>
         <source>setrelativezero</source>
         <comment>set relative zero position</comment>
-        <translation>zero</translation>
+        <translation>setrelativezero</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="980"/>
@@ -48884,7 +45271,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="616"/>
         <source>sa</source>
         <comment>Select all entities</comment>
-        <translation>samalda</translation>
+        <translation>sa</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="621"/>
@@ -48896,7 +45283,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="623"/>
         <source>tn</source>
         <comment>deselect all entities</comment>
-        <translation>t</translation>
+        <translation>tn</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="826"/>
@@ -48914,7 +45301,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="819"/>
         <source>prop</source>
         <comment>modify properties</comment>
-        <translation>propultsioa</translation>
+        <translation>prop</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="83"/>
@@ -48929,7 +45316,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="88"/>
         <source>cslayer</source>
-        <translation>geruza</translation>
+        <translation>cslayer</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="89"/>
@@ -48976,7 +45363,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1089"/>
         <location filename="../src/cmd/lc_commandItems.h" line="1194"/>
         <source>angle</source>
-        <translation>angeluzuzena</translation>
+        <translation>angelua</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1092"/>
@@ -48998,7 +45385,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1096"/>
         <source>columnspacing</source>
-        <translation>zutabeen tartea</translation>
+        <translation>columnspacing</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1098"/>
@@ -49009,12 +45396,12 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1099"/>
         <source>length</source>
-        <translation>luzera</translation>
+        <translation>length</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1102"/>
         <source>number</source>
-        <translation>zenbakia</translation>
+        <translation>number</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1103"/>
@@ -49025,12 +45412,12 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1104"/>
         <source>rows</source>
-        <translation>errenkadak</translation>
+        <translation>rows</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1105"/>
         <source>rowspacing</source>
-        <translation>errenkadak</translation>
+        <translation>rowspacing</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1106"/>
@@ -49053,7 +45440,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1198"/>
         <source>an</source>
         <comment>angle</comment>
-        <translation>bat</translation>
+        <translation>an</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1200"/>
@@ -49064,7 +45451,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1201"/>
         <source>cen</source>
         <comment>center</comment>
-        <translation>zentratu</translation>
+        <translation>cen</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1202"/>
@@ -49082,19 +45469,19 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1212"/>
         <source>cols</source>
         <comment>columns</comment>
-        <translation>koloak</translation>
+        <translation>cols</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1213"/>
         <source>co</source>
         <comment>columns</comment>
-        <translation>cocteau</translation>
+        <translation>co</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1215"/>
         <source>columnspacing</source>
         <comment>columnspacing for inserts</comment>
-        <translation>zutabeen tartea</translation>
+        <translation>zutabetartea</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1216"/>
@@ -49112,7 +45499,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1220"/>
         <source>fact</source>
         <comment>factor</comment>
-        <translation>errealitatea</translation>
+        <translation>fact</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1221"/>
@@ -49153,7 +45540,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1234"/>
         <source>length1</source>
         <comment>length1</comment>
-        <translation>luzera 1</translation>
+        <translation>luzera1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1235"/>
@@ -49171,7 +45558,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1238"/>
         <source>length2</source>
         <comment>length2</comment>
-        <translation>luzera</translation>
+        <translation>luzera2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1239"/>
@@ -49232,7 +45619,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1255"/>
         <source>rowspacing</source>
         <comment>rowspacing for inserts</comment>
-        <translation>errenkadak</translation>
+        <translation>errenkadatartea</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1256"/>
@@ -49281,12 +45668,12 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1276"/>
         <source>paperoffset</source>
-        <translation>paper-offset</translation>
+        <translation>paperoffset</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1277"/>
         <source>graphoffset</source>
-        <translation>grafikoaoffset</translation>
+        <translation>graphoffset</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="271"/>
@@ -49666,7 +46053,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1274"/>
         <source>blackwhite</source>
-        <translation>zuri-beltza</translation>
+        <translation>blackwhite</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1275"/>
@@ -49677,7 +46064,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="807"/>
         <source>di</source>
         <comment>modify - divide (cut)</comment>
-        <translation>di-da</translation>
+        <translation>di</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="768"/>
@@ -49725,23 +46112,6 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="142"/>
         <source>You must input a distance first.</source>
         <translation>Lehenik distantzia bat sartu behar duzu.</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="275"/>
-        <source>cal </source>
-        <comment>command to trigger cli calculator</comment>
-        <translation>egut</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="276"/>
-        <source>calculate </source>
-        <comment>command to trigger cli calculator</comment>
-        <translation>kalkulatu</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="311"/>
-        <source>cal</source>
-        <translation>egut</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandedit.cpp" line="317"/>
@@ -49869,7 +46239,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="143"/>
         <source>re</source>
         <comment>draw rectangle</comment>
-        <translation>errege</translation>
+        <translation>re</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="149"/>
@@ -49911,7 +46281,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="167"/>
         <source>slicel</source>
         <comment>slice/divide line</comment>
-        <translation>xerra</translation>
+        <translation>zatitulerroa</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="168"/>
@@ -49923,7 +46293,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="173"/>
         <source>slicec</source>
         <comment>slice/divide circle/arc</comment>
-        <translation>xerra</translation>
+        <translation>zatituzirkulua</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="174"/>
@@ -49971,7 +46341,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="195"/>
         <source>midline</source>
         <comment>draw middle line</comment>
-        <translation>erdikoa</translation>
+        <translation>erdilerroa</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="196"/>
@@ -49989,24 +46359,19 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="207"/>
         <source>lpoints</source>
         <comment>draw line of points</comment>
-        <translation>puntuak</translation>
+        <translation>lpoints</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="211"/>
         <source>midpoint</source>
         <comment>draw middle points</comment>
-        <translation>erdiko puntua</translation>
+        <translation>midpoint</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="212"/>
         <source>mpoint</source>
         <comment>draw middle of points</comment>
         <translation>mpoint</translation>
-    </message>
-    <message>
-        <source>criclebyarc</source>
-        <comment>draw circle by arc</comment>
-        <translation type="vanished">kriclebyarc</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="218"/>
@@ -50018,7 +46383,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="223"/>
         <source>duplicate</source>
         <comment>duplicate entity</comment>
-        <translation>bikoiztua</translation>
+        <translation>bikoiztu</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="224"/>
@@ -50030,7 +46395,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="229"/>
         <source>align</source>
         <comment>align entities</comment>
-        <translation>lerrokatzea</translation>
+        <translation>lerrokatu</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="230"/>
@@ -50042,7 +46407,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="235"/>
         <source>align1</source>
         <comment>align entities</comment>
-        <translation>1. lerroa</translation>
+        <translation>align1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="236"/>
@@ -50096,7 +46461,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="259"/>
         <source>gl</source>
         <comment>line gap</comment>
-        <translation>glosa</translation>
+        <translation>gl</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="264"/>
@@ -50109,6 +46474,18 @@ Ordeztea nahi duzu?</translation>
         <source>parallel</source>
         <comment>create parallel</comment>
         <translation>paraleloa</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="145"/>
+        <source>dfast</source>
+        <comment>draw fast</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="146"/>
+        <source>df</source>
+        <comment>draw fast</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="266"/>
@@ -50156,7 +46533,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="288"/>
         <source>lt</source>
         <comment>tangent point and circle</comment>
-        <translation>t&apos;erdi</translation>
+        <translation>lt</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="294"/>
@@ -50180,7 +46557,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="301"/>
         <source>or</source>
         <comment>tangent line and circle</comment>
-        <translation>edo</translation>
+        <translation>or</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="306"/>
@@ -50222,7 +46599,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="321"/>
         <source>polycp</source>
         <comment>polygon centre point</comment>
-        <translation>policp</translation>
+        <translation>polycp</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="322"/>
@@ -50246,19 +46623,19 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="329"/>
         <source>polyct</source>
         <comment>polygon centre vertex</comment>
-        <translation>poliktak</translation>
+        <translation>polyct</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="334"/>
         <source>polygonvv</source>
         <comment>polygon vertex vertex</comment>
-        <translation>polygonvvv</translation>
+        <translation>polygonvv</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="335"/>
         <source>pvv</source>
         <comment>polygon vertex vertex</comment>
-        <translation>pvvvv</translation>
+        <translation>pvv</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="341"/>
@@ -50312,13 +46689,13 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="376"/>
         <source>circlecr</source>
         <comment>circle point radius</comment>
-        <translation>zirkulua</translation>
+        <translation>circlecr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="377"/>
         <source>cr</source>
         <comment>circle point radius</comment>
-        <translation>creatu</translation>
+        <translation>cr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="378"/>
@@ -50330,7 +46707,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="384"/>
         <source>circletan2cp</source>
         <comment>circle 2 tangent point</comment>
-        <translation>zirkuluan2cp</translation>
+        <translation>circletan2cp</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="385"/>
@@ -50342,7 +46719,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="390"/>
         <source>circletan2p</source>
         <comment>circle tangent 2 points</comment>
-        <translation>zirkuluan2p</translation>
+        <translation>circletan2p</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="391"/>
@@ -50354,7 +46731,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="396"/>
         <source>circletan2cr</source>
         <comment>circle 2 tangent radius</comment>
-        <translation>zirkulutan2cr</translation>
+        <translation>circletan2cr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="397"/>
@@ -50366,7 +46743,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="403"/>
         <source>circletan3</source>
         <comment>circle tangent to 3</comment>
-        <translation>zirkuluan3</translation>
+        <translation>circletan3</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="404"/>
@@ -50444,7 +46821,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="444"/>
         <source>arc2ph</source>
         <comment>draw 2pt arc height</comment>
-        <translation>arku2ph</translation>
+        <translation>arc2ph</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="445"/>
@@ -50594,7 +46971,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="547"/>
         <source>angleline</source>
         <comment>draw angle from line</comment>
-        <translation>angeluzuzena</translation>
+        <translation>angelulerroa</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="548"/>
@@ -50636,7 +47013,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="567"/>
         <source>pi</source>
         <comment>pl add node</comment>
-        <translation>pipi</translation>
+        <translation>pi</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="572"/>
@@ -50672,7 +47049,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="585"/>
         <source>pr</source>
         <comment>pl del between nodes</comment>
-        <translation>prc</translation>
+        <translation>pr</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="590"/>
@@ -50696,7 +47073,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="597"/>
         <source>pe</source>
         <comment>pl equidistant</comment>
-        <translation>pegatina</translation>
+        <translation>pe</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="602"/>
@@ -50738,7 +47115,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="629"/>
         <source>is</source>
         <comment>invert select</comment>
-        <translation>da</translation>
+        <translation>is</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="633"/>
@@ -50780,7 +47157,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="661"/>
         <source>do</source>
         <comment>dimension - ordinate</comment>
-        <translation>egin</translation>
+        <translation>do</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="665"/>
@@ -50825,10 +47202,22 @@ Ordeztea nahi duzu?</translation>
         <translation>modmove</translation>
     </message>
     <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="751"/>
+        <source>rotate</source>
+        <comment>modify - rotate</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/cmd/lc_commandItems.h" line="724"/>
         <source>modrotate</source>
         <comment>modify - rotate</comment>
         <translation>modrotate</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="758"/>
+        <source>scale</source>
+        <comment>modify - scale</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="730"/>
@@ -50837,10 +47226,16 @@ Ordeztea nahi duzu?</translation>
         <translation>modscale</translation>
     </message>
     <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="765"/>
+        <source>mirror</source>
+        <comment>modify -  mirror</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/cmd/lc_commandItems.h" line="736"/>
         <source>modmirror</source>
         <comment>modify -  mirror</comment>
-        <translation>modmirroror</translation>
+        <translation>modmirror</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="742"/>
@@ -50879,6 +47274,12 @@ Ordeztea nahi duzu?</translation>
         <translation>md</translation>
     </message>
     <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="791"/>
+        <source>trim</source>
+        <comment>modify - trim (extend)</comment>
+        <translation type="unfinished">trim</translation>
+    </message>
+    <message>
         <location filename="../src/cmd/lc_commandItems.h" line="761"/>
         <source>modtrim</source>
         <comment>modify - trim (extend)</comment>
@@ -50912,7 +47313,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="783"/>
         <source>mo</source>
         <comment>modify - offset</comment>
-        <translation>m</translation>
+        <translation>mo</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="784"/>
@@ -50936,13 +47337,25 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="798"/>
         <source>fillet</source>
         <comment>modify - fillet</comment>
-        <translation>betegarria</translation>
+        <translation>biribildu</translation>
     </message>
     <message>
-        <location filename="../src/cmd/lc_commandItems.h" line="799"/>
+        <location filename="../src/cmd/lc_commandItems.h" line="813"/>
+        <source>o</source>
+        <comment>modify - offset</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="820"/>
         <source>bevel</source>
-        <comment>modify - fillet</comment>
-        <translation>bevel</translation>
+        <comment>modify - bevel</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="821"/>
+        <source>chamfer</source>
+        <comment>modify - bevel</comment>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="804"/>
@@ -50981,6 +47394,12 @@ Ordeztea nahi duzu?</translation>
         <translation>xt</translation>
     </message>
     <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="870"/>
+        <source>explode</source>
+        <comment>explode block/polyline into entities</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/cmd/lc_commandItems.h" line="838"/>
         <source>modexplode</source>
         <comment>explode block/polyline into entities</comment>
@@ -50996,7 +47415,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="853"/>
         <source>infodistance</source>
         <comment>distance point to point</comment>
-        <translation>informazioaren distantzia</translation>
+        <translation>infodistance</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="854"/>
@@ -51062,7 +47481,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="919"/>
         <source>so</source>
         <comment>snap - free</comment>
-        <translation>beraz</translation>
+        <translation>so</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="970"/>
@@ -51086,13 +47505,13 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1013"/>
         <source>ki</source>
         <comment>kill all actions</comment>
-        <translation>k. a</translation>
+        <translation>ki</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1020"/>
         <source>un</source>
         <comment>undo cycle</comment>
-        <translation>ez</translation>
+        <translation>un</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1027"/>
@@ -51116,7 +47535,7 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1051"/>
         <source>zoomin</source>
         <comment>zoom - in</comment>
-        <translation>zooma</translation>
+        <translation>handiagotu</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1052"/>
@@ -51128,31 +47547,31 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1057"/>
         <source>zoomout</source>
         <comment>zoom - out</comment>
-        <translation>zoom-a</translation>
+        <translation>txikiagotu</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1058"/>
         <source>zo</source>
         <comment>zoom - out</comment>
-        <translation>zotz</translation>
+        <translation>zo</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1090"/>
         <location filename="../src/cmd/lc_commandItems.h" line="1195"/>
         <source>angle1</source>
-        <translation>angelua 1</translation>
+        <translation>angelua1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1091"/>
         <location filename="../src/cmd/lc_commandItems.h" line="1196"/>
         <source>angle2</source>
-        <translation>angelua</translation>
+        <translation>angelua2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1094"/>
         <location filename="../src/cmd/lc_commandItems.h" line="1204"/>
         <source>chordlen</source>
-        <translation>akordeoia</translation>
+        <translation>kordaluzera</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1097"/>
@@ -51164,13 +47583,13 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/cmd/lc_commandItems.h" line="1100"/>
         <source>length1</source>
         <comment>bevel/fillet length1</comment>
-        <translation>luzera 1</translation>
+        <translation>length1</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1101"/>
         <source>length2</source>
         <comment>bevel/fillet length2</comment>
-        <translation>luzera</translation>
+        <translation>length2</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1110"/>
@@ -51190,22 +47609,22 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1113"/>
         <source>anglerel</source>
-        <translation>angeluarra</translation>
+        <translation>anglerel</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1114"/>
         <source>start</source>
-        <translation>hasi</translation>
+        <translation>start</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1117"/>
         <source>offset</source>
-        <translation>desplazamendua</translation>
+        <translation>offset</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1118"/>
         <source>linesnap</source>
-        <translation>linenap</translation>
+        <translation>linesnap</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1119"/>
@@ -51215,12 +47634,12 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1122"/>
         <source>width</source>
-        <translation>zabalera</translation>
+        <translation>width</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1123"/>
         <source>height</source>
-        <translation>altuera</translation>
+        <translation>height</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1124"/>
@@ -51230,7 +47649,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1125"/>
         <source>size</source>
-        <translation>tamaina</translation>
+        <translation>size</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1126"/>
@@ -51251,17 +47670,17 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1129"/>
         <source>corners</source>
-        <translation>izkinak</translation>
+        <translation>corners</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1130"/>
         <source>str</source>
-        <translation>estolda</translation>
+        <translation>str</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1131"/>
         <source>round</source>
-        <translation>borobila</translation>
+        <translation>round</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1133"/>
@@ -51276,7 +47695,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1135"/>
         <source>top</source>
-        <translation>goian</translation>
+        <translation>top</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1136"/>
@@ -51286,17 +47705,17 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1137"/>
         <source>left</source>
-        <translation>ezkerrera</translation>
+        <translation>left</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1138"/>
         <source>middle</source>
-        <translation>erdikoa</translation>
+        <translation>middle</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1139"/>
         <source>right</source>
-        <translation>eskuinetara</translation>
+        <translation>right</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1140"/>
@@ -51306,7 +47725,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1141"/>
         <source>bottom</source>
-        <translation>behean</translation>
+        <translation>bottom</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1142"/>
@@ -51321,27 +47740,27 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1144"/>
         <source>snapshift</source>
-        <translation>kommutadorea</translation>
+        <translation>snapshift</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1145"/>
         <source>sizein</source>
-        <translation>tamaina</translation>
+        <translation>sizein</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1146"/>
         <source>sizeout</source>
-        <translation>tamaina</translation>
+        <translation>sizeout</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1147"/>
         <source>hor</source>
-        <translation>hor dago</translation>
+        <translation>hor</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1148"/>
         <source>vert</source>
-        <translation>alderantzikatu</translation>
+        <translation>vert</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1151"/>
@@ -51351,17 +47770,17 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1152"/>
         <source>corner</source>
-        <translation>izkinan</translation>
+        <translation>corner</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1153"/>
         <source>mid-vert</source>
-        <translation>erdiko alderaketa</translation>
+        <translation>mid-vert</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1154"/>
         <source>mid-hor</source>
-        <translation>erdiko zaldia</translation>
+        <translation>mid-hor</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1156"/>
@@ -51376,52 +47795,52 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1158"/>
         <source>angle_inner</source>
-        <translation>angelua</translation>
+        <translation>angle_inner</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1161"/>
         <source>edges</source>
-        <translation>ertzak</translation>
+        <translation>edges</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1162"/>
         <source>edge-none</source>
-        <translation>bat ere ez</translation>
+        <translation>edge-none</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1163"/>
         <source>edge-both</source>
-        <translation>bi ertzetan</translation>
+        <translation>edge-both</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1164"/>
         <source>edge-start</source>
-        <translation>ertz-hasiera</translation>
+        <translation>edge-start</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1165"/>
         <source>edge-end</source>
-        <translation>ertz-amaiera</translation>
+        <translation>edge-end</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1166"/>
         <source>end</source>
-        <translation>amaiera</translation>
+        <translation>end</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1167"/>
         <source>both</source>
-        <translation>biak batera</translation>
+        <translation>both</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1168"/>
         <source>none</source>
-        <translation>bat ere ez</translation>
+        <translation>none</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1169"/>
         <source>fit</source>
-        <translation>fite</translation>
+        <translation>fit</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1170"/>
@@ -51431,17 +47850,17 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1171"/>
         <source>dist_fixed</source>
-        <translation>konfigurazioa</translation>
+        <translation>dist_fixed</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1172"/>
         <source>dist_flex</source>
-        <translation>dist flexua</translation>
+        <translation>dist_flex</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1173"/>
         <source>distance</source>
-        <translation>distantzia</translation>
+        <translation>distance</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1176"/>
@@ -51461,7 +47880,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1179"/>
         <source>fixed</source>
-        <translation type="unfinished">finkoa</translation>
+        <translation type="unfinished">fixed</translation>
     </message>
     <message>
         <location filename="../src/cmd/lc_commandItems.h" line="1182"/>
@@ -51538,26 +47957,6 @@ Ordeztea nahi duzu?</translation>
         <translation>erabilera:</translation>
     </message>
     <message>
-        <source> [options] &lt;dxf_files&gt;</source>
-        <translation type="vanished">[options] [aukerak] &lt;dxf files&gt;</translation>
-    </message>
-    <message>
-        <source> *.dxf</source>
-        <translation type="vanished">*.dxf</translation>
-    </message>
-    <message>
-        <source>-- print all dxf files to pdf files with the same names.</source>
-        <translation type="vanished">-- inprimatu dxf fitxategi guztiak izen bereko pdf fitxategietara.</translation>
-    </message>
-    <message>
-        <source> -o some.pdf *.dxf</source>
-        <translation type="vanished">-o batzuk.pdf *.dxf</translation>
-    </message>
-    <message>
-        <source>-- print all dxf files to &apos;some.pdf&apos; file.</source>
-        <translation type="vanished">-- inprimatu dxf fitxategi guztiak &apos;bat.pdf&apos; fitxategian.</translation>
-    </message>
-    <message>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="86"/>
         <source> [options] &lt;%1_files&gt;</source>
         <translation type="unfinished"></translation>
@@ -51595,7 +47994,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="105"/>
         <source>Auto fit and center drawing to page.</source>
-        <translation>Doitze automatikoa eta erdiko marrazkia orrian.</translation>
+        <translation>Doitu eta zentratu marrazkia automatikoki orrian.</translation>
     </message>
     <message>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="109"/>
@@ -51633,16 +48032,6 @@ Ordeztea nahi duzu?</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Paper size (Width x Height) in mm.</source>
-        <comment>WxH</comment>
-        <translation type="vanished">Paperaren tamaina (Width x Height) mm-tan.</translation>
-    </message>
-    <message>
-        <source>Output resolution (DPI).</source>
-        <comment>integer</comment>
-        <translation type="vanished">Irteerako bereizmena (DPI).</translation>
-    </message>
-    <message>
         <location filename="../src/main/console_dxf2pdf/console_dxf2pdf.cpp" line="129"/>
         <source>Output scale. E.g.: 0.01 (for 1:100 scale).</source>
         <translation>Irteera-eskala. Adibidez: 0,01 (1,100 eskalan).</translation>
@@ -51675,27 +48064,19 @@ Ordeztea nahi duzu?</translation>
         <translation>Helburuko irteerako direktorioa.</translation>
     </message>
     <message>
-        <location filename="../src/main/console_dxf2dwg.cpp" line="177"/>
-        <source>DXF output version: r12, r14, r2000, r2004, r2007 (default), r2018.</source>
+        <location filename="../src/main/console_dxf2dwg.cpp" line="230"/>
+        <source>DXF output version: r12, r14, r2000, r2004, r2007 (default), r2010, r2013, r2018.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/main/console_dxf2dwg.cpp" line="183"/>
-        <source>DWG output version: r2000 (default), r2004, r2010, r2013, r2018.</source>
+        <location filename="../src/main/console_dxf2dwg.cpp" line="236"/>
+        <source>DWG output version: r2000 (default), r2004, r2007, r2010, r2013, r2018.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/main/console_dxf2dwg.cpp" line="189"/>
         <source>Input %1 file(s).</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>&lt;dxf_files&gt;</source>
-        <translation type="vanished">&lt;dxf files&gt;</translation>
-    </message>
-    <message>
-        <source>Input DXF file(s)</source>
-        <translation type="vanished">Sarrerako DXF fitxategia(k)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/command_line/qg_commandwidget.cpp" line="56"/>
@@ -51726,7 +48107,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="39"/>
         <source>/CustomColor%1</source>
-        <translation>/Kolore pertsonalizatua%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_colorbox.cpp" line="40"/>
@@ -51753,7 +48134,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/lib/actions/lc_modifiersinfo.h" line="29"/>
         <source>Angle Snap</source>
-        <translation>Angeluaren Ezarpena</translation>
+        <translation>Angelu-atxikitzea</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/lc_modifiersinfo.h" line="30"/>
@@ -51790,42 +48171,22 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/lib/engine/document/container/rs_entitycontainer.cpp" line="1499"/>
         <source>Hatch failed due to a gap=%1 between (%2, %3) and (%4, %5)</source>
-        <translation>Hatch-ek huts egin zuen tartearen ondorioz: %1 (%2, %3) eta (%4, %5) artekoa</translation>
+        <translation>Marradurak huts egin du (%2, %3) eta (%4, %5) arteko tartearen ondorioz (tartea=%1)</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/document/patterns/rs_patternlist.cpp" line="66"/>
         <source>Hatch:: no pattern found. Please set pattern path in application preferences</source>
-        <translation>Hatch: ez da eredurik aurkitu. Jarri ereduaren bide-izena aplikazioen hobespenetan</translation>
+        <translation>Marradura: ez da eredurik aurkitu. Ezarri ereduen bide-izena aplikazioaren hobespenetan</translation>
     </message>
     <message>
         <location filename="../src/lib/engine/document/patterns/rs_patternlist.cpp" line="93"/>
         <source>Hatch:: loading pattern failed: %1</source>
-        <translation>Hatch: ereduak huts egin du: %1</translation>
+        <translation>Marradura: ereduaren kargak huts egin du: %1</translation>
     </message>
     <message>
         <location filename="../src/ui/main/persistence/lc_documentsstorage.cpp" line="198"/>
         <source>File on disk modified. Please save to another file to avoid data loss! File modified: %1</source>
         <translation>Diskoko fitxategia aldatuta. Gorde beste fitxategi batean datuak galtzea saihesteko! Fitxategi-aldaketa: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="85"/>
-        <source>DWG support is not complete!</source>
-        <translation>DWG euskarria ez dago osorik!</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="87"/>
-        <source>If this file fails to open try an older DWG format</source>
-        <translation>Fitxategi honek irekitzen ez badu, saiatu DWG formatu zaharrago batekin</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="88"/>
-        <source>or try to find a converter to make it a DXF file.</source>
-        <translation>edo saiatu bihurgailu bat bilatzen DXF fitxategi bihurtzeko.</translation>
-    </message>
-    <message>
-        <location filename="../src/lib/fileio/rs_fileio.cpp" line="91"/>
-        <source>Information</source>
-        <translation>Informazioa</translation>
     </message>
     <message>
         <location filename="../src/lib/fileio/rs_fileio.cpp" line="104"/>
@@ -51863,6 +48224,12 @@ Ordeztea nahi duzu?</translation>
         <translation>Abisua</translation>
     </message>
     <message>
+        <location filename="../src/lib/fileio/rs_fileio.cpp" line="218"/>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="11655"/>
+        <source>The original legacy DXF is protected. Save the recovered drawing to a different file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1003"/>
         <source>no DXF/DWG error</source>
         <comment>RS_FilterDXFRW</comment>
@@ -51897,11 +48264,6 @@ Ordeztea nahi duzu?</translation>
         <source>error reading DXF/DWG file header</source>
         <comment>RS_FilterDXFRW</comment>
         <translation>errorea DXF/DWG fitxategi-goiburua irakurtzean</translation>
-    </message>
-    <message>
-        <source>error reading DXF/DWG header dara</source>
-        <comment>RS_FilterDXFRW</comment>
-        <translation type="vanished">errorea DXF/DWG goiburua irakurtzean</translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1024"/>
@@ -51952,10 +48314,6 @@ Ordeztea nahi duzu?</translation>
         <translation>errorea DXF/DWG kodea irakurtzean</translation>
     </message>
     <message>
-        <source>Opened dwg file version %1.</source>
-        <translation type="vanished">Dwg fitxategiaren %1 bertsioa ireki da.</translation>
-    </message>
-    <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1022"/>
         <source>error reading DXF/DWG header data</source>
         <comment>RS_FilterDXFRW</comment>
@@ -51980,6 +48338,22 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1127"/>
         <source>entities</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="4365"/>
+        <source>DWG load: the block table lists %n block record(s) that the file does not contain (erased). They were skipped.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="4373"/>
+        <source>DWG load: %n entity(ies) belonged to block records that no longer exist (erased) and were skipped.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1151"/>
@@ -52020,6 +48394,24 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="1654"/>
         <source>XREF load failed for block &quot;%1&quot;: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="17114"/>
+        <source>%1 object(s) read from another DXF version, which this version cannot hold</source>
+        <comment>RS_FilterDXFRW</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="17123"/>
+        <source>annotation scale or column data of %1 multi-line attribute(s)</source>
+        <comment>RS_FilterDXFRW</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="17130"/>
+        <source>%1 object(s) DWG cannot hold</source>
+        <comment>RS_FilterDXFRW</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -52175,7 +48567,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_widthbox.cpp" line="79"/>
         <source>0.80mm</source>
-        <translation>0,0mm</translation>
+        <translation>0.80mm</translation>
     </message>
     <message>
         <location filename="../src/ui/components/comboboxes/qg_widthbox.cpp" line="80"/>
@@ -52223,6 +48615,36 @@ Ordeztea nahi duzu?</translation>
         <translation>WCS</translation>
     </message>
     <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="130"/>
+        <source>There is no layer &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="146"/>
+        <source>Layer &quot;%1&quot; is locked: unlock it to make it the current layer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="163"/>
+        <source>Layer &quot;%1&quot; is locked, so it cannot stay the current layer: &quot;%2&quot; is the current layer now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="168"/>
+        <source>Layer &quot;%1&quot; was not locked: it is the current layer, and no other layer is unlocked to take its place.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="357"/>
+        <source>Layer &quot;%1&quot; is being removed, so &quot;%2&quot; is the current layer now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/rs_graphic.cpp" line="418"/>
+        <source>Layer &quot;0&quot; can never be removed.</source>
+        <translation type="unfinished">&quot;0&quot; geruza ezin da inoiz kendu.</translation>
+    </message>
+    <message>
         <location filename="../src/lib/engine/document/rs_graphic.cpp" line="668"/>
         <source>Invalid printing scale %1. Cannot fit print preview to page</source>
         <translation>Inprimaketa-eskala baliogabea %1. Ezin da inprimatzeko aurrebista orrialdera egokitu</translation>
@@ -52235,7 +48657,24 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="165"/>
         <source>PDF files (*.pdf);;All files (*.*)</source>
-        <translation>PDF fitxategiak (*.pdf); fitxategi guztiak (*.*)</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="375"/>
+        <source>Cannot start printing on %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="376"/>
+        <source>Cannot write the file
+%1
+Please check the filename and permissions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/printing/lc_printing.cpp" line="379"/>
+        <source>Print</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="432"/>
@@ -52306,7 +48745,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="484"/>
         <source>Polyline</source>
-        <translation>Polilerroa</translation>
+        <translation>Polilinea</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="488"/>
@@ -52341,7 +48780,7 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="512"/>
         <source>Hatch</source>
-        <translation>Hatch</translation>
+        <translation>Marradura</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="516"/>
@@ -52351,37 +48790,37 @@ Ordeztea nahi duzu?</translation>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="520"/>
         <source>Dim. Linear</source>
-        <translation>Dim. Lineala</translation>
+        <translation>Kota lineala</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="524"/>
         <source>Dim. Aligned</source>
-        <translation>Dim. Lerrokatuta</translation>
+        <translation>Kota lerrokatua</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="528"/>
         <source>Dim. Diametric</source>
-        <translation>Dim. Diametrikoa</translation>
+        <translation>Kota diametrala</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="532"/>
         <source>Dim. Radial</source>
-        <translation>Dim. Erradiala</translation>
+        <translation>Kota erradiala</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="536"/>
         <source>Dim. Arc</source>
-        <translation>Dim. Arkua</translation>
+        <translation>Arku-kota</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="540"/>
         <source>Dim. Ordinate</source>
-        <translation>Dim. Ordenatua</translation>
+        <translation>Kota ordenatua</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="544"/>
         <source>Leader</source>
-        <translation>Liderra</translation>
+        <translation>Gida-lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="552"/>
@@ -52398,12 +48837,58 @@ Ordeztea nahi duzu?</translation>
         <source>%2 - command for &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/lib/engine/document/layers/rs_layerlist.cpp" line="346"/>
+        <source>Layer &quot;%1&quot; was not removed: it is the current layer. Make another layer current to remove it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/layers/rs_layerlist.cpp" line="354"/>
+        <source>Layer &quot;%1&quot; was not removed: it is the current layer, and no other layer is unlocked to take its place.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/document/layers/rs_layerlist.cpp" line="517"/>
+        <source>The current layer cannot be locked: no other layer is unlocked to take its place.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/undo/lc_undosection.cpp" line="130"/>
+        <source>Layer &quot;%1&quot; is the current layer and it is locked: unlock it, or add a layer that is not locked, to draw.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filtershp.cpp" line="493"/>
+        <source>Cannot open shapefile %1 (missing or corrupt .shx?)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/lib/filters/rs_filtershp.cpp" line="623"/>
+        <source>Shapefile %1 contained %2 records but none were readable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="811"/>
+        <source>trimbatch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="812"/>
+        <source>tb</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/lc_commandItems.h" line="813"/>
+        <source>mtrim</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksCreate</name>
     <message>
-        <source>Select to create block (Enter to complete)</source>
-        <translation type="vanished">Hautatu blokea sortzeko (Sartu osatzeko)</translation>
+        <location filename="../src/actions/dock_widgets/block/rs_actionblockscreate.cpp" line="61"/>
+        <source>Create Block</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/block/rs_actionblockscreate.cpp" line="105"/>
@@ -52419,66 +48904,6 @@ Ordeztea nahi duzu?</translation>
         <location filename="../src/actions/dock_widgets/block/rs_actionblockscreate.cpp" line="111"/>
         <source>Specify reference point</source>
         <translation>Zehaztu erreferentzia-puntua</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionBlocksExplode</name>
-    <message>
-        <source>Select to explode container (Enter to complete)</source>
-        <translation type="vanished">Hautatu edukiontzia lehertzeko (Sartu osatzeko)</translation>
-    </message>
-    <message>
-        <source>Select and explode</source>
-        <translation type="vanished">Hautatu eta lehertu</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionBlocksInsert</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Zehaztu erreferentzia-puntua</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">Sartu angelua:</translation>
-    </message>
-    <message>
-        <source>Enter factor:</source>
-        <translation type="vanished">Sartu faktorea:</translation>
-    </message>
-    <message>
-        <source>Enter columns:</source>
-        <translation type="vanished">Sartu zutabeak:</translation>
-    </message>
-    <message>
-        <source>Enter rows:</source>
-        <translation type="vanished">Sartu errenkadak:</translation>
-    </message>
-    <message>
-        <source>Enter column spacing:</source>
-        <translation type="vanished">Sartu zutabeen tartea:</translation>
-    </message>
-    <message>
-        <source>Enter row spacing:</source>
-        <translation type="vanished">Sartu errenkada-tartea:</translation>
-    </message>
-    <message>
-        <source>Block cannot contain an insert of itself.</source>
-        <translation type="vanished">Blokeak ezin du bere burua txertatu.</translation>
-    </message>
-    <message>
-        <source> has nested insert of current block in:
-</source>
-        <translation type="vanished">uneko blokearen txertaketa habiaratua du:</translation>
-    </message>
-    <message>
-        <source>
-This block cannot be inserted.</source>
-        <translation type="vanished">Ezin da bloke hau sartu.</translation>
     </message>
 </context>
 <context>
@@ -52554,7 +48979,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="550"/>
         <source>Move Offset</source>
-        <translation>Kendu desplazamendua</translation>
+        <translation>Mugitze-desplazamendua</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="634"/>
@@ -52566,7 +48991,7 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="635"/>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="646"/>
         <source>Center:</source>
-        <translation>Zentrua:</translation>
+        <translation>Zentroa:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="636"/>
@@ -52576,7 +49001,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="637"/>
         <source>Chord Length:</source>
-        <translation>Koruaren luzera:</translation>
+        <translation>Kordaren luzera:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="638"/>
@@ -52601,7 +49026,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="1002"/>
         <source>Lengthen Line</source>
-        <translation>Lerro luzea</translation>
+        <translation>Luzatu lerroa</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="1005"/>
@@ -52611,7 +49036,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="1005"/>
         <source>Lengthen Chord</source>
-        <translation>Koru luzea</translation>
+        <translation>Luzatu korda</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/rs_actiondefault.cpp" line="1008"/>
@@ -52674,12 +49099,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/rs_actiondimangular.cpp" line="222"/>
         <source>Specify dimension arc line location</source>
-        <translation>Zehaztu neurria arku-lerroaren kokalekua</translation>
+        <translation>Zehaztu kota-arkuaren kokalekua</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/rs_actiondimangular.cpp" line="225"/>
         <source>Enter dimension text:</source>
-        <translation>Sartu dimentsioaren testua:</translation>
+        <translation>Sartu kotaren testua:</translation>
     </message>
 </context>
 <context>
@@ -52721,276 +49146,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/rs_actiondimlinear.cpp" line="224"/>
         <source>Specify dimension line location</source>
-        <translation>Zehaztu dimentsio-lerroaren kokalekua</translation>
+        <translation>Zehaztu kota-lerroaren kokalekua</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/rs_actiondimlinear.cpp" line="224"/>
         <source>Snap to Adjacent Dim</source>
-        <translation>Atxiki ondoko Dim-i</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawArc</name>
-    <message>
-        <source>Length of chord should be non-zero</source>
-        <translation type="vanished">Akordearen luzera ez da zero izango</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Not a valid chord length</source>
-        <translation type="vanished">Ez da baliozko akordearen luzera</translation>
-    </message>
-    <message>
-        <source>Specify center</source>
-        <translation type="vanished">Zehaztu zentroa</translation>
-    </message>
-    <message>
-        <source>Specify start point</source>
-        <translation type="vanished">Zehaztu hasierako puntua</translation>
-    </message>
-    <message>
-        <source>Alternative Arc</source>
-        <translation type="vanished">Arku alternatiboa</translation>
-    </message>
-    <message>
-        <source>Specify chord length (negative for alt point):</source>
-        <translation type="vanished">Adierazi akordearen luzera (puntuaren negatiboa):</translation>
-    </message>
-    <message>
-        <source>Use alternative arc point</source>
-        <translation type="vanished">Erabili ordezko arku-puntua</translation>
-    </message>
-    <message>
-        <source>Specify radius</source>
-        <translation type="vanished">Zehaztu erradioa</translation>
-    </message>
-    <message>
-        <source>Specify start angle:</source>
-        <translation type="vanished">Zehaztu hasierako angelua:</translation>
-    </message>
-    <message>
-        <source>Specify end angle or [angle/chordlen]</source>
-        <translation type="vanished">Zehaztu amaierako angelua edo [angelua/kordlenoa]</translation>
-    </message>
-    <message>
-        <source>Specify included angle:</source>
-        <translation type="vanished">Zehaztu angelua:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawArc3P</name>
-    <message>
-        <source>Invalid arc data.</source>
-        <translation type="vanished">Arku-datu baliogabeak.</translation>
-    </message>
-    <message>
-        <source>Specify third point</source>
-        <translation type="vanished">Zehaztu hirugarren puntua</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">Zehaztu bigarren puntua</translation>
-    </message>
-    <message>
-        <source>Specify startpoint or [center]</source>
-        <translation type="vanished">Zehaztu hasierako puntua edo [zentroa]</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawArcTangential</name>
-    <message>
-        <source>Specify base entity</source>
-        <translation type="vanished">Zehaztu oinarrizko entitatea</translation>
-    </message>
-    <message>
-        <source>Alternate arc</source>
-        <translation type="vanished">Ordezko arkua</translation>
-    </message>
-    <message>
-        <source>Alternate Arc</source>
-        <translation type="vanished">Ordezko arkua</translation>
-    </message>
-    <message>
-        <source>Specify end angle</source>
-        <translation type="vanished">Zehaztu amaierako angelua</translation>
-    </message>
-    <message>
-        <source>Specify end point</source>
-        <translation type="vanished">Zehaztu amaierako puntua</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircle</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Specify center</source>
-        <translation type="vanished">Zehaztu zentroa</translation>
-    </message>
-    <message>
-        <source>Specify point on circle</source>
-        <translation type="vanished">Zehaztu puntua zirkuluan</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircle2P</name>
-    <message>
-        <source>Invalid Circle data.</source>
-        <translation type="vanished">Zirkuluaren datu baliogabeak.</translation>
-    </message>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">Zehaztu lehen puntua</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">Zehaztu bigarren puntua</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircle3P</name>
-    <message>
-        <source>Invalid circle data.</source>
-        <translation type="vanished">Zirkuluaren datu baliogabeak.</translation>
-    </message>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">Zehaztu lehen puntua</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">Zehaztu bigarren puntua</translation>
-    </message>
-    <message>
-        <source>Specify third point</source>
-        <translation type="vanished">Zehaztu hirugarren puntua</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleCR</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Specify circle center</source>
-        <translation type="vanished">Zehaztu zirkulu-zentroa</translation>
-    </message>
-    <message>
-        <source>Specify circle radius</source>
-        <translation type="vanished">Zehaztu zirkuluaren erradioa</translation>
-    </message>
-    <message>
-        <source>radius=%1 is invalid (expression)</source>
-        <translation type="vanished">erradioa=%1 ez da baliozkoa (adierazpena)</translation>
-    </message>
-    <message>
-        <source>radius=%1 is invalid (negative)</source>
-        <translation type="vanished">erradioa=%1 ez da baliozkoa (negatiboa)</translation>
-    </message>
-    <message>
-        <source>radius=%1 is invalid (zero)</source>
-        <translation type="vanished">erradioa=%1 baliogabea da (zero)</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleInscribe</name>
-    <message>
-        <source>Specify the first line</source>
-        <translation type="vanished">Zehaztu lehen lerroa</translation>
-    </message>
-    <message>
-        <source>Specify the second line</source>
-        <translation type="vanished">Zehaztu bigarren lerroa</translation>
-    </message>
-    <message>
-        <source>Specify the third line</source>
-        <translation type="vanished">Zehaztu hirugarren lerroa</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan1_2P</name>
-    <message>
-        <source>Specify the first point on the tangent circle</source>
-        <translation type="vanished">Zehaztu zirkulu tangentearen lehen puntua</translation>
-    </message>
-    <message>
-        <source>Specify the second point on the tangent circle</source>
-        <translation type="vanished">Zehaztu zirkulu tangentearen bigarren puntua</translation>
-    </message>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">Hautatu zirkulu tangentearen zentroa</translation>
-    </message>
-    <message>
-        <source>Specify a line/arc/circle</source>
-        <translation type="vanished">Zehaztu lerroa/arc/circle</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan2</name>
-    <message>
-        <source>Specify the first line/arc/circle</source>
-        <translation type="vanished">Zehaztu lehen lerroa/arc/circle</translation>
-    </message>
-    <message>
-        <source>Specify the second line/arc/circle</source>
-        <translation type="vanished">Zehaztu bigarren lerroa/arc/circle</translation>
-    </message>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">Hautatu zirkulu tangentearen zentroa</translation>
-    </message>
-    <message>
-        <source>No common tangential circle for radius &apos;%1&apos;</source>
-        <translation type="vanished">Ez dago zirkulu tangente arruntik &apos;%1&apos; erradioarentzat</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan2_1P</name>
-    <message>
-        <source>Specify a line/arc/circle</source>
-        <translation type="vanished">Zehaztu lerroa/arc/circle</translation>
-    </message>
-    <message>
-        <source>Specify the another line/arc/circle</source>
-        <translation type="vanished">Zehaztu beste lerro/arc/circle</translation>
-    </message>
-    <message>
-        <source>Specify a point on the tangent circle</source>
-        <translation type="vanished">Zehaztu puntu bat tangentearen zirkuluan</translation>
-    </message>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">Hautatu zirkulu tangentearen zentroa</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawCircleTan3</name>
-    <message>
-        <source>Select the center of the tangent circle</source>
-        <translation type="vanished">Hautatu zirkulu tangentearen zentroa</translation>
-    </message>
-    <message>
-        <source>Specify the first line/arc/circle</source>
-        <translation type="vanished">Zehaztu lehen lerroa/arc/circle</translation>
-    </message>
-    <message>
-        <source>No common tangential circle for selected entities</source>
-        <translation type="vanished">Ez dago zirkulu tangente arruntik hautatutako entitateentzat</translation>
-    </message>
-    <message>
-        <source>Specify the second line/arc/circle</source>
-        <translation type="vanished">Zehaztu bigarren lerroa/arc/circle</translation>
-    </message>
-    <message>
-        <source>Specify the third line/arc/circle</source>
-        <translation type="vanished">Zehaztu hirugarren lerroa/arc/circle</translation>
+        <translation>Atxiki ondoko kotari</translation>
     </message>
 </context>
 <context>
@@ -53145,42 +49306,50 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="160"/>
         <source>Invalid hatch area. Please check that the entities chosen form one or more closed contours.</source>
-        <translation>Atzipen eremu baliogabea. Mesedez, egiaztatu hautatutako entitateek ingurune itxi bat edo gehiago osatzen dutela.</translation>
+        <translation>Marradura-eremu baliogabea. Mesedez, egiaztatu hautatutako entitateek kontorno itxi bat edo gehiago osatzen dituztela.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="131"/>
         <source>Hatch created successfully.</source>
-        <translation>Hatch ongi sortu zen.</translation>
+        <translation>Marradura ongi sortu da.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="134"/>
+        <source>Hatch has %n duplicate boundary loop(s); duplicates cancel each other and leave that area empty.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="134"/>
         <source>Hatch Error: Invalid contour found!</source>
-        <translation>Hatch errorea: ingurune baliogabea aurkitu da!</translation>
+        <translation>Marradura-errorea: kontorno baliogabea aurkitu da!</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="138"/>
         <source>Hatch Error: Pattern not found!</source>
-        <translation>Hatch errorea: eredua ez da aurkitu!</translation>
+        <translation>Marradura-errorea: ez da eredua aurkitu!</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="141"/>
         <source>Hatch Error: Contour or pattern too small!</source>
-        <translation>Hatch Error: Contour edo eredua txikiegia da!</translation>
+        <translation>Marradura-errorea: kontornoa edo eredua txikiegia da!</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="144"/>
         <source>Hatch Error: Contour too big!</source>
-        <translation>Hatch errorea: Contour handiegia da!</translation>
+        <translation>Marradura-errorea: kontornoa handiegia da!</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="147"/>
         <source>Hatch Error: Undefined Error!</source>
-        <translation>Hatch errorea: definitu gabeko errorea!</translation>
+        <translation>Marradura-errorea: errore zehaztugabea!</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="152"/>
         <source>Total hatch area = %1</source>
-        <translation>Erabateko ataka-area = %1</translation>
+        <translation>Marraduraren azalera osoa = %1</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="185"/>
@@ -53188,125 +49357,9 @@ This block cannot be inserted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Select to hatch (Enter to complete)</source>
-        <translation type="vanished">Hautatu atakatzeko (Sartu osatzeko)</translation>
-    </message>
-    <message>
         <location filename="../src/actions/drawing/draw/hatch/rs_actiondrawhatch.cpp" line="185"/>
         <source>Hatch immediately after selection</source>
-        <translation>Hatch berehala hautapenaren ondoren</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawImage</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Zehaztu erreferentzia-puntua</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">Sartu angelua:</translation>
-    </message>
-    <message>
-        <source>Enter factor:</source>
-        <translation type="vanished">Sartu faktorea:</translation>
-    </message>
-    <message>
-        <source>Enter dpi:</source>
-        <translation type="vanished">Sartu dpi:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLine</name>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">Zehaztu lehen puntua</translation>
-    </message>
-    <message>
-        <source>Specify next point or [%1]</source>
-        <translation type="vanished">Zehaztu hurrengo puntua edo [%1]</translation>
-    </message>
-    <message>
-        <source>Specify next point</source>
-        <translation type="vanished">Zehaztu hurrengo puntua</translation>
-    </message>
-    <message>
-        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
-        <translation type="vanished">Ezin da lerro-sekuentzia itxi: oraindik ez dago nahikoa entitate definituta edo jadanik itxita.</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Begin of history reached</source>
-        <translation type="vanished">Ezin da desegin: historiaren hasiera iritsi da</translation>
-    </message>
-    <message>
-        <source>Cannot redo: End of history reached</source>
-        <translation type="vanished">Ezin da berreskuratu: historiaren amaiera iritsi da</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineAngle</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Specify position</source>
-        <translation type="vanished">Zehaztu posizioa</translation>
-    </message>
-    <message>
-        <source>Alternate Direction</source>
-        <translation type="vanished">Bestelako norabidea</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">Sartu angelua:</translation>
-    </message>
-    <message>
-        <source>Enter length:</source>
-        <translation type="vanished">Sartu luzera:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineBisector</name>
-    <message>
-        <source> entities will be created</source>
-        <translation type="vanished">entitateak sortuko dira</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Select first line</source>
-        <translation type="vanished">Hautatu lehen lerroa</translation>
-    </message>
-    <message>
-        <source>Select second line</source>
-        <translation type="vanished">Hautatu bigarren lerroa</translation>
-    </message>
-    <message>
-        <source>Enter bisector length:</source>
-        <translation type="vanished">Sartu bisektorearen luzera:</translation>
-    </message>
-    <message>
-        <source>Enter number of bisectors:</source>
-        <translation type="vanished">Sartu bisektore kopurua:</translation>
-    </message>
-    <message>
-        <source>Number sector lines not in range: </source>
-        <comment>number of bisector to create must be in [1, 200]</comment>
-        <translation type="vanished">Zenbaki-sektoreko lerroak ez daude barrutian:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineFree</name>
-    <message>
-        <source>Click and drag to draw a line</source>
-        <translation type="vanished">Egin klik eta arrastatu marra bat marrazteko</translation>
+        <translation>Marratu hautapenaren ondoren berehala</translation>
     </message>
 </context>
 <context>
@@ -53342,74 +49395,6 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionDrawLineParallel</name>
-    <message>
-        <source>Specify Distance &lt;%1&gt; or select entity or [%2]</source>
-        <translation type="vanished">Zehaztu distantzia &lt;%1&gt; edo hautatu entitatea edo [%2]</translation>
-    </message>
-    <message>
-        <source> entities will be created</source>
-        <translation type="vanished">entitateak sortuko dira</translation>
-    </message>
-    <message>
-        <source>Enter number:</source>
-        <translation type="vanished">Sartu zenbakia:</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Not a valid number. Try 1..99</source>
-        <translation type="vanished">Ez da baliozko zenbakia. Saiatu 1.99</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineParallelThrough</name>
-    <message>
-        <source>Select entity</source>
-        <translation type="vanished">Hautatu entitatea</translation>
-    </message>
-    <message>
-        <source>Specify through point</source>
-        <translation type="vanished">Zehaztu puntuaren bidez</translation>
-    </message>
-    <message>
-        <source> entities will be created</source>
-        <translation type="vanished">entitateak sortuko dira</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">Zenbakia:</translation>
-    </message>
-    <message>
-        <source>Not a valid number. Try 1..99</source>
-        <translation type="vanished">Ez da baliozko zenbakia. Saiatu 1.99</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLinePolygonCenCor</name>
-    <message>
-        <source>Specify a corner</source>
-        <translation type="vanished">Zehaztu izkina bat</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLinePolygonCorCor</name>
-    <message>
-        <source>Specify first corner</source>
-        <translation type="vanished">Zehaztu lehen ertza</translation>
-    </message>
-    <message>
-        <source>Specify second corner</source>
-        <translation type="vanished">Zehaztu bigarren ertza</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionDrawLineRectangle</name>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_simple.cpp" line="105"/>
@@ -53434,7 +49419,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_simple.cpp" line="107"/>
         <source>Center:</source>
-        <translation>Zentrua:</translation>
+        <translation>Zentroa:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_simple.cpp" line="151"/>
@@ -53445,29 +49430,6 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/draw/rect/lc_action_draw_rectangle_simple.cpp" line="154"/>
         <source>Specify second corner</source>
         <translation>Zehaztu bigarren ertza</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawLineRelAngle</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Select base entity</source>
-        <translation type="vanished">Hautatu oinarrizko entitatea</translation>
-    </message>
-    <message>
-        <source>Specify angle</source>
-        <translation type="vanished">Zehaztu angelua</translation>
-    </message>
-    <message>
-        <source>Specify length</source>
-        <translation type="vanished">Zehaztu luzera</translation>
-    </message>
-    <message>
-        <source>Specify position</source>
-        <translation type="vanished">Zehaztu posizioa</translation>
     </message>
 </context>
 <context>
@@ -53508,17 +49470,6 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionDrawMText</name>
-    <message>
-        <source>Specify insertion point</source>
-        <translation type="vanished">Zehaztu txertatze-puntua</translation>
-    </message>
-    <message>
-        <source>Enter text:</source>
-        <translation type="vanished">Sartu testua:</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionDrawPoint</name>
     <message>
         <location filename="../src/actions/drawing/draw/point/lc_action_draw_point.cpp" line="88"/>
@@ -53527,108 +49478,7 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionDrawPolyline</name>
-    <message>
-        <source>Specify first point</source>
-        <translation type="vanished">Zehaztu lehen puntua</translation>
-    </message>
-    <message>
-        <source>Specify next point or [%1]</source>
-        <translation type="vanished">Zehaztu hurrengo puntua edo [%1]</translation>
-    </message>
-    <message>
-        <source>Specify next point</source>
-        <translation type="vanished">Zehaztu hurrengo puntua</translation>
-    </message>
-    <message>
-        <source>Cannot close sequence of lines: Not enough entities defined yet.</source>
-        <translation type="vanished">Ezin da lerro-sekuentzia itxi: oraindik ez dago nahikoa entitate definituta.</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="vanished">Ezin da desegin: oraindik ez dago nahikoa entitate definituta.</translation>
-    </message>
-    <message>
-        <source>Enter the end point x</source>
-        <translation type="vanished">Sartu x amaierako puntua</translation>
-    </message>
-    <message>
-        <source>Enter number of polylines</source>
-        <translation type="vanished">Sartu polilerro kopurua</translation>
-    </message>
-    <message>
-        <source>Enter an equation, f(x)</source>
-        <translation type="vanished">Sartu ekuazio bat, f(x)</translation>
-    </message>
-    <message>
-        <source>x</source>
-        <translation type="vanished">x</translation>
-    </message>
-    <message>
-        <source>Enter the start point x</source>
-        <translation type="vanished">Sartu x hasierako puntua</translation>
-    </message>
-    <message>
-        <source>The entered x is invalid.</source>
-        <translation type="vanished">Sartutako x ez da baliozkoa.</translation>
-    </message>
-    <message>
-        <source>The step size entered is invalid.</source>
-        <translation type="vanished">Sartutako urratsaren tamaina ez da baliozkoa.</translation>
-    </message>
-    <message>
-        <source>The value x entered is invalid.</source>
-        <translation type="vanished">Sartutako x balioa ez da baliozkoa.</translation>
-    </message>
-    <message>
-        <source>Alternative Arc</source>
-        <translation type="vanished">Arku alternatiboa</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawSpline</name>
-    <message>
-        <source>Specify first control point</source>
-        <translation type="vanished">Zehaztu lehen kontrol-puntua</translation>
-    </message>
-    <message>
-        <source>Specify next control point or [%1]</source>
-        <translation type="vanished">Zehaztu hurrengo kontrol-puntua edo [%1]</translation>
-    </message>
-    <message>
-        <source>Specify next control point</source>
-        <translation type="vanished">Zehaztu hurrengo kontrol-puntua</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="vanished">Ezin da desegin: oraindik ez dago nahikoa entitate definituta.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionDrawText</name>
-    <message>
-        <source>Text: </source>
-        <translation type="vanished">Testua:</translation>
-    </message>
-    <message>
-        <source>Specify insertion point</source>
-        <translation type="vanished">Zehaztu txertatze-puntua</translation>
-    </message>
-    <message>
-        <source>Enter text:</source>
-        <translation type="vanished">Sartu testua:</translation>
-    </message>
-    <message>
-        <source>Specify second point</source>
-        <translation type="vanished">Zehaztu bigarren puntua</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionEditCopyPaste</name>
-    <message>
-        <source>Select to cut (Enter to complete)</source>
-        <translation type="vanished">Hautatu ebakitzeko (Sartu osatzeko)</translation>
-    </message>
     <message>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="175"/>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="180"/>
@@ -53647,10 +49497,6 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="180"/>
         <source>Cut right after selection</source>
         <translation>Ebaki hautapenaren ondoren</translation>
-    </message>
-    <message>
-        <source>Select to copy (Enter to complete)</source>
-        <translation type="vanished">Hautatu kopiatzeko (Sartu osatzeko)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/edit/lc_action_edit_copy_cut.cpp" line="174"/>
@@ -53691,24 +49537,6 @@ This block cannot be inserted.</source>
     </message>
 </context>
 <context>
-    <name>RS_ActionEditPaste</name>
-    <message>
-        <source>Set paste reference point</source>
-        <translation type="obsolete">Ezarri itsatsiaren erreferentzia-puntua</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionEditUndo</name>
-    <message>
-        <source>Nothing to undo!</source>
-        <translation type="vanished">Ez dago ezer desegiteko!</translation>
-    </message>
-    <message>
-        <source>Nothing to redo!</source>
-        <translation type="vanished">Ez dago ezer konpontzeko!</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionInfoAngle</name>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="148"/>
@@ -53731,27 +49559,29 @@ This block cannot be inserted.</source>
         <source>Angle: %1
 Complementary: %2
 Supplementary: %3
-Alternative: %4
+Explementary angle: %4
 </source>
+        <extracomment>%2 completes a right angle with %1; %3 a straight angle; %4 a full turn. Preserve the numbered placeholders.</extracomment>
         <translation>Angelua: %1
-Betegarria: %2
-Gehigarria: %3
-Alternatiba: %4</translation>
+Angelu osagarria: %2
+Angelu betegarria: %3
+Bira osoa − angelua: %4</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="139"/>
         <source>Angle: %1
 Complementary: %2
 Supplementary: %3
-Alternative: %4
+Explementary angle: %4
 Intersection: (%5 , %6)
 Intersection :@(%7, %8)</source>
+        <extracomment>%2 completes a right angle with %1; %3 a straight angle; %4 a full turn. Preserve the numbered placeholders.</extracomment>
         <translation>Angelua: %1
-Betegarria: %2
-Gehigarria: %3
-Alternatiba: %4
-Intersekzioa: (%5, %6)
-Intersection :@(%7, %8)</translation>
+Angelu osagarria: %2
+Angelu betegarria: %3
+Bira osoa − angelua: %4
+Ebakidura: (%5, %6)
+Ebakidura :@(%7, %8)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="254"/>
@@ -53774,19 +49604,22 @@ Intersection :@(%7, %8)</translation>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="273"/>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="290"/>
         <source>Complementary:</source>
-        <translation>Betegarria:</translation>
+        <extracomment>Complementary angle: right angle minus the measured angle (pi/2 - angle).</extracomment>
+        <translation>Angelu osagarria:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="274"/>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="291"/>
         <source>Supplementary:</source>
-        <translation>Gehigarria:</translation>
+        <extracomment>Supplementary angle: straight angle minus the measured angle (pi - angle).</extracomment>
+        <translation>Angelu betegarria:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="274"/>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="291"/>
-        <source>Alternative: </source>
-        <translation>Alternatiba:</translation>
+        <source>Explementary angle: </source>
+        <extracomment>Completes one full turn with the measured angle (2*pi - angle).</extracomment>
+        <translation>Bira osoa − angelua:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="275"/>
@@ -53811,7 +49644,7 @@ Intersection :@(%7, %8)</translation>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="292"/>
         <source>Intersection:</source>
-        <translation>Intersekzioa:</translation>
+        <translation>Ebakidura:</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoangle.cpp" line="292"/>
@@ -53926,57 +49759,6 @@ Amaiera: (%8, %9)</translation>
     </message>
 </context>
 <context>
-    <name>RS_ActionInfoDist2</name>
-    <message>
-        <source>Distance: %1
-Cartesian: (%2 , %3)
-Polar: (%4 &lt; %5)
-Point On Entity: (%6 , %7)
-Point: (%8 , %9)</source>
-        <translation type="vanished">Distantzia: %1
-Kartesiarra: (%2, %3)
-Polarra: (%4 &lt; %5)
-Entitatearen puntua: (%6, %7)
-Puntua: (%8, %9)</translation>
-    </message>
-    <message>
-        <source>Specify entity</source>
-        <translation type="vanished">Zehaztu entitatea</translation>
-    </message>
-    <message>
-        <source>Do not snap to child entities in container</source>
-        <translation type="vanished">Ez atxiki edukiontziko ume-erakundeei</translation>
-    </message>
-    <message>
-        <source>Relative point is on entity</source>
-        <translation type="vanished">Puntu erlatiboa entitatean dago</translation>
-    </message>
-    <message>
-        <source>Info</source>
-        <translation type="vanished">Informazioa</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">Distantzia:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>From:</source>
-        <translation type="vanished">Hemendik:</translation>
-    </message>
-    <message>
-        <source>To:</source>
-        <translation type="vanished">Hona:</translation>
-    </message>
-    <message>
-        <source>Specify point</source>
-        <translation type="vanished">Zehaztu puntua</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionInfoInside</name>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfoinside.cpp" line="57"/>
@@ -53999,7 +49781,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfototallength.cpp" line="52"/>
         <source>Total Length of selected entities: %1</source>
-        <translation>Hautatutako erakundeen luzera osoa: %1</translation>
+        <translation>Hautatutako entitateen luzera osoa: %1</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfototallength.cpp" line="55"/>
@@ -54020,10 +49802,6 @@ Puntua: (%8, %9)</translation>
         <location filename="../src/actions/drawing/info/rs_actioninfototallength.cpp" line="73"/>
         <source>Select to measure total length</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Select to measure total length (Enter to complete)</source>
-        <translation type="vanished">Hautatu luzera osoa neurtzeko (Sartu osatzeko)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/rs_actioninfototallength.cpp" line="74"/>
@@ -54057,906 +49835,6 @@ Puntua: (%8, %9)</translation>
         <location filename="../src/lib/actions/rs_actioninterface.cpp" line="640"/>
         <source>Cancel</source>
         <translation>Utzi</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionLibraryInsert</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Zehaztu erreferentzia-puntua</translation>
-    </message>
-    <message>
-        <source>Enter angle:</source>
-        <translation type="vanished">Sartu angelua:</translation>
-    </message>
-    <message>
-        <source>Enter factor:</source>
-        <translation type="vanished">Sartu faktorea:</translation>
-    </message>
-    <message>
-        <source>Cannot open file &apos;%1&apos;</source>
-        <translation type="vanished">Ezin da &apos;%1&apos; fitxategia ireki</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyAttributes</name>
-    <message>
-        <source>Select to modify attributes (Enter to complete)</source>
-        <translation type="vanished">Hautatu atributuak aldatzeko (Sartu osatzeko)</translation>
-    </message>
-    <message>
-        <source>Modify attributes immediately after selecting</source>
-        <translation type="vanished">Aldatu atributuak berehala hautatu ondoren</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Hautatu ingurunea</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyBevel</name>
-    <message>
-        <source>Selected lines are parallel</source>
-        <translation type="vanished">Hautatutako lerroak paraleloak dira</translation>
-    </message>
-    <message>
-        <source>Selected lines are not children of the same polyline</source>
-        <translation type="vanished">Hautatutako lerroak ez dira polilerro bereko umeak</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">Trim</translation>
-    </message>
-    <message>
-        <source>Intersection:</source>
-        <translation type="vanished">Intersekzioa:</translation>
-    </message>
-    <message>
-        <source>Point 1:</source>
-        <translation type="vanished">1. puntua:</translation>
-    </message>
-    <message>
-        <source>Point 2:</source>
-        <translation type="vanished">2. puntua:</translation>
-    </message>
-    <message>
-        <source>Invalid entity selected (non-trimmable).</source>
-        <translation type="vanished">Baliogabeko entitatea hautatuta (ez-trimmable).</translation>
-    </message>
-    <message>
-        <source>Invalid entity selected (non-atomic).</source>
-        <translation type="vanished">Baliogabeko entitatea hautatu da (ez-atomikoa).</translation>
-    </message>
-    <message>
-        <source>Invalid entity selected (non-trimmable with first entity).</source>
-        <translation type="vanished">Baliogabeko entitatea hautatu da (lehen entitatearekin ezin da murriztu).</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Select first entity</source>
-        <translation type="vanished">Hautatu lehen entitatea</translation>
-    </message>
-    <message>
-        <source>Select second entity</source>
-        <translation type="vanished">Hautatu bigarren entitatea</translation>
-    </message>
-    <message>
-        <source>Enter length 1:</source>
-        <translation type="vanished">Sartu 1. luzera:</translation>
-    </message>
-    <message>
-        <source>Enter length 2:</source>
-        <translation type="vanished">Sartu luzera:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyCut</name>
-    <message>
-        <source>Divide</source>
-        <translation type="vanished">Zatitu</translation>
-    </message>
-    <message>
-        <source>At:</source>
-        <translation type="vanished">At:</translation>
-    </message>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Ez da erakunderik aurkitu.</translation>
-    </message>
-    <message>
-        <source>Cutting point may not be entity&apos;s endpoint.</source>
-        <translation type="vanished">Ebaketa-puntua ezin da entitatearen amaierako puntua izan.</translation>
-    </message>
-    <message>
-        <source>Specify entity to cut</source>
-        <translation type="vanished">Zehaztu ebaki beharreko entitatea</translation>
-    </message>
-    <message>
-        <source>Specify cutting point</source>
-        <translation type="vanished">Zehaztu ebaketa-puntua</translation>
-    </message>
-    <message>
-        <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
-        <translation type="vanished">Entitateak lerro, arku, zirkulu, elipse edo interpolazio-lerro bat izan behar du.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyDelete</name>
-    <message>
-        <source>Select to delete (Enter to complete)</source>
-        <translation type="vanished">Hautatu ezabatzeko (Sartu osatzeko)</translation>
-    </message>
-    <message>
-        <source>Delete immediately after selection</source>
-        <translation type="vanished">Ezabatu hautapenaren ondoren</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Hautatu ingurunea</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyDeleteFree</name>
-    <message>
-        <source>Specify first break point on a polyline</source>
-        <translation type="vanished">Zehaztu polilerroko lehen eten-puntua</translation>
-    </message>
-    <message>
-        <source>Specify second break point on the same polyline</source>
-        <translation type="vanished">Zehaztu bigarren eten-puntua lerro berean</translation>
-    </message>
-    <message>
-        <source>Entities not in the same polyline.</source>
-        <translation type="vanished">Polilerro berean ez dauden entitateak.</translation>
-    </message>
-    <message>
-        <source>Parent of second entity is not a polyline</source>
-        <translation type="vanished">Bigarren entitatearen gurasoa ez da polilerroa</translation>
-    </message>
-    <message>
-        <source>Parent of first entity is not a polyline</source>
-        <translation type="vanished">Lehen entitatearen gurasoa ez da polilerroa</translation>
-    </message>
-    <message>
-        <source>Parent of second entity is nullptr</source>
-        <translation type="vanished">Bigarren entitatearen gurasoa ez da baliozkoa</translation>
-    </message>
-    <message>
-        <source>One of the chosen entities is nullptr</source>
-        <translation type="vanished">Aukeratutako erakundeetako bat nullptr da</translation>
-    </message>
-    <message>
-        <source>Parent of first entity is nullptr</source>
-        <translation type="vanished">Lehen entitatearen gurasoa ez da baliozkoa</translation>
-    </message>
-    <message>
-        <source>First entity is nullptr</source>
-        <translation type="vanished">Lehen entitatea ez da baliozkoa</translation>
-    </message>
-    <message>
-        <source>Second entity is nullptr</source>
-        <translation type="vanished">Bigarren entitateak ez du balio</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyEntity</name>
-    <message>
-        <source>Click on entity to modify</source>
-        <translation type="vanished">Egin klik entitatean aldatzeko</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyExplodeText</name>
-    <message>
-        <source>Select to explode text (Enter to complete)</source>
-        <translation type="vanished">Hautatu testua lehertzeko (Sartu osatzeko)</translation>
-    </message>
-    <message>
-        <source>Explode immediately after selection</source>
-        <translation type="vanished">Lehertu hautapenaren ondoren</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyMirror</name>
-    <message>
-        <source>Mirror</source>
-        <translation type="vanished">Ispilua</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Angle (alt):</source>
-        <translation type="vanished">Angelua (alt):</translation>
-    </message>
-    <message>
-        <source>Line From:</source>
-        <translation type="vanished">Lerroa:</translation>
-    </message>
-    <message>
-        <source>Line To:</source>
-        <translation type="vanished">Lerroa:</translation>
-    </message>
-    <message>
-        <source>Select to mirror (Enter to complete)</source>
-        <translation type="vanished">Hautatu ispilura (Sartu osatzeko)</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Hautatu ingurunea</translation>
-    </message>
-    <message>
-        <source>Specify mirror line</source>
-        <translation type="vanished">Zehaztu ispilu-lerroa</translation>
-    </message>
-    <message>
-        <source>Flip Vertically</source>
-        <translation type="vanished">Irauli bertikalki</translation>
-    </message>
-    <message>
-        <source>Flip Horizontally</source>
-        <translation type="vanished">Irauli horizontalki</translation>
-    </message>
-    <message>
-        <source>Specify first point of mirror line</source>
-        <translation type="vanished">Zehaztu ispiluaren lerroaren lehen puntua</translation>
-    </message>
-    <message>
-        <source>Specify second point of mirror line</source>
-        <translation type="vanished">Zehaztu ispiluaren lerroaren bigarren puntua</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyMove</name>
-    <message>
-        <source>Moving Offset</source>
-        <translation type="vanished">Desplazamendua</translation>
-    </message>
-    <message>
-        <source>Copy Offset</source>
-        <translation type="vanished">Kopiatu desplazamendua</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Zehaztu erreferentzia-puntua</translation>
-    </message>
-    <message>
-        <source>Create a Copy</source>
-        <translation type="vanished">Sortu kopia bat</translation>
-    </message>
-    <message>
-        <source>Select to move (Enter to complete)</source>
-        <translation type="vanished">Hautatu mugitu (Sartu osatzeko)</translation>
-    </message>
-    <message>
-        <source>Move immediately after selection</source>
-        <translation type="vanished">Mugitu hautapenaren ondoren</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Hautatu ingurunea</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">Zehaztu helburu-puntua</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyMoveRotate</name>
-    <message>
-        <source>Moving with rotation</source>
-        <translation type="vanished">Biraketarekin mugitzen</translation>
-    </message>
-    <message>
-        <source>Source:</source>
-        <translation type="vanished">Iturburua:</translation>
-    </message>
-    <message>
-        <source>Target:</source>
-        <translation type="vanished">Helburua:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Desplazamendua:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Zehaztu erreferentzia-puntua</translation>
-    </message>
-    <message>
-        <source>Select to move and rotate  (Enter to complete)</source>
-        <translation type="vanished">Hautatu mugitu eta biratu (Sartu osatzeko)</translation>
-    </message>
-    <message>
-        <source>Move and rotate immediately after selection</source>
-        <translation type="vanished">Mugitu eta biratu hautapenaren ondoren</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Hautatu ingurunea</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">Zehaztu helburu-puntua</translation>
-    </message>
-    <message>
-        <source>Enter rotation angle:</source>
-        <translation type="vanished">Sartu biraketaren angelua:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyOffset</name>
-    <message>
-        <source>Offset</source>
-        <translation type="vanished">Desplazamendua</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">Distantzia:</translation>
-    </message>
-    <message>
-        <source>Specify direction of offset</source>
-        <translation type="vanished">Zehaztu desplazamenduaren norabidea</translation>
-    </message>
-    <message>
-        <source>Specify reference point for direction of offset</source>
-        <translation type="vanished">Zehaztu desplazamendurako erreferentzia-puntua</translation>
-    </message>
-    <message>
-        <source>Select line, polyline, circle or arc to create offset (Enter to complete)</source>
-        <translation type="vanished">Hautatu lerroa, polilerroa, zirkulua edo arkua desplazamendua sortzeko (Sartu osatzeko)</translation>
-    </message>
-    <message>
-        <source>Offset immediately after selection</source>
-        <translation type="vanished">Desplazatu hautapenaren ondoren</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Hautatu ingurunea</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRevertDirection</name>
-    <message>
-        <source>Select to revert direction (Enter to complete)</source>
-        <translation type="vanished">Hautatu norabidea alderantzikatzeko (Sartu osatzeko)</translation>
-    </message>
-    <message>
-        <source>Revert immediately after selection</source>
-        <translation type="vanished">Leheneratu hautapenaren ondoren</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Hautatu ingurunea</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRotate</name>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Zehaztu erreferentzia-puntua</translation>
-    </message>
-    <message>
-        <source>Rotation</source>
-        <translation type="vanished">Biraketa</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Source Point:</source>
-        <translation type="vanished">Iturburu-puntua:</translation>
-    </message>
-    <message>
-        <source>Target Point:</source>
-        <translation type="vanished">Helburu-puntua:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Desplazamendua:</translation>
-    </message>
-    <message>
-        <source>Reference Point:</source>
-        <translation type="vanished">Erreferentzia-puntua:</translation>
-    </message>
-    <message>
-        <source>Center Point:</source>
-        <translation type="vanished">Zentru-puntua:</translation>
-    </message>
-    <message>
-        <source>Second Angle:</source>
-        <translation type="vanished">Bigarren angelua:</translation>
-    </message>
-    <message>
-        <source>Select to rotate (Enter to complete)</source>
-        <translation type="vanished">Hautatu biratzeko (Sartu osatzeko)</translation>
-    </message>
-    <message>
-        <source>Rotate immediately after selection</source>
-        <translation type="vanished">Biratu hautapenaren ondoren</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Hautatu ingurunea</translation>
-    </message>
-    <message>
-        <source>Snap to center of selection</source>
-        <translation type="vanished">Atxiki hautapenaren zentrora</translation>
-    </message>
-    <message>
-        <source>Specify rotation center</source>
-        <translation type="vanished">Zehaztu biraketaren zentroa</translation>
-    </message>
-    <message>
-        <source>Specify target point to rotate to</source>
-        <translation type="vanished">Zehaztu biratu beharreko helburu-puntua</translation>
-    </message>
-    <message>
-        <source>Specify target point for rotation around reference point</source>
-        <translation type="vanished">Zehaztu puntuaren inguruko biraketa-puntua</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRotate2</name>
-    <message>
-        <source>Rotating Twice</source>
-        <translation type="vanished">Bi aldiz biratzen</translation>
-    </message>
-    <message>
-        <source>Center 1:</source>
-        <translation type="vanished">1. zentroa:</translation>
-    </message>
-    <message>
-        <source>Angle 1:</source>
-        <translation type="vanished">1. angelua:</translation>
-    </message>
-    <message>
-        <source>Center 2:</source>
-        <translation type="vanished">2. zentroa:</translation>
-    </message>
-    <message>
-        <source>Angle 2:</source>
-        <translation type="vanished">2. angelua:</translation>
-    </message>
-    <message>
-        <source>Select for two axis rotation  (Enter to complete)</source>
-        <translation type="vanished">Hautatu bi ardatzen biraketarako (Sartu osatzeko)</translation>
-    </message>
-    <message>
-        <source>Rotate 2 Axis immediately after selection</source>
-        <translation type="vanished">Biratu 2 ardatza hautapenaren ondoren</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Hautatu ingurunea</translation>
-    </message>
-    <message>
-        <source>Specify absolute reference point</source>
-        <translation type="vanished">Zehaztu erreferentzia-puntu absolutua</translation>
-    </message>
-    <message>
-        <source>Specify relative reference point</source>
-        <translation type="vanished">Zehaztu erreferentzia-puntu erlatiboa</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyRound</name>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Round</source>
-        <translation type="vanished">Biribildu</translation>
-    </message>
-    <message>
-        <source>Point 1:</source>
-        <translation type="vanished">1. puntua:</translation>
-    </message>
-    <message>
-        <source>Point 2:</source>
-        <translation type="vanished">2. puntua:</translation>
-    </message>
-    <message>
-        <source>Specify second entity</source>
-        <translation type="vanished">Zehaztu bigarren entitatea</translation>
-    </message>
-    <message>
-        <source>Enter radius:</source>
-        <translation type="vanished">Sartu erradioa:</translation>
-    </message>
-    <message>
-        <source>Specify first entity or enter radius &lt;%1&gt;</source>
-        <translation type="vanished">Zehaztu lehen entitatea edo sartu erradioa &lt;%1&gt;</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyScale</name>
-    <message>
-        <source>Scale</source>
-        <translation type="vanished">Eskala</translation>
-    </message>
-    <message>
-        <source>Center:</source>
-        <translation type="vanished">Zentrua:</translation>
-    </message>
-    <message>
-        <source>Source Point:</source>
-        <translation type="vanished">Iturburu-puntua:</translation>
-    </message>
-    <message>
-        <source>Target Point:</source>
-        <translation type="vanished">Helburu-puntua:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Desplazamendua:</translation>
-    </message>
-    <message>
-        <source>Scale by X:</source>
-        <translation type="vanished">Eskalatu X-ren arabera:</translation>
-    </message>
-    <message>
-        <source>Scale by Y:</source>
-        <translation type="vanished">Eskala Y-ren arabera:</translation>
-    </message>
-    <message>
-        <source>Specify scale center</source>
-        <translation type="vanished">Zehaztu eskala-zentroa</translation>
-    </message>
-    <message>
-        <source>Snap to center of selection</source>
-        <translation type="vanished">Atxiki hautapenaren zentrora</translation>
-    </message>
-    <message>
-        <source>Specify source point</source>
-        <translation type="vanished">Zehaztu iturburu-puntua</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">Zehaztu helburu-puntua</translation>
-    </message>
-    <message>
-        <source>Free snap</source>
-        <translation type="vanished">Libreki</translation>
-    </message>
-    <message>
-        <source>Select to scale  (Enter to complete)</source>
-        <translation type="vanished">Hautatu eskalara (Sartu osatzeko)</translation>
-    </message>
-    <message>
-        <source>Scale immediately after selection</source>
-        <translation type="vanished">Eskalatu hautapenaren ondoren</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Hautatu ingurunea</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyStretch</name>
-    <message>
-        <source>Specify first corner</source>
-        <translation type="vanished">Zehaztu lehen ertza</translation>
-    </message>
-    <message>
-        <source>Specify second corner</source>
-        <translation type="vanished">Zehaztu bigarren ertza</translation>
-    </message>
-    <message>
-        <source>Stretch</source>
-        <translation type="vanished">Tiratu</translation>
-    </message>
-    <message>
-        <source>Start Corner:</source>
-        <translation type="vanished">Hasi izkina:</translation>
-    </message>
-    <message>
-        <source>End Corner:</source>
-        <translation type="vanished">Amaierako izkina:</translation>
-    </message>
-    <message>
-        <source>Reference Point:</source>
-        <translation type="vanished">Erreferentzia-puntua:</translation>
-    </message>
-    <message>
-        <source>Target Point:</source>
-        <translation type="vanished">Helburu-puntua:</translation>
-    </message>
-    <message>
-        <source>Offset:</source>
-        <translation type="vanished">Desplazamendua:</translation>
-    </message>
-    <message>
-        <source>Specify reference point</source>
-        <translation type="vanished">Zehaztu erreferentzia-puntua</translation>
-    </message>
-    <message>
-        <source>Specify target point</source>
-        <translation type="vanished">Zehaztu helburu-puntua</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyTrim</name>
-    <message>
-        <source>Select first trim entity</source>
-        <translation type="vanished">Hautatu lehen trim entitatea</translation>
-    </message>
-    <message>
-        <source>Select limiting entity</source>
-        <translation type="vanished">Hautatu entitate mugatzailea</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">Trim</translation>
-    </message>
-    <message>
-        <source>Trim Two</source>
-        <translation type="vanished">Bi</translation>
-    </message>
-    <message>
-        <source>Intersection:</source>
-        <translation type="vanished">Intersekzioa:</translation>
-    </message>
-    <message>
-        <source>Intersection 2:</source>
-        <translation type="vanished">2. atala:</translation>
-    </message>
-    <message>
-        <source>Select second trim entity</source>
-        <translation type="vanished">Hautatu bigarren entitatea</translation>
-    </message>
-    <message>
-        <source>Select entity to trim</source>
-        <translation type="vanished">Hautatu entitatea trimatzeko</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionModifyTrimAmount</name>
-    <message>
-        <source>No entity found.</source>
-        <translation type="vanished">Ez da inor aurkitu.</translation>
-    </message>
-    <message>
-        <source>The chosen Entity is not an atomic entity or cannot be trimmed.</source>
-        <translation type="vanished">Aukeratutako Entitatea ez da entitate atomiko bat edo ezin da moztu.</translation>
-    </message>
-    <message>
-        <source>Not a valid expression</source>
-        <translation type="vanished">Ez da baliozko adierazpena</translation>
-    </message>
-    <message>
-        <source>Select line/arc to trim OR enter length value:</source>
-        <translation type="vanished">Hautatu lerro/arc luzera balioa mozteko edo sartzeko:</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionOrder</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Ez da erakunderik aurkitu.</translation>
-    </message>
-    <message>
-        <source>Choose entities (Enter to Complete)</source>
-        <translation type="vanished">Aukeratu entitateak (Sartu osatzeko)</translation>
-    </message>
-    <message>
-        <source>Order immediately after selection</source>
-        <translation type="vanished">Ordena hautapenaren ondoren</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Hautatu ingurunea</translation>
-    </message>
-    <message>
-        <source>Choose entity for order</source>
-        <translation type="vanished">Aukeratu erakundea ordenarako</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineAdd</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Ez da erakunderik aurkitu.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">Entitateak polilerroa izan behar du.</translation>
-    </message>
-    <message>
-        <source>Adding point is invalid.</source>
-        <translation type="vanished">Gehitu-puntua ez da baliozkoa.</translation>
-    </message>
-    <message>
-        <source>Adding point is not on entity.</source>
-        <translation type="vanished">Gehitu-puntua ez dago entitatean.</translation>
-    </message>
-    <message>
-        <source>Specify polyline to add nodes</source>
-        <translation type="vanished">Zehaztu polilerroa nodoak gehitzeko</translation>
-    </message>
-    <message>
-        <source>Specify adding node&apos;s point</source>
-        <translation type="vanished">Zehaztu nodoaren puntua gehitzea</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineAppend</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Ez da erakunderik aurkitu.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">Entitateak polilerroa izan behar du.</translation>
-    </message>
-    <message>
-        <source>Click somewhere near the beginning or end of existing polyline.</source>
-        <translation type="vanished">Egin klik existitzen den polilerroaren hasiera edo amaieratik gertu.</translation>
-    </message>
-    <message>
-        <source>Enter number of polylines</source>
-        <translation type="vanished">Sartu polilerro kopurua</translation>
-    </message>
-    <message>
-        <source>Specify the polyline somewhere near the beginning or end point</source>
-        <translation type="vanished">Zehaztu poligonoa hasiera edo amaiera puntutik gertu</translation>
-    </message>
-    <message>
-        <source>Can not append nodes in a closed polyline.</source>
-        <translation type="vanished">Ezin dira nodoak erantsi poligono itxi batean.</translation>
-    </message>
-    <message>
-        <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="vanished">Ezin da desegin: oraindik ez dago nahikoa entitate definituta.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineDel</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Ez da erakunderik aurkitu.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">Entitateak polilerroa izan behar du.</translation>
-    </message>
-    <message>
-        <source>Specify polyline to delete node</source>
-        <translation type="vanished">Zehaztu nodoa ezabatzeko polilerroa</translation>
-    </message>
-    <message>
-        <source>Specify deleting node&apos;s point</source>
-        <translation type="vanished">Zehaztu nodoaren puntua ezabatzea</translation>
-    </message>
-    <message>
-        <source>Deleting point is invalid.</source>
-        <translation type="vanished">Puntua ezabatzea ez da baliozkoa.</translation>
-    </message>
-    <message>
-        <source>Deleting point is not on entity.</source>
-        <translation type="vanished">Puntua ezabatzea ez dago entitatean.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineDelBetween</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Ez da erakunderik aurkitu.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">Entitateak polilerroa izan behar du.</translation>
-    </message>
-    <message>
-        <source>Deleting point is not on entity.</source>
-        <translation type="vanished">Puntua ezabatzea ez dago entitatean.</translation>
-    </message>
-    <message>
-        <source>No polyline found.</source>
-        <translation type="vanished">Ez da polilerroa aurkitu.</translation>
-    </message>
-    <message>
-        <source>At least two segments of polyline should be between selected points.</source>
-        <translation type="vanished">Gutxienez bi polilinea-segmentu hautatuen artean egon beharko lirateke.</translation>
-    </message>
-    <message>
-        <source>Specify polyline to delete between two nodes</source>
-        <translation type="vanished">Zehaztu polilerroa bi nodoren artean ezabatzeko</translation>
-    </message>
-    <message>
-        <source>Specify first node</source>
-        <translation type="vanished">Zehaztu lehen nodoa</translation>
-    </message>
-    <message>
-        <source>Specify second node</source>
-        <translation type="vanished">Zehaztu bigarren nodoa</translation>
-    </message>
-    <message>
-        <source>Deleting point is invalid.</source>
-        <translation type="vanished">Puntua ezabatzea ez da baliozkoa.</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineEquidistant</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Ez da erakunderik aurkitu.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">Entitateak polilerroa izan behar du.</translation>
-    </message>
-    <message>
-        <source>Choose the original polyline</source>
-        <translation type="vanished">Aukeratu jatorrizko polilerroa</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineSegment</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Ez da erakunderik aurkitu.</translation>
-    </message>
-    <message>
-        <source>Choose one of the segments on the original polyline</source>
-        <translation type="vanished">Aukeratu jatorrizko polilerroko segmentuetako bat</translation>
-    </message>
-    <message>
-        <source>Entity can not be a closed polyline.</source>
-        <translation type="vanished">Entitatea ezin da polilerro itxia izan.</translation>
-    </message>
-    <message>
-        <source>Polyline created</source>
-        <translation type="vanished">Sortutako polilerroa</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionPolylineTrim</name>
-    <message>
-        <source>No Entity found.</source>
-        <translation type="vanished">Ez da erakunderik aurkitu.</translation>
-    </message>
-    <message>
-        <source>Entity must be a polyline.</source>
-        <translation type="vanished">Entitateak polilerroa izan behar du.</translation>
-    </message>
-    <message>
-        <source>First segment should be on selected polyline.</source>
-        <translation type="vanished">Lehen segmentuak hautatutako polilerroa izan behar du.</translation>
-    </message>
-    <message>
-        <source>Second segment should be on selected polyline and not equal to first one.</source>
-        <translation type="vanished">Bigarren segmentua hautatutako polilinean egon behar du, eta ez lehena.</translation>
-    </message>
-    <message>
-        <source>Specify polyline to trim</source>
-        <translation type="vanished">Zehaztu polilerroa trimera</translation>
-    </message>
-    <message>
-        <source>Specify first segment</source>
-        <translation type="vanished">Zehaztu lehen segmentua</translation>
-    </message>
-    <message>
-        <source>Specify second segment</source>
-        <translation type="vanished">Zehaztu bigarren segmentua</translation>
     </message>
 </context>
 <context>
@@ -55033,113 +49911,11 @@ Puntua: (%8, %9)</translation>
     </message>
 </context>
 <context>
-    <name>RS_ActionSelect</name>
-    <message>
-        <source>No entity selected!</source>
-        <translation type="obsolete">Ez da entitaterik hautatu!</translation>
-    </message>
-</context>
-<context>
     <name>RS_ActionSelectBase</name>
     <message>
         <location filename="../src/lib/actions/rs_actionselectbase.h" line="51"/>
         <source> (Enter or CTRL+LMB click to complete)</source>
         <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectContour</name>
-    <message>
-        <source>Entity must be an Atomic Entity.</source>
-        <translation type="vanished">Entitateak entitate atomiko bat izan behar du.</translation>
-    </message>
-    <message>
-        <source>Specify entity to select</source>
-        <translation type="vanished">Zehaztu entitatea hautatzeko</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectIntersected</name>
-    <message>
-        <source>Choose first point of intersection line</source>
-        <translation type="vanished">Aukeratu ebakidura-lerroaren lehen puntua</translation>
-    </message>
-    <message>
-        <source>Select intersecting entity</source>
-        <translation type="vanished">Hautatu ezkutuko entitatea</translation>
-    </message>
-    <message>
-        <source>Select child entities</source>
-        <translation type="vanished">Hautatu entitate umeak</translation>
-    </message>
-    <message>
-        <source>Choose second point of intersection line</source>
-        <translation type="vanished">Aukeratu ebakidura-lerroaren bigarren puntua</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectLayer</name>
-    <message>
-        <source>Specify entity with desired layer</source>
-        <translation type="vanished">Zehaztu nahi den geruza duen entitatea</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectSingle</name>
-    <message>
-        <source>Specify entity to select</source>
-        <translation type="vanished">Zehaztu entitatea hautatzeko</translation>
-    </message>
-    <message>
-        <source>Select contour</source>
-        <translation type="vanished">Hautatu ingurunea</translation>
-    </message>
-</context>
-<context>
-    <name>RS_ActionSelectWindow</name>
-    <message>
-        <source>De-Selecting</source>
-        <translation type="vanished">De-Hautatu</translation>
-    </message>
-    <message>
-        <source>Selecting</source>
-        <translation type="vanished">Hautatu</translation>
-    </message>
-    <message>
-        <source> entities </source>
-        <translation type="vanished">entitateak</translation>
-    </message>
-    <message>
-        <source>that intersect with box</source>
-        <translation type="vanished">kutxarekin gurutzatzen den hori</translation>
-    </message>
-    <message>
-        <source>that are within box</source>
-        <translation type="vanished">kaxa barruan daude</translation>
-    </message>
-    <message>
-        <source>Choose second edge</source>
-        <translation type="vanished">Aukeratu bigarren ertza</translation>
-    </message>
-    <message>
-        <source>Select Intersecting</source>
-        <translation type="vanished">Hautatu ebakidura</translation>
-    </message>
-    <message>
-        <source>De-select entities</source>
-        <translation type="vanished">Desautatu entitateak</translation>
-    </message>
-    <message>
-        <source>Select entities</source>
-        <translation type="vanished">Hautatu entitateak</translation>
-    </message>
-    <message>
-        <source>De-select intersecting</source>
-        <translation type="vanished">Desautatu elkarrizketa</translation>
-    </message>
-    <message>
-        <source>Click and drag for the selection window</source>
-        <translation type="vanished">Egin klik eta arrastatu hautapen-leihoan</translation>
     </message>
 </context>
 <context>
@@ -55168,12 +49944,12 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/rs_actiontoolregeneratedimensions.cpp" line="63"/>
         <source>Regenerated %1 dimension entities</source>
-        <translation>%1 dimentsioko entitate birsortzaileak</translation>
+        <translation>%1 kota-entitate birsortu dira</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/rs_actiontoolregeneratedimensions.cpp" line="66"/>
         <source>No dimension entities found</source>
-        <translation>Ez da dimentsio-erakunderik aurkitu</translation>
+        <translation>Ez da kota-entitaterik aurkitu</translation>
     </message>
 </context>
 <context>
@@ -55237,7 +50013,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1347"/>
         <source>Intersection</source>
-        <translation>Intersection</translation>
+        <translation>Ebakidura</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1349"/>
@@ -55252,7 +50028,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1353"/>
         <source>Center</source>
-        <translation>Zentratu</translation>
+        <translation>Zentroa</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1355"/>
@@ -55267,7 +50043,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1359"/>
         <source>Angle (on Entity)</source>
-        <translation>Angelua (erakundean)</translation>
+        <translation>Angelua (entitatean)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1361"/>
@@ -55447,155 +50223,11 @@ Puntua: (%8, %9)</translation>
     </message>
 </context>
 <context>
-    <name>Ui_ArcOptions</name>
-    <message>
-        <source>Arc Options</source>
-        <translation type="vanished">Arku-aukerak</translation>
-    </message>
-    <message>
-        <source>Counterclockwise</source>
-        <translation type="vanished">Counterclockwise</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">Erlojuaren noranzkoan</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_ArcTangentialOptions</name>
-    <message>
-        <source>Tangential Arc Options</source>
-        <translation type="vanished">Arku tangentzialaren aukerak</translation>
-    </message>
-    <message>
-        <source>If selected, tangental arc with specified radius will be created</source>
-        <translation type="vanished">Hautatuta badago, arku tangentea sortuko da zehaztutako erradioarekin</translation>
-    </message>
-    <message>
-        <source>Radius of the tangential arc</source>
-        <translation type="vanished">Arku tangentearen erradioa</translation>
-    </message>
-    <message>
-        <source>If selected, arc with specified angle will be created</source>
-        <translation type="vanished">Hautatuta badago, angelu zehatzeko arkua sortuko da</translation>
-    </message>
-    <message>
-        <source>Total subtending angle of the tangential arc</source>
-        <translation type="vanished">Arku tangentearen angelua guztira</translation>
-    </message>
-    <message>
-        <source>Pick radius form drawing</source>
-        <translation type="vanished">Aukeratu erradioaren forma marrazkia</translation>
-    </message>
-    <message>
-        <source>Radius</source>
-        <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="vanished">Erradioa</translation>
-    </message>
-    <message>
-        <source>Angle</source>
-        <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="vanished">Angelua</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_BevelOptions</name>
-    <message>
-        <source>Bevel Options</source>
-        <translation type="vanished">Alakaren aukerak</translation>
-    </message>
-    <message>
-        <source>Check to trim both entities to the bevel</source>
-        <translation type="vanished">Egiaztatu bi entitateak belaontzira botatzea</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">Trim</translation>
-    </message>
-    <message>
-        <source>Length 1:</source>
-        <translation type="vanished">1. luzera:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in X direction.</source>
-        <translation type="vanished">Alakaren luzera X norabidean.</translation>
-    </message>
-    <message>
-        <source>Pick first length form drawing</source>
-        <translation type="vanished">Aukeratu lehen luzera marrazkia</translation>
-    </message>
-    <message>
-        <source>Length 2:</source>
-        <translation type="vanished">2. luzera:</translation>
-    </message>
-    <message>
-        <source>Length of bevel in Y direction. </source>
-        <translation type="vanished">Alakaren luzera Y norabidean.</translation>
-    </message>
-    <message>
-        <source>Pick second length form drawing</source>
-        <translation type="vanished">Aukeratu bigarren luzeraren marrazkia</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_CircleOptions</name>
-    <message>
-        <source>Circle Options</source>
-        <translation type="vanished">Zirkuluaren aukerak</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Erradioa:</translation>
-    </message>
-    <message>
-        <source>Radius of circle</source>
-        <translation type="vanished">Zirkuluaren erradioa</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">Aukeratu erradioa marrazkitik</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_CircleTan2Options</name>
-    <message>
-        <source>Circle Tangential2 Options</source>
-        <translation type="vanished">Zirkulu tangentziala 2 aukerak</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the tangential circle to draw&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt; Zirkulu tangentearen erradioa &lt;/p&gt;&lt;/body&gt;&lt;/html&gt; marrazteko</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Erradioa:</translation>
-    </message>
-    <message>
-        <source>Radius of tangential circle</source>
-        <translation type="vanished">Zirkulu tangentearen erradioa</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">Aukeratu erradioa marrazkitik</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_DimLinearOptions</name>
-    <message>
-        <source>Angle:</source>
-        <translation type="obsolete">Angelua:</translation>
-    </message>
-</context>
-<context>
     <name>Ui_DimOptions</name>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="32"/>
         <source>Dimension Options</source>
-        <translation>Dimentsio-aukerak</translation>
+        <translation>Kota-aukerak</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="50"/>
@@ -55605,7 +50237,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="57"/>
         <source>Dimension style</source>
-        <translation>Dimentsioen estiloa</translation>
+        <translation>Kota-estiloa</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="76"/>
@@ -55620,7 +50252,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="115"/>
         <source>User-specified dimension&apos;s label. Enter value or either &quot;&lt;&gt;&quot; or just leave empty for automatic measurement.</source>
-        <translation>Erabiltzaileak zehaztutako dimentsioaren etiketa. Sartu balioa edo &quot;&lt;&gt;&quot; edo utzi hutsik neurketa automatikoa egiteko.</translation>
+        <translation>Erabiltzaileak zehaztutako kotaren etiketa. Sartu balioa edo &quot;&lt;&gt;&quot; edo utzi hutsik neurketa automatikoa egiteko.</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="128"/>
@@ -55666,12 +50298,12 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="188"/>
         <source>Tolerance - Upper Limit</source>
-        <translation>Tolerantzia - Goiko muga</translation>
+        <translation>Perdoia - Goiko muga</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="218"/>
         <source>Tolerance - Lower Limit</source>
-        <translation>Tolerantzia - Muga baxua</translation>
+        <translation>Perdoia - Beheko muga</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="243"/>
@@ -55682,17 +50314,17 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="265"/>
         <source>Dimension angle</source>
-        <translation>Dimentsio-angelua</translation>
+        <translation>Kota-angelua</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="287"/>
         <source>Horizontal Dimension</source>
-        <translation>Dimentsio horizontala</translation>
+        <translation>Kota horizontala</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="316"/>
         <source>Vertical Dimension</source>
-        <translation>Dimentsio bertikala</translation>
+        <translation>Kota bertikala</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="333"/>
@@ -55702,12 +50334,12 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="346"/>
         <source>Distance between dimensions in baseline</source>
-        <translation>Dimentsioen arteko distantzia oinarrizko lerroan</translation>
+        <translation>Koten arteko distantzia oinarri-lerroan</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="353"/>
         <source>If checked, distance between dimenions is defined by mouse</source>
-        <translation>Hautatzen bada, iluntzeen arteko distantzia saguak definitzen du</translation>
+        <translation>Hautatzen bada, koten arteko distantzia saguak definitzen du</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="356"/>
@@ -55718,855 +50350,12 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="376"/>
         <source>Angle for dimension</source>
-        <translation>Dimentsioaren angelua</translation>
+        <translation>Kotaren angelua</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/dimensions/qg_dimoptions.ui" line="383"/>
         <source>If checked, angle for dimension is defined by mouse</source>
-        <translation>Hautatzen bada, neurriaren angelua saguak definitzen du</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_ImageOptions</name>
-    <message>
-        <source>Insert Options</source>
-        <translation type="vanished">Txertatu aukerak</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Rotation Angle</source>
-        <translation type="vanished">Biratze-angelua</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Scale Factor:</source>
-        <translation type="vanished">Eskala-faktorea:</translation>
-    </message>
-    <message>
-        <source>DPI:</source>
-        <translation type="vanished">DPI:</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">Eskala-faktorea</translation>
-    </message>
-    <message>
-        <source>DPI of Image</source>
-        <translation type="vanished">DPI irudia</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_InsertOptions</name>
-    <message>
-        <source>Insert Options</source>
-        <translation type="vanished">Txertatu aukerak</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Rotation Angle</source>
-        <translation type="vanished">Biratze-angelua</translation>
-    </message>
-    <message>
-        <source>Factor:</source>
-        <translation type="vanished">Faktorea:</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">Eskala-faktorea</translation>
-    </message>
-    <message>
-        <source>Array:</source>
-        <translation type="vanished">Array-a:</translation>
-    </message>
-    <message>
-        <source>Number of Columns</source>
-        <translation type="vanished">Zutabe kopurua</translation>
-    </message>
-    <message>
-        <source>Number of Rows</source>
-        <translation type="vanished">Errenkada kopurua</translation>
-    </message>
-    <message>
-        <source>Pick row spacing from drawing</source>
-        <translation type="vanished">Aukeratu errenkada-tartea marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick column spacing from drawing</source>
-        <translation type="vanished">Aukeratu zutabeen tartea marrazkitik</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Spacing:</source>
-        <translation type="vanished">Tartea:</translation>
-    </message>
-    <message>
-        <source>Column Spacing</source>
-        <translation type="vanished">Zutabe-tartea</translation>
-    </message>
-    <message>
-        <source>Row Spacing</source>
-        <translation type="vanished">Errenkada-tartea</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LibraryInsertOptions</name>
-    <message>
-        <source>Library Insert Options</source>
-        <translation type="vanished">Liburutegiaren aukerak</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Rotation Angle</source>
-        <translation type="vanished">Biratze-angelua</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Factor:</source>
-        <translation type="vanished">Faktorea:</translation>
-    </message>
-    <message>
-        <source>Scale Factor</source>
-        <translation type="vanished">Eskala-faktorea</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineAngleOptions</name>
-    <message>
-        <source>Line Angle Options</source>
-        <translation type="vanished">Lerro-angeluaren aukerak</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Point on created line that will be placed into insertion point</source>
-        <translation type="vanished">Sortutako lerroaren puntua txertatze-puntuan jarriko dena</translation>
-    </message>
-    <message>
-        <source>Line angle</source>
-        <translation type="vanished">Lerro-angelua</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Luzera:</translation>
-    </message>
-    <message>
-        <source>Length of line</source>
-        <translation type="vanished">Lerroaren luzera</translation>
-    </message>
-    <message>
-        <source>Snap Point:</source>
-        <translation type="vanished">Atxikitze-puntua:</translation>
-    </message>
-    <message>
-        <source>Pick line angle from drawing</source>
-        <translation type="vanished">Hautatu marraren angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <translation type="vanished">Hasi</translation>
-    </message>
-    <message>
-        <source>Middle</source>
-        <translation type="vanished">Erdialdean</translation>
-    </message>
-    <message>
-        <source>End</source>
-        <translation type="vanished">Amaiera</translation>
-    </message>
-    <message>
-        <source>PIck line length from drawing</source>
-        <translation type="vanished">Marra-luzera marrazkitik</translation>
-    </message>
-    <message>
-        <source>If selected, line will be orhotogonal to axis of angles basis. Otherwise - to screen axis</source>
-        <translation type="vanished">Hautatuta badago, lerroa ortogonala izango da angeluen oinarriaren ardatzean. Bestela, pantailaren ardatzera</translation>
-    </message>
-    <message>
-        <source>To Angles Basis</source>
-        <translation type="vanished">Angeluen Basisera</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineBisectorOptions</name>
-    <message>
-        <source>Line Bisector Options</source>
-        <translation type="vanished">Line Bisector aukerak</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Luzera:</translation>
-    </message>
-    <message>
-        <source>Length of bisector</source>
-        <translation type="vanished">Bisektorearen luzera</translation>
-    </message>
-    <message>
-        <source>Pick line length from drawing</source>
-        <translation type="vanished">Aukeratu marraren luzera marrazkitik</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">Zenbakia:</translation>
-    </message>
-    <message>
-        <source>Number of bisectors to create</source>
-        <translation type="vanished">Bisektore kopurua sortzeko</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineOptions</name>
-    <message>
-        <source>Line Options</source>
-        <translation type="vanished">Lerro-aukerak</translation>
-    </message>
-    <message>
-        <source>Form a closed contour from lines drawn</source>
-        <translation type="vanished">Sortu ingurune itxia marraztatutako lerroetatik</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="vanished">Itxi</translation>
-    </message>
-    <message>
-        <source>Undo the last line drawing</source>
-        <translation type="vanished">Desegin azken marra marraztea</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">Desegin</translation>
-    </message>
-    <message>
-        <source>Redo the last line drawing</source>
-        <translation type="vanished">Lerroaren azken marrazkia berregiten du</translation>
-    </message>
-    <message>
-        <source>Redo</source>
-        <translation type="vanished">Redo</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineOptionsRel</name>
-    <message>
-        <source>Line Options</source>
-        <translation type="vanished">Lerro-aukerak</translation>
-    </message>
-    <message>
-        <source>Direction:</source>
-        <translation type="vanished">Norabidea:</translation>
-    </message>
-    <message>
-        <source>Creates polyline from line segments</source>
-        <translation type="vanished">Lerro-segmentuetatik polilerroa sortzen du</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">Polilerroa</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Vertical line</source>
-        <translation type="vanished">Lerro bertikala</translation>
-    </message>
-    <message>
-        <source>Y</source>
-        <translation type="vanished">Y</translation>
-    </message>
-    <message>
-        <source>Line by specified angle</source>
-        <translation type="vanished">Lerroa angelu zehatzaren arabera</translation>
-    </message>
-    <message>
-        <source>Angle</source>
-        <translation type="vanished">Angelua</translation>
-    </message>
-    <message>
-        <source>Horizontal line</source>
-        <translation type="vanished">Marra horizontala</translation>
-    </message>
-    <message>
-        <source>X</source>
-        <translation type="vanished">X</translation>
-    </message>
-    <message>
-        <source>If checked, angle is relative to previous segment</source>
-        <extracomment>Angle is relative to previous segment</extracomment>
-        <translation type="vanished">Aktibatzen bada, angelua aurreko segmentuarekiko erlatiboa da</translation>
-    </message>
-    <message>
-        <source>Rel</source>
-        <translation type="vanished">Rel</translation>
-    </message>
-    <message>
-        <source>Undo the last line drawing</source>
-        <translation type="vanished">Desegin azken marra marraztea</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">Desegin</translation>
-    </message>
-    <message>
-        <source>Form a closed contour from lines drawn</source>
-        <translation type="vanished">Sortu ingurune itxia marraztatutako lerroetatik</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="vanished">Itxi</translation>
-    </message>
-    <message>
-        <source>Redo the last line drawing</source>
-        <translation type="vanished">Lerroaren azken marrazkia berregiten du</translation>
-    </message>
-    <message>
-        <source>Redo</source>
-        <translation type="vanished">Redo</translation>
-    </message>
-    <message>
-        <source>Angle of line</source>
-        <translation type="vanished">Lerroaren angelua</translation>
-    </message>
-    <message>
-        <source>Line to arbitrary point</source>
-        <translation type="vanished">Lerroa puntu arbitrariora</translation>
-    </message>
-    <message>
-        <source>Point</source>
-        <translation type="vanished">Puntua</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineParallelOptions</name>
-    <message>
-        <source>Line Parallel Options</source>
-        <translation type="vanished">Lerro paraleloen aukerak</translation>
-    </message>
-    <message>
-        <source>Distance:</source>
-        <translation type="vanished">Distantzia:</translation>
-    </message>
-    <message>
-        <source>Distance to original entity</source>
-        <translation type="vanished">Jatorrizko entitatearen distantzia</translation>
-    </message>
-    <message>
-        <source>Pick distance from drawing</source>
-        <translation type="vanished">Hartu distantzia marrazkitik</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">Zenbakia:</translation>
-    </message>
-    <message>
-        <source>Number of parallels to create</source>
-        <translation type="vanished">Sortzeko paralelo kopurua</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineParallelThroughOptions</name>
-    <message>
-        <source>Line Parallel Through Options</source>
-        <translation type="vanished">Linea paraleloa aukeren bidez</translation>
-    </message>
-    <message>
-        <source>If checked, parallels will be created on both sides of entity</source>
-        <translation type="vanished">Aktibatzen bada, paraleloak sortuko dira bi aldeetan</translation>
-    </message>
-    <message>
-        <source>Symmetric</source>
-        <translation type="vanished">Simetrikoa</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">Zenbakia:</translation>
-    </message>
-    <message>
-        <source>Number of parallels to create</source>
-        <translation type="vanished">Sortzeko paralelo kopurua</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LinePolygon2Options</name>
-    <message>
-        <source>Polygon Options</source>
-        <translation type="obsolete">Poligonoen aukerak</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="obsolete">Zenbakia:</translation>
-    </message>
-    <message>
-        <source>Number of edges</source>
-        <translation type="obsolete">Ertz kopurua</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LinePolygonOptions</name>
-    <message>
-        <source>Polygon Options</source>
-        <translation type="vanished">Poligonoen aukerak</translation>
-    </message>
-    <message>
-        <source>Number:</source>
-        <translation type="vanished">Zenbakia:</translation>
-    </message>
-    <message>
-        <source>If checked, vertexes of polygon will be rounded. </source>
-        <translation type="vanished">Hautatzen bada, poligonoaren erpinak biribilduko dira.</translation>
-    </message>
-    <message>
-        <source>Radius</source>
-        <translation type="vanished">Erradioa</translation>
-    </message>
-    <message>
-        <source>If checked, the polygon will be drawn as polyline. Otherwise, individual entities will be created. </source>
-        <translation type="vanished">Hautatzen bada, poligonoa polilerro gisa marraztuko da. Bestela, entitate indibidualak sortuko dira.</translation>
-    </message>
-    <message>
-        <source>Polyline</source>
-        <translation type="vanished">Polilerroa</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">Aukeratu erradioa marrazkitik</translation>
-    </message>
-    <message>
-        <source>Number of edges</source>
-        <translation type="vanished">Ertz kopurua</translation>
-    </message>
-    <message>
-        <source>Rounding radius for vertex bevel.</source>
-        <translation type="vanished">Biribiltzeko erradioa erpin-sortarako.</translation>
-    </message>
-    <message>
-        <source>If selected, reference points are for vertexes of polygon. Otherwise, they are for middle point of edges. </source>
-        <translation type="vanished">Hautatuta badago, erreferentzia-puntuak poligonoaren erpinak dira. Bestela, ertz erdikoak dira.</translation>
-    </message>
-    <message>
-        <source>Vertex to Vertex</source>
-        <translation type="vanished">Vertex</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_LineRelAngleOptions</name>
-    <message>
-        <source>Line Relative Angle Options</source>
-        <translation type="vanished">Angelu erlatiboaren aukerak</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Line angle</source>
-        <translation type="vanished">Lerro-angelua</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Luzera:</translation>
-    </message>
-    <message>
-        <source>Length of line</source>
-        <translation type="vanished">Lerroaren luzera</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">Hartu luzera marrazkitik</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_MTextOptions</name>
-    <message>
-        <source>Text Options</source>
-        <translation type="vanished">Testu-aukerak</translation>
-    </message>
-    <message>
-        <source>Text:</source>
-        <translation type="vanished">Testua:</translation>
-    </message>
-    <message>
-        <source>Text to insert</source>
-        <translation type="vanished">Txertatzeko testua</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">Biratze-angelua</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_ModifyOffsetOptions</name>
-    <message>
-        <source>Modify Offset Options</source>
-        <translation type="vanished">Desplazatu aukerak</translation>
-    </message>
-    <message>
-        <source>Distance for offset from original entity</source>
-        <translation type="vanished">Jatorrizko entitatetik desplazamendurako distantzia</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed into current layer, otherwise they will be in original layers.</source>
-        <translation type="vanished">Hautatzen bada, sortutako entitateak uneko geruzan jarriko dira, bestela jatorrizko geruzetan egongo dira.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">Erabili uneko geruza</translation>
-    </message>
-    <message>
-        <source>Number of copies.</source>
-        <translation type="vanished">Kopia kopurua.</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed. </source>
-        <translation type="vanished">Aktibatzen bada, jatorrizko entitateek bizirik iraungo dute, bestela ezabatu egingo dira.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">Mantendu jatorrizkoak</translation>
-    </message>
-    <message>
-        <source>If checked, fixes of distance of offset will be used, otherwise it will be defined by mouse.</source>
-        <translation type="vanished">Hautatzen bada, desplazamenduaren distantziaren konponketak erabiliko dira, bestela saguak definituko du.</translation>
-    </message>
-    <message>
-        <source>Fixed Distance</source>
-        <translation type="vanished">Distantzia finkoa</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation type="vanished">Aktibatzen bada, uneko atributuak sortuko zaizkie entitateei, bestela jatorrizkoak erabiliko dira.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">Erabili uneko atributuak</translation>
-    </message>
-    <message>
-        <source>Pick distance from the drawing</source>
-        <translation type="vanished">Aukeratu marrazkitik distantzia</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">Aktibatzen bada, hainbat kopia sortuko dira.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">Kopia anizkoitzak</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_MoveRotateOptions</name>
-    <message>
-        <source>Move Rotate Options</source>
-        <translation type="vanished">Biratu aukerak</translation>
-    </message>
-    <message>
-        <source>If checked, current attributes will be applied to created entities, otherwise original ones will be used. </source>
-        <translation type="vanished">Aktibatzen bada, uneko atributuak sortuko zaizkie entitateei, bestela jatorrizkoak erabiliko dira.</translation>
-    </message>
-    <message>
-        <source>Use Current Attributes</source>
-        <translation type="vanished">Erabili uneko atributuak</translation>
-    </message>
-    <message>
-        <source>If checked, multiple copies will be created. </source>
-        <translation type="vanished">Aktibatzen bada, hainbat kopia sortuko dira.</translation>
-    </message>
-    <message>
-        <source>Multiple Copies</source>
-        <translation type="vanished">Kopia anizkoitzak</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>If checked, all copies will be rotated by the same agle. Otherwise, angle will be proportional to number of each copy. </source>
-        <translation type="vanished">Aktibatzen bada, kopia guztiak agle berak biratuko ditu. Bestela, angelua kopia bakoitzaren zenbakiarekiko proportzionala izango da.</translation>
-    </message>
-    <message>
-        <source>Same angle for copies</source>
-        <translation type="vanished">Angelu berdina kopientzat</translation>
-    </message>
-    <message>
-        <source>Rotation angle. </source>
-        <translation type="vanished">Biraketaren angelua.</translation>
-    </message>
-    <message>
-        <source>Number of copies.</source>
-        <translation type="vanished">Kopia kopurua.</translation>
-    </message>
-    <message>
-        <source>If checked, rotation angle is defined by mouse. Otherwise, specified value is used.</source>
-        <translation type="vanished">Hautatzen bada, biraketa-angelua saguak definitzen du. Bestela, zehaztutako balioa erabiliko da.</translation>
-    </message>
-    <message>
-        <source>Free</source>
-        <translation type="vanished">Libre</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>If checked, created entities will be placed into current layer, otherwise the will be in original layers. </source>
-        <translation type="vanished">Hautatzen bada, sortutako entitateak uneko geruzan jarriko dira, bestela jatorrizko geruzetan egongo dira.</translation>
-    </message>
-    <message>
-        <source>Use Current Layer</source>
-        <translation type="vanished">Erabili uneko geruza</translation>
-    </message>
-    <message>
-        <source>If checked, original entities will survive, otherwise they will be removed. </source>
-        <translation type="vanished">Aktibatzen bada, jatorrizko entitateek bizirik iraungo dute, bestela ezabatu egingo dira.</translation>
-    </message>
-    <message>
-        <source>Keep Originals</source>
-        <translation type="vanished">Mantendu jatorrizkoak</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_PolylineOptions</name>
-    <message>
-        <source>Polyline Options</source>
-        <translation type="vanished">Polilerroa</translation>
-    </message>
-    <message>
-        <source>Connects ends of the polyline so closed contour is created</source>
-        <translation type="vanished">Polilinearen amaierak sortzen dira, hain itxitako ingurunea</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation type="vanished">Itxi</translation>
-    </message>
-    <message>
-        <source>Undo for previous vertex</source>
-        <translation type="vanished">Desegin aurreko erpinerako</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">Desegin</translation>
-    </message>
-    <message>
-        <source>Segment Type:</source>
-        <translation type="vanished">Segmentu mota:</translation>
-    </message>
-    <message>
-        <source>Defines which segment of polyline should be created</source>
-        <translation type="vanished">Polilerroaren zein segmentu sortu behar den definitzen du</translation>
-    </message>
-    <message>
-        <source>Line</source>
-        <translation type="vanished">Lerroa</translation>
-    </message>
-    <message>
-        <source>Tangential</source>
-        <translation type="vanished">Tangente</translation>
-    </message>
-    <message>
-        <source>Tan Radius</source>
-        <translation type="vanished">Ukituaren erradioa</translation>
-    </message>
-    <message>
-        <source>Tan Angle</source>
-        <translation type="vanished">Ukituaren angelua</translation>
-    </message>
-    <message>
-        <source>Angle</source>
-        <translation type="vanished">Angelua</translation>
-    </message>
-    <message>
-        <source>Tangential arc</source>
-        <translation type="vanished">Arku tangentea</translation>
-    </message>
-    <message>
-        <source>Tangental arc with fixed radius</source>
-        <translation type="vanished">Tangental arkua erradio finkoarekin</translation>
-    </message>
-    <message>
-        <source>Tangental arc with fixed angle</source>
-        <translation type="vanished">Tangental arkua angelu finkoarekin</translation>
-    </message>
-    <message>
-        <source>Arc with angle</source>
-        <translation type="vanished">Arkua angeluarekin</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Erradioa:</translation>
-    </message>
-    <message>
-        <source>Radius of arc</source>
-        <translation type="vanished">Arkuaren erradioa</translation>
-    </message>
-    <message>
-        <source>Pick radius form drawing</source>
-        <translation type="vanished">Aukeratu erradioaren forma marrazkia</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Angle of arc</source>
-        <translation type="vanished">Arkuaren angelua</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-    <message>
-        <source>Counter Clockwise</source>
-        <translation type="vanished">Erlojuaren orratzaren kontra</translation>
-    </message>
-    <message>
-        <source>Clockwise</source>
-        <translation type="vanished">Erlojuaren noranzkoan</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_PrintPreviewOptions</name>
-    <message>
-        <source>Print Preview Options</source>
-        <translation type="vanished">Inprimatzeko aurrebistaren aukerak</translation>
-    </message>
-    <message>
-        <source>Landscape Orientation</source>
-        <translation type="vanished">Orientazio horizontala</translation>
-    </message>
-    <message>
-        <source>Drawing Settings</source>
-        <translation type="vanished">Marrazkiaren ezarpenak</translation>
-    </message>
-    <message>
-        <source>Scale:</source>
-        <translation type="vanished">Eskala:</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;printed size : drawing size&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;printed size: drawing size&lt;/p&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Print Scale is locked to the current value&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Print Scale uneko balioarekin blokeatuta dago&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>fixed</source>
-        <translation type="vanished">finkoa</translation>
-    </message>
-    <message>
-        <source>Toggle Black / White mode</source>
-        <translation type="vanished">Txandakatu beltza/zuria modua</translation>
-    </message>
-    <message>
-        <source>Apply Print Scale to line width</source>
-        <translation type="vanished">Aplikatu inprimatzeko eskala marra-zabaleran</translation>
-    </message>
-    <message>
-        <source>Landscape Orientation of paper</source>
-        <translation type="vanished">Paperaren orientazioa horizontala</translation>
-    </message>
-    <message>
-        <source>Portrait Orientation of paper</source>
-        <translation type="vanished">Paperaren orientazioa</translation>
-    </message>
-    <message>
-        <source>Page in center of drawing</source>
-        <translation type="vanished">Orria marrazkiaren erdian</translation>
-    </message>
-    <message>
-        <source>Zoom to Print Area</source>
-        <translation type="vanished">Zooma inprimatzeko areara</translation>
-    </message>
-    <message>
-        <source>Fit to 1 Page</source>
-        <translation type="vanished">Doitu orri 1era</translation>
-    </message>
-    <message>
-        <source>If enabled, paper space will include specified amount of pages organized in columns and rows</source>
-        <translation type="vanished">Gaitzen bada, paper-espazioak zutabeetan eta errenkadetan antolaturiko orrialde-kopurua zehaztuko du</translation>
-    </message>
-    <message>
-        <source>Tiled Print</source>
-        <translation type="vanished">Inprimatuta</translation>
-    </message>
-    <message>
-        <source>Pages Rows::</source>
-        <translation type="vanished">Orrialdeen errenkadak:</translation>
-    </message>
-    <message>
-        <source>Amount of pages columns</source>
-        <translation type="vanished">Orrialdeen zutabe kopurua</translation>
-    </message>
-    <message>
-        <source>Pages Columns:</source>
-        <translation type="vanished">Orrialdeen zutabeak:</translation>
-    </message>
-    <message>
-        <source>Amount of pages rows</source>
-        <translation type="vanished">Orrialde-errenkada kopurua</translation>
-    </message>
-    <message>
-        <source>Calculate number of pages needed to contain the drawing</source>
-        <translation type="vanished">Kalkulatu marrazkia edukitzeko behar den orrialde kopurua</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_RoundOptions</name>
-    <message>
-        <source>Round Options</source>
-        <translation type="vanished">Aukera orokorrak</translation>
-    </message>
-    <message>
-        <source>Check to trim both edges to the rounding</source>
-        <translation type="vanished">Egiaztatu bi ertzak biribilgunera mozteko</translation>
-    </message>
-    <message>
-        <source>Trim</source>
-        <translation type="vanished">Trim</translation>
-    </message>
-    <message>
-        <source>Radius:</source>
-        <translation type="vanished">Erradioa:</translation>
-    </message>
-    <message>
-        <source>Rounding radius</source>
-        <translation type="vanished">Biraketaren erradioa</translation>
-    </message>
-    <message>
-        <source>Pick radius from drawing</source>
-        <translation type="vanished">Aukeratu erradioa marrazkitik</translation>
+        <translation>Hautatzen bada, kotaren angelua saguak definitzen du</translation>
     </message>
 </context>
 <context>
@@ -56584,7 +50373,7 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/action_options/snap/qg_snapdistoptions.ui" line="60"/>
         <source>Distance of snap point from initially resolved snap point</source>
-        <translation>Hasiera batean ebatzitako puntuaren distantzia</translation>
+        <translation>Atxikitze-puntuaren distantzia hasieran ebatzitako atxikitze-puntutik</translation>
     </message>
     <message>
         <location filename="../src/ui/action_options/snap/qg_snapdistoptions.ui" line="67"/>
@@ -56610,97 +50399,5 @@ Puntua: (%8, %9)</translation>
         <translation>Distantzia berdineko puntu kopurua</translation>
     </message>
 </context>
-<context>
-    <name>Ui_SplineOptions</name>
-    <message>
-        <source>Spline Options</source>
-        <translation type="vanished">Spline Aukerak</translation>
-    </message>
-    <message>
-        <source>Degree:</source>
-        <translation type="vanished">Gradua:</translation>
-    </message>
-    <message>
-        <source>Spline&apos;s degree used for approximation between points</source>
-        <translation type="vanished">Puntuen arteko hurbilketarako erabiltzen den Splineren gradua</translation>
-    </message>
-    <message>
-        <source>If selected, closed spline is created</source>
-        <translation type="vanished">Hautatuta badago, spline itxia sortuko da</translation>
-    </message>
-    <message>
-        <source>Closed</source>
-        <translation type="vanished">Itxia</translation>
-    </message>
-    <message>
-        <source>Undo previous point</source>
-        <translation type="vanished">Desegin aurreko puntua</translation>
-    </message>
-    <message>
-        <source>Undo</source>
-        <translation type="vanished">Desegin</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_TextOptions</name>
-    <message>
-        <source>Text Options</source>
-        <translation type="vanished">Testu Aukerak</translation>
-    </message>
-    <message>
-        <source>Text:</source>
-        <translation type="vanished">Testua:</translation>
-    </message>
-    <message>
-        <source>Angle:</source>
-        <translation type="vanished">Angelua:</translation>
-    </message>
-    <message>
-        <source>Rotation angle</source>
-        <translation type="vanished">Biratze-angelua</translation>
-    </message>
-    <message>
-        <source>Pick angle from drawing</source>
-        <translation type="vanished">Aukeratu angelua marrazkitik</translation>
-    </message>
-</context>
-<context>
-    <name>Ui_TrimAmountOptions</name>
-    <message>
-        <source>Trim Amount Options</source>
-        <translation type="vanished">Moztu Aukerak</translation>
-    </message>
-    <message>
-        <source>Distance. Negative values for trimming, positive values for extending.</source>
-        <translation type="vanished">Distantzia. Balio negatiboak mozteko, positiboak luzatzeko.</translation>
-    </message>
-    <message>
-        <source>Total</source>
-        <translation type="vanished">Guztira</translation>
-    </message>
-    <message>
-        <source>Length:</source>
-        <translation type="vanished">Luzera:</translation>
-    </message>
-    <message>
-        <source>Distance. Negative values for trimming, positive values for extending. Negative sign is ignored when trimming to final total length.</source>
-        <translation type="vanished">Distantzia: Balio negatiboak mozteko, positiboak luzatzeko. Balio negatikoak alde batera utziko dira mozterako orduan.</translation>
-    </message>
-    <message>
-        <source>Pick length from drawing</source>
-        <translation type="vanished">Hartu luzera marrazkitik</translation>
-    </message>
-    <message>
-        <source>If checked, trim/extension is performed for both sides of line.</source>
-        <translation type="vanished">Aktibatzen bada, marraren bi aldeetarako trim/extensioa egiten da.</translation>
-    </message>
-    <message>
-        <source>Symmetric</source>
-        <translation type="vanished">Simetrikoa</translation>
-    </message>
-    <message>
-        <source>The input length is used as total length after trimming, instead of length increase</source>
-        <translation type="vanished">Jarritako luzera luzera osoa bezala erabiliko da, luzera luzatu ordez.</translation>
-    </message>
-</context>
+
 </TS>
