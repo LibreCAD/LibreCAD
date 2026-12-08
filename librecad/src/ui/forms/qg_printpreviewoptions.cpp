@@ -25,6 +25,7 @@
 **********************************************************************/
 #include<cmath>
 
+#include "lc_icon.h"
 #include "qg_printpreviewoptions.h"
 #include "rs_actionprintpreview.h"
 #include "rs_debug.h"
@@ -75,6 +76,11 @@ QG_PrintPreviewOptions::QG_PrintPreviewOptions(QWidget* parent, Qt::WindowFlags 
     , ui(new Ui::Ui_PrintPreviewOptions{})
 {
     ui->setupUi(this);
+    ui->bScaleLineWidth->setIcon(LC_Icon::fromSvg(":/icons/scaleLineWidth.svg"));
+    ui->bBlackWhite->setIcon(LC_Icon::fromSvg(":/icons/black_n_white_mode.svg"));
+    ui->bCenter->setIcon(LC_Icon::fromSvg(":/icons/center_to_page.svg"));
+    ui->bFit->setIcon(LC_Icon::fromSvg(":/icons/fit_to_page.svg"));
+    ui->bCalcPagesNum->setIcon(LC_Icon::fromSvg(":/icons/multi_pages.svg"));
     init();
 }
 

@@ -28,10 +28,12 @@
 #include <QActionGroup>
 #include <QDesktopServices>
 
+#include "lc_icon.h"
 #include "lc_actionfactory.h"
 #include "lc_actiongroupmanager.h"
 #include "lc_dockwidget.h"
 #include "lc_layertreewidget.h"
+#include "lc_storepackage.h"
 #include "lc_widgetfactory.h"
 
 #include "qc_applicationwindow.h"
@@ -597,70 +599,70 @@ QToolBar* LC_WidgetFactory::createCategoriesToolbar()
 
     tool_button = new QToolButton;
     tool_button->setPopupMode(QToolButton::InstantPopup);
-    tool_button->setIcon(QIcon(":/icons/line.svg"));
+    tool_button->setIcon(LC_Icon::fromSvg(":/icons/line.svg"));
     tool_button->setToolTip(tr("Lines"));
     categories_toolbar->addWidget(tool_button);
     tool_button->addActions(line_actions);
 
     tool_button = new QToolButton;
     tool_button->setPopupMode(QToolButton::InstantPopup);
-    tool_button->setIcon(QIcon(":/icons/circle.svg"));
+    tool_button->setIcon(LC_Icon::fromSvg(":/icons/circle.svg"));
     tool_button->setToolTip(tr("Circles"));
     categories_toolbar->addWidget(tool_button);
     tool_button->addActions(circle_actions);
 
     tool_button = new QToolButton;
     tool_button->setPopupMode(QToolButton::InstantPopup);
-    tool_button->setIcon(QIcon(":/icons/line_freehand.svg"));
+    tool_button->setIcon(LC_Icon::fromSvg(":/icons/line_freehand.svg"));
     tool_button->setToolTip(tr("Freehand"));
     categories_toolbar->addWidget(tool_button);
     tool_button->addActions(curve_actions);
 
     tool_button = new QToolButton;
     tool_button->setPopupMode(QToolButton::InstantPopup);
-    tool_button->setIcon(QIcon(":/icons/ellipses.svg"));
+    tool_button->setIcon(LC_Icon::fromSvg(":/icons/ellipses.svg"));
     tool_button->setToolTip(tr("Ellipses"));
     categories_toolbar->addWidget(tool_button);
     tool_button->addActions(ellipse_actions);
 
     tool_button = new QToolButton;
     tool_button->setPopupMode(QToolButton::InstantPopup);
-    tool_button->setIcon(QIcon(":/icons/polylines.svg"));
+    tool_button->setIcon(LC_Icon::fromSvg(":/icons/polylines.svg"));
     tool_button->setToolTip(tr("PolyLines"));
     categories_toolbar->addWidget(tool_button);
     tool_button->addActions(polyline_actions);
 
     tool_button = new QToolButton;
     tool_button->setPopupMode(QToolButton::InstantPopup);
-    tool_button->setIcon(QIcon(":/icons/select.svg"));
+    tool_button->setIcon(LC_Icon::fromSvg(":/icons/select.svg"));
     tool_button->setToolTip(tr("Select"));
     categories_toolbar->addWidget(tool_button);
     tool_button->addActions(select_actions);
 
     tool_button = new QToolButton;
     tool_button->setPopupMode(QToolButton::InstantPopup);
-    tool_button->setIcon(QIcon(":/icons/dim_horizontal.svg"));
+    tool_button->setIcon(LC_Icon::fromSvg(":/icons/dim_horizontal.svg"));
     tool_button->setToolTip(tr("Dimensions"));
     categories_toolbar->addWidget(tool_button);
     tool_button->addActions(dimension_actions);
 
     tool_button = new QToolButton;
     tool_button->setPopupMode(QToolButton::InstantPopup);
-    tool_button->setIcon(QIcon(":/icons/move_rotate.svg"));
+    tool_button->setIcon(LC_Icon::fromSvg(":/icons/move_rotate.svg"));
     tool_button->setToolTip(tr("Modify"));
     categories_toolbar->addWidget(tool_button);
     tool_button->addActions(modify_actions);
 
     tool_button = new QToolButton;
     tool_button->setPopupMode(QToolButton::InstantPopup);
-    tool_button->setIcon(QIcon(":/icons/measure.svg"));
+    tool_button->setIcon(LC_Icon::fromSvg(":/icons/measure.svg"));
     tool_button->setToolTip(tr("Measure"));
     categories_toolbar->addWidget(tool_button);
     tool_button->addActions(info_actions);
 
     tool_button = new QToolButton;
     tool_button->setPopupMode(QToolButton::InstantPopup);
-    tool_button->setIcon(QIcon(":/icons/order.svg"));
+    tool_button->setIcon(LC_Icon::fromSvg(":/icons/order.svg"));
     categories_toolbar->addWidget(tool_button);
     tool_button->addActions(order_actions);
 
@@ -685,11 +687,11 @@ void LC_WidgetFactory::createMenus(QMenuBar* menu_bar)
 	file_menu->addAction(a_map["FileSaveAs"]);
 	file_menu->addAction(a_map["FileSaveAll"]);
 	file_menu->addSeparator();
-    sub_menu = file_menu->addMenu(QIcon(":/icons/import.svg"), QC_ApplicationWindow::tr("Import"));
+    sub_menu = file_menu->addMenu(LC_Icon::fromSvg(":/icons/import.svg"), QC_ApplicationWindow::tr("Import"));
     sub_menu->setObjectName("Import");
     sub_menu->addAction(a_map["DrawImage"]);
     sub_menu->addAction(a_map["BlocksImport"]);
-    sub_menu = file_menu->addMenu(QIcon(":/icons/export.svg"), QC_ApplicationWindow::tr("Export"));
+    sub_menu = file_menu->addMenu(LC_Icon::fromSvg(":/icons/export.svg"), QC_ApplicationWindow::tr("Export"));
     sub_menu->setObjectName("Export");
     sub_menu->addAction(a_map["FileExportMakerCam"]);
     sub_menu->addAction(a_map["FilePrintPDF"]);
@@ -762,42 +764,42 @@ void LC_WidgetFactory::createMenus(QMenuBar* menu_bar)
     // <[~ Lines ~]>
 
     sub_menu = tools_menu->addMenu(QC_ApplicationWindow::tr("&Line"));
-    sub_menu->setIcon(QIcon(":/icons/line.svg"));
+    sub_menu->setIcon(LC_Icon::fromSvg(":/icons/line.svg"));
     sub_menu->setObjectName("Line");
     sub_menu->addActions(line_actions);
 
     // <[~ Circles ~]>
 
     sub_menu = tools_menu->addMenu(QC_ApplicationWindow::tr("&Circle"));
-    sub_menu->setIcon(QIcon(":/icons/circle.svg"));
+    sub_menu->setIcon(LC_Icon::fromSvg(":/icons/circle.svg"));
     sub_menu->setObjectName("Circle");
     sub_menu->addActions(circle_actions);
 
     // <[~ Curves ~]>
 
     sub_menu = tools_menu->addMenu(QC_ApplicationWindow::tr("&Curve"));
-    sub_menu->setIcon(QIcon(":/icons/line_freehand.svg"));
+    sub_menu->setIcon(LC_Icon::fromSvg(":/icons/line_freehand.svg"));
     sub_menu->setObjectName("Curve");
     sub_menu->addActions(curve_actions);
 
     // <[~ Ellipses ~]>
 
     sub_menu = tools_menu->addMenu(QC_ApplicationWindow::tr("&Ellipse"));
-    sub_menu->setIcon(QIcon(":/icons/ellipses.svg"));
+    sub_menu->setIcon(LC_Icon::fromSvg(":/icons/ellipses.svg"));
     sub_menu->setObjectName("Ellipse");
     sub_menu->addActions(ellipse_actions);
 
     // <[~ Polylines ~]>
 
     sub_menu = tools_menu->addMenu(QC_ApplicationWindow::tr("&Polyline"));
-    sub_menu->setIcon(QIcon(":/icons/polylines_polyline.svg"));
+    sub_menu->setIcon(LC_Icon::fromSvg(":/icons/polylines_polyline.svg"));
     sub_menu->setObjectName("Polyline");
     sub_menu->addActions(polyline_actions);
 
     // <[~ Select ~]>
 
     QMenu* select_menu = tools_menu->addMenu(QC_ApplicationWindow::tr("&Select"));
-    select_menu->setIcon(QIcon(":/icons/select.svg"));
+    select_menu->setIcon(LC_Icon::fromSvg(":/icons/select.svg"));
     select_menu->setObjectName("Select");
     select_menu->setTearOffEnabled(true);
     select_menu->addActions(select_actions);
@@ -805,7 +807,7 @@ void LC_WidgetFactory::createMenus(QMenuBar* menu_bar)
     // <[~ Dimension ~]>
 
     QMenu* dimension_menu = tools_menu->addMenu(QC_ApplicationWindow::tr("Dime&nsion"));
-    dimension_menu->setIcon(QIcon(":/icons/dim_horizontal.svg"));
+    dimension_menu->setIcon(LC_Icon::fromSvg(":/icons/dim_horizontal.svg"));
     dimension_menu->setObjectName("dimension_menu");
     dimension_menu->setTearOffEnabled(true);
     dimension_menu->addActions(dimension_actions);
@@ -813,7 +815,7 @@ void LC_WidgetFactory::createMenus(QMenuBar* menu_bar)
     // <[~ Modify ~]>
 
     QMenu* modify_menu = tools_menu->addMenu(QC_ApplicationWindow::tr("&Modify"));
-    modify_menu->setIcon(QIcon(":/icons/move_rotate.svg"));
+    modify_menu->setIcon(LC_Icon::fromSvg(":/icons/move_rotate.svg"));
     modify_menu->setObjectName("Modify");
     modify_menu->setTearOffEnabled(true);
 //    modify_menu->addMenu(order_menu);
@@ -822,7 +824,7 @@ void LC_WidgetFactory::createMenus(QMenuBar* menu_bar)
     // <[~ Info ~]>
 
     QMenu* info_menu = tools_menu->addMenu(QC_ApplicationWindow::tr("&Info"));
-    info_menu->setIcon(QIcon(":/icons/measure.svg"));
+    info_menu->setIcon(LC_Icon::fromSvg(":/icons/measure.svg"));
     info_menu->setObjectName("Info");
     info_menu->setTearOffEnabled(true);
     info_menu->addActions(info_actions);
@@ -831,7 +833,7 @@ void LC_WidgetFactory::createMenus(QMenuBar* menu_bar)
 
 //    QMenu* order_menu = new QMenu(QC_ApplicationWindow::tr("&Order"), menu_bar);
     QMenu* order_menu = tools_menu->addMenu(QC_ApplicationWindow::tr("&Order"));
-    order_menu->setIcon(QIcon(":/icons/order.svg"));
+    order_menu->setIcon(LC_Icon::fromSvg(":/icons/order.svg"));
     order_menu->setObjectName("order_menu");
     order_menu->setTearOffEnabled(true);
 //    order_menu->addAction(a_map["OrderTop"]);
@@ -926,7 +928,9 @@ void LC_WidgetFactory::createMenus(QMenuBar* menu_bar)
     online_menu->addAction( online_widgets);
     online_menu->addAction( online_forum);
     online_menu->addAction( online_chat);
-    online_menu->addAction( online_release);
+    // The Store updates its own packages; it should not lead to other downloads.
+    if (!LC_StorePackage::runsFromStorePackage())
+        online_menu->addAction( online_release);
 
     help_menu->addSeparator();
 

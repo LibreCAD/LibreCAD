@@ -259,6 +259,7 @@ HEADERS += \
     lib/printing/lc_printing.h \
     actions/lc_actiondrawlinepolygon3.h \
     main/lc_application.h \
+    main/lc_storepackage.h \
     ui/generic/lc_flexlayout.h \
     ui/forms/lc_linefrompointtolineoptions.h \
     ui/forms/lc_linepointsoptions.h \
@@ -412,6 +413,7 @@ SOURCES += \
     lib/printing/lc_printing.cpp \
     actions/lc_actiondrawlinepolygon3.cpp \
     main/lc_application.cpp \
+    main/lc_storepackage.cpp \
     ui/forms/LC_DlgParabola.cpp \
     ui/generic/lc_flexlayout.cpp \
     ui/forms/lc_linefrompointtolineoptions.cpp \
@@ -735,7 +737,8 @@ SOURCES += actions/rs_actionblocksadd.cpp \
 
 # ################################################################################
 # UI
-HEADERS += ui/lc_actionfactory.h \
+HEADERS += ui/lc_icon.h \
+    ui/lc_actionfactory.h \
     ui/qg_actionhandler.h \
     ui/qg_blockwidget.h \
     ui/qg_colorbox.h \
@@ -841,7 +844,8 @@ HEADERS += ui/lc_actionfactory.h \
     ui/generic/textfileviewer.h \
     ui/lc_filedialogservice.h
 
-SOURCES += ui/lc_actionfactory.cpp \
+SOURCES += ui/lc_icon.cpp \
+    ui/lc_actionfactory.cpp \
     ui/qg_actionhandler.cpp \
     ui/qg_blockwidget.cpp \
     ui/qg_colorbox.cpp \

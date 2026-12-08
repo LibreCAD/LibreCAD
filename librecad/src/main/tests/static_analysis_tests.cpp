@@ -3,6 +3,7 @@
 // Copyright (C) 2026 Dongxu Li
 
 #include <memory>
+#include <utility>
 
 #include <QScopeGuard>
 #include <QtTest>
@@ -10,15 +11,27 @@
 
 #include "doc_plugin_interface.h"
 #include "dwgreader.h"
+#include "lc_actiondrawrectangle2points.h"
 #include "lc_actiondrawrectangle3points.h"
 #include "lc_actionmodifylinejoin.h"
 #include "lc_hyperbola.h"
+#include "lc_layertreemodel.h"
+#include "lc_layertreeview.h"
+#include "lc_layertreewidget.h"
+#include "lc_storepackage.h"
+#include "lc_widgetoptionsdialog.h"
 #include "picfile.h"
 #include "qc_applicationwindow.h"
+#include "qc_mdiwindow.h"
+#include "qg_actionhandler.h"
+#include "qg_commandedit.h"
+#include "qg_commandwidget.h"
 #include "qg_dlghatch.h"
 #include "qg_dlgoptionsdrawing.h"
+#include "qg_layerwidget.h"
 #include "rs_block.h"
 #include "rs_circle.h"
+#include "rs_coordinateevent.h"
 #include "rs_commands.h"
 #include "rs_creation.h"
 #include "rs_debug.h"
@@ -136,12 +149,91 @@ private:
     const QStringList saved;
 };
 
+// A new drawing in the application window, and its command line to type into.  The drawing is
+// closed without asking to save it.
+class CommandLineDrawing {
+public:
+    CommandLineDrawing()
+        : window(QC_ApplicationWindow::getAppWindow().get())
+        , drawing(window->slotFileNew())
+        , commands(window->findChild<QG_CommandWidget*>())
+        , handler(window->findChild<QG_ActionHandler*>())
+    {}
+    ~CommandLineDrawing()
+    {
+        if (drawing != nullptr) {
+            graphic()->setModified(false);
+        }
+        window->slotFileCloseAll();
+    }
+
+    bool ready() const { return drawing != nullptr && commands != nullptr && handler != nullptr; }
+    RS_Graphic* graphic() const { return drawing->getGraphic(); }
+
+    // typed and entered, as at the keyboard
+    void type(const char* text)
+    {
+        commands->leCommand->clear();
+        QTest::keyClicks(commands->leCommand, text);
+        QTest::keyClick(commands->leCommand, Qt::Key_Return);
+    }
+
+    RS_Vector relativeZero() const { return graphic()->getGraphicView()->getRelativeZero(); }
+
+    // the lower left and the upper right corner of what is drawn
+    std::pair<RS_Vector, RS_Vector> bounds() const
+    {
+        graphic()->calculateBorders();
+        return {graphic()->getMin(), graphic()->getMax()};
+    }
+
+    QC_ApplicationWindow* const window;
+    QC_MDIWindow* const drawing;
+    QG_CommandWidget* const commands;
+    QG_ActionHandler* const handler;
+};
+
 } // namespace
 
 class LC_StaticAnalysisTests : public QObject {
     Q_OBJECT
 
     QTemporaryDir directory;
+
+    // Widget Options is modal: the dialog is changed from a timer, then OK or Cancel is pressed.
+    template <typename Change>
+    void widgetOptions(const Change& change, const bool ok = true)
+    {
+        QTimer answer;
+        connect(&answer, &QTimer::timeout, [&] {
+            for (QWidget* widget : QApplication::topLevelWidgets()) {
+                auto* dialog = qobject_cast<LC_WidgetOptionsDialog*>(widget);
+                if (dialog == nullptr || !dialog->isVisible()) continue;
+                answer.stop();
+                change(dialog);
+                if (ok) dialog->accept();
+                else dialog->reject();
+            }
+        });
+        answer.start(10);
+        QC_ApplicationWindow::getAppWindow()->widgetOptionsDialog();
+    }
+
+    QString writeStyleSheet(const QString& name, const QByteArray& content)
+    {
+        const QString file = directory.filePath(name);
+        QFile sheet(file);
+        if (!sheet.open(QIODevice::WriteOnly) || sheet.write(content) != content.size()) return QString();
+        return file;
+    }
+
+    static void clearStyleSheetSettings()
+    {
+        QSettings settings;
+        settings.remove("Widgets/StyleSheet");
+        settings.remove("Widgets/AllowStyleSheet");
+        qApp->setStyleSheet(QString());
+    }
 
 private slots:
     void initTestCase()
@@ -214,6 +306,19 @@ private slots:
 
         QVERIFY(writeAlias("gl\tgapline\n"));
         lineGapCommands();
+    }
+
+    // Only a copy the Microsoft Store installed leaves out Help > Online > Release
+    // Information, the GitHub releases page: the Store updates it.  This process has no
+    // package identity, so it keeps the item.
+    void onlineMenuKeepsReleasesOutsideTheStore()
+    {
+        QVERIFY(!LC_StorePackage::runsFromStorePackage());
+        const auto* menu = QC_ApplicationWindow::getAppWindow()->findChild<QMenu*>("online_menu");
+        QVERIFY(menu != nullptr);
+        QStringList items;
+        for (const QAction* action : menu->actions()) items << action->text();
+        QVERIFY2(items.contains("&Release Information"), qPrintable(items.join(", ")));
     }
 
     void hyperbolaIntersections_data()
@@ -738,6 +843,36 @@ private slots:
         }
     }
 
+    // Issue #3196: going back from "Select part of first line that should remain
+    // after trim" ran init(), which forgot line 1, and the next mouse move
+    // highlighted it: a null pointer.
+    void lineJoinBackKeepsFirstLine()
+    {
+        RS_Graphic graphic;
+        graphic.newDoc();
+        graphic.addEntity(new RS_Line(&graphic, RS_LineData({0, 0}, {100, 0})));
+        graphic.addEntity(new RS_Line(&graphic, RS_LineData({50, 20}, {50, 60})));
+        RS_StaticGraphicView view(200, 200, nullptr);
+        view.setContainer(&graphic);
+        LineJoinAction action(graphic, view);
+        action.init(LineJoinAction::SetLine1);
+        auto send = [&view, &action](QEvent::Type type, Qt::MouseButton button, const RS_Vector& point) {
+            const RS_Vector position = view.toGui(point);
+            QMouseEvent event(type, QPointF(position.x, position.y), button, Qt::NoButton, Qt::NoModifier);
+            if (type == QEvent::MouseMove) action.mouseMoveEvent(&event);
+            else action.mouseReleaseEvent(&event);
+        };
+        send(QEvent::MouseButtonRelease, Qt::LeftButton, {30, 0});
+        send(QEvent::MouseButtonRelease, Qt::LeftButton, {50, 40});
+        QCOMPARE(action.getStatus(), int(LineJoinAction::ResolveFirstLineTrim));
+        send(QEvent::MouseButtonRelease, Qt::RightButton, {50, 40});
+        QCOMPARE(action.getStatus(), int(LineJoinAction::SetLine2));
+        send(QEvent::MouseMove, Qt::NoButton, {80, 30});
+        // line 1 is still chosen
+        send(QEvent::MouseButtonRelease, Qt::LeftButton, {50, 40});
+        QCOMPARE(action.getStatus(), int(LineJoinAction::ResolveFirstLineTrim));
+    }
+
     void dwgSectionDefaults()
     {
         dwgSectionInfo section;
@@ -828,6 +963,168 @@ private slots:
         }
     }
 
+    // Issue #2297: "Style Sheet" is a checkbox like "Style", on unless saved off (a profile
+    // from before the checkbox has its sheet applied). Widget Options showed the saved path
+    // only if its file existed, so for a drive that is not mounted OK saved an empty one.
+    void widgetOptionsShowSavedStyleSheet()
+    {
+        const auto restore = qScopeGuard(&clearStyleSheetSettings);
+        const QString missing = directory.filePath("not mounted/missing.qss");
+        QSettings settings;
+        settings.setValue("Widgets/StyleSheet", missing);
+        widgetOptions([&](LC_WidgetOptionsDialog* dialog) {
+            QCOMPARE(dialog->stylesheet_field->text(), missing);
+            QVERIFY(dialog->stylesheet_checkbox->isChecked());
+        });
+        QCOMPARE(settings.value("Widgets/StyleSheet").toString(), missing);
+        QVERIFY(settings.value("Widgets/AllowStyleSheet").toBool());
+
+        settings.setValue("Widgets/AllowStyleSheet", 0);
+        widgetOptions([&](LC_WidgetOptionsDialog* dialog) {
+            QCOMPARE(dialog->stylesheet_field->text(), missing);
+            QVERIFY(!dialog->stylesheet_checkbox->isChecked());
+        });
+        QCOMPARE(settings.value("Widgets/StyleSheet").toString(), missing);
+        QVERIFY(!settings.value("Widgets/AllowStyleSheet").toBool());
+
+        // nothing saved is on too, so a path typed in is applied as before
+        settings.remove("Widgets/StyleSheet");
+        settings.remove("Widgets/AllowStyleSheet");
+        widgetOptions([](LC_WidgetOptionsDialog* dialog) {
+            QVERIFY(dialog->stylesheet_field->text().isEmpty());
+            QVERIFY(dialog->stylesheet_checkbox->isChecked());
+        }, false);
+    }
+
+    // Unticking removes the sheet at once and keeps the path, Ctrl+T does not bring it
+    // back, ticking applies it again, Cancel changes nothing, and the folder button
+    // ticks the box with the file it picked.
+    void widgetOptionsSwitchStyleSheet()
+    {
+        const auto restore = qScopeGuard(&clearStyleSheetSettings);
+        const QByteArray content = "QToolTip { color: red; }";
+        const QString sheet = writeStyleSheet("widget.qss", content);
+        QVERIFY(!sheet.isEmpty());
+        QSettings settings;
+        settings.setValue("Widgets/StyleSheet", sheet);
+        widgetOptions([](LC_WidgetOptionsDialog*) {});
+        QCOMPARE(qApp->styleSheet(), QString::fromLatin1(content));
+
+        widgetOptions([](LC_WidgetOptionsDialog* dialog) { dialog->stylesheet_checkbox->setChecked(false); });
+        QVERIFY(qApp->styleSheet().isEmpty());
+        QCOMPARE(settings.value("Widgets/StyleSheet").toString(), sheet);
+        QVERIFY(!settings.value("Widgets/AllowStyleSheet").toBool());
+        QC_ApplicationWindow::getAppWindow()->reloadStyleSheet();
+        QVERIFY(qApp->styleSheet().isEmpty());
+
+        widgetOptions([](LC_WidgetOptionsDialog* dialog) { dialog->stylesheet_checkbox->setChecked(true); }, false);
+        QVERIFY(qApp->styleSheet().isEmpty());
+        widgetOptions([](LC_WidgetOptionsDialog* dialog) { dialog->stylesheet_checkbox->setChecked(true); });
+        QCOMPARE(qApp->styleSheet(), QString::fromLatin1(content));
+
+        // CTest runs this target with QT_QPA_PLATFORM=offscreen, so the picker is a
+        // QWidget dialog that the timer can drive.
+        widgetOptions([&](LC_WidgetOptionsDialog* dialog) {
+            dialog->stylesheet_checkbox->setChecked(false);
+            dialog->stylesheet_field->clear();
+            // selectFile() leaves the name alone while the field has the focus, so type it;
+            // a dialog that does not accept it is rejected instead of hanging the test.
+            int attempts = 0;
+            QTimer pick;
+            connect(&pick, &QTimer::timeout, [&] {
+                for (QWidget* widget : QApplication::topLevelWidgets()) {
+                    auto* files = qobject_cast<QFileDialog*>(widget);
+                    if (files == nullptr || !files->isVisible()) continue;
+                    if (auto* name = files->findChild<QLineEdit*>("fileNameEdit")) name->setText(sheet);
+                    if (++attempts < 100) static_cast<QDialog*>(files)->accept();
+                    else files->reject();
+                }
+            });
+            pick.start(10);
+            dialog->stylesheet_button->click();
+            QVERIFY(dialog->stylesheet_checkbox->isChecked());
+            QCOMPARE(QDir::fromNativeSeparators(dialog->stylesheet_field->text()), sheet);
+        });
+    }
+
+    // At start-up the sheet is applied if its box is ticked or was never saved.
+    void startupStyleSheet_data()
+    {
+        QTest::addColumn<bool>("saved");
+        QTest::addColumn<QVariant>("allow");
+        QTest::addColumn<bool>("applied");
+        QTest::newRow("path, flag never saved") << true << QVariant() << true;
+        QTest::newRow("path, flag on") << true << QVariant(1) << true;
+        QTest::newRow("path, flag off") << true << QVariant(0) << false;
+        QTest::newRow("nothing saved") << false << QVariant() << false;
+    }
+
+    void startupStyleSheet()
+    {
+        QFETCH(bool, saved);
+        QFETCH(QVariant, allow);
+        QFETCH(bool, applied);
+        const auto restore = qScopeGuard(&clearStyleSheetSettings);
+        const QByteArray content = "QToolTip { color: blue; }";
+        const QString sheet = writeStyleSheet("startup.qss", content);
+        QVERIFY(!sheet.isEmpty());
+        QSettings settings;
+        if (saved) settings.setValue("Widgets/StyleSheet", sheet);
+        if (allow.isValid()) settings.setValue("Widgets/AllowStyleSheet", allow);
+        const bool disabled = allow.isValid() && !allow.toBool();
+        if (disabled)
+        {
+            // Reinitialize after a sheet was loaded to make sure disabling it clears both
+            // the application sheet and the path used by Ctrl+T.
+            qApp->setStyleSheet(QString());
+            settings.setValue("Widgets/AllowStyleSheet", 1);
+            QC_ApplicationWindow::getAppWindow()->initSettings();
+            QCOMPARE(qApp->styleSheet(), QString::fromLatin1(content));
+            settings.setValue("Widgets/AllowStyleSheet", 0);
+        }
+        else
+            qApp->setStyleSheet(QString());
+
+        QC_ApplicationWindow::getAppWindow()->initSettings();
+        QCOMPARE(qApp->styleSheet(), applied ? QString::fromLatin1(content) : QString());
+        if (disabled)
+        {
+            QC_ApplicationWindow::getAppWindow()->reloadStyleSheet();
+            QVERIFY(qApp->styleSheet().isEmpty());
+        }
+    }
+
+    // Help > License shows the licences of the bundled fonts beside the GPLv2: the GPLv3 of
+    // WenQuanYi Micro Hei and the OFL of Noto Sans SC/TC.  The dialog is modal, so it is
+    // read from a timer, and closed after five seconds whatever it shows.
+    void licenseWindowListsBundledLicences()
+    {
+        QStringList names;
+        QStringList empty;
+        int ticks = 0;
+        QTimer answer;
+        connect(&answer, &QTimer::timeout, [&] {
+            ++ticks;
+            for (QWidget* widget : QApplication::topLevelWidgets()) {
+                auto* dialog = qobject_cast<QDialog*>(widget);
+                if (dialog == nullptr || !dialog->isVisible()) continue;
+                const auto* list = dialog->findChild<QListWidget*>("list");
+                if (list == nullptr && ticks < 500) continue;
+                answer.stop();
+                for (int i = 0; list != nullptr && i < list->count(); ++i) {
+                    names << list->item(i)->text();
+                    if (list->item(i)->whatsThis().trimmed().isEmpty()) empty << list->item(i)->text();
+                }
+                dialog->reject();
+                return;
+            }
+        });
+        answer.start(10);
+        QC_ApplicationWindow::getAppWindow()->invokeLicenseWindow();
+        QCOMPARE(names, QStringList({"readme", "GPLv2", "GPLv3", "OFL (Noto Sans SC/TC)"}));
+        QVERIFY2(empty.isEmpty(), qPrintable("empty: " + empty.join(", ")));
+    }
+
     void picBoxFieldCount()
     {
         QFETCH(QByteArray, record);
@@ -855,6 +1152,384 @@ private slots:
         dismissMessage.start(10);
         dialog.processFile(&document);
         QCOMPARE(graphic.count(), lineCount);
+    }
+    // Issue #3229: a hidden layer can be the current layer, and stays hidden.
+    // Since 2.2.1.6 clicking its name did nothing, and hiding the current
+    // layer made another one current.
+    void hiddenLayerCanBeCurrent()
+    {
+        RS_Graphic graphic;
+        graphic.newDoc();
+        auto* construction = new RS_Layer("Construction");
+        auto* walls = new RS_Layer("Walls");
+        graphic.addLayer(construction);
+        graphic.addLayer(walls);
+        graphic.toggleLayer(construction);
+        QVERIFY(construction->isFrozen());
+
+        graphic.activateLayer(construction);
+        QCOMPARE(graphic.getActiveLayer(), construction);
+        QVERIFY(construction->isFrozen());
+
+        // what is drawn is hidden with the layer, and goes to it
+        auto* line = new RS_Line(&graphic, RS_LineData({0, 0}, {10, 0}));
+        line->setLayerToActive();
+        graphic.addEntity(line);
+        QCOMPARE(line->getLayer(), construction);
+        QVERIFY(!line->isVisible());
+    }
+
+    void hidingTheCurrentLayerKeepsItCurrent()
+    {
+        RS_Graphic graphic;
+        graphic.newDoc();
+        RS_Layer* zero = graphic.findLayer("0");
+        auto* walls = new RS_Layer("Walls");
+        graphic.addLayer(walls);
+        graphic.activateLayer(walls);
+
+        // its eye icon
+        graphic.toggleLayer(walls);
+        QVERIFY(walls->isFrozen());
+        QCOMPARE(graphic.getActiveLayer(), walls);
+        graphic.toggleLayer(walls);
+        QVERIFY(!walls->isFrozen());
+
+        // editing it
+        RS_Layer edited(*walls);
+        edited.freeze(true);
+        graphic.editLayer(walls, edited);
+        QVERIFY(walls->isFrozen());
+        QCOMPARE(graphic.getActiveLayer(), walls);
+        graphic.toggleLayer(walls);
+
+        // "Hide all layers except current" leaves it shown
+        graphic.freezeAllLayers(true);
+        QVERIFY(!walls->isFrozen());
+        QVERIFY(zero->isFrozen());
+        QCOMPARE(graphic.getActiveLayer(), walls);
+
+        // a hidden layer clicked in the list becomes current, hidden
+        graphic.activateLayer(zero);
+        QCOMPARE(graphic.getActiveLayer(), zero);
+        QVERIFY(zero->isFrozen());
+        QVERIFY(!walls->isFrozen());
+    }
+
+    // Only the removal of the current layer picks another one: a layer that is
+    // shown first.
+    void removedCurrentLayerFallsBackToShownLayer()
+    {
+        RS_Graphic graphic;
+        graphic.newDoc();
+        RS_Layer* zero = graphic.findLayer("0");
+        auto* doors = new RS_Layer("Doors");
+        auto* walls = new RS_Layer("Walls");
+        graphic.addLayer(doors);
+        graphic.addLayer(walls);
+        zero->freeze(true);
+        doors->freeze(true);
+        graphic.activateLayer(walls);
+        graphic.removeLayer(walls);
+        // the first layers are hidden, none is shown: the first one, still hidden
+        QCOMPARE(graphic.getActiveLayer(), zero);
+        QVERIFY(zero->isFrozen());
+
+        auto* roof = new RS_Layer("Roof");
+        graphic.addLayer(roof);
+        graphic.activateLayer(doors);
+        graphic.removeLayer(doors);
+        QCOMPARE(graphic.getActiveLayer(), roof);
+        QVERIFY(!roof->isFrozen());
+    }
+
+    // The current layer a drawing was saved with is current when it opens, also
+    // when it is hidden.
+    void hiddenCurrentLayerSurvivesDxfRoundTrip()
+    {
+        QTemporaryDir directory;
+        QVERIFY(directory.isValid());
+        RS_Graphic source;
+        source.newDoc();
+        auto* construction = new RS_Layer("Construction");
+        source.addLayer(construction);
+        source.activateLayer(construction);
+        source.toggleLayer(construction);
+        QVERIFY(construction->isFrozen());
+        const QString path = directory.filePath("hidden-current.dxf");
+        QVERIFY(RS_FileIO::instance()->fileExport(source, path, RS2::FormatDXFRW));
+
+        RS_Graphic result;
+        QVERIFY(result.open(path, RS2::FormatDXFRW));
+        RS_Layer* restored = result.findLayer("Construction");
+        QVERIFY(restored != nullptr);
+        QVERIFY(restored->isFrozen());
+        QCOMPARE(result.getActiveLayer(), restored);
+    }
+
+    // Clicking the name of a hidden layer in the Layer Tree makes it current.
+    void layerTreeActivatesHiddenLayer()
+    {
+        RS_Graphic graphic;
+        graphic.newDoc();
+        RS_Layer* zero = graphic.findLayer("0");
+        auto* walls = new RS_Layer("Walls");
+        graphic.addLayer(walls);
+        graphic.activateLayer(zero);
+        walls->freeze(true);
+        RS_StaticGraphicView view(100, 100, nullptr);
+        view.setContainer(&graphic);
+        LC_LayerTreeWidget tree(nullptr, nullptr);
+        tree.setLayerList(graphic.getLayerList());
+        tree.set_view(&view);
+        tree.set_document(&graphic);
+        auto* treeView = tree.findChild<LC_LayerTreeView*>();
+        QVERIFY(treeView != nullptr);
+        QAbstractItemModel* model = treeView->model();
+        QModelIndex wallsIndex;
+        for (int row = 0; row < model->rowCount(); ++row) {
+            const QModelIndex index = model->index(row, LC_LayerTreeModel::NAME);
+            if (index.data().toString() == "Walls")
+                wallsIndex = index;
+        }
+        QVERIFY(wallsIndex.isValid());
+        tree.slotTreeClicked(wallsIndex);
+        QCOMPARE(graphic.getActiveLayer(), walls);
+        QVERIFY(walls->isFrozen());
+    }
+
+    // Issue #3319: layer rows can be light even under a dark application
+    // palette; selected rows use the view's separate highlight background.
+    void layerTreeIconContrastFollowsRowAndSelection()
+    {
+        RS_Graphic graphic;
+        graphic.newDoc();
+        RS_Layer* zero = graphic.findLayer("0");
+        QVERIFY(zero != nullptr);
+        graphic.addLayer(new RS_Layer("Walls"));
+        graphic.addLayer(new RS_Layer("Group-Child"));
+        graphic.activateLayer(zero);
+
+        QWidget parent;
+        QTreeView view(&parent);
+        LC_LayerTreeModelOptions options;
+        options.activeLayerBgColor = Qt::white;
+        options.virtualLayerBgColor = Qt::white;
+        LC_LayerTreeModel model(&parent, &options);
+        view.setModel(&model);
+        model.setLayerList(graphic.getLayerList());
+
+        QPalette palette = view.palette();
+        for (QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive, QPalette::Disabled}) {
+            palette.setColor(group, QPalette::Base, Qt::black);
+            palette.setColor(group, QPalette::Highlight, Qt::black);
+        }
+        view.setPalette(palette);
+
+        QModelIndex active, normal, virtualRow;
+        for (int row = 0; row < model.rowCount(QModelIndex()); ++row) {
+            const QModelIndex name = model.index(row, LC_LayerTreeModel::NAME, QModelIndex());
+            if (name.data().toString() == "0") active = name;
+            if (name.data().toString() == "Walls") normal = name;
+            if (name.data().toString() == "Group") virtualRow = name;
+        }
+        QVERIFY(active.isValid());
+        QVERIFY(normal.isValid());
+        QVERIFY(virtualRow.isValid());
+
+        const auto iconFor = [&model](const QModelIndex& row, int column) {
+            const QModelIndex index = model.index(row.row(), column, row.parent());
+            return qvariant_cast<QIcon>(index.data(Qt::DecorationRole));
+        };
+        const QSize size(48, 48);
+        const auto render = [&size](const QIcon& icon, QIcon::Mode mode = QIcon::Normal) {
+            return icon.pixmap(size, mode).toImage();
+        };
+        const QImage visibleLight = render(QIcon(":/icons/visible.svg"));
+        const QImage visibleDark = render(QIcon(":/icons/dark/visible.svg"));
+        QVERIFY(!visibleLight.isNull());
+        QVERIFY(visibleLight != visibleDark);
+        QCOMPARE(render(iconFor(active, LC_LayerTreeModel::VISIBLE)), visibleLight);
+        QCOMPARE(render(iconFor(normal, LC_LayerTreeModel::VISIBLE)), visibleDark);
+        QCOMPARE(render(iconFor(virtualRow, LC_LayerTreeModel::EMPTY)),
+                 render(QIcon(":/icons/copy.svg")));
+        QCOMPARE(render(iconFor(active, LC_LayerTreeModel::VISIBLE), QIcon::Selected), visibleDark);
+
+        // A light selection and a dark active-row setting must select the
+        // corresponding assets independently of one another.
+        for (QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive, QPalette::Disabled})
+            palette.setColor(group, QPalette::Highlight, Qt::white);
+        view.setPalette(palette);
+        options.activeLayerBgColor = Qt::black;
+        QCOMPARE(render(iconFor(active, LC_LayerTreeModel::VISIBLE)), visibleDark);
+        QCOMPARE(render(iconFor(active, LC_LayerTreeModel::VISIBLE), QIcon::Selected), visibleLight);
+    }
+
+    // A layer added hidden, as a paste or a library insert brings one in, does
+    // not become current: what is pasted goes to the current layer, and would
+    // not be seen. A layer added shown becomes current, as before.
+    void addedHiddenLayerIsNotMadeCurrent()
+    {
+        RS_Graphic graphic;
+        graphic.newDoc();
+        RS_Layer* zero = graphic.findLayer("0");
+        QG_LayerWidget widget(nullptr, nullptr);
+        widget.setLayerList(graphic.getLayerList(), false);
+        graphic.addLayerListListener(&widget);
+        auto* hidden = new RS_Layer("Hidden");
+        hidden->freeze(true);
+        graphic.addLayer(hidden);
+        QCOMPARE(graphic.getActiveLayer(), zero);
+        auto* shown = new RS_Layer("Shown");
+        graphic.addLayer(shown);
+        QCOMPARE(graphic.getActiveLayer(), shown);
+        graphic.removeLayerListListener(&widget);
+    }
+
+    // Issue #3228: "Hide all layers" now says "except current". With the Layer List filtered, the
+    // current layer was still hidden and a layer the filter left visible was
+    // made current instead.
+    void hideAllLayersKeepsCurrent_data()
+    {
+        QTest::addColumn<bool>("filtered");
+        QTest::newRow("every layer listed") << false;
+        QTest::newRow("list filtered to Wall*") << true;
+    }
+
+    void hideAllLayersKeepsCurrent()
+    {
+        QFETCH(bool, filtered);
+        RS_Graphic graphic;
+        graphic.newDoc();
+        RS_Layer* zero = graphic.findLayer("0");
+        QVERIFY(zero != nullptr);
+        auto* doors = new RS_Layer("Doors");
+        auto* wall1 = new RS_Layer("Wall1");
+        auto* wall2 = new RS_Layer("Wall2");
+        for (RS_Layer* layer : {doors, wall1, wall2})
+            graphic.addLayer(layer);
+        graphic.activateLayer(wall1);
+        QCOMPARE(graphic.getActiveLayer(), wall1);
+        if (filtered) {
+            zero->visibleInLayerList(false);
+            doors->visibleInLayerList(false);
+        }
+
+        graphic.freezeAllLayers(true);
+        QCOMPARE(graphic.getActiveLayer(), wall1);
+        QVERIFY(!wall1->isFrozen());
+        QVERIFY(wall2->isFrozen());
+        // a layer the filter does not list is left as it is
+        QCOMPARE(doors->isFrozen(), !filtered);
+        QCOMPARE(zero->isFrozen(), !filtered);
+
+        graphic.freezeAllLayers(false);
+        for (const RS_Layer* layer : {zero, doors, wall1, wall2})
+            QVERIFY(!layer->isFrozen());
+        QCOMPARE(graphic.getActiveLayer(), wall1);
+    }
+
+    // The same in the Layer Tree, whose filter either highlights the matching
+    // layers or shows only those.
+    void hideAllLayersInTreeKeepsCurrent_data()
+    {
+        QTest::addColumn<QString>("filter");
+        QTest::addColumn<bool>("highlight");
+        QTest::newRow("no filter") << QString() << true;
+        QTest::newRow("highlighting Wall") << QString("Wall") << true;
+        QTest::newRow("showing Wall only") << QString("Wall") << false;
+    }
+
+    void hideAllLayersInTreeKeepsCurrent()
+    {
+        QFETCH(QString, filter);
+        QFETCH(bool, highlight);
+        RS_Graphic graphic;
+        graphic.newDoc();
+        RS_Layer* zero = graphic.findLayer("0");
+        QVERIFY(zero != nullptr);
+        auto* doors = new RS_Layer("Doors");
+        auto* wall1 = new RS_Layer("Wall1");
+        auto* wall2 = new RS_Layer("Wall2");
+        for (RS_Layer* layer : {doors, wall1, wall2})
+            graphic.addLayer(layer);
+        graphic.activateLayer(wall1);
+        RS_StaticGraphicView view(100, 100, nullptr);
+        view.setContainer(&graphic);
+        LC_LayerTreeWidget tree(nullptr, nullptr);
+        tree.setLayerList(graphic.getLayerList());
+        tree.set_view(&view);
+        tree.set_document(&graphic);
+        auto* filterEdit = tree.findChild<QLineEdit*>();
+        QCheckBox* highlightMode = nullptr;
+        for (QCheckBox* box : tree.findChildren<QCheckBox*>()) {
+            if (box->text() == "Highlight Mode")
+                highlightMode = box;
+        }
+        QVERIFY(filterEdit != nullptr);
+        QVERIFY(highlightMode != nullptr);
+        if (highlightMode->isChecked() != highlight)
+            highlightMode->click();
+        filterEdit->setText(filter);
+
+        tree.hideAllLayers();
+        QCOMPARE(graphic.getActiveLayer(), wall1);
+        QVERIFY(!wall1->isFrozen());
+        QVERIFY(wall2->isFrozen());
+        // a layer the filter takes out of the tree is left as it is
+        const bool listed = highlight || filter.isEmpty();
+        QCOMPARE(doors->isFrozen(), listed);
+        QCOMPARE(zero->isFrozen(), listed);
+    }
+
+    // Issue #3302: a point typed into the command line answers "Specify first corner" of
+    // Rectangle (2 points), and the relative point after it completes the rectangle.  The tool
+    // read 10,10 as the number 10 and left the point unanswered.
+    void rectangleTakesTypedPointsFromTheCommandLine()
+    {
+        CommandLineDrawing cad;
+        QVERIFY(cad.ready());
+        auto* rectangle = dynamic_cast<LC_ActionDrawRectangle2Points*>(
+            cad.handler->setCurrentAction(RS2::ActionDrawRectangle2Points));
+        QVERIFY(rectangle != nullptr);
+        QCOMPARE(rectangle->getStatus(), int(LC_ActionDrawRectangle2Points::SetPoint1));
+
+        cad.type("10,10");
+        QCOMPARE(rectangle->getStatus(), int(LC_ActionDrawRectangle2Points::SetPoint2));
+        // the next @x,y is measured from the corner, as after a click
+        QCOMPARE(cad.relativeZero().x, 10.);
+        QCOMPARE(cad.relativeZero().y, 10.);
+        QVERIFY(!cad.commands->teHistory->toPlainText().contains("Unknown command"));
+
+        cad.type("@100,50");
+        QVERIFY(cad.graphic()->count() > 0);
+        const auto [low, high] = cad.bounds();
+        QCOMPARE(low.x, 10.);
+        QCOMPARE(low.y, 10.);
+        QCOMPARE(high.x, 110.);
+        QCOMPARE(high.y, 60.);
+    }
+
+    // The size of a rectangle is a point too: 100,50 was read as the number 50, and dropped.
+    void rectangleTakesTypedSizeFromTheCommandLine()
+    {
+        CommandLineDrawing cad;
+        QVERIFY(cad.ready());
+        auto* rectangle = dynamic_cast<LC_ActionDrawRectangle2Points*>(
+            cad.handler->setCurrentAction(RS2::ActionDrawRectangle2Points));
+        QVERIFY(rectangle != nullptr);
+
+        RS_CoordinateEvent corner(RS_Vector(10., 10.)); // what a click on the first corner sends
+        rectangle->coordinateEvent(&corner);
+        cad.type("size");
+        QCOMPARE(rectangle->getStatus(), int(LC_ActionDrawRectangle2Points::SetSize));
+        cad.type("100,50");
+        QVERIFY(cad.graphic()->count() > 0);
+        const auto [low, high] = cad.bounds();
+        QCOMPARE(low.x, 10.);
+        QCOMPARE(low.y, 10.);
+        QCOMPARE(high.x, 110.);
+        QCOMPARE(high.y, 60.);
     }
 };
 

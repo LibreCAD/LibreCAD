@@ -63,18 +63,6 @@ Ok to accept and start alignment.</source>
 Oké om te accepteren en te beginnen met uitlijnen.</translation>
     </message>
     <message>
-        <source>If &apos;Keep original objects&apos; is checked,
-Align will copy rather than move the selected objects.
-If &apos;Specify base points first&apos; is checked,
-Align will prompt for the alignment points in the order
-first base, second base, first target, second target.</source>
-        <translation type="vanished">Als &apos;Originele objecten behouden&apos; is aangevinkt,
-Uitlijnen zal eerder kopiëren dan de geselecteerde objecten verplaatsen.
-Als &apos;Selecteer de basispunten eerst&apos; wordt gecontroleerd,
-Uitlijnen zal vragen naar de uitlijnpunten in de volgorde
-Eerste honk, tweede honk, eerste doel, tweede doel.</translation>
-    </message>
-    <message>
         <location filename="../align/align.cpp" line="81"/>
         <source>first base point:</source>
         <translation>Eerste basis punt:</translation>
@@ -165,7 +153,7 @@ eerst basispunt, tweede basispunt, eerste doelpunt, tweede doelpunt.</translatio
     <message>
         <location filename="../list/list.cpp" line="80"/>
         <source>Line type</source>
-        <translation>Lijn type</translation>
+        <translation>Lijntype</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="81"/>
@@ -230,7 +218,7 @@ eerst basispunt, tweede basispunt, eerste doelpunt, tweede doelpunt.</translatio
         <location filename="../list/list.cpp" line="135"/>
         <location filename="../list/list.cpp" line="145"/>
         <source>center point</source>
-        <translation>center punt</translation>
+        <translation>middelpunt</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="125"/>
@@ -690,7 +678,7 @@ eerst basispunt, tweede basispunt, eerste doelpunt, tweede doelpunt.</translatio
     <message>
         <location filename="../divide/divide.cpp" line="463"/>
         <source>Line type</source>
-        <translation>Regeltype</translation>
+        <translation>Lijntype</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="465"/>
@@ -715,7 +703,7 @@ eerst basispunt, tweede basispunt, eerste doelpunt, tweede doelpunt.</translatio
     <message>
         <location filename="../divide/divide.cpp" line="482"/>
         <source>to point</source>
-        <translation>om te wijzen</translation>
+        <translation>naar punt</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="487"/>
@@ -852,12 +840,12 @@ eerst basispunt, tweede basispunt, eerste doelpunt, tweede doelpunt.</translatio
     <message>
         <location filename="../divide/dividedlg.cpp" line="126"/>
         <source>Ticks - Off</source>
-        <translation>Ticks - uit</translation>
+        <translation>Markeringen - uit</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="134"/>
         <source>Breaks - Off</source>
-        <translation>Breaks - off</translation>
+        <translation>Onderbrekingen - uit</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="179"/>
@@ -882,12 +870,12 @@ tegen de klok in.</translation>
     <message>
         <location filename="../divide/dividedlg.cpp" line="246"/>
         <source>&lt;i&gt;&quot;New&quot;&lt;/i&gt;&lt;br&gt;Enter name&lt;br&gt;for a new layer&lt;br&gt;(if required?) to&lt;br&gt;draw ticks on.</source>
-        <translation>&lt;i&gt;&quot;Nieuw&quot;&lt;/i&gt;&lt;br&gt;Enternaam&lt;br&gt;voor een nieuwe laag&lt;br&gt;(indien nodig?) naar &lt;br&gt;draw ticks on.</translation>
+        <translation>&lt;i&gt;&quot;Nieuw&quot;&lt;/i&gt;&lt;br&gt;Voer een naam in&lt;br&gt;voor een nieuwe laag&lt;br&gt;(indien nodig?) om&lt;br&gt;markeringen op te tekenen.</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="252"/>
         <source>Ticks</source>
-        <translation>Ticks</translation>
+        <translation>Markeringen</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="258"/>
@@ -993,7 +981,7 @@ tegen de klok in.</translation>
     <message>
         <location filename="../gear/gear.cpp" line="126"/>
         <source>Draw pitch circle?</source>
-        <translation>Pitch Cirkel tekenen?</translation>
+        <translation>Steekcirkel tekenen?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="127"/>
@@ -1238,13 +1226,13 @@ Gebruik t of x in je vergelijking als variabele/parameter.</translation>
         <location filename="../plotequation/plotdialog.cpp" line="59"/>
         <source>Line Segments</source>
         <comment>Plot Equation to generate RS_Line segments</comment>
-        <translation>Regelsegmenten</translation>
+        <translation>Lijnsegmenten</translation>
     </message>
     <message>
         <location filename="../plotequation/plotdialog.cpp" line="60"/>
         <source>Polyline</source>
         <comment>Plot Equation to generate RS_Polyline</comment>
-        <translation>Polyline</translation>
+        <translation>Polylijn</translation>
     </message>
     <message>
         <location filename="../plotequation/plotdialog.cpp" line="61"/>

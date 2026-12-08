@@ -24,6 +24,7 @@
 **
 **********************************************************************/
 
+#include "lc_icon.h"
 #include <QColorDialog>
 #include <QMessageBox>
 
@@ -64,6 +65,10 @@ QG_DlgOptionsGeneral::QG_DlgOptionsGeneral(QWidget* parent, bool modal, Qt::Wind
 {
     setModal(modal);
     setupUi(this);
+    btPathLibrary->setIcon(LC_Icon::fromSvg(":/icons/open.svg"));
+    btTemplate->setIcon(LC_Icon::fromSvg(":/icons/open.svg"));
+    variablefile_button->setIcon(LC_Icon::fromSvg(":/icons/open.svg"));
+    fonts_button->setIcon(LC_Icon::fromSvg(":/icons/open.svg"));
     tabWidget->setCurrentIndex(current_tab);
     init();
     connect(variablefile_button, &QToolButton::clicked,

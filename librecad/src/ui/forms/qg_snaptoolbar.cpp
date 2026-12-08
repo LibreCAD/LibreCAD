@@ -26,6 +26,7 @@
 #include <QContextMenuEvent>
 #include <QToolBar>
 
+#include "lc_icon.h"
 #include "qg_snaptoolbar.h"
 #include "rs_settings.h"
 #include "qg_actionhandler.h"
@@ -42,55 +43,55 @@ QG_SnapToolBar::QG_SnapToolBar(QWidget* parent, QG_ActionHandler* ah, LC_ActionG
 
     auto action = new QAction(tr("Exclusive Snap Mode"), agm->snap_extras);
     action->setShortcut(QKeySequence(Qt::ALT | Qt::Key_X));
-    action->setIcon(QIcon(":/icons/exclusive.svg"));
+    action->setIcon(LC_Icon::fromSvg(":/icons/exclusive.svg"));
     action->setCheckable(true);
     connect(action, SIGNAL(toggled(bool)),
             agm, SLOT(toggleExclusiveSnapMode(bool)));
     action->setObjectName("ExclusiveSnapMode");
     addAction(action);
 
-    snapMiddleManual = new QAction(QIcon(":/icons/snap_middle_manual.svg"), tr("Snap Middle Manual"), agm->snap);
+    snapMiddleManual = new QAction(LC_Icon::fromSvg(":/icons/snap_middle_manual.svg"), tr("Snap Middle Manual"), agm->snap);
     snapMiddleManual->setObjectName("SnapMiddleManual");
     snapMiddleManual->setCheckable(true);
     connect(snapMiddleManual, &QAction::triggered, actionHandler, &QG_ActionHandler::slotSnapMiddleManual);
     this->addAction(snapMiddleManual);
 
-    snapFree = new QAction(QIcon(":/icons/snap_free.svg"), tr("Free Snap"), agm->snap_extras);
+    snapFree = new QAction(LC_Icon::fromSvg(":/icons/snap_free.svg"), tr("Free Snap"), agm->snap_extras);
     snapFree->setCheckable(true);
     snapFree->setObjectName("SnapFree");
     connect(snapFree, SIGNAL(triggered()), this, SLOT(actionTriggered()));
     this->addAction(snapFree);
-    snapGrid = new QAction(QIcon(":/icons/snap_grid.svg"), tr("Snap on grid"), agm->snap);
+    snapGrid = new QAction(LC_Icon::fromSvg(":/icons/snap_grid.svg"), tr("Snap on grid"), agm->snap);
     snapGrid->setObjectName("SnapGrid");
     snapGrid->setCheckable(true);
     connect(snapGrid, SIGNAL(triggered()), this, SLOT(actionTriggered()));
     this->addAction(snapGrid);
-    snapEnd = new QAction(QIcon(":/icons/snap_endpoints.svg"), tr("Snap on Endpoints"), agm->snap);
+    snapEnd = new QAction(LC_Icon::fromSvg(":/icons/snap_endpoints.svg"), tr("Snap on Endpoints"), agm->snap);
     snapEnd->setObjectName("SnapEnd");
     snapEnd->setCheckable(true);
     connect(snapEnd, SIGNAL(triggered()), this, SLOT(actionTriggered()));
     this->addAction(snapEnd);
-    snapOnEntity = new QAction(QIcon(":/icons/snap_entity.svg"), tr("Snap on Entity"), agm->snap);
+    snapOnEntity = new QAction(LC_Icon::fromSvg(":/icons/snap_entity.svg"), tr("Snap on Entity"), agm->snap);
     snapOnEntity->setObjectName("SnapEntity");
     snapOnEntity->setCheckable(true);
     connect(snapOnEntity, SIGNAL(triggered()), this, SLOT(actionTriggered()));
     this->addAction(snapOnEntity);
-    snapCenter = new QAction(QIcon(":/icons/snap_center.svg"), tr("Snap Center"), agm->snap);
+    snapCenter = new QAction(LC_Icon::fromSvg(":/icons/snap_center.svg"), tr("Snap Center"), agm->snap);
     snapCenter->setObjectName("SnapCenter");
     snapCenter->setCheckable(true);
     connect(snapCenter, SIGNAL(triggered()), this, SLOT(actionTriggered()));
     this->addAction(snapCenter);
-    snapMiddle = new QAction(QIcon(":/icons/snap_middle.svg"), tr("Snap Middle"), agm->snap);
+    snapMiddle = new QAction(LC_Icon::fromSvg(":/icons/snap_middle.svg"), tr("Snap Middle"), agm->snap);
     snapMiddle->setObjectName("SnapMiddle");
     snapMiddle->setCheckable(true);
     connect(snapMiddle, SIGNAL(triggered()), this, SLOT(actionTriggered()));
     this->addAction(snapMiddle);
-    snapDistance = new QAction(QIcon(":/icons/snap_distance.svg"), tr("Snap Distance"), agm->snap);
+    snapDistance = new QAction(LC_Icon::fromSvg(":/icons/snap_distance.svg"), tr("Snap Distance"), agm->snap);
     snapDistance->setObjectName("SnapDistance");
     snapDistance ->setCheckable(true);
     connect(snapDistance, SIGNAL(triggered()), this, SLOT(actionTriggered()));
     this->addAction(snapDistance);
-    snapIntersection = new QAction(QIcon(":/icons/snap_intersection.svg"), tr("Snap Intersection"), agm->snap);
+    snapIntersection = new QAction(LC_Icon::fromSvg(":/icons/snap_intersection.svg"), tr("Snap Intersection"), agm->snap);
     snapIntersection->setObjectName("SnapIntersection");
     snapIntersection->setCheckable(true);
     connect(snapIntersection, SIGNAL(triggered()), this, SLOT(actionTriggered()));
@@ -98,20 +99,20 @@ QG_SnapToolBar::QG_SnapToolBar(QWidget* parent, QG_ActionHandler* ah, LC_ActionG
 
     this->addSeparator();
 
-    restrictHorizontal = new QAction(QIcon(":/icons/restr_hor.svg"),
+    restrictHorizontal = new QAction(LC_Icon::fromSvg(":/icons/restr_hor.svg"),
                                      tr("Restrict Horizontal"), agm->restriction);
     restrictHorizontal->setObjectName("RestrictHorizontal");
     restrictHorizontal->setCheckable(true);
     connect(restrictHorizontal, SIGNAL(triggered()), this, SLOT(actionTriggered()));
     this->addAction(restrictHorizontal);
-    restrictVertical = new QAction(QIcon(":/icons/restr_ver.svg"),
+    restrictVertical = new QAction(LC_Icon::fromSvg(":/icons/restr_ver.svg"),
                                    tr("Restrict Vertical"), agm->restriction);
     restrictVertical->setObjectName("RestrictVertical");
     restrictVertical->setCheckable(true);
     connect(restrictVertical, SIGNAL(triggered()), this, SLOT(actionTriggered()));
     this->addAction(restrictVertical);
 
-    restrictOrthogonal = new QAction(QIcon(":/icons/restr_ortho.svg"),
+    restrictOrthogonal = new QAction(LC_Icon::fromSvg(":/icons/restr_ortho.svg"),
                                    tr("Restrict Orthogonal"), agm->restriction);
     restrictOrthogonal->setObjectName("RestrictOrthogonal");
     restrictOrthogonal->setCheckable(true);
@@ -119,7 +120,7 @@ QG_SnapToolBar::QG_SnapToolBar(QWidget* parent, QG_ActionHandler* ah, LC_ActionG
             SLOT(slotRestrictOrthogonal(bool)));
 	this->addAction(restrictOrthogonal);
 
-    restrictNothing = new QAction(QIcon(":/extui/restrictnothing.png"),
+    restrictNothing = new QAction(LC_Icon::fromResource(":/extui/restrictnothing.png"),
                                    tr("Restrict Nothing"), agm->restriction);
     restrictNothing->setObjectName("RestrictNothing");
     restrictNothing->setCheckable(true);
@@ -127,7 +128,7 @@ QG_SnapToolBar::QG_SnapToolBar(QWidget* parent, QG_ActionHandler* ah, LC_ActionG
             SLOT(slotRestrictNothing(bool)));
 
     this->addSeparator();
-    bRelZero = new QAction(QIcon(":/icons/set_rel_zero.svg"), tr("Set relative zero position"), agm->other);
+    bRelZero = new QAction(LC_Icon::fromSvg(":/icons/set_rel_zero.svg"), tr("Set relative zero position"), agm->other);
     bRelZero->setObjectName("SetRelativeZero");
     bRelZero->setCheckable(false);
     // used in the middle of other actions: keep the action in progress as the current one
@@ -135,7 +136,7 @@ QG_SnapToolBar::QG_SnapToolBar(QWidget* parent, QG_ActionHandler* ah, LC_ActionG
     connect(bRelZero, SIGNAL(triggered()), actionHandler, SLOT(slotSetRelativeZero()));
     //connect(bRelZero, SIGNAL(triggered()), this, SLOT(slotSetRelativeZero()));
     this->addAction(bRelZero);
-    bLockRelZero = new QAction(QIcon(":/icons/lock_rel_zero.svg"), tr("Lock relative zero position"), agm->other);
+    bLockRelZero = new QAction(LC_Icon::fromSvg(":/icons/lock_rel_zero.svg"), tr("Lock relative zero position"), agm->other);
     bLockRelZero->setObjectName("LockRelativeZero");
     bLockRelZero->setCheckable(true);
     // a toggle, not an action: its checked state must not depend on the current action (issue #2012)

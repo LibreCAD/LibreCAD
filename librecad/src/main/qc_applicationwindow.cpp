@@ -1592,8 +1592,17 @@ void QC_ApplicationWindow::initSettings()
     }
 
     QString sheet_path = settings.value("StyleSheet", "").toString();
-    if (loadStyleSheet(sheet_path))
-        style_sheet_path = sheet_path;
+    // on unless switched off, so a style sheet saved before the checkbox existed stays applied
+    if (settings.value("AllowStyleSheet", true).toBool())
+    {
+        if (loadStyleSheet(sheet_path))
+            style_sheet_path = sheet_path;
+    }
+    else
+    {
+        qApp->setStyleSheet(QString());
+        style_sheet_path.clear();
+    }
     settings.endGroup();
 
     a_map["ViewDraft"]->setChecked(settings.value("Appearance/DraftMode", 0).toBool());
@@ -4082,9 +4091,8 @@ void QC_ApplicationWindow::widgetOptionsDialog()
         }
     }
 
-    QString sheet_path = settings.value("StyleSheet", "").toString();
-    if (!sheet_path.isEmpty() && QFile::exists(sheet_path))
-        dlg.stylesheet_field->setText(sheet_path);
+    dlg.stylesheet_field->setText(settings.value("StyleSheet", "").toString());
+    dlg.stylesheet_checkbox->setChecked(settings.value("AllowStyleSheet", true).toBool());
 
     int allow_theme = settings.value("AllowTheme", 0).toInt();
     dlg.theme_checkbox->setChecked(allow_theme);
@@ -4119,8 +4127,15 @@ void QC_ApplicationWindow::widgetOptionsDialog()
         }
 
         QString sheet_path = dlg.stylesheet_field->text();
+        int allow_sheet = dlg.stylesheet_checkbox->isChecked();
         settings.setValue("StyleSheet", sheet_path);
-        if (loadStyleSheet(sheet_path))
+        settings.setValue("AllowStyleSheet", allow_sheet);
+        if (!allow_sheet)
+        {
+            qApp->setStyleSheet(QString());
+            style_sheet_path.clear();
+        }
+        else if (loadStyleSheet(sheet_path))
             style_sheet_path = sheet_path;
 
         int allow_theme = dlg.theme_checkbox->isChecked();
@@ -4232,7 +4247,34 @@ bool QC_ApplicationWindow::eventFilter(QObject *obj, QEvent *event)
         return true;
     }
 
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    // Issue #3302: with an input method such as Pinyin, Qt 5 on macOS truncates
+    // Qt::Key_Return and Qt::Key_Tab to 16-bit character codes when it lists the
+    // shortcut candidates, so Return matched End (Order: Move to Bottom) and Tab
+    // matched Home (Order: Move to Top). This filter runs for the whole
+    // application on macOS only.
+    if (event->type() == QEvent::ShortcutOverride
+        && acceptsShortcutOverride(*static_cast<QKeyEvent*>(event))) {
+        return true;
+    }
+#endif
     return QObject::eventFilter(obj, event);
+}
+
+bool QC_ApplicationWindow::acceptsShortcutOverride(QKeyEvent& keyEvent) {
+    switch (keyEvent.key()) {
+        case Qt::Key_Return:
+        case Qt::Key_Enter:
+        case Qt::Key_Tab:
+            if ((keyEvent.modifiers()
+                 & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) == 0) {
+                keyEvent.accept();
+                return true;
+            }
+            return false;
+        default:
+            return false;
+    }
 }
 
 void QC_ApplicationWindow::updateGridStatus(const QString & status)
@@ -4575,6 +4617,8 @@ void QC_ApplicationWindow::invokeLicenseWindow()
 
     viewer->addFile("readme", ":/readme.md");
     viewer->addFile("GPLv2", ":/gpl-2.0.txt");
+    viewer->addFile("GPLv3", ":/gpl-3.0.txt");
+    viewer->addFile("OFL (Noto Sans SC/TC)", ":/OFL-noto-cjk.txt");
 
     viewer->setFile("readme");
 

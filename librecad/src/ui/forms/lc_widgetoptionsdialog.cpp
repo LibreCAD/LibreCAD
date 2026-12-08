@@ -22,6 +22,7 @@
 **********************************************************************************
 */
 
+#include "lc_icon.h"
 #include "lc_widgetoptionsdialog.h"
 #include <QFileDialog>
 
@@ -29,8 +30,9 @@ LC_WidgetOptionsDialog::LC_WidgetOptionsDialog(QWidget* parent)
     : QDialog(parent)
 {
     setupUi(this);
+    stylesheet_button->setIcon(LC_Icon::fromSvg(":/icons/open.svg"));
 
-    connect(stylesheet_button, SIGNAL(released()),
+    connect(stylesheet_button, SIGNAL(clicked()),
             this, SLOT(chooseStyleSheet()));
 }
 
@@ -40,5 +42,6 @@ void LC_WidgetOptionsDialog::chooseStyleSheet()
     if (!path.isEmpty())
     {
         stylesheet_field->setText(QDir::toNativeSeparators(path));
+        stylesheet_checkbox->setChecked(true);
     }
 }

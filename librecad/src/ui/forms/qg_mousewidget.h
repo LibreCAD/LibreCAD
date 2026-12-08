@@ -42,6 +42,12 @@ public slots:
 protected slots:
     virtual void languageChange();
 
+protected:
+    void changeEvent(QEvent* event) override;
+
+private:
+    void updateMousePixmap();
+    bool mousePixmapReady = false;
 };
 
 #endif // QG_MOUSEWIDGET_H

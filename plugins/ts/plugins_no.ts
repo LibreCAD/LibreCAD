@@ -62,15 +62,6 @@ Ok to accept and start alignment.</source>
         <translation>Klikk på alternativene for å angi/fjerne dem. Klikk OK for å godta og starte justeringen.</translation>
     </message>
     <message>
-        <source>If &apos;Keep original objects&apos; is checked,
-Align will copy rather than move the selected objects.
-If &apos;Specify base points first&apos; is checked,
-Align will prompt for the alignment points in the order
-first base, second base, first target, second target.</source>
-        <translation type="vanished">Hvis «Behold originale objekter» er valgt, vil Juster kopiere snarere enn å flytte de valgte objektene.
-Hvis «Angi basispunkter først» er valgt, vil Juster be om justeringspunktene i rekkefølgen: først basis, andre basis, første mål, andre mål.</translation>
-    </message>
-    <message>
         <location filename="../align/align.cpp" line="81"/>
         <source>first base point:</source>
         <translation>Første basispunkt:</translation>
@@ -188,7 +179,7 @@ først basis, andre basis, første mål, andre mål.</translation>
     <message>
         <location filename="../list/list.cpp" line="94"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>LINJE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
@@ -219,7 +210,7 @@ først basis, andre basis, første mål, andre mål.</translation>
     <message>
         <location filename="../list/list.cpp" line="118"/>
         <source>ARC</source>
-        <translation>ARC</translation>
+        <translation>BUE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="119"/>
@@ -293,7 +284,7 @@ først basis, andre basis, første mål, andre mål.</translation>
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>TEXT</source>
-        <translation>TEXT</translation>
+        <translation>TEKST</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -378,22 +369,22 @@ først basis, andre basis, første mål, andre mål.</translation>
     <message>
         <location filename="../list/list.cpp" line="240"/>
         <source>HATCH</source>
-        <translation>MØNSTER</translation>
+        <translation>SKRAVERING</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="243"/>
         <source>DIMLEADER</source>
-        <translation>DIMENSJONSLINJE</translation>
+        <translation>HENVISNINGSLINJE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="246"/>
         <source>DIMALIGNED</source>
-        <translation>DIMENSJONLINJE (justert)</translation>
+        <translation>JUSTERT DIMENSJON</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="249"/>
         <source>DIMLINEAR</source>
-        <translation>DIMENSJONLINJE</translation>
+        <translation>LINEÆR DIMENSJON</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="252"/>
@@ -408,7 +399,7 @@ først basis, andre basis, første mål, andre mål.</translation>
     <message>
         <location filename="../list/list.cpp" line="258"/>
         <source>DIMANGULAR</source>
-        <translation>DIMANGULAR</translation>
+        <translation>VINKELDIMENSJON</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="261"/>
@@ -497,7 +488,7 @@ først basis, andre basis, første mål, andre mål.</translation>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="235"/>
         <source>*.odb for Psion 2</source>
-        <translation>1. [KONTEKST: dibPunto] *.odb for Psion 2</translation>
+        <translation>*.odb for Psion 2</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="237"/>
@@ -661,7 +652,7 @@ først basis, andre basis, første mål, andre mål.</translation>
     <message>
         <location filename="../divide/divide.cpp" line="444"/>
         <source>Empty Entity</source>
-        <translation>Tom enhet</translation>
+        <translation>Tomt objekt</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="452"/>
@@ -701,7 +692,7 @@ først basis, andre basis, første mål, andre mål.</translation>
     <message>
         <location filename="../divide/divide.cpp" line="474"/>
         <source>LINE</source>
-        <translation>LINE</translation>
+        <translation>LINJE</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="479"/>
@@ -732,7 +723,7 @@ først basis, andre basis, første mål, andre mål.</translation>
     <message>
         <location filename="../divide/divide.cpp" line="499"/>
         <source>ARC</source>
-        <translation>ARC</translation>
+        <translation>BUE</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="500"/>
@@ -853,7 +844,7 @@ først basis, andre basis, første mål, andre mål.</translation>
     <message>
         <location filename="../divide/dividedlg.cpp" line="134"/>
         <source>Breaks - Off</source>
-        <translation>Linjer – Av</translation>
+        <translation>Brudd – Av</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="179"/>
@@ -911,7 +902,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="122"/>
         <source>CSV (*.csv)</source>
-        <translation>2. [KONTEKST: lc_Exptocsvdlg] CSV (*.csv)</translation>
+        <translation>CSV (*.csv)</translation>
     </message>
     <message>
         <location filename="../pointstocsv/pointstocsv.cpp" line="130"/>
@@ -1032,7 +1023,7 @@ anti-clockwise.</source>
     <message>
         <location filename="../list/list.cpp" line="278"/>
         <source>List entities</source>
-        <translation>Vis enheter</translation>
+        <translation>Vis objekter</translation>
     </message>
 </context>
 <context>

@@ -23,6 +23,7 @@
 ** This copyright notice MUST APPEAR in all copies of the script!
 **
 **********************************************************************/
+#include "lc_icon.h"
 #include "qg_commandwidget.h"
 
 #include <algorithm>
@@ -54,6 +55,7 @@ QG_CommandWidget::QG_CommandWidget(QWidget* parent, const char* name, Qt::Window
 {
     setObjectName(name);
     setupUi(this);
+    options_button->setIcon(LC_Icon::fromSvg(":/icons/options.svg"));
     m_globalShortcut = new QShortcut(QKeySequence(Qt::SHIFT + Qt::Key_Space), this, SLOT(setFocus()));
     connect(leCommand, SIGNAL(command(QString)), this, SLOT(handleCommand(QString)));
     connect(leCommand, SIGNAL(escape()), this, SLOT(escape()));
@@ -206,7 +208,8 @@ void QG_CommandWidget::handleCommand(QString cmd)
         isAction=actionHandler->command(cmd);
     }
 
-    if (!isAction && !(cmd.contains(',') || cmd.at(0)=='@')) {
+    // a coordinate (x,y or distance<angle, maybe relative) is no command, even without an action to take it
+    if (!isAction && !cmd.isEmpty() && !(cmd.contains(',') || cmd.contains('<') || cmd.at(0)=='@')) {
        appendHistory(tr("Unknown command: %1").arg(cmd));
     }
 

@@ -25,6 +25,8 @@
 #define LC_PENINFOREGISTRY_H
 
 #include <QIcon>
+
+#include "lc_icon.h"
 #include <QMap>
 
 #include "rs.h"
@@ -74,9 +76,9 @@ private:
     QMap<QRgba64, QString> colorNamesMap;
     QMap<QRgba64, QString> standardLCColorNamesMap;
 
-    QIcon iconByLayer = QIcon(":/icons/point_blank_square.svg");
-    QIcon iconByBlock = QIcon(":/icons/point_plus_square.svg");
-    QIcon iconUnchanged = QIcon(":/icons/point_cross.svg");
+    QIcon iconByLayer = LC_Icon::fromSvg(":/icons/point_blank_square.svg");
+    QIcon iconByBlock = LC_Icon::fromSvg(":/icons/point_plus_square.svg");
+    QIcon iconUnchanged = LC_Icon::fromSvg(":/icons/point_cross.svg");
 
     void registerLineTypes();
     void registerLineWidths();

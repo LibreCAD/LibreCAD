@@ -377,7 +377,8 @@ void LC_PenInfoRegistry::registerLCColor(QColor color, QString colorName){
  */
 
 void LC_PenInfoRegistry::doRegisterLineType(const char* iconName, const char* labelKey, RS2::LineType lineType){
-    QIcon icon = QIcon(iconName);
+    QIcon icon = QString::fromLatin1(iconName).startsWith(QLatin1String(":/icons/"))
+        ? LC_Icon::fromSvg(QString::fromLatin1(iconName)) : QIcon(iconName);
     lineTypesIconMap.insert(lineType, icon);
     QString label = QObject::tr(labelKey);
     lineTypesNamesMap.insert(lineType, label);
@@ -390,7 +391,8 @@ void LC_PenInfoRegistry::doRegisterLineType(const char* iconName, const char* la
  * @param lineWidth line width
  */
 void LC_PenInfoRegistry::doRegisterLineWidth(const char* iconName, const char* labelKey, RS2::LineWidth lineWidth){
-    QIcon icon = QIcon(iconName);
+    QIcon icon = QString::fromLatin1(iconName).startsWith(QLatin1String(":/icons/"))
+        ? LC_Icon::fromSvg(QString::fromLatin1(iconName)) : QIcon(iconName);
     lineWidthIconMap.insert(lineWidth, icon);
     QString label = QObject::tr(labelKey);
     lineWidthNamesMap.insert(lineWidth, label);

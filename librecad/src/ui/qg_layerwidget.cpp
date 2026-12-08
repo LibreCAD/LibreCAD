@@ -25,6 +25,7 @@
 **
 **********************************************************************/
 
+#include "lc_icon.h"
 #include "qg_layerwidget.h"
 #include "qg_actionhandler.h"
 #include "qc_applicationwindow.h"
@@ -43,14 +44,14 @@
 #include "rs_debug.h"
 
 QG_LayerModel::QG_LayerModel(QObject * parent) : QAbstractTableModel(parent) {
-    layerVisible = QIcon(":/icons/visible.svg");
-    layerHidden = QIcon(":/icons/invisible.svg");
-    layerDefreeze = QIcon(":/icons/unlocked.svg");
-    layerFreeze = QIcon(":/icons/locked.svg");
-    layerPrint = QIcon(":/icons/print.svg");
-    layerNoPrint = QIcon(":/icons/noprint.svg");
-    layerConstruction = QIcon(":/icons/construction_layer.svg");
-    layerNoConstruction = QIcon(":/icons/noconstruction.svg");
+    layerVisible = LC_Icon::fromSvg(":/icons/visible.svg");
+    layerHidden = LC_Icon::fromSvg(":/icons/invisible.svg");
+    layerDefreeze = LC_Icon::fromSvg(":/icons/unlocked.svg");
+    layerFreeze = LC_Icon::fromSvg(":/icons/locked.svg");
+    layerPrint = LC_Icon::fromSvg(":/icons/print.svg");
+    layerNoPrint = LC_Icon::fromSvg(":/icons/noprint.svg");
+    layerConstruction = LC_Icon::fromSvg(":/icons/construction_layer.svg");
+    layerNoConstruction = LC_Icon::fromSvg(":/icons/noconstruction.svg");
 }
 
 
@@ -222,49 +223,49 @@ QG_LayerWidget::QG_LayerWidget(QG_ActionHandler* ah, QWidget* parent,
     const QSize minButSize(28,28);
     // show all layer:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/visible.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/visible.svg"));
     but->setMinimumSize(minButSize);
     but->setToolTip(tr("Show all layers"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotLayersDefreezeAll);
     layButtons->addWidget(but);
     // hide all layer:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/invisible.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/invisible.svg"));
     but->setMinimumSize(minButSize);
-    but->setToolTip(tr("Hide all layers"));
+    but->setToolTip(tr("Hide all layers except current"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotLayersFreezeAll);
     layButtons->addWidget(but);
     // unlock all layers:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/unlocked.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/unlocked.svg"));
     but->setMinimumSize(minButSize);
     but->setToolTip(tr("Unlock all layers"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotLayersUnlockAll);
     layButtons->addWidget(but);
     // lock all layers:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/locked.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/locked.svg"));
     but->setMinimumSize(minButSize);
     but->setToolTip(tr("Lock all layers"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotLayersLockAll);
     layButtons->addWidget(but);
     // add layer:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/add.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/add.svg"));
     but->setMinimumSize(minButSize);
     but->setToolTip(tr("Add a layer"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotLayersAdd);
     layButtons->addWidget(but);
     // remove layer:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/remove.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/remove.svg"));
     but->setMinimumSize(minButSize);
     but->setToolTip(tr("Remove layer"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotLayersRemove);
     layButtons->addWidget(but);
     // rename layer:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/rename_active_block.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/rename_active_block.svg"));
     but->setMinimumSize(minButSize);
     but->setToolTip(tr("Modify layer attributes / rename"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotLayersEdit);
@@ -314,7 +315,11 @@ void QG_LayerWidget::layerAdded(RS_Layer* layer)
     if (! matchLayerName->text().isEmpty()) {
         slotUpdateLayerList();
     }
-    activateLayer(layer);
+    // a layer added hidden (pasted, or brought in by a library insert) does not
+    // become current: what is drawn or pasted next would not be visible
+    if (layer != nullptr && !layer->isFrozen()) {
+        activateLayer(layer);
+    }
     update();   // update again, if new layer is last row, the height was wrong
 }
 
@@ -558,7 +563,7 @@ void QG_LayerWidget::contextMenuEvent(QContextMenuEvent *e) {
         // Actions for all layers:
         contextMenu->addAction( tr("&Defreeze all Layers"), actionHandler,
                                  SLOT(slotLayersDefreezeAll()), 0);
-        contextMenu->addAction( tr("&Freeze all Layers"), actionHandler,
+        contextMenu->addAction( tr("&Hide all layers except current"), actionHandler,
                                  SLOT(slotLayersFreezeAll()), 0);
         contextMenu->addAction( tr("&Unlock all Layers"), actionHandler,
                                  SLOT(slotLayersUnlockAll()), 0);

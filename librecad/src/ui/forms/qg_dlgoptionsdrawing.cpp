@@ -24,6 +24,7 @@
 **
 **********************************************************************/
 
+#include "lc_icon.h"
 #include <cfloat>
 #include <iostream>
 
@@ -64,6 +65,26 @@ QG_DlgOptionsDrawing::QG_DlgOptionsDrawing(QWidget* parent, bool modal, Qt::Wind
 {
     setModal(modal);
     setupUi(this);
+    bDot->setIcon(LC_Icon::fromSvg(":/icons/point_dot.svg"));
+    bBlank->setIcon(LC_Icon::fromSvg(":/icons/point_blank.svg"));
+    bPlus->setIcon(LC_Icon::fromSvg(":/icons/point_plus.svg"));
+    bCross->setIcon(LC_Icon::fromSvg(":/icons/point_cross.svg"));
+    bTick->setIcon(LC_Icon::fromSvg(":/icons/point_tick.svg"));
+    bDotCircle->setIcon(LC_Icon::fromSvg(":/icons/point_dot_circle.svg"));
+    bBlankCircle->setIcon(LC_Icon::fromSvg(":/icons/point_blank_circle.svg"));
+    bPlusCircle->setIcon(LC_Icon::fromSvg(":/icons/point_plus_circle.svg"));
+    bCrossCircle->setIcon(LC_Icon::fromSvg(":/icons/point_cross_circle.svg"));
+    bTickCircle->setIcon(LC_Icon::fromSvg(":/icons/point_tick_circle.svg"));
+    bDotSquare->setIcon(LC_Icon::fromSvg(":/icons/point_dot_square.svg"));
+    bBlankSquare->setIcon(LC_Icon::fromSvg(":/icons/point_blank_square.svg"));
+    bPlusSquare->setIcon(LC_Icon::fromSvg(":/icons/point_plus_square.svg"));
+    bCrossSquare->setIcon(LC_Icon::fromSvg(":/icons/point_cross_square.svg"));
+    bTickSquare->setIcon(LC_Icon::fromSvg(":/icons/point_tick_square.svg"));
+    bDotCircleSquare->setIcon(LC_Icon::fromSvg(":/icons/point_dot_circle_square.svg"));
+    bBlankCircleSquare->setIcon(LC_Icon::fromSvg(":/icons/point_blank_circle_square.svg"));
+    bPlusCircleSquare->setIcon(LC_Icon::fromSvg(":/icons/point_plus_circle_square.svg"));
+    bCrossCircleSquare->setIcon(LC_Icon::fromSvg(":/icons/point_cross_circle_square.svg"));
+    bTickCircleSquare->setIcon(LC_Icon::fromSvg(":/icons/point_tick_circle_square.svg"));
     tabWidget->setCurrentIndex(current_tab);
     init();
 }

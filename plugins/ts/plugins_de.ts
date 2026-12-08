@@ -63,18 +63,6 @@ Ok to accept and start alignment.</source>
 Ok, um die Ausrichtung zu akzeptieren und zu starten.</translation>
     </message>
     <message>
-        <source>If &apos;Keep original objects&apos; is checked,
-Align will copy rather than move the selected objects.
-If &apos;Specify base points first&apos; is checked,
-Align will prompt for the alignment points in the order
-first base, second base, first target, second target.</source>
-        <translation type="vanished">Wenn &apos;Keep Originalobjekte&apos; geprüft wird,
-Align kopiert nicht die ausgewählten Objekte.
-Wenn &quot;Grundpunkte zuerst definieren&quot; geprüft wird,
-Align wird die Ausrichtungspunkte in der Reihenfolge veranlassen
-erste Basis, zweite Basis, erstes Ziel, zweites Ziel.</translation>
-    </message>
-    <message>
         <location filename="../align/align.cpp" line="81"/>
         <source>first base point:</source>
         <translation>Erster Basispunkt:</translation>
@@ -155,7 +143,7 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../list/list.cpp" line="77"/>
         <source>Layer</source>
-        <translation>Layer</translation>
+        <translation>Ebene</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="79"/>
@@ -287,7 +275,7 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../list/list.cpp" line="172"/>
         <source>SOLID</source>
-        <translation>KÖRPER</translation>
+        <translation>2D-VOLUMENKÖRPER</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="176"/>
@@ -307,7 +295,7 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../list/list.cpp" line="186"/>
         <source>INSERT</source>
-        <translation>BLOCK</translation>
+        <translation>EINFÜGUNG</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="189"/>
@@ -327,7 +315,7 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../list/list.cpp" line="197"/>
         <source>Rotation</source>
-        <translation>Rotation</translation>
+        <translation>Drehung</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="203"/>
@@ -387,7 +375,7 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../list/list.cpp" line="243"/>
         <source>DIMLEADER</source>
-        <translation>BEMASSUNGSFÜHRUNG</translation>
+        <translation>FÜHRUNGSLINIE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="246"/>
@@ -576,17 +564,17 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../asciifile/asciifile.cpp" line="305"/>
         <source>Point 2D layer is empty</source>
-        <translation>Layer 2D Punkt ist leer</translation>
+        <translation>Ebene für 2D-Punkte ist leer</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="308"/>
         <source>Point 3D layer is empty</source>
-        <translation>Layer 3D Punkt ist leer</translation>
+        <translation>Ebene für 3D-Punkte ist leer</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="311"/>
         <source>Point elevation layer is empty</source>
-        <translation>Layer Höhenpunkt ist leer</translation>
+        <translation>Ebene für Höhenpunkte ist leer</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="312"/>
@@ -601,7 +589,7 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../asciifile/asciifile.cpp" line="316"/>
         <source>Point number layer is empty</source>
-        <translation>Layer Punkt Nummer ist leer</translation>
+        <translation>Ebene für Punktnummern ist leer</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="317"/>
@@ -616,7 +604,7 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../asciifile/asciifile.cpp" line="321"/>
         <source>Point code layer is empty</source>
-        <translation>Layer Punkt Code ist leer</translation>
+        <translation>Ebene für Punktcodes ist leer</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="322"/>
@@ -650,7 +638,7 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../divide/divide.cpp" line="56"/>
         <source>Select a line, circle or arc and press return</source>
-        <translation>Wählen Sie eine Zeile, Kreis oder Bogen und drücken Sie die Rückgabe</translation>
+        <translation>Wählen Sie eine Linie, einen Kreis oder einen Bogen und drücken Sie die Eingabetaste</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="67"/>
@@ -665,7 +653,7 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../divide/divide.cpp" line="444"/>
         <source>Empty Entity</source>
-        <translation>Leere Eintragung</translation>
+        <translation>Leeres Objekt</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="452"/>
@@ -690,7 +678,7 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../divide/divide.cpp" line="463"/>
         <source>Line type</source>
-        <translation>Warenbezeichnung</translation>
+        <translation>Linientyp</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="465"/>
@@ -799,7 +787,7 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../divide/divide.cpp" line="534"/>
         <source>Vertices</source>
-        <translation>Vertikale</translation>
+        <translation>Eckpunkte</translation>
     </message>
     <message>
         <location filename="../divide/divide.cpp" line="539"/>
@@ -837,7 +825,7 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../divide/dividedlg.cpp" line="85"/>
         <source>Divide at</source>
-        <translation>Tauchen bei</translation>
+        <translation>Teilen an</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="92"/>
@@ -852,12 +840,12 @@ erstes Basisobjekt, zweites Basisobjekt, erstes Zielobjekt, zweites Zielobjekt.<
     <message>
         <location filename="../divide/dividedlg.cpp" line="126"/>
         <source>Ticks - Off</source>
-        <translation>Krawatten - Off</translation>
+        <translation>Teilstriche - Aus</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="134"/>
         <source>Breaks - Off</source>
-        <translation>Pausen - Off</translation>
+        <translation>Unterbrechungen - Aus</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="179"/>
@@ -882,12 +870,12 @@ gegen den Uhrzeigersinn.</translation>
     <message>
         <location filename="../divide/dividedlg.cpp" line="246"/>
         <source>&lt;i&gt;&quot;New&quot;&lt;/i&gt;&lt;br&gt;Enter name&lt;br&gt;for a new layer&lt;br&gt;(if required?) to&lt;br&gt;draw ticks on.</source>
-        <translation>&lt;i&gt;&quot;Neu&quot;&lt;/i&gt;&lt;br&gt;Name eingeben&lt;br&gt;für eine neue Ebene&lt;br&gt;(falls erforderlich?) zum&lt;br&gt;Zeichnen von Markierungen.</translation>
+        <translation>&lt;i&gt;&quot;Neu&quot;&lt;/i&gt;&lt;br&gt;Namen&lt;br&gt;für eine neue Ebene&lt;br&gt;(falls nötig) zum&lt;br&gt;Zeichnen der Teilstriche eingeben.</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="252"/>
         <source>Ticks</source>
-        <translation>Tiegel</translation>
+        <translation>Markierungen</translation>
     </message>
     <message>
         <location filename="../divide/dividedlg.cpp" line="258"/>
@@ -983,7 +971,7 @@ gegen den Uhrzeigersinn.</translation>
     <message>
         <location filename="../gear/gear.cpp" line="124"/>
         <source>Use layers?</source>
-        <translation>Benutze Schichten?</translation>
+        <translation>Ebenen verwenden?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="125"/>
@@ -1008,7 +996,7 @@ gegen den Uhrzeigersinn.</translation>
     <message>
         <location filename="../gear/gear.cpp" line="129"/>
         <source>Draw pressure line?</source>
-        <translation>Druckleitung zeichnen?</translation>
+        <translation>Eingriffslinie zeichnen?</translation>
     </message>
     <message>
         <location filename="../gear/gear.cpp" line="130"/>
@@ -1259,7 +1247,7 @@ Als Variable/Parameter der Gleichung kann t oder x verwendet werden.
     <message>
         <location filename="../asciifile/asciifile.cpp" line="175"/>
         <source>Layer:</source>
-        <translation>Layer:</translation>
+        <translation>Ebene:</translation>
     </message>
 </context>
 <context>

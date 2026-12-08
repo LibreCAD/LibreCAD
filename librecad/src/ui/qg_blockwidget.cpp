@@ -25,6 +25,7 @@
 **
 **********************************************************************/
 
+#include "lc_icon.h"
 #include <algorithm>
 
 #include <QScrollBar>
@@ -43,8 +44,8 @@
 #include "rs_debug.h"
 
 QG_BlockModel::QG_BlockModel(QObject * parent) : QAbstractTableModel(parent) {
-    blockVisible = QIcon(":/icons/visible.svg");
-    blockHidden = QIcon(":/icons/invisible.svg");
+    blockVisible = LC_Icon::fromSvg(":/icons/visible.svg");
+    blockHidden = LC_Icon::fromSvg(":/icons/invisible.svg");
 }
 
 int QG_BlockModel::rowCount ( const QModelIndex & /*parent*/ ) const {
@@ -161,49 +162,49 @@ QG_BlockWidget::QG_BlockWidget(QG_ActionHandler* ah, QWidget* parent,
     const QSize button_size(28,28);
     // show all blocks:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/visible.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/visible.svg"));
     but->setMinimumSize(button_size);
     but->setToolTip(tr("Show all blocks"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotBlocksDefreezeAll);
     layButtons->addWidget(but);
     // hide all blocks:
     but = new QToolButton(this);
-    but->setIcon( QIcon(":/icons/invisible.svg") );
+    but->setIcon( LC_Icon::fromSvg(":/icons/invisible.svg") );
     but->setMinimumSize(button_size);
     but->setToolTip(tr("Hide all blocks"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotBlocksFreezeAll);
     layButtons->addWidget(but);
     // create block:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/create_block.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/create_block.svg"));
     but->setMinimumSize(button_size);
     but->setToolTip(tr("Create Block"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotBlocksCreate);
     layButtons->addWidget(but);
     // add block:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/add.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/add.svg"));
     but->setMinimumSize(button_size);
     but->setToolTip(tr("Add an empty block"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotBlocksAdd);
     layButtons->addWidget(but);
     // remove block:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/remove.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/remove.svg"));
     but->setMinimumSize(button_size);
     but->setToolTip(tr("Remove block"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotBlocksRemove);
     layButtons->addWidget(but);
     // edit attributes:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/rename_active_block.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/rename_active_block.svg"));
     but->setMinimumSize(button_size);
     but->setToolTip(tr("Rename the active block"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotBlocksAttributes);
     layButtons2->addWidget(but);
     // edit block:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/properties.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/properties.svg"));
     but->setMinimumSize(button_size);
     but->setToolTip(tr("Edit the active block\n"
                           "in a separate window"));
@@ -211,14 +212,14 @@ QG_BlockWidget::QG_BlockWidget(QG_ActionHandler* ah, QWidget* parent,
     layButtons2->addWidget(but);
     // save block:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/save.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/save.svg"));
     but->setMinimumSize(button_size);
     but->setToolTip(tr("save the active block to a file"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotBlocksSave);
     layButtons2->addWidget(but);
     // insert block:
     but = new QToolButton(this);
-    but->setIcon(QIcon(":/icons/insert_active_block.svg"));
+    but->setIcon(LC_Icon::fromSvg(":/icons/insert_active_block.svg"));
     but->setMinimumSize(button_size);
     but->setToolTip(tr("Insert the active block"));
     connect(but, &QToolButton::clicked, actionHandler, &QG_ActionHandler::slotBlocksInsert);

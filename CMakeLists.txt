@@ -291,6 +291,7 @@ librecad/src/lib/scripting/rs_simplepython.cpp
 librecad/src/lib/scripting/rs_script.cpp
 librecad/src/lib/scripting/rs_scriptlist.cpp
 librecad/src/main/lc_application.cpp
+librecad/src/main/lc_storepackage.cpp
 librecad/src/main/mainwindowx.cpp
 librecad/src/main/console_dxf2pdf/console_dxf2pdf.cpp
 librecad/src/main/console_dxf2pdf/pdf_print_loop.cpp
@@ -401,6 +402,7 @@ librecad/src/ui/qg_layerbox.cpp
 librecad/src/ui/qg_linetypebox.cpp
 librecad/src/ui/twostackedlabels.cpp
 librecad/src/ui/lc_filedialogservice.cpp
+librecad/src/ui/lc_icon.cpp
 librecad/src/ui/lc_actionfactory.cpp
 librecad/src/ui/lc_actiongroupmanager.cpp
 librecad/src/ui/lc_centralwidget.cpp
@@ -967,7 +969,7 @@ if(BUILD_TESTS)
     find_package(Qt5 REQUIRED COMPONENTS Test)
     set(DOCK_TEST_SOURCES ${SOURCES})
     list(REMOVE_ITEM DOCK_TEST_SOURCES librecad/src/main/main.cpp)
-    foreach(test IN ITEMS dock_layout static_analysis mtext_indentation mdi_close)
+    foreach(test IN ITEMS dock_layout static_analysis mtext_indentation mdi_close lc_layer_state_file_io selected_insert lc_units_format lc_typed_coordinates lc_shortcut_override)
         add_executable(librecad_${test}_tests
             ${UI_HEADERS} ${DOCK_TEST_SOURCES} ${QRC_FILES}
             librecad/src/main/tests/${test}_tests.cpp)
@@ -983,6 +985,21 @@ if(BUILD_TESTS)
         set_tests_properties(${test} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
     endforeach()
     target_sources(librecad_static_analysis_tests PRIVATE plugins/picfile/picfile.cpp)
+    # This focused test does not need to compile the rest of the application.
+    add_executable(librecad_dark_icon_tests
+        librecad/src/main/tests/dark_icon_tests.cpp
+        librecad/src/ui/lc_icon.cpp
+        librecad/res/icons/icons.qrc
+        librecad/res/extui/extui.qrc
+        librecad/res/ui/ui.qrc
+        librecad/res/actions/actions.qrc
+        librecad/res/main/main.qrc)
+    target_link_libraries(librecad_dark_icon_tests PRIVATE Qt5::Widgets Qt5::Svg Qt5::Test)
+    add_test(NAME dark_icons COMMAND librecad_dark_icon_tests)
+    add_test(NAME dark_icons_hidpi COMMAND librecad_dark_icon_tests)
+    set_tests_properties(dark_icons PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+    set_tests_properties(dark_icons_hidpi PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=2" TIMEOUT 120)
     # The text test needs a font. An application that is run in place looks for
     # its resources next to itself, so this test gets a directory of its own:
     # the other tests keep running without fonts.
@@ -993,6 +1010,7 @@ if(BUILD_TESTS)
             "$<TARGET_FILE_DIR:librecad_mtext_indentation_tests>/resources/fonts"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${CMAKE_CURRENT_SOURCE_DIR}/librecad/support/fonts/standard.lff"
+            "${CMAKE_CURRENT_SOURCE_DIR}/librecad/support/fonts/unicode.lff"
             "$<TARGET_FILE_DIR:librecad_mtext_indentation_tests>/resources/fonts"
         VERBATIM)
 endif()
