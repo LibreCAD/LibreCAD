@@ -787,7 +787,7 @@ void QC_ApplicationWindow::fitDockLayout()
         }
         return dock;
     };
-    QStringList attemptedAreas;
+    QStringList eligibleAreas;
     for (auto it = dockAreaSizes.cbegin(); it != dockAreaSizes.cend(); ++it) {
         bool isArea = false;
         const auto area = Qt::DockWidgetArea(it.key().toInt(&isArea));
@@ -843,8 +843,8 @@ void QC_ApplicationWindow::fitDockLayout()
             resizeDocks(docks, widths, Qt::Horizontal);
             resizeDocks(docks, heights, Qt::Vertical);
             activateLayout();
-            attemptedAreas.append(it.key());
         }
+        eligibleAreas.append(it.key());
     }
 
     QSet<QString> tried;
@@ -926,7 +926,7 @@ void QC_ApplicationWindow::fitDockLayout()
     }
     clampToAvailableScreen();
     activateLayout();
-    for (const QString& areaKey : std::as_const(attemptedAreas)) {
+    for (const QString& areaKey : std::as_const(eligibleAreas)) {
         const auto area = Qt::DockWidgetArea(areaKey.toInt());
         const QVariantList savedWindow = dockAreaSizes.value("window:" + areaKey).toList();
         const QVariantMap sizes = dockAreaSizes.value(areaKey).toMap();

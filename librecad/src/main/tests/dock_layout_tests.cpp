@@ -301,6 +301,38 @@ private slots:
         QCOMPARE(right->width(), width);
     }
 
+    void movedDockDoesNotBlockNewAreaSnapshot()
+    {
+        isolatedLayout();
+        auto* line = window->findChild<QDockWidget*>("dock_line");
+        auto* circle = window->findChild<QDockWidget*>("dock_circle");
+        QVERIFY(line && circle);
+        window->requestedDockAreas[Qt::LeftDockWidgetArea] = true;
+        window->requestedDockVisibility[line->objectName()] = true;
+        window->applyDockVisibility();
+        window->resize(796, 550);
+        settle();
+        window->toggleLeftDockArea(false);
+        settle();
+        QVERIFY(!window->dockAreaSizes.isEmpty());
+        window->resize(600, 450);
+        window->toggleLeftDockArea(true);
+        settle();
+        QVERIFY(!window->dockAreaSizes.isEmpty());
+
+        window->addDockWidget(Qt::RightDockWidgetArea, line);
+        window->resize(796, 550);
+        settle();
+        QVERIFY(window->dockAreaSizes.isEmpty());
+
+        window->requestDockVisible(circle);
+        settle();
+        window->toggleLeftDockArea(false);
+        settle();
+        const QString leftKey = QString::number(int(Qt::LeftDockWidgetArea));
+        QVERIFY(window->dockAreaSizes.value(leftKey).toMap().contains(circle->objectName()));
+    }
+
     void issue3185TabbedToggle_data()
     {
         QTest::addColumn<int>("tabPosition");
