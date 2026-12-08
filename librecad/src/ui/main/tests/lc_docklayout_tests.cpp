@@ -2,6 +2,7 @@
 // Copyright (C) 2026 librecad.org
 // Copyright (C) 2026 Dongxu Li (github.com/dxli)
 
+#include <catch2/generators/catch_generators.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/reporters/catch_reporter_event_listener.hpp>
 #include <catch2/reporters/catch_reporter_registrars.hpp>
@@ -989,6 +990,113 @@ TEST_CASE("Toggling the left dock area preserves custom group sizes", "[.gui][do
         CHECK(line->size() == lineSize);
         CHECK(circle->size() == circleSize);
     }
+}
+
+TEST_CASE("Tabbed dock groups retain their custom sizes and selection", "[.gui][dock-window][3185]") {
+    const auto position = GENERATE(QTabWidget::North, QTabWidget::South, QTabWidget::West, QTabWidget::East);
+    enum class Scenario { AreaToggle, HiddenWorkspace, MaximizedWorkspace };
+    const auto scenario = GENERATE(Scenario::AreaToggle, Scenario::HiddenWorkspace, Scenario::MaximizedWorkspace);
+    CAPTURE(int(position), int(scenario));
+    const char* firstTab = scenario == Scenario::HiddenWorkspace ? "dock_line" : "dock_polyline";
+    const char* secondTab = scenario == Scenario::HiddenWorkspace ? "dock_circle" : "dock_curve";
+    LC_DockLayoutTestAccess::Workspace workspace;
+    QSize firstSize, secondSize;
+    const auto checkLayout = [&](QC_ApplicationWindow& window) {
+        auto* first = window.findChild<QDockWidget*>(firstTab);
+        auto* second = window.findChild<QDockWidget*>(secondTab);
+        REQUIRE(first != nullptr);
+        REQUIRE(second != nullptr);
+        CAPTURE(first->width(), first->height(), firstSize.width(), firstSize.height(),
+                second->width(), second->height(), secondSize.width(), secondSize.height());
+        CHECK(window.rect().intersects(first->geometry()));
+        CHECK(window.rect().intersects(second->geometry()));
+        CHECK(first->size() == firstSize);
+        CHECK(second->size() == secondSize);
+        CHECK(window.dockAreaSizes().isEmpty());
+    };
+    {
+        DockFixture fixture;
+        fixture.isolate();
+        auto& window = fixture.window;
+        window.setTabPosition(Qt::LeftDockWidgetArea, position);
+        LC_DockLayoutTestAccess::showLeftPair(window);
+        auto* first = window.findChild<QDockWidget*>(firstTab);
+        auto* second = window.findChild<QDockWidget*>(secondTab);
+        REQUIRE(first != nullptr);
+        REQUIRE(second != nullptr);
+        window.requestDockVisible(window.findChild<QDockWidget*>("dock_polyline"));
+        window.requestDockVisible(window.findChild<QDockWidget*>("dock_curve"));
+        if (scenario == Scenario::MaximizedWorkspace) window.showMaximized();
+        else window.resize(796, 550);
+        first->raise();
+        second->raise();
+        settle();
+        window.resizeDocks({first}, {260}, Qt::Horizontal);
+        window.resizeDocks({first, second}, {140, 360}, Qt::Vertical);
+        settle();
+        firstSize = first->size();
+        secondSize = second->size();
+        REQUIRE(window.rect().intersects(first->geometry()));
+        REQUIRE(window.rect().intersects(second->geometry()));
+        if (scenario != Scenario::MaximizedWorkspace) {
+            window.toggleLeftDockArea(false);
+            settle();
+        }
+        if (scenario == Scenario::AreaToggle) {
+            window.toggleLeftDockArea(true);
+            settle();
+            checkLayout(window);
+            return;
+        }
+        workspace = LC_DockLayoutTestAccess::settingsRoundTrip(LC_DockLayoutTestAccess::capture());
+        workspace.showMainMenu = false;
+        workspace.showStatusBar = false;
+    }
+
+    FirstStart restored;
+    restored.window.setTabPosition(Qt::LeftDockWidgetArea, position);
+    LC_DockLayoutTestAccess::restoreWorkspace(workspace, restored.window);
+    restored.window.show();
+    settle();
+    if (scenario == Scenario::HiddenWorkspace) {
+        restored.window.toggleLeftDockArea(true);
+        settle();
+    } else {
+        CHECK(restored.window.isMaximized());
+    }
+    checkLayout(restored.window);
+}
+
+TEST_CASE("A moved dock does not block a new area snapshot", "[.gui][dock-window][3185]") {
+    DockFixture fixture;
+    fixture.isolate();
+    auto& window = fixture.window;
+    auto* line = window.findChild<QDockWidget*>("dock_line");
+    auto* circle = window.findChild<QDockWidget*>("dock_circle");
+    REQUIRE(line != nullptr);
+    REQUIRE(circle != nullptr);
+    window.requestDockVisible(line);
+    window.resize(796, 550);
+    settle();
+    window.toggleLeftDockArea(false);
+    settle();
+    REQUIRE_FALSE(window.dockAreaSizes().isEmpty());
+    window.resize(600, 450);
+    window.toggleLeftDockArea(true);
+    settle();
+    REQUIRE_FALSE(window.dockAreaSizes().isEmpty());
+
+    window.addDockWidget(Qt::RightDockWidgetArea, line);
+    window.resize(796, 550);
+    settle();
+    CHECK(window.dockAreaSizes().isEmpty());
+
+    window.requestDockVisible(circle);
+    settle();
+    window.toggleLeftDockArea(false);
+    settle();
+    const QString leftKey = QString::number(int(Qt::LeftDockWidgetArea));
+    CHECK(window.dockAreaSizes().value(leftKey).toMap().contains(circle->objectName()));
 }
 
 TEST_CASE("Hidden dock sizes survive workspace and settings restoration", "[.gui][dock-window][3185]") {
