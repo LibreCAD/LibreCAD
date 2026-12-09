@@ -390,6 +390,23 @@ private slots:
             }
         }
 
+        // Check finished Lao menu and toolbar labels in the compiled catalog.
+        const QString laoTs = QFINDTESTDATA("../../../ts/librecad_lo.ts");
+        QVERIFY2(!laoTs.isEmpty(), "Could not find Lao translation catalog");
+        const QString laoQm = directory.filePath("librecad_lo-finished.qm");
+        QProcess laoCompile;
+        laoCompile.start(lrelease, {"-nounfinished", laoTs, "-qm", laoQm});
+        QVERIFY(laoCompile.waitForFinished(30000));
+        QCOMPARE(laoCompile.exitStatus(), QProcess::NormalExit);
+        QCOMPARE(laoCompile.exitCode(), 0);
+        QTranslator lao;
+        QVERIFY(lao.load(laoQm));
+        QCOMPARE(lao.translate("QC_ApplicationWindow", "&File"), QString::fromUtf8(u8"&ໄຟລ໌"));
+        QCOMPARE(lao.translate("QC_ApplicationWindow", "&Edit"), QString::fromUtf8(u8"&ແກ້ໄຂ"));
+        QCOMPARE(lao.translate("QC_ApplicationWindow", "&View"), QString::fromUtf8(u8"&ມຸມມອງ"));
+        QCOMPARE(lao.translate("QC_ApplicationWindow", "&Polyline"), QString::fromUtf8(u8"&ເສັ້ນຕໍ່ເນື່ອງ"));
+        QCOMPARE(lao.translate("LC_WidgetFactory", "Dimensions"), QString::fromUtf8(u8"ການບອກຂະໜາດ"));
+
         // Menu titles must use their catalog contexts, not hard-coded English.
         auto* window = QC_ApplicationWindow::getAppWindow().get();
         QMap<QString, QAction*> actions;

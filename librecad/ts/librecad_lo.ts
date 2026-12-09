@@ -3367,12 +3367,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="601"/>
         <source>Lines</source>
-        <translation type="unfinished">ເສັ້ນ</translation>
+        <translation>ເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="608"/>
         <source>Circles</source>
-        <translation type="unfinished">ວົງມົນ</translation>
+        <translation>ວົງມົນ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="615"/>
@@ -3382,7 +3382,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="622"/>
         <source>Ellipses</source>
-        <translation type="unfinished">ວົງຮີ</translation>
+        <translation>ວົງຮີ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="629"/>
@@ -3397,12 +3397,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="643"/>
         <source>Dimensions</source>
-        <translation type="unfinished">ການບອກຂະໜາດ</translation>
+        <translation>ການບອກຂະໜາດ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="657"/>
         <source>Measure</source>
-        <translation type="unfinished">ການວັດແທກ</translation>
+        <translation>ການວັດແທກ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="650"/>
@@ -3650,7 +3650,7 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="654"/>
         <source>Closing Drawing</source>
-        <translation type="unfinished">ກຳລັງປິດແບບແຕ້ມ</translation>
+        <translation>ກຳລັງປິດແບບແຕ້ມ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="662"/>
@@ -3763,7 +3763,7 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="2500"/>
         <source>Export as PDF</source>
-        <translation type="unfinished">ສົ່ງອອກເປັນ PDF</translation>
+        <translation>ສົ່ງອອກເປັນ PDF</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3047"/>
@@ -3964,13 +3964,13 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="258"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="523"/>
         <source>Line</source>
-        <translation type="unfinished">ເສັ້ນ</translation>
+        <translation>ເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="263"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="529"/>
         <source>Circle</source>
-        <translation type="unfinished">ວົງມົນ</translation>
+        <translation>ວົງມົນ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="268"/>
@@ -3982,48 +3982,48 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="273"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="541"/>
         <source>Ellipse</source>
-        <translation type="unfinished">ວົງຮີ</translation>
+        <translation>ວົງຮີ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="278"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="547"/>
         <source>Polyline</source>
-        <translation type="unfinished">ເສັ້ນຕໍ່ເນື່ອງ</translation>
+        <translation>ເສັ້ນຕໍ່ເນື່ອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="283"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="553"/>
         <source>Select</source>
-        <translation type="unfinished">ເລືອກ</translation>
+        <translation>ເລືອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="288"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="559"/>
         <source>Dimension</source>
-        <translation type="unfinished">ການບອກຂະໜາດ</translation>
+        <translation>ການບອກຂະໜາດ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="293"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="565"/>
         <source>Modify</source>
-        <translation type="unfinished">ປັບປ່ຽນ</translation>
+        <translation>ປັບປ່ຽນ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="298"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="571"/>
         <source>Info</source>
-        <translation type="unfinished">ຂໍ້ມູນ</translation>
+        <translation>ຂໍ້ມູນ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="303"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="443"/>
         <source>Order</source>
-        <translation type="unfinished">ລຳດັບ</translation>
+        <translation>ລຳດັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="337"/>
         <source>Pen Palette</source>
-        <translation type="unfinished">ຈານສີປາກກາ</translation>
+        <translation>ຈານສີປາກກາ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="347"/>
@@ -4043,32 +4043,32 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="424"/>
         <source>File</source>
-        <translation type="unfinished">ໄຟລ໌</translation>
+        <translation>ໄຟລ໌</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="431"/>
         <source>Edit</source>
-        <translation type="unfinished">ແກ້ໄຂ</translation>
+        <translation>ແກ້ໄຂ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="452"/>
         <source>View</source>
-        <translation type="unfinished">ມຸມມອງ</translation>
+        <translation>ມຸມມອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="467"/>
         <source>Snap Selection</source>
-        <translation type="unfinished">ການເລືອກເກາະຈັບ</translation>
+        <translation>ການເລືອກເກາະຈັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="474"/>
         <source>Pen</source>
-        <translation type="unfinished">ປາກກາ</translation>
+        <translation>ປາກກາ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="479"/>
         <source>Tool Options</source>
-        <translation type="unfinished">ຕົວເລືອກເຄື່ອງມື</translation>
+        <translation>ຕົວເລືອກເຄື່ອງມື</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="486"/>
@@ -4078,22 +4078,22 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="592"/>
         <source>Categories</source>
-        <translation type="unfinished">ໝວດໝູ່</translation>
+        <translation>ໝວດໝູ່</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="677"/>
         <source>&amp;File</source>
-        <translation type="unfinished">&amp;ໄຟລ໌</translation>
+        <translation>&amp;ໄຟລ໌</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="688"/>
         <source>Import</source>
-        <translation type="unfinished">ນຳເຂົ້າ</translation>
+        <translation>ນຳເຂົ້າ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="692"/>
         <source>Export</source>
-        <translation type="unfinished">ສົ່ງອອກ</translation>
+        <translation>ສົ່ງອອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="708"/>
@@ -4103,7 +4103,7 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="719"/>
         <source>&amp;Edit</source>
-        <translation type="unfinished">&amp;ແກ້ໄຂ</translation>
+        <translation>&amp;ແກ້ໄຂ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="734"/>
@@ -4113,7 +4113,7 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="740"/>
         <source>&amp;View</source>
-        <translation type="unfinished">&amp;ມຸມມອງ</translation>
+        <translation>&amp;ມຸມມອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="758"/>
@@ -4123,12 +4123,12 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="764"/>
         <source>&amp;Line</source>
-        <translation type="unfinished">&amp;ເສັ້ນ</translation>
+        <translation>&amp;ເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="771"/>
         <source>&amp;Circle</source>
-        <translation type="unfinished">&amp;ວົງມົນ</translation>
+        <translation>&amp;ວົງມົນ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="778"/>
@@ -4138,37 +4138,37 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="785"/>
         <source>&amp;Ellipse</source>
-        <translation type="unfinished">&amp;ວົງຮີ</translation>
+        <translation>&amp;ວົງຮີ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="792"/>
         <source>&amp;Polyline</source>
-        <translation type="unfinished">&amp;ເສັ້ນຕໍ່ເນື່ອງ</translation>
+        <translation>&amp;ເສັ້ນຕໍ່ເນື່ອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="799"/>
         <source>&amp;Select</source>
-        <translation type="unfinished">&amp;ເລືອກ</translation>
+        <translation>&amp;ເລືອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="807"/>
         <source>Dime&amp;nsion</source>
-        <translation type="unfinished">&amp;ການບອກຂະໜາດ</translation>
+        <translation>&amp;ການບອກຂະໜາດ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="815"/>
         <source>&amp;Modify</source>
-        <translation type="unfinished">&amp;ປັບປ່ຽນ</translation>
+        <translation>&amp;ປັບປ່ຽນ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="824"/>
         <source>&amp;Info</source>
-        <translation type="unfinished">&amp;ຂໍ້ມູນ</translation>
+        <translation>&amp;ຂໍ້ມູນ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="833"/>
         <source>&amp;Order</source>
-        <translation type="unfinished">&amp;ລຳດັບ</translation>
+        <translation>&amp;ລຳດັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="872"/>
