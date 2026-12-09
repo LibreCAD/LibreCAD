@@ -7072,7 +7072,7 @@ Silakan pilih satuan yang ingin Anda gunakan untuk gambar baru dan bahasa piliha
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1120"/>
         <source>All</source>
-        <translation>All</translation>
+        <translation>Semua</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1157"/>

@@ -7087,7 +7087,7 @@ Ju lutemi, zgjidhni njësinë që dëshironi të përdorni për vizatimet e reja
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1120"/>
         <source>All</source>
-        <translation>All</translation>
+        <translation>Gjithçka</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="327"/>

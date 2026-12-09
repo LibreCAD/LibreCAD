@@ -6910,7 +6910,7 @@ Kies de eenheid die u wilt gebruiken voor nieuwe tekeningen en uw voorkeurstaal.
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1120"/>
         <source>All</source>
-        <translation>All</translation>
+        <translation>Alles</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="192"/>

@@ -6913,7 +6913,7 @@ Mesedez, aukeratu marrazki berrietan erabili nahi dituzun unitateak eta hizkuntz
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1120"/>
         <source>All</source>
-        <translation>All</translation>
+        <translation>Denak</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="192"/>

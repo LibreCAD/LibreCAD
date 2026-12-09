@@ -6908,7 +6908,7 @@ Palun valige ühik, mida soovite uute jooniste jaoks kasutada, ning oma eelistat
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1120"/>
         <source>All</source>
-        <translation>All</translation>
+        <translation>Kõik</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="192"/>

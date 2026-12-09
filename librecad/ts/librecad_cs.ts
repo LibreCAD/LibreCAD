@@ -6913,7 +6913,7 @@ Vyberte jednotku, kterou chcete použít pro nové výkresy, a svůj preferovan�
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1120"/>
         <source>All</source>
-        <translation>All</translation>
+        <translation>Všechny</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="192"/>
