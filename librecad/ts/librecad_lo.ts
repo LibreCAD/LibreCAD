@@ -21194,12 +21194,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="95"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="265"/>
         <source>&amp;Select</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກ (&amp;S)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="123"/>
         <source>&amp;Help</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊ່ວຍເຫຼືອ (&amp;H)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="126"/>
@@ -21230,7 +21230,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="132"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="436"/>
         <source>Wid&amp;gets</source>
-        <translation type="unfinished"></translation>
+        <translation>ວິດເຈັດ (&amp;G)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="136"/>
@@ -21277,21 +21277,21 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="217"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="251"/>
         <source>&amp;Line</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນ (&amp;L)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="183"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="218"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="252"/>
         <source>Poin&amp;t</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດ (&amp;T)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="187"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="219"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="253"/>
         <source>&amp;Circle</source>
-        <translation type="unfinished"></translation>
+        <translation>ວົງມົນ (&amp;C)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="191"/>
@@ -21305,19 +21305,19 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="222"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="257"/>
         <source>Poly&amp;gon</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບຫຼາຍແຈ (&amp;G)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="199"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="224"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="259"/>
         <source>Splin&amp;e</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນໂຄ້ງສະປຼາຍ (&amp;N)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="203"/>
         <source>Ellip&amp;se</source>
-        <translation type="unfinished"></translation>
+        <translation>ວົງຮີ (&amp;J)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="207"/>
@@ -21329,36 +21329,36 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="211"/>
         <source>&amp;Other</source>
-        <translation type="unfinished"></translation>
+        <translation>ອື່ນໆ (&amp;B)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="216"/>
         <source>&amp;Draw</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຕ້ມ (&amp;D)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="225"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="261"/>
         <source>&amp;Ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>ວົງຮີ (&amp;J)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="228"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="270"/>
         <source>Ot&amp;her</source>
-        <translation type="unfinished"></translation>
+        <translation>ອື່ນໆ (&amp;B)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="233"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="272"/>
         <source>&amp;Modify</source>
-        <translation type="unfinished"></translation>
+        <translation>ປັບປ່ຽນ (&amp;M)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="235"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="275"/>
         <source>&amp;Order</source>
-        <translation type="unfinished"></translation>
+        <translation>ລຳດັບ (&amp;R)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="239"/>
@@ -21369,22 +21369,22 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="243"/>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="274"/>
         <source>&amp;Info</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ມູນ (&amp;I)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="249"/>
         <source>&amp;Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອງມື (&amp;T)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="268"/>
         <source>Dime&amp;nsion</source>
-        <translation type="unfinished"></translation>
+        <translation>ການບອກຂະໜາດ (&amp;D)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="281"/>
         <source>&amp;File</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄຟລ໌ (&amp;F)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="290"/>
@@ -21404,17 +21404,17 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="328"/>
         <source>&amp;Options</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົວເລືອກ (&amp;O)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="342"/>
         <source>&amp;Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>ແກ້ໄຂ (&amp;E)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="363"/>
         <source>&amp;View</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມມອງ (&amp;V)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="392"/>
@@ -21424,12 +21424,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="405"/>
         <source>Pl&amp;ugins</source>
-        <translation type="unfinished"></translation>
+        <translation>ປລັກອິນ (&amp;P)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="411"/>
         <source>&amp;Workspace</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ເຮັດວຽກ (&amp;W)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="421"/>
@@ -21444,107 +21444,107 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="464"/>
         <source>CAD Wid&amp;gets</source>
-        <translation type="unfinished"></translation>
+        <translation>ວິດເຈັດ CAD (&amp;C)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="489"/>
         <source>&amp;Toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຖບເຄື່ອງມື (&amp;T)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="510"/>
         <source>&amp;CAD Toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຖບເຄື່ອງມື CAD (&amp;K)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="587"/>
         <source>&amp;Drawings</source>
-        <translation type="unfinished"></translation>
+        <translation>ແບບແຕ້ມ (&amp;D)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="595"/>
         <source>Ta&amp;b mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ໂໝດແທັບ (&amp;B)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="599"/>
         <source>&amp;Window mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ໂໝດໜ້າຕ່າງ (&amp;W)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="604"/>
         <source>&amp;Layout</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຈັດວາງ (&amp;L)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="608"/>
         <source>Rounded</source>
-        <translation type="unfinished"></translation>
+        <translation>ມົນ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="614"/>
         <source>Triangular</source>
-        <translation type="unfinished"></translation>
+        <translation>ສາມຫຼ່ຽມ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="621"/>
         <source>North</source>
-        <translation type="unfinished"></translation>
+        <translation>ດ້ານເທິງ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="625"/>
         <source>South</source>
-        <translation type="unfinished"></translation>
+        <translation>ດ້ານລຸ່ມ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="629"/>
         <source>East</source>
-        <translation type="unfinished"></translation>
+        <translation>ດ້ານຂວາ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="633"/>
         <source>West</source>
-        <translation type="unfinished"></translation>
+        <translation>ດ້ານຊ້າຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="638"/>
         <source>&amp;Arrange</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈັດລຽງ (&amp;A)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="642"/>
         <source>&amp;Maximized</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະຫຍາຍເຕັມ (&amp;M)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="646"/>
         <source>&amp;Cascade</source>
-        <translation type="unfinished"></translation>
+        <translation>ຊ້ອນຫຼັ່ນ (&amp;C)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="647"/>
         <source>&amp;Tile</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈັດລຽງເປັນຕາຕະລາງ (&amp;T)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="648"/>
         <source>Tile &amp;Vertically</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈັດລຽງຕາມແນວຕັ້ງ (&amp;V)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="649"/>
         <source>Tile &amp;Horizontally</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈັດລຽງຕາມແນວນອນ (&amp;H)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="696"/>
         <source>Context</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍລິບົດ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="714"/>
         <source>Toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຖບເຄື່ອງມື</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="719"/>
@@ -21559,7 +21559,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="735"/>
         <source>CAD Toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຖບເຄື່ອງມື CAD</translation>
     </message>
 </context>
 <context>
