@@ -24891,7 +24891,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="144"/>
         <source>Trim</source>
-        <translation type="unfinished"></translation>
+        <translation>Trimma</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="144"/>
@@ -24936,7 +24936,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="182"/>
         <source>Create ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Skapa en inskriven ellips</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="187"/>
@@ -25088,7 +25088,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="178"/>
         <source>Ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Inskriven ellips</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="179"/>
@@ -25098,7 +25098,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="179"/>
         <source>Create bounding box for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Skapa en begränsningsruta för bågen</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="182"/>
@@ -25153,17 +25153,17 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="204"/>
         <source>Reverting direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Vända riktning</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="205"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Vänd riktning</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="205"/>
         <source>Change direction of arcs by swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>Ändra bågarnas riktning genom att byta plats på start- och slutpunkten</translation>
     </message>
 </context>
 <context>
@@ -25295,7 +25295,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="79"/>
         <source>Trim</source>
-        <translation type="unfinished"></translation>
+        <translation>Trimma</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="79"/>
@@ -25340,7 +25340,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
         <source>Create ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Skapa en inskriven ellips</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="122"/>
@@ -25472,7 +25472,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="113"/>
         <source>Ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Inskriven ellips</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="114"/>
@@ -25482,7 +25482,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="114"/>
         <source>Create bounding box for circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Skapa en begränsningsruta för cirkeln</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="117"/>
@@ -28850,7 +28850,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="99"/>
         <source>Lengthen</source>
-        <translation type="unfinished"></translation>
+        <translation>Förläng</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="99"/>
@@ -28871,7 +28871,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="100"/>
         <source>Join two lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Foga ihop två linjer</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="103"/>
@@ -28881,7 +28881,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="104"/>
         <source>Trim</source>
-        <translation type="unfinished"></translation>
+        <translation>Trimma</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="104"/>
@@ -29006,12 +29006,12 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
         <source>Create ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Skapa en inskriven ellips</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
         <source>Create bounding box for line</source>
-        <translation type="unfinished"></translation>
+        <translation>Skapa en begränsningsruta för linjen</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="176"/>
@@ -29087,7 +29087,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="165"/>
         <source>Ellipse inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Inskriven ellips</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="166"/>
@@ -29217,17 +29217,17 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="202"/>
         <source>Reverting direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Vända riktning</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="203"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Vänd riktning</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="203"/>
         <source>Change direction of line by swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>Ändra linjens riktning genom att byta plats på start- och slutpunkten</translation>
     </message>
 </context>
 <context>
@@ -29690,12 +29690,12 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="100"/>
         <source>Add node</source>
-        <translation type="unfinished"></translation>
+        <translation>Lägg till nod</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="100"/>
         <source>Inserts node of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Infogar en nod i polylinjen</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="101"/>
@@ -29716,7 +29716,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="105"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="105"/>
         <source>Delete node</source>
-        <translation type="unfinished"></translation>
+        <translation>Ta bort nod</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="106"/>
@@ -29736,22 +29736,22 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="110"/>
         <source>Trim segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Trimma segment</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="110"/>
         <source>Trim segments of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Trimma polylinjens segment</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="111"/>
         <source>Arc segments to lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Bågsegment till linjer</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="111"/>
         <source>Change arc segments to lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Ändra bågsegment till linjer</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="114"/>
@@ -29761,22 +29761,22 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="115"/>
         <source>Explode</source>
-        <translation type="unfinished"></translation>
+        <translation>Dela upp</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="115"/>
         <source>Explodes polyline to individual segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Delar upp polylinjen i enskilda segment</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="116"/>
         <source>Change segment type</source>
-        <translation type="unfinished"></translation>
+        <translation>Ändra segmenttyp</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="116"/>
         <source>Changes type of selected segment</source>
-        <translation type="unfinished"></translation>
+        <translation>Ändrar det valda segmentets typ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="119"/>
@@ -29796,12 +29796,12 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
         <source>Revert direction of polyline, swapping start and end points</source>
-        <translation type="unfinished"></translation>
+        <translation>Vänd polylinjens riktning genom att byta plats på start- och slutpunkten</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="121"/>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Vänd riktning</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="123"/>
@@ -29816,7 +29816,7 @@ Observera att om du sparar en penna via redigeraren utan att starta om, sparas a
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="124"/>
         <source>Creation of bounding box for polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Skapa en begränsningsruta för polylinjen</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="126"/>
