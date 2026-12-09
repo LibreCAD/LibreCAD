@@ -4488,7 +4488,7 @@ numa janela separada</translation>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="124"/>
         <source>Cyan</source>
-        <translation>Cyan</translation>
+        <translation>Ciano</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="137"/>
