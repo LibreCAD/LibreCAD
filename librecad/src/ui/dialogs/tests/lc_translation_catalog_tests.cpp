@@ -96,6 +96,11 @@ const ExpectedString EXPECTED[] = {
 
 // Messages which used to be passed to widgets as untranslated literals.
 const ExpectedString RECENT_UI_STRINGS[] = {
+    {"LC_ActionDrawLineSnake", "Cannot close sequence of lines: Not enough entities defined yet, or already closed.", "librecad/src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp"},
+    {"LC_ActionModifyAlignRef", "Second reference point is too close to the first one", "librecad/src/actions/drawing/modify/lc_action_modify_align_ref.cpp"},
+    {"LC_ActionModifyAlignRef", "Second target point is too close to the first one", "librecad/src/actions/drawing/modify/lc_action_modify_align_ref.cpp"},
+    {"LC_EventHandler", "Expression Syntax Error", "librecad/src/lib/gui/lc_eventhandler.cpp"},
+    {"LC_GraphicViewport", "Requested zooming factor out of range. Zooming not changed", "librecad/src/lib/gui/lc_graphicviewport.cpp"},
     {"LC_LayoutTabBar", "Model", "librecad/src/ui/main/lc_layouttabbar.cpp"},
     {"LC_LayoutTabBar", "(unnamed)", "librecad/src/ui/main/lc_layouttabbar.cpp"},
     {"LC_PropertiesEditingWidgetSpline", "Degree must be 1-3", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
@@ -322,7 +327,10 @@ TEST_CASE("Newly translatable UI strings are listed in every catalog", "[transla
             QFile source(sourceTreePath(QString::fromUtf8(expected.m_file)));
             REQUIRE(source.open(QIODevice::ReadOnly | QIODevice::Text));
             const QString call = QStringLiteral("tr(\"") + QString::fromUtf8(expected.m_source) + QStringLiteral("\")");
-            CHECK(QString::fromUtf8(source.readAll()).contains(call));
+            const QString translateCall = QStringLiteral("translate(\"") + QString::fromUtf8(expected.m_context)
+                + QStringLiteral("\", \"") + QString::fromUtf8(expected.m_source) + QStringLiteral("\")");
+            const QString sourceText = QString::fromUtf8(source.readAll());
+            CHECK((sourceText.contains(call) || sourceText.contains(translateCall)));
         }
     }
     for (const QString& name : names) {

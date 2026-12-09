@@ -1545,6 +1545,11 @@ avstand mellom punkter=%2 er større enn diameter=%3</translation>
         <source>Cannot redo: End of history reached</source>
         <translation>Kan ikke gjøre om: Slutten av historikken nådd</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Linjesekvensen kan ikke lukkes: for få objekter er definert, eller sekvensen er allerede lukket.</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawMText</name>
@@ -4929,6 +4934,16 @@ Punkt: (%8 , %9)</translation>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="262"/>
         <source>Select second target point</source>
         <translation>Velg andre målpunkt</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
+        <source>Second reference point is too close to the first one</source>
+        <translation>Det andre referansepunktet er for nær det første</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
+        <source>Second target point is too close to the first one</source>
+        <translation>Det andre målpunktet er for nær det første</translation>
     </message>
 </context>
 <context>
@@ -36919,12 +36934,12 @@ The original opens in a separate document. Mixed encodings and raw metadata are 
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="186"/>
         <source>Spacebar: restored snapping mode to normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Mellomromstasten: snap-modus tilbakestilt til normal</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="187"/>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
-        <translation type="unfinished"></translation>
+        <translation>Mellomromstasten: snap-modus midlertidig satt til fritt snap</translation>
     </message>
 </context>
 <context>
@@ -48922,17 +48937,17 @@ Please check the filename and permissions.</source>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="291"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Papirinnstillinger</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="292"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>Papirstørrelsen og/eller margene er endret!</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="293"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>Vil du bruke endringene på den gjeldende tegningen?</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="302"/>
@@ -48944,7 +48959,14 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Tegningsinnstillinger:
+	størrelse: %1 x %2 (%3)
+	marger: %4, %5, %6, %7
+
+Skriverinnstillinger:
+	størrelse: %8 x %9 (%10)
+	marger: %11, %12, %13, %14
+</translation>
     </message>
 </context>
 <context>
@@ -50529,12 +50551,12 @@ Slutt: (%8 , %9)</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
         <source>Degree must be 1-3</source>
-        <translation type="unfinished"></translation>
+        <translation>Graden må være mellom 1 og 3.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
         <source>The spline operation could not be completed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Splineoperasjonen kunne ikke fullføres.</translation>
     </message>
 </context>
 <context>
@@ -50542,12 +50564,28 @@ Slutt: (%8 , %9)</translation>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="136"/>
         <source>Model</source>
-        <translation type="unfinished"></translation>
+        <translation>Modell</translation>
     </message>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
         <translation>(Uten navn)</translation>
+    </message>
+</context>
+<context>
+    <name>LC_EventHandler</name>
+    <message>
+        <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
+        <source>Expression Syntax Error</source>
+        <translation>Syntaksfeil i uttrykket</translation>
+    </message>
+</context>
+<context>
+    <name>LC_GraphicViewport</name>
+    <message>
+        <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>Den forespurte zoomfaktoren er utenfor området. Zoomen ble ikke endret</translation>
     </message>
 </context>
 </TS>

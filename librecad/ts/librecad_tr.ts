@@ -1547,6 +1547,11 @@ noktalar arasındaki mesafe=%2 çap=%3 den daha büyük</translation>
         <source>Cannot redo: End of history reached</source>
         <translation>Redo Değil: Tarihin Sonu ulaştı</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Çizgi dizisi kapatılamıyor: yeterli sayıda nesne tanımlanmamış veya dizi zaten kapalı.</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawMText</name>
@@ -4931,6 +4936,16 @@ Nokta: (%8 , %9)</translation>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="262"/>
         <source>Select second target point</source>
         <translation>İkinci hedef noktası seçin</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
+        <source>Second reference point is too close to the first one</source>
+        <translation>İkinci referans noktası birincisine çok yakın</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
+        <source>Second target point is too close to the first one</source>
+        <translation>İkinci hedef noktası birincisine çok yakın</translation>
     </message>
 </context>
 <context>
@@ -36932,12 +36947,12 @@ The original opens in a separate document. Mixed encodings and raw metadata are 
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="186"/>
         <source>Spacebar: restored snapping mode to normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Boşluk Çubuğu: yakalama modu normale döndürüldü</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="187"/>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
-        <translation type="unfinished"></translation>
+        <translation>Boşluk Çubuğu: yakalama modu geçici olarak serbest yakalamaya ayarlandı</translation>
     </message>
 </context>
 <context>
@@ -48943,17 +48958,17 @@ Please check the filename and permissions.</source>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="291"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Kâğıt ayarları</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="292"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>Kâğıt boyutu ve/veya kenar boşlukları değiştirildi!</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="293"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>Değişiklikleri geçerli çizime uygulamak istiyor musunuz?</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="302"/>
@@ -48965,7 +48980,14 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Çizim ayarları:
+	boyut: %1 x %2 (%3)
+	kenar boşlukları: %4, %5, %6, %7
+
+Yazıcı ayarları:
+	boyut: %8 x %9 (%10)
+	kenar boşlukları: %11, %12, %13, %14
+</translation>
     </message>
 </context>
 <context>
@@ -50549,12 +50571,12 @@ End: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
         <source>Degree must be 1-3</source>
-        <translation type="unfinished"></translation>
+        <translation>Derece 1 ile 3 arasında olmalıdır.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
         <source>The spline operation could not be completed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Spline işlemi tamamlanamadı.</translation>
     </message>
 </context>
 <context>
@@ -50562,12 +50584,28 @@ End: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="136"/>
         <source>Model</source>
-        <translation type="unfinished"></translation>
+        <translation>Model</translation>
     </message>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LC_EventHandler</name>
+    <message>
+        <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
+        <source>Expression Syntax Error</source>
+        <translation>İfade sözdizimi hatası</translation>
+    </message>
+</context>
+<context>
+    <name>LC_GraphicViewport</name>
+    <message>
+        <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>İstenen yakınlaştırma katsayısı aralık dışında. Yakınlaştırma değiştirilmedi</translation>
     </message>
 </context>
 </TS>

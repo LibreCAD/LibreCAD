@@ -1547,6 +1547,11 @@ distance between points=%2 is larger than diameter=%3</source>
         <source>Cannot redo: End of history reached</source>
         <translation>无法重做：已到达历史终点</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>无法闭合线段序列：定义的实体不足，或序列已闭合。</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawMText</name>
@@ -4931,6 +4936,16 @@ Point: (%8 , %9)</source>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="262"/>
         <source>Select second target point</source>
         <translation>选择第二个目标点</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
+        <source>Second reference point is too close to the first one</source>
+        <translation>第二个参照点与第一个参照点距离过近</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
+        <source>Second target point is too close to the first one</source>
+        <translation>第二个目标点与第一个目标点距离过近</translation>
     </message>
 </context>
 <context>
@@ -36933,12 +36948,12 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="186"/>
         <source>Spacebar: restored snapping mode to normal</source>
-        <translation type="unfinished"></translation>
+        <translation>空格键：恢复到正常的捕捉模式</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="187"/>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
-        <translation type="unfinished"></translation>
+        <translation>空格键：临时设置为自由捕捉模式</translation>
     </message>
 </context>
 <context>
@@ -50577,6 +50592,22 @@ End: (%8 , %9)</source>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
         <translation>（未命名）</translation>
+    </message>
+</context>
+<context>
+    <name>LC_EventHandler</name>
+    <message>
+        <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
+        <source>Expression Syntax Error</source>
+        <translation>表达式语法错误</translation>
+    </message>
+</context>
+<context>
+    <name>LC_GraphicViewport</name>
+    <message>
+        <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>请求的缩放系数超出范围，缩放未更改</translation>
     </message>
 </context>
 </TS>

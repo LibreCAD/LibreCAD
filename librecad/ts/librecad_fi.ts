@@ -1546,6 +1546,11 @@ pisteiden välinen etäisyys=%2 on suurempi kuin halkaisija=%3</translation>
         <source>Cannot redo: End of history reached</source>
         <translation>Ei voi uudelleen: Historian loppu saavutettu</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Viivajonoa ei voi sulkea: kohteita on määritetty liian vähän tai jono on jo suljettu.</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawMText</name>
@@ -4930,6 +4935,16 @@ Piste: (%8, %9)</translation>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="262"/>
         <source>Select second target point</source>
         <translation>Valitse toinen kohdepiste</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
+        <source>Second reference point is too close to the first one</source>
+        <translation>Toinen viitepiste on liian lähellä ensimmäistä</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
+        <source>Second target point is too close to the first one</source>
+        <translation>Toinen kohdepiste on liian lähellä ensimmäistä</translation>
     </message>
 </context>
 <context>
@@ -36935,12 +36950,12 @@ Automaattitallennus otettu pois käytöstä.</translation>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="186"/>
         <source>Spacebar: restored snapping mode to normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Välilyönti: tartuntatila palautettu normaaliksi</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="187"/>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
-        <translation type="unfinished"></translation>
+        <translation>Välilyönti: tartuntatilaksi asetettu tilapäisesti vapaa tartunta</translation>
     </message>
 </context>
 <context>
@@ -48952,17 +48967,17 @@ Please check the filename and permissions.</source>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="291"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Paperiasetukset</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="292"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>Paperikokoa ja/tai reunuksia on muutettu!</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="293"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>Haluatko käyttää muutoksia nykyisessä piirustuksessa?</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="302"/>
@@ -48974,7 +48989,14 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Piirustuksen asetukset:
+	koko: %1 x %2 (%3)
+	reunukset: %4, %5, %6, %7
+
+Tulostimen asetukset:
+	koko: %8 x %9 (%10)
+	reunukset: %11, %12, %13, %14
+</translation>
     </message>
 </context>
 <context>
@@ -50559,12 +50581,12 @@ Loppu: (%8,%9)</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
         <source>Degree must be 1-3</source>
-        <translation type="unfinished"></translation>
+        <translation>Asteen on oltava 1–3.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
         <source>The spline operation could not be completed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Splinitoimintoa ei voitu suorittaa loppuun.</translation>
     </message>
 </context>
 <context>
@@ -50572,12 +50594,28 @@ Loppu: (%8,%9)</translation>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="136"/>
         <source>Model</source>
-        <translation type="unfinished"></translation>
+        <translation>Malli</translation>
     </message>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
         <translation>(Nimetön)</translation>
+    </message>
+</context>
+<context>
+    <name>LC_EventHandler</name>
+    <message>
+        <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
+        <source>Expression Syntax Error</source>
+        <translation>Lausekkeen syntaksivirhe</translation>
+    </message>
+</context>
+<context>
+    <name>LC_GraphicViewport</name>
+    <message>
+        <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>Pyydetty zoomauskerroin on alueen ulkopuolella. Zoomausta ei muutettu</translation>
     </message>
 </context>
 </TS>

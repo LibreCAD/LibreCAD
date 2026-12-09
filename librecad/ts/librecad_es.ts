@@ -1547,6 +1547,11 @@ la distancia entre puntos=%2 supera el diámetro=%3</translation>
         <source>Cannot redo: End of history reached</source>
         <translation>No se puede rehacer: Fin de la historia alcanzada</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>No se puede cerrar la secuencia de líneas: no hay suficientes entidades definidas o ya está cerrada.</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawMText</name>
@@ -4934,6 +4939,16 @@ Punto: (%8, %9)</translation>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="262"/>
         <source>Select second target point</source>
         <translation>Seleccionar segundo punto de destino</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
+        <source>Second reference point is too close to the first one</source>
+        <translation>El segundo punto de referencia está demasiado cerca del primero</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
+        <source>Second target point is too close to the first one</source>
+        <translation>El segundo punto de destino está demasiado cerca del primero</translation>
     </message>
 </context>
 <context>
@@ -50597,6 +50612,22 @@ Fin: (%8 , %9)</translation>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
         <translation>(sin nombre)</translation>
+    </message>
+</context>
+<context>
+    <name>LC_EventHandler</name>
+    <message>
+        <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
+        <source>Expression Syntax Error</source>
+        <translation>Error de sintaxis en la expresión</translation>
+    </message>
+</context>
+<context>
+    <name>LC_GraphicViewport</name>
+    <message>
+        <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>El factor de zoom solicitado está fuera de rango. No se modificó el zoom</translation>
     </message>
 </context>
 </TS>

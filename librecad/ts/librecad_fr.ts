@@ -1545,6 +1545,11 @@ la distance entre les points=%2 est supérieure au diamètre=%3</translation>
         <source>Cannot redo: End of history reached</source>
         <translation>Impossible de refaire: Fin d&apos;histoire atteinte</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Impossible de fermer la séquence de lignes : pas assez d’entités définies ou séquence déjà fermée.</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDrawMText</name>
@@ -4929,6 +4934,16 @@ Point : (%8 , %9)</translation>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="262"/>
         <source>Select second target point</source>
         <translation>Sélectionner le deuxième point cible</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
+        <source>Second reference point is too close to the first one</source>
+        <translation>Le second point de référence est trop proche du premier</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
+        <source>Second target point is too close to the first one</source>
+        <translation>Le second point cible est trop proche du premier</translation>
     </message>
 </context>
 <context>
@@ -36934,12 +36949,12 @@ The original opens in a separate document. Mixed encodings and raw metadata are 
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="186"/>
         <source>Spacebar: restored snapping mode to normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Barre d'espace : mode d'accrochage rétabli à la normale.</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="187"/>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
-        <translation type="unfinished"></translation>
+        <translation>Barre d'espace : mode d'accrochage temporairement réglé sur libre.</translation>
     </message>
 </context>
 <context>
@@ -50584,6 +50599,22 @@ Fin : (%8 , %9)</translation>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
         <translation>(sans nom)</translation>
+    </message>
+</context>
+<context>
+    <name>LC_EventHandler</name>
+    <message>
+        <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
+        <source>Expression Syntax Error</source>
+        <translation>Erreur de syntaxe dans l’expression</translation>
+    </message>
+</context>
+<context>
+    <name>LC_GraphicViewport</name>
+    <message>
+        <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>Le facteur de zoom demandé est hors limites. Le zoom n’a pas été modifié</translation>
     </message>
 </context>
 </TS>
