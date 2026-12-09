@@ -223,6 +223,18 @@ const ExpectedString WORKSPACE_STRINGS[] = {
     {"LC_MenuFactoryMain", "Toolbar Areas", "librecad/src/ui/main/init/lc_menufactory_main.cpp"},
 };
 
+// Coordinate and selection actions shown in the menus and toolbars.
+const ExpectedString ACTION_MENU_STRINGS[] = {
+    {"LC_ActionFactory", "Open Legacy LibreCAD DXF (UTF-8)...", ACTION_FACTORY},
+    {"LC_ActionFactory", "Pick Point X", ACTION_FACTORY},
+    {"LC_ActionFactory", "Pick Point Y", ACTION_FACTORY},
+    {"LC_ActionFactory", "Relative Point Assistant", ACTION_FACTORY},
+    {"LC_ActionFactory", "Radiant Line", ACTION_FACTORY},
+    {"LC_ActionFactory", "Select Quick", ACTION_FACTORY},
+    {"LC_ActionFactory", "Additive/Exclusive Selection", ACTION_FACTORY},
+    {"LC_ActionFactory", "Select Entities", ACTION_FACTORY},
+};
+
 // Width choices are translated when a box is constructed or retranslated.
 const ExpectedString WIDTH_LABEL_STRINGS[] = {
     {"QObject", "-Unchanged-", "librecad/src/ui/components/comboboxes/qg_widthbox.cpp"},
@@ -543,6 +555,11 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         CHECK(programHasString(expected));
     }
 
+    for (const ExpectedString& expected : ACTION_MENU_STRINGS) {
+        INFO(expected.m_context << ": " << expected.m_source);
+        CHECK(programHasString(expected));
+    }
+
     for (const ExpectedString& expected : WORKSPACE_STRINGS) {
         INFO(expected.m_context << ": " << expected.m_source);
         CHECK(programHasString(expected));
@@ -600,6 +617,7 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         checkCoverage(VISUAL_SNAP_SETTINGS_STRINGS);
         checkCoverage(ACTION_PROMPT_STRINGS);
         checkCoverage(WORKSPACE_STRINGS);
+        checkCoverage(ACTION_MENU_STRINGS);
         checkCoverage(WIDTH_LABEL_STRINGS);
         checkCoverage(DRAW_FAST_PROMPT_STRINGS);
         INFO(name.toStdString() << " lacks finished translations: " << missing.join(QStringLiteral("; ")).toStdString());
