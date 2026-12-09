@@ -41667,7 +41667,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2364"/>
         <source>Visual snap catch distance</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເກາະຈັບແບບເບິ່ງເຫັນ: ໄລຍະຫ່າງເກາະຈັບເພື່ອຈັບອົງປະກອບ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2371"/>
@@ -50570,7 +50570,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="90"/>
         <source>Specify feature control frame insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດແຊກຂອງຂອບຄວບຄຸມຄຸນລັກສະນະ</translation>
     </message>
 </context>
 <context>
@@ -50583,7 +50583,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="165"/>
         <source>Specify direction point for X axis</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດທີ່ກຳນົດທິດທາງແກນ X</translation>
     </message>
 </context>
 <context>
