@@ -41915,7 +41915,7 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5599"/>
         <source>If this option is selected, all tools will be shown in one group, so the screen space is used more efficiently.</source>
-        <translation>Kun tämä asetus on valittu, kaikki työkalut näytetään yhdessä ryhmässä, jotta näyttötila käytetään tehokkaammin.</translation>
+        <translation>Kun tämä asetus on valittu, kaikki työkalut näytetään yhdessä ryhmässä, jotta näyttötilaa voidaan käyttää tehokkaammin.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5605"/>
