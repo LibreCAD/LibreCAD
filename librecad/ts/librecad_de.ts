@@ -1231,7 +1231,7 @@ Abstand zwischen den Punkten=%2 ist größer als der Durchmesser=%3</translation
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
         <source>Click near hinge end</source>
-        <translation>Nahe am Scharnierende klicken</translation>
+        <translation>In der Nähe des Endes auf der Scharnierseite klicken</translation>
     </message>
 </context>
 <context>

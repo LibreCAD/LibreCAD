@@ -1230,7 +1230,7 @@ la distance entre les points=%2 est supérieure au diamètre=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
         <source>Click near hinge end</source>
-        <translation>Cliquez près de l’extrémité de la charnière</translation>
+        <translation>Cliquez près de l’extrémité côté charnière</translation>
     </message>
 </context>
 <context>

@@ -1230,7 +1230,7 @@ distância entre pontos=%2 maior que o diâmetro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
         <source>Click near hinge end</source>
-        <translation>Clique perto da extremidade da dobradiça</translation>
+        <translation>Clique perto da extremidade do lado da dobradiça</translation>
     </message>
 </context>
 <context>

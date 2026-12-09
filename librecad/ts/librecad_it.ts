@@ -1231,7 +1231,7 @@ la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
         <source>Click near hinge end</source>
-        <translation>Fare clic vicino all’estremità della cerniera</translation>
+        <translation>Fare clic vicino all’estremità sul lato della cerniera</translation>
     </message>
 </context>
 <context>
