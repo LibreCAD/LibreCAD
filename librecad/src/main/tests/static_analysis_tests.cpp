@@ -407,6 +407,29 @@ private slots:
         QCOMPARE(lao.translate("QC_ApplicationWindow", "&Polyline"), QString::fromUtf8(u8"&ເສັ້ນຕໍ່ເນື່ອງ"));
         QCOMPARE(lao.translate("LC_WidgetFactory", "Dimensions"), QString::fromUtf8(u8"ການບອກຂະໜາດ"));
 
+        // Production lrelease keeps unfinished entries. Check the real regional
+        // catalog alongside the base catalog so English regional values cannot
+        // shadow these translated menus and missing entries still fall back.
+        for (const QString& locale : {QStringLiteral("es"), QStringLiteral("es_do")}) {
+            const QString ts = QFINDTESTDATA("../../../ts/librecad_" + locale + ".ts");
+            QVERIFY2(!ts.isEmpty(), "Could not find Spanish translation catalog");
+            QProcess process;
+            process.start(lrelease, {ts, "-qm", directory.filePath("librecad_" + locale + ".qm")});
+            QVERIFY(process.waitForFinished(30000));
+            QCOMPARE(process.exitStatus(), QProcess::NormalExit);
+            QCOMPARE(process.exitCode(), 0);
+        }
+        QTranslator spanishBase;
+        QVERIFY(spanishBase.load(directory.filePath("librecad_es.qm")));
+        const char* closeSequence = "Cannot close sequence of lines: Not enough entities defined yet, or already closed.";
+        const QString baseCloseSequence = spanishBase.translate("LC_ActionDrawLineSnake", closeSequence);
+        QVERIFY(!baseCloseSequence.isEmpty());
+        RS_SYSTEM->loadTranslation("es_DO", "es_DO");
+        QCOMPARE(QCoreApplication::translate("QC_ApplicationWindow", "&Polyline"), QString::fromUtf8(u8"&Polilínea"));
+        QCOMPARE(QCoreApplication::translate("QC_ApplicationWindow", "&Commands"), QString::fromUtf8(u8"&Comandos"));
+        QCOMPARE(QCoreApplication::translate("LC_ActionDrawLineSnake", closeSequence), baseCloseSequence);
+        RS_SYSTEM->loadTranslation("zz_XX", "zz_XX");
+
         // Menu titles must use their catalog contexts, not hard-coded English.
         auto* window = QC_ApplicationWindow::getAppWindow().get();
         QMap<QString, QAction*> actions;

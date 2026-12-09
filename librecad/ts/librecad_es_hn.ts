@@ -4136,7 +4136,7 @@ Guardado automático desactivado.</translation>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="792"/>
         <source>&amp;Polyline</source>
-        <translation>&amp;Polyline</translation>
+        <translation>&amp;Polilínea</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="799"/>
