@@ -10452,17 +10452,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="175"/>
         <source>Measured value:</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਪਿਆ ਮੁੱਲ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="182"/>
         <source>Unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>ਉਪਲਬਧ ਨਹੀਂ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="183"/>
         <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਡਰਾਇੰਗ ਦੀਆਂ ਇਕਾਈਆਂ ਵਿੱਚ ਜਿਓਮੈਟ੍ਰਿਕ ਮਾਪ ਜਾਂ ਕੋਣਾਂ ਲਈ ਦਸ਼ਮਲਵ ਡਿਗਰੀਆਂ ਵਿੱਚ ਮਾਪ; ਆਯਾਮ ਦਾ ਸਕੇਲ ਗੁਣਕ ਸ਼ਾਮਲ ਨਹੀਂ ਹੈ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="209"/>
@@ -13842,7 +13842,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.h" line="330"/>
         <source>Unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>ਉਪਲਬਧ ਨਹੀਂ</translation>
     </message>
 </context>
 <context>
@@ -18336,7 +18336,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="408"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ਕੋਣ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="408"/>
@@ -19244,7 +19244,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="68"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ਕੋਣ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="68"/>
@@ -19468,7 +19468,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="53"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ਕੋਣ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="53"/>
@@ -19613,7 +19613,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="46"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ਕੋਣ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="46"/>
@@ -19722,7 +19722,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="66"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ਕੋਣ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="66"/>
@@ -19868,7 +19868,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ਕੋਣ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
@@ -19966,7 +19966,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="62"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ਕੋਣ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="62"/>
@@ -20122,7 +20122,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="57"/>
         <source>Length</source>
-        <translation type="unfinished"></translation>
+        <translation>ਲੰਬਾਈ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_line.cpp" line="57"/>
@@ -20210,7 +20210,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="43"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ਕੋਣ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="43"/>
@@ -20436,7 +20436,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
         <source>Length</source>
-        <translation type="unfinished"></translation>
+        <translation>ਲੰਬਾਈ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
@@ -20542,7 +20542,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="57"/>
         <source>Length</source>
-        <translation type="unfinished"></translation>
+        <translation>ਲੰਬਾਈ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="57"/>
@@ -20640,7 +20640,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="55"/>
         <source>Length</source>
-        <translation type="unfinished"></translation>
+        <translation>ਲੰਬਾਈ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="55"/>
@@ -20728,7 +20728,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="64"/>
         <source>Length</source>
-        <translation type="unfinished"></translation>
+        <translation>ਲੰਬਾਈ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="64"/>
@@ -20786,7 +20786,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="50"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>ਕੋਣ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="50"/>
@@ -21089,12 +21089,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="573"/>
         <source>Copy value</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮੁੱਲ ਕਾਪੀ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="578"/>
         <source>Copy formatted</source>
-        <translation type="unfinished"></translation>
+        <translation>ਫਾਰਮੈਟ ਕੀਤਾ ਮੁੱਲ ਕਾਪੀ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="583"/>
@@ -26276,12 +26276,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
         <source>Measured value</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਪਿਆ ਮੁੱਲ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="740"/>
         <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਡਰਾਇੰਗ ਦੀਆਂ ਇਕਾਈਆਂ ਵਿੱਚ ਜਿਓਮੈਟ੍ਰਿਕ ਮਾਪ ਜਾਂ ਕੋਣਾਂ ਲਈ ਦਸ਼ਮਲਵ ਡਿਗਰੀਆਂ ਵਿੱਚ ਮਾਪ; ਆਯਾਮ ਦਾ ਸਕੇਲ ਗੁਣਕ ਸ਼ਾਮਲ ਨਹੀਂ ਹੈ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="746"/>
