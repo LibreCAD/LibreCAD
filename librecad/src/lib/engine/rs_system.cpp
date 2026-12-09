@@ -41,29 +41,6 @@
 
 class QString;
 
-namespace {
-bool hasExplicitScript(const QString& code) {
-    static const QRegularExpression scriptSubtag("^[A-Za-z]{2,3}_[A-Za-z]{4}(?:_|$)");
-    return scriptSubtag.match(code).hasMatch();
-}
-
-QLocale::Script scriptFromCode(const QString& code) {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 1, 0)
-    return QLocale::codeToScript(QStringView{code});
-#else
-    // Qt 5 does not expose ISO 15924 conversion. Search the script subtags it
-    // does expose; unrecognized tags fail closed instead of assuming a script.
-    if (code.compare("Hans", Qt::CaseInsensitive) == 0) return QLocale::SimplifiedHanScript;
-    if (code.compare("Hant", Qt::CaseInsensitive) == 0) return QLocale::TraditionalHanScript;
-    const auto locales = QLocale::matchingLocales(QLocale::AnyLanguage, QLocale::AnyScript, QLocale::AnyCountry);
-    for (const QLocale& locale : locales) {
-        if (locale.bcp47Name().split('-').contains(code, Qt::CaseInsensitive)) return locale.script();
-    }
-    return QLocale::AnyScript;
-#endif
-}
-} // namespace
-
 RS_System* RS_System::instance() {
     static auto uniqueInstance = new RS_System();
     return uniqueInstance;
@@ -153,10 +130,8 @@ void RS_System::initLanguageList() {
             continue;
         }
 
-        // QLocale::name() drops explicit script subtags (sr_Latn_RS -> sr_RS).
-        // Preserve them so the selected code still loads the matching catalog.
-        const QString canonicalCode = hasExplicitScript(l)
-            ? translationLocaleFallbacks(l).last() : locale.name();
+        // Use Qt Locale to get the canonical language code
+        QString canonicalCode = locale.name();
 
         if (!(m_languageList.contains(canonicalCode, Qt::CaseInsensitive)) ) {
             RS_DEBUG->print("RS_System::initLanguageList: append language: %s",
@@ -424,30 +399,21 @@ QStringList RS_System::translationLocaleFallbacks(const QString& lang) {
         return {};
     }
 
-    const QStringList parts = normalized.split('_');
-    QString locale = parts.first().toLower();
-    QStringList fallbacks{locale};
-    for (int i = 1; i < parts.size(); ++i) {
-        QString part = parts.at(i);
-        if (part.size() == 2) {
-            part = part.toUpper();
-        } else if (part.size() == 4) {
-            part = part.toLower();
-            part[0] = part.at(0).toUpper();
-        }
-        locale += '_' + part;
-        fallbacks.append(locale);
+    const int separator = normalized.indexOf('_');
+    const QString language = (separator < 0 ? normalized : normalized.left(separator)).toLower();
+    if (separator < 0) {
+        return {language};
     }
-    if (hasExplicitScript(normalized)) {
-        const auto requestedScript = scriptFromCode(parts.at(1));
-        const QLocale base(parts.first());
-        // QLocale may silently substitute a different script for unsupported
-        // combinations. Unrecognized scripts and incompatible bases fail closed.
-        if (requestedScript == QLocale::AnyScript || base == QLocale::c() || base.script() != requestedScript) {
-            fallbacks.removeFirst();
-        }
+
+    QString territory = normalized.mid(separator + 1);
+    if (territory.size() == 2) {
+        territory = territory.toUpper();
     }
-    return fallbacks;
+    const QString exactLocale = language + '_' + territory;
+    if (language.compare("es", Qt::CaseInsensitive) == 0) {
+        return {language, exactLocale};
+    }
+    return {exactLocale};
 }
 
 /**
@@ -467,7 +433,7 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd) {
     }
     m_translationTranslators.clear();
 
-    const auto loadCatalogs = [&lst](const QString& prefix, const QString& locale) {
+    const auto loadCatalogs = [&lst](const QString& prefix, const QString& locale, bool exactFileName) {
         QList<QTranslator*> loaded;
         QStringList fileNames;
         const int separator = locale.indexOf('_');
@@ -475,10 +441,6 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd) {
             const QString language = locale.left(separator).toLower();
             const QString territory = locale.mid(separator + 1);
             fileNames << prefix + '_' + language + '_' + territory.toLower() + ".qm";
-            const QString mixedName = prefix + '_' + language + '_' + territory + ".qm";
-            if (!fileNames.contains(mixedName)) {
-                fileNames << mixedName;
-            }
             const QString upperName = prefix + '_' + language + '_' + territory.toUpper() + ".qm";
             if (!fileNames.contains(upperName)) {
                 fileNames << upperName;
@@ -492,7 +454,7 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd) {
         bool loadedCatalog = false;
         for (const QString& directory : lst) {
             for (const QString& fileName : fileNames) {
-                if (QFile::exists(QDir(directory).filePath(fileName)) && translator->load(fileName, directory)) {
+                if ((!exactFileName || QFile::exists(QDir(directory).filePath(fileName))) && translator->load(fileName, directory)) {
                     loaded.append(translator);
                     loadedCatalog = true;
                     break;
@@ -504,8 +466,8 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd) {
         }
         if (!loadedCatalog) {
             for (const QString& fileName : fileNames) {
-                const QString resource = QStringLiteral(":/i18n/") + fileName;
-                if (QFile::exists(resource) && translator->load(resource)) {
+                if ((!exactFileName || QFile::exists(QStringLiteral(":/i18n/") + fileName)) &&
+                    translator->load(QStringLiteral(":/i18n/") + fileName)) {
                     loaded.append(translator);
                     loadedCatalog = true;
                     break;
@@ -518,11 +480,18 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd) {
         return loaded;
     };
 
-    const QStringList guiLocales = translationLocaleFallbacks(lang);
+    QStringList guiLocales = translationLocaleFallbacks(lang);
+    QString normalized = lang.trimmed();
+    normalized.replace('-', '_');
+    const int separator = normalized.indexOf('_');
+    if (separator > 0) {
+        const QString language = normalized.left(separator).toLower();
+        if (!guiLocales.contains(language, Qt::CaseInsensitive)) guiLocales.prepend(language);
+    }
     const QStringList prefixes{QStringLiteral("librecad"), QStringLiteral("plugins"), QStringLiteral("qt")};
     for (const QString& prefix : prefixes) {
         for (const QString& locale : guiLocales) {
-            const QList<QTranslator*> catalogs = loadCatalogs(prefix, locale);
+            const QList<QTranslator*> catalogs = loadCatalogs(prefix, locale, true);
             for (QTranslator* translator : catalogs) {
                 // Qt checks the most recently installed translator first, so install fallback before regional.
                 qApp->installTranslator(translator);
@@ -537,7 +506,7 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd) {
     m_commandTranslators.clear();
     const QStringList commandLocales = translationLocaleFallbacks(langCmd);
     for (const QString& locale : commandLocales) {
-        m_commandTranslators += loadCatalogs(QStringLiteral("librecad"), locale);
+        m_commandTranslators += loadCatalogs(QStringLiteral("librecad"), locale, false);
     }
 }
 
@@ -813,8 +782,7 @@ QString RS_System::symbolToLanguage(const QString& symb) {
  * canonical locale names (initLanguageList() lists librecad_de.qm as "de_DE"),
  * while settings and callers may hold a bare or regional code ("de", "de_AT").
  * Tries the code itself, its canonical name, the canonical name of its language
- * and script, then any entry of the same language. An explicitly requested
- * script must also match when falling back to another locale.
+ * and script, then any entry of the same language.
  */
 QString RS_System::matchLanguage(const QStringList& languages, const QString& lang) {
     QString code = lang.trimmed();
@@ -832,31 +800,21 @@ QString RS_System::matchLanguage(const QStringList& languages, const QString& la
         return QString{};
     };
 
-    const bool explicitScript = hasExplicitScript(code);
-    const auto requestedScript = explicitScript ? scriptFromCode(code.section('_', 1, 1)) : QLocale::AnyScript;
-    if (explicitScript && requestedScript == QLocale::AnyScript) {
-        return {};
-    }
     if (QString match = find(code); !match.isEmpty()) {
         return match;
     }
-    const QLocale locale(translationLocaleFallbacks(code).last());
+    const QLocale locale(code);
     if (locale == QLocale::c()) {
         return {};
     }
-    const auto scriptMatches = [explicitScript, requestedScript](const QString& language) {
-        if (!explicitScript) return true;
-        if (hasExplicitScript(language)) return scriptFromCode(language.section('_', 1, 1)) == requestedScript;
-        return QLocale(language).script() == requestedScript;
-    };
     const QLocale languageLocale(locale.language(), locale.script(), QLocale::AnyCountry);
     for (const QString& wanted : {locale.name(), languageLocale.name()}) {
-        if (QString match = find(wanted); !match.isEmpty() && scriptMatches(match)) {
+        if (QString match = find(wanted); !match.isEmpty()) {
             return match;
         }
     }
     for (const QString& language : languages) {
-        if (QLocale(language).language() == locale.language() && scriptMatches(language)) {
+        if (QLocale(language).language() == locale.language()) {
             return language;
         }
     }

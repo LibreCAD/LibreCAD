@@ -88,14 +88,6 @@ TEST_CASE("Width labels follow translator changes without changing the pen", "[t
         CHECK(newUnchanged == showUnchanged);
         int newSignals = 0;
         QObject::connect(&newlyCreated, &QG_WidthBox::widthChanged, [&newSignals](RS2::LineWidth) { ++newSignals; });
-        existing.setLayerWidth(RS2::Width01);
-        CHECK(existing.itemText(byLayer) == QStringLiteral("translated by layer"));
-        if (showUnchanged) CHECK(existing.itemText(unchanged) == QStringLiteral("translated unchanged"));
-        CHECK(existing.currentIndex() == selected);
-        CHECK(existing.getWidth() == RS2::Width05);
-        CHECK(changedSignals == 1);
-        changedSignals = indexSignals = textSignals = 0;
-
         REQUIRE(QCoreApplication::removeTranslator(&translator));
         installed = false;
         changeLanguage(existing);

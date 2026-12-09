@@ -93,11 +93,11 @@ void LC_ActionLayerToggle::updateActionPromptForSelection() {
             break;
         }
         case RS2::ActionLayerEntityToggleConstruction: {
-            updatePromptTRCancel(QCoreApplication::translate("LC_ActionLayerToggle", "Select entity to toggle layer construction"));
+            updatePromptTRCancel(QCoreApplication::translate("LC_ActionLayerToggle", "Select entity to toggle layer print"));
             break;
         }
         case RS2::ActionLayerEntityTogglePrint: {
-            updatePromptTRCancel(QCoreApplication::translate("LC_ActionLayerToggle", "Select entity to toggle layer print"));
+            updatePromptTRCancel(QCoreApplication::translate("LC_ActionLayerToggle", "Select entity to toggle layer construction"));
             break;
         }
         default:

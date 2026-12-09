@@ -183,8 +183,8 @@ bool QG_ActionHandler::command(const QString& cmd) const {
             RS_DEBUG->print("QG_ActionHandler::command: toggle Snap Free: begin");
             const bool isSnappingFree = m_snapManager->toggleTemporarySnapFree();
             RS_DIALOGFACTORY->commandMessage(isSnappingFree?
-                                                 tr("Spacebar: temporarily set snapping mode to free snapping")
-                                               : tr("Spacebar: restored snapping mode to normal"));
+                                                 tr("Spacebar: restored snapping mode to normal")
+                                               : tr("Spacebar: temporarily set snapping mode to free snapping"));
 
             RS_DEBUG->print("QG_ActionHandler::command: toggle Snap Free: OK");
         }

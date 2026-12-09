@@ -27,7 +27,6 @@
 
 #include <QColorDialog>
 #include <QMessageBox>
-#include <QRegularExpression>
 
 #include "qg_dlgoptionsgeneral.h"
 
@@ -156,21 +155,15 @@ void QG_DlgOptionsGeneral::languageChange(){
 }
 
 void QG_DlgOptionsGeneral::init(){
-    // Settings groups are process-wide; restore the caller's group after init.
-    LC_GROUP_GUARD(QString());
-
     // Fill combobox with languages:
     QStringList languageList = RS_SYSTEM->getLanguageList();
     languageList.sort();
     languageList.prepend("en");
-    static const QRegularExpression explicitScript("^[A-Za-z]{2,3}_[A-Za-z]{4}(?:_|$)");
     for (const auto&lang: std::as_const(languageList)) {
         RS_DEBUG->print("QG_DlgOptionsGeneral::init: adding %s to combobox",
                         lang.toLatin1().data());
 
         if (QString l = RS_SYSTEM->symbolToLanguage(lang); !l.isEmpty() && cbLanguage->findData(lang) == -1) {
-            // Qt may display the same name for distinct script-specific catalogs.
-            if (explicitScript.match(lang).hasMatch()) l += QStringLiteral(" [%1]").arg(lang);
             RS_DEBUG->print("QG_DlgOptionsGeneral::init: %s", l.toLatin1().data());
             cbLanguage->addItem(l, lang);
             cbLanguageCmd->addItem(l, lang);
@@ -801,7 +794,6 @@ void QG_DlgOptionsGeneral::init(){
         cbToggleFreeSnapOnSpace->setChecked(LC_GET_BOOL("ToggleFreeSnapOnSpace"));
         cbEnableKeyboardZoomAdjust->setChecked(LC_GET_BOOL("AllowScrollMoveAdjustByKeys", true));
     }
-    LC_GROUP_END();
 
     cbCheckNewVersionIgnorePreRelease->setEnabled(!XSTR(LC_PRERELEASE));
     // the Store updates its own packages
@@ -1365,13 +1357,13 @@ void QG_DlgOptionsGeneral::on_pb_clear_all_clicked(){
                                                               QMessageBox::Yes | QMessageBox::No);
     if (reply == QMessageBox::Yes) {
         RS_SETTINGS->clearAll();
-        QMessageBox::information(this, tr("Preferences"), tr("Please restart the application to apply all changes."));
+        QMessageBox::information(this, tr("Preferences"), tr("You must restart LibreCAD to see the changes."));
     }
 }
 
 void QG_DlgOptionsGeneral::on_pb_clear_geometry_clicked(){
     RS_SETTINGS->clearGeometry();
-    QMessageBox::information(this, tr("Preferences"), tr("Please restart the application to apply all changes."));
+    QMessageBox::information(this, tr("Preferences"), tr("You must restart LibreCAD to see the changes."));
 }
 
 void QG_DlgOptionsGeneral::setVariableFile(){

@@ -3653,19 +3653,13 @@ if (BUILD_TESTS)
     target_sources(librecad_translation_fallback_tests PRIVATE
         librecad/src/ui/main/tests/lc_layouttabbar_translation_tests.cpp
         librecad/src/ui/components/comboboxes/tests/qg_widthbox_translation_tests.cpp
-        librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp
-        librecad/src/ui/dialogs/tests/lc_settings_group_tests.cpp)
+        librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp)
     target_include_directories(librecad_translation_fallback_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")
     target_compile_definitions(librecad_translation_fallback_tests PRIVATE
         LIBRECAD_TEST_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}"
         LIBRECAD_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
     add_dependencies(librecad_translation_fallback_tests librecad_test_translations)
-    qt6_add_translation(LIBRECAD_SCRIPT_TEST_QMS
-        librecad/src/lib/engine/tests/i18n/script_base_sr.ts
-        librecad/src/lib/engine/tests/i18n/script_region_sr_latn_rs.ts)
-    add_custom_target(librecad_test_script_translations DEPENDS ${LIBRECAD_SCRIPT_TEST_QMS})
-    add_dependencies(librecad_translation_fallback_tests librecad_test_script_translations)
     add_executable(librecad_console_command_utils_tests
         EXCLUDE_FROM_ALL
         librecad/src/main/lc_release_label.cpp

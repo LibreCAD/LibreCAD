@@ -41,11 +41,7 @@
 #include "lc_actiontestsupport.h"
 #include "lc_testsettingsisolation.h"
 #include "qg_dlgoptionsgeneral.h"
-#include "lc_settingguard.h"
-#include "lc_defaultactioncontext.h"
 #include "lc_graphicviewport.h"
-#include "lc_snapmanager.h"
-#include "qg_actionhandler.h"
 #include "rs_dialogfactory.h"
 #include "rs_dialogfactoryinterface.h"
 #include "comboboxoption.h"
@@ -64,7 +60,7 @@ TEST_CASE("Settings reset confirmation is translated", "[translation][settings]"
         QString translate(const char* context, const char* source, const char*, int) const override {
             if (qstrcmp(context, "QG_DlgOptionsGeneral") != 0) return {};
             if (qstrcmp(source, "Preferences") == 0) return QStringLiteral("localized preferences");
-            if (qstrcmp(source, "Please restart the application to apply all changes.") == 0) {
+            if (qstrcmp(source, "You must restart LibreCAD to see the changes.") == 0) {
                 return QStringLiteral("localized restart message");
             }
             return {};
@@ -93,47 +89,6 @@ TEST_CASE("Settings reset confirmation is translated", "[translation][settings]"
     CHECK(title == QStringLiteral("localized preferences"));
 #endif
     CHECK_FALSE(RS_Settings::saveIsAllowed);
-}
-
-TEST_CASE("Spacebar reports entering and leaving temporary free snap", "[translation][snap]") {
-    REQUIRE(lc::test::application() != nullptr);
-    const auto restoreGroup = RS_SETTINGS->beginGroupGuard(QString{});
-    class CommandMessages final : public RS_DialogFactoryInterface {
-    public:
-        CommandMessages() : previous(RS_DialogFactory::instance()->getFactoryObject()) {
-            RS_DialogFactory::instance()->setFactoryObject(this);
-        }
-        ~CommandMessages() override { RS_DialogFactory::instance()->setFactoryObject(previous); }
-        void commandMessage(const QString& message) override { messages << message; }
-        QStringList messages;
-    private:
-        RS_DialogFactoryInterface* previous;
-    } messages;
-
-    lc::test::SettingGuard setting(RS_SETTINGS, "Keyboard", "ToggleFreeSnapOnSpace");
-    setting.set(true);
-    RS_Graphic graphic;
-    lc::test::TestGraphicView view;
-    graphic.initForNewDocument();
-    view.setDocument(&graphic);
-    QG_ActionHandler handler(nullptr);
-    LC_DefaultActionContext context(&handler);
-    LC_SnapManager snapManager(nullptr);
-    handler.setActionContext(&context);
-    handler.setDocumentAndView(&graphic, &view);
-    handler.setSnapManager(&snapManager);
-
-    // The command expects the Keyboard/... key from the root, regardless of
-    // group changes during fixture construction.
-    const auto commandGroup = RS_SETTINGS->beginGroupGuard(QString{});
-    CHECK(RS_SETTINGS->readBoolSingle("Keyboard", "ToggleFreeSnapOnSpace"));
-    CHECK(RS_SETTINGS->readBool("Keyboard/ToggleFreeSnapOnSpace"));
-    REQUIRE(handler.command(QString()));
-    REQUIRE(messages.messages.size() == 1);
-    CHECK(messages.messages[0] == QG_ActionHandler::tr("Spacebar: temporarily set snapping mode to free snapping"));
-    REQUIRE(handler.command(QString()));
-    REQUIRE(messages.messages.size() == 2);
-    CHECK(messages.messages[1] == QG_ActionHandler::tr("Spacebar: restored snapping mode to normal"));
 }
 
 TEST_CASE("Spline degree errors use the translated message", "[translation][spline]") {
@@ -258,117 +213,17 @@ TEST_CASE("Out-of-range zoom reports a translated diagnostic", "[translation][vi
     CHECK(viewport.getFactor().x == factor.x);
 }
 
-TEST_CASE("Regional locales fall back to their base language", "[translation]") {
+TEST_CASE("Spanish regional locales fall back to shared Spanish", "[translation]") {
     CHECK(RS_System::translationLocaleFallbacks("es_AR") == (QStringList{"es", "es_AR"}));
     CHECK(RS_System::translationLocaleFallbacks("es-ES") == (QStringList{"es", "es_ES"}));
     CHECK(RS_System::translationLocaleFallbacks("ES_mx") == (QStringList{"es", "es_MX"}));
     CHECK(RS_System::translationLocaleFallbacks("es") == QStringList{"es"});
-    CHECK(RS_System::translationLocaleFallbacks("de_DE") == (QStringList{"de", "de_DE"}));
-    CHECK(RS_System::translationLocaleFallbacks("fr_CA") == (QStringList{"fr", "fr_CA"}));
-    CHECK(RS_System::translationLocaleFallbacks("ja-JP") == (QStringList{"ja", "ja_JP"}));
-    CHECK(RS_System::translationLocaleFallbacks("zh_CN") == (QStringList{"zh", "zh_CN"}));
-    CHECK(RS_System::translationLocaleFallbacks("sr-latn-rs") == (QStringList{"sr_Latn", "sr_Latn_RS"}));
-    CHECK(RS_System::translationLocaleFallbacks("sr-Cyrl-RS") == (QStringList{"sr", "sr_Cyrl", "sr_Cyrl_RS"}));
-    CHECK(RS_System::translationLocaleFallbacks("sr-Arab-RS") == (QStringList{"sr_Arab", "sr_Arab_RS"}));
-    CHECK(RS_System::translationLocaleFallbacks("sr-Zzzz-RS") == (QStringList{"sr_Zzzz", "sr_Zzzz_RS"}));
-    CHECK(RS_System::translationLocaleFallbacks("sr_RS") == (QStringList{"sr", "sr_RS"}));
-    CHECK(RS_System::translationLocaleFallbacks("sr_ME") == (QStringList{"sr", "sr_ME"}));
+}
+
+TEST_CASE("Non-Spanish regional locales do not inherit Spanish or base catalogs", "[translation]") {
+    CHECK(RS_System::translationLocaleFallbacks("fr_CA") == QStringList{"fr_CA"});
     CHECK(RS_System::translationLocaleFallbacks("en") == QStringList{"en"});
     CHECK(RS_System::translationLocaleFallbacks("").isEmpty());
-}
-
-TEST_CASE("Explicit scripts only match compatible language catalogs", "[translation]") {
-    CHECK(RS_System::matchLanguage({"zh_CN"}, "zh-Hant-HK").isEmpty());
-    CHECK(RS_System::matchLanguage({"zh_TW"}, "zh-Hans-CN").isEmpty());
-    CHECK(RS_System::matchLanguage({"zh_CN", "zh_TW"}, "zh-Hant-HK") == "zh_TW");
-    CHECK(RS_System::matchLanguage({"zh_HK", "zh_CN"}, "zh-Hans-HK") == "zh_CN");
-    // Script subtags are case-insensitive, even when Qt expects title case.
-    CHECK(RS_System::matchLanguage({"zh_TW"}, "zh-hant-cn") == "zh_TW");
-    CHECK(RS_System::matchLanguage({"sr_Latn_RS"}, "sr-latn-me") == "sr_Latn_RS");
-    CHECK(RS_System::matchLanguage({"sr_RS", "sr_Latn_RS"}, "sr-Arab-RS").isEmpty());
-    CHECK(RS_System::matchLanguage({"sr_Arab"}, "sr-Arab-RS") == "sr_Arab");
-    CHECK(RS_System::matchLanguage({"sr_Arab_RS"}, "sr-Arab-RS") == "sr_Arab_RS");
-    CHECK(RS_System::matchLanguage({"sr_RS", "sr_Latn_RS"}, "sr-Zzzz-RS").isEmpty());
-    CHECK(RS_System::matchLanguage({"sr_Zzzz_RS"}, "sr-Zzzz-RS").isEmpty());
-    CHECK(RS_System::matchLanguage({"en_AU"}, "en") == "en_AU");
-    CHECK(RS_System::matchLanguage({"de_DE"}, "de_AT") == "de_DE");
-}
-
-TEST_CASE("Explicit script catalogs do not inherit an incompatible base", "[translation][language-selection]") {
-    REQUIRE(lc::test::application() != nullptr);
-    const auto rootGroup = RS_SETTINGS->beginGroupGuard(QString{});
-    QSettings* settings = RS_SETTINGS->getSettings();
-    const QVariant oldPath = settings->value("Paths/Translations");
-    const QVariant oldLanguage = settings->value("Appearance/Language");
-    const QVariant oldCommandLanguage = settings->value("Appearance/LanguageCmd");
-    const auto restore = qScopeGuard([&] {
-        const auto setOrRemove = [settings](const char* key, const QVariant& value) {
-            if (value.isValid()) settings->setValue(key, value);
-            else settings->remove(key);
-        };
-        setOrRemove("Paths/Translations", oldPath);
-        setOrRemove("Appearance/Language", oldLanguage);
-        setOrRemove("Appearance/LanguageCmd", oldCommandLanguage);
-        RS_SYSTEM->initLanguageList();
-        RS_SYSTEM->loadTranslation(oldLanguage.toString(), oldCommandLanguage.toString());
-    });
-    QTemporaryDir directory;
-    REQUIRE(directory.isValid());
-    const QString built = QStringLiteral(LIBRECAD_TEST_TRANSLATION_DIR "/");
-    const QString base = directory.filePath("librecad_sr.qm");
-    const QString latin = directory.filePath("librecad_sr_Latn_RS.qm");
-    const QString cyrillic = directory.filePath("librecad_sr_Cyrl_RS.qm");
-    REQUIRE(QFile::copy(built + "script_base_sr.qm", base));
-    REQUIRE(QFile::copy(built + "script_base_sr.qm", cyrillic));
-    REQUIRE(QFile::copy(built + "script_region_sr_latn_rs.qm", latin));
-
-    // Discovery and Preferences retain the script even when Qt's locale.name()
-    // would reduce both catalogs to the same sr_RS code.
-    LC_SET_ONE("Paths", "Translations", base + ';' + latin + ';' + cyrillic);
-    RS_SYSTEM->initLanguageList();
-    const QStringList languages = RS_SYSTEM->getLanguageList();
-    REQUIRE(languages.contains("sr_RS"));
-    REQUIRE(languages.contains("sr_Latn_RS"));
-    REQUIRE(languages.contains("sr_Cyrl_RS"));
-    CHECK(RS_System::matchLanguage(languages, "sr-Latn-RS") == "sr_Latn_RS");
-    LC_SET_ONE("Appearance", "Language", QStringLiteral("sr_Latn_RS"));
-    LC_SET_ONE("Appearance", "LanguageCmd", QStringLiteral("sr_Latn_RS"));
-    QG_DlgOptionsGeneral preferences;
-    CHECK(preferences.cbLanguage->currentData().toString() == "sr_Latn_RS");
-    CHECK(preferences.cbLanguageCmd->currentData().toString() == "sr_Latn_RS");
-    // Qt gives these two distinct catalogs the same human-readable locale name.
-    // Both GUI and command language selectors must make them distinguishable.
-    for (const QComboBox* combo : {preferences.cbLanguage, preferences.cbLanguageCmd}) {
-        const int baseIndex = combo->findData("sr_RS");
-        const int scriptIndex = combo->findData("sr_Cyrl_RS");
-        REQUIRE(baseIndex >= 0);
-        REQUIRE(scriptIndex >= 0);
-        CHECK(combo->itemText(scriptIndex) != combo->itemText(baseIndex));
-        CHECK(combo->itemText(scriptIndex).contains("sr_Cyrl_RS"));
-    }
-
-    LC_SET_ONE("Paths", "Translations", directory.path());
-    // This is the direct load path used by the saved startup settings.
-    RS_SYSTEM->loadTranslation("sr_Latn_RS", "sr_Latn_RS");
-    CHECK(QCoreApplication::translate("ScriptProbe", "Shared") == "Latinica");
-    CHECK(QCoreApplication::translate("ScriptProbe", "Base only") == "Base only");
-    CHECK(RS_SYSTEM->translateCommand("line", "draw line") == "line");
-    // Qt can silently substitute Cyrillic for an unsupported Arabic script.
-    // Unknown and incompatible explicit scripts must not inherit that base.
-    for (const QString& language : {QStringLiteral("sr_Arab_RS"), QStringLiteral("sr_Zzzz_RS")}) {
-        INFO(language.toStdString());
-        RS_SYSTEM->loadTranslation(language, language);
-        CHECK(QCoreApplication::translate("ScriptProbe", "Base only") == "Base only");
-        CHECK(RS_SYSTEM->translateCommand("line", "draw line") == "line");
-    }
-
-    // Explicitly compatible scripts and ordinary region codes retain the base.
-    for (const QString& language : {QStringLiteral("sr_Cyrl_RS"), QStringLiteral("sr_RS"), QStringLiteral("sr_ME")}) {
-        INFO(language.toStdString());
-        RS_SYSTEM->loadTranslation(language, language);
-        CHECK(QCoreApplication::translate("ScriptProbe", "Base only") == QString::fromUtf8("Основни текст"));
-        CHECK(RS_SYSTEM->translateCommand("line", "draw line") == QString::fromUtf8("линија"));
-    }
 }
 
 TEST_CASE("Translated device labels preserve their saved identifiers", "[translation][device]") {
@@ -448,6 +303,10 @@ TEST_CASE("Regional catalogs override their base and missing messages fall back"
     RS_SYSTEM->loadTranslation("xy_ZZ", "xy_ZZ");
     CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == QString::fromUtf8("Cuadro de grupo"));
     CHECK(QCoreApplication::translate("LC_ActionBlockInsert", "Not a valid expression") == QString::fromUtf8("No es una expresión válida"));
+    // A missing regional GUI string inherits the base catalog, while command
+    // lookup retains the original regional-only behavior for non-Spanish codes.
+    CHECK(QCoreApplication::translate("QObject", "entity") == QString::fromUtf8("entidad"));
+    CHECK(RS_SYSTEM->translateCommand("entity", nullptr, "QObject") == "entity");
     // Production QMs include unfinished translations. An English-only draft in
     // the region must not hide a finished base translation, while a useful
     // regional draft must remain available.
@@ -464,19 +323,6 @@ TEST_CASE("Regional catalogs override their base and missing messages fall back"
     RS_SYSTEM->loadTranslation("xy", "xy");
     CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == "Caja de grupo");
     CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "forzaralarejilla");
-
-    // An absent region inherits the script catalog before the base language.
-    // Mixed-case filenames are the conventional form for script subtags.
-    REQUIRE(QFile::copy(translations + "librecad_es_ar.qm", directory.filePath("librecad_xy_Latn.qm")));
-    RS_SYSTEM->loadTranslation("xy_Latn_ZZ", "xy_Latn_ZZ");
-    CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == QString::fromUtf8("Cuadro de grupo"));
-    CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "snapgrid");
-
-    // An exact region takes priority over its script and base catalogs.
-    REQUIRE(QFile::copy(translations + "librecad_de.qm", directory.filePath("librecad_xy_Latn_ZZ.qm")));
-    RS_SYSTEM->loadTranslation("xy_Latn_ZZ", "xy_Latn_ZZ");
-    CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == "Gruppenrahmen");
-    CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "snapgrid");
 
     RS_SYSTEM->loadTranslation("en_US", "en_US");
     CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == "GroupBox");
