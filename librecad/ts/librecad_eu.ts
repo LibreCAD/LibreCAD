@@ -1220,7 +1220,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="1318"/>
         <source>&amp;Statusbar</source>
-        <translation>&amp;Statusbar</translation>
+        <translation>&amp;Egoera-barra</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="1321"/>
@@ -1261,7 +1261,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="1373"/>
         <source>Floating</source>
-        <translation>Floating</translation>
+        <translation>Flotatzaileak</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="1382"/>
@@ -3445,7 +3445,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/forms/lc_widgetoptionsdialog.ui" line="176"/>
         <source>Statusbar</source>
-        <translation>Statusbar</translation>
+        <translation>Egoera-barra</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_widgetoptionsdialog.ui" line="182"/>
