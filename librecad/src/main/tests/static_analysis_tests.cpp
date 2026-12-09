@@ -34,6 +34,7 @@
 #include "qg_widthbox.h"
 #include "qg_dlghatch.h"
 #include "qg_dlgoptionsdrawing.h"
+#include "qg_dlgoptionsgeneral.h"
 #include "qg_layerwidget.h"
 #include "rs_block.h"
 #include "rs_circle.h"
@@ -297,6 +298,67 @@ private slots:
         QCOMPARE(RS_SYSTEM->translateCommand("Snap on grid", nullptr, "QG_SnapToolBar"), QString("regional grid"));
         QCOMPARE(RS_SYSTEM->translateCommand("Snap Center", nullptr, "QG_SnapToolBar"), QString("base center"));
 
+        // A requested Latin script must not inherit Cyrillic-only base entries.
+        QVERIFY(compile("sr", "<message><source>Snap on grid</source><translation>cyrillic grid</translation></message>"
+                              "<message><source>Snap Center</source><translation>cyrillic center</translation></message>"
+                              "<message><source>Free Snap</source><translation>cyrillic free</translation></message>"));
+        QVERIFY(compile("sr_Latn", "<message><source>Snap Center</source><translation>latin center</translation></message>"));
+        QVERIFY(compile("sr_Latn_RS", "<message><source>Snap on grid</source><translation>latin regional grid</translation></message>"));
+        QVERIFY(compile("sr_Arab_RS", "<message><source>Snap on grid</source><translation>arabic regional grid</translation></message>"));
+        QVERIFY(compile("sr_RS", "<message><source>Snap on grid</source><translation>serbian regional grid</translation></message>"));
+        QVERIFY(compile("sr_ME", "<message><source>Snap on grid</source><translation>montenegrin regional grid</translation></message>"));
+        // Saved script-specific preferences must survive opening and accepting
+        // the language settings, even when no matching item was initially listed.
+        RS_SETTINGS->beginGroup("/Appearance");
+        const QString previousLanguage = RS_SETTINGS->readEntry("/Language", "en");
+        const QString previousCommandLanguage = RS_SETTINGS->readEntry("/LanguageCmd", "en");
+        RS_SETTINGS->writeEntry("/Language", QStringLiteral("sr_Latn_RS"));
+        RS_SETTINGS->writeEntry("/LanguageCmd", QStringLiteral("sr_Latn_RS"));
+        RS_SETTINGS->endGroup();
+        const auto restoreLanguages = qScopeGuard([&] {
+            RS_SETTINGS->beginGroup("/Appearance");
+            RS_SETTINGS->writeEntry("/Language", previousLanguage);
+            RS_SETTINGS->writeEntry("/LanguageCmd", previousCommandLanguage);
+            RS_SETTINGS->endGroup();
+        });
+        QG_DlgOptionsGeneral preferences;
+        QCOMPARE(preferences.cbLanguage->currentData().toString(), QString("sr_Latn_RS"));
+        QCOMPARE(preferences.cbLanguageCmd->currentData().toString(), QString("sr_Latn_RS"));
+        preferences.ok();
+        RS_SETTINGS->beginGroup("/Appearance");
+        const QString savedLanguage = RS_SETTINGS->readEntry("/Language", "en");
+        const QString savedCommandLanguage = RS_SETTINGS->readEntry("/LanguageCmd", "en");
+        RS_SETTINGS->endGroup();
+        QCOMPARE(savedLanguage, QString("sr_Latn_RS"));
+        QCOMPARE(savedCommandLanguage, QString("sr_Latn_RS"));
+        RS_SYSTEM->loadTranslation("sr-Latn-RS", "sr-Latn-RS");
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap on grid"), QString("latin regional grid"));
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap Center"), QString("latin center"));
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Free Snap"), QString("Free Snap"));
+        QCOMPARE(RS_SYSTEM->translateCommand("Snap on grid", nullptr, "QG_SnapToolBar"), QString("latin regional grid"));
+        QCOMPARE(RS_SYSTEM->translateCommand("Free Snap", nullptr, "QG_SnapToolBar"), QString("Free Snap"));
+        for (const auto& entry : {std::make_pair("sr_RS", "serbian regional grid"), std::make_pair("sr_ME", "montenegrin regional grid")}) {
+            RS_SYSTEM->loadTranslation(entry.first, entry.first);
+            QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap on grid"), QString(entry.second));
+            QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Free Snap"), QString("cyrillic free"));
+            QCOMPARE(RS_SYSTEM->translateCommand("Free Snap", nullptr, "QG_SnapToolBar"), QString("cyrillic free"));
+        }
+        RS_SYSTEM->loadTranslation("sr_Cyrl_RS", "sr_Cyrl_RS");
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Free Snap"), QString("cyrillic free"));
+        QCOMPARE(RS_System::translationLocaleFallbacks("sr-Latn-RS"), (QStringList{"sr_Latn", "sr_Latn_RS"}));
+        QCOMPARE(RS_System::translationLocaleFallbacks("sr_Arab_RS"), (QStringList{"sr_Arab", "sr_Arab_RS"}));
+        QCOMPARE(RS_System::translationLocaleFallbacks("sr_Cyrl_RS"), (QStringList{"sr", "sr_Cyrl", "sr_Cyrl_RS"}));
+        QCOMPARE(RS_System::translationLocaleFallbacks("sr_RS"), (QStringList{"sr", "sr_RS"}));
+        QCOMPARE(RS_System::translationLocaleFallbacks("zh_Hant_TW"), (QStringList{"zh_Hant", "zh_Hant_TW"}));
+        QCOMPARE(RS_System::translationLocaleFallbacks("zh_Hans_CN"), (QStringList{"zh", "zh_Hans", "zh_Hans_CN"}));
+        // Qt resolves this unsupported script to Cyrillic; it must not cause a
+        // Cyrillic base catalog to leak into an explicitly Arabic request.
+        RS_SYSTEM->loadTranslation("sr_Arab_RS", "sr_Arab_RS");
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap on grid"), QString("arabic regional grid"));
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Free Snap"), QString("Free Snap"));
+        QCOMPARE(RS_SYSTEM->translateCommand("Free Snap", nullptr, "QG_SnapToolBar"), QString("Free Snap"));
+        RS_SYSTEM->loadTranslation("zz_XX", "zz_XX");
+
         // Width labels must be translated after installation, not during static initialization.
         QG_WidthBox translatedWidth(true, true);
         const auto widthText = [](const QG_WidthBox& box, RS2::LineWidth width) {
@@ -459,18 +521,18 @@ private slots:
         RS_SYSTEM->loadTranslation("ZZ-latn-xx", "ZZ-latn-xx");
         QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap on grid"), QString("script regional grid"));
         QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap Center"), QString("script center"));
-        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Free Snap"), QString("base free"));
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Free Snap"), QString("Free Snap"));
         QCOMPARE(RS_SYSTEM->translateCommand("Snap on grid", nullptr, "QG_SnapToolBar"), QString("script regional grid"));
         QCOMPARE(RS_SYSTEM->translateCommand("Snap Center", nullptr, "QG_SnapToolBar"), QString("script center"));
-        QCOMPARE(RS_SYSTEM->translateCommand("Free Snap", nullptr, "QG_SnapToolBar"), QString("base free"));
+        QCOMPARE(RS_SYSTEM->translateCommand("Free Snap", nullptr, "QG_SnapToolBar"), QString("Free Snap"));
 
         RS_SYSTEM->loadTranslation("zz-Latn-YY", "zz-Latn-YY");
-        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap on grid"), QString("base grid"));
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap on grid"), QString("Snap on grid"));
         QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap Center"), QString("script center"));
-        QCOMPARE(RS_SYSTEM->translateCommand("Snap on grid", nullptr, "QG_SnapToolBar"), QString("base grid"));
+        QCOMPARE(RS_SYSTEM->translateCommand("Snap on grid", nullptr, "QG_SnapToolBar"), QString("Snap on grid"));
         QCOMPARE(RS_SYSTEM->translateCommand("Snap Center", nullptr, "QG_SnapToolBar"), QString("script center"));
         QCOMPARE(RS_System::translationLocaleFallbacks("ZZ-latn-xx"),
-                 (QStringList{"zz", "zz_Latn", "zz_Latn_XX"}));
+                 (QStringList{"zz_Latn", "zz_Latn_XX"}));
     }
 
     void initTestCase()

@@ -38,18 +38,35 @@
 #include "rs_units.h"
 
 namespace {
-    // set Language/LanguageCmd selection
+    bool hasExplicitScript(QString lang)
+    {
+        lang.replace('-', '_');
+        const QStringList parts = lang.split('_');
+        if (parts.size() < 2 || parts.at(1).size() != 4) return false;
+        for (const QChar c : parts.at(1)) {
+            if (!c.isLetter()) return false;
+        }
+        return true;
+    }
+
+    // Keep a saved script-specific locale even if it is not listed separately.
     void setLanguageItem(QComboBox* box, QString configItem)
     {
         if (box == nullptr)
             return;
-        QString lang = RS_SETTINGS->readEntry(configItem, "en");
-        int index = box->findText(RS_SYSTEM->symbolToLanguage(lang));
+        const QString lang = RS_SETTINGS->readEntry(configItem, "en");
+        int index = box->findData(lang);
+        if (index < 0 && hasExplicitScript(lang)) {
+            box->addItem(RS_SYSTEM->symbolToLanguage(lang) + " [" + lang + "]", lang);
+            index = box->count() - 1;
+        } else if (index < 0) {
+            index = box->findText(RS_SYSTEM->symbolToLanguage(lang));
+        }
         if (index < 0)
             index = box->findData("en");
         box->setCurrentIndex(index);
     }
-}    
+}
 /*
  *  Constructs a QG_DlgOptionsGeneral as a child of 'parent', with the
  *  name 'name' and widget flags set to 'f'.
@@ -101,6 +118,9 @@ void QG_DlgOptionsGeneral::init()
                         lang.toLatin1().data());
 
         QString l = RS_SYSTEM->symbolToLanguage(lang);
+        if (!l.isEmpty() && hasExplicitScript(lang)) {
+            l += " [" + lang + "]";
+        }
         if (!l.isEmpty() && cbLanguage->findText(l) == -1 && cbLanguage->findData(lang)==-1) {
             RS_DEBUG->print("QG_DlgOptionsGeneral::init: %s", l.toLatin1().data());
             cbLanguage->addItem(l, lang);

@@ -25,6 +25,8 @@
 **
 **********************************************************************/
 
+#include <algorithm>
+
 #include <QApplication>
 #include <QFileInfo>
 #include <QLocale>
@@ -409,6 +411,33 @@ QStringList RS_System::translationLocaleFallbacks(const QString& lang) {
         }
         locale += '_' + part;
         fallbacks.append(locale);
+    }
+    // An explicit script may use the language-only catalog only when Qt can
+    // establish that its default script matches. Qt silently substitutes the
+    // default for unsupported combinations, so comparing two QLocales alone is
+    // not enough. If Qt cannot identify the script, prefer source text to an
+    // incompatible language-only catalog.
+    if (parts.size() > 1 && parts.at(1).size() == 4 &&
+        std::all_of(parts.at(1).cbegin(), parts.at(1).cend(), [](QChar c) { return c.isLetter(); })) {
+        const QLocale languageOnly(parts.first());
+        bool matches = false;
+        if (languageOnly.language() != QLocale::C) {
+            const auto script = languageOnly.script();
+            // Qt 5's BCP-47 names omit Hant even for Traditional Han locales.
+            matches = script == QLocale::TraditionalHanScript && parts.at(1).compare("Hant", Qt::CaseInsensitive) == 0;
+            if (!matches) {
+                const auto candidates = QLocale::matchingLocales(QLocale::AnyLanguage, script, QLocale::AnyCountry);
+                for (const QLocale& candidate : candidates) {
+                    if (candidate.bcp47Name().split('-').contains(parts.at(1), Qt::CaseInsensitive)) {
+                        matches = true;
+                        break;
+                    }
+                }
+            }
+        }
+        if (!matches) {
+            fallbacks.removeFirst();
+        }
     }
     return fallbacks;
 }
