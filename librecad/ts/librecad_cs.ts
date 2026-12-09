@@ -278,7 +278,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte souřadnicovou kótu pro změnu počátku (Enter pro dokončení)</translation>
     </message>
 </context>
 <context>
@@ -414,7 +414,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
         <source>Second point was endpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>Druhý bod byl koncovým bodem</translation>
     </message>
 </context>
 <context>
@@ -6859,7 +6859,7 @@ Bod: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_spline_append_point.cpp" line="266"/>
         <source>Append to alternative Endpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>Připojit k druhému koncovému bodu</translation>
     </message>
 </context>
 <context>
@@ -50648,12 +50648,12 @@ Konec: (%8,%9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="86"/>
         <source>Specify features data</source>
-        <translation type="unfinished"></translation>
+        <translation>Zadejte údaje o charakteristikách</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="90"/>
         <source>Specify feature control frame insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Určete bod vložení tolerančního rámečku</translation>
     </message>
 </context>
 <context>
@@ -50661,12 +50661,12 @@ Konec: (%8,%9)</translation>
     <message>
         <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="161"/>
         <source>Specify origin point</source>
-        <translation type="unfinished"></translation>
+        <translation>Určete počátek</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="165"/>
         <source>Specify direction point for X axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Určete bod směru osy X</translation>
     </message>
 </context>
 <context>
@@ -50674,32 +50674,32 @@ Konec: (%8,%9)</translation>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="80"/>
         <source>Select entity to activate layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte prvek pro aktivaci hladiny</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="84"/>
         <source>Select entity to toggle layer lock</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte prvek pro přepnutí zámku hladiny</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="88"/>
         <source>Select entity to hide other layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte prvek pro skrytí ostatních hladin</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="92"/>
         <source>Select entity to toggle layer visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte prvek pro přepnutí viditelnosti hladiny</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
         <source>Select entity to toggle layer print</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte prvek pro přepnutí tisku hladiny</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
         <source>Select entity to toggle layer construction</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte prvek pro přepnutí pomocné hladiny</translation>
     </message>
 </context>
 </TS>
