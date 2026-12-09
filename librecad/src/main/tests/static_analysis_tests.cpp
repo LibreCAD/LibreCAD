@@ -9,6 +9,7 @@
 #include <QLibraryInfo>
 #include <QProcess>
 #include <QScopeGuard>
+#include <QTranslator>
 #include <QtTest>
 #include <QtWidgets>
 
@@ -267,11 +268,12 @@ private slots:
                               "</context><context><name>QObject</name>"
                               "<message><source>Widgets</source><translation>translated widgets</translation></message>"
                               "<message><source>Information</source><translation>translated information</translation></message>"
-                              "<message><source>-Unchanged-</source><translation>translated unchanged</translation></message>"
-                              "<message><source>ByLayer</source><translation>translated by layer</translation></message>"
-                              "<message><source>ByBlock</source><translation>translated by block</translation></message>"
+                              "<message><source>- Unchanged -</source><translation>translated unchanged</translation></message>"
+                              "<message><source>By Block</source><translation>translated by block</translation></message>"
                               "<message><source>Default</source><translation>translated default</translation></message>"
                               "<message><source>0.00mm</source><translation>translated numerical width</translation></message>"
+                              "</context><context><name>QG_WidthBox</name>"
+                              "<message><source>By Layer</source><translation>translated by layer</translation></message>"
                               "</context><context><name>QC_ApplicationWindow</name>"
                               "<message><source>Dock Areas</source><translation>translated dock areas</translation></message>"
                               "</context><context><name>QG_DlgOptionsGeneral</name>"
@@ -336,10 +338,47 @@ private slots:
         QCOMPARE(translatedWidth.getWidth(), RS2::WidthByBlock);
         QCOMPARE(translatedWidth.currentData().toInt(), static_cast<int>(RS2::WidthByBlock));
         QG_WidthBox englishWidth(true, true);
-        QCOMPARE(widthText(englishWidth, RS2::WidthByLayer), QString("ByLayer"));
+        QCOMPARE(widthText(englishWidth, RS2::WidthByLayer), QString("By Layer"));
         englishWidth.setWidth(RS2::WidthByLayer);
         QCOMPARE(englishWidth.getWidth(), RS2::WidthByLayer);
         RS_SYSTEM->loadTranslation("zz_XX", "zz_XX");
+
+        // Real catalogs contain compact English aliases as well as translated labels.
+        const QStringList realCatalogs{
+            QFINDTESTDATA("../../../ts/librecad_it.ts"),
+            QFINDTESTDATA("../../../ts/librecad_ko.ts")
+        };
+        for (const QString& ts : realCatalogs) {
+            QVERIFY2(!ts.isEmpty(), "Could not find real translation catalog");
+            const QString qm = directory.filePath(QFileInfo(ts).completeBaseName() + "-real.qm");
+            QProcess process;
+            process.start(lrelease, {ts, "-qm", qm});
+            QVERIFY(process.waitForFinished(30000));
+            QCOMPARE(process.exitStatus(), QProcess::NormalExit);
+            QCOMPARE(process.exitCode(), 0);
+            QTranslator translator;
+            QVERIFY(translator.load(qm));
+            QVERIFY(qApp->installTranslator(&translator));
+            const auto removeTranslator = qScopeGuard([&] { qApp->removeTranslator(&translator); });
+
+            QG_WidthBox realWidth(true, true);
+            const QString byLayer = translator.translate("QG_WidthBox", "By Layer");
+            const QString byBlock = translator.translate("QObject", "By Block");
+            const QString unchanged = translator.translate("QObject", "- Unchanged -");
+            QVERIFY(!byLayer.isEmpty());
+            QVERIFY(!byBlock.isEmpty());
+            QVERIFY(!unchanged.isEmpty());
+            QVERIFY(byLayer != QStringLiteral("By Layer"));
+            QVERIFY(byBlock != QStringLiteral("By Block"));
+            QVERIFY(unchanged != QStringLiteral("- Unchanged -"));
+            QCOMPARE(widthText(realWidth, RS2::WidthByLayer), byLayer);
+            QCOMPARE(widthText(realWidth, RS2::WidthByBlock), byBlock);
+            QCOMPARE(widthText(realWidth, RS2::WidthUnchanged), unchanged);
+            realWidth.setWidth(RS2::WidthByBlock);
+            realWidth.setLayerWidth(RS2::Width23);
+            QCOMPARE(widthText(realWidth, RS2::WidthByLayer), byLayer);
+            QCOMPARE(realWidth.getWidth(), RS2::WidthByBlock);
+        }
 
         // Menu titles must use their catalog contexts, not hard-coded English.
         auto* window = QC_ApplicationWindow::getAppWindow().get();

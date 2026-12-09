@@ -32,11 +32,11 @@
 
 namespace {
 std::tuple<QString, QString, RS2::LineWidth> g_boxItems[] = {
-    {":ui/width00.png", QT_TRANSLATE_NOOP("QObject", "-Unchanged-"),
+    {":ui/width00.png", QT_TRANSLATE_NOOP("QObject", "- Unchanged -"),
      RS2::WidthUnchanged /*utilitytypefornotchangedlinewidthduringediting*/},
-    {":ui/width00.png", QT_TRANSLATE_NOOP("QObject", "ByLayer"),
+    {":ui/width00.png", QT_TRANSLATE_NOOP("QG_WidthBox", "By Layer"),
      RS2::WidthByLayer /**<Linewidthdefinedbylayernotentity.*/},
-    {":ui/width00.png", QT_TRANSLATE_NOOP("QObject", "ByBlock"),
+    {":ui/width00.png", QT_TRANSLATE_NOOP("QObject", "By Block"),
      RS2::WidthByBlock /**<Linewidthdefinedbyblocknotentity.*/},
     {":ui/width01.png", QT_TRANSLATE_NOOP("QObject", "Default"),
      RS2::WidthDefault /**<Linewidthdefaultstothepredefinedlinewidth.*/},
@@ -148,7 +148,9 @@ void QG_WidthBox::init(bool showByLayer, bool showUnchanged) {
         default:
             break;
         }
-        addItem(QIcon(icon), QObject::tr(text.toUtf8().constData()), lineWidth);
+        const auto source = text.toUtf8();
+        const auto label = lineWidth == RS2::WidthByLayer ? tr(source.constData()) : QObject::tr(source.constData());
+        addItem(QIcon(icon), label, lineWidth);
         m_width2Index.emplace(lineWidth, count() - 1);
     }
 
@@ -246,7 +248,7 @@ void QG_WidthBox::setLayerWidth(RS2::LineWidth w) {
         const auto it = m_width2Index.find(RS2::WidthByLayer);
         if (it == m_width2Index.end()) return;
         setItemIcon(it->second, pixmap);
-        setItemText(it->second, QObject::tr("ByLayer"));
+        setItemText(it->second, tr("By Layer"));
 
         // needed for the first time a layer is added:
         slotWidthChanged(currentIndex());
