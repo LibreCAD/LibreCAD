@@ -31,6 +31,7 @@
 #include "qg_actionhandler.h"
 #include "qg_commandedit.h"
 #include "qg_commandwidget.h"
+#include "qg_colorbox.h"
 #include "qg_widthbox.h"
 #include "qg_dlghatch.h"
 #include "qg_dlgoptionsdrawing.h"
@@ -423,6 +424,16 @@ private slots:
             QVERIFY(qApp->installTranslator(&translator));
             const auto removeTranslator = qScopeGuard([&] { qApp->removeTranslator(&translator); });
 
+            QG_ColorBox realColors(true, true);
+            for (const auto& color : {std::make_pair("Red", Qt::red), std::make_pair("Gray", Qt::gray), std::make_pair("Blue", Qt::blue)}) {
+                const QString label = translator.translate("QG_ColorBox", color.first);
+                QVERIFY(!label.isEmpty());
+                QVERIFY(label != QString::fromLatin1(color.first));
+                const int index = realColors.findText(label);
+                QVERIFY(index >= 0);
+                QCOMPARE(realColors.itemData(index).value<QColor>(), QColor(color.second));
+            }
+
             QG_WidthBox realWidth(true, true);
             const QString byLayer = translator.translate("QG_WidthBox", "By Layer");
             const QString byBlock = translator.translate("QObject", "By Block");
@@ -487,6 +498,12 @@ private slots:
         const QString baseCloseSequence = spanishBase.translate("LC_ActionDrawLineSnake", closeSequence);
         QVERIFY(!baseCloseSequence.isEmpty());
         RS_SYSTEM->loadTranslation("es_DO", "es_DO");
+        QG_ColorBox spanishColors(true, true);
+        for (const auto& color : {std::make_pair("Rojo", Qt::red), std::make_pair("Gris", Qt::gray), std::make_pair("Azul", Qt::blue)}) {
+            const int index = spanishColors.findText(QString::fromUtf8(color.first));
+            QVERIFY(index >= 0);
+            QCOMPARE(spanishColors.itemData(index).value<QColor>(), QColor(color.second));
+        }
         QCOMPARE(QCoreApplication::translate("QC_ApplicationWindow", "&Polyline"), QString::fromUtf8(u8"&Polilínea"));
         QCOMPARE(QCoreApplication::translate("QC_ApplicationWindow", "&Commands"), QString::fromUtf8(u8"&Comandos"));
         QCOMPARE(QCoreApplication::translate("LC_ActionDrawLineSnake", closeSequence), baseCloseSequence);
