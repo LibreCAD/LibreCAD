@@ -272,6 +272,16 @@ const ExpectedString SNAP_STATUS_STRINGS[] = {
     {"LC_ActionFactory", "Polar Snap", ACTION_FACTORY},
     {"LC_ActionFactory", "Snap Visual", ACTION_FACTORY},
     {"LC_ActionFactory", "Toggle Snap Visual Lock", ACTION_FACTORY},
+    {"RS_Snapper", "Vertical", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Horizontal", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Orthogonal", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Middle", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Free", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "None", "librecad/src/lib/actions/rs_snapper.cpp", "visual snap"},
+    {"RS_Snapper", "Horizontal", "librecad/src/lib/actions/rs_snapper.cpp", "visual snap"},
+    {"RS_Snapper", "Vertical", "librecad/src/lib/actions/rs_snapper.cpp", "visual snap"},
+    {"RS_Snapper", "Middle", "librecad/src/lib/actions/rs_snapper.cpp", "visual snap"},
+    {"RS_Snapper", "Orthogonal", "librecad/src/lib/actions/rs_snapper.cpp", "visual snap"},
 };
 
 // Settings for the relative point input assistant.
