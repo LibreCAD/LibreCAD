@@ -280,7 +280,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Изаберите ординатну коту за промену почетка (Enter за завршетак)</translation>
+        <translation>Изаберите ординатну коту за прилагођавање тренутном корисничком координатном систему (UCS) (Enter за завршетак)</translation>
     </message>
 </context>
 <context>

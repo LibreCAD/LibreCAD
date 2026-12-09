@@ -280,7 +280,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>基準を変更する座標寸法を選択（Enter で完了）</translation>
+        <translation>現在のユーザ座標系（UCS）に合わせる座標寸法を選択（Enter で完了）</translation>
     </message>
 </context>
 <context>

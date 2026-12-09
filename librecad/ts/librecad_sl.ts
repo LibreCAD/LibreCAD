@@ -280,7 +280,7 @@ Tega bloka ni mogoče vstaviti.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Izberite ordinatno koto za spremembo izhodišča (Enter za zaključek)</translation>
+        <translation>Izberite ordinatno koto za prilagoditev trenutnemu uporabniškemu koordinatnemu sistemu (UCS) (Enter za zaključek)</translation>
     </message>
 </context>
 <context>

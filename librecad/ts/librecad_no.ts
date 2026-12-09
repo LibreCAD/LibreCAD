@@ -278,7 +278,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Velg ordinatdimensjon som skal få nytt origo (Enter for å avslutte)</translation>
+        <translation>Velg et ordinatmål som skal tilpasses gjeldende brukerkoordinatsystem (UCS) (Enter for å fullføre)</translation>
     </message>
 </context>
 <context>

@@ -279,7 +279,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Ordinatenbemaßung zum Neusetzen des Ursprungs wählen (Eingabetaste zum Abschließen)</translation>
+        <translation>Ordinatenbemaßung auswählen, um sie an das aktuelle Benutzerkoordinatensystem (BKS) anzupassen (Eingabetaste zum Abschließen)</translation>
     </message>
 </context>
 <context>

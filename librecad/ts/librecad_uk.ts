@@ -280,7 +280,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Виберіть ординатний розмір для зміни початку відліку (Enter — завершити)</translation>
+        <translation>Виберіть ординатний розмір для прив’язки до поточної системи координат користувача (UCS) (Enter — завершити)</translation>
     </message>
 </context>
 <context>

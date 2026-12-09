@@ -279,7 +279,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Valitse ordinaattamitta, jonka origo muutetaan (Enter lopettaa)</translation>
+        <translation>Valitse ordinaattamitta sovitettavaksi nykyiseen käyttäjäkoordinaatistoon (UCS) (Enter viimeistelee)</translation>
     </message>
 </context>
 <context>

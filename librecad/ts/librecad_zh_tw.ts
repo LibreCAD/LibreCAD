@@ -278,7 +278,7 @@
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>選取要重新設定基點的座標標註（按 Enter 完成）</translation>
+        <translation>選取要依目前使用者座標系（UCS）重新設定的座標標註（按 Enter 完成）</translation>
     </message>
 </context>
 <context>

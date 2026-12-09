@@ -280,7 +280,7 @@ Detta block kan inte infogas.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Välj ordinatmått vars origo ska ändras (Enter för att avsluta)</translation>
+        <translation>Välj ett ordinatmått som ska anpassas till det aktuella användarkoordinatsystemet (UCS) (Enter för att slutföra)</translation>
     </message>
 </context>
 <context>
