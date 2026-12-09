@@ -1,12 +1,4 @@
-/*
- * LibreCAD Dark Theme
- *
- * A dark color scheme for the LibreCAD UI.
- * Best used with the Fusion Qt style (-style Fusion).
- *
- * Place this file in the stylesheets/ directory next to fonts/ and patterns/,
- * or point to it from Widget Options > Style Sheet.
- */
+/* LibreCAD Dark Theme — by Ricard */
 
 /* === Base === */
 QWidget {
@@ -30,11 +22,22 @@ QMainWindow::separator:hover {
     background-color: #0078d4;
 }
 
+/* === MDI Area (drawing canvas container) === */
+QMdiArea {
+    background-color: #1a1a2e;
+}
+
+QMdiSubWindow {
+    background-color: #1e1e1e;
+    border: 1px solid #333333;
+}
+
 /* === Menu Bar === */
 QMenuBar {
     background-color: #252526;
     color: #cccccc;
     border-bottom: 1px solid #333333;
+    padding: 1px 0;
 }
 
 QMenuBar::item {
@@ -113,6 +116,15 @@ QToolButton:checked {
     border-color: #505050;
 }
 
+QToolButton[popupMode="1"] {
+    padding-right: 14px;
+}
+
+QToolButton::menu-button {
+    border: none;
+    width: 12px;
+}
+
 /* === Dock Widgets === */
 QDockWidget {
     color: #cccccc;
@@ -183,6 +195,11 @@ QScrollBar::sub-line:vertical {
     height: 0;
 }
 
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: none;
+}
+
 QScrollBar:horizontal {
     background-color: #1e1e1e;
     height: 12px;
@@ -204,15 +221,37 @@ QScrollBar::sub-line:horizontal {
     width: 0;
 }
 
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    background: none;
+}
+
 /* === Status Bar === */
 QStatusBar {
-    background-color: #252526;
+    background-color: #1e1e1e;
     color: #999999;
     border-top: 1px solid #333333;
 }
 
 QStatusBar::item {
     border: none;
+}
+
+QStatusBar QLabel {
+    color: #999999;
+    padding: 0 4px;
+}
+
+QStatusBar QWidget {
+    background-color: transparent;
+}
+
+/* === Command Line / Output === */
+QTextEdit,
+QPlainTextEdit {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    border: 1px solid #333333;
 }
 
 /* === Inputs === */
@@ -231,13 +270,6 @@ QLineEdit:focus {
 QLineEdit:read-only {
     background-color: #252526;
     color: #999999;
-}
-
-QTextEdit,
-QPlainTextEdit {
-    background-color: #1e1e1e;
-    color: #d4d4d4;
-    border: 1px solid #333333;
 }
 
 QComboBox {
@@ -436,13 +468,13 @@ QSlider::handle:horizontal:hover {
     background-color: #1a8cff;
 }
 
-/* === Label === */
+/* === Labels === */
 QLabel {
     background-color: transparent;
     color: #cccccc;
 }
 
-/* === Frame === */
+/* === Frames === */
 QFrame {
     border-color: #333333;
 }
