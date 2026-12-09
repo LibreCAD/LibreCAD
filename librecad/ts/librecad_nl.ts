@@ -12010,62 +12010,62 @@ Weet u zeker dat u wijzigingen gaat verwerpen?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="14"/>
         <source>Quick Select</source>
-        <translation type="unfinished"></translation>
+        <translation>Snel selecteren</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="20"/>
         <source>If selected, matched entities will be added to the current selection. Otherwise, current selection will be replaced by new one.</source>
-        <translation type="unfinished"></translation>
+        <translation>Indien geselecteerd worden overeenkomende objecten aan de huidige selectie toegevoegd. Anders vervangt de nieuwe selectie de huidige.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="23"/>
         <source>Append to current selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>Aan huidige selectie toevoegen</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="30"/>
         <source>Properties:</source>
-        <translation type="unfinished"></translation>
+        <translation>Eigenschappen:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="37"/>
         <source>Logical operation applied to the property&apos;s value</source>
-        <translation type="unfinished"></translation>
+        <translation>Logische bewerking toegepast op de eigenschapswaarde</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="44"/>
         <source>Entity Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>Objecttype:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="88"/>
         <source>Layer of entity to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Laag van het te vergelijken object</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="117"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="146"/>
         <source>Color of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Kleur van de te vergelijken lijn</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="178"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="207"/>
         <source>Type of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Type van de te vergelijken lijn</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="236"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="265"/>
         <source>Width of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Breedte van de te vergelijken lijn</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="294"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="317"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="380"/>
         <source>Value to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Te vergelijken waarde</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="321"/>
@@ -12090,27 +12090,27 @@ Weet u zeker dat u wijzigingen gaat verwerpen?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="451"/>
         <source>Pick X coordinate of point  from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Kies de X-coördinaat van een punt in de tekening</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="477"/>
         <source>Pick Y coordinate of point  from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Kies de Y-coördinaat van een punt in de tekening</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="509"/>
         <source>Tolerance:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tolerantie:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="534"/>
         <source>Tolerance range used for floating-point values comparison. Values considered equal, if the absolute unsigned difference between them is within this range. </source>
-        <translation type="unfinished"></translation>
+        <translation>Tolerantiebereik voor de vergelijking van zwevendekommagetallen. Waarden worden als gelijk beschouwd als hun absolute verschil binnen dit bereik ligt.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="553"/>
         <source>Update tolerance based on the document unit precision settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Werk de tolerantie bij op basis van de eenheidsnauwkeurigheid van het document.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="571"/>
@@ -12120,37 +12120,37 @@ Weet u zeker dat u wijzigingen gaat verwerpen?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="578"/>
         <source>How to Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>Toepassingswijze</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="584"/>
         <source>If checked, the object with matched value will be included into new selection set.</source>
-        <translation type="unfinished"></translation>
+        <translation>Indien aangevinkt worden objecten met een overeenkomende waarde in de nieuwe selectie opgenomen.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="587"/>
         <source>Include in new selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>In nieuwe selectie opnemen</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="594"/>
         <source>If checked, object that does not match the condition will be included into selection set.</source>
-        <translation type="unfinished"></translation>
+        <translation>Indien aangevinkt worden objecten die niet aan de voorwaarde voldoen in de selectie opgenomen.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="597"/>
         <source>Exclude from new selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>Uit nieuwe selectie uitsluiten</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="607"/>
         <source>Manual selection of entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Handmatige selectie van objecten</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="621"/>
         <source>Defines to which objects selection conditions should be applied to</source>
-        <translation type="unfinished"></translation>
+        <translation>Bepaalt op welke objecten de selectievoorwaarden worden toegepast.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="641"/>
@@ -12160,12 +12160,12 @@ Weet u zeker dat u wijzigingen gaat verwerpen?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="671"/>
         <source>Type of the entity to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Type van het te vergelijken object</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="678"/>
         <source>Apply To:</source>
-        <translation type="unfinished"></translation>
+        <translation>Toepassen op:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="688"/>
@@ -12175,58 +12175,58 @@ Weet u zeker dat u wijzigingen gaat verwerpen?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="51"/>
         <source>Entire Drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Gehele tekening</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="53"/>
         <source>Current Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Huidige selectie</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="164"/>
         <source>Please provide non empty value to match</source>
-        <translation type="unfinished"></translation>
+        <translation>Voer een niet-lege waarde in om te vergelijken.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="169"/>
         <source>Please provide non empty value of precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Voer een niet-lege waarde voor de nauwkeurigheid in.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="190"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="195"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>Meerdere</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="411"/>
         <source>= Equals</source>
-        <translation type="unfinished"></translation>
+        <translation>= Gelijk aan</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="412"/>
         <source>&lt;&gt; Not Equals</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;&gt; Niet gelijk aan</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="413"/>
         <source>&gt; Greater than</source>
-        <translation type="unfinished"></translation>
+        <translation>&gt; Groter dan</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="414"/>
         <source>&lt; Less than</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt; Kleiner dan</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="415"/>
         <source>* Wildcard match</source>
-        <translation type="unfinished"></translation>
+        <translation>* Overeenkomst met jokertekens</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="416"/>
         <source>Select All</source>
-        <translation type="unfinished"></translation>
+        <translation>Alles selecteren</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="171"/>
@@ -21112,12 +21112,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="573"/>
         <source>Copy value</source>
-        <translation type="unfinished"></translation>
+        <translation>Waarde kopiëren</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="578"/>
         <source>Copy formatted</source>
-        <translation type="unfinished"></translation>
+        <translation>Geformatteerde waarde kopiëren</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_graphicview.cpp" line="583"/>
