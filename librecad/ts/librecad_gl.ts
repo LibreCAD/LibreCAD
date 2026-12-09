@@ -41586,12 +41586,12 @@ Isto modifica continuamente todas as entidades do Bloque.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2031"/>
         <source>If selected and &quot;Snap to Grid&quot; is active, snapping will be performed to closest intersection of angle ray and grid lines. Otherwirse, angle step will be 90 degrees.</source>
-        <translation>Se esta opción está seleccionada e «Forzar á grella» está activo, o forzado farase na intersección máis próxima entre o raio angular e as liñas da grella. En caso contrario, o paso angular será de 90 graos.</translation>
+        <translation>Se esta opción está seleccionada e «Forzar na grella» está activo, o forzado farase na intersección máis próxima entre o raio angular e as liñas da grella. En caso contrario, o paso angular será de 90 graos.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2034"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
-        <translation> Forzar ás liñas da grella se «Forzar á grella» está activo</translation>
+        <translation> Forzar ás liñas da grella se «Forzar na grella» está activo</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
