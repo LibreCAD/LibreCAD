@@ -1197,12 +1197,12 @@ razdalja med točkami =%2 je večja od premera = %3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation>Ni moč razveljaviti: Dosežen začetek zgodovine</translation>
+        <translation type="unfinished">Ni moč razveljaviti: Dosežen začetek zgodovine</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
         <source>Specify first point</source>
-        <translation>Navedite prvo točko</translation>
+        <translation type="unfinished">Navedite prvo točko</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
@@ -21441,7 +21441,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="415"/>
         <source>Dock Areas</source>
-        <translation>Območja sidranja</translation>
+        <translation type="unfinished">Področja dokov</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="423"/>
@@ -35575,7 +35575,7 @@ p, li {beli prostor: pre- wrap; }
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="192"/>
         <source>Dock Areas</source>
-        <translation>Območja sidranja</translation>
+        <translation>Področja dokov</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="202"/>

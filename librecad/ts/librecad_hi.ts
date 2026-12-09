@@ -1018,7 +1018,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="387"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation>पूर्ववत नहीं कर सकते: इतिहास की शुरुआत पर पहुँच गए हैं</translation>
+        <translation type="unfinished">नहीं करना: इतिहास की शुरुआत</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="430"/>
@@ -1195,12 +1195,12 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation>पूर्ववत नहीं कर सकते: इतिहास की शुरुआत पर पहुँच गए हैं</translation>
+        <translation type="unfinished">नहीं करना: इतिहास की शुरुआत</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
         <source>Specify first point</source>
-        <translation>पहले बिंदु निर्दिष्ट करें</translation>
+        <translation type="unfinished">पहले बिंदु निर्दिष्ट करें</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
@@ -1548,7 +1548,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="621"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation>पूर्ववत नहीं कर सकते: इतिहास की शुरुआत पर पहुँच गए हैं</translation>
+        <translation>नहीं करना: इतिहास की शुरुआत</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="666"/>
@@ -21435,7 +21435,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="415"/>
         <source>Dock Areas</source>
-        <translation>डॉक क्षेत्र</translation>
+        <translation type="unfinished">डॉक क्षेत्र</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="423"/>

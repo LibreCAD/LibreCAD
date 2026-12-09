@@ -1019,7 +1019,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="387"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation>Δεν είναι δυνατή η αναίρεση: φτάσατε στην αρχή του ιστορικού</translation>
+        <translation type="unfinished">Αδύνατη η αναίρεση: Η αρχή της ιστορίας έφτασε</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="430"/>
@@ -1196,7 +1196,7 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation>Δεν είναι δυνατή η αναίρεση: φτάσατε στην αρχή του ιστορικού</translation>
+        <translation type="unfinished">Αδύνατη η αναίρεση: Η αρχή της ιστορίας έφτασε</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
@@ -1549,7 +1549,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="621"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation>Δεν είναι δυνατή η αναίρεση: φτάσατε στην αρχή του ιστορικού</translation>
+        <translation>Αδύνατη η αναίρεση: Η αρχή της ιστορίας έφτασε</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="666"/>
@@ -21436,7 +21436,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="415"/>
         <source>Dock Areas</source>
-        <translation>Περιοχές προσάρτησης</translation>
+        <translation type="unfinished">Περιοχές προσάρτησης</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="423"/>

@@ -1018,7 +1018,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="387"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation>ไม่สามารถเลิกทำได้: ถึงจุดเริ่มต้นของประวัติแล้ว</translation>
+        <translation type="unfinished">ไม่สามารถยกเลิกได้: เริ่มจากประวัติการใช้</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="430"/>
@@ -1195,12 +1195,12 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation>ไม่สามารถเลิกทำได้: ถึงจุดเริ่มต้นของประวัติแล้ว</translation>
+        <translation type="unfinished">ไม่สามารถยกเลิกได้: เริ่มจากประวัติการใช้</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
         <source>Specify first point</source>
-        <translation>ระบุจุดแรก</translation>
+        <translation type="unfinished">ระบุจุดแรก</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
@@ -1548,7 +1548,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="621"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation>ไม่สามารถเลิกทำได้: ถึงจุดเริ่มต้นของประวัติแล้ว</translation>
+        <translation>ไม่สามารถยกเลิกได้: เริ่มจากประวัติการใช้</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="666"/>
@@ -2403,7 +2403,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="217"/>
         <source>Orthogonal</source>
-        <translation>ตั้งฉาก</translation>
+        <translation>ออร์โธโกลบอล</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="218"/>
@@ -3707,7 +3707,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="431"/>
         <source>Relative</source>
-        <translation>สัมพัทธ์</translation>
+        <translation>ความสัมพันธ์</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="432"/>
@@ -4453,7 +4453,7 @@ Cartesian: (%2 , %3)
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfopoint.cpp" line="44"/>
         <source>Polar Relative: (%1)</source>
-        <translation>พิกัดเชิงขั้วสัมพัทธ์: (%1)</translation>
+        <translation>พื้นหลัง: (%1)</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/info/lc_actioninfopoint.cpp" line="46"/>
@@ -21433,7 +21433,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="415"/>
         <source>Dock Areas</source>
-        <translation>พื้นที่เชื่อมหน้าต่าง</translation>
+        <translation type="unfinished">พื้นที่จัดเก็บ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="423"/>
@@ -21548,7 +21548,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="713"/>
         <source>Widgets</source>
-        <translation>วิดเจ็ต</translation>
+        <translation type="unfinished">วิดเจ็ต</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="722"/>
@@ -35567,7 +35567,7 @@ p, li {white- space: pre- wrap;}
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="192"/>
         <source>Dock Areas</source>
-        <translation>พื้นที่เชื่อมหน้าต่าง</translation>
+        <translation>พื้นที่จัดเก็บ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_toolbarfactory.cpp" line="202"/>
@@ -36397,7 +36397,7 @@ Warning: this action can NOT be undone!</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_widget/lc_widgetoptionsdialog.ui" line="46"/>
         <source>Dock Widgets</source>
-        <translation>หน้าต่างที่เชื่อมได้</translation>
+        <translation>วิดเจ็ตแบบพอร์ต</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_widget/lc_widgetoptionsdialog.ui" line="697"/>
@@ -50096,7 +50096,7 @@ Cartesian: (%2)%3
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1287"/>
         <source>Orthogonal</source>
-        <translation>ตั้งฉาก</translation>
+        <translation>ออร์โธโกลบอล</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1341"/>
@@ -50231,7 +50231,7 @@ Cartesian: (%2)%3
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1429"/>
         <source>Orthogonal</source>
         <comment>visual snap</comment>
-        <translation>ตั้งฉาก</translation>
+        <translation type="unfinished">ออร์โธโกลบอล</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1432"/>
