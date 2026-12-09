@@ -12008,7 +12008,7 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="20"/>
         <source>If selected, matched entities will be added to the current selection. Otherwise, current selection will be replaced by new one.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse zgjidhet, objektet që përputhen i shtohen përzgjedhjes aktuale. Përndryshe, përzgjedhja e re zëvendëson atë aktuale.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="23"/>
@@ -12023,7 +12023,7 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="37"/>
         <source>Logical operation applied to the property&apos;s value</source>
-        <translation type="unfinished"></translation>
+        <translation>Veprimi logjik i zbatuar mbi vlerën e vetisë</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="44"/>
@@ -12098,12 +12098,12 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="534"/>
         <source>Tolerance range used for floating-point values comparison. Values considered equal, if the absolute unsigned difference between them is within this range. </source>
-        <translation type="unfinished"></translation>
+        <translation>Intervali i tolerancës për krahasimin e vlerave me presje lëvizëse. Vlerat konsiderohen të barabarta nëse ndryshimi absolut midis tyre është brenda këtij intervali.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="553"/>
         <source>Update tolerance based on the document unit precision settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Përditëso tolerancën sipas cilësimeve të saktësisë së njësive të dokumentit.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="571"/>
@@ -12118,7 +12118,7 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="584"/>
         <source>If checked, the object with matched value will be included into new selection set.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse shënohet, objektet me vlerën përkatëse përfshihen në përzgjedhjen e re.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="587"/>
@@ -12128,7 +12128,7 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="594"/>
         <source>If checked, object that does not match the condition will be included into selection set.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nëse shënohet, objektet që nuk plotësojnë kushtin përfshihen në përzgjedhje.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="597"/>
@@ -12143,7 +12143,7 @@ Jeni i sigurt që dëshironi të braktisni ndryshimet?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="621"/>
         <source>Defines to which objects selection conditions should be applied to</source>
-        <translation type="unfinished"></translation>
+        <translation>Përcakton objektet mbi të cilat zbatohen kushtet e përzgjedhjes.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="641"/>
@@ -15325,7 +15325,7 @@ Ju lutem specifikoni një vlerë tjetër.</translation>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="774"/>
         <source>Restore Model/Paper Space Entity Visibility...</source>
-        <translation type="unfinished"></translation>
+        <translation>Rikthe dukshmërinë e objekteve në hapësirën e modelit/letrës...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="726"/>
@@ -15412,12 +15412,14 @@ Ju lutem specifikoni një vlerë tjetër.</translation>
         <source>Make %1 individually invisible model/paper-space entities on layer &quot;%2&quot; visible?
 
 This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entities that were intentionally hidden.</source>
-        <translation type="unfinished"></translation>
+        <translation>Të bëhen të dukshme %1 objekte të fshehura veçmas në hapësirën e modelit/letrës në shtresën «%2»?
+
+Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shfaqë edhe objektet e fshehura qëllimisht.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1807"/>
         <source>Restore Entity Visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>Rikthe dukshmërinë e objekteve</translation>
     </message>
 </context>
 <context>
