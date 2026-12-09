@@ -278,7 +278,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation type="unfinished"></translation>
+        <translation>தொடக்கத்தை மாற்ற வேண்டிய ஆர்டினேட் பரிமாணத்தைத் தேர்ந்தெடுக்கவும் (முடிக்க Enter)</translation>
     </message>
 </context>
 <context>
@@ -414,7 +414,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
         <source>Second point was endpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>இரண்டாவது புள்ளி முடிவுப் புள்ளியாக இருந்தது</translation>
     </message>
 </context>
 <context>
@@ -6859,7 +6859,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_spline_append_point.cpp" line="266"/>
         <source>Append to alternative Endpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>மற்ற முடிவுப் புள்ளியில் சேர்க்கவும்</translation>
     </message>
 </context>
 <context>
@@ -50603,12 +50603,12 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="86"/>
         <source>Specify features data</source>
-        <translation type="unfinished"></translation>
+        <translation>அம்சத் தரவைக் குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="90"/>
         <source>Specify feature control frame insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>அம்சக் கட்டுப்பாட்டு சட்டகத்தின் செருகும் புள்ளியைக் குறிப்பிடவும்</translation>
     </message>
 </context>
 <context>
@@ -50616,12 +50616,12 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="161"/>
         <source>Specify origin point</source>
-        <translation type="unfinished"></translation>
+        <translation>தொடக்கப் புள்ளியைக் குறிப்பிடவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="165"/>
         <source>Specify direction point for X axis</source>
-        <translation type="unfinished"></translation>
+        <translation>X அச்சின் திசையைக் குறிக்கும் புள்ளியைக் குறிப்பிடவும்</translation>
     </message>
 </context>
 <context>
@@ -50629,32 +50629,32 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="80"/>
         <source>Select entity to activate layer</source>
-        <translation type="unfinished"></translation>
+        <translation>அடுக்கைச் செயல்படுத்த ஒரு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="84"/>
         <source>Select entity to toggle layer lock</source>
-        <translation type="unfinished"></translation>
+        <translation>அடுக்கின் பூட்டை மாற்ற ஒரு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="88"/>
         <source>Select entity to hide other layers</source>
-        <translation type="unfinished"></translation>
+        <translation>மற்ற அடுக்குகளை மறைக்க ஒரு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="92"/>
         <source>Select entity to toggle layer visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>அடுக்கின் தெரிவுநிலையை மாற்ற ஒரு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
         <source>Select entity to toggle layer print</source>
-        <translation type="unfinished"></translation>
+        <translation>அடுக்கின் அச்சிடும் நிலையை மாற்ற ஒரு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
         <source>Select entity to toggle layer construction</source>
-        <translation type="unfinished"></translation>
+        <translation>அடுக்கின் கட்டுமான நிலையை மாற்ற ஒரு பொருளைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
 </context>
 </TS>
