@@ -7122,7 +7122,7 @@ Ste si istý, že sa chystáte zbaviť zmien?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="409"/>
         <source>Confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>Potvrdenie</translation>
     </message>
 </context>
 <context>

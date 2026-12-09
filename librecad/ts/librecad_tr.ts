@@ -7130,7 +7130,7 @@ Kartpostalarını kıracağınızdan emin misiniz?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="409"/>
         <source>Confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>Onay</translation>
     </message>
 </context>
 <context>
@@ -12218,7 +12218,7 @@ Kartpostalarını kıracağınızdan emin misiniz?</translation>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="171"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Hata</translation>
     </message>
 </context>
 <context>
@@ -50511,7 +50511,7 @@ End: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="123"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Hata</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
@@ -50589,7 +50589,7 @@ End: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
-        <translation type="unfinished"></translation>
+        <translation>(adsız)</translation>
     </message>
 </context>
 <context>

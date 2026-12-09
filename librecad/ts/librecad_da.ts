@@ -7128,7 +7128,7 @@ Er du sikker på, at du vil kassere ændringer?</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="409"/>
         <source>Confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>Bekræftelse</translation>
     </message>
 </context>
 <context>
@@ -50595,7 +50595,7 @@ Ende: (%8,%9)</translation>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
-        <translation type="unfinished"></translation>
+        <translation>(uden navn)</translation>
     </message>
 </context>
 <context>
