@@ -48950,17 +48950,17 @@ Please check the filename and permissions.</source>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="291"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>कागज़ की सेटिंग</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="292"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>कागज़ का आकार और/या मार्जिन बदल गए हैं!</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="293"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>क्या आप वर्तमान ड्रॉइंग पर बदलाव लागू करना चाहते हैं?</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="302"/>
@@ -48972,7 +48972,14 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>ड्रॉइंग की सेटिंग:
+	आकार: %1 x %2 (%3)
+	मार्जिन: %4, %5, %6, %7
+
+प्रिंटर की सेटिंग:
+	आकार: %8 x %9 (%10)
+	मार्जिन: %11, %12, %13, %14
+</translation>
     </message>
 </context>
 <context>

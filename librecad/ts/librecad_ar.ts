@@ -49008,17 +49008,17 @@ Please check the filename and permissions.</source>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="291"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>إعدادات الورق</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="292"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>تم تغيير حجم الورق و/أو الهوامش!</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="293"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>هل تريد تطبيق التغييرات على الرسم الحالي؟</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="302"/>
@@ -49030,7 +49030,14 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>إعدادات الرسم:
+	الحجم: %1 x %2 (%3)
+	الهوامش: %4, %5, %6, %7
+
+إعدادات الطابعة:
+	الحجم: %8 x %9 (%10)
+	الهوامش: %11, %12, %13, %14
+</translation>
     </message>
 </context>
 <context>

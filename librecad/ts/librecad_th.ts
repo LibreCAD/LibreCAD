@@ -48940,17 +48940,17 @@ Please check the filename and permissions.</source>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="291"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>การตั้งค่ากระดาษ</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="292"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>ขนาดกระดาษและ/หรือระยะขอบมีการเปลี่ยนแปลง!</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="293"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องการนำการเปลี่ยนแปลงไปใช้กับแบบร่างปัจจุบันหรือไม่?</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="302"/>
@@ -48962,7 +48962,14 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>การตั้งค่าแบบร่าง:
+	ขนาด: %1 x %2 (%3)
+	ระยะขอบ: %4, %5, %6, %7
+
+การตั้งค่าเครื่องพิมพ์:
+	ขนาด: %8 x %9 (%10)
+	ระยะขอบ: %11, %12, %13, %14
+</translation>
     </message>
 </context>
 <context>

@@ -48951,17 +48951,17 @@ Please check the filename and permissions.</source>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="291"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Cilësimet e letrës</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="292"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>Madhësia e letrës dhe/ose margjinat janë ndryshuar!</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="293"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>Dëshironi t’i zbatoni ndryshimet në vizatimin aktual?</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="302"/>
@@ -48973,7 +48973,14 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Cilësimet e vizatimit:
+	madhësia: %1 x %2 (%3)
+	margjinat: %4, %5, %6, %7
+
+Cilësimet e printerit:
+	madhësia: %8 x %9 (%10)
+	margjinat: %11, %12, %13, %14
+</translation>
     </message>
 </context>
 <context>

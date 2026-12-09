@@ -48932,17 +48932,17 @@ Please check the filename and permissions.</source>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="291"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>தாள் அமைப்புகள்</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="292"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>தாளின் அளவு மற்றும்/அல்லது ஓரங்கள் மாற்றப்பட்டுள்ளன!</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="293"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>மாற்றங்களைத் தற்போதைய வரைபடத்தில் பயன்படுத்த வேண்டுமா?</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="302"/>
@@ -48954,7 +48954,14 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>வரைபட அமைப்புகள்:
+	அளவு: %1 x %2 (%3)
+	ஓரங்கள்: %4, %5, %6, %7
+
+அச்சுப்பொறி அமைப்புகள்:
+	அளவு: %8 x %9 (%10)
+	ஓரங்கள்: %11, %12, %13, %14
+</translation>
     </message>
 </context>
 <context>

@@ -48972,17 +48972,17 @@ Please check the filename and permissions.</source>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="291"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavitve papirja</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="292"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>Velikost papirja in/ali robovi so se spremenili!</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="293"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>Ali želite spremembe uporabiti za trenutno risbo?</translation>
     </message>
     <message>
         <location filename="../src/lib/printing/lc_printing.cpp" line="302"/>
@@ -48994,7 +48994,14 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavitve risbe:
+	velikost: %1 x %2 (%3)
+	robovi: %4, %5, %6, %7
+
+Nastavitve tiskalnika:
+	velikost: %8 x %9 (%10)
+	robovi: %11, %12, %13, %14
+</translation>
     </message>
 </context>
 <context>
