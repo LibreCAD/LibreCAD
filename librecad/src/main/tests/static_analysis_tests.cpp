@@ -34,6 +34,7 @@
 #include "qg_colorbox.h"
 #include "qg_widthbox.h"
 #include "qg_dlghatch.h"
+#include "qg_dlgimageoptions.h"
 #include "qg_dlgoptionsdrawing.h"
 #include "qg_dlgoptionsgeneral.h"
 #include "qg_layerwidget.h"
@@ -61,6 +62,19 @@
 #include "rs_system.h"
 
 namespace {
+
+class ImageAutoTranslator : public QTranslator {
+public:
+    explicit ImageAutoTranslator(QString value) : value(std::move(value)) {}
+    bool isEmpty() const override { return false; }
+    QString translate(const char* context, const char* source, const char*, int) const override
+    {
+        return qstrcmp(context, "QG_ImageOptionsDialog") == 0 && qstrcmp(source, "auto") == 0
+            ? value : QString();
+    }
+private:
+    QString value;
+};
 
 class LoopContainer : public RS_EntityContainer {
 public:
@@ -244,6 +258,88 @@ class LC_StaticAnalysisTests : public QObject {
     }
 
 private slots:
+    void imageExportAutoRespectsTranslation()
+    {
+        const QStringList keys = {"/UseResolution", "/Resolution", "/Width", "/Height", "/BorderLeftRight",
+                                  "/BorderTopBottom", "/BorderSameSize", "/BlackBackground", "/BlackWhite"};
+        QStringList saved;
+        RS_SETTINGS->beginGroup("/Export");
+        for (const auto& key : keys) saved.append(RS_SETTINGS->readEntry(key));
+        RS_SETTINGS->endGroup();
+
+        ImageAutoTranslator first(QString::fromUtf8("تلقائي"));
+        ImageAutoTranslator second(QString::fromUtf8("αυτόματο"));
+        const auto cleanup = qScopeGuard([&] {
+            QCoreApplication::removeTranslator(&first);
+            QCoreApplication::removeTranslator(&second);
+            RS_SETTINGS->beginGroup("/Export");
+            for (int i = 0; i < keys.size(); ++i) RS_SETTINGS->writeEntry(keys.at(i), saved.at(i));
+            RS_SETTINGS->endGroup();
+        });
+        const auto setResolution = [](const QString& value) {
+            RS_SETTINGS->beginGroup("/Export");
+            RS_SETTINGS->writeEntry("/UseResolution", 1);
+            RS_SETTINGS->writeEntry("/Resolution", value);
+            RS_SETTINGS->endGroup();
+        };
+        const auto savedResolution = [] {
+            RS_SETTINGS->beginGroup("/Export");
+            const QString value = RS_SETTINGS->readEntry("/Resolution");
+            RS_SETTINGS->endGroup();
+            return value;
+        };
+
+        // The original English interface continues to select and save auto.
+        setResolution("1");
+        {
+            QG_ImageOptionsDialog dialog;
+            QCOMPARE(dialog.cbResolution->itemText(0), QString("auto"));
+            dialog.sizeChanged();
+            QCOMPARE(dialog.cbResolution->currentText(), QString("auto"));
+            dialog.ok();
+            QCOMPARE(savedResolution(), QString("auto"));
+        }
+
+        QVERIFY(QCoreApplication::installTranslator(&first));
+        setResolution("1");
+        {
+            QG_ImageOptionsDialog dialog;
+            QCOMPARE(dialog.cbResolution->itemText(0), QString::fromUtf8("تلقائي"));
+            dialog.sizeChanged();
+            QCOMPARE(dialog.cbResolution->currentText(), dialog.cbResolution->itemText(0));
+            dialog.ok();
+            QCOMPARE(savedResolution(), QString("auto"));
+        }
+
+        // Stored English auto is locale-independent when a dialog is reopened.
+        QVERIFY(QCoreApplication::removeTranslator(&first));
+        QVERIFY(QCoreApplication::installTranslator(&second));
+        setResolution("auto");
+        {
+            QG_ImageOptionsDialog dialog;
+            QCOMPARE(dialog.cbResolution->currentText(), QString::fromUtf8("αυτόματο"));
+            dialog.ok();
+            QCOMPARE(savedResolution(), QString("auto"));
+        }
+
+        // An editable value is not auto merely because the combo's index was auto.
+        setResolution("auto");
+        {
+            QG_ImageOptionsDialog dialog;
+            dialog.cbResolution->setEditText("2+3");
+            QCOMPARE(dialog.cbResolution->currentText(), QString("2+3"));
+            dialog.ok();
+            QCOMPARE(savedResolution(), QString("2+3"));
+        }
+        setResolution("2");
+        {
+            QG_ImageOptionsDialog dialog;
+            QCOMPARE(dialog.cbResolution->currentText(), QString("2"));
+            dialog.ok();
+            QCOMPARE(savedResolution(), QString("2"));
+        }
+    }
+
     void regionalTranslationsUseBaseAndRegionalCatalogs()
     {
         const QString lrelease = QLibraryInfo::location(QLibraryInfo::BinariesPath) + "/lrelease";
