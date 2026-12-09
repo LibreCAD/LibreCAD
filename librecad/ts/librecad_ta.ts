@@ -1548,7 +1548,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
         <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
-        <translation type="unfinished"></translation>
+        <translation>கோடுகளின் தொடரை மூட முடியாது: போதுமான உருக்கள் இன்னும் வரையறுக்கப்படவில்லை அல்லது தொடர் ஏற்கனவே மூடப்பட்டுள்ளது.</translation>
     </message>
 </context>
 <context>
@@ -4938,12 +4938,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
         <source>Second reference point is too close to the first one</source>
-        <translation type="unfinished"></translation>
+        <translation>இரண்டாவது குறிப்பு புள்ளி முதல் புள்ளிக்கு மிக அருகில் உள்ளது</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
         <source>Second target point is too close to the first one</source>
-        <translation type="unfinished"></translation>
+        <translation>இரண்டாவது இலக்கு புள்ளி முதல் புள்ளிக்கு மிக அருகில் உள்ளது</translation>
     </message>
 </context>
 <context>
@@ -7122,7 +7122,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="409"/>
         <source>Confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>உறுதிப்படுத்தல்</translation>
     </message>
 </context>
 <context>
@@ -7565,17 +7565,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>
         <source>Tablet</source>
-        <translation type="unfinished"></translation>
+        <translation>வரைதல் டேப்லெட்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="101"/>
         <source>Trackpad</source>
-        <translation type="unfinished"></translation>
+        <translation>தொடுதளம்</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="102"/>
         <source>Touchscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>தொடுதிரை</translation>
     </message>
 </context>
 <context>
@@ -15705,7 +15705,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
         <source>Distance of intersection point from specified line snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>கோட்டில் குறிப்பிடப்பட்ட பிடிப்புப் புள்ளியிலிருந்து வெட்டுப்புள்ளியின் தொலைவு</translation>
     </message>
 </context>
 <context>
@@ -34376,7 +34376,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
         <source>Count of ticks between edges of selected entity</source>
-        <translation type="unfinished"></translation>
+        <translation>தேர்ந்தெடுத்த உறுப்பின் முனைகளுக்கு இடையிலான பிரிவுக் குறிகளின் எண்ணிக்கை</translation>
     </message>
 </context>
 <context>
@@ -50484,52 +50484,52 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Invalid Input</source>
-        <translation type="unfinished"></translation>
+        <translation>தவறான உள்ளீடு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Please enter a valid number.</source>
-        <translation type="unfinished"></translation>
+        <translation>சரியான எண்ணை உள்ளிடவும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot Vector Adjusted</source>
-        <translation type="unfinished"></translation>
+        <translation>முடிச்சுத் திசையன் சரிசெய்யப்பட்டது</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot vector size mismatch detected. Regenerated uniform knot vector.</source>
-        <translation type="unfinished"></translation>
+        <translation>முடிச்சுத் திசையனின் அளவு பொருந்தவில்லை. சீரான முடிச்சுத் திசையன் மீண்டும் உருவாக்கப்பட்டது.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Invalid Knot</source>
-        <translation type="unfinished"></translation>
+        <translation>தவறான முடிச்சு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Knot vector must be non-decreasing</source>
-        <translation type="unfinished"></translation>
+        <translation>முடிச்சுத் திசையனின் மதிப்புகள் குறையாமல் இருக்க வேண்டும்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>நீக்க முடியாது</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot remove control point: minimum number required.</source>
-        <translation type="unfinished"></translation>
+        <translation>கட்டுப்பாட்டுப் புள்ளியை நீக்க முடியாது: குறைந்தபட்ச எண்ணிக்கை தேவை.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="411"/>
         <source>Add before</source>
-        <translation type="unfinished"></translation>
+        <translation>முன் சேர்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="414"/>
         <source>Add after</source>
-        <translation type="unfinished"></translation>
+        <translation>பின் சேர்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="417"/>
@@ -50539,12 +50539,12 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
         <source>Degree must be 1-3</source>
-        <translation type="unfinished"></translation>
+        <translation>ஸ்ப்லைனின் படி 1 முதல் 3 வரை இருக்க வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
         <source>The spline operation could not be completed.</source>
-        <translation type="unfinished"></translation>
+        <translation>ஸ்ப்லைன் செயலை முடிக்க முடியவில்லை.</translation>
     </message>
 </context>
 <context>
@@ -50552,12 +50552,12 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="136"/>
         <source>Model</source>
-        <translation type="unfinished"></translation>
+        <translation>மாதிரி</translation>
     </message>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
-        <translation type="unfinished"></translation>
+        <translation>(பெயரிடப்படாதது)</translation>
     </message>
 </context>
 <context>
@@ -50565,7 +50565,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
         <source>Expression Syntax Error</source>
-        <translation type="unfinished"></translation>
+        <translation>கோவையில் தொடரியல் பிழை</translation>
     </message>
 </context>
 <context>
@@ -50573,7 +50573,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
         <source>Requested zooming factor out of range. Zooming not changed</source>
-        <translation type="unfinished"></translation>
+        <translation>கோரிய உருப்பெருக்கக் காரணி வரம்பிற்கு வெளியே உள்ளது. உருப்பெருக்கம் மாற்றப்படவில்லை</translation>
     </message>
 </context>
 </TS>

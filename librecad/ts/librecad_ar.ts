@@ -1550,7 +1550,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
         <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكن إغلاق سلسلة الخطوط: لم يتم تعريف كيانات كافية بعد، أو أنها مغلقة بالفعل.</translation>
     </message>
 </context>
 <context>
@@ -4940,12 +4940,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
         <source>Second reference point is too close to the first one</source>
-        <translation type="unfinished"></translation>
+        <translation>النقطة المرجعية الثانية قريبة جدًا من الأولى</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
         <source>Second target point is too close to the first one</source>
-        <translation type="unfinished"></translation>
+        <translation>النقطة المستهدفة الثانية قريبة جدًا من الأولى</translation>
     </message>
 </context>
 <context>
@@ -7130,7 +7130,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="409"/>
         <source>Confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>تأكيد</translation>
     </message>
 </context>
 <context>
@@ -7573,17 +7573,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>
         <source>Tablet</source>
-        <translation type="unfinished"></translation>
+        <translation>لوح رسم</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="101"/>
         <source>Trackpad</source>
-        <translation type="unfinished"></translation>
+        <translation>لوحة لمس</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="102"/>
         <source>Touchscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>شاشة لمس</translation>
     </message>
 </context>
 <context>
@@ -12218,7 +12218,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="171"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ</translation>
     </message>
 </context>
 <context>
@@ -15723,7 +15723,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
         <source>Distance of intersection point from specified line snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>المسافة بين نقطة التقاطع ونقطة الالتقاط المحددة على الخط</translation>
     </message>
 </context>
 <context>
@@ -34401,7 +34401,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
         <source>Count of ticks between edges of selected entity</source>
-        <translation type="unfinished"></translation>
+        <translation>عدد علامات التقسيم بين طرفي الكيان المحدد</translation>
     </message>
 </context>
 <context>
@@ -50560,57 +50560,57 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="123"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Invalid Input</source>
-        <translation type="unfinished"></translation>
+        <translation>إدخال غير صالح</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Please enter a valid number.</source>
-        <translation type="unfinished"></translation>
+        <translation>يرجى إدخال رقم صالح.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot Vector Adjusted</source>
-        <translation type="unfinished"></translation>
+        <translation>تم تعديل متجه العُقَد</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot vector size mismatch detected. Regenerated uniform knot vector.</source>
-        <translation type="unfinished"></translation>
+        <translation>حجم متجه العُقَد غير متطابق. أُعيد إنشاء متجه عُقَد منتظم.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Invalid Knot</source>
-        <translation type="unfinished"></translation>
+        <translation>عقدة غير صالحة</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Knot vector must be non-decreasing</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن يكون متجه العُقَد غير متناقص</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذرت الإزالة</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot remove control point: minimum number required.</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذرت إزالة نقطة التحكم: تم بلوغ الحد الأدنى لعدد النقاط.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="411"/>
         <source>Add before</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة قبل</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="414"/>
         <source>Add after</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة بعد</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="417"/>
@@ -50620,12 +50620,12 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
         <source>Degree must be 1-3</source>
-        <translation type="unfinished"></translation>
+        <translation>يجب أن تكون درجة المنحنى الشريحي بين 1 و3.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
         <source>The spline operation could not be completed.</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذّر إكمال العملية على المنحنى الشريحي.</translation>
     </message>
 </context>
 <context>
@@ -50633,12 +50633,12 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="136"/>
         <source>Model</source>
-        <translation type="unfinished"></translation>
+        <translation>نموذج</translation>
     </message>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
-        <translation type="unfinished"></translation>
+        <translation>(بلا اسم)</translation>
     </message>
 </context>
 <context>
@@ -50646,7 +50646,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
         <source>Expression Syntax Error</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ في صياغة التعبير</translation>
     </message>
 </context>
 <context>
@@ -50654,7 +50654,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
         <source>Requested zooming factor out of range. Zooming not changed</source>
-        <translation type="unfinished"></translation>
+        <translation>معامل التكبير المطلوب خارج النطاق. لم يتغير التكبير</translation>
     </message>
 </context>
 </TS>
