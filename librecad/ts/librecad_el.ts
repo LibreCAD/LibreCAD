@@ -1186,7 +1186,7 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">Αδύνατη η αναίρεση: Η αρχή της ιστορίας έφτασε</translation>
+        <translation>Δεν είναι δυνατή η αναίρεση: φτάσατε στην αρχή του ιστορικού</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
@@ -1539,7 +1539,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="621"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation>Αδύνατη η αναίρεση: Η αρχή της ιστορίας έφτασε</translation>
+        <translation>Δεν είναι δυνατή η αναίρεση: φτάσατε στην αρχή του ιστορικού</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="666"/>
