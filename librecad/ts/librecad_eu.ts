@@ -3420,7 +3420,7 @@ edo [%2]</translation>
     <message>
         <location filename="../src/ui/forms/lc_widgetoptionsdialog.ui" line="38"/>
         <source>Toolbar</source>
-        <translation>Toolbar</translation>
+        <translation>Tresna-barra</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_widgetoptionsdialog.ui" line="57"/>
@@ -3875,7 +3875,7 @@ Ikus ea dagoen eta baimenak.</translation>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="303"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="443"/>
         <source>Order</source>
-        <translation>Order</translation>
+        <translation>Marrazketa-ordena</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="283"/>
@@ -3954,12 +3954,12 @@ Ikus ea dagoen eta baimenak.</translation>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3307"/>
         <source>Toolbars</source>
-        <translation>Toolbars</translation>
+        <translation>Tresna-barrak</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3312"/>
         <source>Dockwidgets</source>
-        <translation>Dockwidgets</translation>
+        <translation>Panel atrakagarriak</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3520"/>
@@ -6853,7 +6853,7 @@ Mesedez, aukeratu marrazki berrietan erabili nahi dituzun unitateak eta hizkuntz
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="867"/>
         <source>Template:</source>
-        <translation>Template:</translation>
+        <translation>Txantiloia:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="683"/>
@@ -6903,7 +6903,7 @@ Mesedez, aukeratu marrazki berrietan erabili nahi dituzun unitateak eta hizkuntz
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1104"/>
         <source>Layout</source>
-        <translation>Layout</translation>
+        <translation>Diseinua</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1117"/>
@@ -6918,7 +6918,7 @@ Mesedez, aukeratu marrazki berrietan erabili nahi dituzun unitateak eta hizkuntz
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="192"/>
         <source>Scrollbars</source>
-        <translation>Scrollbars</translation>
+        <translation>Korritze-barrak</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="275"/>
