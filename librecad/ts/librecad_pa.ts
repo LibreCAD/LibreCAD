@@ -41900,12 +41900,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4984"/>
         <source>Auto-save file name prefix:</source>
-        <translation type="unfinished"></translation>
+        <translation>ਆਟੋ-ਸੇਵ ਫਾਈਲ ਨਾਮ ਦਾ ਪ੍ਰੀਫਿਕਸ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5001"/>
         <source>Backup file name suffix:</source>
-        <translation type="unfinished"></translation>
+        <translation>ਬੈਕਅੱਪ ਫਾਈਲ ਨਾਮ ਦਾ ਸਫਿਕਸ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
