@@ -205,6 +205,18 @@ const ExpectedString VISUAL_SNAP_SETTINGS_STRINGS[] = {
     {"QG_DlgOptionsGeneral", "If enabled, labels for visual snap guiding entities will be snown. Otherwise - no labels.", OPTIONS_FORM},
     {"QG_DlgOptionsGeneral", "Involved document entity", OPTIONS_FORM},
     {"QG_DlgOptionsGeneral", "Color of document entities, explicitly added to visual snap", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Size of marker for projected snap point (like intersection), in pixels", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Highlighted point size", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Size of marker used to draw guiding point that is added to visual snap system", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Size of marker for visual snap guiding points, in pixels", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Allow clearing visual snap solution by Right mouse button click", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "If selected, guiding entities will be added for last snapped point only. ", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Only add guides for last", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Manual adding points with CTRL key", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Point adding/removal delay", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Projected point adding delay", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Entity adding/removal delay", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Defines how long the mouse should be over document entity until that entity will be added to visual snap system", OPTIONS_FORM},
 };
 
 // Workspace labels used by dock and toolbar area controls.
