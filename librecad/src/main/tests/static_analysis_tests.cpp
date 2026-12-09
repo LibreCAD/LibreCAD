@@ -5,6 +5,9 @@
 #include <memory>
 #include <utility>
 
+#include <QFileInfo>
+#include <QLibraryInfo>
+#include <QProcess>
 #include <QScopeGuard>
 #include <QtTest>
 #include <QtWidgets>
@@ -236,6 +239,46 @@ class LC_StaticAnalysisTests : public QObject {
     }
 
 private slots:
+    void regionalTranslationsUseBaseAndRegionalCatalogs()
+    {
+        const QString lrelease = QLibraryInfo::location(QLibraryInfo::BinariesPath) + "/lrelease";
+        if (!QFileInfo::exists(lrelease) && !QFileInfo::exists(lrelease + ".exe")) {
+            QSKIP("Qt lrelease is not installed");
+        }
+
+        const auto compile = [&](const QString& locale, const QByteArray& messages) {
+            const QString ts = directory.filePath("librecad_" + locale + ".ts");
+            QFile file(ts);
+            if (!file.open(QIODevice::WriteOnly)) return false;
+            const QByteArray xml = QByteArray("<?xml version=\"1.0\"?><TS version=\"2.1\" language=\"") +
+                locale.toUtf8() + "\"><context><name>QG_SnapToolBar</name>" + messages + "</context></TS>";
+            if (file.write(xml) != xml.size()) return false;
+            file.close();
+            QProcess process;
+            process.start(lrelease, {ts, "-qm", directory.filePath("librecad_" + locale + ".qm")});
+            return process.waitForFinished(30000) && process.exitStatus() == QProcess::NormalExit &&
+                   process.exitCode() == 0;
+        };
+        QVERIFY(compile("zz", "<message><source>Snap on grid</source><translation>base grid</translation></message>"
+                              "<message><source>Snap Center</source><translation>base center</translation></message>"));
+        QVERIFY(compile("zz_XX", "<message><source>Snap on grid</source><translation>regional grid</translation></message>"));
+
+        RS_SETTINGS->beginGroup("/Paths");
+        RS_SETTINGS->writeEntry("/Translations", directory.path());
+        RS_SETTINGS->endGroup();
+        const auto cleanup = qScopeGuard([] {
+            RS_SYSTEM->loadTranslation("en", "en");
+            RS_SETTINGS->beginGroup("/Paths");
+            RS_SETTINGS->writeEntry("/Translations", QString());
+            RS_SETTINGS->endGroup();
+        });
+        RS_SYSTEM->loadTranslation("zz_XX", "zz_XX");
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap on grid"), QString("regional grid"));
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap Center"), QString("base center"));
+        QCOMPARE(RS_SYSTEM->translateCommand("Snap on grid", nullptr, "QG_SnapToolBar"), QString("regional grid"));
+        QCOMPARE(RS_SYSTEM->translateCommand("Snap Center", nullptr, "QG_SnapToolBar"), QString("base center"));
+    }
+
     void initTestCase()
     {
         QVERIFY(directory.isValid());

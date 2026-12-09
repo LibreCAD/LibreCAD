@@ -407,7 +407,7 @@ QStringList RS_System::translationLocaleFallbacks(const QString& lang) {
         territory = territory.toUpper();
     }
     const QString exactLocale = language + '_' + territory;
-    return language == "es" ? QStringList{language, exactLocale} : QStringList{exactLocale};
+    return {language, exactLocale};
 }
 
 /**
@@ -454,6 +454,11 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd)
 
         for (const QString& path : std::as_const(paths)) {
             for (const QString& fileName : std::as_const(fileNames)) {
+                // QTranslator::load otherwise falls back to a less-specific
+                // filename before we have checked the other regional casing.
+                if (!QFileInfo::exists(QDir(path).filePath(fileName))) {
+                    continue;
+                }
                 auto* translator = new QTranslator(parent);
                 if (translator->load(fileName, path)) {
                     return translator;
