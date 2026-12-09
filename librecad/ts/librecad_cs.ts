@@ -24949,7 +24949,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="191"/>
         <source>Creation of dimension, ordinate or arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Vytvoření souřadnicové nebo obloukové kóty</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="192"/>
@@ -25101,37 +25101,37 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="182"/>
         <source>Creation of dimension, diametric or radial</source>
-        <translation type="unfinished"></translation>
+        <translation>Vytvoření průměrové nebo poloměrové kóty</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="183"/>
         <source>Dim Diametric</source>
-        <translation type="unfinished"></translation>
+        <translation>Průměrová kóta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="184"/>
         <source>Dim Radial</source>
-        <translation type="unfinished"></translation>
+        <translation>Poloměrová kóta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="188"/>
         <source>Dim Ordinate</source>
-        <translation type="unfinished"></translation>
+        <translation>Souřadnicová kóta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="189"/>
         <source>Dim Arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Oblouková kóta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="199"/>
         <source>Center marks and circle creation</source>
-        <translation type="unfinished"></translation>
+        <translation>Vytvoření značek středu a kružnic</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="200"/>
         <source>Center mark</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka středu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="200"/>
@@ -25141,7 +25141,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="201"/>
         <source>Circle by arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Kružnice z oblouku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="201"/>
@@ -25343,7 +25343,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="122"/>
         <source>Creation of ordinate dimension or leader</source>
-        <translation type="unfinished"></translation>
+        <translation>Vytvoření souřadnicové kóty nebo odkazové čáry</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="84"/>
@@ -25485,12 +25485,12 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="117"/>
         <source>Creation of dimension, diametric or radial</source>
-        <translation type="unfinished"></translation>
+        <translation>Vytvoření průměrové nebo poloměrové kóty</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="118"/>
         <source>Dim Diametric</source>
-        <translation type="unfinished"></translation>
+        <translation>Průměrová kóta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="118"/>
@@ -25500,7 +25500,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="119"/>
         <source>Dim Radial</source>
-        <translation type="unfinished"></translation>
+        <translation>Poloměrová kóta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="119"/>
@@ -25510,7 +25510,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="123"/>
         <source>Dim Ordinate</source>
-        <translation type="unfinished"></translation>
+        <translation>Souřadnicová kóta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="123"/>
@@ -25530,12 +25530,12 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="135"/>
         <source>Center marks creation</source>
-        <translation type="unfinished"></translation>
+        <translation>Vytvoření značek středu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="136"/>
         <source>Center mark</source>
-        <translation type="unfinished"></translation>
+        <translation>Značka středu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="136"/>
@@ -29165,12 +29165,12 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="183"/>
         <source>Creation of dimension, aligned or linear</source>
-        <translation type="unfinished"></translation>
+        <translation>Vytvoření zarovnané nebo lineární kóty</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="184"/>
         <source>Dim Aligned</source>
-        <translation type="unfinished"></translation>
+        <translation>Zarovnaná kóta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="184"/>
@@ -29180,7 +29180,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="185"/>
         <source>Dim Linear</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineární kóta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="185"/>
@@ -29190,12 +29190,12 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="188"/>
         <source>Creation of dimension, angular or ordinate</source>
-        <translation type="unfinished"></translation>
+        <translation>Vytvoření úhlové nebo souřadnicové kóty</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="189"/>
         <source>Dim Angular</source>
-        <translation type="unfinished"></translation>
+        <translation>Úhlová kóta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="189"/>
@@ -29205,7 +29205,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="190"/>
         <source>Dim Ordinate</source>
-        <translation type="unfinished"></translation>
+        <translation>Souřadnicová kóta</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="190"/>
