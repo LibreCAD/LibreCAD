@@ -8693,7 +8693,7 @@ Obsah konštrukčnej hladiny by sa nemal zobrazovať pri tlači.</translation>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="84"/>
         <source>Dot</source>
-        <translation>Dot</translation>
+        <translation>Bodkovaná</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="86"/>
@@ -8708,7 +8708,7 @@ Obsah konštrukčnej hladiny by sa nemal zobrazovať pri tlači.</translation>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="88"/>
         <source>Dash</source>
-        <translation>Dash</translation>
+        <translation>Čiarkovaná</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="90"/>
