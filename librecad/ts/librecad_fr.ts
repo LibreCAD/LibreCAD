@@ -5603,131 +5603,131 @@ Point : (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="109"/>
         <source>hidden or locked</source>
-        <translation type="unfinished"></translation>
+        <translation>masquée ou verrouillée</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="111"/>
         <source>the current layer is missing, frozen or locked</source>
-        <translation type="unfinished"></translation>
+        <translation>le calque courant est absent, gelé ou verrouillé</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="113"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="128"/>
         <source>nothing is left at this distance</source>
-        <translation type="unfinished"></translation>
+        <translation>il ne reste rien à cette distance</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="115"/>
         <source>too complex to preview; a click offsets it in full</source>
-        <translation type="unfinished"></translation>
+        <translation>trop complexe pour l’aperçu ; un clic effectue le décalage complet</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="115"/>
         <source>the offset is too complex</source>
-        <translation type="unfinished"></translation>
+        <translation>le décalage est trop complexe</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="117"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="152"/>
         <source>it cannot be offset</source>
-        <translation type="unfinished"></translation>
+        <translation>elle ne peut pas être décalée</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="136"/>
         <source>it has no length</source>
-        <translation type="unfinished"></translation>
+        <translation>elle n’a pas de longueur</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="138"/>
         <source>it is unbounded</source>
-        <translation type="unfinished"></translation>
+        <translation>elle n’est pas bornée</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="140"/>
         <source>it has elliptic segments</source>
-        <translation type="unfinished"></translation>
+        <translation>elle contient des segments elliptiques</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="142"/>
         <source>its offset would cross itself, which polylines do not support yet</source>
-        <translation type="unfinished"></translation>
+        <translation>son décalage se croiserait lui-même, ce que les polylignes ne prennent pas encore en charge</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="144"/>
         <source>it runs over itself</source>
-        <translation type="unfinished"></translation>
+        <translation>elle se superpose à elle-même</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="146"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="171"/>
         <source>the distance is not valid</source>
-        <translation type="unfinished"></translation>
+        <translation>la distance n’est pas valide</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="148"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="157"/>
         <source>the point does not show which side to offset to</source>
-        <translation type="unfinished"></translation>
+        <translation>le point n’indique pas de quel côté effectuer le décalage</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="154"/>
         <source>it does not lie in the drawing plane</source>
-        <translation type="unfinished"></translation>
+        <translation>elle ne se trouve pas dans le plan du dessin</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="159"/>
         <source>the curve does not move, or has a point where its direction cannot be found</source>
-        <translation type="unfinished"></translation>
+        <translation>la courbe ne se déplace pas ou comporte un point dont la direction ne peut pas être déterminée</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="161"/>
         <source>the curve has a gap or a corner the offset cannot join</source>
-        <translation type="unfinished"></translation>
+        <translation>la courbe comporte une discontinuité ou un angle que le décalage ne peut pas raccorder</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="164"/>
         <source>the distance meets the curve&apos;s radius of curvature where that cannot be resolved</source>
-        <translation type="unfinished"></translation>
+        <translation>la distance atteint le rayon de courbure de la courbe à un endroit où le résultat ne peut pas être résolu</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="166"/>
         <source>the offset touches itself where it cannot be trimmed reliably</source>
-        <translation type="unfinished"></translation>
+        <translation>le décalage se touche lui-même à un endroit où il ne peut pas être ajusté de manière fiable</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="169"/>
         <source>the offset cannot be fitted within the tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>le décalage ne peut pas être ajusté dans les limites de la tolérance</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="174"/>
         <source>the offset could not be made</source>
-        <translation type="unfinished"></translation>
+        <translation>le décalage n’a pas pu être effectué</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="258"/>
         <source>%1 of %2 selected entities could not be offset: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 entités sélectionnées sur %2 n’ont pas pu être décalées : %3</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="264"/>
         <source>Only %1 of %2 copies fit, since nothing is left at a larger distance; the original was kept</source>
-        <translation type="unfinished"></translation>
+        <translation>Seules %1 copies sur %2 sont possibles, car il ne reste rien à une distance supérieure ; l’original a été conservé</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="269"/>
         <source>%1 selected entities got fewer than %2 copies, since nothing is left at a larger distance; their originals were kept</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 entités sélectionnées ont reçu moins de %2 copies, car il ne reste rien à une distance supérieure ; leurs originaux ont été conservés</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="275"/>
         <source>Only %1 of %2 copies were made: %3; the original was kept</source>
-        <translation type="unfinished"></translation>
+        <translation>Seules %1 copies sur %2 ont été créées : %3 ; l’original a été conservé</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="281"/>
         <source>%1 selected entities got fewer than %2 copies: %3; their originals were kept</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 entités sélectionnées ont reçu moins de %2 copies : %3 ; leurs originaux ont été conservés</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="144"/>
@@ -5737,28 +5737,28 @@ Point : (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="145"/>
         <source>Distance:</source>
-        <translation type="unfinished"></translation>
+        <translation>Distance :</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="436"/>
         <source>Not a valid expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Expression non valide</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="523"/>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="531"/>
         <source>Specify direction of offset, or enter distance &lt;%1&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Indiquer la direction du décalage ou saisir la distance &lt;%1&gt;</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="527"/>
         <source>Specify reference point for direction of offset, or enter distance &lt;%1&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Indiquer le point de référence de la direction du décalage ou saisir la distance &lt;%1&gt;</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="540"/>
         <source>Select entities to offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Sélectionner les entités à décaler</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_offset.cpp" line="254"/>
