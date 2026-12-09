@@ -41616,7 +41616,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2050"/>
         <source>Guiding entity label base offset</source>
-        <translation type="unfinished"></translation>
+        <translation>ระยะเยื้องพื้นฐานของป้ายวัตถุแนวนำ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
@@ -41631,12 +41631,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
         <source>Show not snappable guiding entities </source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงวัตถุแนวนำที่อยู่นอกระยะจับ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2088"/>
         <source>Size of font, in points, used for displaying labels for guiding entities.</source>
-        <translation type="unfinished"></translation>
+        <translation>ขนาดแบบอักษรเป็นพอยต์สำหรับแสดงป้ายของวัตถุแนวนำ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
@@ -41646,37 +41646,37 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
         <source>Color of possible snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>สีของจุดจับที่เป็นไปได้</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2138"/>
         <source>Guiding entity label font size</source>
-        <translation type="unfinished"></translation>
+        <translation>ขนาดแบบอักษรของป้ายวัตถุแนวนำ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2165"/>
         <source>Color of guide points in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>สีของจุดแนวนำในการจับจุดแบบมองเห็น</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2175"/>
         <source>Color for guiding entities used in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>สีของวัตถุแนวนำที่ใช้ในการจับจุดแบบมองเห็น</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2185"/>
         <source>Guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>จุดแนวนำ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2192"/>
         <source>Offset of the guiding label from projected snap point, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>ระยะเยื้องของป้ายแนวนำจากจุดจับที่เป็นไปได้เป็นพิกเซล</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2208"/>
         <source>If enabled, labels for visual snap guiding entities will be snown. Otherwise - no labels.</source>
-        <translation type="unfinished"></translation>
+        <translation>เมื่อเปิดใช้งาน จะแสดงป้ายของวัตถุแนวนำในการจับจุดแบบมองเห็น มิฉะนั้นจะไม่แสดงป้าย</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2211"/>
@@ -41686,12 +41686,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2218"/>
         <source>Involved document entity</source>
-        <translation type="unfinished"></translation>
+        <translation>วัตถุของเอกสารที่เกี่ยวข้อง</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2225"/>
         <source>Color of document entities, explicitly added to visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>สีของวัตถุเอกสารที่เพิ่มเข้าสู่การจับจุดแบบมองเห็นอย่างชัดแจ้ง</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
