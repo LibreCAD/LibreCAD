@@ -2135,7 +2135,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="150"/>
         <source>Cannot finalize spline: at least %1 control points required.</source>
-        <translation>Неможливо завершити сплайн: потрібно щонайменше %1 контрольних точок.</translation>
+        <translation>Неможливо завершити сплайн: потрібна кількість контрольних точок — щонайменше %1.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="240"/>
@@ -2155,7 +2155,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="273"/>
         <source>Cannot close spline: at least %1 control points required.</source>
-        <translation>Неможливо замкнути сплайн: потрібно щонайменше %1 контрольних точок.</translation>
+        <translation>Неможливо замкнути сплайн: потрібна кількість контрольних точок — щонайменше %1.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_draw_spline.cpp" line="309"/>
