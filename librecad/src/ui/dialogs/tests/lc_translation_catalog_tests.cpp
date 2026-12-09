@@ -286,6 +286,26 @@ const ExpectedString RELATIVE_ASSISTANT_STRINGS[] = {
     {"QG_DlgOptionsGeneral", "Background:", OPTIONS_FORM},
 };
 
+// Visual-snap and relative-point controls shown in the interface.
+const ExpectedString SNAP_RELATIVE_ACTION_STRINGS[] = {
+    {"LC_ActionFactory", "Show Dynamic Distance Circles", ACTION_FACTORY},
+    {"LC_ActionFactory", "Show Distance Tangentials", ACTION_FACTORY},
+    {"LC_ActionFactory", "Show Angle Rays", ACTION_FACTORY},
+    {"LC_ActionFactory", "Show Angle Relative Rays", ACTION_FACTORY},
+    {"LC_ActionFactory", "Add Snap Points", ACTION_FACTORY},
+    {"LC_ActionFactory", "Add Last Snap Only", ACTION_FACTORY},
+    {"LC_ActionFactory", "Show Far Guides", ACTION_FACTORY},
+    {"LC_ActionFactory", "Relative By Distance", ACTION_FACTORY},
+    {"LC_ActionFactory", "Relative By Angle", ACTION_FACTORY},
+    {"LC_ActionFactory", "Relative By X Offset", ACTION_FACTORY},
+    {"LC_ActionFactory", "Relative By Y Offset", ACTION_FACTORY},
+    {"LC_ActionFactory", "Relative With X", ACTION_FACTORY},
+    {"LC_ActionFactory", "Relative With Y", ACTION_FACTORY},
+    {"LC_ActionFactory", "Add Guiding Line", ACTION_FACTORY},
+    {"LC_ActionFactory", "Add Guiding Circle", ACTION_FACTORY},
+    {"LC_ActionFactory", "Add Guiding Point", ACTION_FACTORY},
+};
+
 // Width choices are translated when a box is constructed or retranslated.
 const ExpectedString WIDTH_LABEL_STRINGS[] = {
     {"QObject", "-Unchanged-", "librecad/src/ui/components/comboboxes/qg_widthbox.cpp"},
@@ -612,6 +632,11 @@ TEST_CASE("Recent UI strings have translations or a language fallback", "[transl
         CHECK(programHasString(expected));
     }
 
+    for (const ExpectedString& expected : SNAP_RELATIVE_ACTION_STRINGS) {
+        INFO(expected.m_context << ": " << expected.m_source);
+        CHECK(programHasString(expected));
+    }
+
     for (const ExpectedString& expected : RELATIVE_ASSISTANT_STRINGS) {
         INFO(expected.m_context << ": " << expected.m_source);
         CHECK(programHasString(expected));
@@ -687,6 +712,7 @@ TEST_CASE("Recent UI strings have translations or a language fallback", "[transl
         checkCoverage(ACTION_PROMPT_STRINGS);
         checkCoverage(WORKSPACE_STRINGS);
         checkCoverage(ACTION_MENU_STRINGS);
+        checkCoverage(SNAP_RELATIVE_ACTION_STRINGS);
         checkCoverage(SNAP_STATUS_STRINGS);
         checkCoverage(WIDTH_LABEL_STRINGS);
         checkCoverage(DRAW_FAST_PROMPT_STRINGS);
