@@ -41562,7 +41562,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2112"/>
         <source>Guiding entity label base offset</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະເລື່ອນພື້ນຖານຂອງປ້າຍຊື່ອົງປະກອບອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2119"/>
@@ -41577,12 +41577,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2129"/>
         <source>Show not snappable guiding entities </source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງອົງປະກອບອ້າງອີງທີ່ຢູ່ນອກໄລຍະການເກາະຈັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2150"/>
         <source>Size of font, in points, used for displaying labels for guiding entities.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດຕົວອັກສອນເປັນພອຍ ທີ່ໃຊ້ສະແດງປ້າຍຊື່ອົງປະກອບອ້າງອີງ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2183"/>
@@ -41592,37 +41592,37 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2190"/>
         <source>Color of possible snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີຂອງຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2200"/>
         <source>Guiding entity label font size</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດຕົວອັກສອນຂອງປ້າຍຊື່ອົງປະກອບອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2227"/>
         <source>Color of guide points in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີຂອງຈຸດອ້າງອີງໃນການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2237"/>
         <source>Color for guiding entities used in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີຂອງອົງປະກອບອ້າງອີງທີ່ໃຊ້ໃນການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2247"/>
         <source>Guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2254"/>
         <source>Offset of the guiding label from projected snap point, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະເລື່ອນຂອງປ້າຍຊື່ອ້າງອີງຈາກຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້ ເປັນພິກເຊວ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2270"/>
         <source>If enabled, labels for visual snap guiding entities will be snown. Otherwise - no labels.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າເປີດໃຊ້ ຈະສະແດງປ້າຍຊື່ອົງປະກອບອ້າງອີງຂອງການເກາະຈັບແບບເບິ່ງເຫັນ. ຖ້າບໍ່ເປີດ ຈະບໍ່ສະແດງປ້າຍຊື່.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2273"/>
@@ -41632,12 +41632,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2280"/>
         <source>Involved document entity</source>
-        <translation type="unfinished"></translation>
+        <translation>ອົງປະກອບເອກະສານທີ່ກ່ຽວຂ້ອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2287"/>
         <source>Color of document entities, explicitly added to visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີຂອງອົງປະກອບເອກະສານທີ່ເພີ່ມໂດຍກົງໃສ່ການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2311"/>
