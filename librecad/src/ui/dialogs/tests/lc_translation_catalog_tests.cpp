@@ -274,6 +274,18 @@ const ExpectedString SNAP_STATUS_STRINGS[] = {
     {"LC_ActionFactory", "Toggle Snap Visual Lock", ACTION_FACTORY},
 };
 
+// Settings for the relative point input assistant.
+const ExpectedString RELATIVE_ASSISTANT_STRINGS[] = {
+    {"QG_DlgOptionsGeneral", "Relative Point Input Assistant", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Color for relative point input assistant popup background", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Font size for relative point input assistant, in points", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Remember last used coordinates mode", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Color for relative point input assistant font", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Font used by relative point input assistant popup", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Start in coordinates offset mode", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Background:", OPTIONS_FORM},
+};
+
 // Width choices are translated when a box is constructed or retranslated.
 const ExpectedString WIDTH_LABEL_STRINGS[] = {
     {"QObject", "-Unchanged-", "librecad/src/ui/components/comboboxes/qg_widthbox.cpp"},
@@ -600,6 +612,11 @@ TEST_CASE("Recent UI strings have translations or a language fallback", "[transl
         CHECK(programHasString(expected));
     }
 
+    for (const ExpectedString& expected : RELATIVE_ASSISTANT_STRINGS) {
+        INFO(expected.m_context << ": " << expected.m_source);
+        CHECK(programHasString(expected));
+    }
+
     for (const ExpectedString& expected : SNAP_STATUS_STRINGS) {
         INFO(expected.m_context << ": " << expected.m_source);
         CHECK(programHasString(expected));
@@ -666,6 +683,7 @@ TEST_CASE("Recent UI strings have translations or a language fallback", "[transl
         checkCoverage(RECENT_UI_STRINGS);
         checkCoverage(DRAWING_SETTINGS_STRINGS);
         checkCoverage(VISUAL_SNAP_SETTINGS_STRINGS);
+        checkCoverage(RELATIVE_ASSISTANT_STRINGS);
         checkCoverage(ACTION_PROMPT_STRINGS);
         checkCoverage(WORKSPACE_STRINGS);
         checkCoverage(ACTION_MENU_STRINGS);
