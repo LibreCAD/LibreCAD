@@ -136,6 +136,23 @@ const ExpectedString RECENT_UI_STRINGS[] = {
     {"QObject", "Drawing settings:\n\tsize: %1 x %2 (%3)\n\tmargins: %4, %5, %6, %7\n\nPrinter settings:\n\tsize: %8 x %9 (%10)\n\tmargins: %11, %12, %13, %14\n", "librecad/src/lib/printing/lc_printing.cpp"},
 };
 
+// New action hints are registered even where translations are still pending.
+const ExpectedString ACTION_PROMPT_STRINGS[] = {
+    {"LC_ActionDrawArc3Points", "Second point was endpoint", "librecad/src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp"},
+    {"LC_ActionSplineAppendPoint", "Append to alternative Endpoint", "librecad/src/actions/drawing/draw/spline/lc_action_spline_append_point.cpp"},
+    {"LC_ActionDrawGDTFeatureControlFrame", "Specify features data", "librecad/src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp"},
+    {"LC_ActionDrawGDTFeatureControlFrame", "Specify feature control frame insertion point", "librecad/src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp"},
+    {"LC_ActionUCSCreate", "Specify origin point", "librecad/src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp"},
+    {"LC_ActionUCSCreate", "Specify direction point for X axis", "librecad/src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp"},
+    {"LC_ActionDimOrdinateRebase", "Select Ordinate dimension to rebase (Enter - to complete)", "librecad/src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp"},
+    {"LC_ActionLayerToggle", "Select entity to activate layer", "librecad/src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp"},
+    {"LC_ActionLayerToggle", "Select entity to toggle layer lock", "librecad/src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp"},
+    {"LC_ActionLayerToggle", "Select entity to hide other layers", "librecad/src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp"},
+    {"LC_ActionLayerToggle", "Select entity to toggle layer visibility", "librecad/src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp"},
+    {"LC_ActionLayerToggle", "Select entity to toggle layer print", "librecad/src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp"},
+    {"LC_ActionLayerToggle", "Select entity to toggle layer construction", "librecad/src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp"},
+};
+
 // Visible drawing and snap settings translated across supported catalogs.
 const ExpectedString DRAWING_SETTINGS_STRINGS[] = {
     {"LC_ActionFactory", "Draw Fast", ACTION_FACTORY},
@@ -431,6 +448,29 @@ TEST_CASE("Newly translatable UI strings are listed in every catalog", "[transla
             INFO(name.toStdString() << " lacks " << expected.m_context << ": " << expected.m_source);
             CHECK(entries.contains(entryKey(QString::fromUtf8(expected.m_context),
                                             QString::fromUtf8(expected.m_source))));
+        }
+    }
+}
+
+TEST_CASE("New action prompts are translatable and listed in every catalog", "[translation][catalog]") {
+    for (const ExpectedString& expected : ACTION_PROMPT_STRINGS) {
+        INFO(expected.m_context << ": " << expected.m_source);
+        QFile source(sourceTreePath(QString::fromUtf8(expected.m_file)));
+        REQUIRE(source.open(QIODevice::ReadOnly | QIODevice::Text));
+        const QString sourceText = QString::fromUtf8(source.readAll());
+        const QString call = QStringLiteral("tr(\"") + QString::fromUtf8(expected.m_source) + QStringLiteral("\")");
+        const QString explicitCall = QStringLiteral("translate(\"") + QString::fromUtf8(expected.m_context)
+            + QStringLiteral("\", \"") + QString::fromUtf8(expected.m_source) + QStringLiteral("\")");
+        CHECK((sourceText.contains(call) || sourceText.contains(explicitCall)));
+    }
+    const QStringList names = listedCatalogs();
+    REQUIRE_FALSE(names.isEmpty());
+    for (const QString& name : names) {
+        const QSet<QString> entries = catalogEntries(name);
+        REQUIRE_FALSE(entries.isEmpty());
+        for (const ExpectedString& expected : ACTION_PROMPT_STRINGS) {
+            INFO(name.toStdString() << " lacks " << expected.m_context << ": " << expected.m_source);
+            CHECK(entries.contains(entryKey(QString::fromUtf8(expected.m_context), QString::fromUtf8(expected.m_source))));
         }
     }
 }
