@@ -617,7 +617,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="258"/>
         <source>Cross</source>
-        <translation type="unfinished"></translation>
+        <translation>ກາກບາດ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="264"/>
@@ -904,7 +904,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="723"/>
         <source>Delete Freehand</source>
-        <translation type="unfinished"></translation>
+        <translation>ລຶບແບບລາກອິດສະຫຼະ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="730"/>
@@ -1604,7 +1604,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/forms/lc_circlebyarcoptions.ui" line="37"/>
         <source>Original Resolved</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົ້ນສະບັບ (ຄ່າຈິງ)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_circlebyarcoptions.ui" line="102"/>
@@ -1718,7 +1718,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/forms/lc_duplicateoptions.ui" line="72"/>
         <source>Original Resolved</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົ້ນສະບັບ (ຄ່າຈິງ)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_duplicateoptions.ui" line="103"/>
@@ -4213,7 +4213,7 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="893"/>
         <source>&amp;Release Information</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ຂໍ້ມູນການອອກລຸ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="919"/>
@@ -8303,12 +8303,12 @@ so default step value required for baking</source>
     <message>
         <location filename="../src/ui/forms/qg_exitdialog.cpp" line="116"/>
         <source>Discard All</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍົກເລີກການປ່ຽນແປງທັງໝົດ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_exitdialog.cpp" line="116"/>
         <source>Discard</source>
-        <translation type="unfinished"></translation>
+        <translation>ຍົກເລີກການປ່ຽນແປງ</translation>
     </message>
 </context>
 <context>
