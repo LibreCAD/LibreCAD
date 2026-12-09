@@ -316,6 +316,12 @@ const ExpectedString SNAP_RELATIVE_ACTION_STRINGS[] = {
     {"LC_ActionFactory", "Add Guiding Point", ACTION_FACTORY},
 };
 
+// Drawing menu labels with existing or newly supplied translations.
+const ExpectedString DRAWING_MENU_STRINGS[] = {
+    {"LC_MenuFactoryMain", "&Dimensions", "librecad/src/ui/main/init/lc_menufactory_main.cpp"},
+    {"LC_MenuFactoryMain", "&Polyline", "librecad/src/ui/main/init/lc_menufactory_main.cpp"},
+};
+
 // Width choices are translated when a box is constructed or retranslated.
 const ExpectedString WIDTH_LABEL_STRINGS[] = {
     {"QObject", "-Unchanged-", "librecad/src/ui/components/comboboxes/qg_widthbox.cpp"},
@@ -642,6 +648,11 @@ TEST_CASE("Recent UI strings have translations or a language fallback", "[transl
         CHECK(programHasString(expected));
     }
 
+    for (const ExpectedString& expected : DRAWING_MENU_STRINGS) {
+        INFO(expected.m_context << ": " << expected.m_source);
+        CHECK(programHasString(expected));
+    }
+
     for (const ExpectedString& expected : SNAP_RELATIVE_ACTION_STRINGS) {
         INFO(expected.m_context << ": " << expected.m_source);
         CHECK(programHasString(expected));
@@ -723,6 +734,7 @@ TEST_CASE("Recent UI strings have translations or a language fallback", "[transl
         checkCoverage(WORKSPACE_STRINGS);
         checkCoverage(ACTION_MENU_STRINGS);
         checkCoverage(SNAP_RELATIVE_ACTION_STRINGS);
+        checkCoverage(DRAWING_MENU_STRINGS);
         checkCoverage(SNAP_STATUS_STRINGS);
         checkCoverage(WIDTH_LABEL_STRINGS);
         checkCoverage(DRAW_FAST_PROMPT_STRINGS);
