@@ -41659,7 +41659,7 @@ To rekursywnie modyfikuje wszystkie obiekty samego bloku.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
         <source>Projected snap</source>
-        <translation>Rzutowane przyciąganie</translation>
+        <translation>Możliwy punkt przyciągania</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
@@ -41714,7 +41714,7 @@ To rekursywnie modyfikuje wszystkie obiekty samego bloku.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
         <source>Projected snap point size</source>
-        <translation>Rozmiar rzutowanego punktu przyciągania</translation>
+        <translation>Rozmiar możliwego punktu przyciągania</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>

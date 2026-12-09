@@ -41659,7 +41659,7 @@ Tím se rekurzivně upraví všechny prvky samotného bloku.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
         <source>Projected snap</source>
-        <translation>Promítnuté přichycení</translation>
+        <translation>Možný bod přichycení</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
@@ -41714,7 +41714,7 @@ Tím se rekurzivně upraví všechny prvky samotného bloku.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
         <source>Projected snap point size</source>
-        <translation>Velikost promítnutého bodu přichycení</translation>
+        <translation>Velikost možného bodu přichycení</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>
