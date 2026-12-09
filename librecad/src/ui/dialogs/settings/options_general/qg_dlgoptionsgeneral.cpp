@@ -27,6 +27,7 @@
 
 #include <QColorDialog>
 #include <QMessageBox>
+#include <QRegularExpression>
 
 #include "qg_dlgoptionsgeneral.h"
 
@@ -162,11 +163,14 @@ void QG_DlgOptionsGeneral::init(){
     QStringList languageList = RS_SYSTEM->getLanguageList();
     languageList.sort();
     languageList.prepend("en");
+    static const QRegularExpression explicitScript("^[A-Za-z]{2,3}_[A-Za-z]{4}(?:_|$)");
     for (const auto&lang: std::as_const(languageList)) {
         RS_DEBUG->print("QG_DlgOptionsGeneral::init: adding %s to combobox",
                         lang.toLatin1().data());
 
         if (QString l = RS_SYSTEM->symbolToLanguage(lang); !l.isEmpty() && cbLanguage->findData(lang) == -1) {
+            // Qt may display the same name for distinct script-specific catalogs.
+            if (explicitScript.match(lang).hasMatch()) l += QStringLiteral(" [%1]").arg(lang);
             RS_DEBUG->print("QG_DlgOptionsGeneral::init: %s", l.toLatin1().data());
             cbLanguage->addItem(l, lang);
             cbLanguageCmd->addItem(l, lang);

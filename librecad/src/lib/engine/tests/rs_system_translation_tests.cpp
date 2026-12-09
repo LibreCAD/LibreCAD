@@ -317,22 +317,35 @@ TEST_CASE("Explicit script catalogs do not inherit an incompatible base", "[tran
     const QString built = QStringLiteral(LIBRECAD_TEST_TRANSLATION_DIR "/");
     const QString base = directory.filePath("librecad_sr.qm");
     const QString latin = directory.filePath("librecad_sr_Latn_RS.qm");
+    const QString cyrillic = directory.filePath("librecad_sr_Cyrl_RS.qm");
     REQUIRE(QFile::copy(built + "script_base_sr.qm", base));
+    REQUIRE(QFile::copy(built + "script_base_sr.qm", cyrillic));
     REQUIRE(QFile::copy(built + "script_region_sr_latn_rs.qm", latin));
 
     // Discovery and Preferences retain the script even when Qt's locale.name()
     // would reduce both catalogs to the same sr_RS code.
-    LC_SET_ONE("Paths", "Translations", base + ';' + latin);
+    LC_SET_ONE("Paths", "Translations", base + ';' + latin + ';' + cyrillic);
     RS_SYSTEM->initLanguageList();
     const QStringList languages = RS_SYSTEM->getLanguageList();
     REQUIRE(languages.contains("sr_RS"));
     REQUIRE(languages.contains("sr_Latn_RS"));
+    REQUIRE(languages.contains("sr_Cyrl_RS"));
     CHECK(RS_System::matchLanguage(languages, "sr-Latn-RS") == "sr_Latn_RS");
     LC_SET_ONE("Appearance", "Language", QStringLiteral("sr_Latn_RS"));
     LC_SET_ONE("Appearance", "LanguageCmd", QStringLiteral("sr_Latn_RS"));
     QG_DlgOptionsGeneral preferences;
     CHECK(preferences.cbLanguage->currentData().toString() == "sr_Latn_RS");
     CHECK(preferences.cbLanguageCmd->currentData().toString() == "sr_Latn_RS");
+    // Qt gives these two distinct catalogs the same human-readable locale name.
+    // Both GUI and command language selectors must make them distinguishable.
+    for (const QComboBox* combo : {preferences.cbLanguage, preferences.cbLanguageCmd}) {
+        const int baseIndex = combo->findData("sr_RS");
+        const int scriptIndex = combo->findData("sr_Cyrl_RS");
+        REQUIRE(baseIndex >= 0);
+        REQUIRE(scriptIndex >= 0);
+        CHECK(combo->itemText(scriptIndex) != combo->itemText(baseIndex));
+        CHECK(combo->itemText(scriptIndex).contains("sr_Cyrl_RS"));
+    }
 
     LC_SET_ONE("Paths", "Translations", directory.path());
     // This is the direct load path used by the saved startup settings.
