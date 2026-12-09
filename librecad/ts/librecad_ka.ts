@@ -41947,12 +41947,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5121"/>
         <source>If selected, entities selection window is defined with pressed left mouse button. Otherwirse, 2 mouse clicks are used for corners (LibreCAD classic)</source>
-        <translation>თუ მონიშნულია, ობიექტების მონიშვნის ფანჯარა განისაზღვრება მაუსის მარცხენა ღილაკის დაჭერით. წინააღმდეგ შემთხვევაში, კუთხეების მისათითებლად ორი დაწკაპუნება გამოიყენება (LibreCAD-ის კლასიკური რეჟიმი).</translation>
+        <translation>თუ მონიშნულია, ობიექტების მონიშვნის ფანჯარა განისაზღვრება მაუსის მარცხენა ღილაკის დაჭერილ მდგომარეობაში შენარჩუნებით. წინააღმდეგ შემთხვევაში, კუთხეების მისათითებლად ორი დაწკაპუნება გამოიყენება (LibreCAD-ის კლასიკური რეჟიმი).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5124"/>
         <source>Select objects in window with pressed mouse button</source>
-        <translation>ობიექტების ფანჯრით მონიშვნა მაუსის ღილაკის დაჭერით</translation>
+        <translation>ობიექტების ფანჯრით მონიშვნა მაუსის ღილაკის დაჭერილ მდგომარეობაში შენარჩუნებით</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5537"/>
