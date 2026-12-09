@@ -8271,7 +8271,7 @@ weshalb für das Backen ein Standard-Schrittwert erforderlich ist.</translation>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="774"/>
         <source>Fit</source>
-        <translation>Fit</translation>
+        <translation>Einpassen</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="838"/>

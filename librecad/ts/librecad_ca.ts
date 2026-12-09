@@ -8277,7 +8277,7 @@ per tant, es requereix un valor de pas per defecte per a la cocció (baking)</tr
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="774"/>
         <source>Fit</source>
-        <translation>Fit</translation>
+        <translation>Ajusta</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="838"/>
