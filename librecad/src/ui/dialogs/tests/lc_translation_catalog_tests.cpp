@@ -165,6 +165,14 @@ const ExpectedString DRAWING_SETTINGS_STRINGS[] = {
     {"QG_DlgOptionsGeneral", "Door symbol style. 'Swing only' draws the leaf and arc. 'Swing with opening line' also draws a straight line across the full door opening.", OPTIONS_FORM},
 };
 
+// Width choices are translated when a box is constructed or retranslated.
+const ExpectedString WIDTH_LABEL_STRINGS[] = {
+    {"QObject", "-Unchanged-", "librecad/src/ui/components/comboboxes/qg_widthbox.cpp"},
+    {"QObject", "By Layer", "librecad/src/ui/components/comboboxes/qg_widthbox.cpp"},
+    {"QObject", "By Block", "librecad/src/ui/components/comboboxes/qg_widthbox.cpp"},
+    {"QObject", "Default", "librecad/src/ui/components/comboboxes/qg_widthbox.cpp"},
+};
+
 QString sourceTreePath(const QString& relative) {
     return QStringLiteral(LIBRECAD_SOURCE_DIR "/") + relative;
 }
@@ -437,6 +445,11 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         CHECK(programHasString(expected));
     }
 
+    for (const ExpectedString& expected : WIDTH_LABEL_STRINGS) {
+        INFO(expected.m_context << ": " << expected.m_source);
+        CHECK(programHasString(expected));
+    }
+
     QHash<QString, QSet<QString>> catalogs;
     for (const QString& name : names) {
         QFile file(sourceTreePath(QStringLiteral("librecad/ts/") + name));
@@ -471,6 +484,7 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         };
         checkCoverage(RECENT_UI_STRINGS);
         checkCoverage(DRAWING_SETTINGS_STRINGS);
+        checkCoverage(WIDTH_LABEL_STRINGS);
         INFO(name.toStdString() << " lacks finished translations: " << missing.join(QStringLiteral("; ")).toStdString());
         CHECK(missing.isEmpty());
     }
