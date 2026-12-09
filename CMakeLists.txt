@@ -2443,6 +2443,10 @@ target_link_libraries (librecad PRIVATE
                        Qt6::Core Qt6::Widgets Qt6::Gui Qt6::PrintSupport Qt6::Svg Qt6::Network
 )
 
+if(WIN32)
+    target_link_libraries(librecad PRIVATE dwmapi)
+endif()
+
 if(APPLE)
     install(TARGETS librecad
         RUNTIME DESTINATION bin
