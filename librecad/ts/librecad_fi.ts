@@ -292,6 +292,11 @@ tai [%2]</translation>
 <context>
     <name>LC_ActionDrawLineSnake</name>
     <message>
+        <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="600"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Viivajonoa ei voi sulkea: kohteita on määritetty liian vähän tai jono on jo suljettu.</translation>
+    </message>
+    <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="434"/>
         <source>Specify direction (x or y) or [%1]</source>
         <translation>Määritä suunta (x tai y) tai [%1]</translation>
@@ -16292,6 +16297,11 @@ Tätä lohkoa ei voi lisätä.</translation>
 </context>
 <context>
     <name>RS_GraphicView</name>
+    <message>
+        <location filename="../src/lib/gui/rs_graphicview.cpp" line="771"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>Pyydetty zoomauskerroin on alueen ulkopuolella. Zoomausta ei muutettu</translation>
+    </message>
     <message>
         <location filename="../src/lib/gui/rs_graphicview.cpp" line="1550"/>
         <source>Draft</source>

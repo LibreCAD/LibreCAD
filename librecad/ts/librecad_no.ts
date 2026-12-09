@@ -292,6 +292,11 @@ eller [%2]</translation>
 <context>
     <name>LC_ActionDrawLineSnake</name>
     <message>
+        <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="600"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Linjesekvensen kan ikke lukkes: for få objekter er definert, eller sekvensen er allerede lukket.</translation>
+    </message>
+    <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="434"/>
         <source>Specify direction (x or y) or [%1]</source>
         <translation>Angi retning (x eller y) eller [%1]</translation>
@@ -16279,6 +16284,11 @@ This block cannot be inserted.</source>
 </context>
 <context>
     <name>RS_GraphicView</name>
+    <message>
+        <location filename="../src/lib/gui/rs_graphicview.cpp" line="771"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>Den forespurte zoomfaktoren er utenfor området. Zoomen ble ikke endret</translation>
+    </message>
     <message>
         <location filename="../src/lib/gui/rs_graphicview.cpp" line="1550"/>
         <source>Draft</source>

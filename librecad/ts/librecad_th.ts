@@ -292,6 +292,11 @@ or [%2]</source>
 <context>
     <name>LC_ActionDrawLineSnake</name>
     <message>
+        <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="600"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>ไม่สามารถปิดลำดับเส้นได้: ยังมีวัตถุที่กำหนดไม่เพียงพอ หรือลำดับปิดอยู่แล้ว</translation>
+    </message>
+    <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="434"/>
         <source>Specify direction (x or y) or [%1]</source>
         <translation>ระบุทิศทาง (x หรือ y) หรือ [%1]</translation>
@@ -16271,6 +16276,11 @@ This block cannot be inserted.</source>
 </context>
 <context>
     <name>RS_GraphicView</name>
+    <message>
+        <location filename="../src/lib/gui/rs_graphicview.cpp" line="771"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>ตัวคูณการซูมที่ร้องขออยู่นอกช่วง จึงไม่มีการเปลี่ยนการซูม</translation>
+    </message>
     <message>
         <location filename="../src/lib/gui/rs_graphicview.cpp" line="1550"/>
         <source>Draft</source>

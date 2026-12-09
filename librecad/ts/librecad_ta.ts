@@ -292,6 +292,11 @@ or [%2]</source>
 <context>
     <name>LC_ActionDrawLineSnake</name>
     <message>
+        <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="600"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>கோடுகளின் தொடரை மூட முடியாது: போதுமான உருக்கள் இன்னும் வரையறுக்கப்படவில்லை அல்லது தொடர் ஏற்கனவே மூடப்பட்டுள்ளது.</translation>
+    </message>
+    <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="434"/>
         <source>Specify direction (x or y) or [%1]</source>
         <translation>திசையை குறிப்பிடு (x அல்லது y) அல்லது [%1]</translation>
@@ -16272,6 +16277,11 @@ This block cannot be inserted.</source>
 </context>
 <context>
     <name>RS_GraphicView</name>
+    <message>
+        <location filename="../src/lib/gui/rs_graphicview.cpp" line="771"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>கோரிய உருப்பெருக்கக் காரணி வரம்பிற்கு வெளியே உள்ளது. உருப்பெருக்கம் மாற்றப்படவில்லை</translation>
+    </message>
     <message>
         <location filename="../src/lib/gui/rs_graphicview.cpp" line="1550"/>
         <source>Draft</source>

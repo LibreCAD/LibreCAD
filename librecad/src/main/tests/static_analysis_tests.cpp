@@ -378,6 +378,16 @@ private slots:
             realWidth.setLayerWidth(RS2::Width23);
             QCOMPARE(widthText(realWidth, RS2::WidthByLayer), byLayer);
             QCOMPARE(realWidth.getWidth(), RS2::WidthByBlock);
+
+            const char* closeError = "Cannot close sequence of lines: Not enough entities defined yet, or already closed.";
+            const char* zoomError = "Requested zooming factor out of range. Zooming not changed";
+            for (const auto& message : {std::make_pair("LC_ActionDrawLineSnake", closeError),
+                                        std::make_pair("RS_GraphicView", zoomError)}) {
+                const QString translated = translator.translate(message.first, message.second);
+                QVERIFY(!translated.isEmpty());
+                QVERIFY(translated != QString::fromUtf8(message.second));
+                QCOMPARE(QCoreApplication::translate(message.first, message.second), translated);
+            }
         }
 
         // Menu titles must use their catalog contexts, not hard-coded English.

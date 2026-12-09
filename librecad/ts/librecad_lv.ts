@@ -292,6 +292,11 @@ vai [%2]</translation>
 <context>
     <name>LC_ActionDrawLineSnake</name>
     <message>
+        <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="600"/>
+        <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
+        <translation>Līniju virkni nevar aizvērt: nav definēts pietiekami daudz objektu vai tā jau ir aizvērta.</translation>
+    </message>
+    <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="434"/>
         <source>Specify direction (x or y) or [%1]</source>
         <translation>Norādiet virzienu (x vai y) vai [%1]</translation>
@@ -16290,6 +16295,11 @@ This block cannot be inserted.</source>
 </context>
 <context>
     <name>RS_GraphicView</name>
+    <message>
+        <location filename="../src/lib/gui/rs_graphicview.cpp" line="771"/>
+        <source>Requested zooming factor out of range. Zooming not changed</source>
+        <translation>Pieprasītais tālummaiņas koeficients ir ārpus diapazona. Tālummaiņa netika mainīta</translation>
+    </message>
     <message>
         <location filename="../src/lib/gui/rs_graphicview.cpp" line="1550"/>
         <source>Draft</source>

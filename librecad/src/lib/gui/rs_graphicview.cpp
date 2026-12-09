@@ -768,7 +768,7 @@ void RS_GraphicView::zoomWindow(RS_Vector v1, RS_Vector v2,
 	// undefined, so the range is tested before it, with room for the sums below.
 	for (const double pix: {v1.x*zoomX, v2.y*zoomY, v2.x*zoomX, v1.y*zoomY}) {
 		if (!(std::abs(pix) < INT_MAX/2)) {
-			RS_DIALOGFACTORY->commandMessage("Requested zooming factor out of range. Zooming not changed");
+			RS_DIALOGFACTORY->commandMessage(tr("Requested zooming factor out of range. Zooming not changed"));
 			return;
 		}
 	}
