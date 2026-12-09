@@ -336,6 +336,11 @@ TEST_CASE("Regional catalogs override their base and missing messages fall back"
     RS_SYSTEM->loadTranslation("xy_ZZ", "xy_ZZ");
     CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == QString::fromUtf8("Cuadro de grupo"));
     CHECK(QCoreApplication::translate("LC_ActionBlockInsert", "Not a valid expression") == QString::fromUtf8("No es una expresión válida"));
+    // Production QMs include unfinished translations. An English-only draft in
+    // the region must not hide a finished base translation, while a useful
+    // regional draft must remain available.
+    CHECK(QCoreApplication::translate("LC_AlignOptionsFiller", "Top") == QString::fromUtf8("Superior"));
+    CHECK(QCoreApplication::translate("LC_ActionBlockInsert", "Enter angle:") == QString::fromUtf8("Ingrese el ángulo:"));
     CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "snapgrid");
 
     RS_SYSTEM->loadTranslation("xy", "xy");
