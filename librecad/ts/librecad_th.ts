@@ -4239,17 +4239,17 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>การตั้งค่ากระดาษ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>ขนาดกระดาษและ/หรือระยะขอบมีการเปลี่ยนแปลง!</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>ต้องการนำการเปลี่ยนแปลงไปใช้กับแบบร่างปัจจุบันหรือไม่?</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
@@ -4261,27 +4261,34 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>การตั้งค่าแบบร่าง:
+	ขนาด: %1 x %2 (%3)
+	ระยะขอบ: %4, %5, %6, %7
+
+การตั้งค่าเครื่องพิมพ์:
+	ขนาด: %8 x %9 (%10)
+	ระยะขอบ: %11, %12, %13, %14
+</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
         <source>Double-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>ดับเบิลคลิก</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
         <source>Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>คลิกขวา</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
         <source>Ctrl+Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+คลิกขวา</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
         <source>Shift+Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+คลิกขวา</translation>
     </message>
 </context>
 <context>

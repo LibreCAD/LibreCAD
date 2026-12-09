@@ -4239,17 +4239,17 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרות נייר</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>גודל הנייר ו/או השוליים השתנו!</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>האם להחיל את השינויים על השרטוט הנוכחי?</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
@@ -4261,27 +4261,34 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>הגדרות השרטוט:
+	גודל: %1 x %2 (%3)
+	שוליים: %4, %5, %6, %7
+
+הגדרות המדפסת:
+	גודל: %8 x %9 (%10)
+	שוליים: %11, %12, %13, %14
+</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
         <source>Double-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>לחיצה כפולה</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
         <source>Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>לחיצה ימנית</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
         <source>Ctrl+Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+לחיצה ימנית</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
         <source>Shift+Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+לחיצה ימנית</translation>
     </message>
 </context>
 <context>

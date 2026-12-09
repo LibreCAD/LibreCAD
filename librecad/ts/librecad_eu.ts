@@ -4238,17 +4238,17 @@ Ikus ea dagoen eta baimenak.</translation>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Paperaren ezarpenak</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>Paperaren tamaina eta/edo marjinak aldatu dira!</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>Aldaketak uneko marrazkiari aplikatu nahi dizkiozu?</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
@@ -4260,27 +4260,34 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Marrazkiaren ezarpenak:
+	tamaina: %1 x %2 (%3)
+	marjinak: %4, %5, %6, %7
+
+Inprimagailuaren ezarpenak:
+	tamaina: %8 x %9 (%10)
+	marjinak: %11, %12, %13, %14
+</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
         <source>Double-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Klik bikoitza</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
         <source>Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Eskuineko klika</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
         <source>Ctrl+Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Eskuineko klika</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
         <source>Shift+Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+Eskuineko klika</translation>
     </message>
 </context>
 <context>

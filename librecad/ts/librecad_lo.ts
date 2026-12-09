@@ -4238,17 +4238,17 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຕັ້ງຄ່າເຈ້ຍ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດເຈ້ຍ ແລະ/ຫຼື ຂອບເຈ້ຍຖືກປ່ຽນແປງແລ້ວ!</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>ທ່ານຕ້ອງການນຳການປ່ຽນແປງໄປໃຊ້ກັບແບບແຕ້ມປັດຈຸບັນບໍ?</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
@@ -4260,27 +4260,34 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>ການຕັ້ງຄ່າແບບແຕ້ມ:
+	ຂະໜາດ: %1 x %2 (%3)
+	ຂອບເຈ້ຍ: %4, %5, %6, %7
+
+ການຕັ້ງຄ່າເຄື່ອງພິມ:
+	ຂະໜາດ: %8 x %9 (%10)
+	ຂອບເຈ້ຍ: %11, %12, %13, %14
+</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
         <source>Double-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄລິກສອງຄັ້ງ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
         <source>Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄລິກຂວາ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
         <source>Ctrl+Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+ຄລິກຂວາ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
         <source>Shift+Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+ຄລິກຂວາ</translation>
     </message>
 </context>
 <context>
