@@ -17588,7 +17588,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="70"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Kaare nurgaulatus</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="74"/>
@@ -17609,7 +17609,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="78"/>
         <source>Chord length (distance from start to end point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Kõõlu pikkus (algus- ja lõpp-punkti vaheline kaugus)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="82"/>
@@ -17629,7 +17629,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="86"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Kaare algusnurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="90"/>
@@ -17905,7 +17905,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="34"/>
         <source>Dimension radius</source>
-        <translation type="unfinished"></translation>
+        <translation>Mõõtme raadius</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="38"/>
@@ -17935,7 +17935,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="48"/>
         <source>Dimension start angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Mõõtme algusnurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="52"/>
@@ -17945,7 +17945,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="52"/>
         <source>Dimension end angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Mõõtme lõppnurk</translation>
     </message>
 </context>
 <context>
@@ -18380,12 +18380,12 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="408"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Nurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="408"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Teksti pöördenurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="413"/>
@@ -19288,12 +19288,12 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="68"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Nurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="68"/>
         <source>Dimension rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Mõõtme pöördenurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
@@ -19303,7 +19303,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
         <source>Dimension oblique angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Mõõtme kaldnurk</translation>
     </message>
 </context>
 <context>
@@ -19487,7 +19487,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="41"/>
         <source>Major radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellipsi suur raadius</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
@@ -19497,7 +19497,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
         <source>Minor radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellipsi väike raadius</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="49"/>
@@ -19512,12 +19512,12 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="53"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Nurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="53"/>
         <source>Angle of the ellipse major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellipsi peatelje nurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="57"/>
@@ -19594,7 +19594,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="85"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Kaare nurgaulatus</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
@@ -19604,7 +19604,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Kaare algusnurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="93"/>
@@ -19657,12 +19657,12 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="46"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Nurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="46"/>
         <source>Hatch rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Viirutuse pöördenurk</translation>
     </message>
 </context>
 <context>
@@ -19741,7 +19741,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="54"/>
         <source>Major radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Hüperbooli suur raadius</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
@@ -19751,7 +19751,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
         <source>Minor radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Hüperbooli väike raadius</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="62"/>
@@ -19766,12 +19766,12 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="66"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Nurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="66"/>
         <source>Angle of the hyperbola major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Hüperbooli peatelje nurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
@@ -19912,12 +19912,12 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Nurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
         <source>Image rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Pildi pöördenurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="55"/>
@@ -20010,12 +20010,12 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="62"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Nurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="62"/>
         <source>Block rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Ploki pöördenurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="66"/>
@@ -20254,12 +20254,12 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="43"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Nurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="43"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Teksti pöördenurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="47"/>
@@ -20475,7 +20475,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="50"/>
         <source>Angle of parabola axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Parabooli telje nurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
@@ -20485,7 +20485,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
         <source>Length of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Parabooli pikkus</translation>
     </message>
 </context>
 <context>
@@ -20591,7 +20591,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="57"/>
         <source>Length of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Liitjoone pikkus</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="61"/>
@@ -20689,7 +20689,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="55"/>
         <source>Length of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Splaini pikkus</translation>
     </message>
 </context>
 <context>
@@ -20777,7 +20777,7 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="64"/>
         <source>Length of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Splaini pikkus</translation>
     </message>
 </context>
 <context>
@@ -20830,12 +20830,12 @@ See võib taastada LibreCAD 2.2.1-ga salvestatud jooniseid, kuid kuvab ka tahtli
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="50"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Nurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="50"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Teksti pöördenurk</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="54"/>

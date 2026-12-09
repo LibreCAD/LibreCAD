@@ -17587,7 +17587,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="70"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Shtrirja këndore e harkut</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="74"/>
@@ -17608,7 +17608,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="78"/>
         <source>Chord length (distance from start to end point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjatësia e kordës (largësia nga pika fillestare te pika fundore)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="82"/>
@@ -17628,7 +17628,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="86"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi fillestar i harkut</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="90"/>
@@ -17904,7 +17904,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="34"/>
         <source>Dimension radius</source>
-        <translation type="unfinished"></translation>
+        <translation>Rrezja e dimensionit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="38"/>
@@ -17934,7 +17934,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="48"/>
         <source>Dimension start angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi fillestar i dimensionit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="52"/>
@@ -17944,7 +17944,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="52"/>
         <source>Dimension end angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi fundor i dimensionit</translation>
     </message>
 </context>
 <context>
@@ -18384,7 +18384,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="408"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të tekstit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="413"/>
@@ -19292,7 +19292,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="68"/>
         <source>Dimension rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të dimensionit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
@@ -19302,7 +19302,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
         <source>Dimension oblique angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i pjerrët i dimensionit</translation>
     </message>
 </context>
 <context>
@@ -19486,7 +19486,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="41"/>
         <source>Major radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Rrezja e madhe e elipsës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
@@ -19496,7 +19496,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
         <source>Minor radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Rrezja e vogël e elipsës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="49"/>
@@ -19516,7 +19516,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="53"/>
         <source>Angle of the ellipse major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i boshtit të madh të elipsës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="57"/>
@@ -19593,7 +19593,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="85"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Shtrirja këndore e harkut</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
@@ -19603,7 +19603,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi fillestar i harkut</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="93"/>
@@ -19661,7 +19661,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="46"/>
         <source>Hatch rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të vijëzimit</translation>
     </message>
 </context>
 <context>
@@ -19740,7 +19740,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="54"/>
         <source>Major radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Rrezja e madhe e hiperbolës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
@@ -19750,7 +19750,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
         <source>Minor radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Rrezja e vogël e hiperbolës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="62"/>
@@ -19770,7 +19770,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="66"/>
         <source>Angle of the hyperbola major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i boshtit të madh të hiperbolës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
@@ -19916,7 +19916,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
         <source>Image rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të figurës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="55"/>
@@ -20014,7 +20014,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="62"/>
         <source>Block rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të bllokut</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="66"/>
@@ -20258,7 +20258,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="43"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të tekstit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="47"/>
@@ -20474,7 +20474,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="50"/>
         <source>Angle of parabola axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i boshtit të parabolës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
@@ -20484,7 +20484,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
         <source>Length of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjatësia e parabolës</translation>
     </message>
 </context>
 <context>
@@ -20590,7 +20590,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="57"/>
         <source>Length of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjatësia e polivijës</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="61"/>
@@ -20688,7 +20688,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="55"/>
         <source>Length of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjatësia e splinit</translation>
     </message>
 </context>
 <context>
@@ -20776,7 +20776,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="64"/>
         <source>Length of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Gjatësia e splinit</translation>
     </message>
 </context>
 <context>
@@ -20834,7 +20834,7 @@ Kjo mund të rikuperojë vizatime të ruajtura me LibreCAD 2.2.1, por do të shf
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="50"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Këndi i rrotullimit të tekstit</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="54"/>

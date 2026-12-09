@@ -17586,7 +17586,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="70"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Arkuaren hedadura angeluarra</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="74"/>
@@ -17607,7 +17607,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="78"/>
         <source>Chord length (distance from start to end point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Kordaren luzera (hasierako eta amaierako puntuen arteko distantzia)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="82"/>
@@ -17627,7 +17627,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="86"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Arkuaren hasierako angelua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="90"/>
@@ -17903,7 +17903,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="34"/>
         <source>Dimension radius</source>
-        <translation type="unfinished"></translation>
+        <translation>Kotaren erradioa</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="38"/>
@@ -17933,7 +17933,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="48"/>
         <source>Dimension start angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Kotaren hasierako angelua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="52"/>
@@ -17943,7 +17943,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="52"/>
         <source>Dimension end angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Kotaren amaierako angelua</translation>
     </message>
 </context>
 <context>
@@ -18383,7 +18383,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="408"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Testuaren biraketa-angelua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="413"/>
@@ -19291,7 +19291,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="68"/>
         <source>Dimension rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Kotaren biraketa-angelua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
@@ -19301,7 +19301,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
         <source>Dimension oblique angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Kotaren zeihartasun-angelua</translation>
     </message>
 </context>
 <context>
@@ -19485,7 +19485,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="41"/>
         <source>Major radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Elipsearen erradio handia</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
@@ -19495,7 +19495,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
         <source>Minor radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Elipsearen erradio txikia</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="49"/>
@@ -19515,7 +19515,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="53"/>
         <source>Angle of the ellipse major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Elipsearen ardatz nagusiaren angelua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="57"/>
@@ -19592,7 +19592,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="85"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Arkuaren hedadura angeluarra</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
@@ -19602,7 +19602,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Arkuaren hasierako angelua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="93"/>
@@ -19660,7 +19660,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="46"/>
         <source>Hatch rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Marraduraren biraketa-angelua</translation>
     </message>
 </context>
 <context>
@@ -19739,7 +19739,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="54"/>
         <source>Major radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiperbolaren erradio handia</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
@@ -19749,7 +19749,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
         <source>Minor radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiperbolaren erradio txikia</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="62"/>
@@ -19769,7 +19769,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="66"/>
         <source>Angle of the hyperbola major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiperbolaren ardatz nagusiaren angelua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
@@ -19915,7 +19915,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
         <source>Image rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Irudiaren biraketa-angelua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="55"/>
@@ -20013,7 +20013,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="62"/>
         <source>Block rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Blokearen biraketa-angelua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="66"/>
@@ -20257,7 +20257,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="43"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Testuaren biraketa-angelua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="47"/>
@@ -20473,7 +20473,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="50"/>
         <source>Angle of parabola axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Parabolaren ardatzaren angelua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
@@ -20483,7 +20483,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
         <source>Length of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Parabolaren luzera</translation>
     </message>
 </context>
 <context>
@@ -20589,7 +20589,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="57"/>
         <source>Length of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Polilerroaren luzera</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="61"/>
@@ -20687,7 +20687,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="55"/>
         <source>Length of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Splinearen luzera</translation>
     </message>
 </context>
 <context>
@@ -20775,7 +20775,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="64"/>
         <source>Length of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Splinearen luzera</translation>
     </message>
 </context>
 <context>
@@ -20833,7 +20833,7 @@ Honek LibreCAD 2.2.1ekin gordetako marrazkiak berreskura ditzake, baina nahita e
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="50"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Testuaren biraketa-angelua</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="54"/>

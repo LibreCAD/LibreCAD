@@ -17588,7 +17588,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="70"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loka leņķiskais laidums</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="74"/>
@@ -17609,7 +17609,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="78"/>
         <source>Chord length (distance from start to end point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Hordas garums (attālums starp sākuma un beigu punktu)</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="82"/>
@@ -17629,7 +17629,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="86"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loka sākuma leņķis</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_arc.cpp" line="90"/>
@@ -17905,7 +17905,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="34"/>
         <source>Dimension radius</source>
-        <translation type="unfinished"></translation>
+        <translation>Izmēra rādiuss</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="38"/>
@@ -17935,7 +17935,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="48"/>
         <source>Dimension start angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Izmēra sākuma leņķis</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="52"/>
@@ -17945,7 +17945,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimarc.cpp" line="52"/>
         <source>Dimension end angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Izmēra beigu leņķis</translation>
     </message>
 </context>
 <context>
@@ -18385,7 +18385,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="408"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Teksta pagrieziena leņķis</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimbase.h" line="413"/>
@@ -19293,7 +19293,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="68"/>
         <source>Dimension rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Izmēra pagrieziena leņķis</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
@@ -19303,7 +19303,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimlinear.cpp" line="72"/>
         <source>Dimension oblique angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Izmēra slīpuma leņķis</translation>
     </message>
 </context>
 <context>
@@ -19487,7 +19487,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="41"/>
         <source>Major radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Elipses lielais rādiuss</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
@@ -19497,7 +19497,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="45"/>
         <source>Minor radius of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Elipses mazais rādiuss</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="49"/>
@@ -19517,7 +19517,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="53"/>
         <source>Angle of the ellipse major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Elipses lielās ass leņķis</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="57"/>
@@ -19594,7 +19594,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="85"/>
         <source>Angle length for arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loka leņķiskais laidums</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
@@ -19604,7 +19604,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="89"/>
         <source>Start angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Loka sākuma leņķis</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_ellipse.cpp" line="93"/>
@@ -19662,7 +19662,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hatch.cpp" line="46"/>
         <source>Hatch rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Svītrojuma pagrieziena leņķis</translation>
     </message>
 </context>
 <context>
@@ -19741,7 +19741,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="54"/>
         <source>Major radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiperbolas lielais rādiuss</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
@@ -19751,7 +19751,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="58"/>
         <source>Minor radius of hyperbola</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiperbolas mazais rādiuss</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="62"/>
@@ -19771,7 +19771,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="66"/>
         <source>Angle of the hyperbola major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiperbolas lielās ass leņķis</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_hyperbola.cpp" line="70"/>
@@ -19917,7 +19917,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="51"/>
         <source>Image rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Attēla pagrieziena leņķis</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_image.cpp" line="55"/>
@@ -20015,7 +20015,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="62"/>
         <source>Block rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Bloka pagrieziena leņķis</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_insert.cpp" line="66"/>
@@ -20259,7 +20259,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="43"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Teksta pagrieziena leņķis</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_mtext.cpp" line="47"/>
@@ -20475,7 +20475,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="50"/>
         <source>Angle of parabola axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Parabolas ass leņķis</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
@@ -20485,7 +20485,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_parabola.cpp" line="54"/>
         <source>Length of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>Parabolas garums</translation>
     </message>
 </context>
 <context>
@@ -20591,7 +20591,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="57"/>
         <source>Length of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Polilīnijas garums</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_polyline.cpp" line="61"/>
@@ -20689,7 +20689,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_spline.cpp" line="55"/>
         <source>Length of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Splaina garums</translation>
     </message>
 </context>
 <context>
@@ -20777,7 +20777,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_splinepoints.cpp" line="64"/>
         <source>Length of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Splaina garums</translation>
     </message>
 </context>
 <context>
@@ -20835,7 +20835,7 @@ Tas var atjaunot ar LibreCAD 2.2.1 saglabātus zīmējumus, taču parādīs arī
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="50"/>
         <source>Text rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Teksta pagrieziena leņķis</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_text.cpp" line="54"/>
