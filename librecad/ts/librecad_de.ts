@@ -27640,7 +27640,7 @@ Bitte beachten Sie: Wenn Sie den Stift über den Editor ohne Neustart speichern,
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="175"/>
         <source>Alternative position</source>
-        <translation type="unfinished"></translation>
+        <translation>Alternative Position</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="179"/>
@@ -27655,47 +27655,47 @@ Bitte beachten Sie: Wenn Sie den Stift über den Editor ohne Neustart speichern,
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="186"/>
         <source>Type of the currently active layer of the document</source>
-        <translation type="unfinished"></translation>
+        <translation>Typ der derzeit aktiven Ebene des Dokuments</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="200"/>
         <source>Visible layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Sichtbare Ebene</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="200"/>
         <source>Defines whether active layer is visible or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Legt fest, ob die aktive Ebene sichtbar ist</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="214"/>
         <source>Locked</source>
-        <translation type="unfinished"></translation>
+        <translation>Gesperrt</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="214"/>
         <source>Defines whether active layer is locked or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Legt fest, ob die aktive Ebene gesperrt ist</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="228"/>
         <source>Printable layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Druckbare Ebene</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="228"/>
         <source>Defines whether active layer is printable or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Legt fest, ob die aktive Ebene gedruckt wird</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="243"/>
         <source>Construction layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Konstruktionsebene</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="243"/>
         <source>Defines whether active layer is construction or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Legt fest, ob die aktive Ebene eine Konstruktionsebene ist</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_layer.cpp" line="265"/>
