@@ -41960,7 +41960,7 @@ Ciò modifica ricorsivamente tutte le istanze del blocco stesso.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Finish ad-hock moving of entities or ref points by mouse up</source>
-        <translation>Termina lo spostamento occasionale di entità o punti di riferimento al rilascio del mouse</translation>
+        <translation>Termina lo spostamento occasionale di entità o punti di riferimento al rilascio del pulsante del mouse</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5121"/>
