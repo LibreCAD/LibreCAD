@@ -50576,7 +50576,7 @@ Fim: (%8,%9)</translation>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
-        <translation type="unfinished"></translation>
+        <translation>(Sem nome)</translation>
     </message>
 </context>
 </TS>
