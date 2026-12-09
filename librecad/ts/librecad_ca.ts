@@ -11815,12 +11815,12 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="14"/>
         <source>Property Sheet Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Propietats del full de propietats</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="20"/>
         <source>Entities View</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista d’entitats</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="26"/>
@@ -11830,7 +11830,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="29"/>
         <source>Show calculated properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra les propietats calculades</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="36"/>
@@ -11840,7 +11840,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="39"/>
         <source>Show multiple entities modification commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra les ordres de modificació de diverses entitats</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="46"/>
@@ -11850,27 +11850,27 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="49"/>
         <source>Show single entity commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra les ordres d’una sola entitat</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="59"/>
         <source>No Selection View</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista sense selecció</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="65"/>
         <source>Settings for generic rendering of drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Paràmetres generals de visualització del dibuix</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="68"/>
         <source>Graphic View</source>
-        <translation type="unfinished"></translation>
+        <translation>Vista gràfica</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="75"/>
         <source>Named view selection and operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Selecció i operacions de les vistes amb nom</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="78"/>
@@ -11880,37 +11880,37 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="85"/>
         <source>Linear and angular units settings for the drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Paràmetres de les unitats lineals i angulars del dibuix</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="88"/>
         <source>Drawing Units</source>
-        <translation type="unfinished"></translation>
+        <translation>Unitats del dibuix</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="95"/>
         <source>Workspace selection and saving section</source>
-        <translation type="unfinished"></translation>
+        <translation>Secció de selecció i desament de l’espai de treball</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="98"/>
         <source>Workspace</source>
-        <translation type="unfinished"></translation>
+        <translation>Espai de treball</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="105"/>
         <source>User coordinates system sleection and related operations</source>
-        <translation type="unfinished"></translation>
+        <translation>Selecció del sistema de coordenades d’usuari i operacions relacionades</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="108"/>
         <source>User Coordinate system (UCS)</source>
-        <translation type="unfinished"></translation>
+        <translation>Sistema de coordenades d’usuari (UCS)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="115"/>
         <source>Active layer selection, properties and commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Selecció, propietats i ordres de la capa activa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="118"/>
@@ -11920,7 +11920,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="125"/>
         <source>Grid settings for drawing view</source>
-        <translation type="unfinished"></translation>
+        <translation>Paràmetres de la quadrícula de la vista del dibuix</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="128"/>
@@ -11930,7 +11930,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="135"/>
         <source>Active pen settings section</source>
-        <translation type="unfinished"></translation>
+        <translation>Secció de paràmetres del llapis actiu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="138"/>
@@ -11940,12 +11940,12 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="145"/>
         <source>Sections that should be visible if there are no selected entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Seccions visibles quan no hi ha cap entitat seleccionada</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="148"/>
         <source>Visible sections:</source>
-        <translation type="unfinished"></translation>
+        <translation>Seccions visibles:</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="168"/>
@@ -11955,7 +11955,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="174"/>
         <source>points</source>
-        <translation type="unfinished"></translation>
+        <translation>punts</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="194"/>
@@ -11965,7 +11965,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="201"/>
         <source>Size of the font, in points, that is used by properties sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>Mida de la lletra del full de propietats, en punts</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="217"/>
@@ -11975,7 +11975,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="220"/>
         <source>Include command links</source>
-        <translation type="unfinished"></translation>
+        <translation>Inclou enllaços a les ordres</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="227"/>
@@ -11985,7 +11985,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="230"/>
         <source>Show generic selection actions button in toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra el botó d’accions generals de selecció a la barra d’eines</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="237"/>
@@ -11995,7 +11995,7 @@ Esteu segur que voleu descartar els canvis?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="240"/>
         <source>Show tool options</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra les opcions de l’eina</translation>
     </message>
 </context>
 <context>
