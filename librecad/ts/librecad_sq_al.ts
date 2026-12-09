@@ -4996,7 +4996,7 @@ Kjo modifikon në mënyrë rekursive të gjitha entitetet e vetë bllokut.</tran
     <message>
         <location filename="../src/ui/forms/qg_dlghatch.ui" line="86"/>
         <source>Area</source>
-        <translation>Area</translation>
+        <translation>Sipërfaqja</translation>
     </message>
 </context>
 <context>

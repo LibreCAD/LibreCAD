@@ -4982,7 +4982,7 @@ Esto modifica recursivamente todas las entidades del Bloque en sí.</translation
     <message>
         <location filename="../src/ui/forms/qg_dlghatch.ui" line="86"/>
         <source>Area</source>
-        <translation>Area</translation>
+        <translation>Área</translation>
     </message>
 </context>
 <context>
