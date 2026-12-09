@@ -41523,7 +41523,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
         <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
-        <translation type="unfinished"></translation>
+        <translation>ਹਰ ਸਕ੍ਰੋਲਬਾਰ ਉੱਤੇ ਦ੍ਰਿਸ਼ ਤੋਂ ਬਾਹਰ ਪਈ ਡਰਾਇੰਗ ਦੀ ਹੱਦ ਨਿਸ਼ਾਨਬੱਧ ਕਰਦਾ ਹੈ ਅਤੇ ਉਸ ਦੇ ਟੂਲਟਿਪ ਵਿੱਚ ਹੱਦਾਂ ਅਤੇ ਡਰਾਇੰਗ ਦੀ ਦੂਰੀ ਦਿਖਾਉਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਬਹੁਤ ਦੂਰ ਪੈਨ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵੀ ਡਰਾਇੰਗ ਲੱਭੀ ਜਾ ਸਕੇ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
@@ -41533,12 +41533,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="376"/>
         <source>Overlay selection box boundary line type (normal mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>ਉੱਪਰ ਦਿਖਾਏ ਚੋਣ ਬਾਕਸ ਦੀ ਹੱਦ ਦੀ ਲਾਈਨ ਕਿਸਮ (ਆਮ ਮੋਡ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="383"/>
         <source>Inverted Line Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>ਉਲਟੀ ਲਾਈਨ ਕਿਸਮ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="434"/>
@@ -41548,7 +41548,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="504"/>
         <source>Overlay selection box boundary line type (inverted mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>ਉੱਪਰ ਦਿਖਾਏ ਚੋਣ ਬਾਕਸ ਦੀ ਹੱਦ ਦੀ ਲਾਈਨ ਕਿਸਮ (ਉਲਟ ਮੋਡ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1801"/>
@@ -41558,12 +41558,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2031"/>
         <source>If selected and &quot;Snap to Grid&quot; is active, snapping will be performed to closest intersection of angle ray and grid lines. Otherwirse, angle step will be 90 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਜੇ ਇਹ ਚੁਣਿਆ ਹੋਵੇ ਅਤੇ «ਗਰਿੱਡ ਉੱਤੇ ਸਨੈਪ» ਚਾਲੂ ਹੋਵੇ, ਤਾਂ ਕੋਣ ਦੀ ਕਿਰਨ ਅਤੇ ਗਰਿੱਡ ਲਾਈਨਾਂ ਦੇ ਸਭ ਤੋਂ ਨੇੜਲੇ ਕਾਟ ਬਿੰਦੂ ਉੱਤੇ ਸਨੈਪ ਕੀਤਾ ਜਾਵੇਗਾ। ਨਹੀਂ ਤਾਂ ਕੋਣ ਦਾ ਕਦਮ 90 ਡਿਗਰੀ ਹੋਵੇਗਾ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2034"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
-        <translation type="unfinished"></translation>
+        <translation> ਜੇ «ਗਰਿੱਡ ਉੱਤੇ ਸਨੈਪ» ਚਾਲੂ ਹੋਵੇ ਤਾਂ ਗਰਿੱਡ ਲਾਈਨਾਂ ਉੱਤੇ ਸਨੈਪ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
@@ -41603,7 +41603,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2064"/>
         <source>&lt;p&gt;If selected, guiding entites that are far from the mouse cursor point and are not within snap range - and therefore will not be snapped will be also shown. That may provide better overview for all possible snap points, yet in some cases may visualy overcrowd the snap by guiding entities. &lt;br/&gt;Otherwise, only guiding entities that are within snap range and thus may be snapped will be visible. &lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;ਚੁਣੇ ਜਾਣ ਤੇ ਮਾਊਸ ਕਰਸਰ ਤੋਂ ਦੂਰ ਅਤੇ ਸਨੈਪ ਦੀ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਦੀਆਂ ਮਾਰਗਦਰਸ਼ਕ ਐਂਟੀਟੀਆਂ ਵੀ ਦਿਖਾਈਆਂ ਜਾਣਗੀਆਂ, ਭਾਵੇਂ ਉਨ੍ਹਾਂ ਉੱਤੇ ਸਨੈਪ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕੇਗਾ। ਇਸ ਨਾਲ ਸੰਭਾਵੀ ਸਨੈਪ ਬਿੰਦੂਆਂ ਦਾ ਬਿਹਤਰ ਸਮੁੱਚਾ ਦ੍ਰਿਸ਼ ਮਿਲ ਸਕਦਾ ਹੈ, ਪਰ ਕੁਝ ਹਾਲਤਾਂ ਵਿੱਚ ਮਾਰਗਦਰਸ਼ਕ ਐਂਟੀਟੀਆਂ ਕਾਰਨ ਦ੍ਰਿਸ਼ ਭਰਿਆ ਹੋਇਆ ਲੱਗ ਸਕਦਾ ਹੈ। &lt;br/&gt;ਨਹੀਂ ਤਾਂ ਸਿਰਫ਼ ਸਨੈਪ ਦੀ ਪਹੁੰਚ ਵਿੱਚ ਆਉਣ ਵਾਲੀਆਂ ਮਾਰਗਦਰਸ਼ਕ ਐਂਟੀਟੀਆਂ ਦਿਖਾਈਆਂ ਜਾਣਗੀਆਂ।&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
@@ -41728,7 +41728,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2366"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visual snap solution will be cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;CTRL+Middle Mouse Button&lt;/span&gt; click. &lt;br/&gt;If selected, visual snap solution may be also cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;Right Mouse Button&lt;/span&gt; click. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਦਾ ਨਤੀਜਾ &lt;span style=" font-weight:700;"&gt;Ctrl+ਮਾਊਸ ਦੇ ਵਿਚਕਾਰਲੇ ਬਟਨ&lt;/span&gt; ਨਾਲ ਕਲਿੱਕ ਕਰਨ ਤੇ ਸਾਫ਼ ਹੋਵੇਗਾ। &lt;br/&gt;ਚੁਣੇ ਜਾਣ ਤੇ ਇਸਨੂੰ &lt;span style=" font-weight:700;"&gt;ਮਾਊਸ ਦੇ ਸੱਜੇ ਬਟਨ&lt;/span&gt; ਨਾਲ ਕਲਿੱਕ ਕਰਕੇ ਵੀ ਸਾਫ਼ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2369"/>
@@ -41748,7 +41748,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2386"/>
         <source>If selected, points will be added manually as guiding points if cursor is over them and CTRL key is pressed. Otherwise - they will be added by placing cursor over only.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਚੁਣੇ ਜਾਣ ਤੇ ਜਦੋਂ ਕਰਸਰ ਕਿਸੇ ਬਿੰਦੂ ਉੱਤੇ ਹੋਵੇ ਅਤੇ Ctrl ਕੁੰਜੀ ਦਬੀ ਹੋਵੇ, ਤਾਂ ਉਹ ਬਿੰਦੂ ਹੱਥੀਂ ਮਾਰਗਦਰਸ਼ਕ ਬਿੰਦੂ ਵਜੋਂ ਜੋੜਿਆ ਜਾਵੇਗਾ। ਨਹੀਂ ਤਾਂ ਸਿਰਫ਼ ਕਰਸਰ ਬਿੰਦੂ ਉੱਤੇ ਰੱਖਣ ਨਾਲ ਉਹ ਜੋੜਿਆ ਜਾਵੇਗਾ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2392"/>
@@ -41768,7 +41768,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2415"/>
         <source>Defines how many milliseconds mouse should be over snap point until that point will be added as guiding point to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਊਸ ਨੂੰ ਕਿਸੇ ਸਨੈਪ ਬਿੰਦੂ ਉੱਤੇ ਕਿੰਨੇ ਮਿਲੀਸਕਿੰਟ ਰੱਖਣ ਤੋਂ ਬਾਅਦ ਉਸਨੂੰ ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਪ੍ਰਣਾਲੀ ਵਿੱਚ ਮਾਰਗਦਰਸ਼ਕ ਬਿੰਦੂ ਵਜੋਂ ਜੋੜਨਾ ਹੈ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2418"/>
@@ -41780,7 +41780,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2437"/>
         <source>Defines how long the mouse should be over projected snap point until that point will be added to visual snap system as guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਊਸ ਨੂੰ ਕਿਸੇ ਸੰਭਾਵੀ ਸਨੈਪ ਬਿੰਦੂ ਉੱਤੇ ਕਿੰਨੀ ਦੇਰ ਰੱਖਣ ਤੋਂ ਬਾਅਦ ਉਸਨੂੰ ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਪ੍ਰਣਾਲੀ ਵਿੱਚ ਮਾਰਗਦਰਸ਼ਕ ਬਿੰਦੂ ਵਜੋਂ ਜੋੜਨਾ ਹੈ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2459"/>
@@ -41805,42 +41805,42 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2504"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also consider rays from guiding points with step, similar to angle snap. &lt;/p&gt;&lt;p&gt;Otherwise, only vertical and horizontal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਚੁਣੇ ਜਾਣ ਤੇ ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਮਾਰਗਦਰਸ਼ਕ ਬਿੰਦੂਆਂ ਤੋਂ ਕੋਣ ਕਦਮ ਅਨੁਸਾਰ ਨਿਕਲਦੀਆਂ ਕਿਰਨਾਂ ਨੂੰ ਵੀ ਵਿਚਾਰੇਗਾ, ਜਿਵੇਂ ਕੋਣ ਸਨੈਪ ਵਿੱਚ ਹੁੰਦਾ ਹੈ।&lt;/p&gt;&lt;p&gt;ਨਹੀਂ ਤਾਂ ਸਿਖਰ ਬਿੰਦੂਆਂ ਲਈ ਸਿਰਫ਼ ਲੰਬਕਾਰੀ ਅਤੇ ਖਿਤਿਜੀ ਕਿਰਨਾਂ ਵਿਚਾਰੀਆਂ ਜਾਣਗੀਆਂ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2507"/>
         <source>Step rays for guiding points</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਰਗਦਰਸ਼ਕ ਬਿੰਦੂਆਂ ਲਈ ਕੋਣ ਕਦਮ ਵਾਲੀਆਂ ਕਿਰਨਾਂ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2514"/>
         <source>If selected, guiding circles for distances between guiding points will be included into visual snap. Otherwise, they will be ignored. </source>
-        <translation type="unfinished"></translation>
+        <translation>ਚੁਣੇ ਜਾਣ ਤੇ ਮਾਰਗਦਰਸ਼ਕ ਬਿੰਦੂਆਂ ਵਿਚਕਾਰ ਦੂਰੀਆਂ ਲਈ ਮਾਰਗਦਰਸ਼ਕ ਚੱਕਰ ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤੇ ਜਾਣਗੇ। ਨਹੀਂ ਤਾਂ ਉਹ ਨਜ਼ਰਅੰਦਾਜ਼ ਕੀਤੇ ਜਾਣਗੇ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2517"/>
         <source>Dynamic distance circles for points</source>
-        <translation type="unfinished"></translation>
+        <translation>ਬਿੰਦੂਆਂ ਲਈ ਬਦਲਦੇ ਦੂਰੀ ਚੱਕਰ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2524"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also create guiding rays for enpoints of lines from the document,  added into visual snap with step, similar to angle snap yet which is related to the line&apos;s own angle. &lt;/p&gt;&lt;p&gt;Otherwise, only tangential and normal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਚੁਣੇ ਜਾਣ ਤੇ ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਵਿੱਚ ਜੋੜੀਆਂ ਦਸਤਾਵੇਜ਼ ਦੀਆਂ ਲਾਈਨਾਂ ਦੇ ਸਿਰਿਆਂ ਤੋਂ ਵੀ ਮਾਰਗਦਰਸ਼ਕ ਕਿਰਨਾਂ ਬਣਨਗੀਆਂ। ਇਹ ਕਿਰਨਾਂ ਲਾਈਨ ਦੇ ਆਪਣੇ ਕੋਣ ਦੇ ਸਾਪੇਖ ਕੋਣ ਕਦਮ ਅਨੁਸਾਰ ਹੋਣਗੀਆਂ।&lt;/p&gt;&lt;p&gt;ਨਹੀਂ ਤਾਂ ਸਿਖਰ ਬਿੰਦੂਆਂ ਲਈ ਸਿਰਫ਼ ਸਪਰਸ਼ੀ ਅਤੇ ਅਭਿਲੰਬ ਕਿਰਨਾਂ ਵਿਚਾਰੀਆਂ ਜਾਣਗੀਆਂ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2527"/>
         <source>Relative step rays for lines</source>
-        <translation type="unfinished"></translation>
+        <translation>ਲਾਈਨਾਂ ਲਈ ਸਾਪੇਖ ਕੋਣ ਕਦਮ ਵਾਲੀਆਂ ਕਿਰਨਾਂ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2534"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, and both &amp;quot;Snap to Distance&amp;quot; and &amp;quot;Snap To Center&amp;quot; snap modes are enabled, tangential guiding rays will be created between distance circles that are created for guiding points. &lt;/p&gt;&lt;p&gt;Otherwise, tangential will not be created. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ਜੇ ਇਹ ਚੁਣਿਆ ਹੋਵੇ ਅਤੇ «ਸਨੈਪ ਦੂਰੀ» ਅਤੇ «ਸਨੈਪ ਕੇਂਦਰ» ਦੋਵੇਂ ਮੋਡ ਚਾਲੂ ਹੋਣ, ਤਾਂ ਮਾਰਗਦਰਸ਼ਕ ਬਿੰਦੂਆਂ ਲਈ ਬਣੇ ਦੂਰੀ ਚੱਕਰਾਂ ਵਿਚਕਾਰ ਸਪਰਸ਼ੀ ਮਾਰਗਦਰਸ਼ਕ ਕਿਰਨਾਂ ਬਣਾਈਆਂ ਜਾਣਗੀਆਂ।&lt;/p&gt;&lt;p&gt;ਨਹੀਂ ਤਾਂ ਸਪਰਸ਼ੀ ਕਿਰਨਾਂ ਨਹੀਂ ਬਣਨਗੀਆਂ।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2537"/>
         <source>Tangential rays for distance circles</source>
-        <translation type="unfinished"></translation>
+        <translation>ਦੂਰੀ ਚੱਕਰਾਂ ਲਈ ਸਪਰਸ਼ੀ ਕਿਰਨਾਂ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2567"/>
@@ -41860,7 +41860,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2622"/>
         <source>&lt;p&gt;If checked, used coordinates entering mode will be saved and on next invocation the assistant will prompt entering coordinates in that mode. &lt;/p&gt;&lt;p&gt;Otherwise, explicitly specified mode will be used on next invocation.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;ਚੁਣੇ ਜਾਣ ਤੇ ਵਰਤੀ ਗਈ ਨਿਰਦੇਸ਼ਾਂਕ ਦਾਖਲਾ ਵਿਧੀ ਸੰਭਾਲੀ ਜਾਵੇਗੀ ਅਤੇ ਅਗਲੀ ਵਾਰ ਸਹਾਇਕ ਉਸੇ ਵਿਧੀ ਵਿੱਚ ਨਿਰਦੇਸ਼ਾਂਕ ਮੰਗੇਗਾ।&lt;/p&gt;&lt;p&gt;ਨਹੀਂ ਤਾਂ ਅਗਲੀ ਵਾਰ ਸਪਸ਼ਟ ਤੌਰ ਤੇ ਨਿਰਧਾਰਤ ਮੋਡ ਵਰਤਿਆ ਜਾਵੇਗਾ।&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2625"/>
@@ -41880,7 +41880,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2709"/>
         <source>&lt;p&gt;If selected, on invocation the assistant will be in relative coordinates (offset) mode. &lt;br/&gt;Otherwise, it will prompt to enter absolute coordinates.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;ਚੁਣੇ ਜਾਣ ਤੇ ਸਹਾਇਕ ਸ਼ੁਰੂ ਹੋਣ ਵੇਲੇ ਸਾਪੇਖ ਨਿਰਦੇਸ਼ਾਂਕ (ਆਫਸੈੱਟ) ਮੋਡ ਵਿੱਚ ਹੋਵੇਗਾ। &lt;br/&gt;ਨਹੀਂ ਤਾਂ ਇਹ ਨਿਰਪੇਖ ਨਿਰਦੇਸ਼ਾਂਕ ਮੰਗੇਗਾ।&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2712"/>
@@ -41915,47 +41915,47 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
         <source>If selected, mouse up will finish ad-hock moving operations (so just one click is need). Otherwise, first click initiates move, and second one completes it.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਚੁਣੇ ਜਾਣ ਤੇ ਮਾਊਸ ਬਟਨ ਛੱਡਣ ਨਾਲ ਸਿੱਧੀ ਮੂਵ ਕਾਰਵਾਈ ਪੂਰੀ ਹੋਵੇਗੀ, ਇਸ ਲਈ ਸਿਰਫ਼ ਇੱਕ ਕਲਿੱਕ ਦੀ ਲੋੜ ਹੋਵੇਗੀ। ਨਹੀਂ ਤਾਂ ਪਹਿਲਾ ਕਲਿੱਕ ਮੂਵ ਸ਼ੁਰੂ ਕਰੇਗਾ ਅਤੇ ਦੂਜਾ ਇਸਨੂੰ ਪੂਰਾ ਕਰੇਗਾ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Finish ad-hock moving of entities or ref points by mouse up</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਊਸ ਬਟਨ ਛੱਡਣ ਤੇ ਐਂਟੀਟੀਆਂ ਜਾਂ ਸੰਦਰਭ ਬਿੰਦੂਆਂ ਦੀ ਸਿੱਧੀ ਮੂਵ ਪੂਰੀ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5121"/>
         <source>If selected, entities selection window is defined with pressed left mouse button. Otherwirse, 2 mouse clicks are used for corners (LibreCAD classic)</source>
-        <translation type="unfinished"></translation>
+        <translation>ਚੁਣੇ ਜਾਣ ਤੇ ਐਂਟੀਟੀਆਂ ਦਾ ਚੋਣ ਵਿੰਡੋ ਮਾਊਸ ਦਾ ਖੱਬਾ ਬਟਨ ਦਬਾ ਕੇ ਰੱਖਦਿਆਂ ਨਿਰਧਾਰਤ ਹੁੰਦਾ ਹੈ। ਨਹੀਂ ਤਾਂ ਕੋਨੇ ਨਿਰਧਾਰਤ ਕਰਨ ਲਈ ਦੋ ਮਾਊਸ ਕਲਿੱਕ ਵਰਤੇ ਜਾਂਦੇ ਹਨ (ਕਲਾਸਿਕ LibreCAD)।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5124"/>
         <source>Select objects in window with pressed mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਊਸ ਬਟਨ ਦਬਾ ਕੇ ਰੱਖਦਿਆਂ ਵਿੰਡੋ ਵਿੱਚ ਆਬਜੈਕਟ ਚੁਣੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5537"/>
         <source>Command line commands informer</source>
-        <translation type="unfinished"></translation>
+        <translation>ਕਮਾਂਡ ਲਾਈਨ ਦੀਆਂ ਕਮਾਂਡਾਂ ਦੀ ਜਾਣਕਾਰੀ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5543"/>
         <source>If enabled, command aliases will be shown next to menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>ਚਾਲੂ ਹੋਣ ਤੇ ਕਮਾਂਡਾਂ ਦੇ ਉਪਨਾਮ ਮੀਨੂ ਆਈਟਮਾਂ ਦੇ ਨਾਲ ਦਿਖਾਏ ਜਾਣਗੇ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5546"/>
         <source>Show commands in menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮੀਨੂ ਆਈਟਮਾਂ ਵਿੱਚ ਕਮਾਂਡਾਂ ਦਿਖਾਓ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5553"/>
         <source>If selected, invocation of actions with commands via UI will lead to displaying command in Cmd widget.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਚੁਣੇ ਜਾਣ ਤੇ ਯੂਜ਼ਰ ਇੰਟਰਫੇਸ ਰਾਹੀਂ ਕਮਾਂਡ ਵਾਲੀ ਕਾਰਵਾਈ ਚਲਾਉਣ ਨਾਲ ਉਹ ਕਮਾਂਡ ਕਮਾਂਡ ਪੈਨਲ ਵਿੱਚ ਦਿਖਾਈ ਜਾਵੇਗੀ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5556"/>
         <source>Promote command in Cmd widget</source>
-        <translation type="unfinished"></translation>
+        <translation>ਕਮਾਂਡ ਪੈਨਲ ਵਿੱਚ ਕਮਾਂਡ ਦਿਖਾਓ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
@@ -42025,7 +42025,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5573"/>
         <source>CAD Tools </source>
-        <translation type="unfinished"></translation>
+        <translation>CAD ਟੂਲ </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5579"/>
@@ -42035,17 +42035,17 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5599"/>
         <source>If this option is selected, all tools will be shown in one group, so the screen space is used more efficiently.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਚੁਣੇ ਜਾਣ ਤੇ ਸਾਰੇ ਟੂਲ ਇੱਕ ਸਮੂਹ ਵਿੱਚ ਦਿਖਾਏ ਜਾਣਗੇ, ਤਾਂ ਜੋ ਸਕ੍ਰੀਨ ਦੀ ਥਾਂ ਬਿਹਤਰ ਤਰੀਕੇ ਨਾਲ ਵਰਤੀ ਜਾ ਸਕੇ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5605"/>
         <source>Show all tools in one widget</source>
-        <translation type="unfinished"></translation>
+        <translation>ਸਾਰੇ ਟੂਲ ਇੱਕ ਪੈਨਲ ਵਿੱਚ ਦਿਖਾਓ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5779"/>
         <source>UI</source>
-        <translation type="unfinished"></translation>
+        <translation>ਯੂਜ਼ਰ ਇੰਟਰਫੇਸ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5808"/>
@@ -42060,12 +42060,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5828"/>
         <source>If enabled, main window title string will also include application&apos;s version string.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਚਾਲੂ ਹੋਣ ਤੇ ਮੁੱਖ ਵਿੰਡੋ ਦੇ ਸਿਰਲੇਖ ਵਿੱਚ ਐਪਲੀਕੇਸ਼ਨ ਦਾ ਵਰਜਨ ਵੀ ਦਿਖਾਇਆ ਜਾਵੇਗਾ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5831"/>
         <source>Show version in main window title</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮੁੱਖ ਵਿੰਡੋ ਦੇ ਸਿਰਲੇਖ ਵਿੱਚ ਵਰਜਨ ਦਿਖਾਓ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5880"/>
