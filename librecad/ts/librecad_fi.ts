@@ -41800,7 +41800,7 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Finish ad-hock moving of entities or ref points by mouse up</source>
-        <translation>Päätä kohteiden tai viitepisteiden tilapäinen siirto hiiren painike vapauttamalla</translation>
+        <translation>Päätä kohteiden tai viitepisteiden tilapäinen siirto vapauttamalla hiiren painike</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5121"/>
