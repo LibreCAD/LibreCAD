@@ -3501,7 +3501,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="222"/>
         <source>Draw Fast</source>
-        <translation type="unfinished"></translation>
+        <translation>ການແຕ້ມໄວ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="219"></location>
@@ -41482,7 +41482,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
         <source>Show drawing extents on scrollbars</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງຂອບເຂດແບບແຕ້ມໃນແຖບເລື່ອນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="392"/>
@@ -41507,7 +41507,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1817"/>
         <source>Snap Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເຮັດວຽກຂອງການເກາະຈັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2047"/>
@@ -41522,27 +41522,27 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
         <source>If selected, toolbar angle snap only snaps when the cursor is near the configured angle step.</source>
-        <translation type="unfinished"></translation>
+        <translation>ເມື່ອເລືອກ ການເກາະຈັບມຸມໃນແຖບເຄື່ອງມືຈະເຮັດວຽກສະເພາະເມື່ອເຄີເຊີຢູ່ໃກ້ຂັ້ນມຸມທີ່ກຳນົດໄວ້.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2060"/>
         <source>Soft Angle Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເກາະຈັບມຸມແບບອ່ອນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
         <source>Soft Snap sensitivity:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມອ່ອນໄຫວຂອງການເກາະຈັບແບບອ່ອນ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2074"/>
         <source>Maximum angular distance from the angle step before toolbar angle snap is applied.</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງເປັນມຸມສູງສຸດຈາກຂັ້ນມຸມທີ່ຍັງໃຊ້ການເກາະຈັບມຸມໃນແຖບເຄື່ອງມື.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2106"/>
         <source>Visual Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2112"/>
@@ -41667,7 +41667,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2412"/>
         <source>Visual Snap Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເຮັດວຽກຂອງການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2418"/>
@@ -41712,7 +41712,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2464"/>
         <source>Visual Snap Timings</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາຂອງການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2470"/>
@@ -41754,7 +41754,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2560"/>
         <source>Visual Snap Content</source>
-        <translation type="unfinished"></translation>
+        <translation>ເນື້ອຫາຂອງການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2566"/>
@@ -41864,7 +41864,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Hide backup and autosave files</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຊື່ອງໄຟລ໌ສຳຮອງ ແລະໄຟລ໌ທີ່ບັນທຶກອັດຕະໂນມັດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5180"/>
@@ -41914,67 +41914,67 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
         <source>Draw Fast Defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄ່າເລີ່ມຕົ້ນຂອງການແຕ້ມໄວ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5641"/>
         <source>Opening marker depth:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມເລິກຂອງເຄື່ອງໝາຍຊ່ອງເປີດ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
         <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມຍາວຂອງຂີດໝາຍຕັ້ງສາກທີ່ແຕ້ມຢູ່ແຕ່ລະຂ້າງຂອງຊ່ອງເປີດໃນຝາ (ຄຳສັ່ງວາດໄວ 'o' / 'opening').</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>
         <source>Window offset width:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມກວ້າງການເລື່ອນຂອງປ່ອງຢ້ຽມ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5677"/>
         <source>Distance between the wall line and the inner window line in Draw Fast window mode (&apos;w&apos; / &apos;window&apos; command).</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງລະຫວ່າງເສັ້ນຝາ ແລະເສັ້ນດ້ານໃນຂອງປ່ອງຢ້ຽມໃນໂໝດປ່ອງຢ້ຽມຂອງການແຕ້ມໄວ (ຄຳສັ່ງ 'w' / 'window').</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5699"/>
         <source>Door thickness:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມໜາຂອງບານປະຕູ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5706"/>
         <source>Thickness of the door slab in Draw Fast door mode. Set to 0 for a single-line door leaf.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄວາມໜາຂອງບານປະຕູໃນໂໝດປະຕູຂອງການແຕ້ມໄວ. ກຳນົດເປັນ 0 ເພື່ອແຕ້ມບານປະຕູດ້ວຍເສັ້ນດຽວ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5728"/>
         <source>Door swing angle:</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມເປີດປະຕູ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5735"/>
         <source>Arc sweep angle for the door swing in Draw Fast door mode. 90 degrees draws a quarter-circle; 45 degrees draws a shallower arc.</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມຂອງເສັ້ນໂຄ້ງເປີດປະຕູໃນໂໝດປະຕູຂອງການແຕ້ມໄວ. 90 ອົງສາແຕ້ມໜຶ່ງໃນສີ່ຂອງວົງມົນ; 45 ອົງສາແຕ້ມເສັ້ນໂຄ້ງທີ່ນ້ອຍກວ່າ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5752"/>
         <source>Door design:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບແບບປະຕູ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5759"/>
         <source>Door symbol style. &apos;Swing only&apos; draws the leaf and arc. &apos;Swing with opening line&apos; also draws a straight line across the full door opening.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຮູບແບບສັນຍາລັກປະຕູ. 'ສະເພາະບານປະຕູ ແລະເສັ້ນໂຄ້ງເປີດ' ແຕ້ມບານປະຕູ ແລະເສັ້ນໂຄ້ງ. 'ບານປະຕູ, ເສັ້ນໂຄ້ງ ແລະເສັ້ນຊ່ອງເປີດ' ແຕ້ມເສັ້ນຊື່ຕະຫຼອດຊ່ອງເປີດປະຕູເພີ່ມອີກ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5763"/>
         <source>Swing only</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະເພາະບານປະຕູ ແລະເສັ້ນໂຄ້ງເປີດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5768"/>
         <source>Swing with opening line</source>
-        <translation type="unfinished"></translation>
+        <translation>ບານປະຕູ, ເສັ້ນໂຄ້ງ ແລະເສັ້ນຊ່ອງເປີດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5799"/>
