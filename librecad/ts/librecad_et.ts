@@ -41874,17 +41874,17 @@ See muudab rekursiivselt kõiki ploki enda elemente.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2567"/>
         <source>Relative Point Input Assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Suhtelise punkti sisestamise abiline</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2580"/>
         <source>Color for relative point input assistant popup background</source>
-        <translation type="unfinished"></translation>
+        <translation>Suhtelise punkti sisestamise abilise hüpikakna taustavärv</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2603"/>
         <source>Font size for relative point input assistant, in points</source>
-        <translation type="unfinished"></translation>
+        <translation>Suhtelise punkti sisestamise abilise kirjasuurus punktides</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2622"/>
@@ -41894,17 +41894,17 @@ See muudab rekursiivselt kõiki ploki enda elemente.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2625"/>
         <source>Remember last used coordinates mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Jäta meelde viimati kasutatud koordinaadirežiim</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2632"/>
         <source>Color for relative point input assistant font</source>
-        <translation type="unfinished"></translation>
+        <translation>Suhtelise punkti sisestamise abilise kirjavärv</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2702"/>
         <source>Font used by relative point input assistant popup</source>
-        <translation type="unfinished"></translation>
+        <translation>Suhtelise punkti sisestamise abilise hüpikakna font</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2709"/>
@@ -41914,12 +41914,12 @@ See muudab rekursiivselt kõiki ploki enda elemente.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2712"/>
         <source>Start in coordinates offset mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Alusta koordinaatide nihke režiimis</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2719"/>
         <source>Background:</source>
-        <translation type="unfinished"></translation>
+        <translation>Taust:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4928"/>
