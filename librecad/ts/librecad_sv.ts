@@ -1187,7 +1187,7 @@ avståndet mellan punkterna=%2 är större än diametern=%3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">Cannot undo: Början av historien nådde</translation>
+        <translation>Kan inte ångra: början av historiken har nåtts</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
@@ -1540,7 +1540,7 @@ avståndet mellan punkterna=%2 är större än diametern=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="621"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation>Cannot undo: Början av historien nådde</translation>
+        <translation>Kan inte ångra: början av historiken har nåtts</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="666"/>

@@ -1187,7 +1187,7 @@ noktalar arasındaki mesafe=%2 çap=%3 den daha büyük</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">Cannot undo: Tarihin başlangıcı ulaştı</translation>
+        <translation>Geri alınamıyor: geçmişin başlangıcına ulaşıldı</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
@@ -1540,7 +1540,7 @@ noktalar arasındaki mesafe=%2 çap=%3 den daha büyük</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="621"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation>Cannot undo: Tarihin başlangıcı ulaştı</translation>
+        <translation>Geri alınamıyor: geçmişin başlangıcına ulaşıldı</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="666"/>
