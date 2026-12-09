@@ -41749,7 +41749,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2499"/>
         <source>Defines how long the mouse should be over projected snap point until that point will be added to visual snap system as guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດເວລາທີ່ເມົາສ໌ຕ້ອງຢູ່ເທິງຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້ ກ່ອນທີ່ຈຸດນັ້ນຈະຖືກເພີ່ມເປັນຈຸດອ້າງອີງໃນລະບົບເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2521"/>
