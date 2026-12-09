@@ -7573,17 +7573,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>
         <source>Tablet</source>
-        <translation type="unfinished"></translation>
+        <translation>Ritplatta</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="101"/>
         <source>Trackpad</source>
-        <translation type="unfinished"></translation>
+        <translation>Styrplatta</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="102"/>
         <source>Touchscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>Pekskärm</translation>
     </message>
 </context>
 <context>
@@ -15715,7 +15715,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
         <source>Distance of intersection point from specified line snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>Avståndet från skärningspunkten till den angivna fästpunkten på linjen</translation>
     </message>
 </context>
 <context>
@@ -34393,7 +34393,7 @@ p, li { vitrymd: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
         <source>Count of ticks between edges of selected entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Antal markeringar mellan ändarna på det valda objektet</translation>
     </message>
 </context>
 <context>
@@ -50528,52 +50528,52 @@ Slut: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Invalid Input</source>
-        <translation type="unfinished"></translation>
+        <translation>Ogiltig inmatning</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Please enter a valid number.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ange ett giltigt tal.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot Vector Adjusted</source>
-        <translation type="unfinished"></translation>
+        <translation>Knutvektor justerad</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot vector size mismatch detected. Regenerated uniform knot vector.</source>
-        <translation type="unfinished"></translation>
+        <translation>Knutvektorns storlek stämmer inte. En jämn knutvektor har skapats på nytt.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Invalid Knot</source>
-        <translation type="unfinished"></translation>
+        <translation>Ogiltig knut</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Knot vector must be non-decreasing</source>
-        <translation type="unfinished"></translation>
+        <translation>Knutvektorn måste vara icke-avtagande</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Kan inte tas bort</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot remove control point: minimum number required.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontrollpunkten kan inte tas bort: ett minsta antal punkter krävs.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="411"/>
         <source>Add before</source>
-        <translation type="unfinished"></translation>
+        <translation>Lägg till före</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="414"/>
         <source>Add after</source>
-        <translation type="unfinished"></translation>
+        <translation>Lägg till efter</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="417"/>

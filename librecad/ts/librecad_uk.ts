@@ -7574,17 +7574,17 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>
         <source>Tablet</source>
-        <translation type="unfinished"></translation>
+        <translation>Графічний планшет</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="101"/>
         <source>Trackpad</source>
-        <translation type="unfinished"></translation>
+        <translation>Сенсорна панель</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="102"/>
         <source>Touchscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>Сенсорний екран</translation>
     </message>
 </context>
 <context>
@@ -15718,7 +15718,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
         <source>Distance of intersection point from specified line snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>Відстань від точки перетину до вказаної точки прив’язки на лінії</translation>
     </message>
 </context>
 <context>
@@ -34396,7 +34396,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
         <source>Count of ticks between edges of selected entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Кількість позначок між кінцями вибраного об’єкта</translation>
     </message>
 </context>
 <context>
@@ -50541,52 +50541,52 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Invalid Input</source>
-        <translation type="unfinished"></translation>
+        <translation>Неприпустиме введення</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Please enter a valid number.</source>
-        <translation type="unfinished"></translation>
+        <translation>Введіть допустиме число.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot Vector Adjusted</source>
-        <translation type="unfinished"></translation>
+        <translation>Вектор вузлів скориговано</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot vector size mismatch detected. Regenerated uniform knot vector.</source>
-        <translation type="unfinished"></translation>
+        <translation>Розмір вектора вузлів не відповідає потрібному. Рівномірний вектор вузлів створено повторно.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Invalid Knot</source>
-        <translation type="unfinished"></translation>
+        <translation>Неприпустимий вузол</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Knot vector must be non-decreasing</source>
-        <translation type="unfinished"></translation>
+        <translation>Вектор вузлів має бути неспадним</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Неможливо видалити</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot remove control point: minimum number required.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неможливо видалити контрольну точку: потрібна мінімальна кількість точок.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="411"/>
         <source>Add before</source>
-        <translation type="unfinished"></translation>
+        <translation>Додати перед</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="414"/>
         <source>Add after</source>
-        <translation type="unfinished"></translation>
+        <translation>Додати після</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="417"/>
