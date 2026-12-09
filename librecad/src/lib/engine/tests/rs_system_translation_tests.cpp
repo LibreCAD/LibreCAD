@@ -333,6 +333,28 @@ TEST_CASE("Regional catalogs override their base and missing messages fall back"
     REQUIRE(QFile::copy(translations + "librecad_es_ar.qm", directory.filePath("librecad_xy_ZZ.qm")));
     LC_SET_ONE("Paths", "Translations", directory.path());
 
+    const auto checkTranslatedLabels = [] {
+        struct Label { const char* context; const char* source; const char* expected; };
+        const Label labels[] = {
+            {"LC_ActionModifyCut", "At:", "En:"},
+            {"LC_CircleByArcOptionsWidget", "Pen:", "Pluma:"},
+            {"LC_DuplicateOptionsWidget", "Pen:", "Pluma:"},
+            {"LC_EntityMetaUIUtils", "Arc", "Arco"},
+            {"LC_MatchDescriptorArc", "Arc", "Arco"},
+            {"LC_MatchDescriptorDimBase", "Fit", "Ajuste"},
+            {"LC_MatchDescriptorText", "Fit", "Ajuste"},
+            {"LC_MenuFactoryGraphicView", "Arc", "Arco"},
+            {"LC_PolylineOptionsFiller", "Arc", "Arco"},
+            {"LC_PropertiesProviderDimBase", "Fit", "Ajuste"},
+            {"LC_PropertiesProviderText", "Fit", "Ajuste"},
+            {"LC_TextPropertiesEditingWidget", "Fit", "Ajustar"},
+        };
+        for (const auto& label : labels) {
+            INFO(label.context << ": " << label.source);
+            CHECK(QCoreApplication::translate(label.context, label.source) == QString::fromUtf8(label.expected));
+        }
+    };
+
     RS_SYSTEM->loadTranslation("xy_ZZ", "xy_ZZ");
     CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == QString::fromUtf8("Cuadro de grupo"));
     CHECK(QCoreApplication::translate("LC_ActionBlockInsert", "Not a valid expression") == QString::fromUtf8("No es una expresión válida"));
@@ -341,7 +363,13 @@ TEST_CASE("Regional catalogs override their base and missing messages fall back"
     // regional draft must remain available.
     CHECK(QCoreApplication::translate("LC_AlignOptionsFiller", "Top") == QString::fromUtf8("Superior"));
     CHECK(QCoreApplication::translate("LC_ActionBlockInsert", "Enter angle:") == QString::fromUtf8("Ingrese el ángulo:"));
+    checkTranslatedLabels();
     CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "snapgrid");
+
+    // Mexican Spanish also inherits finished base text in these contexts.
+    REQUIRE(QFile::copy(translations + "librecad_es_mx.qm", directory.filePath("librecad_xy_MX.qm")));
+    RS_SYSTEM->loadTranslation("xy_MX", "xy_MX");
+    checkTranslatedLabels();
 
     RS_SYSTEM->loadTranslation("xy", "xy");
     CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == "Caja de grupo");
