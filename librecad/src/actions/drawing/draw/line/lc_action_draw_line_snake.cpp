@@ -744,7 +744,7 @@ void LC_ActionDrawLineSnake::close() {
         }
     }
     else {
-        commandMessage("Cannot close sequence of lines: Not enough entities defined yet, or already closed.");
+        commandMessage(tr("Cannot close sequence of lines: Not enough entities defined yet, or already closed."));
     }
 }
 

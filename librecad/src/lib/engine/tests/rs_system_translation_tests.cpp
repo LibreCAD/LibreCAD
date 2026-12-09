@@ -38,6 +38,9 @@
 #include <QTemporaryDir>
 
 #include "lc_actiontestsupport.h"
+#include "lc_graphicviewport.h"
+#include "rs_dialogfactory.h"
+#include "rs_dialogfactoryinterface.h"
 #include "comboboxoption.h"
 #include "lc_propertieseditingwidget_spline.h"
 #include "rs_spline.h"
@@ -128,6 +131,42 @@ TEST_CASE("Unexpected spline errors retain details in a translated warning", "[t
     REQUIRE(QMetaObject::invokeMethod(&widget, "onClosedToggled", Q_ARG(bool, true)));
     CHECK(displayed == QStringLiteral("localized spline error"));
     CHECK(details == QStringLiteral("unexpected <node> & detail"));
+}
+
+TEST_CASE("Out-of-range zoom reports a translated diagnostic", "[translation][viewport]") {
+    REQUIRE(lc::test::application() != nullptr);
+    class ZoomTranslator final : public QTranslator {
+    public:
+        bool isEmpty() const override { return false; }
+        QString translate(const char* context, const char* source, const char*, int) const override {
+            if (qstrcmp(context, "LC_GraphicViewport") == 0 &&
+                qstrcmp(source, "Requested zooming factor out of range. Zooming not changed") == 0) {
+                return QStringLiteral("localized zoom error");
+            }
+            return {};
+        }
+    } translator;
+    REQUIRE(QCoreApplication::installTranslator(&translator));
+    struct RemoveTranslator {
+        QTranslator* translator;
+        ~RemoveTranslator() { QCoreApplication::removeTranslator(translator); }
+    } cleanup{&translator};
+    class MessageFactory final : public RS_DialogFactoryInterface {
+    public:
+        QString message;
+        void commandMessage(const QString& text) override { message = text; }
+    } factory;
+    struct FactoryGuard {
+        RS_DialogFactoryInterface* previous = RS_DialogFactory::instance()->getFactoryObject();
+        explicit FactoryGuard(RS_DialogFactoryInterface* factory) { RS_DialogFactory::instance()->setFactoryObject(factory); }
+        ~FactoryGuard() { RS_DialogFactory::instance()->setFactoryObject(previous); }
+    } guard{&factory};
+    LC_GraphicViewport viewport;
+    viewport.setSize(800, 600);
+    const RS_Vector factor = viewport.getFactor();
+    viewport.zoomWindow(RS_Vector(2000., 0.), RS_Vector(2000.001, 0.00075));
+    CHECK(factory.message == QStringLiteral("localized zoom error"));
+    CHECK(viewport.getFactor().x == factor.x);
 }
 
 TEST_CASE("Regional locales fall back to their base language", "[translation]") {
