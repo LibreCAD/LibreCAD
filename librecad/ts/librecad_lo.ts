@@ -16038,7 +16038,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="83"/>
         <source>Select to modify attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອແກ້ໄຂຄຸນສົມບັດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="83"/>
@@ -16064,82 +16064,82 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="86"/>
         <source>Select entities to order</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບເພື່ອຈັດລຳດັບ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="89"/>
         <source>Select to delete</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອລຶບ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="92"/>
         <source>Select to delete immediately</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອລຶບທັນທີ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="95"/>
         <source>Select to move</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອຍ້າຍ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="98"/>
         <source>Select to copy</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອຄັດລອກ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="101"/>
         <source>Select to cut</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອຕັດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="104"/>
         <source>Select to revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອກັບທິດທາງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="107"/>
         <source>Select to rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອໝູນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="110"/>
         <source>Select to scale</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອປັບມາດຕາສ່ວນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="113"/>
         <source>Select to mirror</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອສະທ້ອນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="116"/>
         <source>Select to move and rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອຍ້າຍ ແລະ ໝູນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="119"/>
         <source>Select to create offset</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອສ້າງອອບເຊັດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="122"/>
         <source>Select for two axis rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອໝູນຮອບສອງແກນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="125"/>
         <source>Select to explode text</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອແຍກຂໍ້ຄວາມ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="128"/>
         <source>Select to explode block</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອແຍກບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="131"/>
         <source>Select to create block</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກເພື່ອສ້າງບລັອກ</translation>
     </message>
 </context>
 <context>
