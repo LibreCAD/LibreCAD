@@ -37,6 +37,7 @@ public:
     void reject() override;
 public slots:
     void chooseStyleSheet();
+    void onBundledThemeSelected(int index);
     void accept() override;
     void applyIconColors();
     void onpbMainClicked();

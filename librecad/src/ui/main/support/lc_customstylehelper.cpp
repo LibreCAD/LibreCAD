@@ -22,10 +22,12 @@
 #include "lc_customstylehelper.h"
 
 #include <QApplication>
+#include <QDir>
 #include <QFile>
 #include <QStyleFactory>
 
 #include "rs_settings.h"
+#include "rs_system.h"
 
 void LC_CustomStyleHelper::loadFromSettings() {
     LC_GROUP("Widgets");
@@ -44,8 +46,12 @@ void LC_CustomStyleHelper::loadFromSettings() {
 }
 
 bool LC_CustomStyleHelper::loadStyleSheet(const QString& path) {
-    if (!path.isEmpty() && QFile::exists(path)) {
-        QFile file(path);
+    QString resolvedPath = path;
+    if (!resolvedPath.isEmpty() && !QFile::exists(resolvedPath)) {
+        resolvedPath = resolveBundledPath(path);
+    }
+    if (!resolvedPath.isEmpty() && QFile::exists(resolvedPath)) {
+        QFile file(resolvedPath);
         if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
             qApp->setStyleSheet(QString::fromLatin1(file.readAll()));
             m_styleSheetPath = path;
@@ -57,6 +63,36 @@ bool LC_CustomStyleHelper::loadStyleSheet(const QString& path) {
         m_styleSheetPath = path;
     }
     return false;
+}
+
+QStringList LC_CustomStyleHelper::getBundledStyleSheets() const {
+    QStringList result;
+    const QStringList dirs = RS_System::instance()->getDirectoryList("stylesheets");
+    for (const auto& dir : dirs) {
+        const QDir d(dir);
+        if (d.exists()) {
+            const auto entries = d.entryList({"*.qss"}, QDir::Files, QDir::Name);
+            for (const auto& entry : entries) {
+                const QString name = QFileInfo(entry).completeBaseName();
+                if (!result.contains(name)) {
+                    result.append(name);
+                }
+            }
+        }
+    }
+    return result;
+}
+
+QString LC_CustomStyleHelper::resolveBundledPath(const QString& name) const {
+    const QString fileName = name.endsWith(".qss") ? name : name + ".qss";
+    const QStringList dirs = RS_System::instance()->getDirectoryList("stylesheets");
+    for (const auto& dir : dirs) {
+        const QString fullPath = dir + "/" + fileName;
+        if (QFile::exists(fullPath)) {
+            return fullPath;
+        }
+    }
+    return {};
 }
 
 void LC_CustomStyleHelper::reloadStyleSheet() {

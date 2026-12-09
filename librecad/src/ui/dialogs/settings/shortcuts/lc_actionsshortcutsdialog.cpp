@@ -98,8 +98,8 @@ void LC_ActionsShortcutsDialog::initTreeView() const {
     treeView->setSelectionMode(QAbstractItemView::SingleSelection);
 
 #ifndef DONT_FORCE_WIDGETS_CSS
-    treeView->setStyleSheet("QTreeView {" "    background-color: white;" "    outline: none;" // removes ugly dotted focus rectangle
-        "}" "QScrollBar { background: transparent; }");
+    treeView->setStyleSheet("QTreeView { outline: none; }"
+        "QScrollBar { background: transparent; }");
 #endif
 
     treeView->expandAll();

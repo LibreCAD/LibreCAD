@@ -2545,7 +2545,7 @@ install(FILES ${QM_FILES}
     DESTINATION "${LIBRECAD_DATA_INSTALL_DIR}/qm" COMPONENT Resources
 )
 
-foreach(resource_dir fonts patterns library)
+foreach(resource_dir fonts patterns library stylesheets styling)
     install(DIRECTORY "librecad/support/${resource_dir}/"
         DESTINATION "${LIBRECAD_DATA_INSTALL_DIR}/${resource_dir}" COMPONENT Resources)
 endforeach()

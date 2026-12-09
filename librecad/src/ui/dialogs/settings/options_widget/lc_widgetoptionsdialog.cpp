@@ -25,7 +25,10 @@
 #include "lc_widgetoptionsdialog.h"
 
 #include <QColorDialog>
+#include <QComboBox>
 #include <QFileDialog>
+#include <QGridLayout>
+#include <QLabel>
 #include <QMessageBox>
 #include <QPixmapCache>
 #include <QStatusBar>
@@ -41,6 +44,24 @@ LC_WidgetOptionsDialog::LC_WidgetOptionsDialog(QWidget* parent)
     : LC_Dialog(parent, "WidgetOptions"){
     setupUi(this);
     connect(stylesheet_button, &QToolButton::clicked, this, &LC_WidgetOptionsDialog::chooseStyleSheet);
+
+    const auto& appWindow = QC_ApplicationWindow::getAppWindow();
+    QStringList bundled = appWindow->getBundledStyleSheets();
+    if (!bundled.isEmpty()) {
+        auto* bundledLabel = new QLabel(tr("Bundled Theme"), this);
+        auto* bundledCombo = new QComboBox(this);
+        bundledCombo->addItem(tr("(none)"));
+        bundledCombo->addItems(bundled);
+        auto* stylingLayout = qobject_cast<QGridLayout*>(
+            stylesheet_checkbox->parentWidget()->layout());
+        if (stylingLayout) {
+            int nextRow = stylingLayout->rowCount();
+            stylingLayout->addWidget(bundledLabel, nextRow, 0);
+            stylingLayout->addWidget(bundledCombo, nextRow, 1);
+        }
+        connect(bundledCombo, QOverload<int>::of(&QComboBox::currentIndexChanged),
+                this, &LC_WidgetOptionsDialog::onBundledThemeSelected);
+    }
 
     connect(pbMain, &QToolButton::clicked, this, &LC_WidgetOptionsDialog::onpbMainClicked);
     connect(pbAccent, &QToolButton::clicked, this, &LC_WidgetOptionsDialog::onpbAccentClicked);
@@ -462,8 +483,19 @@ void LC_WidgetOptionsDialog::applyIconColors(){
     QApplication::processEvents();
 }
 
+void LC_WidgetOptionsDialog::onBundledThemeSelected(int index) {
+    if (index <= 0) {
+        return;
+    }
+    auto* combo = qobject_cast<QComboBox*>(sender());
+    if (!combo) return;
+    const QString name = combo->currentText();
+    stylesheet_field->setText(name + ".qss");
+    stylesheet_checkbox->setChecked(true);
+}
+
 void LC_WidgetOptionsDialog::chooseStyleSheet(){
-    const QString path = QFileDialog::getOpenFileName(this);
+    const QString path = QFileDialog::getOpenFileName(this, tr("Select Style Sheet"), QString(), tr("Qt Style Sheets (*.qss);;All Files (*)"));
     if (!path.isEmpty()){
         stylesheet_field->setText(QDir::toNativeSeparators(path));
         stylesheet_checkbox->setChecked(true);
