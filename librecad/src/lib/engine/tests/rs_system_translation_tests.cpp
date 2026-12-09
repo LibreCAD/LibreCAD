@@ -24,17 +24,57 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QApplication>
 #include <QCoreApplication>
 #include <QComboBox>
 #include <QFile>
 #include <QPushButton>
+#include <QMessageBox>
+#include <QTimer>
+#include <QTranslator>
 #include <QSettings>
 #include <QTemporaryDir>
 
 #include "lc_actiontestsupport.h"
 #include "comboboxoption.h"
+#include "lc_propertieseditingwidget_spline.h"
+#include "rs_spline.h"
 #include "rs_settings.h"
 #include "rs_system.h"
+
+TEST_CASE("Spline degree errors use the translated message", "[translation][spline]") {
+    REQUIRE(lc::test::application() != nullptr);
+    class TestTranslator final : public QTranslator {
+    public:
+        bool isEmpty() const override { return false; }
+        QString translate(const char* context, const char* source, const char*, int) const override {
+            if (qstrcmp(context, "LC_PropertiesEditingWidgetSpline") == 0 &&
+                qstrcmp(source, "Degree must be 1-3") == 0) {
+                return QStringLiteral("localized spline degree");
+            }
+            return {};
+        }
+    } translator;
+    REQUIRE(QCoreApplication::installTranslator(&translator));
+    struct RemoveTranslator {
+        QTranslator* translator;
+        ~RemoveTranslator() { QCoreApplication::removeTranslator(translator); }
+    } cleanup{&translator};
+
+    RS_Spline spline(nullptr, RS_SplineData(3, false));
+    LC_PropertiesEditingWidgetSpline widget;
+    widget.setEntity(&spline);
+    QString displayed;
+    QTimer::singleShot(0, [&displayed] {
+        if (auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) {
+            displayed = box->text();
+            box->accept();
+        }
+    });
+    REQUIRE(QMetaObject::invokeMethod(&widget, "onDegreeIndexChanged", Q_ARG(int, -1)));
+    CHECK(displayed == QStringLiteral("localized spline degree"));
+    CHECK(spline.getDegree() == 3);
+}
 
 TEST_CASE("Regional locales fall back to their base language", "[translation]") {
     CHECK(RS_System::translationLocaleFallbacks("es_AR") == (QStringList{"es", "es_AR"}));
