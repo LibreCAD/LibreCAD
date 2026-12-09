@@ -50534,7 +50534,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Knot vector must be non-decreasing</source>
-        <translation>नॉट सदिश के मान घटते क्रम में नहीं होने चाहिए</translation>
+        <translation>नॉट सदिश के मान घटने नहीं चाहिए</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>

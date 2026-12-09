@@ -7561,7 +7561,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="99"/>
         <source>Mouse</source>
-        <translation type="unfinished"></translation>
+        <translation>მაუსი</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>

@@ -7546,7 +7546,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="99"/>
         <source>Mouse</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਊਸ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>
@@ -11771,12 +11771,12 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_new_widget.cpp" line="38"/>
         <source>New Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>ਨਵਾਂ ਮੀਨੂ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/creators/lc_dlg_new_widget.cpp" line="44"/>
         <source>New Toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>ਨਵੀਂ ਟੂਲਬਾਰ</translation>
     </message>
 </context>
 <context>
@@ -50523,7 +50523,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="417"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਿਟਾਓ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>

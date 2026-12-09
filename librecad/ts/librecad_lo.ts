@@ -1547,7 +1547,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
         <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດປິດລຳດັບເສັ້ນໄດ້: ຍັງບໍ່ມີອົງປະກອບພຽງພໍ ຫຼື ລຳດັບຖືກປິດແລ້ວ.</translation>
     </message>
 </context>
 <context>
@@ -4928,12 +4928,12 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
         <source>Second reference point is too close to the first one</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດອ້າງອີງທີສອງຢູ່ໃກ້ຈຸດທຳອິດເກີນໄປ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
         <source>Second target point is too close to the first one</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດເປົ້າໝາຍທີສອງຢູ່ໃກ້ຈຸດທຳອິດເກີນໄປ</translation>
     </message>
 </context>
 <context>
@@ -7121,7 +7121,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp" line="409"/>
         <source>Confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>ການຢືນຢັນ</translation>
     </message>
 </context>
 <context>
@@ -7560,22 +7560,22 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="99"/>
         <source>Mouse</source>
-        <translation type="unfinished"></translation>
+        <translation>ເມົາສ໌</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>
         <source>Tablet</source>
-        <translation type="unfinished"></translation>
+        <translation>ແທັບເລັດສຳລັບວາດຮູບ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="101"/>
         <source>Trackpad</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຜ່ນຮອງສຳຜັດ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="102"/>
         <source>Touchscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>ໜ້າຈໍສຳຜັດ</translation>
     </message>
 </context>
 <context>
@@ -12210,7 +12210,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="171"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ຜິດພາດ</translation>
     </message>
 </context>
 <context>
@@ -15705,7 +15705,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
         <source>Distance of intersection point from specified line snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງຈາກຈຸດຕັດເຖິງຈຸດເກາະຈັບທີ່ກຳນົດເທິງເສັ້ນ</translation>
     </message>
 </context>
 <context>
@@ -34347,7 +34347,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
         <source>Count of ticks between edges of selected entity</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຳນວນຂີດໝາຍລະຫວ່າງປາຍຂອງອົງປະກອບທີ່ເລືອກ</translation>
     </message>
 </context>
 <context>
@@ -50448,57 +50448,57 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="123"/>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ຜິດພາດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Invalid Input</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ມູນປ້ອນບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Please enter a valid number.</source>
-        <translation type="unfinished"></translation>
+        <translation>ກະລຸນາປ້ອນຕົວເລກທີ່ຖືກຕ້ອງ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot Vector Adjusted</source>
-        <translation type="unfinished"></translation>
+        <translation>ປັບ Knot Vector ແລ້ວ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot vector size mismatch detected. Regenerated uniform knot vector.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດຂອງ Knot Vector ບໍ່ກົງກັນ. ໄດ້ສ້າງ Knot Vector ແບບສະໝ່ຳສະເໝີຂຶ້ນໃໝ່.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Invalid Knot</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄ່າ Knot ບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Knot vector must be non-decreasing</source>
-        <translation type="unfinished"></translation>
+        <translation>Knot Vector ຕ້ອງເປັນລຳດັບທີ່ບໍ່ຫຼຸດລົງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດລຶບໄດ້</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot remove control point: minimum number required.</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດລຶບຈຸດຄວບຄຸມໄດ້: ຕ້ອງມີຈຳນວນຈຸດຂັ້ນຕ່ຳ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="411"/>
         <source>Add before</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມກ່ອນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="414"/>
         <source>Add after</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມຫຼັງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="417"/>
@@ -50508,12 +50508,12 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
         <source>Degree must be 1-3</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະດັບຂອງເສັ້ນໂຄ້ງສະປຼາຍຕ້ອງຢູ່ລະຫວ່າງ 1 ແລະ 3.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
         <source>The spline operation could not be completed.</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດດຳເນີນການກັບເສັ້ນໂຄ້ງສະປຼາຍໃຫ້ສຳເລັດໄດ້.</translation>
     </message>
 </context>
 <context>
@@ -50534,7 +50534,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
         <source>Expression Syntax Error</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ຜິດພາດໄວຍາກອນຂອງນິພົດ</translation>
     </message>
 </context>
 <context>
@@ -50542,7 +50542,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
         <source>Requested zooming factor out of range. Zooming not changed</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົວຄູນການຊູມທີ່ຮ້ອງຂໍຢູ່ນອກຂອບເຂດ. ການຊູມບໍ່ໄດ້ປ່ຽນ</translation>
     </message>
 </context>
 </TS>
