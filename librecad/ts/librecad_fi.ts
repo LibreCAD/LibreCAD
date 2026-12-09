@@ -41403,7 +41403,7 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
         <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
-        <translation type="unfinished"></translation>
+        <translation>Merkitsee piirustuksen näkyvän alueen ulkopuolelle ulottuvan alueen vierityspalkkeihin ja näyttää alueet sekä piirustuksen etäisyyden palkin työkaluvihjeessä, jotta piirustus löytyy kauas siirretyn näkymän jälkeen.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
@@ -41413,12 +41413,12 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="376"/>
         <source>Overlay selection box boundary line type (normal mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>Päälle piirrettävän valintakehyksen reunaviivan tyyppi (normaali tila)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="383"/>
         <source>Inverted Line Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>Käänteisen tilan viivatyyppi:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="434"/>
@@ -41428,7 +41428,7 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="504"/>
         <source>Overlay selection box boundary line type (inverted mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>Päälle piirrettävän valintakehyksen reunaviivan tyyppi (käänteinen tila)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1801"/>
@@ -41438,12 +41438,12 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2031"/>
         <source>If selected and &quot;Snap to Grid&quot; is active, snapping will be performed to closest intersection of angle ray and grid lines. Otherwirse, angle step will be 90 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kun tämä asetus on valittu ja ”Tartunta ruudukkoon” on käytössä, tartunta tapahtuu kulmasäteen ja ruudukon viivojen lähimpään leikkauspisteeseen. Muuten kulma-askel on 90 astetta.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2034"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
-        <translation type="unfinished"></translation>
+        <translation> Tartunta ruudukon viivoihin, kun ”Tartunta ruudukkoon” on käytössä</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
@@ -41483,7 +41483,7 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2064"/>
         <source>&lt;p&gt;If selected, guiding entites that are far from the mouse cursor point and are not within snap range - and therefore will not be snapped will be also shown. That may provide better overview for all possible snap points, yet in some cases may visualy overcrowd the snap by guiding entities. &lt;br/&gt;Otherwise, only guiding entities that are within snap range and thus may be snapped will be visible. &lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Kun tämä asetus on valittu, myös osoittimesta kaukana ja tartunta-alueen ulkopuolella olevat apukohteet näytetään, vaikka niihin ei voi tarttua. Tämä voi auttaa kaikkien mahdollisten tartuntapisteiden hahmottamisessa, mutta joskus apukohteet voivat tehdä näkymästä sekavan. &lt;br/&gt;Muuten näytetään vain tartunta-alueella olevat apukohteet, joihin voi tarttua.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
@@ -41608,7 +41608,7 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2366"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visual snap solution will be cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;CTRL+Middle Mouse Button&lt;/span&gt; click. &lt;br/&gt;If selected, visual snap solution may be also cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;Right Mouse Button&lt;/span&gt; click. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visuaalisen tartunnan ratkaisu tyhjennetään napsauttamalla &lt;span style=" font-weight:700;"&gt;Ctrl + hiiren keskipainike&lt;/span&gt;. &lt;br/&gt;Jos tämä asetus on valittu, ratkaisun voi tyhjentää myös napsauttamalla &lt;span style=" font-weight:700;"&gt;hiiren oikeaa painiketta&lt;/span&gt;. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2369"/>
@@ -41628,7 +41628,7 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2386"/>
         <source>If selected, points will be added manually as guiding points if cursor is over them and CTRL key is pressed. Otherwise - they will be added by placing cursor over only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kun tämä asetus on valittu, pisteitä lisätään apupisteiksi viemällä osoitin niiden päälle ja painamalla Ctrl-näppäintä. Muuten pelkkä osoittimen vieminen pisteen päälle riittää.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2392"/>
@@ -41648,7 +41648,7 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2415"/>
         <source>Defines how many milliseconds mouse should be over snap point until that point will be added as guiding point to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>Määrittää millisekunteina ajan, jonka osoittimen on oltava tartuntapisteen päällä ennen kuin piste lisätään visuaalisen tartunnan apupisteeksi.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2418"/>
@@ -41660,7 +41660,7 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2437"/>
         <source>Defines how long the mouse should be over projected snap point until that point will be added to visual snap system as guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>Määrittää ajan, jonka osoittimen on oltava projisoidun tartuntapisteen päällä ennen kuin piste lisätään visuaalisen tartunnan apupisteeksi.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2459"/>
@@ -41685,42 +41685,42 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2504"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also consider rays from guiding points with step, similar to angle snap. &lt;/p&gt;&lt;p&gt;Otherwise, only vertical and horizontal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kun tämä asetus on valittu, visuaalinen tartunta huomioi myös apupisteistä lähtevät säteet kulma-askelein kulmatartunnan tapaan.&lt;/p&gt;&lt;p&gt;Muuten kärkipisteille huomioidaan vain pysty- ja vaakasuuntaiset säteet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2507"/>
         <source>Step rays for guiding points</source>
-        <translation type="unfinished"></translation>
+        <translation>Apupisteiden kulma-askelsäteet</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2514"/>
         <source>If selected, guiding circles for distances between guiding points will be included into visual snap. Otherwise, they will be ignored. </source>
-        <translation type="unfinished"></translation>
+        <translation>Kun tämä asetus on valittu, apupisteiden välisten etäisyyksien apuympyrät sisällytetään visuaaliseen tartuntaan. Muuten ne ohitetaan.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2517"/>
         <source>Dynamic distance circles for points</source>
-        <translation type="unfinished"></translation>
+        <translation>Pisteiden dynaamiset etäisyysympyrät</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2524"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also create guiding rays for enpoints of lines from the document,  added into visual snap with step, similar to angle snap yet which is related to the line&apos;s own angle. &lt;/p&gt;&lt;p&gt;Otherwise, only tangential and normal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kun tämä asetus on valittu, visuaalinen tartunta luo myös apusäteitä asiakirjan visuaaliseen tartuntaan lisättyjen viivojen päätepisteistä kulma-askelein, jotka suhteutetaan kunkin viivan omaan kulmaan.&lt;/p&gt;&lt;p&gt;Muuten kärkipisteille huomioidaan vain tangentiaaliset ja normaalisuuntaiset säteet.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2527"/>
         <source>Relative step rays for lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Viivojen suhteelliset kulma-askelsäteet</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2534"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, and both &amp;quot;Snap to Distance&amp;quot; and &amp;quot;Snap To Center&amp;quot; snap modes are enabled, tangential guiding rays will be created between distance circles that are created for guiding points. &lt;/p&gt;&lt;p&gt;Otherwise, tangential will not be created. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kun tämä asetus on valittu ja sekä ”Etäisyystartunta” että ”Tartunta keskipisteeseen” ovat käytössä, apupisteiden etäisyysympyröiden välille luodaan tangentiaalisia apusäteitä.&lt;/p&gt;&lt;p&gt;Muuten tangentiaalisia säteitä ei luoda.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2537"/>
         <source>Tangential rays for distance circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Etäisyysympyröiden tangentiaaliset säteet</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2567"/>
@@ -41740,7 +41740,7 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2622"/>
         <source>&lt;p&gt;If checked, used coordinates entering mode will be saved and on next invocation the assistant will prompt entering coordinates in that mode. &lt;/p&gt;&lt;p&gt;Otherwise, explicitly specified mode will be used on next invocation.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Kun tämä asetus on valittu, käytetty koordinaattien syöttötapa tallennetaan ja avustaja pyytää seuraavalla käyttökerralla koordinaatit samassa tilassa.&lt;/p&gt;&lt;p&gt;Muuten seuraavalla käyttökerralla käytetään erikseen määritettyä tilaa.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2625"/>
@@ -41760,7 +41760,7 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2709"/>
         <source>&lt;p&gt;If selected, on invocation the assistant will be in relative coordinates (offset) mode. &lt;br/&gt;Otherwise, it will prompt to enter absolute coordinates.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Kun tämä asetus on valittu, avustaja käyttää käynnistyessään suhteellisia koordinaatteja (siirtymää). &lt;br/&gt;Muuten se pyytää absoluuttiset koordinaatit.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2712"/>
@@ -41795,47 +41795,47 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
         <source>If selected, mouse up will finish ad-hock moving operations (so just one click is need). Otherwise, first click initiates move, and second one completes it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kun tämä asetus on valittu, hiiren painikkeen vapauttaminen päättää tilapäisen siirron, joten yksi napsautus riittää. Muuten ensimmäinen napsautus aloittaa siirron ja toinen päättää sen.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Finish ad-hock moving of entities or ref points by mouse up</source>
-        <translation type="unfinished"></translation>
+        <translation>Päätä kohteiden tai viitepisteiden tilapäinen siirto hiiren painike vapauttamalla</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5121"/>
         <source>If selected, entities selection window is defined with pressed left mouse button. Otherwirse, 2 mouse clicks are used for corners (LibreCAD classic)</source>
-        <translation type="unfinished"></translation>
+        <translation>Kun tämä asetus on valittu, kohteiden valinta-alue määritetään pitämällä hiiren vasenta painiketta painettuna. Muuten kulmat määritetään kahdella napsautuksella (LibreCADin perinteinen tapa).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5124"/>
         <source>Select objects in window with pressed mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>Valitse alueen kohteet pitämällä hiiren painiketta painettuna</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5537"/>
         <source>Command line commands informer</source>
-        <translation type="unfinished"></translation>
+        <translation>Komentorivin komentojen ilmoitukset</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5543"/>
         <source>If enabled, command aliases will be shown next to menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>Kun tämä asetus on käytössä, komentojen vaihtoehtoiset nimet näytetään valikkokohtien vieressä.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5546"/>
         <source>Show commands in menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>Näytä komennot valikkokohdissa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5553"/>
         <source>If selected, invocation of actions with commands via UI will lead to displaying command in Cmd widget.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kun tämä asetus on valittu, komentoon liittyvän toiminnon käynnistäminen käyttöliittymästä näyttää komennon komentopaneelissa.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5556"/>
         <source>Promote command in Cmd widget</source>
-        <translation type="unfinished"></translation>
+        <translation>Näytä komento komentopaneelissa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
@@ -41905,7 +41905,7 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5573"/>
         <source>CAD Tools </source>
-        <translation type="unfinished"></translation>
+        <translation>CAD-työkalut </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5579"/>
@@ -41915,17 +41915,17 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5599"/>
         <source>If this option is selected, all tools will be shown in one group, so the screen space is used more efficiently.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kun tämä asetus on valittu, kaikki työkalut näytetään yhdessä ryhmässä, jotta näyttötila käytetään tehokkaammin.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5605"/>
         <source>Show all tools in one widget</source>
-        <translation type="unfinished"></translation>
+        <translation>Näytä kaikki työkalut yhdessä paneelissa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5779"/>
         <source>UI</source>
-        <translation type="unfinished"></translation>
+        <translation>Käyttöliittymä</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5808"/>
@@ -41940,12 +41940,12 @@ Tämä muuttaa rekursiivisesti kaikkia itse lohkon kohteita.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5828"/>
         <source>If enabled, main window title string will also include application&apos;s version string.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kun tämä asetus on käytössä, myös sovelluksen versio näytetään pääikkunan otsikossa.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5831"/>
         <source>Show version in main window title</source>
-        <translation type="unfinished"></translation>
+        <translation>Näytä versio pääikkunan otsikossa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5880"/>
