@@ -1,0 +1,114 @@
+{
+    "name": "Dark",
+    "settings": [
+        {
+            "colorSvgString": "#cccccc",
+            "colorType": "main",
+            "iconMode": "any",
+            "iconState": "any"
+        },
+        {
+            "colorSvgString": "#4ec9b0",
+            "colorType": "accent",
+            "iconMode": "any",
+            "iconState": "any"
+        },
+        {
+            "colorSvgString": "#1e1e1e",
+            "colorType": "background",
+            "iconMode": "any",
+            "iconState": "any"
+        },
+        {
+            "colorSvgString": "#569cd6",
+            "colorType": "main",
+            "iconMode": "active",
+            "iconState": "on"
+        },
+        {
+            "colorSvgString": "#4ed057",
+            "colorType": "accent",
+            "iconMode": "active",
+            "iconState": "on"
+        },
+        {
+            "colorSvgString": "#f44747",
+            "colorType": "main",
+            "iconMode": "active",
+            "iconState": "off"
+        },
+        {
+            "colorSvgString": "#4ec9b0",
+            "colorType": "accent",
+            "iconMode": "active",
+            "iconState": "off"
+        },
+        {
+            "colorSvgString": "#f44747",
+            "colorType": "main",
+            "iconMode": "normal",
+            "iconState": "on"
+        },
+        {
+            "colorSvgString": "#569cd6",
+            "colorType": "accent",
+            "iconMode": "normal",
+            "iconState": "on"
+        },
+        {
+            "colorSvgString": "#dcdcaa",
+            "colorType": "main",
+            "iconMode": "selected",
+            "iconState": "on"
+        },
+        {
+            "colorSvgString": "#c586c0",
+            "colorType": "accent",
+            "iconMode": "selected",
+            "iconState": "on"
+        },
+        {
+            "colorSvgString": "#dcdcaa",
+            "colorType": "accent",
+            "iconMode": "selected",
+            "iconState": "off"
+        },
+        {
+            "colorSvgString": "#555555",
+            "colorType": "main",
+            "iconMode": "disabled",
+            "iconState": "on"
+        },
+        {
+            "colorSvgString": "#3a3a3a",
+            "colorType": "accent",
+            "iconMode": "disabled",
+            "iconState": "on"
+        },
+        {
+            "colorSvgString": "#252526",
+            "colorType": "background",
+            "iconMode": "disabled",
+            "iconState": "on"
+        },
+        {
+            "colorSvgString": "#555555",
+            "colorType": "main",
+            "iconMode": "disabled",
+            "iconState": "off"
+        },
+        {
+            "colorSvgString": "#3a3a3a",
+            "colorType": "accent",
+            "iconMode": "disabled",
+            "iconState": "off"
+        },
+        {
+            "colorSvgString": "#252526",
+            "colorType": "background",
+            "iconMode": "disabled",
+            "iconState": "off"
+        }
+    ],
+    "type": "LibreCAD Icons Style"
+}
