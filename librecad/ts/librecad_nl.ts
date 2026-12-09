@@ -41712,17 +41712,17 @@ Dit wijzigt recursief alle entiteiten van het Blok zelf.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>
         <source>Size of marker for projected snap point (like intersection), in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Grootte in pixels van de markering voor een mogelijk snappunt (zoals een snijpunt)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2275"/>
         <source>Highlighted point size</source>
-        <translation type="unfinished"></translation>
+        <translation>Grootte van gemarkeerd punt</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2282"/>
         <source>Size of marker used to draw guiding point that is added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>Grootte van de markering voor een hulppunt dat aan visuele snap is toegevoegd</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2295"/>
@@ -41737,7 +41737,7 @@ Dit wijzigt recursief alle entiteiten van het Blok zelf.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2309"/>
         <source>Size of marker for visual snap guiding points, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Grootte in pixels van de markering voor hulppunten van visuele snap</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2328"/>
@@ -41767,17 +41767,17 @@ Dit wijzigt recursief alle entiteiten van het Blok zelf.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2369"/>
         <source>Allow clearing visual snap solution by Right mouse button click</source>
-        <translation type="unfinished"></translation>
+        <translation>Wissen van de visuele snapoplossing met de rechtermuisknop toestaan</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2376"/>
         <source>If selected, guiding entities will be added for last snapped point only. </source>
-        <translation type="unfinished"></translation>
+        <translation>Indien geselecteerd worden alleen voor het laatst gesnapte punt hulpentiteiten toegevoegd.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2379"/>
         <source>Only add guides for last</source>
-        <translation type="unfinished"></translation>
+        <translation>Alleen voor het laatste punt hulpentiteiten toevoegen</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2386"/>
@@ -41787,7 +41787,7 @@ Dit wijzigt recursief alle entiteiten van het Blok zelf.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2392"/>
         <source>Manual adding points with CTRL key</source>
-        <translation type="unfinished"></translation>
+        <translation>Punten handmatig toevoegen met de Ctrl-toets</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2402"/>
@@ -41797,7 +41797,7 @@ Dit wijzigt recursief alle entiteiten van het Blok zelf.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2408"/>
         <source>Point adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertraging bij toevoegen of verwijderen van een punt</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2415"/>
@@ -41819,17 +41819,17 @@ Dit wijzigt recursief alle entiteiten van het Blok zelf.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2459"/>
         <source>Projected point adding delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertraging bij toevoegen van een mogelijk snappunt</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2466"/>
         <source>Entity adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertraging bij toevoegen of verwijderen van een entiteit</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2473"/>
         <source>Defines how long the mouse should be over document entity until that entity will be added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>Tijd dat de aanwijzer boven een documententiteit moet blijven voordat deze aan visuele snap wordt toegevoegd</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2498"/>
