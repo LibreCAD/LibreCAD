@@ -41652,7 +41652,7 @@ Dette ændrer rekursivt alle objekter i selve blokken.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
         <source>Projected snap</source>
-        <translation>Projiceret snappunkt</translation>
+        <translation>Muligt snappunkt</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
@@ -41707,7 +41707,7 @@ Dette ændrer rekursivt alle objekter i selve blokken.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
         <source>Projected snap point size</source>
-        <translation>Størrelse på projiceret snappunkt</translation>
+        <translation>Størrelse på muligt snappunkt</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>

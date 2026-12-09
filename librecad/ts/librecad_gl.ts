@@ -41646,7 +41646,7 @@ Isto modifica continuamente todas as entidades do Bloque.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
         <source>Projected snap</source>
-        <translation>Forzado proxectado</translation>
+        <translation>Posible punto de forzado</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
@@ -41701,7 +41701,7 @@ Isto modifica continuamente todas as entidades do Bloque.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
         <source>Projected snap point size</source>
-        <translation>Tamaño do punto de forzado proxectado</translation>
+        <translation>Tamaño do posible punto de forzado</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>

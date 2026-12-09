@@ -41653,7 +41653,7 @@ Ez rekurzívan módosítja magának a blokknak az összes elemét.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
         <source>Projected snap</source>
-        <translation>Vetített illesztési pont</translation>
+        <translation>Lehetséges illesztési pont</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
@@ -41708,7 +41708,7 @@ Ez rekurzívan módosítja magának a blokknak az összes elemét.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
         <source>Projected snap point size</source>
-        <translation>Vetített illesztési pont mérete</translation>
+        <translation>Lehetséges illesztési pont mérete</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>

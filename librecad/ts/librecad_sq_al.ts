@@ -41488,7 +41488,7 @@ Kjo modifikon në mënyrë rekursive të gjitha entitetet e vetë bllokut.</tran
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
         <source>Projected snap</source>
-        <translation>Pika e projektuar e kapjes</translation>
+        <translation>Pikë e mundshme e kapjes</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
@@ -41543,7 +41543,7 @@ Kjo modifikon në mënyrë rekursive të gjitha entitetet e vetë bllokut.</tran
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
         <source>Projected snap point size</source>
-        <translation>Madhësia e pikës së projektuar të kapjes</translation>
+        <translation>Madhësia e pikës së mundshme të kapjes</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>
