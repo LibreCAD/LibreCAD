@@ -11987,162 +11987,162 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="14"/>
         <source>Quick Select</source>
-        <translation type="unfinished"></translation>
+        <translation>ਤੁਰੰਤ ਚੋਣ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="20"/>
         <source>If selected, matched entities will be added to the current selection. Otherwise, current selection will be replaced by new one.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਜੇ ਚੁਣਿਆ ਹੋਵੇ, ਤਾਂ ਮੇਲ ਖਾਂਦੀਆਂ ਇਕਾਈਆਂ ਮੌਜੂਦਾ ਚੋਣ ਵਿੱਚ ਜੋੜੀਆਂ ਜਾਣਗੀਆਂ। ਨਹੀਂ ਤਾਂ ਨਵੀਂ ਚੋਣ ਮੌਜੂਦਾ ਚੋਣ ਦੀ ਥਾਂ ਲਵੇਗੀ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="23"/>
         <source>Append to current selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮੌਜੂਦਾ ਚੋਣ ਵਿੱਚ ਜੋੜੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="30"/>
         <source>Properties:</source>
-        <translation type="unfinished"></translation>
+        <translation>ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="37"/>
         <source>Logical operation applied to the property&apos;s value</source>
-        <translation type="unfinished"></translation>
+        <translation>ਵਿਸ਼ੇਸ਼ਤਾ ਦੇ ਮੁੱਲ ਉੱਤੇ ਲਾਗੂ ਤਰਕ ਕਾਰਵਾਈ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="44"/>
         <source>Entity Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>ਇਕਾਈ ਦੀ ਕਿਸਮ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="88"/>
         <source>Layer of entity to match</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮੇਲ ਕਰਨ ਲਈ ਇਕਾਈ ਦੀ ਪਰਤ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="117"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="146"/>
         <source>Color of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮੇਲ ਕਰਨ ਲਈ ਰੇਖਾ ਦਾ ਰੰਗ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="178"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="207"/>
         <source>Type of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮੇਲ ਕਰਨ ਲਈ ਰੇਖਾ ਦੀ ਕਿਸਮ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="236"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="265"/>
         <source>Width of line to match</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮੇਲ ਕਰਨ ਲਈ ਰੇਖਾ ਦੀ ਚੌੜਾਈ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="294"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="317"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="380"/>
         <source>Value to match</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮੇਲ ਕਰਨ ਲਈ ਮੁੱਲ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="321"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>ਹਾਂ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="326"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>ਨਹੀਂ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="399"/>
         <source>Pick angle from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>ਡਰਾਇੰਗ ਤੋਂ ਕੋਣ ਚੁਣੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="425"/>
         <source>Pick distance from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>ਡਰਾਇੰਗ ਤੋਂ ਦੂਰੀ ਚੁਣੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="451"/>
         <source>Pick X coordinate of point  from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>ਡਰਾਇੰਗ ਤੋਂ ਬਿੰਦੂ ਦਾ X ਨਿਰਦੇਸ਼ਾਂਕ ਚੁਣੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="477"/>
         <source>Pick Y coordinate of point  from drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>ਡਰਾਇੰਗ ਤੋਂ ਬਿੰਦੂ ਦਾ Y ਨਿਰਦੇਸ਼ਾਂਕ ਚੁਣੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="509"/>
         <source>Tolerance:</source>
-        <translation type="unfinished"></translation>
+        <translation>ਸਹਿਣਸ਼ੀਲਤਾ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="534"/>
         <source>Tolerance range used for floating-point values comparison. Values considered equal, if the absolute unsigned difference between them is within this range. </source>
-        <translation type="unfinished"></translation>
+        <translation>ਫਲੋਟਿੰਗ-ਪੌਇੰਟ ਮੁੱਲਾਂ ਦੀ ਤੁਲਨਾ ਲਈ ਸਹਿਣਸ਼ੀਲਤਾ ਸੀਮਾ। ਜੇ ਉਹਨਾਂ ਦਾ ਨਿਰਪੇਖ ਅੰਤਰ ਇਸ ਸੀਮਾ ਵਿੱਚ ਹੋਵੇ ਤਾਂ ਮੁੱਲ ਬਰਾਬਰ ਮੰਨੇ ਜਾਂਦੇ ਹਨ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="553"/>
         <source>Update tolerance based on the document unit precision settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਦਸਤਾਵੇਜ਼ ਦੀ ਇਕਾਈ ਸ਼ੁੱਧਤਾ ਸੈਟਿੰਗ ਅਨੁਸਾਰ ਸਹਿਣਸ਼ੀਲਤਾ ਅੱਪਡੇਟ ਕਰੋ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="571"/>
         <source>Operator:</source>
-        <translation type="unfinished"></translation>
+        <translation>ਆਪਰੇਟਰ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="578"/>
         <source>How to Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>ਲਾਗੂ ਕਰਨ ਦਾ ਤਰੀਕਾ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="584"/>
         <source>If checked, the object with matched value will be included into new selection set.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਜੇ ਚੁਣਿਆ ਹੋਵੇ, ਤਾਂ ਮੇਲ ਖਾਂਦੇ ਮੁੱਲ ਵਾਲੀਆਂ ਵਸਤੂਆਂ ਨਵੀਂ ਚੋਣ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣਗੀਆਂ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="587"/>
         <source>Include in new selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>ਨਵੀਂ ਚੋਣ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="594"/>
         <source>If checked, object that does not match the condition will be included into selection set.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਜੇ ਚੁਣਿਆ ਹੋਵੇ, ਤਾਂ ਸ਼ਰਤ ਨਾਲ ਮੇਲ ਨਾ ਖਾਣ ਵਾਲੀਆਂ ਵਸਤੂਆਂ ਚੋਣ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣਗੀਆਂ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="597"/>
         <source>Exclude from new selection set</source>
-        <translation type="unfinished"></translation>
+        <translation>ਨਵੀਂ ਚੋਣ ਵਿੱਚੋਂ ਬਾਹਰ ਰੱਖੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="607"/>
         <source>Manual selection of entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ਇਕਾਈਆਂ ਦੀ ਹੱਥੀਂ ਚੋਣ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="621"/>
         <source>Defines to which objects selection conditions should be applied to</source>
-        <translation type="unfinished"></translation>
+        <translation>ਨਿਰਧਾਰਤ ਕਰਦਾ ਹੈ ਕਿ ਚੋਣ ਦੀਆਂ ਸ਼ਰਤਾਂ ਕਿਹੜੀਆਂ ਵਸਤੂਆਂ ਉੱਤੇ ਲਾਗੂ ਹੋਣਗੀਆਂ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="641"/>
         <source>Value:</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮੁੱਲ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="671"/>
         <source>Type of the entity to match</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮੇਲ ਕਰਨ ਲਈ ਇਕਾਈ ਦੀ ਕਿਸਮ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="678"/>
         <source>Apply To:</source>
-        <translation type="unfinished"></translation>
+        <translation>ਇਹਨਾਂ ਉੱਤੇ ਲਾਗੂ ਕਰੋ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.ui" line="688"/>
@@ -12152,58 +12152,58 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="51"/>
         <source>Entire Drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>ਪੂਰੀ ਡਰਾਇੰਗ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="53"/>
         <source>Current Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮੌਜੂਦਾ ਚੋਣ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="164"/>
         <source>Please provide non empty value to match</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮੇਲ ਲਈ ਖਾਲੀ ਨਾ ਹੋਣ ਵਾਲਾ ਮੁੱਲ ਦਿਓ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="169"/>
         <source>Please provide non empty value of precision</source>
-        <translation type="unfinished"></translation>
+        <translation>ਸ਼ੁੱਧਤਾ ਲਈ ਖਾਲੀ ਨਾ ਹੋਣ ਵਾਲਾ ਮੁੱਲ ਦਿਓ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="190"/>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="195"/>
         <source>Multiple</source>
-        <translation type="unfinished"></translation>
+        <translation>ਇੱਕ ਤੋਂ ਵੱਧ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="411"/>
         <source>= Equals</source>
-        <translation type="unfinished"></translation>
+        <translation>= ਬਰਾਬਰ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="412"/>
         <source>&lt;&gt; Not Equals</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;&gt; ਬਰਾਬਰ ਨਹੀਂ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="413"/>
         <source>&gt; Greater than</source>
-        <translation type="unfinished"></translation>
+        <translation>&gt; ਤੋਂ ਵੱਧ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="414"/>
         <source>&lt; Less than</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt; ਤੋਂ ਘੱਟ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="415"/>
         <source>* Wildcard match</source>
-        <translation type="unfinished"></translation>
+        <translation>* ਵਾਈਲਡਕਾਰਡ ਨਾਲ ਮੇਲ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="416"/>
         <source>Select All</source>
-        <translation type="unfinished"></translation>
+        <translation>ਸਭ ਚੁਣੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp" line="171"/>

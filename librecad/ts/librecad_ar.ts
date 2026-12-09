@@ -15342,7 +15342,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="774"/>
         <source>Restore Model/Paper Space Entity Visibility...</source>
-        <translation type="unfinished"></translation>
+        <translation>استعادة رؤية الكيانات في مساحة النموذج/الورق...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="726"/>
@@ -15429,12 +15429,14 @@ Please specify a different value.</source>
         <source>Make %1 individually invisible model/paper-space entities on layer &quot;%2&quot; visible?
 
 This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entities that were intentionally hidden.</source>
-        <translation type="unfinished"></translation>
+        <translation>هل تريد إظهار %1 من الكيانات المخفية فرديًا في مساحة النموذج/الورق على الطبقة «%2»؟
+
+قد يستعيد هذا الرسومات المحفوظة بواسطة LibreCAD 2.2.1، لكنه سيُظهر أيضًا الكيانات التي أُخفيت عمدًا.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1807"/>
         <source>Restore Entity Visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>استعادة رؤية الكيانات</translation>
     </message>
 </context>
 <context>

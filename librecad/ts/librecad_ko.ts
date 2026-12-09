@@ -15331,7 +15331,7 @@ Please specify a different value.</source>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="774"/>
         <source>Restore Model/Paper Space Entity Visibility...</source>
-        <translation type="unfinished"></translation>
+        <translation>모형/종이 공간 객체 표시 복원...</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="726"/>
@@ -15418,12 +15418,14 @@ Please specify a different value.</source>
         <source>Make %1 individually invisible model/paper-space entities on layer &quot;%2&quot; visible?
 
 This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entities that were intentionally hidden.</source>
-        <translation type="unfinished"></translation>
+        <translation>레이어 ‘%2’의 모형/종이 공간에서 개별적으로 숨겨진 객체 %1개를 표시하시겠습니까?
+
+이 작업으로 LibreCAD 2.2.1에서 저장한 도면을 복구할 수 있지만 의도적으로 숨긴 객체도 표시됩니다.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/layers_tree/lc_layertreewidget.cpp" line="1807"/>
         <source>Restore Entity Visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>객체 표시 복원</translation>
     </message>
 </context>
 <context>
