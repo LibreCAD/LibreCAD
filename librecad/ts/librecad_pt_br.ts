@@ -1185,7 +1185,7 @@ distância entre pontos=%2 maior que o diâmetro=%3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">Não foi possível desfazer: Início do histórico alcançado</translation>
+        <translation>Não foi possível desfazer: Início do histórico alcançado</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>

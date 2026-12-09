@@ -1185,12 +1185,12 @@ la distance entre les points=%2 est supérieure au diamètre=%3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">Impossible de défaire: Début de l&apos;histoire atteint</translation>
+        <translation>Impossible de défaire: Début de l&apos;histoire atteint</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
         <source>Specify first point</source>
-        <translation type="unfinished">Indiquer le premier point</translation>
+        <translation>Indiquer le premier point</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
