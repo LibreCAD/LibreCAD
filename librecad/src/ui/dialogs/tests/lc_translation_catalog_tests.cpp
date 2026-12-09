@@ -193,6 +193,18 @@ const ExpectedString VISUAL_SNAP_SETTINGS_STRINGS[] = {
     {"QG_DlgOptionsGeneral", "Distance in screen coordinates that is used for catching visual snap guiding entities", OPTIONS_FORM},
     {"QG_DlgOptionsGeneral", "If checked, snap point requested by command and specified by the user will be added to visual snap automatically. Otherwise, it should be added manually.", OPTIONS_FORM},
     {"QG_DlgOptionsGeneral", "Add snapped point to visual snap automatically", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Guiding entity label base offset", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Show not snappable guiding entities ", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Size of font, in points, used for displaying labels for guiding entities.", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Color of possible snap point", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Guiding entity label font size", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Color of guide points in visual snap", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Color for guiding entities used in visual snap", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Guiding point", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Offset of the guiding label from projected snap point, in pixels", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "If enabled, labels for visual snap guiding entities will be snown. Otherwise - no labels.", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Involved document entity", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Color of document entities, explicitly added to visual snap", OPTIONS_FORM},
 };
 
 // Workspace labels used by dock and toolbar area controls.
