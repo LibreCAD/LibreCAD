@@ -41,6 +41,29 @@
 
 class QString;
 
+namespace {
+bool hasExplicitScript(const QString& code) {
+    static const QRegularExpression scriptSubtag("^[A-Za-z]{2,3}_[A-Za-z]{4}(?:_|$)");
+    return scriptSubtag.match(code).hasMatch();
+}
+
+QLocale::Script scriptFromCode(const QString& code) {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 1, 0)
+    return QLocale::codeToScript(QStringView{code});
+#else
+    // Qt 5 does not expose ISO 15924 conversion. Search the script subtags it
+    // does expose; unrecognized tags fail closed instead of assuming a script.
+    if (code.compare("Hans", Qt::CaseInsensitive) == 0) return QLocale::SimplifiedHanScript;
+    if (code.compare("Hant", Qt::CaseInsensitive) == 0) return QLocale::TraditionalHanScript;
+    const auto locales = QLocale::matchingLocales(QLocale::AnyLanguage, QLocale::AnyScript, QLocale::AnyCountry);
+    for (const QLocale& locale : locales) {
+        if (locale.bcp47Name().split('-').contains(code, Qt::CaseInsensitive)) return locale.script();
+    }
+    return QLocale::AnyScript;
+#endif
+}
+} // namespace
+
 RS_System* RS_System::instance() {
     static auto uniqueInstance = new RS_System();
     return uniqueInstance;
@@ -130,8 +153,10 @@ void RS_System::initLanguageList() {
             continue;
         }
 
-        // Use Qt Locale to get the canonical language code
-        QString canonicalCode = locale.name();
+        // QLocale::name() drops explicit script subtags (sr_Latn_RS -> sr_RS).
+        // Preserve them so the selected code still loads the matching catalog.
+        const QString canonicalCode = hasExplicitScript(l)
+            ? translationLocaleFallbacks(l).last() : locale.name();
 
         if (!(m_languageList.contains(canonicalCode, Qt::CaseInsensitive)) ) {
             RS_DEBUG->print("RS_System::initLanguageList: append language: %s",
@@ -412,6 +437,15 @@ QStringList RS_System::translationLocaleFallbacks(const QString& lang) {
         }
         locale += '_' + part;
         fallbacks.append(locale);
+    }
+    if (hasExplicitScript(normalized)) {
+        const auto requestedScript = scriptFromCode(parts.at(1));
+        const QLocale base(parts.first());
+        // QLocale may silently substitute a different script for unsupported
+        // combinations. Unrecognized scripts and incompatible bases fail closed.
+        if (requestedScript == QLocale::AnyScript || base == QLocale::c() || base.script() != requestedScript) {
+            fallbacks.removeFirst();
+        }
     }
     return fallbacks;
 }
@@ -798,17 +832,22 @@ QString RS_System::matchLanguage(const QStringList& languages, const QString& la
         return QString{};
     };
 
+    const bool explicitScript = hasExplicitScript(code);
+    const auto requestedScript = explicitScript ? scriptFromCode(code.section('_', 1, 1)) : QLocale::AnyScript;
+    if (explicitScript && requestedScript == QLocale::AnyScript) {
+        return {};
+    }
     if (QString match = find(code); !match.isEmpty()) {
         return match;
     }
-    const QLocale locale(code);
+    const QLocale locale(translationLocaleFallbacks(code).last());
     if (locale == QLocale::c()) {
         return {};
     }
-    static const QRegularExpression scriptSubtag("^[A-Za-z]{2,3}_[A-Za-z]{4}(?:_|$)");
-    const bool explicitScript = scriptSubtag.match(code).hasMatch();
-    const auto scriptMatches = [&locale, explicitScript](const QString& language) {
-        return !explicitScript || QLocale(language).script() == locale.script();
+    const auto scriptMatches = [explicitScript, requestedScript](const QString& language) {
+        if (!explicitScript) return true;
+        if (hasExplicitScript(language)) return scriptFromCode(language.section('_', 1, 1)) == requestedScript;
+        return QLocale(language).script() == requestedScript;
     };
     const QLocale languageLocale(locale.language(), locale.script(), QLocale::AnyCountry);
     for (const QString& wanted : {locale.name(), languageLocale.name()}) {

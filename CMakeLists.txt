@@ -3661,6 +3661,11 @@ if (BUILD_TESTS)
         LIBRECAD_TEST_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}"
         LIBRECAD_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
     add_dependencies(librecad_translation_fallback_tests librecad_test_translations)
+    qt6_add_translation(LIBRECAD_SCRIPT_TEST_QMS
+        librecad/src/lib/engine/tests/i18n/script_base_sr.ts
+        librecad/src/lib/engine/tests/i18n/script_region_sr_latn_rs.ts)
+    add_custom_target(librecad_test_script_translations DEPENDS ${LIBRECAD_SCRIPT_TEST_QMS})
+    add_dependencies(librecad_translation_fallback_tests librecad_test_script_translations)
     add_executable(librecad_console_command_utils_tests
         EXCLUDE_FROM_ALL
         librecad/src/main/lc_release_label.cpp

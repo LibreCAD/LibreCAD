@@ -267,7 +267,12 @@ TEST_CASE("Regional locales fall back to their base language", "[translation]") 
     CHECK(RS_System::translationLocaleFallbacks("fr_CA") == (QStringList{"fr", "fr_CA"}));
     CHECK(RS_System::translationLocaleFallbacks("ja-JP") == (QStringList{"ja", "ja_JP"}));
     CHECK(RS_System::translationLocaleFallbacks("zh_CN") == (QStringList{"zh", "zh_CN"}));
-    CHECK(RS_System::translationLocaleFallbacks("sr-latn-rs") == (QStringList{"sr", "sr_Latn", "sr_Latn_RS"}));
+    CHECK(RS_System::translationLocaleFallbacks("sr-latn-rs") == (QStringList{"sr_Latn", "sr_Latn_RS"}));
+    CHECK(RS_System::translationLocaleFallbacks("sr-Cyrl-RS") == (QStringList{"sr", "sr_Cyrl", "sr_Cyrl_RS"}));
+    CHECK(RS_System::translationLocaleFallbacks("sr-Arab-RS") == (QStringList{"sr_Arab", "sr_Arab_RS"}));
+    CHECK(RS_System::translationLocaleFallbacks("sr-Zzzz-RS") == (QStringList{"sr_Zzzz", "sr_Zzzz_RS"}));
+    CHECK(RS_System::translationLocaleFallbacks("sr_RS") == (QStringList{"sr", "sr_RS"}));
+    CHECK(RS_System::translationLocaleFallbacks("sr_ME") == (QStringList{"sr", "sr_ME"}));
     CHECK(RS_System::translationLocaleFallbacks("en") == QStringList{"en"});
     CHECK(RS_System::translationLocaleFallbacks("").isEmpty());
 }
@@ -277,8 +282,80 @@ TEST_CASE("Explicit scripts only match compatible language catalogs", "[translat
     CHECK(RS_System::matchLanguage({"zh_TW"}, "zh-Hans-CN").isEmpty());
     CHECK(RS_System::matchLanguage({"zh_CN", "zh_TW"}, "zh-Hant-HK") == "zh_TW");
     CHECK(RS_System::matchLanguage({"zh_HK", "zh_CN"}, "zh-Hans-HK") == "zh_CN");
+    // Script subtags are case-insensitive, even when Qt expects title case.
+    CHECK(RS_System::matchLanguage({"zh_TW"}, "zh-hant-cn") == "zh_TW");
+    CHECK(RS_System::matchLanguage({"sr_Latn_RS"}, "sr-latn-me") == "sr_Latn_RS");
+    CHECK(RS_System::matchLanguage({"sr_RS", "sr_Latn_RS"}, "sr-Arab-RS").isEmpty());
+    CHECK(RS_System::matchLanguage({"sr_Arab"}, "sr-Arab-RS") == "sr_Arab");
+    CHECK(RS_System::matchLanguage({"sr_Arab_RS"}, "sr-Arab-RS") == "sr_Arab_RS");
+    CHECK(RS_System::matchLanguage({"sr_RS", "sr_Latn_RS"}, "sr-Zzzz-RS").isEmpty());
+    CHECK(RS_System::matchLanguage({"sr_Zzzz_RS"}, "sr-Zzzz-RS").isEmpty());
     CHECK(RS_System::matchLanguage({"en_AU"}, "en") == "en_AU");
     CHECK(RS_System::matchLanguage({"de_DE"}, "de_AT") == "de_DE");
+}
+
+TEST_CASE("Explicit script catalogs do not inherit an incompatible base", "[translation][language-selection]") {
+    REQUIRE(lc::test::application() != nullptr);
+    const auto rootGroup = RS_SETTINGS->beginGroupGuard(QString{});
+    QSettings* settings = RS_SETTINGS->getSettings();
+    const QVariant oldPath = settings->value("Paths/Translations");
+    const QVariant oldLanguage = settings->value("Appearance/Language");
+    const QVariant oldCommandLanguage = settings->value("Appearance/LanguageCmd");
+    const auto restore = qScopeGuard([&] {
+        const auto setOrRemove = [settings](const char* key, const QVariant& value) {
+            if (value.isValid()) settings->setValue(key, value);
+            else settings->remove(key);
+        };
+        setOrRemove("Paths/Translations", oldPath);
+        setOrRemove("Appearance/Language", oldLanguage);
+        setOrRemove("Appearance/LanguageCmd", oldCommandLanguage);
+        RS_SYSTEM->initLanguageList();
+        RS_SYSTEM->loadTranslation(oldLanguage.toString(), oldCommandLanguage.toString());
+    });
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const QString built = QStringLiteral(LIBRECAD_TEST_TRANSLATION_DIR "/");
+    const QString base = directory.filePath("librecad_sr.qm");
+    const QString latin = directory.filePath("librecad_sr_Latn_RS.qm");
+    REQUIRE(QFile::copy(built + "script_base_sr.qm", base));
+    REQUIRE(QFile::copy(built + "script_region_sr_latn_rs.qm", latin));
+
+    // Discovery and Preferences retain the script even when Qt's locale.name()
+    // would reduce both catalogs to the same sr_RS code.
+    LC_SET_ONE("Paths", "Translations", base + ';' + latin);
+    RS_SYSTEM->initLanguageList();
+    const QStringList languages = RS_SYSTEM->getLanguageList();
+    REQUIRE(languages.contains("sr_RS"));
+    REQUIRE(languages.contains("sr_Latn_RS"));
+    CHECK(RS_System::matchLanguage(languages, "sr-Latn-RS") == "sr_Latn_RS");
+    LC_SET_ONE("Appearance", "Language", QStringLiteral("sr_Latn_RS"));
+    LC_SET_ONE("Appearance", "LanguageCmd", QStringLiteral("sr_Latn_RS"));
+    QG_DlgOptionsGeneral preferences;
+    CHECK(preferences.cbLanguage->currentData().toString() == "sr_Latn_RS");
+    CHECK(preferences.cbLanguageCmd->currentData().toString() == "sr_Latn_RS");
+
+    LC_SET_ONE("Paths", "Translations", directory.path());
+    // This is the direct load path used by the saved startup settings.
+    RS_SYSTEM->loadTranslation("sr_Latn_RS", "sr_Latn_RS");
+    CHECK(QCoreApplication::translate("ScriptProbe", "Shared") == "Latinica");
+    CHECK(QCoreApplication::translate("ScriptProbe", "Base only") == "Base only");
+    CHECK(RS_SYSTEM->translateCommand("line", "draw line") == "line");
+    // Qt can silently substitute Cyrillic for an unsupported Arabic script.
+    // Unknown and incompatible explicit scripts must not inherit that base.
+    for (const QString& language : {QStringLiteral("sr_Arab_RS"), QStringLiteral("sr_Zzzz_RS")}) {
+        INFO(language.toStdString());
+        RS_SYSTEM->loadTranslation(language, language);
+        CHECK(QCoreApplication::translate("ScriptProbe", "Base only") == "Base only");
+        CHECK(RS_SYSTEM->translateCommand("line", "draw line") == "line");
+    }
+
+    // Explicitly compatible scripts and ordinary region codes retain the base.
+    for (const QString& language : {QStringLiteral("sr_Cyrl_RS"), QStringLiteral("sr_RS"), QStringLiteral("sr_ME")}) {
+        INFO(language.toStdString());
+        RS_SYSTEM->loadTranslation(language, language);
+        CHECK(QCoreApplication::translate("ScriptProbe", "Base only") == QString::fromUtf8("Основни текст"));
+        CHECK(RS_SYSTEM->translateCommand("line", "draw line") == QString::fromUtf8("линија"));
+    }
 }
 
 TEST_CASE("Translated device labels preserve their saved identifiers", "[translation][device]") {
