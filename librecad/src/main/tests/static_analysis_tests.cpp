@@ -16,6 +16,8 @@
 
 #include "doc_plugin_interface.h"
 #include "dwgreader.h"
+#include "lc_actiongroupmanager.h"
+#include "widgetcreator.h"
 #include "lc_actiondrawrectangle2points.h"
 #include "lc_actiondrawrectangle3points.h"
 #include "lc_actionmodifylinejoin.h"
@@ -348,6 +350,91 @@ private slots:
             dialog.ok();
             QCOMPARE(savedResolution(), QString("2"));
         }
+    }
+
+    void translatedActionCategoriesRetainTheirActions()
+    {
+        const QString lrelease = QLibraryInfo::location(QLibraryInfo::BinariesPath) + "/lrelease";
+        if (!QFileInfo::exists(lrelease) && !QFileInfo::exists(lrelease + ".exe")) {
+            QSKIP("Qt lrelease is not installed");
+        }
+        for (const QString& locale : {QStringLiteral("fr"), QStringLiteral("es"), QStringLiteral("es_do")}) {
+            const QString ts = QFINDTESTDATA("../../../ts/librecad_" + locale + ".ts");
+            QVERIFY2(!ts.isEmpty(), "Could not find translation catalog");
+            QProcess process;
+            process.start(lrelease, {ts, "-qm", directory.filePath("category_" + locale + ".qm")});
+            QVERIFY(process.waitForFinished(30000));
+            QCOMPARE(process.exitStatus(), QProcess::NormalExit);
+            QCOMPARE(process.exitCode(), 0);
+        }
+
+        QTranslator french, spanishBase, spanishRegional;
+        QVERIFY(french.load(directory.filePath("category_fr.qm")));
+        QVERIFY(spanishBase.load(directory.filePath("category_es.qm")));
+        QVERIFY(spanishRegional.load(directory.filePath("category_es_do.qm")));
+        const auto removeTranslators = qScopeGuard([&] {
+            qApp->removeTranslator(&spanishRegional);
+            qApp->removeTranslator(&spanishBase);
+            qApp->removeTranslator(&french);
+        });
+        const QString settingsGroup = QStringLiteral("CategoryTranslationTest");
+        QSettings settings;
+        settings.remove(settingsGroup);
+        const auto removeSettings = qScopeGuard([&] { settings.remove(settingsGroup); });
+        auto* window = QC_ApplicationWindow::getAppWindow().get();
+        QVERIFY(window != nullptr);
+        const QStringList ids{"category-file-action", "category-edit-action", "category-view-action", "category-line-action"};
+
+        const auto exercise = [&](const QStringList& expected, bool create) {
+            LC_ActionGroupManager manager(window);
+            const QList<QActionGroup*> groups{manager.file, manager.edit, manager.view, manager.line};
+            QMap<QString, QAction*> actions;
+            for (int i = 0; i < groups.size(); ++i) {
+                QCOMPARE(groups.at(i)->objectName(), expected.at(i));
+                auto* action = new QAction(ids.at(i), &manager);
+                action->setObjectName(ids.at(i));
+                groups.at(i)->addAction(action);
+                actions.insert(ids.at(i), action);
+            }
+            const auto categories = manager.allGroups();
+            QCOMPARE(categories.size(), 21);
+            QVERIFY(!categories.contains(QCoreApplication::translate("QObject", "All")));
+            WidgetCreator creator(nullptr, actions, categories);
+            creator.addCustomWidgets(settingsGroup);
+            auto* list = creator.findChild<QListWidget*>("offered_actions");
+            auto* combo = creator.findChild<QComboBox*>("combo");
+            QVERIFY(list != nullptr);
+            QVERIFY(combo != nullptr);
+            if (create) {
+                for (int i = 0; i < groups.size(); ++i) {
+                    QVERIFY(QMetaObject::invokeMethod(&creator, "setCategory", Q_ARG(QString, expected.at(i))));
+                    QCOMPARE(list->count(), 1);
+                    QCOMPARE(list->item(0)->whatsThis(), ids.at(i));
+                }
+                const QString all = QCoreApplication::translate("QObject", "All");
+                QVERIFY(QMetaObject::invokeMethod(&creator, "setCategory", Q_ARG(QString, all)));
+                QCOMPARE(list->count(), 4);
+                QVERIFY(QMetaObject::invokeMethod(&creator, "setCategory", Q_ARG(QString, expected.at(0))));
+                list->setCurrentRow(0);
+                QVERIFY(QMetaObject::invokeMethod(&creator, "addChosenAction"));
+                combo->setEditText("sample");
+                QVERIFY(QMetaObject::invokeMethod(&creator, "createWidget"));
+                QCOMPARE(settings.value(settingsGroup + "/sample").toStringList(), QStringList{ids.at(0)});
+            } else {
+                QVERIFY(QMetaObject::invokeMethod(&creator, "setLists", Q_ARG(QString, QStringLiteral("sample"))));
+                QCOMPARE(creator.getChosenActions(), QStringList{ids.at(0)});
+                QVERIFY(QMetaObject::invokeMethod(&creator, "setCategory", Q_ARG(QString, expected.at(1))));
+                QCOMPARE(list->count(), 1);
+                QCOMPARE(list->item(0)->whatsThis(), ids.at(1));
+            }
+        };
+
+        QVERIFY(qApp->installTranslator(&french));
+        exercise({QString::fromUtf8("Fichier"), QString::fromUtf8("Édition"), QString::fromUtf8("Vue"), QString::fromUtf8("Ligne")}, true);
+        QVERIFY(qApp->removeTranslator(&french));
+        QVERIFY(qApp->installTranslator(&spanishBase));
+        QVERIFY(qApp->installTranslator(&spanishRegional));
+        exercise({QString::fromUtf8("Archivo"), QString::fromUtf8("Editar"), QString::fromUtf8("Ver"), QString::fromUtf8("Línea")}, false);
     }
 
     void regionalTranslationsUseBaseAndRegionalCatalogs()

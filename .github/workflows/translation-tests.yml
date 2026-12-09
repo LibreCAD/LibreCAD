@@ -9,6 +9,9 @@ on:
       - 'librecad/src/lib/engine/rs_system.*'
       - 'librecad/src/main/tests/static_analysis_tests.cpp'
       - 'librecad/src/ui/forms/qg_dlgimageoptions.*'
+      - 'librecad/src/ui/lc_actiongroupmanager.*'
+      - 'librecad/src/ui/generic/widgetcreator.*'
+      - 'librecad/src/ui/generic/actionlist.*'
       - 'librecad/ts/*.ts'
   workflow_dispatch:
 
@@ -32,4 +35,4 @@ jobs:
       - name: Test translation fallbacks and image export
         env:
           QT_QPA_PLATFORM: offscreen
-        run: ./build/librecad_static_analysis_tests imageExportAutoRespectsTranslation regionalTranslationsUseBaseAndRegionalCatalogs
+        run: ./build/librecad_static_analysis_tests imageExportAutoRespectsTranslation regionalTranslationsUseBaseAndRegionalCatalogs translatedActionCategoriesRetainTheirActions
