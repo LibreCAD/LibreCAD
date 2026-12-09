@@ -406,7 +406,7 @@ void LC_ActionsShortcutsDialog::accept() {
 void LC_ActionsShortcutsDialog::reject() {
     bool canClose = true;
     if (m_mappingTreeModel->isModified()) {
-        canClose = QMessageBox::Yes == QMessageBox::question(this, "Confirmation",
+        canClose = QMessageBox::Yes == QMessageBox::question(this, tr("Confirmation"),
                                                              tr("Some mappings are modified.\nAre you sure you are going to discard changes?"),
                                                              QMessageBox::Yes | QMessageBox::No);
     }
