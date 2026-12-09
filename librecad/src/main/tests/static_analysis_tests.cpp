@@ -260,8 +260,11 @@ private slots:
                    process.exitCode() == 0;
         };
         QVERIFY(compile("zz", "<message><source>Snap on grid</source><translation>base grid</translation></message>"
-                              "<message><source>Snap Center</source><translation>base center</translation></message>"));
+                              "<message><source>Snap Center</source><translation>base center</translation></message>"
+                              "<message><source>Free Snap</source><translation>base free</translation></message>"));
         QVERIFY(compile("zz_XX", "<message><source>Snap on grid</source><translation>regional grid</translation></message>"));
+        QVERIFY(compile("zz_Latn", "<message><source>Snap Center</source><translation>script center</translation></message>"));
+        QVERIFY(compile("zz_Latn_XX", "<message><source>Snap on grid</source><translation>script regional grid</translation></message>"));
 
         RS_SETTINGS->beginGroup("/Paths");
         RS_SETTINGS->writeEntry("/Translations", directory.path());
@@ -277,6 +280,22 @@ private slots:
         QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap Center"), QString("base center"));
         QCOMPARE(RS_SYSTEM->translateCommand("Snap on grid", nullptr, "QG_SnapToolBar"), QString("regional grid"));
         QCOMPARE(RS_SYSTEM->translateCommand("Snap Center", nullptr, "QG_SnapToolBar"), QString("base center"));
+
+        RS_SYSTEM->loadTranslation("ZZ-latn-xx", "ZZ-latn-xx");
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap on grid"), QString("script regional grid"));
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap Center"), QString("script center"));
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Free Snap"), QString("base free"));
+        QCOMPARE(RS_SYSTEM->translateCommand("Snap on grid", nullptr, "QG_SnapToolBar"), QString("script regional grid"));
+        QCOMPARE(RS_SYSTEM->translateCommand("Snap Center", nullptr, "QG_SnapToolBar"), QString("script center"));
+        QCOMPARE(RS_SYSTEM->translateCommand("Free Snap", nullptr, "QG_SnapToolBar"), QString("base free"));
+
+        RS_SYSTEM->loadTranslation("zz-Latn-YY", "zz-Latn-YY");
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap on grid"), QString("base grid"));
+        QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap Center"), QString("script center"));
+        QCOMPARE(RS_SYSTEM->translateCommand("Snap on grid", nullptr, "QG_SnapToolBar"), QString("base grid"));
+        QCOMPARE(RS_SYSTEM->translateCommand("Snap Center", nullptr, "QG_SnapToolBar"), QString("script center"));
+        QCOMPARE(RS_System::translationLocaleFallbacks("ZZ-latn-xx"),
+                 (QStringList{"zz", "zz_Latn", "zz_Latn_XX"}));
     }
 
     void initTestCase()

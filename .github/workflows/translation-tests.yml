@@ -1,0 +1,33 @@
+name: Translation tests
+
+on:
+  pull_request:
+    branches: [2.2.1]
+    paths:
+      - '.github/workflows/translation-tests.yml'
+      - 'CMakeLists.txt'
+      - 'librecad/src/lib/engine/rs_system.*'
+      - 'librecad/src/main/tests/static_analysis_tests.cpp'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  TranslationFallbacks:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build qtbase5-dev libqt5svg5-dev qttools5-dev qttools5-dev-tools libboost-dev libfreetype6-dev
+          test -x /usr/lib/qt5/bin/lrelease
+      - name: Build translation regression test
+        run: |
+          cmake -S . -B build -G Ninja -DBUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --target librecad_static_analysis_tests --parallel 2
+      - name: Test translation fallbacks
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: ./build/librecad_static_analysis_tests regionalTranslationsUseBaseAndRegionalCatalogs

@@ -396,18 +396,21 @@ QStringList RS_System::translationLocaleFallbacks(const QString& lang) {
         return {};
     }
 
-    const int separator = normalized.indexOf('_');
-    const QString language = (separator < 0 ? normalized : normalized.left(separator)).toLower();
-    if (separator < 0) {
-        return {language};
+    const QStringList parts = normalized.split('_');
+    QString locale = parts.first().toLower();
+    QStringList fallbacks{locale};
+    for (int i = 1; i < parts.size(); ++i) {
+        QString part = parts.at(i);
+        if (part.size() == 2) {
+            part = part.toUpper();
+        } else if (part.size() == 4) {
+            part = part.toLower();
+            part[0] = part.at(0).toUpper();
+        }
+        locale += '_' + part;
+        fallbacks.append(locale);
     }
-
-    QString territory = normalized.mid(separator + 1);
-    if (territory.size() == 2) {
-        territory = territory.toUpper();
-    }
-    const QString exactLocale = language + '_' + territory;
-    return {language, exactLocale};
+    return fallbacks;
 }
 
 /**
@@ -444,6 +447,10 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd)
             const QString language = locale.left(separator).toLower();
             const QString territory = locale.mid(separator + 1);
             fileNames << prefix + '_' + language + '_' + territory.toLower() + ".qm";
+            const QString mixedName = prefix + '_' + language + '_' + territory + ".qm";
+            if (!fileNames.contains(mixedName)) {
+                fileNames << mixedName;
+            }
             const QString upperName = prefix + '_' + language + '_' + territory.toUpper() + ".qm";
             if (!fileNames.contains(upperName)) {
                 fileNames << upperName;
