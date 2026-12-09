@@ -324,6 +324,15 @@ TEST_CASE("Regional catalogs override their base and missing messages fall back"
     CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == "Caja de grupo");
     CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "forzaralarejilla");
 
+    // For script-qualified locales, retain the original QTranslator filename
+    // fallback rather than introducing a new language-only override.
+    REQUIRE(QFile::copy(translations + "librecad_de.qm", directory.filePath("librecad_xy_latn.qm")));
+    QTranslator baseline;
+    REQUIRE(baseline.load("librecad_xy_latn_zz.qm", directory.path()));
+    REQUIRE(baseline.translate("ComboBoxOption", "GroupBox") == "Gruppenrahmen");
+    RS_SYSTEM->loadTranslation("xy_Latn_ZZ", "xy_Latn_ZZ");
+    CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == baseline.translate("ComboBoxOption", "GroupBox"));
+
     RS_SYSTEM->loadTranslation("en_US", "en_US");
     CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == "GroupBox");
     CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "snapgrid");

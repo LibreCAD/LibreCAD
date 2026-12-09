@@ -484,14 +484,15 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd) {
     QString normalized = lang.trimmed();
     normalized.replace('-', '_');
     const int separator = normalized.indexOf('_');
-    if (separator > 0) {
+    const bool exactGuiCatalog = separator > 0 && normalized.size() - separator == 3;
+    if (exactGuiCatalog) {
         const QString language = normalized.left(separator).toLower();
         if (!guiLocales.contains(language, Qt::CaseInsensitive)) guiLocales.prepend(language);
     }
     const QStringList prefixes{QStringLiteral("librecad"), QStringLiteral("plugins"), QStringLiteral("qt")};
     for (const QString& prefix : prefixes) {
         for (const QString& locale : guiLocales) {
-            const QList<QTranslator*> catalogs = loadCatalogs(prefix, locale, true);
+            const QList<QTranslator*> catalogs = loadCatalogs(prefix, locale, exactGuiCatalog);
             for (QTranslator* translator : catalogs) {
                 // Qt checks the most recently installed translator first, so install fallback before regional.
                 qApp->installTranslator(translator);
