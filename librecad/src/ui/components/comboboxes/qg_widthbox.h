@@ -46,6 +46,9 @@ public:
     void init(bool showByLayer, bool showUnchanged);
     bool isUnchanged() const;
 
+protected:
+    void changeEvent(QEvent* event) override;
+
 private
     slots :
     void slotWidthChanged(int index);
