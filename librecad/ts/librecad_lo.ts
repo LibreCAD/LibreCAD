@@ -13907,6 +13907,21 @@ Are you sure you are going to discard changes?</source>
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="75"/>
+        <source>generated</source>
+        <translation>ສ້າງແລ້ວ</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="78"/>
+        <source>not generated (boundary too complex)</source>
+        <translation>ບໍ່ໄດ້ສ້າງ (ຂອບເຂດຊັບຊ້ອນເກີນໄປ)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="80"/>
+        <source>not generated (~ %1 &gt; limit %2)</source>
+        <translation>ບໍ່ໄດ້ສ້າງ (~ %1 &gt; ຂີດຈຳກັດ %2)</translation>
+    </message>
 </context>
 <context>
     <name>LC_HatchPropertiesEditingWidget</name>
@@ -28254,12 +28269,12 @@ Please note that if you'll save pen via editor without restart, current pens fro
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="78"/>
         <source>Pattern lines</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນລວດລາຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="79"/>
         <source>Whether the pattern lines were generated</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄດ້ສ້າງເສັ້ນລວດລາຍແລ້ວຫຼືບໍ່</translation>
     </message>
 </context>
 <context>
@@ -31438,7 +31453,7 @@ Layer: </source>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1396"/>
         <source>Pattern lines</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນລວດລາຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1406"></location>
