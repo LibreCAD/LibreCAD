@@ -13613,7 +13613,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawarc.cpp" line="355"/>
         <source>Specify chord length:</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຄວາມຍາວຄອດ:</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawarc.cpp" line="343"/>
@@ -13652,7 +13652,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawarc3p.cpp" line="242"/>
         <source>Specify endpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດສິ້ນສຸດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawarc3p.cpp" line="233"/>
@@ -13901,22 +13901,22 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="154"/>
         <source>Invalid expression &apos;%1&apos; for radius</source>
-        <translation type="unfinished"></translation>
+        <translation>ນິພົດ '%1' ສຳລັບລັດສະໝີບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="156"/>
         <source>Invalid negative radius &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>ລັດສະໝີຕິດລົບ '%1' ບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="159"/>
         <source>Invalid zero radius &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>ລັດສະໝີເປັນສູນ '%1' ບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="167"/>
         <source>No tangent circle possible for radius &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ສາມາດສ້າງວົງມົນສຳຜັດດ້ວຍລັດສະໝີ '%1' ໄດ້</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="326"/>
@@ -13965,7 +13965,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="338"/>
         <source>Specify the another arc/circle</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸສ່ວນໂຄ້ງ/ວົງມົນອີກອັນໜຶ່ງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="339"/>
@@ -14622,7 +14622,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawlinepolygon2.cpp" line="211"/>
         <source>Not a valid expression.</source>
-        <translation type="unfinished"></translation>
+        <translation>ນິພົດບໍ່ຖືກຕ້ອງ.</translation>
     </message>
 </context>
 <context>
@@ -14937,7 +14937,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actioneditpaste.cpp" line="120"/>
         <source>Set reference point</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດຈຸດອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioneditpaste.cpp" line="121"/>
@@ -14963,7 +14963,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actioninfoangle.cpp" line="94"/>
         <source>Angle: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມ: %1</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfoangle.cpp" line="97"/>
@@ -15035,7 +15035,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actioninfodist.cpp" line="80"/>
         <source>Distance: %1 Cartesian: (%2 , %3), Polar: (%4&lt;%5)</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງ: %1 ພິກັດສາກ: (%2 , %3), ພິກັດຂົ້ວ: (%4&lt;%5)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfodist.cpp" line="169"/>
@@ -15063,7 +15063,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actioninfodist2.cpp" line="73"/>
         <source>Distance: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງ: %1</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfodist2.cpp" line="155"/>
@@ -15127,7 +15127,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionlibraryinsert.cpp" line="60"/>
         <source>Insert Library Object</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຊກວັດຖຸຈາກຫ້ອງສະໝຸດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionlibraryinsert.cpp" line="187"/>
@@ -15166,7 +15166,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionlockrelativezero.cpp" line="43"/>
         <source>(Un-)&amp;Lock Relative Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ລັອກ/ປົດລັອກຈຸດສູນສຳພັນ</translation>
     </message>
 </context>
 <context>
@@ -15221,12 +15221,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifycut.cpp" line="118"/>
         <source>Cutting point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດຕັດບໍ່ຖືກຕ້ອງ.</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifycut.cpp" line="121"/>
         <source>Cutting point is not on entity.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດຕັດບໍ່ໄດ້ຢູ່ເທິງອົງປະກອບ.</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifycut.cpp" line="145"/>
@@ -15371,7 +15371,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifymove.cpp" line="150"/>
         <source>Invalid number of copies, use %1 </source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຳນວນສຳເນົາບໍ່ຖືກຕ້ອງ, ໃຊ້ %1 </translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifymove.cpp" line="170"/>
@@ -15624,12 +15624,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="101"/>
         <source>No entity found. </source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ພົບອົງປະກອບ. </translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="104"/>
         <source>The chosen Entity is in a block. Please edit the block.</source>
-        <translation type="unfinished"></translation>
+        <translation>ອົງປະກອບທີ່ເລືອກຢູ່ໃນບລັອກ. ກະລຸນາແກ້ໄຂບລັອກ.</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="108"/>
@@ -15644,7 +15644,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="186"/>
         <source>Select entity to trim or enter distance:</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບທີ່ຈະຕັດ ຫຼື ປ້ອນໄລຍະຫ່າງ:</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="187"/>
@@ -15935,13 +15935,13 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="126"/>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="145"/>
         <source>Specifying point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດທີ່ລະບຸບໍ່ຖືກຕ້ອງ.</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="129"/>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="148"/>
         <source>No Segment found on entity.</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍ່ພົບສ່ວນເສັ້ນໃນອົງປະກອບ.</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="181"/>
@@ -16010,7 +16010,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionprintpreview.cpp" line="365"/>
         <source>RS_ActionPrintPreview::calcPagesNum(): Limit of pages has been exceeded.</source>
-        <translation type="unfinished"></translation>
+        <translation>RS_ActionPrintPreview::calcPagesNum(): ເກີນຂີດຈຳກັດຂອງໜ້າແລ້ວ.</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionprintpreview.cpp" line="193"/>
@@ -16201,7 +16201,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionsetrelativezero.cpp" line="50"/>
         <source>Set &amp;Relative Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ຕັ້ງຄ່າຈຸດສູນສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionsetrelativezero.cpp" line="99"/>
@@ -16219,7 +16219,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actionsnapintersectionmanual.cpp" line="58"/>
         <source>I&amp;ntersection Manually</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈັບຈຸດ&amp;ຕັດດ້ວຍຕົນເອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionsnapintersectionmanual.cpp" line="182"/>
