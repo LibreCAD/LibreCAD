@@ -386,9 +386,9 @@ QSet<QString> catalogEntries(const QString& name) {
     return entries;
 }
 
-// Finished, nonempty translations keyed by context, source and disambiguation.
-// Keep unfinished drafts out even when they contain text.
-QSet<QString> finishedCatalogEntries(QXmlStreamReader& xml) {
+// Production lrelease includes nonempty unfinished drafts. Match that behavior
+// while retaining the exact context, source and Qt disambiguation.
+QSet<QString> translatedCatalogEntries(QXmlStreamReader& xml) {
     QSet<QString> entries;
     QString context;
     QString source;
@@ -411,8 +411,7 @@ QSet<QString> finishedCatalogEntries(QXmlStreamReader& xml) {
         } else if (tag == u"translation") {
             const QString type = xml.attributes().value(QStringLiteral("type")).toString();
             const QString translation = xml.readElementText(QXmlStreamReader::IncludeChildElements);
-            if (type != u"unfinished" && type != u"vanished" && type != u"obsolete"
-                && !translation.trimmed().isEmpty()) {
+            if (type != u"vanished" && type != u"obsolete" && !translation.trimmed().isEmpty()) {
                 entries.insert(entryKey(context, source, comment));
             }
         }
@@ -562,7 +561,7 @@ TEST_CASE("New action prompts are translatable and listed in every catalog", "[t
     }
 }
 
-TEST_CASE("Catalog coverage excludes unfinished and empty translations", "[translation][catalog]") {
+TEST_CASE("Catalog coverage follows production translation availability", "[translation][catalog]") {
     QXmlStreamReader xml(QStringLiteral(
         "<TS><context><name>Example</name>"
         "<message><source>Finished</source><translation>Translation</translation></message>"
@@ -571,17 +570,17 @@ TEST_CASE("Catalog coverage excludes unfinished and empty translations", "[trans
         "<message><source>Obsolete</source><translation type='obsolete'>Old</translation></message>"
         "<message><source>Commented</source><comment>other meaning</comment><translation>Other</translation></message>"
         "</context></TS>"));
-    const QSet<QString> entries = finishedCatalogEntries(xml);
+    const QSet<QString> entries = translatedCatalogEntries(xml);
     REQUIRE_FALSE(xml.hasError());
     CHECK(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Finished"))));
     CHECK_FALSE(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Empty"))));
-    CHECK_FALSE(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Draft"))));
+    CHECK(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Draft"))));
     CHECK_FALSE(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Obsolete"))));
     CHECK_FALSE(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Commented"))));
     CHECK(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Commented"), QStringLiteral("other meaning"))));
 }
 
-TEST_CASE("Recent UI strings have finished translations or a language fallback", "[translation][catalog]") {
+TEST_CASE("Recent UI strings have translations or a language fallback", "[translation][catalog]") {
     const QStringList names = listedCatalogs();
     REQUIRE_FALSE(names.isEmpty());
 
@@ -626,7 +625,7 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         INFO(name.toStdString());
         REQUIRE(file.open(QIODevice::ReadOnly));
         QXmlStreamReader xml(&file);
-        const auto entries = finishedCatalogEntries(xml);
+        const auto entries = translatedCatalogEntries(xml);
         REQUIRE_FALSE(xml.hasError());
         catalogs.insert(name, entries);
     }
@@ -662,7 +661,7 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         checkCoverage(SNAP_STATUS_STRINGS);
         checkCoverage(WIDTH_LABEL_STRINGS);
         checkCoverage(DRAW_FAST_PROMPT_STRINGS);
-        INFO(name.toStdString() << " lacks finished translations: " << missing.join(QStringLiteral("; ")).toStdString());
+        INFO(name.toStdString() << " lacks translations: " << missing.join(QStringLiteral("; ")).toStdString());
         CHECK(missing.isEmpty());
     }
 }
