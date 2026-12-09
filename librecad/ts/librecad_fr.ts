@@ -41882,17 +41882,17 @@ Cela modifie récursivement toutes les entités du Bloc lui-même.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2567"/>
         <source>Relative Point Input Assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Assistant de saisie de point relatif</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2580"/>
         <source>Color for relative point input assistant popup background</source>
-        <translation type="unfinished"></translation>
+        <translation>Couleur de fond de la fenêtre de l’assistant de saisie de point relatif</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2603"/>
         <source>Font size for relative point input assistant, in points</source>
-        <translation type="unfinished"></translation>
+        <translation>Taille en points de la police de l’assistant de saisie de point relatif</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2622"/>
@@ -41902,17 +41902,17 @@ Cela modifie récursivement toutes les entités du Bloc lui-même.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2625"/>
         <source>Remember last used coordinates mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mémoriser le dernier mode de coordonnées utilisé</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2632"/>
         <source>Color for relative point input assistant font</source>
-        <translation type="unfinished"></translation>
+        <translation>Couleur de la police de l’assistant de saisie de point relatif</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2702"/>
         <source>Font used by relative point input assistant popup</source>
-        <translation type="unfinished"></translation>
+        <translation>Police de la fenêtre de l’assistant de saisie de point relatif</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2709"/>
@@ -41922,12 +41922,12 @@ Cela modifie récursivement toutes les entités du Bloc lui-même.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2712"/>
         <source>Start in coordinates offset mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Démarrer en mode de décalage des coordonnées</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2719"/>
         <source>Background:</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrière-plan :</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4928"/>
