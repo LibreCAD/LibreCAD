@@ -393,7 +393,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/lc_actiondrawparabolaFD.cpp" line="295"/>
         <source>Specify the directrix of parabola</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸໄດເຣັກທຣິກຊ໌ຂອງພາຣາໂບລາ</translation>
     </message>
     <message>
         <location filename="../src/actions/lc_actiondrawparabolaFD.cpp" line="296"/>
@@ -1518,7 +1518,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/lc_actionlayersexport.cpp" line="281"/>
         <source>Saving layer &quot;%1&quot; as &quot;%2&quot; </source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳລັງບັນທຶກເລເຢີ "%1" ເປັນ "%2" </translation>
     </message>
 </context>
 <context>
@@ -1593,7 +1593,7 @@ or [%2]</source>
         <location filename="../src/ui/forms/lc_circlebyarcoptions.ui" line="27"/>
         <location filename="../src/ui/forms/lc_circlebyarcoptions.ui" line="73"/>
         <source>Active</source>
-        <translation type="unfinished"></translation>
+        <translation>ໃຊ້ງານຢູ່</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_circlebyarcoptions.ui" line="32"/>
@@ -1707,7 +1707,7 @@ or [%2]</source>
         <location filename="../src/ui/forms/lc_duplicateoptions.ui" line="48"/>
         <location filename="../src/ui/forms/lc_duplicateoptions.ui" line="62"/>
         <source>Active</source>
-        <translation type="unfinished"></translation>
+        <translation>ໃຊ້ງານຢູ່</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_duplicateoptions.ui" line="53"/>
@@ -2076,7 +2076,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_layertreewidget.cpp" line="656"/>
         <source>Layer Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>ເມນູເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_layertreewidget.cpp" line="675"/>
@@ -2815,7 +2815,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_penpalettewidget.cpp" line="245"/>
         <source>Pens Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>ເມນູປາກກາ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_penpalettewidget.cpp" line="265"/>
@@ -3372,7 +3372,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="615"/>
         <source>Freehand</source>
-        <translation type="unfinished"></translation>
+        <translation>ລາກອິດສະຫຼະ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="622"/>
@@ -3420,7 +3420,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/forms/lc_widgetoptionsdialog.ui" line="44"/>
         <source>Use themed icons</source>
-        <translation type="unfinished"></translation>
+        <translation>ໃຊ້ໄອຄອນຕາມຊຸດຮູບແບບ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_widgetoptionsdialog.ui" line="57"/>
@@ -3435,7 +3435,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/forms/lc_widgetoptionsdialog.ui" line="86"/>
         <source>Left toolbar columns:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຳນວນຖັນແຖບເຄື່ອງມືດ້ານຊ້າຍ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_widgetoptionsdialog.ui" line="109"/>
@@ -3747,7 +3747,7 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="2431"/>
         <source>Please adjust scaling and positioning in print preview first.</source>
-        <translation type="unfinished"></translation>
+        <translation>ກະລຸນາປັບອັດຕາສ່ວນ ແລະ ຕຳແໜ່ງໃນຕົວຢ່າງກ່ອນພິມກ່ອນ.</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="2470"/>
@@ -3769,7 +3769,7 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3063"/>
         <source>Version: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວີຊັນ: %1</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3065"/>
@@ -3880,7 +3880,7 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3649"/>
         <source>Menu Assigner</source>
-        <translation type="unfinished"></translation>
+        <translation>ການກຳນົດເມນູ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="538"/>
@@ -3971,7 +3971,7 @@ Please check its existence and permissions.</source>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="268"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="535"/>
         <source>Curve</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="273"/>
@@ -4023,7 +4023,7 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="347"/>
         <source>Layer List</source>
-        <translation type="unfinished"></translation>
+        <translation>ລາຍຊື່ເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="359"/>
@@ -4033,7 +4033,7 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="371"/>
         <source>Block List</source>
-        <translation type="unfinished"></translation>
+        <translation>ລາຍຊື່ບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="424"/>
@@ -4128,7 +4128,7 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="778"/>
         <source>&amp;Curve</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ເສັ້ນໂຄ້ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="785"/>
@@ -4218,7 +4218,7 @@ Please check its existence and permissions.</source>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="919"/>
         <source>On&amp;line</source>
-        <translation type="unfinished"></translation>
+        <translation>ອອນ&amp;ລາຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="941"/>
@@ -4295,12 +4295,12 @@ Printer settings:
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="1275"/>
         <source>Spacebar: restored snapping mode to normal</source>
-        <translation type="unfinished"></translation>
+        <translation>ປຸ່ມຍະຫວ່າງ: ກັບຄືນໂໝດເກາະຈັບປົກກະຕິ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="1276"/>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
-        <translation type="unfinished"></translation>
+        <translation>ປຸ່ມຍະຫວ່າງ: ປ່ຽນເປັນໂໝດເກາະຈັບອິດສະຫຼະຊົ່ວຄາວ</translation>
     </message>
 </context>
 <context>
@@ -4322,7 +4322,11 @@ Printer settings:
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Name of Current Active Layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:7pt; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;ຊື່ເລເຢີທີ່ໃຊ້ງານປັດຈຸບັນ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_activelayername.ui" line="80"/>
@@ -4373,7 +4377,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="187"/>
         <source>Add an empty block</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມບລັອກວ່າງ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="194"/>
@@ -4383,23 +4387,24 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="201"/>
         <source>Rename the active block</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ່ຽນຊື່ບລັອກທີ່ໃຊ້ງານຢູ່</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="208"/>
         <source>Edit the active block
 in a separate window</source>
-        <translation type="unfinished"></translation>
+        <translation>ແກ້ໄຂບລັອກທີ່ໃຊ້ງານຢູ່
+ໃນໜ້າຕ່າງແຍກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="216"/>
         <source>save the active block to a file</source>
-        <translation type="unfinished"></translation>
+        <translation>ບັນທຶກບລັອກທີ່ໃຊ້ງານຢູ່ເປັນໄຟລ໌</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="223"/>
         <source>Insert the active block</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຊກບລັອກທີ່ໃຊ້ງານຢູ່</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="230"/>
@@ -4414,17 +4419,17 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="387"/>
         <source>Block Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>ເມນູບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="394"/>
         <source>&amp;Defreeze all Blocks</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ສະແດງທຸກບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="396"/>
         <source>&amp;Freeze all Blocks</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ເຊື່ອງທຸກບລັອກ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="401"/>
@@ -4725,7 +4730,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dimensionlabeleditor.ui" line="93"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Format of the dimension text, &amp;lt;&amp;gt; can be used as a placeholder for the dimension measurement value&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ຮູບແບບຂໍ້ຄວາມບອກຂະໜາດ, ສາມາດໃຊ້ &amp;lt;&amp;gt; ເພື່ອແທນຄ່າທີ່ວັດແທກໄດ້&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dimensionlabeleditor.ui" line="165"/>
@@ -4913,7 +4918,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgellipse.ui" line="196"/>
         <source>Rotation:</source>
-        <translation type="unfinished"></translation>
+        <translation>ການໝູນ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgellipse.ui" line="78"/>
@@ -5071,7 +5076,11 @@ This recursively modifies all entities of the Block itself.</source>
 &lt;br&gt;
 Please choose the unit you want to use for new drawings and your preferred language.&lt;br&gt;
 (You can changes these settings later.)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;font size="+1"&gt;&lt;b&gt;ຍິນດີຕ້ອນຮັບສູ່ LibreCAD&lt;/b&gt;
+&lt;/font&gt;
+&lt;br&gt;
+ກະລຸນາເລືອກຫົວໜ່ວຍທີ່ທ່ານຕ້ອງການໃຊ້ສຳລັບການແຕ້ມໃໝ່ ແລະ ພາສາທີ່ທ່ານຕ້ອງການ.&lt;br&gt;
+(ທ່ານສາມາດປ່ຽນແປງການຕັ້ງຄ່ານີ້ໄດ້ໃນພາຍຫຼັງ.)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlginitial.ui" line="104"/>
@@ -6036,7 +6045,7 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgmove.ui" line="95"/>
         <source>Number of copies. Maximum 100</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຳນວນສຳເນົາ. ສູງສຸດ 100</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmove.ui" line="121"/>
@@ -6099,7 +6108,7 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgmoverotate.ui" line="169"/>
         <source>&amp;Multiple Copies</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ຫຼາຍສຳເນົາ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmoverotate.ui" line="41"/>
@@ -6576,27 +6585,27 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="608"/>
         <source>Use isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ໃຊ້ຕາຕະລາງໄອໂຊເມທຣິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="611"/>
         <source>Isometric Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕາຕະລາງໄອໂຊເມທຣິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="654"/>
         <source>Left crosshair with isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນເປົ້າເລັງດ້ານຊ້າຍພ້ອມຕາຕະລາງໄອໂຊເມທຣິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="676"/>
         <source>Top crosshair with isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນເປົ້າເລັງດ້ານເທິງພ້ອມຕາຕະລາງໄອໂຊເມທຣິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="698"/>
         <source>Right crosshair with isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນເປົ້າເລັງດ້ານຂວາພ້ອມຕາຕະລາງໄອໂຊເມທຣິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="720"/>
@@ -6759,7 +6768,7 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="265"/>
         <source>Hide the relative-&amp;zero marker</source>
-        <translation type="unfinished"></translation>
+        <translation>ເຊື່ອງເຄື່ອງໝາຍຈຸດສູນ&amp;ສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="275"/>
@@ -6774,22 +6783,22 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="338"/>
         <source>Mouse-over effects</source>
-        <translation type="unfinished"></translation>
+        <translation>ເອັຟເຟັກເມື່ອເລື່ອນເມົາສ໌ຜ່ານ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="354"/>
         <source>Graphic Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີຂອງພາບກຣາຟິກ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="388"/>
         <source>&amp;Relative-Zero Marker Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ສີເຄື່ອງໝາຍຈຸດສູນສຳພັນ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="599"/>
         <source>&amp;Highlighted Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;ສີເນັ້ນ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="627"/>
@@ -6799,17 +6808,17 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="655"/>
         <source>S&amp;elected Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>ສີທີ່&amp;ເລືອກ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="693"/>
         <source>Backgr&amp;ound:</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນ&amp;ຫຼັງ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="777"/>
         <source>Snap indicator:</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົວຊີ້ບອກການຈັບ:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="828"/>
@@ -6824,12 +6833,12 @@ Please choose the unit you want to use for new drawings and your preferred langu
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1005"/>
         <source>Auto backup</source>
-        <translation type="unfinished"></translation>
+        <translation>ສຳຮອງຂໍ້ມູນອັດຕະໂນມັດ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1014"/>
         <source>Auto save time (minutes):</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະເວລາບັນທຶກອັດຕະໂນມັດ (ນາທີ):</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1101"/>
@@ -8566,7 +8575,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="552"/>
         <source>Layer Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>ເມນູເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="559"/>
@@ -8900,7 +8909,11 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Number of selected entities&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:7pt; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;ຈຳນວນອົງປະກອບທີ່ຖືກເລືອກ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_selectionwidget.ui" line="177"/>
@@ -8909,7 +8922,11 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Total length of selected entities&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Helvetica'; font-size:7pt; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;ຄວາມຍາວທັງໝົດຂອງອົງປະກອບທີ່ເລືອກ&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -16920,7 +16937,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/forms/qg_modifyoffsetoptions.ui" line="72"/>
         <source>Offset from original entity</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງຈາກອົງປະກອບເດີມ</translation>
     </message>
 </context>
 <context>
@@ -17024,12 +17041,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/ui/forms/qg_printpreviewoptions.ui" line="174"/>
         <source>Center to page</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈັດໃຫ້ຢູ່ກາງໜ້າເຈ້ຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_printpreviewoptions.ui" line="200"/>
         <source>Fit to page</source>
-        <translation type="unfinished"></translation>
+        <translation>ປັບໃຫ້ພໍດີກັບໜ້າເຈ້ຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_printpreviewoptions.ui" line="116"/>
