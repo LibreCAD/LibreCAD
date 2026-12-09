@@ -1067,6 +1067,43 @@ TEST_CASE("Tabbed dock groups retain their custom sizes and selection", "[.gui][
     checkLayout(restored.window);
 }
 
+TEST_CASE("Pending dock sizes follow a visible peer when the saved tab is hidden",
+          "[.gui][dock-window][3185]") {
+    DockFixture fixture;
+    fixture.isolate();
+    auto& window = fixture.window;
+    auto* saved = fixture.addDock("saved_tab");
+    auto* peer = fixture.addDock("peer_tab");
+    window.addDockWidget(Qt::LeftDockWidgetArea, saved);
+    window.tabifyDockWidget(saved, peer);
+    window.resize(796, 550);
+    window.requestDockVisible(saved);
+    window.requestDockVisible(peer);
+    saved->raise();
+    settle();
+    window.resizeDocks({saved}, {260}, Qt::Horizontal);
+    window.resizeDocks({saved}, {220}, Qt::Vertical);
+    settle();
+    const QSize savedSize = saved->size();
+
+    window.toggleLeftDockArea(false);
+    settle();
+    window.resize(420, 400);
+    window.toggleLeftDockArea(true);
+    settle();
+    CHECK(window.dockAreaSizes().contains(QString::number(int(Qt::LeftDockWidgetArea))));
+    saved->toggleViewAction()->trigger();
+    window.requestDockVisible(peer);
+    settle();
+    CHECK(saved->isHidden());
+    CHECK_FALSE(peer->isHidden());
+
+    window.resize(796, 550);
+    settle();
+    CHECK(peer->size() == savedSize);
+    CHECK(window.dockAreaSizes().isEmpty());
+}
+
 TEST_CASE("A moved dock does not block a new area snapshot", "[.gui][dock-window][3185]") {
     DockFixture fixture;
     fixture.isolate();
