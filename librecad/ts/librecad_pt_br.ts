@@ -10476,17 +10476,17 @@ Tem certeza de que deseja descartar as alterações?</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="175"/>
         <source>Measured value:</source>
-        <translation type="unfinished"></translation>
+        <translation>Valor medido:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="182"/>
         <source>Unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Indisponível</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="183"/>
         <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Medição geométrica em unidades do desenho ou em graus decimais para ângulos; não inclui o fator de escala da cota.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="209"/>
@@ -13866,7 +13866,7 @@ Tem certeza de que deseja descartar as alterações?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/lc_entity_type_propertiesprovider.h" line="330"/>
         <source>Unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Indisponível</translation>
     </message>
 </context>
 <context>
@@ -26306,12 +26306,12 @@ Observe que se você salvar a caneta pelo editor sem reiniciar, as canetas atuai
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="739"/>
         <source>Measured value</source>
-        <translation type="unfinished"></translation>
+        <translation>Valor medido</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="740"/>
         <source>Geometric measurement in drawing units, or decimal degrees for angles; excludes dimension scale factor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Medição geométrica em unidades do desenho ou em graus decimais para ângulos; não inclui o fator de escala da cota.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_base.cpp" line="746"/>
