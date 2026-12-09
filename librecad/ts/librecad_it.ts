@@ -41875,7 +41875,7 @@ Ciò modifica ricorsivamente tutte le istanze del blocco stesso.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2534"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, and both &amp;quot;Snap to Distance&amp;quot; and &amp;quot;Snap To Center&amp;quot; snap modes are enabled, tangential guiding rays will be created between distance circles that are created for guiding points. &lt;/p&gt;&lt;p&gt;Otherwise, tangential will not be created. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Se selezionata e se sono attive entrambe le modalità «Aggancia alla distanza» e «Aggancia al centro», vengono creati raggi guida tangenti tra i cerchi di distanza creati per i punti guida.&lt;/p&gt;&lt;p&gt;Altrimenti non vengono creati raggi tangenti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Se selezionata e se sono attive entrambe le modalità «Distanza di aggancio» e «Aggancia al centro», vengono creati raggi guida tangenti tra i cerchi di distanza creati per i punti guida.&lt;/p&gt;&lt;p&gt;Altrimenti non vengono creati raggi tangenti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2537"/>
