@@ -25164,7 +25164,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="34"/>
         <source>Block settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Setările blocului</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="44"/>
@@ -25179,12 +25179,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="54"/>
         <source>Base point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punct de bază</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_block.cpp" line="54"/>
         <source>Base point for the block (0,0). This point will be in block insertion point.</source>
-        <translation type="unfinished"></translation>
+        <translation>Punctul de bază al blocului (0,0). Acest punct va coincide cu punctul de inserare al blocului.</translation>
     </message>
 </context>
 <context>
@@ -25538,47 +25538,47 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="29"/>
         <source>Ext point 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Punct de extensie 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="29"/>
         <source>Position of first extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Poziția primului punct de extensie</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="36"/>
         <source>Ext point 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Punct de extensie 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="36"/>
         <source>Position of second extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Poziția celui de-al doilea punct de extensie</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="43"/>
         <source>Definition point </source>
-        <translation type="unfinished"></translation>
+        <translation>Punct de definire</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="43"/>
         <source>Position of definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>Poziția punctului de definire</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="54"/>
         <source>Continue and baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>Continuare și linie de bază</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="55"/>
         <source>Continue</source>
-        <translation type="unfinished"></translation>
+        <translation>Continuă</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="55"/>
         <source>Continues aligned dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Continuă cota aliniată</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="56"/>
@@ -25588,7 +25588,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="56"/>
         <source>Uses aligned dimension as base line and creates other dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Folosește cota aliniată ca linie de bază și creează alte cote</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_aligned.cpp" line="64"/>
@@ -25611,52 +25611,52 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="29"/>
         <source>Line 1 start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punctul de început al liniei 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="29"/>
         <source>Start point of first line</source>
-        <translation type="unfinished"></translation>
+        <translation>Punctul de început al primei linii</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="36"/>
         <source>Line 1 end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punctul de sfârșit al liniei 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="36"/>
         <source>End point of first line</source>
-        <translation type="unfinished"></translation>
+        <translation>Punctul de sfârșit al primei linii</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="43"/>
         <source>Line 2 start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punctul de început al liniei 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="43"/>
         <source>Start point of second line</source>
-        <translation type="unfinished"></translation>
+        <translation>Punctul de început al celei de-a doua linii</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="50"/>
         <source>Line 2 end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punctul de sfârșit al liniei 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="50"/>
         <source>End point of second line</source>
-        <translation type="unfinished"></translation>
+        <translation>Punctul de sfârșit al celei de-a doua linii</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="57"/>
         <source>Dim arc radius point</source>
-        <translation type="unfinished"></translation>
+        <translation>Punctul razei arcului cotei</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="57"/>
         <source>Point that defines dimension arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Punctul care definește arcul cotei</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_angular.cpp" line="69"/>
@@ -27006,32 +27006,32 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="30"/>
         <source>Ext point 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Punct de extensie 1</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="30"/>
         <source>Position of first extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Poziția primului punct de extensie</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="37"/>
         <source>Ext point 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Punct de extensie 2</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="37"/>
         <source>Position of second extension point</source>
-        <translation type="unfinished"></translation>
+        <translation>Poziția celui de-al doilea punct de extensie</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="44"/>
         <source>Definition point </source>
-        <translation type="unfinished"></translation>
+        <translation>Punct de definire</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="44"/>
         <source>Position of definition point</source>
-        <translation type="unfinished"></translation>
+        <translation>Poziția punctului de definire</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="51"/>
@@ -27047,22 +27047,22 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="57"/>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="57"/>
         <source>Oblique angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Unghi oblic</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="67"/>
         <source>Continue and baseline</source>
-        <translation type="unfinished"></translation>
+        <translation>Continuare și linie de bază</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="68"/>
         <source>Continue</source>
-        <translation type="unfinished"></translation>
+        <translation>Continuă</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="68"/>
         <source>Continues linear dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>Continuă cota liniară</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="69"/>
@@ -27072,7 +27072,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="69"/>
         <source>Uses linear dimension as base line and creates other dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Folosește cota liniară ca linie de bază și creează alte cote</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_dim_linear.cpp" line="79"/>
@@ -28607,7 +28607,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="35"/>
         <source>Block name</source>
-        <translation type="unfinished"></translation>
+        <translation>Numele blocului</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="54"/>
@@ -28617,7 +28617,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="54"/>
         <source>Point of block insertion</source>
-        <translation type="unfinished"></translation>
+        <translation>Punctul de inserare al blocului</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="60"/>
@@ -28627,7 +28627,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="60"/>
         <source>Scale factor of block by X</source>
-        <translation type="unfinished"></translation>
+        <translation>Factorul de scară al blocului pe X</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="71"/>
@@ -28637,7 +28637,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="71"/>
         <source>Scale factor of block by Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Factorul de scară al blocului pe Y</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="82"/>
@@ -28647,17 +28647,17 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="82"/>
         <source>Block rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Unghiul de rotație al blocului</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="88"/>
         <source>Columns</source>
-        <translation type="unfinished"></translation>
+        <translation>Coloane</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="88"/>
         <source>Amount of array columns</source>
-        <translation type="unfinished"></translation>
+        <translation>Numărul de coloane ale matricei</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="95"/>
@@ -28667,7 +28667,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="95"/>
         <source>Amount of array rows</source>
-        <translation type="unfinished"></translation>
+        <translation>Numărul de rânduri ale matricei</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="102"/>
@@ -28677,7 +28677,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="102"/>
         <source>Spacing between columns of array (by X)</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanța dintre coloanele matricei (pe X)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="111"/>
@@ -28687,32 +28687,32 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="111"/>
         <source>Spacing between rows of array (by Y)</source>
-        <translation type="unfinished"></translation>
+        <translation>Distanța dintre rândurile matricei (pe Y)</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="127"/>
         <source>Block exploding and editing</source>
-        <translation type="unfinished"></translation>
+        <translation>Descompunerea și editarea blocului</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="128"/>
         <source>Explode</source>
-        <translation type="unfinished"></translation>
+        <translation>Descompune</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="128"/>
         <source>Explodes insert to individual entities of the block</source>
-        <translation type="unfinished"></translation>
+        <translation>Descompune inserarea în entitățile individuale ale blocului</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="129"/>
         <source>Edit block</source>
-        <translation type="unfinished"></translation>
+        <translation>Editează blocul</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_insert.cpp" line="129"/>
         <source>Performs editing of insert&apos;s block</source>
-        <translation type="unfinished"></translation>
+        <translation>Editează blocul inserării</translation>
     </message>
 </context>
 <context>

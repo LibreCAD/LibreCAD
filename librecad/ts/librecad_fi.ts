@@ -28491,7 +28491,7 @@ Huomaa, että jos tallennat kynän editorin kautta ilman uudelleenkäynnistystä
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="37"/>
         <source>Name of image file</source>
-        <translation type="unfinished"></translation>
+        <translation>Kuvatiedoston nimi</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="65"/>
@@ -28501,7 +28501,7 @@ Huomaa, että jos tallennat kynän editorin kautta ilman uudelleenkäynnistystä
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="65"/>
         <source>Point of image insertion</source>
-        <translation type="unfinished"></translation>
+        <translation>Kuvan lisäyspiste</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="71"/>
@@ -28511,17 +28511,17 @@ Huomaa, että jos tallennat kynän editorin kautta ilman uudelleenkäynnistystä
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="71"/>
         <source>Scale factor for image</source>
-        <translation type="unfinished"></translation>
+        <translation>Kuvan skaalauskerroin</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="105"/>
         <source>Size, pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Koko, pikseleinä</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="105"/>
         <source>Size of the image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Kuvan koko pikseleinä</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="112"/>
@@ -28538,17 +28538,17 @@ Huomaa, että jos tallennat kynän editorin kautta ilman uudelleenkäynnistystä
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="114"/>
         <source>Width of the image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Kuvan leveys pikseleinä</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="115"/>
         <source>Height of the image in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>Kuvan korkeus pikseleinä</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="141"/>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Koko</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="141"/>
@@ -28558,12 +28558,12 @@ Huomaa, että jos tallennat kynän editorin kautta ilman uudelleenkäynnistystä
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="149"/>
         <source>Width of the image in drawing units</source>
-        <translation type="unfinished"></translation>
+        <translation>Kuvan leveys piirustusyksiköissä</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="150"/>
         <source>Height of the image in drawing units</source>
-        <translation type="unfinished"></translation>
+        <translation>Kuvan korkeus piirustusyksiköissä</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="167"/>
@@ -28573,27 +28573,27 @@ Huomaa, että jos tallennat kynän editorin kautta ilman uudelleenkäynnistystä
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="167"/>
         <source>Dots per inch for the image</source>
-        <translation type="unfinished"></translation>
+        <translation>Kuvan pistemäärä tuumaa kohti</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="173"/>
         <source>By width</source>
-        <translation type="unfinished"></translation>
+        <translation>Leveyssuunnassa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="174"/>
         <source>By height</source>
-        <translation type="unfinished"></translation>
+        <translation>Korkeussuunnassa</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="175"/>
         <source>DPI by width direction of image</source>
-        <translation type="unfinished"></translation>
+        <translation>Kuvan leveyssuunnan DPI</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="176"/>
         <source>DPI by height direction of image</source>
-        <translation type="unfinished"></translation>
+        <translation>Kuvan korkeussuunnan DPI</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="188"/>
@@ -28603,7 +28603,7 @@ Huomaa, että jos tallennat kynän editorin kautta ilman uudelleenkäynnistystä
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_image.cpp" line="188"/>
         <source>Image rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Kuvan kiertokulma</translation>
     </message>
 </context>
 <context>
