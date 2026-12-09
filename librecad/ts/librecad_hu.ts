@@ -41990,7 +41990,7 @@ Ez rekurzívan módosítja magának a blokknak az összes elemét.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
         <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
-        <translation>A falnyílás két oldalára rajzolt merőleges jelölések hossza (a Gyors rajzolás 'o' / 'opening' parancsa).</translation>
+        <translation>A falnyílás két oldalára, a fal vonalára merőlegesen rajzolt jelölések hossza (a Gyors rajzolás 'o' / 'opening' parancsa).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>

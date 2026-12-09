@@ -41992,7 +41992,7 @@ To rekurzivno spreminja vse entitete bloka.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
         <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
-        <translation>Dolžina pravokotnih oznak na obeh straneh odprtine v steni (ukaz 'o' / 'opening' hitrega risanja).</translation>
+        <translation>Dolžina oznak, pravokotnih na črto stene, na obeh straneh odprtine v steni (ukaz 'o' / 'opening' hitrega risanja).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>

@@ -41984,7 +41984,7 @@ See muudab rekursiivselt kõiki ploki enda elemente.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
         <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
-        <translation>Seinaava mõlemale küljele joonistatavate risti asetsevate märkjoonte pikkus (Kiirjoonestamise käsk 'o' / 'opening').</translation>
+        <translation>Seinaava mõlemale küljele seinajoonega risti joonistatavate märkjoonte pikkus (Kiirjoonestamise käsk 'o' / 'opening').</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>

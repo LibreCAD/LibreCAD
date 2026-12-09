@@ -41988,7 +41988,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
         <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
-        <translation>Μήκος των κάθετων σημαδιών που σχεδιάζονται στις δύο πλευρές ενός ανοίγματος στον τοίχο (εντολή 'o' / 'opening' της Γρήγορης σχεδίασης).</translation>
+        <translation>Μήκος των σημαδιών που σχεδιάζονται κάθετα στη γραμμή του τοίχου, στις δύο πλευρές του ανοίγματος (εντολή 'o' / 'opening' της Γρήγορης σχεδίασης).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>
