@@ -41561,7 +41561,7 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
         <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
-        <translation type="unfinished"></translation>
+        <translation>Der außerhalb des sichtbaren Bereichs liegende Abschnitt der Zeichnung wird auf jeder Bildlaufleiste markiert. Der Bereich und der Abstand der Zeichnung werden in der zugehörigen QuickInfo angegeben, damit die Zeichnung nach weitem Verschieben wiedergefunden werden kann.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
@@ -41571,12 +41571,12 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="376"/>
         <source>Overlay selection box boundary line type (normal mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>Linientyp des Rahmens des überlagerten Auswahlfensters (normaler Modus)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="383"/>
         <source>Inverted Line Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>Invertierter Linientyp:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="434"/>
@@ -41586,7 +41586,7 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="504"/>
         <source>Overlay selection box boundary line type (inverted mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>Linientyp des Rahmens des überlagerten Auswahlfensters (invertierter Modus)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1801"/>
@@ -41596,12 +41596,12 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2031"/>
         <source>If selected and &quot;Snap to Grid&quot; is active, snapping will be performed to closest intersection of angle ray and grid lines. Otherwirse, angle step will be 90 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn diese Option ausgewählt und „Auf Raster fangen“ aktiv ist, erfolgt der Fang am nächstgelegenen Schnittpunkt des Winkelstrahls mit den Rasterlinien. Andernfalls beträgt der Winkelschritt 90 Grad.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2034"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
-        <translation type="unfinished"></translation>
+        <translation> An Rasterlinien fangen, wenn „Auf Raster fangen“ aktiv ist</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
@@ -41641,7 +41641,7 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2064"/>
         <source>&lt;p&gt;If selected, guiding entites that are far from the mouse cursor point and are not within snap range - and therefore will not be snapped will be also shown. That may provide better overview for all possible snap points, yet in some cases may visualy overcrowd the snap by guiding entities. &lt;br/&gt;Otherwise, only guiding entities that are within snap range and thus may be snapped will be visible. &lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Wenn diese Option ausgewählt ist, werden auch Hilfselemente angezeigt, die weit vom Mauszeiger und außerhalb des Fangbereichs liegen und daher nicht gefangen werden. Dies kann einen besseren Überblick über alle möglichen Fangpunkte bieten, die Darstellung aber auch mit Hilfselementen überladen. &lt;br/&gt;Andernfalls werden nur Hilfselemente innerhalb des Fangbereichs angezeigt, die gefangen werden können.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
@@ -41766,7 +41766,7 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2366"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visual snap solution will be cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;CTRL+Middle Mouse Button&lt;/span&gt; click. &lt;br/&gt;If selected, visual snap solution may be also cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;Right Mouse Button&lt;/span&gt; click. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Die Lösung des visuellen Fangens wird durch einen Klick mit &lt;span style=" font-weight:700;"&gt;Strg+mittlerer Maustaste&lt;/span&gt; gelöscht. &lt;br/&gt;Wenn diese Option ausgewählt ist, kann sie auch durch einen Klick mit der &lt;span style=" font-weight:700;"&gt;rechten Maustaste&lt;/span&gt; gelöscht werden. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2369"/>
@@ -41786,7 +41786,7 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2386"/>
         <source>If selected, points will be added manually as guiding points if cursor is over them and CTRL key is pressed. Otherwise - they will be added by placing cursor over only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn diese Option ausgewählt ist, werden Punkte manuell als Hilfspunkte hinzugefügt, wenn der Mauszeiger darüber liegt und die Strg-Taste gedrückt wird. Andernfalls genügt es, den Mauszeiger darüber zu bewegen.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2392"/>
@@ -41806,7 +41806,7 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2415"/>
         <source>Defines how many milliseconds mouse should be over snap point until that point will be added as guiding point to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>Legt fest, wie viele Millisekunden der Mauszeiger über einem Fangpunkt liegen muss, bis dieser als Hilfspunkt zum visuellen Fangen hinzugefügt wird.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2418"/>
@@ -41818,7 +41818,7 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2437"/>
         <source>Defines how long the mouse should be over projected snap point until that point will be added to visual snap system as guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>Legt fest, wie lange der Mauszeiger über einem projizierten Fangpunkt liegen muss, bis dieser als Hilfspunkt zum visuellen Fangen hinzugefügt wird.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2459"/>
@@ -41843,42 +41843,42 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2504"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also consider rays from guiding points with step, similar to angle snap. &lt;/p&gt;&lt;p&gt;Otherwise, only vertical and horizontal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wenn diese Option aktiviert ist, berücksichtigt das visuelle Fangen zusätzlich Strahlen von Hilfspunkten in Winkelschritten, ähnlich dem Winkelfang.&lt;/p&gt;&lt;p&gt;Andernfalls werden für Eckpunkte nur vertikale und horizontale Strahlen berücksichtigt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2507"/>
         <source>Step rays for guiding points</source>
-        <translation type="unfinished"></translation>
+        <translation>Strahlen in Winkelschritten für Hilfspunkte</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2514"/>
         <source>If selected, guiding circles for distances between guiding points will be included into visual snap. Otherwise, they will be ignored. </source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn diese Option ausgewählt ist, werden Hilfskreise für Abstände zwischen Hilfspunkten beim visuellen Fangen berücksichtigt. Andernfalls werden sie ignoriert.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2517"/>
         <source>Dynamic distance circles for points</source>
-        <translation type="unfinished"></translation>
+        <translation>Dynamische Abstandskreise für Punkte</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2524"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also create guiding rays for enpoints of lines from the document,  added into visual snap with step, similar to angle snap yet which is related to the line&apos;s own angle. &lt;/p&gt;&lt;p&gt;Otherwise, only tangential and normal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wenn diese Option aktiviert ist, erzeugt das visuelle Fangen auch Hilfsstrahlen an den Endpunkten von Linien der Zeichnung, die zum visuellen Fangen hinzugefügt wurden. Diese Strahlen folgen Winkelschritten relativ zum Winkel der jeweiligen Linie, ähnlich dem Winkelfang.&lt;/p&gt;&lt;p&gt;Andernfalls werden für Eckpunkte nur tangentiale und normale Strahlen berücksichtigt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2527"/>
         <source>Relative step rays for lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Strahlen in relativen Winkelschritten für Linien</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2534"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, and both &amp;quot;Snap to Distance&amp;quot; and &amp;quot;Snap To Center&amp;quot; snap modes are enabled, tangential guiding rays will be created between distance circles that are created for guiding points. &lt;/p&gt;&lt;p&gt;Otherwise, tangential will not be created. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wenn diese Option ausgewählt ist und die Fangmodi „Auf Abstand fangen“ und „Auf Mittelpunkt fangen“ aktiviert sind, werden tangentiale Hilfsstrahlen zwischen den Abstandskreisen der Hilfspunkte erzeugt.&lt;/p&gt;&lt;p&gt;Andernfalls werden keine tangentialen Strahlen erzeugt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2537"/>
         <source>Tangential rays for distance circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangentiale Strahlen für Abstandskreise</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2567"/>
@@ -41898,7 +41898,7 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2622"/>
         <source>&lt;p&gt;If checked, used coordinates entering mode will be saved and on next invocation the assistant will prompt entering coordinates in that mode. &lt;/p&gt;&lt;p&gt;Otherwise, explicitly specified mode will be used on next invocation.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Wenn diese Option aktiviert ist, wird der verwendete Koordinateneingabemodus gespeichert und beim nächsten Aufruf vom Assistenten verwendet.&lt;/p&gt;&lt;p&gt;Andernfalls wird beim nächsten Aufruf der ausdrücklich festgelegte Modus verwendet.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2625"/>
@@ -41918,7 +41918,7 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2709"/>
         <source>&lt;p&gt;If selected, on invocation the assistant will be in relative coordinates (offset) mode. &lt;br/&gt;Otherwise, it will prompt to enter absolute coordinates.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;Wenn diese Option ausgewählt ist, verwendet der Assistent beim Aufruf relative Koordinaten (Versatz). &lt;br/&gt;Andernfalls fordert er zur Eingabe absoluter Koordinaten auf.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2712"/>
@@ -41953,47 +41953,47 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
         <source>If selected, mouse up will finish ad-hock moving operations (so just one click is need). Otherwise, first click initiates move, and second one completes it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn diese Option ausgewählt ist, werden spontane Verschiebungen beim Loslassen der Maustaste abgeschlossen, sodass nur ein Klick nötig ist. Andernfalls beginnt der erste Klick die Verschiebung und der zweite schließt sie ab.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Finish ad-hock moving of entities or ref points by mouse up</source>
-        <translation type="unfinished"></translation>
+        <translation>Spontanes Verschieben von Elementen oder Referenzpunkten beim Loslassen der Maustaste abschließen</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5121"/>
         <source>If selected, entities selection window is defined with pressed left mouse button. Otherwirse, 2 mouse clicks are used for corners (LibreCAD classic)</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn diese Option ausgewählt ist, wird das Auswahlfenster für Elemente mit gedrückter linker Maustaste aufgezogen. Andernfalls werden die Ecken durch zwei Mausklicks festgelegt (klassisches LibreCAD-Verhalten).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5124"/>
         <source>Select objects in window with pressed mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>Objekte im Fenster mit gedrückter Maustaste auswählen</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5537"/>
         <source>Command line commands informer</source>
-        <translation type="unfinished"></translation>
+        <translation>Informationen zu Befehlen der Befehlszeile</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5543"/>
         <source>If enabled, command aliases will be shown next to menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn aktiviert, werden Befehlsaliase neben den Menüeinträgen angezeigt.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5546"/>
         <source>Show commands in menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>Befehle in Menüeinträgen anzeigen</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5553"/>
         <source>If selected, invocation of actions with commands via UI will lead to displaying command in Cmd widget.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn diese Option ausgewählt ist, wird beim Aufrufen einer Aktion mit einem Befehl über die Benutzeroberfläche der Befehl im Befehlsbereich angezeigt.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5556"/>
         <source>Promote command in Cmd widget</source>
-        <translation type="unfinished"></translation>
+        <translation>Befehl im Befehlsbereich anzeigen</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
@@ -42063,7 +42063,7 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5573"/>
         <source>CAD Tools </source>
-        <translation type="unfinished"></translation>
+        <translation>CAD-Werkzeuge </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5579"/>
@@ -42073,17 +42073,17 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5599"/>
         <source>If this option is selected, all tools will be shown in one group, so the screen space is used more efficiently.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn diese Option ausgewählt ist, werden alle Werkzeuge in einer Gruppe angezeigt, um den Platz auf dem Bildschirm besser zu nutzen.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5605"/>
         <source>Show all tools in one widget</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle Werkzeuge in einem Bereich anzeigen</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5779"/>
         <source>UI</source>
-        <translation type="unfinished"></translation>
+        <translation>Benutzeroberfläche</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5808"/>
@@ -42098,12 +42098,12 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5828"/>
         <source>If enabled, main window title string will also include application&apos;s version string.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn aktiviert, enthält der Titel des Hauptfensters auch die Versionsnummer der Anwendung.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5831"/>
         <source>Show version in main window title</source>
-        <translation type="unfinished"></translation>
+        <translation>Version im Titel des Hauptfensters anzeigen</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5880"/>
