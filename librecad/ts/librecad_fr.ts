@@ -50148,7 +50148,7 @@ Fin : (%8 , %9)</translation>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1361"/>
         <source>Visual</source>
-        <translation type="unfinished"></translation>
+        <translation>Visuel</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1365"/>
@@ -50159,91 +50159,91 @@ Fin : (%8 , %9)</translation>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1374"/>
         <source>None</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Aucun</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1377"/>
         <source>Horizontal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Horizontal</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1380"/>
         <source>Angle Ray</source>
-        <translation type="unfinished"></translation>
+        <translation>Rayon angulaire</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1391"/>
         <source>Relative Angle Ray</source>
-        <translation type="unfinished"></translation>
+        <translation>Rayon à angle relatif</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1402"/>
         <source>Vertical</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Vertical</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1405"/>
         <source>Line ray</source>
-        <translation type="unfinished"></translation>
+        <translation>Demi-droite</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1408"/>
         <source>Point-Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Point à point</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1411"/>
         <source>Point-Point Orthogonal</source>
-        <translation type="unfinished"></translation>
+        <translation>Point à point orthogonal</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1414"/>
         <source>Endpoint Tangential</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangente à l’extrémité</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1417"/>
         <source>Endpoint Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Normale à l’extrémité</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1420"/>
         <source>Tangential One</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangente 1</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1423"/>
         <source>Tangential Two</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangente 2</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1426"/>
         <source>Middle</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Milieu</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1429"/>
         <source>Orthogonal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Orthogonal</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1432"/>
         <source>Distance (Explicit)</source>
-        <translation type="unfinished"></translation>
+        <translation>Distance (saisie)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1435"/>
         <source>Tangential Distance (Explicit)</source>
-        <translation type="unfinished"></translation>
+        <translation>Distance tangentielle (saisie)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1438"/>
         <source>Distance (Point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Distance (point)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1441"/>
@@ -50255,43 +50255,43 @@ Fin : (%8 , %9)</translation>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1444"/>
         <source>Relative Normal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Normale relative</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1447"/>
         <source>Relative Distance</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Distance relative</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1450"/>
         <source>Relative X</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>X relatif</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1453"/>
         <source>Relative Y</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Y relatif</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1456"/>
         <source>Relative Angle</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Angle relatif</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1459"/>
         <source>Restriction Horizontal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Restriction horizontale</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1462"/>
         <source>Restriction Vertical</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Restriction verticale</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1647"/>
@@ -50561,6 +50561,29 @@ Fin : (%8 , %9)</translation>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="417"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
+        <source>Degree must be 1-3</source>
+        <translation>Le degré doit être compris entre 1 et 3.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
+        <source>The spline operation could not be completed.</source>
+        <translation>L’opération sur la spline n’a pas pu être terminée.</translation>
+    </message>
+</context>
+<context>
+    <name>LC_LayoutTabBar</name>
+    <message>
+        <location filename="../src/ui/main/lc_layouttabbar.cpp" line="136"/>
+        <source>Model</source>
+        <translation>Modèle</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
+        <source>(unnamed)</source>
+        <translation>(sans nom)</translation>
     </message>
 </context>
 </TS>

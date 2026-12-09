@@ -96,6 +96,10 @@ const ExpectedString EXPECTED[] = {
 
 // Messages which used to be passed to widgets as untranslated literals.
 const ExpectedString RECENT_UI_STRINGS[] = {
+    {"LC_LayoutTabBar", "Model", "librecad/src/ui/main/lc_layouttabbar.cpp"},
+    {"LC_LayoutTabBar", "(unnamed)", "librecad/src/ui/main/lc_layouttabbar.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Degree must be 1-3", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "The spline operation could not be completed.", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
     {"LC_AppWindowDialogsInvoker", "Mouse", "librecad/src/ui/main/support/lc_appwindowdialogsinvoker.cpp"},
     {"LC_AppWindowDialogsInvoker", "Tablet", "librecad/src/ui/main/support/lc_appwindowdialogsinvoker.cpp"},
     {"LC_AppWindowDialogsInvoker", "Trackpad", "librecad/src/ui/main/support/lc_appwindowdialogsinvoker.cpp"},
