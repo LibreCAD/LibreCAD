@@ -24,6 +24,8 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <stdexcept>
+
 #include <QApplication>
 #include <QCoreApplication>
 #include <QComboBox>
@@ -65,15 +67,67 @@ TEST_CASE("Spline degree errors use the translated message", "[translation][spli
     LC_PropertiesEditingWidgetSpline widget;
     widget.setEntity(&spline);
     QString displayed;
-    QTimer::singleShot(0, [&displayed] {
+    QTimer closeDialog;
+    closeDialog.setSingleShot(true);
+    QObject::connect(&closeDialog, &QTimer::timeout, &closeDialog, [&displayed] {
         if (auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) {
             displayed = box->text();
             box->accept();
         }
     });
+    closeDialog.start(0);
     REQUIRE(QMetaObject::invokeMethod(&widget, "onDegreeIndexChanged", Q_ARG(int, -1)));
     CHECK(displayed == QStringLiteral("localized spline degree"));
     CHECK(spline.getDegree() == 3);
+}
+
+TEST_CASE("Unexpected spline errors retain details in a translated warning", "[translation][spline]") {
+    REQUIRE(lc::test::application() != nullptr);
+    class TestTranslator final : public QTranslator {
+    public:
+        bool isEmpty() const override { return false; }
+        QString translate(const char* context, const char* source, const char*, int) const override {
+            if (qstrcmp(context, "LC_PropertiesEditingWidgetSpline") == 0 &&
+                qstrcmp(source, "The spline operation could not be completed.") == 0) {
+                return QStringLiteral("localized spline error");
+            }
+            return {};
+        }
+    } translator;
+    REQUIRE(QCoreApplication::installTranslator(&translator));
+    struct RemoveTranslator {
+        QTranslator* translator;
+        ~RemoveTranslator() { QCoreApplication::removeTranslator(translator); }
+    } cleanup{&translator};
+
+    class FailingSpline final : public RS_Spline {
+    public:
+        FailingSpline() : RS_Spline(nullptr, RS_SplineData(3, false)) {}
+        void update() override {
+            if (fail) throw std::runtime_error("unexpected <node> & detail");
+            RS_Spline::update();
+        }
+        bool fail = false;
+    } spline;
+    LC_PropertiesEditingWidgetSpline widget;
+    widget.setEntity(&spline);
+    spline.fail = true;
+
+    QString displayed;
+    QString details;
+    QTimer closeDialog;
+    closeDialog.setSingleShot(true);
+    QObject::connect(&closeDialog, &QTimer::timeout, &closeDialog, [&] {
+        if (auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) {
+            displayed = box->text();
+            details = box->detailedText();
+            box->accept();
+        }
+    });
+    closeDialog.start(0);
+    REQUIRE(QMetaObject::invokeMethod(&widget, "onClosedToggled", Q_ARG(bool, true)));
+    CHECK(displayed == QStringLiteral("localized spline error"));
+    CHECK(details == QStringLiteral("unexpected <node> & detail"));
 }
 
 TEST_CASE("Regional locales fall back to their base language", "[translation]") {
