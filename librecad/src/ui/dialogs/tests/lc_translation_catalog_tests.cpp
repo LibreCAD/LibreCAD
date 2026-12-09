@@ -36,6 +36,7 @@ struct ExpectedString {
     const char* m_context; // the class whose tr() or form shows the string
     const char* m_source;  // the English text
     const char* m_file;    // where the program has it, relative to the source tree
+    const char* m_comment = ""; // Qt disambiguation, when present
 };
 
 constexpr const char* ACTION_FACTORY = "librecad/src/ui/main/init/lc_actionfactory.cpp";
@@ -235,6 +236,33 @@ const ExpectedString ACTION_MENU_STRINGS[] = {
     {"LC_ActionFactory", "Select Entities", ACTION_FACTORY},
 };
 
+// Snap status and action labels, including Qt disambiguation.
+const ExpectedString SNAP_STATUS_STRINGS[] = {
+    {"RS_Snapper", "Visual", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Angle Ray", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Relative Angle Ray", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Line ray", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Point-Point", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Point-Point Orthogonal", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Endpoint Tangential", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Endpoint Normal", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Tangential One", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Tangential Two", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Distance (Explicit)", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Tangential Distance (Explicit)", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Distance (Point)", "librecad/src/lib/actions/rs_snapper.cpp"},
+    {"RS_Snapper", "Relative Normal", "librecad/src/lib/actions/rs_snapper.cpp", "visual snap"},
+    {"RS_Snapper", "Relative Distance", "librecad/src/lib/actions/rs_snapper.cpp", "visual snap"},
+    {"RS_Snapper", "Relative X", "librecad/src/lib/actions/rs_snapper.cpp", "visual snap"},
+    {"RS_Snapper", "Relative Y", "librecad/src/lib/actions/rs_snapper.cpp", "visual snap"},
+    {"RS_Snapper", "Relative Angle", "librecad/src/lib/actions/rs_snapper.cpp", "visual snap"},
+    {"RS_Snapper", "Restriction Horizontal", "librecad/src/lib/actions/rs_snapper.cpp", "visual snap"},
+    {"RS_Snapper", "Restriction Vertical", "librecad/src/lib/actions/rs_snapper.cpp", "visual snap"},
+    {"LC_ActionFactory", "Polar Snap", ACTION_FACTORY},
+    {"LC_ActionFactory", "Snap Visual", ACTION_FACTORY},
+    {"LC_ActionFactory", "Toggle Snap Visual Lock", ACTION_FACTORY},
+};
+
 // Width choices are translated when a box is constructed or retranslated.
 const ExpectedString WIDTH_LABEL_STRINGS[] = {
     {"QObject", "-Unchanged-", "librecad/src/ui/components/comboboxes/qg_widthbox.cpp"},
@@ -267,8 +295,9 @@ QString sourceTreePath(const QString& relative) {
 // One catalog entry as a set member: the context and the source text, which is all
 // QCoreApplication::translate() looks a message up by (the disambiguation comment
 // is empty for these strings).
-QString entryKey(const QString& context, const QString& source) {
-    return context + QChar(0x1f) + source;
+QString entryKey(const QString& context, const QString& source, const QString& comment = {}) {
+    const QString key = context + QChar(0x1f) + source;
+    return comment.isEmpty() ? key : key + QChar(0x1f) + comment;
 }
 
 // True when the catalog is in the current format (<TS version="2.1">). lupdate leaves
@@ -357,8 +386,8 @@ QSet<QString> catalogEntries(const QString& name) {
     return entries;
 }
 
-// Finished, nonempty translations without disambiguation, matching the lookups
-// in RECENT_UI_STRINGS. Keep unfinished drafts out even when they contain text.
+// Finished, nonempty translations keyed by context, source and disambiguation.
+// Keep unfinished drafts out even when they contain text.
 QSet<QString> finishedCatalogEntries(QXmlStreamReader& xml) {
     QSet<QString> entries;
     QString context;
@@ -383,8 +412,8 @@ QSet<QString> finishedCatalogEntries(QXmlStreamReader& xml) {
             const QString type = xml.attributes().value(QStringLiteral("type")).toString();
             const QString translation = xml.readElementText(QXmlStreamReader::IncludeChildElements);
             if (type != u"unfinished" && type != u"vanished" && type != u"obsolete"
-                && comment.isEmpty() && !translation.trimmed().isEmpty()) {
-                entries.insert(entryKey(context, source));
+                && !translation.trimmed().isEmpty()) {
+                entries.insert(entryKey(context, source, comment));
             }
         }
     }
@@ -421,7 +450,12 @@ bool programHasString(const ExpectedString& expected) {
     if (!file.open(QIODevice::ReadOnly)) {
         return false;
     }
-    return QString::fromUtf8(file.readAll()).contains('"' + text + '"');
+    const QString source = QString::fromUtf8(file.readAll());
+    if (expected.m_comment[0] != '\0') {
+        return source.contains('"' + text + QStringLiteral("\", \"") +
+                               QString::fromUtf8(expected.m_comment) + '"');
+    }
+    return source.contains('"' + text + '"');
 }
 
 } // namespace
@@ -544,6 +578,7 @@ TEST_CASE("Catalog coverage excludes unfinished and empty translations", "[trans
     CHECK_FALSE(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Draft"))));
     CHECK_FALSE(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Obsolete"))));
     CHECK_FALSE(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Commented"))));
+    CHECK(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Commented"), QStringLiteral("other meaning"))));
 }
 
 TEST_CASE("Recent UI strings have finished translations or a language fallback", "[translation][catalog]") {
@@ -551,6 +586,11 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
     REQUIRE_FALSE(names.isEmpty());
 
     for (const ExpectedString& expected : DRAWING_SETTINGS_STRINGS) {
+        INFO(expected.m_context << ": " << expected.m_source);
+        CHECK(programHasString(expected));
+    }
+
+    for (const ExpectedString& expected : SNAP_STATUS_STRINGS) {
         INFO(expected.m_context << ": " << expected.m_source);
         CHECK(programHasString(expected));
     }
@@ -605,7 +645,8 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         QStringList missing;
         const auto checkCoverage = [&](const auto& strings) {
             for (const ExpectedString& expected : strings) {
-                const QString key = entryKey(QString::fromUtf8(expected.m_context), QString::fromUtf8(expected.m_source));
+                const QString key = entryKey(QString::fromUtf8(expected.m_context), QString::fromUtf8(expected.m_source),
+                                             QString::fromUtf8(expected.m_comment));
                 if (!local.contains(key) && !base.contains(key)) {
                     missing << QStringLiteral("%1: \"%2\"").arg(QString::fromUtf8(expected.m_context),
                                                                    QString::fromUtf8(expected.m_source));
@@ -618,6 +659,7 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         checkCoverage(ACTION_PROMPT_STRINGS);
         checkCoverage(WORKSPACE_STRINGS);
         checkCoverage(ACTION_MENU_STRINGS);
+        checkCoverage(SNAP_STATUS_STRINGS);
         checkCoverage(WIDTH_LABEL_STRINGS);
         checkCoverage(DRAW_FAST_PROMPT_STRINGS);
         INFO(name.toStdString() << " lacks finished translations: " << missing.join(QStringLiteral("; ")).toStdString());
