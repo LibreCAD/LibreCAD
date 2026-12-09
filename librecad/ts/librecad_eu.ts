@@ -41952,7 +41952,7 @@ Honek errekurtsiboki aldatzen ditu blokearen beraren entitate guztiak.</translat
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5121"/>
         <source>If selected, entities selection window is defined with pressed left mouse button. Otherwirse, 2 mouse clicks are used for corners (LibreCAD classic)</source>
-        <translation>Hautatuz gero, entitateak hautatzeko leihoa saguaren ezkerreko botoia sakatuta definituko da. Bestela, bi klik erabiliko dira ertzak zehazteko (LibreCADen modu klasikoa).</translation>
+        <translation>Hautatuz gero, entitateak hautatzeko leihoa saguaren ezkerreko botoia sakatuta definituko da. Bestela, bi klik erabiliko dira izkinak zehazteko (LibreCADen modu klasikoa).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5124"/>
