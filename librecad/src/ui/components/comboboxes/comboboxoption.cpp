@@ -41,12 +41,14 @@ void ComboBoxOption::setTitle(const QString& title) const {
     ui->groupBox->setTitle(title);
 }
 
-void ComboBoxOption::setOptionsList(const QStringList& options) const {
-    ui->comboBox->addItems(options);
+void ComboBoxOption::setOptionsList(const QList<QPair<QString, QString>>& options) const {
+    for (const auto& option : options) {
+        ui->comboBox->addItem(option.first, option.second);
+    }
 }
 
 void ComboBoxOption::setCurrentOption(const QString& option) {
-    const int index = ui->comboBox->findText(option);
+    const int index = ui->comboBox->findData(option);
     ui->comboBox->setCurrentIndex(index);
     m_lastSavedIndex = index;
 }
@@ -54,7 +56,7 @@ void ComboBoxOption::setCurrentOption(const QString& option) {
 void ComboBoxOption::saveIndexAndEmitOption() {
     ui->pushButton->setDisabled(true);
     const int index = ui->comboBox->currentIndex();
-    const QString option = ui->comboBox->itemText(index);
+    const QString option = ui->comboBox->itemData(index).toString();
     m_lastSavedIndex = index;
     emit optionToSave(option);
 }

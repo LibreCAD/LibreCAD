@@ -25,11 +25,14 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <QCoreApplication>
+#include <QComboBox>
 #include <QFile>
+#include <QPushButton>
 #include <QSettings>
 #include <QTemporaryDir>
 
 #include "lc_actiontestsupport.h"
+#include "comboboxoption.h"
 #include "rs_settings.h"
 #include "rs_system.h"
 
@@ -54,6 +57,32 @@ TEST_CASE("Explicit scripts only match compatible language catalogs", "[translat
     CHECK(RS_System::matchLanguage({"zh_HK", "zh_CN"}, "zh-Hans-HK") == "zh_CN");
     CHECK(RS_System::matchLanguage({"en_AU"}, "en") == "en_AU");
     CHECK(RS_System::matchLanguage({"de_DE"}, "de_AT") == "de_DE");
+}
+
+TEST_CASE("Translated device labels preserve their saved identifiers", "[translation][device]") {
+    REQUIRE(lc::test::application() != nullptr);
+    ComboBoxOption options(nullptr);
+    options.setOptionsList({{QString::fromUtf8("Ratón"), "Mouse"},
+                            {"Tableta", "Tablet"},
+                            {QString::fromUtf8("Panel táctil"), "Trackpad"},
+                            {QString::fromUtf8("Pantalla táctil"), "Touchscreen"}});
+    auto* combo = options.findChild<QComboBox*>("comboBox");
+    auto* save = options.findChild<QPushButton*>("pushButton");
+    REQUIRE(combo != nullptr);
+    REQUIRE(save != nullptr);
+    QString saved;
+    QObject::connect(&options, &ComboBoxOption::optionToSave, [&saved](const QString& value) { saved = value; });
+    const QStringList ids{"Mouse", "Tablet", "Trackpad", "Touchscreen"};
+    for (int i = 0; i < ids.size(); ++i) {
+        options.setCurrentOption(ids[i]);
+        CHECK(combo->currentIndex() == i);
+        const int next = (i + 1) % ids.size();
+        combo->setCurrentIndex(next);
+        REQUIRE(QMetaObject::invokeMethod(combo, "activated", Q_ARG(int, next)));
+        REQUIRE(save->isEnabled());
+        save->click();
+        CHECK(saved == ids[next]);
+    }
 }
 
 TEST_CASE("Regional catalogs override their base and missing messages fall back", "[translation]") {

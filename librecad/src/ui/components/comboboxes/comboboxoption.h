@@ -24,6 +24,8 @@
 #ifndef COMBOBOXOPTION_H
 #define COMBOBOXOPTION_H
 #include <QFrame>
+#include <QList>
+#include <QPair>
 
 namespace Ui {
     class ComboBoxOption;
@@ -35,7 +37,7 @@ public:
     explicit ComboBoxOption(QWidget* parent);
     ~ComboBoxOption() override;
     void setTitle(const QString& title) const;
-    void setOptionsList(const QStringList& options) const;
+    void setOptionsList(const QList<QPair<QString, QString>>& options) const;
     void setCurrentOption(const QString& option);
 
 protected:

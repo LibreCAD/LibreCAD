@@ -96,7 +96,10 @@ void LC_AppWindowDialogsInvoker::showDeviceOptions() {
     const auto layout = new QVBoxLayout;
     const auto device_combo = new ComboBoxOption(&dlg);
     device_combo->setTitle(tr("Device"));
-    device_combo->setOptionsList(QStringList({"Mouse", "Tablet", "Trackpad", "Touchscreen"}));
+    device_combo->setOptionsList({{tr("Mouse"), "Mouse"},
+                                  {tr("Tablet"), "Tablet"},
+                                  {tr("Trackpad"), "Trackpad"},
+                                  {tr("Touchscreen"), "Touchscreen"}});
     device_combo->setCurrentOption(LC_GET_ONE_STR("Hardware", "Device", "Mouse"));
     layout->addWidget(device_combo);
     dlg.setLayout(layout);
