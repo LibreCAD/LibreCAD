@@ -42,6 +42,7 @@ TEST_CASE("Regional locales fall back to their base language", "[translation]") 
     CHECK(RS_System::translationLocaleFallbacks("fr_CA") == (QStringList{"fr", "fr_CA"}));
     CHECK(RS_System::translationLocaleFallbacks("ja-JP") == (QStringList{"ja", "ja_JP"}));
     CHECK(RS_System::translationLocaleFallbacks("zh_CN") == (QStringList{"zh", "zh_CN"}));
+    CHECK(RS_System::translationLocaleFallbacks("sr-latn-rs") == (QStringList{"sr", "sr_Latn", "sr_Latn_RS"}));
     CHECK(RS_System::translationLocaleFallbacks("en") == QStringList{"en"});
     CHECK(RS_System::translationLocaleFallbacks("").isEmpty());
 }
@@ -80,6 +81,19 @@ TEST_CASE("Regional catalogs override their base and missing messages fall back"
     RS_SYSTEM->loadTranslation("xy", "xy");
     CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == "Caja de grupo");
     CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "forzaralarejilla");
+
+    // An absent region inherits the script catalog before the base language.
+    // Mixed-case filenames are the conventional form for script subtags.
+    REQUIRE(QFile::copy(translations + "librecad_es_ar.qm", directory.filePath("librecad_xy_Latn.qm")));
+    RS_SYSTEM->loadTranslation("xy_Latn_ZZ", "xy_Latn_ZZ");
+    CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == QString::fromUtf8("Cuadro de grupo"));
+    CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "snapgrid");
+
+    // An exact region takes priority over its script and base catalogs.
+    REQUIRE(QFile::copy(translations + "librecad_de.qm", directory.filePath("librecad_xy_Latn_ZZ.qm")));
+    RS_SYSTEM->loadTranslation("xy_Latn_ZZ", "xy_Latn_ZZ");
+    CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == "Gruppenrahmen");
+    CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "snapgrid");
 
     RS_SYSTEM->loadTranslation("en_US", "en_US");
     CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == "GroupBox");
