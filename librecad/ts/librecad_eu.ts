@@ -4801,7 +4801,7 @@ beste lehio batean</translation>
     <message>
         <location filename="../src/ui/forms/qg_dlgarc.ui" line="216"/>
         <source>Reversed</source>
-        <translation>Reversed</translation>
+        <translation>Alderantzikatua</translation>
     </message>
 </context>
 <context>
@@ -4953,7 +4953,7 @@ Honek errekurtsiboki aldatzen ditu blokearen beraren entitate guztiak.</translat
     <message>
         <location filename="../src/ui/forms/qg_dlgellipse.ui" line="256"/>
         <source>Reversed</source>
-        <translation>Reversed</translation>
+        <translation>Alderantzikatua</translation>
     </message>
 </context>
 <context>
@@ -7161,7 +7161,7 @@ Mesedez, aukeratu marrazki berrietan erabili nahi dituzun unitateak eta hizkuntz
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsmakercam.ui" line="135"/>
         <source>Images</source>
-        <translation>Images</translation>
+        <translation>Irudiak</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsmakercam.ui" line="143"/>
@@ -7234,7 +7234,7 @@ beraz, urrats-balio lehenetsi bat behar da eredua finkatzeko</translation>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsmakercam.ui" line="199"/>
         <source>Points</source>
-        <translation>Points</translation>
+        <translation>Puntuak</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsmakercam.ui" line="207"/>
@@ -8622,7 +8622,7 @@ Eraikuntza-geruza baten edukia ez litzateke inprimaketan agertu behar.</translat
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="276"/>
         <source>Filter</source>
-        <translation>Filter</translation>
+        <translation>Iragazkia</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="563"/>

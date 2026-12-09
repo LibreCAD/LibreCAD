@@ -4948,7 +4948,7 @@ Ini secara rekursif memodifikasi semua entitas dari Blok itu sendiri.</translati
     <message>
         <location filename="../src/ui/forms/qg_dlgellipse.ui" line="236"/>
         <source>Major:</source>
-        <translation>Major:</translation>
+        <translation>Mayor:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgellipse.ui" line="256"/>
