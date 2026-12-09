@@ -8712,7 +8712,7 @@ Obsah pomocné hladiny se nezobrazí ve výstupu.</translation>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="88"/>
         <source>Dash</source>
-        <translation>Dash</translation>
+        <translation>Čárkovaná</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="90"/>

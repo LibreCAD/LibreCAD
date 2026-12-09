@@ -8698,7 +8698,7 @@ Përmbajtja e një shtrese ndërtimi nuk duhet të shfaqet në printim.</transla
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="84"/>
         <source>Dot</source>
-        <translation>Dot</translation>
+        <translation>Pikë</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="85"/>
@@ -8718,7 +8718,7 @@ Përmbajtja e një shtrese ndërtimi nuk duhet të shfaqet në printim.</transla
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="88"/>
         <source>Dash</source>
-        <translation>Dash</translation>
+        <translation>Vizë</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="89"/>

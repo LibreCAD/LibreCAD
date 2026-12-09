@@ -8700,7 +8700,7 @@ Os contidos dunha Capa de Construción non deberan aparecer na impresión.</tran
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="84"/>
         <source>Dot</source>
-        <translation>Dot</translation>
+        <translation>A puntos</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="86"/>
