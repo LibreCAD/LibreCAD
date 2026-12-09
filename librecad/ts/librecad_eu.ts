@@ -50509,52 +50509,52 @@ Amaiera: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Invalid Input</source>
-        <translation type="unfinished"></translation>
+        <translation>Sarrera baliogabea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Please enter a valid number.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sartu baliozko zenbaki bat.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot Vector Adjusted</source>
-        <translation type="unfinished"></translation>
+        <translation>Korapilo-bektorea doitu da</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot vector size mismatch detected. Regenerated uniform knot vector.</source>
-        <translation type="unfinished"></translation>
+        <translation>Korapilo-bektorearen tamaina ez dator bat. Korapilo-bektore uniforme bat berriro sortu da.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Invalid Knot</source>
-        <translation type="unfinished"></translation>
+        <translation>Korapilo baliogabea</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Knot vector must be non-decreasing</source>
-        <translation type="unfinished"></translation>
+        <translation>Korapilo-bektoreak ez-beherakorra izan behar du</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Ezin da kendu</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot remove control point: minimum number required.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ezin da kontrol-puntua kendu: gutxieneko puntu kopurua behar da.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="411"/>
         <source>Add before</source>
-        <translation type="unfinished"></translation>
+        <translation>Gehitu aurretik</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="414"/>
         <source>Add after</source>
-        <translation type="unfinished"></translation>
+        <translation>Gehitu ondoren</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="417"/>
