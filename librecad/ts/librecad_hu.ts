@@ -41628,7 +41628,7 @@ Ez rekurzívan módosítja magának a blokknak az összes elemét.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2050"/>
         <source>Guiding entity label base offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Segédelemek címkéinek alapeltolása</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
@@ -41643,12 +41643,12 @@ Ez rekurzívan módosítja magának a blokknak az összes elemét.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
         <source>Show not snappable guiding entities </source>
-        <translation type="unfinished"></translation>
+        <translation>Illesztési tartományon kívüli segédelemek megjelenítése</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2088"/>
         <source>Size of font, in points, used for displaying labels for guiding entities.</source>
-        <translation type="unfinished"></translation>
+        <translation>A segédelemek címkéinek betűmérete pontban.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
@@ -41658,37 +41658,37 @@ Ez rekurzívan módosítja magának a blokknak az összes elemét.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
         <source>Color of possible snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>Lehetséges illesztési pont színe</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2138"/>
         <source>Guiding entity label font size</source>
-        <translation type="unfinished"></translation>
+        <translation>Segédelemek címkéinek betűmérete</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2165"/>
         <source>Color of guide points in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>A vizuális illesztés segédpontjainak színe</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2175"/>
         <source>Color for guiding entities used in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>A vizuális illesztéshez használt segédelemek színe</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2185"/>
         <source>Guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>Segédpont</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2192"/>
         <source>Offset of the guiding label from projected snap point, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>A segédcímke eltolása a lehetséges illesztési ponttól képpontban</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2208"/>
         <source>If enabled, labels for visual snap guiding entities will be snown. Otherwise - no labels.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ha engedélyezett, megjelennek a vizuális illesztés segédelemeinek címkéi. Ellenkező esetben nem jelennek meg címkék.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2211"/>
@@ -41698,12 +41698,12 @@ Ez rekurzívan módosítja magának a blokknak az összes elemét.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2218"/>
         <source>Involved document entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Érintett dokumentumelem</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2225"/>
         <source>Color of document entities, explicitly added to visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>A vizuális illesztéshez kifejezetten hozzáadott dokumentumelemek színe</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
