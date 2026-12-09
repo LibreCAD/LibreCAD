@@ -3332,7 +3332,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="222"/>
         <source>Draw Fast</source>
-        <translation type="unfinished"></translation>
+        <translation>Marrazketa azkarra</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="225"/>
@@ -41540,7 +41540,7 @@ Honek errekurtsiboki aldatzen ditu blokearen beraren entitate guztiak.</translat
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
         <source>Show drawing extents on scrollbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Erakutsi marrazkiaren mugak korritze-barretan</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="376"/>
@@ -41565,7 +41565,7 @@ Honek errekurtsiboki aldatzen ditu blokearen beraren entitate guztiak.</translat
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1801"/>
         <source>Snap Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Atxikipenaren portaera</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2031"/>
@@ -41580,27 +41580,27 @@ Honek errekurtsiboki aldatzen ditu blokearen beraren entitate guztiak.</translat
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
         <source>If selected, toolbar angle snap only snaps when the cursor is near the configured angle step.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hautatuta badago, tresna-barrako angelu-atxikipena kurtsorea ezarritako angelu-urratsetik gertu dagoenean soilik aplikatzen da.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2060"/>
         <source>Soft Angle Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Angelu-atxikipen leuna</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
         <source>Soft Snap sensitivity:</source>
-        <translation type="unfinished"></translation>
+        <translation>Atxikipen leunaren sentikortasuna:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2074"/>
         <source>Maximum angular distance from the angle step before toolbar angle snap is applied.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tresna-barrako angelu-atxikipena aplikatzeko angelu-urratsarekiko gehieneko angelu-distantzia.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2044"/>
         <source>Visual Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Atxikipen bisuala</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2050"/>
@@ -41725,7 +41725,7 @@ Honek errekurtsiboki aldatzen ditu blokearen beraren entitate guztiak.</translat
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2350"/>
         <source>Visual Snap Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Atxikipen bisualaren portaera</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2356"/>
@@ -41770,7 +41770,7 @@ Honek errekurtsiboki aldatzen ditu blokearen beraren entitate guztiak.</translat
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2402"/>
         <source>Visual Snap Timings</source>
-        <translation type="unfinished"></translation>
+        <translation>Atxikipen bisualaren denborak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2408"/>
@@ -41812,7 +41812,7 @@ Honek errekurtsiboki aldatzen ditu blokearen beraren entitate guztiak.</translat
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2498"/>
         <source>Visual Snap Content</source>
-        <translation type="unfinished"></translation>
+        <translation>Atxikipen bisualaren edukia</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2504"/>
@@ -41922,7 +41922,7 @@ Honek errekurtsiboki aldatzen ditu blokearen beraren entitate guztiak.</translat
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Hide backup and autosave files</source>
-        <translation type="unfinished"></translation>
+        <translation>Ezkutatu babeskopia eta automatikoki gordetako fitxategiak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
@@ -41972,67 +41972,67 @@ Honek errekurtsiboki aldatzen ditu blokearen beraren entitate guztiak.</translat
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
         <source>Draw Fast Defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Marrazketa azkarraren lehenespenak</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5641"/>
         <source>Opening marker depth:</source>
-        <translation type="unfinished"></translation>
+        <translation>Irekidura-markaren sakonera:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5648"/>
         <source>Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast &apos;o&apos; / &apos;opening&apos; command).</source>
-        <translation type="unfinished"></translation>
+        <translation>Hormako irekidura baten alde banatan marrazten diren marka perpendikularren luzera (Marrazketa azkarraren 'o' / 'opening' komandoa).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5670"/>
         <source>Window offset width:</source>
-        <translation type="unfinished"></translation>
+        <translation>Leihoaren desplazamendu-zabalera:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5677"/>
         <source>Distance between the wall line and the inner window line in Draw Fast window mode (&apos;w&apos; / &apos;window&apos; command).</source>
-        <translation type="unfinished"></translation>
+        <translation>Horma-lerroaren eta leihoaren barruko lerroaren arteko distantzia, Marrazketa azkarraren leiho moduan ('w' / 'window' komandoa).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5699"/>
         <source>Door thickness:</source>
-        <translation type="unfinished"></translation>
+        <translation>Ate-orriaren lodiera:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5706"/>
         <source>Thickness of the door slab in Draw Fast door mode. Set to 0 for a single-line door leaf.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ate-orriaren lodiera Marrazketa azkarraren ate moduan. Ezarri 0 ate-orria lerro bakar batez marrazteko.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5728"/>
         <source>Door swing angle:</source>
-        <translation type="unfinished"></translation>
+        <translation>Atearen irekiera-angelua:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5735"/>
         <source>Arc sweep angle for the door swing in Draw Fast door mode. 90 degrees draws a quarter-circle; 45 degrees draws a shallower arc.</source>
-        <translation type="unfinished"></translation>
+        <translation>Atearen irekiera-arkuaren angelua Marrazketa azkarraren ate moduan. 90 graduk zirkulu-laurdena marrazten dute; 45 graduk arku txikiagoa.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5752"/>
         <source>Door design:</source>
-        <translation type="unfinished"></translation>
+        <translation>Atearen irudikapena:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5759"/>
         <source>Door symbol style. &apos;Swing only&apos; draws the leaf and arc. &apos;Swing with opening line&apos; also draws a straight line across the full door opening.</source>
-        <translation type="unfinished"></translation>
+        <translation>Atearen ikurraren estiloa. 'Ate-orria eta irekiera-arkua bakarrik' aukerak ate-orria eta arkua marrazten ditu. 'Ate-orria, arkua eta irekidura-lerroa' aukerak irekidura osoan zehar lerro zuzen bat ere marrazten du.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5763"/>
         <source>Swing only</source>
-        <translation type="unfinished"></translation>
+        <translation>Ate-orria eta irekiera-arkua bakarrik</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5768"/>
         <source>Swing with opening line</source>
-        <translation type="unfinished"></translation>
+        <translation>Ate-orria, arkua eta irekidura-lerroa</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5573"/>
