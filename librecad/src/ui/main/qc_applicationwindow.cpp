@@ -2607,6 +2607,10 @@ bool QC_ApplicationWindow::loadStyleSheet(const QString& path) const {
     return m_styleHelper->loadStyleSheet(path);
 }
 
+QStringList QC_ApplicationWindow::getBundledStyleSheets() const {
+    return m_styleHelper->getBundledStyleSheets();
+}
+
 void QC_ApplicationWindow::reloadStyleSheet() {
     m_styleHelper->reloadStyleSheet();
 }
