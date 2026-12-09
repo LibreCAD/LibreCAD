@@ -2753,7 +2753,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="683"/>
         <source>Open Legacy LibreCAD DXF (UTF-8)...</source>
-        <translation type="unfinished"></translation>
+        <translation>ເປີດ DXF LibreCAD ຮຸ່ນເກົ່າ (UTF-8)...</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="696"/>
@@ -2948,12 +2948,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="776"/>
         <source>Pick Point X</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກພິກັດ X ຂອງຈຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="777"/>
         <source>Pick Point Y</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກພິກັດ Y ຂອງຈຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="684"></location>
@@ -3396,7 +3396,7 @@ or [%2]</source>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="80"/>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="80"/>
         <source>Relative Point Assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>ຕົວຊ່ວຍປ້ອນຈຸດສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="76"></location>
@@ -3526,22 +3526,22 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="230"/>
         <source>Radiant Line</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນລັດສະໝີ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="254"/>
         <source>Select Quick</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກດ່ວນ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="255"/>
         <source>Additive/Exclusive Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກແບບເພີ່ມ/ແທນທີ່</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="256"/>
         <source>Select Entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="259"></location>
