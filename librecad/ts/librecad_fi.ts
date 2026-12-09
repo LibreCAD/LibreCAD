@@ -3363,7 +3363,7 @@ tai [%2]</translation>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="417"/>
         <source>Float</source>
-        <translation>Irrota</translation>
+        <translation>Kelluva</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="601"/>
@@ -4079,7 +4079,7 @@ tai [%2]</translation>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3462"/>
         <source>Float</source>
-        <translation>Irrota</translation>
+        <translation>Kelluva</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3462"/>
@@ -4652,7 +4652,7 @@ erillisessä ikkunassa</translation>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.cpp" line="344"/>
         <source>Float</source>
-        <translation>Irrota</translation>
+        <translation>Liukuluku</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.cpp" line="345"/>
