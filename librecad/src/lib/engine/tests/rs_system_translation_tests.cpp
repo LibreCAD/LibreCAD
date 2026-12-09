@@ -38,7 +38,11 @@
 #include <QTemporaryDir>
 
 #include "lc_actiontestsupport.h"
+#include "lc_settingguard.h"
+#include "lc_defaultactioncontext.h"
 #include "lc_graphicviewport.h"
+#include "lc_snapmanager.h"
+#include "qg_actionhandler.h"
 #include "rs_dialogfactory.h"
 #include "rs_dialogfactoryinterface.h"
 #include "comboboxoption.h"
@@ -46,6 +50,41 @@
 #include "rs_spline.h"
 #include "rs_settings.h"
 #include "rs_system.h"
+
+TEST_CASE("Spacebar reports entering and leaving temporary free snap", "[translation][snap]") {
+    REQUIRE(lc::test::application() != nullptr);
+    class CommandMessages final : public RS_DialogFactoryInterface {
+    public:
+        CommandMessages() : previous(RS_DialogFactory::instance()->getFactoryObject()) {
+            RS_DialogFactory::instance()->setFactoryObject(this);
+        }
+        ~CommandMessages() override { RS_DialogFactory::instance()->setFactoryObject(previous); }
+        void commandMessage(const QString& message) override { messages << message; }
+        QStringList messages;
+    private:
+        RS_DialogFactoryInterface* previous;
+    } messages;
+
+    lc::test::SettingGuard setting(RS_SETTINGS, "Keyboard", "ToggleFreeSnapOnSpace");
+    setting.set(true);
+    RS_Graphic graphic;
+    lc::test::TestGraphicView view;
+    graphic.initForNewDocument();
+    view.setDocument(&graphic);
+    QG_ActionHandler handler(nullptr);
+    LC_DefaultActionContext context(&handler);
+    LC_SnapManager snapManager(nullptr);
+    handler.setActionContext(&context);
+    handler.setDocumentAndView(&graphic, &view);
+    handler.setSnapManager(&snapManager);
+
+    REQUIRE(handler.command(QString()));
+    REQUIRE(messages.messages.size() == 1);
+    CHECK(messages.messages[0] == QG_ActionHandler::tr("Spacebar: temporarily set snapping mode to free snapping"));
+    REQUIRE(handler.command(QString()));
+    REQUIRE(messages.messages.size() == 2);
+    CHECK(messages.messages[1] == QG_ActionHandler::tr("Spacebar: restored snapping mode to normal"));
+}
 
 TEST_CASE("Spline degree errors use the translated message", "[translation][spline]") {
     REQUIRE(lc::test::application() != nullptr);
