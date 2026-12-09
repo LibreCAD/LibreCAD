@@ -275,6 +275,11 @@ This block cannot be inserted.</source>
         <source>Select and rebase</source>
         <translation>Sélectionner et rebaser</translation>
     </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
+        <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
+        <translation>Sélectionner une cote de coordonnées dont l'origine doit être redéfinie (Entrée pour terminer)</translation>
+    </message>
 </context>
 <context>
     <name>LC_ActionDimStyleApply</name>
@@ -405,6 +410,11 @@ This block cannot be inserted.</source>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
         <source>Specify third point</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
+        <source>Second point was endpoint</source>
+        <translation>Le deuxième point était une extrémité</translation>
     </message>
 </context>
 <context>
@@ -6845,6 +6855,11 @@ Point : (%8 , %9)</translation>
         <location filename="../src/actions/drawing/draw/spline/lc_action_spline_append_point.cpp" line="266"/>
         <source>Specify control point</source>
         <translation>Indiquer le point de contrôle</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/spline/lc_action_spline_append_point.cpp" line="266"/>
+        <source>Append to alternative Endpoint</source>
+        <translation>Ajouter à l'autre extrémité</translation>
     </message>
 </context>
 <context>
@@ -50615,6 +50630,65 @@ Fin : (%8 , %9)</translation>
         <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
         <source>Requested zooming factor out of range. Zooming not changed</source>
         <translation>Le facteur de zoom demandé est hors limites. Le zoom n’a pas été modifié</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawGDTFeatureControlFrame</name>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="86"/>
+        <source>Specify features data</source>
+        <translation>Indiquer les données des caractéristiques</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="90"/>
+        <source>Specify feature control frame insertion point</source>
+        <translation>Indiquer le point d'insertion du cadre de tolérance</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionUCSCreate</name>
+    <message>
+        <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="161"/>
+        <source>Specify origin point</source>
+        <translation>Indiquer le point d'origine</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="165"/>
+        <source>Specify direction point for X axis</source>
+        <translation>Indiquer le point définissant la direction de l'axe X</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionLayerToggle</name>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="80"/>
+        <source>Select entity to activate layer</source>
+        <translation>Sélectionner une entité pour activer son calque</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="84"/>
+        <source>Select entity to toggle layer lock</source>
+        <translation>Sélectionner une entité pour verrouiller ou déverrouiller son calque</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="88"/>
+        <source>Select entity to hide other layers</source>
+        <translation>Sélectionner une entité pour masquer les autres calques</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="92"/>
+        <source>Select entity to toggle layer visibility</source>
+        <translation>Sélectionner une entité pour afficher ou masquer son calque</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
+        <source>Select entity to toggle layer print</source>
+        <translation>Sélectionner une entité pour activer ou désactiver l'impression de son calque</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
+        <source>Select entity to toggle layer construction</source>
+        <translation>Sélectionner une entité pour activer ou désactiver le mode construction de son calque</translation>
     </message>
 </context>
 </TS>
