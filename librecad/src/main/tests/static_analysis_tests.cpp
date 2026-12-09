@@ -8,6 +8,7 @@
 #include <QFileInfo>
 #include <QLibraryInfo>
 #include <QProcess>
+#include <QProcessEnvironment>
 #include <QScopeGuard>
 #include <QTranslator>
 #include <QtTest>
@@ -260,21 +261,26 @@ class LC_StaticAnalysisTests : public QObject {
 private slots:
     void imageExportAutoRespectsTranslation()
     {
-        const QStringList keys = {"/UseResolution", "/Resolution", "/Width", "/Height", "/BorderLeftRight",
-                                  "/BorderTopBottom", "/BorderSameSize", "/BlackBackground", "/BlackWhite"};
-        QStringList saved;
-        RS_SETTINGS->beginGroup("/Export");
-        for (const auto& key : keys) saved.append(RS_SETTINGS->readEntry(key));
-        RS_SETTINGS->endGroup();
+        // RS_Settings caches by bare key across groups. A separate test process
+        // keeps its cache and settings changes out of the rest of this suite.
+        if (qEnvironmentVariableIntValue("LIBRECAD_TEST_IMAGE_AUTO_CHILD") != 1) {
+            QProcess process;
+            auto environment = QProcessEnvironment::systemEnvironment();
+            environment.insert("LIBRECAD_TEST_IMAGE_AUTO_CHILD", "1");
+            process.setProcessEnvironment(environment);
+            process.setProcessChannelMode(QProcess::MergedChannels);
+            process.start(QCoreApplication::applicationFilePath(), {"imageExportAutoRespectsTranslation"});
+            QVERIFY2(process.waitForFinished(60000), qPrintable(process.errorString()));
+            const QByteArray output = process.readAll();
+            QVERIFY2(process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0, output.constData());
+            return;
+        }
 
         ImageAutoTranslator first(QString::fromUtf8("تلقائي"));
         ImageAutoTranslator second(QString::fromUtf8("αυτόματο"));
         const auto cleanup = qScopeGuard([&] {
             QCoreApplication::removeTranslator(&first);
             QCoreApplication::removeTranslator(&second);
-            RS_SETTINGS->beginGroup("/Export");
-            for (int i = 0; i < keys.size(); ++i) RS_SETTINGS->writeEntry(keys.at(i), saved.at(i));
-            RS_SETTINGS->endGroup();
         });
         const auto setResolution = [](const QString& value) {
             RS_SETTINGS->beginGroup("/Export");
@@ -293,9 +299,11 @@ private slots:
         setResolution("1");
         {
             QG_ImageOptionsDialog dialog;
+            dialog.setGraphicSize(RS_Vector(100, 50));
             QCOMPARE(dialog.cbResolution->itemText(0), QString("auto"));
-            dialog.sizeChanged();
+            dialog.leWidth->setText("321");
             QCOMPARE(dialog.cbResolution->currentText(), QString("auto"));
+            QCOMPARE(dialog.getSize(), QSize(321, 50));
             dialog.ok();
             QCOMPARE(savedResolution(), QString("auto"));
         }
@@ -304,9 +312,11 @@ private slots:
         setResolution("1");
         {
             QG_ImageOptionsDialog dialog;
+            dialog.setGraphicSize(RS_Vector(100, 50));
             QCOMPARE(dialog.cbResolution->itemText(0), QString::fromUtf8("تلقائي"));
-            dialog.sizeChanged();
+            dialog.leWidth->setText("321");
             QCOMPARE(dialog.cbResolution->currentText(), dialog.cbResolution->itemText(0));
+            QCOMPARE(dialog.getSize(), QSize(321, 50));
             dialog.ok();
             QCOMPARE(savedResolution(), QString("auto"));
         }
@@ -571,6 +581,10 @@ private slots:
     void cleanupTestCase()
     {
         QC_ApplicationWindow::getAppWindow().reset();
+        if (qEnvironmentVariableIntValue("LIBRECAD_TEST_IMAGE_AUTO_CHILD") == 1) {
+            QSettings settings(qApp->organizationName(), qApp->applicationName());
+            settings.clear();
+        }
     }
 
     void selectionWithoutView()

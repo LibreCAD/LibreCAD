@@ -8,6 +8,8 @@ on:
       - 'CMakeLists.txt'
       - 'librecad/src/lib/engine/rs_system.*'
       - 'librecad/src/main/tests/static_analysis_tests.cpp'
+      - 'librecad/src/ui/forms/qg_dlgimageoptions.*'
+      - 'librecad/ts/*.ts'
   workflow_dispatch:
 
 permissions:
@@ -27,7 +29,7 @@ jobs:
         run: |
           cmake -S . -B build -G Ninja -DBUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
           cmake --build build --target librecad_static_analysis_tests --parallel 2
-      - name: Test translation fallbacks
+      - name: Test translation fallbacks and image export
         env:
           QT_QPA_PLATFORM: offscreen
-        run: ./build/librecad_static_analysis_tests regionalTranslationsUseBaseAndRegionalCatalogs
+        run: ./build/librecad_static_analysis_tests imageExportAutoRespectsTranslation regionalTranslationsUseBaseAndRegionalCatalogs
