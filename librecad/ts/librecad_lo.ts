@@ -2758,47 +2758,47 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="696"/>
         <source>Left Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ວາງວິດເຈັດດ້ານຊ້າຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="697"/>
         <source>Right Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ວາງວິດເຈັດດ້ານຂວາ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="698"/>
         <source>Top Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ວາງວິດເຈັດດ້ານເທິງ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="699"/>
         <source>Bottom Dock Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ວາງວິດເຈັດດ້ານລຸ່ມ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="700"/>
         <source>Floating Widgets</source>
-        <translation type="unfinished"></translation>
+        <translation>ວິດເຈັດລອຍຕົວ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="701"/>
         <source>Left Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ແຖບເຄື່ອງມືດ້ານຊ້າຍ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="702"/>
         <source>Right Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ແຖບເຄື່ອງມືດ້ານຂວາ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="703"/>
         <source>Top Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ແຖບເຄື່ອງມືດ້ານເທິງ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="704"/>
         <source>Bottom Toolbar Area</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ແຖບເຄື່ອງມືດ້ານລຸ່ມ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="619"></location>
@@ -3851,7 +3851,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="602"/>
         <source>&amp;Main Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>ເມນູຫຼັກ (&amp;M)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="520"></location>
@@ -21434,12 +21434,12 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="421"/>
         <source>Dock Areas</source>
-        <translation type="unfinished">ພື້ນທີ່ວາງວິດເຈັດ (Dock)</translation>
+        <translation>ພື້ນທີ່ວາງວິດເຈັດ (Dock)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="429"/>
         <source>Toolbar Areas</source>
-        <translation type="unfinished"></translation>
+        <translation>ພື້ນທີ່ແຖບເຄື່ອງມື</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="464"/>
