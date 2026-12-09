@@ -1167,70 +1167,70 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="350"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="510"/>
         <source>Cannot open: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਖੁੱਲ੍ਹ ਨਹੀਂ ਬਣਾ ਸਕਦੇ: ਪਹਿਲਾਂ ਕੰਧ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਹਿੱਸਾ ਬਣਾਓ।</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="371"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="551"/>
         <source>Cannot place window: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਖਿੜਕੀ ਨਹੀਂ ਰੱਖ ਸਕਦੇ: ਪਹਿਲਾਂ ਕੰਧ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਹਿੱਸਾ ਬਣਾਓ।</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="390"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="716"/>
         <source>Cannot place door: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਦਰਵਾਜ਼ਾ ਨਹੀਂ ਰੱਖ ਸਕਦੇ: ਪਹਿਲਾਂ ਕੰਧ ਦਾ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਹਿੱਸਾ ਬਣਾਓ।</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished"></translation>
+        <translation>ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ: ਇਤਿਹਾਸ ਦੀ ਸ਼ੁਰੂਆਤ 'ਤੇ ਪਹੁੰਚ ਗਏ ਹੋ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>ਪਹਿਲਾ ਬਿੰਦੂ ਦੱਸੋ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
         <source>Specify next point or type distance</source>
-        <translation type="unfinished"></translation>
+        <translation>ਅਗਲਾ ਬਿੰਦੂ ਦੱਸੋ ਜਾਂ ਦੂਰੀ ਟਾਈਪ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="797"/>
         <source>Type opening width</source>
-        <translation type="unfinished"></translation>
+        <translation>ਖੁੱਲ੍ਹ ਦੀ ਚੌੜਾਈ ਟਾਈਪ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="800"/>
         <source>Click to choose marker side</source>
-        <translation type="unfinished"></translation>
+        <translation>ਨਿਸ਼ਾਨ ਦਾ ਪਾਸਾ ਚੁਣਨ ਲਈ ਕਲਿੱਕ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="803"/>
         <source>Type window width</source>
-        <translation type="unfinished"></translation>
+        <translation>ਖਿੜਕੀ ਦੀ ਚੌੜਾਈ ਟਾਈਪ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="806"/>
         <source>Click to choose window direction</source>
-        <translation type="unfinished"></translation>
+        <translation>ਖਿੜਕੀ ਦੀ ਦਿਸ਼ਾ ਚੁਣਨ ਲਈ ਕਲਿੱਕ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="809"/>
         <source>Type door width</source>
-        <translation type="unfinished"></translation>
+        <translation>ਦਰਵਾਜ਼ੇ ਦੀ ਚੌੜਾਈ ਟਾਈਪ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="812"/>
         <source>Move to the swing side and desired hinge, then click</source>
-        <translation type="unfinished"></translation>
+        <translation>ਕਰਸਰ ਨੂੰ ਖੁੱਲ੍ਹਣ ਵਾਲੇ ਪਾਸੇ ਅਤੇ ਚਾਹੇ ਹੋਏ ਕਬਜ਼ੇ ਵੱਲ ਲਿਜਾਓ, ਫਿਰ ਕਲਿੱਕ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
         <source>Click near hinge end</source>
-        <translation type="unfinished"></translation>
+        <translation>ਕਬਜ਼ੇ ਵਾਲੇ ਸਿਰੇ ਨੇੜੇ ਕਲਿੱਕ ਕਰੋ</translation>
     </message>
 </context>
 <context>
