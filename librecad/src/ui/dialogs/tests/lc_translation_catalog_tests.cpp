@@ -20,6 +20,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <QFile>
+#include <QHash>
 #include <QRegularExpression>
 #include <QSet>
 #include <QString>
@@ -230,6 +231,40 @@ QSet<QString> catalogEntries(const QString& name) {
     return entries;
 }
 
+// Finished, nonempty translations without disambiguation, matching the lookups
+// in RECENT_UI_STRINGS. Keep unfinished drafts out even when they contain text.
+QSet<QString> finishedCatalogEntries(QXmlStreamReader& xml) {
+    QSet<QString> entries;
+    QString context;
+    QString source;
+    QString comment;
+    while (!xml.atEnd()) {
+        xml.readNext();
+        if (!xml.isStartElement()) {
+            continue;
+        }
+        const QStringView tag = xml.name();
+        if (tag == u"message") {
+            source.clear();
+            comment.clear();
+        } else if (tag == u"name") {
+            context = xml.readElementText(QXmlStreamReader::SkipChildElements);
+        } else if (tag == u"source") {
+            source = xml.readElementText(QXmlStreamReader::SkipChildElements);
+        } else if (tag == u"comment") {
+            comment = xml.readElementText(QXmlStreamReader::SkipChildElements);
+        } else if (tag == u"translation") {
+            const QString type = xml.attributes().value(QStringLiteral("type")).toString();
+            const QString translation = xml.readElementText(QXmlStreamReader::IncludeChildElements);
+            if (type != u"unfinished" && type != u"vanished" && type != u"obsolete"
+                && comment.isEmpty() && !translation.trimmed().isEmpty()) {
+                entries.insert(entryKey(context, source));
+            }
+        }
+    }
+    return entries;
+}
+
 // The text of every <string> of a Qt Designer form that uic hands to tr().
 QSet<QString> formStrings(const QString& path) {
     QSet<QString> strings;
@@ -341,5 +376,62 @@ TEST_CASE("Newly translatable UI strings are listed in every catalog", "[transla
             CHECK(entries.contains(entryKey(QString::fromUtf8(expected.m_context),
                                             QString::fromUtf8(expected.m_source))));
         }
+    }
+}
+
+TEST_CASE("Catalog coverage excludes unfinished and empty translations", "[translation][catalog]") {
+    QXmlStreamReader xml(QStringLiteral(
+        "<TS><context><name>Example</name>"
+        "<message><source>Finished</source><translation>Translation</translation></message>"
+        "<message><source>Empty</source><translation></translation></message>"
+        "<message><source>Draft</source><translation type='unfinished'>Draft</translation></message>"
+        "<message><source>Obsolete</source><translation type='obsolete'>Old</translation></message>"
+        "<message><source>Commented</source><comment>other meaning</comment><translation>Other</translation></message>"
+        "</context></TS>"));
+    const QSet<QString> entries = finishedCatalogEntries(xml);
+    REQUIRE_FALSE(xml.hasError());
+    CHECK(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Finished"))));
+    CHECK_FALSE(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Empty"))));
+    CHECK_FALSE(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Draft"))));
+    CHECK_FALSE(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Obsolete"))));
+    CHECK_FALSE(entries.contains(entryKey(QStringLiteral("Example"), QStringLiteral("Commented"))));
+}
+
+TEST_CASE("Recent UI strings have finished translations or a language fallback", "[translation][catalog]") {
+    const QStringList names = listedCatalogs();
+    REQUIRE_FALSE(names.isEmpty());
+
+    QHash<QString, QSet<QString>> catalogs;
+    for (const QString& name : names) {
+        QFile file(sourceTreePath(QStringLiteral("librecad/ts/") + name));
+        INFO(name.toStdString());
+        REQUIRE(file.open(QIODevice::ReadOnly));
+        QXmlStreamReader xml(&file);
+        const auto entries = finishedCatalogEntries(xml);
+        REQUIRE_FALSE(xml.hasError());
+        catalogs.insert(name, entries);
+    }
+
+    for (const QString& name : names) {
+        const QString locale = name.mid(QStringLiteral("librecad_").size()).chopped(3);
+        const QString language = locale.section('_', 0, 0);
+        if (language == u"en") {
+            continue;
+        }
+        // loadTranslation installs the base before the regional catalog, so a
+        // missing regional entry may be supplied by the same-language base.
+        const QString baseName = QStringLiteral("librecad_") + language + QStringLiteral(".ts");
+        const auto& local = catalogs[name];
+        const auto base = catalogs.value(baseName);
+        QStringList missing;
+        for (const ExpectedString& expected : RECENT_UI_STRINGS) {
+            const QString key = entryKey(QString::fromUtf8(expected.m_context), QString::fromUtf8(expected.m_source));
+            if (!local.contains(key) && !base.contains(key)) {
+                missing << QStringLiteral("%1: \"%2\"").arg(QString::fromUtf8(expected.m_context),
+                                                               QString::fromUtf8(expected.m_source));
+            }
+        }
+        INFO(name.toStdString() << " lacks finished translations: " << missing.join(QStringLiteral("; ")).toStdString());
+        CHECK(missing.isEmpty());
     }
 }

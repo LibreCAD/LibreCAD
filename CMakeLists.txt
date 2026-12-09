@@ -3651,9 +3651,11 @@ if (BUILD_TESTS)
         librecad_translation_fallback_tests
         librecad/src/lib/engine/tests/rs_system_translation_tests.cpp)
     target_sources(librecad_translation_fallback_tests PRIVATE
-        librecad/src/ui/main/tests/lc_layouttabbar_translation_tests.cpp)
+        librecad/src/ui/main/tests/lc_layouttabbar_translation_tests.cpp
+        librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp)
     target_compile_definitions(librecad_translation_fallback_tests PRIVATE
-        LIBRECAD_TEST_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}")
+        LIBRECAD_TEST_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}"
+        LIBRECAD_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
     add_dependencies(librecad_translation_fallback_tests librecad_test_translations)
     add_executable(librecad_console_command_utils_tests
         EXCLUDE_FROM_ALL
