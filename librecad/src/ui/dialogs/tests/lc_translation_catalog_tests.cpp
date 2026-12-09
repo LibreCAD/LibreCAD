@@ -96,6 +96,10 @@ const ExpectedString EXPECTED[] = {
 
 // Messages which used to be passed to widgets as untranslated literals.
 const ExpectedString RECENT_UI_STRINGS[] = {
+    {"LC_AppWindowDialogsInvoker", "Mouse", "librecad/src/ui/main/support/lc_appwindowdialogsinvoker.cpp"},
+    {"LC_AppWindowDialogsInvoker", "Tablet", "librecad/src/ui/main/support/lc_appwindowdialogsinvoker.cpp"},
+    {"LC_AppWindowDialogsInvoker", "Trackpad", "librecad/src/ui/main/support/lc_appwindowdialogsinvoker.cpp"},
+    {"LC_AppWindowDialogsInvoker", "Touchscreen", "librecad/src/ui/main/support/lc_appwindowdialogsinvoker.cpp"},
     {"LC_LineAngleRelOptionsFiller", "Distance of intersection point from specified line snap point", "librecad/src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp"},
     {"LC_SliceDivideOptionsFiller", "Count of ticks between edges of selected entity", "librecad/src/ui/action_options/line/lc_slice_divide_options_filler.cpp"},
     {"LC_DlgNewWidget", "New Menu", "librecad/src/ui/dialogs/creators/lc_dlg_new_widget.cpp"},
