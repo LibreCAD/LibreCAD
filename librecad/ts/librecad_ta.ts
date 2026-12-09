@@ -41544,7 +41544,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
         <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
-        <translation type="unfinished"></translation>
+        <translation>காட்சிக்கு வெளியே உள்ள வரைபடத்தின் பரப்பை ஒவ்வொரு உருள்பட்டையிலும் குறிக்கிறது. உருள்பட்டையின் குறிப்பில் வரைபடத்தின் பரப்பு மற்றும் தூரத்தைக் காட்டுகிறது; இதனால் காட்சியை வெகுதூரம் நகர்த்திய பிறகும் வரைபடத்தை மீண்டும் கண்டுபிடிக்கலாம்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
@@ -41554,12 +41554,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="376"/>
         <source>Overlay selection box boundary line type (normal mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>மேலடுக்குத் தேர்வுச் சாளரத்தின் எல்லைக் கோடு வகை (இயல்பான பயன்முறை)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="383"/>
         <source>Inverted Line Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>தலைகீழ் கோடு வகை:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="434"/>
@@ -41569,7 +41569,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="504"/>
         <source>Overlay selection box boundary line type (inverted mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>மேலடுக்குத் தேர்வுச் சாளரத்தின் எல்லைக் கோடு வகை (தலைகீழ் பயன்முறை)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1801"/>
@@ -41579,12 +41579,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2031"/>
         <source>If selected and &quot;Snap to Grid&quot; is active, snapping will be performed to closest intersection of angle ray and grid lines. Otherwirse, angle step will be 90 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>இதைத் தேர்ந்தெடுத்து «கட்டத்தில் ஸ்னாப்» செயல்பாட்டில் இருந்தால், கோணக் கதிரும் கட்டக் கோடுகளும் சந்திக்கும் மிக அருகிலுள்ள புள்ளியில் ஸ்னாப் செய்யப்படும். இல்லையெனில் கோணப் படி 90 டிகிரி ஆகும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2034"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
-        <translation type="unfinished"></translation>
+        <translation> «கட்டத்தில் ஸ்னாப்» செயல்பாட்டில் இருந்தால் கட்டக் கோடுகளில் ஸ்னாப் செய்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
@@ -41624,7 +41624,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2064"/>
         <source>&lt;p&gt;If selected, guiding entites that are far from the mouse cursor point and are not within snap range - and therefore will not be snapped will be also shown. That may provide better overview for all possible snap points, yet in some cases may visualy overcrowd the snap by guiding entities. &lt;br/&gt;Otherwise, only guiding entities that are within snap range and thus may be snapped will be visible. &lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;இதைத் தேர்ந்தெடுத்தால், சுட்டிக்கு வெகு தொலைவிலும் ஸ்னாப் வரம்புக்கு வெளியேயும் உள்ளதால் ஸ்னாப் செய்ய முடியாத வழிகாட்டும் பொருள்களும் காட்டப்படும். இது சாத்தியமான ஸ்னாப் புள்ளிகளை முழுமையாகப் பார்க்க உதவும்; ஆனால் சில நேரங்களில் அதிக வழிகாட்டும் பொருள்கள் காட்சியை நெருக்கடியாக்கலாம். &lt;br/&gt;இல்லையெனில் ஸ்னாப் வரம்புக்குள் உள்ள வழிகாட்டும் பொருள்கள் மட்டுமே காட்டப்படும்.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
@@ -41749,7 +41749,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2366"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visual snap solution will be cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;CTRL+Middle Mouse Button&lt;/span&gt; click. &lt;br/&gt;If selected, visual snap solution may be also cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;Right Mouse Button&lt;/span&gt; click. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:700;"&gt;Ctrl+நடுச் சுட்டிப் பொத்தான்&lt;/span&gt; கிளிக்கால் காட்சி ஸ்னாப் முடிவு அழிக்கப்படும். &lt;br/&gt;இதைத் தேர்ந்தெடுத்தால், &lt;span style=" font-weight:700;"&gt;வலது சுட்டிப் பொத்தான்&lt;/span&gt; கிளிக்காலும் அதை அழிக்கலாம். &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2369"/>
@@ -41769,7 +41769,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2386"/>
         <source>If selected, points will be added manually as guiding points if cursor is over them and CTRL key is pressed. Otherwise - they will be added by placing cursor over only.</source>
-        <translation type="unfinished"></translation>
+        <translation>இதைத் தேர்ந்தெடுத்தால், சுட்டி ஒரு புள்ளியின் மேல் இருக்கும்போது Ctrl விசையை அழுத்தி அதை வழிகாட்டுப் புள்ளியாகக் கைமுறையாகச் சேர்க்கலாம். இல்லையெனில் சுட்டியை அதன் மேல் வைத்தாலே சேர்க்கப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2392"/>
@@ -41789,7 +41789,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2415"/>
         <source>Defines how many milliseconds mouse should be over snap point until that point will be added as guiding point to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>ஒரு ஸ்னாப் புள்ளி காட்சி ஸ்னாப் அமைப்பில் வழிகாட்டுப் புள்ளியாகச் சேர்க்கப்படுவதற்கு முன், சுட்டி அதன் மேல் எத்தனை மில்லிவிநாடிகள் இருக்க வேண்டும் என்பதை நிர்ணயிக்கிறது.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2418"/>
@@ -41801,7 +41801,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2437"/>
         <source>Defines how long the mouse should be over projected snap point until that point will be added to visual snap system as guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>சாத்தியமான ஸ்னாப் புள்ளி காட்சி ஸ்னாப் அமைப்பில் வழிகாட்டுப் புள்ளியாகச் சேர்க்கப்படுவதற்கு முன், சுட்டி அதன் மேல் எவ்வளவு நேரம் இருக்க வேண்டும் என்பதை நிர்ணயிக்கிறது.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2459"/>
@@ -41826,42 +41826,42 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2504"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also consider rays from guiding points with step, similar to angle snap. &lt;/p&gt;&lt;p&gt;Otherwise, only vertical and horizontal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;இதைத் தேர்ந்தெடுத்தால், கோண ஸ்னாப்பைப் போல, வழிகாட்டுப் புள்ளிகளிலிருந்து குறிப்பிட்ட கோணப் படியில் செல்லும் கதிர்களையும் காட்சி ஸ்னாப் கணக்கில் கொள்ளும்.&lt;/p&gt;&lt;p&gt;இல்லையெனில் முனைகளில் செங்குத்து மற்றும் கிடைமட்டக் கதிர்கள் மட்டுமே கணக்கில் கொள்ளப்படும்.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2507"/>
         <source>Step rays for guiding points</source>
-        <translation type="unfinished"></translation>
+        <translation>வழிகாட்டுப் புள்ளிகளுக்கான கோணப் படிக் கதிர்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2514"/>
         <source>If selected, guiding circles for distances between guiding points will be included into visual snap. Otherwise, they will be ignored. </source>
-        <translation type="unfinished"></translation>
+        <translation>இதைத் தேர்ந்தெடுத்தால், வழிகாட்டுப் புள்ளிகளுக்கு இடையிலான தூரங்களுக்கான வழிகாட்டும் வட்டங்கள் காட்சி ஸ்னாப்பில் சேர்க்கப்படும். இல்லையெனில் அவை புறக்கணிக்கப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2517"/>
         <source>Dynamic distance circles for points</source>
-        <translation type="unfinished"></translation>
+        <translation>புள்ளிகளுக்கான மாறும் தூர வட்டங்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2524"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also create guiding rays for enpoints of lines from the document,  added into visual snap with step, similar to angle snap yet which is related to the line&apos;s own angle. &lt;/p&gt;&lt;p&gt;Otherwise, only tangential and normal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;இதைத் தேர்ந்தெடுத்தால், காட்சி ஸ்னாப்பில் சேர்க்கப்பட்ட ஆவணக் கோடுகளின் முனைகளிலிருந்தும் வழிகாட்டுக் கதிர்கள் உருவாக்கப்படும். அவற்றின் கோணப் படி ஒவ்வொரு கோட்டின் கோணத்தையும் சார்ந்திருக்கும்.&lt;/p&gt;&lt;p&gt;இல்லையெனில் முனைகளில் தொடுகோட்டுத் திசைக் கதிர்களும் செங்குத்துக் கதிர்களும் மட்டுமே கணக்கில் கொள்ளப்படும்.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2527"/>
         <source>Relative step rays for lines</source>
-        <translation type="unfinished"></translation>
+        <translation>கோடுகளுக்கான சார்புக் கோணப் படிக் கதிர்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2534"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, and both &amp;quot;Snap to Distance&amp;quot; and &amp;quot;Snap To Center&amp;quot; snap modes are enabled, tangential guiding rays will be created between distance circles that are created for guiding points. &lt;/p&gt;&lt;p&gt;Otherwise, tangential will not be created. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;இதைத் தேர்ந்தெடுத்து «தூரத்தில் ஸ்னாப்» மற்றும் «மையத்தில் ஸ்னாப்» ஆகிய இரு முறைகளும் செயல்பாட்டில் இருந்தால், வழிகாட்டுப் புள்ளிகளுக்காக உருவாக்கப்பட்ட தூர வட்டங்களுக்கு இடையில் தொடுகோட்டுத் திசையில் வழிகாட்டுக் கதிர்கள் உருவாக்கப்படும்.&lt;/p&gt;&lt;p&gt;இல்லையெனில் தொடுகோட்டுக் கதிர்கள் உருவாக்கப்படாது.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2537"/>
         <source>Tangential rays for distance circles</source>
-        <translation type="unfinished"></translation>
+        <translation>தூர வட்டங்களுக்கான தொடுகோட்டுக் கதிர்கள்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2567"/>
@@ -41881,7 +41881,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2622"/>
         <source>&lt;p&gt;If checked, used coordinates entering mode will be saved and on next invocation the assistant will prompt entering coordinates in that mode. &lt;/p&gt;&lt;p&gt;Otherwise, explicitly specified mode will be used on next invocation.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;இதைத் தேர்ந்தெடுத்தால், பயன்படுத்திய ஆயத்தொலைவு உள்ளீட்டு முறை சேமிக்கப்பட்டு, அடுத்த முறை உதவியாளர் அதே முறையில் ஆயத்தொலைவுகளைக் கேட்பார்.&lt;/p&gt;&lt;p&gt;இல்லையெனில் வெளிப்படையாகக் குறிப்பிடப்பட்ட முறை அடுத்த முறை பயன்படுத்தப்படும்.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2625"/>
@@ -41901,7 +41901,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2709"/>
         <source>&lt;p&gt;If selected, on invocation the assistant will be in relative coordinates (offset) mode. &lt;br/&gt;Otherwise, it will prompt to enter absolute coordinates.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;இதைத் தேர்ந்தெடுத்தால், உதவியாளர் தொடங்கும்போது சார்பு ஆயத்தொலைவு (இடப்பெயர்வு) முறையைப் பயன்படுத்துவார். &lt;br/&gt;இல்லையெனில் முழுமையான ஆயத்தொலைவுகளைக் கேட்பார்.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2712"/>
@@ -41936,47 +41936,47 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
         <source>If selected, mouse up will finish ad-hock moving operations (so just one click is need). Otherwise, first click initiates move, and second one completes it.</source>
-        <translation type="unfinished"></translation>
+        <translation>இதைத் தேர்ந்தெடுத்தால், சுட்டிப் பொத்தானை விடும்போது உடனடி நகர்த்தல் முடிவடையும்; ஒரு கிளிக் போதும். இல்லையெனில் முதல் கிளிக் நகர்த்தலைத் தொடங்கி, இரண்டாவது கிளிக் அதை முடிக்கும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Finish ad-hock moving of entities or ref points by mouse up</source>
-        <translation type="unfinished"></translation>
+        <translation>சுட்டிப் பொத்தானை விடும்போது பொருள்கள் அல்லது குறிப்புப் புள்ளிகளின் உடனடி நகர்த்தலை முடி</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5121"/>
         <source>If selected, entities selection window is defined with pressed left mouse button. Otherwirse, 2 mouse clicks are used for corners (LibreCAD classic)</source>
-        <translation type="unfinished"></translation>
+        <translation>இதைத் தேர்ந்தெடுத்தால், இடது சுட்டிப் பொத்தானை அழுத்திப் பிடித்து பொருள் தேர்வுச் சாளரம் வரையப்படும். இல்லையெனில் இரண்டு சுட்டி கிளிக்குகளால் சாளரத்தின் மூலைகள் குறிப்பிடப்படும் (LibreCAD மரபு முறை).</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5124"/>
         <source>Select objects in window with pressed mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>சுட்டிப் பொத்தானை அழுத்திப் பிடித்து சாளரத்திலுள்ள பொருள்களைத் தேர்ந்தெடு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5537"/>
         <source>Command line commands informer</source>
-        <translation type="unfinished"></translation>
+        <translation>கட்டளை வரிக் கட்டளைகள் பற்றிய தகவல்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5543"/>
         <source>If enabled, command aliases will be shown next to menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>இதை இயக்கினால், கட்டளை மாற்றுப்பெயர்கள் மெனு உருப்படிகளுக்கு அருகில் காட்டப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5546"/>
         <source>Show commands in menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>மெனு உருப்படிகளில் கட்டளைகளைக் காட்டு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5553"/>
         <source>If selected, invocation of actions with commands via UI will lead to displaying command in Cmd widget.</source>
-        <translation type="unfinished"></translation>
+        <translation>இதைத் தேர்ந்தெடுத்தால், பயனர் இடைமுகம் வழியாகக் கட்டளையுடன் தொடர்புடைய செயலைத் தொடங்கும்போது அந்தக் கட்டளை கட்டளை விட்ஜெட்டில் காட்டப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5556"/>
         <source>Promote command in Cmd widget</source>
-        <translation type="unfinished"></translation>
+        <translation>கட்டளை விட்ஜெட்டில் கட்டளையைக் காட்டு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
@@ -42046,7 +42046,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5573"/>
         <source>CAD Tools </source>
-        <translation type="unfinished"></translation>
+        <translation>CAD கருவிகள் </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5579"/>
@@ -42056,17 +42056,17 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5599"/>
         <source>If this option is selected, all tools will be shown in one group, so the screen space is used more efficiently.</source>
-        <translation type="unfinished"></translation>
+        <translation>இதைத் தேர்ந்தெடுத்தால், அனைத்துக் கருவிகளும் ஒரே குழுவில் காட்டப்படும்; இதனால் திரை இடம் சிறப்பாகப் பயன்படுத்தப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5605"/>
         <source>Show all tools in one widget</source>
-        <translation type="unfinished"></translation>
+        <translation>அனைத்துக் கருவிகளையும் ஒரே விட்ஜெட்டில் காட்டு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5779"/>
         <source>UI</source>
-        <translation type="unfinished"></translation>
+        <translation>பயனர் இடைமுகம்</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5808"/>
@@ -42081,12 +42081,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5828"/>
         <source>If enabled, main window title string will also include application&apos;s version string.</source>
-        <translation type="unfinished"></translation>
+        <translation>இதை இயக்கினால், முதன்மைச் சாளரத்தின் தலைப்பில் பயன்பாட்டின் பதிப்பும் சேர்க்கப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5831"/>
         <source>Show version in main window title</source>
-        <translation type="unfinished"></translation>
+        <translation>முதன்மைச் சாளரத்தின் தலைப்பில் பதிப்பைக் காட்டு</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5880"/>
