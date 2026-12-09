@@ -278,7 +278,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>தொடக்கத்தை மாற்ற வேண்டிய ஆர்டினேட் பரிமாணத்தைத் தேர்ந்தெடுக்கவும் (முடிக்க Enter)</translation>
+        <translation>தற்போதைய UCS-க்கு ஏற்ப அடிப்படையை மாற்ற வேண்டிய ஆர்டினேட் பரிமாணத்தைத் தேர்ந்தெடுக்கவும் (முடிக்க Enter)</translation>
     </message>
 </context>
 <context>

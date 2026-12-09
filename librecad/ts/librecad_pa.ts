@@ -278,7 +278,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>ਮੂਲ ਬਿੰਦੂ ਬਦਲਣ ਲਈ ਨਿਰਦੇਸ਼ਾਂਕ ਮਾਪ ਚੁਣੋ (ਪੂਰਾ ਕਰਨ ਲਈ Enter)</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

@@ -280,7 +280,7 @@ Bu blok eklenemez.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Başlangıcı değiştirilecek ordinat ölçüsünü seçin (bitirmek için Enter)</translation>
+        <translation>Orijin ve yönünü geçerli UCS'ye göre değiştirmek için ordinat ölçüsünü seçin (bitirmek için Enter)</translation>
     </message>
 </context>
 <context>

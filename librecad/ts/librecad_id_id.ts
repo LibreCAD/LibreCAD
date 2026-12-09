@@ -278,7 +278,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Pilih dimensi ordinat untuk mengubah titik acuan (Enter untuk selesai)</translation>
+        <translation>Pilih dimensi ordinat untuk disesuaikan dengan UCS saat ini (Enter untuk selesai)</translation>
     </message>
 </context>
 <context>
