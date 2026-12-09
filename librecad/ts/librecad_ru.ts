@@ -294,7 +294,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="600"/>
         <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
-        <translation>Невозможно замкнуть последовательность отрезков — выбрано недостаточно объектов или уже замкнуто.</translation>
+        <translation>Невозможно замкнуть последовательность отрезков: определено недостаточно объектов или последовательность уже замкнута.</translation>
     </message>
     <message>
         <location filename="../src/actions/lc_actiondrawlinesnake.cpp" line="434"/>
