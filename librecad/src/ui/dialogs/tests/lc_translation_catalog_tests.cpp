@@ -182,6 +182,19 @@ const ExpectedString DRAWING_SETTINGS_STRINGS[] = {
     {"QG_DlgOptionsGeneral", "Door symbol style. 'Swing only' draws the leaf and arc. 'Swing with opening line' also draws a straight line across the full door opening.", OPTIONS_FORM},
 };
 
+// Visual-snap settings have broad coverage; pending locales are excluded below.
+const ExpectedString VISUAL_SNAP_SETTINGS_STRINGS[] = {
+    {"QG_DlgOptionsGeneral", "Guiding entities", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Projected snap", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Show labels on guiding entities", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Projected snap point size", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Guiding point size", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Visual snap catch distance", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Distance in screen coordinates that is used for catching visual snap guiding entities", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "If checked, snap point requested by command and specified by the user will be added to visual snap automatically. Otherwise, it should be added manually.", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Add snapped point to visual snap automatically", OPTIONS_FORM},
+};
+
 // Width choices are translated when a box is constructed or retranslated.
 const ExpectedString WIDTH_LABEL_STRINGS[] = {
     {"QObject", "-Unchanged-", "librecad/src/ui/components/comboboxes/qg_widthbox.cpp"},
@@ -502,6 +515,11 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         CHECK(programHasString(expected));
     }
 
+    for (const ExpectedString& expected : VISUAL_SNAP_SETTINGS_STRINGS) {
+        INFO(expected.m_context << ": " << expected.m_source);
+        CHECK(programHasString(expected));
+    }
+
     for (const ExpectedString& expected : DRAW_FAST_PROMPT_STRINGS) {
         INFO(expected.m_context << ": " << expected.m_source);
         CHECK(programHasString(expected));
@@ -546,6 +564,10 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         };
         checkCoverage(RECENT_UI_STRINGS);
         checkCoverage(DRAWING_SETTINGS_STRINGS);
+        // These locales still need reviewed visual-snap translations.
+        if (language != u"ka" && language != u"lo" && language != u"ta") {
+            checkCoverage(VISUAL_SNAP_SETTINGS_STRINGS);
+        }
         checkCoverage(WIDTH_LABEL_STRINGS);
         checkCoverage(DRAW_FAST_PROMPT_STRINGS);
         INFO(name.toStdString() << " lacks finished translations: " << missing.join(QStringLiteral("; ")).toStdString());
