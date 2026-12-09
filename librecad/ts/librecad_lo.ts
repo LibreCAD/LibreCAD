@@ -41492,7 +41492,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
         <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
-        <translation type="unfinished"></translation>
+        <translation>ໝາຍຂອບເຂດຂອງແບບແຕ້ມທີ່ຢູ່ນອກມຸມມອງໃນແຕ່ລະແຖບເລື່ອນ ແລະ ສະແດງຂອບເຂດແລະໄລຍະຫ່າງຂອງແບບແຕ້ມໃນຄຳແນະນຳຂອງແຖບເລື່ອນ ເພື່ອຊ່ວຍຊອກຫາແບບແຕ້ມຫຼັງຈາກເລື່ອນມຸມມອງອອກໄປໄກ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
@@ -41527,7 +41527,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2047"/>
         <source>If selected and &quot;Snap to Grid&quot; is active, snapping will be performed to closest intersection of angle ray and grid lines. Otherwirse, angle step will be 90 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ ແລະ ເປີດ «ເກາະຈັບຕາຕະລາງ», ຈະເກາະຈັບຈຸດຕັດທີ່ໃກ້ທີ່ສຸດຂອງເສັ້ນລັງສີມຸມກັບເສັ້ນຕາຕະລາງ. ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຂັ້ນມຸມຈະເປັນ 90 ອົງສາ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2050"/>
@@ -41572,7 +41572,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2126"/>
         <source>&lt;p&gt;If selected, guiding entites that are far from the mouse cursor point and are not within snap range - and therefore will not be snapped will be also shown. That may provide better overview for all possible snap points, yet in some cases may visualy overcrowd the snap by guiding entities. &lt;br/&gt;Otherwise, only guiding entities that are within snap range and thus may be snapped will be visible. &lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;ຖ້າໝາຍເລືອກ, ອົງປະກອບອ້າງອີງທີ່ຢູ່ໄກຈາກເຄີເຊີ ແລະ ຢູ່ນອກໄລຍະເກາະຈັບຈະສະແດງນຳ ແມ້ວ່າຈະເກາະຈັບບໍ່ໄດ້. ນີ້ອາດຊ່ວຍໃຫ້ເຫັນຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້ທັງໝົດໄດ້ດີຂຶ້ນ ແຕ່ບາງຄັ້ງອາດເຮັດໃຫ້ການສະແດງແອອັດ. &lt;br/&gt;ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະເຫັນພຽງອົງປະກອບອ້າງອີງທີ່ຢູ່ໃນໄລຍະເກາະຈັບເທົ່ານັ້ນ.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2129"/>
@@ -41697,7 +41697,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2428"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visual snap solution will be cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;CTRL+Middle Mouse Button&lt;/span&gt; click. &lt;br/&gt;If selected, visual snap solution may be also cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;Right Mouse Button&lt;/span&gt; click. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ຜົນການເກາະຈັບແບບເບິ່ງເຫັນຈະຖືກລ້າງເມື່ອຄລິກ &lt;span style=" font-weight:700;"&gt;Ctrl+ປຸ່ມກາງຂອງເມົາສ໌&lt;/span&gt;. &lt;br/&gt;ຖ້າໝາຍເລືອກ, ຍັງສາມາດລ້າງໄດ້ໂດຍຄລິກ &lt;span style=" font-weight:700;"&gt;ປຸ່ມຂວາຂອງເມົາສ໌&lt;/span&gt;. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2431"/>
@@ -41717,7 +41717,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2448"/>
         <source>If selected, points will be added manually as guiding points if cursor is over them and CTRL key is pressed. Otherwise - they will be added by placing cursor over only.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ຈຸດຈະຖືກເພີ່ມເປັນຈຸດອ້າງອີງດ້ວຍຕົນເອງເມື່ອວາງເຄີເຊີເທິງຈຸດ ແລະ ກົດ Ctrl ຄ້າງໄວ້. ຖ້າບໍ່ເຊັ່ນນັ້ນ, ພຽງແຕ່ວາງເຄີເຊີເທິງຈຸດກໍຈະເພີ່ມຈຸດ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2454"/>
@@ -41737,7 +41737,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2477"/>
         <source>Defines how many milliseconds mouse should be over snap point until that point will be added as guiding point to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດເວລາເປັນມິນລິວິນາທີທີ່ເມົາສ໌ຕ້ອງຢູ່ເທິງຈຸດເກາະຈັບ ກ່ອນທີ່ຈຸດນັ້ນຈະຖືກເພີ່ມເປັນຈຸດອ້າງອີງໃນລະບົບເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2480"/>
@@ -41774,7 +41774,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2566"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also consider rays from guiding points with step, similar to angle snap. &lt;/p&gt;&lt;p&gt;Otherwise, only vertical and horizontal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ຖ້າໝາຍເລືອກ, ການເກາະຈັບແບບເບິ່ງເຫັນຈະພິຈາລະນາເສັ້ນລັງສີຈາກຈຸດອ້າງອີງເປັນຂັ້ນມຸມນຳ ຄ້າຍກັບການເກາະຈັບມຸມ.&lt;/p&gt;&lt;p&gt;ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະພິຈາລະນາພຽງເສັ້ນລັງສີແນວຕັ້ງ ແລະ ແນວນອນສຳລັບຈຸດຍອດ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2569"/>
@@ -41784,7 +41784,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2576"/>
         <source>If selected, guiding circles for distances between guiding points will be included into visual snap. Otherwise, they will be ignored. </source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ວົງມົນອ້າງອີງສຳລັບໄລຍະຫ່າງລະຫວ່າງຈຸດອ້າງອີງຈະຖືກລວມໃນການເກາະຈັບແບບເບິ່ງເຫັນ. ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະບໍ່ນຳມາພິຈາລະນາ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2579"/>
@@ -41794,7 +41794,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2586"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also create guiding rays for enpoints of lines from the document,  added into visual snap with step, similar to angle snap yet which is related to the line&apos;s own angle. &lt;/p&gt;&lt;p&gt;Otherwise, only tangential and normal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ຖ້າໝາຍເລືອກ, ການເກາະຈັບແບບເບິ່ງເຫັນຈະສ້າງເສັ້ນລັງສີອ້າງອີງຈາກຈຸດປາຍຂອງເສັ້ນໃນເອກະສານທີ່ເພີ່ມໃສ່ການເກາະຈັບແບບເບິ່ງເຫັນ ເປັນຂັ້ນມຸມຄ້າຍກັບການເກາະຈັບມຸມ ແຕ່ສຳພັນກັບມຸມຂອງເສັ້ນນັ້ນ.&lt;/p&gt;&lt;p&gt;ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະພິຈາລະນາພຽງເສັ້ນລັງສີສຳຜັດ ແລະ ເສັ້ນລັງສີຕັ້ງສາກສຳລັບຈຸດຍອດ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2589"/>
@@ -41804,7 +41804,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2596"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, and both &amp;quot;Snap to Distance&amp;quot; and &amp;quot;Snap To Center&amp;quot; snap modes are enabled, tangential guiding rays will be created between distance circles that are created for guiding points. &lt;/p&gt;&lt;p&gt;Otherwise, tangential will not be created. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ຖ້າໝາຍເລືອກ ແລະ ເປີດທັງໂໝດ «ເກາະຈັບຕາມໄລຍະຫ່າງ» ແລະ «ເກາະຈັບຈຸດສູນກາງ», ຈະສ້າງເສັ້ນລັງສີອ້າງອີງສຳຜັດລະຫວ່າງວົງມົນໄລຍະຫ່າງຂອງຈຸດອ້າງອີງ.&lt;/p&gt;&lt;p&gt;ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະບໍ່ສ້າງເສັ້ນລັງສີສຳຜັດ.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2599"/>
@@ -41829,7 +41829,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2684"/>
         <source>&lt;p&gt;If checked, used coordinates entering mode will be saved and on next invocation the assistant will prompt entering coordinates in that mode. &lt;/p&gt;&lt;p&gt;Otherwise, explicitly specified mode will be used on next invocation.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;ຖ້າໝາຍເລືອກ, ໂໝດປ້ອນພິກັດທີ່ໃຊ້ຈະຖືກບັນທຶກ ແລະ ໃນຄັ້ງຕໍ່ໄປຕົວຊ່ວຍຈະຂໍໃຫ້ປ້ອນພິກັດໃນໂໝດນັ້ນ.&lt;/p&gt;&lt;p&gt;ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຄັ້ງຕໍ່ໄປຈະໃຊ້ໂໝດທີ່ກຳນົດໄວ້ໂດຍກົງ.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2687"/>
@@ -41849,7 +41849,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2771"/>
         <source>&lt;p&gt;If selected, on invocation the assistant will be in relative coordinates (offset) mode. &lt;br/&gt;Otherwise, it will prompt to enter absolute coordinates.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;ຖ້າໝາຍເລືອກ, ເມື່ອເປີດໃຊ້ຕົວຊ່ວຍຈະຢູ່ໃນໂໝດພິກັດສຳພັນ (ອອຟເຊັດ). &lt;br/&gt;ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະຂໍໃຫ້ປ້ອນພິກັດສົມບູນ.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2774"/>
@@ -41884,7 +41884,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5180"/>
         <source>If selected, mouse up will finish ad-hock moving operations (so just one click is need). Otherwise, first click initiates move, and second one completes it.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ການປ່ອຍປຸ່ມເມົາສ໌ຈະສິ້ນສຸດການຍ້າຍແບບທັນທີ ໂດຍໃຊ້ພຽງຄລິກດຽວ. ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຄລິກທຳອິດເລີ່ມການຍ້າຍ ແລະ ຄລິກທີສອງສິ້ນສຸດການຍ້າຍ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5183"/>
@@ -41894,7 +41894,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5190"/>
         <source>If selected, entities selection window is defined with pressed left mouse button. Otherwirse, 2 mouse clicks are used for corners (LibreCAD classic)</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ຈະກຳນົດກ່ອງເລືອກອົງປະກອບໂດຍກົດປຸ່ມຊ້າຍຂອງເມົາສ໌ຄ້າງໄວ້. ຖ້າບໍ່ເຊັ່ນນັ້ນ, ຈະໃຊ້ສອງຄລິກເພື່ອກຳນົດມຸມຂອງກ່ອງ (ແບບຄລາສສິກຂອງ LibreCAD)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5193"/>
