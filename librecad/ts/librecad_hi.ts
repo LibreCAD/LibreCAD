@@ -27780,7 +27780,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="68"/>
         <source>Number of pages to print by horizontal</source>
-        <translation>क्षैतिज दिशा में प्रिंट किए जाने वाले पृष्ठों की संख्या</translation>
+        <translation>एक-दूसरे के बगल में प्रिंट किए जाने वाले पृष्ठों की संख्या</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="85"/>
@@ -27790,7 +27790,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="85"/>
         <source>Number of pages to print by vertical</source>
-        <translation>ऊर्ध्वाधर दिशा में प्रिंट किए जाने वाले पृष्ठों की संख्या</translation>
+        <translation>एक-दूसरे के नीचे प्रिंट किए जाने वाले पृष्ठों की संख्या</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_paper.cpp" line="102"/>
