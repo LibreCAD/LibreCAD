@@ -158,11 +158,11 @@ QStringList LC_ActionUCSCreate::getAvailableCommands() {
 void LC_ActionUCSCreate::updateActionPrompt() {
     switch (getStatus()){
         case SetOrigin:{
-            updatePromptTRCancel("Specify origin point", MOD_SHIFT_RELATIVE_ZERO);
+            updatePromptTRCancel(tr("Specify origin point"), MOD_SHIFT_RELATIVE_ZERO);
             break;
         }
         case SetAngle:{
-            updatePromptTRCancel("Specify direction point for X axis", MOD_SHIFT_ANGLE_SNAP);
+            updatePromptTRCancel(tr("Specify direction point for X axis"), MOD_SHIFT_ANGLE_SNAP);
             break;
         }
         default:

@@ -83,11 +83,11 @@ QStringList LC_ActionDrawGDTFeatureControlFrame::getAvailableCommands() {
 void LC_ActionDrawGDTFeatureControlFrame::updateActionPrompt() {
     switch (getStatus()) {
         case ShowDialog: {
-            updatePromptTRCancel("Specify features data");
+            updatePromptTRCancel(tr("Specify features data"));
             break;
         }
         case SetInsertionPoint: {
-            updatePromptTRCancel("Specify feature control frame insertion point");
+            updatePromptTRCancel(tr("Specify feature control frame insertion point"));
             break;
         }
         default:
