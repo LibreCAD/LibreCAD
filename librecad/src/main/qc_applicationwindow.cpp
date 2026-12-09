@@ -3285,12 +3285,12 @@ void QC_ApplicationWindow::slotFilePrint(bool printPDF) {
         if (bStartPrinting
             && (!equalPaperSize(printerSizeMm, paperSizeMm) || !equalMargins(paperMargins))) {
             QMessageBox msgBox(this);
-            msgBox.setWindowTitle("Paper settings");
-            msgBox.setText("Paper size and/or margins have been changed!");
-            msgBox.setInformativeText("Do you want to apply changes to current drawing?");
+            msgBox.setWindowTitle(tr("Paper settings"));
+            msgBox.setText(tr("Paper size and/or margins have been changed!"));
+            msgBox.setInformativeText(tr("Do you want to apply changes to current drawing?"));
             msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel);
             msgBox.setDefaultButton(QMessageBox::Cancel);
-            QString detailedText = QString("Drawing settings:\n"
+            QString detailedText = tr("Drawing settings:\n"
                 "\tsize: %1 x %2 (%3)\n"
                 "\tmargins: %4, %5, %6, %7\n"
                 "\n"
@@ -4422,10 +4422,10 @@ void QC_ApplicationWindow::invokeMenuAssigner(const QString& menu_name)
     QDialog dlg;
     dlg.setWindowTitle(tr("Menu Assigner"));
 
-    auto cb_1 = new QCheckBox("Double-Click");
-    auto cb_2 = new QCheckBox("Right-Click");
-    auto cb_3 = new QCheckBox("Ctrl+Right-Click");
-    auto cb_4 = new QCheckBox("Shift+Right-Click");
+    auto cb_1 = new QCheckBox(tr("Double-Click"));
+    auto cb_2 = new QCheckBox(tr("Right-Click"));
+    auto cb_3 = new QCheckBox(tr("Ctrl+Right-Click"));
+    auto cb_4 = new QCheckBox(tr("Shift+Right-Click"));
     cb_1->setChecked(settings.value("Double-Click").toString() == menu_name);
     cb_2->setChecked(settings.value("Right-Click").toString() == menu_name);
     cb_3->setChecked(settings.value("Ctrl+Right-Click").toString() == menu_name);

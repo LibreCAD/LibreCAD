@@ -4236,6 +4236,60 @@ Guardado automático desactivado.</translation>
         <source>&amp;Toolbars</source>
         <translation>&amp;Barras de herramientas</translation>
     </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
+        <source>Paper settings</source>
+        <translation>Configuración del papel</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
+        <source>Paper size and/or margins have been changed!</source>
+        <translation>¡Se han cambiado el tamaño del papel o los márgenes!</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
+        <source>Do you want to apply changes to current drawing?</source>
+        <translation>¿Desea aplicar los cambios al dibujo actual?</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
+        <source>Drawing settings:
+	size: %1 x %2 (%3)
+	margins: %4, %5, %6, %7
+
+Printer settings:
+	size: %8 x %9 (%10)
+	margins: %11, %12, %13, %14
+</source>
+        <translation>Configuración del dibujo:
+	tamaño: %1 x %2 (%3)
+	márgenes: %4, %5, %6, %7
+
+Configuración de la impresora:
+	tamaño: %8 x %9 (%10)
+	márgenes: %11, %12, %13, %14
+</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
+        <source>Double-Click</source>
+        <translation>Doble clic</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
+        <source>Right-Click</source>
+        <translation>Clic derecho</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
+        <source>Ctrl+Right-Click</source>
+        <translation>Ctrl+Clic derecho</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
+        <source>Shift+Right-Click</source>
+        <translation>Mayús+Clic derecho</translation>
+    </message>
 </context>
 <context>
     <name>QG_ActionHandler</name>

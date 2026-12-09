@@ -22,6 +22,7 @@
 #include "lc_layertreeview.h"
 #include "lc_layertreewidget.h"
 #include "lc_storepackage.h"
+#include "lc_widgetfactory.h"
 #include "lc_widgetoptionsdialog.h"
 #include "picfile.h"
 #include "qc_applicationwindow.h"
@@ -261,7 +262,11 @@ private slots:
         };
         QVERIFY(compile("zz", "<message><source>Snap on grid</source><translation>base grid</translation></message>"
                               "<message><source>Snap Center</source><translation>base center</translation></message>"
-                              "<message><source>Free Snap</source><translation>base free</translation></message>"));
+                              "<message><source>Free Snap</source><translation>base free</translation></message>"
+                              "</context><context><name>QObject</name>"
+                              "<message><source>Widgets</source><translation>translated widgets</translation></message>"
+                              "</context><context><name>QC_ApplicationWindow</name>"
+                              "<message><source>Dock Areas</source><translation>translated dock areas</translation></message>"));
         QVERIFY(compile("zz_XX", "<message><source>Snap on grid</source><translation>regional grid</translation></message>"));
         QVERIFY(compile("zz_Latn", "<message><source>Snap Center</source><translation>script center</translation></message>"));
         QVERIFY(compile("zz_Latn_XX", "<message><source>Snap on grid</source><translation>script regional grid</translation></message>"));
@@ -280,6 +285,28 @@ private slots:
         QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap Center"), QString("base center"));
         QCOMPARE(RS_SYSTEM->translateCommand("Snap on grid", nullptr, "QG_SnapToolBar"), QString("regional grid"));
         QCOMPARE(RS_SYSTEM->translateCommand("Snap Center", nullptr, "QG_SnapToolBar"), QString("base center"));
+
+        // Menu titles must use their catalog contexts, not hard-coded English.
+        auto* window = QC_ApplicationWindow::getAppWindow().get();
+        QMap<QString, QAction*> actions;
+        for (auto* action : window->findChildren<QAction*>()) {
+            if (!action->objectName().isEmpty()) actions.insert(action->objectName(), action);
+        }
+        QMenuBar menuBar;
+        LC_WidgetFactory factory(window, actions, nullptr);
+        factory.createMenus(&menuBar);
+        auto* widgets = [&]() -> QMenu* {
+            for (auto* action : menuBar.actions()) {
+                if (action->text() == "translated widgets") return action->menu();
+            }
+            return nullptr;
+        }();
+        QVERIFY(widgets);
+        bool foundDockAreas = false;
+        for (auto* action : widgets->actions()) {
+            if (action->text() == "translated dock areas") foundDockAreas = true;
+        }
+        QVERIFY(foundDockAreas);
 
         RS_SYSTEM->loadTranslation("ZZ-latn-xx", "ZZ-latn-xx");
         QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap on grid"), QString("script regional grid"));
