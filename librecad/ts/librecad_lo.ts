@@ -3611,12 +3611,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="440"/>
         <source>Snap Visual</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="441"/>
         <source>Toggle Snap Visual Lock</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະຫຼັບການລັອກການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="442"/>
@@ -3811,7 +3811,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="568"/>
         <source>Polar Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ການເກາະຈັບແບບພິກັດມຸມ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="499"></location>
@@ -50106,7 +50106,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1363"/>
         <source>Visual</source>
-        <translation type="unfinished"></translation>
+        <translation>ເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1367"/>
@@ -50128,12 +50128,12 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1382"/>
         <source>Angle Ray</source>
-        <translation type="unfinished"></translation>
+        <translation>ລັງສີມຸມ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1393"/>
         <source>Relative Angle Ray</source>
-        <translation type="unfinished"></translation>
+        <translation>ລັງສີມຸມສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1404"/>
@@ -50144,37 +50144,37 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1407"/>
         <source>Line ray</source>
-        <translation type="unfinished"></translation>
+        <translation>ລັງສີຂອງເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1410"/>
         <source>Point-Point</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດ–ຈຸດ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1413"/>
         <source>Point-Point Orthogonal</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດ–ຈຸດ ຕັ້ງສາກ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1416"/>
         <source>Endpoint Tangential</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນສຳຜັດທີ່ຈຸດປາຍ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1419"/>
         <source>Endpoint Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນຕັ້ງສາກທີ່ຈຸດປາຍ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1422"/>
         <source>Tangential One</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນສຳຜັດທີ່ໜຶ່ງ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1425"/>
         <source>Tangential Two</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນສຳຜັດທີ່ສອງ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1428"/>
@@ -50191,17 +50191,17 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1434"/>
         <source>Distance (Explicit)</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງ (ລະບຸ)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1437"/>
         <source>Tangential Distance (Explicit)</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງສຳຜັດ (ລະບຸ)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1440"/>
         <source>Distance (Point)</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງ (ຈຸດ)</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1443"/>
@@ -50213,43 +50213,43 @@ End: (%8 , %9)</source>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1446"/>
         <source>Relative Normal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນຕັ້ງສາກສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1449"/>
         <source>Relative Distance</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1452"/>
         <source>Relative X</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>X ສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1455"/>
         <source>Relative Y</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>Y ສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1458"/>
         <source>Relative Angle</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>ມຸມສຳພັນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1461"/>
         <source>Restriction Horizontal</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ຈຳກັດແນວນອນ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1464"/>
         <source>Restriction Vertical</source>
         <comment>visual snap</comment>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍ້ຈຳກັດແນວຕັ້ງ</translation>
     </message>
     <message>
         <location filename="../src/lib/actions/rs_snapper.cpp" line="1183"></location>
