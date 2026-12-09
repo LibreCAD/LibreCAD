@@ -41593,7 +41593,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2050"/>
         <source>Guiding entity label base offset</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਰਗਦਰਸ਼ਕ ਐਂਟੀਟੀਆਂ ਦੇ ਲੇਬਲਾਂ ਦੀ ਮੁੱਢਲੀ ਆਫਸੈੱਟ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
@@ -41608,12 +41608,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
         <source>Show not snappable guiding entities </source>
-        <translation type="unfinished"></translation>
+        <translation>ਸਨੈਪ ਦੀ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਦੀਆਂ ਮਾਰਗਦਰਸ਼ਕ ਐਂਟੀਟੀਆਂ ਦਿਖਾਓ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2088"/>
         <source>Size of font, in points, used for displaying labels for guiding entities.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਰਗਦਰਸ਼ਕ ਐਂਟੀਟੀਆਂ ਦੇ ਲੇਬਲ ਦਿਖਾਉਣ ਲਈ ਵਰਤੇ ਜਾਂਦੇ ਫੌਂਟ ਦਾ ਆਕਾਰ, ਪੁਆਇੰਟਾਂ ਵਿੱਚ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
@@ -41623,37 +41623,37 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
         <source>Color of possible snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>ਸੰਭਾਵੀ ਸਨੈਪ ਬਿੰਦੂ ਦਾ ਰੰਗ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2138"/>
         <source>Guiding entity label font size</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਰਗਦਰਸ਼ਕ ਐਂਟੀਟੀਆਂ ਦੇ ਲੇਬਲਾਂ ਦਾ ਫੌਂਟ ਆਕਾਰ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2165"/>
         <source>Color of guide points in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਦੇ ਮਾਰਗਦਰਸ਼ਕ ਬਿੰਦੂਆਂ ਦਾ ਰੰਗ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2175"/>
         <source>Color for guiding entities used in visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਵਿੱਚ ਵਰਤੀਆਂ ਮਾਰਗਦਰਸ਼ਕ ਐਂਟੀਟੀਆਂ ਦਾ ਰੰਗ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2185"/>
         <source>Guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਰਗਦਰਸ਼ਕ ਬਿੰਦੂ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2192"/>
         <source>Offset of the guiding label from projected snap point, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>ਸੰਭਾਵੀ ਸਨੈਪ ਬਿੰਦੂ ਤੋਂ ਮਾਰਗਦਰਸ਼ਕ ਲੇਬਲ ਦੀ ਆਫਸੈੱਟ, ਪਿਕਸਲਾਂ ਵਿੱਚ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2208"/>
         <source>If enabled, labels for visual snap guiding entities will be snown. Otherwise - no labels.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਚਾਲੂ ਹੋਣ ਤੇ ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਦੀਆਂ ਮਾਰਗਦਰਸ਼ਕ ਐਂਟੀਟੀਆਂ ਦੇ ਲੇਬਲ ਦਿਖਾਏ ਜਾਣਗੇ। ਨਹੀਂ ਤਾਂ ਲੇਬਲ ਨਹੀਂ ਦਿਖਾਏ ਜਾਣਗੇ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2211"/>
@@ -41663,12 +41663,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2218"/>
         <source>Involved document entity</source>
-        <translation type="unfinished"></translation>
+        <translation>ਸ਼ਾਮਲ ਦਸਤਾਵੇਜ਼ ਐਂਟੀਟੀ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2225"/>
         <source>Color of document entities, explicitly added to visual snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਵਿੱਚ ਸਪਸ਼ਟ ਤੌਰ ਤੇ ਜੋੜੀਆਂ ਦਸਤਾਵੇਜ਼ ਐਂਟੀਟੀਆਂ ਦਾ ਰੰਗ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
