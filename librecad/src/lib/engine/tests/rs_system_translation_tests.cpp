@@ -57,6 +57,7 @@
 TEST_CASE("Settings reset confirmation is translated", "[translation][settings]") {
     REQUIRE(lc::test::SettingsIsolation::isActive());
     REQUIRE(lc::test::application() != nullptr);
+    const auto restoreGroup = RS_SETTINGS->beginGroupGuard(QString{});
     class TestTranslator final : public QTranslator {
     public:
         bool isEmpty() const override { return false; }
@@ -96,6 +97,7 @@ TEST_CASE("Settings reset confirmation is translated", "[translation][settings]"
 
 TEST_CASE("Spacebar reports entering and leaving temporary free snap", "[translation][snap]") {
     REQUIRE(lc::test::application() != nullptr);
+    const auto restoreGroup = RS_SETTINGS->beginGroupGuard(QString{});
     class CommandMessages final : public RS_DialogFactoryInterface {
     public:
         CommandMessages() : previous(RS_DialogFactory::instance()->getFactoryObject()) {
@@ -121,6 +123,11 @@ TEST_CASE("Spacebar reports entering and leaving temporary free snap", "[transla
     handler.setDocumentAndView(&graphic, &view);
     handler.setSnapManager(&snapManager);
 
+    // The command expects the Keyboard/... key from the root, regardless of
+    // group changes during fixture construction.
+    const auto commandGroup = RS_SETTINGS->beginGroupGuard(QString{});
+    CHECK(RS_SETTINGS->readBoolSingle("Keyboard", "ToggleFreeSnapOnSpace"));
+    CHECK(RS_SETTINGS->readBool("Keyboard/ToggleFreeSnapOnSpace"));
     REQUIRE(handler.command(QString()));
     REQUIRE(messages.messages.size() == 1);
     CHECK(messages.messages[0] == QG_ActionHandler::tr("Spacebar: temporarily set snapping mode to free snapping"));
