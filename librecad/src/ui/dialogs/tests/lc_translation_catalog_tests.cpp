@@ -136,6 +136,35 @@ const ExpectedString RECENT_UI_STRINGS[] = {
     {"QObject", "Drawing settings:\n\tsize: %1 x %2 (%3)\n\tmargins: %4, %5, %6, %7\n\nPrinter settings:\n\tsize: %8 x %9 (%10)\n\tmargins: %11, %12, %13, %14\n", "librecad/src/lib/printing/lc_printing.cpp"},
 };
 
+// Visible drawing and snap settings translated across supported catalogs.
+const ExpectedString DRAWING_SETTINGS_STRINGS[] = {
+    {"LC_ActionFactory", "Draw Fast", ACTION_FACTORY},
+    {"QG_DlgOptionsGeneral", "Show drawing extents on scrollbars", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Soft Angle Snap", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Soft Snap sensitivity:", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Hide backup and autosave files", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Draw Fast Defaults", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Opening marker depth:", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Window offset width:", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Door thickness:", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Door swing angle:", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Door design:", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Swing only", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Swing with opening line", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Snap Behavior", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Visual Snap", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Visual Snap Behavior", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Visual Snap Timings", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Visual Snap Content", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "If selected, toolbar angle snap only snaps when the cursor is near the configured angle step.", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Maximum angular distance from the angle step before toolbar angle snap is applied.", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Length of the perpendicular tick marks drawn on each side of a wall opening (Draw Fast 'o' / 'opening' command).", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Distance between the wall line and the inner window line in Draw Fast window mode ('w' / 'window' command).", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Thickness of the door slab in Draw Fast door mode. Set to 0 for a single-line door leaf.", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Arc sweep angle for the door swing in Draw Fast door mode. 90 degrees draws a quarter-circle; 45 degrees draws a shallower arc.", OPTIONS_FORM},
+    {"QG_DlgOptionsGeneral", "Door symbol style. 'Swing only' draws the leaf and arc. 'Swing with opening line' also draws a straight line across the full door opening.", OPTIONS_FORM},
+};
+
 QString sourceTreePath(const QString& relative) {
     return QStringLiteral(LIBRECAD_SOURCE_DIR "/") + relative;
 }
@@ -403,6 +432,11 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
     const QStringList names = listedCatalogs();
     REQUIRE_FALSE(names.isEmpty());
 
+    for (const ExpectedString& expected : DRAWING_SETTINGS_STRINGS) {
+        INFO(expected.m_context << ": " << expected.m_source);
+        CHECK(programHasString(expected));
+    }
+
     QHash<QString, QSet<QString>> catalogs;
     for (const QString& name : names) {
         QFile file(sourceTreePath(QStringLiteral("librecad/ts/") + name));
@@ -426,13 +460,17 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         const auto& local = catalogs[name];
         const auto base = catalogs.value(baseName);
         QStringList missing;
-        for (const ExpectedString& expected : RECENT_UI_STRINGS) {
-            const QString key = entryKey(QString::fromUtf8(expected.m_context), QString::fromUtf8(expected.m_source));
-            if (!local.contains(key) && !base.contains(key)) {
-                missing << QStringLiteral("%1: \"%2\"").arg(QString::fromUtf8(expected.m_context),
-                                                               QString::fromUtf8(expected.m_source));
+        const auto checkCoverage = [&](const auto& strings) {
+            for (const ExpectedString& expected : strings) {
+                const QString key = entryKey(QString::fromUtf8(expected.m_context), QString::fromUtf8(expected.m_source));
+                if (!local.contains(key) && !base.contains(key)) {
+                    missing << QStringLiteral("%1: \"%2\"").arg(QString::fromUtf8(expected.m_context),
+                                                                   QString::fromUtf8(expected.m_source));
+                }
             }
-        }
+        };
+        checkCoverage(RECENT_UI_STRINGS);
+        checkCoverage(DRAWING_SETTINGS_STRINGS);
         INFO(name.toStdString() << " lacks finished translations: " << missing.join(QStringLiteral("; ")).toStdString());
         CHECK(missing.isEmpty());
     }
