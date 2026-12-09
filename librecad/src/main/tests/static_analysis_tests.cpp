@@ -30,6 +30,7 @@
 #include "qg_actionhandler.h"
 #include "qg_commandedit.h"
 #include "qg_commandwidget.h"
+#include "qg_widthbox.h"
 #include "qg_dlghatch.h"
 #include "qg_dlgoptionsdrawing.h"
 #include "qg_layerwidget.h"
@@ -266,6 +267,11 @@ private slots:
                               "</context><context><name>QObject</name>"
                               "<message><source>Widgets</source><translation>translated widgets</translation></message>"
                               "<message><source>Information</source><translation>translated information</translation></message>"
+                              "<message><source>-Unchanged-</source><translation>translated unchanged</translation></message>"
+                              "<message><source>ByLayer</source><translation>translated by layer</translation></message>"
+                              "<message><source>ByBlock</source><translation>translated by block</translation></message>"
+                              "<message><source>Default</source><translation>translated default</translation></message>"
+                              "<message><source>0.00mm</source><translation>translated numerical width</translation></message>"
                               "</context><context><name>QC_ApplicationWindow</name>"
                               "<message><source>Dock Areas</source><translation>translated dock areas</translation></message>"
                               "</context><context><name>QG_DlgOptionsGeneral</name>"
@@ -288,6 +294,52 @@ private slots:
         QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap Center"), QString("base center"));
         QCOMPARE(RS_SYSTEM->translateCommand("Snap on grid", nullptr, "QG_SnapToolBar"), QString("regional grid"));
         QCOMPARE(RS_SYSTEM->translateCommand("Snap Center", nullptr, "QG_SnapToolBar"), QString("base center"));
+
+        // Width labels must be translated after installation, not during static initialization.
+        QG_WidthBox translatedWidth(true, true);
+        const auto widthText = [](const QG_WidthBox& box, RS2::LineWidth width) {
+            return box.itemText(box.findData(static_cast<int>(width)));
+        };
+        QCOMPARE(widthText(translatedWidth, RS2::WidthUnchanged), QString("translated unchanged"));
+        QCOMPARE(widthText(translatedWidth, RS2::WidthByLayer), QString("translated by layer"));
+        QCOMPARE(widthText(translatedWidth, RS2::WidthByBlock), QString("translated by block"));
+        QCOMPARE(widthText(translatedWidth, RS2::WidthDefault), QString("translated default"));
+        QCOMPARE(widthText(translatedWidth, RS2::Width00), QString("translated numerical width"));
+        translatedWidth.setWidth(RS2::WidthByBlock);
+        QCOMPARE(translatedWidth.getWidth(), RS2::WidthByBlock);
+        const int unchangedIndex = translatedWidth.findData(static_cast<int>(RS2::WidthUnchanged));
+        const int byLayerIndex = translatedWidth.findData(static_cast<int>(RS2::WidthByLayer));
+        const qint64 unchangedIcon = translatedWidth.itemIcon(unchangedIndex).cacheKey();
+        const qint64 layerIcon = translatedWidth.itemIcon(byLayerIndex).cacheKey();
+        translatedWidth.setLayerWidth(RS2::Width23);
+        QCOMPARE(widthText(translatedWidth, RS2::WidthUnchanged), QString("translated unchanged"));
+        QCOMPARE(widthText(translatedWidth, RS2::WidthByLayer), QString("translated by layer"));
+        QCOMPARE(translatedWidth.itemIcon(unchangedIndex).cacheKey(), unchangedIcon);
+        QVERIFY(translatedWidth.itemIcon(byLayerIndex).cacheKey() != layerIcon);
+        QCOMPARE(translatedWidth.getWidth(), RS2::WidthByBlock);
+
+        QG_WidthBox noUnchanged(true, false);
+        noUnchanged.setWidth(RS2::WidthByBlock);
+        noUnchanged.setLayerWidth(RS2::Width23);
+        QCOMPARE(widthText(noUnchanged, RS2::WidthByLayer), QString("translated by layer"));
+        QCOMPARE(noUnchanged.getWidth(), RS2::WidthByBlock);
+
+        QG_WidthBox noLayer(false, true);
+        noLayer.setWidth(RS2::Width00);
+        const int noLayerCount = noLayer.count();
+        noLayer.setLayerWidth(RS2::Width23);
+        QCOMPARE(noLayer.count(), noLayerCount);
+        QCOMPARE(widthText(noLayer, RS2::WidthUnchanged), QString("translated unchanged"));
+        QCOMPARE(noLayer.getWidth(), RS2::Width00);
+
+        RS_SYSTEM->loadTranslation("en", "en");
+        QCOMPARE(translatedWidth.getWidth(), RS2::WidthByBlock);
+        QCOMPARE(translatedWidth.currentData().toInt(), static_cast<int>(RS2::WidthByBlock));
+        QG_WidthBox englishWidth(true, true);
+        QCOMPARE(widthText(englishWidth, RS2::WidthByLayer), QString("ByLayer"));
+        englishWidth.setWidth(RS2::WidthByLayer);
+        QCOMPARE(englishWidth.getWidth(), RS2::WidthByLayer);
+        RS_SYSTEM->loadTranslation("zz_XX", "zz_XX");
 
         // Menu titles must use their catalog contexts, not hard-coded English.
         auto* window = QC_ApplicationWindow::getAppWindow().get();
