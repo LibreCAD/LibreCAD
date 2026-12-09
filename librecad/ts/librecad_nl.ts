@@ -613,12 +613,12 @@ of [%2]</translation>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="229"/>
         <source>Pol&amp;ygon (Cen,Cor)</source>
-        <translation>Polygon (Cen,Cor)</translation>
+        <translation>&amp;Veelhoek (midden, hoek)</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="243"/>
         <source>Polygo&amp;n (Cor,Cor)</source>
-        <translation>Polygon (Cor,Cor)</translation>
+        <translation>Veel&amp;hoek (hoek, hoek)</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="252"/>
@@ -1308,7 +1308,7 @@ of [%2]</translation>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="236"/>
         <source>Pol&amp;ygon (Cen,Tan)</source>
-        <translation>Polygon (Cen,Tan)</translation>
+        <translation>&amp;Veelhoek (midden, raaklijn)</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="692"/>
