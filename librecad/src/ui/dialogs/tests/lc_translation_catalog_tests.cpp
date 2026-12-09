@@ -567,8 +567,8 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         // These locales still need reviewed visual-snap translations.
         if (language != u"ka" && language != u"lo") {
             checkCoverage(VISUAL_SNAP_SETTINGS_STRINGS);
-            checkCoverage(ACTION_PROMPT_STRINGS);
         }
+        checkCoverage(ACTION_PROMPT_STRINGS);
         checkCoverage(WIDTH_LABEL_STRINGS);
         checkCoverage(DRAW_FAST_PROMPT_STRINGS);
         INFO(name.toStdString() << " lacks finished translations: " << missing.join(QStringLiteral("; ")).toStdString());
