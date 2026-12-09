@@ -31,6 +31,7 @@
 #include "qg_commandedit.h"
 #include "qg_commandwidget.h"
 #include "qg_dlghatch.h"
+#include "qg_dlgoptionsgeneral.h"
 #include "qg_dlgoptionsdrawing.h"
 #include "qg_layerwidget.h"
 #include "rs_block.h"
@@ -265,8 +266,11 @@ private slots:
                               "<message><source>Free Snap</source><translation>base free</translation></message>"
                               "</context><context><name>QObject</name>"
                               "<message><source>Widgets</source><translation>translated widgets</translation></message>"
+                              "<message><source>Information</source><translation>translated information</translation></message>"
                               "</context><context><name>QC_ApplicationWindow</name>"
-                              "<message><source>Dock Areas</source><translation>translated dock areas</translation></message>"));
+                              "<message><source>Dock Areas</source><translation>translated dock areas</translation></message>"
+                              "</context><context><name>QG_DlgOptionsGeneral</name>"
+                              "<message><source>Please restart the application to apply all changes.</source><translation>translated restart</translation></message>"));
         QVERIFY(compile("zz_XX", "<message><source>Snap on grid</source><translation>regional grid</translation></message>"));
         QVERIFY(compile("zz_Latn", "<message><source>Snap Center</source><translation>script center</translation></message>"));
         QVERIFY(compile("zz_Latn_XX", "<message><source>Snap on grid</source><translation>script regional grid</translation></message>"));
@@ -307,6 +311,22 @@ private slots:
             if (action->text() == "translated dock areas") foundDockAreas = true;
         }
         QVERIFY(foundDockAreas);
+
+        QCOMPARE(QCoreApplication::translate("QG_DlgOptionsGeneral", "Please restart the application to apply all changes."),
+                 QString("translated restart"));
+        const bool saveAllowed = RS_Settings::save_is_allowed;
+        const auto restoreSaveAllowed = qScopeGuard([saveAllowed] { RS_Settings::save_is_allowed = saveAllowed; });
+        QG_DlgOptionsGeneral options;
+        QString resetMessage;
+        QTimer::singleShot(0, [&] {
+            if (auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) {
+                resetMessage = box->text();
+                box->accept();
+            }
+        });
+        QVERIFY(QMetaObject::invokeMethod(&options, "on_pb_clear_geometry_clicked", Qt::DirectConnection));
+        QCOMPARE(QCoreApplication::translate("QObject", "Information"), QString("translated information"));
+        QCOMPARE(resetMessage, QString("translated restart"));
 
         RS_SYSTEM->loadTranslation("ZZ-latn-xx", "ZZ-latn-xx");
         QCOMPARE(QCoreApplication::translate("QG_SnapToolBar", "Snap on grid"), QString("script regional grid"));

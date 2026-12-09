@@ -4239,17 +4239,17 @@ Favor checar se o arquivo existe e suas permissões.</translation>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Configurações do papel</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>O tamanho do papel e/ou as margens foram alterados!</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>Deseja aplicar as alterações ao desenho atual?</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
@@ -4261,27 +4261,34 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Configurações do desenho:
+	tamanho: %1 x %2 (%3)
+	margens: %4, %5, %6, %7
+
+Configurações da impressora:
+	tamanho: %8 x %9 (%10)
+	margens: %11, %12, %13, %14
+</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
         <source>Double-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Clique duplo</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
         <source>Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Clique direito</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
         <source>Ctrl+Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Clique direito</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
         <source>Shift+Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+Clique direito</translation>
     </message>
 </context>
 <context>
