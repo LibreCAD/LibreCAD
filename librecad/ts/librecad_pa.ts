@@ -265,7 +265,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinate.cpp" line="211"/>
         <source>Change Ordinate</source>
-        <translation type="unfinished"></translation>
+        <translation>ਆਰਡੀਨੇਟ ਬਦਲੋ</translation>
     </message>
 </context>
 <context>
@@ -3564,17 +3564,17 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="360"/>
         <source>&amp;Ordinate</source>
-        <translation>&amp;Ordinate</translation>
+        <translation>ਆਰਡੀਨੇਟ (&amp;O)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="361"/>
         <source>Select Ordinates by base</source>
-        <translation type="unfinished"></translation>
+        <translation>ਆਧਾਰ ਅਨੁਸਾਰ ਆਰਡੀਨੇਟ ਆਯਾਮ ਚੁਣੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="362"/>
         <source>Ordinates Re-base</source>
-        <translation type="unfinished"></translation>
+        <translation>ਆਰਡੀਨੇਟ ਆਯਾਮਾਂ ਨੂੰ ਮੁੜ ਆਧਾਰਿਤ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="363"/>
@@ -3669,7 +3669,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="540"/>
         <source>Set UCS By Ordinate Dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>ਆਰਡੀਨੇਟ ਆਯਾਮ ਅਨੁਸਾਰ UCS ਸੈੱਟ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="546"/>
@@ -6645,7 +6645,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actionselectdimordinatesameorigin.cpp" line="80"/>
         <source>Select reference ordinate dimension</source>
-        <translation type="unfinished"></translation>
+        <translation>ਹਵਾਲੇ ਲਈ ਆਰਡੀਨੇਟ ਆਯਾਮ ਚੁਣੋ</translation>
     </message>
 </context>
 <context>
@@ -6899,7 +6899,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucsbydimordinate.cpp" line="62"/>
         <source>Select ordinate dimension to set UCS</source>
-        <translation type="unfinished"></translation>
+        <translation>UCS ਸੈੱਟ ਕਰਨ ਲਈ ਆਰਡੀਨੇਟ ਆਯਾਮ ਚੁਣੋ</translation>
     </message>
 </context>
 <context>
@@ -8932,7 +8932,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/lc_dimstyleitem.cpp" line="107"/>
         <source>Ordinate</source>
-        <translation>Ordinate</translation>
+        <translation>ਆਰਡੀਨੇਟ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/dimstyles/lc_dimstyleitem.cpp" line="111"/>
@@ -10610,7 +10610,7 @@ Are you sure you are going to discard changes?</source>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="66"/>
         <source>Ordinate</source>
-        <translation>Ordinate</translation>
+        <translation>ਆਰਡੀਨੇਟ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_dlg_dimension.ui" line="76"/>
@@ -19292,7 +19292,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="43"/>
         <source>Ordinate</source>
-        <translation type="unfinished">Ordinate</translation>
+        <translation>ਆਰਡੀਨੇਟ</translation>
     </message>
     <message>
         <location filename="../src/lib/selection/metaentity/entities/lc_matchdescriptor_dimordinate.cpp" line="43"/>
@@ -31645,7 +31645,7 @@ Layer: </source>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1552"/>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1567"/>
         <source>Ordinate</source>
-        <translation>Ordinate</translation>
+        <translation>ਆਰਡੀਨੇਟ</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1553"/>
@@ -48862,7 +48862,7 @@ Please check the filename and permissions.</source>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="540"/>
         <source>Dim. Ordinate</source>
-        <translation type="unfinished"></translation>
+        <translation>ਆਰਡੀਨੇਟ ਆਯਾਮ</translation>
     </message>
     <message>
         <location filename="../src/ui/components/creators/lc_menuactivator.cpp" line="544"/>
