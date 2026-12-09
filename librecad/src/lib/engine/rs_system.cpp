@@ -779,7 +779,8 @@ QString RS_System::symbolToLanguage(const QString& symb) {
  * canonical locale names (initLanguageList() lists librecad_de.qm as "de_DE"),
  * while settings and callers may hold a bare or regional code ("de", "de_AT").
  * Tries the code itself, its canonical name, the canonical name of its language
- * and script, then any entry of the same language.
+ * and script, then any entry of the same language. An explicitly requested
+ * script must also match when falling back to another locale.
  */
 QString RS_System::matchLanguage(const QStringList& languages, const QString& lang) {
     QString code = lang.trimmed();
@@ -804,14 +805,19 @@ QString RS_System::matchLanguage(const QStringList& languages, const QString& la
     if (locale == QLocale::c()) {
         return {};
     }
+    static const QRegularExpression scriptSubtag("^[A-Za-z]{2,3}_[A-Za-z]{4}(?:_|$)");
+    const bool explicitScript = scriptSubtag.match(code).hasMatch();
+    const auto scriptMatches = [&locale, explicitScript](const QString& language) {
+        return !explicitScript || QLocale(language).script() == locale.script();
+    };
     const QLocale languageLocale(locale.language(), locale.script(), QLocale::AnyCountry);
     for (const QString& wanted : {locale.name(), languageLocale.name()}) {
-        if (QString match = find(wanted); !match.isEmpty()) {
+        if (QString match = find(wanted); !match.isEmpty() && scriptMatches(match)) {
             return match;
         }
     }
     for (const QString& language : languages) {
-        if (QLocale(language).language() == locale.language()) {
+        if (QLocale(language).language() == locale.language() && scriptMatches(language)) {
             return language;
         }
     }

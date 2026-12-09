@@ -47,6 +47,15 @@ TEST_CASE("Regional locales fall back to their base language", "[translation]") 
     CHECK(RS_System::translationLocaleFallbacks("").isEmpty());
 }
 
+TEST_CASE("Explicit scripts only match compatible language catalogs", "[translation]") {
+    CHECK(RS_System::matchLanguage({"zh_CN"}, "zh-Hant-HK").isEmpty());
+    CHECK(RS_System::matchLanguage({"zh_TW"}, "zh-Hans-CN").isEmpty());
+    CHECK(RS_System::matchLanguage({"zh_CN", "zh_TW"}, "zh-Hant-HK") == "zh_TW");
+    CHECK(RS_System::matchLanguage({"zh_HK", "zh_CN"}, "zh-Hans-HK") == "zh_CN");
+    CHECK(RS_System::matchLanguage({"en_AU"}, "en") == "en_AU");
+    CHECK(RS_System::matchLanguage({"de_DE"}, "de_AT") == "de_DE");
+}
+
 TEST_CASE("Regional catalogs override their base and missing messages fall back", "[translation]") {
     REQUIRE(lc::test::application() != nullptr);
     struct RestoreTranslations {
