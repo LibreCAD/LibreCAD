@@ -414,7 +414,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
         <source>Second point was endpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດທີສອງ: ຈຸດປາຍ</translation>
     </message>
 </context>
 <context>
@@ -50578,7 +50578,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="161"/>
         <source>Specify origin point</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດຈຸດ: ຈຸດກຳເນີດ</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="165"/>
@@ -50591,32 +50591,32 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="80"/>
         <source>Select entity to activate layer</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບ: ເປີດໃຊ້ເລເຢີຂອງອົງປະກອບ</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="84"/>
         <source>Select entity to toggle layer lock</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບ: ສະຫຼັບການລັອກເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="88"/>
         <source>Select entity to hide other layers</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບ: ເຊື່ອງເລເຢີອື່ນທີ່ບໍ່ແມ່ນຂອງອົງປະກອບ</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="92"/>
         <source>Select entity to toggle layer visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບ: ສະຫຼັບການເບິ່ງເຫັນເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
         <source>Select entity to toggle layer print</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບ: ສະຫຼັບການພິມເລເຢີ</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
         <source>Select entity to toggle layer construction</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບ: ສະຫຼັບເລເຢີຊ່ວຍສ້າງ</translation>
     </message>
 </context>
 </TS>
