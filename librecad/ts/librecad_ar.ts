@@ -280,7 +280,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation type="unfinished"></translation>
+        <translation>حدد بُعدًا إحداثيًا لضبط نقطة الأصل والزاوية وفق نظام إحداثيات المستخدم الحالي (Enter للإكمال)</translation>
     </message>
 </context>
 <context>

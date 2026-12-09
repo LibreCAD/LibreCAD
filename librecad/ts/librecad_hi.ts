@@ -278,7 +278,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation type="unfinished"></translation>
+        <translation>वर्तमान UCS के मूल बिंदु और कोण के अनुसार बदलने के लिए कोटि आयाम चुनें (पूरा करने के लिए Enter)</translation>
     </message>
 </context>
 <context>
