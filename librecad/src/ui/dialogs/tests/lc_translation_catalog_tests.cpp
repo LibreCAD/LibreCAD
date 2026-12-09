@@ -94,6 +94,32 @@ const ExpectedString EXPECTED[] = {
     {"LC_ActionDrawLineDirect", "Click near hinge end", DRAW_FAST},
 };
 
+// Messages which used to be passed to widgets as untranslated literals.
+const ExpectedString RECENT_UI_STRINGS[] = {
+    {"LC_LineAngleRelOptionsFiller", "Distance of intersection point from specified line snap point", "librecad/src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp"},
+    {"LC_SliceDivideOptionsFiller", "Count of ticks between edges of selected entity", "librecad/src/ui/action_options/line/lc_slice_divide_options_filler.cpp"},
+    {"LC_DlgNewWidget", "New Menu", "librecad/src/ui/dialogs/creators/lc_dlg_new_widget.cpp"},
+    {"LC_DlgNewWidget", "New Toolbar", "librecad/src/ui/dialogs/creators/lc_dlg_new_widget.cpp"},
+    {"LC_DlgQuickSelection", "Error", "librecad/src/ui/dialogs/actions/quick_selection/lc_dlgquickselection.cpp"},
+    {"LC_ActionsShortcutsDialog", "Confirmation", "librecad/src/ui/dialogs/settings/shortcuts/lc_actionsshortcutsdialog.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Error", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Invalid Input", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Please enter a valid number.", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Knot Vector Adjusted", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Knot vector size mismatch detected. Regenerated uniform knot vector.", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Invalid Knot", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Knot vector must be non-decreasing", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Cannot Remove", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Cannot remove control point: minimum number required.", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Add before", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Add after", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"LC_PropertiesEditingWidgetSpline", "Delete", "librecad/src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp"},
+    {"QObject", "Paper settings", "librecad/src/lib/printing/lc_printing.cpp"},
+    {"QObject", "Paper size and/or margins have been changed!", "librecad/src/lib/printing/lc_printing.cpp"},
+    {"QObject", "Do you want to apply changes to current drawing?", "librecad/src/lib/printing/lc_printing.cpp"},
+    {"QObject", "Drawing settings:\n\tsize: %1 x %2 (%3)\n\tmargins: %4, %5, %6, %7\n\nPrinter settings:\n\tsize: %8 x %9 (%10)\n\tmargins: %11, %12, %13, %14\n", "librecad/src/lib/printing/lc_printing.cpp"},
+};
+
 QString sourceTreePath(const QString& relative) {
     return QStringLiteral(LIBRECAD_SOURCE_DIR "/") + relative;
 }
@@ -275,5 +301,29 @@ TEST_CASE("Every catalog lists the strings of issue 3235", "[translation][catalo
         INFO(name.toStdString() << " lacks " << missing.size() << " of "
              << std::size(EXPECTED) << " strings: " << missing.join(QStringLiteral("; ")).toStdString());
         CHECK(missing.isEmpty());
+    }
+}
+
+TEST_CASE("Newly translatable UI strings are listed in every catalog", "[translation][catalog]") {
+    const QStringList names = listedCatalogs();
+    REQUIRE_FALSE(names.isEmpty());
+    for (const ExpectedString& expected : RECENT_UI_STRINGS) {
+        // The final source is assembled from adjacent C++ string literals.
+        if (!QString::fromUtf8(expected.m_source).contains('\n')) {
+            INFO(expected.m_context << ": \"" << expected.m_source << "\" in " << expected.m_file);
+            QFile source(sourceTreePath(QString::fromUtf8(expected.m_file)));
+            REQUIRE(source.open(QIODevice::ReadOnly | QIODevice::Text));
+            const QString call = QStringLiteral("tr(\"") + QString::fromUtf8(expected.m_source) + QStringLiteral("\")");
+            CHECK(QString::fromUtf8(source.readAll()).contains(call));
+        }
+    }
+    for (const QString& name : names) {
+        const QSet<QString> entries = catalogEntries(name);
+        REQUIRE_FALSE(entries.isEmpty());
+        for (const ExpectedString& expected : RECENT_UI_STRINGS) {
+            INFO(name.toStdString() << " lacks " << expected.m_context << ": " << expected.m_source);
+            CHECK(entries.contains(entryKey(QString::fromUtf8(expected.m_context),
+                                            QString::fromUtf8(expected.m_source))));
+        }
     }
 }

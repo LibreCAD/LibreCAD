@@ -31,7 +31,7 @@ void LC_SliceDivideOptionsFiller::fillToolOptionsContainer(LC_PropertyContainer*
     const bool forCircle = action->rtti() == RS2::ActionDrawSliceDivideCircle;
 
     if (forCircle) {
-        addIntSpinbox({"a_tickCount", tr("Ticks Count"), "Count of ticks between edges of selected entity"}, [action]() {
+        addIntSpinbox({"a_tickCount", tr("Ticks Count"), tr("Count of ticks between edges of selected entity")}, [action]() {
                           return action->getTickCount();
                       }, [action](const LC_PropertyEnumValueType val) {
                           action->setTickCount(val);
@@ -57,7 +57,7 @@ void LC_SliceDivideOptionsFiller::fillToolOptionsContainer(LC_PropertyContainer*
                               }, container);
         }
         else {
-            addIntSpinbox({"a_tickCount", tr("Ticks Count"), "Count of ticks between edges of selected entity"}, [action]() {
+            addIntSpinbox({"a_tickCount", tr("Ticks Count"), tr("Count of ticks between edges of selected entity")}, [action]() {
                               return action->getTickCount();
                           }, [action](const LC_PropertyEnumValueType val) {
                               action->setTickCount(val);
