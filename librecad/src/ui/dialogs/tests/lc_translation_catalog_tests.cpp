@@ -195,6 +195,22 @@ const ExpectedString VISUAL_SNAP_SETTINGS_STRINGS[] = {
     {"QG_DlgOptionsGeneral", "Add snapped point to visual snap automatically", OPTIONS_FORM},
 };
 
+// Workspace labels used by dock and toolbar area controls.
+const ExpectedString WORKSPACE_STRINGS[] = {
+    {"LC_ActionFactory", "Left Dock Area", ACTION_FACTORY},
+    {"LC_ActionFactory", "Right Dock Area", ACTION_FACTORY},
+    {"LC_ActionFactory", "Top Dock Area", ACTION_FACTORY},
+    {"LC_ActionFactory", "Bottom Dock Area", ACTION_FACTORY},
+    {"LC_ActionFactory", "Floating Widgets", ACTION_FACTORY},
+    {"LC_ActionFactory", "Left Toolbar Area", ACTION_FACTORY},
+    {"LC_ActionFactory", "Right Toolbar Area", ACTION_FACTORY},
+    {"LC_ActionFactory", "Top Toolbar Area", ACTION_FACTORY},
+    {"LC_ActionFactory", "Bottom Toolbar Area", ACTION_FACTORY},
+    {"LC_ActionFactory", "&Main Menu", ACTION_FACTORY},
+    {"LC_MenuFactoryMain", "Dock Areas", "librecad/src/ui/main/init/lc_menufactory_main.cpp"},
+    {"LC_MenuFactoryMain", "Toolbar Areas", "librecad/src/ui/main/init/lc_menufactory_main.cpp"},
+};
+
 // Width choices are translated when a box is constructed or retranslated.
 const ExpectedString WIDTH_LABEL_STRINGS[] = {
     {"QObject", "-Unchanged-", "librecad/src/ui/components/comboboxes/qg_widthbox.cpp"},
@@ -515,6 +531,11 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         CHECK(programHasString(expected));
     }
 
+    for (const ExpectedString& expected : WORKSPACE_STRINGS) {
+        INFO(expected.m_context << ": " << expected.m_source);
+        CHECK(programHasString(expected));
+    }
+
     for (const ExpectedString& expected : VISUAL_SNAP_SETTINGS_STRINGS) {
         INFO(expected.m_context << ": " << expected.m_source);
         CHECK(programHasString(expected));
@@ -566,6 +587,7 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         checkCoverage(DRAWING_SETTINGS_STRINGS);
         checkCoverage(VISUAL_SNAP_SETTINGS_STRINGS);
         checkCoverage(ACTION_PROMPT_STRINGS);
+        checkCoverage(WORKSPACE_STRINGS);
         checkCoverage(WIDTH_LABEL_STRINGS);
         checkCoverage(DRAW_FAST_PROMPT_STRINGS);
         INFO(name.toStdString() << " lacks finished translations: " << missing.join(QStringLiteral("; ")).toStdString());
