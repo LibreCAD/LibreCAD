@@ -25,8 +25,6 @@
 **
 **********************************************************************/
 
-#include <algorithm>
-
 #include <QApplication>
 #include <QFileInfo>
 #include <QLocale>
@@ -391,55 +389,26 @@ void RS_System::initAllLanguagesList() {
 }
 
 
-QStringList RS_System::translationLocaleFallbacks(const QString& lang) {
+namespace {
+QStringList localeFallbacks(const QString& lang, bool gui) {
     QString normalized = lang.trimmed();
     normalized.replace('-', '_');
-    if (normalized.isEmpty()) {
-        return {};
-    }
+    if (normalized.isEmpty()) return {};
 
-    const QStringList parts = normalized.split('_');
-    QString locale = parts.first().toLower();
-    QStringList fallbacks{locale};
-    for (int i = 1; i < parts.size(); ++i) {
-        QString part = parts.at(i);
-        if (part.size() == 2) {
-            part = part.toUpper();
-        } else if (part.size() == 4) {
-            part = part.toLower();
-            part[0] = part.at(0).toUpper();
-        }
-        locale += '_' + part;
-        fallbacks.append(locale);
-    }
-    // An explicit script may use the language-only catalog only when Qt can
-    // establish that its default script matches. Qt silently substitutes the
-    // default for unsupported combinations, so comparing two QLocales alone is
-    // not enough. If Qt cannot identify the script, prefer source text to an
-    // incompatible language-only catalog.
-    if (parts.size() > 1 && parts.at(1).size() == 4 &&
-        std::all_of(parts.at(1).cbegin(), parts.at(1).cend(), [](QChar c) { return c.isLetter(); })) {
-        const QLocale languageOnly(parts.first());
-        bool matches = false;
-        if (languageOnly.language() != QLocale::C) {
-            const auto script = languageOnly.script();
-            // Qt 5's BCP-47 names omit Hant even for Traditional Han locales.
-            matches = script == QLocale::TraditionalHanScript && parts.at(1).compare("Hant", Qt::CaseInsensitive) == 0;
-            if (!matches) {
-                const auto candidates = QLocale::matchingLocales(QLocale::AnyLanguage, script, QLocale::AnyCountry);
-                for (const QLocale& candidate : candidates) {
-                    if (candidate.bcp47Name().split('-').contains(parts.at(1), Qt::CaseInsensitive)) {
-                        matches = true;
-                        break;
-                    }
-                }
-            }
-        }
-        if (!matches) {
-            fallbacks.removeFirst();
-        }
-    }
-    return fallbacks;
+    const int separator = normalized.indexOf('_');
+    const QString language = (separator < 0 ? normalized : normalized.left(separator)).toLower();
+    if (separator < 0) return {language};
+
+    QString territory = normalized.mid(separator + 1);
+    if (territory.size() == 2) territory = territory.toUpper();
+    const QString exactLocale = language + '_' + territory;
+    return language == "es" || (gui && territory.size() == 2)
+        ? QStringList{language, exactLocale} : QStringList{exactLocale};
+}
+}
+
+QStringList RS_System::translationLocaleFallbacks(const QString& lang) {
+    return localeFallbacks(lang, true);
 }
 
 /**
@@ -469,17 +438,13 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd)
     paths.removeDuplicates();
 
     const auto loadCatalog = [&paths](const QString& prefix, const QString& locale,
-                                      QObject* parent) -> QTranslator* {
+                                      QObject* parent, bool exactFile) -> QTranslator* {
         QStringList fileNames;
         const int separator = locale.indexOf('_');
         if (separator >= 2 && locale.size() - separator >= 2) {
             const QString language = locale.left(separator).toLower();
             const QString territory = locale.mid(separator + 1);
             fileNames << prefix + '_' + language + '_' + territory.toLower() + ".qm";
-            const QString mixedName = prefix + '_' + language + '_' + territory + ".qm";
-            if (!fileNames.contains(mixedName)) {
-                fileNames << mixedName;
-            }
             const QString upperName = prefix + '_' + language + '_' + territory.toUpper() + ".qm";
             if (!fileNames.contains(upperName)) {
                 fileNames << upperName;
@@ -490,9 +455,9 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd)
 
         for (const QString& path : std::as_const(paths)) {
             for (const QString& fileName : std::as_const(fileNames)) {
-                // QTranslator::load otherwise falls back to a less-specific
-                // filename before we have checked the other regional casing.
-                if (!QFileInfo::exists(QDir(path).filePath(fileName))) {
+                // For GUI catalogs, check both regional filename casings before
+                // allowing a language-only catalog to provide missing strings.
+                if (exactFile && !QFileInfo::exists(QDir(path).filePath(fileName))) {
                     continue;
                 }
                 auto* translator = new QTranslator(parent);
@@ -507,10 +472,14 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd)
 
     bool loadedAny = false;
     const QStringList guiLocales = translationLocaleFallbacks(lang);
+    QString normalizedGui = lang.trimmed();
+    normalizedGui.replace('-', '_');
+    const int guiSeparator = normalizedGui.indexOf('_');
+    const bool exactGuiCatalog = guiSeparator >= 0 && normalizedGui.size() - guiSeparator == 3;
     const QStringList prefixes{QStringLiteral("librecad"), QStringLiteral("plugins"), QStringLiteral("qt")};
     for (const QString& prefix : prefixes) {
         for (const QString& locale : guiLocales) {
-            if (QTranslator* translator = loadCatalog(prefix, locale, qApp)) {
+            if (QTranslator* translator = loadCatalog(prefix, locale, qApp, exactGuiCatalog)) {
                 // Qt checks the last installed translator first; install fallback before regional.
                 qApp->installTranslator(translator);
                 m_translationTranslators.append(translator);
@@ -522,9 +491,9 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd)
         LC_ERR << "No matching .qm files for language: " << lang;
     }
 
-    const QStringList commandLocales = translationLocaleFallbacks(langCmd);
+    const QStringList commandLocales = localeFallbacks(langCmd, false);
     for (const QString& locale : commandLocales) {
-        if (QTranslator* translator = loadCatalog(QStringLiteral("librecad"), locale, nullptr)) {
+        if (QTranslator* translator = loadCatalog(QStringLiteral("librecad"), locale, nullptr, false)) {
             m_commandTranslators.append(translator);
         }
     }

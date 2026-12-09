@@ -245,10 +245,8 @@ void QG_WidthBox::setLayerWidth(RS2::LineWidth w) {
             break;
         }
 
-        const auto it = m_width2Index.find(RS2::WidthByLayer);
-        if (it == m_width2Index.end()) return;
-        setItemIcon(it->second, pixmap);
-        setItemText(it->second, tr("By Layer"));
+        setItemIcon(0, pixmap);
+        setItemText(0, tr("By Layer"));
 
         // needed for the first time a layer is added:
         slotWidthChanged(currentIndex());
