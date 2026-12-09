@@ -13935,6 +13935,31 @@ Are you sure you are going to discard changes?</source>
             <numerusform>Экспорт R12: %n штриховок слишком плотные; их образец не записан, и в файле они будут выглядеть пустыми.</numerusform>
         </translation>
     </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="75"/>
+        <source>generated</source>
+        <translation>Создано</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="78"/>
+        <source>not generated (boundary too complex)</source>
+        <translation>Не создано (контур слишком сложен)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="80"/>
+        <source>not generated (~ %1 &gt; limit %2)</source>
+        <translation>Не создано (~ %1 &gt; предел %2)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="54"/>
+        <source>Hatch boundary too complex for its pattern; shown as a fill. Use a larger scale.</source>
+        <translation>Контур штриховки слишком сложен для её образца; штриховка показана как заливка. Используйте больший масштаб.</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="58"/>
+        <source>Hatch pattern too dense: about %1 pieces (limit %2); shown as a fill. Use scale &gt;= %3.</source>
+        <translation>Образец штриховки слишком плотный: число фрагментов около %1 (предел %2); штриховка показана как заливка. Используйте масштаб &gt;= %3.</translation>
+    </message>
 </context>
 <context>
     <name>LC_HatchPropertiesEditingWidget</name>
@@ -28315,12 +28340,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="78"/>
         <source>Pattern lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Линии штриховки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_hatch.cpp" line="79"/>
         <source>Whether the pattern lines were generated</source>
-        <translation type="unfinished"></translation>
+        <translation>Были ли созданы линии штриховки</translation>
     </message>
 </context>
 <context>
@@ -31528,7 +31553,7 @@ Layer: </source>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1396"/>
         <source>Pattern lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Линии штриховки</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/entity_info/lc_quickinfoentitydata.cpp" line="1505"/>

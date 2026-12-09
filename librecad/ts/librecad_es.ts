@@ -13919,6 +13919,31 @@ Are you sure you are going to discard changes?</source>
             <numerusform>Exportación R12: %n sombreados son demasiado densos; su patrón no se escribe y se verán vacíos en el archivo.</numerusform>
         </translation>
     </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="75"/>
+        <source>generated</source>
+        <translation>Generadas</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="78"/>
+        <source>not generated (boundary too complex)</source>
+        <translation>No generadas (contorno demasiado complejo)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="80"/>
+        <source>not generated (~ %1 &gt; limit %2)</source>
+        <translation>No generadas (~ %1 &gt; límite %2)</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="54"/>
+        <source>Hatch boundary too complex for its pattern; shown as a fill. Use a larger scale.</source>
+        <translation>El contorno del sombreado es demasiado complejo para su patrón; el sombreado se muestra como relleno. Use una escala mayor.</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/gui/lc_hatchdensitytext.cpp" line="58"/>
+        <source>Hatch pattern too dense: about %1 pieces (limit %2); shown as a fill. Use scale &gt;= %3.</source>
+        <translation>El patrón de sombreado es demasiado denso: cantidad aproximada de fragmentos: %1 (límite %2); se muestra como relleno. Use una escala &gt;= %3.</translation>
+    </message>
 </context>
 <context>
     <name>LC_HatchPropertiesEditingWidget</name>
