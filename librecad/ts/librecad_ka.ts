@@ -41937,12 +41937,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
         <source>If selected, mouse up will finish ad-hock moving operations (so just one click is need). Otherwise, first click initiates move, and second one completes it.</source>
-        <translation>თუ მონიშნულია, მაუსის ღილაკის გაშვება დაასრულებს დროებით გადაადგილებას და მხოლოდ ერთი დაწკაპუნება იქნება საჭირო. წინააღმდეგ შემთხვევაში, პირველი დაწკაპუნება იწყებს გადაადგილებას, ხოლო მეორე ასრულებს.</translation>
+        <translation>თუ მონიშნულია, მაუსის ღილაკის გაშვება დაასრულებს უშუალო გადაადგილებას და მხოლოდ ერთი დაწკაპუნება იქნება საჭირო. წინააღმდეგ შემთხვევაში, პირველი დაწკაპუნება იწყებს გადაადგილებას, ხოლო მეორე ასრულებს.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Finish ad-hock moving of entities or ref points by mouse up</source>
-        <translation>ობიექტების ან საყრდენი წერტილების დროებითი გადაადგილების დასრულება მაუსის ღილაკის გაშვებით</translation>
+        <translation>ობიექტების ან საყრდენი წერტილების უშუალო გადაადგილების დასრულება მაუსის ღილაკის გაშვებით</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5121"/>
