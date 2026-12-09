@@ -648,7 +648,7 @@ edo [%2]</translation>
         <location filename="../src/ui/lc_actionfactory.cpp" line="389"/>
         <location filename="../src/ui/lc_actionfactory.cpp" line="450"/>
         <source>&amp;Concentric</source>
-        <translation>&amp;Concentric</translation>
+        <translation>&amp;Kontzentrikoa</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_actionfactory.cpp" line="397"/>
