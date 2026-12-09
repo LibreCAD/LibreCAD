@@ -27484,17 +27484,17 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="39"/>
         <source>Grid settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavení mřížky</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="60"/>
         <source>Show grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit mřížku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="60"/>
         <source>Defines whether grid is shown or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje, zda je mřížka zobrazena</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="69"/>
@@ -27519,12 +27519,12 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="112"/>
         <source>Grid Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Typ mřížky</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="112"/>
         <source>Defines which type of grid should be drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje, který typ mřížky se vykreslí</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="122"/>
@@ -27534,7 +27534,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="122"/>
         <source>Spacing of grid by X axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozestup mřížky ve směru osy X</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="140"/>
@@ -27550,27 +27550,27 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="151"/>
         <source>Spacing of grid by Y axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozestup mřížky ve směru osy Y</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="188"/>
         <source>Show meta-grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobrazit hlavní mřížku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="188"/>
         <source>Defines whether meta-grid is shown or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje, zda je zobrazena hlavní mřížka</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="220"/>
         <source>Meta grid every</source>
-        <translation type="unfinished"></translation>
+        <translation>Interval hlavní mřížky</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="221"/>
         <source>Frequency of major grid lines compared to minor grid lines (amount of minor cells in major one).</source>
-        <translation type="unfinished"></translation>
+        <translation>Četnost hlavních čar mřížky vůči vedlejším (počet vedlejších buněk v hlavní buňce).</translation>
     </message>
 </context>
 <context>
@@ -28019,12 +28019,12 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="48"/>
         <source>Drawing Units</source>
-        <translation type="unfinished"></translation>
+        <translation>Jednotky výkresu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="48"/>
         <source>Units and precisions for current drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Jednotky a přesnosti aktuálního výkresu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="70"/>
@@ -28034,17 +28034,17 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="70"/>
         <source>Format of angle units used in drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Formát úhlových jednotek používaných ve výkresu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="84"/>
         <source>Angle precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Přesnost úhlů</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="84"/>
         <source>Precision of angular units used in drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Přesnost úhlových jednotek používaných ve výkresu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="98"/>
@@ -28054,27 +28054,27 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="98"/>
         <source>Format of linear units used in drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Formát délkových jednotek používaných ve výkresu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="114"/>
         <source>Linear precision</source>
-        <translation type="unfinished"></translation>
+        <translation>Přesnost délek</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="115"/>
         <source>Precision of linear units used in drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Přesnost délkových jednotek používaných ve výkresu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="137"/>
         <source>Angles clockwise</source>
-        <translation type="unfinished"></translation>
+        <translation>Úhly po směru hodinových ručiček</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="138"/>
         <source>Direction of angles. If counterclockwise, 90 degrees is north, for clockwise - 90 degrees is south</source>
-        <translation type="unfinished"></translation>
+        <translation>Směr úhlů. Proti směru hodinových ručiček je 90 stupňů na sever; po směru je 90 stupňů na jih</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="130"/>
@@ -28084,17 +28084,17 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="130"/>
         <source>Primary linear units used by drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlavní délkové jednotky používané ve výkresu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="155"/>
         <source>Base angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Základní úhel</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_units.cpp" line="156"/>
         <source>Direction of zero angle (in degrees). 0 degrees there is 3 pm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Směr nulového úhlu (ve stupních). 0 stupňů odpovídá směru na 3 hodiny</translation>
     </message>
 </context>
 <context>
