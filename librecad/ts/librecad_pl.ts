@@ -8830,7 +8830,7 @@ Zawartość warstwy konstrukcyjnej nie powinna być wyświetlana w wydruku.</tra
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="108"/>
         <source>Left</source>
-        <translation>Left</translation>
+        <translation>Lewo</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="130"/>

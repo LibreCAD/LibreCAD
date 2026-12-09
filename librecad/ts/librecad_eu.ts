@@ -8837,7 +8837,7 @@ Eraikuntza-geruza baten edukia ez litzateke inprimaketan agertu behar.</translat
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="108"/>
         <source>Left</source>
-        <translation>Left</translation>
+        <translation>Ezkerra</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="130"/>

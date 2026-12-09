@@ -8831,7 +8831,7 @@ Përmbajtja e një shtrese ndërtimi nuk duhet të shfaqet në printim.</transla
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="108"/>
         <source>Left</source>
-        <translation>Left</translation>
+        <translation>Majtas</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="130"/>

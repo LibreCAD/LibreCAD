@@ -8836,7 +8836,7 @@ O conteúdo de uma camada de construção não deve aparecer na impressão.</tra
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="108"/>
         <source>Left</source>
-        <translation>Left</translation>
+        <translation>Esquerda</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="130"/>

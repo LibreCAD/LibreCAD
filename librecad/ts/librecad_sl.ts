@@ -8830,7 +8830,7 @@ Vsebina konstrukcijske plasti se ne sme pojavljati v tiskanem izhodu.</translati
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="108"/>
         <source>Left</source>
-        <translation>Left</translation>
+        <translation>Levo</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="130"/>

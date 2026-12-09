@@ -8829,7 +8829,7 @@ De inhoud van een constructielaag mag niet in de afdruk verschijnen.</translatio
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="108"/>
         <source>Left</source>
-        <translation>Left</translation>
+        <translation>Links</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_mousewidget.ui" line="130"/>
