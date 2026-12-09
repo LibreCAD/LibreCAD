@@ -41579,17 +41579,17 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>
         <source>Size of marker for projected snap point (like intersection), in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>候选捕捉点（如交点）标记的大小，单位为像素</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2275"/>
         <source>Highlighted point size</source>
-        <translation type="unfinished"></translation>
+        <translation>高亮点大小</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2282"/>
         <source>Size of marker used to draw guiding point that is added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>用于绘制添加到视觉捕捉系统的引导点的标记大小</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2295"/>
@@ -41604,7 +41604,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2309"/>
         <source>Size of marker for visual snap guiding points, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>视觉捕捉引导点标记的大小，单位为像素</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2328"/>
@@ -41634,17 +41634,17 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2369"/>
         <source>Allow clearing visual snap solution by Right mouse button click</source>
-        <translation type="unfinished"></translation>
+        <translation>允许单击鼠标右键清除视觉捕捉结果</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2376"/>
         <source>If selected, guiding entities will be added for last snapped point only. </source>
-        <translation type="unfinished"></translation>
+        <translation>选中后，仅为最后一个捕捉点添加引导实体。</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2379"/>
         <source>Only add guides for last</source>
-        <translation type="unfinished"></translation>
+        <translation>仅为最后一个点添加引导</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2386"/>
@@ -41654,7 +41654,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2392"/>
         <source>Manual adding points with CTRL key</source>
-        <translation type="unfinished"></translation>
+        <translation>使用 Ctrl 键手动添加点</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2402"/>
@@ -41664,7 +41664,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2408"/>
         <source>Point adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>添加或移除点的延迟</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2415"/>
@@ -41686,17 +41686,17 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2459"/>
         <source>Projected point adding delay</source>
-        <translation type="unfinished"></translation>
+        <translation>添加候选捕捉点的延迟</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2466"/>
         <source>Entity adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>添加或移除实体的延迟</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2473"/>
         <source>Defines how long the mouse should be over document entity until that entity will be added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>鼠标指针必须停留在文档实体上多久，才将该实体添加到视觉捕捉系统</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2498"/>
