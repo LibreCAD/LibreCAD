@@ -27474,22 +27474,22 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="39"/>
         <source>Grid settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Rutenettinnstillinger</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="60"/>
         <source>Show grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis rutenett</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="60"/>
         <source>Defines whether grid is shown or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Angir om rutenettet vises</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="69"/>
         <source>Orthogonal</source>
-        <translation type="unfinished"></translation>
+        <translation>Ortogonal</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="70"/>
@@ -27509,12 +27509,12 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="112"/>
         <source>Grid Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Rutenettype</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="112"/>
         <source>Defines which type of grid should be drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Angir hvilken type rutenett som skal tegnes</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="122"/>
@@ -27524,7 +27524,7 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="122"/>
         <source>Spacing of grid by X axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Rutenettavstand langs X-aksen</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="140"/>
@@ -27540,27 +27540,27 @@ Please note that if you&apos;ll save pen via editor without restart, current pen
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="151"/>
         <source>Spacing of grid by Y axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Rutenettavstand langs Y-aksen</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="188"/>
         <source>Show meta-grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis metarutenett</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="188"/>
         <source>Defines whether meta-grid is shown or not</source>
-        <translation type="unfinished"></translation>
+        <translation>Angir om metarutenettet vises</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="220"/>
         <source>Meta grid every</source>
-        <translation type="unfinished"></translation>
+        <translation>Metarutenettintervall</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/document/lc_propertiesprovider_graphic_grid.cpp" line="221"/>
         <source>Frequency of major grid lines compared to minor grid lines (amount of minor cells in major one).</source>
-        <translation type="unfinished"></translation>
+        <translation>Avstanden mellom hovedrutenettets linjer i forhold til det finere rutenettet (antall små ruter per stor rute).</translation>
     </message>
 </context>
 <context>
