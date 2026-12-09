@@ -278,7 +278,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກ ແລະ ກຳນົດຖານໃໝ່: ການບອກຂະໜາດອໍດິເນດ ຕາມ UCS ປັດຈຸບັນ (ກົດ Enter ເພື່ອສຳເລັດ)</translation>
     </message>
 </context>
 <context>
@@ -6852,7 +6852,7 @@ Point: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_spline_append_point.cpp" line="266"/>
         <source>Append to alternative Endpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມຈຸດສະປຼາຍ: ຈຸດປາຍທາງເລືອກ</translation>
     </message>
 </context>
 <context>
@@ -50565,7 +50565,7 @@ End: (%8 , %9)</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="86"/>
         <source>Specify features data</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຂໍ້ມູນຂອງຂອບຄວບຄຸມຄຸນລັກສະນະ</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="90"/>
