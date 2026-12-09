@@ -43570,7 +43570,7 @@ so default step value required for baking</source>
     <message>
         <location filename="../src/ui/dialogs/file/export/image/qg_dlgimageoptions.ui" line="43"></location>
         <source>auto</source>
-        <translation>auto</translation>
+        <translation>ອັດຕະໂນມັດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/file/export/image/qg_dlgimageoptions.ui" line="258"></location>

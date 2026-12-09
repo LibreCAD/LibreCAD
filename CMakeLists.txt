@@ -3653,7 +3653,8 @@ if (BUILD_TESTS)
     target_sources(librecad_translation_fallback_tests PRIVATE
         librecad/src/ui/main/tests/lc_layouttabbar_translation_tests.cpp
         librecad/src/ui/components/comboboxes/tests/qg_widthbox_translation_tests.cpp
-        librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp)
+        librecad/src/ui/dialogs/tests/lc_translation_catalog_tests.cpp
+        librecad/src/ui/dialogs/file/export/image/tests/qg_imageoptions_translation_tests.cpp)
     target_include_directories(librecad_translation_fallback_tests PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/librecad_lib_autogen/include")
     target_compile_definitions(librecad_translation_fallback_tests PRIVATE
