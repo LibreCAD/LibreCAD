@@ -1167,19 +1167,19 @@ odległość między punktami =%2 jest większa niż średnica =%3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="350"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="510"/>
         <source>Cannot open: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie można utworzyć otworu: najpierw narysuj co najmniej jeden odcinek ściany.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="371"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="551"/>
         <source>Cannot place window: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie można umieścić okna: najpierw narysuj co najmniej jeden odcinek ściany.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="390"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="716"/>
         <source>Cannot place door: draw at least one wall segment first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie można umieścić drzwi: najpierw narysuj co najmniej jeden odcinek ściany.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
@@ -1190,47 +1190,47 @@ odległość między punktami =%2 jest większa niż średnica =%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Wskaż pierwszy punkt</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>
         <source>Specify next point or type distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Wskaż następny punkt lub wpisz odległość</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="797"/>
         <source>Type opening width</source>
-        <translation type="unfinished"></translation>
+        <translation>Wpisz szerokość otworu</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="800"/>
         <source>Click to choose marker side</source>
-        <translation type="unfinished"></translation>
+        <translation>Kliknij, aby wybrać stronę znacznika</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="803"/>
         <source>Type window width</source>
-        <translation type="unfinished"></translation>
+        <translation>Wpisz szerokość okna</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="806"/>
         <source>Click to choose window direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Kliknij, aby wybrać kierunek okna</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="809"/>
         <source>Type door width</source>
-        <translation type="unfinished"></translation>
+        <translation>Wpisz szerokość drzwi</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="812"/>
         <source>Move to the swing side and desired hinge, then click</source>
-        <translation type="unfinished"></translation>
+        <translation>Przesuń kursor na stronę otwierania i do wybranego zawiasu, a następnie kliknij</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="815"/>
         <source>Click near hinge end</source>
-        <translation type="unfinished"></translation>
+        <translation>Kliknij w pobliżu końca z zawiasem</translation>
     </message>
 </context>
 <context>
