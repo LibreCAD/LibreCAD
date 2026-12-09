@@ -280,7 +280,7 @@ Seda plokki ei saa lisada.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation type="unfinished"></translation>
+        <translation>Vali ordinaatmõõde lähtepunkti muutmiseks (lõpetamiseks Enter)</translation>
     </message>
 </context>
 <context>
@@ -416,7 +416,7 @@ Seda plokki ei saa lisada.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
         <source>Second point was endpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>Teine punkt oli lõpp-punkt</translation>
     </message>
 </context>
 <context>
@@ -6861,7 +6861,7 @@ Punkt: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_spline_append_point.cpp" line="266"/>
         <source>Append to alternative Endpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>Lisa teise lõpp-punkti</translation>
     </message>
 </context>
 <context>
@@ -50623,12 +50623,12 @@ Lõpp: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="86"/>
         <source>Specify features data</source>
-        <translation type="unfinished"></translation>
+        <translation>Sisesta tunnuste andmed</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="90"/>
         <source>Specify feature control frame insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Määra tolerantsiraami sisestuspunkt</translation>
     </message>
 </context>
 <context>
@@ -50636,12 +50636,12 @@ Lõpp: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="161"/>
         <source>Specify origin point</source>
-        <translation type="unfinished"></translation>
+        <translation>Määra alguspunkt</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="165"/>
         <source>Specify direction point for X axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Määra X-telje suunda näitav punkt</translation>
     </message>
 </context>
 <context>
@@ -50649,32 +50649,32 @@ Lõpp: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="80"/>
         <source>Select entity to activate layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Kihi aktiveerimiseks vali element</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="84"/>
         <source>Select entity to toggle layer lock</source>
-        <translation type="unfinished"></translation>
+        <translation>Kihi lukustuse muutmiseks vali element</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="88"/>
         <source>Select entity to hide other layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Teiste kihtide peitmiseks vali element</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="92"/>
         <source>Select entity to toggle layer visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>Kihi nähtavuse muutmiseks vali element</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
         <source>Select entity to toggle layer print</source>
-        <translation type="unfinished"></translation>
+        <translation>Kihi printimise muutmiseks vali element</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
         <source>Select entity to toggle layer construction</source>
-        <translation type="unfinished"></translation>
+        <translation>Kihi abijoonte oleku muutmiseks vali element</translation>
     </message>
 </context>
 </TS>
