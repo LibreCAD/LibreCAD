@@ -3656,7 +3656,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="449"/>
         <source>Snap on Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ເກາະຈັບຕາຕະລາງ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="430"></location>
@@ -21204,27 +21204,27 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="126"/>
         <source>On&amp;line Docs</source>
-        <translation type="unfinished"></translation>
+        <translation>ເອກະສານອອນລາຍ (&amp;L)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="127"/>
         <source>&amp;Wiki</source>
-        <translation type="unfinished"></translation>
+        <translation>ວິກິ (&amp;W)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="128"/>
         <source>User&apos;s &amp;Manual</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄູ່ມືຜູ້ໃຊ້ (&amp;M)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="129"/>
         <source>&amp;Commands</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄຳສັ່ງ (&amp;C)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="130"/>
         <source>&amp;Style Sheets</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະໄຕລ໌ຊີດ (&amp;S)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="132"/>
@@ -21235,32 +21235,32 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="136"/>
         <source>About</source>
-        <translation type="unfinished"></translation>
+        <translation>ກ່ຽວກັບ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="143"/>
         <source>&amp;Forum</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວທີສົນທະນາ (&amp;F)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="144"/>
         <source>Zulip &amp;Chat</source>
-        <translation type="unfinished"></translation>
+        <translation>ສົນທະນາ Zulip (&amp;C)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="146"/>
         <source>&amp;Submit Error</source>
-        <translation type="unfinished"></translation>
+        <translation>ລາຍງານຂໍ້ຜິດພາດ (&amp;E)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="147"/>
         <source>&amp;Request Feature</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂໍຄຸນສົມບັດໃໝ່ (&amp;R)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="151"/>
         <source>&amp;Releases Page</source>
-        <translation type="unfinished"></translation>
+        <translation>ໜ້າເວີຊັນທີ່ປ່ອຍ (&amp;P)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="157"/>
@@ -21270,7 +21270,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="163"/>
         <source>&amp;Donate</source>
-        <translation type="unfinished"></translation>
+        <translation>ບໍລິຈາກ (&amp;D)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="179"/>
@@ -21389,7 +21389,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="290"/>
         <source>Recent Files</source>
-        <translation type="unfinished"></translation>
+        <translation>ແຟ້ມທີ່ໃຊ້ລ່າສຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="302"/>
@@ -21419,7 +21419,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="392"/>
         <source>&amp;Views Restore</source>
-        <translation type="unfinished"></translation>
+        <translation>ຄືນຄ່າມຸມມອງ (&amp;R)</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_menufactory_main.cpp" line="405"/>
@@ -36914,12 +36914,12 @@ The original opens in a separate document. Mixed encodings and raw metadata are 
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="186"/>
         <source>Spacebar: restored snapping mode to normal</source>
-        <translation type="unfinished"></translation>
+        <translation>ປຸ່ມ Space: ຄືນໂໝດການເກາະຈັບເປັນປົກກະຕິ</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionhandler.cpp" line="187"/>
         <source>Spacebar: temporarily set snapping mode to free snapping</source>
-        <translation type="unfinished"></translation>
+        <translation>ປຸ່ມ Space: ປ່ຽນໂໝດເກາະຈັບເປັນແບບອິດສະຫຼະຊົ່ວຄາວ</translation>
     </message>
 </context>
 <context>
@@ -41502,12 +41502,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="392"/>
         <source>Overlay selection box boundary line type (normal mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>ປະເພດເສັ້ນຂອບຂອງກ່ອງເລືອກແບບທັບຊ້ອນ (ໂໝດປົກກະຕິ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="399"/>
         <source>Inverted Line Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປະເພດເສັ້ນແບບປີ້ນ:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="450"/>
@@ -41517,7 +41517,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="520"/>
         <source>Overlay selection box boundary line type (inverted mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>ປະເພດເສັ້ນຂອບຂອງກ່ອງເລືອກແບບທັບຊ້ອນ (ໂໝດປີ້ນ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1817"/>
@@ -41532,7 +41532,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2050"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
-        <translation type="unfinished"></translation>
+        <translation> ເກາະຈັບເສັ້ນຕາຕະລາງເມື່ອເປີດ «ເກາະຈັບຕາຕະລາງ»</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
@@ -41779,7 +41779,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2569"/>
         <source>Step rays for guiding points</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນລັງສີເປັນຂັ້ນມຸມສຳລັບຈຸດອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2576"/>
@@ -41789,7 +41789,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2579"/>
         <source>Dynamic distance circles for points</source>
-        <translation type="unfinished"></translation>
+        <translation>ວົງມົນໄລຍະຫ່າງແບບໄດນາມິກສຳລັບຈຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2586"/>
@@ -41799,7 +41799,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2589"/>
         <source>Relative step rays for lines</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນລັງສີເປັນຂັ້ນມຸມສຳພັນສຳລັບເສັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2596"/>
@@ -41809,7 +41809,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2599"/>
         <source>Tangential rays for distance circles</source>
-        <translation type="unfinished"></translation>
+        <translation>ເສັ້ນລັງສີສຳຜັດວົງມົນໄລຍະຫ່າງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2629"/>
@@ -41889,7 +41889,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5183"/>
         <source>Finish ad-hock moving of entities or ref points by mouse up</source>
-        <translation type="unfinished"></translation>
+        <translation>ສິ້ນສຸດການຍ້າຍອົງປະກອບ ຫຼື ຈຸດອ້າງອີງແບບທັນທີເມື່ອປ່ອຍປຸ່ມເມົາສ໌</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5190"/>
@@ -41899,32 +41899,32 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5193"/>
         <source>Select objects in window with pressed mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>ເລືອກອົງປະກອບໃນກ່ອງໂດຍກົດປຸ່ມເມົາສ໌ຄ້າງໄວ້</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5606"/>
         <source>Command line commands informer</source>
-        <translation type="unfinished"></translation>
+        <translation>ການແຈ້ງຄຳສັ່ງໃນແຖວຄຳສັ່ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5612"/>
         <source>If enabled, command aliases will be shown next to menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າເປີດໃຊ້, ຈະສະແດງນາມແຝງຂອງຄຳສັ່ງຂ້າງລາຍການເມນູ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5615"/>
         <source>Show commands in menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງຄຳສັ່ງໃນລາຍການເມນູ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5622"/>
         <source>If selected, invocation of actions with commands via UI will lead to displaying command in Cmd widget.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ການເອີ້ນໃຊ້ການກະທຳທີ່ມີຄຳສັ່ງຜ່ານສ່ວນຕິດຕໍ່ ຈະສະແດງຄຳສັ່ງໃນວິດເຈັດຄຳສັ່ງ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5625"/>
         <source>Promote command in Cmd widget</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງຄຳສັ່ງໃນວິດເຈັດຄຳສັ່ງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
@@ -41994,7 +41994,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5799"/>
         <source>CAD Tools </source>
-        <translation type="unfinished"></translation>
+        <translation>ເຄື່ອງມື CAD </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4846"></location>
@@ -42004,17 +42004,17 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5825"/>
         <source>If this option is selected, all tools will be shown in one group, so the screen space is used more efficiently.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ເຄື່ອງມືທັງໝົດຈະສະແດງໃນກຸ່ມດຽວ ເພື່ອໃຊ້ພື້ນທີ່ໜ້າຈໍໄດ້ດີຂຶ້ນ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5831"/>
         <source>Show all tools in one widget</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງເຄື່ອງມືທັງໝົດໃນວິດເຈັດດຽວ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6005"/>
         <source>UI</source>
-        <translation type="unfinished"></translation>
+        <translation>ສ່ວນຕິດຕໍ່ຜູ້ໃຊ້</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="4939"></location>
@@ -42029,12 +42029,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6054"/>
         <source>If enabled, main window title string will also include application&apos;s version string.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າເປີດໃຊ້, ຫົວຂໍ້ໜ້າຕ່າງຫຼັກຈະລວມເວີຊັນຂອງໂປຣແກຣມ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="6057"/>
         <source>Show version in main window title</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງເວີຊັນໃນຫົວຂໍ້ໜ້າຕ່າງຫຼັກ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5119"></location>
