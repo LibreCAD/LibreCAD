@@ -279,7 +279,7 @@ Aquest bloc no es pot inserir.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Seleccioneu la cota d’ordenada de la qual voleu canviar l’origen (Retorn per acabar)</translation>
+        <translation>Seleccioneu la cota d’ordenada per ajustar-la a l’UCS actual (Retorn per acabar)</translation>
     </message>
 </context>
 <context>

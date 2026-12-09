@@ -280,7 +280,7 @@ Este bloque no se puede insertar.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Seleccione la cota de ordenada cuyo origen desea cambiar (Intro para terminar)</translation>
+        <translation>Seleccione la cota por coordenadas para ajustarla al UCS actual (Intro para terminar)</translation>
     </message>
 </context>
 <context>

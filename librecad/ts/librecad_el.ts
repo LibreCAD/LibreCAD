@@ -279,7 +279,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Επιλογή διάστασης τεταγμένης για αλλαγή της αρχής (Enter για ολοκλήρωση)</translation>
+        <translation>Επιλογή διάστασης τεταγμένης για προσαρμογή στο τρέχον UCS (Enter για ολοκλήρωση)</translation>
     </message>
 </context>
 <context>

@@ -280,7 +280,7 @@ Ez a blokk nem illeszthető be.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Válassza ki a koordinátaméretet az origó módosításához (Enter a befejezéshez)</translation>
+        <translation>Válassza ki a koordinátaméretet a jelenlegi UCS-hez igazításához (Enter a befejezéshez)</translation>
     </message>
 </context>
 <context>

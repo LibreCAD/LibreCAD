@@ -279,7 +279,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Hautatu jatorria aldatu beharreko kota ordenatua (Enter amaitzeko)</translation>
+        <translation>Hautatu uneko UCSra egokitu beharreko kota ordenatua (Enter amaitzeko)</translation>
     </message>
 </context>
 <context>

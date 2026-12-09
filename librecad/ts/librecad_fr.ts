@@ -278,7 +278,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Sélectionner une cote de coordonnées dont l'origine doit être redéfinie (Entrée pour terminer)</translation>
+        <translation>Sélectionner une cote en coordonnées à référencer au SCU courant (Entrée pour terminer)</translation>
     </message>
 </context>
 <context>

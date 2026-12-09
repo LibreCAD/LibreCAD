@@ -280,7 +280,7 @@ Seda plokki ei saa lisada.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation>Vali ordinaatmõõde lähtepunkti muutmiseks (lõpetamiseks Enter)</translation>
+        <translation>Vali ordinaatmõõde aktiivse UCS-iga kohandamiseks (lõpetamiseks Enter)</translation>
     </message>
 </context>
 <context>
