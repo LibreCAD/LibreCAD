@@ -182,7 +182,7 @@ const ExpectedString DRAWING_SETTINGS_STRINGS[] = {
     {"QG_DlgOptionsGeneral", "Door symbol style. 'Swing only' draws the leaf and arc. 'Swing with opening line' also draws a straight line across the full door opening.", OPTIONS_FORM},
 };
 
-// Visual-snap settings have broad coverage; pending locales are excluded below.
+// Visual-snap settings translated across supported catalogs.
 const ExpectedString VISUAL_SNAP_SETTINGS_STRINGS[] = {
     {"QG_DlgOptionsGeneral", "Guiding entities", OPTIONS_FORM},
     {"QG_DlgOptionsGeneral", "Projected snap", OPTIONS_FORM},
@@ -564,10 +564,7 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         };
         checkCoverage(RECENT_UI_STRINGS);
         checkCoverage(DRAWING_SETTINGS_STRINGS);
-        // These locales still need reviewed visual-snap translations.
-        if (language != u"ka" && language != u"lo") {
-            checkCoverage(VISUAL_SNAP_SETTINGS_STRINGS);
-        }
+        checkCoverage(VISUAL_SNAP_SETTINGS_STRINGS);
         checkCoverage(ACTION_PROMPT_STRINGS);
         checkCoverage(WIDTH_LABEL_STRINGS);
         checkCoverage(DRAW_FAST_PROMPT_STRINGS);
