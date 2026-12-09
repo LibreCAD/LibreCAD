@@ -3576,7 +3576,7 @@ vagy [%2]</translation>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="424"/>
         <source>File</source>
-        <translation>File</translation>
+        <translation>Fájl</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="719"/>
@@ -3586,7 +3586,7 @@ vagy [%2]</translation>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="431"/>
         <source>Edit</source>
-        <translation>Edit</translation>
+        <translation>Szerkesztés</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="740"/>
@@ -3596,7 +3596,7 @@ vagy [%2]</translation>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="452"/>
         <source>View</source>
-        <translation>View</translation>
+        <translation>Nézet</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="799"/>
@@ -3898,7 +3898,7 @@ Kérjük, ellenőrizze annak létezését és engedélyeit.</translation>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="258"/>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="523"/>
         <source>Line</source>
-        <translation>Line</translation>
+        <translation>Vonal</translation>
     </message>
     <message>
         <location filename="../src/ui/lc_widgetfactory.cpp" line="263"/>
