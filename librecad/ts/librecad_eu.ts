@@ -13625,7 +13625,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actiondrawarc3p.cpp" line="234"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawarc3p.cpp" line="238"/>
@@ -13793,7 +13793,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="224"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="227"/>
@@ -13895,7 +13895,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="327"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="331"/>
@@ -13949,7 +13949,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="334"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="338"/>
@@ -13979,7 +13979,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="464"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="469"/>
@@ -14019,7 +14019,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="285"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="289"/>
@@ -14186,7 +14186,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actiondrawellipseinscribe.cpp" line="280"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawellipseinscribe.cpp" line="284"/>
@@ -14751,7 +14751,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actiondrawpoint.cpp" line="117"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
 </context>
 <context>
@@ -14764,7 +14764,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="679"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="694"/>
@@ -15001,7 +15001,7 @@ Ezin da bloke hau txertatu.</translation>
         <location filename="../src/actions/rs_actioninfoarea.cpp" line="166"/>
         <location filename="../src/actions/rs_actioninfoarea.cpp" line="171"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfoarea.cpp" line="170"/>
@@ -15029,7 +15029,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actioninfodist.cpp" line="170"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfodist.cpp" line="174"/>
@@ -15174,7 +15174,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actionmodifybevel.cpp" line="273"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifybevel.cpp" line="276"/>
@@ -15225,7 +15225,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actionmodifycut.cpp" line="146"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifycut.cpp" line="149"/>
@@ -15253,7 +15253,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actionmodifydeletefree.cpp" line="172"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifydeletefree.cpp" line="175"/>
@@ -15505,7 +15505,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actionmodifyround.cpp" line="428"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifyround.cpp" line="419"/>
@@ -15525,7 +15525,7 @@ Ezin da bloke hau txertatu.</translation>
         <location filename="../src/actions/rs_actionmodifyscale.cpp" line="244"/>
         <location filename="../src/actions/rs_actionmodifyscale.cpp" line="248"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifyscale.cpp" line="238"/>
@@ -15548,7 +15548,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actionmodifystretch.cpp" line="176"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifystretch.cpp" line="179"/>
@@ -15690,7 +15690,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actionpolylineadd.cpp" line="158"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylineadd.cpp" line="161"/>
@@ -15728,7 +15728,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actionpolylineappend.cpp" line="192"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylineappend.cpp" line="207"/>
@@ -16257,7 +16257,7 @@ Ezin da bloke hau txertatu.</translation>
         <location filename="../src/actions/rs_actionzoompan.cpp" line="128"/>
         <location filename="../src/actions/rs_actionzoompan.cpp" line="132"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionzoompan.cpp" line="131"/>
@@ -16275,7 +16275,7 @@ Ezin da bloke hau txertatu.</translation>
     <message>
         <location filename="../src/actions/rs_actionzoomwindow.cpp" line="151"/>
         <source>Cancel</source>
-        <translation>Cancel</translation>
+        <translation>Utzi</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionzoomwindow.cpp" line="154"/>
