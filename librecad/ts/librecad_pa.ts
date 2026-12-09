@@ -41598,7 +41598,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
         <source>Guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਰਗਦਰਸ਼ਕ ਐਂਟੀਟੀਆਂ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2064"/>
@@ -41618,7 +41618,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
         <source>Projected snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ਪ੍ਰੋਜੈਕਟ ਕੀਤਾ ਸਨੈਪ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
@@ -41658,7 +41658,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2211"/>
         <source>Show labels on guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਰਗਦਰਸ਼ਕ ਐਂਟੀਟੀਆਂ ਉੱਤੇ ਲੇਬਲ ਦਿਖਾਓ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2218"/>
@@ -41673,7 +41673,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
         <source>Projected snap point size</source>
-        <translation type="unfinished"></translation>
+        <translation>ਪ੍ਰੋਜੈਕਟ ਕੀਤੇ ਸਨੈਪ ਬਿੰਦੂ ਦਾ ਆਕਾਰ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>
@@ -41693,12 +41693,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2295"/>
         <source>Guiding point size</source>
-        <translation type="unfinished"></translation>
+        <translation>ਮਾਰਗਦਰਸ਼ਕ ਬਿੰਦੂ ਦਾ ਆਕਾਰ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2302"/>
         <source>Visual snap catch distance</source>
-        <translation type="unfinished"></translation>
+        <translation>ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਦੀ ਫੜਨ ਦੀ ਦੂਰੀ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2309"/>
@@ -41708,7 +41708,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2328"/>
         <source>Distance in screen coordinates that is used for catching visual snap guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਦੀਆਂ ਮਾਰਗਦਰਸ਼ਕ ਐਂਟੀਟੀਆਂ ਫੜਨ ਲਈ ਸਕ੍ਰੀਨ ਨਿਰਦੇਸ਼ਾਂਕਾਂ ਵਿੱਚ ਵਰਤੀ ਜਾਣ ਵਾਲੀ ਦੂਰੀ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2350"/>
@@ -41718,12 +41718,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2356"/>
         <source>If checked, snap point requested by command and specified by the user will be added to visual snap automatically. Otherwise, it should be added manually.</source>
-        <translation type="unfinished"></translation>
+        <translation>ਚੁਣਿਆ ਹੋਣ ਤੇ ਕਮਾਂਡ ਵੱਲੋਂ ਮੰਗਿਆ ਅਤੇ ਵਰਤੋਂਕਾਰ ਵੱਲੋਂ ਨਿਰਧਾਰਤ ਸਨੈਪ ਬਿੰਦੂ ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਵਿੱਚ ਆਪਣੇ ਆਪ ਜੋੜਿਆ ਜਾਵੇਗਾ। ਨਹੀਂ ਤਾਂ ਇਸਨੂੰ ਹੱਥੀਂ ਜੋੜਨਾ ਪਵੇਗਾ।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2359"/>
         <source>Add snapped point to visual snap automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>ਸਨੈਪ ਕੀਤੇ ਬਿੰਦੂ ਨੂੰ ਦ੍ਰਿਸ਼ਮਾਨ ਸਨੈਪ ਵਿੱਚ ਆਪਣੇ ਆਪ ਜੋੜੋ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2366"/>
