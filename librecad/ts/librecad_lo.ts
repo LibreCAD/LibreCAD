@@ -265,7 +265,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/lc_actiondrawlinepolygon3.cpp" line="140"/>
         <source>Specify center</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດສູນກາງ</translation>
     </message>
     <message>
         <location filename="../src/actions/lc_actiondrawlinepolygon3.cpp" line="145"/>
@@ -275,7 +275,7 @@ or [%2]</source>
     <message>
         <location filename="../src/actions/lc_actiondrawlinepolygon3.cpp" line="149"/>
         <source>Enter number:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ້ອນຈຳນວນ:</translation>
     </message>
     <message>
         <location filename="../src/actions/lc_actiondrawlinepolygon3.cpp" line="199"/>
@@ -3814,7 +3814,7 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3092"/>
         <source>License</source>
-        <translation type="unfinished"></translation>
+        <translation>ສັນຍາອະນຸຍາດ</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3093"/>
@@ -13357,7 +13357,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondimaligned.cpp" line="257"/>
         <source>Specify second extension line origin</source>
-        <translation type="unfinished"></translation>
+        <translation>ລະບຸຈຸດກຳເນີດຂອງເສັ້ນຊ່ວຍບອກຂະໜາດທີສອງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondimaligned.cpp" line="258"/>
@@ -13368,12 +13368,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondimaligned.cpp" line="262"/>
         <source>Specify dimension line location</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດຕຳແໜ່ງເສັ້ນບອກຂະໜາດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondimaligned.cpp" line="266"/>
         <source>Enter dimension text:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ້ອນຂໍ້ຄວາມບອກຂະໜາດ:</translation>
     </message>
 </context>
 <context>
@@ -13432,12 +13432,12 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondimdiametric.cpp" line="291"/>
         <source>Specify dimension line location</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດຕຳແໜ່ງເສັ້ນບອກຂະໜາດ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondimdiametric.cpp" line="294"/>
         <source>Enter dimension text:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ້ອນຂໍ້ຄວາມບອກຂະໜາດ:</translation>
     </message>
 </context>
 <context>
@@ -13494,7 +13494,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondimlinear.cpp" line="297"/>
         <source>Enter dimension text:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ້ອນຂໍ້ຄວາມບອກຂະໜາດ:</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondimlinear.cpp" line="301"/>
@@ -13538,7 +13538,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondimradial.cpp" line="287"/>
         <source>Enter dimension text:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ້ອນຂໍ້ຄວາມບອກຂະໜາດ:</translation>
     </message>
 </context>
 <context>
@@ -14539,7 +14539,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawlinepolygon.cpp" line="138"/>
         <source>Specify center</source>
-        <translation type="unfinished"></translation>
+        <translation>ກຳນົດສູນກາງ</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlinepolygon.cpp" line="143"/>
@@ -14549,7 +14549,7 @@ This block cannot be inserted.</source>
     <message>
         <location filename="../src/actions/rs_actiondrawlinepolygon.cpp" line="147"/>
         <source>Enter number:</source>
-        <translation type="unfinished"></translation>
+        <translation>ປ້ອນຈຳນວນ:</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlinepolygon.cpp" line="197"/>
