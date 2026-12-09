@@ -4239,17 +4239,17 @@ Skontrolujte jeho existenciu a povolenia.</translation>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3288"/>
         <source>Paper settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavenia papiera</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3289"/>
         <source>Paper size and/or margins have been changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>Veľkosť papiera a/alebo okraje boli zmenené!</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3290"/>
         <source>Do you want to apply changes to current drawing?</source>
-        <translation type="unfinished"></translation>
+        <translation>Chcete použiť zmeny na aktuálny výkres?</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3293"/>
@@ -4261,27 +4261,34 @@ Printer settings:
 	size: %8 x %9 (%10)
 	margins: %11, %12, %13, %14
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavenia výkresu:
+	veľkosť: %1 x %2 (%3)
+	okraje: %4, %5, %6, %7
+
+Nastavenia tlačiarne:
+	veľkosť: %8 x %9 (%10)
+	okraje: %11, %12, %13, %14
+</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4425"/>
         <source>Double-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Dvojité kliknutie</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4426"/>
         <source>Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Kliknutie pravým tlačidlom</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4427"/>
         <source>Ctrl+Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+kliknutie pravým tlačidlom</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="4428"/>
         <source>Shift+Right-Click</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+kliknutie pravým tlačidlom</translation>
     </message>
 </context>
 <context>
