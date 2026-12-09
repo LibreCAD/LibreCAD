@@ -1548,7 +1548,7 @@ attālums starp punktiem=%2 ir lielāks nekā diametrs=%3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
         <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Līniju virkni nevar aizvērt: nav definēts pietiekami daudz objektu vai tā jau ir aizvērta.</translation>
     </message>
 </context>
 <context>
@@ -4938,12 +4938,12 @@ Punkts: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
         <source>Second reference point is too close to the first one</source>
-        <translation type="unfinished"></translation>
+        <translation>Otrais atskaites punkts atrodas pārāk tuvu pirmajam</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
         <source>Second target point is too close to the first one</source>
-        <translation type="unfinished"></translation>
+        <translation>Otrais mērķa punkts atrodas pārāk tuvu pirmajam</translation>
     </message>
 </context>
 <context>
@@ -7565,17 +7565,17 @@ Vai tiešām izmetīsi izmaiņas?</translation>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>
         <source>Tablet</source>
-        <translation type="unfinished"></translation>
+        <translation>Grafiskais planšetdators</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="101"/>
         <source>Trackpad</source>
-        <translation type="unfinished"></translation>
+        <translation>Skārienpaliktnis</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="102"/>
         <source>Touchscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>Skārienekrāns</translation>
     </message>
 </context>
 <context>
@@ -15707,7 +15707,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
         <source>Distance of intersection point from specified line snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>Attālums no krustpunkta līdz norādītajam līnijas piesaistes punktam</translation>
     </message>
 </context>
 <context>
@@ -34383,7 +34383,7 @@ p, li {white- space: pre- wrap;}
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
         <source>Count of ticks between edges of selected entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Atzīmju skaits starp atlasītā objekta galiem</translation>
     </message>
 </context>
 <context>
@@ -50568,12 +50568,12 @@ Beigas: (%8 ,%9)</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
         <source>Degree must be 1-3</source>
-        <translation type="unfinished"></translation>
+        <translation>Pakāpei jābūt no 1 līdz 3.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
         <source>The spline operation could not be completed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Splaina darbību neizdevās pabeigt.</translation>
     </message>
 </context>
 <context>
@@ -50581,12 +50581,12 @@ Beigas: (%8 ,%9)</translation>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="136"/>
         <source>Model</source>
-        <translation type="unfinished"></translation>
+        <translation>Modelis</translation>
     </message>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
-        <translation type="unfinished"></translation>
+        <translation>(bez nosaukuma)</translation>
     </message>
 </context>
 <context>
@@ -50594,7 +50594,7 @@ Beigas: (%8 ,%9)</translation>
     <message>
         <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
         <source>Expression Syntax Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Izteiksmes sintakses kļūda</translation>
     </message>
 </context>
 <context>
@@ -50602,7 +50602,7 @@ Beigas: (%8 ,%9)</translation>
     <message>
         <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
         <source>Requested zooming factor out of range. Zooming not changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Pieprasītais tālummaiņas koeficients ir ārpus diapazona. Tālummaiņa netika mainīta</translation>
     </message>
 </context>
 </TS>

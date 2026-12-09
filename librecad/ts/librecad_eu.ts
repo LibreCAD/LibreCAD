@@ -1548,7 +1548,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
         <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ezin da lerro-segida itxi: ez dago behar adina entitate definituta edo dagoeneko itxita dago.</translation>
     </message>
 </context>
 <context>
@@ -4938,12 +4938,12 @@ Puntua: (%8, %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
         <source>Second reference point is too close to the first one</source>
-        <translation type="unfinished"></translation>
+        <translation>Bigarren erreferentzia-puntua lehenengotik gertuegi dago</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
         <source>Second target point is too close to the first one</source>
-        <translation type="unfinished"></translation>
+        <translation>Bigarren helburu-puntua lehenengotik gertuegi dago</translation>
     </message>
 </context>
 <context>
@@ -7565,17 +7565,17 @@ Ziur zaude aldaketak baztertuko dituzula?</translation>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>
         <source>Tablet</source>
-        <translation type="unfinished"></translation>
+        <translation>Tableta grafikoa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="101"/>
         <source>Trackpad</source>
-        <translation type="unfinished"></translation>
+        <translation>Ukipen-panela</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="102"/>
         <source>Touchscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>Ukipen-pantaila</translation>
     </message>
 </context>
 <context>
@@ -15705,7 +15705,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
         <source>Distance of intersection point from specified line snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>Ebakidura-puntuaren eta lerroko zehaztutako atxikipen-puntuaren arteko distantzia</translation>
     </message>
 </context>
 <context>
@@ -34381,7 +34381,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
         <source>Count of ticks between edges of selected entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Hautatutako entitatearen muturren arteko marken kopurua</translation>
     </message>
 </context>
 <context>
@@ -50557,12 +50557,12 @@ Amaiera: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
         <source>Degree must be 1-3</source>
-        <translation type="unfinished"></translation>
+        <translation>Graduak 1 eta 3 artekoa izan behar du.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
         <source>The spline operation could not be completed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ezin izan da spline eragiketa osatu.</translation>
     </message>
 </context>
 <context>
@@ -50570,12 +50570,12 @@ Amaiera: (%8, %9)</translation>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="136"/>
         <source>Model</source>
-        <translation type="unfinished"></translation>
+        <translation>Modeloa</translation>
     </message>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
-        <translation type="unfinished"></translation>
+        <translation>(izenik gabe)</translation>
     </message>
 </context>
 <context>
@@ -50583,7 +50583,7 @@ Amaiera: (%8, %9)</translation>
     <message>
         <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
         <source>Expression Syntax Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Adierazpenaren sintaxi-errorea</translation>
     </message>
 </context>
 <context>
@@ -50591,7 +50591,7 @@ Amaiera: (%8, %9)</translation>
     <message>
         <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
         <source>Requested zooming factor out of range. Zooming not changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Eskatutako zoom-faktorea tartetik kanpo dago. Zooma ez da aldatu</translation>
     </message>
 </context>
 </TS>

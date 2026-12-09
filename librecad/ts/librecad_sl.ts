@@ -1550,7 +1550,7 @@ razdalja med točkami =%2 je večja od premera = %3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp" line="747"/>
         <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaporedja črt ni mogoče skleniti: določenih je premalo elementov ali pa je zaporedje že sklenjeno.</translation>
     </message>
 </context>
 <context>
@@ -4940,12 +4940,12 @@ Točka: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="218"/>
         <source>Second reference point is too close to the first one</source>
-        <translation type="unfinished"></translation>
+        <translation>Druga referenčna točka je preblizu prvi</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/modify/lc_action_modify_align_ref.cpp" line="230"/>
         <source>Second target point is too close to the first one</source>
-        <translation type="unfinished"></translation>
+        <translation>Druga ciljna točka je preblizu prvi</translation>
     </message>
 </context>
 <context>
@@ -7567,17 +7567,17 @@ Ste prepričani, da boste zavrgli spremembe?</translation>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="100"/>
         <source>Tablet</source>
-        <translation type="unfinished"></translation>
+        <translation>Grafična tablica</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="101"/>
         <source>Trackpad</source>
-        <translation type="unfinished"></translation>
+        <translation>Sledilna ploščica</translation>
     </message>
     <message>
         <location filename="../src/ui/main/support/lc_appwindowdialogsinvoker.cpp" line="102"/>
         <source>Touchscreen</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaslon na dotik</translation>
     </message>
 </context>
 <context>
@@ -15711,7 +15711,7 @@ This can recover drawings saved by LibreCAD 2.2.1, but it will also reveal entit
     <message>
         <location filename="../src/ui/action_options/line/lc_line_angle_rel_options_filler.cpp" line="80"/>
         <source>Distance of intersection point from specified line snap point</source>
-        <translation type="unfinished"></translation>
+        <translation>Razdalja presečišča od določene točke pripenjanja na črti</translation>
     </message>
 </context>
 <context>
@@ -34387,7 +34387,7 @@ p, li {beli prostor: pre- wrap; }
     <message>
         <location filename="../src/ui/action_options/line/lc_slice_divide_options_filler.cpp" line="34"/>
         <source>Count of ticks between edges of selected entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Število oznak med krajiščema izbranega elementa</translation>
     </message>
 </context>
 <context>
@@ -50526,52 +50526,52 @@ Konec: (%8 ,%9)</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Invalid Input</source>
-        <translation type="unfinished"></translation>
+        <translation>Neveljaven vnos</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="164"/>
         <source>Please enter a valid number.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vnesite veljavno število.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot Vector Adjusted</source>
-        <translation type="unfinished"></translation>
+        <translation>Vektor vozlov prilagojen</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="193"/>
         <source>Knot vector size mismatch detected. Regenerated uniform knot vector.</source>
-        <translation type="unfinished"></translation>
+        <translation>Velikost vektorja vozlov se ne ujema. Enakomerni vektor vozlov je bil ponovno ustvarjen.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Invalid Knot</source>
-        <translation type="unfinished"></translation>
+        <translation>Neveljavno vozlišče</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="247"/>
         <source>Knot vector must be non-decreasing</source>
-        <translation type="unfinished"></translation>
+        <translation>Vektor vozlov mora biti nepadajoč</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Odstranitev ni mogoča</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="369"/>
         <source>Cannot remove control point: minimum number required.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontrolne točke ni mogoče odstraniti: potrebno je najmanjše število točk.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="411"/>
         <source>Add before</source>
-        <translation type="unfinished"></translation>
+        <translation>Dodaj pred</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="414"/>
         <source>Add after</source>
-        <translation type="unfinished"></translation>
+        <translation>Dodaj za</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="417"/>
@@ -50581,12 +50581,12 @@ Konec: (%8 ,%9)</translation>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="36"/>
         <source>Degree must be 1-3</source>
-        <translation type="unfinished"></translation>
+        <translation>Stopnja mora biti med 1 in 3.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/entity/lc_propertieseditingwidget_spline.cpp" line="39"/>
         <source>The spline operation could not be completed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Operacije na krivulji spline ni bilo mogoče dokončati.</translation>
     </message>
 </context>
 <context>
@@ -50594,12 +50594,12 @@ Konec: (%8 ,%9)</translation>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="136"/>
         <source>Model</source>
-        <translation type="unfinished"></translation>
+        <translation>Model</translation>
     </message>
     <message>
         <location filename="../src/ui/main/lc_layouttabbar.cpp" line="155"/>
         <source>(unnamed)</source>
-        <translation type="unfinished"></translation>
+        <translation>(brez imena)</translation>
     </message>
 </context>
 <context>
@@ -50607,7 +50607,7 @@ Konec: (%8 ,%9)</translation>
     <message>
         <location filename="../src/lib/gui/lc_eventhandler.cpp" line="212"/>
         <source>Expression Syntax Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Sintaktična napaka v izrazu</translation>
     </message>
 </context>
 <context>
@@ -50615,7 +50615,7 @@ Konec: (%8 ,%9)</translation>
     <message>
         <location filename="../src/lib/gui/lc_graphicviewport.cpp" line="376"/>
         <source>Requested zooming factor out of range. Zooming not changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Zahtevani faktor povečave je zunaj dovoljenega območja. Povečava ni bila spremenjena</translation>
     </message>
 </context>
 </TS>
