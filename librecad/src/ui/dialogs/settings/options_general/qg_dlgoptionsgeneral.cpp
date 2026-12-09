@@ -155,6 +155,9 @@ void QG_DlgOptionsGeneral::languageChange(){
 }
 
 void QG_DlgOptionsGeneral::init(){
+    // Settings groups are process-wide; restore the caller's group after init.
+    LC_GROUP_GUARD(QString());
+
     // Fill combobox with languages:
     QStringList languageList = RS_SYSTEM->getLanguageList();
     languageList.sort();
@@ -794,6 +797,7 @@ void QG_DlgOptionsGeneral::init(){
         cbToggleFreeSnapOnSpace->setChecked(LC_GET_BOOL("ToggleFreeSnapOnSpace"));
         cbEnableKeyboardZoomAdjust->setChecked(LC_GET_BOOL("AllowScrollMoveAdjustByKeys", true));
     }
+    LC_GROUP_END();
 
     cbCheckNewVersionIgnorePreRelease->setEnabled(!XSTR(LC_PRERELEASE));
     // the Store updates its own packages

@@ -119,7 +119,7 @@ QString LC_Dialog::getPositionSettingsGroupName() const{
 }
 
 void LC_Dialog::loadDialogPosition() {
-    LC_GROUP("Appearance");
+    LC_GROUP_GUARD("Appearance");
     const bool persistentDialogPositions = LC_GET_BOOL("PersistDialogPositions", false);
     const bool restoreSizeOnly = LC_GET_BOOL("PersistDialogRestoreSizeOnly", false);
     if (persistentDialogPositions) {
