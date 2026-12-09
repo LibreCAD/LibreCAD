@@ -2806,7 +2806,7 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="448"/>
         <source>Snap on Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>ਗਰਿੱਡ ਉੱਤੇ ਸਨੈਪ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="466"/>
@@ -3589,37 +3589,37 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="449"/>
         <source>Snap Middle Manual</source>
-        <translation type="unfinished"></translation>
+        <translation>ਸਨੈਪ ਮੱਧ ਦਸਤੀ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="455"/>
         <source>Snap on Endpoints</source>
-        <translation type="unfinished"></translation>
+        <translation>ਅੰਤ ਬਿੰਦੂਆਂ ਉੱਤੇ ਸਨੈਪ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="456"/>
         <source>Snap on Entity</source>
-        <translation type="unfinished"></translation>
+        <translation>ਐਂਟੀਟੀ ਉੱਤੇ ਸਨੈਪ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="457"/>
         <source>Snap Center</source>
-        <translation type="unfinished"></translation>
+        <translation>ਸਨੈਪ ਕੇਂਦਰ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="458"/>
         <source>Snap Middle</source>
-        <translation type="unfinished"></translation>
+        <translation>ਸਨੈਪ ਮੱਧ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="459"/>
         <source>Snap Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>ਸਨੈਪ ਦੂਰੀ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="460"/>
         <source>Snap Intersection</source>
-        <translation type="unfinished"></translation>
+        <translation>ਸਨੈਪ ਕਾਟ ਬਿੰਦੂ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="525"/>
@@ -3684,12 +3684,12 @@ or [%2]</source>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="565"/>
         <source>Exclusive Snap Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>ਵਿਸ਼ੇਸ਼ ਸਨੈਪ ਮੋਡ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="566"/>
         <source>Free Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ਫ੍ਰੀ ਸਨੈਪ</translation>
     </message>
     <message>
         <location filename="../src/ui/main/init/lc_actionfactory.cpp" line="568"/>

@@ -410,10 +410,7 @@ QStringList RS_System::translationLocaleFallbacks(const QString& lang) {
         territory = territory.toUpper();
     }
     const QString exactLocale = language + '_' + territory;
-    if (language.compare("es", Qt::CaseInsensitive) == 0) {
-        return {language, exactLocale};
-    }
-    return {exactLocale};
+    return {language, exactLocale};
 }
 
 /**
@@ -454,7 +451,7 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd) {
         bool loadedCatalog = false;
         for (const QString& directory : lst) {
             for (const QString& fileName : fileNames) {
-                if (translator->load(fileName, directory)) {
+                if (QFile::exists(QDir(directory).filePath(fileName)) && translator->load(fileName, directory)) {
                     loaded.append(translator);
                     loadedCatalog = true;
                     break;
@@ -466,7 +463,8 @@ void RS_System::loadTranslation(const QString& lang, const QString& langCmd) {
         }
         if (!loadedCatalog) {
             for (const QString& fileName : fileNames) {
-                if (translator->load(QStringLiteral(":/i18n/") + fileName)) {
+                const QString resource = QStringLiteral(":/i18n/") + fileName;
+                if (QFile::exists(resource) && translator->load(resource)) {
                     loaded.append(translator);
                     loadedCatalog = true;
                     break;

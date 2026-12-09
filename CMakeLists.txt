@@ -3650,6 +3650,9 @@ if (BUILD_TESTS)
     add_librecad_filter_micro_test(
         librecad_translation_fallback_tests
         librecad/src/lib/engine/tests/rs_system_translation_tests.cpp)
+    target_compile_definitions(librecad_translation_fallback_tests PRIVATE
+        LIBRECAD_TEST_TRANSLATION_DIR="${CMAKE_CURRENT_BINARY_DIR}")
+    add_dependencies(librecad_translation_fallback_tests librecad_test_translations)
     add_executable(librecad_console_command_utils_tests
         EXCLUDE_FROM_ALL
         librecad/src/main/lc_release_label.cpp
@@ -3940,6 +3943,10 @@ if (BUILD_TESTS)
             TIMEOUT 120)
     endif()
     if (LIBRECAD_REGISTER_INTEGRATION_TESTS)
+        add_test(NAME librecad_translation_fallback_tests
+            COMMAND $<TARGET_FILE:librecad_translation_fallback_tests> --reporter compact)
+        set_tests_properties(librecad_translation_fallback_tests PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
         add_test(NAME librecad_hatch_tests
             COMMAND $<TARGET_FILE:librecad_hatch_tests>
                 ${LIBRECAD_FAST_TEST_EXCLUDES} --reporter compact)

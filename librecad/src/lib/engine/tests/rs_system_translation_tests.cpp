@@ -24,17 +24,64 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QCoreApplication>
+#include <QFile>
+#include <QSettings>
+#include <QTemporaryDir>
+
+#include "lc_actiontestsupport.h"
+#include "rs_settings.h"
 #include "rs_system.h"
 
-TEST_CASE("Spanish regional locales fall back to shared Spanish", "[translation]") {
+TEST_CASE("Regional locales fall back to their base language", "[translation]") {
     CHECK(RS_System::translationLocaleFallbacks("es_AR") == (QStringList{"es", "es_AR"}));
     CHECK(RS_System::translationLocaleFallbacks("es-ES") == (QStringList{"es", "es_ES"}));
     CHECK(RS_System::translationLocaleFallbacks("ES_mx") == (QStringList{"es", "es_MX"}));
     CHECK(RS_System::translationLocaleFallbacks("es") == QStringList{"es"});
-}
-
-TEST_CASE("Non-Spanish regional locales do not inherit Spanish or base catalogs", "[translation]") {
-    CHECK(RS_System::translationLocaleFallbacks("fr_CA") == QStringList{"fr_CA"});
+    CHECK(RS_System::translationLocaleFallbacks("de_DE") == (QStringList{"de", "de_DE"}));
+    CHECK(RS_System::translationLocaleFallbacks("fr_CA") == (QStringList{"fr", "fr_CA"}));
+    CHECK(RS_System::translationLocaleFallbacks("ja-JP") == (QStringList{"ja", "ja_JP"}));
+    CHECK(RS_System::translationLocaleFallbacks("zh_CN") == (QStringList{"zh", "zh_CN"}));
     CHECK(RS_System::translationLocaleFallbacks("en") == QStringList{"en"});
     CHECK(RS_System::translationLocaleFallbacks("").isEmpty());
+}
+
+TEST_CASE("Regional catalogs override their base and missing messages fall back", "[translation]") {
+    REQUIRE(lc::test::application() != nullptr);
+    struct RestoreTranslations {
+        const QVariant oldPath = RS_SETTINGS->getSettings()->value("Paths/Translations");
+        const QString language = LC_GET_ONE_STR("Appearance", "Language", "en_US");
+        const QString commandLanguage = LC_GET_ONE_STR("Appearance", "LanguageCmd", "en_US");
+        ~RestoreTranslations() {
+            {
+                const auto guard = RS_SETTINGS->beginGroupGuard("Paths");
+                if (oldPath.isValid()) {
+                    RS_SETTINGS->write("Translations", oldPath);
+                } else {
+                    RS_SETTINGS->remove("Translations");
+                }
+            }
+            RS_SYSTEM->loadTranslation(language, commandLanguage);
+        }
+    } restore;
+    QTemporaryDir directory;
+    REQUIRE(directory.isValid());
+    const QString translations = QStringLiteral(LIBRECAD_TEST_TRANSLATION_DIR "/");
+    // Use an unused locale to avoid installed catalogs taking precedence.
+    REQUIRE(QFile::copy(translations + "librecad_es.qm", directory.filePath("librecad_xy.qm")));
+    REQUIRE(QFile::copy(translations + "librecad_es_ar.qm", directory.filePath("librecad_xy_ZZ.qm")));
+    LC_SET_ONE("Paths", "Translations", directory.path());
+
+    RS_SYSTEM->loadTranslation("xy_ZZ", "xy_ZZ");
+    CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == QString::fromUtf8("Cuadro de grupo"));
+    CHECK(QCoreApplication::translate("LC_ActionBlockInsert", "Not a valid expression") == QString::fromUtf8("No es una expresión válida"));
+    CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "snapgrid");
+
+    RS_SYSTEM->loadTranslation("xy", "xy");
+    CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == "Caja de grupo");
+    CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "forzaralarejilla");
+
+    RS_SYSTEM->loadTranslation("en_US", "en_US");
+    CHECK(QCoreApplication::translate("ComboBoxOption", "GroupBox") == "GroupBox");
+    CHECK(RS_SYSTEM->translateCommand("snapgrid", "snap - grid") == "snapgrid");
 }
