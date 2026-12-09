@@ -1008,7 +1008,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="387"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">नहीं करना: इतिहास की शुरुआत</translation>
+        <translation>पूर्ववत नहीं कर सकते: इतिहास की शुरुआत पर पहुँच गए हैं</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="430"/>
@@ -1190,7 +1190,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
         <source>Specify first point</source>
-        <translation type="unfinished">पहले बिंदु निर्दिष्ट करें</translation>
+        <translation>पहले बिंदु निर्दिष्ट करें</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>

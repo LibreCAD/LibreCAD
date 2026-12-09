@@ -1009,7 +1009,7 @@ distanca midis pikave=%2 është më e madhe se diametri= %3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="387"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">E pamundur hapja e historisë</translation>
+        <translation>Nuk mund të zhbëhet: është arritur fillimi i historikut</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="430"/>
@@ -1191,7 +1191,7 @@ distanca midis pikave=%2 është më e madhe se diametri= %3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
         <source>Specify first point</source>
-        <translation type="unfinished">Specifiko pikën e parë</translation>
+        <translation>Specifiko pikën e parë</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>

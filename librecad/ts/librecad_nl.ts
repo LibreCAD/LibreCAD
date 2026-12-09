@@ -1185,7 +1185,7 @@ afstand tussen punten=%2 is groter dan diameter= %3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">Kan niet ongedaan maken: Begin geschiedenis bereikt</translation>
+        <translation>Kan niet ongedaan maken: Begin geschiedenis bereikt</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>

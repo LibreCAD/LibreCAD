@@ -1186,7 +1186,7 @@ la distància entre els punts=%2 és més gran que el diàmetre=%3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">No es pot desfer: s&apos; ha arribat a l&apos; inici de la història</translation>
+        <translation>No es pot desfer: s&apos; ha arribat a l&apos; inici de la història</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>

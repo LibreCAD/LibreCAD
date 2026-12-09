@@ -1185,7 +1185,7 @@ jarak antara titik =%2 lebih besar dari diameter =%3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">Tidak dapat membatalkan: Awal riwayat telah tercapai</translation>
+        <translation>Tidak dapat membatalkan: Awal riwayat telah tercapai</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>

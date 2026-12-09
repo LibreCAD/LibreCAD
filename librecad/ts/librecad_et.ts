@@ -1010,7 +1010,7 @@ punktide vaheline kaugus=%2 on suurem kui diameeter= %3</translation>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="387"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">Tagasivõtmine nurjus: ajaloo algus jõudis</translation>
+        <translation>Tagasivõtmine pole võimalik: ajaloo algus on saavutatud</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_action_draw_line.cpp" line="430"/>

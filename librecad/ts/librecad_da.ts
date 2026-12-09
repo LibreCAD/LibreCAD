@@ -1185,7 +1185,7 @@ distance mellem punkter =%2 er større end diameter =%3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">Kan ikke fortryde: Begyndelsen af historien nået</translation>
+        <translation>Kan ikke fortryde: Begyndelsen af historien nået</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>

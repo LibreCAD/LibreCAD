@@ -1185,7 +1185,7 @@ odległość między punktami =%2 jest większa niż średnica =%3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">Nie można cofnąć: Początek historii osiągnięty</translation>
+        <translation>Nie można cofnąć: Początek historii osiągnięty</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>

@@ -1185,7 +1185,7 @@ Vzdálenost mezi body=%2 je větší než průměr=%3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">Nelze vrátit: Dosažen začátek historie</translation>
+        <translation>Nelze vrátit: Dosažen začátek historie</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>

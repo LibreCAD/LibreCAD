@@ -1186,7 +1186,7 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">ვერ მოხერხდება გაუქმება: ისტორიის დასაწყისს მიღწეულია</translation>
+        <translation>ვერ მოხერხდება გაუქმება: ისტორიის დასაწყისს მიღწეულია</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>

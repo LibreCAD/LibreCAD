@@ -1185,7 +1185,7 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">பின்வாங்க முடியாது: வரலாற்றின் தொடக்கம் அடைந்தது</translation>
+        <translation>பின்வாங்க முடியாது: வரலாற்றின் தொடக்கம் அடைந்தது</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>

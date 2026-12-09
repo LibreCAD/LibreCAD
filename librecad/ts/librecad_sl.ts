@@ -1187,12 +1187,12 @@ razdalja med točkami =%2 je večja od premera = %3</translation>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="412"/>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="422"/>
         <source>Cannot undo: Begin of history reached</source>
-        <translation type="unfinished">Ni moč razveljaviti: Dosežen začetek zgodovine</translation>
+        <translation>Ni moč razveljaviti: Dosežen začetek zgodovine</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="782"/>
         <source>Specify first point</source>
-        <translation type="unfinished">Navedite prvo točko</translation>
+        <translation>Navedite prvo točko</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/line/lc_actiondrawlinedirect.cpp" line="789"/>

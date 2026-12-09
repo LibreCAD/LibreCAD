@@ -173,6 +173,23 @@ const ExpectedString WIDTH_LABEL_STRINGS[] = {
     {"QObject", "Default", "librecad/src/ui/components/comboboxes/qg_widthbox.cpp"},
 };
 
+// Prompts and errors shown while using Draw Fast.
+const ExpectedString DRAW_FAST_PROMPT_STRINGS[] = {
+    {"LC_ActionDrawLineDirect", "Specify first point", DRAW_FAST},
+    {"LC_ActionDrawLineDirect", "Specify next point or type distance", DRAW_FAST},
+    {"LC_ActionDrawLineDirect", "Cannot undo: Begin of history reached", DRAW_FAST},
+    {"LC_ActionDrawLineDirect", "Cannot open: draw at least one wall segment first.", DRAW_FAST},
+    {"LC_ActionDrawLineDirect", "Type opening width", DRAW_FAST},
+    {"LC_ActionDrawLineDirect", "Click to choose marker side", DRAW_FAST},
+    {"LC_ActionDrawLineDirect", "Cannot place window: draw at least one wall segment first.", DRAW_FAST},
+    {"LC_ActionDrawLineDirect", "Type window width", DRAW_FAST},
+    {"LC_ActionDrawLineDirect", "Click to choose window direction", DRAW_FAST},
+    {"LC_ActionDrawLineDirect", "Cannot place door: draw at least one wall segment first.", DRAW_FAST},
+    {"LC_ActionDrawLineDirect", "Type door width", DRAW_FAST},
+    {"LC_ActionDrawLineDirect", "Move to the swing side and desired hinge, then click", DRAW_FAST},
+    {"LC_ActionDrawLineDirect", "Click near hinge end", DRAW_FAST},
+};
+
 QString sourceTreePath(const QString& relative) {
     return QStringLiteral(LIBRECAD_SOURCE_DIR "/") + relative;
 }
@@ -445,6 +462,11 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         CHECK(programHasString(expected));
     }
 
+    for (const ExpectedString& expected : DRAW_FAST_PROMPT_STRINGS) {
+        INFO(expected.m_context << ": " << expected.m_source);
+        CHECK(programHasString(expected));
+    }
+
     for (const ExpectedString& expected : WIDTH_LABEL_STRINGS) {
         INFO(expected.m_context << ": " << expected.m_source);
         CHECK(programHasString(expected));
@@ -485,6 +507,7 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         checkCoverage(RECENT_UI_STRINGS);
         checkCoverage(DRAWING_SETTINGS_STRINGS);
         checkCoverage(WIDTH_LABEL_STRINGS);
+        checkCoverage(DRAW_FAST_PROMPT_STRINGS);
         INFO(name.toStdString() << " lacks finished translations: " << missing.join(QStringLiteral("; ")).toStdString());
         CHECK(missing.isEmpty());
     }
