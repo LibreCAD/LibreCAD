@@ -24699,7 +24699,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="34"/>
         <source>Center point of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Střed oblouku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="40"/>
@@ -24759,7 +24759,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="73"/>
         <source>Start point of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Počáteční bod oblouku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="77"/>
@@ -24769,7 +24769,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="77"/>
         <source>End point of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Koncový bod oblouku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="85"/>
@@ -24784,12 +24784,12 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="81"/>
         <source>Total angle of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Celkový úhel oblouku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="87"/>
         <source>Total linear length of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Celková délka oblouku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="94"/>
@@ -24799,7 +24799,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="94"/>
         <source>Distance between end points of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Vzdálenost mezi koncovými body oblouku</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_arc.cpp" line="100"/>
@@ -25207,7 +25207,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="31"/>
         <source>Center point of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Střed kružnice</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="37"/>
@@ -25238,7 +25238,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="49"/>
         <source>Circumference of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Obvod kružnice</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="56"/>
@@ -25248,7 +25248,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="56"/>
         <source>Area of circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Obsah kruhu</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_circle.cpp" line="72"/>
@@ -28778,7 +28778,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="35"/>
         <source>Start point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>Počáteční bod úsečky</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="41"/>
@@ -28788,7 +28788,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="41"/>
         <source>End point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>Koncový bod úsečky</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="49"/>
@@ -28828,7 +28828,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="77"/>
         <source>Distance between start and end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Vzdálenost mezi počátečním a koncovým bodem</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="88"/>
@@ -28838,7 +28838,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="88"/>
         <source>Middle point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>Střed úsečky</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_line.cpp" line="98"/>
@@ -29597,7 +29597,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="31"/>
         <source>Determines whether polyline is closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje, zda je křivka uzavřená</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="37"/>
@@ -29607,7 +29607,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="37"/>
         <source>Amount of polyline segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Počet segmentů křivky</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="59"/>
@@ -29638,7 +29638,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="71"/>
         <source>Length of polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Délka křivky</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="77"/>
@@ -29648,7 +29648,7 @@ Upozorňujeme, že pokud uložíte pero přes editor bez restartu, aktuální pe
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="77"/>
         <source>Determines whether polyline includes arc segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Určuje, zda křivka obsahuje obloukové segmenty</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/metaentity/entities/lc_propertiesprovider_polyline.cpp" line="80"/>
