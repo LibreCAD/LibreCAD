@@ -41873,7 +41873,7 @@ Dies ändert rekursiv alle Objekte des Blocks selbst.</translation>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2534"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, and both &amp;quot;Snap to Distance&amp;quot; and &amp;quot;Snap To Center&amp;quot; snap modes are enabled, tangential guiding rays will be created between distance circles that are created for guiding points. &lt;/p&gt;&lt;p&gt;Otherwise, tangential will not be created. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wenn diese Option ausgewählt ist und die Fangmodi „Auf Abstand fangen“ und „Auf Mittelpunkt fangen“ aktiviert sind, werden tangentiale Hilfsstrahlen zwischen den Abstandskreisen der Hilfspunkte erzeugt.&lt;/p&gt;&lt;p&gt;Andernfalls werden keine tangentialen Strahlen erzeugt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Wenn diese Option ausgewählt ist und die Fangmodi „Fangabstand“ und „Zentrum fangen“ aktiviert sind, werden tangentiale Hilfsstrahlen zwischen den Abstandskreisen der Hilfspunkte erzeugt.&lt;/p&gt;&lt;p&gt;Andernfalls werden keine tangentialen Strahlen erzeugt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2537"/>
