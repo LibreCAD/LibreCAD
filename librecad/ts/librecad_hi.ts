@@ -41487,7 +41487,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2121"/>
         <source>Projected snap</source>
-        <translation>संभावित स्नैप बिंदु</translation>
+        <translation>प्रक्षेपित स्नैप बिंदु</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2128"/>
@@ -41517,7 +41517,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2192"/>
         <source>Offset of the guiding label from projected snap point, in pixels</source>
-        <translation>संभावित स्नैप बिंदु से मार्गदर्शक लेबल का ऑफ़सेट, पिक्सेल में</translation>
+        <translation>प्रक्षेपित स्नैप बिंदु से मार्गदर्शक लेबल का ऑफ़सेट, पिक्सेल में</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2208"/>
@@ -41542,12 +41542,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2249"/>
         <source>Projected snap point size</source>
-        <translation>संभावित स्नैप बिंदु का आकार</translation>
+        <translation>प्रक्षेपित स्नैप बिंदु का आकार</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2256"/>
         <source>Size of marker for projected snap point (like intersection), in pixels</source>
-        <translation>संभावित स्नैप बिंदु (जैसे प्रतिच्छेदन) के चिह्न का आकार, पिक्सेल में</translation>
+        <translation>प्रक्षेपित स्नैप बिंदु (जैसे प्रतिच्छेदन) के चिह्न का आकार, पिक्सेल में</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2275"/>
@@ -41649,12 +41649,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2437"/>
         <source>Defines how long the mouse should be over projected snap point until that point will be added to visual snap system as guiding point</source>
-        <translation>निर्धारित करता है कि संभावित स्नैप बिंदु को दृश्य स्नैप सिस्टम में मार्गदर्शक बिंदु के रूप में जोड़ने से पहले माउस को उसके ऊपर कितनी देर रखना होगा।</translation>
+        <translation>निर्धारित करता है कि प्रक्षेपित स्नैप बिंदु को दृश्य स्नैप सिस्टम में मार्गदर्शक बिंदु के रूप में जोड़ने से पहले माउस को उसके ऊपर कितनी देर रखना होगा।</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2459"/>
         <source>Projected point adding delay</source>
-        <translation>संभावित स्नैप बिंदु जोड़ने की देरी</translation>
+        <translation>प्रक्षेपित स्नैप बिंदु जोड़ने की देरी</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2466"/>
