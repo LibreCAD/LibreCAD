@@ -565,7 +565,7 @@ TEST_CASE("Recent UI strings have finished translations or a language fallback",
         checkCoverage(RECENT_UI_STRINGS);
         checkCoverage(DRAWING_SETTINGS_STRINGS);
         // These locales still need reviewed visual-snap translations.
-        if (language != u"ka" && language != u"lo" && language != u"ta") {
+        if (language != u"ka" && language != u"lo") {
             checkCoverage(VISUAL_SNAP_SETTINGS_STRINGS);
         }
         checkCoverage(WIDTH_LABEL_STRINGS);
