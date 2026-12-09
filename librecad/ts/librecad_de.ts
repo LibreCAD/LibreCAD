@@ -11843,7 +11843,7 @@ Sind Sie sicher, dass Sie Änderungen verwerfen werden?</translation>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="36"/>
         <source>If selected, if there is one or more entities selected, the list of entity set modification commands will be shown (if any applicable).</source>
-        <translation>Wenn ausgewählt, wird bei einem oder mehreren ausgewählten Objekten die Liste der Befehle zur Änderung der Objektauswahl angezeigt, sofern solche Befehle anwendbar sind.</translation>
+        <translation>Wenn ausgewählt, wird bei einem oder mehreren ausgewählten Objekten die Liste der Befehle zur Änderung der ausgewählten Objekte angezeigt, sofern solche Befehle anwendbar sind.</translation>
     </message>
     <message>
         <location filename="../src/ui/dock_widgets/property_sheet/lc_dlg_propertysheet_widget_options.ui" line="39"/>
