@@ -41546,7 +41546,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="102"/>
         <source>Marks the drawing&apos;s range along each scrollbar where it lies outside the view, and gives the ranges and the drawing&apos;s distance in the scrollbar&apos;s tooltip, so the drawing can be found again when panned far away</source>
-        <translation type="unfinished"></translation>
+        <translation>ทำเครื่องหมายช่วงของแบบที่อยู่นอกมุมมองบนแถบเลื่อนแต่ละแถบ และแสดงช่วงและระยะห่างของแบบในคำแนะนำเครื่องมือของแถบเลื่อน เพื่อให้ค้นหาแบบได้อีกครั้งเมื่อเลื่อนมุมมองออกไปไกล</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="105"/>
@@ -41556,12 +41556,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="376"/>
         <source>Overlay selection box boundary line type (normal mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>ชนิดเส้นขอบของกรอบเลือกแบบซ้อนทับ (โหมดปกติ)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="383"/>
         <source>Inverted Line Type:</source>
-        <translation type="unfinished"></translation>
+        <translation>ชนิดเส้นแบบกลับด้าน:</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="434"/>
@@ -41571,7 +41571,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="504"/>
         <source>Overlay selection box boundary line type (inverted mode)</source>
-        <translation type="unfinished"></translation>
+        <translation>ชนิดเส้นขอบของกรอบเลือกแบบซ้อนทับ (โหมดกลับด้าน)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="1801"/>
@@ -41581,12 +41581,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2031"/>
         <source>If selected and &quot;Snap to Grid&quot; is active, snapping will be performed to closest intersection of angle ray and grid lines. Otherwirse, angle step will be 90 degrees.</source>
-        <translation type="unfinished"></translation>
+        <translation>หากเลือกตัวเลือกนี้และเปิดใช้งาน “จับบนตาราง” จะจับจุดที่จุดตัดระหว่างรังสีมุมกับเส้นตารางที่ใกล้ที่สุด มิฉะนั้นจะใช้ขั้นมุม 90 องศา</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2034"/>
         <source> Snap to grid lines if &quot;Snap to Grid&quot; is active</source>
-        <translation type="unfinished"></translation>
+        <translation> จับบนเส้นตารางเมื่อเปิดใช้งาน “จับบนตาราง”</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2057"/>
@@ -41626,7 +41626,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2064"/>
         <source>&lt;p&gt;If selected, guiding entites that are far from the mouse cursor point and are not within snap range - and therefore will not be snapped will be also shown. That may provide better overview for all possible snap points, yet in some cases may visualy overcrowd the snap by guiding entities. &lt;br/&gt;Otherwise, only guiding entities that are within snap range and thus may be snapped will be visible. &lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;หากเลือกตัวเลือกนี้ จะแสดงวัตถุแนวนำที่อยู่ไกลจากเคอร์เซอร์และอยู่นอกระยะจับซึ่งไม่สามารถจับได้ด้วย ซึ่งอาจช่วยให้เห็นภาพรวมของจุดจับที่เป็นไปได้ดีขึ้น แต่ในบางกรณีอาจทำให้หน้าจอมีวัตถุแนวนำมากเกินไป &lt;br/&gt;มิฉะนั้นจะแสดงเฉพาะวัตถุแนวนำที่อยู่ในระยะจับและสามารถจับได้&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2067"/>
@@ -41751,7 +41751,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2366"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visual snap solution will be cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;CTRL+Middle Mouse Button&lt;/span&gt; click. &lt;br/&gt;If selected, visual snap solution may be also cleared by &lt;span style=&quot; font-weight:700;&quot;&gt;Right Mouse Button&lt;/span&gt; click. &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ล้างผลการจับจุดแบบมองเห็นได้โดยคลิก &lt;span style=" font-weight:700;"&gt;Ctrl+ปุ่มกลางของเมาส์&lt;/span&gt; &lt;br/&gt;หากเลือกตัวเลือกนี้ จะล้างผลได้ด้วยการคลิก &lt;span style=" font-weight:700;"&gt;ปุ่มขวาของเมาส์&lt;/span&gt; &lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2369"/>
@@ -41771,7 +41771,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2386"/>
         <source>If selected, points will be added manually as guiding points if cursor is over them and CTRL key is pressed. Otherwise - they will be added by placing cursor over only.</source>
-        <translation type="unfinished"></translation>
+        <translation>หากเลือกตัวเลือกนี้ จะเพิ่มจุดเป็นจุดแนวนำด้วยตนเองเมื่อเคอร์เซอร์อยู่เหนือจุดและกด Ctrl ไว้ มิฉะนั้นเพียงวางเคอร์เซอร์เหนือจุดก็จะเพิ่มจุดนั้น</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2392"/>
@@ -41791,7 +41791,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2415"/>
         <source>Defines how many milliseconds mouse should be over snap point until that point will be added as guiding point to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>กำหนดระยะเวลาเป็นมิลลิวินาทีที่เคอร์เซอร์ต้องอยู่เหนือจุดจับก่อนที่จะเพิ่มจุดนั้นเป็นจุดแนวนำในระบบจับจุดแบบมองเห็น</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2418"/>
@@ -41803,7 +41803,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2437"/>
         <source>Defines how long the mouse should be over projected snap point until that point will be added to visual snap system as guiding point</source>
-        <translation type="unfinished"></translation>
+        <translation>กำหนดระยะเวลาที่เคอร์เซอร์ต้องอยู่เหนือจุดจับที่ฉายก่อนที่จะเพิ่มจุดนั้นเป็นจุดแนวนำในระบบจับจุดแบบมองเห็น</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2459"/>
@@ -41828,42 +41828,42 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2504"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also consider rays from guiding points with step, similar to angle snap. &lt;/p&gt;&lt;p&gt;Otherwise, only vertical and horizontal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;หากเลือกตัวเลือกนี้ การจับจุดแบบมองเห็นจะพิจารณารังสีจากจุดแนวนำตามขั้นมุมด้วย เช่นเดียวกับการจับมุม&lt;/p&gt;&lt;p&gt;มิฉะนั้นจะพิจารณาเฉพาะรังสีแนวตั้งและแนวนอนสำหรับจุดยอด&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2507"/>
         <source>Step rays for guiding points</source>
-        <translation type="unfinished"></translation>
+        <translation>รังสีตามขั้นมุมสำหรับจุดแนวนำ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2514"/>
         <source>If selected, guiding circles for distances between guiding points will be included into visual snap. Otherwise, they will be ignored. </source>
-        <translation type="unfinished"></translation>
+        <translation>หากเลือกตัวเลือกนี้ จะรวมวงกลมแนวนำสำหรับระยะห่างระหว่างจุดแนวนำในการจับจุดแบบมองเห็น มิฉะนั้นจะไม่พิจารณาวงกลมเหล่านั้น</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2517"/>
         <source>Dynamic distance circles for points</source>
-        <translation type="unfinished"></translation>
+        <translation>วงกลมระยะแบบไดนามิกสำหรับจุด</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2524"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If checked, visual snap will also create guiding rays for enpoints of lines from the document,  added into visual snap with step, similar to angle snap yet which is related to the line&apos;s own angle. &lt;/p&gt;&lt;p&gt;Otherwise, only tangential and normal rays will be considered for vertexes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;หากเลือกตัวเลือกนี้ การจับจุดแบบมองเห็นจะสร้างรังสีแนวนำจากจุดปลายของเส้นในแบบที่เพิ่มเข้าสู่ระบบจับจุดแบบมองเห็นตามขั้นมุม โดยอ้างอิงมุมของเส้นนั้น คล้ายกับการจับมุม&lt;/p&gt;&lt;p&gt;มิฉะนั้นจะพิจารณาเฉพาะรังสีสัมผัสและรังสีตั้งฉากสำหรับจุดยอด&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2527"/>
         <source>Relative step rays for lines</source>
-        <translation type="unfinished"></translation>
+        <translation>รังสีตามขั้นมุมสัมพัทธ์สำหรับเส้น</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2534"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If selected, and both &amp;quot;Snap to Distance&amp;quot; and &amp;quot;Snap To Center&amp;quot; snap modes are enabled, tangential guiding rays will be created between distance circles that are created for guiding points. &lt;/p&gt;&lt;p&gt;Otherwise, tangential will not be created. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;หากเลือกตัวเลือกนี้และเปิดโหมด “จับตามระยะ” และ “จับจุดศูนย์กลาง” ทั้งคู่ จะสร้างรังสีแนวนำสัมผัสระหว่างวงกลมระยะที่สร้างสำหรับจุดแนวนำ&lt;/p&gt;&lt;p&gt;มิฉะนั้นจะไม่สร้างรังสีสัมผัส&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2537"/>
         <source>Tangential rays for distance circles</source>
-        <translation type="unfinished"></translation>
+        <translation>รังสีสัมผัสสำหรับวงกลมระยะ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2567"/>
@@ -41883,7 +41883,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2622"/>
         <source>&lt;p&gt;If checked, used coordinates entering mode will be saved and on next invocation the assistant will prompt entering coordinates in that mode. &lt;/p&gt;&lt;p&gt;Otherwise, explicitly specified mode will be used on next invocation.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;หากเลือกตัวเลือกนี้ จะบันทึกโหมดป้อนพิกัดที่ใช้ และเมื่อเรียกใช้ครั้งถัดไปตัวช่วยจะขอให้ป้อนพิกัดในโหมดนั้น&lt;/p&gt;&lt;p&gt;มิฉะนั้นจะใช้โหมดที่ระบุไว้อย่างชัดเจนในการเรียกใช้ครั้งถัดไป&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2625"/>
@@ -41903,7 +41903,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2709"/>
         <source>&lt;p&gt;If selected, on invocation the assistant will be in relative coordinates (offset) mode. &lt;br/&gt;Otherwise, it will prompt to enter absolute coordinates.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;หากเลือกตัวเลือกนี้ เมื่อเรียกใช้ตัวช่วยจะอยู่ในโหมดพิกัดสัมพัทธ์ (ระยะเยื้อง) &lt;br/&gt;มิฉะนั้นจะขอให้ป้อนพิกัดสัมบูรณ์&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2712"/>
@@ -41938,47 +41938,47 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5111"/>
         <source>If selected, mouse up will finish ad-hock moving operations (so just one click is need). Otherwise, first click initiates move, and second one completes it.</source>
-        <translation type="unfinished"></translation>
+        <translation>หากเลือกตัวเลือกนี้ การปล่อยปุ่มเมาส์จะสิ้นสุดการย้ายเฉพาะกิจ จึงใช้เพียงคลิกเดียว มิฉะนั้นคลิกแรกจะเริ่มย้ายและคลิกที่สองจะสิ้นสุดการย้าย</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5114"/>
         <source>Finish ad-hock moving of entities or ref points by mouse up</source>
-        <translation type="unfinished"></translation>
+        <translation>สิ้นสุดการย้ายเฉพาะกิจของวัตถุหรือจุดอ้างอิงเมื่อปล่อยปุ่มเมาส์</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5121"/>
         <source>If selected, entities selection window is defined with pressed left mouse button. Otherwirse, 2 mouse clicks are used for corners (LibreCAD classic)</source>
-        <translation type="unfinished"></translation>
+        <translation>หากเลือกตัวเลือกนี้ ให้กำหนดหน้าต่างเลือกวัตถุโดยกดปุ่มซ้ายของเมาส์ค้างไว้ มิฉะนั้นให้คลิกสองครั้งเพื่อกำหนดมุมทั้งสอง (แบบดั้งเดิมของ LibreCAD)</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5124"/>
         <source>Select objects in window with pressed mouse button</source>
-        <translation type="unfinished"></translation>
+        <translation>เลือกวัตถุในหน้าต่างโดยกดปุ่มเมาส์ค้างไว้</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5537"/>
         <source>Command line commands informer</source>
-        <translation type="unfinished"></translation>
+        <translation>ตัวแสดงข้อมูลคำสั่งบรรทัดคำสั่ง</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5543"/>
         <source>If enabled, command aliases will be shown next to menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>หากเปิดใช้งาน จะแสดงชื่อแทนคำสั่งข้างรายการเมนู</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5546"/>
         <source>Show commands in menu items</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงคำสั่งในรายการเมนู</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5553"/>
         <source>If selected, invocation of actions with commands via UI will lead to displaying command in Cmd widget.</source>
-        <translation type="unfinished"></translation>
+        <translation>หากเลือกตัวเลือกนี้ การเรียกการทำงานที่มีคำสั่งผ่านส่วนติดต่อจะทำให้แสดงคำสั่งในแผงคำสั่ง</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5556"/>
         <source>Promote command in Cmd widget</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงคำสั่งในแผงคำสั่ง</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5635"/>
@@ -42048,7 +42048,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5573"/>
         <source>CAD Tools </source>
-        <translation type="unfinished"></translation>
+        <translation>เครื่องมือ CAD </translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5579"/>
@@ -42058,17 +42058,17 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5599"/>
         <source>If this option is selected, all tools will be shown in one group, so the screen space is used more efficiently.</source>
-        <translation type="unfinished"></translation>
+        <translation>หากเลือกตัวเลือกนี้ เครื่องมือทั้งหมดจะแสดงในกลุ่มเดียวเพื่อใช้พื้นที่หน้าจอได้อย่างมีประสิทธิภาพยิ่งขึ้น</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5605"/>
         <source>Show all tools in one widget</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงเครื่องมือทั้งหมดในวิดเจ็ตเดียว</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5779"/>
         <source>UI</source>
-        <translation type="unfinished"></translation>
+        <translation>ส่วนติดต่อผู้ใช้</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5808"/>
@@ -42083,12 +42083,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5828"/>
         <source>If enabled, main window title string will also include application&apos;s version string.</source>
-        <translation type="unfinished"></translation>
+        <translation>หากเปิดใช้งาน ชื่อหน้าต่างหลักจะรวมหมายเลขรุ่นของโปรแกรมด้วย</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5831"/>
         <source>Show version in main window title</source>
-        <translation type="unfinished"></translation>
+        <translation>แสดงรุ่นในชื่อหน้าต่างหลัก</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="5880"/>
