@@ -41567,7 +41567,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2119"/>
         <source>Guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ອົງປະກອບອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2126"/>
@@ -41587,7 +41587,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2183"/>
         <source>Projected snap</source>
-        <translation type="unfinished"></translation>
+        <translation>ຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2190"/>
@@ -41627,7 +41627,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2273"/>
         <source>Show labels on guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ສະແດງປ້າຍຊື່ເທິງອົງປະກອບອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2280"/>
@@ -41642,7 +41642,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2311"/>
         <source>Projected snap point size</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2318"/>
@@ -41662,7 +41662,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2357"/>
         <source>Guiding point size</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດຈຸດອ້າງອີງ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2364"/>
@@ -41677,7 +41677,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2390"/>
         <source>Distance in screen coordinates that is used for catching visual snap guiding entities</source>
-        <translation type="unfinished"></translation>
+        <translation>ໄລຍະຫ່າງໃນພິກັດໜ້າຈໍທີ່ໃຊ້ຈັບອົງປະກອບອ້າງອີງຂອງການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2412"/>
@@ -41687,12 +41687,12 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2418"/>
         <source>If checked, snap point requested by command and specified by the user will be added to visual snap automatically. Otherwise, it should be added manually.</source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າໝາຍເລືອກ, ຈຸດເກາະຈັບທີ່ຄຳສັ່ງຮ້ອງຂໍ ແລະ ຜູ້ໃຊ້ລະບຸຈະຖືກເພີ່ມໃສ່ການເກາະຈັບແບບເບິ່ງເຫັນໂດຍອັດຕະໂນມັດ. ຖ້າບໍ່, ຕ້ອງເພີ່ມດ້ວຍຕົນເອງ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2421"/>
         <source>Add snapped point to visual snap automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມຈຸດເກາະຈັບໃສ່ການເກາະຈັບແບບເບິ່ງເຫັນໂດຍອັດຕະໂນມັດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2428"/>
