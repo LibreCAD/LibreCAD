@@ -41647,17 +41647,17 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2318"/>
         <source>Size of marker for projected snap point (like intersection), in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດເຄື່ອງໝາຍຂອງຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້ (ເຊັ່ນ ຈຸດຕັດ) ເປັນພິກເຊລ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2337"/>
         <source>Highlighted point size</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດຈຸດທີ່ເນັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2344"/>
         <source>Size of marker used to draw guiding point that is added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດເຄື່ອງໝາຍຂອງຈຸດອ້າງອີງທີ່ເພີ່ມໃນລະບົບເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2357"/>
@@ -41672,7 +41672,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2371"/>
         <source>Size of marker for visual snap guiding points, in pixels</source>
-        <translation type="unfinished"></translation>
+        <translation>ຂະໜາດເຄື່ອງໝາຍຂອງຈຸດອ້າງອີງສຳລັບການເກາະຈັບແບບເບິ່ງເຫັນ ເປັນພິກເຊລ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2390"/>
@@ -41702,17 +41702,17 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2431"/>
         <source>Allow clearing visual snap solution by Right mouse button click</source>
-        <translation type="unfinished"></translation>
+        <translation>ອະນຸຍາດໃຫ້ລ້າງຜົນການເກາະຈັບແບບເບິ່ງເຫັນດ້ວຍປຸ່ມຂວາຂອງເມົາ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2438"/>
         <source>If selected, guiding entities will be added for last snapped point only. </source>
-        <translation type="unfinished"></translation>
+        <translation>ຖ້າເລືອກ ຈະເພີ່ມອົງປະກອບອ້າງອີງສຳລັບຈຸດທີ່ເກາະຈັບລ່າສຸດເທົ່ານັ້ນ.</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2441"/>
         <source>Only add guides for last</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມອົງປະກອບອ້າງອີງສຳລັບຈຸດລ່າສຸດເທົ່ານັ້ນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2448"/>
@@ -41722,7 +41722,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2454"/>
         <source>Manual adding points with CTRL key</source>
-        <translation type="unfinished"></translation>
+        <translation>ເພີ່ມຈຸດດ້ວຍຕົນເອງໂດຍໃຊ້ປຸ່ມ Ctrl</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2464"/>
@@ -41732,7 +41732,7 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2470"/>
         <source>Point adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາໜ່ວງກ່ອນເພີ່ມຫຼືລຶບຈຸດ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2477"/>
@@ -41754,17 +41754,17 @@ This recursively modifies all entities of the Block itself.</source>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2521"/>
         <source>Projected point adding delay</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາໜ່ວງກ່ອນເພີ່ມຈຸດເກາະຈັບທີ່ເປັນໄປໄດ້</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2528"/>
         <source>Entity adding/removal delay</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາໜ່ວງກ່ອນເພີ່ມຫຼືລຶບອົງປະກອບ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2535"/>
         <source>Defines how long the mouse should be over document entity until that entity will be added to visual snap system</source>
-        <translation type="unfinished"></translation>
+        <translation>ເວລາທີ່ຕົວຊີ້ເມົາຕ້ອງຢູ່ເທິງອົງປະກອບໃນເອກະສານ ກ່ອນທີ່ອົງປະກອບນັ້ນຈະຖືກເພີ່ມໃນການເກາະຈັບແບບເບິ່ງເຫັນ</translation>
     </message>
     <message>
         <location filename="../src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.ui" line="2560"/>
