@@ -97,6 +97,8 @@ const ExpectedString EXPECTED[] = {
 
 // Messages which used to be passed to widgets as untranslated literals.
 const ExpectedString RECENT_UI_STRINGS[] = {
+    {"QG_DlgOptionsGeneral", "Preferences", "librecad/src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.cpp"},
+    {"QG_DlgOptionsGeneral", "Please restart the application to apply all changes.", "librecad/src/ui/dialogs/settings/options_general/qg_dlgoptionsgeneral.cpp"},
     {"LC_ActionDrawLineSnake", "Cannot close sequence of lines: Not enough entities defined yet, or already closed.", "librecad/src/actions/drawing/draw/line/lc_action_draw_line_snake.cpp"},
     {"LC_ActionModifyAlignRef", "Second reference point is too close to the first one", "librecad/src/actions/drawing/modify/lc_action_modify_align_ref.cpp"},
     {"LC_ActionModifyAlignRef", "Second target point is too close to the first one", "librecad/src/actions/drawing/modify/lc_action_modify_align_ref.cpp"},

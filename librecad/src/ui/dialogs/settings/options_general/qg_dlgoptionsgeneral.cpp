@@ -1357,13 +1357,13 @@ void QG_DlgOptionsGeneral::on_pb_clear_all_clicked(){
                                                               QMessageBox::Yes | QMessageBox::No);
     if (reply == QMessageBox::Yes) {
         RS_SETTINGS->clearAll();
-        QMessageBox::information(this, "info", tr("You must restart LibreCAD to see the changes."));
+        QMessageBox::information(this, tr("Preferences"), tr("Please restart the application to apply all changes."));
     }
 }
 
 void QG_DlgOptionsGeneral::on_pb_clear_geometry_clicked(){
     RS_SETTINGS->clearGeometry();
-    QMessageBox::information(this, "info", tr("You must restart LibreCAD to see the changes."));
+    QMessageBox::information(this, tr("Preferences"), tr("Please restart the application to apply all changes."));
 }
 
 void QG_DlgOptionsGeneral::setVariableFile(){

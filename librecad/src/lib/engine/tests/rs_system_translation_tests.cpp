@@ -35,9 +35,12 @@
 #include <QTimer>
 #include <QTranslator>
 #include <QSettings>
+#include <QScopeGuard>
 #include <QTemporaryDir>
 
 #include "lc_actiontestsupport.h"
+#include "lc_testsettingsisolation.h"
+#include "qg_dlgoptionsgeneral.h"
 #include "lc_settingguard.h"
 #include "lc_defaultactioncontext.h"
 #include "lc_graphicviewport.h"
@@ -50,6 +53,46 @@
 #include "rs_spline.h"
 #include "rs_settings.h"
 #include "rs_system.h"
+
+TEST_CASE("Settings reset confirmation is translated", "[translation][settings]") {
+    REQUIRE(lc::test::SettingsIsolation::isActive());
+    REQUIRE(lc::test::application() != nullptr);
+    class TestTranslator final : public QTranslator {
+    public:
+        bool isEmpty() const override { return false; }
+        QString translate(const char* context, const char* source, const char*, int) const override {
+            if (qstrcmp(context, "QG_DlgOptionsGeneral") != 0) return {};
+            if (qstrcmp(source, "Preferences") == 0) return QStringLiteral("localized preferences");
+            if (qstrcmp(source, "Please restart the application to apply all changes.") == 0) {
+                return QStringLiteral("localized restart message");
+            }
+            return {};
+        }
+    } translator;
+    REQUIRE(QCoreApplication::installTranslator(&translator));
+    const auto removeTranslator = qScopeGuard([&] { QCoreApplication::removeTranslator(&translator); });
+    const bool saveAllowed = RS_Settings::saveIsAllowed;
+    const auto restoreSaveAllowed = qScopeGuard([saveAllowed] { RS_Settings::saveIsAllowed = saveAllowed; });
+    QG_DlgOptionsGeneral dialog;
+    QString message;
+    QString title;
+    QTimer closeDialog;
+    closeDialog.setSingleShot(true);
+    QObject::connect(&closeDialog, &QTimer::timeout, &closeDialog, [&] {
+        if (auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) {
+            message = box->text();
+            title = box->windowTitle();
+            box->accept();
+        }
+    });
+    closeDialog.start(0);
+    REQUIRE(QMetaObject::invokeMethod(&dialog, "on_pb_clear_geometry_clicked", Qt::DirectConnection));
+    CHECK(message == QStringLiteral("localized restart message"));
+#if !defined(Q_OS_MACOS)
+    CHECK(title == QStringLiteral("localized preferences"));
+#endif
+    CHECK_FALSE(RS_Settings::saveIsAllowed);
+}
 
 TEST_CASE("Spacebar reports entering and leaving temporary free snap", "[translation][snap]") {
     REQUIRE(lc::test::application() != nullptr);
