@@ -56,7 +56,7 @@
     <message>
         <location filename="../src/actions/drawing/lc_abstractactionwithpreview.cpp" line="652"/>
         <source> is not divided as it is part of another entity.</source>
-        <translation> не разделён, поскольку является частью другого объекта.</translation>
+        <translation> — разделение невозможно, поскольку объект является частью другого объекта.</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/lc_abstractactionwithpreview.cpp" line="652"/>
