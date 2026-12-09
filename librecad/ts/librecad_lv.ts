@@ -8269,7 +8269,7 @@ tāpēc apstrādei nepieciešama noklusējuma soļa vērtība</translation>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="774"/>
         <source>Fit</source>
-        <translation>Fit</translation>
+        <translation>Ietilpināt</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="838"/>

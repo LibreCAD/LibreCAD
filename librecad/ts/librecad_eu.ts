@@ -5239,7 +5239,7 @@ Mesedez, aukeratu marrazki berrietan erabili nahi dituzun unitateak eta hizkuntz
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="298"/>
         <source>Alignment</source>
-        <translation>Alignment</translation>
+        <translation>Lerrokatzea</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="316"/>
@@ -7665,12 +7665,12 @@ beraz, urrats-balio lehenetsi bat behar da eredua finkatzeko</translation>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="920"/>
         <source>Page:</source>
-        <translation>Page:</translation>
+        <translation>Orria:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="930"/>
         <source>Char:</source>
-        <translation>Char:</translation>
+        <translation>Karakterea:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="953"/>
