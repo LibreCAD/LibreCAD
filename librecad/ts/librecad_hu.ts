@@ -280,7 +280,7 @@ Ez a blokk nem illeszthető be.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondimordinaterebase.cpp" line="42"/>
         <source>Select Ordinate dimension to rebase (Enter - to complete)</source>
-        <translation type="unfinished"></translation>
+        <translation>Válassza ki a koordinátaméretet az origó módosításához (Enter a befejezéshez)</translation>
     </message>
 </context>
 <context>
@@ -416,7 +416,7 @@ Ez a blokk nem illeszthető be.</translation>
     <message>
         <location filename="../src/actions/drawing/draw/arc/lc_action_draw_arc_3points.cpp" line="239"/>
         <source>Second point was endpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>A második pont végpont volt</translation>
     </message>
 </context>
 <context>
@@ -6861,7 +6861,7 @@ Pont: (%8 , %9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/spline/lc_action_spline_append_point.cpp" line="266"/>
         <source>Append to alternative Endpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>Hozzáfűzés a másik végponthoz</translation>
     </message>
 </context>
 <context>
@@ -50628,12 +50628,12 @@ Befejezés: (%8,%9)</translation>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="86"/>
         <source>Specify features data</source>
-        <translation type="unfinished"></translation>
+        <translation>Adja meg a jellemzők adatait</translation>
     </message>
     <message>
         <location filename="../src/actions/drawing/draw/dimensions/lc_actiondrawgdtfeaturecontrolframe.cpp" line="90"/>
         <source>Specify feature control frame insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Adja meg a tűréskeret beszúrási pontját</translation>
     </message>
 </context>
 <context>
@@ -50641,12 +50641,12 @@ Befejezés: (%8,%9)</translation>
     <message>
         <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="161"/>
         <source>Specify origin point</source>
-        <translation type="unfinished"></translation>
+        <translation>Adja meg az origót</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/ucs_list/lc_actionucscreate.cpp" line="165"/>
         <source>Specify direction point for X axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Adjon meg egy pontot az X tengely irányának meghatározásához</translation>
     </message>
 </context>
 <context>
@@ -50654,32 +50654,32 @@ Befejezés: (%8,%9)</translation>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="80"/>
         <source>Select entity to activate layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Válasszon ki egy elemet a rétegének aktiválásához</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="84"/>
         <source>Select entity to toggle layer lock</source>
-        <translation type="unfinished"></translation>
+        <translation>Válasszon ki egy elemet a rétegének zárolásához vagy feloldásához</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="88"/>
         <source>Select entity to hide other layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Válasszon ki egy elemet a többi réteg elrejtéséhez</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="92"/>
         <source>Select entity to toggle layer visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>Válasszon ki egy elemet a rétegének megjelenítéséhez vagy elrejtéséhez</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="100"/>
         <source>Select entity to toggle layer print</source>
-        <translation type="unfinished"></translation>
+        <translation>Válasszon ki egy elemet a rétege nyomtatásának be- vagy kikapcsolásához</translation>
     </message>
     <message>
         <location filename="../src/actions/dock_widgets/layer/lc_actionentitylayertoggle.cpp" line="96"/>
         <source>Select entity to toggle layer construction</source>
-        <translation type="unfinished"></translation>
+        <translation>Válasszon ki egy elemet a rétege szerkesztési módjának be- vagy kikapcsolásához</translation>
     </message>
 </context>
 </TS>
