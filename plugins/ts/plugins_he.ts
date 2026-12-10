@@ -120,6 +120,14 @@
             <source>Can't open the file %1</source>
             <translation>לא ניתן לפתוח את הקובץ %1</translation>
         </message>
+        <message>
+            <source>File...</source>
+            <translation>קובץ...</translation>
+        </message>
+        <message>
+            <source>Format:</source>
+            <translation>פורמט:</translation>
+        </message>
     </context>
     <context>
         <name>picPunto</name>
@@ -182,6 +190,10 @@
             <location filename="../picfile/picfile.cpp" line="159" />
             <source>%1 objects imported</source>
             <translation>יובאו %1 אובייקטים</translation>
+        </message>
+        <message>
+            <source>File...</source>
+            <translation>קובץ...</translation>
         </message>
     </context>
     <context>
