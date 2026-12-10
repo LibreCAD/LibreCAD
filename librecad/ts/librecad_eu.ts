@@ -3626,12 +3626,12 @@ edo [%2]</translation>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="1236"/>
         <source>&amp;Cascade</source>
-        <translation>&amp;Cascade</translation>
+        <translation>&amp;Kaskadan</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="1237"/>
         <source>&amp;Tile</source>
-        <translation>&amp;Tile</translation>
+        <translation>M&amp;osaikoan</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="1239"/>
