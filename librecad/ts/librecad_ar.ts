@@ -9431,6 +9431,31 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 
 إذا كانت الإجابة &quot;لا&quot; - ستبقى قيم &quot;حسب الطبقة&quot;، وبالتالي سيحدد قلم الطبقة الهدف قلم الكائنات.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>الشبكة</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>العنصر المميز</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>خلفية الطبقة الافتراضية</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>خلفية العناصر المختارة</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>خلفية الطبقة النشطة</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

@@ -9414,6 +9414,31 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 
 אם לא - הערכים &quot;לפי שכבה&quot; יישארו, כך שהעט של השכבה החדשה יגדיר את העט עבור ישויות אלו.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>הרשת</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>הפריט המודגש</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>רקע השכבה הווירטואלית</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>רקע הפריטים הנבחרים</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>רקע השכבה הפעילה</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

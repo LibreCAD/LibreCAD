@@ -9417,6 +9417,31 @@ If No - &quot;By Layer&quot; values remains and so pen of target layer will defi
 
 თუ „არა“ - „ფენით“ მნიშვნელობები დარჩება და ამგვარად ასეთი ობიექტების კალამს სამიზნე ფენის კალამი განსაზღვრავს.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>grid</source>
+        <translation>ბადის</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>highlighted item</source>
+        <translation>გამოკვეთილი ელემენტის</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>virtual layer background</source>
+        <translation>ვირტუალური ფენის ფონის</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>selected item background</source>
+        <translation>არჩეული ელემენტების ფონის</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/lc_layertreeoptionsdialog.cpp"/>
+        <source>active layer background</source>
+        <translation>აქტიური ფენის ფონის</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
