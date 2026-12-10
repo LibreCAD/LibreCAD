@@ -762,5 +762,9 @@ first base, second base, first target, second target.</source>
         <source>Select a line, circle or arc and press return</source>
         <translation>בחר קו, מעגל או קשת ולחץ Enter</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>בחר ישות אחת בלבד.</translation>
+    </message>
 </context>
 </TS>

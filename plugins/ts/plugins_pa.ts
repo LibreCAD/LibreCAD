@@ -850,6 +850,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ਇਹ ਇੱਕ ਲਾਈਨ, ਚੱਕਰ ਜਾਂ ਆਰਕ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>ਸਿਰਫ਼ ਇੱਕ ਇਕਾਈ ਚੁਣੋ।</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

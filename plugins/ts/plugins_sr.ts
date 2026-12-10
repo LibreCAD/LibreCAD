@@ -854,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>МОРА бити линија, круг или лук</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Изаберите само један ентитет.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

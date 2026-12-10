@@ -366,6 +366,10 @@
         <source>Line thickness</source>
         <translation>線幅</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>要素を 1 つだけ選択してください。</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

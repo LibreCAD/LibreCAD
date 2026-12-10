@@ -849,6 +849,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>MÅ være en linje, sirkel eller bue</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Velg bare ett objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

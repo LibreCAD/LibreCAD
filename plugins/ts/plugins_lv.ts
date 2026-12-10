@@ -850,6 +850,10 @@ Tad aizpildiet laukus un nospiediet pogu &apos;Akceptēt&apos;.</translation>
         <source>MUST be a line, circle or arc</source>
         <translation>Ir jābūt līnijai, aplim vai lokam</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Atlasiet tikai vienu objektu.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

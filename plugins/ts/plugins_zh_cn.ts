@@ -856,6 +856,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>必须是直线、圆或圆弧</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>请仅选择一个实体。</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

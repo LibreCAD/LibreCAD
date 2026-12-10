@@ -854,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>Vonalnak, körnek vagy ívnek kell lennie</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Csak egy elemet válasszon ki.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

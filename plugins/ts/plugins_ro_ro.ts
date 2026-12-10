@@ -849,6 +849,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>TREBUIE să fie o linie, cerc sau arc</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Selectați o singură entitate.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

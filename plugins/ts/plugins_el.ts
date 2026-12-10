@@ -854,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>Πρέπει να είναι γραμμή, κύκλος ή τόξο</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Επιλέξτε μόνο μία οντότητα.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

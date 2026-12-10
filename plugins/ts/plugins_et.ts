@@ -849,6 +849,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>PEAB olema joon, ring või kaar</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Valige ainult üks element.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

@@ -850,6 +850,10 @@ Despois, complete os campos e prema o botón &apos;Aceptar&apos;.</translation>
         <source>MUST be a line, circle or arc</source>
         <translation>DEBE ser unha liña, círculo ou arco</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Seleccione só unha entidade.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

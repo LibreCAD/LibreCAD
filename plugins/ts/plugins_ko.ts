@@ -849,6 +849,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>반드시 선, 원 또는 호여야 합니다.</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>객체를 하나만 선택하세요.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

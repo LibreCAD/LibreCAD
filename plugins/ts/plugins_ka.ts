@@ -849,6 +849,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>მონიშნეთ მხოლოდ ერთი ობიექტი.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

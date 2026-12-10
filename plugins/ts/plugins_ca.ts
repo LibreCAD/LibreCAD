@@ -847,6 +847,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>HA de ser una línia, un cercle o un arc</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Seleccioneu només una entitat.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

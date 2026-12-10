@@ -849,6 +849,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ОБОВ&apos;ЯЗКОВО має бути лінія, коло або дуга</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Виберіть лише один об’єкт.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

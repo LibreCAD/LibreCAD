@@ -856,6 +856,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ຕ້ອງເປັນ ເສັ້ນຊື່, ວົງມົນ ຫຼື ເສັ້ນໂຄ້ງ</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>ເລືອກພຽງໜຶ່ງວັດຖຸເທົ່ານັ້ນ.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

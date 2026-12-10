@@ -690,5 +690,9 @@ titik dasar pertama, titik dasar kedua, titik target pertama, titik target kedua
         <source>Select a line, circle or arc and press return</source>
         <translation>Pilih garis, lingkaran, atau busur dan tekan Enter</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Pilih hanya satu entitas.</translation>
+    </message>
 </context>
 </TS>

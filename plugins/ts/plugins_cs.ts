@@ -854,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>MUSÍ to být přímka, kružnice nebo oblouk</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Vyberte pouze jeden prvek.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

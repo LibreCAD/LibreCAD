@@ -854,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>MUTLAKA bir çizgi, daire veya yay olmalıdır</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Yalnızca bir varlık seçin.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

@@ -854,6 +854,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>இது ஒரு கோடு, வட்டம் அல்லது வளைவாக இருக்க வேண்டும்</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>ஒரே ஒரு பொருளை மட்டும் தேர்ந்தெடுக்கவும்.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

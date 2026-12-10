@@ -855,6 +855,10 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
         <source>MUST be a line, circle or arc</source>
         <translation>ต้องเป็นเส้นตรง, วงกลม หรือส่วนโค้ง</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>เลือกวัตถุเพียงรายการเดียว</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>

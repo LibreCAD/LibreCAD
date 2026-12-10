@@ -850,6 +850,10 @@ Nato izpolnite polja in pritisnite gumb &apos;Sprejmi&apos;.</translation>
         <source>MUST be a line, circle or arc</source>
         <translation>MORA biti črta, krog ali lok</translation>
     </message>
+    <message>
+        <source>Select only one entity.</source>
+        <translation>Izberite samo en objekt.</translation>
+    </message>
 </context>
 <context>
     <name>dividedlg</name>
