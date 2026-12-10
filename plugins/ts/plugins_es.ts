@@ -923,6 +923,34 @@ anti-auricular.</translation>
         <source>Unable to open file</source>
         <translation>Incapaz de abrir archivo</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Tipo de entidad:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Seleccionar objetos</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportar</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selección: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punto</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Línea</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilínea</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

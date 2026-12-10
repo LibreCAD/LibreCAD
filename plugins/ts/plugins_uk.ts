@@ -923,6 +923,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>Неможливо відкрити файл</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Тип об’єкта:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Виберіть об’єкти</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Експортувати</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Вибрано: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Точка</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Лінія</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Полілінія</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

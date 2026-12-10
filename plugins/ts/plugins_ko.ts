@@ -923,6 +923,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>파일 열기</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>객체 유형:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>객체 선택</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>내보내기</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>선택 수: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>점</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>선</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>폴리라인</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

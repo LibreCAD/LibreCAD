@@ -923,6 +923,34 @@ gegen den Uhrzeigersinn.</translation>
         <source>Unable to open file</source>
         <translation>Unfähig, Datei zu öffnen</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objekttyp:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Objekte auswählen</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportieren</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Ausgewählt: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linie</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polylinie</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

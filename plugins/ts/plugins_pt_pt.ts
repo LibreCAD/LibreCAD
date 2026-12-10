@@ -923,6 +923,34 @@ sentido anti-horário.</translation>
         <source>Unable to open file</source>
         <translation>Não foi possível abrir o ficheiro</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Tipo de entidade:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Selecionar objetos</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportar</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Seleção: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Ponto</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linha</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinha</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

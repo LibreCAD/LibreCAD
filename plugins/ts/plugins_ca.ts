@@ -925,6 +925,34 @@ En sentit antihorari.</translation>
         <source>Unable to open file</source>
         <translation>No s&apos; ha pogut obrir el fitxer</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Tipus d’entitat:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Selecciona els objectes</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exporta</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selecció: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Línia</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Línia poligonal</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

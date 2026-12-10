@@ -923,6 +923,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>無法開啟檔案</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>圖元類型：</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>選擇物件</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>匯出</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>已選取：%1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>點</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>直線</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>聚合線</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

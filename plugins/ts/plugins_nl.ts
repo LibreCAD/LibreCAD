@@ -923,6 +923,34 @@ tegen de klok in.</translation>
         <source>Unable to open file</source>
         <translation>Kan bestand niet openen</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Objecttype:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Objecten selecteren</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exporteren</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Selectie: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Lijn</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polylijn</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>

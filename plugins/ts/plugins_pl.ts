@@ -917,6 +917,34 @@ anti-clockwise.</source>
         <source>Unable to open file</source>
         <translation>Nie można otworzyć pliku</translation>
     </message>
+    <message>
+        <source>Entity type:</source>
+        <translation>Typ obiektu:</translation>
+    </message>
+    <message>
+        <source>Select objects</source>
+        <translation>Wybierz obiekty</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Eksportuj</translation>
+    </message>
+    <message>
+        <source>Selected: %1</source>
+        <translation>Zaznaczono: %1</translation>
+    </message>
+    <message>
+        <source>Point</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linia</translation>
+    </message>
+    <message>
+        <source>Polyline</source>
+        <translation>Polilinia</translation>
+    </message>
 </context>
 <context>
     <name>lc_Geardlg</name>
