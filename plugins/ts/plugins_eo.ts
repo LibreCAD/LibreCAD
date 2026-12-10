@@ -6,7 +6,7 @@
     <message>
         <location filename="../asciifile/asciifile.cpp" line="35"/>
         <source>Read ASCII points</source>
-        <translation type="unfinished"></translation>
+        <translation>Legi ASCII-punktojn</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="36"/>
@@ -483,37 +483,37 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="220"/>
         <source>Read ascii points</source>
-        <translation type="unfinished"></translation>
+        <translation>Legi ASCII-punktojn</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="226"/>
         <source>File...</source>
-        <translation type="unfinished"></translation>
+        <translation>Dosiero...</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="233"/>
         <source>Format:</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato:</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="235"/>
         <source>Space Separator</source>
-        <translation type="unfinished"></translation>
+        <translation>Spaceto</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="235"/>
         <source>Tab Separator</source>
-        <translation type="unfinished"></translation>
+        <translation>Tabo</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="235"/>
         <source>Comma Separator</source>
-        <translation type="unfinished"></translation>
+        <translation>Komo</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="235"/>
         <source>Space in Columns</source>
-        <translation type="unfinished"></translation>
+        <translation>Spaceto (preterlasi malplenajn kampojn)</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="235"/>
@@ -523,17 +523,17 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="237"/>
         <source>Connect points</source>
-        <translation type="unfinished"></translation>
+        <translation>Konekti punktojn</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="245"/>
         <source>2D Point</source>
-        <translation type="unfinished"></translation>
+        <translation>2D-punkto</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="245"/>
         <source>Draw 2D Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Desegni 2D-punkton</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="246"/>
@@ -548,32 +548,32 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="247"/>
         <source>Point Number</source>
-        <translation type="unfinished"></translation>
+        <translation>Numero de punkto</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="247"/>
         <source>Draw point number</source>
-        <translation type="unfinished"></translation>
+        <translation>Skribi numeron de punkto</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="248"/>
         <source>Point Elevation</source>
-        <translation type="unfinished"></translation>
+        <translation>Z-koordinato de punkto</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="248"/>
         <source>Draw point elevation</source>
-        <translation type="unfinished"></translation>
+        <translation>Skribi Z-koordinaton de punkto</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="249"/>
         <source>Point Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Kodo de punkto</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="249"/>
         <source>Draw point code</source>
-        <translation type="unfinished"></translation>
+        <translation>Skribi kodon de punkto</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="263"/>
@@ -588,7 +588,7 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="298"/>
         <source>Select file</source>
-        <translation type="unfinished"></translation>
+        <translation>Elekti dosieron</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="304"/>
@@ -648,12 +648,27 @@ Then fill in the fields and press &apos;Accept&apos; button.</source>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="358"/>
         <source>The file %1 not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>La dosiero %1 ne ekzistas</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="363"/>
         <source>Can&apos;t open the file %1</source>
-        <translation type="unfinished"></translation>
+        <translation>La dosiero %1 ne povis esti malfermita</translation>
+    </message>
+    <message>
+        <location filename="../asciifile/asciifile.cpp" line="330"/>
+        <source>Information</source>
+        <translation>Informo</translation>
+    </message>
+    <message>
+        <location filename="../asciifile/asciifile.cpp" line="288"/>
+        <source>Error</source>
+        <translation>Eraro</translation>
+    </message>
+    <message>
+        <location filename="../asciifile/asciifile.cpp" line="330"/>
+        <source>Preparing to import points.</source>
+        <translation>Preparado por importi punktojn.</translation>
     </message>
 </context>
 <context>
@@ -1129,12 +1144,12 @@ anti-clockwise.</source>
     <message>
         <location filename="../picfile/picfile.cpp" line="65"/>
         <source>File...</source>
-        <translation type="unfinished"></translation>
+        <translation>Dosiero...</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="75"/>
         <source>Scale:</source>
-        <translation type="unfinished"></translation>
+        <translation>Skalo:</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="79"/>
@@ -1149,43 +1164,53 @@ anti-clockwise.</source>
     <message>
         <location filename="../picfile/picfile.cpp" line="111"/>
         <source>Select file</source>
-        <translation type="unfinished"></translation>
+        <translation>Elekti dosieron</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="118"/>
         <source>Scale Factor is empty or invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>Skalfaktoro estas malplena aŭ nevalida</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="131"/>
         <source>The file %1 not exist</source>
-        <translation type="unfinished"></translation>
+        <translation>La dosiero %1 ne ekzistas</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="136"/>
         <source>Can&apos;t open the file %1</source>
-        <translation type="unfinished"></translation>
+        <translation>La dosiero %1 ne povis esti malfermita</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="143"/>
         <source>%1 objects imported</source>
-        <translation type="unfinished"></translation>
+        <translation>Importitaj objektoj: %1</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="164"/>
         <source>picPunto drawLine: first point is empty %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Unua punkto havas malplenan koordinaton (indekso %1)</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="177"/>
         <source>picPunto drawLine: next point is empty %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Sekva punkto havas malplenan koordinaton (indekso %1)</translation>
     </message>
     <message>
         <location filename="../picfile/picfile.cpp" line="260"/>
         <location filename="../picfile/picfile.cpp" line="269"/>
         <source>format error in %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Formata eraro en %1</translation>
+    </message>
+    <message>
+        <location filename="../picfile/picfile.cpp" line="159"/>
+        <source>Information</source>
+        <translation>Informo</translation>
+    </message>
+    <message>
+        <location filename="../picfile/picfile.cpp" line="117"/>
+        <source>Error</source>
+        <translation>Eraro</translation>
     </message>
 </context>
 <context>
