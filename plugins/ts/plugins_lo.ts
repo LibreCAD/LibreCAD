@@ -1395,6 +1395,10 @@ anti-clockwise.</source>
         <source>Information</source>
         <translation>ຂໍ້ມູນ</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>ຂໍ້ຜິດພາດ</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

@@ -1399,6 +1399,10 @@ anti-clockwise.</source>
         <source>Information</source>
         <translation>معلومات</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>خطأ</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

@@ -1399,6 +1399,10 @@ tegen de klok in.</translation>
         <source>Information</source>
         <translation>Informatie</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fout</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

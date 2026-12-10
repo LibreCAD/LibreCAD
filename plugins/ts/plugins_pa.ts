@@ -1398,6 +1398,10 @@ anti-clockwise.</source>
         <source>Information</source>
         <translation>ਜਾਣਕਾਰੀ</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>ਗਲਤੀ</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

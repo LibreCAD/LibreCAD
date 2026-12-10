@@ -1399,6 +1399,10 @@ pretēji pulksteņrādītāja virzienam.</translation>
         <source>Information</source>
         <translation>Informācija</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Kļūda</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

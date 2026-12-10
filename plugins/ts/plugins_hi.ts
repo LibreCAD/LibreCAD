@@ -1399,6 +1399,10 @@ anti-clockwise.</source>
         <source>Information</source>
         <translation>जानकारी</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>त्रुटि</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

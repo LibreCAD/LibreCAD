@@ -1399,6 +1399,10 @@ sentido anti-horário.</translation>
         <source>Information</source>
         <translation>Informação</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Erro</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

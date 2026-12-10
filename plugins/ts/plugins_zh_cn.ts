@@ -1399,6 +1399,10 @@ anti-clockwise.</source>
         <source>Information</source>
         <translation>信息</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>错误</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

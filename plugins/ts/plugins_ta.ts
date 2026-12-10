@@ -1394,6 +1394,10 @@ anti-clockwise.</source>
         <source>Information</source>
         <translation>தகவல்</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>பிழை</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

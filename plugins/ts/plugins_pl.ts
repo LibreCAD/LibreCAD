@@ -1393,6 +1393,10 @@ anti-clockwise.</source>
         <source>Information</source>
         <translation>Informacja</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Błąd</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

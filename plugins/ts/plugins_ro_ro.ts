@@ -1399,6 +1399,10 @@ merge
         <source>Information</source>
         <translation>Informații</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Eroare</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

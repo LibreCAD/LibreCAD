@@ -1395,6 +1395,10 @@ ellentétes irányban.</translation>
         <source>Information</source>
         <translation>Információ</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Hiba</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

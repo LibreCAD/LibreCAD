@@ -1399,6 +1399,10 @@ anti-clockwise.</source>
         <source>Information</source>
         <translation>Інформація</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Помилка</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

@@ -1387,6 +1387,10 @@ mod uret.</translation>
         <source>format error in %1</source>
         <translation>formatfejl i %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fejl</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

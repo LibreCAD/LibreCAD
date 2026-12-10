@@ -1399,6 +1399,10 @@ anti-clockwise.</source>
         <source>Information</source>
         <translation>ინფორმაცია</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>შეცდომა</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

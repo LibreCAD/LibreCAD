@@ -1398,6 +1398,10 @@ anti-clockwise.</source>
         <source>Information</source>
         <translation>ข้อมูล</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>ข้อผิดพลาด</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

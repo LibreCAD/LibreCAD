@@ -1399,6 +1399,10 @@ vastupäeva.</translation>
         <source>Information</source>
         <translation>Teave</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Viga</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

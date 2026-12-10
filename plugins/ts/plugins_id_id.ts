@@ -1398,6 +1398,10 @@ berlawanan arah jarum jam.</translation>
         <source>Information</source>
         <translation>Informasi</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Kesalahan</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

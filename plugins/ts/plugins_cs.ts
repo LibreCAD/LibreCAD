@@ -1399,6 +1399,10 @@ proti směru hodinových ručiček.</translation>
         <source>Information</source>
         <translation>Informace</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Chyba</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

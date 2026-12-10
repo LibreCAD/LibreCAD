@@ -1399,6 +1399,10 @@ anti-horario.</translation>
         <source>Information</source>
         <translation>Información</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Erro</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

@@ -1391,6 +1391,10 @@ gegen den Uhrzeigersinn.</translation>
         <source>format error in %1</source>
         <translation>Formatfehler in %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fehler</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

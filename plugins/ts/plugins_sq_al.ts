@@ -1399,6 +1399,10 @@ Kundër orës.</translation>
         <source>Information</source>
         <translation>Informacion</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Gabim</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

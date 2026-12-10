@@ -1399,6 +1399,10 @@ in senso antiorario.</translation>
         <source>Information</source>
         <translation>Informazione</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Errore</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

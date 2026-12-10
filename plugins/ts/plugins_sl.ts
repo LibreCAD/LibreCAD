@@ -1399,6 +1399,10 @@ v nasprotni smeri urinega kazalca.</translation>
         <source>Information</source>
         <translation>Informacije</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Napaka</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

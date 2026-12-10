@@ -1399,6 +1399,10 @@ erloju-orratzen kontra.</translation>
         <source>Information</source>
         <translation>Informazioa</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Errorea</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

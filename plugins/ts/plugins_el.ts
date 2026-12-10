@@ -1404,6 +1404,10 @@ anti-clockwise.</source>
         <source>Information</source>
         <translation>Πληροφορίες</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Σφάλμα</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

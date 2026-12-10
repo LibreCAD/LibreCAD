@@ -1399,6 +1399,10 @@ Gündelik bir şekilde.</translation>
         <source>Information</source>
         <translation>Bilgi</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Hata</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

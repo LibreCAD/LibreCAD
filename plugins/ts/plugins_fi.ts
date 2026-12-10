@@ -1399,6 +1399,10 @@ Vastapäivään.</translation>
         <source>Information</source>
         <translation>Tiedot</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Virhe</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

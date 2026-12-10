@@ -1391,6 +1391,10 @@ dans le sens antihoraire.</translation>
         <source>format error in %1</source>
         <translation>erreur de format dans %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Erreur</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>

@@ -1391,6 +1391,10 @@ moturs.</translation>
         <source>format error in %1</source>
         <translation>formatfel i %1</translation>
     </message>
+    <message>
+        <source>Error</source>
+        <translation>Fel</translation>
+    </message>
 </context>
 <context>
     <name>plot</name>
